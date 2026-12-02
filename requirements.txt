@@ -1,0 +1,14 @@
+# Core (required)
+Flask>=3.0,<4
+scikit-learn>=1.3
+nltk>=3.8
+
+# Testing
+pytest>=7.4
+
+# Optional: better lemmatisation with spaCy (MediBot works without it).
+# Install with:  pip install spacy && python -m spacy download en_core_web_sm
+# spacy>=3.7
+
+# Production server (used on Render and other hosts)
+gunicorn>=22.0

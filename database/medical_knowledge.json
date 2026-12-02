@@ -1,0 +1,2191 @@
+{
+  "metadata": {
+    "name": "MediBot offline medical knowledge base",
+    "version": "1.0.0",
+    "last_updated": "2026-12-02",
+    "content_basis": "Plain-language summaries of public patient-education material from MedlinePlus (U.S. National Library of Medicine), the U.S. Centers for Disease Control and Prevention (CDC), the World Health Organization (WHO) and the UK NHS. Each entry lists the sources it summarizes.",
+    "review_status": "NOT YET CLINICALLY REVIEWED. A qualified clinician must review and sign off on this file before MediBot is shown to the public. Record the reviewer and date in 'clinical_review'.",
+    "clinical_review": {
+      "reviewed_by": null,
+      "review_date": null
+    },
+    "license_note": "MedlinePlus and CDC content is in the U.S. public domain. Text here is paraphrased, not copied. WHO and NHS pages are cited for reference only."
+  },
+  "symptom_lexicon": {
+    "fever": [
+      "fever",
+      "high temperature",
+      "temperature",
+      "feverish",
+      "running a temperature",
+      "pyrexia",
+      "hot body",
+      "burning up"
+    ],
+    "chills": [
+      "chills",
+      "shivering",
+      "shivers",
+      "rigors",
+      "feeling cold"
+    ],
+    "sweating": [
+      "sweating",
+      "sweats",
+      "night sweats",
+      "perspiring"
+    ],
+    "headache": [
+      "headache",
+      "head ache",
+      "head pain",
+      "head hurts",
+      "head is pounding",
+      "throbbing head",
+      "migraine pain"
+    ],
+    "cough": [
+      "cough",
+      "coughing",
+      "dry cough",
+      "wet cough",
+      "hacking cough"
+    ],
+    "sore_throat": [
+      "sore throat",
+      "throat pain",
+      "throat hurts",
+      "scratchy throat",
+      "painful throat",
+      "pain when swallowing",
+      "painful swallowing"
+    ],
+    "runny_nose": [
+      "runny nose",
+      "running nose",
+      "nose is running",
+      "rhinorrhea",
+      "dripping nose"
+    ],
+    "stuffy_nose": [
+      "stuffy nose",
+      "blocked nose",
+      "nasal congestion",
+      "congested",
+      "congestion",
+      "stuffed nose",
+      "nose blocked"
+    ],
+    "sneezing": [
+      "sneezing",
+      "sneeze",
+      "sneezes"
+    ],
+    "fatigue": [
+      "fatigue",
+      "tired",
+      "tiredness",
+      "exhausted",
+      "exhaustion",
+      "weakness",
+      "weak",
+      "lethargic",
+      "no energy",
+      "low energy",
+      "worn out"
+    ],
+    "body_aches": [
+      "body aches",
+      "body ache",
+      "body pain",
+      "muscle aches",
+      "muscle pain",
+      "aching muscles",
+      "myalgia",
+      "aches"
+    ],
+    "shortness_of_breath": [
+      "shortness of breath",
+      "short of breath",
+      "breathless",
+      "breathlessness",
+      "out of breath",
+      "trouble breathing",
+      "difficulty breathing",
+      "hard to breathe"
+    ],
+    "wheezing": [
+      "wheezing",
+      "wheeze",
+      "whistling breath",
+      "whistling sound when breathing"
+    ],
+    "chest_tightness": [
+      "chest tightness",
+      "tight chest",
+      "chest feels tight"
+    ],
+    "nausea": [
+      "nausea",
+      "nauseous",
+      "nauseated",
+      "feel sick",
+      "queasy",
+      "want to throw up"
+    ],
+    "vomiting": [
+      "vomiting",
+      "vomit",
+      "throwing up",
+      "threw up",
+      "puking",
+      "being sick"
+    ],
+    "diarrhea": [
+      "diarrhea",
+      "diarrhoea",
+      "loose stools",
+      "loose motions",
+      "watery stools",
+      "runny stool"
+    ],
+    "abdominal_pain": [
+      "abdominal pain",
+      "stomach pain",
+      "stomach ache",
+      "stomachache",
+      "tummy ache",
+      "belly pain",
+      "stomach cramps",
+      "abdominal cramps",
+      "upper abdominal pain"
+    ],
+    "bloating": [
+      "bloating",
+      "bloated",
+      "gassy",
+      "feeling full",
+      "fullness"
+    ],
+    "heartburn": [
+      "heartburn",
+      "acid reflux",
+      "indigestion",
+      "acidity",
+      "burning in chest after eating",
+      "dyspepsia"
+    ],
+    "loss_of_appetite": [
+      "loss of appetite",
+      "no appetite",
+      "not hungry",
+      "poor appetite",
+      "don't feel like eating"
+    ],
+    "increased_hunger": [
+      "increased hunger",
+      "always hungry",
+      "very hungry",
+      "excessive hunger"
+    ],
+    "dizziness": [
+      "dizziness",
+      "dizzy",
+      "lightheaded",
+      "light headed",
+      "light-headed",
+      "vertigo",
+      "giddy"
+    ],
+    "thirst": [
+      "thirst",
+      "thirsty",
+      "very thirsty",
+      "excessive thirst",
+      "always thirsty"
+    ],
+    "dry_mouth": [
+      "dry mouth",
+      "mouth is dry",
+      "dry lips",
+      "parched"
+    ],
+    "dark_urine": [
+      "dark urine",
+      "dark yellow urine",
+      "concentrated urine"
+    ],
+    "reduced_urination": [
+      "reduced urination",
+      "not peeing much",
+      "peeing less",
+      "little urine",
+      "urinating less"
+    ],
+    "frequent_urination": [
+      "frequent urination",
+      "peeing a lot",
+      "urinating often",
+      "need to pee often",
+      "polyuria",
+      "urgency to urinate",
+      "pee a lot",
+      "peeing often",
+      "pee often"
+    ],
+    "burning_urination": [
+      "burning urination",
+      "burning when peeing",
+      "painful urination",
+      "pain when urinating",
+      "dysuria",
+      "burning sensation while urinating",
+      "burning when i pee",
+      "burns when i pee",
+      "pain when i pee",
+      "hurts when i pee",
+      "burning pee"
+    ],
+    "cloudy_urine": [
+      "cloudy urine",
+      "smelly urine",
+      "strong smelling urine",
+      "foul smelling urine"
+    ],
+    "blood_in_urine": [
+      "blood in urine",
+      "pink urine",
+      "red urine",
+      "hematuria"
+    ],
+    "pelvic_pain": [
+      "pelvic pain",
+      "lower belly pain",
+      "pain in lower abdomen",
+      "lower abdominal pain"
+    ],
+    "pale_skin": [
+      "pale skin",
+      "pale",
+      "pallor",
+      "looking pale"
+    ],
+    "cold_hands_feet": [
+      "cold hands",
+      "cold feet",
+      "cold hands and feet"
+    ],
+    "palpitations": [
+      "palpitations",
+      "heart racing",
+      "racing heart",
+      "fast heartbeat",
+      "pounding heart",
+      "irregular heartbeat"
+    ],
+    "itchy_eyes": [
+      "itchy eyes",
+      "eyes itch",
+      "itching eyes"
+    ],
+    "watery_eyes": [
+      "watery eyes",
+      "teary eyes",
+      "eyes watering"
+    ],
+    "itching": [
+      "itching",
+      "itchy",
+      "itch",
+      "itchy skin"
+    ],
+    "rash": [
+      "rash",
+      "skin rash",
+      "red spots",
+      "redness on skin"
+    ],
+    "hives": [
+      "hives",
+      "welts",
+      "urticaria"
+    ],
+    "sensitivity_to_light": [
+      "sensitivity to light",
+      "light sensitivity",
+      "photophobia",
+      "light hurts my eyes",
+      "bright light bothers"
+    ],
+    "sensitivity_to_sound": [
+      "sensitivity to sound",
+      "sound sensitivity",
+      "phonophobia",
+      "noise bothers"
+    ],
+    "aura": [
+      "aura",
+      "flashing lights",
+      "zigzag lines",
+      "visual disturbance",
+      "seeing spots"
+    ],
+    "blurred_vision": [
+      "blurred vision",
+      "blurry vision",
+      "vision is blurry"
+    ],
+    "weight_loss": [
+      "weight loss",
+      "losing weight",
+      "unexplained weight loss",
+      "lost weight"
+    ],
+    "slow_healing": [
+      "slow healing",
+      "wounds heal slowly",
+      "cuts heal slowly",
+      "sores that do not heal"
+    ],
+    "tingling_hands_feet": [
+      "tingling",
+      "numbness in feet",
+      "numb feet",
+      "pins and needles",
+      "tingling hands",
+      "tingling feet"
+    ],
+    "nosebleed": [
+      "nosebleed",
+      "nose bleed",
+      "bleeding nose",
+      "epistaxis",
+      "nose is bleeding",
+      "nose bleeding",
+      "nose bleeds"
+    ],
+    "confusion": [
+      "confusion",
+      "confused",
+      "disoriented"
+    ],
+    "swollen_glands": [
+      "swollen glands",
+      "swollen lymph nodes",
+      "swollen neck glands",
+      "lumps in neck"
+    ]
+  },
+  "conditions": [
+    {
+      "id": "common_cold",
+      "name": "Common cold",
+      "aliases": [
+        "cold",
+        "common cold",
+        "head cold",
+        "viral cold",
+        "upper respiratory infection",
+        "uri"
+      ],
+      "category": "Respiratory infection",
+      "description": "A common viral infection of the nose and throat. Many different viruses (most often rhinoviruses) can cause it. Most adults get a few colds a year and children get more.",
+      "symptoms": [
+        "runny_nose",
+        "stuffy_nose",
+        "sneezing",
+        "sore_throat",
+        "cough",
+        "headache",
+        "body_aches",
+        "fatigue",
+        "fever"
+      ],
+      "symptom_notes": "Symptoms usually come on gradually. Fever is uncommon or mild in adults but more common in children. Most people feel better within 7–10 days.",
+      "causes": [
+        "Viruses, most commonly rhinoviruses",
+        "Spread through droplets from coughs and sneezes",
+        "Touching contaminated surfaces and then the eyes, nose or mouth"
+      ],
+      "risk_factors": [
+        "Young age (children catch colds more often)",
+        "Close contact with people who are sick",
+        "Weakened immune system",
+        "Cold and flu season"
+      ],
+      "prevention": [
+        "Wash hands often with soap and water for at least 20 seconds",
+        "Avoid touching the eyes, nose and mouth with unwashed hands",
+        "Stay away from people who are sick",
+        "Cover coughs and sneezes",
+        "Clean frequently touched surfaces"
+      ],
+      "management": [
+        "Rest and drink plenty of fluids",
+        "Saline nose drops or sprays and warm drinks may ease symptoms",
+        "Over-the-counter remedies can relieve symptoms; ask a pharmacist which suit you",
+        "Antibiotics do not work against cold viruses"
+      ],
+      "when_to_seek_care": [
+        "Trouble breathing or fast breathing",
+        "Symptoms lasting more than 10 days or getting worse after improving",
+        "A high or long-lasting fever",
+        "Symptoms that are severe or unusual",
+        "Infants under 3 months with any fever"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Common Cold",
+          "url": "https://medlineplus.gov/commoncold.html"
+        },
+        {
+          "title": "CDC – Common Colds: About",
+          "url": "https://www.cdc.gov/common-cold/"
+        }
+      ]
+    },
+    {
+      "id": "influenza",
+      "name": "Influenza (flu)",
+      "aliases": [
+        "flu",
+        "influenza",
+        "the flu",
+        "seasonal flu",
+        "grippe"
+      ],
+      "category": "Respiratory infection",
+      "description": "A contagious respiratory illness caused by influenza viruses that infect the nose, throat and sometimes the lungs. It can range from mild to severe and can lead to serious complications such as pneumonia.",
+      "symptoms": [
+        "fever",
+        "chills",
+        "cough",
+        "sore_throat",
+        "runny_nose",
+        "stuffy_nose",
+        "body_aches",
+        "headache",
+        "fatigue",
+        "vomiting",
+        "diarrhea"
+      ],
+      "symptom_notes": "Flu usually starts suddenly. Not everyone with flu has a fever. Vomiting and diarrhea are more common in children than adults.",
+      "causes": [
+        "Influenza A and B viruses",
+        "Spread mainly by droplets when infected people cough, sneeze or talk"
+      ],
+      "risk_factors": [
+        "Age 65 or older",
+        "Young children, especially under 5",
+        "Pregnancy",
+        "Chronic conditions such as asthma, diabetes or heart disease",
+        "Weakened immune system"
+      ],
+      "prevention": [
+        "Yearly flu vaccination is the most effective way to lower risk",
+        "Wash hands often",
+        "Cover coughs and sneezes",
+        "Stay home when sick to avoid spreading it"
+      ],
+      "management": [
+        "Rest and drink plenty of fluids",
+        "Over-the-counter medicines can ease fever and aches; ask a pharmacist",
+        "A doctor may prescribe antiviral medicine, which works best when started early, especially for people at higher risk"
+      ],
+      "when_to_seek_care": [
+        "Difficulty breathing or shortness of breath",
+        "Chest or abdominal pain or pressure",
+        "Sudden dizziness or confusion",
+        "Severe or persistent vomiting",
+        "Symptoms that improve and then return with fever and worse cough",
+        "Worsening of a chronic medical condition"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Flu",
+          "url": "https://medlineplus.gov/flu.html"
+        },
+        {
+          "title": "CDC – Signs and Symptoms of Flu",
+          "url": "https://www.cdc.gov/flu/signs-symptoms/"
+        }
+      ]
+    },
+    {
+      "id": "fever",
+      "name": "Fever",
+      "aliases": [
+        "fever",
+        "high temperature",
+        "pyrexia",
+        "temperature"
+      ],
+      "category": "General symptom",
+      "description": "A body temperature higher than normal. Fever is not an illness itself; it is usually a sign that the body is fighting an infection. In general, a temperature of 38 °C (100.4 °F) or higher is considered a fever.",
+      "symptoms": [
+        "fever",
+        "chills",
+        "sweating",
+        "headache",
+        "body_aches",
+        "loss_of_appetite",
+        "fatigue"
+      ],
+      "symptom_notes": "A fever often comes with chills, sweating and aches. How high a fever is does not always reflect how serious the illness is.",
+      "causes": [
+        "Viral or bacterial infections",
+        "Heat exhaustion",
+        "Some inflammatory conditions",
+        "Some medicines and vaccines"
+      ],
+      "risk_factors": [
+        "Exposure to infections",
+        "Young children have fevers more often"
+      ],
+      "prevention": [
+        "Prevent infections with hand washing and recommended vaccinations",
+        "Avoid close contact with people who are sick"
+      ],
+      "management": [
+        "Rest and drink plenty of fluids to avoid dehydration",
+        "Dress in light clothing",
+        "Over-the-counter fever reducers can help comfort; ask a pharmacist which is suitable and never give aspirin to children or teenagers"
+      ],
+      "when_to_seek_care": [
+        "Any fever in a baby younger than 3 months",
+        "Fever with a stiff neck, severe headache, confusion or a rash that does not fade when pressed",
+        "Fever with difficulty breathing",
+        "Fever with a seizure",
+        "Fever lasting more than 2–3 days or a very high fever"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Fever",
+          "url": "https://medlineplus.gov/fever.html"
+        },
+        {
+          "title": "NHS – High temperature (fever) in adults",
+          "url": "https://www.nhs.uk/conditions/fever-in-adults/"
+        }
+      ]
+    },
+    {
+      "id": "migraine",
+      "name": "Migraine",
+      "aliases": [
+        "migraine",
+        "migraines",
+        "migraine headache",
+        "sick headache"
+      ],
+      "category": "Neurological",
+      "description": "A type of headache that causes moderate to severe throbbing or pulsing pain, often on one side of the head. Attacks can last from hours to days and may be preceded by warning signs called an aura.",
+      "symptoms": [
+        "headache",
+        "nausea",
+        "vomiting",
+        "sensitivity_to_light",
+        "sensitivity_to_sound",
+        "aura",
+        "blurred_vision",
+        "dizziness"
+      ],
+      "symptom_notes": "Some people have an aura (such as flashing lights or zigzag lines) before the headache. Physical activity often makes the pain worse.",
+      "causes": [
+        "The exact cause is not fully understood; genetics and changes in brain activity play a role",
+        "Common triggers include stress, lack of sleep, skipped meals, hormonal changes, certain foods or drinks, and bright lights or strong smells"
+      ],
+      "risk_factors": [
+        "Family history of migraine",
+        "Being female",
+        "Hormonal changes",
+        "Ages 10 to 40 are when migraines most often begin"
+      ],
+      "prevention": [
+        "Identify and avoid personal triggers (a headache diary can help)",
+        "Keep regular sleep and meal times",
+        "Stay hydrated",
+        "Manage stress",
+        "A doctor can discuss preventive treatments for frequent migraines"
+      ],
+      "management": [
+        "Rest in a quiet, dark room",
+        "A cool cloth on the forehead may help",
+        "Over-the-counter pain relievers can help some people; ask a pharmacist",
+        "A doctor can prescribe migraine-specific medicines"
+      ],
+      "when_to_seek_care": [
+        "A sudden, severe headache — 'the worst headache of your life' — needs emergency care",
+        "Headache with fever, stiff neck, confusion, weakness, numbness, vision loss or trouble speaking",
+        "Headache after a head injury",
+        "A new pattern of headaches or headaches that keep getting worse"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Migraine",
+          "url": "https://medlineplus.gov/migraine.html"
+        },
+        {
+          "title": "NHS – Migraine",
+          "url": "https://www.nhs.uk/conditions/migraine/"
+        }
+      ]
+    },
+    {
+      "id": "diabetes",
+      "name": "Diabetes",
+      "aliases": [
+        "diabetes",
+        "diabetes mellitus",
+        "type 2 diabetes",
+        "type 1 diabetes",
+        "high blood sugar",
+        "sugar disease",
+        "sugar"
+      ],
+      "category": "Chronic / metabolic",
+      "description": "A long-term condition in which blood sugar (glucose) is too high. In type 1 diabetes the body makes little or no insulin. In type 2 diabetes, the most common type, the body does not make or use insulin well.",
+      "symptoms": [
+        "thirst",
+        "frequent_urination",
+        "fatigue",
+        "blurred_vision",
+        "weight_loss",
+        "slow_healing",
+        "tingling_hands_feet",
+        "increased_hunger"
+      ],
+      "symptom_notes": "Type 2 diabetes often develops slowly and may cause no symptoms for years, so screening blood tests matter. Type 1 symptoms can appear quickly.",
+      "causes": [
+        "Type 1: the immune system attacks insulin-making cells in the pancreas",
+        "Type 2: the body becomes resistant to insulin, linked to genes and lifestyle factors"
+      ],
+      "risk_factors": [
+        "Overweight or obesity",
+        "Physical inactivity",
+        "Family history of diabetes",
+        "Age 35–45 or older",
+        "History of gestational diabetes",
+        "Prediabetes"
+      ],
+      "prevention": [
+        "Type 2 diabetes can often be prevented or delayed by reaching a healthy weight, being physically active and eating a balanced diet",
+        "Get blood sugar checked if you have risk factors"
+      ],
+      "management": [
+        "Diabetes is managed with a healthcare team",
+        "Healthy eating, regular activity and blood sugar monitoring",
+        "Medicines or insulin as prescribed — do not change or stop them without your doctor",
+        "Regular eye, foot, kidney and heart check-ups"
+      ],
+      "when_to_seek_care": [
+        "See a doctor if you notice increased thirst, frequent urination, unexplained weight loss or blurred vision",
+        "Get emergency care for confusion, very drowsy behaviour, fruity-smelling breath with vomiting or deep fast breathing, or signs of very low blood sugar that do not improve"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Diabetes",
+          "url": "https://medlineplus.gov/diabetes.html"
+        },
+        {
+          "title": "CDC – Diabetes Basics",
+          "url": "https://www.cdc.gov/diabetes/about/"
+        }
+      ]
+    },
+    {
+      "id": "hypertension",
+      "name": "Hypertension (high blood pressure)",
+      "aliases": [
+        "hypertension",
+        "high blood pressure",
+        "high bp",
+        "bp",
+        "blood pressure",
+        "elevated blood pressure"
+      ],
+      "category": "Chronic / cardiovascular",
+      "description": "A condition in which the force of blood pushing against artery walls is consistently too high. Over time it raises the risk of heart disease, stroke and kidney disease.",
+      "symptoms": [],
+      "exclude_from_symptom_matching": true,
+      "symptom_notes": "High blood pressure usually has no symptoms, which is why it is often called a 'silent' condition. The only reliable way to know is to have your blood pressure measured.",
+      "causes": [
+        "Often develops over years without a single identifiable cause",
+        "Can be caused by other conditions such as kidney disease or by some medicines"
+      ],
+      "risk_factors": [
+        "Older age",
+        "Family history",
+        "Overweight or obesity",
+        "High-salt diet",
+        "Physical inactivity",
+        "Tobacco use and heavy alcohol use",
+        "Diabetes or kidney disease"
+      ],
+      "prevention": [
+        "Eat a balanced diet low in salt with plenty of fruits and vegetables",
+        "Stay physically active",
+        "Keep a healthy weight",
+        "Limit alcohol and avoid tobacco",
+        "Have your blood pressure checked regularly"
+      ],
+      "management": [
+        "Lifestyle changes are the foundation of treatment",
+        "Many people also need prescribed medicines — take them as directed and do not stop them without talking to your doctor",
+        "Home blood pressure monitoring can help you and your doctor"
+      ],
+      "when_to_seek_care": [
+        "Get regular blood pressure checks",
+        "Seek emergency care for chest pain, severe headache with confusion or vision changes, weakness or numbness, or trouble speaking"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – High Blood Pressure",
+          "url": "https://medlineplus.gov/highbloodpressure.html"
+        },
+        {
+          "title": "WHO – Hypertension fact sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+        }
+      ]
+    },
+    {
+      "id": "asthma",
+      "name": "Asthma",
+      "aliases": [
+        "asthma",
+        "asthmatic",
+        "bronchial asthma",
+        "asthma attack"
+      ],
+      "category": "Chronic / respiratory",
+      "description": "A long-term lung condition in which the airways become inflamed and narrow, making it hard to breathe. Symptoms can flare up during an asthma attack.",
+      "symptoms": [
+        "wheezing",
+        "shortness_of_breath",
+        "chest_tightness",
+        "cough"
+      ],
+      "symptom_notes": "Coughing is often worse at night or early in the morning. Symptoms can vary over time and may be triggered by exercise, allergens or infections.",
+      "causes": [
+        "The exact cause is not known; genes and environment both play a role",
+        "Common triggers: pollen, dust mites, mould, pet dander, smoke, air pollution, cold air, exercise and respiratory infections"
+      ],
+      "risk_factors": [
+        "Family history of asthma or allergies",
+        "Allergies or eczema",
+        "Exposure to tobacco smoke",
+        "Exposure to workplace irritants",
+        "Obesity"
+      ],
+      "prevention": [
+        "Learn and avoid personal triggers",
+        "Avoid tobacco smoke",
+        "Follow a written asthma action plan made with your doctor",
+        "Stay up to date on flu vaccination"
+      ],
+      "management": [
+        "Asthma is managed with a doctor using long-term control and quick-relief medicines",
+        "Use inhalers exactly as prescribed and check inhaler technique",
+        "Needing a reliever inhaler more often than usual is a sign asthma is not well controlled"
+      ],
+      "when_to_seek_care": [
+        "Emergency: severe breathlessness, being unable to speak in full sentences, lips or fingernails turning blue, or a reliever inhaler not helping",
+        "See a doctor if symptoms are getting more frequent or waking you at night"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Asthma",
+          "url": "https://medlineplus.gov/asthma.html"
+        },
+        {
+          "title": "CDC – About Asthma",
+          "url": "https://www.cdc.gov/asthma/"
+        }
+      ]
+    },
+    {
+      "id": "anemia",
+      "name": "Anemia",
+      "aliases": [
+        "anemia",
+        "anaemia",
+        "low hemoglobin",
+        "low haemoglobin",
+        "iron deficiency",
+        "low iron",
+        "low blood count"
+      ],
+      "category": "Blood",
+      "description": "A condition in which you do not have enough healthy red blood cells or hemoglobin to carry oxygen around the body. Iron-deficiency anemia is the most common type.",
+      "symptoms": [
+        "fatigue",
+        "pale_skin",
+        "shortness_of_breath",
+        "dizziness",
+        "cold_hands_feet",
+        "headache",
+        "palpitations"
+      ],
+      "symptom_notes": "Mild anemia may cause no symptoms. Symptoms often develop slowly. Only a blood test can confirm anemia.",
+      "causes": [
+        "Not enough iron, vitamin B12 or folate",
+        "Blood loss (for example heavy periods or bleeding in the gut)",
+        "Chronic diseases",
+        "Inherited conditions such as sickle cell disease or thalassemia"
+      ],
+      "risk_factors": [
+        "Heavy menstrual periods",
+        "Pregnancy",
+        "Diets low in iron, B12 or folate",
+        "Chronic kidney disease or other long-term illnesses",
+        "Family history of inherited anemias"
+      ],
+      "prevention": [
+        "Eat iron-rich foods (such as legumes, dark leafy greens, meat, fish and fortified cereals)",
+        "Vitamin C–rich foods can help the body absorb iron from plant foods",
+        "Treat causes of blood loss"
+      ],
+      "management": [
+        "Treatment depends on the cause, which a doctor identifies with tests",
+        "Do not start iron supplements without advice — too much iron can be harmful"
+      ],
+      "when_to_seek_care": [
+        "See a doctor if you have ongoing tiredness, paleness or breathlessness",
+        "Get urgent care for chest pain, fainting, a very fast heartbeat or signs of heavy bleeding"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Anemia",
+          "url": "https://medlineplus.gov/anemia.html"
+        },
+        {
+          "title": "WHO – Anaemia fact sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/anaemia"
+        }
+      ]
+    },
+    {
+      "id": "gastritis",
+      "name": "Gastritis",
+      "aliases": [
+        "gastritis",
+        "stomach inflammation",
+        "inflamed stomach lining",
+        "acidity"
+      ],
+      "category": "Digestive",
+      "description": "Inflammation of the lining of the stomach. It can come on suddenly (acute) or develop slowly over time (chronic).",
+      "symptoms": [
+        "abdominal_pain",
+        "nausea",
+        "vomiting",
+        "bloating",
+        "heartburn",
+        "loss_of_appetite"
+      ],
+      "symptom_notes": "Pain or discomfort is usually in the upper abdomen. Many people with gastritis have no symptoms.",
+      "causes": [
+        "Helicobacter pylori (H. pylori) bacterial infection",
+        "Regular use of NSAID pain relievers such as ibuprofen or aspirin",
+        "Heavy alcohol use",
+        "Severe stress from major illness or surgery",
+        "Autoimmune conditions"
+      ],
+      "risk_factors": [
+        "Long-term NSAID use",
+        "Heavy alcohol use",
+        "Smoking",
+        "Older age"
+      ],
+      "prevention": [
+        "Limit alcohol",
+        "Avoid smoking",
+        "Use NSAID pain relievers only as directed and talk to a doctor about long-term use",
+        "Practise good hand and food hygiene to lower risk of H. pylori"
+      ],
+      "management": [
+        "Treatment depends on the cause and is guided by a doctor",
+        "Eating smaller meals and avoiding foods or drinks that worsen symptoms may help",
+        "Antacids or acid-reducing medicines may relieve symptoms; ask a pharmacist or doctor"
+      ],
+      "when_to_seek_care": [
+        "Symptoms lasting a week or longer",
+        "Emergency: vomiting blood or material that looks like coffee grounds, black or tarry stools, or severe abdominal pain"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Gastritis",
+          "url": "https://medlineplus.gov/gastritis.html"
+        },
+        {
+          "title": "NIDDK – Gastritis & Gastropathy",
+          "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/gastritis-gastropathy"
+        }
+      ]
+    },
+    {
+      "id": "dehydration",
+      "name": "Dehydration",
+      "aliases": [
+        "dehydration",
+        "dehydrated",
+        "low fluids",
+        "not enough water"
+      ],
+      "category": "General",
+      "description": "A condition that happens when the body loses more fluid than it takes in, so it does not have enough water and salts to work properly.",
+      "symptoms": [
+        "thirst",
+        "dry_mouth",
+        "dark_urine",
+        "reduced_urination",
+        "fatigue",
+        "dizziness",
+        "headache",
+        "confusion"
+      ],
+      "symptom_notes": "Thirst is not always a reliable early sign, especially in older adults. Infants may have a dry mouth, no tears when crying and fewer wet nappies.",
+      "causes": [
+        "Diarrhea and vomiting",
+        "Fever",
+        "Heavy sweating from heat or exercise",
+        "Not drinking enough fluids",
+        "Increased urination (for example from uncontrolled diabetes)"
+      ],
+      "risk_factors": [
+        "Infants and young children",
+        "Older adults",
+        "People with chronic illnesses",
+        "People who work or exercise in hot weather"
+      ],
+      "prevention": [
+        "Drink fluids regularly through the day, more in hot weather or during exercise",
+        "Replace fluids early during diarrhea, vomiting or fever"
+      ],
+      "management": [
+        "Mild dehydration: drink water and fluids",
+        "Oral rehydration solution (ORS) replaces both water and salts and is recommended for dehydration caused by diarrhea",
+        "Severe dehydration needs medical treatment, sometimes with IV fluids"
+      ],
+      "when_to_seek_care": [
+        "Emergency: confusion, fainting, no urination for many hours, a very fast heartbeat, or being unable to keep fluids down",
+        "Infants or older adults with signs of dehydration should be seen promptly"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Dehydration",
+          "url": "https://medlineplus.gov/dehydration.html"
+        },
+        {
+          "title": "WHO – Diarrhoeal disease fact sheet (ORS)",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"
+        }
+      ]
+    },
+    {
+      "id": "allergies",
+      "name": "Allergies",
+      "aliases": [
+        "allergy",
+        "allergies",
+        "allergic",
+        "hay fever",
+        "allergic rhinitis",
+        "seasonal allergies",
+        "dust allergy",
+        "pollen allergy"
+      ],
+      "category": "Immune",
+      "description": "An allergy is when the immune system reacts to a usually harmless substance (an allergen) such as pollen, dust mites, pet dander, certain foods, insect stings or medicines.",
+      "symptoms": [
+        "sneezing",
+        "runny_nose",
+        "stuffy_nose",
+        "itchy_eyes",
+        "watery_eyes",
+        "itching",
+        "rash",
+        "hives",
+        "cough"
+      ],
+      "symptom_notes": "Symptoms depend on the allergen and the body area affected. Unlike a cold, allergy symptoms do not cause fever and may last as long as exposure continues.",
+      "causes": [
+        "Pollen, dust mites, mould and pet dander",
+        "Foods such as peanuts, tree nuts, milk, eggs, fish and shellfish",
+        "Insect stings",
+        "Some medicines",
+        "Latex"
+      ],
+      "risk_factors": [
+        "Family history of allergies or asthma",
+        "Having asthma or eczema",
+        "Childhood (many allergies start in childhood)"
+      ],
+      "prevention": [
+        "Identify and avoid known allergens",
+        "Keep windows closed during high pollen periods",
+        "Reduce dust and mould at home",
+        "People with severe allergies should carry an emergency plan and any prescribed adrenaline (epinephrine) auto-injector"
+      ],
+      "management": [
+        "Antihistamines and nasal sprays can relieve mild symptoms; ask a pharmacist",
+        "An allergy specialist can test for specific allergens and discuss treatment options"
+      ],
+      "when_to_seek_care": [
+        "Emergency: swelling of the face, lips, tongue or throat, trouble breathing, wheezing, fainting or widespread hives after exposure — these may be anaphylaxis",
+        "See a doctor if allergies disrupt sleep, work or daily life"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Allergy",
+          "url": "https://medlineplus.gov/allergy.html"
+        },
+        {
+          "title": "MedlinePlus – Hay Fever",
+          "url": "https://medlineplus.gov/hayfever.html"
+        }
+      ]
+    },
+    {
+      "id": "uti",
+      "name": "Urinary tract infection (UTI)",
+      "aliases": [
+        "uti",
+        "urinary tract infection",
+        "bladder infection",
+        "cystitis",
+        "urine infection"
+      ],
+      "category": "Common infections",
+      "description": "An infection in any part of the urinary system, most often the bladder. UTIs are usually caused by bacteria and are much more common in women.",
+      "symptoms": [
+        "burning_urination",
+        "frequent_urination",
+        "cloudy_urine",
+        "blood_in_urine",
+        "pelvic_pain",
+        "fever"
+      ],
+      "symptom_notes": "Fever, chills, back or side pain, nausea or vomiting can mean the infection has reached the kidneys, which needs prompt medical care.",
+      "causes": [
+        "Bacteria (most often E. coli) entering the urinary tract"
+      ],
+      "risk_factors": [
+        "Being female",
+        "Sexual activity",
+        "Pregnancy",
+        "Menopause",
+        "Urinary catheters",
+        "Diabetes",
+        "Kidney stones or other blockages"
+      ],
+      "prevention": [
+        "Drink enough fluids",
+        "Urinate when you feel the need and after sex",
+        "Wipe from front to back"
+      ],
+      "management": [
+        "A doctor may test a urine sample and prescribe antibiotics if needed",
+        "Drinking fluids may help",
+        "Do not use leftover antibiotics or someone else's antibiotics"
+      ],
+      "when_to_seek_care": [
+        "See a doctor if you have UTI symptoms",
+        "Seek prompt care for fever, back or side pain, vomiting, or UTI symptoms during pregnancy, in men or in children"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Urinary Tract Infections",
+          "url": "https://medlineplus.gov/urinarytractinfections.html"
+        },
+        {
+          "title": "CDC – Urinary Tract Infection Basics",
+          "url": "https://www.cdc.gov/uti/about/"
+        }
+      ]
+    },
+    {
+      "id": "gastroenteritis",
+      "name": "Viral gastroenteritis (stomach flu)",
+      "aliases": [
+        "gastroenteritis",
+        "stomach flu",
+        "stomach bug",
+        "tummy bug",
+        "food poisoning",
+        "stomach infection",
+        "norovirus"
+      ],
+      "category": "Common infections",
+      "description": "An infection of the stomach and intestines that causes diarrhea and vomiting. It is most often caused by viruses such as norovirus or rotavirus. Despite its nickname, it is not caused by influenza viruses.",
+      "symptoms": [
+        "diarrhea",
+        "vomiting",
+        "nausea",
+        "abdominal_pain",
+        "fever",
+        "body_aches",
+        "headache"
+      ],
+      "symptom_notes": "Symptoms usually start 12–48 hours after exposure and most people get better in 1–3 days. The main risk is dehydration.",
+      "causes": [
+        "Viruses such as norovirus and rotavirus",
+        "Contaminated food or water",
+        "Close contact with an infected person or contaminated surfaces"
+      ],
+      "risk_factors": [
+        "Young children and older adults",
+        "Weakened immune system",
+        "Crowded settings such as schools, hostels and cruise ships"
+      ],
+      "prevention": [
+        "Wash hands with soap and water, especially after using the toilet and before handling food",
+        "Prepare and store food safely",
+        "Drink safe water",
+        "Rotavirus vaccine for infants is recommended in many countries"
+      ],
+      "management": [
+        "Replace lost fluids — oral rehydration solution (ORS) is recommended",
+        "Rest",
+        "Eat bland foods as you are able",
+        "Antibiotics do not help viral gastroenteritis"
+      ],
+      "when_to_seek_care": [
+        "Signs of dehydration (very little urine, dizziness, dry mouth, no tears in children)",
+        "Blood in vomit or stool",
+        "Vomiting that prevents keeping fluids down",
+        "Diarrhea lasting more than a couple of days, or high fever",
+        "Infants, older adults and people with chronic illness should be seen sooner"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Viral Gastroenteritis",
+          "url": "https://medlineplus.gov/viralgastroenteritis.html"
+        },
+        {
+          "title": "CDC – About Norovirus",
+          "url": "https://www.cdc.gov/norovirus/about/"
+        }
+      ]
+    },
+    {
+      "id": "strep_throat",
+      "name": "Strep throat",
+      "aliases": [
+        "strep throat",
+        "strep",
+        "streptococcal pharyngitis",
+        "bacterial throat infection",
+        "throat infection"
+      ],
+      "category": "Common infections",
+      "description": "A bacterial infection of the throat and tonsils caused by group A Streptococcus. It is most common in children aged 5 to 15 but can affect anyone.",
+      "symptoms": [
+        "sore_throat",
+        "fever",
+        "swollen_glands",
+        "headache",
+        "nausea",
+        "vomiting",
+        "abdominal_pain"
+      ],
+      "symptom_notes": "Strep throat often starts quickly, with pain when swallowing. A cough, runny nose or hoarseness suggest a virus rather than strep. Only a test can tell the difference.",
+      "causes": [
+        "Group A Streptococcus bacteria, spread by respiratory droplets and close contact"
+      ],
+      "risk_factors": [
+        "Age 5–15",
+        "Close contact with someone who has strep throat",
+        "Crowded settings such as schools"
+      ],
+      "prevention": [
+        "Wash hands often",
+        "Cover coughs and sneezes",
+        "Do not share cups or utensils"
+      ],
+      "management": [
+        "A doctor can test for strep and prescribe antibiotics if it is confirmed",
+        "Take antibiotics exactly as prescribed for the full course",
+        "Rest, fluids and soft foods can ease discomfort"
+      ],
+      "when_to_seek_care": [
+        "Sore throat with fever and no cough, or with swollen neck glands",
+        "Emergency: trouble breathing, drooling or being unable to swallow"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Strep Throat",
+          "url": "https://medlineplus.gov/strepthroat.html"
+        },
+        {
+          "title": "CDC – About Strep Throat",
+          "url": "https://www.cdc.gov/group-a-strep/about/strep-throat.html"
+        }
+      ]
+    }
+  ],
+  "medications": [
+    {
+      "id": "paracetamol",
+      "name": "Paracetamol (acetaminophen)",
+      "aliases": [
+        "paracetamol",
+        "acetaminophen",
+        "tylenol",
+        "crocin",
+        "calpol",
+        "dolo"
+      ],
+      "drug_class": "Pain reliever and fever reducer (analgesic, antipyretic)",
+      "common_uses": [
+        "Mild to moderate pain such as headache, toothache and body aches",
+        "Reducing fever"
+      ],
+      "important_cautions": [
+        "Taking more than the maximum daily amount can cause serious liver damage",
+        "Many cold and flu products also contain paracetamol — check labels to avoid taking it twice",
+        "Talk to a doctor or pharmacist first if you have liver disease or drink alcohol regularly"
+      ],
+      "common_side_effects": [
+        "Side effects are uncommon at recommended doses"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Acetaminophen",
+          "url": "https://medlineplus.gov/druginfo/meds/a681004.html"
+        }
+      ]
+    },
+    {
+      "id": "ibuprofen",
+      "name": "Ibuprofen",
+      "aliases": [
+        "ibuprofen",
+        "advil",
+        "motrin",
+        "brufen",
+        "nurofen"
+      ],
+      "drug_class": "Non-steroidal anti-inflammatory drug (NSAID)",
+      "common_uses": [
+        "Pain, including headache, dental pain, period pain and muscle aches",
+        "Fever",
+        "Inflammation"
+      ],
+      "important_cautions": [
+        "Can cause stomach irritation, ulcers or bleeding, especially with long-term use or in older adults",
+        "May raise the risk of heart attack or stroke and can affect the kidneys",
+        "Ask a doctor first if you have stomach ulcers, kidney, heart or liver disease, high blood pressure, asthma, or are pregnant",
+        "Can interact with blood thinners and some blood pressure medicines"
+      ],
+      "common_side_effects": [
+        "Indigestion or stomach upset",
+        "Nausea",
+        "Dizziness"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Ibuprofen",
+          "url": "https://medlineplus.gov/druginfo/meds/a682159.html"
+        }
+      ]
+    },
+    {
+      "id": "aspirin",
+      "name": "Aspirin",
+      "aliases": [
+        "aspirin",
+        "acetylsalicylic acid",
+        "disprin",
+        "ecosprin"
+      ],
+      "drug_class": "NSAID and antiplatelet medicine",
+      "common_uses": [
+        "Pain and fever relief",
+        "In low doses, prescribed by doctors for some people to reduce the risk of heart attack or stroke"
+      ],
+      "important_cautions": [
+        "Do not give aspirin to children or teenagers, especially during viral illnesses, because of the risk of Reye's syndrome",
+        "Increases bleeding risk and can cause stomach ulcers",
+        "Do not start daily aspirin for heart protection without a doctor's advice",
+        "Do not stop prescribed aspirin without talking to your doctor"
+      ],
+      "common_side_effects": [
+        "Stomach upset or heartburn",
+        "Easy bruising or bleeding"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Aspirin",
+          "url": "https://medlineplus.gov/druginfo/meds/a682878.html"
+        }
+      ]
+    },
+    {
+      "id": "cetirizine",
+      "name": "Cetirizine",
+      "aliases": [
+        "cetirizine",
+        "zyrtec",
+        "cetzine",
+        "okacet"
+      ],
+      "drug_class": "Antihistamine",
+      "common_uses": [
+        "Hay fever and allergy symptoms such as sneezing, runny nose and itchy, watery eyes",
+        "Itchy hives"
+      ],
+      "important_cautions": [
+        "Can cause drowsiness in some people — be careful driving or operating machinery",
+        "Alcohol and other sedating medicines can increase drowsiness",
+        "Ask a doctor or pharmacist before use if you have kidney or liver disease or are pregnant or breastfeeding"
+      ],
+      "common_side_effects": [
+        "Drowsiness",
+        "Dry mouth",
+        "Tiredness"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Cetirizine",
+          "url": "https://medlineplus.gov/druginfo/meds/a698026.html"
+        }
+      ]
+    },
+    {
+      "id": "loratadine",
+      "name": "Loratadine",
+      "aliases": [
+        "loratadine",
+        "claritin",
+        "lorfast"
+      ],
+      "drug_class": "Antihistamine (generally less sedating)",
+      "common_uses": [
+        "Hay fever and allergy symptoms",
+        "Itchy hives"
+      ],
+      "important_cautions": [
+        "Less likely to cause drowsiness than older antihistamines, but it can in some people",
+        "Ask a doctor or pharmacist first if you have liver or kidney disease"
+      ],
+      "common_side_effects": [
+        "Headache",
+        "Dry mouth",
+        "Tiredness"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Loratadine",
+          "url": "https://medlineplus.gov/druginfo/meds/a697038.html"
+        }
+      ]
+    },
+    {
+      "id": "ors",
+      "name": "Oral rehydration solution (ORS)",
+      "aliases": [
+        "ors",
+        "oral rehydration solution",
+        "oral rehydration salts",
+        "electral",
+        "rehydration salts"
+      ],
+      "drug_class": "Fluid and electrolyte replacement",
+      "common_uses": [
+        "Preventing and treating dehydration caused by diarrhea or vomiting"
+      ],
+      "important_cautions": [
+        "Prepare packets exactly as the label says, using safe drinking water — the wrong concentration can be harmful",
+        "Sports drinks and sugary drinks are not substitutes for ORS",
+        "Seek medical care for signs of severe dehydration"
+      ],
+      "common_side_effects": [
+        "Generally well tolerated when prepared correctly"
+      ],
+      "sources": [
+        {
+          "title": "WHO – Diarrhoeal disease fact sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"
+        }
+      ]
+    },
+    {
+      "id": "antacids",
+      "name": "Antacids",
+      "aliases": [
+        "antacid",
+        "antacids",
+        "gelusil",
+        "digene",
+        "tums",
+        "eno",
+        "calcium carbonate"
+      ],
+      "drug_class": "Acid neutralizers",
+      "common_uses": [
+        "Short-term relief of heartburn, acid indigestion and upset stomach"
+      ],
+      "important_cautions": [
+        "Can affect how well some other medicines are absorbed — ask a pharmacist about timing",
+        "Frequent need for antacids should be checked by a doctor",
+        "Some products contain sodium, calcium, magnesium or aluminium, which matters for people with kidney disease or on low-salt diets"
+      ],
+      "common_side_effects": [
+        "Constipation or diarrhea, depending on the product"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Antacids",
+          "url": "https://medlineplus.gov/ency/article/007480.htm"
+        }
+      ]
+    },
+    {
+      "id": "omeprazole",
+      "name": "Omeprazole",
+      "aliases": [
+        "omeprazole",
+        "prilosec",
+        "omez",
+        "proton pump inhibitor",
+        "ppi"
+      ],
+      "drug_class": "Proton pump inhibitor (reduces stomach acid)",
+      "common_uses": [
+        "Acid reflux and frequent heartburn",
+        "Stomach and duodenal ulcers (as directed by a doctor)",
+        "Part of treatment for H. pylori infection"
+      ],
+      "important_cautions": [
+        "Long-term use should be reviewed with a doctor",
+        "Can interact with some medicines, including certain blood thinners",
+        "Seek medical care for difficulty swallowing, vomiting blood, black stools or unexplained weight loss"
+      ],
+      "common_side_effects": [
+        "Headache",
+        "Stomach pain",
+        "Nausea",
+        "Diarrhea"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Omeprazole",
+          "url": "https://medlineplus.gov/druginfo/meds/a693050.html"
+        }
+      ]
+    },
+    {
+      "id": "salbutamol",
+      "name": "Salbutamol (albuterol) inhaler",
+      "aliases": [
+        "salbutamol",
+        "albuterol",
+        "ventolin",
+        "asthalin",
+        "reliever inhaler",
+        "blue inhaler"
+      ],
+      "drug_class": "Short-acting bronchodilator (reliever)",
+      "common_uses": [
+        "Quick relief of asthma symptoms such as wheezing and breathlessness",
+        "Preventing exercise-related breathing problems, as directed"
+      ],
+      "important_cautions": [
+        "Prescription medicine — use exactly as your doctor directs",
+        "Needing your reliever more often than usual means your asthma may not be well controlled — see your doctor",
+        "If the reliever does not help during an attack, get emergency help"
+      ],
+      "common_side_effects": [
+        "Shakiness or tremor",
+        "Fast heartbeat",
+        "Headache"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Albuterol Oral Inhalation",
+          "url": "https://medlineplus.gov/druginfo/meds/a682145.html"
+        }
+      ]
+    },
+    {
+      "id": "metformin",
+      "name": "Metformin",
+      "aliases": [
+        "metformin",
+        "glucophage",
+        "glycomet"
+      ],
+      "drug_class": "Oral diabetes medicine (biguanide)",
+      "common_uses": [
+        "Type 2 diabetes, alongside diet and exercise"
+      ],
+      "important_cautions": [
+        "Prescription medicine — take exactly as prescribed and do not stop without talking to your doctor",
+        "Your doctor will check kidney function, as it affects whether metformin is suitable",
+        "A rare but serious side effect is lactic acidosis — seek urgent care for unusual muscle pain, trouble breathing, severe tiredness or stomach pain with vomiting"
+      ],
+      "common_side_effects": [
+        "Diarrhea",
+        "Nausea",
+        "Stomach upset",
+        "Metallic taste"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Metformin",
+          "url": "https://medlineplus.gov/druginfo/meds/a696005.html"
+        }
+      ]
+    },
+    {
+      "id": "amoxicillin",
+      "name": "Amoxicillin",
+      "aliases": [
+        "amoxicillin",
+        "amoxycillin",
+        "amoxil",
+        "mox",
+        "antibiotic",
+        "antibiotics",
+        "penicillin"
+      ],
+      "drug_class": "Antibiotic (penicillin family)",
+      "common_uses": [
+        "Bacterial infections such as some ear, throat, chest and urinary infections, when prescribed by a doctor"
+      ],
+      "important_cautions": [
+        "Antibiotics do not work against viruses such as colds and flu",
+        "Do not take it if you are allergic to penicillin — tell your doctor about any drug allergies",
+        "Take the full course exactly as prescribed; do not share or save antibiotics",
+        "Seek emergency care for swelling of the face or throat, trouble breathing or a severe rash"
+      ],
+      "common_side_effects": [
+        "Diarrhea",
+        "Nausea",
+        "Rash"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Amoxicillin",
+          "url": "https://medlineplus.gov/druginfo/meds/a685001.html"
+        }
+      ]
+    }
+  ],
+  "first_aid": [
+    {
+      "id": "cpr",
+      "title": "Unresponsive and not breathing normally (CPR)",
+      "aliases": [
+        "cpr",
+        "cardiac arrest",
+        "not breathing",
+        "heart stopped",
+        "resuscitation",
+        "chest compressions"
+      ],
+      "steps": [
+        "Check the scene is safe, then tap the person and shout to check for a response",
+        "Call 112 (or your local emergency number) and put the phone on speaker",
+        "If they are not breathing normally, start chest compressions: push hard and fast in the centre of the chest, about 100–120 times a minute, letting the chest come back up between pushes",
+        "If an AED (defibrillator) is available, switch it on and follow its voice prompts",
+        "Keep going until help arrives or the person starts breathing normally"
+      ],
+      "do_not": [
+        "Do not stop compressions to check for a pulse unless the person starts breathing normally"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – CPR",
+          "url": "https://medlineplus.gov/cpr.html"
+        }
+      ]
+    },
+    {
+      "id": "choking",
+      "title": "Choking (adult or child over 1 year)",
+      "aliases": [
+        "choking",
+        "choke",
+        "something stuck in throat",
+        "food stuck",
+        "heimlich"
+      ],
+      "steps": [
+        "If the person can cough, encourage them to keep coughing",
+        "If they cannot cough, speak or breathe, call 112",
+        "Give up to 5 firm back blows between the shoulder blades with the heel of your hand",
+        "If that does not work, give up to 5 abdominal thrusts (Heimlich manoeuvre): stand behind them, place a fist just above the navel and pull sharply inwards and upwards",
+        "Repeat back blows and abdominal thrusts until the object comes out or help arrives; if they become unresponsive, start CPR"
+      ],
+      "do_not": [
+        "Do not put your fingers in the mouth to search blindly for the object",
+        "Do not use abdominal thrusts on babies under 1 year — they need a different technique"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Choking",
+          "url": "https://medlineplus.gov/choking.html"
+        }
+      ]
+    },
+    {
+      "id": "bleeding",
+      "title": "Cuts and bleeding",
+      "aliases": [
+        "bleeding",
+        "cut",
+        "cuts",
+        "wound",
+        "laceration",
+        "blood",
+        "scrape"
+      ],
+      "steps": [
+        "Wash your hands or wear gloves if available",
+        "Apply firm, direct pressure to the wound with a clean cloth or bandage",
+        "Keep pressing; if blood soaks through, add more cloth on top rather than removing the first layer",
+        "Raise the injured part above heart level if possible",
+        "For minor cuts, once bleeding stops, rinse with clean water and cover with a clean bandage"
+      ],
+      "do_not": [
+        "Do not remove large objects stuck in a wound — pad around them",
+        "Call 112 for heavy bleeding that does not stop with pressure"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Bleeding",
+          "url": "https://medlineplus.gov/bleeding.html"
+        }
+      ]
+    },
+    {
+      "id": "burns",
+      "title": "Burns",
+      "aliases": [
+        "burn",
+        "burns",
+        "scald",
+        "burnt",
+        "burned"
+      ],
+      "steps": [
+        "Cool the burn under cool (not ice-cold) running water for at least 20 minutes",
+        "Remove jewellery or tight clothing near the area unless stuck to the skin",
+        "Cover loosely with cling film or a clean, non-fluffy dressing",
+        "Use pain relief if needed and keep the person warm"
+      ],
+      "do_not": [
+        "Do not use ice, butter, toothpaste or oils",
+        "Do not burst blisters",
+        "Seek medical care for large, deep, chemical or electrical burns, and burns on the face, hands, feet or genitals or in young children"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Burns",
+          "url": "https://medlineplus.gov/burns.html"
+        },
+        {
+          "title": "NHS – Burns and scalds",
+          "url": "https://www.nhs.uk/conditions/burns-and-scalds/"
+        }
+      ]
+    },
+    {
+      "id": "nosebleed",
+      "title": "Nosebleed",
+      "aliases": [
+        "nosebleed",
+        "nose bleed",
+        "bleeding nose",
+        "nose bleeding",
+        "nose is bleeding"
+      ],
+      "steps": [
+        "Sit up and lean forward slightly",
+        "Pinch the soft part of the nose just above the nostrils for 10–15 minutes without letting go",
+        "Breathe through the mouth",
+        "Afterwards, avoid blowing or picking the nose for a while"
+      ],
+      "do_not": [
+        "Do not tilt the head back — blood can run down the throat",
+        "Seek care if bleeding lasts more than 20 minutes, follows a head injury, or is very heavy"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Nosebleed",
+          "url": "https://medlineplus.gov/ency/article/003106.htm"
+        }
+      ]
+    },
+    {
+      "id": "fainting",
+      "title": "Fainting",
+      "aliases": [
+        "fainting",
+        "faint",
+        "fainted",
+        "passed out briefly",
+        "syncope"
+      ],
+      "steps": [
+        "Help the person lie down on their back",
+        "Raise their legs about 30 cm if possible to help blood flow to the brain",
+        "Loosen tight clothing and give them fresh air",
+        "When they come round, let them rest and sit up slowly"
+      ],
+      "do_not": [
+        "Call 112 if they do not wake within a minute, are injured, have chest pain, are pregnant, or have a seizure",
+        "Do not give food or drink until fully alert"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Fainting",
+          "url": "https://medlineplus.gov/fainting.html"
+        }
+      ]
+    },
+    {
+      "id": "sprain",
+      "title": "Sprains and strains",
+      "aliases": [
+        "sprain",
+        "sprained ankle",
+        "strain",
+        "twisted ankle",
+        "pulled muscle",
+        "rice"
+      ],
+      "steps": [
+        "Rest the injured area",
+        "Apply an ice pack wrapped in a cloth for up to 20 minutes every 2–3 hours during the first couple of days",
+        "Use a compression bandage to reduce swelling (not too tight)",
+        "Elevate the injured part above heart level when possible"
+      ],
+      "do_not": [
+        "Do not apply ice directly to the skin",
+        "Seek care if you cannot bear weight, the joint looks deformed, or there is numbness"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Sprains and Strains",
+          "url": "https://medlineplus.gov/sprainsandstrains.html"
+        }
+      ]
+    },
+    {
+      "id": "heat_exhaustion",
+      "title": "Heat exhaustion",
+      "aliases": [
+        "heat exhaustion",
+        "heat stroke",
+        "heatstroke",
+        "overheated",
+        "sunstroke"
+      ],
+      "steps": [
+        "Move the person to a cool place",
+        "Have them lie down and raise their feet slightly",
+        "Give water or an oral rehydration drink if they are alert",
+        "Cool the skin with cool water, wet cloths or fanning"
+      ],
+      "do_not": [
+        "Call 112 if they are confused, have a seizure, stop sweating with very hot skin, lose consciousness, or do not improve within 30 minutes — this may be heatstroke"
+      ],
+      "sources": [
+        {
+          "title": "CDC – Heat-related illnesses",
+          "url": "https://www.cdc.gov/extreme-heat/signs-symptoms/"
+        }
+      ]
+    },
+    {
+      "id": "seizure",
+      "title": "Seizure",
+      "aliases": [
+        "seizure first aid",
+        "fit first aid",
+        "convulsion first aid",
+        "epilepsy first aid"
+      ],
+      "steps": [
+        "Stay with the person and note the time the seizure started",
+        "Move hard or sharp objects away and cushion the head",
+        "Loosen anything tight around the neck",
+        "Once the jerking stops, roll them onto their side (recovery position)"
+      ],
+      "do_not": [
+        "Do not hold them down or put anything in their mouth",
+        "Call 112 if the seizure lasts more than 5 minutes, it is their first seizure, they are injured, pregnant or have trouble breathing, or another seizure follows"
+      ],
+      "sources": [
+        {
+          "title": "CDC – First Aid for Seizures",
+          "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/"
+        }
+      ]
+    },
+    {
+      "id": "insect_sting",
+      "title": "Insect bites and stings",
+      "aliases": [
+        "insect bite",
+        "bee sting",
+        "wasp sting",
+        "sting",
+        "bug bite",
+        "mosquito bite"
+      ],
+      "steps": [
+        "Remove a stinger by scraping it out sideways with a fingernail or card",
+        "Wash the area with soap and water",
+        "Apply a cold pack to reduce swelling",
+        "Antihistamines or creams may ease itching; ask a pharmacist"
+      ],
+      "do_not": [
+        "Call 112 for swelling of the face, lips or throat, trouble breathing, dizziness or widespread hives — this may be anaphylaxis",
+        "Do not squeeze the stinger with tweezers"
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus – Insect Bites and Stings",
+          "url": "https://medlineplus.gov/insectbitesandstings.html"
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Hypertension",
+      "aliases": [
+        "hypertension"
+      ],
+      "definition": "High blood pressure."
+    },
+    {
+      "term": "Hypotension",
+      "aliases": [
+        "hypotension"
+      ],
+      "definition": "Low blood pressure."
+    },
+    {
+      "term": "Tachycardia",
+      "aliases": [
+        "tachycardia"
+      ],
+      "definition": "A faster-than-normal heart rate — in adults, usually over 100 beats a minute at rest."
+    },
+    {
+      "term": "Bradycardia",
+      "aliases": [
+        "bradycardia"
+      ],
+      "definition": "A slower-than-normal heart rate — in adults, usually under 60 beats a minute at rest. It can be normal in fit people."
+    },
+    {
+      "term": "Acute",
+      "aliases": [
+        "acute"
+      ],
+      "definition": "Describes a condition that starts suddenly and usually lasts a short time."
+    },
+    {
+      "term": "Chronic",
+      "aliases": [
+        "chronic"
+      ],
+      "definition": "Describes a condition that lasts a long time (often months or longer) or keeps coming back."
+    },
+    {
+      "term": "Benign",
+      "aliases": [
+        "benign"
+      ],
+      "definition": "Not cancer. A benign growth does not spread to other parts of the body."
+    },
+    {
+      "term": "Malignant",
+      "aliases": [
+        "malignant"
+      ],
+      "definition": "Cancerous. Malignant cells can invade nearby tissue and spread."
+    },
+    {
+      "term": "Inflammation",
+      "aliases": [
+        "inflammation",
+        "inflamed"
+      ],
+      "definition": "The body's response to injury or infection, often causing redness, heat, swelling and pain."
+    },
+    {
+      "term": "Antibody",
+      "aliases": [
+        "antibody",
+        "antibodies"
+      ],
+      "definition": "A protein made by the immune system that recognises and helps fight germs or other foreign substances."
+    },
+    {
+      "term": "Edema",
+      "aliases": [
+        "edema",
+        "oedema",
+        "swelling"
+      ],
+      "definition": "Swelling caused by extra fluid trapped in the body's tissues."
+    },
+    {
+      "term": "Dyspnea",
+      "aliases": [
+        "dyspnea",
+        "dyspnoea"
+      ],
+      "definition": "The medical term for shortness of breath or difficulty breathing."
+    },
+    {
+      "term": "Anaphylaxis",
+      "aliases": [
+        "anaphylaxis",
+        "anaphylactic shock"
+      ],
+      "definition": "A severe, life-threatening allergic reaction that needs emergency treatment."
+    },
+    {
+      "term": "Hypoglycemia",
+      "aliases": [
+        "hypoglycemia",
+        "hypoglycaemia",
+        "low blood sugar"
+      ],
+      "definition": "Low blood sugar. It can cause shakiness, sweating, confusion and, if severe, loss of consciousness."
+    },
+    {
+      "term": "Hyperglycemia",
+      "aliases": [
+        "hyperglycemia",
+        "hyperglycaemia"
+      ],
+      "definition": "High blood sugar, a key feature of uncontrolled diabetes."
+    },
+    {
+      "term": "Analgesic",
+      "aliases": [
+        "analgesic",
+        "painkiller",
+        "pain reliever"
+      ],
+      "definition": "A medicine that relieves pain."
+    },
+    {
+      "term": "Antipyretic",
+      "aliases": [
+        "antipyretic"
+      ],
+      "definition": "A medicine that reduces fever."
+    },
+    {
+      "term": "Diagnosis",
+      "aliases": [
+        "diagnosis"
+      ],
+      "definition": "Identifying a disease or condition from symptoms, examination and tests — done by a qualified health professional."
+    },
+    {
+      "term": "Prognosis",
+      "aliases": [
+        "prognosis"
+      ],
+      "definition": "The likely course and outcome of a disease."
+    },
+    {
+      "term": "Syncope",
+      "aliases": [
+        "syncope"
+      ],
+      "definition": "The medical term for fainting — a brief loss of consciousness."
+    },
+    {
+      "term": "Pharyngitis",
+      "aliases": [
+        "pharyngitis"
+      ],
+      "definition": "Inflammation of the throat, usually what people call a sore throat."
+    },
+    {
+      "term": "BMI",
+      "aliases": [
+        "bmi",
+        "body mass index"
+      ],
+      "definition": "Body mass index — weight in kilograms divided by height in metres squared. It is a rough screening measure and does not directly measure body fat."
+    },
+    {
+      "term": "Contraindication",
+      "aliases": [
+        "contraindication",
+        "contraindicated"
+      ],
+      "definition": "A reason why a particular treatment or medicine should not be used for a person."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is a normal body temperature?",
+      "answer": "Normal body temperature is often given as about 37 °C (98.6 °F), but it varies between people and through the day. A temperature of 38 °C (100.4 °F) or higher is generally considered a fever.",
+      "sources": [
+        {
+          "title": "MedlinePlus – Fever",
+          "url": "https://medlineplus.gov/fever.html"
+        }
+      ]
+    },
+    {
+      "question": "Do antibiotics help with a cold or the flu?",
+      "answer": "No. Colds and flu are caused by viruses, and antibiotics only work against bacteria. Taking antibiotics when they are not needed can cause side effects and contributes to antibiotic resistance. A doctor may prescribe antiviral medicine for flu in some cases.",
+      "sources": [
+        {
+          "title": "CDC – Antibiotic Use",
+          "url": "https://www.cdc.gov/antibiotic-use/"
+        }
+      ]
+    },
+    {
+      "question": "How can I tell a cold from the flu?",
+      "answer": "Flu usually comes on suddenly and tends to cause fever, body aches, chills and tiredness that are more intense. Colds usually start gradually and mostly affect the nose and throat. Symptoms overlap, and only a test can confirm flu.",
+      "sources": [
+        {
+          "title": "CDC – Cold Versus Flu",
+          "url": "https://www.cdc.gov/flu/signs-symptoms/"
+        }
+      ]
+    },
+    {
+      "question": "What is a healthy blood pressure?",
+      "answer": "For most adults, a reading below 120/80 mmHg is considered normal. Thresholds for high blood pressure differ slightly between guidelines, so ask your doctor what target is right for you.",
+      "sources": [
+        {
+          "title": "MedlinePlus – High Blood Pressure",
+          "url": "https://medlineplus.gov/highbloodpressure.html"
+        }
+      ]
+    },
+    {
+      "question": "How much physical activity do adults need?",
+      "answer": "WHO recommends that adults do at least 150–300 minutes of moderate-intensity aerobic activity a week (or 75–150 minutes of vigorous activity), plus muscle-strengthening activities on 2 or more days a week.",
+      "sources": [
+        {
+          "title": "WHO – Physical activity fact sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+        }
+      ]
+    },
+    {
+      "question": "How much sleep do adults need?",
+      "answer": "Most adults need 7 or more hours of sleep a night. Children and teenagers need more.",
+      "sources": [
+        {
+          "title": "CDC – About Sleep",
+          "url": "https://www.cdc.gov/sleep/about/"
+        }
+      ]
+    },
+    {
+      "question": "How long should I wash my hands?",
+      "answer": "Scrub all surfaces of your hands with soap and water for at least 20 seconds, then rinse and dry them with a clean towel or air dry. If soap and water are not available, use a hand sanitiser with at least 60% alcohol.",
+      "sources": [
+        {
+          "title": "CDC – Clean Hands",
+          "url": "https://www.cdc.gov/clean-hands/"
+        }
+      ]
+    },
+    {
+      "question": "How much water should I drink a day?",
+      "answer": "Fluid needs vary with body size, activity, climate and health. A practical guide is to drink regularly through the day so that you rarely feel thirsty and your urine is pale yellow. People with heart or kidney conditions should follow their doctor's advice on fluids.",
+      "sources": [
+        {
+          "title": "MedlinePlus – Water in diet",
+          "url": "https://medlineplus.gov/ency/article/002471.htm"
+        }
+      ]
+    },
+    {
+      "question": "What does a healthy diet look like?",
+      "answer": "WHO advises eating a variety of foods including plenty of fruits, vegetables, legumes, nuts and whole grains; limiting salt, free sugars and saturated and trans fats; and drinking water instead of sugary drinks.",
+      "sources": [
+        {
+          "title": "WHO – Healthy diet fact sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+        }
+      ]
+    },
+    {
+      "question": "When should I get a flu vaccine?",
+      "answer": "Health authorities recommend a flu vaccine every year for most people, ideally before the flu season starts in your area. It is especially important for older adults, young children, pregnant people and those with chronic health conditions.",
+      "sources": [
+        {
+          "title": "CDC – Seasonal Flu Vaccine",
+          "url": "https://www.cdc.gov/flu/vaccines/"
+        }
+      ]
+    },
+    {
+      "question": "What are the warning signs of a stroke?",
+      "answer": "Remember FAST: Face drooping, Arm weakness, Speech difficulty — Time to call emergency services (112 in India). Other signs include sudden numbness, confusion, trouble seeing, dizziness or a sudden severe headache.",
+      "sources": [
+        {
+          "title": "CDC – Signs and Symptoms of Stroke",
+          "url": "https://www.cdc.gov/stroke/signs-symptoms/"
+        }
+      ]
+    },
+    {
+      "question": "What are the warning signs of a heart attack?",
+      "answer": "Chest pain or discomfort (pressure, squeezing or fullness), pain spreading to the arm, back, neck, jaw or stomach, shortness of breath, cold sweat, nausea or light-headedness. Women more often have symptoms other than chest pain. Call 112 immediately.",
+      "sources": [
+        {
+          "title": "MedlinePlus – Heart Attack",
+          "url": "https://medlineplus.gov/heartattack.html"
+        }
+      ]
+    }
+  ],
+  "health_tips": [
+    {
+      "title": "Move every day",
+      "text": "Aim for at least 150 minutes of moderate activity a week, such as brisk walking, and break up long periods of sitting."
+    },
+    {
+      "title": "Eat a colourful plate",
+      "text": "Fill half your plate with vegetables and fruit, choose whole grains, and limit salt, sugar and processed foods."
+    },
+    {
+      "title": "Prioritise sleep",
+      "text": "Most adults need 7 or more hours of sleep. A regular sleep schedule helps."
+    },
+    {
+      "title": "Wash your hands",
+      "text": "Soap and water for at least 20 seconds is one of the simplest ways to prevent infections."
+    },
+    {
+      "title": "Stay up to date on vaccines",
+      "text": "Ask your doctor which vaccines are recommended for your age and health, including the yearly flu vaccine."
+    },
+    {
+      "title": "Know your numbers",
+      "text": "Regular checks of blood pressure, blood sugar and cholesterol can catch problems early, often before symptoms appear."
+    },
+    {
+      "title": "Avoid tobacco and limit alcohol",
+      "text": "Quitting tobacco at any age brings health benefits. Less alcohol is better for health."
+    },
+    {
+      "title": "Look after your mental health",
+      "text": "Stay connected with people you trust, and reach out for professional support if you feel low or anxious for more than a couple of weeks."
+    }
+  ]
+}

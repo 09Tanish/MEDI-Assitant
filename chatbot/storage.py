@@ -1,0 +1,153 @@
+"""
+Conversation memory.
+
+Conversations always live in server memory for the duration of a browser
+session. They are written to the local SQLite database ONLY when the user
+explicitly turns on "Save conversations on this device". Profile data
+(age, allergies, conditions, medications) is never written to disk.
+"""
+from __future__ import annotations
+
+import sqlite3
+import threading
+import time
+import uuid
+from contextlib import contextmanager
+from pathlib import Path
+
+DEFAULT_DB_PATH = Path(__file__).resolve().parent.parent / "database" / "medibot.db"
+SESSION_TTL_SECONDS = 6 * 60 * 60
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS conversations (
+    id TEXT PRIMARY KEY,
+    owner TEXT NOT NULL,
+    title TEXT NOT NULL,
+    created_at REAL NOT NULL,
+    updated_at REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS messages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    conversation_id TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,
+    role TEXT NOT NULL CHECK (role IN ('user', 'bot')),
+    content TEXT NOT NULL,
+    created_at REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_conv_owner ON conversations(owner);
+CREATE INDEX IF NOT EXISTS idx_msg_conv ON messages(conversation_id);
+"""
+
+
+class Database:
+    """Thin SQLite wrapper (one connection per operation; safe across threads)."""
+
+    def __init__(self, path: str | Path = DEFAULT_DB_PATH) -> None:
+        self.path = str(path)
+        Path(self.path).parent.mkdir(parents=True, exist_ok=True)
+        with self._conn() as c:
+            c.executescript(SCHEMA)
+
+    @contextmanager
+    def _conn(self):
+        conn = sqlite3.connect(self.path)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA foreign_keys = ON")
+        try:
+            yield conn
+            conn.commit()
+        finally:
+            conn.close()
+
+    def save_conversation(self, owner: str, conv: dict) -> None:
+        with self._conn() as c:
+            c.execute("INSERT INTO conversations(id, owner, title, created_at, updated_at) VALUES (?,?,?,?,?) "
+                      "ON CONFLICT(id) DO UPDATE SET title=excluded.title, updated_at=excluded.updated_at",
+                      (conv["id"], owner, conv["title"], conv["created_at"], conv["updated_at"]))
+            c.execute("DELETE FROM messages WHERE conversation_id=?", (conv["id"],))
+            c.executemany("INSERT INTO messages(conversation_id, role, content, created_at) VALUES (?,?,?,?)",
+                          [(conv["id"], m["role"], m["text"], m["ts"]) for m in conv["messages"]])
+
+    def load_conversations(self, owner: str) -> list[dict]:
+        with self._conn() as c:
+            rows = c.execute("SELECT * FROM conversations WHERE owner=? ORDER BY updated_at DESC", (owner,)).fetchall()
+            out = []
+            for r in rows:
+                msgs = c.execute("SELECT role, content, created_at FROM messages WHERE conversation_id=? ORDER BY id",
+                                 (r["id"],)).fetchall()
+                out.append({"id": r["id"], "title": r["title"], "created_at": r["created_at"],
+                            "updated_at": r["updated_at"], "state": {"symptoms": [], "last_topic": None},
+                            "messages": [{"role": m["role"], "text": m["content"], "ts": m["created_at"], "response": None}
+                                         for m in msgs]})
+            return out
+
+    def delete_conversation(self, owner: str, conv_id: str) -> None:
+        with self._conn() as c:
+            c.execute("DELETE FROM conversations WHERE id=? AND owner=?", (conv_id, owner))
+
+    def delete_all(self, owner: str) -> None:
+        with self._conn() as c:
+            c.execute("DELETE FROM conversations WHERE owner=?", (owner,))
+
+
+class SessionStore:
+    """In-memory per-browser session data with optional SQLite persistence."""
+
+    def __init__(self, db: Database) -> None:
+        self.db = db
+        self._sessions: dict[str, dict] = {}
+        self._lock = threading.Lock()
+
+    # ----------------------------------------------------------- sessions
+    def get(self, sid: str, owner: str) -> dict:
+        with self._lock:
+            self._expire()
+            sess = self._sessions.get(sid)
+            if sess is None:
+                sess = {"owner": owner, "profile": {}, "persist": False, "conversations": {},
+                        "touched": time.time()}
+                self._sessions[sid] = sess
+            sess["touched"] = time.time()
+            return sess
+
+    def _expire(self) -> None:
+        cutoff = time.time() - SESSION_TTL_SECONDS
+        for sid in [s for s, v in self._sessions.items() if v["touched"] < cutoff]:
+            del self._sessions[sid]
+
+    # ------------------------------------------------------- persistence
+    def set_persist(self, sess: dict, enabled: bool) -> None:
+        sess["persist"] = bool(enabled)
+        if enabled:
+            for conv in self.db.load_conversations(sess["owner"]):
+                sess["conversations"].setdefault(conv["id"], conv)
+            for conv in sess["conversations"].values():
+                if conv["messages"]:
+                    self.db.save_conversation(sess["owner"], conv)
+
+    # ----------------------------------------------------- conversations
+    @staticmethod
+    def new_conversation(sess: dict) -> dict:
+        now = time.time()
+        conv = {"id": uuid.uuid4().hex, "title": "New chat", "created_at": now, "updated_at": now,
+                "messages": [], "state": {"symptoms": [], "last_topic": None}}
+        sess["conversations"][conv["id"]] = conv
+        return conv
+
+    def add_exchange(self, sess: dict, conv: dict, user_text: str, response: dict) -> None:
+        now = time.time()
+        if not conv["messages"]:
+            conv["title"] = (user_text[:40] + "…") if len(user_text) > 40 else user_text
+        conv["messages"].append({"role": "user", "text": user_text, "ts": now, "response": None})
+        conv["messages"].append({"role": "bot", "text": response.get("text", ""), "ts": now, "response": response})
+        conv["updated_at"] = now
+        if sess["persist"]:
+            self.db.save_conversation(sess["owner"], conv)
+
+    def delete(self, sess: dict, conv_id: str) -> bool:
+        existed = sess["conversations"].pop(conv_id, None) is not None
+        self.db.delete_conversation(sess["owner"], conv_id)  # always remove any saved copy
+        return existed
+
+    def delete_all(self, sess: dict) -> None:
+        sess["conversations"].clear()
+        self.db.delete_all(sess["owner"])  # always remove any saved copies

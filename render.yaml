@@ -1,0 +1,15 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: medibot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python setup_offline_data.py
+    # One worker: chat sessions live in server memory, so all requests must hit the same process.
+    startCommand: gunicorn "app:create_app()" --workers 1 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: MEDIBOT_SECRET_KEY
+        generateValue: true

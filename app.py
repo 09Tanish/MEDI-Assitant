@@ -1,0 +1,283 @@
+"""
+MediBot – Flask application entry point.
+
+Run:  python app.py      then open http://127.0.0.1:5000
+"""
+from __future__ import annotations
+
+import logging
+import os
+import re
+import secrets
+import time
+import uuid
+from datetime import datetime
+from pathlib import Path
+
+from flask import Flask, Response, jsonify, render_template, request, session
+
+from chatbot.engine import MAX_MESSAGE_LENGTH, MediBot
+from chatbot.knowledge_retriever import KnowledgeBaseError
+from chatbot.response_generator import DISCLAIMER, to_plain_text
+from chatbot.storage import Database, SessionStore
+
+BASE_DIR = Path(__file__).resolve().parent
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+log = logging.getLogger("medibot")
+
+DEVICE_COOKIE = "medibot_device"
+_ID_RE = re.compile(r"^[a-f0-9]{32}$")
+
+
+def _load_secret_key() -> str:
+    """Use MEDIBOT_SECRET_KEY, else a random key persisted next to the database."""
+    env = os.environ.get("MEDIBOT_SECRET_KEY")
+    if env:
+        return env
+    key_file = BASE_DIR / "database" / ".secret_key"
+    if key_file.exists():
+        return key_file.read_text().strip()
+    key = secrets.token_hex(32)
+    key_file.parent.mkdir(parents=True, exist_ok=True)
+    key_file.write_text(key)
+    return key
+
+
+def create_app(db_path: str | None = None, kb_path: str | None = None) -> Flask:
+    app = Flask(__name__)
+    app.config.update(
+        SECRET_KEY=_load_secret_key(),
+        SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SAMESITE="Lax",
+        SESSION_COOKIE_SECURE=bool(os.environ.get("RENDER")),  # HTTPS-only cookies when hosted on Render
+        MAX_CONTENT_LENGTH=64 * 1024,
+        JSON_SORT_KEYS=False,
+    )
+    try:
+        bot = MediBot(kb_path)
+    except KnowledgeBaseError as exc:
+        log.error("Cannot start MediBot: %s", exc)
+        raise
+    store = SessionStore(Database(db_path) if db_path else Database())
+    app.extensions["medibot"] = bot
+    app.extensions["medibot_store"] = store
+
+    # ------------------------------------------------------------ helpers
+    def current_session() -> dict:
+        if "sid" not in session:
+            session["sid"] = uuid.uuid4().hex
+            session.permanent = False
+        owner = request.cookies.get(DEVICE_COOKIE)
+        if not owner or not _ID_RE.match(owner):
+            owner = uuid.uuid4().hex
+            request.environ["medibot.new_device"] = owner
+        return store.get(session["sid"], owner)
+
+    @app.after_request
+    def set_device_cookie(resp):
+        new_owner = request.environ.get("medibot.new_device")
+        if new_owner:
+            resp.set_cookie(DEVICE_COOKIE, new_owner, max_age=365 * 24 * 3600, httponly=True, samesite="Lax",
+                            secure=bool(os.environ.get("RENDER")))
+        resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+        resp.headers.setdefault("Referrer-Policy", "no-referrer")
+        return resp
+
+    def bad_request(msg: str, code: int = 400):
+        return jsonify({"error": msg}), code
+
+    def get_conversation(sess: dict, conv_id: str | None, create: bool = True):
+        if conv_id and _ID_RE.match(conv_id) and conv_id in sess["conversations"]:
+            return sess["conversations"][conv_id]
+        return store.new_conversation(sess) if create else None
+
+    def summary(conv: dict) -> dict:
+        return {"id": conv["id"], "title": conv["title"], "updated_at": conv["updated_at"],
+                "message_count": len(conv["messages"])}
+
+    # ------------------------------------------------------------- pages
+    @app.get("/")
+    def index():
+        return render_template("index.html", disclaimer=DISCLAIMER)
+
+    @app.get("/api/health")
+    def health():
+        from chatbot import llm_adapter
+        return jsonify({"status": "ok", "nlp_backend": bot.nlp.backend, "ollama_enabled": llm_adapter.is_enabled(),
+                        "conditions": len(bot.kb["conditions"])})
+
+    # -------------------------------------------------------------- chat
+    @app.post("/api/chat")
+    def chat():
+        data = request.get_json(silent=True) or {}
+        message = data.get("message")
+        if not isinstance(message, str) or not message.strip():
+            return bad_request("Message must be a non-empty string.")
+        if len(message) > MAX_MESSAGE_LENGTH:
+            return bad_request(f"Message is too long (max {MAX_MESSAGE_LENGTH} characters).")
+        sess = current_session()
+        conv = get_conversation(sess, data.get("conversation_id"))
+        try:
+            response = bot.respond(message, conv["state"], sess["profile"])
+        except Exception:  # noqa: BLE001 - never leak internals; keep the safety net
+            log.exception("Error while generating a response")
+            return jsonify({"error": "Something went wrong. If this is an emergency, call 112 now."}), 500
+        store.add_exchange(sess, conv, message.strip(), response)
+        return jsonify({"conversation": summary(conv), "response": response,
+                        "remembered_symptoms": [bot.checker.label(s) for s in conv["state"]["symptoms"]]})
+
+    @app.get("/api/symptoms")
+    def symptom_list():
+        return jsonify({"symptoms": bot.symptom_catalogue()})
+
+    @app.post("/api/symptoms/check")
+    def symptom_check():
+        data = request.get_json(silent=True) or {}
+        symptoms = data.get("symptoms")
+        if not isinstance(symptoms, list) or not symptoms or len(symptoms) > 30:
+            return bad_request("Provide a list of 1–30 symptoms.")
+        if not all(isinstance(s, str) and len(s) <= 100 for s in symptoms):
+            return bad_request("Each symptom must be text under 100 characters.")
+        sess = current_session()
+        conv = get_conversation(sess, data.get("conversation_id"))
+        response = bot.check_symptoms(symptoms, conv["state"], sess["profile"])
+        labels = ", ".join(bot.checker.label(s) if s in bot.kb["symptom_lexicon"] else s for s in symptoms)
+        store.add_exchange(sess, conv, f"Symptom checker: {labels}", response)
+        return jsonify({"conversation": summary(conv), "response": response,
+                        "remembered_symptoms": [bot.checker.label(s) for s in conv["state"]["symptoms"]]})
+
+    # ------------------------------------------------------ conversations
+    @app.get("/api/conversations")
+    def list_conversations():
+        sess = current_session()
+        convs = sorted(sess["conversations"].values(), key=lambda c: c["updated_at"], reverse=True)
+        return jsonify({"conversations": [summary(c) for c in convs if c["messages"]], "persist": sess["persist"]})
+
+    @app.post("/api/conversations")
+    def new_conversation():
+        sess = current_session()
+        return jsonify({"conversation": summary(store.new_conversation(sess))}), 201
+
+    @app.get("/api/conversations/<conv_id>")
+    def get_conv(conv_id):
+        sess = current_session()
+        conv = get_conversation(sess, conv_id, create=False)
+        if not conv:
+            return bad_request("Conversation not found.", 404)
+        return jsonify({"conversation": summary(conv), "messages": [
+            {"role": m["role"], "text": m["text"], "response": m["response"], "ts": m["ts"]} for m in conv["messages"]],
+            "remembered_symptoms": [bot.checker.label(s) for s in conv["state"]["symptoms"]]})
+
+    @app.delete("/api/conversations/<conv_id>")
+    def delete_conv(conv_id):
+        if not _ID_RE.match(conv_id):
+            return bad_request("Invalid conversation id.")
+        store.delete(current_session(), conv_id)
+        return jsonify({"deleted": conv_id})
+
+    @app.delete("/api/conversations")
+    def delete_all():
+        store.delete_all(current_session())
+        return jsonify({"deleted": "all"})
+
+    @app.get("/api/conversations/<conv_id>/export")
+    def export_conv(conv_id):
+        sess = current_session()
+        conv = get_conversation(sess, conv_id, create=False)
+        if not conv:
+            return bad_request("Conversation not found.", 404)
+        lines = ["MediBot conversation export", f"Exported: {datetime.now():%Y-%m-%d %H:%M}", "", DISCLAIMER, "", "-" * 60]
+        for m in conv["messages"]:
+            when = datetime.fromtimestamp(m["ts"]).strftime("%H:%M")
+            who = "You" if m["role"] == "user" else "MediBot"
+            body = to_plain_text(m["response"]) if m.get("response") else m["text"]
+            lines += [f"[{when}] {who}:", body, ""]
+        name = f"medibot-chat-{time.strftime('%Y%m%d-%H%M')}.txt"
+        return Response("\n".join(lines), mimetype="text/plain",
+                        headers={"Content-Disposition": f'attachment; filename="{name}"'})
+
+    # ------------------------------------------------- profile & settings
+    @app.get("/api/profile")
+    def get_profile():
+        sess = current_session()
+        return jsonify({"profile": sess["profile"], "persist": sess["persist"]})
+
+    @app.post("/api/profile")
+    def set_profile():
+        data = request.get_json(silent=True) or {}
+        profile: dict = {}
+        age = data.get("age")
+        if age not in (None, ""):
+            try:
+                age = int(age)
+            except (TypeError, ValueError):
+                return bad_request("Age must be a whole number.")
+            if not 0 <= age <= 120:
+                return bad_request("Age must be between 0 and 120.")
+            profile["age"] = age
+        sex = data.get("sex")
+        if sex:
+            if sex not in ("female", "male", "intersex", "prefer_not_to_say"):
+                return bad_request("Invalid value for sex.")
+            profile["sex"] = sex
+        for key in ("allergies", "conditions", "medications"):
+            raw = data.get(key) or []
+            if isinstance(raw, str):
+                raw = raw.split(",")
+            if not isinstance(raw, list):
+                return bad_request(f"{key} must be a list or comma-separated text.")
+            items = [str(x).strip()[:80] for x in raw if str(x).strip()][:20]
+            if items:
+                profile[key] = items
+        sess = current_session()
+        sess["profile"] = profile  # kept in memory only — never written to disk
+        return jsonify({"profile": profile})
+
+    @app.delete("/api/profile")
+    def clear_profile():
+        current_session()["profile"] = {}
+        return jsonify({"profile": {}})
+
+    @app.post("/api/settings")
+    def settings():
+        data = request.get_json(silent=True) or {}
+        if "persist" not in data or not isinstance(data["persist"], bool):
+            return bad_request("'persist' must be true or false.")
+        sess = current_session()
+        store.set_persist(sess, data["persist"])
+        return jsonify({"persist": sess["persist"]})
+
+    # --------------------------------------------------- reference content
+    @app.get("/api/content/<section>")
+    def content(section):
+        kb = bot.kb
+        if section == "faq":
+            return jsonify({"items": kb["faqs"]})
+        if section == "first-aid":
+            return jsonify({"items": kb["first_aid"]})
+        if section == "tips":
+            return jsonify({"items": kb["health_tips"]})
+        if section == "medications":
+            return jsonify({"items": kb["medications"]})
+        if section == "conditions":
+            return jsonify({"items": [{"id": c["id"], "name": c["name"], "category": c["category"],
+                                       "description": c["description"]} for c in kb["conditions"]]})
+        return bad_request("Unknown section.", 404)
+
+    @app.errorhandler(413)
+    def too_large(_):
+        return bad_request("Request is too large.", 413)
+
+    @app.errorhandler(404)
+    def not_found(_):
+        if request.path.startswith("/api/"):
+            return bad_request("Not found.", 404)
+        return render_template("index.html", disclaimer=DISCLAIMER), 404
+
+    return app
+
+
+if __name__ == "__main__":
+    host = os.environ.get("MEDIBOT_HOST", "127.0.0.1")
+    port = int(os.environ.get("MEDIBOT_PORT", "5000"))
+    create_app().run(host=host, port=port, debug=os.environ.get("MEDIBOT_DEBUG") == "1")
