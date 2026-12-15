@@ -87,6 +87,20 @@ Models in `preventvital/labs/models.py` (registered on the shared metadata). All
 
 Original files are **not** in the database: they are Fernet-encrypted files in `PREVENTVITAL_LAB_STORAGE_DIR`, named by `storage_key`.
 
+## Revision 0004: medical knowledge registry (PR 3)
+
+Models in `preventvital/knowledge/models.py`. These tables hold reference documents, not patient data: they are not user-owned and not encrypted, and they must never contain patient information. Vectors live in Chroma (`PREVENTVITAL_KNOWLEDGE_DIR`), derived from these tables and rebuildable with `preventvital knowledge reindex`.
+
+### `knowledge_documents`
+* **Identity and lifecycle:** `id` PK; `doc_key` String(120), indexed, stable across versions; `version`; `status` CHECK `active`/`superseded`/`deleted`.
+* **Provenance:** `title`; `organization`; `source_url`; `publication_date` (as published); `guideline_version`; `license` (NOT NULL); `category`; `language`; `file_format`; `file_name`; `checksum` (SHA-256 of the ingested bytes); `extra` JSON (e.g. cited sources).
+* **Ingestion and review:** `ingested_at`, `ingested_by` (user id, no FK); `review_status` CHECK `pending_review`/`approved`/`rejected`; `reviewer_user_id`, `reviewer_name`, `reviewed_at`, `review_note`.
+* **Index state:** `chunk_count`, `flagged_chunks`, `embedding_model`, `indexed_at`.
+* **Constraints:** UNIQUE `(doc_key, version)`; index `(status, review_status)`.
+
+### `knowledge_chunks`
+`id` PK, stable: sha256(doc_key | version | seq | text sha)[:32]; `document_id` → knowledge_documents (CASCADE, indexed); `seq`; `page` NULL; `section` NULL; `text`; `text_sha`; `flags` JSON (`instruction_like`).
+
 ## Extension points for later phases (not created yet)
 
 Future patient-owned tables (`vital_scores`, `risk_flags`, `program_enrollments`, `assistant_memory`, account-linked conversations) must:

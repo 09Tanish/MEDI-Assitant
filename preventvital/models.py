@@ -189,3 +189,4 @@ def _audit_is_append_only(*_args):
 # Feature-module tables share this metadata; importing them here keeps Alembic
 # autogenerate and the migration parity test aware of every table.
 from .labs import models as _lab_models  # noqa: E402,F401
+from .knowledge import models as _knowledge_models  # noqa: E402,F401

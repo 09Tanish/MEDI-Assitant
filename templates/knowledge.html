@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Health knowledge (sources) – PreventVital</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/knowledge.css') }}">
+</head>
+<body>
+<main class="container py-4 knowledge-page">
+  <header class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Ask the health knowledge base</h1>
+    <a href="/" class="btn btn-sm btn-outline-secondary">Back to MediBot chat</a>
+  </header>
+  <p class="text-muted small">
+    Answers are built only from indexed reference sources, with a citation for every sentence.
+    If the sources don't cover your question, you'll be told so instead of getting a guess.
+    This is general information, not a diagnosis, and it does not use your profile or lab results.
+    <strong>In an emergency call 112</strong> (Tele-MANAS mental-health helpline: 14416).
+  </p>
+  <div id="status" class="small text-muted mb-2" aria-live="polite"></div>
+
+  <form id="askForm" class="mb-3" autocomplete="off">
+    <label for="question" class="form-label visually-hidden">Your question</label>
+    <div class="input-group">
+      <input id="question" class="form-control" maxlength="1000" required
+             placeholder="e.g. How can I prevent dehydration?">
+      <button class="btn btn-primary" type="submit" id="askBtn">Ask</button>
+    </div>
+  </form>
+
+  <div id="alert" class="alert d-none" role="alert" aria-live="polite"></div>
+  <section id="result" class="d-none" aria-live="polite">
+    <div id="notice" class="alert alert-warning d-none"></div>
+    <div id="safety" class="d-none"></div>
+    <div id="answer" class="card mb-3"><div class="card-body" id="answerBody"></div></div>
+    <h2 class="h6" id="citationsTitle">Sources</h2>
+    <ol id="citations" class="citations"></ol>
+    <p id="meta" class="small text-muted"></p>
+  </section>
+
+  <div class="modal fade" id="sourceModal" tabindex="-1" aria-hidden="true" aria-labelledby="sourceTitle">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h6" id="sourceTitle"></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body" id="sourceBody"></div>
+    </div></div>
+  </div>
+</main>
+<script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/knowledge.js') }}"></script>
+</body>
+</html>

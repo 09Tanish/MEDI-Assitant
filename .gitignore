@@ -23,3 +23,6 @@ exports/
 
 # Encrypted laboratory report files
 database/lab_files/
+
+# Knowledge (RAG) vector index: derived data, rebuilt with `preventvital knowledge reindex`
+database/knowledge_index/

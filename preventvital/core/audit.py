@@ -27,7 +27,7 @@ ALLOWED_DETAIL_KEYS = {
     "reason", "role", "purpose", "notice_version", "fields", "count", "scope", "status",
     "method", "path", "required_roles", "erased", "withdrawn_purposes", "rotated",
     "error_code", "pages", "ocr_pages", "observations", "warning_count", "confirmed", "excluded",
-    "content_type", "size_bytes", "missing_consents",
+    "content_type", "size_bytes", "missing_consents", "outcome", "version", "decision",
 }
 
 

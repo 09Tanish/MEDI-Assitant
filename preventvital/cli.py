@@ -8,6 +8,7 @@ Operator commands:  flask --app app preventvital <command>
   rotate-encryption   re-encrypt health data and stored lab files with the first key in PREVENTVITAL_DATA_KEYS
   process-lab-reports run extraction for lab reports still waiting (when LAB_PROCESS_INLINE is off)
   generate-key        print a new random data encryption key
+  knowledge ...       medical knowledge index: ingest, review, reindex, delete, health (see knowledge/cli.py)
 """
 from __future__ import annotations
 
@@ -147,3 +148,8 @@ def process_lab_reports_cmd(limit):
 @group.command("generate-key")
 def generate_key_cmd():
     click.echo(crypto.generate_key())
+
+
+from .knowledge.cli import knowledge_group  # noqa: E402
+
+group.add_command(knowledge_group)

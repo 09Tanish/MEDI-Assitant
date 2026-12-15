@@ -1,10 +1,10 @@
 # MediBot / PreventVital: medical information chatbot with a secure account foundation
 
-MediBot is an educational health-information assistant that runs **entirely on your own machine**. It uses no OpenAI, Gemini, Claude or other cloud AI APIs and needs no API keys. Once installed, it works without an internet connection.
+MediBot is an educational health-information assistant that runs **entirely on your own machine**. By default it uses no OpenAI, Gemini, Claude or other cloud AI APIs and needs no API keys. Once installed, it works without an internet connection. (PR 3 adds an *optional* hosted LLM provider for the knowledge Q&A. It is off by default, and is used only for signed-in users who give `third_party_ai_processing` consent.)
 
 > MediBot provides general health information and educational assistance. It is not a substitute for professional medical advice, diagnosis, or treatment.
 
-> **Project status.** This repository is being upgraded into the PreventVital preventive-health platform (VITA assistant, lab reports, Vital Score). **Phase 1** added accounts, consent, encryption, audit logging and migrations. **Phase 2 (PR 2)** adds lab report intelligence: upload, local text/OCR extraction, structural validation, user review, correction and confirmation. No risk rules, scoring or personalised medical advice exist yet, and **no clinical thresholds or normal/abnormal classification** have been added. See `docs/architecture/PHASE0_AUDIT.md`, `PHASE1_FOUNDATION.md` and `PHASE2_LAB_INTELLIGENCE.md`.
+> **Project status.** This repository is being upgraded into the PreventVital preventive-health platform (VITA assistant, lab reports, Vital Score). **Phase 1** added accounts, consent, encryption, audit logging and migrations. **Phase 2 (PR 2)** adds lab report intelligence: upload, local text/OCR extraction, structural validation, user review, correction and confirmation. **Phase 3 (PR 3)** adds a medical RAG engine: a governed source registry with clinical review states, local embeddings, a Chroma vector index, hybrid retrieval, and answers in which every sentence is cited or the system abstains. No risk rules, scoring or personalised medical advice exist yet, and **no clinical thresholds or normal/abnormal classification** have been added. See `docs/architecture/PHASE0_AUDIT.md`, `PHASE1_FOUNDATION.md`, `PHASE2_LAB_INTELLIGENCE.md` and `PHASE3_MEDICAL_RAG.md`.
 
 ---
 
@@ -21,6 +21,7 @@ MediBot is an educational health-information assistant that runs **entirely on y
 | **User profile** | Optional: age, sex, allergies, conditions and medications. These are used only for general notes, such as an allergy warning on a medicine page or a note that older adults are at higher risk from flu. |
 | **Accounts and security (new)** | Registration, login, logout, password change and reset, Argon2id password hashing, server-side revocable sessions, CSRF protection, rate limiting, roles (patient, clinician, administrator), append-only audit log, security headers, HTTPS enforcement in production. API only for now; the account screens arrive with the dashboard phase. |
 | **Lab reports (new, sign-in + consent)** | Upload a PDF, JPG, PNG or HEIC report (≤ 20 MB) at **/labs**. Text is extracted **on the server** (PyMuPDF text and tables; Tesseract OCR for scans and photos); nothing is sent to external AI services. Results are mapped to a 13-test catalogue, units are recognised and converted with documented factors, and structural problems (missing values or units, unreadable numbers, duplicates, conflicts, low confidence, missing sample date) are flagged. **You** compare with the original, correct, and confirm; only confirmed results are kept as history. The lab's own printed flag is shown as printed; the app never decides whether a value is normal. Files and extracted values are encrypted. |
+| **Knowledge Q&A with sources (new, anonymous OK)** | At **/knowledge**, ask a general health question. The answer is built only from indexed reference documents, **every sentence links to its source** (document, version, section, page), and you can open the cited excerpt. If the sources don't cover the question, you get an "I won't guess" response. Emergency detection and all MediBot safety refusals run first. Only clinician-**approved** sources are used in production. Unreviewed sources (currently all of them) are used only in development, under a DEVELOPMENT ONLY label. Questions are not stored and are never combined with your profile or lab results. |
 | **Extras** | Medical FAQ, first-aid guide, medication lookup, health tips, conversation export (.txt), dark mode, voice input and read-aloud. |
 | **Optional local LLM** | Ollama can rephrase knowledge-base answers. It is off by default and safety-filtered. The app works fully without it. |
 
@@ -68,6 +69,22 @@ flask --app app preventvital process-deletions                        # run due 
 flask --app app preventvital process-lab-reports                      # extract queued reports (if not processed inline)
 ```
 
+### Knowledge index (RAG)
+
+```bash
+pip install -r requirements-rag.txt          # optional: local semantic embedding model (PyTorch); see the file for CPU-only torch
+flask --app app preventvital knowledge import-medibot          # register the bundled KB entries (pending_review)
+flask --app app preventvital knowledge ingest file.pdf --organization "…" --title "…" --license "…" [--source-url …]
+flask --app app preventvital knowledge list [--status pending_review]
+flask --app app preventvital knowledge review <doc_key> --decision approved --reviewer-email <clinician> --reviewer-name "…" --version N
+flask --app app preventvital knowledge reindex [--missing-only]  # rebuild vectors from the registry (never automatic)
+flask --app app preventvital knowledge health
+flask --app app preventvital knowledge search "query" --mode hybrid
+python tools/evaluate_rag.py --markdown      # retrieval and safety evaluation (add --embedding-backend sentence-transformers)
+```
+
+Sources must be licensed for this use, and become usable for production answers only after a clinician approves the exact version. See `docs/knowledge/SOURCE_GOVERNANCE.md`. Without `sentence-transformers` installed, retrieval falls back to keyword search. The vector index lives in `database/knowledge_index/` in development, and production uses `PREVENTVITAL_KNOWLEDGE_DIR` or a Chroma server.
+
 `rotate-encryption` also re-encrypts lab report columns and stored lab files.
 
 ### Lab reports: system requirements
@@ -89,8 +106,12 @@ Run the tests:
 ```bash
 python -m pytest -q
 # Optional: also test migrations on a disposable PostgreSQL database
-PREVENTVITAL_TEST_POSTGRES_URL=postgresql://user:pass@localhost:5432/scratch python -m pytest -q tests/foundation/test_migrations.py
+PREVENTVITAL_TEST_POSTGRES_URL=postgresql://user:pass@localhost:5432/scratch python -m pytest -q tests/foundation/test_migrations.py tests/knowledge/test_postgres.py
+# Optional: real embedding-model test (needs requirements-rag.txt and the model download)
+PREVENTVITAL_TEST_REAL_EMBEDDINGS=1 python -m pytest -q tests/knowledge/test_evaluation.py
 ```
+
+Knowledge tests use the offline hashing embedder, temporary Chroma directories, and synthetic documents about fictional terms.
 
 Tests use synthetic data only.
 
@@ -106,6 +127,11 @@ Tests use synthetic data only.
 | `PREVENTVITAL_TRUSTED_PROXY_COUNT` | `0` (prod: `1`) | Reverse proxies trusted for `X-Forwarded-*` |
 | `PREVENTVITAL_DELETION_GRACE_SECONDS` | `0` | Delay before account erasure |
 | `PREVENTVITAL_LAB_STORAGE_DIR` | dev/test: `database/lab_files`; prod: unset (labs off) | Encrypted lab report files |
+| `PREVENTVITAL_KNOWLEDGE_DIR` | dev/test: `database/knowledge_index`; prod: unset (keyword retrieval only) | Chroma vector index directory |
+| `PREVENTVITAL_KNOWLEDGE_VECTOR_STORE` | `chroma-persistent` | or `chroma-http` with `PREVENTVITAL_CHROMA_HOST` / `_PORT` |
+| `PREVENTVITAL_EMBEDDING_BACKEND` / `_MODEL` | `sentence-transformers` / `all-MiniLM-L6-v2` (tests: `hashing`) | Local embedding model |
+| `PREVENTVITAL_KNOWLEDGE_ALLOW_UNREVIEWED` | dev `1`, otherwise `0`; **always off in production** | Use pending_review sources (labelled) |
+| `PREVENTVITAL_LLM_PROVIDER` | `none` (extractive answers) | `none`, `mock`, `ollama`, `hosted` (+ `PREVENTVITAL_LLM_MODEL`, `PREVENTVITAL_LLM_API_BASE`, key in `PREVENTVITAL_LLM_API_KEY`) |
 | `MEDIBOT_HOST` / `MEDIBOT_PORT` | `127.0.0.1` / `5000` | Server address |
 | `MEDIBOT_SECRET_KEY` | auto-generated in `database/.secret_key` | Flask session signing key (required in production) |
 | `MEDIBOT_DEBUG` | `0` | Set to `1` for Flask debug mode (development only) |
@@ -191,13 +217,16 @@ medibot/
 │   ├── consent/                consent purposes and ledger
 │   ├── privacy/                erasure and account deletion
 │   ├── labs/                   lab reports: files, textract (PDF/OCR), parser, catalogue, normalize, service, api
+│   ├── knowledge/              RAG: documents, importers, embeddings, vectorstore, retrieval, safety, llm, answer, service, api, cli
 │   └── api/                    /api/v1 endpoints
 ├── templates/labs.html, static/js/labs.js   minimal lab review page (/labs)
+├── templates/knowledge.html, static/js/knowledge.js   cited Q&A demo (/knowledge)
+├── samples/rag_eval/           synthetic RAG evaluation questions
 ├── samples/lab_reports/        synthetic sample reports + labels
-├── tools/                      lab_samples.py (generator), evaluate_lab_extraction.py
-├── migrations/                 Alembic migrations (0001 chat tables, 0002 foundation, 0003 lab reports)
+├── tools/                      lab_samples.py (generator), evaluate_lab_extraction.py, evaluate_rag.py
+├── migrations/                 Alembic migrations (0001 chat tables, 0002 foundation, 0003 lab reports, 0004 knowledge registry)
 ├── docs/                       architecture, security, privacy and schema documentation
-└── tests/                      chatbot tests, tests/foundation/ (accounts, consent, security, migrations), tests/labs/
+└── tests/                      chatbot tests, tests/foundation/ (accounts, consent, security, migrations), tests/labs/, tests/knowledge/
 ```
 
 See `.env.example` for a complete template. Never commit real secrets.
@@ -249,7 +278,17 @@ See `.env.example` for a complete template. Never commit real secrets.
 | DELETE | `/labs/reports/<id>` | Delete file, results and history |
 | GET | `/labs/observations[?test_id=]` | Confirmed results only |
 
-Full details: `docs/architecture/PHASE1_FOUNDATION.md`, `docs/architecture/PHASE2_LAB_INTELLIGENCE.md` (including the full lab API), `docs/database/SCHEMA.md`, `docs/security/THREAT_MODEL.md`, `docs/security/DATA_PRIVACY.md`.
+**Knowledge API (`/api/v1`, new).** Q&A and sources are public (anonymous allowed; POST needs the CSRF token). Index management needs an administrator; review decisions need a clinician.
+
+| Method | Path | Purpose |
+|---|---|---|
+| POST | `/knowledge/ask` | `{"question", "mode"?, "category"?}` → cited answer, `insufficient_evidence`, `emergency` or `refused` |
+| GET | `/knowledge/sources`, `/knowledge/sources/<doc_key>`, `/knowledge/chunks/<chunk_id>`, `/knowledge/categories` | Source references and cited excerpts |
+| GET | `/knowledge/health`, `/knowledge/ready` | Index health; readiness (503 when not ready) |
+| GET / POST / DELETE | `/admin/knowledge/documents[/<doc_key>]`, POST `/admin/knowledge/reindex`, `/admin/knowledge/import-medibot` | Administrators |
+| POST | `/admin/knowledge/documents/<doc_key>/review` | Clinicians: `{"decision","reviewer_name","version","note"?}` |
+
+Full details: `docs/architecture/PHASE1_FOUNDATION.md`, `docs/architecture/PHASE2_LAB_INTELLIGENCE.md` (including the full lab API), `docs/architecture/PHASE3_MEDICAL_RAG.md`, `docs/evaluation/RAG_EVALUATION.md`, `docs/knowledge/SOURCE_GOVERNANCE.md`, `docs/database/SCHEMA.md`, `docs/security/THREAT_MODEL.md`, `docs/security/DATA_PRIVACY.md`.
 
 ---
 
@@ -264,7 +303,7 @@ Full details: `docs/architecture/PHASE1_FOUNDATION.md`, `docs/architecture/PHASE
 3. Check the emergency rules in `chatbot/emergency_detector.py` and the helpline numbers (112, Tele-MANAS 14416) against current official sources.
 4. Set a review schedule, because medical guidance changes.
 
-To add a condition, append an object to `conditions` with the same fields (`id`, `name`, `aliases`, `description`, `symptoms` as symptom-lexicon ids, `causes`, `risk_factors`, `prevention`, `management`, `when_to_seek_care`, `sources`). Retrieval indexes rebuild automatically at start-up.
+To add a condition, append an object to `conditions` with the same fields (`id`, `name`, `aliases`, `description`, `symptoms` as symptom-lexicon ids, `causes`, `risk_factors`, `prevention`, `management`, `when_to_seek_care`, `sources`). MediBot's own retrieval indexes rebuild automatically at start-up. For the PR 3 knowledge index, run `flask --app app preventvital knowledge import-medibot`: changed entries become new versions in `pending_review`.
 
 ## Notes and limitations
 - **Voice input** uses the browser's Web Speech API. In Chrome this sends audio to Google's speech service, so it needs a connection. The button is disabled where the API is unavailable. Typed chat is always fully offline.

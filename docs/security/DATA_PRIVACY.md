@@ -64,3 +64,10 @@ The profile accepts ages 0–120, because the anonymous chatbot did. DPDP requir
 ## 7. Development and test data
 
 All automated tests use synthetic data (`@example.test` addresses, fake conditions). Real patient data must never be used in development or tests, or committed to the repository.
+
+## 8. Knowledge Q&A (PR 3)
+
+* Questions to `/api/v1/knowledge/ask` are processed in memory. They are not stored, audited or logged, and are never combined with profiles, lab results or conversation history.
+* Retrieval and the default answer mode run on the server. The optional `hosted` LLM provider is the only path to an external AI service. It is used only for signed-in users with `third_party_ai_processing` consent; everyone else gets local (extractive or Ollama) answers.
+* Personalised explanations are not implemented. They will require sign-in plus `personalized_ai` consent, and must use approved sources only. **[SPEC]**
+* Knowledge documents are reference material and must not contain personal data.

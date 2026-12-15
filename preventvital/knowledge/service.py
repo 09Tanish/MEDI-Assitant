@@ -1,0 +1,466 @@
+"""
+Knowledge registry and index operations.
+
+The database registry (KnowledgeDocument / KnowledgeChunk) is the source of
+truth; Chroma and the in-memory lexical index are derived from it and can be
+rebuilt at any time with `reindex`.
+
+Review gating
+  pending_review -> indexed only in the `unreviewed_dev` collection
+  approved       -> indexed only in the `approved` collection
+  rejected       -> not indexed
+Only `approved` content is used for production answers; config forces
+KNOWLEDGE_ALLOW_UNREVIEWED off in production.
+
+Versioning
+  Re-ingesting a doc_key with identical bytes is a no-op ("unchanged").
+  New bytes create version N+1; the previous version is marked superseded,
+  removed from the index, and the new version starts at pending_review:
+  an approval never carries over to content the reviewer has not seen.
+
+Failure isolation
+  If Chroma or the embedding model is unavailable, registry operations still
+  succeed (indexed_at stays empty, health reports it) and retrieval degrades
+  to lexical-only. Nothing here is imported by the anonymous MediBot chatbot.
+
+Startup does no indexing work: everything is lazy, and `reindex` is explicit
+(CLI or admin API).
+"""
+
+from __future__ import annotations
+
+import logging
+import threading
+from dataclasses import dataclass
+from pathlib import Path
+
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from ..core.db import utcnow
+from .documents import LoadedDocument, chunk_id, chunk_sections
+from .embeddings import Embedder, EmbeddingUnavailable, build_embedder
+from .models import KnowledgeChunk, KnowledgeDocument
+from .retrieval import ChunkRecord, HybridRetriever, LexicalIndex, RetrievalResult
+from .vectorstore import COLLECTIONS, ChromaVectorStore, VectorStoreUnavailable
+
+log = logging.getLogger(__name__)
+
+FLAG_INSTRUCTION = "instruction_like"
+
+
+class KnowledgeError(Exception):
+    def __init__(self, code: str, message: str, status: int = 400) -> None:
+        super().__init__(message)
+        self.code, self.message, self.status = code, message, status
+
+
+def collection_for(doc: KnowledgeDocument) -> str | None:
+    if doc.status != "active":
+        return None
+    return {"approved": "approved", "pending_review": "unreviewed_dev"}.get(doc.review_status)
+
+
+@dataclass
+class IngestOutcome:
+    document: KnowledgeDocument
+    outcome: str  # created | new_version | unchanged
+    indexed: bool
+    index_error: str | None = None
+
+
+class KnowledgeService:
+    def __init__(self, cfg: dict) -> None:
+        self.cfg = cfg
+        self._lock = threading.RLock()
+        self._embedder: Embedder | None = None
+        self._store: ChromaVectorStore | None = None
+        self._store_error: str | None = None
+        self._retrievers: dict[str, tuple[tuple, HybridRetriever]] = {}
+        self._provider = None
+
+    # ------------------------------------------------------------ components
+    @property
+    def enabled(self) -> bool:
+        return bool(self.cfg.get("KNOWLEDGE_DIR")) or self.cfg["KNOWLEDGE_VECTOR_STORE"] == "chroma-http"
+
+    @property
+    def embedder(self) -> Embedder:
+        if self._embedder is None:
+            self._embedder = build_embedder(self.cfg)
+        return self._embedder
+
+    @property
+    def provider(self):
+        if self._provider is None:
+            from .llm import build_provider
+
+            self._provider = build_provider(self.cfg)
+        return self._provider
+
+    def store(self) -> ChromaVectorStore:
+        """The vector store, opened on first use. Raises VectorStoreUnavailable."""
+        with self._lock:
+            if self._store is None:
+                try:
+                    self._store = ChromaVectorStore(self.cfg, self.embedder.fingerprint)
+                    self._store_error = None
+                except (VectorStoreUnavailable, EmbeddingUnavailable) as exc:
+                    self._store_error = str(exc)
+                    raise VectorStoreUnavailable(str(exc)) from exc
+            return self._store
+
+    def _invalidate(self) -> None:
+        self._retrievers.clear()
+
+    # ------------------------------------------------------------ queries
+    @staticmethod
+    def active(s: Session, doc_key: str) -> KnowledgeDocument | None:
+        return s.scalars(
+            select(KnowledgeDocument).where(KnowledgeDocument.doc_key == doc_key, KnowledgeDocument.status == "active")
+        ).first()
+
+    @staticmethod
+    def documents(s: Session, *, review_status: str | None = None, include_inactive: bool = False):
+        q = select(KnowledgeDocument).order_by(KnowledgeDocument.doc_key, KnowledgeDocument.version)
+        if not include_inactive:
+            q = q.where(KnowledgeDocument.status == "active")
+        if review_status:
+            q = q.where(KnowledgeDocument.review_status == review_status)
+        return s.scalars(q).all()
+
+    # ------------------------------------------------------------ indexing
+    def _metadata(self, doc: KnowledgeDocument) -> dict:
+        return {
+            "doc_key": doc.doc_key,
+            "version": doc.version,
+            "organization": doc.organization,
+            "category": doc.category or "",
+            "review_status": doc.review_status,
+        }
+
+    def _index_document(self, doc: KnowledgeDocument) -> tuple[bool, str | None]:
+        """Put a document's usable chunks into its collection. Returns (indexed, error)."""
+        collection = collection_for(doc)
+        try:
+            store = self.store()
+            store.delete_document(doc.doc_key)
+            if collection is None:
+                doc.indexed_at = None
+                return True, None
+            chunks = [c for c in doc.chunks if FLAG_INSTRUCTION not in (c.flags or [])]
+            if chunks:
+                vectors = self.embedder.embed_documents([f"{doc.title}. {c.section or ''}. {c.text}" for c in chunks])
+                store.upsert(collection, [c.id for c in chunks], vectors, [self._metadata(doc) for _ in chunks])
+            doc.embedding_model = self.embedder.name
+            doc.indexed_at = utcnow()
+            return True, None
+        except (VectorStoreUnavailable, EmbeddingUnavailable) as exc:
+            doc.indexed_at = None
+            log.warning("Knowledge index unavailable; %s kept in registry only", doc.doc_key)
+            return False, str(exc)
+        finally:
+            self._invalidate()
+
+    def ingest(self, s: Session, loaded: LoadedDocument, *, actor_user_id: str | None = None) -> IngestOutcome:
+        key = loaded.metadata.key()
+        meta = loaded.metadata
+        with self._lock:
+            current = self.active(s, key)
+            if current is not None and current.checksum == loaded.checksum:
+                return IngestOutcome(current, "unchanged", current.indexed_at is not None)
+            last = s.scalar(select(func.max(KnowledgeDocument.version)).where(KnowledgeDocument.doc_key == key)) or 0
+            outcome = "created" if last == 0 else "new_version"
+            if current is not None:
+                current.status = "superseded"
+            drafts = chunk_sections(
+                loaded.sections, self.cfg["KNOWLEDGE_CHUNK_TARGET_CHARS"], self.cfg["KNOWLEDGE_CHUNK_MAX_CHARS"]
+            )
+            doc = KnowledgeDocument(
+                doc_key=key,
+                version=last + 1,
+                status="active",
+                title=meta.title,
+                organization=meta.organization,
+                source_url=meta.source_url,
+                publication_date=meta.publication_date,
+                guideline_version=meta.guideline_version,
+                license=meta.license,
+                category=meta.category,
+                language=meta.language,
+                file_format=loaded.file_format,
+                file_name=loaded.file_name,
+                checksum=loaded.checksum,
+                extra=meta.extra or None,
+                ingested_by=actor_user_id,
+                review_status="pending_review",
+                chunk_count=len(drafts),
+                flagged_chunks=sum(1 for d in drafts if d.flags),
+            )
+            doc.chunks = [
+                KnowledgeChunk(
+                    id=chunk_id(key, doc.version, d.seq, d.text_sha),
+                    seq=d.seq,
+                    page=d.page,
+                    section=d.section,
+                    text=d.text,
+                    text_sha=d.text_sha,
+                    flags=d.flags or None,
+                )
+                for d in drafts
+            ]
+            s.add(doc)
+            s.flush()
+            indexed, err = self._index_document(doc)
+            return IngestOutcome(doc, outcome, indexed, err)
+
+    def review(
+        self,
+        s: Session,
+        doc_key: str,
+        decision: str,
+        *,
+        reviewer_user_id: str,
+        reviewer_name: str,
+        note: str | None = None,
+        version: int | None = None,
+    ) -> tuple[KnowledgeDocument, bool, str | None]:
+        if decision not in ("approved", "rejected", "pending_review"):
+            raise KnowledgeError("invalid_decision", "Decision must be approved, rejected or pending_review.")
+        with self._lock:
+            doc = self.active(s, doc_key)
+            if doc is None:
+                raise KnowledgeError("not_found", "Not found.", 404)
+            if version is not None and version != doc.version:
+                # The reviewer must have reviewed the version that is live now.
+                raise KnowledgeError("version_mismatch", "The document has a newer version; review it first.", 409)
+            doc.review_status = decision
+            doc.reviewer_user_id = reviewer_user_id
+            doc.reviewer_name = reviewer_name
+            doc.reviewed_at = utcnow()
+            doc.review_note = note
+            indexed, err = self._index_document(doc)
+            return doc, indexed, err
+
+    def delete(self, s: Session, doc_key: str) -> KnowledgeDocument:
+        """Remove a document from every index and drop its chunk text. The registry row stays as a tombstone."""
+        with self._lock:
+            doc = self.active(s, doc_key)
+            if doc is None:
+                raise KnowledgeError("not_found", "Not found.", 404)
+            doc.status = "deleted"
+            try:
+                self.store().delete_document(doc_key)
+            except VectorStoreUnavailable:
+                pass  # no store, so nothing indexed; reindex also prunes stray ids
+            for old in s.scalars(select(KnowledgeDocument).where(KnowledgeDocument.doc_key == doc_key)).all():
+                old.chunks.clear()
+                old.chunk_count = 0
+                old.indexed_at = None
+                if old.status == "superseded":
+                    old.status = "deleted"
+            self._invalidate()
+            return doc
+
+    def reindex(self, s: Session, *, missing_only: bool = False) -> dict:
+        """Rebuild the vector index from the registry. Raises VectorStoreUnavailable."""
+        with self._lock:
+            store = self.store()
+            docs = self.documents(s)
+            expected: dict[str, set[str]] = {c: set() for c in COLLECTIONS}
+            done = 0
+            for doc in docs:
+                col = collection_for(doc)
+                if col:
+                    expected[col].update(c.id for c in doc.chunks if FLAG_INSTRUCTION not in (c.flags or []))
+            present = {c: store.ids(c) for c in COLLECTIONS}
+            for doc in docs:
+                col = collection_for(doc)
+                ids = {c.id for c in doc.chunks if FLAG_INSTRUCTION not in (c.flags or [])}
+                if missing_only and col and ids <= present[col] and doc.indexed_at is not None:
+                    continue
+                if col or doc.indexed_at:
+                    self._index_document(doc)
+                    done += 1
+            stray = 0
+            for c in COLLECTIONS:
+                extra = sorted(store.ids(c) - expected[c])
+                if extra:
+                    store.collection(c).delete(ids=extra)
+                    stray += len(extra)
+            self._invalidate()
+            return {
+                "documents_indexed": done,
+                "stray_vectors_removed": stray,
+                "approved_vectors": store.count("approved"),
+                "unreviewed_vectors": store.count("unreviewed_dev"),
+            }
+
+    def import_medibot(self, s: Session, path: str | Path, *, actor_user_id: str | None = None) -> dict:
+        from .importers import medibot_documents
+
+        counts = {"created": 0, "new_version": 0, "unchanged": 0, "not_indexed": 0}
+        for loaded in medibot_documents(path):
+            out = self.ingest(s, loaded, actor_user_id=actor_user_id)
+            counts[out.outcome] += 1
+            counts["not_indexed"] += 0 if out.indexed else 1
+        return counts
+
+    # ------------------------------------------------------------ retrieval
+    def _signature(self, s: Session, review_status: str) -> tuple:
+        row = s.execute(
+            select(
+                func.count(KnowledgeDocument.id),
+                func.max(KnowledgeDocument.indexed_at),
+                func.max(KnowledgeDocument.reviewed_at),
+                func.max(KnowledgeDocument.ingested_at),
+                func.sum(KnowledgeDocument.chunk_count),
+            ).where(KnowledgeDocument.status == "active", KnowledgeDocument.review_status == review_status)
+        ).one()
+        return tuple(str(v) for v in row)
+
+    def _records(self, s: Session, review_status: str) -> list[ChunkRecord]:
+        rows = s.execute(
+            select(KnowledgeChunk, KnowledgeDocument)
+            .join(KnowledgeDocument, KnowledgeChunk.document_id == KnowledgeDocument.id)
+            .where(KnowledgeDocument.status == "active", KnowledgeDocument.review_status == review_status)
+            .order_by(KnowledgeDocument.doc_key, KnowledgeChunk.seq)
+        ).all()
+        out = []
+        for c, d in rows:
+            if FLAG_INSTRUCTION in (c.flags or []):
+                continue
+            out.append(
+                ChunkRecord(
+                    c.id,
+                    d.id,
+                    d.doc_key,
+                    d.version,
+                    d.title,
+                    d.organization,
+                    d.source_url,
+                    d.category,
+                    d.review_status,
+                    c.page,
+                    c.section,
+                    c.text,
+                    c.text_sha,
+                    list(c.flags or []),
+                )
+            )
+        return out
+
+    def retriever(self, s: Session, collection: str) -> HybridRetriever:
+        review_status = "approved" if collection == "approved" else "pending_review"
+        sig = self._signature(s, review_status)
+        with self._lock:
+            cached = self._retrievers.get(collection)
+            if cached and cached[0] == sig:
+                return cached[1]
+            records = self._records(s, review_status)
+            try:
+                store = self.store()
+            except VectorStoreUnavailable:
+                store = _UnavailableStore(self._store_error)
+            r = HybridRetriever(
+                records=records,
+                lexical=LexicalIndex(records),
+                embedder=self.embedder,
+                store=store,
+                collection=collection,
+                cfg=self.cfg,
+            )
+            self._retrievers[collection] = (sig, r)
+            return r
+
+    def search(
+        self,
+        s: Session,
+        query: str,
+        *,
+        mode: str = "hybrid",
+        top_k: int | None = None,
+        filters: dict | None = None,
+        allow_unreviewed: bool | None = None,
+    ) -> RetrievalResult:
+        """Approved collection first; the unreviewed development collection only if allowed and needed."""
+        if allow_unreviewed is None:
+            allow_unreviewed = self.cfg["KNOWLEDGE_ALLOW_UNREVIEWED"]
+        if self.cfg["ENV_NAME"] == "production":
+            allow_unreviewed = False
+        result = self.retriever(s, "approved").search(query, mode=mode, top_k=top_k, filters=filters)
+        if result.insufficient and allow_unreviewed:
+            dev = self.retriever(s, "unreviewed_dev").search(query, mode=mode, top_k=top_k, filters=filters)
+            dev.notes = result.notes + dev.notes + ["no approved evidence; development-only unreviewed collection used"]
+            return dev
+        return result
+
+    # ------------------------------------------------------------ health
+    def health(self, s: Session, *, detailed: bool = False) -> dict:
+        counts = dict(
+            s.execute(
+                select(KnowledgeDocument.review_status, func.count(KnowledgeDocument.id))
+                .where(KnowledgeDocument.status == "active")
+                .group_by(KnowledgeDocument.review_status)
+            ).all()
+        )
+        out = {
+            "enabled": self.enabled,
+            "embedding_backend": self.cfg["KNOWLEDGE_EMBEDDING_BACKEND"],
+            "embedding_model": self.embedder.name,
+            "semantic_model": self.cfg["KNOWLEDGE_EMBEDDING_BACKEND"] != "hashing",
+            "vector_store": self.cfg["KNOWLEDGE_VECTOR_STORE"],
+            "documents": {k: int(counts.get(k, 0)) for k in ("approved", "pending_review", "rejected")},
+            "unreviewed_allowed": bool(self.cfg["KNOWLEDGE_ALLOW_UNREVIEWED"]) and self.cfg["ENV_NAME"] != "production",
+            "llm_provider": self.cfg["KNOWLEDGE_LLM_PROVIDER"],
+        }
+        try:
+            store = self.store()
+            vec = {c: store.count(c) for c in COLLECTIONS}
+            out["vector_store_ok"] = store.heartbeat()
+            out["vectors"] = vec
+            usable = s.execute(
+                select(func.count(KnowledgeChunk.id))
+                .join(KnowledgeDocument)
+                .where(KnowledgeDocument.status == "active", KnowledgeDocument.review_status == "approved")
+            ).scalar_one()
+            out["approved_index_in_sync"] = vec["approved"] == usable - self._flagged(s, "approved")
+        except VectorStoreUnavailable as exc:
+            out["vector_store_ok"] = False
+            if detailed:
+                out["vector_store_error"] = str(exc)
+        out["ready"] = bool(out["vector_store_ok"]) and (
+            out["documents"]["approved"] > 0 or out["unreviewed_allowed"] and out["documents"]["pending_review"] > 0
+        )
+        return out
+
+    @staticmethod
+    def _flagged(s: Session, review_status: str) -> int:
+        return int(
+            s.execute(
+                select(func.coalesce(func.sum(KnowledgeDocument.flagged_chunks), 0)).where(
+                    KnowledgeDocument.status == "active", KnowledgeDocument.review_status == review_status
+                )
+            ).scalar_one()
+        )
+
+
+class _UnavailableStore:
+    """Stand-in that makes semantic retrieval fail cleanly so retrieval falls back to lexical."""
+
+    def __init__(self, reason: str | None) -> None:
+        self.reason = reason or "vector store unavailable"
+
+    def query(self, *_a, **_k):
+        raise VectorStoreUnavailable(self.reason)
+
+
+def get_service(app=None) -> KnowledgeService:
+    from flask import current_app
+
+    app = app or current_app
+    svc = app.extensions.get("preventvital_knowledge")
+    if svc is None:
+        svc = KnowledgeService(app.extensions["preventvital"].cfg)
+        app.extensions["preventvital_knowledge"] = svc
+    return svc

@@ -19,6 +19,10 @@ services:
     # Lab report uploads (PR 2) stay DISABLED here (HTTP 503): the free plan has no persistent disk
     # and no tesseract-ocr system package. To enable them, use a native environment or Docker image
     # with tesseract-ocr, attach a persistent disk, and set PREVENTVITAL_LAB_STORAGE_DIR to its path.
+    # Knowledge retrieval (PR 3): no vector index here (no persistent disk; PREVENTVITAL_KNOWLEDGE_DIR unset),
+    # so /api/v1/knowledge/ask uses keyword retrieval over APPROVED sources only and /api/v1/knowledge/ready
+    # reports 503 until sources are approved. Set PREVENTVITAL_KNOWLEDGE_DIR on a persistent disk (or
+    # PREVENTVITAL_KNOWLEDGE_VECTOR_STORE=chroma-http) and install requirements-rag.txt for semantic search.
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.7"

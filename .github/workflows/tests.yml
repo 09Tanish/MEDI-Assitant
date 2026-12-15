@@ -29,7 +29,40 @@ jobs:
       - name: Install OCR engine (tesseract) for lab report tests
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng
       - run: pip install -r requirements.txt
-      - name: Run tests (SQLite + PostgreSQL migrations)
+      - name: Run tests (SQLite + PostgreSQL; deterministic RAG tests use hashing embeddings, no network)
         env:
           PREVENTVITAL_TEST_POSTGRES_URL: postgresql://pvtest:pvtest-ci-only@localhost:5432/pvtest
+          HF_HUB_OFFLINE: "1"
         run: python -m pytest -q
+
+  rag-eval:
+    # Measures retrieval with the real local embedding model. Reports numbers; asserts only safety expectations.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install CPU PyTorch and RAG requirements
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-rag.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-all-MiniLM-L6-v2
+      - name: Real-model retrieval test
+        env:
+          PREVENTVITAL_TEST_REAL_EMBEDDINGS: "1"
+        run: python -m pytest -q tests/knowledge/test_evaluation.py
+      - name: Evaluate (hashing and MiniLM)
+        run: |
+          python tools/evaluate_rag.py --out rag_eval_hashing.json --markdown >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          python tools/evaluate_rag.py --embedding-backend sentence-transformers \
+            --model sentence-transformers/all-MiniLM-L6-v2 --out rag_eval_minilm.json --markdown >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rag-evaluation
+          path: rag_eval_*.json
