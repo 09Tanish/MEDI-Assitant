@@ -11,6 +11,7 @@ Operator commands:  flask --app app preventvital <command>
   knowledge ...       medical knowledge index: ingest, review, reindex, delete, health (see knowledge/cli.py)
   clinical ...        clinical rule configurations: import (as draft), list, readiness (see clinical/cli.py)
   score ...           Vital Score configurations: import (as draft), list, readiness, demo-activate (non-production)
+  risk ...            Health risk rules: import (as draft), list, readiness, demo-activate (non-production)
 """
 from __future__ import annotations
 
@@ -122,8 +123,9 @@ def rotate_lab_encryption() -> dict:
                     store.rotate(row.storage_key)
                     counts["files"] += 1
         from .interpretation.models import LabInterpretation
+        from .risk.models import RiskEvaluation
         from .score.models import VitalScoreSnapshot
-        for model in (LabInterpretation, VitalScoreSnapshot):
+        for model in (LabInterpretation, VitalScoreSnapshot, RiskEvaluation):
             for row in s.scalars(select(model)):
                 flag_modified(row, "record")
                 counts["rows"] += 1
@@ -169,3 +171,7 @@ group.add_command(clinical_group)
 from .score.cli import score_group  # noqa: E402
 
 group.add_command(score_group)
+
+from .risk.cli import risk_group  # noqa: E402
+
+group.add_command(risk_group)

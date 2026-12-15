@@ -58,6 +58,11 @@ def _register_pages(app: Flask) -> None:
         # Static shell; static/js/vital_score.js mounts the reusable score component from the authenticated API.
         return render_template("vital_score.html")
 
+    @app.get("/risks")
+    def risks_page():
+        # Static shell; static/js/risk_insights.js mounts the reusable Health Risk Insights component.
+        return render_template("risks.html")
+
 
 def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None = None,
                     overrides: dict | None = None) -> PreventVital:
@@ -73,6 +78,7 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     from .clinical import api as _clinical_api  # noqa: F401  (clinical rule readiness and governance routes)
     from .interpretation import api as _interp_api  # noqa: F401  (interpretation, cards, trends; erasure handlers)
     from .score import api as _score_api  # noqa: F401  (Vital Score, governance; deletion and erasure handlers)
+    from .risk import api as _risk_api  # noqa: F401  (Health Risk Engine, governance; deletion and erasure handlers)
     from .core.security import init_security
 
     db = Database(cfg["DATABASE_URL"])

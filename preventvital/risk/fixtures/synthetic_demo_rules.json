@@ -1,0 +1,200 @@
+[
+  {
+    "rule_id": "synthetic-demo-glycaemic-pattern",
+    "version": 1,
+    "category": "prediabetes_indicators",
+    "title": "Glycaemic pattern A",
+    "synthetic": true,
+    "flag_label": "Synthetic demonstration pattern (glycaemic pattern a)",
+    "population": {
+      "description": "Synthetic demonstration population (no clinical meaning)"
+    },
+    "observations": [
+      {
+        "ref": "a1c",
+        "test_id": "hba1c",
+        "unit": "%",
+        "required": true,
+        "max_age_days": 365
+      },
+      {
+        "ref": "fpg",
+        "test_id": "glucose_fasting",
+        "unit": "mg/dL",
+        "required": true,
+        "max_age_days": 365
+      }
+    ],
+    "condition": {
+      "all": [
+        {
+          "compare": {
+            "obs": "a1c",
+            "op": "ge",
+            "value": "6.05"
+          }
+        },
+        {
+          "between": {
+            "obs": "fpg",
+            "low": "103",
+            "high": "999",
+            "low_inclusive": true,
+            "high_inclusive": false
+          }
+        }
+      ]
+    },
+    "clinical_references": [
+      {
+        "title": "Synthetic fixture: not a clinical source",
+        "organization": "PreventVital test suite"
+      }
+    ],
+    "limitations": [
+      "DEMONSTRATION ONLY: every threshold, operator and window in this rule is arbitrary and has no clinical meaning."
+    ],
+    "follow_up_guidance": [
+      "Synthetic placeholder: in a real deployment this text would be the follow-up guidance from the approved clinical source."
+    ],
+    "effective_date": "2026-01-01"
+  },
+  {
+    "rule_id": "synthetic-demo-lipid-pattern",
+    "version": 1,
+    "category": "dyslipidemia",
+    "title": "Lipid pattern B",
+    "synthetic": true,
+    "flag_label": "Synthetic demonstration pattern (lipid pattern b)",
+    "population": {
+      "description": "Synthetic demonstration population (no clinical meaning)"
+    },
+    "observations": [
+      {
+        "ref": "ldl",
+        "test_id": "ldl_cholesterol",
+        "unit": "mg/dL",
+        "required": true,
+        "max_age_days": 365
+      },
+      {
+        "ref": "tg",
+        "test_id": "triglycerides",
+        "unit": "mg/dL",
+        "required": false,
+        "max_age_days": 365
+      }
+    ],
+    "condition": {
+      "any": [
+        {
+          "compare": {
+            "obs": "ldl",
+            "op": "ge",
+            "value": "137"
+          }
+        },
+        {
+          "compare": {
+            "obs": "tg",
+            "op": "gt",
+            "value": "167"
+          }
+        }
+      ]
+    },
+    "clinical_references": [
+      {
+        "title": "Synthetic fixture: not a clinical source",
+        "organization": "PreventVital test suite"
+      }
+    ],
+    "limitations": [
+      "DEMONSTRATION ONLY: every threshold, operator and window in this rule is arbitrary and has no clinical meaning."
+    ],
+    "follow_up_guidance": [
+      "Synthetic placeholder: in a real deployment this text would be the follow-up guidance from the approved clinical source."
+    ],
+    "effective_date": "2026-01-01"
+  },
+  {
+    "rule_id": "synthetic-demo-hdl-pattern",
+    "version": 1,
+    "category": "dyslipidemia",
+    "title": "HDL pattern C",
+    "synthetic": true,
+    "flag_label": "Synthetic demonstration pattern (hdl pattern c)",
+    "population": {
+      "description": "Synthetic demonstration population (no clinical meaning)"
+    },
+    "observations": [
+      {
+        "ref": "hdl",
+        "test_id": "hdl_cholesterol",
+        "unit": "mg/dL",
+        "required": true,
+        "max_age_days": 365
+      }
+    ],
+    "condition": {
+      "compare": {
+        "obs": "hdl",
+        "op": "lt",
+        "value": "41.5"
+      }
+    },
+    "clinical_references": [
+      {
+        "title": "Synthetic fixture: not a clinical source",
+        "organization": "PreventVital test suite"
+      }
+    ],
+    "limitations": [
+      "DEMONSTRATION ONLY: every threshold, operator and window in this rule is arbitrary and has no clinical meaning."
+    ],
+    "follow_up_guidance": [
+      "Synthetic placeholder: in a real deployment this text would be the follow-up guidance from the approved clinical source."
+    ],
+    "effective_date": "2026-01-01"
+  },
+  {
+    "rule_id": "synthetic-demo-thyroid-pattern",
+    "version": 1,
+    "category": "thyroid_imbalance",
+    "title": "Thyroid pattern D",
+    "synthetic": true,
+    "flag_label": "Synthetic demonstration pattern (thyroid pattern d)",
+    "population": {
+      "description": "Synthetic demonstration population (no clinical meaning)"
+    },
+    "observations": [
+      {
+        "ref": "tsh",
+        "test_id": "tsh",
+        "unit": "µIU/mL",
+        "required": true,
+        "max_age_days": 365
+      }
+    ],
+    "condition": {
+      "compare": {
+        "obs": "tsh",
+        "op": "gt",
+        "value": "9.99"
+      }
+    },
+    "clinical_references": [
+      {
+        "title": "Synthetic fixture: not a clinical source",
+        "organization": "PreventVital test suite"
+      }
+    ],
+    "limitations": [
+      "DEMONSTRATION ONLY: every threshold, operator and window in this rule is arbitrary and has no clinical meaning."
+    ],
+    "follow_up_guidance": [
+      "Synthetic placeholder: in a real deployment this text would be the follow-up guidance from the approved clinical source."
+    ],
+    "effective_date": "2026-01-01"
+  }
+]

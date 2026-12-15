@@ -105,3 +105,25 @@ All automated tests use synthetic data (`@example.test` addresses, fake conditio
 * **Scoring configuration records** are not personal data apart from the approving clinician's user id and the name
   they enter. **[LEGAL]** Retention must be decided.
 
+## 11. Health risk insights (PR 6)
+
+* **What is stored.** One encrypted evaluation per distinct result set in `risk_evaluations`. It holds:
+  * the rule snapshots;
+  * the confirmed lab inputs with their PR 4 interpretation;
+  * profile age and sex, **only when a rule's population needs them**;
+  * every per-rule result and any critical notices.
+
+  `risk_evaluation_inputs` links each evaluation to the observations and reports it read. Clear columns hold no
+  health values.
+* **Legal basis.** The same consents as lab reports (`health_data_storage`, `lab_report_processing`). No new purpose
+  was added. **[LEGAL]** Confirm the existing notice covers evaluating results against risk rules.
+* **Deletion.** Deleting a lab report deletes every evaluation that read it. Withdrawal of either lab consent and
+  account erasure delete all evaluations. Encryption key rotation re-encrypts them. Tests cover all four.
+* **No external processing, no language model.** Evaluation is deterministic local code. Nothing from it is sent to
+  an external AI service, and the knowledge Q&A does not receive it.
+* **Audit and logs.** `risk.view` records only the status and evaluation id. Values and flags are not logged (tested).
+* **Demonstration results** are synthetic, labelled "DEMONSTRATION ONLY — Synthetic risk rules, not medically
+  validated.", impossible in production, and hidden if a database is moved into production.
+* **Risk rule records** are not personal data apart from the approving clinician's user id and the name they enter.
+  **[LEGAL]** Retention must be decided.
+* **Not reviewed.** This has not had a DPDP legal review. Do not describe it as DPDP-compliant.

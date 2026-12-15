@@ -28,7 +28,8 @@ from flask import current_app
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
-from ..clinical.service import ClinicalConfigError, _first_error, checksum, is_production
+from ..clinical.governance import Registry
+from ..clinical.service import ClinicalConfigError, checksum, is_production
 from ..consent import service as consent
 from ..core.db import utcnow
 from ..core.errors import ApiError
@@ -46,105 +47,31 @@ class ScoreConfigError(ClinicalConfigError):
 
 
 # ------------------------------------------------------------------ governance
+# Shared with the Health Risk Engine: see clinical/governance.py. At most one scoring formula is active.
+REGISTRY = Registry(model=ScoringConfigRecord, key="formula_id", error=ScoreConfigError, noun="scoring configuration",
+                    parse=parse_config, validate=ScoringConfig.model_validate, single_active=True)
+
+
 def create_draft(s: Session, cfg: dict, data: dict, *, actor_user_id: str | None) -> ScoringConfigRecord:
-    try:
-        conf = parse_config(data)
-    except ValueError as exc:
-        raise ScoreConfigError("invalid_configuration", _first_error(exc)) from exc
-    if conf.synthetic and is_production(cfg):
-        raise ScoreConfigError("synthetic_rejected", "Synthetic scoring configurations are not accepted in production.")
-    exists = s.scalar(select(ScoringConfigRecord).where(ScoringConfigRecord.formula_id == conf.formula_id,
-                                                        ScoringConfigRecord.version == conf.version))
-    if exists is not None:
-        raise ScoreConfigError("version_exists", "This formula version already exists; use a new version number.", 409)
-    stored = conf.model_dump(mode="json")
-    rec = ScoringConfigRecord(
-        formula_id=conf.formula_id, version=conf.version, synthetic=conf.synthetic, config=stored,
-        checksum=checksum(stored), effective_date=conf.effective_date, expiry_date=conf.expiry_date,
-        status="draft", created_by=actor_user_id,
-    )
-    s.add(rec)
-    s.flush()
-    return rec
+    return REGISTRY.create_draft(s, cfg, data, actor_user_id=actor_user_id)
 
 
 def get_record(s: Session, formula_id: str, version: int) -> ScoringConfigRecord:
-    rec = s.scalar(select(ScoringConfigRecord).where(ScoringConfigRecord.formula_id == formula_id,
-                                                     ScoringConfigRecord.version == version))
-    if rec is None:
-        raise ScoreConfigError("not_found", "Not found.", 404)
-    return rec
-
-
-def _validated(rec: ScoringConfigRecord) -> ScoringConfig:
-    if checksum(rec.config) != rec.checksum:
-        raise ScoreConfigError("checksum_mismatch", "Stored configuration does not match its checksum.", 409)
-    try:
-        conf = ScoringConfig.model_validate(rec.config)
-    except ValueError as exc:
-        raise ScoreConfigError("invalid_configuration", _first_error(exc), 409) from exc
-    if (conf.formula_id, conf.version, conf.synthetic) != (rec.formula_id, rec.version, rec.synthetic):
-        raise ScoreConfigError("metadata_mismatch", "Stored columns do not match the stored configuration.", 409)
-    return conf
+    return REGISTRY.get(s, formula_id, version)
 
 
 def review(s: Session, cfg: dict, formula_id: str, version: int, decision: str, *, approver_user_id: str,
            approver_name: str, note: str | None = None) -> ScoringConfigRecord:
-    if decision not in ("approved", "rejected"):
-        raise ScoreConfigError("invalid_decision", "Decision must be approved or rejected.")
-    rec = get_record(s, formula_id, version)
-    if rec.status != "draft":
-        raise ScoreConfigError("not_draft", f"Only draft configurations can be reviewed (this one is {rec.status}).",
-                               409)
-    if rec.created_by and rec.created_by == approver_user_id:
-        raise ScoreConfigError("self_review_forbidden",
-                               "A configuration must be reviewed by someone other than the person who submitted it.",
-                               403)
-    if not approver_name or not approver_name.strip():
-        raise ScoreConfigError("approver_name_required", "Enter your name and qualification as the reviewer.")
-    if decision == "approved":
-        if rec.synthetic:
-            raise ScoreConfigError("synthetic_cannot_be_approved",
-                                   "Synthetic scoring configurations are for demonstrations and tests only and can "
-                                   "never be clinically approved.")
-        conf = _validated(rec)
-        if conf.expiry_date is not None and conf.expiry_date <= utcnow().date():
-            raise ScoreConfigError("configuration_expired", "This configuration has already expired.", 409)
-        for prev in s.scalars(select(ScoringConfigRecord).where(ScoringConfigRecord.status == "approved")).all():
-            prev.status, prev.retired_at, prev.retired_by = "retired", utcnow(), approver_user_id
-    rec.status = decision
-    rec.approver_user_id = approver_user_id
-    rec.approver_name = approver_name.strip()
-    rec.approval_date = utcnow()
-    rec.review_note = note
-    return rec
+    return REGISTRY.review(s, cfg, formula_id, version, decision, approver_user_id=approver_user_id,
+                           approver_name=approver_name, note=note)
 
 
 def retire(s: Session, formula_id: str, version: int, *, actor_user_id: str | None) -> ScoringConfigRecord:
-    rec = get_record(s, formula_id, version)
-    if rec.status not in ("approved", "demo_active"):
-        raise ScoreConfigError("not_active", "Only approved or demonstration-active configurations can be retired.",
-                               409)
-    rec.status, rec.retired_at, rec.retired_by = "retired", utcnow(), actor_user_id
-    return rec
+    return REGISTRY.retire(s, formula_id, version, actor_user_id=actor_user_id)
 
 
 def demo_activate(s: Session, cfg: dict, formula_id: str, version: int) -> ScoringConfigRecord:
-    if is_production(cfg):
-        raise ScoreConfigError("demo_forbidden_in_production",
-                               "Demonstration scoring is never available in production.", 403)
-    rec = get_record(s, formula_id, version)
-    if not rec.synthetic:
-        raise ScoreConfigError("not_synthetic", "Only synthetic configurations can be activated for demonstration; "
-                                                "real configurations need clinician approval.", 409)
-    if rec.status not in ("draft", "retired"):
-        raise ScoreConfigError("invalid_status", f"Cannot activate a {rec.status} configuration for demonstration.",
-                               409)
-    _validated(rec)
-    for prev in s.scalars(select(ScoringConfigRecord).where(ScoringConfigRecord.status == "demo_active")).all():
-        prev.status, prev.retired_at = "retired", utcnow()
-    rec.status = "demo_active"
-    return rec
+    return REGISTRY.demo_activate(s, cfg, formula_id, version)
 
 
 # ------------------------------------------------------------------ selection
@@ -175,9 +102,8 @@ def active_config(s: Session, cfg: dict, *, on: date | None = None) -> tuple[Act
     on = on or utcnow().date()
     refused: list[str] = []
     usable: list[ActiveConfig] = []
-    for rec in s.scalars(select(ScoringConfigRecord).where(ScoringConfigRecord.status == "approved")
-                         .order_by(ScoringConfigRecord.formula_id, ScoringConfigRecord.version)).all():
-        code = _approved_problem(rec, on)
+    for rec in REGISTRY.rows(s, "approved"):
+        code = REGISTRY.approved_problem(rec, on)
         if code:
             refused.append(code)
             continue
@@ -187,44 +113,17 @@ def active_config(s: Session, cfg: dict, *, on: date | None = None) -> tuple[Act
         return None, sorted(set(refused + ["multiple_approved_configurations"]))
     if usable:
         return usable[0], sorted(set(refused))
-    demos = s.scalars(select(ScoringConfigRecord).where(ScoringConfigRecord.status == "demo_active")).all()
+    demos = REGISTRY.rows(s, "demo_active")
     for rec in demos:
-        if is_production(cfg):
-            refused.append("synthetic_configuration_refused_in_production")
-            continue
-        if not rec.synthetic:
-            refused.append("demo_status_on_real_configuration")
-            continue
-        try:
-            _validated(rec)
-        except ScoreConfigError as exc:
-            refused.append(exc.code)
+        code = REGISTRY.demo_problem(cfg, rec)
+        if code:
+            refused.append(code)
             continue
         if len(demos) == 1:
             return ActiveConfig(rec.id, rec.formula_id, rec.version, rec.checksum, "demonstration", None, None,
                                 rec.config), sorted(set(refused))
         refused.append("multiple_demonstration_configurations")
     return None, sorted(set(refused))
-
-
-def _approved_problem(rec: ScoringConfigRecord, on: date) -> str | None:
-    if rec.synthetic:
-        return "synthetic_configuration_refused"  # synthetic can never be approved; a row saying so was altered
-    if not rec.approver_user_id or not rec.approver_name or rec.approval_date is None:
-        return "approval_record_incomplete"
-    if rec.created_by and rec.created_by == rec.approver_user_id:
-        return "self_approval_refused"
-    if rec.effective_date > on:
-        return "configuration_not_yet_effective"
-    if rec.expiry_date is not None and rec.expiry_date <= on:
-        return "configuration_expired"
-    try:
-        conf = _validated(rec)
-    except ScoreConfigError as exc:
-        return exc.code
-    if conf.effective_date != rec.effective_date or conf.expiry_date != rec.expiry_date:
-        return "metadata_mismatch"
-    return None
 
 
 # ------------------------------------------------------------------ scoring

@@ -23,7 +23,8 @@ MediBot is an educational health-information assistant that runs **entirely on y
 | **Lab reports (new, sign-in + consent)** | Upload a PDF, JPG, PNG or HEIC report (≤ 20 MB) at **/labs**. Text is extracted **on the server** (PyMuPDF text and tables; Tesseract OCR for scans and photos); nothing is sent to external AI services. Results are mapped to a 13-test catalogue, units are recognised and converted with documented factors, and structural problems (missing values or units, unreadable numbers, duplicates, conflicts, low confidence, missing sample date) are flagged. **You** compare with the original, correct, and confirm; only confirmed results are kept as history. The lab's own printed flag is shown as printed; the app never decides whether a value is normal. Files and extracted values are encrypted. |
 | **Knowledge Q&A with sources (new, anonymous OK)** | At **/knowledge**, ask a general health question. The answer is built only from indexed reference documents, **every sentence links to its source** (document, version, section, page), and you can open the cited excerpt. If the sources don't cover the question, you get an "I won't guess" response. Emergency detection and all MediBot safety refusals run first. Only clinician-**approved** sources are used in production. Unreviewed sources (currently all of them) are used only in development, under a DEVELOPMENT ONLY label. Questions are not stored and are never combined with your profile or lab results. |
 | **Lab result explanations and trends (new, PR 4)** | On **/labs**, each confirmed result gets an explanation card: your value and original unit, the range printed by the lab, the lab's own flag, and a deterministic comparison ("above the range printed by the laboratory"). This is **arithmetic, not a diagnosis**: a value inside the range does not mean you are healthy. Borderline and critical-value interpretation run only from **clinician-approved, cited, versioned rules**. **None ship with this software**, so the page says plainly that critical-value screening is unavailable. General education about what a test measures comes from approved sources only, with citations, and never includes your values. Trends list your confirmed values over time; the change shown is arithmetic only, never "improving" or "worsening". No language model is involved. |
-| **Vital Score framework (new, PR 5)** | At **/vital-score**, a versioned, auditable score framework over your confirmed lab results: domains, parameter contributions, input coverage, history and a plain explanation. **No clinically approved scoring methodology ships**, so the page normally says **"Vital Score unavailable"** and shows no number. A score appears only with a configuration a clinician has approved. A synthetic formula exists for development and demonstrations only, is labelled "DEMONSTRATION ONLY — Synthetic score, not medically validated.", and is refused in production. Missing results are never counted as poor results, and a change in score is never called improvement or deterioration. |
+| **Vital Score framework (PR 5)** | At **/vital-score**, a versioned, auditable score framework over your confirmed lab results: domains, parameter contributions, input coverage, history and a plain explanation. **No clinically approved scoring methodology ships**, so the page normally says **"Vital Score unavailable"** and shows no number. A score appears only with a configuration a clinician has approved. A synthetic formula exists for development and demonstrations only, is labelled "DEMONSTRATION ONLY — Synthetic score, not medically validated.", and is refused in production. Missing results are never counted as poor results, and a change in score is never called improvement or deterioration. |
+| **Health risk insights (new, PR 6)** | At **/risks**, a deterministic, explainable rule engine for eight supported categories (prediabetes risk indicators, dyslipidemia, fatty liver patterns, anemia indicators, vitamin D and B12 deficiency, kidney function changes, thyroid imbalance). Supported categories are names, not diagnoses. **No clinical risk rules ship**, so the page normally says **"Risk insights unavailable"**. A rule runs only after a clinician approves a cited, versioned configuration. Each flag shows the results used, dates, conditions met, missing information, sources, limitations and the rule's own follow-up text. A rule that does not match is never shown as "healthy", and missing data is never treated as normal. Critical lab results are shown before any risk insight. Synthetic rules are labelled "DEMONSTRATION ONLY — Synthetic risk rules, not medically validated." and are refused in production. |
 | **Extras** | Medical FAQ, first-aid guide, medication lookup, health tips, conversation export (.txt), dark mode, voice input and read-aloud. |
 | **Optional local LLM** | Ollama can rephrase knowledge-base answers. It is off by default and safety-filtered. The app works fully without it. |
 
@@ -114,6 +115,21 @@ flask --app app preventvital score demo-activate synthetic-demo-vital-score 1
 
 The production scoring methodology is **unavailable until clinically approved**. See
 `docs/clinical/VITAL_SCORE_METHODOLOGY.md` and `docs/architecture/PHASE5_VITAL_SCORE.md`.
+
+### Health risk rules (PR 6)
+
+```bash
+flask --app app preventvital risk import rules.json      # submit risk rules as DRAFTS (never approves)
+flask --app app preventvital risk list
+flask --app app preventvital risk readiness              # per category: approved rules and catalogue gaps
+# Development / demonstration only (refused in production):
+flask --app app preventvital risk import preventvital/risk/fixtures/synthetic_demo_rules.json
+flask --app app preventvital risk demo-activate synthetic-demo-glycaemic-pattern 1   # repeat per rule
+flask --app app preventvital risk demo-deactivate synthetic-demo-glycaemic-pattern 1
+```
+
+No clinical risk rules ship. Rules are approved only through the API by a **clinician** (not the submitter), with
+an attestation. See `docs/clinical/RISK_RULE_METHODOLOGY.md` and `docs/architecture/PHASE6_HEALTH_RISK_ENGINE.md`.
 
 ### Lab reports: system requirements
 
@@ -309,7 +325,9 @@ See `.env.example` for a complete template. Never commit real secrets.
 | GET | `/labs/observations/<id>/card`, `/labs/reports/<id>/cards` | Explanation cards |
 | GET | `/labs/trends`, `/labs/trends/<test_id>` | Tests with history; chronological series (no trend assessment) |
 
-**Vital Score API (new, PR 5).** `GET /api/v1/vital-score`, `/vital-score/history`, `/vital-score/domains`, `/vital-score/snapshots/<id>/reproduce` (signed in, both lab consents, own data only); `GET /api/v1/vital-score/readiness` (signed in). Governance: `GET/POST /api/v1/admin/score/configs` (list: admin or clinician; create draft: admin), `POST .../<formula_id>/versions/<v>/review` (clinician, not the submitter, with attestation), `.../retire`.
+**Health risk API (new, PR 6).** `GET /api/v1/risks`, `/risks/history`, `/risks/<id>`, `/risks/<id>/reproduce` (signed in, both lab consents, own data only); `GET /api/v1/risks/readiness` (signed in). Governance: `GET/POST /api/v1/admin/risk/rules` (list: admin or clinician; create draft: admin), `POST .../<rule_id>/versions/<v>/review` (clinician, not the submitter, with attestation), `.../retire`.
+
+**Vital Score API (PR 5).** `GET /api/v1/vital-score`, `/vital-score/history`, `/vital-score/domains`, `/vital-score/snapshots/<id>/reproduce` (signed in, both lab consents, own data only); `GET /api/v1/vital-score/readiness` (signed in). Governance: `GET/POST /api/v1/admin/score/configs` (list: admin or clinician; create draft: admin), `POST .../<formula_id>/versions/<v>/review` (clinician, not the submitter, with attestation), `.../retire`.
 
 **Clinical rules API (new, PR 4).** `GET /api/v1/clinical/readiness` (signed in). `GET/POST /api/v1/admin/clinical/rules` (list: admin or clinician; create draft: admin). `POST /api/v1/admin/clinical/rules/<rule_id>/versions/<v>/review` (clinician only, `{"decision", "approver_name", "attestation": true}`), `.../retire` (clinician or admin).
 | GET | `/labs/observations[?test_id=]` | Confirmed results only |
@@ -324,7 +342,7 @@ See `.env.example` for a complete template. Never commit real secrets.
 | GET / POST / DELETE | `/admin/knowledge/documents[/<doc_key>]`, POST `/admin/knowledge/reindex`, `/admin/knowledge/import-medibot` | Administrators |
 | POST | `/admin/knowledge/documents/<doc_key>/review` | Clinicians: `{"decision","reviewer_name","version","note"?}` |
 
-Full details: `docs/architecture/PHASE1_FOUNDATION.md`, `docs/architecture/PHASE2_LAB_INTELLIGENCE.md` (including the full lab API), `docs/architecture/PHASE3_MEDICAL_RAG.md`, `docs/evaluation/RAG_EVALUATION.md`, `docs/knowledge/SOURCE_GOVERNANCE.md`, `docs/database/SCHEMA.md`, `docs/security/THREAT_MODEL.md`, `docs/security/DATA_PRIVACY.md`.
+Full details: `docs/architecture/PHASE1_FOUNDATION.md`, `docs/architecture/PHASE2_LAB_INTELLIGENCE.md` (including the full lab API), `docs/architecture/PHASE3_MEDICAL_RAG.md`, `docs/architecture/PHASE6_HEALTH_RISK_ENGINE.md`, `docs/clinical/RISK_RULE_METHODOLOGY.md`, `docs/evaluation/RAG_EVALUATION.md`, `docs/knowledge/SOURCE_GOVERNANCE.md`, `docs/database/SCHEMA.md`, `docs/security/THREAT_MODEL.md`, `docs/security/DATA_PRIVACY.md`.
 
 ---
 

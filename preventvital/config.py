@@ -54,6 +54,7 @@ class BaseConfig:
         "clinical_admin": (60, 60 * 60),         # per administrator or clinician
         "lab_interpret": (300, 60 * 60),         # per user: interpretations, cards, trends
         "vital_score": (300, 60 * 60),           # per user: score, history, domains, reproduce
+        "risk": (300, 60 * 60),                  # per user: risk insights, history, reproduce
     }
 
     # Account deletion grace period. 0 = erase immediately. [LEGAL] decision.

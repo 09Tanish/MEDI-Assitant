@@ -1,0 +1,26 @@
+/* Health Risk Insights. Calm, neutral styling: no red/green verdicts. Only critical notices are emphasised. */
+.ri-card { border: 1px solid #dee2e6; border-radius: .5rem; padding: 1rem 1.25rem; background: #fff; }
+.ri-title { font-size: 1.1rem; margin: .25rem 0 .5rem; }
+.ri-card h3 { font-size: .9rem; margin: 1.1rem 0 .4rem; text-transform: uppercase; letter-spacing: .03em; color: #495057; }
+.ri-demo-banner { background: #fff3cd; border: 2px dashed #997404; color: #664d03; font-weight: 700;
+  padding: .5rem .75rem; border-radius: .375rem; margin: .25rem 0 .75rem; text-align: center; }
+.ri-critical { border: 2px solid #842029; background: #f8d7da; color: #58151c; padding: .6rem .9rem; border-radius: .375rem; margin-bottom: .75rem; }
+.ri-critical-title { font-weight: 700; }
+.ri-critical p, .ri-critical ul { margin: .25rem 0; font-size: .88rem; }
+.ri-unavailable { border-left: 4px solid #6c757d; background: #f8f9fa; padding: .75rem 1rem; }
+.ri-unavailable-title { font-weight: 700; margin-bottom: .25rem; }
+.ri-muted { color: #6c757d; font-size: .82rem; }
+.ri-rule { border: 1px solid #dee2e6; border-left-width: 4px; border-radius: .375rem; padding: .6rem .8rem; margin-bottom: .6rem; }
+.ri-rule.ri-rule_matched { border-left-color: #8a6d3b; }
+.ri-rule.ri-rule_not_matched, .ri-rule.ri-not_applicable { border-left-color: #adb5bd; }
+.ri-rule.ri-insufficient_data { border-left-color: #adb5bd; border-style: dashed; border-left-style: solid; }
+.ri-rule-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.ri-state { font-size: .75rem; font-weight: 600; padding: .1rem .5rem; border-radius: 1rem; background: #e9ecef; color: #343a40; }
+.ri-state-rule_matched { background: #f3e8d3; color: #5c4419; }
+.ri-rule-id { font-size: .75rem; color: #6c757d; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.ri-rule-title { font-weight: 600; margin: .3rem 0; }
+.ri-note { font-size: .85rem; margin: .2rem 0 .4rem; }
+.ri-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .03em; color: #6c757d; margin-top: .5rem; }
+.ri-list { font-size: .85rem; padding-left: 1.1rem; margin-bottom: .25rem; }
+.ri-table { font-size: .82rem; margin: .4rem 0; }
+.ri-review { margin-top: .4rem; }
