@@ -51,6 +51,8 @@ class BaseConfig:
         "lab_upload": (20, 60 * 60),
         "knowledge_ask": (30, 60),               # per client IP (anonymous access allowed)
         "knowledge_admin": (60, 60 * 60),        # per administrator
+        "clinical_admin": (60, 60 * 60),         # per administrator or clinician
+        "lab_interpret": (300, 60 * 60),         # per user: interpretations, cards, trends
     }
 
     # Account deletion grace period. 0 = erase immediately. [LEGAL] decision.

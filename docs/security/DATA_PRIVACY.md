@@ -71,3 +71,20 @@ All automated tests use synthetic data (`@example.test` addresses, fake conditio
 * Retrieval and the default answer mode run on the server. The optional `hosted` LLM provider is the only path to an external AI service. It is used only for signed-in users with `third_party_ai_processing` consent; everyone else gets local (extractive or Ollama) answers.
 * Personalised explanations are not implemented. They will require sign-in plus `personalized_ai` consent, and must use approved sources only. **[SPEC]**
 * Knowledge documents are reference material and must not contain personal data.
+
+## 9. Lab interpretations (PR 4)
+
+* **What is stored.** One encrypted record per calculation in `lab_interpretations`: the confirmed value and unit, the
+  printed range and flag, the result state, limitations, the ids and checksums of the rules used, and the ids of the
+  cited education chunks. Age and sex are copied into the record only when an approved rule needed them. Pregnancy
+  status is not collected.
+* **Legal basis.** The same consents as lab reports: `health_data_storage` and `lab_report_processing`. No new
+  consent purpose was added.
+* **Deletion.** Records are removed with their report (database cascade), on withdrawal of either consent, and on
+  account erasure. Tests cover all three.
+* **No external processing.** Interpretation is deterministic code. The education lookup sends only the catalogue
+  test name to the local knowledge index, never a personal value, and never uses a hosted language model.
+* **Audit and logs.** Audit events hold ids and counts only. Result values and states are not logged.
+* **Clinical rule records** are not personal data, apart from the approving clinician's user id and the name they
+  enter, which are kept as an accountability record. **[LEGAL]** Retention of that record must be decided.
+

@@ -101,6 +101,14 @@ Models in `preventvital/knowledge/models.py`. These tables hold reference docume
 ### `knowledge_chunks`
 `id` PK, stable: sha256(doc_key | version | seq | text sha)[:32]; `document_id` → knowledge_documents (CASCADE, indexed); `seq`; `page` NULL; `section` NULL; `text`; `text_sha`; `flags` JSON (`instruction_like`).
 
+## Revision 0005: clinical rules and lab interpretations (PR 4)
+
+### `clinical_rule_configs` (not patient data: not owned, not encrypted)
+`id` PK; `rule_id` String(80), indexed; `version`; UNIQUE `(rule_id, version)`; `kind` CHECK `critical_value`/`borderline`; `test_id`; `unit`; `synthetic` Boolean; `config` JSON (the validated configuration, verbatim) and `checksum` (SHA-256 of it); `effective_date` Date; `status` CHECK `draft`/`approved`/`retired`/`rejected`; `created_by`, `created_at`; `approver_user_id`, `approver_name`, `approval_date`, `review_note` (written only by the clinician review endpoint); `retired_at`, `retired_by`. Index `(test_id, status)`. User ids have no FK so the governance trail survives account erasure.
+
+### `lab_interpretations` (OwnedMixin, encrypted)
+`id` PK; `user_id` → users (CASCADE); `observation_id` → lab_observations (CASCADE); `report_id` → lab_reports (CASCADE, indexed); `status` CHECK `current`/`superseded`; `engine_version`; `input_fingerprint` (keyed HMAC of engine version, input, population and rule checksums); `result_state`; `record` **EncryptedJSON** (inputs snapshot, population used, rule versions and snapshots, refused rule codes, result, range used, evidence chunk ids, limitations); `calculated_at`. Index `(observation_id, status)`. Rows are erased on report deletion (cascade), `lab_report_processing` / `health_data_storage` withdrawal and account erasure.
+
 ## Extension points for later phases (not created yet)
 
 Future patient-owned tables (`vital_scores`, `risk_flags`, `program_enrollments`, `assistant_memory`, account-linked conversations) must:
@@ -118,6 +126,7 @@ Their columns are intentionally not designed yet: they depend on the product spe
 ```bash
 flask --app app preventvital migrate          # recommended (handles legacy databases)
 DATABASE_URL=postgresql://... alembic upgrade head
+DATABASE_URL=postgresql://... alembic downgrade 0004   # removes clinical rules and stored interpretations
 DATABASE_URL=postgresql://... alembic downgrade 0002   # removes the lab tables and their data (files on disk stay; delete them separately)
 DATABASE_URL=postgresql://... alembic downgrade 0001   # removes all foundation tables and their data
 ```

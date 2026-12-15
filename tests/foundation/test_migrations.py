@@ -18,6 +18,7 @@ FOUNDATION_TABLES = {"users", "roles", "user_roles", "auth_sessions", "password_
                      "consent_records", "audit_events", "data_deletion_requests"}
 LAB_TABLES = {"lab_reports", "lab_extraction_jobs", "lab_observations", "lab_revisions"}   # migration 0003
 KNOWLEDGE_TABLES = {"knowledge_documents", "knowledge_chunks"}                                 # migration 0004
+INTERP_TABLES = {"clinical_rule_configs", "lab_interpretations"}                               # migration 0005
 
 
 def _tables(url):
@@ -30,8 +31,8 @@ def _tables(url):
 
 def _check_upgrade_downgrade_cycle(url):
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0004"
-    assert FOUNDATION_TABLES | LAB_TABLES | KNOWLEDGE_TABLES | {"conversations", "messages"} <= _tables(url)
+    assert migrate.current_revision(url) == "0005"
+    assert FOUNDATION_TABLES | LAB_TABLES | KNOWLEDGE_TABLES | INTERP_TABLES | {"conversations", "messages"} <= _tables(url)
     engine = create_engine(url)
     with engine.connect() as conn:
         roles = conn.execute(text("SELECT name FROM roles ORDER BY id")).scalars().all()
@@ -42,6 +43,8 @@ def _check_upgrade_downgrade_cycle(url):
                                                                          "idx_conv_owner", "idx_msg_conv"})]
         assert diff == [], f"models and migrations differ: {diff}"
     engine.dispose()
+    migrate.downgrade(url, "0004")
+    assert not (INTERP_TABLES & _tables(url)) and KNOWLEDGE_TABLES <= _tables(url)
     migrate.downgrade(url, "0003")
     assert not (KNOWLEDGE_TABLES & _tables(url)) and LAB_TABLES <= _tables(url)
     migrate.downgrade(url, "0002")
@@ -51,7 +54,7 @@ def _check_upgrade_downgrade_cycle(url):
     assert not (FOUNDATION_TABLES & _tables(url))
     assert {"conversations", "messages"} <= _tables(url)
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0004"
+    assert migrate.current_revision(url) == "0005"
 
 
 def test_fresh_sqlite_upgrade_downgrade(tmp_path):
@@ -68,7 +71,7 @@ def test_legacy_medibot_database_is_preserved(tmp_path):
 
     url = f"sqlite:///{path}"
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0004"
+    assert migrate.current_revision(url) == "0005"
     con = sqlite3.connect(path)
     assert con.execute("SELECT title FROM conversations").fetchall() == [("Saved chat",)]
     assert con.execute("SELECT COUNT(*) FROM messages").fetchone() == (2,)
@@ -90,7 +93,7 @@ def test_migration_is_idempotent(tmp_path):
     url = f"sqlite:///{tmp_path / 'twice.db'}"
     migrate.upgrade(url)
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0004"
+    assert migrate.current_revision(url) == "0005"
 
 
 POSTGRES_URL = os.environ.get("PREVENTVITAL_TEST_POSTGRES_URL")

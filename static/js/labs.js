@@ -59,7 +59,7 @@
     show("consentSection", false);
     show("labsSection", true);
     catalogue = (await call("GET", "/labs/catalogue")).tests;
-    await Promise.all([loadReports(), loadHistory()]);
+    await Promise.all([loadReports(), loadHistory(), loadTrendList()]);
   }
 
   $("authForm").addEventListener("submit", async (ev) => {
@@ -165,6 +165,8 @@
     body.replaceChildren();
     obsData.observations.forEach((o) => body.appendChild(obsRow(o, editable)));
     $("confirmBtn").classList.toggle("d-none", !editable);
+    if (report.status === "confirmed") await loadCards(id);
+    else show("explainCard", false);
   }
 
   function obsRow(o, editable) {
@@ -226,7 +228,7 @@
     try {
       await call("POST", "/labs/reports/" + current + "/confirm", { exclude });
       alertMsg("Results confirmed and saved to your history.", "success");
-      await Promise.all([openReport(current), loadReports(), loadHistory()]);
+      await Promise.all([openReport(current), loadReports(), loadHistory(), loadTrendList()]);
     } catch (e) {
       alertMsg(e.data && e.data.code === "unresolved_warnings"
         ? "Some results still have required fixes (highlighted). Correct or untick them, and enter the sample date." : e.message);
@@ -237,9 +239,9 @@
     if (!window.confirm("Delete this report, its file and its results? This cannot be undone.")) return;
     try {
       await call("DELETE", "/labs/reports/" + current);
-      current = null; show("reviewCard", false);
+      current = null; show("reviewCard", false); show("explainCard", false);
       alertMsg("Report deleted.", "success");
-      await Promise.all([loadReports(), loadHistory()]);
+      await Promise.all([loadReports(), loadHistory(), loadTrendList()]);
     } catch (e) { alertMsg(e.message); }
   });
 
@@ -251,6 +253,182 @@
       el("td", { text: o.reference_range_text || "" }), el("td", { text: o.printed_flag || "" }),
     ])));
   }
+
+  // ------------------------------------------------- explanations (PR 4)
+  // Wording never says "normal", "healthy" or names a disease; states come from the server's deterministic engine.
+  const STATE_TEXT = {
+    within_reference_range: "Within the range printed by the laboratory",
+    above_reference_range: "Above the range printed by the laboratory",
+    below_reference_range: "Below the range printed by the laboratory",
+    outside_reference_range: "Different from the expected result printed by the laboratory",
+    borderline: "Borderline (approved clinical rule)",
+    critical: "Critical value (approved clinical rule): contact your doctor or the laboratory promptly",
+    unknown: "Comparison not possible",
+    insufficient_information: "Not enough information to compare",
+  };
+  const SVG = "http://www.w3.org/2000/svg";
+  const svgEl = (tag, attrs, children) => {
+    const n = document.createElementNS(SVG, tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, v));
+    (children || []).forEach((c) => n.appendChild(c));
+    return n;
+  };
+
+  function rangeBar(cmp) {
+    // Drawn only for a numeric two-sided printed range and a plain numeric value.
+    const r = cmp.range_used;
+    const v = parseFloat(cmp.value_used);
+    if (!r || r.low == null || r.high == null || cmp.comparator || Number.isNaN(v)) return null;
+    const lo = parseFloat(r.low), hi = parseFloat(r.high);
+    const span = hi - lo || 1;
+    const min = Math.min(lo - span * 0.5, v), max = Math.max(hi + span * 0.5, v);
+    const x = (n) => 4 + ((n - min) / (max - min)) * 292;
+    const svg = svgEl("svg", { class: "range-bar", viewBox: "0 0 300 28", role: "img",
+      "aria-label": "Your value " + cmp.value_used + " against the printed range " + r.low + " to " + r.high });
+    svg.appendChild(svgEl("rect", { class: "track", x: 4, y: 10, width: 292, height: 8, rx: 4 }));
+    svg.appendChild(svgEl("rect", { class: "band", x: x(lo), y: 10, width: Math.max(2, x(hi) - x(lo)), height: 8 }));
+    svg.appendChild(svgEl("rect", { class: "marker", x: x(v) - 1.5, y: 4, width: 3, height: 20 }));
+    return svg;
+  }
+
+  function educationBlock(edu) {
+    if (!edu || edu.status !== "available") {
+      return el("p", { class: "small text-muted mb-1", text: (edu && edu.message) ||
+        "Educational interpretation is unavailable. Your verified result is shown above." });
+    }
+    const kids = [el("div", { class: "label", text: "What this test measures (general information)" })];
+    edu.sentences.forEach((s) => kids.push(el("p", { class: "small mb-1",
+      text: s.text + " " + s.citations.map((n) => "[" + n + "]").join("") })));
+    if (edu.message) kids.push(el("p", { class: "small text-warning-emphasis mb-1", text: edu.message }));
+    kids.push(el("ol", { class: "citations" }, edu.citations.map((c) => {
+      const li = el("li", {});
+      const label = c.title + " — " + c.organization + (c.section ? ", " + c.section : "") +
+        " (" + (c.review_status === "approved" ? "reviewer-approved source" : "NOT reviewed, development only") + ")";
+      if (c.source_url && /^https?:\/\//.test(c.source_url)) {
+        li.appendChild(el("a", { href: c.source_url, target: "_blank", rel: "noopener noreferrer", text: label }));
+      } else li.textContent = label;
+      return li;
+    })));
+    return el("div", {}, kids);
+  }
+
+  function resultCard(c) {
+    const cmp = c.deterministic_comparison;
+    const body = [
+      el("h3", { class: "h6 mb-1", text: (c.test.catalogue_name || c.test.name_on_report || "Result") }),
+      el("div", { class: "small", text: "Your confirmed value: " + (c.comparator || "") + c.confirmed_value +
+        (c.unit ? " " + c.unit : "") + (c.sample_date ? " · sample " + c.sample_date : "") }),
+      el("div", { class: "small", text: "Range printed by the laboratory: " + (c.reported_range || "none printed") +
+        (c.printed_flag && c.printed_flag.text ? " · flag printed: " + c.printed_flag.text : "") }),
+      el("div", { class: "fw-semibold small mt-1", text: STATE_TEXT[c.result_state] || c.result_state }),
+      el("div", { class: "small text-muted", text: c.basis === "approved_clinical_rule"
+        ? "Based on an approved clinical rule (see review status below)."
+        : "Arithmetic comparison with the printed range, not a clinical interpretation." }),
+    ];
+    const bar = rangeBar(cmp);
+    if (bar) body.push(bar);
+    if (c.printed_flag && c.printed_flag.printed_critical) {
+      body.push(el("div", { class: "alert alert-danger small py-1 my-1", role: "alert",
+        text: "The laboratory marked this result as critical. Contact your doctor or the laboratory promptly. If you feel unwell, call 112." }));
+    }
+    body.push(el("div", { class: "small alert alert-secondary py-1 my-1", text: c.critical_screening.message }));
+    body.push(educationBlock(c.education));
+    if (c.history && c.history.length > 1) {
+      body.push(el("div", { class: "small", text: "Earlier results: " + c.history.slice(0, -1).map((h) =>
+        h.sample_date + " " + (h.comparator || "") + h.value_as_reported + " " + (h.unit_as_reported || "")).join("; ") }));
+    }
+    body.push(el("div", { class: "label mt-2", text: "Review status" }));
+    body.push(el("ul", { class: "limits" }, [
+      el("li", { text: "Comparison: " + c.clinical_review_status.comparison }),
+      el("li", { text: "Clinical rules: " + c.clinical_review_status.rules }),
+      el("li", { text: "Education: " + c.clinical_review_status.education.replace(/_/g, " ") }),
+    ]));
+    body.push(el("div", { class: "label", text: "Limitations" }));
+    body.push(el("ul", { class: "limits" }, c.limitations.map((l) => el("li", { text: l.text }))));
+    return el("div", { class: "col-md-6" }, [el("div", { class: "card result-card state-" + c.result_state }, [
+      el("div", { class: "card-body py-2" }, body)])]);
+  }
+
+  async function loadCards(reportId) {
+    show("explainCard", true);
+    $("cardList").replaceChildren(el("p", { class: "small text-muted", text: "Loading…" }));
+    try {
+      const [cards, ready] = await Promise.all([
+        call("GET", "/labs/reports/" + reportId + "/cards"), call("GET", "/clinical/readiness")]);
+      $("readinessNote").textContent = ready.approved_rules_available
+        ? "Some approved clinical rules are configured; each result shows whether one applied."
+        : "No approved clinical rules are configured. Borderline and critical-value interpretation is unavailable, " +
+          "and these results have NOT been automatically screened for critical values.";
+      $("cardList").replaceChildren(...cards.cards.map(resultCard));
+    } catch (e) {
+      $("cardList").replaceChildren(el("p", { class: "small text-danger", text: e.message }));
+    }
+  }
+
+  // ------------------------------------------------------- trends (PR 4)
+  async function loadTrendList() {
+    const data = await call("GET", "/labs/trends");
+    show("trendCard", data.tests.length > 0);
+    const sel = $("trendSelect");
+    const keep = sel.value;
+    sel.replaceChildren(...data.tests.map((t) => el("option", { value: t.test_id,
+      text: t.test_name + " (" + t.results + ")" })));
+    if (keep && data.tests.some((t) => t.test_id === keep)) sel.value = keep;
+    if (data.tests.length) await loadTrend(sel.value);
+  }
+
+  function trendChart(t) {
+    const pts = t.points.filter((p) => p.plotted);
+    const box = $("trendChart");
+    if (pts.length === 0) { box.replaceChildren(el("p", { class: "small text-muted", text: "Nothing to plot." })); return; }
+    const W = 600, H = 220, L = 48, R = 12, T = 12, B = 36;
+    const vals = pts.map((p) => parseFloat(p.plot_value));
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    if (lo === hi) { lo -= 1; hi += 1; }
+    const pad = (hi - lo) * 0.15; lo -= pad; hi += pad;
+    const x = (i) => pts.length === 1 ? (L + W - R) / 2 : L + (i * (W - L - R)) / (pts.length - 1);
+    const y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+    const svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img" });
+    svg.appendChild(svgEl("line", { class: "axis", x1: L, y1: H - B, x2: W - R, y2: H - B }));
+    svg.appendChild(svgEl("line", { class: "axis", x1: L, y1: T, x2: L, y2: H - B }));
+    [lo, (lo + hi) / 2, hi].forEach((v) => {
+      const lbl = svgEl("text", { class: "lbl", x: L - 6, y: y(v) + 4, "text-anchor": "end" });
+      lbl.textContent = Number(v.toPrecision(3)).toString();
+      svg.appendChild(lbl);
+    });
+    if (pts.length > 1) {
+      svg.appendChild(svgEl("polyline", { class: "line",
+        points: pts.map((p, i) => x(i) + "," + y(parseFloat(p.plot_value))).join(" ") }));
+    }
+    pts.forEach((p, i) => {
+      const c = svgEl("circle", { class: "pt", cx: x(i), cy: y(parseFloat(p.plot_value)), r: 4 });
+      const tip = svgEl("title"); tip.textContent = p.sample_date + ": " + p.plot_value + " " + t.plot_unit;
+      c.appendChild(tip); svg.appendChild(c);
+      const d = svgEl("text", { class: "lbl", x: x(i), y: H - B + 16, "text-anchor": "middle" });
+      d.textContent = p.sample_date; svg.appendChild(d);
+    });
+    const u = svgEl("text", { class: "lbl", x: L, y: H - 4 }); u.textContent = "Unit: " + t.plot_unit;
+    svg.appendChild(u);
+    box.replaceChildren(svg);
+  }
+
+  const EXCLUDED = { censored_value: "Reported as a limit (e.g. <), not plotted", unit_not_comparable: "Different unit, not plotted",
+    unit_unknown: "Unit not recognised, not plotted", missing_sample_date: "No sample date, not plotted" };
+
+  async function loadTrend(testId) {
+    if (!testId) return;
+    const t = await call("GET", "/labs/trends/" + encodeURIComponent(testId));
+    $("trendNotice").textContent = t.notice;
+    trendChart(t);
+    $("trendBody").replaceChildren(...t.points.map((p) => el("tr", {}, [
+      el("td", { text: p.sample_date || "" }), el("td", { text: (p.comparator || "") + p.value_as_reported }),
+      el("td", { text: p.unit_as_reported || "" }), el("td", { text: p.plotted ? p.plot_value + " " + t.plot_unit : "—" }),
+      el("td", { text: p.change_from_previous ? (p.change_from_previous.delta > 0 ? "+" : "") +
+        p.change_from_previous.delta + " " + p.change_from_previous.unit : "—" }),
+      el("td", { text: p.excluded_reason ? EXCLUDED[p.excluded_reason] || p.excluded_reason : "" }),
+    ])));
+  }
+  $("trendSelect").addEventListener("change", (ev) => loadTrend(ev.target.value).catch((e) => alertMsg(e.message)));
 
   start().catch((e) => alertMsg(e.message));
 })();

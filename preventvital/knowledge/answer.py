@@ -184,6 +184,26 @@ def extractive_answer(question: str, evidence: list[Evidence], max_sentences: in
     return out
 
 
+def on_topic(question: str, e: Evidence) -> bool:
+    """Subject rule (PR 4): is this chunk about what the question asks?
+
+    A chunk is usable evidence if the question shares a content term with its document title
+    (the document is about the question's subject), or if one of its sentences, read with the
+    title, mentions every content term of the question. Section headings are deliberately not
+    used: "Risk factors" would otherwise make a passing mention look like an answer. Otherwise the chunk
+    only mentions the subject in passing, e.g. "Kidney stones or other blockages" listed as a risk
+    factor in a UTI leaflet is not an answer to "how are kidney stones treated?". No numeric
+    threshold is involved.
+    """
+    q = _terms(question)
+    if not q:
+        return True
+    title = _terms(e.title)
+    if q & title:
+        return True
+    return any(q <= (_terms(sent) | title) for sent in split_sentences(e.text))
+
+
 def _evidence(result: RetrievalResult) -> list[Evidence]:
     return [
         Evidence(
@@ -278,7 +298,15 @@ def ask(
             answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]},
         )
 
-    evidence = _evidence(result)
+    evidence = [e for e in _evidence(result) if on_topic(question, e)]
+    if not evidence:  # 3b. retrieved text mentions the subject only in passing
+        retrieval["notes"] = retrieval["notes"] + ["retrieved sources do not address the question's subject"]
+        return _base(
+            "insufficient_evidence",
+            started,
+            retrieval=retrieval,
+            answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]},
+        )
     by_n = {e.n: e for e in evidence}
     provider = provider or svc.provider
     fallback_reason = None

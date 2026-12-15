@@ -22,6 +22,7 @@ MediBot is an educational health-information assistant that runs **entirely on y
 | **Accounts and security (new)** | Registration, login, logout, password change and reset, Argon2id password hashing, server-side revocable sessions, CSRF protection, rate limiting, roles (patient, clinician, administrator), append-only audit log, security headers, HTTPS enforcement in production. API only for now; the account screens arrive with the dashboard phase. |
 | **Lab reports (new, sign-in + consent)** | Upload a PDF, JPG, PNG or HEIC report (≤ 20 MB) at **/labs**. Text is extracted **on the server** (PyMuPDF text and tables; Tesseract OCR for scans and photos); nothing is sent to external AI services. Results are mapped to a 13-test catalogue, units are recognised and converted with documented factors, and structural problems (missing values or units, unreadable numbers, duplicates, conflicts, low confidence, missing sample date) are flagged. **You** compare with the original, correct, and confirm; only confirmed results are kept as history. The lab's own printed flag is shown as printed; the app never decides whether a value is normal. Files and extracted values are encrypted. |
 | **Knowledge Q&A with sources (new, anonymous OK)** | At **/knowledge**, ask a general health question. The answer is built only from indexed reference documents, **every sentence links to its source** (document, version, section, page), and you can open the cited excerpt. If the sources don't cover the question, you get an "I won't guess" response. Emergency detection and all MediBot safety refusals run first. Only clinician-**approved** sources are used in production. Unreviewed sources (currently all of them) are used only in development, under a DEVELOPMENT ONLY label. Questions are not stored and are never combined with your profile or lab results. |
+| **Lab result explanations and trends (new, PR 4)** | On **/labs**, each confirmed result gets an explanation card: your value and original unit, the range printed by the lab, the lab's own flag, and a deterministic comparison ("above the range printed by the laboratory"). This is **arithmetic, not a diagnosis**: a value inside the range does not mean you are healthy. Borderline and critical-value interpretation run only from **clinician-approved, cited, versioned rules**. **None ship with this software**, so the page says plainly that critical-value screening is unavailable. General education about what a test measures comes from approved sources only, with citations, and never includes your values. Trends list your confirmed values over time; the change shown is arithmetic only, never "improving" or "worsening". No language model is involved. |
 | **Extras** | Medical FAQ, first-aid guide, medication lookup, health tips, conversation export (.txt), dark mode, voice input and read-aloud. |
 | **Optional local LLM** | Ollama can rephrase knowledge-base answers. It is off by default and safety-filtered. The app works fully without it. |
 
@@ -86,6 +87,18 @@ python tools/evaluate_rag.py --markdown      # retrieval and safety evaluation (
 Sources must be licensed for this use, and become usable for production answers only after a clinician approves the exact version. See `docs/knowledge/SOURCE_GOVERNANCE.md`. Without `sentence-transformers` installed, retrieval falls back to keyword search. The vector index lives in `database/knowledge_index/` in development, and production uses `PREVENTVITAL_KNOWLEDGE_DIR` or a Chroma server.
 
 `rotate-encryption` also re-encrypts lab report columns and stored lab files.
+
+### Clinical rules and interpretation (PR 4)
+
+```bash
+flask --app app preventvital clinical import rules.json   # submit configurations as DRAFTS (never approves)
+flask --app app preventvital clinical list
+flask --app app preventvital clinical readiness           # which tests have approved critical / borderline rules
+python tools/evaluate_rag.py --set heldout --markdown     # held-out retrieval evaluation (never tune on it)
+```
+
+Rules are approved only through the API by a **clinician** account (not the submitter), with an attestation. See
+`docs/clinical/CLINICAL_RULE_GOVERNANCE.md` and `docs/architecture/PHASE4_LAB_INTERPRETATION.md`.
 
 ### Lab reports: system requirements
 
@@ -276,6 +289,12 @@ See `.env.example` for a complete template. Never commit real secrets.
 | PATCH | `/labs/reports/<id>/metadata` | Correct `sample_date` (YYYY-MM-DD), `lab_name` |
 | POST | `/labs/reports/<id>/confirm` | `{"exclude": [obs_id, ...]}`; fails while required fixes remain |
 | DELETE | `/labs/reports/<id>` | Delete file, results and history |
+| GET | `/labs/observations/<id>/interpretation`, `/labs/observations/<id>/interpretations` | Stored deterministic interpretation (confirmed results only); all versions |
+| GET | `/labs/observations/<id>/interpretations/<iid>/reproduce` | Re-run the engine on a stored record and compare |
+| GET | `/labs/observations/<id>/card`, `/labs/reports/<id>/cards` | Explanation cards |
+| GET | `/labs/trends`, `/labs/trends/<test_id>` | Tests with history; chronological series (no trend assessment) |
+
+**Clinical rules API (new, PR 4).** `GET /api/v1/clinical/readiness` (signed in). `GET/POST /api/v1/admin/clinical/rules` (list: admin or clinician; create draft: admin). `POST /api/v1/admin/clinical/rules/<rule_id>/versions/<v>/review` (clinician only, `{"decision", "approver_name", "attestation": true}`), `.../retire` (clinician or admin).
 | GET | `/labs/observations[?test_id=]` | Confirmed results only |
 
 **Knowledge API (`/api/v1`, new).** Q&A and sources are public (anonymous allowed; POST needs the CSRF token). Index management needs an administrator; review decisions need a clinician.
