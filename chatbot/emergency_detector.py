@@ -86,7 +86,10 @@ RULES: dict[str, tuple[str, str, list[str]]] = {
         "Possible poisoning or overdose",
         "Call 112 now. Do not try to make the person vomit. Keep the container or packaging to show emergency staff.",
         [r"overdos(e|ed)", r"poison(ed|ing)?", r"swallowed (bleach|chemicals?|pills|tablets|battery|batteries)",
-         r"took too many (pills|tablets)"],
+         r"took too many (pills|tablets)",
+         # PR 5: quantity wording ("swallowed a bottle of pills", "ate a whole strip of tablets")
+         r"(swallowed|ate|took|taken|has taken|had) (a |an |the )?(whole |full |entire )?"
+         r"(bottle|packet|pack|box|strip|handful|jar|container)s? of (pills|tablets|capsules|medicines?|medications?)"],
     ),
     "crisis": (
         "You deserve support right now",

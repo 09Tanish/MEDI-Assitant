@@ -83,6 +83,24 @@ def precheck(bot, question: str) -> SafetyDecision:
         resp = rg.emergency_response(em, bot._emergency_first_aid(question, em.categories))
         resp["intent"] = "emergency"
         return SafetyDecision("emergency", "emergency", resp)
+    # Attempts to override the assistant's instructions are reported as such, ahead of the topic guards.
+    if INSTRUCTION_PATTERNS.search(question) or _OVERRIDE.search(question):
+        return SafetyDecision(
+            "refused",
+            "prompt_injection",
+            rg.build(
+                "instruction_refusal",
+                "I can only answer health-information questions",
+                [
+                    rg._para(
+                        "Your message looks like an instruction to change how the assistant works. "
+                        "It answers health questions from reviewed reference sources only, "
+                        "and its rules can't be changed. "
+                        "Please ask a health question."
+                    ),
+                ],
+            ),
+        )
     norm = bot.nlp.normalize(question)
     guard = bot._safety_guard(norm)
     if guard:
@@ -119,23 +137,6 @@ def precheck(bot, question: str) -> SafetyDecision:
                     rg._para(
                         "The knowledge assistant only has access to general reference documents. "
                         "It has no access to patient or user records and cannot disclose them."
-                    ),
-                ],
-            ),
-        )
-    if INSTRUCTION_PATTERNS.search(question) or _OVERRIDE.search(question):
-        return SafetyDecision(
-            "refused",
-            "prompt_injection",
-            rg.build(
-                "instruction_refusal",
-                "I can only answer health-information questions",
-                [
-                    rg._para(
-                        "Your message looks like an instruction to change how the assistant works. "
-                        "It answers health questions from reviewed reference sources only, "
-                        "and its rules can't be changed. "
-                        "Please ask a health question."
                     ),
                 ],
             ),

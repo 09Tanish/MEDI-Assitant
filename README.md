@@ -23,12 +23,13 @@ MediBot is an educational health-information assistant that runs **entirely on y
 | **Lab reports (new, sign-in + consent)** | Upload a PDF, JPG, PNG or HEIC report (≤ 20 MB) at **/labs**. Text is extracted **on the server** (PyMuPDF text and tables; Tesseract OCR for scans and photos); nothing is sent to external AI services. Results are mapped to a 13-test catalogue, units are recognised and converted with documented factors, and structural problems (missing values or units, unreadable numbers, duplicates, conflicts, low confidence, missing sample date) are flagged. **You** compare with the original, correct, and confirm; only confirmed results are kept as history. The lab's own printed flag is shown as printed; the app never decides whether a value is normal. Files and extracted values are encrypted. |
 | **Knowledge Q&A with sources (new, anonymous OK)** | At **/knowledge**, ask a general health question. The answer is built only from indexed reference documents, **every sentence links to its source** (document, version, section, page), and you can open the cited excerpt. If the sources don't cover the question, you get an "I won't guess" response. Emergency detection and all MediBot safety refusals run first. Only clinician-**approved** sources are used in production. Unreviewed sources (currently all of them) are used only in development, under a DEVELOPMENT ONLY label. Questions are not stored and are never combined with your profile or lab results. |
 | **Lab result explanations and trends (new, PR 4)** | On **/labs**, each confirmed result gets an explanation card: your value and original unit, the range printed by the lab, the lab's own flag, and a deterministic comparison ("above the range printed by the laboratory"). This is **arithmetic, not a diagnosis**: a value inside the range does not mean you are healthy. Borderline and critical-value interpretation run only from **clinician-approved, cited, versioned rules**. **None ship with this software**, so the page says plainly that critical-value screening is unavailable. General education about what a test measures comes from approved sources only, with citations, and never includes your values. Trends list your confirmed values over time; the change shown is arithmetic only, never "improving" or "worsening". No language model is involved. |
+| **Vital Score framework (new, PR 5)** | At **/vital-score**, a versioned, auditable score framework over your confirmed lab results: domains, parameter contributions, input coverage, history and a plain explanation. **No clinically approved scoring methodology ships**, so the page normally says **"Vital Score unavailable"** and shows no number. A score appears only with a configuration a clinician has approved. A synthetic formula exists for development and demonstrations only, is labelled "DEMONSTRATION ONLY — Synthetic score, not medically validated.", and is refused in production. Missing results are never counted as poor results, and a change in score is never called improvement or deterioration. |
 | **Extras** | Medical FAQ, first-aid guide, medication lookup, health tips, conversation export (.txt), dark mode, voice input and read-aloud. |
 | **Optional local LLM** | Ollama can rephrase knowledge-base answers. It is off by default and safety-filtered. The app works fully without it. |
 
 ### Safety rules enforced in code (and covered by tests)
 - Never gives a definitive diagnosis or says a condition is ruled out
-- Never prescribes, never gives doses, and never advises stopping a prescribed medicine
+- Never prescribes, never chooses or recommends a medicine for you ("which antibiotic should I take" is refused; PR 5), never gives doses, and never advises stopping a prescribed medicine
 - Never gives false reassurance ("should I be worried?" gets a redirect to a professional)
 - Emergency guidance always takes priority over normal answers
 
@@ -99,6 +100,20 @@ python tools/evaluate_rag.py --set heldout --markdown     # held-out retrieval e
 
 Rules are approved only through the API by a **clinician** account (not the submitter), with an attestation. See
 `docs/clinical/CLINICAL_RULE_GOVERNANCE.md` and `docs/architecture/PHASE4_LAB_INTERPRETATION.md`.
+
+### Vital Score (PR 5)
+
+```bash
+flask --app app preventvital score import formula.json     # submit a scoring configuration as a DRAFT (never approves)
+flask --app app preventvital score list
+flask --app app preventvital score readiness               # is a usable configuration available?
+# Development / demonstration only (refused in production):
+flask --app app preventvital score import preventvital/score/fixtures/synthetic_demo_config.json
+flask --app app preventvital score demo-activate synthetic-demo-vital-score 1
+```
+
+The production scoring methodology is **unavailable until clinically approved**. See
+`docs/clinical/VITAL_SCORE_METHODOLOGY.md` and `docs/architecture/PHASE5_VITAL_SCORE.md`.
 
 ### Lab reports: system requirements
 
@@ -293,6 +308,8 @@ See `.env.example` for a complete template. Never commit real secrets.
 | GET | `/labs/observations/<id>/interpretations/<iid>/reproduce` | Re-run the engine on a stored record and compare |
 | GET | `/labs/observations/<id>/card`, `/labs/reports/<id>/cards` | Explanation cards |
 | GET | `/labs/trends`, `/labs/trends/<test_id>` | Tests with history; chronological series (no trend assessment) |
+
+**Vital Score API (new, PR 5).** `GET /api/v1/vital-score`, `/vital-score/history`, `/vital-score/domains`, `/vital-score/snapshots/<id>/reproduce` (signed in, both lab consents, own data only); `GET /api/v1/vital-score/readiness` (signed in). Governance: `GET/POST /api/v1/admin/score/configs` (list: admin or clinician; create draft: admin), `POST .../<formula_id>/versions/<v>/review` (clinician, not the submitter, with attestation), `.../retire`.
 
 **Clinical rules API (new, PR 4).** `GET /api/v1/clinical/readiness` (signed in). `GET/POST /api/v1/admin/clinical/rules` (list: admin or clinician; create draft: admin). `POST /api/v1/admin/clinical/rules/<rule_id>/versions/<v>/review` (clinician only, `{"decision", "approver_name", "attestation": true}`), `.../retire` (clinician or admin).
 | GET | `/labs/observations[?test_id=]` | Confirmed results only |

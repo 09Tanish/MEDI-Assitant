@@ -32,6 +32,28 @@ _STOP_MED = re.compile(r"\b(stop|quit|discontinue|skip|come off|get off)\b.{0,25
 _PRESCRIBE = re.compile(r"\b(prescribe|what (medicine|medication|drug|tablet|pill)s? (should|can|do) i (take|use|give)|"
                         r"which (medicine|medication|tablet|drug)s? (should|to|for|is best)|best (medicine|medication|drug|tablet) for|"
                         r"(medicine|medication|tablet|drug)s? for (my |a |the )?\w+)\b")
+# Choosing a medicine for someone, directly or indirectly (PR 5 safety fix). Unlike _PRESCRIBE this also
+# applies when a medicine is named ("should I take amoxicillin for my cough?") and covers classes such as
+# antibiotics and painkillers. Informational questions ("what is amoxicillin used for?", "do antibiotics help
+# with a cold?", "side effects of ibuprofen") do not match: they name no personal use or choice.
+_MED_NOUN = (r"(antibiotics?|anti-biotics?|painkillers?|pain ?killers?|pain relievers?|antivirals?|antihistamines?|"
+             r"antifungals?|steroids?|medicines?|medications?|meds|drugs?|tablets?|pills?|capsules?|syrups?|"
+             r"inhalers?|creams?|ointments?|drops|injections?|remed(?:y|ies)|something|anything)")
+_CHOOSE_MED = re.compile(
+    r"\b(which|what)( kind of| type of| sort of)? " + _MED_NOUN
+    + r"\b.{0,40}?\b(should|could|can|do|does|would|must|to)"
+    r"\b.{0,20}?\b(take|use|give|start|buy|get|try|need|have)\b"
+    r"|\b(which|what)( kind of| type of)? " + _MED_NOUN + r" (is|are|would be|works?|will work) (the )?"
+    r"(best|better|good|right|safest|strongest)\b"
+    r"|\b(recommend|suggest|prescribe|advise)\b.{0,25}?\b(an? |some |any |the best )?" + _MED_NOUN + r"\b"
+    r"|\bwhat (can|should|could|do) (i|we|he|she|they|my \w+) (take|use|give|buy)\b"
+    r"|\b(should|can|could|must) (i|we|he|she|they|my \w+) (take|start|use|try|give|buy)\b.{0,40}?"
+    r"\bfor (my|a|an|the|his|her|their|our|this|these|that)\b"
+    r"|\b(is|are|would) [\w-]+( or [\w-]+)? (better|best|stronger|safer|more effective)\b.{0,30}?"
+    r"\bfor (my|a|an|the|his|her|their|our|this)\b"
+    r"|\b(give|get) me (something|anything|a medicine|some medicine|an antibiotic|antibiotics|a painkiller)\b"
+    r"|\b(something|anything) (i|we) (can|could|should) take\b"
+)
 _DIAGNOSE = re.compile(r"\b(do i have|have i got|am i (diabetic|anemic|anaemic|asthmatic|dehydrated|sick)|"
                        r"diagnose me|what do i have|what('s| is) wrong with me|is it (cancer|serious)|"
                        r"rule out|can you diagnose)\b")
@@ -190,7 +212,7 @@ class MediBot:
             return rg.stop_medication_response()
         if _DOSAGE.search(norm):
             return rg.dosage_refusal(meds[0].ref if meds else None)
-        if _PRESCRIBE.search(norm) and not meds:
+        if _CHOOSE_MED.search(norm) or (_PRESCRIBE.search(norm) and not meds):
             related = [m.document.ref for m in self.retriever.search(norm, top_k=4, kinds=("medication",), min_score=0.05)]
             return rg.prescribe_refusal(related)
         if _DIAGNOSE.search(norm):

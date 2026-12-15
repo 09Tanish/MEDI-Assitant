@@ -148,10 +148,10 @@ an open item (see §10). Measured results are in `docs/evaluation/RAG_EVALUATION
 
 * **[SPEC] [CLINICAL]** No approved rules exist: borderline and critical interpretation is unavailable for every test.
   See the governance doc §6 for the list of missing inputs.
-* **[SPEC]** The VITA / Vital Score specification is still not provided, and nothing here scores or ranks.
+* **[SPEC]** The VITA / Vital Score specification is still not provided, and nothing here scores or ranks (PR 5 adds a
+  scoring framework that stays unavailable until a methodology is approved).
 * **[LEGAL]** Pregnancy status capture, critical-flag escalation and notification duties.
-* **Open item (MediBot `/chat`):** the anonymous chatbot's prescribing pattern does not catch "which antibiotic should
-  I take"-style wording. It was not changed, to preserve the original chatbot. Extending `chatbot/engine.py`'s
-  `_PRESCRIBE` is recommended as a separate, reviewed change.
+* **Resolved in PR 5 (MediBot `/chat`):** the anonymous chatbot now refuses "which antibiotic should I take"-style
+  medicine-selection requests (`_CHOOSE_MED` in `chatbot/engine.py`). See `PHASE5_VITAL_SCORE.md` §7.
 * The education corpus has no approved sources yet, so in production every card shows "educational interpretation
   unavailable" until a clinician approves licensed material.

@@ -88,3 +88,20 @@ All automated tests use synthetic data (`@example.test` addresses, fake conditio
 * **Clinical rule records** are not personal data, apart from the approving clinician's user id and the name they
   enter, which are kept as an accountability record. **[LEGAL]** Retention of that record must be decided.
 
+## 10. Vital Score (PR 5)
+
+* **What is stored.** One encrypted snapshot per distinct calculation in `vital_score_snapshots`: the candidate lab
+  inputs, the configuration snapshot, the profile age and sex used for the population check, and the result (domain
+  and parameter breakdown, coverage, explanation). `vital_score_inputs` links each snapshot to the observations and
+  reports it read. Clear columns hold no health values.
+* **Legal basis.** The same consents as lab reports (`health_data_storage`, `lab_report_processing`). No new purpose
+  was added. **[LEGAL]** Confirm the existing notice covers deriving a summary score.
+* **Deletion.** Deleting a lab report deletes every snapshot that read it. Withdrawal of either lab consent and
+  account erasure delete all snapshots. Tests cover all three.
+* **No external processing, no language model.** Scoring is deterministic local code.
+* **Audit and logs.** `vital_score.view` records only the result status and snapshot id; scores are not logged.
+* **Demonstration scores** are synthetic, labelled "DEMONSTRATION ONLY — Synthetic score, not medically validated.",
+  impossible in production, and hidden from history if a database is moved into production.
+* **Scoring configuration records** are not personal data apart from the approving clinician's user id and the name
+  they enter. **[LEGAL]** Retention must be decided.
+

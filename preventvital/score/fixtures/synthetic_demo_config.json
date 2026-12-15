@@ -1,0 +1,317 @@
+{
+  "formula_id": "synthetic-demo-vital-score",
+  "version": 1,
+  "title": "SYNTHETIC demonstration formula (not medically validated)",
+  "synthetic": true,
+  "population": {
+    "description": "Synthetic demonstration population (any adult or child; no clinical meaning)"
+  },
+  "scale": {
+    "min": "0",
+    "max": "100",
+    "decimal_places": 1
+  },
+  "domains": [
+    {
+      "id": "metabolic",
+      "label": "Metabolic health (proposed domain)",
+      "weight": "1"
+    },
+    {
+      "id": "heart",
+      "label": "Heart health (proposed domain)",
+      "weight": "1"
+    },
+    {
+      "id": "liver_kidney",
+      "label": "Liver and kidney health (proposed domain)",
+      "weight": "1"
+    },
+    {
+      "id": "nutrition",
+      "label": "Nutrition (proposed domain)",
+      "weight": "1"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "p_hba1c",
+      "domain": "metabolic",
+      "test_id": "hba1c",
+      "unit": "%",
+      "weight": "1",
+      "normalization": {
+        "method": "piecewise_linear",
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "10",
+            "100"
+          ]
+        ],
+        "outside_range": "clamp"
+      }
+    },
+    {
+      "id": "p_glucose",
+      "domain": "metabolic",
+      "test_id": "glucose_fasting",
+      "unit": "mg/dL",
+      "weight": "1",
+      "normalization": {
+        "method": "piecewise_linear",
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "200",
+            "100"
+          ]
+        ],
+        "outside_range": "clamp"
+      }
+    },
+    {
+      "id": "p_chol_total",
+      "domain": "heart",
+      "test_id": "cholesterol_total",
+      "unit": "mg/dL",
+      "weight": "1",
+      "normalization": {
+        "method": "piecewise_linear",
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "400",
+            "100"
+          ]
+        ],
+        "outside_range": "clamp"
+      }
+    },
+    {
+      "id": "p_ldl",
+      "domain": "heart",
+      "test_id": "ldl_cholesterol",
+      "unit": "mg/dL",
+      "weight": "1",
+      "normalization": {
+        "method": "piecewise_linear",
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "200",
+            "100"
+          ]
+        ],
+        "outside_range": "clamp"
+      }
+    },
+    {
+      "id": "p_hdl",
+      "domain": "heart",
+      "test_id": "hdl_cholesterol",
+      "unit": "mg/dL",
+      "weight": "1",
+      "normalization": {
+        "method": "piecewise_linear",
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "100",
+            "100"
+          ]
+        ],
+        "outside_range": "clamp"
+      }
+    },
+    {
+      "id": "p_trig",
+      "domain": "heart",
+      "test_id": "triglycerides",
+      "unit": "mg/dL",
+      "weight": "1",
+      "normalization": {
+        "method": "piecewise_linear",
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "400",
+            "100"
+          ]
+        ],
+        "outside_range": "clamp"
+      }
+    },
+    {
+      "id": "p_creatinine",
+      "domain": "liver_kidney",
+      "test_id": "creatinine",
+      "unit": "mg/dL",
+      "weight": "1",
+      "normalization": {
+        "method": "piecewise_linear",
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "2",
+            "100"
+          ]
+        ],
+        "outside_range": "clamp"
+      }
+    },
+    {
+      "id": "p_alt",
+      "domain": "liver_kidney",
+      "test_id": "alt",
+      "unit": "U/L",
+      "weight": "1",
+      "normalization": {
+        "method": "piecewise_linear",
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "100",
+            "100"
+          ]
+        ],
+        "outside_range": "clamp"
+      }
+    },
+    {
+      "id": "p_ast",
+      "domain": "liver_kidney",
+      "test_id": "ast",
+      "unit": "U/L",
+      "weight": "1",
+      "normalization": {
+        "method": "piecewise_linear",
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "100",
+            "100"
+          ]
+        ],
+        "outside_range": "clamp"
+      }
+    },
+    {
+      "id": "p_hemoglobin",
+      "domain": "nutrition",
+      "test_id": "hemoglobin",
+      "unit": "g/dL",
+      "weight": "1",
+      "normalization": {
+        "method": "piecewise_linear",
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "20",
+            "100"
+          ]
+        ],
+        "outside_range": "clamp"
+      }
+    },
+    {
+      "id": "p_vitd",
+      "domain": "nutrition",
+      "test_id": "vitamin_d_25oh",
+      "unit": "ng/mL",
+      "weight": "1",
+      "normalization": {
+        "method": "piecewise_linear",
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "100",
+            "100"
+          ]
+        ],
+        "outside_range": "clamp"
+      }
+    },
+    {
+      "id": "p_b12",
+      "domain": "nutrition",
+      "test_id": "vitamin_b12",
+      "unit": "pg/mL",
+      "weight": "1",
+      "normalization": {
+        "method": "piecewise_linear",
+        "points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1000",
+            "100"
+          ]
+        ],
+        "outside_range": "clamp"
+      }
+    }
+  ],
+  "missing_data": {
+    "policy": "exclude_and_renormalize",
+    "min_domain_coverage": "0.5",
+    "min_overall_coverage": "0.25",
+    "min_scored_domains": 1
+  },
+  "recency": {
+    "policy": "latest_within_window",
+    "max_age_days": 365
+  },
+  "confidence": {
+    "method": "weighted_input_coverage",
+    "bands": []
+  },
+  "clinical_references": [
+    {
+      "title": "Synthetic fixture: not a clinical source",
+      "organization": "PreventVital test suite"
+    }
+  ],
+  "limitations": [
+    "DEMONSTRATION ONLY: every weight, normalisation point, coverage minimum and recency window in this file is arbitrary.",
+    "Each parameter is mapped linearly from 0 to an arbitrary round number. A higher synthetic score does not mean better health.",
+    "The Lifestyle domain is omitted: no lifestyle data source exists in this phase."
+  ],
+  "effective_date": "2026-01-01",
+  "notes": "Equal weights everywhere are a placeholder, not a clinical choice. Never usable in production."
+}

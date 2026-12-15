@@ -109,9 +109,20 @@ Models in `preventvital/knowledge/models.py`. These tables hold reference docume
 ### `lab_interpretations` (OwnedMixin, encrypted)
 `id` PK; `user_id` → users (CASCADE); `observation_id` → lab_observations (CASCADE); `report_id` → lab_reports (CASCADE, indexed); `status` CHECK `current`/`superseded`; `engine_version`; `input_fingerprint` (keyed HMAC of engine version, input, population and rule checksums); `result_state`; `record` **EncryptedJSON** (inputs snapshot, population used, rule versions and snapshots, refused rule codes, result, range used, evidence chunk ids, limitations); `calculated_at`. Index `(observation_id, status)`. Rows are erased on report deletion (cascade), `lab_report_processing` / `health_data_storage` withdrawal and account erasure.
 
+## Revision 0006: Vital Score (PR 5)
+
+### `scoring_configs` (not patient data: not owned, not encrypted)
+`id` PK; `formula_id` String(80), indexed; `version`; UNIQUE `(formula_id, version)`; `synthetic` Boolean; `config` JSON (validated configuration, verbatim) and `checksum` (SHA-256); `effective_date`, `expiry_date` Date; `status` CHECK `draft`/`approved`/`retired`/`rejected`/`demo_active` (indexed); `created_by`, `created_at`; `approver_user_id`, `approver_name`, `approval_date`, `review_note` (written only by the clinician review endpoint); `retired_at`, `retired_by`. User ids have no FK so the governance trail survives account erasure. `demo_active` is reachable only for synthetic rows, only outside production.
+
+### `vital_score_snapshots` (OwnedMixin, encrypted)
+`id` PK; `user_id` → users (CASCADE); `status` CHECK `current`/`superseded`; `score_status` (engine result state); `formula_id`, `formula_version`, `config_checksum`, `synthetic`; `engine_version`; `input_fingerprint` (keyed HMAC); `record` **EncryptedJSON** (candidate inputs, configuration snapshot, population used, full result with domain breakdown, parameter contributions, coverage, explanation); `calculated_at`. Index `(user_id, status)`.
+
+### `vital_score_inputs` (OwnedMixin)
+`id` PK; `user_id` → users (CASCADE); `snapshot_id` → vital_score_snapshots (CASCADE); `observation_id` → lab_observations (CASCADE); `report_id` → lab_reports (CASCADE); UNIQUE `(snapshot_id, observation_id)`. Used to delete every snapshot derived from a report when the report is deleted. Snapshots and links are also erased on `lab_report_processing` / `health_data_storage` withdrawal and account erasure.
+
 ## Extension points for later phases (not created yet)
 
-Future patient-owned tables (`vital_scores`, `risk_flags`, `program_enrollments`, `assistant_memory`, account-linked conversations) must:
+Future patient-owned tables (`risk_flags`, `program_enrollments`, `assistant_memory`, account-linked conversations) must:
 
 1. inherit `OwnedMixin` (adds `user_id` → users, CASCADE, indexed);
 2. be read only through `owned_query()` / `get_owned_or_404()`;
