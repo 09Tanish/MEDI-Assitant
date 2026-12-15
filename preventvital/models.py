@@ -192,3 +192,4 @@ from .labs import models as _lab_models  # noqa: E402,F401
 from .knowledge import models as _knowledge_models  # noqa: E402,F401
 from .clinical import models as _clinical_models  # noqa: E402,F401
 from .interpretation import models as _interpretation_models  # noqa: E402,F401
+from .score import models as _score_models  # noqa: E402,F401

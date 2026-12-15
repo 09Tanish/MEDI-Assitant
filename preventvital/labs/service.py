@@ -471,10 +471,22 @@ def confirmed_history(s: Session, user_id: str, test_id: str | None = None,
 
 
 # ----------------------------------------------------------------- deletion
+# Functions (session, report) called when a report is deleted, before its observations are removed,
+# so later engines can remove results derived from it (PR 5: Vital Score snapshots).
+_REPORT_DELETION_HOOKS: list = []
+
+
+def on_report_deletion(fn):
+    _REPORT_DELETION_HOOKS.append(fn)
+    return fn
+
+
 def delete_report(s: Session, report: LabReport) -> None:
-    """User deletion: remove file, observations and history; keep a content-free tombstone."""
+    """User deletion: remove file, observations, history and derived results; keep a content-free tombstone."""
     if report.status == "deleted":
         return
+    for hook in _REPORT_DELETION_HOOKS:
+        hook(s, report)
     keys = [report.storage_key]
     s.execute(delete(LabRevision).where(LabRevision.report_id == report.id))
     report.observations.clear()

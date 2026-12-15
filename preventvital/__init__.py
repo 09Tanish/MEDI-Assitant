@@ -53,6 +53,11 @@ def _register_pages(app: Flask) -> None:
         # Static shell; questions go to /api/v1/knowledge/ask from static/js/knowledge.js.
         return render_template("knowledge.html")
 
+    @app.get("/vital-score")
+    def vital_score_page():
+        # Static shell; static/js/vital_score.js mounts the reusable score component from the authenticated API.
+        return render_template("vital_score.html")
+
 
 def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None = None,
                     overrides: dict | None = None) -> PreventVital:
@@ -67,6 +72,7 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     from .knowledge import api as _knowledge_api  # noqa: F401  (registers /api/v1/knowledge routes; no index work)
     from .clinical import api as _clinical_api  # noqa: F401  (clinical rule readiness and governance routes)
     from .interpretation import api as _interp_api  # noqa: F401  (interpretation, cards, trends; erasure handlers)
+    from .score import api as _score_api  # noqa: F401  (Vital Score, governance; deletion and erasure handlers)
     from .core.security import init_security
 
     db = Database(cfg["DATABASE_URL"])

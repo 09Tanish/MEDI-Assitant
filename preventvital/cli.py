@@ -10,6 +10,7 @@ Operator commands:  flask --app app preventvital <command>
   generate-key        print a new random data encryption key
   knowledge ...       medical knowledge index: ingest, review, reindex, delete, health (see knowledge/cli.py)
   clinical ...        clinical rule configurations: import (as draft), list, readiness (see clinical/cli.py)
+  score ...           Vital Score configurations: import (as draft), list, readiness, demo-activate (non-production)
 """
 from __future__ import annotations
 
@@ -121,9 +122,11 @@ def rotate_lab_encryption() -> dict:
                     store.rotate(row.storage_key)
                     counts["files"] += 1
         from .interpretation.models import LabInterpretation
-        for row in s.scalars(select(LabInterpretation)):
-            flag_modified(row, "record")
-            counts["rows"] += 1
+        from .score.models import VitalScoreSnapshot
+        for model in (LabInterpretation, VitalScoreSnapshot):
+            for row in s.scalars(select(model)):
+                flag_modified(row, "record")
+                counts["rows"] += 1
     audit.record("security.key_rotation", details={"rotated": counts["rows"] + counts["files"], "scope": "labs"})
     return counts
 
@@ -162,3 +165,7 @@ group.add_command(knowledge_group)
 from .clinical.cli import clinical_group  # noqa: E402
 
 group.add_command(clinical_group)
+
+from .score.cli import score_group  # noqa: E402
+
+group.add_command(score_group)
