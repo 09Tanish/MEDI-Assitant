@@ -112,7 +112,7 @@ Production start-up fails with a clear error if a required secret is missing.
 ## 8. Test results (measured on 2026-12-15, Python 3.13)
 
 * Default run: **150 passed, 1 skipped**. The 67 original tests pass unchanged, and 83 of the 84 new foundation tests run.
-* With `PREVENTVITAL_TEST_POSTGRES_URL` pointing at a disposable local PostgreSQL 16: **151 passed, 0 skipped**. The extra test covers upgrade, model and migration parity, the append-only trigger, downgrade and re-upgrade on PostgreSQL. The register → consent → profile → cross-user → delete flow was also run manually against PostgreSQL. CI is configured to run the same test against a `postgres:16` service, but it has not run yet, so its result is not known.
+* With `PREVENTVITAL_TEST_POSTGRES_URL` pointing at a disposable local PostgreSQL 16: **151 passed, 0 skipped**. The extra test covers upgrade, model and migration parity, the append-only trigger, downgrade and re-upgrade on PostgreSQL. The register → consent → profile → cross-user → delete flow was also run manually against PostgreSQL. GitHub Actions CI (Python 3.12 + `postgres:16` service) on commit `1148f24`: **151 passed**.
 * Only change to existing test files: `tests/conftest.py` sets `PREVENTVITAL_ENV=testing` and clears database or key variables, so tests never use real configuration.
 
 ## 9. Assumptions
