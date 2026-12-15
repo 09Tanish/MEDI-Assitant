@@ -228,7 +228,10 @@ The misses:
 * `test_evaluation.py`: the committed samples match the generator; metrics are well formed.
 * `tests/foundation/test_migrations.py`: now expects revision 0003, checks lab tables, the 0003→0002 downgrade, and model/migration parity including lab models (SQLite always, PostgreSQL in CI).
 
-Results are recorded in the PR description.
+Results:
+* Local (Python 3.13, Tesseract 5.3.4): 221 passed, 1 skipped (PostgreSQL test, no URL); with a disposable PostgreSQL 16: 222 passed.
+* GitHub Actions (Python 3.12, postgres:16 service, Tesseract 5.5.0): **222 passed** on both the push and pull_request runs of commit `a8e0bac`.
+* The lab workflow was also run end to end against PostgreSQL and in headless Chromium on the `/labs` page.
 
 ## 11. Open items
 
