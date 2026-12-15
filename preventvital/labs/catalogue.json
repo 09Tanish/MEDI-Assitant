@@ -1,0 +1,205 @@
+{
+  "version": "0.1.0",
+  "review": {
+    "status": "PENDING_REVIEW",
+    "loinc": "LOINC codes were entered from the author's knowledge of the LOINC table and have NOT yet been checked against an official LOINC release. A terminology reviewer must verify each code (https://loinc.org) and record the release version before production use.",
+    "conversions": "Unit conversion factors are derived from molar masses / published equivalences (noted per entry). A clinical biochemist must verify them before converted values are shown to users or used by any engine.",
+    "thresholds": "This catalogue contains NO reference ranges, clinical bands or critical values. Interpretation is out of scope until clinically approved rules exist."
+  },
+  "units": {
+    "%": ["%", "percent"],
+    "mmol/mol": ["mmol/mol"],
+    "mg/dL": ["mg/dl", "mg%", "mg/100ml"],
+    "mmol/L": ["mmol/l"],
+    "g/dL": ["g/dl", "gm/dl", "gms/dl", "gm%", "g%"],
+    "g/L": ["g/l"],
+    "µmol/L": ["umol/l", "micromol/l"],
+    "U/L": ["u/l", "iu/l", "units/l"],
+    "µkat/L": ["ukat/l"],
+    "µIU/mL": ["uiu/ml", "microiu/ml", "miu/l", "uu/ml", "ulu/ml"],
+    "ng/mL": ["ng/ml"],
+    "nmol/L": ["nmol/l"],
+    "pg/mL": ["pg/ml"],
+    "pmol/L": ["pmol/l"],
+    "mEq/L": ["meq/l"],
+    "IU/mL": ["iu/ml"],
+    "fL": ["fl"],
+    "pg": ["pg"],
+    "mm/hr": ["mm/hr", "mm/h", "mm/1sthr"],
+    "10^3/µL": ["10^3/ul", "x10^3/ul", "thou/ul", "10^3/cumm"],
+    "10^6/µL": ["10^6/ul", "x10^6/ul", "mill/ul", "million/ul", "10^6/cumm"],
+    "/cumm": ["/cumm", "cells/cumm", "/ul", "cells/ul"]
+  },
+  "tests": [
+    {
+      "id": "hba1c",
+      "name": "HbA1c (glycated haemoglobin)",
+      "aliases": ["HbA1c", "Hb A1c", "HbA1C", "A1C", "Glycated Hemoglobin", "Glycated Haemoglobin",
+                  "Glycosylated Hemoglobin", "Glycosylated Haemoglobin", "Hemoglobin A1c", "Haemoglobin A1c",
+                  "Glycated Hb", "Glycosylated Hb"],
+      "loinc": "4548-4",
+      "loinc_display": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "canonical_unit": "%",
+      "units": {
+        "%": {"factor": 1},
+        "mmol/mol": {"factor": 0.09148, "offset": 2.152, "basis": "IFCC-NGSP master equation: NGSP% = 0.09148 x IFCC + 2.152"}
+      }
+    },
+    {
+      "id": "glucose_fasting",
+      "name": "Fasting plasma glucose",
+      "aliases": ["Fasting Glucose", "Fasting Blood Glucose", "Fasting Blood Sugar", "Fasting Plasma Glucose",
+                  "Glucose Fasting", "Glucose, Fasting", "Glucose (Fasting)", "Blood Sugar Fasting", "Blood Glucose Fasting",
+                  "Plasma Glucose Fasting", "FBS", "FBG", "FPG"],
+      "loinc": "1558-6",
+      "loinc_display": "Fasting glucose [Mass/volume] in Serum or Plasma",
+      "canonical_unit": "mg/dL",
+      "units": {
+        "mg/dL": {"factor": 1},
+        "mmol/L": {"factor": 18.016, "basis": "glucose molar mass 180.16 g/mol"}
+      }
+    },
+    {
+      "id": "cholesterol_total",
+      "name": "Total cholesterol",
+      "aliases": ["Total Cholesterol", "Cholesterol Total", "Cholesterol, Total", "Serum Cholesterol", "Cholesterol"],
+      "loinc": "2093-3",
+      "loinc_display": "Cholesterol [Mass/volume] in Serum or Plasma",
+      "canonical_unit": "mg/dL",
+      "units": {
+        "mg/dL": {"factor": 1},
+        "mmol/L": {"factor": 38.67, "basis": "cholesterol molar mass 386.65 g/mol"}
+      }
+    },
+    {
+      "id": "ldl_cholesterol",
+      "name": "LDL cholesterol",
+      "aliases": ["LDL Cholesterol", "LDL-Cholesterol", "LDL-C", "LDL", "Low Density Lipoprotein",
+                  "Low Density Lipoprotein Cholesterol", "Cholesterol LDL", "LDL Cholesterol Direct",
+                  "LDL Cholesterol (Calculated)", "Direct LDL"],
+      "loinc": null,
+      "loinc_note": "LOINC depends on the method: directly measured (e.g. 2089-1) or calculated (e.g. 13457-7). Left unmapped until the method is captured.",
+      "canonical_unit": "mg/dL",
+      "units": {
+        "mg/dL": {"factor": 1},
+        "mmol/L": {"factor": 38.67, "basis": "cholesterol molar mass 386.65 g/mol"}
+      }
+    },
+    {
+      "id": "hdl_cholesterol",
+      "name": "HDL cholesterol",
+      "aliases": ["HDL Cholesterol", "HDL-Cholesterol", "HDL-C", "HDL", "High Density Lipoprotein",
+                  "High Density Lipoprotein Cholesterol", "Cholesterol HDL", "HDL Cholesterol Direct"],
+      "loinc": "2085-9",
+      "loinc_display": "Cholesterol in HDL [Mass/volume] in Serum or Plasma",
+      "canonical_unit": "mg/dL",
+      "units": {
+        "mg/dL": {"factor": 1},
+        "mmol/L": {"factor": 38.67, "basis": "cholesterol molar mass 386.65 g/mol"}
+      }
+    },
+    {
+      "id": "triglycerides",
+      "name": "Triglycerides",
+      "aliases": ["Triglycerides", "Triglyceride", "Serum Triglycerides", "TG", "TGL"],
+      "loinc": "2571-8",
+      "loinc_display": "Triglyceride [Mass/volume] in Serum or Plasma",
+      "canonical_unit": "mg/dL",
+      "units": {
+        "mg/dL": {"factor": 1},
+        "mmol/L": {"factor": 88.57, "basis": "triolein molar mass 885.7 g/mol (laboratory convention)"}
+      }
+    },
+    {
+      "id": "hemoglobin",
+      "name": "Haemoglobin",
+      "aliases": ["Hemoglobin", "Haemoglobin", "Hb", "Hgb", "HGB", "Hemoglobin (Hb)", "Haemoglobin (Hb)"],
+      "loinc": "718-7",
+      "loinc_display": "Hemoglobin [Mass/volume] in Blood",
+      "canonical_unit": "g/dL",
+      "units": {
+        "g/dL": {"factor": 1},
+        "g/L": {"factor": 0.1, "basis": "1 g/dL = 10 g/L"}
+      }
+    },
+    {
+      "id": "creatinine",
+      "name": "Creatinine (serum)",
+      "aliases": ["Creatinine", "Serum Creatinine", "Creatinine, Serum", "Creatinine Serum", "S. Creatinine",
+                  "S Creatinine", "Creatinine (Serum)"],
+      "loinc": "2160-0",
+      "loinc_display": "Creatinine [Mass/volume] in Serum or Plasma",
+      "canonical_unit": "mg/dL",
+      "units": {
+        "mg/dL": {"factor": 1},
+        "µmol/L": {"factor": 0.011312, "basis": "creatinine molar mass 113.12 g/mol (1 mg/dL = 88.4 µmol/L)"}
+      }
+    },
+    {
+      "id": "alt",
+      "name": "ALT (SGPT)",
+      "aliases": ["ALT", "SGPT", "ALT (SGPT)", "SGPT (ALT)", "ALT/SGPT", "SGPT/ALT", "Alanine Aminotransferase",
+                  "Alanine Transaminase", "Alanine Aminotransferase (ALT)"],
+      "loinc": "1742-6",
+      "loinc_display": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "canonical_unit": "U/L",
+      "units": {
+        "U/L": {"factor": 1},
+        "µkat/L": {"factor": 60, "basis": "1 µkat/L = 60 U/L"}
+      }
+    },
+    {
+      "id": "ast",
+      "name": "AST (SGOT)",
+      "aliases": ["AST", "SGOT", "AST (SGOT)", "SGOT (AST)", "AST/SGOT", "SGOT/AST", "Aspartate Aminotransferase",
+                  "Aspartate Transaminase", "Aspartate Aminotransferase (AST)"],
+      "loinc": "1920-8",
+      "loinc_display": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "canonical_unit": "U/L",
+      "units": {
+        "U/L": {"factor": 1},
+        "µkat/L": {"factor": 60, "basis": "1 µkat/L = 60 U/L"}
+      }
+    },
+    {
+      "id": "tsh",
+      "name": "TSH (thyroid stimulating hormone)",
+      "aliases": ["TSH", "Thyroid Stimulating Hormone", "TSH (Ultrasensitive)", "Ultrasensitive TSH", "TSH Ultrasensitive",
+                  "Thyrotropin", "TSH 3rd Generation", "Serum TSH"],
+      "loinc": "3016-3",
+      "loinc_display": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "canonical_unit": "µIU/mL",
+      "units": {
+        "µIU/mL": {"factor": 1, "basis": "µIU/mL and mIU/L are numerically identical"}
+      }
+    },
+    {
+      "id": "vitamin_d_25oh",
+      "name": "Vitamin D (25-hydroxy, total)",
+      "aliases": ["25-OH Vitamin D", "25 OH Vitamin D", "25(OH) Vitamin D", "25-Hydroxy Vitamin D", "25-Hydroxyvitamin D",
+                  "Vitamin D (25-OH)", "Vitamin D 25-OH", "Vitamin D Total", "Total Vitamin D", "25-OH Vit D",
+                  {"alias": "Vitamin D", "confidence": 0.85, "note": "Bare 'Vitamin D' usually means total 25-OH vitamin D; confirm on the report."},
+                  {"alias": "Vit D", "confidence": 0.85, "note": "Bare 'Vit D' usually means total 25-OH vitamin D; confirm on the report."}],
+      "loinc": "62292-8",
+      "loinc_display": "25-Hydroxyvitamin D2+D3 [Mass/volume] in Serum or Plasma",
+      "canonical_unit": "ng/mL",
+      "units": {
+        "ng/mL": {"factor": 1},
+        "nmol/L": {"factor": 0.4006, "basis": "25-OH vitamin D molar mass 400.6 g/mol (1 ng/mL = 2.496 nmol/L)"}
+      }
+    },
+    {
+      "id": "vitamin_b12",
+      "name": "Vitamin B12 (cobalamin)",
+      "aliases": ["Vitamin B12", "Vitamin B-12", "Vit B12", "Vit. B12", "Serum B12", "Serum Vitamin B12", "Cobalamin",
+                  "Cyanocobalamin", "B12"],
+      "loinc": "2132-9",
+      "loinc_display": "Cobalamin (Vitamin B12) [Mass/volume] in Serum or Plasma",
+      "canonical_unit": "pg/mL",
+      "units": {
+        "pg/mL": {"factor": 1},
+        "pmol/L": {"factor": 1.3554, "basis": "cyanocobalamin molar mass 1355.4 g/mol"}
+      }
+    }
+  ]
+}

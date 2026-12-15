@@ -1,10 +1,11 @@
 """
 PreventVital foundation data model.
 
-Only account, consent, audit and deletion structures live here. Clinical data
-(lab reports, observations, scores, risk flags, programs) is deliberately NOT
-modelled yet. Future patient-owned tables must use `OwnedMixin` so that every
-query can be filtered by owner (see preventvital/core/authz.py).
+Account, consent, audit and deletion structures live here; lab report tables live
+in preventvital/labs/models.py and are registered at the bottom of this module.
+Other clinical data (scores, risk flags, programs) is deliberately NOT modelled
+yet. Future patient-owned tables must use `OwnedMixin` so that every query can
+be filtered by owner (see preventvital/core/authz.py).
 
 Any change here needs an Alembic migration; tests/foundation/test_migrations.py
 fails if the models and migrations drift apart.
@@ -183,3 +184,8 @@ class DataDeletionRequest(Base):
 @event.listens_for(AuditEvent, "before_delete")
 def _audit_is_append_only(*_args):
     raise PermissionError("audit_events is append-only")
+
+
+# Feature-module tables share this metadata; importing them here keeps Alembic
+# autogenerate and the migration parity test aware of every table.
+from .labs import models as _lab_models  # noqa: E402,F401

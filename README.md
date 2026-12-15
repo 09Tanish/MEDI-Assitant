@@ -4,7 +4,7 @@ MediBot is an educational health-information assistant that runs **entirely on y
 
 > MediBot provides general health information and educational assistance. It is not a substitute for professional medical advice, diagnosis, or treatment.
 
-> **Project status.** This repository is being upgraded into the PreventVital preventive-health platform (VITA assistant, lab reports, Vital Score). **Phase 1 (this foundation) adds accounts, consent, encryption, audit logging and migrations only.** No lab processing, risk rules, scoring or personalised medical advice exists yet, and no clinical thresholds have been added. See `docs/architecture/PHASE0_AUDIT.md` and `docs/architecture/PHASE1_FOUNDATION.md`.
+> **Project status.** This repository is being upgraded into the PreventVital preventive-health platform (VITA assistant, lab reports, Vital Score). **Phase 1** added accounts, consent, encryption, audit logging and migrations. **Phase 2 (PR 2)** adds lab report intelligence: upload, local text/OCR extraction, structural validation, user review, correction and confirmation. No risk rules, scoring or personalised medical advice exist yet, and **no clinical thresholds or normal/abnormal classification** have been added. See `docs/architecture/PHASE0_AUDIT.md`, `PHASE1_FOUNDATION.md` and `PHASE2_LAB_INTELLIGENCE.md`.
 
 ---
 
@@ -20,6 +20,7 @@ MediBot is an educational health-information assistant that runs **entirely on y
 | **Privacy: accounts (new, opt-in)** | If you create an account, health information is stored **only after you give explicit consent** for that purpose (nothing is pre-selected). It is **encrypted** in the database. You can withdraw consent at any time (the covered data is then deleted) or delete your whole account. |
 | **User profile** | Optional: age, sex, allergies, conditions and medications. These are used only for general notes, such as an allergy warning on a medicine page or a note that older adults are at higher risk from flu. |
 | **Accounts and security (new)** | Registration, login, logout, password change and reset, Argon2id password hashing, server-side revocable sessions, CSRF protection, rate limiting, roles (patient, clinician, administrator), append-only audit log, security headers, HTTPS enforcement in production. API only for now; the account screens arrive with the dashboard phase. |
+| **Lab reports (new, sign-in + consent)** | Upload a PDF, JPG, PNG or HEIC report (≤ 20 MB) at **/labs**. Text is extracted **on the server** (PyMuPDF text and tables; Tesseract OCR for scans and photos); nothing is sent to external AI services. Results are mapped to a 13-test catalogue, units are recognised and converted with documented factors, and structural problems (missing values or units, unreadable numbers, duplicates, conflicts, low confidence, missing sample date) are flagged. **You** compare with the original, correct, and confirm; only confirmed results are kept as history. The lab's own printed flag is shown as printed; the app never decides whether a value is normal. Files and extracted values are encrypted. |
 | **Extras** | Medical FAQ, first-aid guide, medication lookup, health tips, conversation export (.txt), dark mode, voice input and read-aloud. |
 | **Optional local LLM** | Ollama can rephrase knowledge-base answers. It is off by default and safety-filtered. The app works fully without it. |
 
@@ -64,7 +65,22 @@ flask --app app preventvital create-admin --email admin@example.org   # password
 flask --app app preventvital generate-key                             # new data encryption key
 flask --app app preventvital rotate-encryption                        # re-encrypt with the newest key
 flask --app app preventvital process-deletions                        # run due account deletions
+flask --app app preventvital process-lab-reports                      # extract queued reports (if not processed inline)
 ```
+
+`rotate-encryption` also re-encrypts lab report columns and stored lab files.
+
+### Lab reports: system requirements
+
+OCR of scanned PDFs and photos needs the **Tesseract** engine (`apt install tesseract-ocr`, `brew install tesseract`, or the Windows installer). Text PDFs work without it; image uploads then fail with a clear `ocr_unavailable` message. Uploaded files are stored encrypted in `PREVENTVITAL_LAB_STORAGE_DIR` (default `database/lab_files/` in development). In production, lab uploads are disabled (HTTP 503) until that variable points at persistent storage.
+
+Synthetic sample reports and their labels are in `samples/lab_reports/` (regenerate with `python tools/lab_samples.py samples/lab_reports`). Field-level extraction metrics on them:
+
+```bash
+python tools/evaluate_lab_extraction.py
+```
+
+These samples are synthetic and cleanly rendered: the metrics are **not** an estimate of real-world accuracy.
 
 Administrator and clinician roles can only be assigned this way or by an administrator, never through public registration.
 
@@ -89,6 +105,7 @@ Tests use synthetic data only.
 | `PREVENTVITAL_PUBLIC_BASE_URL` | `http://127.0.0.1:5000` | Used in password-reset links |
 | `PREVENTVITAL_TRUSTED_PROXY_COUNT` | `0` (prod: `1`) | Reverse proxies trusted for `X-Forwarded-*` |
 | `PREVENTVITAL_DELETION_GRACE_SECONDS` | `0` | Delay before account erasure |
+| `PREVENTVITAL_LAB_STORAGE_DIR` | dev/test: `database/lab_files`; prod: unset (labs off) | Encrypted lab report files |
 | `MEDIBOT_HOST` / `MEDIBOT_PORT` | `127.0.0.1` / `5000` | Server address |
 | `MEDIBOT_SECRET_KEY` | auto-generated in `database/.secret_key` | Flask session signing key (required in production) |
 | `MEDIBOT_DEBUG` | `0` | Set to `1` for Flask debug mode (development only) |
@@ -173,10 +190,14 @@ medibot/
 │   ├── accounts/               passwords, sessions, reset, mail
 │   ├── consent/                consent purposes and ledger
 │   ├── privacy/                erasure and account deletion
+│   ├── labs/                   lab reports: files, textract (PDF/OCR), parser, catalogue, normalize, service, api
 │   └── api/                    /api/v1 endpoints
-├── migrations/                 Alembic migrations (0001 = existing chat tables, 0002 = foundation)
+├── templates/labs.html, static/js/labs.js   minimal lab review page (/labs)
+├── samples/lab_reports/        synthetic sample reports + labels
+├── tools/                      lab_samples.py (generator), evaluate_lab_extraction.py
+├── migrations/                 Alembic migrations (0001 chat tables, 0002 foundation, 0003 lab reports)
 ├── docs/                       architecture, security, privacy and schema documentation
-└── tests/                      chatbot tests + tests/foundation/ (accounts, consent, security, migrations)
+└── tests/                      chatbot tests, tests/foundation/ (accounts, consent, security, migrations), tests/labs/
 ```
 
 See `.env.example` for a complete template. Never commit real secrets.
@@ -213,7 +234,22 @@ See `.env.example` for a complete template. Never commit real secrets.
 | GET | `/api/v1/admin/users`, `/api/v1/admin/audit-events` | Administrators only |
 | PUT / DELETE | `/api/v1/admin/users/<id>/roles/<role>` | Administrators only |
 
-Full details: `docs/architecture/PHASE1_FOUNDATION.md`, `docs/database/SCHEMA.md`, `docs/security/THREAT_MODEL.md`, `docs/security/DATA_PRIVACY.md`.
+**Lab API (`/api/v1/labs`, new).** Requires sign-in and both `health_data_storage` and `lab_report_processing` consent (except DELETE).
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/labs/catalogue` | Supported tests, units, LOINC (where mapped) |
+| POST | `/labs/reports` | Upload one file (`multipart/form-data`, field `file`); extracted at once |
+| GET | `/labs/reports`, `/labs/reports/<id>`, `/labs/reports/<id>/status` | List, details, status |
+| GET | `/labs/reports/<id>/file` | The original file, to compare with the extracted values |
+| GET | `/labs/reports/<id>/observations`, `/labs/reports/<id>/revisions` | Extracted results; correction history |
+| PATCH | `/labs/reports/<id>/observations/<obs_id>` | Correct `test_id`, `printed_name`, `value`, `unit`, `reference_range` |
+| PATCH | `/labs/reports/<id>/metadata` | Correct `sample_date` (YYYY-MM-DD), `lab_name` |
+| POST | `/labs/reports/<id>/confirm` | `{"exclude": [obs_id, ...]}`; fails while required fixes remain |
+| DELETE | `/labs/reports/<id>` | Delete file, results and history |
+| GET | `/labs/observations[?test_id=]` | Confirmed results only |
+
+Full details: `docs/architecture/PHASE1_FOUNDATION.md`, `docs/architecture/PHASE2_LAB_INTELLIGENCE.md` (including the full lab API), `docs/database/SCHEMA.md`, `docs/security/THREAT_MODEL.md`, `docs/security/DATA_PRIVACY.md`.
 
 ---
 
@@ -235,4 +271,6 @@ To add a condition, append an object to `conditions` with the same fields (`id`,
 - **Read-aloud** uses the browser's speech synthesis and prefers on-device voices (`localService`), so it works offline on most systems.
 - Sessions are held in server memory and reset when the server restarts, unless saving is enabled.
 - The account foundation adds authentication, rate limiting, HTTPS enforcement and security headers, but it has **not** had an independent security review, penetration test or DPDP legal review. Do not describe it as production-grade or DPDP-compliant until those are done. Known gaps are listed in `docs/security/THREAT_MODEL.md`.
+- Lab extraction has been measured **only on synthetic reports**. There is no evidence yet for its accuracy on real reports; it needs a representative, consented evaluation set. Users must check every value against the original before confirming.
+- PyMuPDF is licensed under **AGPL-3.0** (or a commercial licence from Artifex). Offering it as a network service has licence obligations; get a licensing decision before production use. [LEGAL]
 - Bootstrap 5.3.3 and Bootstrap Icons 1.11.3 are bundled under their MIT licences (`static/vendor/*/LICENSE`).

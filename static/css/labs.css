@@ -1,0 +1,8 @@
+.labs-page { max-width: 1100px; }
+.labs-page .raw-cell { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8rem; color: #555; }
+.labs-page tr.blocking { background: #fff3cd; }
+.labs-page tr.rejected { opacity: .5; }
+.labs-page .warn-list { margin: 0; padding-left: 1rem; font-size: .78rem; }
+.labs-page .warn-list li.blocking { color: #842029; font-weight: 600; }
+.labs-page input.cell { min-width: 5rem; }
+.labs-page #obsBody select { min-width: 11rem; }

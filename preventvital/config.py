@@ -48,6 +48,7 @@ class BaseConfig:
         "reset_request": (5, 60 * 60),
         "reset_confirm_ip": (20, 60 * 60),
         "reauth_account": (10, 15 * 60),
+        "lab_upload": (20, 60 * 60),
     }
 
     # Account deletion grace period. 0 = erase immediately. [LEGAL] decision.
@@ -57,6 +58,18 @@ class BaseConfig:
     FORCE_HTTPS = False
     HSTS_SECONDS = 0
     TRUSTED_PROXY_COUNT = 0
+
+    # Laboratory reports (PR 2). Engineering limits, not clinical values.
+    LAB_STORAGE_DIR: str | None = None          # encrypted report files; None = labs disabled (production)
+    LAB_MAX_UPLOAD_BYTES = 20 * 1024 * 1024
+    LAB_MAX_PDF_PAGES = 20
+    LAB_MAX_IMAGE_PIXELS = 40_000_000           # decompression-bomb guard for images and rendered pages
+    LAB_MIN_IMAGE_SIDE = 200
+    LAB_OCR_DPI = 300
+    LAB_OCR_TIMEOUT_SECONDS = 60
+    LAB_LOW_CONFIDENCE = 0.80                   # extraction confidence below this needs attention
+    LAB_MAX_REPORTS_PER_USER = 500
+    LAB_PROCESS_INLINE = True                   # extract during the upload request
 
     # Mail transport for password-reset messages: none | console | memory | smtp
     MAIL_TRANSPORT = "none"
@@ -139,7 +152,17 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
     cfg["DELETION_GRACE_SECONDS"] = _env_int("PREVENTVITAL_DELETION_GRACE_SECONDS", cfg["DELETION_GRACE_SECONDS"])
     if os.environ.get("PREVENTVITAL_ALLOW_SQLITE") == "1":
         cfg["ALLOW_SQLITE"] = True
+    lab_dir = os.environ.get("PREVENTVITAL_LAB_STORAGE_DIR")
+    if lab_dir:
+        cfg["LAB_STORAGE_DIR"] = lab_dir
+    elif cfg["ENV_NAME"] != "production":
+        # Development/testing: next to the database file (git-ignored). Production must opt in explicitly.
+        base = Path(db_path).parent if db_path else BASE_DIR / "database"
+        cfg["LAB_STORAGE_DIR"] = str(base / "lab_files")
     if overrides:
+        overrides = dict(overrides)
+        if "RATE_LIMITS" in overrides:  # merge, so tests can override one limit
+            cfg["RATE_LIMITS"].update(overrides.pop("RATE_LIMITS"))
         cfg.update(overrides)
     validate_config(cfg)
     return cfg

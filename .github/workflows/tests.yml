@@ -26,6 +26,8 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+      - name: Install OCR engine (tesseract) for lab report tests
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng
       - run: pip install -r requirements.txt
       - name: Run tests (SQLite + PostgreSQL migrations)
         env:

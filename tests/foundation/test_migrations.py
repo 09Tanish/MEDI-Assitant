@@ -16,6 +16,7 @@ from preventvital.models import Base
 
 FOUNDATION_TABLES = {"users", "roles", "user_roles", "auth_sessions", "password_reset_tokens", "user_profiles",
                      "consent_records", "audit_events", "data_deletion_requests"}
+LAB_TABLES = {"lab_reports", "lab_extraction_jobs", "lab_observations", "lab_revisions"}   # migration 0003
 
 
 def _tables(url):
@@ -28,8 +29,8 @@ def _tables(url):
 
 def _check_upgrade_downgrade_cycle(url):
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0002"
-    assert FOUNDATION_TABLES | {"conversations", "messages"} <= _tables(url)
+    assert migrate.current_revision(url) == "0003"
+    assert FOUNDATION_TABLES | LAB_TABLES | {"conversations", "messages"} <= _tables(url)
     engine = create_engine(url)
     with engine.connect() as conn:
         roles = conn.execute(text("SELECT name FROM roles ORDER BY id")).scalars().all()
@@ -40,11 +41,14 @@ def _check_upgrade_downgrade_cycle(url):
                                                                          "idx_conv_owner", "idx_msg_conv"})]
         assert diff == [], f"models and migrations differ: {diff}"
     engine.dispose()
+    migrate.downgrade(url, "0002")
+    assert not (LAB_TABLES & _tables(url)) and FOUNDATION_TABLES <= _tables(url)
+    migrate.upgrade(url)
     migrate.downgrade(url, "0001")
     assert not (FOUNDATION_TABLES & _tables(url))
     assert {"conversations", "messages"} <= _tables(url)
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0002"
+    assert migrate.current_revision(url) == "0003"
 
 
 def test_fresh_sqlite_upgrade_downgrade(tmp_path):
@@ -61,7 +65,7 @@ def test_legacy_medibot_database_is_preserved(tmp_path):
 
     url = f"sqlite:///{path}"
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0002"
+    assert migrate.current_revision(url) == "0003"
     con = sqlite3.connect(path)
     assert con.execute("SELECT title FROM conversations").fetchall() == [("Saved chat",)]
     assert con.execute("SELECT COUNT(*) FROM messages").fetchone() == (2,)
@@ -83,7 +87,7 @@ def test_migration_is_idempotent(tmp_path):
     url = f"sqlite:///{tmp_path / 'twice.db'}"
     migrate.upgrade(url)
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0002"
+    assert migrate.current_revision(url) == "0003"
 
 
 POSTGRES_URL = os.environ.get("PREVENTVITAL_TEST_POSTGRES_URL")

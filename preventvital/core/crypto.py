@@ -70,6 +70,21 @@ class KeyRing:
     def rotate(self, ciphertext: str) -> str:
         return PREFIX + self._fernet.rotate(ciphertext[len(PREFIX):].encode("ascii")).decode("ascii")
 
+    # Whole files (e.g. uploaded lab reports). Stored as b"pv1:" + Fernet token.
+    def encrypt_bytes(self, data: bytes) -> bytes:
+        return PREFIX.encode() + self._fernet.encrypt(data)
+
+    def decrypt_bytes(self, blob: bytes) -> bytes:
+        if not blob.startswith(PREFIX.encode()):
+            raise EncryptionError("Value is not PreventVital ciphertext")
+        try:
+            return self._fernet.decrypt(blob[len(PREFIX):])
+        except InvalidToken as exc:
+            raise EncryptionError("Cannot decrypt file: wrong or missing key") from exc
+
+    def rotate_bytes(self, blob: bytes) -> bytes:
+        return PREFIX.encode() + self._fernet.rotate(blob[len(PREFIX):])
+
 
 _lock = threading.Lock()
 _active: KeyRing | None = None

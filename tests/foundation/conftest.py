@@ -44,6 +44,9 @@ class Api:
     def put(self, path, json=None, **kw):
         return self._call("PUT", path, json=json, **kw)
 
+    def patch(self, path, json=None, **kw):
+        return self._call("PATCH", path, json=json, **kw)
+
     def delete(self, path, json=None, **kw):
         return self._call("DELETE", path, json=json, **kw)
 

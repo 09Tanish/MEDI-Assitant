@@ -1,0 +1,503 @@
+"""
+Lab report workflow: upload -> processing -> review -> correction -> confirmation -> deletion.
+
+State machine (LabReport.status):
+    uploaded -> processing -> review_required -> confirmed
+                         \\-> failed
+    any state -> deleted (tombstone: encrypted fields cleared, observations and file removed)
+
+Rules enforced here:
+  * lab_report_processing AND health_data_storage consent are required to upload, process,
+    view, correct or confirm. Deleting never needs consent.
+  * Raw extracted values are never modified. Corrections are stored separately and every
+    change is recorded as a LabRevision.
+  * Confirmation requires a sample date, at least one included observation and no blocking
+    warning on any included observation. Only confirmed observations are returned by
+    `confirmed_history`, which is the only interface later engines may use.
+  * Nothing here classifies values as normal/abnormal. `printed_flag` is the lab's own flag.
+  * No report content is logged or audited; audit details are ids, counts and codes only.
+"""
+from __future__ import annotations
+
+import hashlib
+import hmac
+import logging
+from datetime import date
+
+from flask import current_app
+from sqlalchemy import delete, func, select
+from sqlalchemy.orm import Session
+
+from ..consent import service as consent
+from ..core import audit
+from ..core.db import utcnow
+from ..core.errors import ApiError
+from ..privacy.erasure import on_account_erasure
+from .catalogue import get_catalogue
+from .files import EncryptedFileStore, UploadRejected, inspect_upload
+from .models import LabExtractionJob, LabObservation, LabReport, LabRevision
+from .normalize import (REPORT_WARNINGS, WARNINGS, ObservationResult, blocking, cross_check, normalize,
+                        report_warnings)
+from .pipeline import EXTRACTOR_VERSION, run_extraction
+from .schemas import (ConfirmedObservation, MetadataCorrection, ObservationCorrection, RawObservation,
+                      ReportMetadata)
+from .textract import ExtractionFailed
+
+log = logging.getLogger(__name__)
+
+REQUIRED_CONSENTS = ("health_data_storage", "lab_report_processing")
+EDITABLE_STATES = ("review_required",)
+FAILURE_MESSAGES = {
+    "ocr_unavailable": "Text recognition is not available on this server, so scanned pages and photos cannot be read.",
+    "ocr_timeout": "Reading the report took too long. Try a clearer or smaller file.",
+    "text_unrecoverable": "No readable text could be recovered. Try a clearer scan or the original PDF.",
+    "no_results_found": "Text was read, but no test results could be identified. You can delete this report.",
+    "extraction_error": "The report could not be processed.",
+}
+CORRECTABLE = ("test_id", "printed_name", "value", "unit", "reference_range")
+_RAW_FIELD = {"printed_name": "printed_name", "value": "value_text", "unit": "unit_text",
+              "reference_range": "reference_range_text"}
+
+
+# ------------------------------------------------------------------ helpers
+def _cfg() -> dict:
+    return current_app.extensions["preventvital"].cfg
+
+
+def file_store(cfg: dict | None = None) -> EncryptedFileStore:
+    cfg = cfg or _cfg()
+    if not cfg.get("LAB_STORAGE_DIR"):
+        raise ApiError(503, "labs_unavailable", "Lab report storage is not configured on this server.")
+    return EncryptedFileStore(cfg["LAB_STORAGE_DIR"])
+
+
+def missing_consents(s: Session, user_id: str) -> list[str]:
+    return [p for p in REQUIRED_CONSENTS if not consent.has_consent(s, user_id, p)]
+
+
+def require_consents(s: Session, user_id: str) -> None:
+    missing = missing_consents(s, user_id)
+    if missing:
+        audit.record("lab.consent_missing", "denied", actor_user_id=user_id, details={"missing_consents": missing})
+        raise ApiError(403, "consent_required",
+                       "Consent to store health information and to process lab reports is required.",
+                       missing_consents=missing)
+
+
+def _content_hmac(data: bytes) -> str:
+    key = hashlib.sha256(b"preventvital-lab-content:" + str(current_app.secret_key).encode()).digest()
+    return hmac.new(key, data, hashlib.sha256).hexdigest()
+
+
+def after_commit(s: Session, fn) -> None:
+    """Run `fn()` once the current transaction commits; drop it on rollback.
+
+    Used for audit events (written in their own session, which on SQLite must not run while
+    this session holds the write lock) and for removing stored files only after the database
+    change that released them is durable."""
+    queue = s.info.get("lab_after_commit")
+    if queue is None:
+        queue = s.info["lab_after_commit"] = []
+        from sqlalchemy import event
+
+        def _commit(sess):
+            for task in sess.info.pop("lab_after_commit", []):
+                try:
+                    task()
+                except Exception:  # noqa: BLE001 - logged without report content
+                    log.exception("post-commit lab task failed")
+
+        def _rollback(sess, _previous):
+            sess.info.pop("lab_after_commit", None)
+
+        event.listen(s, "after_commit", _commit, once=True)
+        event.listen(s, "after_soft_rollback", _rollback, once=True)
+    queue.append(fn)
+
+
+def _audit(s: Session, action: str, outcome: str = "success", **kwargs) -> None:
+    after_commit(s, lambda: audit.record(action, outcome, **kwargs))
+
+
+def _delete_files_after_commit(s: Session, keys: list[str], store: EncryptedFileStore) -> None:
+    for key in keys:
+        if key:
+            after_commit(s, lambda k=key: store.delete(k))
+
+
+# ------------------------------------------------------------- effective views
+def effective_metadata(report: LabReport) -> dict:
+    meta = dict(report.metadata_raw or {})
+    for key, value in (report.metadata_user or {}).items():
+        meta[key] = value
+        if key == "sample_date":
+            meta["sample_date_assumed_day_first"] = False
+    return meta
+
+
+def _report_warning_codes(report: LabReport) -> list[str]:
+    meta = effective_metadata(report)
+    parsed = ReportMetadata.model_validate({
+        "lab_name": meta.get("lab_name"), "patient_name": meta.get("patient_name"),
+        "sample_date": date.fromisoformat(meta["sample_date"]) if meta.get("sample_date") else None,
+        "sample_date_assumed_day_first": bool(meta.get("sample_date_assumed_day_first"))})
+    return report_warnings(parsed)
+
+
+def _effective_result(obs: LabObservation, cfg: dict) -> ObservationResult:
+    """Normalise the raw observation with the user's corrections applied on top (raw itself is untouched)."""
+    raw = dict(obs.raw)
+    user = obs.user_values or {}
+    for field, raw_field in _RAW_FIELD.items():
+        if field in user:
+            raw[raw_field] = user[field]
+    if user:
+        raw["line_confidence"] = 1.0  # the user has checked this row against the report
+    override = None
+    if "test_id" in user:  # a user choice; None means "not a catalogue test" (kept, never scored)
+        override = user["test_id"] or "__unmapped__"
+    return normalize(RawObservation.model_validate(raw), test_override=override,
+                     low_confidence=cfg["LAB_LOW_CONFIDENCE"])
+
+
+def refresh_report(report: LabReport, cfg: dict) -> None:
+    """Recompute warnings for every observation (with corrections) and for the report."""
+    active = [o for o in report.observations if o.status != "rejected"]
+    results = {o.id: _effective_result(o, cfg) for o in active}
+    cross_check(list(results.values()))
+    for o in active:
+        r = results[o.id]
+        o.warnings, o.confidence = r.warnings, r.confidence
+    report.warnings = _report_warning_codes(report)
+
+
+def observation_json(obs: LabObservation, cfg: dict) -> dict:
+    eff = _effective_result(obs, cfg)
+    n = eff.normalized
+    return {
+        "id": obs.id, "position": obs.position, "status": obs.status, "source_page": obs.source_page,
+        "raw": obs.raw,                                    # exactly as extracted, for comparison with the source
+        "corrections": obs.user_values or {},
+        "effective": n.model_dump(mode="json"),            # raw + corrections, normalised
+        "confirmed": obs.confirmed,
+        "warnings": _warnings_json(obs.warnings or []),
+        "blocking_warnings": blocking(obs.warnings or []),
+        "confidence": obs.confidence, "scorable": obs.scorable,
+    }
+
+
+def _warnings_json(codes: list[str]) -> list[dict]:
+    table = {**WARNINGS, **REPORT_WARNINGS}
+    return [{"code": c, "message": table.get(c, (c, False))[0], "blocking": table.get(c, ("", False))[1]}
+            for c in codes]
+
+
+def report_json(report: LabReport, *, detail: bool = False) -> dict:
+    out = {
+        "id": report.id, "status": report.status, "content_type": report.content_type,
+        "size_bytes": report.size_bytes, "page_count": report.page_count,
+        "created_at": report.created_at.isoformat(),
+        "processed_at": report.processed_at.isoformat() if report.processed_at else None,
+        "confirmed_at": report.confirmed_at.isoformat() if report.confirmed_at else None,
+        "error_code": report.error_code,
+        "error_message": FAILURE_MESSAGES.get(report.error_code) if report.error_code else None,
+        "observation_count": len(report.observations) if report.status != "deleted" else 0,
+    }
+    if report.status == "deleted":
+        out["deleted_at"] = report.deleted_at.isoformat() if report.deleted_at else None
+        return out
+    out["original_filename"] = report.original_filename
+    meta = effective_metadata(report)
+    out["sample_date"] = meta.get("sample_date")
+    out["lab_name"] = meta.get("lab_name")
+    if detail:
+        out["metadata"] = {"extracted": report.metadata_raw, "corrections": report.metadata_user or {},
+                           "effective": meta, "confirmed": report.metadata_confirmed}
+        out["warnings"] = _warnings_json(report.warnings or [])
+        out["blocking_warnings"] = blocking(report.warnings or [])
+        out["stats"] = report.stats
+    return out
+
+
+# ------------------------------------------------------------------ upload
+def create_report(s: Session, user_id: str, data: bytes, filename: str | None) -> tuple[LabReport, list[str]]:
+    cfg = _cfg()
+    store = file_store(cfg)
+    require_consents(s, user_id)
+    count = s.scalar(select(func.count()).select_from(LabReport).where(
+        LabReport.user_id == user_id, LabReport.status != "deleted"))
+    if count >= cfg["LAB_MAX_REPORTS_PER_USER"]:
+        raise ApiError(409, "report_limit_reached", "You have reached the maximum number of stored reports.")
+    try:
+        info = inspect_upload(data, filename, cfg)
+    except UploadRejected as exc:
+        audit.record("lab.report.upload", "rejected", actor_user_id=user_id,
+                     details={"error_code": exc.code, "size_bytes": len(data)})
+        raise ApiError(exc.status, exc.code, exc.message) from exc
+    digest = _content_hmac(data)
+    notices = []
+    if s.scalar(select(LabReport.id).where(LabReport.user_id == user_id, LabReport.content_hmac == digest,
+                                           LabReport.status != "deleted").limit(1)):
+        notices.append("duplicate_upload")
+    key = store.put(data)
+    report = LabReport(user_id=user_id, status="uploaded", original_filename=(filename or "")[:255] or None,
+                       content_type=info.content_type, file_kind="pdf" if info.kind == "pdf" else "image",
+                       size_bytes=info.size_bytes, content_hmac=digest, storage_key=key, page_count=info.pages)
+    s.add(report)
+    s.flush()
+    s.add(LabExtractionJob(user_id=user_id, report_id=report.id, status="queued"))
+    _audit(s, "lab.report.upload", actor_user_id=user_id, target_type="lab_report", target_id=report.id,
+                 details={"content_type": info.content_type, "size_bytes": info.size_bytes, "pages": info.pages})
+    return report, notices
+
+
+# -------------------------------------------------------------- processing
+def process_report(s: Session, report: LabReport, cfg: dict | None = None) -> LabReport:
+    """Run extraction for an uploaded report. Failures are recorded, never raised to the user as stack traces."""
+    cfg = cfg or _cfg()
+    if report.status not in ("uploaded", "processing"):
+        return report
+    if missing_consents(s, report.user_id):   # consent may have been withdrawn while queued
+        return report
+    job = s.scalar(select(LabExtractionJob).where(LabExtractionJob.report_id == report.id,
+                                                  LabExtractionJob.status.in_(("queued", "running")))
+                   .order_by(LabExtractionJob.created_at.desc()).limit(1))
+    if job is None:
+        job = LabExtractionJob(user_id=report.user_id, report_id=report.id)
+        s.add(job)
+    job.status, job.started_at, job.extractor_version = "running", utcnow(), EXTRACTOR_VERSION
+    report.status = "processing"
+    s.flush()
+    kind = "pdf" if report.file_kind == "pdf" else "image"
+    error_code, result = None, None
+    try:
+        data = file_store(cfg).get(report.storage_key)
+        result = run_extraction(data, kind, cfg)
+    except ExtractionFailed as exc:
+        error_code = exc.code
+    except Exception:  # noqa: BLE001 - never leak parser internals; record a generic failure
+        log.exception("lab extraction failed for report %s", report.id)  # traceback has no report content
+        error_code = "extraction_error"
+    now = utcnow()
+    report.processed_at, report.extractor_version = now, EXTRACTOR_VERSION
+    job.finished_at = now
+    if error_code:
+        report.status, report.error_code = "failed", error_code
+        job.status, job.error_code = "failed", error_code
+        _audit(s, "lab.report.process", "failure", actor_user_id=report.user_id, target_type="lab_report",
+                     target_id=report.id, details={"error_code": error_code})
+        return report
+    report.metadata_raw = result.metadata.model_dump(mode="json", exclude_none=True)
+    report.stats = result.stats
+    report.page_count = result.stats.get("pages", report.page_count)
+    for pos, r in enumerate(result.observations):
+        report.observations.append(LabObservation(
+            user_id=report.user_id, position=pos, status="pending", raw=r.raw.model_dump(mode="json"),
+            normalized=r.normalized.model_dump(mode="json"), warnings=list(r.warnings), confidence=r.confidence,
+            source_page=r.raw.page, scorable=False))
+    report.warnings = list(result.report_warnings)
+    report.status, report.error_code = "review_required", None
+    job.status, job.stats = "succeeded", result.stats
+    s.flush()
+    _audit(s, "lab.report.process", actor_user_id=report.user_id, target_type="lab_report", target_id=report.id,
+                 details={"pages": result.stats["pages"], "ocr_pages": result.stats["ocr_pages"],
+                          "observations": len(result.observations),
+                          "warning_count": sum(len(r.warnings) for r in result.observations)})
+    return report
+
+
+def pending_reports(s: Session, limit: int = 50) -> list[LabReport]:
+    return list(s.scalars(select(LabReport).where(LabReport.status.in_(("uploaded", "processing")))
+                          .order_by(LabReport.created_at).limit(limit)))
+
+
+# -------------------------------------------------------------- corrections
+def _require_editable(report: LabReport) -> None:
+    if report.status not in EDITABLE_STATES:
+        raise ApiError(409, "invalid_state", f"A report in state '{report.status}' cannot be changed.",
+                       report_status=report.status)
+
+
+def _next_sequence(s: Session, report_id: str) -> int:
+    return (s.scalar(select(func.max(LabRevision.sequence)).where(LabRevision.report_id == report_id)) or 0) + 1
+
+
+def correct_observation(s: Session, report: LabReport, obs: LabObservation, data: dict) -> LabObservation:
+    _require_editable(report)
+    if obs.status == "rejected":
+        raise ApiError(409, "invalid_state", "This result was excluded.")
+    corr = ObservationCorrection.model_validate(data)
+    fields = corr.model_fields_set - {"reason"}
+    if not fields:
+        raise ApiError(400, "no_changes", "Provide at least one field to correct.")
+    if "test_id" in fields and corr.test_id is not None and corr.test_id not in get_catalogue().tests:
+        raise ApiError(400, "unknown_test", "Unknown catalogue test id.", fields=["test_id"])
+    before = dict(obs.user_values or {})
+    after = dict(before)
+    changes = {}
+    for f in fields:
+        new = getattr(corr, f)
+        if isinstance(new, str):
+            new = new.strip() or None
+        old = before.get(f, obs.raw.get(_RAW_FIELD.get(f, ""), None) if f != "test_id"
+                         else (obs.normalized or {}).get("test_id"))
+        if new == old:
+            continue
+        after[f] = new
+        changes[f] = {"from": old, "to": new}
+    if not changes:
+        raise ApiError(400, "no_changes", "The submitted values are the same as the current ones.")
+    if "printed_name" in after and not after["printed_name"]:
+        raise ApiError(400, "invalid_field", "The test name cannot be empty.", fields=["printed_name"])
+    obs.user_values = after
+    s.add(LabRevision(user_id=report.user_id, report_id=report.id, observation_id=obs.id, kind="observation",
+                      sequence=_next_sequence(s, report.id), changes=changes, reason=corr.reason))
+    refresh_report(report, _cfg())
+    _audit(s, "lab.observation.correct", actor_user_id=report.user_id, target_type="lab_observation",
+                 target_id=obs.id, details={"fields": sorted(changes)})
+    return obs
+
+
+def correct_metadata(s: Session, report: LabReport, data: dict) -> LabReport:
+    _require_editable(report)
+    corr = MetadataCorrection.model_validate(data)
+    fields = corr.model_fields_set
+    if not fields:
+        raise ApiError(400, "no_changes", "Provide sample_date or lab_name.")
+    if "sample_date" in fields:
+        if corr.sample_date is None:
+            raise ApiError(400, "invalid_field", "The sample date cannot be cleared.", fields=["sample_date"])
+        try:
+            d = date.fromisoformat(corr.sample_date)
+        except ValueError as exc:
+            raise ApiError(400, "invalid_field", "Use the date format YYYY-MM-DD.", fields=["sample_date"]) from exc
+        if d > date.today():
+            raise ApiError(400, "invalid_field", "The sample date cannot be in the future.", fields=["sample_date"])
+    current = effective_metadata(report)
+    user = dict(report.metadata_user or {})
+    changes = {}
+    for f in fields:
+        new = getattr(corr, f)
+        new = new.strip() or None if isinstance(new, str) else new
+        # Re-entering a date that was read as day/month/year confirms that reading.
+        confirms_assumed = f == "sample_date" and bool(current.get("sample_date_assumed_day_first"))
+        if new != current.get(f) or confirms_assumed:
+            changes[f] = {"from": current.get(f), "to": new}
+            user[f] = new
+    if not changes:
+        raise ApiError(400, "no_changes", "The submitted values are the same as the current ones.")
+    report.metadata_user = user
+    s.add(LabRevision(user_id=report.user_id, report_id=report.id, kind="metadata",
+                      sequence=_next_sequence(s, report.id), changes=changes))
+    report.warnings = _report_warning_codes(report)
+    _audit(s, "lab.report.metadata_correct", actor_user_id=report.user_id, target_type="lab_report",
+                 target_id=report.id, details={"fields": sorted(changes)})
+    return report
+
+
+def revisions(s: Session, report: LabReport) -> list[dict]:
+    rows = s.scalars(select(LabRevision).where(LabRevision.report_id == report.id).order_by(LabRevision.sequence))
+    return [{"sequence": r.sequence, "kind": r.kind, "observation_id": r.observation_id, "changes": r.changes,
+             "reason": r.reason, "created_at": r.created_at.isoformat()} for r in rows]
+
+
+# ------------------------------------------------------------- confirmation
+def confirm_report(s: Session, report: LabReport, exclude: list[str]) -> LabReport:
+    _require_editable(report)
+    cfg = _cfg()
+    ids = {o.id for o in report.observations}
+    unknown = [i for i in exclude if i not in ids]
+    if unknown:
+        raise ApiError(400, "unknown_observation", "Some excluded ids do not belong to this report.")
+    excluded = set(exclude)
+    for o in report.observations:
+        if o.id in excluded:
+            o.status = "rejected"
+    refresh_report(report, cfg)
+    included = [o for o in report.observations if o.status != "rejected"]
+    if not included:
+        raise ApiError(409, "nothing_to_confirm", "At least one result must be included.")
+    problems = {o.id: blocking(o.warnings or []) for o in included if blocking(o.warnings or [])}
+    report_blocking = blocking(report.warnings or [])
+    if problems or report_blocking:
+        for o in report.observations:  # undo the exclusions: confirmation is all-or-nothing
+            if o.id in excluded:
+                o.status = "pending"
+        raise ApiError(409, "unresolved_warnings", "Fix or exclude the flagged results before confirming.",
+                       observations=problems, report=report_blocking)
+    meta = effective_metadata(report)
+    sample_date = date.fromisoformat(meta["sample_date"])
+    now = utcnow()
+    for o in included:
+        n = _effective_result(o, cfg).normalized
+        scorable = bool(n.test_id and n.canonical_value is not None and n.comparator is None)
+        confirmed = ConfirmedObservation(
+            test_id=n.test_id, test_name=n.test_name or (o.user_values or {}).get("printed_name")
+            or o.raw["printed_name"], loinc=n.loinc, value=n.value, comparator=n.comparator, unit=n.unit,
+            reference_range_text=n.reference_range.text if n.reference_range else None,
+            printed_flag=n.printed_flag, canonical_value=n.canonical_value, canonical_unit=n.canonical_unit,
+            sample_date=sample_date, scorable=scorable)
+        o.confirmed = confirmed.model_dump(mode="json")
+        o.status, o.scorable, o.confirmed_at = "confirmed", scorable, now
+    report.metadata_confirmed = {k: meta.get(k) for k in ("lab_name", "sample_date")}
+    report.status, report.confirmed_at = "confirmed", now
+    _audit(s, "lab.report.confirm", actor_user_id=report.user_id, target_type="lab_report", target_id=report.id,
+                 details={"confirmed": len(included), "excluded": len(excluded)})
+    return report
+
+
+def confirmed_history(s: Session, user_id: str, test_id: str | None = None) -> list[dict]:
+    """The only read path for later engines: user-confirmed observations, newest sample first."""
+    rows = s.execute(select(LabObservation, LabReport.id).join(LabReport, LabReport.id == LabObservation.report_id)
+                     .where(LabObservation.user_id == user_id, LabObservation.status == "confirmed",
+                            LabReport.status == "confirmed"))
+    out = []
+    for obs, report_id in rows:
+        c = obs.confirmed or {}
+        if test_id and c.get("test_id") != test_id:
+            continue
+        out.append({"observation_id": obs.id, "report_id": report_id, **c,
+                    "confirmed_at": obs.confirmed_at.isoformat() if obs.confirmed_at else None})
+    out.sort(key=lambda r: (r.get("sample_date") or "", r.get("test_id") or ""), reverse=True)
+    return out
+
+
+# ----------------------------------------------------------------- deletion
+def delete_report(s: Session, report: LabReport) -> None:
+    """User deletion: remove file, observations and history; keep a content-free tombstone."""
+    if report.status == "deleted":
+        return
+    keys = [report.storage_key]
+    s.execute(delete(LabRevision).where(LabRevision.report_id == report.id))
+    report.observations.clear()
+    report.original_filename = report.metadata_raw = report.metadata_user = report.metadata_confirmed = None
+    report.storage_key = report.content_hmac = None
+    report.warnings = report.stats = None
+    report.status, report.deleted_at = "deleted", utcnow()
+    _delete_files_after_commit(s, keys, file_store())
+    _audit(s, "lab.report.delete", actor_user_id=report.user_id, target_type="lab_report", target_id=report.id)
+
+
+def _erase_all(s: Session, user_id: str) -> dict:
+    keys = list(s.scalars(select(LabReport.storage_key).where(LabReport.user_id == user_id,
+                                                              LabReport.storage_key.is_not(None))))
+    counts = {
+        "lab_revisions": s.execute(delete(LabRevision).where(LabRevision.user_id == user_id)).rowcount,
+        "lab_observations": s.execute(delete(LabObservation).where(LabObservation.user_id == user_id)).rowcount,
+        "lab_extraction_jobs": s.execute(delete(LabExtractionJob).where(LabExtractionJob.user_id == user_id)).rowcount,
+        "lab_reports": s.execute(delete(LabReport).where(LabReport.user_id == user_id)).rowcount,
+    }
+    try:
+        store = file_store()
+    except (ApiError, RuntimeError):
+        store = None
+    if store is not None:
+        _delete_files_after_commit(s, keys, store)
+    counts["lab_files"] = len(keys)
+    return counts
+
+
+# Withdrawing either consent erases all lab data (health_data_storage withdrawal also withdraws
+# lab_report_processing, its dependent purpose, so this runs once in that case).
+consent.on_withdraw("lab_report_processing")(_erase_all)
+on_account_erasure(_erase_all)

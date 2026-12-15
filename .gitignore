@@ -20,3 +20,6 @@ database/.data_key
 # Uploaded or exported user data must never be committed
 uploads/
 exports/
+
+# Encrypted laboratory report files
+database/lab_files/

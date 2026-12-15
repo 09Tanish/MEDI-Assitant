@@ -5,7 +5,8 @@ Operator commands:  flask --app app preventvital <command>
   revision            show the current migration revision
   create-admin        create the first administrator (password is prompted, never an argument)
   process-deletions   execute account deletion requests whose grace period has ended
-  rotate-encryption   re-encrypt health data with the first key in PREVENTVITAL_DATA_KEYS
+  rotate-encryption   re-encrypt health data and stored lab files with the first key in PREVENTVITAL_DATA_KEYS
+  process-lab-reports run extraction for lab reports still waiting (when LAB_PROCESS_INLINE is off)
   generate-key        print a new random data encryption key
 """
 from __future__ import annotations
@@ -93,9 +94,54 @@ def rotate_encryption() -> int:
     return count
 
 
+_LAB_ENCRYPTED = {
+    "LabReport": ("original_filename", "metadata_raw", "metadata_user", "metadata_confirmed"),
+    "LabObservation": ("raw", "normalized", "user_values", "confirmed"),
+    "LabRevision": ("changes", "reason"),
+}
+
+
+def rotate_lab_encryption() -> dict:
+    """Re-encrypt lab report columns and stored files with the current primary key."""
+    from .labs import models as lab_models
+    from .labs.files import EncryptedFileStore
+    counts = {"rows": 0, "files": 0}
+    store_dir = _ext().cfg.get("LAB_STORAGE_DIR")
+    store = EncryptedFileStore(store_dir) if store_dir else None
+    with independent_session() as s:
+        for name, attrs in _LAB_ENCRYPTED.items():
+            for row in s.scalars(select(getattr(lab_models, name))):
+                for attr in attrs:
+                    if getattr(row, attr) is not None:
+                        flag_modified(row, attr)
+                counts["rows"] += 1
+                if name == "LabReport" and row.storage_key and store is not None and store.exists(row.storage_key):
+                    store.rotate(row.storage_key)
+                    counts["files"] += 1
+    audit.record("security.key_rotation", details={"rotated": counts["rows"] + counts["files"], "scope": "labs"})
+    return counts
+
+
 @group.command("rotate-encryption")
 def rotate_encryption_cmd():
     click.echo(f"Re-encrypted {rotate_encryption()} profile(s) with the primary key.")
+    labs = rotate_lab_encryption()
+    click.echo(f"Re-encrypted {labs['rows']} lab record(s) and {labs['files']} lab file(s).")
+
+
+@group.command("process-lab-reports")
+@click.option("--limit", default=50, show_default=True, help="Maximum reports to process.")
+def process_lab_reports_cmd(limit):
+    from .labs import service as labs
+    done = 0
+    with independent_session() as s:
+        ids = [r.id for r in labs.pending_reports(s, limit)]
+    for report_id in ids:
+        with independent_session() as s:
+            report = s.get(labs.LabReport, report_id)
+            labs.process_report(s, report, _ext().cfg)
+            done += 1
+    click.echo(f"Processed {done} lab report(s).")
 
 
 @group.command("generate-key")

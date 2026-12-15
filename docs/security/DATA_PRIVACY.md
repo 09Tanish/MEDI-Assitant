@@ -21,6 +21,9 @@ Nothing about anonymous use changed in this phase.
 | Password hash | Authentication | Same | `users.password_hash` | Hashed (Argon2id) | Account deletion |
 | Display name, language | Personalising the interface | Same | `user_profiles` | Name: yes | Profile or account deletion |
 | Age, sex, allergies, conditions, medications | Health profile the user chooses to store | **Consent:** `health_data_storage` | `user_profiles.health_data` | Yes | Consent withdrawal, profile deletion, account deletion |
+| Lab report files (as uploaded) | Extraction and comparison during review | **Consent:** `health_data_storage` + `lab_report_processing` | `PREVENTVITAL_LAB_STORAGE_DIR` (not in DB) | Yes (Fernet) | Report deletion, withdrawal of either consent, account deletion |
+| Extracted report details (lab, patient name/age/sex on the report, sample date) and results (raw, corrections, confirmed) | Review and the user's confirmed history | Same | `lab_reports`, `lab_observations`, `lab_revisions` | Yes | Same |
+| Lab processing metadata (status, counts, warning codes, sizes, timestamps) | Operating the workflow | Same | `lab_reports`, `lab_extraction_jobs` | No (no content) | Same; a content-free tombstone of a user-deleted report remains until account deletion **[LEGAL]** retention |
 | Session records (hashed token, user agent, timestamps) | Security | Legitimate security need **[LEGAL]** | `auth_sessions` | Token hashed | Account deletion |
 | Consent records | Proof of consent and withdrawal | Legal obligation / evidence **[LEGAL]** | `consent_records` | No (no health data) | **Kept** after deletion (pseudonymous). Retention period **[LEGAL]** |
 | Audit events | Security and accountability | Legitimate security need **[LEGAL]** | `audit_events` | No (no health data, no email; IP as HMAC) | **Kept** (pseudonymous). Retention period **[LEGAL]** |
@@ -34,15 +37,17 @@ Nothing about anonymous use changed in this phase.
 * **Withdrawal is as easy as granting:** one call. Withdrawing also withdraws dependent purposes and deletes the data they covered.
 * **Employer sharing** is defined but **cannot be enabled** in this release. When it is built, it must expose only aggregated, de-identified data above a minimum group size **[LEGAL]/[SPEC]**, with consent separate from all other purposes.
 * **Third-party AI processing:** no external AI provider is called in this phase. Later phases must check this consent before sending anything off-platform, including any cross-border transfer **[LEGAL]**.
-* Notice texts are drafts (`0.1-draft`) and must be rewritten and approved **[LEGAL]**, including in the languages users actually use.
+* **Lab report processing** is now live. Its notice was rewritten and re-versioned to `0.2-draft`, so grants of the earlier "not available yet" text do not count. Reports are processed only on PreventVital's own server; nothing is sent to external AI services. The app never classifies results as normal or abnormal.
+* Notice texts are drafts (`0.1-draft`, lab `0.2-draft`) and must be rewritten and approved **[LEGAL]**, including in the languages users actually use.
 
 ## 4. User rights (implemented in the API)
 
 | Right | How |
 |---|---|
 | Access | `GET /api/v1/me/profile`, `GET /api/v1/me/consents`, `GET /api/v1/me/audit-events` |
-| Correction | `PUT /api/v1/me/profile` |
+| Correction | `PUT /api/v1/me/profile`; lab results via `PATCH /api/v1/labs/reports/<id>/observations/<obs_id>` (originals kept, history recorded) |
 | Withdraw consent | `POST /api/v1/me/consents/<purpose>/withdraw` |
+| Erase a lab report | `DELETE /api/v1/labs/reports/<id>` (works even after consent has lapsed) |
 | Erase the health profile | `DELETE /api/v1/me/profile`, or withdraw `health_data_storage` |
 | Erase the account | `POST /api/v1/me/deletion-requests` (password + typed confirmation) |
 | Grievance redressal / nominee | **Not implemented.** Needs a process and contact point **[LEGAL]** |

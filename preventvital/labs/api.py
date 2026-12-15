@@ -1,0 +1,252 @@
+"""
+/api/v1/labs/* — lab report upload, review, correction, confirmation and history.
+
+Every route requires a signed-in user; every route except DELETE requires both
+`health_data_storage` and `lab_report_processing` consent. Objects are always
+loaded through ownership-filtered queries; access to another user's report
+returns 404 and is audited as `authz.cross_user_denied`.
+"""
+from __future__ import annotations
+
+import io
+
+from flask import current_app, jsonify, request, send_file
+from pydantic import ValidationError
+from werkzeug.exceptions import RequestEntityTooLarge
+
+from ..api import bp, rate_limit
+from ..core import audit
+from ..core.authz import get_owned_or_404, login_required, owned_query, require_user
+from ..core.db import get_session, transaction
+from ..core.errors import ApiError, json_body
+from . import service
+from .catalogue import get_catalogue
+from .models import LabObservation, LabReport
+from .schemas import ConfirmRequest
+
+UPLOAD_FIELD = "file"
+_MULTIPART_OVERHEAD = 64 * 1024
+
+
+def _cfg() -> dict:
+    return current_app.extensions["preventvital"].cfg
+
+
+def _invalid(exc: ValidationError) -> ApiError:
+    fields = sorted({str(e["loc"][0]) for e in exc.errors() if e.get("loc")})
+    return ApiError(400, "invalid_field", "Some fields are invalid.", fields=fields)
+
+
+def _consented_user():
+    user = require_user()
+    service.file_store()  # 503 when lab storage is not configured
+    service.require_consents(get_session(), user.id)
+    return user
+
+
+def _report(report_id: str) -> LabReport:
+    report = get_owned_or_404(LabReport, report_id)
+    if report.status == "deleted":
+        raise ApiError(404, "not_found", "Not found.")
+    return report
+
+
+def _observation(report: LabReport, obs_id: str) -> LabObservation:
+    obs = get_owned_or_404(LabObservation, obs_id)
+    if obs.report_id != report.id:
+        raise ApiError(404, "not_found", "Not found.")
+    return obs
+
+
+# ----------------------------------------------------------------- catalogue
+@bp.get("/labs/catalogue")
+@login_required
+def lab_catalogue():
+    return jsonify(get_catalogue().to_public())
+
+
+# -------------------------------------------------------------------- upload
+@bp.post("/labs/reports")
+@login_required
+def upload_report():
+    user = require_user()
+    cfg = _cfg()
+    service.file_store(cfg)
+    rate_limit("lab_upload", user.id)
+    limit = cfg["LAB_MAX_UPLOAD_BYTES"]
+    if request.content_length is not None and request.content_length > limit + _MULTIPART_OVERHEAD:
+        raise ApiError(413, "file_too_large", f"Files must be {limit // (1024 * 1024)} MB or smaller.")
+    request.max_content_length = limit + _MULTIPART_OVERHEAD
+    request.max_form_parts = 4
+    with transaction() as s:
+        service.require_consents(s, user.id)
+    try:
+        files = request.files.getlist(UPLOAD_FIELD)
+        extra = [k for k in request.files if k != UPLOAD_FIELD]
+    except RequestEntityTooLarge as exc:
+        raise ApiError(413, "file_too_large", f"Files must be {limit // (1024 * 1024)} MB or smaller.") from exc
+    if extra or len(files) != 1:
+        raise ApiError(400, "one_file_required", f"Upload exactly one file in the '{UPLOAD_FIELD}' field.")
+    upload = files[0]
+    data = upload.stream.read(limit + 1)
+    if len(data) > limit:
+        raise ApiError(413, "file_too_large", f"Files must be {limit // (1024 * 1024)} MB or smaller.")
+    with transaction() as s:
+        report, notices = service.create_report(s, user.id, data, upload.filename)
+    if cfg["LAB_PROCESS_INLINE"]:
+        with transaction() as s:
+            report = s.get(LabReport, report.id)
+            service.process_report(s, report, cfg)
+    s = get_session()
+    report = s.get(LabReport, report.id)
+    return jsonify({"report": service.report_json(report, detail=True), "notices": notices}), 201
+
+
+# ---------------------------------------------------------------- read paths
+@bp.get("/labs/reports")
+@login_required
+def list_reports():
+    user = _consented_user()
+    s = get_session()
+    reports = s.scalars(owned_query(LabReport).where(LabReport.status != "deleted")
+                        .order_by(LabReport.created_at.desc())).all()   # consume before auditing (SQLite locks)
+    audit.record("lab.report.list", actor_user_id=user.id)
+    return jsonify({"reports": [service.report_json(r) for r in reports]})
+
+
+@bp.get("/labs/reports/<report_id>")
+@login_required
+def get_report(report_id):
+    user = _consented_user()
+    report = _report(report_id)
+    audit.record("lab.report.view", actor_user_id=user.id, target_type="lab_report", target_id=report.id)
+    return jsonify({"report": service.report_json(report, detail=True)})
+
+
+@bp.get("/labs/reports/<report_id>/status")
+@login_required
+def report_status(report_id):
+    _consented_user()
+    report = _report(report_id)
+    return jsonify({"id": report.id, "status": report.status, "error_code": report.error_code,
+                    "error_message": service.FAILURE_MESSAGES.get(report.error_code) if report.error_code else None})
+
+
+@bp.get("/labs/reports/<report_id>/file")
+@login_required
+def report_file(report_id):
+    user = _consented_user()
+    report = _report(report_id)
+    if not report.storage_key:
+        raise ApiError(404, "not_found", "The original file is no longer stored.")
+    data = service.file_store().get(report.storage_key)
+    audit.record("lab.report.file_download", actor_user_id=user.id, target_type="lab_report", target_id=report.id)
+    # Images are shown inline; PDFs are downloaded (an inline PDF viewer would run uploaded content
+    # in this origin, and the sandbox CSP below blocks browsers' PDF viewers anyway).
+    resp = send_file(io.BytesIO(data), mimetype=report.content_type, as_attachment=report.file_kind == "pdf",
+                     download_name="report" + {"application/pdf": ".pdf", "image/png": ".png", "image/jpeg": ".jpg",
+                                               "image/heic": ".heic"}.get(report.content_type, ""))
+    resp.headers["Cache-Control"] = "no-store"
+    resp.headers["Content-Security-Policy"] = "default-src 'none'; img-src 'self'; sandbox"
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    return resp
+
+
+@bp.get("/labs/reports/<report_id>/observations")
+@login_required
+def report_observations(report_id):
+    user = _consented_user()
+    report = _report(report_id)
+    cfg = _cfg()
+    audit.record("lab.observations.read", actor_user_id=user.id, target_type="lab_report", target_id=report.id)
+    return jsonify({"report_id": report.id, "status": report.status,
+                    "observations": [service.observation_json(o, cfg) for o in report.observations]})
+
+
+@bp.get("/labs/reports/<report_id>/revisions")
+@login_required
+def report_revisions(report_id):
+    _consented_user()
+    report = _report(report_id)
+    return jsonify({"report_id": report.id, "revisions": service.revisions(get_session(), report)})
+
+
+# --------------------------------------------------------------- corrections
+@bp.patch("/labs/reports/<report_id>/observations/<obs_id>")
+@login_required
+def correct_observation(report_id, obs_id):
+    _consented_user()
+    data = json_body({"test_id", "printed_name", "value", "unit", "reference_range", "reason"})
+    with transaction() as s:
+        report = _report(report_id)
+        obs = _observation(report, obs_id)
+        try:
+            service.correct_observation(s, report, obs, data)
+        except ValidationError as exc:
+            raise _invalid(exc) from exc
+    return jsonify({"observation": service.observation_json(obs, _cfg()),
+                    "report": service.report_json(report, detail=True)})
+
+
+@bp.patch("/labs/reports/<report_id>/metadata")
+@login_required
+def correct_metadata(report_id):
+    _consented_user()
+    data = json_body({"sample_date", "lab_name"})
+    with transaction() as s:
+        report = _report(report_id)
+        try:
+            service.correct_metadata(s, report, data)
+        except ValidationError as exc:
+            raise _invalid(exc) from exc
+    return jsonify({"report": service.report_json(report, detail=True)})
+
+
+@bp.post("/labs/reports/<report_id>/confirm")
+@login_required
+def confirm_report(report_id):
+    _consented_user()
+    data = request.get_json(silent=True)
+    data = {} if data is None else data
+    if not isinstance(data, dict):
+        raise ApiError(400, "invalid_json", "Request body must be a JSON object.")
+    try:
+        body = ConfirmRequest.model_validate(data)
+    except ValidationError as exc:
+        raise _invalid(exc) from exc
+    try:
+        with transaction() as s:
+            report = _report(report_id)
+            service.confirm_report(s, report, body.exclude)
+    except ApiError as err:
+        if err.code == "unresolved_warnings":
+            audit.record("lab.report.confirm", "rejected", actor_user_id=require_user().id,
+                         target_type="lab_report", target_id=report_id)
+        raise
+    cfg = _cfg()
+    return jsonify({"report": service.report_json(report, detail=True),
+                    "observations": [service.observation_json(o, cfg) for o in report.observations]})
+
+
+# ------------------------------------------------------------------ deletion
+@bp.delete("/labs/reports/<report_id>")
+@login_required
+def delete_report(report_id):
+    service.file_store()
+    with transaction() as s:
+        report = _report(report_id)
+        service.delete_report(s, report)
+    return jsonify({"deleted": True, "id": report_id})
+
+
+# ------------------------------------------------------------------- history
+@bp.get("/labs/observations")
+@login_required
+def confirmed_observations():
+    user = _consented_user()
+    test_id = request.args.get("test_id") or None
+    if test_id is not None and test_id not in get_catalogue().tests:
+        raise ApiError(400, "unknown_test", "Unknown catalogue test id.")
+    items = service.confirmed_history(get_session(), user.id, test_id)
+    audit.record("lab.history.read", actor_user_id=user.id, details={"observations": len(items)})
+    return jsonify({"observations": items})
