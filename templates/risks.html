@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Health risk insights – PreventVital</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/risk_insights.css') }}">
+</head>
+<body>
+<main class="container py-4" id="risksPage">
+  <header class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Health risk insights</h1>
+    <div class="d-flex gap-2">
+      <a href="/labs" class="btn btn-sm btn-outline-secondary">Lab reports</a>
+      <a href="/vital-score" class="btn btn-sm btn-outline-secondary">Vital Score</a>
+      <a href="/" class="btn btn-sm btn-outline-secondary">MediBot chat</a>
+    </div>
+  </header>
+  <p class="text-muted small">
+    Approved rules check your confirmed lab results for patterns that may need follow-up. A flag is not a diagnosis,
+    and a rule that did not match does not mean you have no health risk. PreventVital ships without clinical risk
+    rules, so normally nothing is evaluated. If you feel unwell or think this is an emergency, call 112.
+  </p>
+  <div id="signedOut" class="alert alert-info d-none">Sign in on the <a href="/labs">lab reports page</a> to see risk insights.</div>
+  <div id="riskInsights"></div>
+</main>
+<script src="{{ url_for('static', filename='js/risk_insights.js') }}"></script>
+<script src="{{ url_for('static', filename='js/risks_page.js') }}"></script>
+</body>
+</html>
