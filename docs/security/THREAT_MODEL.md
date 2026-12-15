@@ -1,0 +1,63 @@
+# Threat model: PreventVital foundation (Phase 1)
+
+**Status:** an engineering threat model written alongside the code. It has **not** been independently reviewed or penetration-tested. Nothing here is a claim of production-grade security or of DPDP compliance.
+
+## 1. Assets
+
+| Asset | Sensitivity | Where it lives |
+|---|---|---|
+| Health profile (age, sex, allergies, conditions, medications) | Sensitive personal data (health) | `user_profiles.health_data`, encrypted |
+| Display name, email | Personal data | `user_profiles.display_name` (encrypted), `users.email` (plaintext, needed for login lookup) |
+| Password hashes | Secret | `users.password_hash` (Argon2id) |
+| Session and reset tokens | Secret | Browser cookie or email; DB stores SHA-256 only |
+| Consent records | Legal evidence | `consent_records` |
+| Audit trail | Integrity-critical | `audit_events` (append-only) |
+| Encryption keys, session signing key | Critical secrets | Environment variables (`PREVENTVITAL_DATA_KEYS`, `MEDIBOT_SECRET_KEY`) |
+| Anonymous chats | Personal data (may contain health info) | Server memory; SQLite only if the user opts in (unchanged behaviour) |
+
+## 2. Trust boundaries
+
+Browser ↔ (TLS, terminated at the platform proxy) ↔ Flask app ↔ PostgreSQL. Operators with shell or database access are trusted but audited where possible. A future external LLM provider is **untrusted** and needs separate consent (`third_party_ai_processing`); it is not called by any code in this phase.
+
+## 3. Threats and controls (STRIDE)
+
+| # | Threat | Control in this PR | Residual risk / follow-up |
+|---|---|---|---|
+| S1 | Credential stuffing or brute force | Per-account and per-IP rate limits, generic errors, Argon2id | The in-memory limiter resets on restart and is per process. Needs Redis or similar before scaling. No MFA. |
+| S2 | Session hijacking via a stolen cookie | HttpOnly, Secure (prod), SameSite=Lax; server-side revocable sessions; idle and absolute timeouts; logout revokes | No device or IP binding. XSS would still allow actions inside the session (see T2). |
+| S3 | Session fixation | Fresh random token at every login; CSRF token rotated | — |
+| S4 | Password-reset abuse | Single-use, 30-min, hashed tokens; newest token only; rate limited; generic response; all sessions revoked after reset | Email account compromise = account compromise (inherent). No email verification yet. |
+| S5 | Account enumeration | Generic login and reset responses; timing equalised | **Registration reveals existing emails (409).** Accepted for now; remove with an email-verification flow. |
+| T1 | CSRF | Synchronizer token + Origin check on `/api/v1`; SameSite=Lax | The legacy anonymous `/api/*` routes rely on SameSite and JSON bodies only (unchanged). |
+| T2 | XSS | Strict CSP (`script-src 'self'`, no inline script); frontend inserts server text with `textContent` | CSP allows `img-src data:` for Bootstrap icons. |
+| T3 | Clickjacking | `frame-ancestors 'none'`, `X-Frame-Options: DENY` | — |
+| T4 | SQL injection | SQLAlchemy ORM and bound parameters only; no string-built SQL with user input | — |
+| T5 | Mass assignment / privilege escalation | Strict JSON allow-lists (unknown fields → 400); roles only via CLI or admin; admin cannot self-demote; role checks audited | — |
+| T6 | Audit tampering | DB triggers block UPDATE and DELETE on `audit_events` (SQLite and PostgreSQL), plus an ORM guard | A database superuser can still drop the triggers. Ship audit events to write-once external storage in production. |
+| R1 | Repudiation | Audit events for auth, profile, consent, deletion, role changes, denied access, key rotation; request ids | Not yet exported or alerted on. |
+| I1 | Database theft or backup leak | Health fields encrypted with Fernet (AES-128-CBC + HMAC); keys outside the DB | Email is plaintext. Full-disk or volume encryption of the DB host is still required (infrastructure). |
+| I2 | Cross-user data access (IDOR) | `owned_query` / `get_owned_or_404`; other users' ids answer 404; attempts audited | Every new patient-owned table must use this pattern (enforced by review, not by the type system). |
+| I3 | Over-privileged admins | Admin API exposes accounts and audit metadata, but no health data | Admins with DB and key access can still read data: separate duties operationally. |
+| I4 | Secrets or personal data in logs | Redacting log filter; audit detail allow-list; IPs stored as HMACs; reset link uses a URL fragment | Filter is best-effort (regex). Third-party library logs may bypass it if they add their own handlers. |
+| I5 | Secrets in git | `.gitignore` covers `.env`, keys and DBs; `.env.example` only; production refuses to start without env secrets | Add secret scanning (e.g. GitHub secret scanning or gitleaks) in CI. |
+| I6 | Transport interception | HTTPS redirect + HSTS (1 year) in production; ProxyFix limited to 1 trusted proxy | TLS configuration is the platform's responsibility. |
+| D1 | Resource exhaustion through Argon2 | Rate limits; 64 KB request size limit (unchanged) | Large-scale DoS protection belongs to the platform or CDN. |
+| E1 | Clinician over-reach | Clinician role has no patient-data endpoints yet | Design a care-relationship model before adding any. **[SPEC]** |
+
+## 4. Key management
+
+* `PREVENTVITAL_DATA_KEYS` is a comma-separated list, newest first. The first key encrypts; all keys decrypt.
+* **Rotation:** (1) generate a key (`flask --app app preventvital generate-key`); (2) deploy with `NEW,OLD`; (3) run `flask --app app preventvital rotate-encryption`, which re-encrypts every profile with the newest key; (4) deploy with `NEW` only; (5) destroy the old key after the backup-retention period, because backups still need it.
+* **Loss of all keys = permanent loss of encrypted health data.** Store keys in a secrets manager with its own backup, separate from database backups.
+* Suspected key compromise: rotate immediately, revoke sessions (rotate `MEDIBOT_SECRET_KEY`, which logs everyone out), and review audit events.
+
+## 5. Backup requirements (infrastructure, not implemented in code)
+
+* Automated, encrypted PostgreSQL backups with point-in-time recovery; restore tested regularly.
+* Encryption keys backed up separately from database backups, with access logged.
+* Restoring a backup can bring back data a user has since asked to delete. Re-apply completed `data_deletion_requests` after any restore. **[LEGAL]** documented procedure.
+* Backup retention aligned with the deletion policy. **[LEGAL]**
+
+## 6. Infrastructure dependencies still open
+
+Managed PostgreSQL with encryption at rest; a secrets manager; SMTP or a transactional email provider; shared rate-limit store; centralised log storage with redaction preserved; audit export to write-once storage; WAF/CDN; monitoring and alerting on `auth.login` failures and `authz.*` denials; secret scanning in CI; dependency vulnerability scanning.

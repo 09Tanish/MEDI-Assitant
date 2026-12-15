@@ -1,0 +1,61 @@
+# Data privacy: what is collected, why, and how it can be withdrawn or deleted
+
+**Status:** designed with India's Digital Personal Data Protection Act 2023 (DPDP) in mind, but **not legally reviewed**. Items marked **[LEGAL]** need a qualified lawyer's decision before production. This document does not claim DPDP compliance.
+
+## 1. Two modes of use
+
+| | Anonymous chat (existing MediBot) | Account (new, opt-in) |
+|---|---|---|
+| Account needed | No | Yes (email + password) |
+| Health profile | Held in server memory for the browser session only; **never written to disk** | Stored **only with `health_data_storage` consent**, encrypted |
+| Chats | Memory only, unless "Save chats on this device" is switched on | Same as anonymous for now (chats are not yet linked to accounts) |
+| Emergency detection and safety refusals | Always on | Always on (same chatbot) |
+
+Nothing about anonymous use changed in this phase.
+
+## 2. Personal data inventory (account mode)
+
+| Data | Purpose | Lawful basis (proposed) | Stored | Encrypted | Deleted when |
+|---|---|---|---|---|---|
+| Email | Login, account messages | Necessary for the account the user asked for **[LEGAL]** | `users.email` | No (needed for lookup) | Account deletion |
+| Password hash | Authentication | Same | `users.password_hash` | Hashed (Argon2id) | Account deletion |
+| Display name, language | Personalising the interface | Same | `user_profiles` | Name: yes | Profile or account deletion |
+| Age, sex, allergies, conditions, medications | Health profile the user chooses to store | **Consent:** `health_data_storage` | `user_profiles.health_data` | Yes | Consent withdrawal, profile deletion, account deletion |
+| Session records (hashed token, user agent, timestamps) | Security | Legitimate security need **[LEGAL]** | `auth_sessions` | Token hashed | Account deletion |
+| Consent records | Proof of consent and withdrawal | Legal obligation / evidence **[LEGAL]** | `consent_records` | No (no health data) | **Kept** after deletion (pseudonymous). Retention period **[LEGAL]** |
+| Audit events | Security and accountability | Legitimate security need **[LEGAL]** | `audit_events` | No (no health data, no email; IP as HMAC) | **Kept** (pseudonymous). Retention period **[LEGAL]** |
+
+## 3. Consent model
+
+* **Separate, specific purposes** (`GET /api/v1/consents/purposes`): health data storage; lab report processing; personalised AI; conversation memory; third-party AI processing; employer wellness sharing.
+* **Not pre-selected:** a new account has no consent. The API accepts only an explicit `"granted": true`, so the future UI must use unchecked controls.
+* **Informed:** each grant records the notice version the user saw. A new notice version requires fresh consent.
+* **Granular dependencies:** lab processing, personalised AI and memory each require health data storage.
+* **Withdrawal is as easy as granting:** one call. Withdrawing also withdraws dependent purposes and deletes the data they covered.
+* **Employer sharing** is defined but **cannot be enabled** in this release. When it is built, it must expose only aggregated, de-identified data above a minimum group size **[LEGAL]/[SPEC]**, with consent separate from all other purposes.
+* **Third-party AI processing:** no external AI provider is called in this phase. Later phases must check this consent before sending anything off-platform, including any cross-border transfer **[LEGAL]**.
+* Notice texts are drafts (`0.1-draft`) and must be rewritten and approved **[LEGAL]**, including in the languages users actually use.
+
+## 4. User rights (implemented in the API)
+
+| Right | How |
+|---|---|
+| Access | `GET /api/v1/me/profile`, `GET /api/v1/me/consents`, `GET /api/v1/me/audit-events` |
+| Correction | `PUT /api/v1/me/profile` |
+| Withdraw consent | `POST /api/v1/me/consents/<purpose>/withdraw` |
+| Erase the health profile | `DELETE /api/v1/me/profile`, or withdraw `health_data_storage` |
+| Erase the account | `POST /api/v1/me/deletion-requests` (password + typed confirmation) |
+| Grievance redressal / nominee | **Not implemented.** Needs a process and contact point **[LEGAL]** |
+| Data export (portability) | Not implemented yet (planned with the privacy phase) |
+
+## 5. What account deletion keeps
+
+A pseudonymous tombstone (`users.id`, status, timestamps), consent records, audit events and the deletion request itself. None of these contain email, password, profile or health data. They are kept as evidence that consent was given or withdrawn and that deletion was carried out. **Whether this is permitted, and for how long, is a [LEGAL] decision.**
+
+## 6. Children
+
+The profile accepts ages 0–120, because the anonymous chatbot did. DPDP requires verifiable parental consent to process children's data. **Account registration must not be offered to minors until an age-gating and guardian-consent process is designed. [LEGAL]/[SPEC]**
+
+## 7. Development and test data
+
+All automated tests use synthetic data (`@example.test` addresses, fake conditions). Real patient data must never be used in development or tests, or committed to the repository.
