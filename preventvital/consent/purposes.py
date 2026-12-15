@@ -24,6 +24,9 @@ class ConsentPurpose:
 
 
 DRAFT = "0.1-draft"
+# The lab notice changed materially when lab processing was implemented (PR 2): earlier grants
+# (given while the feature was announced as unavailable) do not cover it.
+LAB_NOTICE_VERSION = "0.2-draft"
 
 PURPOSES: dict[str, ConsentPurpose] = {p.key: p for p in (
     ConsentPurpose(
@@ -32,9 +35,13 @@ PURPOSES: dict[str, ConsentPurpose] = {p.key: p for p in (
         "account, encrypted, so you can use it across visits. You can withdraw at any time; your stored "
         "health information is then deleted."),
     ConsentPurpose(
-        "lab_report_processing", DRAFT, "Process my laboratory reports",
-        "PreventVital will read laboratory reports you upload to extract test results for you to review. "
-        "(This feature is not available yet; you can decide now or later.)",
+        "lab_report_processing", LAB_NOTICE_VERSION, "Process my laboratory reports",
+        "PreventVital will store the laboratory reports you upload (encrypted) and read them on our own "
+        "server to extract test names, values, units, reference ranges, dates and the lab and patient "
+        "details printed on them. Reports are not sent to outside AI services. You review and confirm the "
+        "results before they are saved to your history; PreventVital does not decide whether a result is "
+        "normal or abnormal. You can delete a report at any time. If you withdraw this consent, all your "
+        "uploaded reports and extracted results are deleted.",
         requires=("health_data_storage",)),
     ConsentPurpose(
         "personalized_ai", DRAFT, "Personalise VITA with my health information",

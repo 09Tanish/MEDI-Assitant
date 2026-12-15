@@ -16,6 +16,9 @@ services:
     # rate limiter live in process memory.
     startCommand: flask --app app preventvital migrate && gunicorn "app:create_app()" --workers 1 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT
     healthCheckPath: /api/health
+    # Lab report uploads (PR 2) stay DISABLED here (HTTP 503): the free plan has no persistent disk
+    # and no tesseract-ocr system package. To enable them, use a native environment or Docker image
+    # with tesseract-ocr, attach a persistent disk, and set PREVENTVITAL_LAB_STORAGE_DIR to its path.
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.7"

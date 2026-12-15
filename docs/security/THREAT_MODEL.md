@@ -42,12 +42,19 @@ Browser ↔ (TLS, terminated at the platform proxy) ↔ Flask app ↔ PostgreSQL
 | I5 | Secrets in git | `.gitignore` covers `.env`, keys and DBs; `.env.example` only; production refuses to start without env secrets | Add secret scanning (e.g. GitHub secret scanning or gitleaks) in CI. |
 | I6 | Transport interception | HTTPS redirect + HSTS (1 year) in production; ProxyFix limited to 1 trusted proxy | TLS configuration is the platform's responsibility. |
 | D1 | Resource exhaustion through Argon2 | Rate limits; 64 KB request size limit (unchanged) | Large-scale DoS protection belongs to the platform or CDN. |
+| L1 | Malicious upload (parser exploit, polyglot, decompression bomb) | Magic-byte type check + extension match; one file per request; size, page, pixel and minimum-dimension limits checked before decoding; DecompressionBomb treated as an error; encrypted PDFs rejected; OCR timeout; files never executed | PyMuPDF, Pillow, libheif and Tesseract parse untrusted input in the web process: keep them patched; consider a sandboxed worker (seccomp/container) and AV scanning before production. |
+| L2 | Stored XSS via report content or the original file | Extracted text rendered with `textContent` only; original PDFs served as attachments, images inline with `default-src 'none'; sandbox` CSP, `nosniff`, `no-store` | — |
+| L3 | Path traversal / file enumeration | Storage names are random 128-bit hex, validated by regex and resolved inside the storage dir; user filenames never touch the filesystem | — |
+| L4 | Cross-user lab access | All lab routes use `get_owned_or_404`; observation must also belong to the report in the URL; denials audited | — |
+| L5 | Report content leaking into logs or audit | No content logged; audit details allow-listed (counts, codes, size, type); tests scan logs and audit for synthetic values | Tracebacks from third-party parsers are logged without file content, but library messages could include text fragments; review in production logging. |
+| L6 | Wrong values confirmed (OCR error) | Raw values + source line + original file shown side by side; blocking warnings for unreadable numbers; confirmation is explicit | Users can still confirm a wrong but valid-looking number. Accuracy on real reports is unmeasured. |
+| D2 | OCR resource exhaustion | Per-user upload rate limit (20 per hour), 500-report quota, page and pixel limits, OCR timeout | Inline processing holds a worker for up to about 60 s per page set; move to a job queue before scale. |
 | E1 | Clinician over-reach | Clinician role has no patient-data endpoints yet | Design a care-relationship model before adding any. **[SPEC]** |
 
 ## 4. Key management
 
 * `PREVENTVITAL_DATA_KEYS` is a comma-separated list, newest first. The first key encrypts; all keys decrypt.
-* **Rotation:** (1) generate a key (`flask --app app preventvital generate-key`); (2) deploy with `NEW,OLD`; (3) run `flask --app app preventvital rotate-encryption`, which re-encrypts every profile with the newest key; (4) deploy with `NEW` only; (5) destroy the old key after the backup-retention period, because backups still need it.
+* **Rotation:** (1) generate a key (`flask --app app preventvital generate-key`); (2) deploy with `NEW,OLD`; (3) run `flask --app app preventvital rotate-encryption`, which re-encrypts every profile, lab record and stored lab file with the newest key; (4) deploy with `NEW` only; (5) destroy the old key after the backup-retention period, because backups still need it.
 * **Loss of all keys = permanent loss of encrypted health data.** Store keys in a secrets manager with its own backup, separate from database backups.
 * Suspected key compromise: rotate immediately, revoke sessions (rotate `MEDIBOT_SECRET_KEY`, which logs everyone out), and review audit events.
 
@@ -60,4 +67,4 @@ Browser ↔ (TLS, terminated at the platform proxy) ↔ Flask app ↔ PostgreSQL
 
 ## 6. Infrastructure dependencies still open
 
-Managed PostgreSQL with encryption at rest; a secrets manager; SMTP or a transactional email provider; shared rate-limit store; centralised log storage with redaction preserved; audit export to write-once storage; WAF/CDN; monitoring and alerting on `auth.login` failures and `authz.*` denials; secret scanning in CI; dependency vulnerability scanning.
+Managed PostgreSQL with encryption at rest; persistent, encrypted, backed-up storage for lab files (and `tesseract-ocr` on the host); a secrets manager; SMTP or a transactional email provider; shared rate-limit store; centralised log storage with redaction preserved; audit export to write-once storage; WAF/CDN; monitoring and alerting on `auth.login` failures and `authz.*` denials; secret scanning in CI; dependency vulnerability scanning.

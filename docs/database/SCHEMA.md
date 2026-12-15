@@ -1,4 +1,4 @@
-# Database schema (revision 0002)
+# Database schema (revision 0003)
 
 SQLAlchemy 2 models in `preventvital/models.py`; Alembic migrations in `migrations/versions/`.
 `tests/foundation/test_migrations.py` fails if models and migrations drift apart. It checks SQLite always, and PostgreSQL when `PREVENTVITAL_TEST_POSTGRES_URL` is set.
@@ -69,9 +69,27 @@ Database triggers reject UPDATE and DELETE on both SQLite and PostgreSQL.
 ### `data_deletion_requests`
 `id` PK; `user_id` String(32) (indexed, no FK); `scope` (`account`); `status` CHECK `scheduled`/`completed`/`cancelled`/`failed`; `requested_at`; `scheduled_for`; `completed_at` NULL; `summary` JSON (row counts only).
 
+## Revision 0003: lab report intelligence (PR 2)
+
+Models in `preventvital/labs/models.py` (registered on the shared metadata). All four tables are patient-owned (`user_id` → users, CASCADE, indexed). `pv1:` = Fernet-encrypted text.
+
+### `lab_reports`
+`id` PK; `status` CHECK `uploaded`/`processing`/`review_required`/`confirmed`/`failed`/`deleted`; `original_filename` Text (encrypted) NULL; `content_type` String(64); `file_kind` CHECK `pdf`/`image`; `size_bytes`; `content_hmac` String(64) NULL (keyed HMAC, duplicate notice only); `storage_key` String(64) NULL (random file name; NULL once deleted); `page_count` NULL; `extractor_version` NULL; `metadata_raw`, `metadata_user`, `metadata_confirmed` Text (encrypted JSON) NULL; `warnings` JSON (codes only); `error_code` String(48) NULL; `stats` JSON (counts only); `created_at`, `updated_at`, `processed_at`, `confirmed_at`, `deleted_at`. Index `(user_id, status)`.
+
+### `lab_extraction_jobs`
+`id` PK; `report_id` → lab_reports (CASCADE, indexed); `status` CHECK `queued`/`running`/`succeeded`/`failed`; `extractor_version`; `error_code`; `stats` JSON (counts); `created_at`, `started_at`, `finished_at`. No report content.
+
+### `lab_observations`
+`id` PK; `report_id` → lab_reports (CASCADE, indexed); `position`; `status` CHECK `pending`/`confirmed`/`rejected`; `raw` Text (encrypted JSON, NOT NULL, never modified); `normalized`, `user_values`, `confirmed` Text (encrypted JSON) NULL; `warnings` JSON (codes); `confidence` Float; `source_page`; `scorable` Boolean; `created_at`, `updated_at`, `confirmed_at`. Index `(user_id, status)`. The catalogue test id is inside the encrypted JSON, not a plaintext column.
+
+### `lab_revisions`
+`id` PK; `report_id` → lab_reports (CASCADE, indexed); `observation_id` → lab_observations (CASCADE, indexed) NULL for metadata edits; `kind` CHECK `observation`/`metadata`; `sequence` (per report); `changes` Text (encrypted JSON `{field: {from, to}}`); `reason` Text (encrypted) NULL; `created_at`. Append-only by convention (the application never updates them; they are deleted with the report or account).
+
+Original files are **not** in the database: they are Fernet-encrypted files in `PREVENTVITAL_LAB_STORAGE_DIR`, named by `storage_key`.
+
 ## Extension points for later phases (not created yet)
 
-Future patient-owned tables (`lab_reports`, `lab_observations`, `vital_scores`, `risk_flags`, `program_enrollments`, `assistant_memory`, account-linked conversations) must:
+Future patient-owned tables (`vital_scores`, `risk_flags`, `program_enrollments`, `assistant_memory`, account-linked conversations) must:
 
 1. inherit `OwnedMixin` (adds `user_id` → users, CASCADE, indexed);
 2. be read only through `owned_query()` / `get_owned_or_404()`;
@@ -86,5 +104,6 @@ Their columns are intentionally not designed yet: they depend on the product spe
 ```bash
 flask --app app preventvital migrate          # recommended (handles legacy databases)
 DATABASE_URL=postgresql://... alembic upgrade head
+DATABASE_URL=postgresql://... alembic downgrade 0002   # removes the lab tables and their data (files on disk stay; delete them separately)
 DATABASE_URL=postgresql://... alembic downgrade 0001   # removes all foundation tables and their data
 ```

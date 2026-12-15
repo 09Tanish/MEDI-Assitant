@@ -40,6 +40,15 @@ def _data_keys(cfg: dict) -> list[str]:
     return [crypto.development_key(BASE_DIR)]
 
 
+def _register_pages(app: Flask) -> None:
+    from flask import render_template
+
+    @app.get("/labs")
+    def labs_page():
+        # Static shell; all data is loaded by static/js/labs.js through the authenticated API.
+        return render_template("labs.html")
+
+
 def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None = None,
                     overrides: dict | None = None) -> PreventVital:
     cfg = load_config(env_name, db_path=db_path, overrides=overrides)
@@ -49,6 +58,7 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     # Imported here so models see the keyring module already configured.
     from . import cli, privacy  # noqa: F401  (privacy registers erasure handlers)
     from .api import bp
+    from .labs import api as _labs_api  # noqa: F401  (registers /api/v1/labs routes and lab erasure handlers)
     from .core.security import init_security
 
     db = Database(cfg["DATABASE_URL"])
@@ -62,6 +72,7 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     app.config["PREVENTVITAL_ENV"] = cfg["ENV_NAME"]
     init_security(app, cfg)
     app.register_blueprint(bp)
+    _register_pages(app)
     app.teardown_appcontext(close_session)
     app.cli.add_command(cli.group)
     log.info("PreventVital foundation ready (env=%s, db=%s)", cfg["ENV_NAME"], db.engine.dialect.name)

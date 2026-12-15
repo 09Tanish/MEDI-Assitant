@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab reports – PreventVital</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/labs.css') }}">
+</head>
+<body>
+<main class="container py-4 labs-page">
+  <header class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Lab reports</h1>
+    <a href="/" class="btn btn-sm btn-outline-secondary">Back to MediBot chat</a>
+  </header>
+  <p class="text-muted small">
+    Upload a lab report to extract its results for <strong>you</strong> to check and confirm.
+    PreventVital copies what is printed on the report; it does not say whether a result is normal or abnormal
+    and is not a diagnosis. The flag column shows only the laboratory's own printed flag.
+    Use synthetic or your own reports only.
+  </p>
+  <div id="alert" class="alert d-none" role="alert" aria-live="polite"></div>
+
+  <!-- Sign in -->
+  <section id="authSection" class="card mb-3 d-none">
+    <div class="card-body">
+      <h2 class="h6">Sign in or create an account</h2>
+      <form id="authForm" class="row g-2" autocomplete="on">
+        <div class="col-md-5"><input id="email" type="email" class="form-control" placeholder="Email" required autocomplete="username"></div>
+        <div class="col-md-4"><input id="password" type="password" class="form-control" placeholder="Password" required autocomplete="current-password" minlength="12"></div>
+        <div class="col-md-3 d-flex gap-2">
+          <button type="submit" class="btn btn-primary" data-mode="login">Sign in</button>
+          <button type="submit" class="btn btn-outline-primary" data-mode="register">Register</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Consent -->
+  <section id="consentSection" class="card mb-3 d-none">
+    <div class="card-body">
+      <h2 class="h6">Your consent is needed</h2>
+      <p class="small text-muted">Each box is unticked until you choose. You can withdraw at any time from your account.</p>
+      <div id="consentList"></div>
+      <button id="consentBtn" class="btn btn-primary btn-sm mt-2">Give selected consent</button>
+    </div>
+  </section>
+
+  <!-- Upload + list -->
+  <section id="labsSection" class="d-none">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <span id="whoami" class="small text-muted"></span>
+      <button id="logoutBtn" class="btn btn-sm btn-link">Sign out</button>
+    </div>
+    <div class="card mb-3">
+      <div class="card-body">
+        <h2 class="h6">Upload a report</h2>
+        <form id="uploadForm" class="d-flex gap-2 flex-wrap">
+          <input id="fileInput" type="file" class="form-control w-auto" accept=".pdf,.jpg,.jpeg,.png,.heic,application/pdf,image/jpeg,image/png,image/heic" required>
+          <button class="btn btn-primary" type="submit">Upload</button>
+        </form>
+        <div class="form-text">PDF, JPG, PNG or HEIC, up to 20 MB. Processing happens on this server.</div>
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-body">
+        <h2 class="h6">My reports</h2>
+        <ul id="reportList" class="list-group list-group-flush"></ul>
+        <p id="reportEmpty" class="small text-muted mb-0">No reports yet.</p>
+      </div>
+    </div>
+
+    <!-- Review -->
+    <div id="reviewCard" class="card mb-3 d-none">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+          <h2 class="h6" id="reviewTitle">Review</h2>
+          <div class="d-flex gap-2">
+            <a id="sourceLink" class="btn btn-sm btn-outline-secondary" target="_blank" rel="noopener">Original file</a>
+            <button id="deleteBtn" class="btn btn-sm btn-outline-danger">Delete report</button>
+          </div>
+        </div>
+        <div id="reportMeta" class="small mb-2"></div>
+        <form id="metaForm" class="row g-2 mb-3">
+          <div class="col-auto"><label class="form-label small mb-0" for="sampleDate">Sample date</label>
+            <input id="sampleDate" type="date" class="form-control form-control-sm"></div>
+          <div class="col-auto"><label class="form-label small mb-0" for="labName">Laboratory</label>
+            <input id="labName" type="text" class="form-control form-control-sm" maxlength="200"></div>
+          <div class="col-auto align-self-end"><button class="btn btn-sm btn-outline-primary" type="submit">Save details</button></div>
+        </form>
+        <ul id="reportWarnings" class="small text-warning-emphasis"></ul>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead><tr>
+              <th scope="col">Include</th><th scope="col">Printed on report</th><th scope="col">Test</th>
+              <th scope="col">Value</th><th scope="col">Unit</th><th scope="col">Reference range</th>
+              <th scope="col">Printed flag</th><th scope="col">Warnings</th><th scope="col"></th>
+            </tr></thead>
+            <tbody id="obsBody"></tbody>
+          </table>
+        </div>
+        <button id="confirmBtn" class="btn btn-success">Confirm these results</button>
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <h2 class="h6">Confirmed results</h2>
+        <table class="table table-sm">
+          <thead><tr><th>Sample date</th><th>Test</th><th>Value</th><th>Unit</th><th>Printed range</th><th>Printed flag</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='js/labs.js') }}"></script>
+</body>
+</html>

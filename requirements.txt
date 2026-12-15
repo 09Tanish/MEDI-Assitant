@@ -10,6 +10,13 @@ argon2-cffi>=23.1          # Argon2id password hashing
 cryptography>=42           # Fernet field encryption
 psycopg[binary]>=3.1       # PostgreSQL driver (production)
 
+# PR 2: lab report intelligence (all processing is local; no external AI services)
+PyMuPDF>=1.24              # PDF text/table extraction and page rendering. AGPL-3.0: see docs [LEGAL]
+pytesseract>=0.3.10        # OCR wrapper; needs the tesseract-ocr system package (apt install tesseract-ocr)
+Pillow>=10.3               # image decoding with decompression-bomb limits
+pillow-heif>=0.18          # HEIC/HEIF photos (iPhone)
+pydantic>=2.6              # strict schemas for raw / normalised / confirmed lab results
+
 # Testing
 pytest>=7.4
 
