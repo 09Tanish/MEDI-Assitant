@@ -1,0 +1,114 @@
+"""Alembic migrations: fresh install, legacy MediBot databases, downgrade, model drift, PostgreSQL."""
+from __future__ import annotations
+
+import os
+import sqlite3
+import uuid
+
+import pytest
+from alembic.autogenerate import compare_metadata
+from alembic.runtime.migration import MigrationContext
+from sqlalchemy import create_engine, inspect, text
+
+from chatbot.storage import Database as LegacyDatabase
+from preventvital import migrate
+from preventvital.models import Base
+
+FOUNDATION_TABLES = {"users", "roles", "user_roles", "auth_sessions", "password_reset_tokens", "user_profiles",
+                     "consent_records", "audit_events", "data_deletion_requests"}
+
+
+def _tables(url):
+    engine = create_engine(url)
+    try:
+        return set(inspect(engine).get_table_names())
+    finally:
+        engine.dispose()
+
+
+def _check_upgrade_downgrade_cycle(url):
+    migrate.upgrade(url)
+    assert migrate.current_revision(url) == "0002"
+    assert FOUNDATION_TABLES | {"conversations", "messages"} <= _tables(url)
+    engine = create_engine(url)
+    with engine.connect() as conn:
+        roles = conn.execute(text("SELECT name FROM roles ORDER BY id")).scalars().all()
+        assert roles == ["patient", "clinician", "admin"]
+        diff = compare_metadata(MigrationContext.configure(conn, opts={"compare_type": True}), Base.metadata)
+        diff = [d for d in diff if not (d[0] in ("remove_table", "remove_index")
+                                        and getattr(d[1], "name", "") in {"conversations", "messages",
+                                                                         "idx_conv_owner", "idx_msg_conv"})]
+        assert diff == [], f"models and migrations differ: {diff}"
+    engine.dispose()
+    migrate.downgrade(url, "0001")
+    assert not (FOUNDATION_TABLES & _tables(url))
+    assert {"conversations", "messages"} <= _tables(url)
+    migrate.upgrade(url)
+    assert migrate.current_revision(url) == "0002"
+
+
+def test_fresh_sqlite_upgrade_downgrade(tmp_path):
+    _check_upgrade_downgrade_cycle(f"sqlite:///{tmp_path / 'fresh.db'}")
+
+
+def test_legacy_medibot_database_is_preserved(tmp_path):
+    path = tmp_path / "legacy.db"
+    legacy = LegacyDatabase(path)        # database as created by MediBot before this PR
+    conv = {"id": "a" * 32, "title": "Saved chat", "created_at": 1.0, "updated_at": 2.0,
+            "messages": [{"role": "user", "text": "what is asthma", "ts": 1.0},
+                         {"role": "bot", "text": "Asthma is ...", "ts": 1.5}]}
+    legacy.save_conversation("b" * 32, conv)
+
+    url = f"sqlite:///{path}"
+    migrate.upgrade(url)
+    assert migrate.current_revision(url) == "0002"
+    con = sqlite3.connect(path)
+    assert con.execute("SELECT title FROM conversations").fetchall() == [("Saved chat",)]
+    assert con.execute("SELECT COUNT(*) FROM messages").fetchone() == (2,)
+    con.close()
+    loaded = LegacyDatabase(path).load_conversations("b" * 32)
+    assert loaded[0]["messages"][0]["text"] == "what is asthma"
+
+
+def test_app_start_on_legacy_database_keeps_chats(tmp_path):
+    from app import create_app
+    path = tmp_path / "legacy_app.db"
+    LegacyDatabase(path).save_conversation("c" * 32, {"id": "d" * 32, "title": "Old", "created_at": 1.0,
+                                                      "updated_at": 1.0, "messages": []})
+    create_app(db_path=str(path), env="testing")
+    assert sqlite3.connect(path).execute("SELECT title FROM conversations").fetchall() == [("Old",)]
+
+
+def test_migration_is_idempotent(tmp_path):
+    url = f"sqlite:///{tmp_path / 'twice.db'}"
+    migrate.upgrade(url)
+    migrate.upgrade(url)
+    assert migrate.current_revision(url) == "0002"
+
+
+POSTGRES_URL = os.environ.get("PREVENTVITAL_TEST_POSTGRES_URL")
+
+
+@pytest.mark.skipif(not POSTGRES_URL, reason="set PREVENTVITAL_TEST_POSTGRES_URL to run PostgreSQL migration tests")
+def test_postgresql_upgrade_downgrade_and_append_only():
+    """Runs in an isolated schema of the given (disposable, synthetic) database."""
+    from preventvital.config import normalize_database_url
+    base = normalize_database_url(POSTGRES_URL)
+    schema = "pv_test_" + uuid.uuid4().hex[:8]
+    admin = create_engine(base)
+    with admin.begin() as conn:
+        conn.execute(text(f'CREATE SCHEMA "{schema}"'))
+    url = f"{base}{'&' if '?' in base else '?'}options=-csearch_path%3D{schema}"
+    try:
+        _check_upgrade_downgrade_cycle(url)
+        engine = create_engine(url)
+        with engine.begin() as conn:
+            conn.execute(text("INSERT INTO audit_events (occurred_at, action, outcome) VALUES (now(), 't', 'success')"))
+        with pytest.raises(Exception, match="append-only"):
+            with engine.begin() as conn:
+                conn.execute(text("UPDATE audit_events SET outcome='x'"))
+        engine.dispose()
+    finally:
+        with admin.begin() as conn:
+            conn.execute(text(f'DROP SCHEMA "{schema}" CASCADE'))
+        admin.dispose()

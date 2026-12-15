@@ -1,5 +1,22 @@
 __pycache__/
 .venv/
 .pytest_cache/
+.ruff_cache/
+
+# Local databases and generated keys: never commit
 database/medibot.db
+database/*.db
+database/*.db-journal
 database/.secret_key
+database/.data_key
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Uploaded or exported user data must never be committed
+uploads/
+exports/

@@ -3,6 +3,13 @@ Flask>=3.0,<4
 scikit-learn>=1.3
 nltk>=3.8
 
+# PreventVital foundation: database, migrations, security
+SQLAlchemy>=2.0,<3
+alembic>=1.13
+argon2-cffi>=23.1          # Argon2id password hashing
+cryptography>=42           # Fernet field encryption
+psycopg[binary]>=3.1       # PostgreSQL driver (production)
+
 # Testing
 pytest>=7.4
 

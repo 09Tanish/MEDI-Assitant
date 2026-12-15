@@ -1,8 +1,10 @@
-# MediBot – Offline Medical Information Chatbot
+# MediBot / PreventVital: medical information chatbot with a secure account foundation
 
 MediBot is an educational health-information assistant that runs **entirely on your own machine**. It uses no OpenAI, Gemini, Claude or other cloud AI APIs and needs no API keys. Once installed, it works without an internet connection.
 
 > MediBot provides general health information and educational assistance. It is not a substitute for professional medical advice, diagnosis, or treatment.
+
+> **Project status.** This repository is being upgraded into the PreventVital preventive-health platform (VITA assistant, lab reports, Vital Score). **Phase 1 (this foundation) adds accounts, consent, encryption, audit logging and migrations only.** No lab processing, risk rules, scoring or personalised medical advice exists yet, and no clinical thresholds have been added. See `docs/architecture/PHASE0_AUDIT.md` and `docs/architecture/PHASE1_FOUNDATION.md`.
 
 ---
 
@@ -14,8 +16,10 @@ MediBot is an educational health-information assistant that runs **entirely on y
 | **Symptom checker** | Extracts symptoms from free text (with synonyms, negation like "no fever" and typo tolerance) or from a pick-list. It shows knowledge-base conditions that commonly include those symptoms, with **no probabilities and no diagnosis**, and always recommends medical evaluation. |
 | **Emergency detection** | Rule-based red-flag detection runs **before anything else** on every message: chest pain, severe breathing difficulty, choking, stroke signs, loss of consciousness, anaphylaxis, uncontrolled bleeding, seizures, poisoning and mental-health crisis. It shows a red banner and **112** at once, with no follow-up questions, plus first-aid steps where relevant. |
 | **Conversation memory** | Remembers symptoms across a conversation ("I also have a headache"), handles follow-ups ("how is it treated?") and lets you clear symptoms or the whole history. |
-| **Privacy** | Chats are kept in memory only. They are written to SQLite **only** if you switch on *Save chats on this device*. The health profile is **never** written to disk. Deleting chats also deletes any saved copies. |
+| **Privacy: anonymous chat (unchanged)** | No account is needed. Chats are kept in memory only, and are written to the database **only** if you switch on *Save chats on this device*. The anonymous health profile is **never** written to disk. Deleting chats also deletes any saved copies. |
+| **Privacy: accounts (new, opt-in)** | If you create an account, health information is stored **only after you give explicit consent** for that purpose (nothing is pre-selected). It is **encrypted** in the database. You can withdraw consent at any time (the covered data is then deleted) or delete your whole account. |
 | **User profile** | Optional: age, sex, allergies, conditions and medications. These are used only for general notes, such as an allergy warning on a medicine page or a note that older adults are at higher risk from flu. |
+| **Accounts and security (new)** | Registration, login, logout, password change and reset, Argon2id password hashing, server-side revocable sessions, CSRF protection, rate limiting, roles (patient, clinician, administrator), append-only audit log, security headers, HTTPS enforcement in production. API only for now; the account screens arrive with the dashboard phase. |
 | **Extras** | Medical FAQ, first-aid guide, medication lookup, health tips, conversation export (.txt), dark mode, voice input and read-aloud. |
 | **Optional local LLM** | Ollama can rephrase knowledge-base answers. It is off by default and safety-filtered. The app works fully without it. |
 
@@ -42,18 +46,51 @@ python app.py
 
 Open **http://127.0.0.1:5000**.
 
+In development the database (SQLite, `database/medibot.db`) is migrated automatically at start-up and a local encryption key is created in `database/.data_key` (git-ignored). Existing MediBot databases are upgraded in place; saved chats are kept.
+
+### Database migrations
+
+Migrations use Alembic (`migrations/`). In production they are **not** applied automatically:
+
+```bash
+flask --app app preventvital migrate      # apply migrations (stamps old MediBot databases first)
+flask --app app preventvital revision     # show the current revision
+```
+
+### Operator commands
+
+```bash
+flask --app app preventvital create-admin --email admin@example.org   # password is prompted
+flask --app app preventvital generate-key                             # new data encryption key
+flask --app app preventvital rotate-encryption                        # re-encrypt with the newest key
+flask --app app preventvital process-deletions                        # run due account deletions
+```
+
+Administrator and clinician roles can only be assigned this way or by an administrator, never through public registration.
+
 Run the tests:
 
 ```bash
 python -m pytest -q
+# Optional: also test migrations on a disposable PostgreSQL database
+PREVENTVITAL_TEST_POSTGRES_URL=postgresql://user:pass@localhost:5432/scratch python -m pytest -q tests/foundation/test_migrations.py
 ```
+
+Tests use synthetic data only.
 
 ### Configuration (environment variables)
 
 | Variable | Default | Purpose |
 |---|---|---|
+| `PREVENTVITAL_ENV` | `development` | `development`, `testing` or `production` |
+| `DATABASE_URL` (or `PREVENTVITAL_DATABASE_URL`) | SQLite `database/medibot.db` | PostgreSQL URL in production (required there) |
+| `PREVENTVITAL_DATA_KEYS` | dev: generated file | Comma-separated health-data encryption keys, newest first (required in production) |
+| `PREVENTVITAL_MAIL_TRANSPORT` | `console` (dev) / `none` (prod) | Password-reset email: `none`, `console`, `smtp` (+ `PREVENTVITAL_SMTP_*`) |
+| `PREVENTVITAL_PUBLIC_BASE_URL` | `http://127.0.0.1:5000` | Used in password-reset links |
+| `PREVENTVITAL_TRUSTED_PROXY_COUNT` | `0` (prod: `1`) | Reverse proxies trusted for `X-Forwarded-*` |
+| `PREVENTVITAL_DELETION_GRACE_SECONDS` | `0` | Delay before account erasure |
 | `MEDIBOT_HOST` / `MEDIBOT_PORT` | `127.0.0.1` / `5000` | Server address |
-| `MEDIBOT_SECRET_KEY` | auto-generated in `database/.secret_key` | Flask session signing key |
+| `MEDIBOT_SECRET_KEY` | auto-generated in `database/.secret_key` | Flask session signing key (required in production) |
 | `MEDIBOT_DEBUG` | `0` | Set to `1` for Flask debug mode (development only) |
 | `MEDIBOT_USE_OLLAMA` | `0` | Set to `1` to enable the optional local LLM |
 | `MEDIBOT_OLLAMA_MODEL` | `llama3.2:3b` | Any model you have pulled in Ollama |
@@ -84,9 +121,11 @@ MediBot detects spaCy automatically. Without it, MediBot uses NLTK's WordNet lem
    and start command `gunicorn "app:create_app()" --workers 1 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT`.)
 3. You get a URL like `https://medibot-xxxx.onrender.com`.
 
-Keep **one worker**: chat sessions live in server memory, so all requests must reach the same process.
+Keep **one worker**: anonymous chat sessions and the login rate limiter live in server memory, so all requests must reach the same process.
 
-On the free plan, the service sleeps after 15 minutes without traffic and the first visit after that takes up to about a minute. The disk is temporary, so saved chats (SQLite) are wiped on every restart or redeploy. Ollama is not available on Render, so the app uses its offline engine.
+The blueprint now runs in `production` mode. It creates a Render PostgreSQL database for accounts, generates `MEDIBOT_SECRET_KEY` and `PREVENTVITAL_DATA_KEYS`, and runs migrations before start-up. **Back up `PREVENTVITAL_DATA_KEYS` outside Render**: without it, encrypted health data cannot be recovered. This blueprint has not been tested against a live Render deployment.
+
+On the free plan, the service sleeps after 15 minutes without traffic and the first visit after that takes up to about a minute. The web service disk is temporary, so anonymous saved chats (local SQLite) are wiped on every restart or redeploy. Ollama is not available on Render, so the app uses its offline engine.
 
 ---
 
@@ -126,8 +165,21 @@ medibot/
 ├── templates/index.html
 ├── static/css/style.css, static/js/chat.js
 ├── static/vendor/              Bootstrap 5 + Bootstrap Icons (bundled, so no CDN is needed)
-└── tests/                      test_emergency.py, test_symptoms.py, test_chatbot.py
+├── preventvital/               NEW account foundation (accounts, consent, privacy, security)
+│   ├── config.py               development / testing / production settings
+│   ├── models.py               SQLAlchemy models
+│   ├── migrate.py, cli.py      migrations runner and operator commands
+│   ├── core/                   db, crypto, audit, authz, security headers + CSRF, rate limiting, log redaction
+│   ├── accounts/               passwords, sessions, reset, mail
+│   ├── consent/                consent purposes and ledger
+│   ├── privacy/                erasure and account deletion
+│   └── api/                    /api/v1 endpoints
+├── migrations/                 Alembic migrations (0001 = existing chat tables, 0002 = foundation)
+├── docs/                       architecture, security, privacy and schema documentation
+└── tests/                      chatbot tests + tests/foundation/ (accounts, consent, security, migrations)
 ```
+
+See `.env.example` for a complete template. Never commit real secrets.
 
 ### REST API
 
@@ -143,6 +195,25 @@ medibot/
 | POST | `/api/settings` | `{persist: true/false}` |
 | GET | `/api/content/<faq\|first-aid\|medications\|tips\|conditions>` | Reference library |
 | GET | `/api/health` | Status and active NLP backend |
+
+**Account API (`/api/v1`, new).** Every request other than GET must send `X-CSRF-Token` (from `GET /api/v1/auth/csrf`).
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/v1/auth/csrf` | CSRF token for this browser session |
+| POST | `/api/v1/auth/register` · `/login` · `/logout` | Account and session |
+| GET | `/api/v1/auth/me` | Who is signed in |
+| POST | `/api/v1/auth/password/change` · `/password/reset-request` · `/password/reset` | Passwords |
+| GET / PUT / DELETE | `/api/v1/me/profile` | Own profile (health fields need consent; encrypted) |
+| GET | `/api/v1/consents/purposes` | Consent purposes and notice versions |
+| GET / POST | `/api/v1/me/consents`, GET `/api/v1/me/consents/<id>` | Own consents; grant with `{"purpose","notice_version","granted":true}` |
+| POST | `/api/v1/me/consents/<purpose>/withdraw` | Withdraw (also withdraws dependent purposes and deletes covered data) |
+| POST / GET | `/api/v1/me/deletion-requests`, `/api/v1/me/deletion-requests/<id>`, `/<id>/cancel` | Delete account |
+| GET | `/api/v1/me/audit-events` | Own account activity |
+| GET | `/api/v1/admin/users`, `/api/v1/admin/audit-events` | Administrators only |
+| PUT / DELETE | `/api/v1/admin/users/<id>/roles/<role>` | Administrators only |
+
+Full details: `docs/architecture/PHASE1_FOUNDATION.md`, `docs/database/SCHEMA.md`, `docs/security/THREAT_MODEL.md`, `docs/security/DATA_PRIVACY.md`.
 
 ---
 
@@ -163,5 +234,5 @@ To add a condition, append an object to `conditions` with the same fields (`id`,
 - **Voice input** uses the browser's Web Speech API. In Chrome this sends audio to Google's speech service, so it needs a connection. The button is disabled where the API is unavailable. Typed chat is always fully offline.
 - **Read-aloud** uses the browser's speech synthesis and prefers on-device voices (`localService`), so it works offline on most systems.
 - Sessions are held in server memory and reset when the server restarts, unless saving is enabled.
-- MediBot is designed for a single local user or a small trusted network. For a public deployment, add HTTPS, authentication, rate limiting and a production WSGI server (for example `waitress` or `gunicorn`).
+- The account foundation adds authentication, rate limiting, HTTPS enforcement and security headers, but it has **not** had an independent security review, penetration test or DPDP legal review. Do not describe it as production-grade or DPDP-compliant until those are done. Known gaps are listed in `docs/security/THREAT_MODEL.md`.
 - Bootstrap 5.3.3 and Bootstrap Icons 1.11.3 are bundled under their MIT licences (`static/vendor/*/LICENSE`).
