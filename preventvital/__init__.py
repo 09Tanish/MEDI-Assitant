@@ -48,6 +48,11 @@ def _register_pages(app: Flask) -> None:
         # Static shell; all data is loaded by static/js/labs.js through the authenticated API.
         return render_template("labs.html")
 
+    @app.get("/knowledge")
+    def knowledge_page():
+        # Static shell; questions go to /api/v1/knowledge/ask from static/js/knowledge.js.
+        return render_template("knowledge.html")
+
 
 def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None = None,
                     overrides: dict | None = None) -> PreventVital:
@@ -59,6 +64,7 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     from . import cli, privacy  # noqa: F401  (privacy registers erasure handlers)
     from .api import bp
     from .labs import api as _labs_api  # noqa: F401  (registers /api/v1/labs routes and lab erasure handlers)
+    from .knowledge import api as _knowledge_api  # noqa: F401  (registers /api/v1/knowledge routes; no index work)
     from .core.security import init_security
 
     db = Database(cfg["DATABASE_URL"])

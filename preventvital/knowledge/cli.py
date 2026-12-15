@@ -1,0 +1,195 @@
+"""
+flask --app app preventvital knowledge <command>
+
+  ingest PATH [--organization ... --title ... --license ...]   add or version a PDF/TXT/Markdown/JSON source
+  import-medibot          register the bundled MediBot knowledge base entries (as pending_review)
+  list [--status S]       list documents in the registry
+  review DOC_KEY --decision approved|rejected --reviewer-email EMAIL --reviewer-name NAME --version N
+                          record a clinical review; the reviewer must hold the clinician role
+  delete DOC_KEY          remove a document from the index (registry tombstone kept)
+  reindex [--missing-only] rebuild vectors from the registry (only explicit: never at startup)
+  health                  index status
+  search QUERY [--mode M] show retrieval hits (debugging; no answer generation)
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import click
+from flask.cli import AppGroup
+from sqlalchemy import select
+
+from ..config import BASE_DIR
+from ..core import audit
+from ..core.db import independent_session
+from ..models import ROLE_CLINICIAN, User
+from .documents import DocumentError, load_document
+from .service import KnowledgeError, get_service
+from .vectorstore import VectorStoreUnavailable
+
+knowledge_group = AppGroup("knowledge", help="Medical knowledge index (RAG) commands.")
+
+
+@knowledge_group.command("ingest")
+@click.argument("path", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.option("--doc-key")
+@click.option("--title")
+@click.option("--organization")
+@click.option("--source-url")
+@click.option("--publication-date")
+@click.option("--guideline-version")
+@click.option("--license", "license_")
+@click.option("--category")
+def ingest_cmd(path, doc_key, title, organization, source_url, publication_date, guideline_version, license_, category):
+    meta = {
+        k: v
+        for k, v in {
+            "doc_key": doc_key,
+            "title": title,
+            "organization": organization,
+            "source_url": source_url,
+            "publication_date": publication_date,
+            "guideline_version": guideline_version,
+            "license": license_,
+            "category": category,
+        }.items()
+        if v
+    }
+    svc = get_service()
+    try:
+        loaded = load_document(path.read_bytes(), path.name, meta, max_bytes=svc.cfg["KNOWLEDGE_MAX_DOCUMENT_BYTES"])
+    except DocumentError as exc:
+        raise click.ClickException(f"{exc.code}: {exc}") from exc
+    except ValueError as exc:  # pydantic metadata validation
+        raise click.ClickException(f"invalid metadata: {exc}") from exc
+    with independent_session() as s:
+        out = svc.ingest(s, loaded)
+        doc_id, key, version, chunks = (
+            out.document.id,
+            out.document.doc_key,
+            out.document.version,
+            out.document.chunk_count,
+        )
+    audit.record(
+        "knowledge.document.ingest",
+        target_type="knowledge_document",
+        target_id=doc_id,
+        details={"outcome": out.outcome, "version": version, "count": chunks, "method": "cli"},
+    )
+    click.echo(
+        f"{out.outcome}: {key} v{version} ({chunks} chunks, pending_review)"
+        + ("" if out.indexed else f" — NOT indexed: {out.index_error}")
+    )
+
+
+@knowledge_group.command("import-medibot")
+@click.option(
+    "--path",
+    "kb_path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=BASE_DIR / "database" / "medical_knowledge.json",
+    show_default=True,
+)
+def import_medibot_cmd(kb_path):
+    with independent_session() as s:
+        counts = get_service().import_medibot(s, kb_path)
+    audit.record("knowledge.import_medibot", details={"count": counts["created"], "method": "cli"})
+    click.echo(json.dumps(counts))
+    click.echo(
+        "Imported entries are pending_review: they are used only in the development-only collection "
+        "until a clinician approves them."
+    )
+
+
+@knowledge_group.command("list")
+@click.option("--status", type=click.Choice(["approved", "pending_review", "rejected"]))
+def list_cmd(status):
+    with independent_session() as s:
+        for d in get_service().documents(s, review_status=status):
+            click.echo(
+                f"{d.review_status:15} v{d.version:<3} {d.chunk_count:>3} chunks  {d.doc_key}  | {d.organization}"
+            )
+
+
+@knowledge_group.command("review")
+@click.argument("doc_key")
+@click.option("--decision", type=click.Choice(["approved", "rejected", "pending_review"]), required=True)
+@click.option("--reviewer-email", required=True, help="Account of the clinician who reviewed the document.")
+@click.option("--reviewer-name", required=True, help="Name and qualification as it should be recorded.")
+@click.option("--version", type=int, required=True, help="The document version that was reviewed.")
+@click.option("--note")
+def review_cmd(doc_key, decision, reviewer_email, reviewer_name, version, note):
+    with independent_session() as s:
+        reviewer = s.scalar(select(User).where(User.email == reviewer_email.strip().lower()))
+        if reviewer is None or reviewer.status != "active" or ROLE_CLINICIAN not in reviewer.role_names:
+            raise click.ClickException("The reviewer must be an active account with the clinician role.")
+        try:
+            doc, indexed, err = get_service().review(
+                s,
+                doc_key,
+                decision,
+                reviewer_user_id=reviewer.id,
+                reviewer_name=reviewer_name,
+                note=note,
+                version=version,
+            )
+        except KnowledgeError as exc:
+            raise click.ClickException(exc.message) from exc
+        doc_id, reviewer_id = doc.id, reviewer.id
+    audit.record(
+        "knowledge.document.review",
+        actor_user_id=reviewer_id,
+        target_type="knowledge_document",
+        target_id=doc_id,
+        details={"decision": decision, "version": version, "method": "cli"},
+    )
+    click.echo(f"{doc_key} v{version}: {decision}" + ("" if indexed else f" — index not updated: {err}"))
+
+
+@knowledge_group.command("delete")
+@click.argument("doc_key")
+def delete_cmd(doc_key):
+    with independent_session() as s:
+        try:
+            doc_id = get_service().delete(s, doc_key).id
+        except KnowledgeError as exc:
+            raise click.ClickException(exc.message) from exc
+    audit.record(
+        "knowledge.document.delete", target_type="knowledge_document", target_id=doc_id, details={"method": "cli"}
+    )
+    click.echo(f"deleted {doc_key}")
+
+
+@knowledge_group.command("reindex")
+@click.option("--missing-only", is_flag=True, help="Only index documents missing from the vector store.")
+def reindex_cmd(missing_only):
+    with independent_session() as s:
+        try:
+            result = get_service().reindex(s, missing_only=missing_only)
+        except VectorStoreUnavailable as exc:
+            raise click.ClickException(f"vector store unavailable: {exc}") from exc
+    audit.record("knowledge.reindex", details={"count": result["documents_indexed"], "method": "cli"})
+    click.echo(json.dumps(result))
+
+
+@knowledge_group.command("health")
+def health_cmd():
+    with independent_session() as s:
+        click.echo(json.dumps(get_service().health(s, detailed=True), indent=2))
+
+
+@knowledge_group.command("search")
+@click.argument("query")
+@click.option("--mode", type=click.Choice(["hybrid", "lexical", "semantic"]), default="hybrid")
+@click.option("--unreviewed", is_flag=True, help="Search the development-only unreviewed collection if allowed.")
+def search_cmd(query, mode, unreviewed):
+    with independent_session() as s:
+        r = get_service().search(s, query, mode=mode, allow_unreviewed=unreviewed or None)
+        click.echo(f"collection={r.collection} insufficient={r.insufficient} notes={r.notes}")
+        for h in r.hits:
+            click.echo(
+                f"  {h.record.doc_key} #{h.record.chunk_id[:8]} lex={h.lexical} sem={h.semantic} "
+                f"| {h.record.text[:100]}"
+            )

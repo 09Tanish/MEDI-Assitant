@@ -68,3 +68,17 @@ Browser ↔ (TLS, terminated at the platform proxy) ↔ Flask app ↔ PostgreSQL
 ## 6. Infrastructure dependencies still open
 
 Managed PostgreSQL with encryption at rest; persistent, encrypted, backed-up storage for lab files (and `tesseract-ocr` on the host); a secrets manager; SMTP or a transactional email provider; shared rate-limit store; centralised log storage with redaction preserved; audit export to write-once storage; WAF/CDN; monitoring and alerting on `auth.login` failures and `authz.*` denials; secret scanning in CI; dependency vulnerability scanning.
+
+## 7. Knowledge retrieval (PR 3)
+
+| Threat | Control |
+|---|---|
+| Prompt injection via an ingested document | Instruction-like chunks are flagged at ingestion and never embedded, retrieved or sent to a model. Evidence is wrapped as untrusted, with tag characters neutralised. Generated sentences must be supported by their cited evidence. |
+| Prompt injection via the question | `safety.precheck` refuses instruction-like questions before retrieval. |
+| Fabricated citations, numbers or references | The verifier drops sentences with unknown `[n]` markers, numbers or references not in the cited evidence. Every final citation is re-checked against the registry. |
+| Unsafe medical output | Emergency detection and MediBot guards run before retrieval. Output is filtered for doses, diagnoses, normal/abnormal statements, medicine changes and false reassurance. |
+| Unreviewed content reaching users | Separate `unreviewed_dev` collection. Production forces `KNOWLEDGE_ALLOW_UNREVIEWED` off in config and again at query time. Reviews are clinician-only and version-bound. |
+| Unauthorised index changes | Ingest, delete, reindex and import are admin-only; review is clinician-only. All are CSRF-protected, rate-limited and audited. |
+| Disclosure of personal data | RAG has no access to profiles, labs or records. Questions are not stored or logged. External LLM use requires `third_party_ai_processing` consent. |
+| Index outage taking down the chatbot | `/api/chat` does not use the knowledge package. Knowledge failures degrade to lexical retrieval or a 503 on knowledge endpoints only. |
+| Malicious uploads | Size limit, magic-byte and extension match, encrypted-PDF rejection, page cap, UTF-8 only for text formats. |

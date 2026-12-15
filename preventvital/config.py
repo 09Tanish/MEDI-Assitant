@@ -49,6 +49,8 @@ class BaseConfig:
         "reset_confirm_ip": (20, 60 * 60),
         "reauth_account": (10, 15 * 60),
         "lab_upload": (20, 60 * 60),
+        "knowledge_ask": (30, 60),               # per client IP (anonymous access allowed)
+        "knowledge_admin": (60, 60 * 60),        # per administrator
     }
 
     # Account deletion grace period. 0 = erase immediately. [LEGAL] decision.
@@ -71,6 +73,36 @@ class BaseConfig:
     LAB_MAX_REPORTS_PER_USER = 500
     LAB_PROCESS_INLINE = True                   # extract during the upload request
 
+    # Medical knowledge retrieval (PR 3). Retrieval/engineering settings only, not clinical values.
+    KNOWLEDGE_DIR: str | None = None            # Chroma persistent store; None = knowledge disabled
+    KNOWLEDGE_VECTOR_STORE = "chroma-persistent"  # chroma-persistent | chroma-http
+    KNOWLEDGE_CHROMA_HOST: str | None = None    # for chroma-http
+    KNOWLEDGE_CHROMA_PORT = 8000
+    KNOWLEDGE_EMBEDDING_BACKEND = "sentence-transformers"   # sentence-transformers | hashing (tests/offline)
+    KNOWLEDGE_EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+    KNOWLEDGE_EMBEDDING_DEVICE = "cpu"
+    # Unreviewed (pending_review) documents live in a separate development-only collection.
+    # Production NEVER answers from it, whatever this says (enforced in load_config).
+    KNOWLEDGE_ALLOW_UNREVIEWED = False
+    KNOWLEDGE_TOP_K = 4                         # evidence chunks given to the answer step
+    KNOWLEDGE_CANDIDATES = 20                   # candidates per retriever before fusion
+    KNOWLEDGE_RRF_K = 60                        # reciprocal-rank-fusion constant
+    KNOWLEDGE_MAX_CHUNKS_PER_DOC = 2
+    # Retrieval-quality floors (NOT clinical confidence): below both, the answer abstains.
+    KNOWLEDGE_MIN_LEXICAL_SCORE = 0.12
+    KNOWLEDGE_MIN_SEMANTIC_SCORE = 0.45
+    KNOWLEDGE_MIN_TERM_COVERAGE = 0.5            # IDF-weighted share of question terms a lexical hit must contain
+    KNOWLEDGE_CHUNK_TARGET_CHARS = 700
+    KNOWLEDGE_CHUNK_MAX_CHARS = 1100
+    KNOWLEDGE_MAX_DOCUMENT_BYTES = 10 * 1024 * 1024
+    KNOWLEDGE_MAX_QUESTION_CHARS = 1000
+    # Answer generation: none (extractive, retrieval-only) | mock | ollama | hosted
+    KNOWLEDGE_LLM_PROVIDER = "none"
+    KNOWLEDGE_LLM_MODEL = "llama3.2:3b"
+    KNOWLEDGE_OLLAMA_URL = "http://localhost:11434"
+    KNOWLEDGE_HOSTED_API_BASE: str | None = None    # OpenAI-compatible endpoint (key via env only)
+    KNOWLEDGE_LLM_TIMEOUT_SECONDS = 30
+
     # Mail transport for password-reset messages: none | console | memory | smtp
     MAIL_TRANSPORT = "none"
     PUBLIC_BASE_URL = "http://127.0.0.1:5000"
@@ -80,6 +112,7 @@ class DevelopmentConfig(BaseConfig):
     ENV_NAME = "development"
     AUTO_MIGRATE = True
     MAIL_TRANSPORT = "console"
+    KNOWLEDGE_ALLOW_UNREVIEWED = True   # development-only collection, labelled UNREVIEWED in every answer
 
 
 class TestingConfig(BaseConfig):
@@ -91,6 +124,9 @@ class TestingConfig(BaseConfig):
     ARGON2_TIME_COST = 1
     ARGON2_MEMORY_COST = 1024
     ARGON2_PARALLELISM = 1
+    # Deterministic, offline embeddings for the test suite (not semantic; see knowledge/embeddings.py).
+    KNOWLEDGE_EMBEDDING_BACKEND = "hashing"
+    KNOWLEDGE_ALLOW_UNREVIEWED = False   # tests opt in explicitly
 
 
 class ProductionConfig(BaseConfig):
@@ -159,13 +195,41 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
         # Development/testing: next to the database file (git-ignored). Production must opt in explicitly.
         base = Path(db_path).parent if db_path else BASE_DIR / "database"
         cfg["LAB_STORAGE_DIR"] = str(base / "lab_files")
+    _knowledge_config(cfg, db_path)
     if overrides:
         overrides = dict(overrides)
         if "RATE_LIMITS" in overrides:  # merge, so tests can override one limit
             cfg["RATE_LIMITS"].update(overrides.pop("RATE_LIMITS"))
         cfg.update(overrides)
+    if cfg["ENV_NAME"] == "production":
+        cfg["KNOWLEDGE_ALLOW_UNREVIEWED"] = False   # unreviewed content never reaches production answers
     validate_config(cfg)
     return cfg
+
+
+def _knowledge_config(cfg: dict, db_path: str | None) -> None:
+    env = os.environ.get
+    kdir = env("PREVENTVITAL_KNOWLEDGE_DIR")
+    if kdir:
+        cfg["KNOWLEDGE_DIR"] = kdir
+    elif cfg["ENV_NAME"] != "production":
+        base = Path(db_path).parent if db_path else BASE_DIR / "database"
+        cfg["KNOWLEDGE_DIR"] = str(base / "knowledge_index")
+    for key, var in (("KNOWLEDGE_VECTOR_STORE", "PREVENTVITAL_KNOWLEDGE_VECTOR_STORE"),
+                     ("KNOWLEDGE_CHROMA_HOST", "PREVENTVITAL_CHROMA_HOST"),
+                     ("KNOWLEDGE_EMBEDDING_BACKEND", "PREVENTVITAL_EMBEDDING_BACKEND"),
+                     ("KNOWLEDGE_EMBEDDING_MODEL", "PREVENTVITAL_EMBEDDING_MODEL"),
+                     ("KNOWLEDGE_EMBEDDING_DEVICE", "PREVENTVITAL_EMBEDDING_DEVICE"),
+                     ("KNOWLEDGE_LLM_PROVIDER", "PREVENTVITAL_LLM_PROVIDER"),
+                     ("KNOWLEDGE_LLM_MODEL", "PREVENTVITAL_LLM_MODEL"),
+                     ("KNOWLEDGE_OLLAMA_URL", "MEDIBOT_OLLAMA_URL"),
+                     ("KNOWLEDGE_HOSTED_API_BASE", "PREVENTVITAL_LLM_API_BASE")):
+        if env(var):
+            cfg[key] = env(var)
+    cfg["KNOWLEDGE_CHROMA_PORT"] = _env_int("PREVENTVITAL_CHROMA_PORT", cfg["KNOWLEDGE_CHROMA_PORT"])
+    cfg["KNOWLEDGE_TOP_K"] = _env_int("PREVENTVITAL_KNOWLEDGE_TOP_K", cfg["KNOWLEDGE_TOP_K"])
+    if env("PREVENTVITAL_KNOWLEDGE_ALLOW_UNREVIEWED") in ("0", "1"):
+        cfg["KNOWLEDGE_ALLOW_UNREVIEWED"] = env("PREVENTVITAL_KNOWLEDGE_ALLOW_UNREVIEWED") == "1"
 
 
 def validate_config(cfg: dict) -> None:

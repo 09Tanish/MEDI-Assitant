@@ -1,0 +1,8 @@
+# Optional semantic embeddings for the PR 3 knowledge retrieval (local model, nothing sent off-server).
+#   pip install -r requirements.txt -r requirements-rag.txt
+# CPU-only PyTorch is much smaller:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# The model (default sentence-transformers/all-MiniLM-L6-v2, Apache-2.0) downloads from
+# huggingface.co on first use; set HF_HOME to cache it, HF_HUB_OFFLINE=1 to forbid downloads.
+-r requirements.txt
+sentence-transformers>=3.0
