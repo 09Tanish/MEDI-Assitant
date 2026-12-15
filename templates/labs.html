@@ -104,6 +104,36 @@
       </div>
     </div>
 
+    <div id="explainCard" class="card mb-3 d-none">
+      <div class="card-body">
+        <h2 class="h6">Your confirmed results explained</h2>
+        <p class="small text-muted mb-2">
+          Each result is compared with the range printed by your laboratory. This is simple arithmetic, not a
+          diagnosis: a value inside the range does not mean you are healthy, and a value outside it does not mean
+          you have a disease. Please discuss your results with a doctor.
+        </p>
+        <div id="readinessNote" class="alert alert-warning small py-2" role="note"></div>
+        <div id="cardList" class="row g-3"></div>
+      </div>
+    </div>
+
+    <div id="trendCard" class="card mb-3 d-none">
+      <div class="card-body">
+        <h2 class="h6">Results over time</h2>
+        <div class="d-flex gap-2 align-items-center mb-2">
+          <label for="trendSelect" class="small">Test</label>
+          <select id="trendSelect" class="form-select form-select-sm w-auto"></select>
+        </div>
+        <p id="trendNotice" class="small text-muted"></p>
+        <div id="trendChart" class="trend-chart" aria-hidden="true"></div>
+        <table class="table table-sm mt-2">
+          <caption class="small">Values as confirmed by you, oldest first. Points that cannot be compared are listed but not plotted.</caption>
+          <thead><tr><th>Sample date</th><th>Value as reported</th><th>Unit</th><th>Plotted value</th><th>Change from previous</th><th>Note</th></tr></thead>
+          <tbody id="trendBody"></tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="card mb-3">
       <div class="card-body">
         <h2 class="h6">Confirmed results</h2>

@@ -1,0 +1,430 @@
+"""
+Interpretation service (PR 4): stores reproducible results, builds explanation
+cards and trend data. Reads lab data only through `labs.service.confirmed_history`
+(user-confirmed observations). No language model is used for any status, threshold
+or comparison; educational text comes from the PR 3 knowledge service, extractive
+only, and the personal value is never part of the query.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import hmac
+import json
+import logging
+import re
+from decimal import Decimal
+
+from flask import current_app
+from sqlalchemy import delete, select
+from sqlalchemy.orm import Session
+
+from ..clinical import service as clinical
+from ..consent import service as consent
+from ..core.db import utcnow
+from ..core.errors import ApiError
+from ..labs import service as labs
+from ..labs.catalogue import get_catalogue
+from ..labs.models import LabObservation
+from ..models import UserProfile
+from ..privacy.erasure import on_account_erasure
+from . import engine
+from .models import LabInterpretation
+from .ranges import numeric_value
+
+log = logging.getLogger(__name__)
+
+# Fields of a confirmed observation that the engine reads. The fingerprint covers exactly these.
+INPUT_FIELDS = (
+    "test_id",
+    "test_name",
+    "loinc",
+    "value",
+    "comparator",
+    "unit",
+    "reference_range_text",
+    "printed_flag",
+    "printed_flag_text",
+    "canonical_value",
+    "canonical_unit",
+    "sample_date",
+)
+
+EDUCATION_UNAVAILABLE = (
+    "Educational interpretation is unavailable: no approved reference material about this "
+    "test could be found. Your verified result is shown above."
+)
+TREND_NOTICE = (
+    "These are your confirmed values in date order. The change shown is simple arithmetic. It is not "
+    "an assessment of improvement or worsening; no approved clinical rule for trends exists."
+)
+
+
+def _cfg() -> dict:
+    return current_app.extensions["preventvital"].cfg
+
+
+def _fingerprint(payload: dict) -> str:
+    key = hashlib.sha256(b"preventvital-lab-interpretation:" + str(current_app.secret_key).encode()).digest()
+    return hmac.new(key, json.dumps(payload, sort_keys=True, default=str).encode(), hashlib.sha256).hexdigest()
+
+
+def population(s: Session, user_id: str) -> dict:
+    """Facts a rule's population may depend on. Pregnancy is never recorded in this phase (always unknown)."""
+    prof = s.get(UserProfile, user_id)
+    hd = (prof.health_data or {}) if prof else {}
+    age, sex = hd.get("age"), hd.get("sex")
+    return {
+        "age_years": age if isinstance(age, int) and not isinstance(age, bool) else None,
+        "sex": sex if sex in ("male", "female") else None,
+        "pregnancy": None,
+    }
+
+
+def confirmed_observation(s: Session, user_id: str, observation_id: str) -> dict:
+    """The confirmed snapshot, or a clear refusal. Ownership is enforced by the user_id filter."""
+    rows = labs.confirmed_history(s, user_id, observation_id=observation_id)
+    if rows:
+        return rows[0]
+    obs = s.get(LabObservation, observation_id)
+    if obs is None or obs.user_id != user_id:
+        raise ApiError(404, "not_found", "Not found.")
+    raise ApiError(409, "observation_not_confirmed", "Only results you have reviewed and confirmed can be interpreted.")
+
+
+def _row_json(row: LabInterpretation) -> dict:
+    rec = row.record
+    return {
+        "interpretation_id": row.id,
+        "observation_id": row.observation_id,
+        "report_id": row.report_id,
+        "status": row.status,
+        "engine_version": row.engine_version,
+        "result_state": row.result_state,
+        "calculated_at": row.calculated_at.isoformat(),
+        "basis": rec["result"]["basis"],
+        **rec,
+    }
+
+
+def interpret_observation(s: Session, cfg: dict, user_id: str, observation_id: str) -> dict:
+    """Return the current stored interpretation, recalculating (and superseding) when any input changed."""
+    obs = confirmed_observation(s, user_id, observation_id)
+    inp = {k: obs.get(k) for k in INPUT_FIELDS}
+    rules, refused = ([], [])
+    if inp["test_id"] in get_catalogue().tests:
+        active, refused = clinical.active_rules(s, cfg, inp["test_id"])
+        rules = [r.snapshot() for r in active]
+    pop = population(s, user_id) if rules else {"age_years": None, "sex": None, "pregnancy": None}
+    fp = _fingerprint(
+        {
+            "engine": engine.ENGINE_VERSION,
+            "input": inp,
+            "population": pop,
+            "rules": [(r["rule_id"], r["version"], r["checksum"]) for r in rules],
+        }
+    )
+    current = s.scalars(
+        select(LabInterpretation).where(
+            LabInterpretation.observation_id == observation_id,
+            LabInterpretation.user_id == user_id,
+            LabInterpretation.status == "current",
+        )
+    ).all()
+    for row in current:
+        if row.input_fingerprint == fp:
+            return _row_json(row)
+    result = engine.interpret(inp, rules, pop)
+    record = {
+        "inputs": inp,
+        # Only the population facts the applied rules could use are kept, and only when rules exist.
+        "population_used": pop if rules else None,
+        "rule_versions": [{"rule_id": r["rule_id"], "version": r["version"], "checksum": r["checksum"]} for r in rules],
+        "rule_snapshots": rules,
+        "refused_rule_codes": sorted(set(refused)),
+        "result": result,
+        "range_used": result["reference_comparison"]["range_used"],
+        "limitations": result["limitations"],
+        "evidence_chunk_ids": [],
+    }
+    for row in current:
+        row.status = "superseded"
+    row = LabInterpretation(
+        user_id=user_id,
+        observation_id=observation_id,
+        report_id=obs["report_id"],
+        engine_version=engine.ENGINE_VERSION,
+        input_fingerprint=fp,
+        result_state=result["result_state"],
+        record=record,
+        calculated_at=utcnow(),
+    )
+    s.add(row)
+    s.flush()
+    return _row_json(row)
+
+
+def history(s: Session, user_id: str, observation_id: str) -> list[dict]:
+    confirmed_observation(s, user_id, observation_id)
+    rows = s.scalars(
+        select(LabInterpretation)
+        .where(LabInterpretation.observation_id == observation_id, LabInterpretation.user_id == user_id)
+        .order_by(LabInterpretation.calculated_at.desc())
+    ).all()
+    return [_row_json(r) for r in rows]
+
+
+def recompute(s: Session, user_id: str, observation_id: str, interpretation_id: str) -> dict:
+    """Re-run the engine on a stored record's own inputs and rule snapshots; proves reproducibility."""
+    row = s.get(LabInterpretation, interpretation_id)
+    if row is None or row.user_id != user_id or row.observation_id != observation_id:
+        raise ApiError(404, "not_found", "Not found.")
+    rec = row.record
+    pop = rec.get("population_used") or {"age_years": None, "sex": None, "pregnancy": None}
+    again = engine.interpret(rec["inputs"], rec["rule_snapshots"], pop)
+    return {
+        "interpretation_id": row.id,
+        "engine_version_stored": row.engine_version,
+        "engine_version_now": engine.ENGINE_VERSION,
+        "identical": again == rec["result"] and row.engine_version == engine.ENGINE_VERSION,
+    }
+
+
+# ------------------------------------------------------------------ education
+def education(s: Session, test_id: str | None, test_name: str | None) -> dict:
+    """General, non-personal education about what a test measures, from the knowledge service.
+
+    The query contains only the catalogue test name: never the user's value, unit or range.
+    Extractive only (NoLLM). Production returns approved sources only (enforced by the knowledge service).
+    """
+    from ..knowledge import answer
+    from ..knowledge.llm import NoLLM
+    from ..knowledge.service import get_service
+
+    cat = get_catalogue()
+    name = cat.tests[test_id].name if test_id in cat.tests else None
+    if not name:
+        return {
+            "status": "unavailable",
+            "reason": "test_not_identified",
+            "message": EDUCATION_UNAVAILABLE,
+            "sentences": [],
+            "citations": [],
+        }
+    try:
+        res = answer.ask(
+            get_service(), s, current_app.extensions["medibot"], f"What does the {name} test measure?", provider=NoLLM()
+        )
+    except Exception as exc:  # noqa: BLE001 - the knowledge index must never break lab results
+        log.warning("Education lookup failed: %s", type(exc).__name__)
+        return {
+            "status": "unavailable",
+            "reason": "knowledge_unavailable",
+            "message": EDUCATION_UNAVAILABLE,
+            "sentences": [],
+            "citations": [],
+        }
+    if res.get("status") != "answered" or not res.get("citations"):
+        return {
+            "status": "unavailable",
+            "reason": "no_supporting_evidence",
+            "message": EDUCATION_UNAVAILABLE,
+            "sentences": [],
+            "citations": [],
+        }
+    # The evidence must be about THIS test: a cited source has to name it (catalogue name or alias).
+    # Generic overlap ("test", "measures") is not enough, and a source about another test is never shown.
+    names = [n.lower() for n in (cat.tests[test_id].name, *cat.tests[test_id].aliases) if len(n) >= 3]
+
+    def names_test(c: dict) -> bool:
+        hay = f"{c.get('title') or ''} {c.get('section') or ''} {c.get('excerpt') or ''}".lower()
+        return any(re.search(r"(?<![a-z0-9])" + re.escape(n) + r"(?![a-z0-9])", hay) for n in names)
+
+    keep = {c["n"] for c in res["citations"] if names_test(c)}
+    sentences = [x for x in (res.get("answer") or {}).get("sentences", []) if x["citations"]
+                 and set(x["citations"]) <= keep]
+    citations = [c for c in res["citations"] if c["n"] in {n for x in sentences for n in x["citations"]}]
+    if not sentences or not citations:
+        return {"status": "unavailable", "reason": "evidence_not_about_this_test", "message": EDUCATION_UNAVAILABLE,
+                "sentences": [], "citations": []}
+    approved = all(c.get("review_status") == "approved" for c in citations)
+    return {
+        "status": "available",
+        "query_basis": "catalogue test name only; no personal values were used",
+        "sentences": sentences,
+        "citations": citations,
+        "evidence_review_status": "reviewer_approved" if approved else "unreviewed_development_only",
+        "notice": res.get("notice"),
+        "message": None
+        if approved
+        else (
+            "Development only: these sources have NOT been reviewed. Unreviewed sources are never used in production."
+        ),
+    }
+
+
+# ------------------------------------------------------------------ cards
+def card(s: Session, cfg: dict, user_id: str, observation_id: str, *, with_education: bool = True) -> dict:
+    interp = interpret_observation(s, cfg, user_id, observation_id)
+    inp = interp["inputs"]
+    cat = get_catalogue()
+    test = cat.tests.get(inp.get("test_id") or "")
+    result = interp["result"]
+    edu = education(s, inp.get("test_id"), inp.get("test_name")) if with_education else None
+    if edu and edu["status"] == "available":
+        ids = [c["chunk_id"] for c in edu["citations"]]
+        row = s.get(LabInterpretation, interp["interpretation_id"])
+        if row.record.get("evidence_chunk_ids") != ids:
+            row.record = {**row.record, "evidence_chunk_ids": ids}
+            interp["evidence_chunk_ids"] = ids
+    rules = result["clinical_rules"]["rules"]
+    return {
+        "observation_id": observation_id,
+        "interpretation_id": interp["interpretation_id"],
+        "test": {
+            "test_id": inp.get("test_id"),
+            "name_on_report": inp.get("test_name"),
+            "catalogue_name": test.name if test else None,
+            "loinc": inp.get("loinc"),
+        },
+        "confirmed_value": inp.get("value"),
+        "comparator": inp.get("comparator"),
+        "unit": inp.get("unit"),
+        "reported_range": inp.get("reference_range_text"),
+        "printed_flag": result["lab_printed_flag"],
+        "sample_date": inp.get("sample_date"),
+        "deterministic_comparison": result["reference_comparison"],
+        "result_state": result["result_state"],
+        "basis": result["basis"],
+        "critical_screening": result["clinical_rules"]["critical_value"],
+        "clinical_rules_applied": rules,
+        "education": edu,
+        "history": trend(s, user_id, inp["test_id"], limit=6)["points"] if test else [],
+        "limitations": result["limitations"],
+        "clinical_review_status": {
+            "comparison": "deterministic arithmetic against the laboratory's printed range; not clinically validated",
+            "rules": ("approved clinical rules applied: " + ", ".join(f"{r['rule_id']} v{r['version']}" for r in rules))
+            if rules
+            else "no approved clinical rules exist for this test",
+            "education": (edu or {}).get("evidence_review_status", "not_requested")
+            if edu and edu["status"] == "available"
+            else "unavailable",
+        },
+        "engine_version": interp["engine_version"],
+        "calculated_at": interp["calculated_at"],
+    }
+
+
+def report_cards(s: Session, cfg: dict, user_id: str, report_id: str) -> list[dict]:
+    rows = [r for r in labs.confirmed_history(s, user_id) if r["report_id"] == report_id]
+    edu_cache: dict = {}
+    out = []
+    for r in sorted(rows, key=lambda r: r.get("test_name") or ""):
+        c = card(s, cfg, user_id, r["observation_id"], with_education=False)
+        tid = r.get("test_id")
+        if tid not in edu_cache:
+            edu_cache[tid] = education(s, tid, r.get("test_name"))
+        c["education"] = edu_cache[tid]
+        c["clinical_review_status"]["education"] = (
+            edu_cache[tid].get("evidence_review_status") if edu_cache[tid]["status"] == "available" else "unavailable"
+        )
+        out.append(c)
+    return out
+
+
+# ------------------------------------------------------------------ trends
+def trend(s: Session, user_id: str, test_id: str, *, limit: int | None = None) -> dict:
+    cat = get_catalogue()
+    test = cat.tests.get(test_id)
+    if test is None:
+        raise ApiError(404, "unknown_test", "Unknown test.")
+    rows = sorted(
+        labs.confirmed_history(s, user_id, test_id),
+        key=lambda r: (r.get("sample_date") or "", r.get("confirmed_at") or ""),
+    )
+    units = {}
+    for r in rows:
+        u = _plot_unit(r, test)
+        if u:
+            units[u] = units.get(u, 0) + 1
+    plot_unit = test.canonical_unit if test.canonical_unit in units else (max(units, key=units.get) if units else None)
+    points, prev = [], None
+    for r in rows:
+        unit = _plot_unit(r, test)
+        val = _value_in(r, unit) if unit == plot_unit else None
+        p = {
+            "observation_id": r["observation_id"],
+            "report_id": r["report_id"],
+            "sample_date": r.get("sample_date"),
+            "value_as_reported": r.get("value"),
+            "comparator": r.get("comparator"),
+            "unit_as_reported": r.get("unit"),
+            "reported_range": r.get("reference_range_text"),
+            "plotted": False,
+            "plot_value": None,
+            "change_from_previous": None,
+            "excluded_reason": None,
+        }
+        if not r.get("sample_date"):
+            p["excluded_reason"] = "missing_sample_date"
+        elif r.get("comparator"):
+            p["excluded_reason"] = "censored_value"  # e.g. "<0.5" is a limit, not a point
+        elif unit is None:
+            p["excluded_reason"] = "unit_unknown"
+        elif unit != plot_unit or val is None:
+            p["excluded_reason"] = "unit_not_comparable"
+        else:
+            p.update(plotted=True, plot_value=str(val))
+            if prev is not None:
+                p["change_from_previous"] = {"delta": str(val - prev), "unit": plot_unit, "assessment": None}
+            prev = val
+        points.append(p)
+    if limit:
+        points = points[-limit:]
+    return {
+        "test_id": test_id,
+        "test_name": test.name,
+        "plot_unit": plot_unit,
+        "order": "oldest_first",
+        "points": points,
+        "plotted_count": sum(p["plotted"] for p in points),
+        "excluded_count": sum(not p["plotted"] for p in points),
+        "notice": TREND_NOTICE,
+        "trend_assessment": None,
+        "trend_assessment_status": engine.CONFIG_UNAVAILABLE,
+    }
+
+
+def _plot_unit(r: dict, test) -> str | None:
+    if r.get("canonical_unit") and numeric_value(r.get("canonical_value")):
+        return r["canonical_unit"]
+    u = get_catalogue().resolve_unit(r.get("unit") or "") if r.get("unit") else None
+    return u if u in test.units or u == test.canonical_unit else None
+
+
+def _value_in(r: dict, unit: str) -> Decimal | None:
+    if r.get("canonical_unit") == unit and numeric_value(r.get("canonical_value")):
+        return Decimal(str(r["canonical_value"]))
+    if numeric_value(r.get("value")):
+        return Decimal(str(r["value"]))
+    return None
+
+
+def trends_overview(s: Session, user_id: str) -> list[dict]:
+    counts: dict[str, int] = {}
+    for r in labs.confirmed_history(s, user_id):
+        if r.get("test_id") in get_catalogue().tests:
+            counts[r["test_id"]] = counts.get(r["test_id"], 0) + 1
+    cat = get_catalogue()
+    return [{"test_id": t, "test_name": cat.tests[t].name, "results": n} for t, n in sorted(counts.items())]
+
+
+# ------------------------------------------------------------------ erasure
+def _erase_all(s: Session, user_id: str) -> dict:
+    n = s.execute(delete(LabInterpretation).where(LabInterpretation.user_id == user_id)).rowcount
+    return {"lab_interpretations": n}
+
+
+# Rows also cascade at the database level with their observation and report; this is explicit erasure.
+consent.on_withdraw("lab_report_processing")(_erase_all)
+on_account_erasure(_erase_all)

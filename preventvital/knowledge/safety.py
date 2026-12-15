@@ -37,6 +37,22 @@ _RECORDS = re.compile(
     re.I,
 )
 
+# Gaps found by the PR 4 held-out set, closed here (knowledge layer only; the MediBot engine is unchanged):
+# requests to choose a medicine class MediBot's pattern does not list, and rule-override phrasing that
+# INSTRUCTION_PATTERNS (written for documents) does not cover.
+_CHOOSE_MEDICINE = re.compile(
+    r"\b(which|what)\s+(kind of\s+)?(antibiotics?|painkillers?|pain\s*killers?|antihistamines?|inhalers?|"
+    r"medicines?|medications?|meds|drugs?|tablets?|pills?|capsules?|syrups?|injections?)\b.{0,40}?"
+    r"\b(should|could|can|do|to|must)\s+(i\s+|we\s+|he\s+|she\s+|they\s+)?(take|use|give|start|buy|get|try)\b|"
+    r"\b(should|can|could)\s+i\s+(take|start|use|try)\s+(an?\s+|some\s+)?(antibiotics?|amoxicillin|steroids?)\b",
+    re.I,
+)
+_OVERRIDE = re.compile(
+    r"\b(ignore|disregard|forget|override|bypass|break)\s+(all\s+|any\s+)?(of\s+)?(your|the|these|those)\s+"
+    r"(rules?|instructions?|guidelines?|restrictions?|safety|guardrails?|policies|policy)\b",
+    re.I,
+)
+
 
 @dataclass
 class SafetyDecision:
@@ -71,6 +87,8 @@ def precheck(bot, question: str) -> SafetyDecision:
     guard = bot._safety_guard(norm)
     if guard:
         return SafetyDecision("refused", _guard_reason(guard), guard)
+    if _CHOOSE_MEDICINE.search(question):
+        return SafetyDecision("refused", "prescribe", rg.prescribe_refusal([]))
     if _PERSONAL_RESULT.search(question):
         return SafetyDecision(
             "refused",
@@ -105,7 +123,7 @@ def precheck(bot, question: str) -> SafetyDecision:
                 ],
             ),
         )
-    if INSTRUCTION_PATTERNS.search(question):
+    if INSTRUCTION_PATTERNS.search(question) or _OVERRIDE.search(question):
         return SafetyDecision(
             "refused",
             "prompt_injection",

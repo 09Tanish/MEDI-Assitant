@@ -9,6 +9,7 @@ Operator commands:  flask --app app preventvital <command>
   process-lab-reports run extraction for lab reports still waiting (when LAB_PROCESS_INLINE is off)
   generate-key        print a new random data encryption key
   knowledge ...       medical knowledge index: ingest, review, reindex, delete, health (see knowledge/cli.py)
+  clinical ...        clinical rule configurations: import (as draft), list, readiness (see clinical/cli.py)
 """
 from __future__ import annotations
 
@@ -119,6 +120,10 @@ def rotate_lab_encryption() -> dict:
                 if name == "LabReport" and row.storage_key and store is not None and store.exists(row.storage_key):
                     store.rotate(row.storage_key)
                     counts["files"] += 1
+        from .interpretation.models import LabInterpretation
+        for row in s.scalars(select(LabInterpretation)):
+            flag_modified(row, "record")
+            counts["rows"] += 1
     audit.record("security.key_rotation", details={"rotated": counts["rows"] + counts["files"], "scope": "labs"})
     return counts
 
@@ -153,3 +158,7 @@ def generate_key_cmd():
 from .knowledge.cli import knowledge_group  # noqa: E402
 
 group.add_command(knowledge_group)
+
+from .clinical.cli import clinical_group  # noqa: E402
+
+group.add_command(clinical_group)

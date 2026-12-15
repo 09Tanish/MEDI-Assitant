@@ -65,6 +65,8 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     from .api import bp
     from .labs import api as _labs_api  # noqa: F401  (registers /api/v1/labs routes and lab erasure handlers)
     from .knowledge import api as _knowledge_api  # noqa: F401  (registers /api/v1/knowledge routes; no index work)
+    from .clinical import api as _clinical_api  # noqa: F401  (clinical rule readiness and governance routes)
+    from .interpretation import api as _interp_api  # noqa: F401  (interpretation, cards, trends; erasure handlers)
     from .core.security import init_security
 
     db = Database(cfg["DATABASE_URL"])

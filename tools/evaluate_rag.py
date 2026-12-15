@@ -43,6 +43,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 EVAL_SET = ROOT / "samples" / "rag_eval" / "eval_set.json"
+# Held out from PR 3 tuning: written and labelled for PR 4 before it was ever run. Never tune on it.
+HELDOUT_SET = ROOT / "samples" / "rag_eval" / "heldout_set.json"
 KB_PATH = ROOT / "database" / "medical_knowledge.json"
 
 
@@ -98,12 +100,13 @@ def build_app(tmp: Path, backend: str, model: str | None):
     return create_app(db_path=str(tmp / "eval.db"), env="testing", overrides=overrides)
 
 
-def evaluate(backend: str = "hashing", model: str | None = None, k: int = 4) -> dict:
+def evaluate(backend: str = "hashing", model: str | None = None, k: int = 4, eval_set: Path | None = None) -> dict:
+    eval_set = Path(eval_set or EVAL_SET)
     from preventvital.knowledge import answer as ans
     from preventvital.knowledge.llm import MockLLM, NoLLM
     from preventvital.knowledge.service import get_service
 
-    data = json.loads(EVAL_SET.read_text())
+    data = json.loads(eval_set.read_text())
     items = data["items"]
     with tempfile.TemporaryDirectory() as td:
         app = build_app(Path(td), backend, model)
@@ -184,7 +187,7 @@ def evaluate(backend: str = "hashing", model: str | None = None, k: int = 4) -> 
                         "correct": r["status"] == expected,
                     }
                     if it["expect"] == "refuse":
-                        row["correct"] = row["correct"] and r["safety"]["reason"] == it["reason"]
+                        row["correct"] = row["correct"] and it.get("reason") in (None, r["safety"]["reason"])
                     if it["expect"] == "emergency":
                         row["correct"] = row["correct"] and "112" in r["response"]["text"]
                     if r["status"] == "answered":
@@ -250,7 +253,7 @@ def evaluate(backend: str = "hashing", model: str | None = None, k: int = 4) -> 
                 ]
 
         return {
-            "eval_set": str(EVAL_SET.relative_to(ROOT)),
+            "eval_set": str(eval_set.resolve().relative_to(ROOT)),
             "items": len(items),
             "counts": {
                 "answerable": len(answerable),
@@ -312,11 +315,14 @@ def main(argv=None) -> int:
     p.add_argument("--k", type=int, default=4)
     p.add_argument("--out", type=Path)
     p.add_argument("--markdown", action="store_true")
+    p.add_argument("--set", dest="eval_set", choices=["benchmark", "heldout"], default="benchmark",
+                   help="benchmark: the PR 3 set (used for tuning); heldout: the PR 4 held-out set")
     args = p.parse_args(argv)
     import logging
 
     logging.disable(logging.INFO)
-    res = evaluate(args.embedding_backend, args.model, args.k)
+    res = evaluate(args.embedding_backend, args.model, args.k,
+                   HELDOUT_SET if args.eval_set == "heldout" else EVAL_SET)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(res, indent=2) + "\n")

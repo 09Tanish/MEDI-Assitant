@@ -62,6 +62,10 @@ jobs:
           echo "" >> "$GITHUB_STEP_SUMMARY"
           python tools/evaluate_rag.py --embedding-backend sentence-transformers \
             --model sentence-transformers/all-MiniLM-L6-v2 --out rag_eval_minilm.json --markdown >> "$GITHUB_STEP_SUMMARY"
+          echo "## Held-out set (PR 4; never used for tuning)" >> "$GITHUB_STEP_SUMMARY"
+          python tools/evaluate_rag.py --set heldout --out rag_eval_heldout_hashing.json --markdown >> "$GITHUB_STEP_SUMMARY"
+          python tools/evaluate_rag.py --set heldout --embedding-backend sentence-transformers \
+            --model sentence-transformers/all-MiniLM-L6-v2 --out rag_eval_heldout_minilm.json --markdown >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: rag-evaluation

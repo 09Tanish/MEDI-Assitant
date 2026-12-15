@@ -446,17 +446,25 @@ def confirm_report(s: Session, report: LabReport, exclude: list[str]) -> LabRepo
     return report
 
 
-def confirmed_history(s: Session, user_id: str, test_id: str | None = None) -> list[dict]:
-    """The only read path for later engines: user-confirmed observations, newest sample first."""
-    rows = s.execute(select(LabObservation, LabReport.id).join(LabReport, LabReport.id == LabObservation.report_id)
-                     .where(LabObservation.user_id == user_id, LabObservation.status == "confirmed",
-                            LabReport.status == "confirmed"))
+def confirmed_history(s: Session, user_id: str, test_id: str | None = None,
+                      observation_id: str | None = None) -> list[dict]:
+    """The only read path for later engines: user-confirmed observations, newest sample first.
+
+    `printed_flag_text` is the flag exactly as printed on the report (for example "HH" or "CRIT"),
+    kept so a laboratory's own critical marking is never lost; it is not used to classify anything.
+    """
+    q = (select(LabObservation, LabReport.id).join(LabReport, LabReport.id == LabObservation.report_id)
+         .where(LabObservation.user_id == user_id, LabObservation.status == "confirmed",
+                LabReport.status == "confirmed"))
+    if observation_id:
+        q = q.where(LabObservation.id == observation_id)
     out = []
-    for obs, report_id in rows:
+    for obs, report_id in s.execute(q):
         c = obs.confirmed or {}
         if test_id and c.get("test_id") != test_id:
             continue
         out.append({"observation_id": obs.id, "report_id": report_id, **c,
+                    "printed_flag_text": (obs.raw or {}).get("flag_text"),
                     "confirmed_at": obs.confirmed_at.isoformat() if obs.confirmed_at else None})
     out.sort(key=lambda r: (r.get("sample_date") or "", r.get("test_id") or ""), reverse=True)
     return out
