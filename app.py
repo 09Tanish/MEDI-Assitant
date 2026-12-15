@@ -20,6 +20,7 @@ from chatbot.engine import MAX_MESSAGE_LENGTH, MediBot
 from chatbot.knowledge_retriever import KnowledgeBaseError
 from chatbot.response_generator import DISCLAIMER, to_plain_text
 from chatbot.storage import Database, SessionStore
+from preventvital import init_foundation
 
 BASE_DIR = Path(__file__).resolve().parent
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -43,7 +44,9 @@ def _load_secret_key() -> str:
     return key
 
 
-def create_app(db_path: str | None = None, kb_path: str | None = None) -> Flask:
+def create_app(db_path: str | None = None, kb_path: str | None = None, *,
+               env: str | None = None, overrides: dict | None = None) -> Flask:
+    """Build the app. `env` selects development | testing | production (default: PREVENTVITAL_ENV)."""
     app = Flask(__name__)
     app.config.update(
         SECRET_KEY=_load_secret_key(),
@@ -61,6 +64,8 @@ def create_app(db_path: str | None = None, kb_path: str | None = None) -> Flask:
     store = SessionStore(Database(db_path) if db_path else Database())
     app.extensions["medibot"] = bot
     app.extensions["medibot_store"] = store
+    # Accounts, consent, privacy and security (/api/v1). Anonymous chat below is unchanged.
+    init_foundation(app, db_path=db_path, env_name=env, overrides=overrides)
 
     # ------------------------------------------------------------ helpers
     def current_session() -> dict:

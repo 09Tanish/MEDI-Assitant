@@ -1,0 +1,185 @@
+"""
+PreventVital foundation data model.
+
+Only account, consent, audit and deletion structures live here. Clinical data
+(lab reports, observations, scores, risk flags, programs) is deliberately NOT
+modelled yet. Future patient-owned tables must use `OwnedMixin` so that every
+query can be filtered by owner (see preventvital/core/authz.py).
+
+Any change here needs an Alembic migration; tests/foundation/test_migrations.py
+fails if the models and migrations drift apart.
+"""
+from __future__ import annotations
+
+import uuid
+from datetime import datetime
+
+from sqlalchemy import (JSON, BigInteger, CheckConstraint, ForeignKey, Index, Integer, MetaData,
+                        String, event)
+from sqlalchemy.orm import DeclarativeBase, Mapped, declared_attr, mapped_column, relationship
+
+from .core.crypto import EncryptedJSON, EncryptedText
+from .core.db import UTCDateTime, utcnow
+
+NAMING = {
+    "ix": "ix_%(column_0_label)s",
+    "uq": "uq_%(table_name)s_%(column_0_name)s",
+    "ck": "ck_%(table_name)s_%(constraint_name)s",
+    "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
+    "pk": "pk_%(table_name)s",
+}
+
+ROLE_PATIENT = "patient"
+ROLE_CLINICIAN = "clinician"
+ROLE_ADMIN = "admin"
+ALL_ROLES = (ROLE_PATIENT, ROLE_CLINICIAN, ROLE_ADMIN)
+PUBLIC_REGISTRATION_ROLE = ROLE_PATIENT
+
+
+def new_id() -> str:
+    return uuid.uuid4().hex
+
+
+class Base(DeclarativeBase):
+    metadata = MetaData(naming_convention=NAMING)
+
+
+class OwnedMixin:
+    """Marks a patient-owned resource. Always load these with authz.owned_query()."""
+
+    @declared_attr
+    def user_id(cls) -> Mapped[str]:  # noqa: N805
+        return mapped_column(String(32), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+
+
+class User(Base):
+    __tablename__ = "users"
+    __table_args__ = (CheckConstraint("status IN ('active','disabled','deleted')", name="status"),)
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
+    # NULL once the account is erased, so the address can register again.
+    email: Mapped[str | None] = mapped_column(String(254), unique=True)
+    password_hash: Mapped[str | None] = mapped_column(String(255))
+    status: Mapped[str] = mapped_column(String(16), default="active", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, onupdate=utcnow, nullable=False)
+    last_login_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    password_changed_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    deleted_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+
+    roles: Mapped[list["Role"]] = relationship(secondary="user_roles", lazy="selectin")
+
+    @property
+    def role_names(self) -> set[str]:
+        return {r.name for r in self.roles}
+
+
+class Role(Base):
+    __tablename__ = "roles"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(String(32), unique=True, nullable=False)
+    description: Mapped[str] = mapped_column(String(200), nullable=False, default="")
+
+
+class UserRole(Base):
+    __tablename__ = "user_roles"
+
+    user_id: Mapped[str] = mapped_column(String(32), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    role_id: Mapped[int] = mapped_column(Integer, ForeignKey("roles.id", ondelete="CASCADE"), primary_key=True)
+    granted_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+    granted_by: Mapped[str | None] = mapped_column(String(32))  # user id; no FK so it survives erasure
+
+
+class AuthSession(OwnedMixin, Base):
+    """Server-side login session. The browser only holds a random token; we store its SHA-256."""
+    __tablename__ = "auth_sessions"
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+    last_seen_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False)
+    revoked_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    user_agent: Mapped[str | None] = mapped_column(String(200))
+
+
+class PasswordResetToken(OwnedMixin, Base):
+    __tablename__ = "password_reset_tokens"
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False)
+    used_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+
+
+class UserProfile(Base):
+    """User-declared profile. Health fields are encrypted and need `health_data_storage` consent."""
+    __tablename__ = "user_profiles"
+
+    user_id: Mapped[str] = mapped_column(String(32), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    display_name: Mapped[str | None] = mapped_column(EncryptedText())
+    language: Mapped[str | None] = mapped_column(String(16))
+    # Same fields as the existing anonymous MediBot profile: age, sex, allergies,
+    # conditions, medications. No new clinical fields are introduced here.
+    health_data: Mapped[dict | None] = mapped_column(EncryptedJSON())
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, onupdate=utcnow, nullable=False)
+
+
+class ConsentRecord(OwnedMixin, Base):
+    """One row per grant. Rows are never deleted; withdrawal and supersession are recorded on them."""
+    __tablename__ = "consent_records"
+    __table_args__ = (
+        CheckConstraint("status IN ('granted','withdrawn','superseded')", name="status"),
+        Index("ix_consent_records_user_purpose", "user_id", "purpose"),
+    )
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
+    purpose: Mapped[str] = mapped_column(String(48), nullable=False)
+    notice_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="granted")
+    granted_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+    withdrawn_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    withdrawal_reason: Mapped[str | None] = mapped_column(String(48))
+
+
+class AuditEvent(Base):
+    """Append-only security audit trail. Contains ids and outcomes, never health data."""
+    __tablename__ = "audit_events"
+
+    id: Mapped[int] = mapped_column(BigInteger().with_variant(Integer, "sqlite"), primary_key=True,
+                                    autoincrement=True)
+    occurred_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False, index=True)
+    actor_user_id: Mapped[str | None] = mapped_column(String(32), index=True)  # no FK: survives erasure
+    action: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    outcome: Mapped[str] = mapped_column(String(16), nullable=False)
+    target_type: Mapped[str | None] = mapped_column(String(32))
+    target_id: Mapped[str | None] = mapped_column(String(64))
+    request_id: Mapped[str | None] = mapped_column(String(32))
+    ip_hmac: Mapped[str | None] = mapped_column(String(64))
+    details: Mapped[dict | None] = mapped_column(JSON)
+
+
+class DataDeletionRequest(Base):
+    __tablename__ = "data_deletion_requests"
+    __table_args__ = (
+        CheckConstraint("status IN ('scheduled','completed','cancelled','failed')", name="status"),
+    )
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
+    # Kept after erasure (pseudonymous id) as evidence the request was honoured.
+    user_id: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
+    scope: Mapped[str] = mapped_column(String(32), nullable=False, default="account")
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="scheduled")
+    requested_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+    scheduled_for: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False)
+    completed_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    summary: Mapped[dict | None] = mapped_column(JSON)
+
+
+@event.listens_for(AuditEvent, "before_update")
+@event.listens_for(AuditEvent, "before_delete")
+def _audit_is_append_only(*_args):
+    raise PermissionError("audit_events is append-only")

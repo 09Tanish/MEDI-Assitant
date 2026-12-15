@@ -1,0 +1,67 @@
+"""
+Consent purposes.
+
+Each purpose has a notice version. A grant is only valid for the CURRENT
+version: publishing a new notice version (a material change) means users must
+consent again. Notice wording here is a DRAFT and needs legal review against
+India's DPDP Act 2023 and Rules before production. [LEGAL]
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+
+@dataclass(frozen=True)
+class ConsentPurpose:
+    key: str
+    version: str
+    title: str
+    notice: str
+    requires: tuple[str, ...] = ()
+    available: bool = True
+    unavailable_reason: str | None = None
+    tags: tuple[str, ...] = field(default=())
+
+
+DRAFT = "0.1-draft"
+
+PURPOSES: dict[str, ConsentPurpose] = {p.key: p for p in (
+    ConsentPurpose(
+        "health_data_storage", DRAFT, "Store my health information",
+        "PreventVital will store the health information you enter (such as your health profile) in your "
+        "account, encrypted, so you can use it across visits. You can withdraw at any time; your stored "
+        "health information is then deleted."),
+    ConsentPurpose(
+        "lab_report_processing", DRAFT, "Process my laboratory reports",
+        "PreventVital will read laboratory reports you upload to extract test results for you to review. "
+        "(This feature is not available yet; you can decide now or later.)",
+        requires=("health_data_storage",)),
+    ConsentPurpose(
+        "personalized_ai", DRAFT, "Personalise VITA with my health information",
+        "VITA, the assistant, may use a minimal summary of your stored health information to tailor general "
+        "educational answers. VITA does not diagnose or prescribe.",
+        requires=("health_data_storage",)),
+    ConsentPurpose(
+        "conversation_memory", DRAFT, "Let VITA remember things I choose",
+        "VITA may keep notes from your conversations that you can see, edit and delete. Nothing sensitive "
+        "is saved without your confirmation.",
+        requires=("health_data_storage",)),
+    ConsentPurpose(
+        "third_party_ai_processing", DRAFT, "Allow processing by an external AI provider",
+        "Some AI features may send minimised, de-identified information to an external AI provider, which "
+        "may be outside India. Without this consent only on-premise processing is used."),
+    ConsentPurpose(
+        "employer_wellness_sharing", DRAFT, "Share aggregated wellness information with my employer",
+        "Only aggregated, de-identified information about groups of employees would be shared.",
+        available=False, unavailable_reason="Employer data sharing is not enabled in this release."),
+)}
+
+
+def dependents_of(purpose: str) -> list[str]:
+    """Purposes that require `purpose` (directly or indirectly)."""
+    out: list[str] = []
+    for p in PURPOSES.values():
+        if purpose in p.requires:
+            out.append(p.key)
+            out.extend(d for d in dependents_of(p.key) if d not in out)
+    return out

@@ -1,0 +1,68 @@
+"""
+PreventVital foundation: accounts, consent, privacy and security for MediBot/VITA.
+
+`init_foundation(app)` is called from app.create_app(). The existing anonymous
+MediBot chatbot (chatbot/ package and /api/* routes) is left unchanged; the
+new account features live under /api/v1.
+"""
+from __future__ import annotations
+
+import logging
+from dataclasses import dataclass
+
+from flask import Flask
+
+from .accounts.mailer import Mailer, build_mailer
+from .accounts.passwords import Passwords
+from .config import BASE_DIR, load_config
+from .core import crypto, logredact
+from .core.db import Database, close_session
+from .core.ratelimit import RateLimiter
+
+log = logging.getLogger(__name__)
+
+
+@dataclass
+class PreventVital:
+    cfg: dict
+    db: Database
+    limiter: RateLimiter
+    mailer: Mailer
+    passwords: Passwords
+
+
+def _data_keys(cfg: dict) -> list[str]:
+    if cfg["DATA_KEYS"]:
+        return cfg["DATA_KEYS"]
+    if cfg["ENV_NAME"] == "testing":
+        # Fixed, clearly fake key for automated tests only.
+        return ["testing-only-key-never-use-for-real-data-0000"]
+    return [crypto.development_key(BASE_DIR)]
+
+
+def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None = None,
+                    overrides: dict | None = None) -> PreventVital:
+    cfg = load_config(env_name, db_path=db_path, overrides=overrides)
+    logredact.install()
+    crypto.set_keyring(crypto.KeyRing(_data_keys(cfg)))
+
+    # Imported here so models see the keyring module already configured.
+    from . import cli, privacy  # noqa: F401  (privacy registers erasure handlers)
+    from .api import bp
+    from .core.security import init_security
+
+    db = Database(cfg["DATABASE_URL"])
+    if cfg["AUTO_MIGRATE"]:
+        from .migrate import upgrade
+        upgrade(cfg["DATABASE_URL"])
+
+    ext = PreventVital(cfg=cfg, db=db, limiter=RateLimiter(), mailer=build_mailer(cfg["MAIL_TRANSPORT"]),
+                       passwords=Passwords(cfg))
+    app.extensions["preventvital"] = ext
+    app.config["PREVENTVITAL_ENV"] = cfg["ENV_NAME"]
+    init_security(app, cfg)
+    app.register_blueprint(bp)
+    app.teardown_appcontext(close_session)
+    app.cli.add_command(cli.group)
+    log.info("PreventVital foundation ready (env=%s, db=%s)", cfg["ENV_NAME"], db.engine.dialect.name)
+    return ext
