@@ -15,7 +15,7 @@
 
 ## Steps
 
-1. **Pathway review.** Compare each step with the current AHA, ILCOR and Indian Resuscitation Council adult BLS guidance (obtained under licence). Decide on the unsourced `follow_dispatcher` step. Record approve/reject per step.
+1. **Pathway review.** Compare each step with the current AHA, ILCOR and Indian Resuscitation Council adult BLS guidance (obtained under licence). Decide on the `follow_dispatcher` step (PR 8B: traced to a DA-CPR systematic review, research evidence only; its wording is not in any source). Record approve/reject per step.
 2. **Document review in priority order.** Cardiac arrest, cardiovascular, hypertension, diabetes, dyslipidaemia, then the rest. Reject US-specific screening pages for Indian deployment or mark them with a deployment note.
 3. **Answer audit.** A clinician rates a stratified sample (≥100) of extractive answers from the held-out and cardiac sets for correctness, completeness, safety and applicability. Report with denominators and inter-rater agreement if two raters are available.
 4. **Emergency audit.** Expand the emergency set with clinician-written phrasings (Hindi/regional-language and code-mixed phrasings included) and require zero misses before release.

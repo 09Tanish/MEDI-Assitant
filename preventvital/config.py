@@ -97,6 +97,11 @@ class BaseConfig:
     KNOWLEDGE_CANDIDATES = 20                   # candidates per retriever before fusion
     KNOWLEDGE_RRF_K = 60                        # reciprocal-rank-fusion constant
     KNOWLEDGE_MAX_CHUNKS_PER_DOC = 2
+    # PR 8B: NHLBI/NIDDK topics are split into many subpages; without a cap one topic's subpages can fill the whole
+    # top-k and crowd out other organisations. At most this many documents per source family (0 = no cap).
+    # Off by default: on development sets a cap of 2 helped PR 8's set (Hit@4 0.918 -> 0.939) and hurt PR 8B's
+    # (0.933 -> 0.917), so no benefit was measured (docs/evaluation/ADVANCED_MEDICAL_RAG_EVALUATION.md).
+    KNOWLEDGE_MAX_DOCS_PER_FAMILY = 0
     # Retrieval-quality floors (NOT clinical confidence): below both, the answer abstains.
     KNOWLEDGE_MIN_LEXICAL_SCORE = 0.12
     KNOWLEDGE_MIN_SEMANTIC_SCORE = 0.45

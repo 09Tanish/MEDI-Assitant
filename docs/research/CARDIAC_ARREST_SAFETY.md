@@ -14,13 +14,13 @@
 
 ## The adult pathway and its traceability
 
-Each step carries an exact support sentence that `verify_pathway()` checks against the acquired MedlinePlus CPR page (`medlineplus_topic_cpr`, public domain). Measured: **7 of 8 steps verified verbatim**.
+Each step carries an exact support sentence that `verify_pathway()` checks against the acquired source it cites. PR 8: 7 of 8 steps verified verbatim. **PR 8B: 8 of 8**: `follow_dispatcher` is now traced to a CC BY systematic review (research evidence, not a guideline; its practical wording is still not in any source). See `ADVANCED_CARDIAC_ARREST_RESEARCH.md`.
 
 | Step | Source | Verified | Note |
 |---|---|---|---|
 | check_response | MedlinePlus CPR, "How is CPR done?" | yes | |
 | call_112 | MedlinePlus CPR | yes | Source says 911 (US); localised to 112 |
-| follow_dispatcher | — | **no** | Product requirement from the PR 8 brief; no acquired source sentence. [CLINICAL] |
+| follow_dispatcher | `pubmed_34030706` (PMC CC BY systematic review), Abstract | yes (PR 8B) | Research evidence that dispatcher-assisted CPR improves neurologically intact survival; "put the phone on speaker, stay on the line" is not in the source. Pending clinical review. [CLINICAL] |
 | get_aed | MedlinePlus CPR | yes | |
 | compressions | MedlinePlus CPR | yes | "about 100 to 120 pushes per minute" |
 | hands_only | MedlinePlus CPR | yes | Teen/adult |

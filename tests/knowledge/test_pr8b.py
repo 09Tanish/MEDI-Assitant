@@ -422,3 +422,11 @@ def test_local_llm_provider_is_refused_in_production(monkeypatch):
     with pytest.raises(ConfigError, match="local"):
         validate_config(cfg)
     validate_config({**cfg, "KNOWLEDGE_LLM_PROVIDER": "none"})
+
+
+def test_source_family_groups_subpages_only_for_split_sources():
+    from preventvital.knowledge.retrieval import source_family
+
+    assert source_family("nhlbi/angina/types") == source_family("nhlbi/angina") == "nhlbi/angina"
+    assert source_family("niddk/kidney-disease/kidney-failure/hemodialysis") == "niddk/kidney-disease/kidney-failure"
+    assert source_family("medlineplus/topic/angina") == "medlineplus/topic/angina"

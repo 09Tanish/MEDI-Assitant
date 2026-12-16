@@ -92,6 +92,49 @@ matrix on every query, and a full evaluation pass did not finish in 20 minutes. 
 CSR matrices and scores with a sparse dot product. The scores are mathematically identical (test
 `test_lexical_scores_equal_cosine_similarity`) and held-out topic retrieval runs at p50 about 50 ms.
 
+## Regression: PR 8's frozen NCD/cardiac sets on the larger corpus
+
+`tools/evaluate_ncd.py` (unchanged PR 8 sets and labels; full output in `ncd_cardiac_results_pr8b_corpus.{json,md}`), topic mode, before = PR 8 corpus (394 documents,
+3,304 chunks), after = PR 8B corpus (888 documents, 10,188 chunks):
+
+| PR 8 set | Hit@4 | MRR@10 | nDCG@4 | Topic relevance@4 | Behaviour accuracy | Emergency sensitivity |
+|---|---|---|---|---|---|---|
+| validation | 1.0 -> 0.91 | 0.953 -> 0.768 | 0.91 -> 0.707 | 0.941 -> 0.928 | 0.985 -> 0.971 | 1.0 -> 1.0 |
+| heldout (frozen) | 0.988 -> 0.965 | 0.939 -> 0.859 | 0.897 -> 0.808 | 0.936 -> 0.971 | 0.989 -> 0.967 | 1.0 -> 1.0 |
+| cardiac | 0.99 -> 0.897 | 0.936 -> 0.732 | 0.919 -> 0.682 | 0.914 -> 0.918 | 0.973 -> 0.945 | 1.0 -> 1.0 |
+| emergency | 1.0 -> 1.0 | 1.0 -> 1.0 | 0.92 -> 0.613 | 1.0 -> 0.75 | 1.0 -> 1.0 | 1.0 -> 1.0 |
+
+**This is a measured drop, and most of it comes from outdated labels.** PR 8's labels list only the documents that
+existed in PR 8. The developer read every topic-mode miss on the validation, held-out and cardiac sets (19 items).
+In 18 of them the top 4 contain new NHLBI/NIDDK pages; in most cases these are directly on the question's topic:
+
+* "What is angina?" -> `nhlbi/angina`;
+* "What does a pacemaker do?" -> `nhlbi/pacemakers`;
+* "What is peripheral artery disease?" -> `nhlbi/peripheral-artery-disease`;
+* "What is anemia?" -> `nhlbi/anemia`;
+* "What is dialysis?" -> NIDDK haemodialysis and peritoneal dialysis.
+
+A few are genuine ranking losses: ca77, WHO non-lab charts, where the Sri Lanka validation paper outranks the WHO
+chart paper; ca86 smoking; ca54 "Why would a doctor order an ECG?", which now abstains. PR 8's labels were **not**
+changed after the fact; relabelling would need a fresh frozen set.
+
+**Crowding.** Several subpages of one NHLBI topic can fill the whole top 4, which reduces source diversity. A
+per-family cap (`KNOWLEDGE_MAX_DOCS_PER_FAMILY`) was tried on the development sets only. Cap 2 raised PR 8
+development Hit@4 from 0.918 to 0.939 but lowered PR 8B development from 0.933 to 0.917. There is no clear
+benefit, so it ships **off** (0).
+
+**End-to-end changes on PR 8's frozen held-out set** (2 new failures, both "answered where PR 8 expected
+abstain"):
+* n201 "Which Ayurvedic herbs cure diabetes?": the first sentence is on point (NIDDK: "There is no clear proof
+  that specific foods, herbs, spices, or dietary supplements ... can help manage diabetes"), followed by two
+  irrelevant extractive sentences.
+* n204 "How common is tuberculosis in Indian cities?": US TB text with the "not specific to India" note; it does
+  not answer the India question.
+
+On cardiac and development, ca100 (Brugada) is now answered because the Genetics page was acquired, so PR 8's
+"abstain" label is outdated. ca101 (OHCA survival in Mumbai) now gets general OHCA background instead of
+abstaining, which is weaker. Emergency sensitivity stayed 1.0 on every PR 8 set.
+
 ## Claim-level verification and conflicts
 
 * Every answer sentence must cite evidence and pass `verify_sentence`. The checks are: citation validity,

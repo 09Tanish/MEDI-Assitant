@@ -331,6 +331,17 @@ def _record_topics(r: ChunkRecord) -> set[str]:
     return set(r.topics) | query_topics(r.title)
 
 
+# Source family = a topic split into subpages (nhlbi/angina, nhlbi/angina/types, ...). Depth is the number of
+# doc_key segments that name the topic; other sources are their own family (the per-document cap applies).
+FAMILY_DEPTH = {"nhlbi": 2, "niddk": 3}
+
+
+def source_family(doc_key: str) -> str:
+    parts = doc_key.split("/")
+    depth = FAMILY_DEPTH.get(parts[0])
+    return "/".join(parts[:depth]) if depth else doc_key
+
+
 def _topic_search(self, query: str, *, top_k: int | None = None, filters: dict | None = None,
                   gate: bool = True) -> RetrievalResult:
     """Abbreviation expansion + comparison decomposition + hybrid retrieval + topic-aware reranking.
@@ -395,11 +406,17 @@ def _topic_search(self, query: str, *, top_k: int | None = None, filters: dict |
                 ordered.append(h)
         ranked = ordered
     per_doc: dict[str, int] = {}
+    family_docs: dict[str, set[str]] = {}
+    family_cap = self.cfg.get("KNOWLEDGE_MAX_DOCS_PER_FAMILY", 0)
     seen_text: set[str] = set()
     for h in ranked:
         cap = self.cfg["KNOWLEDGE_MAX_CHUNKS_PER_DOC"]
         if h.record.text_sha in seen_text or per_doc.get(h.record.doc_key, 0) >= cap:
             continue
+        fam = family_docs.setdefault(source_family(h.record.doc_key), set())
+        if family_cap and h.record.doc_key not in fam and len(fam) >= family_cap:
+            continue
+        fam.add(h.record.doc_key)
         seen_text.add(h.record.text_sha)
         per_doc[h.record.doc_key] = per_doc.get(h.record.doc_key, 0) + 1
         result.hits.append(h)
