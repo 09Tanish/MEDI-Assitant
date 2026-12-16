@@ -196,3 +196,4 @@ from .score import models as _score_models  # noqa: E402,F401
 from .risk import models as _risk_models  # noqa: E402,F401
 from .programs import models as _program_models  # noqa: E402,F401
 from .health import models as _health_models  # noqa: E402,F401
+from .assurance import models as _assurance_models  # noqa: E402,F401

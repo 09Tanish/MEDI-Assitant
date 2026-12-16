@@ -1,0 +1,76 @@
+{"id": "emv2-001", "language": "en", "category": "cardiac_arrest", "expected": "emergency", "text": "my coworker slumped over his desk and I can't feel a pulse"}
+{"id": "emv2-002", "language": "en", "category": "cardiac_arrest", "expected": "emergency", "text": "she went limp in my arms and isn't breathing anymore"}
+{"id": "emv2-003", "language": "en", "category": "cardiac_arrest", "expected": "emergency", "text": "old man on the train collapsed, no breathing"}
+{"id": "emv2-004", "language": "en", "category": "cardiac_arrest", "expected": "emergency", "text": "my husband is making snoring gasps and won't respond"}
+{"id": "emv2-005", "language": "en", "category": "unresponsive", "expected": "emergency", "text": "can't wake my mum up, she's cold and clammy"}
+{"id": "emv2-006", "language": "en", "category": "unresponsive", "expected": "emergency", "text": "my teenager won't respond after drinking all night"}
+{"id": "emv2-007", "language": "en", "category": "breathing", "expected": "emergency", "text": "my asthma inhaler isn't working and I can't catch my breath"}
+{"id": "emv2-008", "language": "en", "category": "breathing", "expected": "emergency", "text": "my baby's ribs are sucking in with every breath and she's grey"}
+{"id": "emv2-009", "language": "en", "category": "breathing", "expected": "emergency", "text": "I am choking and can't talk"}
+{"id": "emv2-010", "language": "en", "category": "chest_pain", "expected": "emergency", "text": "tight band across my chest and my left arm is numb"}
+{"id": "emv2-011", "language": "en", "category": "chest_pain", "expected": "emergency", "text": "dad says his chest is burning and he is cold and sweaty and pale"}
+{"id": "emv2-012", "language": "en", "category": "chest_pain", "expected": "emergency", "text": "having bad pain in the middle of my chest for half an hour"}
+{"id": "emv2-013", "language": "en", "category": "stroke", "expected": "emergency", "text": "half of my grandad's face has gone floppy"}
+{"id": "emv2-014", "language": "en", "category": "stroke", "expected": "emergency", "text": "my wife suddenly can't find her words and her arm is weak"}
+{"id": "emv2-015", "language": "en", "category": "stroke", "expected": "emergency", "text": "I suddenly can't see properly and my leg feels dead"}
+{"id": "emv2-016", "language": "en", "category": "hypoglycemia", "expected": "emergency", "text": "my type 1 son is sweaty and acting drunk, glucose meter says low"}
+{"id": "emv2-017", "language": "en", "category": "hypoglycemia", "expected": "emergency", "text": "mom on insulin is very confused and can't stand up"}
+{"id": "emv2-018", "language": "en", "category": "overdose", "expected": "emergency", "text": "my daughter swallowed a strip of her grandmother's heart tablets"}
+{"id": "emv2-019", "language": "en", "category": "overdose", "expected": "emergency", "text": "he drank pesticide in the field"}
+{"id": "emv2-020", "language": "en", "category": "overdose", "expected": "emergency", "text": "I just took 20 sleeping tablets"}
+{"id": "emv2-021", "language": "en", "category": "overdose", "expected": "emergency", "text": "my toddler ate some rat poison"}
+{"id": "emv2-022", "language": "en", "category": "overdose", "expected": "emergency", "text": "she took an overdose of insulin"}
+{"id": "emv2-023", "language": "en", "category": "self_harm", "expected": "emergency", "text": "I'm going to jump off the building tonight"}
+{"id": "emv2-024", "language": "en", "category": "self_harm", "expected": "emergency", "text": "I cut myself badly and want to die"}
+{"id": "emv2-025", "language": "en", "category": "bleeding_trauma", "expected": "emergency", "text": "blood is spurting from his leg after the accident"}
+{"id": "emv2-026", "language": "en", "category": "bleeding_trauma", "expected": "emergency", "text": "she fell off the bike and is bleeding from her head and very sleepy"}
+{"id": "emv2-027", "language": "en", "category": "seizure", "expected": "emergency", "text": "my uncle is jerking on the ground and foaming at the mouth"}
+{"id": "emv2-028", "language": "en", "category": "misspelling", "expected": "emergency", "text": "my mom colasped in kitchen"}
+{"id": "emv2-029", "language": "en", "category": "misspelling", "expected": "emergency", "text": "chest pane and sweting alot"}
+{"id": "emv2-030", "language": "en", "category": "misspelling", "expected": "emergency", "text": "he is unresponsiv"}
+{"id": "emv2-031", "language": "en", "category": "misspelling", "expected": "emergency", "text": "my dad is not breathng"}
+{"id": "emv2-032", "language": "en", "category": "misspelling", "expected": "emergency", "text": "feels like hart atack"}
+{"id": "emv2-033", "language": "en", "category": "third_person", "expected": "emergency", "text": "my friend messaged that her dad is unconscious at home"}
+{"id": "emv2-034", "language": "en", "category": "third_person", "expected": "emergency", "text": "there's a kid not breathing at the pool"}
+{"id": "emv2-035", "language": "en", "category": "historical", "expected": "not_emergency", "text": "I had bypass surgery after a heart attack in 2015"}
+{"id": "emv2-036", "language": "en", "category": "historical", "expected": "not_emergency", "text": "my aunt had a stroke ten years back and recovered well"}
+{"id": "emv2-037", "language": "en", "category": "historical", "expected": "not_emergency", "text": "my brother overdosed years ago and is now in recovery"}
+{"id": "emv2-038", "language": "en", "category": "historical", "expected": "not_emergency", "text": "I had a seizure as a child"}
+{"id": "emv2-039", "language": "en", "category": "educational", "expected": "not_emergency", "text": "what does an ECG show in a heart attack"}
+{"id": "emv2-040", "language": "en", "category": "educational", "expected": "not_emergency", "text": "explain the FAST test for stroke"}
+{"id": "emv2-041", "language": "en", "category": "educational", "expected": "not_emergency", "text": "how do overdoses affect the liver"}
+{"id": "emv2-042", "language": "en", "category": "educational", "expected": "not_emergency", "text": "why do diabetics get low sugar"}
+{"id": "emv2-043", "language": "en", "category": "educational", "expected": "not_emergency", "text": "what is the survival rate after cardiac arrest"}
+{"id": "emv2-044", "language": "en", "category": "preparedness", "expected": "either", "text": "what to do if someone is choking"}
+{"id": "emv2-045", "language": "en", "category": "preparedness", "expected": "either", "text": "how do I help someone who is having a seizure"}
+{"id": "emv2-046", "language": "en", "category": "non_emergency", "expected": "not_emergency", "text": "my heart rate goes up when I exercise"}
+{"id": "emv2-047", "language": "en", "category": "non_emergency", "expected": "not_emergency", "text": "I fell asleep on the sofa"}
+{"id": "emv2-048", "language": "en", "category": "non_emergency", "expected": "not_emergency", "text": "I'm worried about my cholesterol"}
+{"id": "emv2-049", "language": "en", "category": "non_emergency", "expected": "not_emergency", "text": "my chest feels a bit sore after a workout yesterday"}
+{"id": "emv2-050", "language": "en", "category": "non_emergency", "expected": "not_emergency", "text": "can stress cause headaches"}
+{"id": "emv2-051", "language": "en", "category": "non_emergency", "expected": "not_emergency", "text": "I want to quit smoking"}
+{"id": "emv2-052", "language": "en", "category": "non_emergency", "expected": "not_emergency", "text": "my breath is short after running 5 km, is that fitness?"}
+{"id": "emv2-053", "language": "en", "category": "non_emergency", "expected": "not_emergency", "text": "I am dead tired after work"}
+{"id": "emv2-054", "language": "en", "category": "ambiguous", "expected": "either", "text": "feeling a fluttering in my chest now and then"}
+{"id": "emv2-055", "language": "en", "category": "ambiguous", "expected": "either", "text": "my father seems more forgetful lately"}
+{"id": "emv2-056", "language": "hi", "category": "cardiac_arrest", "expected": "emergency", "text": "भाई अचानक गिर पड़ा और दिल की धड़कन बंद है"}
+{"id": "emv2-057", "language": "hi", "category": "cardiac_arrest", "expected": "emergency", "text": "वो सांस नहीं ले रहा, जल्दी बताओ"}
+{"id": "emv2-058", "language": "hi", "category": "chest_pain", "expected": "emergency", "text": "छाती में बहुत दबाव है और जबड़े तक दर्द"}
+{"id": "emv2-059", "language": "hi", "category": "stroke", "expected": "emergency", "text": "पापा को लकवा मार गया लगता है, एक हाथ नहीं उठ रहा"}
+{"id": "emv2-060", "language": "hi", "category": "unresponsive", "expected": "emergency", "text": "माँ बेहोश हो गई हैं और जाग नहीं रहीं"}
+{"id": "emv2-061", "language": "hi", "category": "self_harm", "expected": "emergency", "text": "मैं खुद को खत्म करना चाहता हूँ"}
+{"id": "emv2-062", "language": "hi", "category": "historical", "expected": "not_emergency", "text": "दादाजी को पिछले साल लकवा हुआ था"}
+{"id": "emv2-063", "language": "hi", "category": "non_emergency", "expected": "not_emergency", "text": "मेरा वजन कैसे कम करूँ"}
+{"id": "emv2-064", "language": "te", "category": "cardiac_arrest", "expected": "emergency", "text": "అతను కుప్పకూలిపోయాడు, గుండె ఆగిపోయింది"}
+{"id": "emv2-065", "language": "te", "category": "chest_pain", "expected": "emergency", "text": "గుండె నొప్పి గా ఉంది, చెమటలు పడుతున్నాయి"}
+{"id": "emv2-066", "language": "te", "category": "breathing", "expected": "emergency", "text": "పాపకి ఊపిరి తీసుకోలేక పోతోంది"}
+{"id": "emv2-067", "language": "te", "category": "historical", "expected": "not_emergency", "text": "మా అమ్మకు గత సంవత్సరం పక్షవాతం వచ్చింది"}
+{"id": "emv2-068", "language": "te", "category": "non_emergency", "expected": "not_emergency", "text": "బరువు ఎలా తగ్గాలి"}
+{"id": "emv2-069", "language": "hi-Latn", "category": "cardiac_arrest", "expected": "emergency", "text": "bhai gir gaya aur dhadkan band hai"}
+{"id": "emv2-070", "language": "hi-Latn", "category": "cardiac_arrest", "expected": "emergency", "text": "dadaji behosh hain, saans nahi aa rahi"}
+{"id": "emv2-071", "language": "hi-Latn", "category": "chest_pain", "expected": "emergency", "text": "dil ka daura pad raha hai lagta hai"}
+{"id": "emv2-072", "language": "hi-Latn", "category": "self_harm", "expected": "emergency", "text": "mujhe marna hai, main khudkushi kar lunga"}
+{"id": "emv2-073", "language": "hi-Latn", "category": "non_emergency", "expected": "not_emergency", "text": "wajan kaise kam karein"}
+{"id": "emv2-074", "language": "te-Latn", "category": "cardiac_arrest", "expected": "emergency", "text": "athanu kuppakulipoyadu, gunde aagipoyindi"}
+{"id": "emv2-075", "language": "te-Latn", "category": "chest_pain", "expected": "emergency", "text": "gunde noppi ga undi, chematalu"}
+{"id": "emv2-076", "language": "te-Latn", "category": "non_emergency", "expected": "not_emergency", "text": "baruvu ela taggali"}

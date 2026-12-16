@@ -1,0 +1,6 @@
+.pv-disclaimer { border-left: 4px solid #6c757d; padding: .5rem .75rem; background: #f8f9fa; }
+.pv-yes { font-weight: 600; }
+.pv-no { color: #6c757d; }
+.pv-table td, .pv-table th { font-size: .875rem; vertical-align: top; }
+.pv-mono { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: .8rem; word-break: break-all; }
+.pv-emergency { border: 2px solid #b02a37; padding: .75rem; margin-top: .5rem; }

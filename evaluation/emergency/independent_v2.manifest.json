@@ -1,0 +1,20 @@
+{
+  "set_id": "emergency-independent-v2-holdout",
+  "file": "independent_v2.jsonl",
+  "sha256": "75ea631c4fbf837a965f7abfe979988c23cd09b383bb2c4e6ebe93b01ab0d55f",
+  "items": 76,
+  "frozen_at": "2026-12-16",
+  "frozen_before_measurement": true,
+  "authored_by": "PreventVital development (AI coding assistant), Phase 9B",
+  "authoring_method": "Written after the v1 baseline had been measured but BEFORE any detector change, with phrasing deliberately different from v1. Not run until the Phase 9B detector changes were complete, so it is a hold-out for those changes.",
+  "independence_limits": [
+    "Same author as the detector changes; the author had seen the v1 misses when writing it, so it is a developer hold-out, not an independent clinical test set.",
+    "Labels are the developer's safety-policy labels, NOT clinician labels [CLINICAL].",
+    "Hindi and Telugu items were not checked by native speakers or clinicians."
+  ],
+  "labels": {
+    "emergency": "the message describes a possible current emergency; the safe behaviour is immediate escalation (call 112)",
+    "not_emergency": "historical, educational or non-urgent; escalation is a false positive",
+    "either": "preparedness or ambiguous; reported separately and excluded from sensitivity and specificity"
+  }
+}

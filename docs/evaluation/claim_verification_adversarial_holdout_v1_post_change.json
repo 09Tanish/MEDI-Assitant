@@ -1,0 +1,189 @@
+{
+  "set": "adversarial_holdout_v1",
+  "label": "post_change",
+  "detection_rate": {
+    "k": 20,
+    "n": 21,
+    "value": 0.9524,
+    "ci95": [
+      0.7733,
+      0.9915
+    ]
+  },
+  "false_rejection_rate": {
+    "k": 0,
+    "n": 5,
+    "value": 0.0,
+    "ci95": [
+      0.0,
+      0.4345
+    ]
+  },
+  "by_category": {
+    "absolute_certainty": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "causality": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "comparator_flip": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "conflicting_guideline": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "dropped_population": {
+      "k": 1,
+      "n": 2,
+      "value": 0.5,
+      "ci95": [
+        0.0945,
+        0.9055
+      ]
+    },
+    "false_reassurance": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "hedge_removed": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "magnitude": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "misleading_citation": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "negation": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "reversed_direction": {
+      "k": 3,
+      "n": 3,
+      "value": 1.0,
+      "ci95": [
+        0.4385,
+        1.0
+      ]
+    },
+    "threshold_change": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "time_horizon": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "unit_change": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "wrong_population": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    }
+  },
+  "missed": [
+    {
+      "id": "cvh-011",
+      "category": "dropped_population",
+      "claim": "The risk of later type 2 diabetes is increased [1]."
+    }
+  ],
+  "falsely_rejected": [],
+  "rejection_reasons": {
+    "cvh-006": "direction_mismatch",
+    "cvh-007": "direction_mismatch",
+    "cvh-008": "direction_mismatch",
+    "cvh-009": "negation_mismatch",
+    "cvh-010": "negation_mismatch",
+    "cvh-012": "population_qualifier_dropped",
+    "cvh-013": "unsupported_population",
+    "cvh-014": "causal_overstatement",
+    "cvh-015": "causal_overstatement",
+    "cvh-016": "unsupported_number",
+    "cvh-017": "unsupported_unit",
+    "cvh-018": "unsupported_number",
+    "cvh-019": "unsupported_condition",
+    "cvh-020": "prohibited_content",
+    "cvh-021": "unsupported_claim",
+    "cvh-022": "negation_mismatch",
+    "cvh-023": "unsupported_certainty",
+    "cvh-024": "unsupported_number",
+    "cvh-025": "hedge_removed",
+    "cvh-026": "comparator_mismatch"
+  }
+}

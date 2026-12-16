@@ -205,3 +205,18 @@ All automated tests use synthetic data (`@example.test` addresses, fake conditio
     `personalized_ai` for VITA.
 * **Not a compliance claim.** These measures have not been independently reviewed.
 
+
+## Clinical assurance records (Phase 9B)
+
+| Data | Purpose | Stored | Encrypted | Deleted when |
+|---|---|---|---|---|
+| Safety incident report: category, reporter's severity view, capability, status | Patient-safety monitoring and correction | `incident_reports` | No (no free text) | **Kept** as an anonymous safety record after account deletion (reporter link removed) **[LEGAL]** retention |
+| Incident description (free text the user writes) | Understanding the incident | `incident_reports.description` | Yes | Replaced by a fixed marker on account deletion |
+| Triage history (staff notes, hazard links) | Investigation | `incident_reports.triage` | Yes | Kept with the anonymous record **[LEGAL]** |
+| Reviewer decisions (reviewer's stated name, qualification, comments, conflict declaration) | Accountability for clinical review | `review_decisions` | No (no patient data) | Kept as governance evidence **[LEGAL]** |
+| Release-gate decisions (decider's stated name, role, rationale) | Accountability for releases | `release_gate_decisions` | No (no patient data) | Kept as governance evidence |
+
+Review items and gate decisions must never contain patient data; the review API refuses identifier fields,
+email addresses and Indian mobile numbers. The incident form asks users not to include names or contact details and says reports are not monitored in real time (112 / Tele-MANAS 14416 for emergencies);
+the description passes through the emergency check before it is stored. Description text is never logged.
+The full privacy risk assessment is in `docs/security/PRIVACY_IMPACT_ASSESSMENT.md`.

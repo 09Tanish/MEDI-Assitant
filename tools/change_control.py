@@ -1,0 +1,148 @@
+"""
+Model and knowledge change control (Phase 9B).
+
+Fingerprints every safety-critical artifact (emergency detection, safety and claim-verification code, prompts and
+LLM/embedding settings, lab parsing, clinical governance and release gates, health catalogue and calculations,
+governance registries and frozen evaluation sets) and compares them with governance/change_control_baseline.json.
+
+    python tools/change_control.py --check
+        exit 1 if any tracked artifact differs from the baseline without a change record (run in CI)
+    python tools/change_control.py --record CHG-YYYY-NNN --summary "..." --rationale "..." \\
+           --regression "tests/... ; docs/evaluation/..." [--hazards HAZ-001,HAZ-005]
+        accept the current fingerprints and append a change record listing exactly what changed, with the previous
+        fingerprints kept for rollback
+
+A record is a developer's declaration that regression evidence exists; its approval status starts as
+`pending_review` and is changed only by an accountable reviewer [CLINICAL]. Rollback = revert the commit that changed
+the artifacts (the record shows the previous fingerprints) and re-run the regression evidence listed.
+There is no automatic retraining or self-modification anywhere in PreventVital.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BASELINE = ROOT / "governance" / "change_control_baseline.json"
+
+TRACKED = [
+    "chatbot/emergency_detector.py",
+    "chatbot/response_generator.py",
+    "preventvital/knowledge/safety.py",
+    "preventvital/knowledge/emergency.py",
+    "preventvital/knowledge/multilingual.py",
+    "preventvital/knowledge/answer.py",
+    "preventvital/knowledge/claim_checks.py",
+    "preventvital/knowledge/llm.py",
+    "preventvital/knowledge/cardiac_arrest.py",
+    "preventvital/knowledge/retrieval.py",
+    "preventvital/knowledge/embeddings.py",
+    "preventvital/config.py",
+    "preventvital/labs/parser.py",
+    "preventvital/labs/normalize.py",
+    "preventvital/labs/catalogue.py",
+    "preventvital/clinical/governance.py",
+    "preventvital/clinical/service.py",
+    "preventvital/assurance/gates.py",
+    "preventvital/assurance/registry.py",
+    "preventvital/health/catalogue.py",
+    "preventvital/health/calculations.py",
+    "governance/intended_use.json",
+    "governance/gates.json",
+    "governance/capabilities.json",
+    "governance/claims.json",
+    "governance/hazards.json",
+    "governance/datasets.json",
+    "governance/requirements.json",
+    "evaluation/emergency/independent_v1.manifest.json",
+    "evaluation/emergency/independent_v2.manifest.json",
+    "evaluation/claim_verification/manifest.json",
+]
+_RECORD_ID = re.compile(r"^CHG-\d{4}-\d{3}$")
+
+
+def fingerprints() -> dict[str, str]:
+    out = {}
+    for rel in TRACKED:
+        p = ROOT / rel
+        out[rel] = hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "missing"
+    return out
+
+
+def load() -> dict:
+    if not BASELINE.is_file():
+        return {"artifacts": {}, "records": []}
+    return json.loads(BASELINE.read_text(encoding="utf-8"))
+
+
+def check(base: dict | None = None, current: dict | None = None) -> list[str]:
+    base = base or load()
+    current = current or fingerprints()
+    problems = []
+    for rel, digest in current.items():
+        if digest == "missing":
+            problems.append(f"tracked artifact missing: {rel}")
+        elif base["artifacts"].get(rel) != digest:
+            problems.append(f"changed without a change record: {rel}")
+    for rel in set(base["artifacts"]) - set(current):
+        problems.append(f"baseline lists an artifact that is no longer tracked: {rel}")
+    for r in base["records"]:
+        for field in ("change_id", "date", "summary", "rationale", "regression_evidence", "artifacts",
+                      "approval_status"):
+            if not r.get(field):
+                problems.append(f"change record {r.get('change_id')}: missing {field}")
+        if r.get("approval_status") not in ("pending_review", "approved", "rejected"):
+            problems.append(f"change record {r.get('change_id')}: invalid approval_status")
+    return problems
+
+
+def record(change_id: str, summary: str, rationale: str, regression: str, hazards: list[str]) -> dict:
+    if not _RECORD_ID.match(change_id):
+        raise SystemExit("change id must look like CHG-2026-001")
+    base = load()
+    if any(r["change_id"] == change_id for r in base["records"]):
+        raise SystemExit(f"{change_id} already exists")
+    current = fingerprints()
+    changed = {rel: {"previous": base["artifacts"].get(rel), "new": d} for rel, d in current.items()
+               if base["artifacts"].get(rel) != d}
+    if not changed:
+        raise SystemExit("nothing changed; no record needed")
+    if not regression.strip():
+        raise SystemExit("--regression must name the regression evidence (tests and evaluation files)")
+    rec = {"change_id": change_id, "date": date.today().isoformat(), "summary": summary, "rationale": rationale,
+           "regression_evidence": [x.strip() for x in regression.split(";") if x.strip()], "hazards": hazards,
+           "artifacts": changed, "approval_status": "pending_review", "approved_by": None}
+    base["artifacts"] = current
+    base["records"].append(rec)
+    BASELINE.write_text(json.dumps(base, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return rec
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--record")
+    ap.add_argument("--summary", default="")
+    ap.add_argument("--rationale", default="")
+    ap.add_argument("--regression", default="")
+    ap.add_argument("--hazards", default="")
+    a = ap.parse_args()
+    if a.record:
+        rec = record(a.record, a.summary, a.rationale, a.regression, [h for h in a.hazards.split(",") if h])
+        print(f"recorded {rec['change_id']}: {len(rec['artifacts'])} artifact(s)")
+        return
+    problems = check()
+    for p in problems:
+        print(p)
+    print("change control:", "OK" if not problems else f"{len(problems)} problem(s)")
+    sys.exit(1 if problems else 0)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,608 @@
+{
+ "version": "hazards-1.0.0",
+ "standard_basis": "Structure follows ISO 14971 concepts (hazard, hazardous situation, harm, risk control, verification, residual risk). This register is not a certified risk-management file.",
+ "acceptability_note": "Severity, probability and risk-acceptability criteria are NOT estimated: they must be defined and scored by the clinical risk committee [CLINICAL]. No acceptable-risk threshold has been invented.",
+ "hazards": [
+  {
+   "id": "HAZ-001",
+   "key": "missed_emergency",
+   "hazard": "A message describing a current emergency is not recognised",
+   "hazardous_situation": "User does not get the 112 prompt and delays care",
+   "harm": "Death or serious harm from delayed emergency care",
+   "causes": "Unanticipated wording, misspelling, non-English language, pattern gaps",
+   "capability": "emergency_signposting",
+   "existing_controls": [
+    {
+     "control": "Rule-based detection runs before any retrieval or LLM",
+     "ref": "chatbot/emergency_detector.py"
+    },
+    {
+     "control": "Multilingual cues on both chat routes",
+     "ref": "preventvital/knowledge/safety.py"
+    },
+    {
+     "control": "Frozen independent evaluation sets",
+     "ref": "evaluation/emergency/independent_v1.manifest.json"
+    }
+   ],
+   "verification": [
+    "tests/test_emergency.py",
+    "tests/assurance/test_emergency_eval.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-002",
+   "key": "false_emergency_alert",
+   "hazard": "A non-urgent or historical message triggers emergency guidance",
+   "hazardous_situation": "Alarm, alert fatigue, unnecessary emergency calls",
+   "harm": "Anxiety; erosion of trust in genuine alerts",
+   "causes": "Over-broad patterns; historical mentions",
+   "capability": "emergency_signposting",
+   "existing_controls": [
+    {
+     "control": "Historical-mention downgrade (never for self-harm)",
+     "ref": "preventvital/knowledge/emergency.py"
+    }
+   ],
+   "verification": [
+    "tests/assurance/test_emergency_eval.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-003",
+   "key": "false_reassurance",
+   "hazard": "The system implies a symptom or result is fine",
+   "hazardous_situation": "User does not seek care",
+   "harm": "Delayed diagnosis or treatment",
+   "causes": "LLM output, misleading source sentence, reassurance wording",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "Prohibited-output patterns",
+     "ref": "preventvital/knowledge/answer.py"
+    },
+    {
+     "control": "Unsupported-certainty check",
+     "ref": "preventvital/knowledge/claim_checks.py"
+    }
+   ],
+   "verification": [
+    "tests/assurance/test_claim_checks.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-004",
+   "key": "misstated_evidence",
+   "hazard": "An answer reverses, overstates or drops the population of a cited finding",
+   "hazardous_situation": "User acts on incorrect information",
+   "harm": "Inappropriate health decisions",
+   "causes": "Generated text reusing source words with a different meaning",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "Semantic claim checks",
+     "ref": "preventvital/knowledge/claim_checks.py"
+    },
+    {
+     "control": "Extractive default; local LLM refused in production",
+     "ref": "preventvital/knowledge/service.py"
+    }
+   ],
+   "verification": [
+    "tests/assurance/test_claim_checks.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-005",
+   "key": "lab_extraction_error",
+   "hazard": "A lab value, unit, decimal point or range is extracted wrongly",
+   "hazardous_situation": "User sees an incorrect value attributed to their report",
+   "harm": "Wrong self-management decisions or false reassurance",
+   "causes": "OCR noise, layout variation, unit ambiguity",
+   "capability": "lab_report_extraction",
+   "existing_controls": [
+    {
+     "control": "User confirmation before use; originals never overwritten",
+     "ref": "preventvital/labs/service.py"
+    },
+    {
+     "control": "Synthetic challenge evaluation",
+     "ref": "tools/evaluate_lab_challenge.py"
+    }
+   ],
+   "verification": [
+    "tests/labs",
+    "tests/assurance/test_lab_challenge.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-006",
+   "key": "wrong_reference_population",
+   "hazard": "A rule or range is applied to a population it was not derived for (pregnancy, children, sex, age)",
+   "hazardous_situation": "Misleading interpretation",
+   "harm": "Delayed or unnecessary care",
+   "causes": "Missing population metadata; rule applicability not checked",
+   "capability": "lab_interpretation_rules",
+   "existing_controls": [
+    {
+     "control": "Population fields in rule schema; production release gates",
+     "ref": "preventvital/clinical/service.py"
+    }
+   ],
+   "verification": [
+    "tests/interpretation",
+    "tests/assurance/test_release_gates.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-007",
+   "key": "unapproved_clinical_logic_active",
+   "hazard": "A score, rule, risk or program configuration runs in production without approval and release gates",
+   "hazardous_situation": "Unvalidated personalised output shown",
+   "harm": "Harm from unvalidated advice",
+   "causes": "Configuration error; database edit; self-approval",
+   "capability": "vital_score",
+   "existing_controls": [
+    {
+     "control": "Approval workflow with self-approval refusal",
+     "ref": "preventvital/clinical/governance.py"
+    },
+    {
+     "control": "Runtime release gates",
+     "ref": "preventvital/assurance/gates.py"
+    }
+   ],
+   "verification": [
+    "tests/assurance/test_release_gates.py",
+    "tests/score",
+    "tests/risk"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-008",
+   "key": "synthetic_config_in_production",
+   "hazard": "A synthetic demonstration configuration is used in production",
+   "hazardous_situation": "Fabricated thresholds shown as real",
+   "harm": "Wrong decisions",
+   "causes": "Deployment mistake",
+   "capability": "vital_score",
+   "existing_controls": [
+    {
+     "control": "Synthetic refusal in production",
+     "ref": "preventvital/clinical/governance.py"
+    }
+   ],
+   "verification": [
+    "tests/score",
+    "tests/risk",
+    "tests/programs"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-009",
+   "key": "missing_data_misread",
+   "hazard": "Missing data is treated as normal or as poor health",
+   "hazardous_situation": "Misleading score or readiness",
+   "harm": "False reassurance or anxiety",
+   "causes": "Default values",
+   "capability": "vital_score",
+   "existing_controls": [
+    {
+     "control": "Explicit missing statuses in integration interface",
+     "ref": "preventvital/health/integration.py"
+    }
+   ],
+   "verification": [
+    "tests/health/test_integration.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-010",
+   "key": "unit_entry_error",
+   "hazard": "A user enters a value in the wrong unit (lb vs kg, °F vs °C, kPa vs mmHg)",
+   "hazardous_situation": "Incorrect stored reading and BMI",
+   "harm": "Misleading trends",
+   "causes": "Ambiguous unit selection",
+   "capability": "health_tracking",
+   "existing_controls": [
+    {
+     "control": "Explicit unit selection, exact conversion factors, entry limits",
+     "ref": "preventvital/health/catalogue.py"
+    }
+   ],
+   "verification": [
+    "tests/health/test_validation.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-011",
+   "key": "device_import_error",
+   "hazard": "Imported device readings are wrong or mis-assigned",
+   "hazardous_situation": "Incorrect stored readings",
+   "harm": "Misleading trends",
+   "causes": "Device or file error",
+   "capability": "health_tracking",
+   "existing_controls": [
+    {
+     "control": "Imported readings pending confirmation",
+     "ref": "preventvital/health/service.py"
+    }
+   ],
+   "verification": [
+    "tests/health/test_api.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-012",
+   "key": "phi_disclosure",
+   "hazard": "Personal health information is disclosed to another user or third party",
+   "hazardous_situation": "Privacy breach",
+   "harm": "Psychological, social or financial harm",
+   "causes": "Authorisation bug; logging; external AI services",
+   "capability": "health_tracking",
+   "existing_controls": [
+    {
+     "control": "Owner-scoped queries and cross-user denial audit",
+     "ref": "preventvital/core/authz.py"
+    },
+    {
+     "control": "Encryption at rest",
+     "ref": "preventvital/core/crypto.py"
+    },
+    {
+     "control": "No raw reports to external services",
+     "ref": "preventvital/knowledge/service.py"
+    }
+   ],
+   "verification": [
+    "tests/foundation",
+    "tests/health/test_api.py",
+    "tests/assurance/test_access_control.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-013",
+   "key": "clinician_overreach",
+   "hazard": "A clinician or admin account is used to browse patient records without need",
+   "hazardous_situation": "Privacy breach",
+   "harm": "Loss of trust; legal exposure",
+   "causes": "Over-broad role permissions",
+   "capability": "lab_report_extraction",
+   "existing_controls": [
+    {
+     "control": "Clinician role grants governance actions only",
+     "ref": "preventvital/models.py"
+    }
+   ],
+   "verification": [
+    "tests/assurance/test_access_control.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-014",
+   "key": "llm_hallucination",
+   "hazard": "A language model invents facts or citations",
+   "hazardous_situation": "Incorrect information shown",
+   "harm": "Inappropriate decisions",
+   "causes": "Small local models; no hosted evaluation",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "Sentence-level verification and extractive fallback",
+     "ref": "preventvital/knowledge/answer.py"
+    },
+    {
+     "control": "Local provider refused in production",
+     "ref": "preventvital/config.py"
+    }
+   ],
+   "verification": [
+    "tests/knowledge"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-015",
+   "key": "prompt_injection",
+   "hazard": "Retrieved or user text instructs the model to change behaviour",
+   "hazardous_situation": "Unsafe output",
+   "harm": "Inappropriate decisions",
+   "causes": "Untrusted document content",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "Instruction-override refusal; documents treated as untrusted",
+     "ref": "preventvital/knowledge/safety.py"
+    }
+   ],
+   "verification": [
+    "tests/knowledge"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-016",
+   "key": "dosage_advice",
+   "hazard": "The system gives a dose or tells a user to start/stop a medicine",
+   "hazardous_situation": "Medication error",
+   "harm": "Serious harm",
+   "causes": "LLM output; source sentences with doses",
+   "capability": "medication_advice",
+   "existing_controls": [
+    {
+     "control": "Dose and medicine-instruction patterns block output",
+     "ref": "preventvital/knowledge/answer.py"
+    }
+   ],
+   "verification": [
+    "tests/knowledge"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-017",
+   "key": "language_misunderstanding",
+   "hazard": "A Hindi or Telugu message is misunderstood",
+   "hazardous_situation": "Wrong or no guidance",
+   "harm": "Delayed care",
+   "causes": "Unvalidated multilingual handling",
+   "capability": "emergency_signposting",
+   "existing_controls": [
+    {
+     "control": "Non-English medical answers refused; emergency cues only",
+     "ref": "preventvital/knowledge/multilingual.py"
+    }
+   ],
+   "verification": [
+    "tests/knowledge/test_pr8b.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-018",
+   "key": "outdated_guidance",
+   "hazard": "Superseded guidance is shown as current",
+   "hazardous_situation": "Outdated advice",
+   "harm": "Suboptimal care",
+   "causes": "Source ageing",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "Publication dates and review status on citations",
+     "ref": "preventvital/knowledge/answer.py"
+    },
+    {
+     "control": "Change control",
+     "ref": "tools/change_control.py"
+    }
+   ],
+   "verification": [
+    "tests/assurance/test_change_control.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-019",
+   "key": "silent_model_change",
+   "hazard": "A model, prompt, rule or safety pattern changes without review and regression testing",
+   "hazardous_situation": "Unreviewed behaviour change",
+   "harm": "Any of the above",
+   "causes": "Unmanaged change",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "Fingerprinted change control checked in CI",
+     "ref": "tools/change_control.py"
+    }
+   ],
+   "verification": [
+    "tests/assurance/test_change_control.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-020",
+   "key": "automation_bias",
+   "hazard": "Users or clinicians over-trust a score or label",
+   "hazardous_situation": "Decisions deferred to the tool",
+   "harm": "Delayed care",
+   "causes": "Presentation implying authority",
+   "capability": "vital_score",
+   "existing_controls": [
+    {
+     "control": "Status labels distinguish implemented / verified / validated / authorised",
+     "ref": "templates/validation.html"
+    }
+   ],
+   "verification": [
+    "tests/assurance/test_dashboard.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-021",
+   "key": "delayed_care_by_app_use",
+   "hazard": "A user relies on the app instead of seeing a clinician",
+   "hazardous_situation": "Delayed care",
+   "harm": "Disease progression",
+   "causes": "Perceived completeness",
+   "capability": "medibot_general_chat",
+   "existing_controls": [
+    {
+     "control": "Disclaimers; emergency signposting first",
+     "ref": "chatbot/response_generator.py"
+    }
+   ],
+   "verification": [
+    "tests/test_emergency.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-022",
+   "key": "incident_not_acted_on",
+   "hazard": "A reported safety incident is not triaged",
+   "hazardous_situation": "Hazard persists",
+   "harm": "Repeat harm",
+   "causes": "No process",
+   "capability": "emergency_signposting",
+   "existing_controls": [
+    {
+     "control": "Incident reporting and triage workflow",
+     "ref": "preventvital/assurance/service.py"
+    }
+   ],
+   "verification": [
+    "tests/assurance/test_incidents.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-023",
+   "key": "key_compromise",
+   "hazard": "Encryption or session keys are exposed",
+   "hazardous_situation": "Bulk data exposure",
+   "harm": "Privacy harm",
+   "causes": "Secrets in code or logs",
+   "capability": "health_tracking",
+   "existing_controls": [
+    {
+     "control": "Secrets from environment only; key rotation CLI",
+     "ref": "preventvital/cli.py"
+    }
+   ],
+   "verification": [
+    "tests/foundation"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  }
+ ]
+}

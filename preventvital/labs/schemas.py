@@ -85,6 +85,7 @@ class ReportMetadata(BaseModel):
     sample_date: date | None = None
     sample_date_text: str | None = Field(default=None, max_length=80)
     sample_date_assumed_day_first: bool = False
+    patient_names_differ: bool = False  # Phase 9B: more than one distinct patient name in the file
 
 
 # ------------------------------------------------------------- API inputs

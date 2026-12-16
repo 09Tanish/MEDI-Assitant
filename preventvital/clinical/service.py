@@ -187,6 +187,9 @@ class ActiveRule:
 def active_rules(s: Session, cfg: dict, test_id: str, *, on: date | None = None) -> tuple[list[ActiveRule], list[str]]:
     """Approved, effective, usable rules for a test, plus codes for rows that were refused."""
     on = on or utcnow().date()
+    from ..assurance.gates import release_problem  # Phase 9B: clinical release gates (production only)
+
+    gate = release_problem(s, cfg, "lab_interpretation_rules")
     out, refused = [], []
     rows = s.scalars(
         select(ClinicalRuleRecord)
@@ -196,6 +199,9 @@ def active_rules(s: Session, cfg: dict, test_id: str, *, on: date | None = None)
     for rec in rows:
         if rec.synthetic and is_production(cfg):
             refused.append("synthetic_rule_refused_in_production")
+            continue
+        if gate:
+            refused.append(gate)
             continue
         if not rec.approver_user_id or not rec.approver_name or rec.approval_date is None:
             refused.append("approval_record_incomplete")

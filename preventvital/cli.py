@@ -132,8 +132,9 @@ def rotate_lab_encryption() -> dict:
             for row in s.scalars(select(model)):
                 flag_modified(row, "record")
                 counts["rows"] += 1
+        from .assurance.models import ENCRYPTED_COLUMNS as ASSURANCE_ENCRYPTED  # Phase 9B: incident reports
         from .health.models import ENCRYPTED_COLUMNS  # PR 9: vital signs, lifestyle, history, goals
-        for model, attrs in ENCRYPTED_COLUMNS.items():
+        for model, attrs in {**ENCRYPTED_COLUMNS, **ASSURANCE_ENCRYPTED}.items():
             for row in s.scalars(select(model)):
                 for attr in attrs:
                     if getattr(row, attr) is not None:

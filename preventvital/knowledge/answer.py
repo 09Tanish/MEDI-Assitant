@@ -64,6 +64,8 @@ UNREVIEWED_NOTICE = (
 )
 DISCLAIMER = rg.DISCLAIMER
 
+from .claim_checks import semantic_problem  # noqa: E402  (Phase 9B)
+
 _MARKER = re.compile(r"\[(\d{1,2})\]")
 _NUMBER = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)*")
 _URL = re.compile(r"https?://\S+|www\.\S+|\bdoi:\s*\S+|\bet al\.", re.I)
@@ -231,6 +233,11 @@ def verify_sentence(sentence: str, evidence: dict[int, Evidence]) -> Verdict:
     # A lexical support check, not a confidence score: it cannot detect reversed meaning with the same words.
     if passage_support(terms, [evidence[n].text for n in cites]) < MIN_SUPPORT:
         return Verdict(False, "no_supporting_passage")
+    # Phase 9B: semantic mismatch with the best-matching cited sentence (direction, comparator, negation count,
+    # dropped population, causality, hedging, certainty, time horizon, units, conditions). See claim_checks.py.
+    problem = semantic_problem(body, " ".join(evidence[n].text for n in cites), split_sentences)
+    if problem:
+        return Verdict(False, problem)
     return Verdict(True, None, sorted(set(cites)))
 
 

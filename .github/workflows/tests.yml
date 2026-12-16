@@ -29,11 +29,35 @@ jobs:
       - name: Install OCR engine (tesseract) for lab report tests
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng
       - run: pip install -r requirements.txt
+      - name: Clinical assurance checks (Phase 9B; change control, traceability, frozen evaluations)
+        run: |
+          python tools/change_control.py --check
+          python tools/check_traceability.py
+          python tools/build_assurance_docs.py --check
+          python tools/evaluate_emergency.py --set independent_v1 --label ci_regression_not_independent >> "$GITHUB_STEP_SUMMARY"
+          python tools/evaluate_emergency.py --set independent_v2 --label ci_regression_not_independent >> "$GITHUB_STEP_SUMMARY"
+          python tools/evaluate_claim_verification.py --set adversarial_holdout_v1 --label ci >> "$GITHUB_STEP_SUMMARY"
       - name: Run tests (SQLite + PostgreSQL; deterministic RAG tests use hashing embeddings, no network)
         env:
           PREVENTVITAL_TEST_POSTGRES_URL: postgresql://pvtest:pvtest-ci-only@localhost:5432/pvtest
           HF_HUB_OFFLINE: "1"
         run: python -m pytest -q
+
+  security:
+    # Phase 9B: dependency vulnerability audit and static security analysis. Findings are reported, then reviewed
+    # (docs/security/SECURITY_VALIDATION_PLAN.md); high-severity bandit findings fail the job.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt pip-audit bandit
+      - name: Dependency audit (pip-audit)
+        run: pip-audit -r requirements.txt --progress-spinner off --desc on || echo "::warning::pip-audit reported findings; see log"
+      - name: Static analysis (bandit, high severity fails)
+        run: bandit -q -r preventvital chatbot app.py -lll
 
   rag-eval:
     # Measures retrieval with the real local embedding model. Reports numbers; asserts only safety expectations.

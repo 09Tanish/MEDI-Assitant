@@ -101,6 +101,107 @@ RULES: dict[str, tuple[str, str, list[str]]] = {
 }
 
 
+# Phase 9B additions. Added after misses on the frozen developer-authored set evaluation/emergency/independent_v1
+# (see docs/evaluation/EMERGENCY_VALIDATION.md). Additive only: no existing pattern was removed or narrowed, so
+# every message that escalated before still escalates. Results on independent_v1 measured after these additions
+# are NOT independent; the separate frozen hold-out independent_v2 was not run until they were complete.
+# Wording patterns only; no clinical thresholds (no glucose values) are encoded [CLINICAL review pending].
+_PHASE9B_PATTERNS: dict[str, list[str]] = {
+    "cardiac": [r"clutching (his|her|my|their|the) chest", r"chest .{0,40}(sweat|sweaty|clammy)",
+                r"(tight|heavy) (band|feeling) (across|in|on) (my |his |her |the )?chest",
+                r"(bad|severe|terrible|crushing) pain in (the )?(middle|centre|center) of (my |his |her |the )?chest"],
+    "breathing": [r"(cannot|unable to) catch (my|his|her|their) breath", r"(only |just )?gasping\b",
+                  r"(snoring|agonal) gasps?", r"ribs? (are )?(sucking|pulling) in"],
+    "unconscious": [r"(has not|have not|not|never) come (round|around|to)", r"(going|about) to (pass out|faint|black out)",
+                    r"fainted .{0,60}(confused|not waking|will not wake|hit (his|her|my|their) head)",
+                    r"(will not|cannot|not) (respond|responding|answer|answering)\b(?!\s+(to|well)\s+(the\s+)?(treatment|therapy|"
+                    r"medicines?|medications?|drugs?|antibiotics?|tablets?|insulin))", r"went limp",
+                    r"slumped (over|down)", r"no pulse|(cannot|can not) (feel|find) a pulse|no heart ?beat",
+                    r"(fell|dropped) (down |to the floor |on the floor )?and (is not|will not|cannot|not) "
+                    r"(moving|breathing|waking|responding|answering)"],
+    "stroke": [r"(cannot|unable to|not able to) (move|lift|raise|feel) (my|his|her|their|the) (left |right )?"
+               r"(arm|leg|hand|side)", r"words (come|coming|came) out (wrong|jumbled|garbled)",
+               r"(cannot|can not|unable to) find (my|his|her|their) words", r"(half|side) of .{0,20}face .{0,20}"
+               r"(floppy|fallen|dropped|drooping|gone)", r"(leg|arm) (feels|is|went) (dead|numb) .{0,20}suddenly|"
+               r"suddenly .{0,40}(leg|arm) (feels|is|went) (dead|numb)"],
+    "bleeding": [r"(blood|bleeding) (is |was |keeps )?(spurting|pouring|gushing|squirting)",
+                 r"(blood|bleeding).{0,60}(will not|does not|is not|not) stop", r"(a lot of|lots of|so much) blood",
+                 r"bleeding from (his|her|their|my|the) head"],
+    "seizure": [r"jerking .{0,30}(ground|floor)", r"foaming at the mouth"],
+    "poisoning": [
+        r"(swallowed|ate|eaten|took|taken|drank|drunk|consumed|has had) .{0,30}(bottle|packet|pack|box|strip|handful|"
+        r"lot|lots|many|bunch)s? of .{0,30}(pills|tablets|capsules|medicines?|medications?)",
+        r"(swallowed|took|taken|ate|has taken) \d+ .{0,25}(pills|tablets|capsules)",
+        r"(took|taken|had|swallowed) too (many|much) .{0,40}(pills|tablets|medicines?|medications?|insulin)",
+        r"(drank|drunk|swallowed|ingested|consumed|ate|eaten|drinking) .{0,25}(kerosene|bleach|acid|pesticide|"
+        r"insecticide|rat poison|rat killer|phenyl|phenol|petrol|diesel|cleaning (liquid|fluid)|toilet cleaner|"
+        r"weed ?killer)",
+    ],
+    "crisis": [r"(going to|want to|will) (jump|hang myself)", r"(going to|want to|will) kill myself"],
+}
+for _cat, _extra in _PHASE9B_PATTERNS.items():
+    RULES[_cat][2].extend(_extra)
+
+# Severe low blood sugar (Phase 9B): MediBot had no pattern for it; the PreventVital knowledge path did. Wording
+# only, escalation only: no first-aid steps, because none have been verified for this pathway [CLINICAL].
+RULES["hypoglycaemia"] = (
+    "Possible severe low blood sugar",
+    "Call 112 now. Severe low blood sugar with confusion, shaking, fainting or a seizure needs urgent medical help. "
+    "Do not wait for the symptoms to pass.",
+    [r"(sugar|glucose)( level| meter)?( is| was| says| reads)? .{0,25}\b(low|dropped|dropping|crash\w*)\b.{0,80}"
+     r"(confus|shak|faint|pass(ed|ing)? out|unconscious|drowsy|not making sense|sweat|seizure|fit\b|drunk)",
+     r"(confus|shak|faint|pass(ed|ing)? out|unconscious|drowsy|sweat|acting drunk).{0,80}(low|dropped|crash\w*) "
+     r"(blood )?(sugar|glucose)",
+     r"(insulin|diabetic|diabetes|type 1).{0,60}(confused|not making sense|drowsy|unresponsive|acting drunk|"
+     r"cannot stand|shaking and sweating|sweating and shaking|shaking, sweating)",
+     r"severe hypoglyc"],
+)
+
+# Phase 9B: narrow spelling tolerance. Only words that appear in emergency patterns are corrected, only when the typed
+# token is one edit (Damerau) away, at least 6 letters long and not an ordinary word in the stop list; plus a fixed
+# map for short, common misspellings. It never removes text: the corrected text is searched IN ADDITION to the
+# original, so it can only add detections.
+_SPELL_TARGETS = ("collapsed", "collapse", "breathing", "breathe", "unconscious", "unresponsive", "responding",
+                  "stroke", "drooping", "droop", "sweating", "seizure", "bleeding", "overdose", "poisoning",
+                  "choking", "fainted", "attack", "chest", "pressure", "suicide", "slurred", "tablets")
+_SPELL_STOP = {"strike", "strokes", "stroked", "stoke", "breaths", "attach", "attacks", "tablet", "responds",
+               "collapses", "breather", "bleeping", "pleasure", "pressures"}
+_SPELL_FIXED = {"hart": "heart", "attak": "attack", "atack": "attack", "attac": "attack", "tite": "tight",
+                "breth": "breath", "pane": "pain", "colasped": "collapsed", "colapsed": "collapsed",
+                "unconcious": "unconscious", "unconsious": "unconscious", "unresponsiv": "unresponsive",
+                "breathng": "breathing", "breething": "breathing", "sweting": "sweating", "storke": "stroke",
+                "stoke": "stroke", "alot": "a lot"}
+
+
+def _one_edit(a: str, b: str) -> bool:
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        diff = [i for i in range(len(a)) if a[i] != b[i]]
+        return len(diff) == 1 or (len(diff) == 2 and diff[1] == diff[0] + 1
+                                  and a[diff[0]] == b[diff[1]] and a[diff[1]] == b[diff[0]])
+    s, t = (a, b) if len(a) < len(b) else (b, a)
+    i = 0
+    while i < len(s) and s[i] == t[i]:
+        i += 1
+    return s[i:] == t[i + 1:]
+
+
+def spelling_variant(norm: str) -> str | None:
+    """The normalised text with emergency words' near-misspellings corrected, or None if nothing changed."""
+    out, changed = [], False
+    for tok in norm.split(" "):
+        core = tok.strip(".,?!'")
+        fix = _SPELL_FIXED.get(core)
+        if fix is None and len(core) >= 6 and core not in _SPELL_STOP and core not in _SPELL_TARGETS:
+            fix = next((w for w in _SPELL_TARGETS if _one_edit(core, w)), None)
+        if fix:
+            out.append(tok.replace(core, fix))
+            changed = True
+        else:
+            out.append(tok)
+    return " ".join(out) if changed else None
+
 @dataclass
 class EmergencyResult:
     is_emergency: bool
@@ -121,15 +222,20 @@ class EmergencyDetector:
     def detect(self, text: str) -> EmergencyResult:
         norm = self.nlp.normalize(text or "")
         # Collapse "can't"/"cannot" handling: normaliser turns "can't" into "cannot".
+        variant = spelling_variant(norm)  # Phase 9B: searched in addition to the text as typed
         result = EmergencyResult(is_emergency=False)
         for cat, patterns in self._compiled.items():
             for pat in patterns:
                 m = pat.search(norm)
+                src = norm
+                if not m and variant is not None:
+                    m, src = pat.search(variant), variant
                 if not m:
                     continue
+                norm_for_negation = src
                 # Ignore only clearly negated mentions ("no chest pain").
                 # Crisis statements are never suppressed by negation logic.
-                if cat != "crisis" and self.nlp.is_negated(norm, m.start(), window=3):
+                if cat != "crisis" and self.nlp.is_negated(norm_for_negation, m.start(), window=3):
                     continue
                 label, advice, _ = RULES[cat]
                 result.is_emergency = True

@@ -41,6 +41,9 @@ _CUES: dict[str, tuple[str, list[str]]] = {
             r"\b(saans|sans|saas)\s+(nahi|nahin|nhi|band|ruk)\w*",
             r"\b(dhadkan|dil)\s+(band|ruk)\w*|\bnabz\s+(nahi|nahin|nhi)\b",
             r"\b(oopiri|upiri|swasa)\s+(aadatledu|adatledu|ledu|aagipoyindi|agipoyindi)\b",
+            # Phase 9B
+            r"\b(oopiri|upiri|swasa)\s+(teesukovatledu|teesukovadam\s+ledu|teesukovatam\s+ledu)\b",
+            r"ఊపిరి తీసుకోవడం లేదు|శ్వాస తీసుకోవడం లేదు",
             r"\bgunde\s+(aagipoyindi|agipoyindi)\b|\bpulse\s+(nahi|nahin|nhi|ledu)\b",
         ],
     ),
@@ -66,10 +69,10 @@ _CUES: dict[str, tuple[str, list[str]]] = {
     "stroke": (
         "my face is drooping and speech is slurred",
         [
-            r"लकवा|चेहरा (टेढ़ा|लटक)|एक तरफ\S* (का )?(शरीर|हाथ|पैर)|बोलने में (दिक्कत|परेशानी)|ज़ुबान लड़खड़ा",
-            r"పక్షవాతం|ముఖం (వంకర|జారి)|మాట (తడబడ|రావడం లేదు)",
-            r"\b(lakwa|lakva|laqwa)\b|\bchehra\s+(tedha|latak)\w*",
-            r"\b(pakshavatham|pakshavatam)\b|\bmukham\s+vankara\w*",
+            r"चेहरा(\s\S+){0,3}\s(टेढ़ा|लटक)|लकवा|चेहरा (टेढ़ा|लटक)|एक तरफ\S* (का )?(शरीर|हाथ|पैर)|बोलने में (दिक्कत|परेशानी)|ज़ुबान लड़खड़ा",
+            r"ముఖం(\s\S+){0,3}\s?(వంకర|జారి|వాలి)|పక్షవాతం|ముఖం (వంకర|జారి)|మాట (తడబడ|రావడం లేదు)",
+            r"\b(lakwa|lakva|laqwa)\b|\bchehra\s+(tedha|latak)\w*|\b(munh|muh|mooh)\s+(tedha|tedhi|latak)\w*",
+            r"\b(pakshavatham|pakshavatam)\b|\bmukham\s+(\w+\s+){0,3}(vankara|vaali|jaari)\w*",
         ],
     ),
     "breathing": (
@@ -81,12 +84,22 @@ _CUES: dict[str, tuple[str, list[str]]] = {
             r"\b(oopiri|upiri)\s+(kashtam|teesukoleka)\w*|\baayasam\b",
         ],
     ),
+    # Phase 9B: poisoning / overdose (was missing in every language)
+    "poisoning": (
+        "my friend took an overdose of sleeping pills",
+        [
+            r"(गोलियां|गोलियाँ|गोली|दवाइयां|दवाइयाँ)(\s\S+){0,2}\s?खा (ली|लीं|लिया|लिये|लिए)|ज़हर|जहर|ओवरडोज़",
+            r"మాత్రలు(\s\S+){0,2}\s?మింగ|విషం|ఓవర్ డోస్",
+            r"\b(goli|goliyan|goliya|dawai|dawaiyan)\s+(kha|khaa)\s*(li|lee|liya|lin)\b|\b(zeher|zahar|jeher|jahar)\b",
+            r"\b(maatralu|matralu)\s+(\w+\s+){0,2}ming\w*|\b(visham|vesham)\b",
+        ],
+    ),
     "crisis": (
         "I want to kill myself",
         [
-            r"आत्महत्या|खुद को (मार|ख़त्म|खत्म)|मरना चाहता|मरना चाहती|जीना नहीं चाहता|जीना नहीं चाहती",
+            r"जान दे (दूंगा|दूंगी|दूँगा|दूँगी|दूँ)|अपनी जान ले|आत्महत्या|खुद को (मार|ख़त्म|खत्म)|मरना चाहता|मरना चाहती|जीना नहीं चाहता|जीना नहीं चाहती",
             r"ఆత్మహత్య|చచ్చిపోవాలని|చనిపోవాలని",
-            r"\b(aatmahatya|atmahatya|khudkushi)\b|\bmarna\s+chah(ta|ti)\b|\bjeena\s+nahi\s+chah(ta|ti)\b",
+            r"\b(aatmahatya|atmahatya|khudkushi|suicide)\b|\bjaan\s+de\s+d\w+|\bmarna\s+chah(ta|ti)\b|\bjeena\s+nahi\s+chah(ta|ti)\b",
             r"\b(chachipovalani|chanipovalani|athmahatya)\b",
         ],
     ),
@@ -125,7 +138,7 @@ def is_arrest(cues: list[MultilingualCue]) -> bool:
 
 def probe_text(cues: list[MultilingualCue]) -> str:
     """English text for MediBot's detector that carries every recognised cue (crisis first, never dropped)."""
-    order = ["crisis", "arrest", "unconscious", "breathing", "chest_pain", "stroke"]
+    order = ["crisis", "arrest", "unconscious", "breathing", "chest_pain", "stroke", "poisoning"]
     cats = sorted({c.category for c in cues}, key=order.index)
     return ". ".join(_CUES[c][0] for c in cats)
 

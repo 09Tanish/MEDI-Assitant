@@ -1,0 +1,293 @@
+{
+ "version": "datasets-1.0.0",
+ "policy": [
+  "No restricted or credentialed dataset is downloaded by this project.",
+  "No patient-level data is ever added to the RAG index or committed to the repository.",
+  "Public knowledge (RAG corpus), private PHI (user data, encrypted) and research datasets are kept separate (docs/research/MEDICAL_DATASET_REGISTRY.md).",
+  "Access terms marked 'to verify' are not confirmed and are a [LEGAL] task before any use."
+ ],
+ "datasets": [
+  {
+   "id": "icmr_indiab",
+   "name": "ICMR-INDIAB (ICMR-INDIAB-17 national cross-sectional study)",
+   "steward": "Indian Council of Medical Research / Madras Diabetes Research Foundation",
+   "reference": {
+    "pmid": "37301218",
+    "citation": "Anjana RM et al. Metabolic non-communicable disease health report of India: the ICMR-INDIAB national cross-sectional study (ICMR-INDIAB-17). Lancet Diabetes Endocrinol 2023."
+   },
+   "reference_status": "verified: PubMed E-utilities esummary on 2026-12-16 (title, journal, year, first author)",
+   "access": "aggregate results published; individual-level data access terms not verified [LEGAL]",
+   "geography": "India (all states and union territories, per the publication)",
+   "population": "Indian adults (community-based)",
+   "patient_level_data_in_repo": false,
+   "downloaded": false,
+   "candidate_uses": [
+    "Indian prevalence context for diabetes, hypertension, dyslipidaemia and obesity in docs and claims",
+    "comparison population for a future descriptive study"
+   ],
+   "not_suitable_for": [
+    "training or validating a risk model without approved individual-level access"
+   ],
+   "access_terms_status": "not verified in this phase: the official site was not reachable from the development environment"
+  },
+  {
+   "id": "nfhs",
+   "name": "National Family Health Survey (NFHS-5, 2019-21)",
+   "steward": "Ministry of Health and Family Welfare / International Institute for Population Sciences",
+   "reference": null,
+   "reference_status": "no single PubMed record; official report site (rchiips.org) not reachable from the development environment",
+   "access": "public reports; unit-level data through the DHS Program after registration (to verify) [LEGAL]",
+   "geography": "India",
+   "population": "households, women and men of reproductive age",
+   "patient_level_data_in_repo": false,
+   "downloaded": false,
+   "candidate_uses": [
+    "population context for BMI, blood pressure and blood glucose measurement in Indian adults"
+   ],
+   "not_suitable_for": [
+    "older adults beyond the survey's age range"
+   ],
+   "access_terms_status": "not verified in this phase: the official site was not reachable from the development environment"
+  },
+  {
+   "id": "lasi",
+   "name": "Longitudinal Ageing Study in India (LASI)",
+   "steward": "International Institute for Population Sciences and partners",
+   "reference": {
+    "pmid": "35021187",
+    "citation": "Perianayagam A et al. Cohort Profile: The Longitudinal Ageing Study in India (LASI). Int J Epidemiol 2022."
+   },
+   "reference_status": "verified: PubMed E-utilities esummary on 2026-12-16 (title, journal, year, first author)",
+   "access": "registration-based access (terms to verify) [LEGAL]",
+   "geography": "India",
+   "population": "adults aged 45 and older and spouses",
+   "patient_level_data_in_repo": false,
+   "downloaded": false,
+   "candidate_uses": [
+    "external evaluation population for an ageing-relevant risk model, if access is approved"
+   ],
+   "not_suitable_for": [
+    "younger adults"
+   ],
+   "access_terms_status": "not verified in this phase: the official site was not reachable from the development environment"
+  },
+  {
+   "id": "who_steps",
+   "name": "WHO STEPwise approach to NCD risk factor surveillance (STEPS)",
+   "steward": "World Health Organization",
+   "reference": {
+    "url": "https://www.who.int/teams/noncommunicable-diseases/surveillance/systems-tools/steps"
+   },
+   "reference_status": "verified reachable: official page returned HTTP 200 on 2026-12-16 (content not reviewed in detail)",
+   "access": "country reports public; microdata access per country (to verify)",
+   "geography": "multi-country, including India (national STEPS-type surveys)",
+   "population": "adults",
+   "patient_level_data_in_repo": false,
+   "downloaded": false,
+   "candidate_uses": [
+    "measurement protocol reference for blood pressure, waist and lifestyle questions"
+   ],
+   "not_suitable_for": [
+    "model validation without approved microdata"
+   ],
+   "access_terms_status": "partially verified (page reachable)"
+  },
+  {
+   "id": "who_gho",
+   "name": "WHO Global Health Observatory (GHO)",
+   "steward": "World Health Organization",
+   "reference": {
+    "url": "https://www.who.int/data/gho"
+   },
+   "reference_status": "verified reachable: official page returned HTTP 200 on 2026-12-16 (content not reviewed in detail)",
+   "access": "public aggregate indicators",
+   "geography": "global",
+   "population": "country-level aggregates",
+   "patient_level_data_in_repo": false,
+   "downloaded": false,
+   "candidate_uses": [
+    "aggregate context figures with citation"
+   ],
+   "not_suitable_for": [
+    "individual-level validation"
+   ],
+   "access_terms_status": "partially verified (page reachable)"
+  },
+  {
+   "id": "gbd",
+   "name": "Global Burden of Disease (GBD 2021)",
+   "steward": "Institute for Health Metrics and Evaluation and collaborators",
+   "reference": {
+    "pmid": "38582094",
+    "citation": "GBD 2021 Causes of Death Collaborators. Global burden of 288 causes of death and life expectancy decomposition in 204 countries and territories and 811 subnational locations, 1990-2021. Lancet 2024."
+   },
+   "reference_status": "verified: PubMed E-utilities esummary on 2026-12-16 (title, journal, year, first author)",
+   "access": "aggregate estimates; terms of use to verify [LEGAL]",
+   "geography": "global incl. Indian states",
+   "population": "modelled estimates",
+   "patient_level_data_in_repo": false,
+   "downloaded": false,
+   "candidate_uses": [
+    "burden context in docs"
+   ],
+   "not_suitable_for": [
+    "individual-level validation"
+   ],
+   "access_terms_status": "not verified in this phase: the official site was not reachable from the development environment"
+  },
+  {
+   "id": "nhanes",
+   "name": "National Health and Nutrition Examination Survey (NHANES)",
+   "steward": "US CDC National Center for Health Statistics",
+   "reference": {
+    "url": "https://www.cdc.gov/nchs/nhanes/index.html"
+   },
+   "reference_status": "verified reachable: official page returned HTTP 200 on 2026-12-16 (content not reviewed in detail)",
+   "access": "public-use files; some restricted files",
+   "geography": "United States",
+   "population": "US civilian non-institutionalised population",
+   "patient_level_data_in_repo": false,
+   "downloaded": false,
+   "candidate_uses": [
+    "technical verification of calculations (e.g. BMI pipeline) on public de-identified data, if approved"
+   ],
+   "not_suitable_for": [
+    "claims about Indian populations"
+   ],
+   "access_terms_status": "partially verified (page reachable)"
+  },
+  {
+   "id": "framingham",
+   "name": "Framingham Heart Study",
+   "steward": "US NHLBI and Boston University",
+   "reference": {
+    "pmid": "14819398",
+    "citation": "Dawber TR et al. Epidemiological approaches to heart disease: the Framingham Study. Am J Public Health Nations Health 1951."
+   },
+   "reference_status": "verified: PubMed E-utilities esummary on 2026-12-16 (title, journal, year, first author)",
+   "access": "controlled access (application required; to verify) [LEGAL]",
+   "geography": "United States (Framingham, Massachusetts)",
+   "population": "original, offspring and later cohorts",
+   "patient_level_data_in_repo": false,
+   "downloaded": false,
+   "candidate_uses": [
+    "background for Framingham-family risk equations in the CVD model plan"
+   ],
+   "not_suitable_for": [
+    "Indian calibration"
+   ],
+   "access_terms_status": "not verified in this phase: the official site was not reachable from the development environment"
+  },
+  {
+   "id": "mimic_iv",
+   "name": "MIMIC-IV",
+   "steward": "MIT Laboratory for Computational Physiology (via PhysioNet)",
+   "reference": {
+    "pmid": "36596836",
+    "citation": "Johnson AEW et al. MIMIC-IV, a freely accessible electronic health record dataset. Sci Data 2023."
+   },
+   "reference_status": "verified: PubMed E-utilities esummary on 2026-12-16 (title, journal, year, first author)",
+   "access": "credentialed access with training and a data use agreement [LEGAL]",
+   "geography": "United States (one academic medical centre)",
+   "population": "hospital and ICU patients",
+   "patient_level_data_in_repo": false,
+   "downloaded": false,
+   "candidate_uses": [
+    "none planned: hospital population is outside the intended use"
+   ],
+   "not_suitable_for": [
+    "community prevention claims",
+    "the RAG index (patient-level)"
+   ],
+   "access_terms_status": "not verified in this phase: the official site was not reachable from the development environment"
+  },
+  {
+   "id": "physionet",
+   "name": "PhysioNet (PhysioBank / PhysioToolkit)",
+   "steward": "MIT Laboratory for Computational Physiology",
+   "reference": {
+    "pmid": "10851218",
+    "citation": "Goldberger AL et al. PhysioBank, PhysioToolkit, and PhysioNet. Circulation 2000."
+   },
+   "reference_status": "verified: PubMed E-utilities esummary on 2026-12-16 (title, journal, year, first author)",
+   "access": "varies by dataset (open, restricted or credentialed)",
+   "geography": "varies",
+   "population": "varies",
+   "patient_level_data_in_repo": false,
+   "downloaded": false,
+   "candidate_uses": [
+    "repository of the ECG datasets below"
+   ],
+   "not_suitable_for": [
+    "RAG index"
+   ],
+   "access_terms_status": "not verified in this phase: the official site was not reachable from the development environment"
+  },
+  {
+   "id": "ptb_xl",
+   "name": "PTB-XL ECG dataset",
+   "steward": "Physikalisch-Technische Bundesanstalt (via PhysioNet)",
+   "reference": {
+    "pmid": "32451379",
+    "citation": "Wagner P et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data 2020."
+   },
+   "reference_status": "verified: PubMed E-utilities esummary on 2026-12-16 (title, journal, year, first author)",
+   "access": "open (licence to verify)",
+   "geography": "Germany",
+   "population": "clinical 12-lead ECG recordings",
+   "patient_level_data_in_repo": false,
+   "downloaded": false,
+   "candidate_uses": [
+    "none in this release: PreventVital has no ECG capability"
+   ],
+   "not_suitable_for": [
+    "any current claim"
+   ],
+   "access_terms_status": "not verified in this phase: the official site was not reachable from the development environment"
+  },
+  {
+   "id": "mit_bih",
+   "name": "MIT-BIH Arrhythmia Database",
+   "steward": "MIT / Beth Israel Hospital (via PhysioNet)",
+   "reference": {
+    "pmid": "11446209",
+    "citation": "Moody GB, Mark RG. The impact of the MIT-BIH arrhythmia database. IEEE Eng Med Biol Mag 2001."
+   },
+   "reference_status": "verified: PubMed E-utilities esummary on 2026-12-16 (title, journal, year, first author)",
+   "access": "open (licence to verify)",
+   "geography": "United States",
+   "population": "ambulatory ECG recordings",
+   "patient_level_data_in_repo": false,
+   "downloaded": false,
+   "candidate_uses": [
+    "none in this release (no ECG/wearable rhythm capability)"
+   ],
+   "not_suitable_for": [
+    "any current claim"
+   ],
+   "access_terms_status": "not verified in this phase: the official site was not reachable from the development environment"
+  },
+  {
+   "id": "uk_biobank",
+   "name": "UK Biobank",
+   "steward": "UK Biobank",
+   "reference": {
+    "pmid": "25826379",
+    "citation": "Sudlow C et al. UK biobank: an open access resource for identifying the causes of a wide range of complex diseases of middle and old age. PLoS Med 2015."
+   },
+   "reference_status": "verified: PubMed E-utilities esummary on 2026-12-16 (title, journal, year, first author)",
+   "access": "approved researchers only, by application and fee [LEGAL]",
+   "geography": "United Kingdom",
+   "population": "adults aged about 40-69 at recruitment (per the publication)",
+   "patient_level_data_in_repo": false,
+   "downloaded": false,
+   "candidate_uses": [
+    "external validation of a risk model in a South Asian-ancestry subgroup, only with approved access"
+   ],
+   "not_suitable_for": [
+    "Indian population claims without local validation"
+   ],
+   "access_terms_status": "not verified in this phase: the official site was not reachable from the development environment"
+  }
+ ]
+}

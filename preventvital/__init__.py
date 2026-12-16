@@ -78,6 +78,16 @@ def _register_pages(app: Flask) -> None:
         # Static shell; static/js/health_profile.js mounts the reusable health-profile components.
         return render_template("health_profile.html")
 
+    @app.get("/validation")
+    def validation_page():
+        # Phase 9B: public research / validation dashboard (measured values only; no personal data).
+        return render_template("validation.html")
+
+    @app.get("/review")
+    def review_page():
+        # Phase 9B: clinician review portal shell; every action is enforced by role in the API.
+        return render_template("review.html")
+
 
 def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None = None,
                     overrides: dict | None = None) -> PreventVital:
@@ -96,6 +106,7 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     from .risk import api as _risk_api  # noqa: F401  (Health Risk Engine, governance; deletion and erasure handlers)
     from .programs import api as _programs_api  # noqa: F401  (programs, enrollment; deletion and erasure handlers)
     from .health import api as _health_api  # noqa: F401  (vital signs, lifestyle, history, goals; erasure handlers)
+    from .assurance import api as _assurance_api  # noqa: F401  (Phase 9B: gates, incidents, review; erasure handler)
     from .core.security import init_security
 
     db = Database(cfg["DATABASE_URL"])

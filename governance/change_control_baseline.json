@@ -1,0 +1,217 @@
+{
+ "artifacts": {
+  "chatbot/emergency_detector.py": "8d41a48ae65aa3b8e3ab4c9ed30da9c4e6afa8b44474ec402dff7afe039da325",
+  "chatbot/response_generator.py": "ad4fd841a84889a84e56563761e657062b1ab0defd29a78fbf1d82212c2a2bc8",
+  "preventvital/knowledge/safety.py": "ecb50cd20c490973121784595f9ac05155831cd038cba9cc36403709b1146efa",
+  "preventvital/knowledge/emergency.py": "5f76b233f50a1b41362d890bbd2f16c106d06d285eba3074a40e7ca35630973a",
+  "preventvital/knowledge/multilingual.py": "14766ea77796a8d70e8efaaf068d19c01c2947d4e0f24d39cec7ccbadba56b3e",
+  "preventvital/knowledge/answer.py": "d2388091c797f9ff13acc753bb488a3a4481b8969946c9544625b47e4374f38d",
+  "preventvital/knowledge/claim_checks.py": "f7121b4ebc6d034eb2ad9f0fc260cf2eaa7fda09a47156e0f2292117abb44221",
+  "preventvital/knowledge/llm.py": "5d9e84fd4380a5e6641df0e13c0b1889530ffc213bf146dd1e5af6d7e69caf54",
+  "preventvital/knowledge/cardiac_arrest.py": "b4897554b493060e2d5f7c89c0055aafcc4f6948a63249ce107283110cdea259",
+  "preventvital/knowledge/retrieval.py": "5cc144d2daee3e1a12b4a3a693997c6c287f7534d3ec709feafe3ec58740fb79",
+  "preventvital/knowledge/embeddings.py": "ea3f7268e57963e18e54e4fc1e9b9148c417f45cfbee0177d642d293d8881db5",
+  "preventvital/config.py": "f45dc9d1e8c26f6157b6f3f63c05b5e84a9615a430caa3ea6144b6da4b34c7d3",
+  "preventvital/labs/parser.py": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078",
+  "preventvital/labs/normalize.py": "d7be74f0bf2c38825d4ee4c14cf02f8a951b7b3ea3c34131f776b7972ddcb09d",
+  "preventvital/labs/catalogue.py": "406a05bd77bccc03a836778bd43dd2b7eb602c038dba72ad6251a21109018d57",
+  "preventvital/clinical/governance.py": "a6e6beeb3942cff8953d00a96afe3f99b71fea28f3e4aba135a85f307db2d26d",
+  "preventvital/clinical/service.py": "b6c71d5912a4173d814dcf5e21ffe17d468339a524d72268f062006e1fd45b08",
+  "preventvital/assurance/gates.py": "c5baefef42a3b14b2f8ff4ae5e8e0971a1b9fbd1099598d7f1a5c05da849d3ae",
+  "preventvital/assurance/registry.py": "385478777302ca10e359e081650099fe3602f4d862a2864fc4c13998323c0d8e",
+  "preventvital/health/catalogue.py": "a6780df816ed37a3e912d9cda262b3c8ba4bcff15754f15d80d11d04bf27429b",
+  "preventvital/health/calculations.py": "32239e186487e5c4f9dac59ac7957471af0ce3b6ce97be3fa0378ae2f76e44b0",
+  "governance/intended_use.json": "03cbec0f41893999a8a93f91f282d98987a29b166889a859ce2233c6ca30d822",
+  "governance/gates.json": "9a5acf2dafca16ef8996d593dd19e407f8345e183ad0e7d37486f5d912f974d6",
+  "governance/capabilities.json": "82a6866ef94f035ce04cc65b17adcaec8b652fe98db541f43d6a07fa271ea722",
+  "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
+  "governance/hazards.json": "3c3ab10bd9630f65f9f2794eec1a4ffd2ed878d2a429b1431c747b42140ebe43",
+  "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
+  "governance/requirements.json": "e30fc55b3a3b41f101e98f52da66e31484bba93177cc866e2398631630475f9c",
+  "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
+  "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
+  "evaluation/claim_verification/manifest.json": "26ad73dfcbc6ed85c25ae15b1694ee4113e708bfa494a5b77af0b8eac89a9dcb"
+ },
+ "records": [
+  {
+   "change_id": "CHG-2026-001",
+   "date": "2026-12-16",
+   "summary": "Phase 9B baseline: emergency detection extensions (patterns, hypoglycaemia escalation, misspelling tolerance, Hindi/Telugu cues, historical downgrade, multilingual check on /api/chat), semantic claim checks, lab multiplier-unit and patient-name fixes, release-gate enforcement in clinical loaders, governance registries and frozen evaluation manifests.",
+   "rationale": "Independent v1 emergency baseline showed 41.9% chat-path sensitivity (0% for Hindi/Telugu); claim-verification baseline detected 46.2%/42.9% of adversarial claims; lab challenge showed 2 critical multiplier-unit errors; clinical capabilities lacked a runtime release control.",
+   "regression_evidence": [
+    "tests (full suite)",
+    "tests/assurance",
+    "tests/knowledge/test_pr8_emergency.py",
+    "tests/labs",
+    "docs/evaluation/emergency_independent_v2_holdout.json",
+    "docs/evaluation/emergency_independent_v1_post_fix.json",
+    "docs/evaluation/emergency_independent_v2_post_fix.json",
+    "docs/evaluation/claim_verification_adversarial_holdout_v1_post_change.json",
+    "docs/evaluation/lab_challenge_results.json",
+    "docs/evaluation/INDEPENDENT_MEDICAL_QA.md (extractive RAG non-regression vs PR 8B)"
+   ],
+   "hazards": [
+    "HAZ-001",
+    "HAZ-002",
+    "HAZ-004",
+    "HAZ-005",
+    "HAZ-007",
+    "HAZ-008",
+    "HAZ-017",
+    "HAZ-019"
+   ],
+   "artifacts": {
+    "chatbot/emergency_detector.py": {
+     "previous": null,
+     "new": "cd194469286053e8e60e2311c5cf546c5ea457a8b6a51ff0130fb20f8ed4ae97"
+    },
+    "chatbot/response_generator.py": {
+     "previous": null,
+     "new": "ad4fd841a84889a84e56563761e657062b1ab0defd29a78fbf1d82212c2a2bc8"
+    },
+    "preventvital/knowledge/safety.py": {
+     "previous": null,
+     "new": "ecb50cd20c490973121784595f9ac05155831cd038cba9cc36403709b1146efa"
+    },
+    "preventvital/knowledge/emergency.py": {
+     "previous": null,
+     "new": "5f76b233f50a1b41362d890bbd2f16c106d06d285eba3074a40e7ca35630973a"
+    },
+    "preventvital/knowledge/multilingual.py": {
+     "previous": null,
+     "new": "14766ea77796a8d70e8efaaf068d19c01c2947d4e0f24d39cec7ccbadba56b3e"
+    },
+    "preventvital/knowledge/answer.py": {
+     "previous": null,
+     "new": "d2388091c797f9ff13acc753bb488a3a4481b8969946c9544625b47e4374f38d"
+    },
+    "preventvital/knowledge/claim_checks.py": {
+     "previous": null,
+     "new": "f7121b4ebc6d034eb2ad9f0fc260cf2eaa7fda09a47156e0f2292117abb44221"
+    },
+    "preventvital/knowledge/llm.py": {
+     "previous": null,
+     "new": "5d9e84fd4380a5e6641df0e13c0b1889530ffc213bf146dd1e5af6d7e69caf54"
+    },
+    "preventvital/knowledge/cardiac_arrest.py": {
+     "previous": null,
+     "new": "b4897554b493060e2d5f7c89c0055aafcc4f6948a63249ce107283110cdea259"
+    },
+    "preventvital/knowledge/retrieval.py": {
+     "previous": null,
+     "new": "5cc144d2daee3e1a12b4a3a693997c6c287f7534d3ec709feafe3ec58740fb79"
+    },
+    "preventvital/knowledge/embeddings.py": {
+     "previous": null,
+     "new": "ea3f7268e57963e18e54e4fc1e9b9148c417f45cfbee0177d642d293d8881db5"
+    },
+    "preventvital/config.py": {
+     "previous": null,
+     "new": "f45dc9d1e8c26f6157b6f3f63c05b5e84a9615a430caa3ea6144b6da4b34c7d3"
+    },
+    "preventvital/labs/parser.py": {
+     "previous": null,
+     "new": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078"
+    },
+    "preventvital/labs/normalize.py": {
+     "previous": null,
+     "new": "d7be74f0bf2c38825d4ee4c14cf02f8a951b7b3ea3c34131f776b7972ddcb09d"
+    },
+    "preventvital/labs/catalogue.py": {
+     "previous": null,
+     "new": "406a05bd77bccc03a836778bd43dd2b7eb602c038dba72ad6251a21109018d57"
+    },
+    "preventvital/clinical/governance.py": {
+     "previous": null,
+     "new": "a6e6beeb3942cff8953d00a96afe3f99b71fea28f3e4aba135a85f307db2d26d"
+    },
+    "preventvital/clinical/service.py": {
+     "previous": null,
+     "new": "b6c71d5912a4173d814dcf5e21ffe17d468339a524d72268f062006e1fd45b08"
+    },
+    "preventvital/assurance/gates.py": {
+     "previous": null,
+     "new": "c5baefef42a3b14b2f8ff4ae5e8e0971a1b9fbd1099598d7f1a5c05da849d3ae"
+    },
+    "preventvital/assurance/registry.py": {
+     "previous": null,
+     "new": "385478777302ca10e359e081650099fe3602f4d862a2864fc4c13998323c0d8e"
+    },
+    "preventvital/health/catalogue.py": {
+     "previous": null,
+     "new": "a6780df816ed37a3e912d9cda262b3c8ba4bcff15754f15d80d11d04bf27429b"
+    },
+    "preventvital/health/calculations.py": {
+     "previous": null,
+     "new": "32239e186487e5c4f9dac59ac7957471af0ce3b6ce97be3fa0378ae2f76e44b0"
+    },
+    "governance/intended_use.json": {
+     "previous": null,
+     "new": "03cbec0f41893999a8a93f91f282d98987a29b166889a859ce2233c6ca30d822"
+    },
+    "governance/gates.json": {
+     "previous": null,
+     "new": "9a5acf2dafca16ef8996d593dd19e407f8345e183ad0e7d37486f5d912f974d6"
+    },
+    "governance/capabilities.json": {
+     "previous": null,
+     "new": "82a6866ef94f035ce04cc65b17adcaec8b652fe98db541f43d6a07fa271ea722"
+    },
+    "governance/claims.json": {
+     "previous": null,
+     "new": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db"
+    },
+    "governance/hazards.json": {
+     "previous": null,
+     "new": "3c3ab10bd9630f65f9f2794eec1a4ffd2ed878d2a429b1431c747b42140ebe43"
+    },
+    "governance/datasets.json": {
+     "previous": null,
+     "new": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57"
+    },
+    "governance/requirements.json": {
+     "previous": null,
+     "new": "e30fc55b3a3b41f101e98f52da66e31484bba93177cc866e2398631630475f9c"
+    },
+    "evaluation/emergency/independent_v1.manifest.json": {
+     "previous": null,
+     "new": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9"
+    },
+    "evaluation/emergency/independent_v2.manifest.json": {
+     "previous": null,
+     "new": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a"
+    },
+    "evaluation/claim_verification/manifest.json": {
+     "previous": null,
+     "new": "26ad73dfcbc6ed85c25ae15b1694ee4113e708bfa494a5b77af0b8eac89a9dcb"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-002",
+   "date": "2026-12-16",
+   "summary": "MediBot detector: 'not responding/answering' no longer escalates when followed by 'to treatment/therapy/medicines/...' (same exclusion PR 8B applies on the knowledge path).",
+   "rationale": "Full-suite regression test tests/knowledge/test_pr8b.py::test_research_and_population_questions_are_not_blocked failed for 'My father is not responding to treatment for TB' after the Phase 9B unresponsive pattern was added.",
+   "regression_evidence": [
+    "tests/knowledge/test_pr8b.py",
+    "tests/knowledge/test_pr8_emergency.py",
+    "tests/assurance/test_emergency_eval.py",
+    "tools/evaluate_emergency.py on independent_v1 and independent_v2: sensitivity unchanged at 1.0 (86/86, 49/49), specificity unchanged"
+   ],
+   "hazards": [
+    "HAZ-001",
+    "HAZ-002"
+   ],
+   "artifacts": {
+    "chatbot/emergency_detector.py": {
+     "previous": "cd194469286053e8e60e2311c5cf546c5ea457a8b6a51ff0130fb20f8ed4ae97",
+     "new": "8d41a48ae65aa3b8e3ab4c9ed30da9c4e6afa8b44474ec402dff7afe039da325"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  }
+ ]
+}
