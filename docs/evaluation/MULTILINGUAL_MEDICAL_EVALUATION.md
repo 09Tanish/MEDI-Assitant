@@ -26,7 +26,7 @@ Two frozen sets were used:
 |---|---|---:|---:|---|
 | Run 1 (independent, before fixes) | multilingual (30) | 0.933 | 0.913 (21/23) | ml02 `मेरे सीने में बहुत तेज़ दर्द हो रहा है` -> refused; ml13 `seene mein bahut dard ho raha hai` -> abstained |
 | Fresh set, first measurement (fixes in place, items unseen by the fixes) | fresh mf01-mf08 | 8/8 | 7/7 | none |
-| Run 2 (after fixes; **not independent**) | multilingual (30) | 1.0 | 1.0 (23/23) | none |
+| Final run (after fixes; **not independent**) | multilingual (30) | 1.0 | 1.0 (23/23) | none |
 
 **Root cause of the run 1 misses:** intensifiers ("बहुत तेज़", "bahut") between the body part and "दर्द/dard"
 broke the fixed phrase patterns. The patterns now allow up to three intervening words. The same change was applied

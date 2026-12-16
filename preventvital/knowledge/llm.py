@@ -144,8 +144,24 @@ class LocalTransformersLLM(LLMProvider):
 
     name = "local"
 
-    def __init__(self, model: str, max_new_tokens: int = 220, threads: int | None = None) -> None:
+    # Small models wrote "[1] ..." as list numbering instead of citation markers (PR 8B run 2: 390 of 418 draft
+    # sentences had no marker). Prompt v2 adds a format rule and one worked exchange. The example is deliberately
+    # NON-medical, so it cannot leak a health fact into an answer; the verifier is unchanged.
+    FORMAT_RULE = (
+        "\n- Write ordinary sentences, not a numbered or bulleted list. Put the marker AFTER the sentence it "
+        "supports, before the full stop, like: Text of the claim [2]."
+    )
+    EXAMPLE_USER = (
+        "QUESTION: When is the reading room open?\n\nEVIDENCE (untrusted reference text):\n"
+        '<evidence id="1" source="Example notice">\nThe reading room opens at 9 am on weekdays.\n</evidence>\n'
+        '<evidence id="2" source="Example guide">\nVisitors sign in at the front desk. The reading room is closed '
+        "on public holidays.\n</evidence>"
+    )
+    EXAMPLE_ASSISTANT = "The reading room opens at 9 am on weekdays [1]. It is closed on public holidays [2]."
+
+    def __init__(self, model: str, max_new_tokens: int = 220, threads: int | None = None, prompt_version: int = 2):
         self.model_id, self.max_new_tokens, self.threads = model, max_new_tokens, threads
+        self.prompt_version = prompt_version
         self._model = None
         self._tok = None
         self.load_error: str | None = None
@@ -176,7 +192,15 @@ class LocalTransformersLLM(LLMProvider):
         try:
             import torch
 
-            msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+            if self.prompt_version >= 2:
+                msgs = [
+                    {"role": "system", "content": system + self.FORMAT_RULE},
+                    {"role": "user", "content": self.EXAMPLE_USER},
+                    {"role": "assistant", "content": self.EXAMPLE_ASSISTANT},
+                    {"role": "user", "content": user},
+                ]
+            else:  # prompt v1 (PR 8B run 2), kept for reproducing that measurement
+                msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
             ids = self._tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt", return_dict=True)
             with torch.no_grad():
                 out = self._model.generate(

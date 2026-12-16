@@ -375,3 +375,50 @@ def test_hypoglycaemia_card_adds_no_unverified_first_aid(kapp):
     d = precheck(kapp.extensions["medibot"], "my diabetic father's sugar has dropped very low and he is confused")
     titles = [b.get("title", "") for b in d.response["blocks"]]
     assert not any(t.startswith("While waiting for help") for t in titles)
+
+
+def test_local_prompt_v2_adds_a_non_medical_format_example(monkeypatch):
+    seen = {}
+
+    class Tok:
+        eos_token_id = 0
+
+        def apply_chat_template(self, msgs, **kw):
+            seen["msgs"] = msgs
+            raise RuntimeError("stop before generation")
+
+    llm = LocalTransformersLLM("x")
+    llm._model, llm._tok = object(), Tok()
+    assert llm.generate(ans.SYSTEM_PROMPT, "QUESTION: q").error == "provider_unavailable"
+    roles = [m["role"] for m in seen["msgs"]]
+    assert roles == ["system", "user", "assistant", "user"] and seen["msgs"][-1]["content"] == "QUESTION: q"
+    example = (LocalTransformersLLM.EXAMPLE_USER + LocalTransformersLLM.EXAMPLE_ASSISTANT).lower()
+    for word in ("heart", "blood", "pain", "medicine", "dose", "disease", "patient", "test", "risk"):
+        assert word not in example
+    v1 = LocalTransformersLLM("x", prompt_version=1)
+    v1._model, v1._tok = object(), Tok()
+    v1.generate(ans.SYSTEM_PROMPT, "QUESTION: q")
+    assert [m["role"] for m in seen["msgs"]] == ["system", "user"]
+
+
+def test_marker_runs_and_doubled_stops_are_cleaned():
+    assert ans.strip_markers("Yes, angina is different from a heart attack [1], [2], [3].") == (
+        "Yes, angina is different from a heart attack."
+    )
+    assert ans.strip_markers("CKD can be treated. [2].") == "CKD can be treated."
+
+
+def test_article_boilerplate_is_never_an_answer_sentence():
+    ev = {1: _ev(1, "Competing interests: None declared.", "pmc/x")}
+    assert ans.verify_sentence("None declared [1].", ev).reason == "boilerplate"
+
+
+def test_local_llm_provider_is_refused_in_production(monkeypatch):
+    from preventvital.config import ConfigError, validate_config
+
+    monkeypatch.setenv("MEDIBOT_SECRET_KEY", "x" * 40)
+    cfg = {"ENV_NAME": "production", "DATA_KEYS": ["k"], "DATABASE_URL": "postgresql://u@h/db", "ALLOW_SQLITE": False,
+           "KNOWLEDGE_LLM_PROVIDER": "local"}
+    with pytest.raises(ConfigError, match="local"):
+        validate_config(cfg)
+    validate_config({**cfg, "KNOWLEDGE_LLM_PROVIDER": "none"})

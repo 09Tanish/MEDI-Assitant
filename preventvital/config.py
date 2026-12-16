@@ -260,5 +260,9 @@ def validate_config(cfg: dict) -> None:
     if cfg["DATABASE_URL"].startswith("sqlite") and not cfg["ALLOW_SQLITE"]:
         problems.append("DATABASE_URL must point to PostgreSQL in production "
                         "(set PREVENTVITAL_ALLOW_SQLITE=1 only for a single-machine trial)")
+    if cfg.get("KNOWLEDGE_LLM_PROVIDER") == "local":
+        # PR 8B: measured on the frozen sets, small local models produced mostly unsupported drafts and at least one
+        # wrong claim that passed lexical verification. Evaluation/development only until a model is reviewed.
+        problems.append("PREVENTVITAL_LLM_PROVIDER=local is for evaluation only and is refused in production")
     if problems:
         raise ConfigError("Unsafe production configuration: " + "; ".join(problems))

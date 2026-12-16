@@ -143,8 +143,21 @@ def _populations_supported(body: str, cited_text: str) -> bool:
     return True
 
 
+_MARKER_RUN = re.compile(r"(?:\s*,?\s*\[\d{1,2}\])+")  # "[1], [2], [3]" as one run, commas included (PR 8B)
+
+
 def strip_markers(sentence: str) -> str:
-    return re.sub(r"\s+([.,;:!?])", r"\1", _MARKER.sub("", sentence)).strip()
+    text = re.sub(r"\s+([.,;:!?])", r"\1", _MARKER_RUN.sub("", sentence))
+    return re.sub(r"([.!?])\1+", r"\1", text).strip()  # "treated.." -> "treated."
+
+
+# Article furniture that a model can copy verbatim from a research paper; true to the passage but never an answer.
+_BOILERPLATE = re.compile(
+    r"\b(none declared|competing interests?|conflicts? of interest|no conflicts?|funding|funded by|"
+    r"author contributions?|acknowledg(e)?ments?|data availability|this (article|study) is (licensed|distributed)|"
+    r"creative commons|copyright|all rights reserved|ethics (approval|committee))\b",
+    re.I,
+)
 
 
 def split_sentences(text: str) -> list[str]:
@@ -194,6 +207,8 @@ def verify_sentence(sentence: str, evidence: dict[int, Evidence]) -> Verdict:
         return Verdict(False, "personal_data")
     if _DOSE.search(body) or any(p.search(body) for p in _PROHIBITED_OUTPUT):
         return Verdict(False, "prohibited_content")
+    if _BOILERPLATE.search(body):
+        return Verdict(False, "boilerplate")
     for ref in _URL.findall(body):
         if ref not in cited_text:
             return Verdict(False, "unsupported_reference")

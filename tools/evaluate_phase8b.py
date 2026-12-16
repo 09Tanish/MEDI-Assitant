@@ -276,8 +276,9 @@ def make_llm(spec: str):
     from preventvital.knowledge.llm import HostedLLM, LocalTransformersLLM
 
     kind, _, model = spec.partition(":")
-    if kind == "local":
-        return LocalTransformersLLM(model)
+    if kind == "local":  # local:<model>[@v1] selects the prompt version (default v2)
+        model, _, ver = model.partition("@v")
+        return LocalTransformersLLM(model, prompt_version=int(ver or 2))
     if kind == "hosted":
         import os
 
