@@ -1,0 +1,39 @@
+/* Preventive Programs. Neutral styling: no green "healthy" state, no alarming labels. Only critical notices are red. */
+.pp-card { border: 1px solid #dee2e6; border-radius: .5rem; padding: 1rem 1.25rem; background: #fff; }
+.pp-title { font-size: 1.15rem; margin: .25rem 0 .5rem; }
+.pp-mine h3 { font-size: .95rem; margin: 1.4rem 0 .5rem; text-transform: uppercase; letter-spacing: .03em; color: #495057; }
+.pp-demo-banner { background: #fff3cd; border: 2px dashed #997404; color: #664d03; font-weight: 700;
+  padding: .5rem .75rem; border-radius: .375rem; margin: .25rem 0 .75rem; text-align: center; }
+.pp-critical { border: 2px solid #842029; background: #f8d7da; color: #58151c; padding: .6rem .9rem; border-radius: .375rem; margin-bottom: .75rem; }
+.pp-critical-title { font-weight: 700; }
+.pp-critical p, .pp-critical ul { margin: .25rem 0; font-size: .88rem; }
+.pp-unavailable { border-left: 4px solid #6c757d; background: #f8f9fa; padding: .75rem 1rem; }
+.pp-unavailable-title { font-weight: 700; margin-bottom: .25rem; }
+.pp-muted { color: #6c757d; font-size: .82rem; }
+.pp-note { font-size: .86rem; }
+.pp-selection { background: #f1f3f5; border-radius: .375rem; padding: .5rem .8rem; margin: .5rem 0 .75rem; font-size: .88rem; }
+.pp-selection p { margin: .2rem 0; }
+.pp-interests { margin: .5rem 0; font-size: .85rem; }
+.pp-program, .pp-enrollment { border: 1px solid #dee2e6; border-left-width: 4px; border-left-color: #adb5bd;
+  border-radius: .375rem; padding: .6rem .8rem; margin-bottom: .7rem; }
+.pp-program.pp-eligible { border-left-color: #3d5a80; }
+.pp-program.pp-primary { border-width: 2px; border-left-width: 6px; border-color: #3d5a80; }
+.pp-program.pp-insufficient_information { border-style: dashed; border-left-style: solid; }
+.pp-head { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.pp-category { font-size: .75rem; text-transform: uppercase; letter-spacing: .03em; color: #6c757d; margin-right: auto; }
+.pp-chip { font-size: .74rem; font-weight: 600; padding: .1rem .5rem; border-radius: 1rem; background: #e9ecef; color: #343a40; }
+.pp-chip-primary, .pp-state-eligible { background: #dde5ef; color: #22374f; }
+.pp-name { font-weight: 600; margin: .3rem 0 .2rem; }
+.pp-desc { font-size: .88rem; margin-bottom: .3rem; }
+.pp-why { font-size: .86rem; margin: .2rem 0; }
+.pp-label { font-size: .74rem; text-transform: uppercase; letter-spacing: .03em; color: #6c757d; margin-top: .5rem; }
+.pp-list { font-size: .85rem; padding-left: 1.1rem; margin-bottom: .25rem; }
+.pp-table { font-size: .82rem; margin: .4rem 0; }
+.pp-details { font-size: .85rem; margin: .35rem 0; }
+.pp-enroll { border-top: 1px solid #e9ecef; margin-top: .5rem; padding-top: .5rem; font-size: .86rem; }
+.pp-enroll-row, .pp-controls { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; margin-top: .35rem; }
+.pp-goal { max-width: 22rem; }
+.pp-goal-status { max-width: 14rem; }
+.pp-progress { margin: .4rem 0; font-size: .86rem; }
+.pp-progress progress { width: 100%; max-width: 24rem; display: block; height: .8rem; }
+.pp-left-row { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; }

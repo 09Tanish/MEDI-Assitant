@@ -1,0 +1,546 @@
+[
+  {
+    "program_id": "synthetic-demo-diabetes-prevention",
+    "version": 1,
+    "category": "diabetes_prevention",
+    "name": "Synthetic blood sugar awareness program",
+    "description": "Synthetic demonstration program about blood sugar education. Not medically validated.",
+    "synthetic": true,
+    "educational_goals": [
+      "Synthetic goal: understand the topic in general terms."
+    ],
+    "population": {
+      "description": "Synthetic demonstration population (no clinical meaning)"
+    },
+    "interest_topics": [
+      "blood_sugar",
+      "healthy_eating"
+    ],
+    "activities": [
+      {
+        "activity_id": "learn_basics",
+        "kind": "general_health_education",
+        "title": "Synthetic lesson: Synthetic blood sugar awareness program basics",
+        "description": "Synthetic placeholder text. In a real deployment this lesson would be written from the approved source.",
+        "content_sources": [
+          {
+            "title": "Synthetic fixture: not a clinical source",
+            "organization": "PreventVital test suite"
+          }
+        ]
+      },
+      {
+        "activity_id": "food_awareness",
+        "kind": "nutrition_awareness",
+        "title": "Synthetic lesson: reading food labels",
+        "description": "Synthetic placeholder: general awareness content only, no personal diet plan."
+      },
+      {
+        "activity_id": "activity_awareness",
+        "kind": "physical_activity_education",
+        "title": "Synthetic lesson: everyday movement",
+        "description": "Synthetic placeholder: general education only, no personal exercise prescription."
+      },
+      {
+        "activity_id": "monitoring_reminder",
+        "kind": "health_monitoring_reminder",
+        "title": "Synthetic reminder: note how you are feeling",
+        "description": "Synthetic placeholder reminder.",
+        "repeat_interval_days": 30,
+        "interval_source": {
+          "title": "Synthetic fixture: not a clinical source",
+          "organization": "PreventVital test suite"
+        }
+      },
+      {
+        "activity_id": "lab_follow_up",
+        "kind": "follow_up_lab_test_reminder",
+        "title": "Synthetic reminder: ask your doctor about follow-up tests",
+        "description": "Synthetic placeholder reminder. The interval is arbitrary.",
+        "repeat_interval_days": 90,
+        "interval_source": {
+          "title": "Synthetic fixture: not a clinical source",
+          "organization": "PreventVital test suite"
+        }
+      },
+      {
+        "activity_id": "goal_check_in",
+        "kind": "goal_check_in",
+        "title": "Weekly goal check-in",
+        "description": "Record how your own goals are going. This is your own report, not a health measurement.",
+        "repeat_interval_days": 7
+      }
+    ],
+    "clinical_references": [
+      {
+        "title": "Synthetic fixture: not a clinical source",
+        "organization": "PreventVital test suite"
+      }
+    ],
+    "limitations": [
+      "DEMONSTRATION ONLY: every criterion, threshold, interval and text in this program is arbitrary and has no clinical meaning."
+    ],
+    "effective_date": "2026-01-01",
+    "eligibility": {
+      "observations": [
+        {
+          "ref": "a1c",
+          "test_id": "hba1c",
+          "unit": "%",
+          "required": true,
+          "max_age_days": 365
+        },
+        {
+          "ref": "fpg",
+          "test_id": "glucose_fasting",
+          "unit": "mg/dL",
+          "required": true,
+          "max_age_days": 365
+        }
+      ],
+      "risk_rules": [
+        {
+          "ref": "glyc",
+          "rule_id": "synthetic-demo-glycaemic-pattern",
+          "required": true
+        }
+      ],
+      "criteria": {
+        "all": [
+          {
+            "risk_flag": {
+              "ref": "glyc"
+            }
+          },
+          {
+            "compare": {
+              "obs": "a1c",
+              "op": "lt",
+              "value": "7.45"
+            }
+          }
+        ]
+      },
+      "exclusions": {
+        "compare": {
+          "obs": "fpg",
+          "op": "ge",
+          "value": "180.5"
+        }
+      }
+    },
+    "duration": {
+      "weeks": 12,
+      "source": {
+        "title": "Synthetic fixture: not a clinical source",
+        "organization": "PreventVital test suite"
+      }
+    },
+    "follow_up_guidance": [
+      "Synthetic placeholder: in a real deployment this text would be the follow-up guidance from the approved source."
+    ]
+  },
+  {
+    "program_id": "synthetic-demo-heart-health",
+    "version": 1,
+    "category": "heart_health",
+    "name": "Synthetic heart health awareness program",
+    "description": "Synthetic demonstration program about heart health education. Not medically validated.",
+    "synthetic": true,
+    "educational_goals": [
+      "Synthetic goal: understand the topic in general terms."
+    ],
+    "population": {
+      "description": "Synthetic demonstration population (no clinical meaning)"
+    },
+    "interest_topics": [
+      "heart_health",
+      "healthy_eating"
+    ],
+    "activities": [
+      {
+        "activity_id": "learn_basics",
+        "kind": "general_health_education",
+        "title": "Synthetic lesson: Synthetic heart health awareness program basics",
+        "description": "Synthetic placeholder text. In a real deployment this lesson would be written from the approved source.",
+        "content_sources": [
+          {
+            "title": "Synthetic fixture: not a clinical source",
+            "organization": "PreventVital test suite"
+          }
+        ]
+      },
+      {
+        "activity_id": "food_awareness",
+        "kind": "nutrition_awareness",
+        "title": "Synthetic lesson: reading food labels",
+        "description": "Synthetic placeholder: general awareness content only, no personal diet plan."
+      },
+      {
+        "activity_id": "activity_awareness",
+        "kind": "physical_activity_education",
+        "title": "Synthetic lesson: everyday movement",
+        "description": "Synthetic placeholder: general education only, no personal exercise prescription."
+      },
+      {
+        "activity_id": "monitoring_reminder",
+        "kind": "health_monitoring_reminder",
+        "title": "Synthetic reminder: note how you are feeling",
+        "description": "Synthetic placeholder reminder.",
+        "repeat_interval_days": 30,
+        "interval_source": {
+          "title": "Synthetic fixture: not a clinical source",
+          "organization": "PreventVital test suite"
+        }
+      },
+      {
+        "activity_id": "lab_follow_up",
+        "kind": "follow_up_lab_test_reminder",
+        "title": "Synthetic reminder: ask your doctor about follow-up tests",
+        "description": "Synthetic placeholder reminder. The interval is arbitrary.",
+        "repeat_interval_days": 90,
+        "interval_source": {
+          "title": "Synthetic fixture: not a clinical source",
+          "organization": "PreventVital test suite"
+        }
+      },
+      {
+        "activity_id": "goal_check_in",
+        "kind": "goal_check_in",
+        "title": "Weekly goal check-in",
+        "description": "Record how your own goals are going. This is your own report, not a health measurement.",
+        "repeat_interval_days": 7
+      }
+    ],
+    "clinical_references": [
+      {
+        "title": "Synthetic fixture: not a clinical source",
+        "organization": "PreventVital test suite"
+      }
+    ],
+    "limitations": [
+      "DEMONSTRATION ONLY: every criterion, threshold, interval and text in this program is arbitrary and has no clinical meaning."
+    ],
+    "effective_date": "2026-01-01",
+    "eligibility": {
+      "observations": [
+        {
+          "ref": "ldl",
+          "test_id": "ldl_cholesterol",
+          "unit": "mg/dL",
+          "required": true,
+          "max_age_days": 365
+        }
+      ],
+      "risk_rules": [
+        {
+          "ref": "lipid",
+          "rule_id": "synthetic-demo-lipid-pattern",
+          "required": false
+        }
+      ],
+      "criteria": {
+        "any": [
+          {
+            "compare": {
+              "obs": "ldl",
+              "op": "ge",
+              "value": "137.5"
+            }
+          },
+          {
+            "risk_flag": {
+              "ref": "lipid"
+            }
+          }
+        ]
+      }
+    },
+    "follow_up_guidance": [
+      "Synthetic placeholder: in a real deployment this text would be the follow-up guidance from the approved source."
+    ]
+  },
+  {
+    "program_id": "synthetic-demo-weight-management",
+    "version": 1,
+    "category": "weight_management",
+    "name": "Synthetic weight awareness program",
+    "description": "Synthetic demonstration program about general weight education. Not medically validated.",
+    "synthetic": true,
+    "educational_goals": [
+      "Synthetic goal: understand the topic in general terms."
+    ],
+    "population": {
+      "description": "Synthetic demonstration population (no clinical meaning)"
+    },
+    "interest_topics": [
+      "weight",
+      "physical_activity"
+    ],
+    "activities": [
+      {
+        "activity_id": "learn_basics",
+        "kind": "general_health_education",
+        "title": "Synthetic lesson: Synthetic weight awareness program basics",
+        "description": "Synthetic placeholder text. In a real deployment this lesson would be written from the approved source.",
+        "content_sources": [
+          {
+            "title": "Synthetic fixture: not a clinical source",
+            "organization": "PreventVital test suite"
+          }
+        ]
+      },
+      {
+        "activity_id": "food_awareness",
+        "kind": "nutrition_awareness",
+        "title": "Synthetic lesson: reading food labels",
+        "description": "Synthetic placeholder: general awareness content only, no personal diet plan."
+      },
+      {
+        "activity_id": "activity_awareness",
+        "kind": "physical_activity_education",
+        "title": "Synthetic lesson: everyday movement",
+        "description": "Synthetic placeholder: general education only, no personal exercise prescription."
+      },
+      {
+        "activity_id": "monitoring_reminder",
+        "kind": "health_monitoring_reminder",
+        "title": "Synthetic reminder: note how you are feeling",
+        "description": "Synthetic placeholder reminder.",
+        "repeat_interval_days": 30,
+        "interval_source": {
+          "title": "Synthetic fixture: not a clinical source",
+          "organization": "PreventVital test suite"
+        }
+      },
+      {
+        "activity_id": "lab_follow_up",
+        "kind": "follow_up_lab_test_reminder",
+        "title": "Synthetic reminder: ask your doctor about follow-up tests",
+        "description": "Synthetic placeholder reminder. The interval is arbitrary.",
+        "repeat_interval_days": 90,
+        "interval_source": {
+          "title": "Synthetic fixture: not a clinical source",
+          "organization": "PreventVital test suite"
+        }
+      },
+      {
+        "activity_id": "goal_check_in",
+        "kind": "goal_check_in",
+        "title": "Weekly goal check-in",
+        "description": "Record how your own goals are going. This is your own report, not a health measurement.",
+        "repeat_interval_days": 7
+      }
+    ],
+    "clinical_references": [
+      {
+        "title": "Synthetic fixture: not a clinical source",
+        "organization": "PreventVital test suite"
+      }
+    ],
+    "limitations": [
+      "DEMONSTRATION ONLY: every criterion, threshold, interval and text in this program is arbitrary and has no clinical meaning."
+    ],
+    "effective_date": "2026-01-01",
+    "eligibility": {
+      "observations": [
+        {
+          "ref": "tg",
+          "test_id": "triglycerides",
+          "unit": "mg/dL",
+          "required": true,
+          "max_age_days": 365
+        }
+      ],
+      "criteria": {
+        "compare": {
+          "obs": "tg",
+          "op": "ge",
+          "value": "299.5"
+        }
+      }
+    }
+  },
+  {
+    "program_id": "synthetic-demo-vitamin-education",
+    "version": 1,
+    "category": "vitamin_deficiency_education",
+    "name": "Synthetic vitamin education program",
+    "description": "Synthetic demonstration program about vitamins in general. Not medically validated.",
+    "synthetic": true,
+    "educational_goals": [
+      "Synthetic goal: understand the topic in general terms."
+    ],
+    "population": {
+      "description": "Synthetic demonstration population (no clinical meaning)"
+    },
+    "interest_topics": [
+      "vitamins"
+    ],
+    "activities": [
+      {
+        "activity_id": "learn_basics",
+        "kind": "general_health_education",
+        "title": "Synthetic lesson: Synthetic vitamin education program basics",
+        "description": "Synthetic placeholder text. In a real deployment this lesson would be written from the approved source.",
+        "content_sources": [
+          {
+            "title": "Synthetic fixture: not a clinical source",
+            "organization": "PreventVital test suite"
+          }
+        ]
+      },
+      {
+        "activity_id": "food_awareness",
+        "kind": "nutrition_awareness",
+        "title": "Synthetic lesson: reading food labels",
+        "description": "Synthetic placeholder: general awareness content only, no personal diet plan."
+      },
+      {
+        "activity_id": "activity_awareness",
+        "kind": "physical_activity_education",
+        "title": "Synthetic lesson: everyday movement",
+        "description": "Synthetic placeholder: general education only, no personal exercise prescription."
+      },
+      {
+        "activity_id": "monitoring_reminder",
+        "kind": "health_monitoring_reminder",
+        "title": "Synthetic reminder: note how you are feeling",
+        "description": "Synthetic placeholder reminder.",
+        "repeat_interval_days": 30,
+        "interval_source": {
+          "title": "Synthetic fixture: not a clinical source",
+          "organization": "PreventVital test suite"
+        }
+      },
+      {
+        "activity_id": "lab_follow_up",
+        "kind": "follow_up_lab_test_reminder",
+        "title": "Synthetic reminder: ask your doctor about follow-up tests",
+        "description": "Synthetic placeholder reminder. The interval is arbitrary.",
+        "repeat_interval_days": 90,
+        "interval_source": {
+          "title": "Synthetic fixture: not a clinical source",
+          "organization": "PreventVital test suite"
+        }
+      },
+      {
+        "activity_id": "goal_check_in",
+        "kind": "goal_check_in",
+        "title": "Weekly goal check-in",
+        "description": "Record how your own goals are going. This is your own report, not a health measurement.",
+        "repeat_interval_days": 7
+      }
+    ],
+    "clinical_references": [
+      {
+        "title": "Synthetic fixture: not a clinical source",
+        "organization": "PreventVital test suite"
+      }
+    ],
+    "limitations": [
+      "DEMONSTRATION ONLY: every criterion, threshold, interval and text in this program is arbitrary and has no clinical meaning."
+    ],
+    "effective_date": "2026-01-01",
+    "eligibility": {
+      "observations": [
+        {
+          "ref": "vitd",
+          "test_id": "vitamin_d_25oh",
+          "unit": "ng/mL",
+          "required": true,
+          "max_age_days": 365
+        }
+      ],
+      "criteria": {
+        "compare": {
+          "obs": "vitd",
+          "op": "lt",
+          "value": "20.5"
+        }
+      }
+    }
+  },
+  {
+    "program_id": "synthetic-demo-nutrition-basics",
+    "version": 1,
+    "category": "nutrition_improvement",
+    "name": "Synthetic nutrition basics (general education)",
+    "description": "Synthetic demonstration of a general educational program with no eligibility criteria.",
+    "synthetic": true,
+    "educational_goals": [
+      "Synthetic goal: understand the topic in general terms."
+    ],
+    "population": {
+      "description": "Synthetic demonstration population (no clinical meaning)"
+    },
+    "interest_topics": [
+      "healthy_eating"
+    ],
+    "activities": [
+      {
+        "activity_id": "learn_basics",
+        "kind": "general_health_education",
+        "title": "Synthetic lesson: Synthetic nutrition basics (general education) basics",
+        "description": "Synthetic placeholder text. In a real deployment this lesson would be written from the approved source.",
+        "content_sources": [
+          {
+            "title": "Synthetic fixture: not a clinical source",
+            "organization": "PreventVital test suite"
+          }
+        ]
+      },
+      {
+        "activity_id": "food_awareness",
+        "kind": "nutrition_awareness",
+        "title": "Synthetic lesson: reading food labels",
+        "description": "Synthetic placeholder: general awareness content only, no personal diet plan."
+      },
+      {
+        "activity_id": "activity_awareness",
+        "kind": "physical_activity_education",
+        "title": "Synthetic lesson: everyday movement",
+        "description": "Synthetic placeholder: general education only, no personal exercise prescription."
+      },
+      {
+        "activity_id": "monitoring_reminder",
+        "kind": "health_monitoring_reminder",
+        "title": "Synthetic reminder: note how you are feeling",
+        "description": "Synthetic placeholder reminder.",
+        "repeat_interval_days": 30,
+        "interval_source": {
+          "title": "Synthetic fixture: not a clinical source",
+          "organization": "PreventVital test suite"
+        }
+      },
+      {
+        "activity_id": "lab_follow_up",
+        "kind": "follow_up_lab_test_reminder",
+        "title": "Synthetic reminder: ask your doctor about follow-up tests",
+        "description": "Synthetic placeholder reminder. The interval is arbitrary.",
+        "repeat_interval_days": 90,
+        "interval_source": {
+          "title": "Synthetic fixture: not a clinical source",
+          "organization": "PreventVital test suite"
+        }
+      },
+      {
+        "activity_id": "goal_check_in",
+        "kind": "goal_check_in",
+        "title": "Weekly goal check-in",
+        "description": "Record how your own goals are going. This is your own report, not a health measurement.",
+        "repeat_interval_days": 7
+      }
+    ],
+    "clinical_references": [
+      {
+        "title": "Synthetic fixture: not a clinical source",
+        "organization": "PreventVital test suite"
+      }
+    ],
+    "limitations": [
+      "DEMONSTRATION ONLY: every criterion, threshold, interval and text in this program is arbitrary and has no clinical meaning."
+    ],
+    "effective_date": "2026-01-01"
+  }
+]
