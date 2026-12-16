@@ -1,0 +1,312 @@
+{
+ "_about": "PreventVital evidence register input (PR 8). Records describe sources; they never carry review or approval. Acquired content starts as pending_review and is approved only by a clinician through the review endpoint.",
+ "sources": [
+  {
+   "source_id": "medlineplus_topic_suddencardiacarrest",
+   "doc_key": "medlineplus/topic/suddencardiacarrest",
+   "method": "medlineplus_topic",
+   "title": "Sudden Cardiac Arrest",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/suddencardiacarrest.html",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_cpr",
+   "doc_key": "medlineplus/topic/cpr",
+   "method": "medlineplus_topic",
+   "title": "CPR",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/cpr.html",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cpr",
+    "cardiac_arrest"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "pubmed_36017572",
+   "method": "pubmed_metadata",
+   "title": "2022 ESC Guidelines for the management of patients with ventricular arrhythmias and the prevention of sudden cardiac death",
+   "organization": "European heart journal",
+   "authors": [
+    "Zeppenfeld K",
+    "Tfelt-Hansen J",
+    "de Riva M",
+    "Winkel BG",
+    "et al."
+   ],
+   "journal": "European heart journal",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36017572/",
+   "doi": "10.1093/eurheartj/ehac262",
+   "pmid": "36017572",
+   "pmcid": null,
+   "publication_date": "2022-10-21",
+   "category": "cardiac_arrest",
+   "topics": [
+    "sudden_cardiac_death",
+    "ventricular_arrhythmia"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "europe"
+   ],
+   "country": null,
+   "study_type": "clinical_practice_guideline",
+   "clinical_applicability": "European guideline on ventricular arrhythmias and prevention of sudden cardiac death.",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "Publisher copyright; not in the PMC Open Access subset",
+   "licensing_status": "metadata_only",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "pubmed_33081529",
+   "method": "pubmed_metadata",
+   "title": "Part 3: Adult Basic and Advanced Life Support: 2020 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care",
+   "organization": "Circulation",
+   "authors": [
+    "Panchal AR",
+    "Bartos JA",
+    "Cabañas JG",
+    "Donnino MW",
+    "et al."
+   ],
+   "journal": "Circulation",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33081529/",
+   "doi": "10.1161/CIR.0000000000000916",
+   "pmid": "33081529",
+   "pmcid": null,
+   "publication_date": "2020-10-20",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "cpr",
+    "aed"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": null,
+   "study_type": "clinical_practice_guideline",
+   "clinical_applicability": "AHA 2020 adult basic and advanced life support guideline (superseded in part by AHA 2025).",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "Publisher copyright; not in the PMC Open Access subset",
+   "licensing_status": "metadata_only",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "pubmed_41122888",
+   "method": "pubmed_metadata",
+   "title": "Part 7: Adult Basic Life Support: 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care",
+   "organization": "Circulation",
+   "authors": [
+    "Kleinman ME",
+    "Buick JE",
+    "Huber N",
+    "Idris AH",
+    "et al."
+   ],
+   "journal": "Circulation",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41122888/",
+   "doi": "10.1161/CIR.0000000000001369",
+   "pmid": "41122888",
+   "pmcid": null,
+   "publication_date": "2025-10-21",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "cpr",
+    "aed"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": null,
+   "study_type": "clinical_practice_guideline",
+   "clinical_applicability": "AHA 2025 adult basic life support guideline.",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "Publisher copyright; not in the PMC Open Access subset",
+   "licensing_status": "metadata_only",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "pubmed_33084391",
+   "method": "pubmed_metadata",
+   "title": "Adult Basic Life Support: 2020 International Consensus on Cardiopulmonary Resuscitation and Emergency Cardiovascular Care Science With Treatment Recommendations",
+   "organization": "Circulation",
+   "authors": [
+    "Olasveengen TM",
+    "Mancini ME",
+    "Perkins GD",
+    "Avis S",
+    "et al."
+   ],
+   "journal": "Circulation",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33084391/",
+   "doi": "10.1161/CIR.0000000000000892",
+   "pmid": "33084391",
+   "pmcid": null,
+   "publication_date": "2020-10-20",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "cpr",
+    "aed"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": null,
+   "study_type": "consensus_statement",
+   "clinical_applicability": "ILCOR international consensus on adult BLS science and treatment recommendations.",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "Publisher copyright; not in the PMC Open Access subset",
+   "licensing_status": "metadata_only",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "pubmed_27924759",
+   "method": "pubmed_metadata",
+   "title": "Sudden cardiac death in South India: Incidence, risk factors and pathology",
+   "organization": "Indian pacing and electrophysiology journal",
+   "authors": [
+    "Srivatsa UN",
+    "Swaminathan K",
+    "Sithy Athiya Munavarah K",
+    "Amsterdam E",
+    "et al."
+   ],
+   "journal": "Indian pacing and electrophysiology journal",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27924759/",
+   "doi": "10.1016/j.ipej.2016.10.004",
+   "pmid": "27924759",
+   "pmcid": "PMC5197449",
+   "publication_date": "2016-07",
+   "category": "cardiac_arrest",
+   "topics": [
+    "sudden_cardiac_death",
+    "epidemiology"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": null,
+   "study_type": "observational_study",
+   "clinical_applicability": "Single-region Indian study of sudden cardiac death incidence and pathology.",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it.",
+    "Licence CC BY-NC-ND does not permit PreventVital to store the text; metadata only."
+   ],
+   "copyright_status": "PMC licence: CC BY-NC-ND",
+   "licensing_status": "blocked_licence",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "aha_bls_web_guideline",
+   "method": "blocked",
+   "title": "AHA Adult Basic Life Support (CPR & ECC guidelines web page)",
+   "organization": "American Heart Association",
+   "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support",
+   "category": "cardiac_arrest",
+   "topics": [],
+   "geography": [
+    "united_states"
+   ],
+   "study_type": "not_acquired",
+   "copyright_status": "See reason",
+   "licensing_status": "blocked_access",
+   "license": "Not acquired",
+   "blocked_reason": "The site returned HTTP 403 to the controlled fetcher; the guideline is recorded through its PubMed record (Circulation, 2025) as metadata only."
+  },
+  {
+   "source_id": "indian_resuscitation_council",
+   "method": "blocked",
+   "title": "Indian Resuscitation Council guidance",
+   "organization": "Indian Resuscitation Council",
+   "url": null,
+   "category": "cardiac_arrest",
+   "topics": [],
+   "geography": [
+    "india"
+   ],
+   "study_type": "not_acquired",
+   "copyright_status": "See reason",
+   "licensing_status": "blocked_access",
+   "license": "Not acquired",
+   "blocked_reason": "No Indian Resuscitation Council BLS guideline was found in PubMed and the council's website is not on the source allowlist. Needed before production [CLINICAL]."
+  },
+  {
+   "source_id": "ilcor_website",
+   "method": "blocked",
+   "title": "ILCOR consensus documents (website)",
+   "organization": "International Liaison Committee on Resuscitation",
+   "url": "https://www.ilcor.org/",
+   "category": "cardiac_arrest",
+   "topics": [],
+   "geography": [
+    "global"
+   ],
+   "study_type": "not_acquired",
+   "copyright_status": "See reason",
+   "licensing_status": "blocked_licence",
+   "license": "Not acquired",
+   "blocked_reason": "Website reachable; documents are copyrighted. The 2020 adult BLS CoSTR is recorded through PubMed metadata."
+  }
+ ]
+}

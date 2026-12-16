@@ -1,0 +1,35 @@
+{
+ "metadata": {
+  "category": "lifestyle",
+  "doc_key": "who/fact-sheet/alcohol",
+  "extra": {
+   "content_kind": "original_summary",
+   "final_url": "https://www.who.int/news-room/fact-sheets/detail/alcohol",
+   "flagged_sections": [],
+   "geography": [
+    "global"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "who_factsheet_alcohol",
+   "source_sha256": "a3c32e840838d18ea3d322a2a7b0b8e782886266e992fd23dd2f348b7fb2846f",
+   "topics": [
+    "alcohol"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Original summary with citation; WHO text not reproduced",
+  "organization": "World Health Organization",
+  "publication_date": null,
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/alcohol",
+  "title": "Alcohol (summary of WHO fact sheet)"
+ },
+ "sections": [
+  {
+   "heading": "Alcohol-related harm",
+   "text": "WHO describes alcohol (ethanol) as a psychoactive and toxic substance that can cause dependence. Around 2.6 million deaths worldwide were caused by alcohol in 2019, including 1.6 million from noncommunicable diseases. WHO states that alcohol carries health risks even at low levels, although most harm comes from heavy episodic or heavy continuous drinking."
+  }
+ ]
+}

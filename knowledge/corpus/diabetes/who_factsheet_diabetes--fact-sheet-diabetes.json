@@ -1,0 +1,40 @@
+{
+ "metadata": {
+  "category": "diabetes",
+  "doc_key": "who/fact-sheet/diabetes",
+  "extra": {
+   "content_kind": "original_summary",
+   "final_url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+   "flagged_sections": [],
+   "geography": [
+    "global"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "who_factsheet_diabetes",
+   "source_sha256": "43a593f5ed627497382a94f5760966c860dab96cc967d508850400f62c8c89de",
+   "topics": [
+    "diabetes",
+    "epidemiology"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Original summary with citation; WHO text not reproduced",
+  "organization": "World Health Organization",
+  "publication_date": null,
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+  "title": "Diabetes (summary of WHO fact sheet)"
+ },
+ "sections": [
+  {
+   "heading": "Global burden of diabetes",
+   "text": "WHO reports that the number of people living with diabetes rose from 200 million in 1990 to 830 million in 2022, with prevalence rising faster in low- and middle-income countries. More than half of people with diabetes were not taking medication for it in 2022. In 2023, diabetes and diabetes-related kidney disease caused around 2.4 million deaths, and around 10% of cardiovascular deaths were caused by high blood glucose."
+  },
+  {
+   "heading": "Complications and prevention",
+   "text": "According to WHO, diabetes can cause blindness, kidney failure, heart attacks, stroke and lower-limb amputation. A healthy diet, regular physical activity, keeping a healthy body weight and avoiding tobacco can prevent or delay type 2 diabetes. Diabetes can be treated, and its consequences avoided through regular screening for complications and timely treatment."
+  }
+ ]
+}

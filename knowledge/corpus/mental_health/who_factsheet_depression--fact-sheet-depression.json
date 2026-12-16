@@ -1,0 +1,37 @@
+{
+ "metadata": {
+  "category": "mental_health",
+  "doc_key": "who/fact-sheet/depression",
+  "extra": {
+   "content_kind": "original_summary",
+   "final_url": "https://www.who.int/news-room/fact-sheets/detail/depression",
+   "flagged_sections": [],
+   "geography": [
+    "global"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "who_factsheet_depression",
+   "source_sha256": "df1ce5d79c70fcff7ba154216d9f90901a328f448de43513c94c0a648702b73c",
+   "topics": [
+    "depression",
+    "mental_health",
+    "suicide_prevention"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Original summary with citation; WHO text not reproduced",
+  "organization": "World Health Organization",
+  "publication_date": null,
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/depression",
+  "title": "Depressive disorder (depression) (summary of WHO fact sheet)"
+ },
+ "sections": [
+  {
+   "heading": "Depression",
+   "text": "WHO describes depression as a common mental disorder that differs from ordinary mood changes: it involves low mood or loss of interest or pleasure for long periods. WHO estimates that 5.2% of adults have depression and that women are affected more often than men. Depression can lead to suicide, and effective treatment exists for mild, moderate and severe depression."
+  }
+ ]
+}

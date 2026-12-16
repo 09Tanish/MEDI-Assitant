@@ -1,0 +1,1401 @@
+{
+ "_about": "PreventVital evidence register input (PR 8). Records describe sources; they never carry review or approval. Acquired content starts as pending_review and is approved only by a clinician through the review endpoint.",
+ "sources": [
+  {
+   "source_id": "medlineplus_topic_anemia",
+   "doc_key": "medlineplus/topic/anemia",
+   "method": "medlineplus_topic",
+   "title": "Anemia",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/anemia.html",
+   "category": "nutrition",
+   "topics": [
+    "anemia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_iron",
+   "doc_key": "medlineplus/topic/iron",
+   "method": "medlineplus_topic",
+   "title": "Iron",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/iron.html",
+   "category": "nutrition",
+   "topics": [
+    "iron",
+    "iron_deficiency"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_bvitamins",
+   "doc_key": "medlineplus/topic/bvitamins",
+   "method": "medlineplus_topic",
+   "title": "B Vitamins",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/bvitamins.html",
+   "category": "nutrition",
+   "topics": [
+    "vitamin_b12",
+    "folate"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_vitamind",
+   "doc_key": "medlineplus/topic/vitamind",
+   "method": "medlineplus_topic",
+   "title": "Vitamin D",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/vitamind.html",
+   "category": "nutrition",
+   "topics": [
+    "vitamin_d"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_folicacid",
+   "doc_key": "medlineplus/topic/folicacid",
+   "method": "medlineplus_topic",
+   "title": "Folic Acid",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/folicacid.html",
+   "category": "nutrition",
+   "topics": [
+    "folate"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_calcium",
+   "doc_key": "medlineplus/topic/calcium",
+   "method": "medlineplus_topic",
+   "title": "Calcium",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/calcium.html",
+   "category": "nutrition",
+   "topics": [
+    "calcium",
+    "bone_health"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_malnutrition",
+   "doc_key": "medlineplus/topic/malnutrition",
+   "method": "medlineplus_topic",
+   "title": "Malnutrition",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/malnutrition.html",
+   "category": "nutrition",
+   "topics": [
+    "malnutrition"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_nutrition",
+   "doc_key": "medlineplus/topic/nutrition",
+   "method": "medlineplus_topic",
+   "title": "Nutrition",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/nutrition.html",
+   "category": "nutrition",
+   "topics": [
+    "nutrition"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_dietaryfiber",
+   "doc_key": "medlineplus/topic/dietaryfiber",
+   "method": "medlineplus_topic",
+   "title": "Dietary Fiber",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/dietaryfiber.html",
+   "category": "nutrition",
+   "topics": [
+    "fiber",
+    "nutrition"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_sodium",
+   "doc_key": "medlineplus/topic/sodium",
+   "method": "medlineplus_topic",
+   "title": "Sodium",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/sodium.html",
+   "category": "nutrition",
+   "topics": [
+    "sodium",
+    "nutrition"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_dietaryfats",
+   "doc_key": "medlineplus/topic/dietaryfats",
+   "method": "medlineplus_topic",
+   "title": "Dietary Fats",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/dietaryfats.html",
+   "category": "nutrition",
+   "topics": [
+    "dietary_fats",
+    "nutrition"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_carbohydrates",
+   "doc_key": "medlineplus/topic/carbohydrates",
+   "method": "medlineplus_topic",
+   "title": "Carbohydrates",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/carbohydrates.html",
+   "category": "nutrition",
+   "topics": [
+    "carbohydrates",
+    "nutrition"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_dietaryproteins",
+   "doc_key": "medlineplus/topic/dietaryproteins",
+   "method": "medlineplus_topic",
+   "title": "Dietary Proteins",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/dietaryproteins.html",
+   "category": "nutrition",
+   "topics": [
+    "protein",
+    "nutrition"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_nutritionforolderadults",
+   "doc_key": "medlineplus/topic/nutritionforolderadults",
+   "method": "medlineplus_topic",
+   "title": "Nutrition for Older Adults",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/nutritionforolderadults.html",
+   "category": "nutrition",
+   "topics": [
+    "nutrition"
+   ],
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_vitamins",
+   "doc_key": "medlineplus/topic/vitamins",
+   "method": "medlineplus_topic",
+   "title": "Vitamins",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/vitamins.html",
+   "category": "nutrition",
+   "topics": [
+    "vitamins",
+    "nutrition"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_minerals",
+   "doc_key": "medlineplus/topic/minerals",
+   "method": "medlineplus_topic",
+   "title": "Minerals",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/minerals.html",
+   "category": "nutrition",
+   "topics": [
+    "minerals",
+    "nutrition"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_exerciseandphysicalfitness",
+   "doc_key": "medlineplus/topic/exerciseandphysicalfitness",
+   "method": "medlineplus_topic",
+   "title": "Exercise and Physical Fitness",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/exerciseandphysicalfitness.html",
+   "category": "lifestyle",
+   "topics": [
+    "physical_activity"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_exerciseforolderadults",
+   "doc_key": "medlineplus/topic/exerciseforolderadults",
+   "method": "medlineplus_topic",
+   "title": "Exercise for Older Adults",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/exerciseforolderadults.html",
+   "category": "lifestyle",
+   "topics": [
+    "physical_activity"
+   ],
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_exerciseforchildren",
+   "doc_key": "medlineplus/topic/exerciseforchildren",
+   "method": "medlineplus_topic",
+   "title": "Exercise for Children",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/exerciseforchildren.html",
+   "category": "lifestyle",
+   "topics": [
+    "physical_activity"
+   ],
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_smoking",
+   "doc_key": "medlineplus/topic/smoking",
+   "method": "medlineplus_topic",
+   "title": "Smoking",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/smoking.html",
+   "category": "lifestyle",
+   "topics": [
+    "tobacco",
+    "smoking"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_quittingsmoking",
+   "doc_key": "medlineplus/topic/quittingsmoking",
+   "method": "medlineplus_topic",
+   "title": "Quitting Smoking",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/quittingsmoking.html",
+   "category": "lifestyle",
+   "topics": [
+    "tobacco_cessation",
+    "smoking"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_smokelesstobacco",
+   "doc_key": "medlineplus/topic/smokelesstobacco",
+   "method": "medlineplus_topic",
+   "title": "Smokeless Tobacco",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/smokelesstobacco.html",
+   "category": "lifestyle",
+   "topics": [
+    "smokeless_tobacco",
+    "tobacco"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_secondhandsmoke",
+   "doc_key": "medlineplus/topic/secondhandsmoke",
+   "method": "medlineplus_topic",
+   "title": "Secondhand Smoke",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/secondhandsmoke.html",
+   "category": "lifestyle",
+   "topics": [
+    "secondhand_smoke",
+    "tobacco"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_alcohol",
+   "doc_key": "medlineplus/topic/alcohol",
+   "method": "medlineplus_topic",
+   "title": "Alcohol",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/alcohol.html",
+   "category": "lifestyle",
+   "topics": [
+    "alcohol"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_healthscreening",
+   "doc_key": "medlineplus/topic/healthscreening",
+   "method": "medlineplus_topic",
+   "title": "Health Screening",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/healthscreening.html",
+   "category": "lifestyle",
+   "topics": [
+    "screening",
+    "prevention"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_howtopreventheartdisease",
+   "doc_key": "medlineplus/topic/howtopreventheartdisease",
+   "method": "medlineplus_topic",
+   "title": "How to Prevent Heart Disease",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/howtopreventheartdisease.html",
+   "category": "lifestyle",
+   "topics": [
+    "nutrition",
+    "heart_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "cdc_physical_activity_basics_guidelines_adults",
+   "doc_key": "cdc/physical-activity-basics-guidelines-adults",
+   "method": "html_page",
+   "title": "Adult Activity: An Overview",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/physical-activity-basics/guidelines/adults.html",
+   "category": "lifestyle",
+   "topics": [
+    "physical_activity"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_physical_activity_basics_benefits",
+   "doc_key": "cdc/physical-activity-basics-benefits",
+   "method": "html_page",
+   "title": "Benefits of Physical Activity",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/physical-activity-basics/benefits/index.html",
+   "category": "lifestyle",
+   "topics": [
+    "physical_activity"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_tobacco_about",
+   "doc_key": "cdc/tobacco-about",
+   "method": "html_page",
+   "title": "Cigarette Smoking",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/tobacco/about/index.html",
+   "category": "lifestyle",
+   "topics": [
+    "tobacco",
+    "smoking"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_alcohol_about_alcohol_use",
+   "doc_key": "cdc/alcohol-about-alcohol-use",
+   "method": "html_page",
+   "title": "Alcohol Use and Your Health",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/alcohol/about-alcohol-use/index.html",
+   "category": "lifestyle",
+   "topics": [
+    "alcohol"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_salt_about",
+   "doc_key": "cdc/salt-about",
+   "method": "html_page",
+   "title": "About Sodium and Health",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/salt/about/index.html",
+   "category": "nutrition",
+   "topics": [
+    "sodium"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_healthy_weight_growth_about",
+   "doc_key": "cdc/healthy-weight-growth-about",
+   "method": "html_page",
+   "title": "About Healthy Weight and Growth",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/healthy-weight-growth/about/index.html",
+   "category": "lifestyle",
+   "topics": [
+    "weight_management",
+    "obesity"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_nutrition_features_healthy_eating_tips",
+   "doc_key": "cdc/nutrition-features-healthy-eating-tips",
+   "method": "html_page",
+   "title": "Healthy Eating Tips",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/nutrition/features/healthy-eating-tips.html",
+   "category": "nutrition",
+   "topics": [
+    "nutrition",
+    "healthy_diet"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "nci_about_cancer_causes_prevention_risk_tobacco",
+   "doc_key": "nci/about-cancer-causes-prevention-risk-tobacco",
+   "method": "html_page",
+   "title": "Risk Factors: Tobacco",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco",
+   "category": "lifestyle",
+   "topics": [
+    "tobacco",
+    "smoking"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Free of copyright (NCI)",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "nci_about_cancer_causes_prevention_risk_alcohol_alcohol_fact_she",
+   "doc_key": "nci/about-cancer-causes-prevention-risk-alcohol-alcohol-fact-sheet",
+   "method": "html_page",
+   "title": "Alcohol and Cancer Risk Fact Sheet",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/alcohol/alcohol-fact-sheet",
+   "category": "lifestyle",
+   "topics": [
+    "alcohol"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Free of copyright (NCI)",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "who_factsheet_physical_activity",
+   "doc_key": "who/fact-sheet/physical-activity",
+   "method": "who_summary",
+   "title": "Physical activity (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+   "category": "lifestyle",
+   "topics": [
+    "physical_activity",
+    "epidemiology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": "International",
+   "study_type": "fact_sheet_summary",
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "copyright_status": "© World Health Organization; fact sheet text not openly licensed and not reproduced.",
+   "licensing_status": "summary_only",
+   "license": "Original summary with citation; WHO text not reproduced",
+   "summary_sections": [
+    {
+     "heading": "Benefits of physical activity",
+     "text": "WHO states that regular physical activity brings significant physical and mental health benefits. In adults it contributes to preventing and managing NCDs such as cardiovascular disease, cancer and diabetes, and it reduces symptoms of depression and anxiety. In children and adolescents it supports bone health, healthy growth of muscle and motor and cognitive development."
+    },
+    {
+     "heading": "Global levels of inactivity",
+     "text": "WHO reports that 31% of adults and 86% of adolescents do not meet recommended physical activity levels. The global target is a 15% relative reduction in physical inactivity by 2030 compared with 2010."
+    }
+   ]
+  },
+  {
+   "source_id": "who_factsheet_tobacco",
+   "doc_key": "who/fact-sheet/tobacco",
+   "method": "who_summary",
+   "title": "Tobacco and nicotine (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/tobacco",
+   "category": "lifestyle",
+   "topics": [
+    "tobacco",
+    "smoking",
+    "secondhand_smoke"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": "International",
+   "study_type": "fact_sheet_summary",
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "copyright_status": "© World Health Organization; fact sheet text not openly licensed and not reproduced.",
+   "licensing_status": "summary_only",
+   "license": "Original summary with citation; WHO text not reproduced",
+   "summary_sections": [
+    {
+     "heading": "Health effects of tobacco",
+     "text": "WHO states that tobacco damages nearly every organ, causing cancer, heart disease, stroke, lung disease, reduced fertility, weakened immunity and premature death. Tobacco kills more than 7 million people each year, including over 1.6 million non-smokers exposed to second-hand smoke. WHO stresses that all forms of tobacco use are harmful and there is no safe level of exposure."
+    },
+    {
+     "heading": "Who uses tobacco",
+     "text": "According to WHO, around 80% of the world's 1.2 billion tobacco users live in low- and middle-income countries. Nicotine is highly addictive and is especially harmful for children, adolescents and young adults whose brains are still developing."
+    }
+   ]
+  },
+  {
+   "source_id": "who_factsheet_alcohol",
+   "doc_key": "who/fact-sheet/alcohol",
+   "method": "who_summary",
+   "title": "Alcohol (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/alcohol",
+   "category": "lifestyle",
+   "topics": [
+    "alcohol"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": "International",
+   "study_type": "fact_sheet_summary",
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "copyright_status": "© World Health Organization; fact sheet text not openly licensed and not reproduced.",
+   "licensing_status": "summary_only",
+   "license": "Original summary with citation; WHO text not reproduced",
+   "summary_sections": [
+    {
+     "heading": "Alcohol-related harm",
+     "text": "WHO describes alcohol (ethanol) as a psychoactive and toxic substance that can cause dependence. Around 2.6 million deaths worldwide were caused by alcohol in 2019, including 1.6 million from noncommunicable diseases. WHO states that alcohol carries health risks even at low levels, although most harm comes from heavy episodic or heavy continuous drinking."
+    }
+   ]
+  },
+  {
+   "source_id": "who_factsheet_healthy_diet",
+   "doc_key": "who/fact-sheet/healthy-diet",
+   "method": "who_summary",
+   "title": "Healthy diet (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+   "category": "nutrition",
+   "topics": [
+    "nutrition",
+    "healthy_diet"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": "International",
+   "study_type": "fact_sheet_summary",
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "copyright_status": "© World Health Organization; fact sheet text not openly licensed and not reproduced.",
+   "licensing_status": "summary_only",
+   "license": "Original summary with citation; WHO text not reproduced",
+   "summary_sections": [
+    {
+     "heading": "Healthy diet principles",
+     "text": "WHO states that unhealthy diets are a major risk factor for disease and disability, and that healthy diets help protect against malnutrition in all its forms and against NCDs including diabetes, heart disease, stroke and cancer. Healthy diets take many forms but rest on four principles: adequacy, balance, moderation and diversity. The foundation is a variety of unprocessed or minimally processed foods that are low in unhealthy fats, free sugars and sodium, and food must also be safe."
+    }
+   ]
+  },
+  {
+   "source_id": "who_factsheet_salt_reduction",
+   "doc_key": "who/fact-sheet/salt-reduction",
+   "method": "who_summary",
+   "title": "Sodium reduction (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/salt-reduction",
+   "category": "nutrition",
+   "topics": [
+    "sodium",
+    "nutrition",
+    "hypertension"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": "International",
+   "study_type": "fact_sheet_summary",
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "copyright_status": "© World Health Organization; fact sheet text not openly licensed and not reproduced.",
+   "licensing_status": "summary_only",
+   "license": "Original summary with citation; WHO text not reproduced",
+   "summary_sections": [
+    {
+     "heading": "Sodium and health",
+     "text": "WHO estimates that 1.7 million deaths each year were associated with eating too much sodium in 2023. Excess sodium is a well-established cause of raised blood pressure and higher cardiovascular risk, and in many countries much of the sodium in the diet comes from processed foods."
+    },
+    {
+     "heading": "WHO sodium recommendation",
+     "text": "For adults, WHO recommends less than 2000 mg of sodium a day, equivalent to less than 5 g of salt. For children aged 2–15 years WHO recommends adjusting the adult amount downward according to energy needs; the recommendation does not cover infants who are breastfed. WHO also recommends that all salt consumed be iodized."
+    }
+   ]
+  },
+  {
+   "source_id": "who_factsheet_anaemia",
+   "doc_key": "who/fact-sheet/anaemia",
+   "method": "who_summary",
+   "title": "Anaemia (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/anaemia",
+   "category": "nutrition",
+   "topics": [
+    "anemia",
+    "iron_deficiency"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": "International",
+   "study_type": "fact_sheet_summary",
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "copyright_status": "© World Health Organization; fact sheet text not openly licensed and not reproduced.",
+   "licensing_status": "summary_only",
+   "license": "Original summary with citation; WHO text not reproduced",
+   "summary_sections": [
+    {
+     "heading": "What anaemia is",
+     "text": "WHO describes anaemia as having fewer red blood cells, or less haemoglobin in them, than normal, so that the blood carries less oxygen to the body's tissues. Causes include poor nutrition, infections, chronic diseases, heavy menstruation, pregnancy-related issues and family history; iron deficiency is a common cause."
+    },
+    {
+     "heading": "Who is most affected",
+     "text": "According to WHO, the groups most vulnerable to anaemia are young children (especially under 2 years), menstruating adolescent girls and women, and pregnant and postpartum women. In 2019, 30% of non-pregnant women and 37% of pregnant women aged 15–49 years were affected. The WHO South-East Asia Region is among the most affected, with an estimated 244 million women and 83 million children with anaemia."
+    }
+   ]
+  },
+  {
+   "source_id": "who_factsheet_malnutrition",
+   "doc_key": "who/fact-sheet/malnutrition",
+   "method": "who_summary",
+   "title": "Malnutrition (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/malnutrition",
+   "category": "nutrition",
+   "topics": [
+    "malnutrition",
+    "obesity"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": "International",
+   "study_type": "fact_sheet_summary",
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "copyright_status": "© World Health Organization; fact sheet text not openly licensed and not reproduced.",
+   "licensing_status": "summary_only",
+   "license": "Original summary with citation; WHO text not reproduced",
+   "summary_sections": [
+    {
+     "heading": "Forms of malnutrition",
+     "text": "WHO uses malnutrition to cover undernutrition (wasting, stunting, underweight), inadequate vitamins or minerals, overweight and obesity, and the diet-related NCDs that result. In 2022, 2.5 billion adults were overweight, including 890 million living with obesity, while 390 million were underweight. Nearly half of deaths among children under 5 are linked to undernutrition, mostly in low- and middle-income countries."
+    }
+   ]
+  },
+  {
+   "source_id": "icmr_nin_dietary_guidelines",
+   "method": "blocked",
+   "title": "ICMR-NIN Dietary Guidelines for Indians",
+   "organization": "ICMR-National Institute of Nutrition",
+   "url": "https://www.nin.res.in/",
+   "category": "nutrition",
+   "topics": [],
+   "geography": [
+    "india"
+   ],
+   "study_type": "not_acquired",
+   "copyright_status": "See reason",
+   "licensing_status": "blocked_access",
+   "license": "Not acquired",
+   "blocked_reason": "nin.res.in is not on the source allowlist; reuse terms not verified."
+  }
+ ]
+}

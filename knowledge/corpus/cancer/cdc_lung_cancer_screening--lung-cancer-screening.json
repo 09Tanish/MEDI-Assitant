@@ -1,0 +1,64 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "cdc/lung-cancer-screening",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.cdc.gov/lung-cancer/screening/index.html",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "cdc_lung_cancer_screening",
+   "source_sha256": "e987d196f65d3e8b8650a18151b76e70f9a3aa644a73ff4b9bf777b5fe982806",
+   "topics": [
+    "lung_cancer",
+    "cancer_screening"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+  "organization": "US Centers for Disease Control and Prevention",
+  "publication_date": "2026-05-12",
+  "source_url": "https://www.cdc.gov/lung-cancer/screening/index.html",
+  "title": "Screening for Lung Cancer"
+ },
+ "sections": [
+  {
+   "heading": "Screening for Lung Cancer",
+   "text": "Español\nThe recommended screening test for lung cancer is low-dose computed tomography (also called a low-dose CT scan, or LDCT).\nLung cancer screening is recommended only for adults who are at high risk of getting lung cancer based on their smoking history and age."
+  },
+  {
+   "heading": "Overview",
+   "text": "Screening means testing for a disease when there are no symptoms or history of that disease. Doctors recommend a screening test to find a disease early, when treatment may work better.\nThe recommended screening test for lung cancer is low-dose computed tomography (also called a low-dose CT scan, or LDCT). During an LDCT, you lie on a table, and an x-ray machine uses a small amount of radiation to make detailed images of your lungs. The scan only takes a few minutes and doesn't hurt."
+  },
+  {
+   "heading": "Who should be screened?",
+   "text": "The U.S. Preventive Services Task Force (Task Force) recommends yearly lung cancer screening with LDCT for people who:\nHave a 20 pack-year or more smoking history, and\nSmoke now or have quit within the past 15 years, and\nAre between 50 and 80 years old.\nA pack-year is smoking an average of one pack of cigarettes per day for 1 year. For example, a person could have a 20 pack-year history by smoking one pack a day for 20 years or two packs a day for 10 years."
+  },
+  {
+   "heading": "Not enough people are getting screened for lung cancer",
+   "text": "Among U.S. adults for whom screening is recommended, only about 18% have been screened. The American College of Radiology's Lung Cancer Screening Locator Tool can help you find a lung cancer screening program near you."
+  },
+  {
+   "heading": "What is the benefit of screening?",
+   "text": "Screening people at high risk for lung cancer can reduce deaths by finding lung cancer early, when treatment works best."
+  },
+  {
+   "heading": "What are the risks of screening?",
+   "text": "Lung cancer screening has at least three risks:\nA lung cancer screening test can suggest that a person has lung cancer when no cancer is present. This is called a false-positive result. False-positive results can lead to follow-up tests and surgeries that are not needed and may have risks.\nA lung cancer screening test can find cases of cancer that may never have caused a problem for the patient. This is called overdiagnosis. Overdiagnosis can lead to treatment that is not needed.\nRadiation from repeated LDCT tests can cause cancer in otherwise healthy people.\nTalk to your doctor about your risk of getting lung cancer and the possible risks of screening. If lung cancer screening is right for you, your doctor can refer you to a high-quality screening facility."
+  },
+  {
+   "heading": "When should screening stop?",
+   "text": "The Task Force recommends that yearly lung cancer screening stop when the person being screened:\nTurns 81 years old, or\nHas not smoked in 15 or more years, or\nDevelops a health problem that makes the person unwilling or unable to have surgery if lung cancer is found."
+  },
+  {
+   "heading": "Will my health insurance or Medicare cover screening?",
+   "text": "Most insurance plans and Medicare help pay for recommended lung cancer screening tests. If the screening test finds something abnormal, you may need more tests. These follow-up tests may have a cost, such as a co-pay or deductible. Check with your insurance plan to find out what benefits are covered for lung cancer screening. For more information about Medicare coverage, visit www.medicare.gov or call 1-800-MEDICARE (1-800-633-4227). TTY users should call 1 (877) 486-2048."
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "metadata": {
+  "category": "respiratory",
+  "doc_key": "who/fact-sheet/chronic-obstructive-pulmonary-disease-copd",
+  "extra": {
+   "content_kind": "original_summary",
+   "final_url": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+   "flagged_sections": [],
+   "geography": [
+    "global"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "who_factsheet_chronic_obstructive_pulmonary_disease_copd",
+   "source_sha256": "585a9f9c6a6fead145af0563d03ce29b72033abc8ee7689fba63b5d534b22779",
+   "topics": [
+    "copd",
+    "epidemiology",
+    "tobacco",
+    "air_pollution"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Original summary with citation; WHO text not reproduced",
+  "organization": "World Health Organization",
+  "publication_date": null,
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+  "title": "Chronic obstructive pulmonary disease (COPD) (summary of WHO fact sheet)"
+ },
+ "sections": [
+  {
+   "heading": "Global burden of COPD",
+   "text": "WHO reports that COPD is the third leading cause of death worldwide, causing 3.4 million deaths in 2023, about 6% of all deaths. Nearly 90% of COPD deaths in people under 70 occur in low- and middle-income countries, and COPD is the seventh leading cause of poor health measured in disability-adjusted life years."
+  },
+  {
+   "heading": "Causes of COPD",
+   "text": "According to WHO, tobacco smoking accounts for over 70% of COPD cases in high-income countries, but 30–40% in low- and middle-income countries, where household air pollution is also a major risk factor."
+  }
+ ]
+}

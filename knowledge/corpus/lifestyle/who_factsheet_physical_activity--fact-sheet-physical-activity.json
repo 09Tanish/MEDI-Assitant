@@ -1,0 +1,40 @@
+{
+ "metadata": {
+  "category": "lifestyle",
+  "doc_key": "who/fact-sheet/physical-activity",
+  "extra": {
+   "content_kind": "original_summary",
+   "final_url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+   "flagged_sections": [],
+   "geography": [
+    "global"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "who_factsheet_physical_activity",
+   "source_sha256": "d2f9a3ae54c5eab5ab4bfebf66706d016f694bb81b36a212b51d2b247d1a5867",
+   "topics": [
+    "physical_activity",
+    "epidemiology"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Original summary with citation; WHO text not reproduced",
+  "organization": "World Health Organization",
+  "publication_date": null,
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+  "title": "Physical activity (summary of WHO fact sheet)"
+ },
+ "sections": [
+  {
+   "heading": "Benefits of physical activity",
+   "text": "WHO states that regular physical activity brings significant physical and mental health benefits. In adults it contributes to preventing and managing NCDs such as cardiovascular disease, cancer and diabetes, and it reduces symptoms of depression and anxiety. In children and adolescents it supports bone health, healthy growth of muscle and motor and cognitive development."
+  },
+  {
+   "heading": "Global levels of inactivity",
+   "text": "WHO reports that 31% of adults and 86% of adolescents do not meet recommended physical activity levels. The global target is a 15% relative reduction in physical inactivity by 2030 compared with 2010."
+  }
+ ]
+}

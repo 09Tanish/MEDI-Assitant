@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import JSON, CheckConstraint, ForeignKey, Index, Integer, String, Text, UniqueConstraint
+from sqlalchemy import JSON, Boolean, CheckConstraint, ForeignKey, Index, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from ..core.db import UTCDateTime, utcnow
@@ -84,3 +84,106 @@ class KnowledgeChunk(Base):
     flags: Mapped[list | None] = mapped_column(JSON)  # e.g. ["instruction_like"]
 
     document: Mapped[KnowledgeDocument] = relationship(back_populates="chunks")
+
+
+# ---------------------------------------------------------------------------------------------- PR 8: evidence register
+LICENSING_STATUSES = ("public_domain", "cc_by", "summary_only", "metadata_only", "blocked_licence", "blocked_access")
+ACQUISITION_STATUSES = ("pending", "acquired", "metadata_only", "blocked", "failed")
+
+
+class KnowledgeSource(Base):
+    """One investigated source (evidence register entry): provenance, licence and acquisition state.
+
+    Mirrors a record of knowledge/manifests/*_sources.json plus what acquisition did. It carries no approval
+    fields on purpose: clinical approval applies to an exact document version (KnowledgeDocument) and is given by a
+    clinician through the review workflow, never by a manifest or an import.
+    """
+
+    __tablename__ = "knowledge_sources"
+    __table_args__ = (
+        CheckConstraint("licensing_status IN ('public_domain','cc_by','summary_only','metadata_only',"
+                        "'blocked_licence','blocked_access')", name="licensing_status"),
+        CheckConstraint("acquisition_status IN ('pending','acquired','metadata_only','blocked','failed')",
+                        name="acquisition_status"),
+        Index("ix_knowledge_sources_category_status", "category", "acquisition_status"),
+    )
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
+    source_id: Mapped[str] = mapped_column(String(120), nullable=False, unique=True)
+    doc_key: Mapped[str | None] = mapped_column(String(120), index=True)
+    method: Mapped[str] = mapped_column(String(32), nullable=False)
+    title: Mapped[str] = mapped_column(String(500), nullable=False)
+    organization: Mapped[str] = mapped_column(String(200), nullable=False)
+    authors: Mapped[list | None] = mapped_column(JSON)
+    journal: Mapped[str | None] = mapped_column(String(300))
+    url: Mapped[str | None] = mapped_column(String(500))
+    doi: Mapped[str | None] = mapped_column(String(200))
+    pmid: Mapped[str | None] = mapped_column(String(20))
+    pmcid: Mapped[str | None] = mapped_column(String(20))
+    publication_date: Mapped[str | None] = mapped_column(String(32))
+    guideline_version: Mapped[str | None] = mapped_column(String(64))
+    category: Mapped[str] = mapped_column(String(64), nullable=False)
+    topics: Mapped[list | None] = mapped_column(JSON)
+    population: Mapped[list | None] = mapped_column(JSON)
+    geography: Mapped[list | None] = mapped_column(JSON)
+    country: Mapped[str | None] = mapped_column(String(64))
+    study_type: Mapped[str | None] = mapped_column(String(120))
+    evidence_grade: Mapped[str | None] = mapped_column(String(120))  # only as reported by the source itself
+    clinical_applicability: Mapped[str | None] = mapped_column(String(1000))
+    limitations: Mapped[str | None] = mapped_column(Text)
+    copyright_status: Mapped[str | None] = mapped_column(String(300))
+    licensing_status: Mapped[str] = mapped_column(String(32), nullable=False)
+    license: Mapped[str | None] = mapped_column(String(300))
+    blocked_reason: Mapped[str | None] = mapped_column(String(1000))
+    acquisition_status: Mapped[str] = mapped_column(String(16), nullable=False, default="pending")
+    retrieval_date: Mapped[str | None] = mapped_column(String(32))
+    source_sha256: Mapped[str | None] = mapped_column(String(64))
+    corpus_sha256: Mapped[str | None] = mapped_column(String(64))
+    last_error: Mapped[str | None] = mapped_column(String(300))
+    manifest_file: Mapped[str | None] = mapped_column(String(120))
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, onupdate=utcnow, nullable=False)
+
+
+class KnowledgeClaim(Base):
+    """A claim-level evidence record: one statement, where it comes from, and its own review state.
+
+    Used for statements that need exact traceability (e.g. the adult cardiac arrest action pathway and the original
+    summaries of WHO fact sheets). `verified_in_source` records an automated check that the wording or numbers appear
+    in the fetched source text; it is not clinical approval.
+    """
+
+    __tablename__ = "knowledge_claims"
+    __table_args__ = (
+        CheckConstraint("review_status IN ('pending_review','approved','rejected')", name="review_status"),
+    )
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
+    claim_key: Mapped[str] = mapped_column(String(120), nullable=False, unique=True)
+    source_id: Mapped[str] = mapped_column(String(120), nullable=False, index=True)
+    claim_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    topic: Mapped[str | None] = mapped_column(String(64))
+    statement: Mapped[str] = mapped_column(Text, nullable=False)
+    statement_sha: Mapped[str] = mapped_column(String(64), nullable=False)
+    location: Mapped[str | None] = mapped_column(String(300))  # section heading / page in the source
+    population: Mapped[list | None] = mapped_column(JSON)
+    verified_in_source: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    review_status: Mapped[str] = mapped_column(String(16), nullable=False, default="pending_review")
+    reviewer_user_id: Mapped[str | None] = mapped_column(String(32))
+    reviewer_name: Mapped[str | None] = mapped_column(String(200))
+    reviewed_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+
+
+class KnowledgeIngestionError(Base):
+    """An acquisition, import or indexing failure kept for the admin dashboard (never contains patient data)."""
+
+    __tablename__ = "knowledge_ingestion_errors"
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
+    stage: Mapped[str] = mapped_column(String(16), nullable=False)  # acquire | import | index
+    source_id: Mapped[str | None] = mapped_column(String(120), index=True)
+    doc_key: Mapped[str | None] = mapped_column(String(120))
+    error_code: Mapped[str] = mapped_column(String(64), nullable=False)
+    message: Mapped[str] = mapped_column(String(500), nullable=False)
+    occurred_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+    resolved_at: Mapped[datetime | None] = mapped_column(UTCDateTime())

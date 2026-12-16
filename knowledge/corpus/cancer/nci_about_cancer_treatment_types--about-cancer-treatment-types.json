@@ -1,0 +1,39 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "nci/about-cancer-treatment-types",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.cancer.gov/about-cancer/treatment/types",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nci_about_cancer_treatment_types",
+   "source_sha256": "e652312b3ef2bdf445e04f9986a002f9bd030b2c1de1a82313862a2b4d75804f",
+   "topics": [
+    "cancer_treatment"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+  "organization": "National Cancer Institute (NIH)",
+  "publication_date": null,
+  "source_url": "https://www.cancer.gov/about-cancer/treatment/types",
+  "title": "Types of Cancer Treatment"
+ },
+ "sections": [
+  {
+   "heading": "Types of Cancer Treatment",
+   "text": "There are many types of cancer treatment. Some people with cancer have only one treatment. But most people have a combination of treatments, such as surgery with chemotherapy and radiation therapy.\nThe types of treatment that you receive will depend on the type of cancer you have and how advanced it is. To learn more about how specific cancers are treated, see the cancer treatment information for adult and childhood cancers. Our list of Questions to Ask Your Doctor About Treatment may help you talk with your doctor and learn more about your treatment options.\nBiomarker Testing for Cancer Treatment\nBiomarker testing may help you and your doctor choose a cancer treatment for you."
+  },
+  {
+   "heading": "Types of Cancer Treatment in Alphabetical Order",
+   "text": "Chemotherapy\nChemotherapy works by killing or stopping the growth of cancer and other fast-growing cells.\nHormone Therapy\nHormone therapy is a treatment that slows or stops the growth of breast and prostate cancers that use hormones to grow.\nHyperthermia\nHyperthermia is a type of treatment in which body tissue is heated to help damage and kill cancer cells.\nImmunotherapy\nImmunotherapy is a type of cancer treatment that helps your immune system fight cancer.\nPhotodynamic Therapy\nPhotodynamic therapy uses a drug activated by light to kill cancer and other abnormal cells.\nRadiation Therapy\nRadiation therapy is a type of cancer treatment that uses high doses of radiation to kill cancer cells and shrink tumors.\nBlood Stem Cell Transplant\nStem cell transplants are procedures that restore blood-forming stem cells in people who have had theirs destroyed by high doses of chemotherapy or radiation therapy.\nCancer Surgery\nSurgery, when used to treat cancer, is a procedure in which a surgeon removes cancer from your body.\nTargeted Therapy\nTreatment that targets the changes in cancer cells that help them grow, divide, and spread."
+  }
+ ]
+}

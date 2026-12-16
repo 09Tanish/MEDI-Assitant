@@ -1,0 +1,49 @@
+{
+ "metadata": {
+  "category": "ncd",
+  "doc_key": "who/fact-sheet/noncommunicable-diseases",
+  "extra": {
+   "content_kind": "original_summary",
+   "final_url": "https://www.who.int/news-room/fact-sheets/detail/noncommunicable-diseases",
+   "flagged_sections": [],
+   "geography": [
+    "global"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "who_factsheet_noncommunicable_diseases",
+   "source_sha256": "2c1160f33f960b0a08e37d1d1748572464d67a0248fd208672eaf887de5d396f",
+   "topics": [
+    "ncd",
+    "ncd_risk_factors",
+    "epidemiology"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Original summary with citation; WHO text not reproduced",
+  "organization": "World Health Organization",
+  "publication_date": null,
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/noncommunicable-diseases",
+  "title": "Noncommunicable diseases (summary of WHO fact sheet)"
+ },
+ "sections": [
+  {
+   "heading": "What noncommunicable diseases are",
+   "text": "WHO describes noncommunicable diseases (NCDs) as long-lasting conditions that arise from a mix of genetic, physiological, behavioural, environmental, social, economic and commercial factors. WHO reports that cardiovascular diseases account for the largest share of NCD deaths (20 million in 2023), followed by cancers (nearly 10 million), chronic respiratory diseases (4.5 million) and diabetes (2.4 million, including kidney disease deaths caused by diabetes)."
+  },
+  {
+   "heading": "Premature deaths from NCDs",
+   "text": "According to WHO, 18 million NCD deaths each year happen before age 70, more than all other causes of death combined in that age group. The risk of dying early from an NCD is higher in low- and middle-income countries than in high-income countries. The Sustainable Development Goals aim to cut premature NCD mortality (dying between ages 30 and 70 from one of the four main NCDs) by one third by 2030; WHO reports that this risk fell only from 18% in 2015 to 17% in 2023, which is too slow to meet the target."
+  },
+  {
+   "heading": "Metabolic risk factors",
+   "text": "WHO lists four metabolic changes driven by behavioural risk factors that raise NCD risk: high blood pressure, overweight or obesity, high blood glucose and abnormal blood lipids such as high cholesterol. High blood pressure is the leading metabolic risk factor for NCD deaths, contributing to 25% of them, followed by high blood glucose."
+  },
+  {
+   "heading": "Prevention and control",
+   "text": "WHO states that reducing modifiable risk factors is central to NCD control and that cost-effective measures exist for governments. Managing NCDs includes detection, screening, treatment and access to palliative care, and WHO notes that essential NCD interventions can be delivered through primary health care."
+  }
+ ]
+}

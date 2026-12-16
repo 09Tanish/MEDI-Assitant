@@ -114,7 +114,7 @@ def knowledge_ask():
         raise ApiError(400, "invalid_field", "Please type a question.", fields=["question"])
     if len(question) > _cfg()["KNOWLEDGE_MAX_QUESTION_CHARS"]:
         raise ApiError(400, "question_too_long", "Please keep the question under 1000 characters.")
-    mode = data.get("mode") or "hybrid"
+    mode = data.get("mode") or _cfg().get("KNOWLEDGE_DEFAULT_MODE", "hybrid")
     if mode not in MODES:
         raise ApiError(400, "invalid_field", "Unknown retrieval mode.", fields=["mode"])
     category = data.get("category")
@@ -412,3 +412,357 @@ def admin_reindex():
         raise ApiError(503, "vector_store_unavailable", "The vector store is unavailable.") from exc
     audit.record("knowledge.reindex", actor_user_id=user.id, details={"count": result["documents_indexed"]})
     return jsonify({"result": result})
+
+
+# ------------------------------------------------------------------ PR 8: topics, evidence register, coverage
+_PROFILE_CACHE: dict = {}
+
+
+def _review_lookup(s) -> dict[str, str]:
+    rows = s.execute(select(KnowledgeDocument.doc_key, KnowledgeDocument.review_status)
+                     .where(KnowledgeDocument.status == "active")).all()
+    return dict(rows)
+
+
+def _profiles(s) -> tuple[dict, dict]:
+    """Condition and biomarker profiles from the corpus, with each source's current review state (cached)."""
+    from .corpus import corpus_files
+    from .profiles import biomarker_profiles, condition_profiles
+
+    review = _review_lookup(s)
+    files = corpus_files()
+    key = (len(files), max((p.stat().st_mtime for p in files), default=0), tuple(sorted(review.items())))
+    if _PROFILE_CACHE.get("key") != key:
+        from .profiles import _load_corpus
+
+        docs = _load_corpus(files)
+        _PROFILE_CACHE.update(key=key, conditions=condition_profiles(docs, review),
+                              biomarkers=biomarker_profiles(docs, review))
+    return _PROFILE_CACHE["conditions"], _PROFILE_CACHE["biomarkers"]
+
+
+@bp.get("/knowledge/topics")
+def knowledge_topics():
+    """Topic navigation: conditions grouped by category, with how many visible sources cover each."""
+    s = get_session()
+    visible = set(_visible_review_statuses())
+    conditions, biomarkers = _profiles(s)
+    review = _review_lookup(s)
+    groups: dict[str, list] = {}
+    for cid, p in conditions.items():
+        docs = [d for d in p["documents"] if review.get(d) in visible]
+        groups.setdefault(p["category"], []).append({
+            "condition_id": cid, "name": p["name"], "sources": len(docs),
+            "approved_sources": sum(1 for d in p["documents"] if review.get(d) == "approved")})
+    s.rollback()
+    return jsonify({
+        "categories": [{"category": c, "conditions": sorted(v, key=lambda x: x["name"])}
+                       for c, v in sorted(groups.items())],
+        "biomarkers": len(biomarkers),
+        "note": "Counts show sources this deployment may use; unreviewed sources are usable only in development.",
+    })
+
+
+@bp.get("/knowledge/topics/<condition_id>")
+def knowledge_topic(condition_id):
+    from .models import KnowledgeSource
+
+    s = get_session()
+    conditions, _b = _profiles(s)
+    p = conditions.get(condition_id[:80])
+    if p is None:
+        raise ApiError(404, "not_found", "Not found.")
+    visible = set(_visible_review_statuses())
+    review = _review_lookup(s)
+    docs = {d.doc_key: d for d in s.scalars(select(KnowledgeDocument).where(
+        KnowledgeDocument.status == "active", KnowledgeDocument.doc_key.in_(p["documents"]))).all()}
+    srcs = {r.doc_key: r for r in s.scalars(select(KnowledgeSource).where(
+        KnowledgeSource.doc_key.in_(p["documents"]))).all()}
+    sources = []
+    for key in p["documents"]:
+        d = docs.get(key)
+        if d is None or review.get(key) not in visible:
+            continue
+        reg = srcs.get(key)
+        sources.append({**source_json(d), "geography": (d.extra or {}).get("geography") or [],
+                        "population": (d.extra or {}).get("population") or [],
+                        "content_kind": (d.extra or {}).get("content_kind"),
+                        "limitations": (reg.limitations.split("\n") if reg and reg.limitations else []),
+                        "retrieval_date": (d.extra or {}).get("retrieval_date")})
+    dims = {k: {"status": v["status"],
+                "sections": [x["section"] for x in v["sources"] if review.get(x["doc_key"]) in visible][:4]}
+            for k, v in p["dimensions"].items()}
+    s.rollback()
+    return jsonify({"condition_id": condition_id, "name": p["name"], "category": p["category"], "sources": sources,
+                    "dimensions": dims, "counts": p["counts"], "applicability_note": p["applicability_note"],
+                    "missing_note": "A dimension marked missing has no acquired source section; nothing is written "
+                                    "to fill the gap."})
+
+
+@bp.get("/admin/knowledge/corpus")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_corpus_status():
+    from .corpus_import import corpus_status
+
+    s = get_session()
+    out = corpus_status(s)
+    out.pop("corpus_dir", None)
+    out["health"] = _health(detailed=True)
+    s.rollback()
+    return jsonify(out)
+
+
+@bp.get("/admin/knowledge/register")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_register():
+    from .models import KnowledgeSource
+
+    s = get_session()
+    q = select(KnowledgeSource).order_by(KnowledgeSource.category, KnowledgeSource.source_id)
+    for arg, col in (("category", KnowledgeSource.category), ("acquisition_status", KnowledgeSource.acquisition_status),
+                     ("licensing_status", KnowledgeSource.licensing_status)):
+        if request.args.get(arg):
+            q = q.where(col == request.args[arg][:64])
+    rows = s.scalars(q).all()
+    cols = ("source_id", "doc_key", "method", "title", "organization", "journal", "url", "doi", "pmid", "pmcid",
+            "publication_date", "guideline_version", "category", "topics", "population", "geography", "country",
+            "study_type", "evidence_grade", "clinical_applicability", "copyright_status", "licensing_status", "license",
+            "blocked_reason", "acquisition_status", "retrieval_date", "source_sha256", "last_error", "manifest_file")
+    out = [{c: getattr(r, c) for c in cols} | {"limitations": r.limitations.split("\n") if r.limitations else []}
+           for r in rows]
+    s.rollback()
+    return jsonify({"sources": out, "count": len(out)})
+
+
+@bp.get("/admin/knowledge/coverage")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_coverage():
+    from .profiles import coverage_matrix
+
+    s = get_session()
+    conditions, biomarkers = _profiles(s)
+    s.rollback()
+    matrix = coverage_matrix(conditions)
+    bio = {k: {"name": v["name"], "counts": v["counts"], "clinical_context_required": v["clinical_context_required"]}
+           for k, v in biomarkers.items()}
+    return jsonify({"conditions": matrix, "biomarkers": bio,
+                    "profile_counts": {c: p["counts"] for c, p in conditions.items()}})
+
+
+@bp.get("/admin/knowledge/profiles/<kind>/<profile_id>")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_profile(kind, profile_id):
+    s = get_session()
+    conditions, biomarkers = _profiles(s)
+    s.rollback()
+    store = {"condition": conditions, "biomarker": biomarkers}.get(kind)
+    if store is None or profile_id not in store:
+        raise ApiError(404, "not_found", "Not found.")
+    return jsonify(store[profile_id])
+
+
+@bp.get("/admin/knowledge/duplicates")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_duplicates():
+    s = get_session()
+    dup = (select(KnowledgeChunk.text_sha).join(KnowledgeDocument, KnowledgeChunk.document_id == KnowledgeDocument.id)
+           .where(KnowledgeDocument.status == "active").group_by(KnowledgeChunk.text_sha)
+           .having(func.count(func.distinct(KnowledgeDocument.doc_key)) > 1))
+    rows = s.execute(select(KnowledgeChunk.text_sha, KnowledgeDocument.doc_key, KnowledgeChunk.section)
+                     .join(KnowledgeDocument, KnowledgeChunk.document_id == KnowledgeDocument.id)
+                     .where(KnowledgeDocument.status == "active", KnowledgeChunk.text_sha.in_(dup))).all()
+    groups: dict[str, list] = {}
+    for sha, key, section in rows:
+        groups.setdefault(sha, []).append({"doc_key": key, "section": section})
+    s.rollback()
+    return jsonify({"duplicate_groups": [{"text_sha": k, "chunks": v} for k, v in groups.items()][:200],
+                    "count": len(groups),
+                    "note": "Identical chunk text in more than one document; retrieval already keeps only one copy."})
+
+
+@bp.get("/admin/knowledge/errors")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_errors():
+    from .models import KnowledgeIngestionError
+
+    s = get_session()
+    rows = s.scalars(select(KnowledgeIngestionError)
+                     .order_by(KnowledgeIngestionError.occurred_at.desc()).limit(200)).all()
+    out = [{"stage": r.stage, "source_id": r.source_id, "doc_key": r.doc_key, "error_code": r.error_code,
+            "message": r.message, "occurred_at": r.occurred_at.isoformat(), "resolved": r.resolved_at is not None}
+           for r in rows]
+    s.rollback()
+    return jsonify({"errors": out, "count": len(out)})
+
+
+@bp.get("/admin/knowledge/gaps")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_gaps():
+    from .models import KnowledgeSource
+    from .profiles import REQUESTED_NOT_ACQUIRED
+
+    s = get_session()
+    conditions, _b = _profiles(s)
+    blocked = s.scalars(select(KnowledgeSource)
+                        .where(KnowledgeSource.acquisition_status.in_(("blocked", "failed")))).all()
+    s.rollback()
+    weakest = sorted(conditions.values(), key=lambda p: (p["counts"]["complete"], p["name"]))[:15]
+    return jsonify({
+        "requested_not_acquired": REQUESTED_NOT_ACQUIRED,
+        "blocked_or_failed_sources": [{"source_id": b.source_id, "title": b.title,
+                                       "status": b.acquisition_status,
+                                       "licensing_status": b.licensing_status,
+                                       "reason": b.blocked_reason or b.last_error}
+                                      for b in blocked],
+        "least_covered_conditions": [{"condition_id": p["condition_id"], "name": p["name"], "counts": p["counts"]}
+                                     for p in weakest],
+    })
+
+
+@bp.get("/admin/knowledge/claims")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_claims():
+    from .models import KnowledgeClaim
+
+    s = get_session()
+    q = select(KnowledgeClaim).order_by(KnowledgeClaim.claim_key)
+    if request.args.get("claim_type"):
+        q = q.where(KnowledgeClaim.claim_type == request.args["claim_type"][:32])
+    rows = s.scalars(q).all()
+    out = [{"claim_key": c.claim_key, "source_id": c.source_id, "claim_type": c.claim_type, "topic": c.topic,
+            "statement": c.statement, "location": c.location, "verified_in_source": c.verified_in_source,
+            "review_status": c.review_status, "reviewer_name": c.reviewer_name,
+            "reviewed_at": c.reviewed_at.isoformat() if c.reviewed_at else None} for c in rows]
+    s.rollback()
+    return jsonify({"claims": out, "count": len(out)})
+
+
+@bp.post("/admin/knowledge/claims/<path:claim_key>/review")
+@roles_required(ROLE_CLINICIAN)
+def admin_review_claim(claim_key):
+    """A clinician records a decision on one exact statement (identified by its text hash)."""
+    from ..core.db import utcnow
+    from .models import KnowledgeClaim
+
+    user = require_user()
+    rate_limit("knowledge_admin", user.id)
+    data = json_body({"decision", "reviewer_name", "statement_sha"}, {"decision", "reviewer_name", "statement_sha"})
+    if data["decision"] not in ("approved", "rejected", "pending_review"):
+        raise ApiError(400, "invalid_field", "Unknown decision.", fields=["decision"])
+    name = data["reviewer_name"]
+    if not isinstance(name, str) or not 3 <= len(name.strip()) <= 200:
+        raise ApiError(400, "invalid_field", "Enter the reviewer's name and qualification.", fields=["reviewer_name"])
+    with transaction() as s:
+        claim = s.scalar(select(KnowledgeClaim).where(KnowledgeClaim.claim_key == claim_key[:120]))
+        if claim is None:
+            raise ApiError(404, "not_found", "Not found.")
+        if claim.statement_sha != data["statement_sha"]:
+            raise ApiError(409, "statement_changed", "The statement changed since it was shown; review it again.")
+        claim.review_status = data["decision"]
+        claim.reviewer_user_id, claim.reviewer_name = user.id, name.strip()
+        claim.reviewed_at = utcnow()
+        claim_id = claim.id
+    audit.record("knowledge.claim.review", actor_user_id=user.id, target_type="knowledge_claim", target_id=claim_id,
+                 details={"decision": data["decision"]})
+    return jsonify({"claim_key": claim_key, "review_status": data["decision"]})
+
+
+@bp.post("/admin/knowledge/corpus/import")
+@roles_required(ROLE_ADMIN)
+def admin_import_corpus():
+    """Import the corpus shipped with this deployment (server-side directory only; no client paths)."""
+    from .corpus import CorpusError
+    from .corpus_import import import_corpus, sync_claims, sync_register
+
+    user = require_user()
+    rate_limit("knowledge_admin", user.id)
+    data = json_body({"category"})
+    category = data.get("category")
+    if category is not None and (not isinstance(category, str) or len(category) > 64):
+        raise ApiError(400, "invalid_field", "Unknown category.", fields=["category"])
+    try:
+        with transaction() as s:
+            reg = sync_register(s)
+            claims = sync_claims(s)
+            report = import_corpus(get_service(), s, category=category, actor_user_id=user.id)
+    except CorpusError as exc:
+        raise ApiError(400, exc.code, str(exc)) from exc
+    audit.record("knowledge.corpus.import", actor_user_id=user.id,
+                 details={"count": report.created + report.new_version, "outcome": f"failed={report.failed}"})
+    return jsonify({"register": reg, "claims": claims, "result": report.as_dict()})
+
+
+@bp.post("/admin/knowledge/manifests/validate")
+@roles_required(ROLE_ADMIN)
+def admin_validate_manifest():
+    """Dry-run validation of a source manifest (JSON body). Nothing is written or fetched.
+
+    Manifests cannot carry review or approval identity; such records are rejected here as on import.
+    """
+    from .corpus import CorpusError, parse_manifest
+
+    user = require_user()
+    rate_limit("knowledge_admin", user.id)
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict):
+        raise ApiError(400, "invalid_json", "Send the manifest as a JSON object.")
+    try:
+        records = parse_manifest(body, "uploaded manifest")
+    except CorpusError as exc:
+        audit.record("knowledge.manifest.validate", "failure", actor_user_id=user.id, details={"error_code": exc.code})
+        raise ApiError(400, exc.code, str(exc)) from exc
+    audit.record("knowledge.manifest.validate", actor_user_id=user.id, details={"count": len(records)})
+    return jsonify({"valid": True, "records": len(records),
+                    "by_method": {m: sum(1 for r in records if r.method == m) for m in {r.method for r in records}},
+                    "note": "Valid manifests are added to knowledge/manifests/ through code review, then acquired."})
+
+
+@bp.post("/admin/knowledge/source-candidates")
+@roles_required(ROLE_ADMIN)
+def admin_submit_url():
+    """Record a URL as a candidate source. It is checked against the fetch allowlist and private-network rules, but
+    NOT fetched: its licence must be verified and a manifest entry reviewed before any acquisition."""
+    from .acquisition import ALLOWED_HOSTS, AcquisitionError, validate_url
+    from .corpus import CATEGORIES
+    from .models import KnowledgeSource
+
+    user = require_user()
+    rate_limit("knowledge_admin", user.id)
+    data = json_body({"url", "title", "organization", "category"}, {"url", "title", "organization", "category"})
+    url, title, org, cat = (data[k] for k in ("url", "title", "organization", "category"))
+    if not all(isinstance(v, str) for v in (url, title, org, cat)) or cat not in CATEGORIES:
+        raise ApiError(400, "invalid_field", "url, title, organization and a known category are required.")
+    if not (3 <= len(title) <= 300 and 2 <= len(org) <= 200 and len(url) <= 500):
+        raise ApiError(400, "invalid_field", "A field is too short or too long.")
+    try:
+        validate_url(url, ALLOWED_HOSTS)
+    except AcquisitionError as exc:
+        audit.record("knowledge.source_candidate", "failure", actor_user_id=user.id, details={"error_code": exc.code})
+        raise ApiError(400, exc.code, "The URL is not allowed for acquisition: " + exc.message) from exc
+    import hashlib
+
+    source_id = "candidate_" + hashlib.sha256(url.encode()).hexdigest()[:16]
+    with transaction() as s:
+        if s.scalar(select(KnowledgeSource).where(KnowledgeSource.source_id == source_id)) is None:
+            s.add(KnowledgeSource(source_id=source_id, method="candidate", title=title.strip(),
+                                  organization=org.strip(), url=url, category=cat, licensing_status="metadata_only",
+                                  acquisition_status="pending",
+                                  blocked_reason="Candidate: licence and reuse permission not yet verified."))
+    audit.record("knowledge.source_candidate", actor_user_id=user.id, target_type="knowledge_source",
+                 target_id=source_id)
+    return jsonify({"source_id": source_id, "acquisition_status": "pending",
+                    "note": "Not fetched. Verify the licence and add a reviewed manifest entry to acquire it."}), 201
+
+
+@bp.get("/admin/knowledge/evaluation")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_evaluation():
+    """The committed evaluation results (measured by tools/evaluate_ncd.py), if present."""
+    from ..config import BASE_DIR
+
+    path = BASE_DIR / "docs" / "evaluation" / "ncd_cardiac_results.json"
+    if not path.exists():
+        return jsonify({"available": False})
+    import json as _json
+
+    return jsonify({"available": True, "results": _json.loads(path.read_text())})

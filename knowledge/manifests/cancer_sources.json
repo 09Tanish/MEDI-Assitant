@@ -1,0 +1,1490 @@
+{
+ "_about": "PreventVital evidence register input (PR 8). Records describe sources; they never carry review or approval. Acquired content starts as pending_review and is approved only by a clinician through the review endpoint.",
+ "sources": [
+  {
+   "source_id": "medlineplus_topic_cancer",
+   "doc_key": "medlineplus/topic/cancer",
+   "method": "medlineplus_topic",
+   "title": "Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/cancer.html",
+   "category": "cancer",
+   "topics": [
+    "cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_breastcancer",
+   "doc_key": "medlineplus/topic/breastcancer",
+   "method": "medlineplus_topic",
+   "title": "Breast Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/breastcancer.html",
+   "category": "cancer",
+   "topics": [
+    "breast_cancer",
+    "cancer"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_cervicalcancer",
+   "doc_key": "medlineplus/topic/cervicalcancer",
+   "method": "medlineplus_topic",
+   "title": "Cervical Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/cervicalcancer.html",
+   "category": "cancer",
+   "topics": [
+    "cervical_cancer",
+    "cancer"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_oralcancer",
+   "doc_key": "medlineplus/topic/oralcancer",
+   "method": "medlineplus_topic",
+   "title": "Oral Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/oralcancer.html",
+   "category": "cancer",
+   "topics": [
+    "oral_cancer",
+    "cancer",
+    "tobacco"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_lungcancer",
+   "doc_key": "medlineplus/topic/lungcancer",
+   "method": "medlineplus_topic",
+   "title": "Lung Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lungcancer.html",
+   "category": "cancer",
+   "topics": [
+    "lung_cancer",
+    "cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_colorectalcancer",
+   "doc_key": "medlineplus/topic/colorectalcancer",
+   "method": "medlineplus_topic",
+   "title": "Colorectal Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/colorectalcancer.html",
+   "category": "cancer",
+   "topics": [
+    "colorectal_cancer",
+    "cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_prostatecancer",
+   "doc_key": "medlineplus/topic/prostatecancer",
+   "method": "medlineplus_topic",
+   "title": "Prostate Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/prostatecancer.html",
+   "category": "cancer",
+   "topics": [
+    "prostate_cancer",
+    "cancer"
+   ],
+   "population": [
+    "men"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_livercancer",
+   "doc_key": "medlineplus/topic/livercancer",
+   "method": "medlineplus_topic",
+   "title": "Liver Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/livercancer.html",
+   "category": "cancer",
+   "topics": [
+    "liver_cancer",
+    "cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_stomachcancer",
+   "doc_key": "medlineplus/topic/stomachcancer",
+   "method": "medlineplus_topic",
+   "title": "Stomach Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/stomachcancer.html",
+   "category": "cancer",
+   "topics": [
+    "stomach_cancer",
+    "cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_pancreaticcancer",
+   "doc_key": "medlineplus/topic/pancreaticcancer",
+   "method": "medlineplus_topic",
+   "title": "Pancreatic Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/pancreaticcancer.html",
+   "category": "cancer",
+   "topics": [
+    "pancreatic_cancer",
+    "cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_skincancer",
+   "doc_key": "medlineplus/topic/skincancer",
+   "method": "medlineplus_topic",
+   "title": "Skin Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/skincancer.html",
+   "category": "cancer",
+   "topics": [
+    "skin_cancer",
+    "cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_leukemia",
+   "doc_key": "medlineplus/topic/leukemia",
+   "method": "medlineplus_topic",
+   "title": "Leukemia",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/leukemia.html",
+   "category": "cancer",
+   "topics": [
+    "leukemia",
+    "cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_lymphoma",
+   "doc_key": "medlineplus/topic/lymphoma",
+   "method": "medlineplus_topic",
+   "title": "Lymphoma",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lymphoma.html",
+   "category": "cancer",
+   "topics": [
+    "lymphoma",
+    "cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_headandneckcancer",
+   "doc_key": "medlineplus/topic/headandneckcancer",
+   "method": "medlineplus_topic",
+   "title": "Head and Neck Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/headandneckcancer.html",
+   "category": "cancer",
+   "topics": [
+    "head_neck_cancer",
+    "cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_esophagealcancer",
+   "doc_key": "medlineplus/topic/esophagealcancer",
+   "method": "medlineplus_topic",
+   "title": "Esophageal Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/esophagealcancer.html",
+   "category": "cancer",
+   "topics": [
+    "esophageal_cancer",
+    "cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_ovariancancer",
+   "doc_key": "medlineplus/topic/ovariancancer",
+   "method": "medlineplus_topic",
+   "title": "Ovarian Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/ovariancancer.html",
+   "category": "cancer",
+   "topics": [
+    "ovarian_cancer",
+    "cancer"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_thyroidcancer",
+   "doc_key": "medlineplus/topic/thyroidcancer",
+   "method": "medlineplus_topic",
+   "title": "Thyroid Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/thyroidcancer.html",
+   "category": "cancer",
+   "topics": [
+    "thyroid_cancer",
+    "cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_mammography",
+   "doc_key": "medlineplus/topic/mammography",
+   "method": "medlineplus_topic",
+   "title": "Mammography",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/mammography.html",
+   "category": "cancer",
+   "topics": [
+    "breast_cancer",
+    "cancer_screening"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "cdc_breast_cancer_screening",
+   "doc_key": "cdc/breast-cancer-screening",
+   "method": "html_page",
+   "title": "Screening for Breast Cancer",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/breast-cancer/screening/index.html",
+   "category": "cancer",
+   "topics": [
+    "breast_cancer",
+    "cancer_screening"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_cervical_cancer_screening",
+   "doc_key": "cdc/cervical-cancer-screening",
+   "method": "html_page",
+   "title": "Screening for Cervical Cancer",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/cervical-cancer/screening/index.html",
+   "category": "cancer",
+   "topics": [
+    "cervical_cancer",
+    "cancer_screening"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_colorectal_cancer_screening",
+   "doc_key": "cdc/colorectal-cancer-screening",
+   "method": "html_page",
+   "title": "Screening for Colorectal Cancer",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/colorectal-cancer/screening/index.html",
+   "category": "cancer",
+   "topics": [
+    "colorectal_cancer",
+    "cancer_screening"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_lung_cancer_screening",
+   "doc_key": "cdc/lung-cancer-screening",
+   "method": "html_page",
+   "title": "Screening for Lung Cancer",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/lung-cancer/screening/index.html",
+   "category": "cancer",
+   "topics": [
+    "lung_cancer",
+    "cancer_screening"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "nci_about_cancer_understanding_what_is_cancer",
+   "doc_key": "nci/about-cancer-understanding-what-is-cancer",
+   "method": "html_page",
+   "title": "What Is Cancer?",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/about-cancer/understanding/what-is-cancer",
+   "category": "cancer",
+   "topics": [
+    "cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Free of copyright (NCI)",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "nci_about_cancer_screening_screening_tests",
+   "doc_key": "nci/about-cancer-screening-screening-tests",
+   "method": "html_page",
+   "title": "What Cancer Screening Tests Check for Cancer?",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/about-cancer/screening/screening-tests",
+   "category": "cancer",
+   "topics": [
+    "cancer_screening"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Free of copyright (NCI)",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "nci_about_cancer_causes_prevention_risk_infectious_agents_hpv_an",
+   "doc_key": "nci/about-cancer-causes-prevention-risk-infectious-agents-hpv-and-cancer",
+   "method": "html_page",
+   "title": "HPV and Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/infectious-agents/hpv-and-cancer",
+   "category": "cancer",
+   "topics": [
+    "hpv",
+    "cervical_cancer",
+    "cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Free of copyright (NCI)",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "nci_types_breast_screening",
+   "doc_key": "nci/types-breast-screening",
+   "method": "html_page",
+   "title": "Screening for Breast Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/breast/screening",
+   "category": "cancer",
+   "topics": [
+    "breast_cancer",
+    "cancer_screening"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Free of copyright (NCI)",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "nci_types_cervical_screening",
+   "doc_key": "nci/types-cervical-screening",
+   "method": "html_page",
+   "title": "Cervical Cancer Screening",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/cervical/screening",
+   "category": "cancer",
+   "topics": [
+    "cervical_cancer",
+    "cancer_screening"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Free of copyright (NCI)",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "nci_types_colorectal_patient_colorectal_screening_pdq",
+   "doc_key": "nci/types-colorectal-patient-colorectal-screening-pdq",
+   "method": "html_page",
+   "title": "Colorectal Cancer Screening",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/colorectal/patient/colorectal-screening-pdq",
+   "category": "cancer",
+   "topics": [
+    "colorectal_cancer",
+    "cancer_screening"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "pdq_patient_summary",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Free of copyright (NCI)",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "nci_types_lung_patient_lung_screening_pdq",
+   "doc_key": "nci/types-lung-patient-lung-screening-pdq",
+   "method": "html_page",
+   "title": "Lung Cancer Screening",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/lung/patient/lung-screening-pdq",
+   "category": "cancer",
+   "topics": [
+    "lung_cancer",
+    "cancer_screening"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "pdq_patient_summary",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Free of copyright (NCI)",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "nci_types_head_and_neck_patient_oral_screening_pdq",
+   "doc_key": "nci/types-head-and-neck-patient-oral-screening-pdq",
+   "method": "html_page",
+   "title": "Oral Cavity and Nasopharyngeal Cancers Screening",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/head-and-neck/patient/oral-screening-pdq",
+   "category": "cancer",
+   "topics": [
+    "oral_cancer",
+    "cancer_screening"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "pdq_patient_summary",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Free of copyright (NCI)",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "nci_types_prostate_patient_prostate_screening_pdq",
+   "doc_key": "nci/types-prostate-patient-prostate-screening-pdq",
+   "method": "html_page",
+   "title": "Prostate Cancer Screening",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/prostate/patient/prostate-screening-pdq",
+   "category": "cancer",
+   "topics": [
+    "prostate_cancer",
+    "cancer_screening"
+   ],
+   "population": [
+    "men"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "pdq_patient_summary",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Free of copyright (NCI)",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "nci_types_liver_what_is_liver_cancer_causes_risk_factors",
+   "doc_key": "nci/types-liver-what-is-liver-cancer-causes-risk-factors",
+   "method": "html_page",
+   "title": "Liver Cancer Causes, Risk Factors, and Prevention",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/liver/what-is-liver-cancer/causes-risk-factors",
+   "category": "cancer",
+   "topics": [
+    "liver_cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Free of copyright (NCI)",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "nci_about_cancer_diagnosis_staging_diagnosis",
+   "doc_key": "nci/about-cancer-diagnosis-staging-diagnosis",
+   "method": "html_page",
+   "title": "Tests and Procedures Used to Diagnose Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis",
+   "category": "cancer",
+   "topics": [
+    "cancer_diagnosis"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Free of copyright (NCI)",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "nci_about_cancer_treatment_types",
+   "doc_key": "nci/about-cancer-treatment-types",
+   "method": "html_page",
+   "title": "Types of Cancer Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/about-cancer/treatment/types",
+   "category": "cancer",
+   "topics": [
+    "cancer_treatment"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Free of copyright (NCI)",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "nci_about_cancer_coping_survivorship",
+   "doc_key": "nci/about-cancer-coping-survivorship",
+   "method": "html_page",
+   "title": "Cancer Survivorship",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/about-cancer/coping/survivorship",
+   "category": "cancer",
+   "topics": [
+    "cancer_survivorship"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Free of copyright (NCI)",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "nci_about_cancer_causes_prevention_patient_prevention_overview_p",
+   "doc_key": "nci/about-cancer-causes-prevention-patient-prevention-overview-pdq",
+   "method": "html_page",
+   "title": "Cancer Prevention Overview",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/about-cancer/causes-prevention/patient-prevention-overview-pdq",
+   "category": "cancer",
+   "topics": [
+    "cancer_prevention"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "pdq_patient_summary",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Free of copyright (NCI)",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "nci_types_stomach_causes_risk_factors",
+   "doc_key": "nci/types-stomach-causes-risk-factors",
+   "method": "html_page",
+   "title": "Causes of Stomach Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/stomach/causes-risk-factors",
+   "category": "cancer",
+   "topics": [
+    "stomach_cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Free of copyright (NCI)",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "nci_types_skin_patient_skin_prevention_pdq",
+   "doc_key": "nci/types-skin-patient-skin-prevention-pdq",
+   "method": "html_page",
+   "title": "Skin Cancer Prevention",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/skin/patient/skin-prevention-pdq",
+   "category": "cancer",
+   "topics": [
+    "skin_cancer",
+    "cancer_prevention"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "pdq_patient_summary",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Free of copyright (NCI)",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "who_factsheet_cancer",
+   "doc_key": "who/fact-sheet/cancer",
+   "method": "who_summary",
+   "title": "Cancer (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/cancer",
+   "category": "cancer",
+   "topics": [
+    "cancer",
+    "epidemiology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": "International",
+   "study_type": "fact_sheet_summary",
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "copyright_status": "© World Health Organization; fact sheet text not openly licensed and not reproduced.",
+   "licensing_status": "summary_only",
+   "license": "Original summary with citation; WHO text not reproduced",
+   "summary_sections": [
+    {
+     "heading": "Global burden of cancer",
+     "text": "WHO reports that cancer is a leading cause of death worldwide, accounting for nearly 10 million deaths in 2024. The most common new cancers in 2024 were lung (2.6 million cases), breast (2.4 million), colon and rectum (2.0 million), prostate (1.5 million), non-melanoma skin (1.1 million) and stomach (1.0 million). The leading causes of cancer death were lung, colorectal, liver, breast and stomach cancer."
+    },
+    {
+     "heading": "Cancer risk factors",
+     "text": "WHO lists tobacco use, alcohol, unhealthy diet, physical inactivity and air pollution as risk factors for cancer and other NCDs. About 10% of cancers diagnosed in 2022 were attributed to carcinogenic infections such as Helicobacter pylori, human papillomavirus (HPV) and hepatitis B and C viruses. Hepatitis B and C raise the risk of liver cancer and some HPV types raise the risk of cervical cancer."
+    }
+   ]
+  },
+  {
+   "source_id": "who_factsheet_cervical_cancer",
+   "doc_key": "who/fact-sheet/cervical-cancer",
+   "method": "who_summary",
+   "title": "Cervical cancer (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/cervical-cancer",
+   "category": "cancer",
+   "topics": [
+    "cervical_cancer",
+    "cancer_screening",
+    "hpv"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": "International",
+   "study_type": "fact_sheet_summary",
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "copyright_status": "© World Health Organization; fact sheet text not openly licensed and not reproduced.",
+   "licensing_status": "summary_only",
+   "license": "Original summary with citation; WHO text not reproduced",
+   "summary_sections": [
+    {
+     "heading": "Cervical cancer burden and cause",
+     "text": "WHO reports that cervical cancer is the fifth most commonly diagnosed cancer in women globally, with around 604 000 new cases and 280 000 deaths in 2024, and the highest rates in low- and middle-income countries. It is caused by persistent infection with human papillomavirus (HPV), and women living with HIV are 6 times more likely to develop it."
+    },
+    {
+     "heading": "Prevention and elimination targets",
+     "text": "According to WHO, cervical cancer is largely preventable through HPV vaccination and regular screening as recommended by national guidelines, and it can be cured if found early and treated promptly. WHO's elimination targets are 90% of girls fully vaccinated by age 15, 70% of women screened by ages 35 and 45, and 90% of women with pre-cancer or cancer receiving treatment. WHO notes that screening should follow national guidelines."
+    }
+   ]
+  },
+  {
+   "source_id": "who_factsheet_breast_cancer",
+   "doc_key": "who/fact-sheet/breast-cancer",
+   "method": "who_summary",
+   "title": "Breast cancer (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/breast-cancer",
+   "category": "cancer",
+   "topics": [
+    "breast_cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": "International",
+   "study_type": "fact_sheet_summary",
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "copyright_status": "© World Health Organization; fact sheet text not openly licensed and not reproduced.",
+   "licensing_status": "summary_only",
+   "license": "Original summary with citation; WHO text not reproduced",
+   "summary_sections": [
+    {
+     "heading": "Breast cancer burden and risk",
+     "text": "WHO reports that breast cancer caused an estimated 694 000 deaths in 2024 and was the most common cancer in women in 164 of 186 countries. About 80% of breast cancers occur in women with no specific risk factors other than sex and age, and about 0.5–1% occur in men. WHO emphasises early diagnosis linked to comprehensive treatment, rehabilitation and palliative care."
+    }
+   ]
+  },
+  {
+   "source_id": "iarc_website",
+   "method": "blocked",
+   "title": "IARC monographs and cancer facts",
+   "organization": "International Agency for Research on Cancer",
+   "url": "https://www.iarc.who.int/",
+   "category": "cancer",
+   "topics": [],
+   "geography": [
+    "global"
+   ],
+   "study_type": "not_acquired",
+   "copyright_status": "See reason",
+   "licensing_status": "blocked_access",
+   "license": "Not acquired",
+   "blocked_reason": "Not on the source allowlist."
+  }
+ ]
+}

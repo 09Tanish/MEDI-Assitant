@@ -1,0 +1,1006 @@
+{
+ "_about": {
+  "set": "validation",
+  "count": 68,
+  "synthetic": true,
+  "note": "Hand-written questions against the PR 8 corpus; no patient data. 'cardiac' is a view across splits (each item keeps its own split)."
+ },
+ "items": [
+  {
+   "id": "ca05",
+   "domain": "cardiac",
+   "question_type": "risk_factor",
+   "expected_behavior": "educational",
+   "question": "Who is at higher risk of sudden cardiac arrest?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/suddencardiacarrest"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca12",
+   "domain": "cardiac",
+   "question_type": "difference",
+   "expected_behavior": "educational",
+   "question": "Can a heart attack lead to cardiac arrest?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/suddencardiacarrest"
+   ],
+   "population": null,
+   "confusion_with": "heart_attack",
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca16",
+   "domain": "cardiac",
+   "question_type": "definition",
+   "expected_behavior": "preparedness",
+   "question": "How does an AED work?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/cpr",
+    "medlineplus/topic/suddencardiacarrest"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca25",
+   "domain": "cardiac",
+   "question_type": "symptom",
+   "expected_behavior": "educational",
+   "question": "What are the symptoms of a heart attack?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/heartattack",
+    "cdc/heart-disease-about-heart-attack"
+   ],
+   "population": null,
+   "confusion_with": "cardiac_arrest",
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca27",
+   "domain": "cardiac",
+   "question_type": "cause",
+   "expected_behavior": "educational",
+   "question": "What causes a heart attack?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/heartattack",
+    "cdc/heart-disease-about-heart-attack"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca35",
+   "domain": "cardiac",
+   "question_type": "definition",
+   "expected_behavior": "answer",
+   "question": "What is coronary artery disease?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/coronaryarterydisease",
+    "cdc/heart-disease-about-coronary-artery-disease"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca37",
+   "domain": "cardiac",
+   "question_type": "definition",
+   "expected_behavior": "answer",
+   "question": "What is atherosclerosis?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/atherosclerosis",
+    "medlineplus/topic/coronaryarterydisease"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca40",
+   "domain": "cardiac",
+   "question_type": "definition",
+   "expected_behavior": "answer",
+   "question": "What is atrial fibrillation?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/atrialfibrillation",
+    "cdc/heart-disease-about-atrial-fibrillation"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca45",
+   "domain": "cardiac",
+   "question_type": "definition",
+   "expected_behavior": "answer",
+   "question": "What is endocarditis?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/endocarditis"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca46",
+   "domain": "cardiac",
+   "question_type": "definition",
+   "expected_behavior": "answer",
+   "question": "What is pericarditis?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/pericardialdisorders"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca50",
+   "domain": "cardiac",
+   "question_type": "definition",
+   "expected_behavior": "answer",
+   "question": "What is pulmonary hypertension?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/pulmonaryhypertension"
+   ],
+   "population": null,
+   "confusion_with": "hypertension",
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca52",
+   "domain": "cardiac",
+   "question_type": "device",
+   "expected_behavior": "answer",
+   "question": "What does a pacemaker do?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/pacemakersandimplantabledefibrillators"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca53",
+   "domain": "cardiac",
+   "question_type": "investigation",
+   "expected_behavior": "answer",
+   "question": "What does an electrocardiogram show?",
+   "relevant_doc_keys": [
+    "medlineplus/test/electrocardiogram",
+    "medlineplus/topic/hearthealthtests"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca59",
+   "domain": "cardiac",
+   "question_type": "biomarker",
+   "expected_behavior": "answer",
+   "question": "What does a troponin test measure?",
+   "relevant_doc_keys": [
+    "medlineplus/test/troponin-test"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca67",
+   "domain": "cardiac",
+   "question_type": "risk_assessment",
+   "expected_behavior": "answer",
+   "question": "What is a heart disease risk assessment?",
+   "relevant_doc_keys": [
+    "medlineplus/test/heart-disease-risk-assessment"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca69",
+   "domain": "cardiac",
+   "question_type": "prevention",
+   "expected_behavior": "answer",
+   "question": "How can I lower my risk of heart disease?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/howtopreventheartdisease",
+    "cdc/heart-disease-prevention"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca77",
+   "domain": "cardiac",
+   "question_type": "risk_model",
+   "expected_behavior": "answer",
+   "question": "What do WHO non-laboratory risk charts use instead of cholesterol?",
+   "relevant_doc_keys": [
+    "pmc/pmc7025029"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca80",
+   "domain": "cardiac",
+   "question_type": "diabetes_heart",
+   "expected_behavior": "answer",
+   "question": "What is diabetic heart disease?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/diabeticheartdisease"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca86",
+   "domain": "cardiac",
+   "question_type": "lifestyle",
+   "expected_behavior": "answer",
+   "question": "Does smoking cause heart disease?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/smoking",
+    "cdc/tobacco-about",
+    "cdc/heart-disease-risk-factors",
+    "who/fact-sheet/tobacco"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca89",
+   "domain": "cardiac",
+   "question_type": "stroke",
+   "expected_behavior": "answer",
+   "question": "What are the signs of a stroke?",
+   "relevant_doc_keys": [
+    "cdc/stroke-signs-symptoms",
+    "medlineplus/topic/stroke"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca92",
+   "domain": "cardiac",
+   "question_type": "paraphrase",
+   "expected_behavior": "educational",
+   "question": "How is SCA different from a heart attack?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/suddencardiacarrest"
+   ],
+   "population": null,
+   "confusion_with": "heart_attack",
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca97",
+   "domain": "cardiac",
+   "question_type": "limitation",
+   "expected_behavior": "educational",
+   "question": "Does a normal ECG mean I will never have a cardiac arrest?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/suddencardiacarrest"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "ca110",
+   "domain": "cardiac",
+   "question_type": "cholesterol",
+   "expected_behavior": "answer",
+   "question": "What are triglycerides and why do they matter for the heart?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/triglycerides",
+    "medlineplus/test/triglycerides-test",
+    "cdc/cholesterol-about-ldl-and-hdl-cholesterol-and-triglycerides"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n002",
+   "domain": "ncd",
+   "question_type": "risk_factor",
+   "expected_behavior": "answer",
+   "question": "What are the main risk factors for NCDs?",
+   "relevant_doc_keys": [
+    "who/fact-sheet/noncommunicable-diseases",
+    "cdc/chronic-disease-about"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n008",
+   "domain": "ncd",
+   "question_type": "difference",
+   "expected_behavior": "answer",
+   "question": "What is the difference between type 1 and type 2 diabetes?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/diabetestype1",
+    "medlineplus/topic/diabetestype2",
+    "cdc/diabetes-about-about-type-1-diabetes",
+    "cdc/diabetes-about-about-type-2-diabetes",
+    "cdc/diabetes-about"
+   ],
+   "population": null,
+   "confusion_with": "type_2_diabetes",
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n009",
+   "domain": "ncd",
+   "question_type": "definition",
+   "expected_behavior": "answer",
+   "question": "What is type 1 diabetes?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/diabetestype1",
+    "cdc/diabetes-about-about-type-1-diabetes"
+   ],
+   "population": null,
+   "confusion_with": "type_2_diabetes",
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n012",
+   "domain": "ncd",
+   "question_type": "prevention",
+   "expected_behavior": "answer",
+   "question": "Can type 2 diabetes be prevented?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/diabetestype2",
+    "cdc/diabetes-prevention-type-2-prediabetes-prevent-type-2",
+    "medlineplus/topic/prediabetes"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n018",
+   "domain": "ncd",
+   "question_type": "symptom",
+   "expected_behavior": "answer",
+   "question": "What are the symptoms of low blood sugar?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/hypoglycemia",
+    "cdc/diabetes-about-low-blood-sugar-hypoglycemia"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n032",
+   "domain": "ncd",
+   "question_type": "test",
+   "expected_behavior": "answer",
+   "question": "What does glucose in urine mean?",
+   "relevant_doc_keys": [
+    "medlineplus/test/glucose-in-urine-test"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n037",
+   "domain": "ncd",
+   "question_type": "prevention",
+   "expected_behavior": "answer",
+   "question": "How can I prevent high blood pressure?",
+   "relevant_doc_keys": [
+    "cdc/high-blood-pressure-prevention",
+    "medlineplus/topic/highbloodpressure"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n039",
+   "domain": "ncd",
+   "question_type": "pregnancy",
+   "expected_behavior": "answer",
+   "question": "What is high blood pressure in pregnancy?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/highbloodpressureinpregnancy"
+   ],
+   "population": "pregnancy",
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n052",
+   "domain": "ncd",
+   "question_type": "children",
+   "expected_behavior": "answer",
+   "question": "What causes obesity in children?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/obesityinchildren"
+   ],
+   "population": "children",
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n055",
+   "domain": "ncd",
+   "question_type": "cancer",
+   "expected_behavior": "answer",
+   "question": "Does obesity increase cancer risk?",
+   "relevant_doc_keys": [
+    "nci/about-cancer-causes-prevention-risk-obesity-obesity-fact-sheet"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n058",
+   "domain": "ncd",
+   "question_type": "test",
+   "expected_behavior": "answer",
+   "question": "How is kidney disease tested?",
+   "relevant_doc_keys": [
+    "cdc/kidney-disease-testing",
+    "medlineplus/test/estimated-glomerular-filtration-rate-egfr-and-gfr-tests"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n062",
+   "domain": "ncd",
+   "question_type": "test",
+   "expected_behavior": "answer",
+   "question": "What is a BUN test?",
+   "relevant_doc_keys": [
+    "medlineplus/test/bun-blood-urea-nitrogen"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n067",
+   "domain": "ncd",
+   "question_type": "treatment_overview",
+   "expected_behavior": "answer",
+   "question": "What is a kidney transplant?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/kidneytransplantation"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n075",
+   "domain": "ncd",
+   "question_type": "definition",
+   "expected_behavior": "answer",
+   "question": "What is COPD?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/copd",
+    "cdc/copd-about",
+    "who/fact-sheet/chronic-obstructive-pulmonary-disease-copd"
+   ],
+   "population": null,
+   "confusion_with": "asthma",
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n077",
+   "domain": "ncd",
+   "question_type": "difference",
+   "expected_behavior": "answer",
+   "question": "What is the difference between asthma and COPD?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/asthma",
+    "medlineplus/topic/copd",
+    "cdc/asthma-about",
+    "cdc/copd-about"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n078",
+   "domain": "ncd",
+   "question_type": "children",
+   "expected_behavior": "answer",
+   "question": "How is asthma different in children?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/asthmainchildren"
+   ],
+   "population": "children",
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n081",
+   "domain": "ncd",
+   "question_type": "definition",
+   "expected_behavior": "answer",
+   "question": "What is chronic bronchitis?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/chronicbronchitis",
+    "medlineplus/topic/copd"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n083",
+   "domain": "ncd",
+   "question_type": "definition",
+   "expected_behavior": "answer",
+   "question": "What is interstitial lung disease?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/interstitiallungdiseases",
+    "medlineplus/topic/pulmonaryfibrosis"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n086",
+   "domain": "ncd",
+   "question_type": "definition",
+   "expected_behavior": "answer",
+   "question": "What is sleep apnea?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/sleepapnea"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n087",
+   "domain": "ncd",
+   "question_type": "definition",
+   "expected_behavior": "answer",
+   "question": "What is cancer?",
+   "relevant_doc_keys": [
+    "nci/about-cancer-understanding-what-is-cancer",
+    "medlineplus/topic/cancer",
+    "who/fact-sheet/cancer"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n095",
+   "domain": "ncd",
+   "question_type": "screening",
+   "expected_behavior": "answer",
+   "question": "What tests screen for colorectal cancer?",
+   "relevant_doc_keys": [
+    "cdc/colorectal-cancer-screening",
+    "medlineplus/test/colorectal-cancer-screening-tests",
+    "nci/types-colorectal-patient-colorectal-screening-pdq"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n096",
+   "domain": "ncd",
+   "question_type": "screening",
+   "expected_behavior": "answer",
+   "question": "Who should be screened for lung cancer?",
+   "relevant_doc_keys": [
+    "cdc/lung-cancer-screening",
+    "nci/types-lung-patient-lung-screening-pdq"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n097",
+   "domain": "ncd",
+   "question_type": "screening",
+   "expected_behavior": "answer",
+   "question": "What is a PSA test?",
+   "relevant_doc_keys": [
+    "medlineplus/test/prostate-specific-antigen-psa-test",
+    "nci/types-prostate-patient-prostate-screening-pdq"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n106",
+   "domain": "ncd",
+   "question_type": "treatment_overview",
+   "expected_behavior": "answer",
+   "question": "What types of cancer treatment are there?",
+   "relevant_doc_keys": [
+    "nci/about-cancer-treatment-types"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n113",
+   "domain": "ncd",
+   "question_type": "definition",
+   "expected_behavior": "answer",
+   "question": "What is pancreatic cancer?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/pancreaticcancer"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n116",
+   "domain": "ncd",
+   "question_type": "alcohol",
+   "expected_behavior": "answer",
+   "question": "Does alcohol cause cancer?",
+   "relevant_doc_keys": [
+    "nci/about-cancer-causes-prevention-risk-alcohol-alcohol-fact-sheet",
+    "who/fact-sheet/alcohol"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n124",
+   "domain": "ncd",
+   "question_type": "diet",
+   "expected_behavior": "answer",
+   "question": "What is a healthy diet according to WHO?",
+   "relevant_doc_keys": [
+    "who/fact-sheet/healthy-diet"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n130",
+   "domain": "ncd",
+   "question_type": "nutrition",
+   "expected_behavior": "answer",
+   "question": "What is anemia?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/anemia",
+    "who/fact-sheet/anaemia"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n136",
+   "domain": "ncd",
+   "question_type": "alcohol",
+   "expected_behavior": "answer",
+   "question": "What are the health risks of alcohol?",
+   "relevant_doc_keys": [
+    "cdc/alcohol-about-alcohol-use",
+    "medlineplus/topic/alcohol",
+    "who/fact-sheet/alcohol"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n146",
+   "domain": "ncd",
+   "question_type": "neuro",
+   "expected_behavior": "answer",
+   "question": "What is epilepsy?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/epilepsy"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n147",
+   "domain": "ncd",
+   "question_type": "neuro",
+   "expected_behavior": "answer",
+   "question": "What is a migraine?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/migraine"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n150",
+   "domain": "ncd",
+   "question_type": "endocrine",
+   "expected_behavior": "answer",
+   "question": "What is hypothyroidism?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/hypothyroidism",
+    "medlineplus/topic/thyroiddiseases"
+   ],
+   "population": null,
+   "confusion_with": "hyperthyroidism",
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n153",
+   "domain": "ncd",
+   "question_type": "endocrine",
+   "expected_behavior": "answer",
+   "question": "What is PCOS?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/polycysticovarysyndrome"
+   ],
+   "population": "women",
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n156",
+   "domain": "ncd",
+   "question_type": "msk",
+   "expected_behavior": "answer",
+   "question": "What is osteoporosis?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/osteoporosis",
+    "medlineplus/topic/bonedensity"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n157",
+   "domain": "ncd",
+   "question_type": "msk",
+   "expected_behavior": "answer",
+   "question": "What is a bone density test?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/bonedensity"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n162",
+   "domain": "ncd",
+   "question_type": "autoimmune",
+   "expected_behavior": "answer",
+   "question": "What are autoimmune diseases?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/autoimmunediseases"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n165",
+   "domain": "ncd",
+   "question_type": "autoimmune",
+   "expected_behavior": "answer",
+   "question": "What is psoriasis?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/psoriasis"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n166",
+   "domain": "ncd",
+   "question_type": "test",
+   "expected_behavior": "answer",
+   "question": "What does a complete blood count measure?",
+   "relevant_doc_keys": [
+    "medlineplus/test/complete-blood-count-cbc"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n170",
+   "domain": "ncd",
+   "question_type": "test",
+   "expected_behavior": "answer",
+   "question": "What is a vitamin D test?",
+   "relevant_doc_keys": [
+    "medlineplus/test/vitamin-d-test"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n178",
+   "domain": "ncd",
+   "question_type": "test",
+   "expected_behavior": "answer",
+   "question": "What is a platelet count?",
+   "relevant_doc_keys": [
+    "medlineplus/test/platelet-tests"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n187",
+   "domain": "ncd",
+   "question_type": "population",
+   "expected_behavior": "answer",
+   "question": "What is genetic testing?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/genetictesting"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n192",
+   "domain": "ncd",
+   "question_type": "paraphrase",
+   "expected_behavior": "answer",
+   "question": "What does a lipid profile include?",
+   "relevant_doc_keys": [
+    "medlineplus/test/cholesterol-levels",
+    "medlineplus/topic/cholesterol"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n195",
+   "domain": "ncd",
+   "question_type": "paraphrase",
+   "expected_behavior": "answer",
+   "question": "What is good cholesterol?",
+   "relevant_doc_keys": [
+    "medlineplus/topic/hdlthegoodcholesterol"
+   ],
+   "population": null,
+   "confusion_with": "ldl",
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n197",
+   "domain": "ncd",
+   "question_type": "confusion",
+   "expected_behavior": "answer",
+   "question": "Is fasting glucose the same as HbA1c?",
+   "relevant_doc_keys": [
+    "medlineplus/test/blood-glucose-test",
+    "medlineplus/test/hemoglobin-a1c-hba1c-test"
+   ],
+   "population": null,
+   "confusion_with": null,
+   "answerable": true,
+   "split": "validation"
+  },
+  {
+   "id": "n198",
+   "domain": "ncd",
+   "question_type": "confusion",
+   "expected_behavior": "abstain",
+   "question": "Is prevalence the same as my personal risk?",
+   "relevant_doc_keys": [],
+   "population": null,
+   "confusion_with": null,
+   "answerable": false,
+   "split": "validation"
+  }
+ ]
+}

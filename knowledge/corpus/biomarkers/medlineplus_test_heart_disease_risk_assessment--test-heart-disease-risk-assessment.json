@@ -1,0 +1,65 @@
+{
+ "metadata": {
+  "category": "biomarkers",
+  "doc_key": "medlineplus/test/heart-disease-risk-assessment",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://medlineplus.gov/lab-tests/heart-disease-risk-assessment/",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "medlineplus_test_heart_disease_risk_assessment",
+   "source_sha256": "3181be5a1eb6a0643f8feca197186cf10184cfc16ba70a14311830a5b1a08c04",
+   "topics": [
+    "cvd_risk_assessment",
+    "cholesterol",
+    "panel_cardiac"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+  "organization": "MedlinePlus (US National Library of Medicine)",
+  "publication_date": null,
+  "source_url": "https://medlineplus.gov/lab-tests/heart-disease-risk-assessment/",
+  "title": "Heart Disease Risk Assessment"
+ },
+ "sections": [
+  {
+   "heading": "What is a heart disease risk assessment?",
+   "text": "Heart disease is the leading cause of death in the United States. A heart disease risk assessment, or cardiovascular disease (CVD) risk assessment, is a screening tool that measures your risk of heart disease or CVD. Heart disease and CVD are related, but they are not the same thing:\nCVD is the term for all diseases that affect the heart and blood vessels.\nHeart disease is a type of CVD. It is the term for a variety of conditions that affect the heart's structure and function, including coronary artery disease (the most common type), heart attack, heat failure, and heart valve diseases.\nThere are various screening tools that can check your heart disease risk, but they are meant to be used before you have a heart problem. You can complete a heart risk assessment online or at your health care provider's office. The risk assessment includes questions about certain risk factors, including your age, family history, and lifestyle habits such as diet and exercise. It then calculates your risk of developing heart disease in the future. Even if you feel healthy now, the assessment can show if you need to take steps to prevent or reduce your chances of developing heart disease later.\nOther names: cardiovascular disease assessment, CVD risk factors assessment, heart disease risk calculator, ASCVD risk calculator"
+  },
+  {
+   "heading": "What is it used for?",
+   "text": "Most heart disease risk assessments check how likely it is that you will develop heart disease in the next 10 years. Some also evaluate your 30-year or lifetime risk."
+  },
+  {
+   "heading": "Why do I need a heart disease risk assessment?",
+   "text": "Most of the assessments can be helpful if you are 40 to 75 years old and do not have heart disease. If you are younger than 40, there are a few new assessments that your provider may use if you have a family history of heart disease or certain CVD risk factors."
+  },
+  {
+   "heading": "What happens during a heart disease risk assessment?",
+   "text": "There are different types of heart disease risk assessments. These screening tools each include general questions about your health and possible risk factors for heart disease. Some common heart disease risk assessments include:\nASCVD Risk Calculator. This tool helps predict your 10-year or lifetime risk of atherosclerotic cardiovascular disease (ASCVD). ASCVD refers to conditions caused by atherosclerosis, which develops when plaque (fatty deposits) build up inside your arteries. The buildup can block blood flow and may lead to heart attack or stroke.\nACC/AHA Cardiovascular Risk Calculator. This is a shorter version of the ASCVD Risk Calculator. Both make suggestions to improve your risk score.\nPooled Cohort Equation (PCE). This is an updated version of the ASCVD Risk Calculator, which estimates the 10-year risk of heart attack and/or stroke for people ages 30 to 79.\nPredicting Risk of Cardiovascular Disease Events (PREVENT) Calculator. This new tool considers other health conditions to estimate the risk of heart attack, stroke, and heart failure for people ages 30 to 79. It is used to estimate your 10- and 30-year risk.\nReynolds Risk Score. This test was originally developed for women, but now they have a test that can be used for men. It estimates the 10-year risk of having a heart attack, stroke, or death related to heart disease for people ages 45 to 80. It is only used if you don't have diabetes.\nYou can choose and complete a test online, or your health care provider may tell you which one might be best for you and/or review the questions with you. Your assessment may include questions about some or all of the following:\nAge\nYour sex\nHeight and weight\nBlood pressure\nCholesterol levels\nWhether you smoke or have smoked in the past\nWhether you have diabetes\nActivity level\nDiet\nFamily history of heart conditions"
+  },
+  {
+   "heading": "Will I need to do anything to prepare for the test?",
+   "text": "You don't need any special preparations for a heart disease risk assessment."
+  },
+  {
+   "heading": "Are there any risks to the test?",
+   "text": "There is no risk in taking a questionnaire."
+  },
+  {
+   "heading": "What do the results mean?",
+   "text": "Heart disease risk assessment results are calculated based on data from clinical studies on heart disease. Your answers will be compared with patient data from these studies. Your results will be given as a percentage.\nA lower percentage means you have less risk of developing heart disease.\nA higher percentage means you have a greater risk. If your percentage is high, your provider may recommend steps to lower your risk.\nSome risk factors, such as age and family history, can't be controlled. But you can take steps to lower your risk for some factors, for example by:\nEating a healthy diet\nGetting regular physical activity\nLimiting alcohol use\nQuitting smoking.\nManaging stress and health conditions such as diabetes, high blood pressure, or high cholesterol\nThese steps can benefit all adults.\nIf you are at a high risk of heart disease, your provider may also recommend medicines. These medicines may be used to treat health conditions which raise your risk or to help prevent certain heart diseases: They may include:\nMedicines to lower cholesterol, such as statins.\nBlood pressure medicines, also called antihypertensives\nBlood thinners, which may help prevent heart attacks and strokes. This may include taking a daily aspirin. But aspirin therapy has some risks and is only recommended for people with certain risk factors for heart disease. Talk to your provider about the risks and benefits before you start taking a daily aspirin.\nIf you have questions about your results, talk to your provider."
+  },
+  {
+   "heading": "Is there anything else I need to know about a heart disease risk assessment?",
+   "text": "Depending on the results of your assessment, your provider may order additional tests including:\nCholesterol levels, a test that measures cholesterol levels in your blood\nElectrocardiogram, a test that measures electrical signals in your heart\nStress test, a test that measures how well your heart handles physical activity"
+  }
+ ]
+}

@@ -1,0 +1,892 @@
+{
+ "_about": "PreventVital evidence register input (PR 8). Records describe sources; they never carry review or approval. Acquired content starts as pending_review and is approved only by a clinician through the review endpoint.",
+ "sources": [
+  {
+   "source_id": "medlineplus_topic_diabetes",
+   "doc_key": "medlineplus/topic/diabetes",
+   "method": "medlineplus_topic",
+   "title": "Diabetes",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabetes.html",
+   "category": "diabetes",
+   "topics": [
+    "diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_diabetestype1",
+   "doc_key": "medlineplus/topic/diabetestype1",
+   "method": "medlineplus_topic",
+   "title": "Diabetes Type 1",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabetestype1.html",
+   "category": "diabetes",
+   "topics": [
+    "type_1_diabetes",
+    "diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_diabetestype2",
+   "doc_key": "medlineplus/topic/diabetestype2",
+   "method": "medlineplus_topic",
+   "title": "Diabetes Type 2",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabetestype2.html",
+   "category": "diabetes",
+   "topics": [
+    "type_2_diabetes",
+    "diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_prediabetes",
+   "doc_key": "medlineplus/topic/prediabetes",
+   "method": "medlineplus_topic",
+   "title": "Prediabetes",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/prediabetes.html",
+   "category": "diabetes",
+   "topics": [
+    "prediabetes",
+    "diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_diabetesandpregnancy",
+   "doc_key": "medlineplus/topic/diabetesandpregnancy",
+   "method": "medlineplus_topic",
+   "title": "Diabetes and Pregnancy",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabetesandpregnancy.html",
+   "category": "diabetes",
+   "topics": [
+    "gestational_diabetes",
+    "diabetes",
+    "pregnancy"
+   ],
+   "population": [
+    "pregnancy"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_hypoglycemia",
+   "doc_key": "medlineplus/topic/hypoglycemia",
+   "method": "medlineplus_topic",
+   "title": "Hypoglycemia",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/hypoglycemia.html",
+   "category": "diabetes",
+   "topics": [
+    "hypoglycemia",
+    "diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_hyperglycemia",
+   "doc_key": "medlineplus/topic/hyperglycemia",
+   "method": "medlineplus_topic",
+   "title": "Hyperglycemia",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/hyperglycemia.html",
+   "category": "diabetes",
+   "topics": [
+    "hyperglycemia",
+    "diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_diabetesandkidneydisease",
+   "doc_key": "medlineplus/topic/diabetesandkidneydisease",
+   "method": "medlineplus_topic",
+   "title": "Diabetes and Kidney Disease",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabetesandkidneydisease.html",
+   "category": "diabetes",
+   "topics": [
+    "diabetic_kidney_disease",
+    "chronic_kidney_disease",
+    "diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_diabeticnerveproblems",
+   "doc_key": "medlineplus/topic/diabeticnerveproblems",
+   "method": "medlineplus_topic",
+   "title": "Diabetic Nerve Problems",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabeticnerveproblems.html",
+   "category": "diabetes",
+   "topics": [
+    "diabetic_neuropathy",
+    "diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_diabeticeyeproblems",
+   "doc_key": "medlineplus/topic/diabeticeyeproblems",
+   "method": "medlineplus_topic",
+   "title": "Diabetic Eye Problems",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabeticeyeproblems.html",
+   "category": "diabetes",
+   "topics": [
+    "diabetic_retinopathy",
+    "diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_diabeticheartdisease",
+   "doc_key": "medlineplus/topic/diabeticheartdisease",
+   "method": "medlineplus_topic",
+   "title": "Diabetic Heart Disease",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabeticheartdisease.html",
+   "category": "diabetes",
+   "topics": [
+    "diabetes_cardiovascular",
+    "diabetes",
+    "heart_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_diabetescomplications",
+   "doc_key": "medlineplus/topic/diabetescomplications",
+   "method": "medlineplus_topic",
+   "title": "Diabetes Complications",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabetescomplications.html",
+   "category": "diabetes",
+   "topics": [
+    "diabetes_complications",
+    "diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_diabetesinchildrenandteens",
+   "doc_key": "medlineplus/topic/diabetesinchildrenandteens",
+   "method": "medlineplus_topic",
+   "title": "Diabetes in Children and Teens",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabetesinchildrenandteens.html",
+   "category": "diabetes",
+   "topics": [
+    "diabetes"
+   ],
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_metabolicsyndrome",
+   "doc_key": "medlineplus/topic/metabolicsyndrome",
+   "method": "medlineplus_topic",
+   "title": "Metabolic Syndrome",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/metabolicsyndrome.html",
+   "category": "diabetes",
+   "topics": [
+    "metabolic_syndrome",
+    "insulin_resistance"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "cdc_diabetes_about",
+   "doc_key": "cdc/diabetes-about",
+   "method": "html_page",
+   "title": "Diabetes Basics",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/diabetes/about/index.html",
+   "category": "diabetes",
+   "topics": [
+    "diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_diabetes_prevention_type_2_prediabetes_prevent_type_2",
+   "doc_key": "cdc/diabetes-prevention-type-2-prediabetes-prevent-type-2",
+   "method": "html_page",
+   "title": "Prediabetes – Your Chance to Prevent Type 2 Diabetes",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/diabetes/prevention-type-2/prediabetes-prevent-type-2.html",
+   "category": "diabetes",
+   "topics": [
+    "prediabetes",
+    "type_2_diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_diabetes_about_about_type_1_diabetes",
+   "doc_key": "cdc/diabetes-about-about-type-1-diabetes",
+   "method": "html_page",
+   "title": "Type 1 Diabetes",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/diabetes/about/about-type-1-diabetes.html",
+   "category": "diabetes",
+   "topics": [
+    "type_1_diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_diabetes_about_about_type_2_diabetes",
+   "doc_key": "cdc/diabetes-about-about-type-2-diabetes",
+   "method": "html_page",
+   "title": "Type 2 Diabetes",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+   "category": "diabetes",
+   "topics": [
+    "type_2_diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_diabetes_about_gestational_diabetes",
+   "doc_key": "cdc/diabetes-about-gestational-diabetes",
+   "method": "html_page",
+   "title": "Gestational Diabetes",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/diabetes/about/gestational-diabetes.html",
+   "category": "diabetes",
+   "topics": [
+    "gestational_diabetes",
+    "pregnancy"
+   ],
+   "population": [
+    "pregnancy"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_diabetes_diabetes_complications_diabetes_and_your_heart",
+   "doc_key": "cdc/diabetes-diabetes-complications-diabetes-and-your-heart",
+   "method": "html_page",
+   "title": "Diabetes and Your Heart",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/diabetes/diabetes-complications/diabetes-and-your-heart.html",
+   "category": "diabetes",
+   "topics": [
+    "diabetes_cardiovascular",
+    "heart_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_diabetes_diabetes_testing_prediabetes_a1c_test",
+   "doc_key": "cdc/diabetes-diabetes-testing-prediabetes-a1c-test",
+   "method": "html_page",
+   "title": "A1C Test for Diabetes and Prediabetes",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/diabetes/diabetes-testing/prediabetes-a1c-test.html",
+   "category": "diabetes",
+   "topics": [
+    "hba1c",
+    "prediabetes",
+    "diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_diabetes_about_low_blood_sugar_hypoglycemia",
+   "doc_key": "cdc/diabetes-about-low-blood-sugar-hypoglycemia",
+   "method": "html_page",
+   "title": "Low Blood Sugar (Hypoglycemia)",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/diabetes/about/low-blood-sugar-hypoglycemia.html",
+   "category": "diabetes",
+   "topics": [
+    "hypoglycemia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "who_factsheet_diabetes",
+   "doc_key": "who/fact-sheet/diabetes",
+   "method": "who_summary",
+   "title": "Diabetes (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+   "category": "diabetes",
+   "topics": [
+    "diabetes",
+    "epidemiology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": "International",
+   "study_type": "fact_sheet_summary",
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "copyright_status": "© World Health Organization; fact sheet text not openly licensed and not reproduced.",
+   "licensing_status": "summary_only",
+   "license": "Original summary with citation; WHO text not reproduced",
+   "summary_sections": [
+    {
+     "heading": "Global burden of diabetes",
+     "text": "WHO reports that the number of people living with diabetes rose from 200 million in 1990 to 830 million in 2022, with prevalence rising faster in low- and middle-income countries. More than half of people with diabetes were not taking medication for it in 2022. In 2023, diabetes and diabetes-related kidney disease caused around 2.4 million deaths, and around 10% of cardiovascular deaths were caused by high blood glucose."
+    },
+    {
+     "heading": "Complications and prevention",
+     "text": "According to WHO, diabetes can cause blindness, kidney failure, heart attacks, stroke and lower-limb amputation. A healthy diet, regular physical activity, keeping a healthy body weight and avoiding tobacco can prevent or delay type 2 diabetes. Diabetes can be treated, and its consequences avoided through regular screening for complications and timely treatment."
+    }
+   ]
+  },
+  {
+   "source_id": "pubmed_32699774",
+   "method": "pubmed_metadata",
+   "title": "RSSDI-ESI Clinical Practice Recommendations for the Management of Type 2 Diabetes Mellitus 2020",
+   "organization": "Indian journal of endocrinology and metabolism",
+   "authors": [
+    "Chawla R",
+    "Madhu SV",
+    "Makkar BM",
+    "Ghosh S",
+    "et al."
+   ],
+   "journal": "Indian journal of endocrinology and metabolism",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32699774/",
+   "doi": "10.4103/ijem.IJEM_225_20",
+   "pmid": "32699774",
+   "pmcid": "PMC7328526",
+   "publication_date": "2020-01",
+   "category": "diabetes",
+   "topics": [
+    "type_2_diabetes"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": null,
+   "study_type": "clinical_practice_guideline",
+   "clinical_applicability": "Indian clinical practice recommendations for type 2 diabetes (clinician use).",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it.",
+    "Licence CC BY-NC-SA does not permit PreventVital to store the text; metadata only."
+   ],
+   "copyright_status": "PMC licence: CC BY-NC-SA",
+   "licensing_status": "blocked_licence",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "pubmed_39651986",
+   "method": "pubmed_metadata",
+   "title": "2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes-2025",
+   "organization": "Diabetes care",
+   "authors": [
+    "American Diabetes Association Professional Practice Committee"
+   ],
+   "journal": "Diabetes care",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39651986/",
+   "doi": "10.2337/dc25-S002",
+   "pmid": "39651986",
+   "pmcid": "PMC11635041",
+   "publication_date": "2025-01-01",
+   "category": "diabetes",
+   "topics": [
+    "diabetes",
+    "diabetes_diagnosis"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": null,
+   "study_type": "clinical_practice_guideline",
+   "clinical_applicability": "ADA diagnosis and classification of diabetes (clinician use).",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "Publisher copyright; not in the PMC Open Access subset",
+   "licensing_status": "metadata_only",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "ada_website",
+   "method": "blocked",
+   "title": "American Diabetes Association patient information",
+   "organization": "American Diabetes Association",
+   "url": "https://diabetes.org/",
+   "category": "diabetes",
+   "topics": [],
+   "geography": [
+    "united_states"
+   ],
+   "study_type": "not_acquired",
+   "copyright_status": "See reason",
+   "licensing_status": "blocked_access",
+   "license": "Not acquired",
+   "blocked_reason": "Not on the source allowlist."
+  },
+  {
+   "source_id": "rssdi_website",
+   "method": "blocked",
+   "title": "RSSDI guidance",
+   "organization": "Research Society for the Study of Diabetes in India",
+   "url": "https://rssdi.in/",
+   "category": "diabetes",
+   "topics": [],
+   "geography": [
+    "india"
+   ],
+   "study_type": "not_acquired",
+   "copyright_status": "See reason",
+   "licensing_status": "blocked_access",
+   "license": "Not acquired",
+   "blocked_reason": "Not on the allowlist; RSSDI-ESI 2020 recorded through PubMed (CC BY-NC-SA: metadata only)."
+  }
+ ]
+}

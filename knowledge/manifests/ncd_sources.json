@@ -1,0 +1,182 @@
+{
+ "_about": "PreventVital evidence register input (PR 8). Records describe sources; they never carry review or approval. Acquired content starts as pending_review and is approved only by a clinician through the review endpoint.",
+ "sources": [
+  {
+   "source_id": "cdc_chronic_disease_about",
+   "doc_key": "cdc/chronic-disease-about",
+   "method": "html_page",
+   "title": "About Chronic Diseases",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/chronic-disease/about/index.html",
+   "category": "ncd",
+   "topics": [
+    "ncd",
+    "chronic_disease",
+    "ncd_risk_factors"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "who_factsheet_noncommunicable_diseases",
+   "doc_key": "who/fact-sheet/noncommunicable-diseases",
+   "method": "who_summary",
+   "title": "Noncommunicable diseases (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/noncommunicable-diseases",
+   "category": "ncd",
+   "topics": [
+    "ncd",
+    "ncd_risk_factors",
+    "epidemiology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": "International",
+   "study_type": "fact_sheet_summary",
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "copyright_status": "© World Health Organization; fact sheet text not openly licensed and not reproduced.",
+   "licensing_status": "summary_only",
+   "license": "Original summary with citation; WHO text not reproduced",
+   "summary_sections": [
+    {
+     "heading": "What noncommunicable diseases are",
+     "text": "WHO describes noncommunicable diseases (NCDs) as long-lasting conditions that arise from a mix of genetic, physiological, behavioural, environmental, social, economic and commercial factors. WHO reports that cardiovascular diseases account for the largest share of NCD deaths (20 million in 2023), followed by cancers (nearly 10 million), chronic respiratory diseases (4.5 million) and diabetes (2.4 million, including kidney disease deaths caused by diabetes)."
+    },
+    {
+     "heading": "Premature deaths from NCDs",
+     "text": "According to WHO, 18 million NCD deaths each year happen before age 70, more than all other causes of death combined in that age group. The risk of dying early from an NCD is higher in low- and middle-income countries than in high-income countries. The Sustainable Development Goals aim to cut premature NCD mortality (dying between ages 30 and 70 from one of the four main NCDs) by one third by 2030; WHO reports that this risk fell only from 18% in 2015 to 17% in 2023, which is too slow to meet the target."
+    },
+    {
+     "heading": "Metabolic risk factors",
+     "text": "WHO lists four metabolic changes driven by behavioural risk factors that raise NCD risk: high blood pressure, overweight or obesity, high blood glucose and abnormal blood lipids such as high cholesterol. High blood pressure is the leading metabolic risk factor for NCD deaths, contributing to 25% of them, followed by high blood glucose."
+    },
+    {
+     "heading": "Prevention and control",
+     "text": "WHO states that reducing modifiable risk factors is central to NCD control and that cost-effective measures exist for governments. Managing NCDs includes detection, screening, treatment and access to palliative care, and WHO notes that essential NCD interventions can be delivered through primary health care."
+    }
+   ]
+  },
+  {
+   "source_id": "pubmed_30264707",
+   "method": "pubmed_metadata",
+   "title": "NCD Countdown 2030: worldwide trends in non-communicable disease mortality and progress towards Sustainable Development Goal target 3.4",
+   "organization": "Lancet (London, England)",
+   "authors": [
+    "NCD Countdown 2030 collaborators"
+   ],
+   "journal": "Lancet (London, England)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30264707/",
+   "doi": "10.1016/S0140-6736(18)31992-5",
+   "pmid": "30264707",
+   "pmcid": null,
+   "publication_date": "2018-09-22",
+   "category": "ncd",
+   "topics": [
+    "ncd",
+    "epidemiology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": null,
+   "study_type": "global_analysis",
+   "clinical_applicability": "Worldwide NCD mortality trends against SDG target 3.4.",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "Publisher copyright; not in the PMC Open Access subset",
+   "licensing_status": "metadata_only",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "nice_guidelines",
+   "method": "blocked",
+   "title": "NICE guidelines",
+   "organization": "National Institute for Health and Care Excellence",
+   "url": "https://www.nice.org.uk/",
+   "category": "ncd",
+   "topics": [],
+   "geography": [
+    "united_kingdom"
+   ],
+   "study_type": "not_acquired",
+   "copyright_status": "See reason",
+   "licensing_status": "blocked_access",
+   "license": "Not acquired",
+   "blocked_reason": "Not on the source allowlist; NICE content has its own reuse licence."
+  },
+  {
+   "source_id": "cochrane_reviews",
+   "method": "blocked",
+   "title": "Cochrane systematic reviews",
+   "organization": "Cochrane",
+   "url": "https://www.cochrane.org/",
+   "category": "ncd",
+   "topics": [],
+   "geography": [
+    "global"
+   ],
+   "study_type": "not_acquired",
+   "copyright_status": "See reason",
+   "licensing_status": "blocked_licence",
+   "license": "Not acquired",
+   "blocked_reason": "Not on the allowlist; reviews are copyrighted. Individual open-access reviews could be added via PMC."
+  },
+  {
+   "source_id": "nhs_conditions",
+   "method": "blocked",
+   "title": "NHS health A to Z",
+   "organization": "NHS (England)",
+   "url": "https://www.nhs.uk/",
+   "category": "ncd",
+   "topics": [],
+   "geography": [
+    "united_kingdom"
+   ],
+   "study_type": "not_acquired",
+   "copyright_status": "See reason",
+   "licensing_status": "blocked_licence",
+   "license": "Not acquired",
+   "blocked_reason": "Reachable, but reuse terms for NHS website content were not verified in this PR, so nothing was stored."
+  }
+ ]
+}

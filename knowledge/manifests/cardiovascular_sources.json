@@ -1,0 +1,1753 @@
+{
+ "_about": "PreventVital evidence register input (PR 8). Records describe sources; they never carry review or approval. Acquired content starts as pending_review and is approved only by a clinician through the review endpoint.",
+ "sources": [
+  {
+   "source_id": "medlineplus_topic_heartdiseases",
+   "doc_key": "medlineplus/topic/heartdiseases",
+   "method": "medlineplus_topic",
+   "title": "Heart Diseases",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/heartdiseases.html",
+   "category": "cardiovascular",
+   "topics": [
+    "heart_disease",
+    "cvd"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_coronaryarterydisease",
+   "doc_key": "medlineplus/topic/coronaryarterydisease",
+   "method": "medlineplus_topic",
+   "title": "Coronary Artery Disease",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/coronaryarterydisease.html",
+   "category": "cardiovascular",
+   "topics": [
+    "coronary_artery_disease",
+    "atherosclerosis"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_heartattack",
+   "doc_key": "medlineplus/topic/heartattack",
+   "method": "medlineplus_topic",
+   "title": "Heart Attack",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/heartattack.html",
+   "category": "cardiovascular",
+   "topics": [
+    "heart_attack",
+    "acute_coronary_syndrome"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_chestpain",
+   "doc_key": "medlineplus/topic/chestpain",
+   "method": "medlineplus_topic",
+   "title": "Chest Pain",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/chestpain.html",
+   "category": "cardiovascular",
+   "topics": [
+    "chest_pain",
+    "angina"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_heartfailure",
+   "doc_key": "medlineplus/topic/heartfailure",
+   "method": "medlineplus_topic",
+   "title": "Heart Failure",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/heartfailure.html",
+   "category": "cardiovascular",
+   "topics": [
+    "heart_failure"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_arrhythmia",
+   "doc_key": "medlineplus/topic/arrhythmia",
+   "method": "medlineplus_topic",
+   "title": "Arrhythmia",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/arrhythmia.html",
+   "category": "cardiovascular",
+   "topics": [
+    "arrhythmia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_atrialfibrillation",
+   "doc_key": "medlineplus/topic/atrialfibrillation",
+   "method": "medlineplus_topic",
+   "title": "Atrial Fibrillation",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/atrialfibrillation.html",
+   "category": "cardiovascular",
+   "topics": [
+    "atrial_fibrillation",
+    "arrhythmia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_cardiomyopathy",
+   "doc_key": "medlineplus/topic/cardiomyopathy",
+   "method": "medlineplus_topic",
+   "title": "Cardiomyopathy",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/cardiomyopathy.html",
+   "category": "cardiovascular",
+   "topics": [
+    "cardiomyopathy"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_congenitalheartdefects",
+   "doc_key": "medlineplus/topic/congenitalheartdefects",
+   "method": "medlineplus_topic",
+   "title": "Congenital Heart Defects",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/congenitalheartdefects.html",
+   "category": "cardiovascular",
+   "topics": [
+    "congenital_heart_disease"
+   ],
+   "population": [
+    "children",
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_heartvalvediseases",
+   "doc_key": "medlineplus/topic/heartvalvediseases",
+   "method": "medlineplus_topic",
+   "title": "Heart Valve Diseases",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/heartvalvediseases.html",
+   "category": "cardiovascular",
+   "topics": [
+    "valvular_heart_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_peripheralarterialdisease",
+   "doc_key": "medlineplus/topic/peripheralarterialdisease",
+   "method": "medlineplus_topic",
+   "title": "Peripheral Arterial Disease",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/peripheralarterialdisease.html",
+   "category": "cardiovascular",
+   "topics": [
+    "peripheral_arterial_disease",
+    "atherosclerosis"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_aorticaneurysm",
+   "doc_key": "medlineplus/topic/aorticaneurysm",
+   "method": "medlineplus_topic",
+   "title": "Aortic Aneurysm",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/aorticaneurysm.html",
+   "category": "cardiovascular",
+   "topics": [
+    "aortic_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_pericardialdisorders",
+   "doc_key": "medlineplus/topic/pericardialdisorders",
+   "method": "medlineplus_topic",
+   "title": "Pericardial Disorders",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/pericardialdisorders.html",
+   "category": "cardiovascular",
+   "topics": [
+    "pericarditis"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_atherosclerosis",
+   "doc_key": "medlineplus/topic/atherosclerosis",
+   "method": "medlineplus_topic",
+   "title": "Atherosclerosis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/atherosclerosis.html",
+   "category": "cardiovascular",
+   "topics": [
+    "atherosclerosis"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_pulmonaryhypertension",
+   "doc_key": "medlineplus/topic/pulmonaryhypertension",
+   "method": "medlineplus_topic",
+   "title": "Pulmonary Hypertension",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/pulmonaryhypertension.html",
+   "category": "cardiovascular",
+   "topics": [
+    "pulmonary_hypertension"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_cardiacrehabilitation",
+   "doc_key": "medlineplus/topic/cardiacrehabilitation",
+   "method": "medlineplus_topic",
+   "title": "Cardiac Rehabilitation",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/cardiacrehabilitation.html",
+   "category": "cardiovascular",
+   "topics": [
+    "cardiac_rehabilitation"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_hearthealthtests",
+   "doc_key": "medlineplus/topic/hearthealthtests",
+   "method": "medlineplus_topic",
+   "title": "Heart Health Tests",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/hearthealthtests.html",
+   "category": "cardiovascular",
+   "topics": [
+    "cardiac_investigations"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_heartdiseaseinwomen",
+   "doc_key": "medlineplus/topic/heartdiseaseinwomen",
+   "method": "medlineplus_topic",
+   "title": "Heart Disease in Women",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/heartdiseaseinwomen.html",
+   "category": "cardiovascular",
+   "topics": [
+    "heart_disease"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_endocarditis",
+   "doc_key": "medlineplus/topic/endocarditis",
+   "method": "medlineplus_topic",
+   "title": "Endocarditis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/endocarditis.html",
+   "category": "cardiovascular",
+   "topics": [
+    "endocarditis"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_pacemakersandimplantabledefibrillators",
+   "doc_key": "medlineplus/topic/pacemakersandimplantabledefibrillators",
+   "method": "medlineplus_topic",
+   "title": "Pacemakers and Implantable Defibrillators",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/pacemakersandimplantabledefibrillators.html",
+   "category": "cardiovascular",
+   "topics": [
+    "arrhythmia",
+    "cardiac_devices"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_highbloodpressure",
+   "doc_key": "medlineplus/topic/highbloodpressure",
+   "method": "medlineplus_topic",
+   "title": "High Blood Pressure",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/highbloodpressure.html",
+   "category": "hypertension",
+   "topics": [
+    "hypertension",
+    "blood_pressure"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_highbloodpressureinpregnancy",
+   "doc_key": "medlineplus/topic/highbloodpressureinpregnancy",
+   "method": "medlineplus_topic",
+   "title": "High Blood Pressure in Pregnancy",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/highbloodpressureinpregnancy.html",
+   "category": "hypertension",
+   "topics": [
+    "hypertension",
+    "pregnancy"
+   ],
+   "population": [
+    "pregnancy"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_lowbloodpressure",
+   "doc_key": "medlineplus/topic/lowbloodpressure",
+   "method": "medlineplus_topic",
+   "title": "Low Blood Pressure",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lowbloodpressure.html",
+   "category": "hypertension",
+   "topics": [
+    "hypotension",
+    "blood_pressure"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_cholesterol",
+   "doc_key": "medlineplus/topic/cholesterol",
+   "method": "medlineplus_topic",
+   "title": "Cholesterol",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/cholesterol.html",
+   "category": "dyslipidemia",
+   "topics": [
+    "cholesterol",
+    "dyslipidemia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_triglycerides",
+   "doc_key": "medlineplus/topic/triglycerides",
+   "method": "medlineplus_topic",
+   "title": "Triglycerides",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/triglycerides.html",
+   "category": "dyslipidemia",
+   "topics": [
+    "triglycerides",
+    "dyslipidemia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_ldlthebadcholesterol",
+   "doc_key": "medlineplus/topic/ldlthebadcholesterol",
+   "method": "medlineplus_topic",
+   "title": "LDL: The \"Bad\" Cholesterol",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/ldlthebadcholesterol.html",
+   "category": "dyslipidemia",
+   "topics": [
+    "ldl",
+    "cholesterol"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_hdlthegoodcholesterol",
+   "doc_key": "medlineplus/topic/hdlthegoodcholesterol",
+   "method": "medlineplus_topic",
+   "title": "HDL: The \"Good\" Cholesterol",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/hdlthegoodcholesterol.html",
+   "category": "dyslipidemia",
+   "topics": [
+    "hdl",
+    "cholesterol"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_obesity",
+   "doc_key": "medlineplus/topic/obesity",
+   "method": "medlineplus_topic",
+   "title": "Obesity",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/obesity.html",
+   "category": "dyslipidemia",
+   "topics": [
+    "obesity"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_obesityinchildren",
+   "doc_key": "medlineplus/topic/obesityinchildren",
+   "method": "medlineplus_topic",
+   "title": "Obesity in Children",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/obesityinchildren.html",
+   "category": "dyslipidemia",
+   "topics": [
+    "obesity"
+   ],
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_weightcontrol",
+   "doc_key": "medlineplus/topic/weightcontrol",
+   "method": "medlineplus_topic",
+   "title": "Weight Control",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/weightcontrol.html",
+   "category": "dyslipidemia",
+   "topics": [
+    "weight_management",
+    "obesity"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "cdc_heart_disease_about_heart_attack",
+   "doc_key": "cdc/heart-disease-about-heart-attack",
+   "method": "html_page",
+   "title": "About Heart Attack Symptoms, Risk, and Recovery",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/heart-disease/about/heart-attack.html",
+   "category": "cardiovascular",
+   "topics": [
+    "heart_attack"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_heart_disease_about_coronary_artery_disease",
+   "doc_key": "cdc/heart-disease-about-coronary-artery-disease",
+   "method": "html_page",
+   "title": "About Coronary Artery Disease (CAD)",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/heart-disease/about/coronary-artery-disease.html",
+   "category": "cardiovascular",
+   "topics": [
+    "coronary_artery_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_heart_disease_risk_factors",
+   "doc_key": "cdc/heart-disease-risk-factors",
+   "method": "html_page",
+   "title": "Heart Disease Risk Factors",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/heart-disease/risk-factors/index.html",
+   "category": "cardiovascular",
+   "topics": [
+    "cvd_risk_factors",
+    "heart_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_heart_disease_prevention",
+   "doc_key": "cdc/heart-disease-prevention",
+   "method": "html_page",
+   "title": "Preventing Heart Disease",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/heart-disease/prevention/index.html",
+   "category": "cardiovascular",
+   "topics": [
+    "cvd_prevention",
+    "heart_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_heart_disease_about_atrial_fibrillation",
+   "doc_key": "cdc/heart-disease-about-atrial-fibrillation",
+   "method": "html_page",
+   "title": "About Atrial Fibrillation",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/heart-disease/about/atrial-fibrillation.html",
+   "category": "cardiovascular",
+   "topics": [
+    "atrial_fibrillation",
+    "arrhythmia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_heart_disease_about_heart_failure",
+   "doc_key": "cdc/heart-disease-about-heart-failure",
+   "method": "html_page",
+   "title": "About Heart Failure",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/heart-disease/about/heart-failure.html",
+   "category": "cardiovascular",
+   "topics": [
+    "heart_failure"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_heart_disease_about_peripheral_arterial_disease",
+   "doc_key": "cdc/heart-disease-about-peripheral-arterial-disease",
+   "method": "html_page",
+   "title": "About Peripheral Arterial Disease (PAD)",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/heart-disease/about/peripheral-arterial-disease.html",
+   "category": "cardiovascular",
+   "topics": [
+    "peripheral_arterial_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_heart_disease_about_cardiomyopathy",
+   "doc_key": "cdc/heart-disease-about-cardiomyopathy",
+   "method": "html_page",
+   "title": "About Cardiomyopathy",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/heart-disease/about/cardiomyopathy.html",
+   "category": "cardiovascular",
+   "topics": [
+    "cardiomyopathy"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_high_blood_pressure_about",
+   "doc_key": "cdc/high-blood-pressure-about",
+   "method": "html_page",
+   "title": "About High Blood Pressure",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/high-blood-pressure/about/index.html",
+   "category": "hypertension",
+   "topics": [
+    "hypertension"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_high_blood_pressure_risk_factors",
+   "doc_key": "cdc/high-blood-pressure-risk-factors",
+   "method": "html_page",
+   "title": "High Blood Pressure Risk Factors",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/high-blood-pressure/risk-factors/index.html",
+   "category": "hypertension",
+   "topics": [
+    "hypertension",
+    "cvd_risk_factors"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_high_blood_pressure_prevention",
+   "doc_key": "cdc/high-blood-pressure-prevention",
+   "method": "html_page",
+   "title": "Preventing High Blood Pressure",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/high-blood-pressure/prevention/index.html",
+   "category": "hypertension",
+   "topics": [
+    "hypertension",
+    "cvd_prevention"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_cholesterol_about",
+   "doc_key": "cdc/cholesterol-about",
+   "method": "html_page",
+   "title": "About Cholesterol",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/cholesterol/about/index.html",
+   "category": "dyslipidemia",
+   "topics": [
+    "cholesterol"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_cholesterol_about_ldl_and_hdl_cholesterol_and_triglycerides",
+   "doc_key": "cdc/cholesterol-about-ldl-and-hdl-cholesterol-and-triglycerides",
+   "method": "html_page",
+   "title": "LDL and HDL Cholesterol and Triglycerides",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/cholesterol/about/ldl-and-hdl-cholesterol-and-triglycerides.html",
+   "category": "dyslipidemia",
+   "topics": [
+    "ldl",
+    "hdl",
+    "triglycerides",
+    "cholesterol"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_obesity_adult_obesity_facts",
+   "doc_key": "cdc/obesity-adult-obesity-facts",
+   "method": "html_page",
+   "title": "Adult Obesity Facts",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/obesity/adult-obesity-facts/index.html",
+   "category": "dyslipidemia",
+   "topics": [
+    "obesity"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "nci_about_cancer_causes_prevention_risk_obesity_obesity_fact_she",
+   "doc_key": "nci/about-cancer-causes-prevention-risk-obesity-obesity-fact-sheet",
+   "method": "html_page",
+   "title": "Obesity and Cancer Fact Sheet",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/obesity/obesity-fact-sheet",
+   "category": "dyslipidemia",
+   "topics": [
+    "obesity",
+    "cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Free of copyright (NCI)",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "who_factsheet_cardiovascular_diseases_cvds",
+   "doc_key": "who/fact-sheet/cardiovascular-diseases-cvds",
+   "method": "who_summary",
+   "title": "Cardiovascular diseases (CVDs) (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)",
+   "category": "cardiovascular",
+   "topics": [
+    "cvd",
+    "heart_attack",
+    "stroke",
+    "epidemiology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": "International",
+   "study_type": "fact_sheet_summary",
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "copyright_status": "© World Health Organization; fact sheet text not openly licensed and not reproduced.",
+   "licensing_status": "summary_only",
+   "license": "Original summary with citation; WHO text not reproduced",
+   "summary_sections": [
+    {
+     "heading": "Global burden of cardiovascular disease",
+     "text": "WHO reports that cardiovascular diseases are the leading cause of death worldwide. An estimated 19.8 million people died from CVDs in 2022, about 32% of all deaths, and 85% of those deaths were due to heart attack and stroke. More than three quarters of CVD deaths occur in low- and middle-income countries. Of the 18 million premature NCD deaths (under age 70) in 2021, at least 38% were caused by CVDs."
+    },
+    {
+     "heading": "Preventing cardiovascular disease",
+     "text": "WHO states that most cardiovascular diseases can be prevented by addressing behavioural and environmental risk factors: tobacco use, unhealthy diet (including excess salt, sugar and fats) and obesity, physical inactivity, harmful use of alcohol and air pollution. WHO also stresses detecting cardiovascular disease as early as possible so that counselling and medicines can begin."
+    }
+   ]
+  },
+  {
+   "source_id": "who_factsheet_hypertension",
+   "doc_key": "who/fact-sheet/hypertension",
+   "method": "who_summary",
+   "title": "Hypertension (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension",
+   "category": "hypertension",
+   "topics": [
+    "hypertension",
+    "epidemiology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": "International",
+   "study_type": "fact_sheet_summary",
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "copyright_status": "© World Health Organization; fact sheet text not openly licensed and not reproduced.",
+   "licensing_status": "summary_only",
+   "license": "Original summary with citation; WHO text not reproduced",
+   "summary_sections": [
+    {
+     "heading": "Global burden of hypertension",
+     "text": "WHO estimates that 1.4 billion adults aged 30–79 years had hypertension in 2024, 33% of people in that age range, and two-thirds of them live in low- and middle-income countries. About 600 million adults with hypertension (44%) do not know they have it, about 630 million (44%) are diagnosed and treated, and about 320 million (23%) have it under control."
+    },
+    {
+     "heading": "Why hypertension matters",
+     "text": "WHO describes hypertension as a major cause of premature death worldwide. One global NCD target is to reduce the prevalence of uncontrolled hypertension by 25% between 2010 and 2025."
+    }
+   ]
+  },
+  {
+   "source_id": "who_factsheet_obesity_and_overweight",
+   "doc_key": "who/fact-sheet/obesity-and-overweight",
+   "method": "who_summary",
+   "title": "Obesity and overweight (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+   "category": "dyslipidemia",
+   "topics": [
+    "obesity",
+    "bmi",
+    "epidemiology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": "International",
+   "study_type": "fact_sheet_summary",
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "copyright_status": "© World Health Organization; fact sheet text not openly licensed and not reproduced.",
+   "licensing_status": "summary_only",
+   "license": "Original summary with citation; WHO text not reproduced",
+   "summary_sections": [
+    {
+     "heading": "Obesity as a chronic disease",
+     "text": "WHO describes obesity as a chronic disease affecting 1.1 billion people worldwide, driven by interacting environmental, social, biological and behavioural factors. Its rise contributes to type 2 diabetes, cardiovascular disease, liver and kidney disease and several cancers."
+    },
+    {
+     "heading": "How WHO defines overweight and obesity in adults",
+     "text": "For adults, WHO defines overweight as a body mass index (BMI) of 25 or more and obesity as a BMI of 30 or more. BMI is calculated from weight and height. WHO uses different, age-specific definitions for children and adolescents, so the adult cut-offs do not apply to children."
+    }
+   ]
+  },
+  {
+   "source_id": "pubmed_35363499",
+   "method": "pubmed_metadata",
+   "title": "2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines",
+   "organization": "Circulation",
+   "authors": [
+    "Heidenreich PA",
+    "Bozkurt B",
+    "Aguilar D",
+    "Allen LA",
+    "et al."
+   ],
+   "journal": "Circulation",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35363499/",
+   "doi": "10.1161/CIR.0000000000001063",
+   "pmid": "35363499",
+   "pmcid": null,
+   "publication_date": "2022-05-03",
+   "category": "cardiovascular",
+   "topics": [
+    "heart_failure"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": null,
+   "study_type": "clinical_practice_guideline",
+   "clinical_applicability": "US heart failure management guideline (clinician use).",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "Publisher copyright; not in the PMC Open Access subset",
+   "licensing_status": "metadata_only",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "pubmed_34458905",
+   "method": "pubmed_metadata",
+   "title": "2021 ESC Guidelines on cardiovascular disease prevention in clinical practice",
+   "organization": "European heart journal",
+   "authors": [
+    "Visseren FLJ",
+    "Mach F",
+    "Smulders YM",
+    "Carballo D",
+    "et al."
+   ],
+   "journal": "European heart journal",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34458905/",
+   "doi": "10.1093/eurheartj/ehab484",
+   "pmid": "34458905",
+   "pmcid": null,
+   "publication_date": "2021-09-07",
+   "category": "cardiovascular",
+   "topics": [
+    "cvd_prevention"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "europe"
+   ],
+   "country": null,
+   "study_type": "clinical_practice_guideline",
+   "clinical_applicability": "European CVD prevention guideline (clinician use).",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "Publisher copyright; not in the PMC Open Access subset",
+   "licensing_status": "metadata_only",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "pubmed_30879355",
+   "method": "pubmed_metadata",
+   "title": "2019 ACC/AHA Guideline on the Primary Prevention of Cardiovascular Disease: A Report of the American College of Cardiology/American Heart Association Task Force on Clinical Practice Guidelines",
+   "organization": "Circulation",
+   "authors": [
+    "Arnett DK",
+    "Blumenthal RS",
+    "Albert MA",
+    "Buroker AB",
+    "et al."
+   ],
+   "journal": "Circulation",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30879355/",
+   "doi": "10.1161/CIR.0000000000000678",
+   "pmid": "30879355",
+   "pmcid": "PMC7734661",
+   "publication_date": "2019-09-10",
+   "category": "cardiovascular",
+   "topics": [
+    "cvd_prevention"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": null,
+   "study_type": "clinical_practice_guideline",
+   "clinical_applicability": "US primary prevention guideline (clinician use).",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "Publisher copyright; not in the PMC Open Access subset",
+   "licensing_status": "metadata_only",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "esc_guidelines_site",
+   "method": "blocked",
+   "title": "ESC clinical practice guidelines",
+   "organization": "European Society of Cardiology",
+   "url": "https://www.escardio.org/",
+   "category": "cardiovascular",
+   "topics": [],
+   "geography": [
+    "europe"
+   ],
+   "study_type": "not_acquired",
+   "copyright_status": "See reason",
+   "licensing_status": "blocked_licence",
+   "license": "Not acquired",
+   "blocked_reason": "Copyrighted; recorded through PubMed metadata only."
+  },
+  {
+   "source_id": "acc_guidelines_site",
+   "method": "blocked",
+   "title": "ACC guidelines",
+   "organization": "American College of Cardiology",
+   "url": "https://www.acc.org/",
+   "category": "cardiovascular",
+   "topics": [],
+   "geography": [
+    "united_states"
+   ],
+   "study_type": "not_acquired",
+   "copyright_status": "See reason",
+   "licensing_status": "blocked_licence",
+   "license": "Not acquired",
+   "blocked_reason": "Copyrighted; recorded through PubMed metadata only."
+  }
+ ]
+}

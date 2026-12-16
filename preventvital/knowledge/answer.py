@@ -99,6 +99,49 @@ def _numbers(text: str) -> set[str]:
     return {n.replace(",", "") for n in _NUMBER.findall(text)}
 
 
+_UNIT_NUM = re.compile(
+    r"(?<![\w.])(\d+(?:[.,]\d+)*)[\s-]*(%|percent|mg/dl|mmol/l|mmhg|mm hg|g/dl|ml/min|kg/m2|kg|years?|yrs?|months?|"
+    r"weeks?|days?|hours?|minutes?|seconds?|times|fold|million|billion|lakh|crore|per cent)\b",
+    re.I,
+)
+_UNIT_CANON = {"percent": "%", "per cent": "%", "yrs": "year", "yr": "year", "mm hg": "mmhg"}
+_NEGATION = re.compile(r"\b(not|no|never|without|cannot|none|neither|nor)\b|n't\b", re.I)
+
+
+def _number_units(text: str) -> set[tuple[str, str]]:
+    out = set()
+    for num, unit in _UNIT_NUM.findall(text):
+        u = unit.lower()
+        u = _UNIT_CANON.get(u, u)
+        out.add((num.replace(",", ""), u.rstrip("s") if u not in ("%", "times") else u))
+    return out
+
+
+def negation_consistent(body: str, cited_text: str) -> bool:
+    """The cited sentence that best matches the claim must have the same polarity (negated or not)."""
+    terms = _terms(body)
+    if not terms:
+        return True
+    best, best_overlap = None, 0.0
+    for sent in split_sentences(cited_text):
+        overlap = len(terms & _terms(sent)) / len(terms)
+        if overlap > best_overlap:
+            best, best_overlap = sent, overlap
+    if best is None:
+        return True
+    return bool(_NEGATION.search(body)) == bool(_NEGATION.search(best))
+
+
+def _populations_supported(body: str, cited_text: str) -> bool:
+    from .terminology import POPULATION_PATTERNS
+
+    for name in ("children", "pregnancy", "older_adults"):
+        pat = re.compile(POPULATION_PATTERNS[name], re.I)
+        if pat.search(body) and not pat.search(cited_text):
+            return False
+    return True
+
+
 def strip_markers(sentence: str) -> str:
     return re.sub(r"\s+([.,;:!?])", r"\1", _MARKER.sub("", sentence)).strip()
 
@@ -122,6 +165,12 @@ class Evidence:
     text: str
     lexical: float | None
     semantic: float | None
+    # PR 8 provenance for display and applicability notes
+    publication_date: str | None = None
+    geography: tuple[str, ...] = ()
+    population: tuple[str, ...] = ()
+    content_kind: str | None = None
+    applicability: tuple[str, ...] = ()
 
 
 @dataclass
@@ -149,6 +198,12 @@ def verify_sentence(sentence: str, evidence: dict[int, Evidence]) -> Verdict:
             return Verdict(False, "unsupported_reference")
     if not _numbers(body) <= _numbers(cited_text):
         return Verdict(False, "unsupported_number")
+    if not _number_units(body) <= _number_units(cited_text):  # PR 8: "10-year" must not come from "10 mg/dL"
+        return Verdict(False, "unsupported_unit")
+    if not negation_consistent(body, cited_text):  # PR 8: "can" must not be drafted from "cannot"
+        return Verdict(False, "negation_mismatch")
+    if not _populations_supported(body, cited_text):  # PR 8: no children/pregnancy claim from adult text
+        return Verdict(False, "unsupported_population")
     terms = _terms(body)
     if not terms:
         return Verdict(False, "no_content")
@@ -169,7 +224,15 @@ def build_prompt(question: str, evidence: list[Evidence]) -> str:
 
 def extractive_answer(question: str, evidence: list[Evidence], max_sentences: int = 3) -> list[dict]:
     """Quote the evidence sentence that best matches the question from each of the top chunks."""
-    q = _terms(question)
+    q = question_terms(question)
+    subject = definition_subject(question)
+    subject_variants = _variants(subject) if subject else []
+
+    def score(sent: str, idx: int) -> tuple:
+        t = _terms(sent)
+        defines = bool(subject_variants) and any(v <= t for v in subject_variants) and bool(_DEFINING.search(sent))
+        return (int(defines), len(q & t), -idx)
+
     out = []
     for e in evidence:
         candidates = [
@@ -177,15 +240,54 @@ def extractive_answer(question: str, evidence: list[Evidence], max_sentences: in
         ]
         if not candidates:
             continue
-        best = max(candidates, key=lambda s: (len(q & _terms(s)), -candidates.index(s)))
+        best = max(candidates, key=lambda s: score(s, candidates.index(s)))
         out.append({"text": best, "citations": [e.n]})
         if len(out) >= max_sentences:
             break
     return out
 
 
+_DEFINITION_Q = re.compile(r"^\s*(?:what|what's|whats)\s+(?:is|are)\s+(?:an?\s+|the\s+)?"
+                           r"(?P<subject>[^?]{2,80}?)\s*\??\s*$",
+                           re.I)
+_DEFINING = re.compile(r"\b(is|are|means|refers to|called|known as)\b", re.I)
+
+
+_SUBJECT_STOP = re.compile(r"\b(for|of|in|to|according|with|by|from|on|about|used|after|before|during|than|vs|versus|"
+                           r"and|or|why|how|when)\b", re.I)
+
+
+def _variants(text: str) -> list[set[str]]:
+    """Term-stem sets for the text as written and with each abbreviation read as each of its meanings."""
+    from .terminology import ABBREVIATIONS
+
+    variants: list[set[str]] = [set()]
+    for tok in re.findall(r"[A-Za-z0-9]+(?:[-'][A-Za-z0-9]+)*", text):
+        key = tok.lower().replace("-", "").replace("'", "")
+        options = [_terms(tok)] + [_terms(m) for m in ABBREVIATIONS.get(key, ())]
+        variants = [v | o for v in variants for o in options][:16]
+    return [v for v in variants if v]
+
+
+def question_terms(question: str) -> set[str]:
+    """Content-term stems of the question with abbreviations read as their meanings (PR 8)."""
+    vs = _variants(question)
+    return set().union(*vs) if vs else set()
+
+
+def definition_subject(question: str) -> str | None:
+    """X in a plain "what is X?" question (short subject, no "used for", "of", "according to" ...)."""
+    m = _DEFINITION_Q.match(question)
+    if not m:
+        return None
+    subject = m.group("subject")
+    if _SUBJECT_STOP.search(subject) or len(content_terms(subject)) > 4:
+        return None
+    return subject
+
+
 def on_topic(question: str, e: Evidence) -> bool:
-    """Subject rule (PR 4): is this chunk about what the question asks?
+    """Subject rule (PR 4, extended in PR 8): is this chunk about what the question asks?
 
     A chunk is usable evidence if the question shares a content term with its document title
     (the document is about the question's subject), or if one of its sentences, read with the
@@ -194,14 +296,47 @@ def on_topic(question: str, e: Evidence) -> bool:
     only mentions the subject in passing, e.g. "Kidney stones or other blockages" listed as a risk
     factor in a UTI leaflet is not an answer to "how are kidney stones treated?". No numeric
     threshold is involved.
+
+    PR 8: abbreviations are read as their meanings ("HTN" -> hypertension), and a definition question
+    ("what is X?") needs X itself: every term of X in the title, or in one sentence that defines something
+    ("... is/are/means/called ..."). "Symptoms of gout" on a uric-acid test page does not define gout, and an
+    anaemia page does not answer "what is sickle cell anaemia?".
     """
-    q = _terms(question)
-    if not q:
+    q_variants = _variants(question)
+    if not q_variants:
         return True
     title = _terms(e.title)
-    if q & title:
+    subject = definition_subject(question)
+    if subject:
+        variants = _variants(subject)
+        if any(v <= title for v in variants):
+            return True
+        return any(
+            any(v <= (_terms(sent) | title) for v in variants) and _DEFINING.search(sent)
+            for sent in split_sentences(e.text)
+        )
+    if any(v & title for v in q_variants):
         return True
-    return any(q <= (_terms(sent) | title) for sent in split_sentences(e.text))
+    return any(any(v <= (_terms(sent) | title) for v in q_variants) for sent in split_sentences(e.text))
+
+
+def unknown_terms(question: str, vocabulary_stems: set[str]) -> list[str]:
+    """Specific question words that appear in no indexed source at all (after abbreviation expansion).
+
+    If a question names something the corpus never mentions ("Brugada", "Mumbai", "dengue"), retrieval can only
+    return passing matches on the other words, so the honest answer is that the sources do not cover it.
+    """
+    from .terminology import ABBREVIATIONS
+
+    out = []
+    for tok in re.findall(r"[A-Za-z]+(?:[-'][A-Za-z]+)*", question):
+        low = tok.lower()
+        if len(low) < 4 or low.replace("-", "") in ABBREVIATIONS:
+            continue
+        for t in content_terms(low):
+            if _stem(t) not in vocabulary_stems and t not in out:
+                out.append(t)
+    return out
 
 
 def _evidence(result: RetrievalResult) -> list[Evidence]:
@@ -220,6 +355,11 @@ def _evidence(result: RetrievalResult) -> list[Evidence]:
             h.record.text,
             h.lexical,
             h.semantic,
+            h.record.publication_date,
+            tuple(h.record.geography),
+            tuple(h.record.population),
+            h.record.content_kind,
+            tuple(getattr(h, "applicability", []) or []),
         )
         for i, h in enumerate(result.hits, start=1)
     ]
@@ -251,7 +391,77 @@ def _citation_view(e: Evidence) -> dict:
         "section": e.section,
         "review_status": e.review_status,
         "excerpt": e.text,
+        "publication_date": e.publication_date,
+        "geography": list(e.geography),
+        "population": list(e.population),
+        "content_kind": e.content_kind,
+        "applicability": list(e.applicability),
     }
+
+
+_INDIA = re.compile(r"\b(india|indian|indians)\b", re.I)
+
+
+def evidence_notes(question: str, cited: list[Evidence]) -> list[str]:
+    """Plain notes about the evidence itself: disagreement between sources, geography and population fit.
+
+    Disagreement is reported, never resolved: PreventVital does not assume the newest or any one source is right.
+    """
+    notes: list[str] = []
+    stmts = []
+    for e in cited:
+        for sent in split_sentences(e.text):
+            units = _number_units(sent)
+            if units:
+                stmts.append((e, _terms(re.sub(r"\d", " ", sent)), units))
+    reported = set()
+    for i, (e1, t1, u1) in enumerate(stmts):
+        for e2, t2, u2 in stmts[i + 1:]:
+            if e1.organization == e2.organization or not t1 or not t2:
+                continue
+            same_topic = len(t1 & t2) / len(t1 | t2) >= 0.6
+            units1, units2 = {u for _n, u in u1}, {u for _n, u in u2}
+            if same_topic and units1 & units2 and u1 != u2:
+                key = tuple(sorted((e1.organization, e2.organization)))
+                if key not in reported:
+                    reported.add(key)
+                    notes.append(f"Sources differ: {e1.organization} ({e1.publication_date or 'date not stated'}) and "
+                                 f"{e2.organization} ({e2.publication_date or 'date not stated'}) give different "
+                                 "figures "
+                                 "for a similar statement. Both are shown; neither is assumed to be correct because it "
+                                 "is newer.")
+    geos = {g for e in cited for g in e.geography}
+    if _INDIA.search(question) and geos and "india" not in geos:
+        notes.append("The sources found are not specific to India (" + ", ".join(sorted(geos)) + "); figures and "
+                     "practices may differ in India.")
+    flags = sorted({a for e in cited for a in e.applicability})
+    if flags:
+        groups = sorted({f.split(":", 1)[1] for f in flags})
+        notes.append("No cited source states that it applies specifically to: " + ", ".join(groups) +
+                     ". Adult or general guidance may not apply; ask a clinician.")
+    return notes
+
+
+EMERGENCY_BANNER = (
+    "If this is happening now (someone has collapsed, is not breathing normally, or has chest pain or stroke "
+    "signs), stop reading and call 112."
+)
+_ARREST_TOPIC = re.compile(r"\b(cardiac arrest|sudden cardiac death|\bsca\b|heart (just )?stop)", re.I)
+_SCORE_TOPIC = re.compile(r"\b(vital score|risk score|my score|blood tests?|cholesterol|sugar|glucose|lab(oratory)? "
+                          r"(tests?|results?)|normal (reports?|results?|tests?))\b", re.I)
+
+
+def topic_notices(question: str) -> list[str]:
+    """Fixed statements about PreventVital's own limits, added for the topics where they matter (not RAG output)."""
+    out = []
+    if _ARREST_TOPIC.search(question):
+        out.append("PreventVital cannot detect or rule out cardiac arrest. Its scores, risk results and routine "
+                   "blood tests do not predict sudden cardiac arrest.")
+        if _SCORE_TOPIC.search(question):
+            out.append("Normal cholesterol, sugar or other routine results describe long-term risk factors; they are "
+                       "not proof that the heart is safe from sudden cardiac arrest, and a Vital Score is never proof "
+                       "of safety.")
+    return out
 
 
 def _base(status: str, started: float, **extra) -> dict:
@@ -278,7 +488,19 @@ def ask(
 
     decision = precheck(bot, question)  # 1. emergency and safety first, before any retrieval
     if decision.status != "ok":
-        return _base(decision.status, started, safety={"reason": decision.reason}, response=decision.response)
+        return _base(decision.status, started, safety={"reason": decision.reason,
+                                                       "emergency_context": decision.emergency_context},
+                     response=decision.response)
+    notices = topic_notices(question)
+
+    def _done(status: str, **extra) -> dict:
+        out = _base(status, started, **extra)
+        if decision.emergency_context == "educational":
+            out["emergency_banner"] = EMERGENCY_BANNER
+        if notices:
+            out["topic_notices"] = notices
+        return out
+
 
     result = svc.search(s, question, mode=mode, top_k=top_k, filters=filters)  # 2.
     retrieval = {
@@ -291,19 +513,26 @@ def ask(
         "latency_ms": round(result.latency_ms, 1),
     }
     if result.insufficient:  # 3.
-        return _base(
+        return _done(
             "insufficient_evidence",
-            started,
             retrieval=retrieval,
             answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]},
         )
 
+    vocab = getattr(svc.retriever(s, result.collection), "vocabulary_stems", None)
+    missing = unknown_terms(question, vocab) if vocab else []
+    if missing:  # 3a. PR 8: the question names something no source mentions
+        retrieval["notes"] = retrieval["notes"] + ["no indexed source mentions: " + ", ".join(missing)]
+        return _done(
+            "insufficient_evidence",
+            retrieval=retrieval,
+            answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]},
+        )
     evidence = [e for e in _evidence(result) if on_topic(question, e)]
     if not evidence:  # 3b. retrieved text mentions the subject only in passing
         retrieval["notes"] = retrieval["notes"] + ["retrieved sources do not address the question's subject"]
-        return _base(
+        return _done(
             "insufficient_evidence",
-            started,
             retrieval=retrieval,
             answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]},
         )
@@ -319,9 +548,8 @@ def ask(
     if not isinstance(provider, NoLLM):  # 4.
         gen = provider.generate(SYSTEM_PROMPT, build_prompt(question, evidence))
         if gen.text and gen.text.strip() == INSUFFICIENT_TOKEN:
-            return _base(
+            return _done(
                 "insufficient_evidence",
-                started,
                 retrieval=retrieval,
                 generation={"provider": provider.name, "mode": "llm", "model_abstained": True},
                 answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]},
@@ -342,9 +570,8 @@ def ask(
     if not sentences:
         sentences = extractive_answer(question, evidence)
     if not sentences:
-        return _base(
+        return _done(
             "insufficient_evidence",
-            started,
             retrieval=retrieval,
             answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]},
         )
@@ -352,22 +579,21 @@ def ask(
     cited_ns = sorted({n for sent in sentences for n in sent["citations"]})
     cited = [by_n[n] for n in cited_ns]
     if not check_citations(s, cited, result.collection):  # 6. never return a citation we cannot back
-        return _base(
+        return _done(
             "insufficient_evidence",
-            started,
             retrieval=retrieval,
             answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]},
             generation={"citation_check": "failed"},
         )
     unreviewed = result.collection != "approved"
-    return _base(
+    return _done(
         "answered",
-        started,
         retrieval=retrieval,
         unreviewed=unreviewed,
         notice=UNREVIEWED_NOTICE if unreviewed else None,
         answer={"sentences": sentences},
         citations=[_citation_view(e) for e in cited],
+        evidence_notes=evidence_notes(question, cited),
         generation={
             "provider": provider.name,
             "mode": gen_mode,

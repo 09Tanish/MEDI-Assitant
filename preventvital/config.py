@@ -90,6 +90,7 @@ class BaseConfig:
     # Unreviewed (pending_review) documents live in a separate development-only collection.
     # Production NEVER answers from it, whatever this says (enforced in load_config).
     KNOWLEDGE_ALLOW_UNREVIEWED = False
+    KNOWLEDGE_DEFAULT_MODE = "hybrid"           # hybrid | lexical | semantic | topic (PR 8 topic-aware hybrid)
     KNOWLEDGE_TOP_K = 4                         # evidence chunks given to the answer step
     KNOWLEDGE_CANDIDATES = 20                   # candidates per retriever before fusion
     KNOWLEDGE_RRF_K = 60                        # reciprocal-rank-fusion constant

@@ -1,0 +1,41 @@
+{
+ "metadata": {
+  "category": "dyslipidemia",
+  "doc_key": "who/fact-sheet/obesity-and-overweight",
+  "extra": {
+   "content_kind": "original_summary",
+   "final_url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+   "flagged_sections": [],
+   "geography": [
+    "global"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "who_factsheet_obesity_and_overweight",
+   "source_sha256": "b2fb013dbc304f4d1793d0b47078c6aff58384ab4ddc41c9836771372ac5dcc9",
+   "topics": [
+    "obesity",
+    "bmi",
+    "epidemiology"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Original summary with citation; WHO text not reproduced",
+  "organization": "World Health Organization",
+  "publication_date": null,
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+  "title": "Obesity and overweight (summary of WHO fact sheet)"
+ },
+ "sections": [
+  {
+   "heading": "Obesity as a chronic disease",
+   "text": "WHO describes obesity as a chronic disease affecting 1.1 billion people worldwide, driven by interacting environmental, social, biological and behavioural factors. Its rise contributes to type 2 diabetes, cardiovascular disease, liver and kidney disease and several cancers."
+  },
+  {
+   "heading": "How WHO defines overweight and obesity in adults",
+   "text": "For adults, WHO defines overweight as a body mass index (BMI) of 25 or more and obesity as a BMI of 30 or more. BMI is calculated from weight and height. WHO uses different, age-specific definitions for children and adolescents, so the adult cut-offs do not apply to children."
+  }
+ ]
+}

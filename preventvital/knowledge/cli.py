@@ -182,7 +182,7 @@ def health_cmd():
 
 @knowledge_group.command("search")
 @click.argument("query")
-@click.option("--mode", type=click.Choice(["hybrid", "lexical", "semantic"]), default="hybrid")
+@click.option("--mode", type=click.Choice(["hybrid", "lexical", "semantic", "topic"]), default="hybrid")
 @click.option("--unreviewed", is_flag=True, help="Search the development-only unreviewed collection if allowed.")
 def search_cmd(query, mode, unreviewed):
     with independent_session() as s:
@@ -193,3 +193,73 @@ def search_cmd(query, mode, unreviewed):
                 f"  {h.record.doc_key} #{h.record.chunk_id[:8]} lex={h.lexical} sem={h.semantic} "
                 f"| {h.record.text[:100]}"
             )
+
+
+# ---------------------------------------------------------------------------------------------- PR 8: corpus commands
+@knowledge_group.command("acquire")
+@click.option("--only", multiple=True, help="Limit to these source_ids (repeatable).")
+@click.option("--delay", type=float, default=0.6, show_default=True, help="Seconds between requests.")
+def acquire_cmd(only, delay):
+    """Fetch permitted content for the manifests (network; allowlisted hosts only). Writes knowledge/corpus/."""
+    from collections import Counter
+
+    from .corpus import CorpusError, acquire, load_manifests
+
+    try:
+        records = load_manifests()
+    except CorpusError as exc:
+        raise click.ClickException(str(exc)) from exc
+    results = acquire(records, only=set(only) or None, delay=delay)
+    counts = Counter(r.status for r in results)
+    for r in results:
+        if r.status == "failed":
+            click.echo(f"FAILED {r.source_id}: {r.detail.get('error_code')} {r.detail.get('error')}")
+    audit.record("knowledge.corpus.acquire", details={"count": counts.get("acquired", 0), "method": "cli"})
+    click.echo(json.dumps(dict(counts)))
+
+
+@knowledge_group.command("import-corpus")
+@click.option("--category", help="Only this corpus category folder.")
+def import_corpus_cmd(category):
+    """Sync the evidence register, then ingest corpus JSON (every new version is pending_review)."""
+    from .corpus import CorpusError
+    from .corpus_import import import_corpus, sync_claims, sync_register
+
+    svc = get_service()
+    try:
+        with independent_session() as s:
+            reg = sync_register(s)
+            claims = sync_claims(s)
+            report = import_corpus(svc, s, category=category)
+    except CorpusError as exc:
+        raise click.ClickException(str(exc)) from exc
+    audit.record("knowledge.corpus.import",
+                 details={"count": report.created + report.new_version, "outcome": f"failed={report.failed}",
+                          "method": "cli"})
+    click.echo(json.dumps({"register": reg, "claims": claims, **report.as_dict()}, indent=1))
+    click.echo("Imported documents are pending_review: development-only collection until a clinician approves "
+               "each version.")
+
+
+@knowledge_group.command("verify-sources")
+def verify_sources_cmd():
+    """Validate manifests and check corpus files against the checksums in the acquisition log (offline)."""
+    from .corpus import CorpusError, load_manifests, verify_corpus
+
+    try:
+        records = load_manifests()
+    except CorpusError as exc:
+        raise click.ClickException(str(exc)) from exc
+    result = verify_corpus(records)
+    click.echo(json.dumps(result, indent=1))
+    if result["problems"]:
+        raise SystemExit(1)
+
+
+@knowledge_group.command("corpus-status")
+def corpus_status_cmd():
+    """Evidence register, registry and index counts."""
+    from .corpus_import import corpus_status
+
+    with independent_session() as s:
+        click.echo(json.dumps(corpus_status(s), indent=1, sort_keys=True))

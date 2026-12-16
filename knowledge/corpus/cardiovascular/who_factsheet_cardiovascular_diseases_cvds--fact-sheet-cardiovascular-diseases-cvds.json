@@ -1,0 +1,42 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "who/fact-sheet/cardiovascular-diseases-cvds",
+  "extra": {
+   "content_kind": "original_summary",
+   "final_url": "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)",
+   "flagged_sections": [],
+   "geography": [
+    "global"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "who_factsheet_cardiovascular_diseases_cvds",
+   "source_sha256": "49734473a253b1fa36b8144edd6bcd615b61db9cf94b4824a4c18ff099662072",
+   "topics": [
+    "cvd",
+    "heart_attack",
+    "stroke",
+    "epidemiology"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Original summary with citation; WHO text not reproduced",
+  "organization": "World Health Organization",
+  "publication_date": null,
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)",
+  "title": "Cardiovascular diseases (CVDs) (summary of WHO fact sheet)"
+ },
+ "sections": [
+  {
+   "heading": "Global burden of cardiovascular disease",
+   "text": "WHO reports that cardiovascular diseases are the leading cause of death worldwide. An estimated 19.8 million people died from CVDs in 2022, about 32% of all deaths, and 85% of those deaths were due to heart attack and stroke. More than three quarters of CVD deaths occur in low- and middle-income countries. Of the 18 million premature NCD deaths (under age 70) in 2021, at least 38% were caused by CVDs."
+  },
+  {
+   "heading": "Preventing cardiovascular disease",
+   "text": "WHO states that most cardiovascular diseases can be prevented by addressing behavioural and environmental risk factors: tobacco use, unhealthy diet (including excess salt, sugar and fats) and obesity, physical inactivity, harmful use of alcohol and air pollution. WHO also stresses detecting cardiovascular disease as early as possible so that counselling and medicines can begin."
+  }
+ ]
+}

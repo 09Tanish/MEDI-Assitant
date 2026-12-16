@@ -1,0 +1,64 @@
+{
+ "metadata": {
+  "category": "biomarkers",
+  "doc_key": "medlineplus/test/pulse-oximetry",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://medlineplus.gov/lab-tests/pulse-oximetry/",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "medlineplus_test_pulse_oximetry",
+   "source_sha256": "9fbf4d4d645f037b07a994a6e0e31391146e185493d001e61ca4a3276fe46015",
+   "topics": [
+    "oxygen_saturation",
+    "panel_vital_signs"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+  "organization": "MedlinePlus (US National Library of Medicine)",
+  "publication_date": null,
+  "source_url": "https://medlineplus.gov/lab-tests/pulse-oximetry/",
+  "title": "Pulse Oximetry"
+ },
+ "sections": [
+  {
+   "heading": "What is pulse oximetry?",
+   "text": "Pulse oximetry is a test that uses a small, clip-like device called a pulse oximeter (Pulse Ox) to measure oxygen levels in your blood. When you breathe, your lungs take in oxygen and send it into your bloodstream. This oxygen-rich blood is carried by your red blood cells into your heart, which pumps it to the rest of your body.\nBut if a health condition causes your blood oxygen level (oxygen saturation) to get too low (a condition called hypoxemia), it can make it hard for your body to work properly. The longer your blood oxygen level stays low, the higher the risk is of damage to your tissues and organs.\nPulse oximetry is a painless and quick way to find out if your oxygen level is too low. Quick treatment of low blood oxygen may help you avoid serious complications.\nOther names: pulse ox, oxygen saturation monitor, finger pulse oximeter"
+  },
+  {
+   "heading": "What is it used for?",
+   "text": "Pulse oximetry is used to check your blood oxygen level. The test may be done in your health care provider's office, a clinic, a hospital, or even your home. An at-home pulse oximeter may be helpful if you have a serious and/or chronic lung disease."
+  },
+  {
+   "heading": "Why do I need pulse oximetry?",
+   "text": "Your provider may give you a pulse-oximetry test as part of a routine checkup. You may also get the test if you:\nHave a condition that affects your lung function. These can include chronic obstructive pulmonary disease (COPD), lung cancer, heart failure, asthma, and COVID-19.\nAre taking medicine to treat lung disease. The test can show how well the medicine is working.\nAre having surgery. Your blood oxygen level may be checked before, during, and after your procedure.\nHave sleep apnea. This is a disorder that causes you to repeatedly stop breathing during sleep.\nUse extra oxygen (oxygen therapy). This may help your provider determine if you are getting the right oxygen flow rate from your oxygen device.\nHave shortness of breath (feeling like you can't get enough air)."
+  },
+  {
+   "heading": "What happens during pulse oximetry?",
+   "text": "During pulse oximetry:\nA small electronic device called a pulse oximeter will be clipped to a part of your body, usually your fingertip.\nThe oximeter uses a special type of light that passes through your skin and into your blood. The light may make your fingertip look red, but you won't feel any pain.\nA sensor on the oximeter measures the amount of light. That measurement is used to figure out your blood oxygen level.\nAfter a few seconds, the oximeter will provide a readout of your heart rate (pulse) and oxygen level.\nIf you have a condition that affects your lung function, your provider may recommend you use an at-home finger pulse oximeter or other oximeter to monitor your condition. Your provider will guide you on how to purchase and use your at-home device."
+  },
+  {
+   "heading": "Will I need to do anything to prepare for the test?",
+   "text": "Dark nail polish on the finger being tested can block the light emitted from the oximeter. Other things that may cause inaccurate results can include:\nArtificial nails\nA darker skin pigmentation (color)\nPoor circulation\nCold skin\nTobacco use"
+  },
+  {
+   "heading": "Are there any risks to the test?",
+   "text": "There is no known risk to having pulse oximetry."
+  },
+  {
+   "heading": "What do the results mean?",
+   "text": "Results are often given as oxygen saturation levels. A normal oxygen saturation level ranges between 95% and 100%. Saturation levels may be somewhat lower and considered acceptable if you have a lung disease such as COPD or pneumonia. Your levels may also be lower if you live in an area with a higher elevation, where there is less oxygen in the air.\nIf you are using an at-home oximeter, watch for signs or symptoms that you have low oxygen levels, such as:\nLips, nails, or face that look bluish (cyanosis)\nTrouble breathing or shortness of breath\nChest pain or tightness\nFast heart rate\nContact your provider if your oxygen saturation level is 92% or lower. If it falls to 88% or lower, seek immediate medical attention.\nIf you have questions about your results, talk to your provider."
+  },
+  {
+   "heading": "Is there anything else I need to know about pulse oximetry?",
+   "text": "Pulse oximetry results may be 2% to 4% higher or lower than your actual blood oxygen level. For a more accurate result, your provider may do a blood test called an arterial blood gas. You may need both types of tests to manage your condition."
+  }
+ ]
+}

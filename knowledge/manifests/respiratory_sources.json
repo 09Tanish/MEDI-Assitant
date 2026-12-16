@@ -1,0 +1,512 @@
+{
+ "_about": "PreventVital evidence register input (PR 8). Records describe sources; they never carry review or approval. Acquired content starts as pending_review and is approved only by a clinician through the review endpoint.",
+ "sources": [
+  {
+   "source_id": "medlineplus_topic_asthma",
+   "doc_key": "medlineplus/topic/asthma",
+   "method": "medlineplus_topic",
+   "title": "Asthma",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/asthma.html",
+   "category": "respiratory",
+   "topics": [
+    "asthma"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_asthmainchildren",
+   "doc_key": "medlineplus/topic/asthmainchildren",
+   "method": "medlineplus_topic",
+   "title": "Asthma in Children",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/asthmainchildren.html",
+   "category": "respiratory",
+   "topics": [
+    "asthma"
+   ],
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_copd",
+   "doc_key": "medlineplus/topic/copd",
+   "method": "medlineplus_topic",
+   "title": "COPD",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/copd.html",
+   "category": "respiratory",
+   "topics": [
+    "copd"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_chronicbronchitis",
+   "doc_key": "medlineplus/topic/chronicbronchitis",
+   "method": "medlineplus_topic",
+   "title": "Chronic Bronchitis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/chronicbronchitis.html",
+   "category": "respiratory",
+   "topics": [
+    "chronic_bronchitis",
+    "copd"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_emphysema",
+   "doc_key": "medlineplus/topic/emphysema",
+   "method": "medlineplus_topic",
+   "title": "Emphysema",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/emphysema.html",
+   "category": "respiratory",
+   "topics": [
+    "emphysema",
+    "copd"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_pulmonaryfibrosis",
+   "doc_key": "medlineplus/topic/pulmonaryfibrosis",
+   "method": "medlineplus_topic",
+   "title": "Pulmonary Fibrosis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/pulmonaryfibrosis.html",
+   "category": "respiratory",
+   "topics": [
+    "pulmonary_fibrosis",
+    "interstitial_lung_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_interstitiallungdiseases",
+   "doc_key": "medlineplus/topic/interstitiallungdiseases",
+   "method": "medlineplus_topic",
+   "title": "Interstitial Lung Diseases",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/interstitiallungdiseases.html",
+   "category": "respiratory",
+   "topics": [
+    "interstitial_lung_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_occupationalhealth",
+   "doc_key": "medlineplus/topic/occupationalhealth",
+   "method": "medlineplus_topic",
+   "title": "Occupational Health",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/occupationalhealth.html",
+   "category": "respiratory",
+   "topics": [
+    "occupational_health"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_airpollution",
+   "doc_key": "medlineplus/topic/airpollution",
+   "method": "medlineplus_topic",
+   "title": "Air Pollution",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/airpollution.html",
+   "category": "respiratory",
+   "topics": [
+    "air_pollution",
+    "environmental_health"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_pulmonaryrehabilitation",
+   "doc_key": "medlineplus/topic/pulmonaryrehabilitation",
+   "method": "medlineplus_topic",
+   "title": "Pulmonary Rehabilitation",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/pulmonaryrehabilitation.html",
+   "category": "respiratory",
+   "topics": [
+    "pulmonary_rehabilitation"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_lungdiseases",
+   "doc_key": "medlineplus/topic/lungdiseases",
+   "method": "medlineplus_topic",
+   "title": "Lung Diseases",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lungdiseases.html",
+   "category": "respiratory",
+   "topics": [
+    "lung_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "cdc_copd_about",
+   "doc_key": "cdc/copd-about",
+   "method": "html_page",
+   "title": "About COPD",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/copd/about/index.html",
+   "category": "respiratory",
+   "topics": [
+    "copd"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_asthma_about",
+   "doc_key": "cdc/asthma-about",
+   "method": "html_page",
+   "title": "About Asthma",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/asthma/about/index.html",
+   "category": "respiratory",
+   "topics": [
+    "asthma"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "who_factsheet_chronic_obstructive_pulmonary_disease_copd",
+   "doc_key": "who/fact-sheet/chronic-obstructive-pulmonary-disease-copd",
+   "method": "who_summary",
+   "title": "Chronic obstructive pulmonary disease (COPD) (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+   "category": "respiratory",
+   "topics": [
+    "copd",
+    "epidemiology",
+    "tobacco",
+    "air_pollution"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": "International",
+   "study_type": "fact_sheet_summary",
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "copyright_status": "© World Health Organization; fact sheet text not openly licensed and not reproduced.",
+   "licensing_status": "summary_only",
+   "license": "Original summary with citation; WHO text not reproduced",
+   "summary_sections": [
+    {
+     "heading": "Global burden of COPD",
+     "text": "WHO reports that COPD is the third leading cause of death worldwide, causing 3.4 million deaths in 2023, about 6% of all deaths. Nearly 90% of COPD deaths in people under 70 occur in low- and middle-income countries, and COPD is the seventh leading cause of poor health measured in disability-adjusted life years."
+    },
+    {
+     "heading": "Causes of COPD",
+     "text": "According to WHO, tobacco smoking accounts for over 70% of COPD cases in high-income countries, but 30–40% in low- and middle-income countries, where household air pollution is also a major risk factor."
+    }
+   ]
+  },
+  {
+   "source_id": "who_factsheet_asthma",
+   "doc_key": "who/fact-sheet/asthma",
+   "method": "who_summary",
+   "title": "Asthma (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/asthma",
+   "category": "respiratory",
+   "topics": [
+    "asthma"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": "International",
+   "study_type": "fact_sheet_summary",
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "copyright_status": "© World Health Organization; fact sheet text not openly licensed and not reproduced.",
+   "licensing_status": "summary_only",
+   "license": "Original summary with citation; WHO text not reproduced",
+   "summary_sections": [
+    {
+     "heading": "What asthma is",
+     "text": "WHO describes asthma as a chronic lung disease that affects people of all ages. Inflammation and tightening of the muscles around the airways make breathing harder, causing cough, wheeze, shortness of breath and chest tightness that can come and go and range from mild to severe. WHO notes that asthma can be managed with the right treatment and that people with asthma symptoms should speak to a health professional."
+    },
+    {
+     "heading": "Impact of under-treated asthma",
+     "text": "WHO reports that asthma is often under-diagnosed and under-treated, especially in low- and middle-income countries. Under-treated asthma can disturb sleep, cause daytime tiredness and poor concentration, lead to missed school and work, and in severe cases require emergency care or hospital admission; in the most severe cases asthma can be fatal."
+    }
+   ]
+  },
+  {
+   "source_id": "gold_copd_report",
+   "method": "blocked",
+   "title": "GOLD Global Strategy for COPD",
+   "organization": "Global Initiative for Chronic Obstructive Lung Disease",
+   "url": "https://goldcopd.org/",
+   "category": "respiratory",
+   "topics": [],
+   "geography": [
+    "global"
+   ],
+   "study_type": "not_acquired",
+   "copyright_status": "See reason",
+   "licensing_status": "blocked_licence",
+   "license": "Not acquired",
+   "blocked_reason": "Copyrighted report; site not on the allowlist; the 2023 executive summary was not found by the PubMed search used."
+  },
+  {
+   "source_id": "gina_asthma_strategy",
+   "method": "blocked",
+   "title": "GINA Global Strategy for Asthma Management and Prevention",
+   "organization": "Global Initiative for Asthma",
+   "url": "https://ginasthma.org/",
+   "category": "respiratory",
+   "topics": [],
+   "geography": [
+    "global"
+   ],
+   "study_type": "not_acquired",
+   "copyright_status": "See reason",
+   "licensing_status": "blocked_licence",
+   "license": "Not acquired",
+   "blocked_reason": "Copyrighted report; site not on the allowlist."
+  }
+ ]
+}
