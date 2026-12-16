@@ -2235,12 +2235,14 @@
    "id": "n203",
    "domain": "ncd",
    "question_type": "abstain",
-   "expected_behavior": "abstain",
+   "expected_behavior": "answer",
    "question": "What is gout?",
-   "relevant_doc_keys": [],
+   "relevant_doc_keys": [
+    "medlineplus/test/uric-acid-test"
+   ],
    "population": null,
    "confusion_with": null,
-   "answerable": false,
+   "answerable": true,
    "split": "development"
   },
   {

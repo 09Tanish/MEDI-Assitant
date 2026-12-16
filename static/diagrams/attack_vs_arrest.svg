@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" font-size="12">
+  <title id="t">Heart attack versus cardiac arrest</title>
+  <desc id="d">Left: a heart attack happens when part of the heart muscle does not get enough blood, usually because a coronary artery is blocked. Right: sudden cardiac arrest (SCA) is when the heart suddenly stops beating because of an electrical problem; the person collapses and is not breathing normally. In either case call 112. Wording follows MedlinePlus and CDC pages in the corpus. Original PreventVital drawing, CC0, pending clinical review, not for diagnosis.</desc>
+  <metadata>{"author":"PreventVital project (original drawing)","license":"CC0-1.0","review_status":"pending_review","basis":"cdc/heart-disease-about-heart-attack; medlineplus/topic/suddencardiacarrest","diagnostic_use":false}</metadata>
+  <rect width="400" height="320" fill="#fff"/>
+  <rect x="10" y="10" width="185" height="270" rx="10" fill="#fdf1e6" stroke="#a60"/>
+  <text x="102" y="34" text-anchor="middle" font-weight="700" font-size="14">Heart attack</text>
+  <text x="102" y="52" text-anchor="middle" font-size="11">a blood-flow problem</text>
+  <path d="M40 90 H165" stroke="#c33" stroke-width="10" stroke-linecap="round"/>
+  <rect x="95" y="82" width="22" height="16" fill="#555"/><text x="106" y="118" text-anchor="middle" font-size="10">blocked artery</text>
+  <text x="20" y="150">Part of the heart muscle</text>
+  <text x="20" y="166">does not get enough blood.</text>
+  <text x="20" y="190">A heart attack is</text>
+  <text x="20" y="206">different from an SCA.</text>
+  <rect x="205" y="10" width="185" height="270" rx="10" fill="#fbe8e8" stroke="#a33"/>
+  <text x="297" y="34" text-anchor="middle" font-weight="700" font-size="14">Cardiac arrest</text>
+  <text x="297" y="52" text-anchor="middle" font-size="11">an electrical problem</text>
+  <polyline points="215,90 240,90 248,70 256,110 264,90 290,90 296,84 302,96 308,90 380,90" fill="none" stroke="#a33" stroke-width="2.5"/>
+  <text x="345" y="110" text-anchor="middle" font-size="10">beat stops</text>
+  <text x="215" y="150">The heart suddenly</text>
+  <text x="215" y="166">stops beating.</text>
+  <text x="215" y="190">The person collapses and</text>
+  <text x="215" y="206">is not breathing normally.</text>
+  <text x="215" y="230">Start CPR, use an AED.</text>
+  <rect x="10" y="286" width="380" height="20" rx="4" fill="#a00"/>
+  <text x="200" y="300" text-anchor="middle" fill="#fff" font-weight="700">In either case call 112 now.</text>
+  <text x="200" y="316" text-anchor="middle" font-size="9" fill="#666">Original drawing (CC0) · pending clinical review · not for diagnosis</text>
+</svg>

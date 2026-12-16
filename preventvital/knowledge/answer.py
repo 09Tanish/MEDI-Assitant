@@ -286,6 +286,14 @@ def definition_subject(question: str) -> str | None:
     return subject
 
 
+_GENERIC_WORDS = "india indian national state states country global world health healthy people person"
+
+
+def _generic_terms() -> set[str]:
+    """Place and generic words that do not make a title about the question's subject ("India" alone is not)."""
+    return _terms(_GENERIC_WORDS)
+
+
 def on_topic(question: str, e: Evidence) -> bool:
     """Subject rule (PR 4, extended in PR 8): is this chunk about what the question asks?
 
@@ -315,7 +323,7 @@ def on_topic(question: str, e: Evidence) -> bool:
             any(v <= (_terms(sent) | title) for v in variants) and _DEFINING.search(sent)
             for sent in split_sentences(e.text)
         )
-    if any(v & title for v in q_variants):
+    if any((v - _generic_terms()) & title for v in q_variants):
         return True
     return any(any(v <= (_terms(sent) | title) for v in q_variants) for sent in split_sentences(e.text))
 

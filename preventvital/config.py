@@ -90,7 +90,9 @@ class BaseConfig:
     # Unreviewed (pending_review) documents live in a separate development-only collection.
     # Production NEVER answers from it, whatever this says (enforced in load_config).
     KNOWLEDGE_ALLOW_UNREVIEWED = False
-    KNOWLEDGE_DEFAULT_MODE = "hybrid"           # hybrid | lexical | semantic | topic (PR 8 topic-aware hybrid)
+    # PR 8: topic-aware hybrid, chosen on the development split only (end-to-end behaviour accuracy 0.982 vs 0.964;
+    # docs/evaluation/NCD_CARDIAC_RAG_EVALUATION.md). One of hybrid | lexical | semantic | topic.
+    KNOWLEDGE_DEFAULT_MODE = "topic"
     KNOWLEDGE_TOP_K = 4                         # evidence chunks given to the answer step
     KNOWLEDGE_CANDIDATES = 20                   # candidates per retriever before fusion
     KNOWLEDGE_RRF_K = 60                        # reciprocal-rank-fusion constant
@@ -235,6 +237,11 @@ def _knowledge_config(cfg: dict, db_path: str | None) -> None:
             cfg[key] = env(var)
     cfg["KNOWLEDGE_CHROMA_PORT"] = _env_int("PREVENTVITAL_CHROMA_PORT", cfg["KNOWLEDGE_CHROMA_PORT"])
     cfg["KNOWLEDGE_TOP_K"] = _env_int("PREVENTVITAL_KNOWLEDGE_TOP_K", cfg["KNOWLEDGE_TOP_K"])
+    mode = env("PREVENTVITAL_KNOWLEDGE_DEFAULT_MODE")
+    if mode:
+        if mode not in ("hybrid", "lexical", "semantic", "topic"):
+            raise ConfigError("PREVENTVITAL_KNOWLEDGE_DEFAULT_MODE must be hybrid, lexical, semantic or topic")
+        cfg["KNOWLEDGE_DEFAULT_MODE"] = mode
     if env("PREVENTVITAL_KNOWLEDGE_ALLOW_UNREVIEWED") in ("0", "1"):
         cfg["KNOWLEDGE_ALLOW_UNREVIEWED"] = env("PREVENTVITAL_KNOWLEDGE_ALLOW_UNREVIEWED") == "1"
 

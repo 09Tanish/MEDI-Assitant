@@ -54,6 +54,15 @@
         const list = el(b.ordered ? "ol" : "ul");
         (b.items || []).forEach((i) => list.appendChild(el("li", { text: i })));
         container.appendChild(list);
+      } else if (b.kind === "sources") {
+        container.appendChild(el("p", { class: "small fw-semibold mb-1", text: "Sources" }));
+        const ul = el("ul", { class: "small" });
+        (b.items || []).forEach((i) => {
+          const u = safeUrl(i.url);
+          const label = i.name || i.title || i.url || "";
+          ul.appendChild(el("li", {}, [u ? el("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: label }) : label]));
+        });
+        container.appendChild(ul);
       }
     });
   }
@@ -102,6 +111,13 @@
     answerBody.replaceChildren();
     $("citations").replaceChildren();
     $("meta").textContent = "";
+    const banner = $("banner");
+    banner.textContent = data.emergency_banner || "";
+    show("banner", !!data.emergency_banner);
+    const notes = $("notes");
+    notes.replaceChildren();
+    [...(data.topic_notices || []), ...(data.evidence_notes || [])].forEach((n) => notes.appendChild(el("li", { text: n })));
+    show("notes", notes.children.length > 0);
 
     if (data.status === "emergency" || data.status === "refused") {
       show("safety", true); show("answer", false); show("citationsTitle", false);
@@ -127,7 +143,11 @@
 
     show("citationsTitle", (data.citations || []).length > 0);
     (data.citations || []).forEach((c) => {
-      const where = [c.organization, c.section, c.page ? "page " + c.page : null,
+      // Provenance only: retrieval similarity is never shown as confidence.
+      const where = [c.organization, c.publication_date && ("dated " + c.publication_date), c.section,
+        c.page ? "page " + c.page : null,
+        (c.geography || []).length ? "geography: " + c.geography.join(", ") : null,
+        (c.population || []).length ? "population: " + c.population.join(", ") : null,
         c.review_status === "approved" ? "reviewer-approved" : "NOT reviewed (development only)"].filter(Boolean).join(" · ");
       $("citations").appendChild(el("li", { value: String(c.n) }, [
         el("button", { type: "button", class: "btn btn-link p-0 align-baseline", text: c.title, onclick: () => openSource(c.chunk_id) }),
@@ -156,8 +176,73 @@
     }
   }
 
+  async function openTopic(id, btn) {
+    document.querySelectorAll("#topicList .active").forEach((b) => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    const box = $("topicDetail");
+    box.replaceChildren(el("p", { text: "Loading…" }));
+    try {
+      const t = await call("GET", "/knowledge/topics/" + encodeURIComponent(id));
+      box.replaceChildren();
+      box.className = "topic-detail";
+      box.appendChild(el("h3", { class: "h6", text: t.name }));
+      if (t.applicability_note) box.appendChild(el("p", { class: "small text-muted", text: t.applicability_note }));
+      const c = t.counts || {};
+      box.appendChild(el("p", { class: "small", text: "Coverage of " + ((c.complete || 0) + (c.partial || 0) + (c.missing || 0)) +
+        " topics: " + (c.complete || 0) + " covered, " + (c.partial || 0) + " partly covered, " + (c.missing || 0) + " missing." }));
+      const dl = el("ul", { class: "small dims" });
+      Object.entries(t.dimensions || {}).forEach(([k, v]) => {
+        dl.appendChild(el("li", { class: "dim-" + v.status }, [el("span", { class: "badge me-1 " +
+          (v.status === "complete" ? "text-bg-success" : v.status === "partial" ? "text-bg-warning" : "text-bg-secondary"),
+          text: v.status }), k.replace(/_/g, " ")]));
+      });
+      box.appendChild(el("details", {}, [el("summary", { class: "small", text: "What the sources cover" }), dl]));
+      box.appendChild(el("p", { class: "small text-muted", text: t.missing_note }));
+      if (!(t.sources || []).length) {
+        box.appendChild(el("p", { class: "alert alert-secondary small", text: "No source for this condition is available in this deployment." }));
+        return;
+      }
+      const ol = el("ol", { class: "small topic-sources" });
+      t.sources.forEach((src) => {
+        const u = safeUrl(src.source_url);
+        const facts = [src.organization, src.publication_date && ("dated " + src.publication_date),
+          src.retrieval_date && ("retrieved " + src.retrieval_date),
+          (src.geography || []).length ? "geography: " + src.geography.join(", ") : null,
+          (src.population || []).length ? "population: " + src.population.join(", ") : null,
+          src.review_status === "approved" ? "reviewer-approved" : "NOT reviewed (development only)"].filter(Boolean).join(" · ");
+        const li = el("li", {}, [u ? el("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: src.title }) : src.title,
+          el("div", { class: "text-muted", text: facts })]);
+        (src.limitations || []).forEach((l) => li.appendChild(el("div", { class: "text-muted fst-italic", text: "Limitation: " + l })));
+        ol.appendChild(li);
+      });
+      box.appendChild(ol);
+    } catch (e) {
+      box.replaceChildren(el("p", { text: "Topic unavailable: " + e.message }));
+    }
+  }
+
+  async function loadTopics() {
+    const list = $("topicList");
+    try {
+      const data = await call("GET", "/knowledge/topics");
+      list.replaceChildren();
+      (data.categories || []).forEach((cat) => {
+        list.appendChild(el("p", { class: "small fw-semibold mt-2 mb-1 text-capitalize", text: cat.category.replace(/_/g, " ") }));
+        cat.conditions.forEach((c) => {
+          const b = el("button", { type: "button", class: "btn btn-sm btn-outline-secondary topic-btn" + (c.sources ? "" : " no-sources"),
+            text: c.name + " (" + c.sources + ")" });
+          b.addEventListener("click", () => openTopic(c.condition_id, b));
+          list.appendChild(b);
+        });
+      });
+    } catch (e) {
+      list.textContent = "Topics unavailable.";
+    }
+  }
+
   async function start() {
     $("askForm").addEventListener("submit", ask);
+    loadTopics();
     try {
       const h = await call("GET", "/knowledge/health");
       const d = h.documents || {};

@@ -263,3 +263,36 @@ def corpus_status_cmd():
 
     with independent_session() as s:
         click.echo(json.dumps(corpus_status(s), indent=1, sort_keys=True))
+
+
+@knowledge_group.command("coverage")
+@click.option("--format", "fmt", type=click.Choice(["json", "markdown"]), default="json", show_default=True)
+def coverage_cmd(fmt):
+    """Condition x dimension coverage measured from the corpus files (complete / partial / missing)."""
+    from .profiles import biomarker_profiles, condition_profiles, coverage_matrix, matrix_markdown
+
+    conditions = condition_profiles()
+    matrix = coverage_matrix(conditions)
+    if fmt == "markdown":
+        click.echo(matrix_markdown(conditions, matrix))
+        return
+    biomarkers = biomarker_profiles()
+    click.echo(json.dumps({"totals": matrix.get("totals"), "conditions": len(conditions),
+                           "biomarker_profiles": len(biomarkers)}, indent=1, sort_keys=True))
+
+
+@knowledge_group.command("evaluate-ncd")
+@click.option("--sets", default="development", show_default=True,
+              help="Comma-separated: development, validation, heldout, emergency, cardiac.")
+@click.option("--out", type=click.Path(dir_okay=False), help="Write the JSON results here.")
+def evaluate_ncd_cmd(sets, out):
+    """Run tools/evaluate_ncd.py (builds throwaway indexes; never touches the configured database)."""
+    import subprocess
+    import sys
+
+    from ..config import BASE_DIR
+
+    cmd = [sys.executable, str(BASE_DIR / "tools" / "evaluate_ncd.py"), "--sets", sets]
+    if out:
+        cmd += ["--out", out]
+    raise SystemExit(subprocess.call(cmd, cwd=str(BASE_DIR)))

@@ -132,11 +132,14 @@ def check_import_document(data: dict) -> None:
         or not isinstance(data.get("metadata"), dict)
         or not isinstance(data.get("sections"), list)
     ):
-        raise DocumentError("A corpus file must be {'metadata': {...}, 'sections': [...]}.")
+        raise DocumentError("invalid_corpus_file", "A corpus file must be {'metadata': {...}, 'sections': [...]}.")
     meta = data["metadata"]
     found = (_REVIEW_KEYS & set(meta)) | (_REVIEW_KEYS & set(meta.get("extra") or {}))
     if found:
-        raise DocumentError("Imported files cannot set review or approval fields: " + ", ".join(sorted(found)))
+        raise DocumentError(
+            "approval_fields_refused",
+            "Imported files cannot set review or approval fields: " + ", ".join(sorted(found)),
+        )
 
 
 def import_corpus(
@@ -231,10 +234,18 @@ def sync_claims(s: Session, *, records: list[SourceRecord] | None = None) -> dic
     wanted: list[dict] = []
     verified = {v["key"]: v["verified_in_source"] for v in verify_pathway()}
     for st in STEPS:
-        wanted.append({"claim_key": f"arrest_pathway/{st.key}", "source_id": st.source_id or "product_requirement",
-                       "claim_type": "emergency_action", "topic": "cardiac_arrest", "statement": st.text,
-                       "location": st.location, "population": ["adults"] if st.key != "children" else ["children"],
-                       "verified_in_source": verified.get(st.key, False)})
+        wanted.append(
+            {
+                "claim_key": f"arrest_pathway/{st.key}",
+                "source_id": st.source_id or "product_requirement",
+                "claim_type": "emergency_action",
+                "topic": "cardiac_arrest",
+                "statement": st.text,
+                "location": st.location,
+                "population": ["adults"] if st.key != "children" else ["children"],
+                "verified_in_source": verified.get(st.key, False),
+            }
+        )
     log = json.loads(LOG_PATH.read_text()) if LOG_PATH.exists() else {}
     for rec in records:
         if rec.method != "who_summary":
@@ -242,10 +253,18 @@ def sync_claims(s: Session, *, records: list[SourceRecord] | None = None) -> dic
         ok = bool(log.get(rec.source_id, {}).get("summary_numbers_verified"))
         for si, sec in enumerate(rec.summary_sections):
             for ci, sent in enumerate(split_sentences(sec.text)):
-                wanted.append({"claim_key": f"{rec.source_id}/{si}.{ci}", "source_id": rec.source_id,
-                               "claim_type": "original_summary", "topic": (rec.topics or [None])[0],
-                               "statement": sent, "location": sec.heading, "population": rec.population or None,
-                               "verified_in_source": ok})
+                wanted.append(
+                    {
+                        "claim_key": f"{rec.source_id}/{si}.{ci}",
+                        "source_id": rec.source_id,
+                        "claim_type": "original_summary",
+                        "topic": (rec.topics or [None])[0],
+                        "statement": sent,
+                        "location": sec.heading,
+                        "population": rec.population or None,
+                        "verified_in_source": ok,
+                    }
+                )
     existing = {c.claim_key: c for c in s.scalars(select(KnowledgeClaim)).all()}
     counts = {"created": 0, "updated": 0, "unchanged": 0, "reset_to_pending": 0}
     for w in wanted:

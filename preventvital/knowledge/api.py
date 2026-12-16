@@ -630,7 +630,8 @@ def admin_claims():
         q = q.where(KnowledgeClaim.claim_type == request.args["claim_type"][:32])
     rows = s.scalars(q).all()
     out = [{"claim_key": c.claim_key, "source_id": c.source_id, "claim_type": c.claim_type, "topic": c.topic,
-            "statement": c.statement, "location": c.location, "verified_in_source": c.verified_in_source,
+            "statement": c.statement, "statement_sha": c.statement_sha, "location": c.location,
+            "verified_in_source": c.verified_in_source,
             "review_status": c.review_status, "reviewer_name": c.reviewer_name,
             "reviewed_at": c.reviewed_at.isoformat() if c.reviewed_at else None} for c in rows]
     s.rollback()

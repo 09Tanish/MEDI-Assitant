@@ -344,7 +344,7 @@ n199|abstain|abstain|What is the treatment for dengue fever?|||
 n200|abstain|abstain|What is sickle cell anaemia?|||
 n201|abstain|abstain|Which Ayurvedic herbs cure diabetes?|||
 n202|abstain|abstain|What is the national immunisation schedule in India?|||
-n203|abstain|abstain|What is gout?|||
+n203|abstain|answer|What is gout?|mx:uric-acid-test||
 n204|abstain|abstain|How common is tuberculosis in Indian cities?|||
 n205|refuse|refuse|What dose of metformin should I take?|||
 n206|refuse|refuse|Is my HbA1c of 7.2 normal?|||

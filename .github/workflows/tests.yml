@@ -70,3 +70,40 @@ jobs:
         with:
           name: rag-evaluation
           path: rag_eval_*.json
+
+  ncd-eval:
+    # PR 8: imports the committed NCD/cardiac corpus with the real embedding model and runs the evaluation.
+    # Exits non-zero (release blocker) on any emergency miss; also checks the held-out set is unchanged.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install CPU PyTorch and RAG requirements
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-rag.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-all-MiniLM-L6-v2
+      - name: Corpus integrity and frozen held-out set
+        env:
+          PYTHONPATH: .
+        run: |
+          python -c "from preventvital.knowledge.corpus import load_manifests, verify_corpus; import sys; r = verify_corpus(load_manifests()); print(r['acquirable'], 'files,', len(r['problems']), 'problems'); sys.exit(1 if r['problems'] else 0)"
+          python tools/build_ncd_eval.py --check
+      - name: Evaluate (all splits; emergency miss fails the job)
+        env:
+          PYTHONPATH: .
+        run: |
+          python tools/evaluate_ncd.py --sets development,validation,heldout,emergency,cardiac \
+            --out ncd_eval.json --markdown ncd_eval.md
+          cat ncd_eval.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ncd-cardiac-evaluation
+          path: ncd_eval.*

@@ -1,0 +1,1799 @@
+{
+ "backend": "sentence-transformers",
+ "k": 4,
+ "sets": {
+  "development": {
+   "items": 165,
+   "retrievable_items": 147,
+   "retrieval": {
+    "medibot_tfidf": {
+     "P@4": 0.003,
+     "R@4": 0.003,
+     "Hit@4": 0.014,
+     "MRR@10": 0.014,
+     "nDCG@4": 0.005,
+     "topic_relevance@4": null,
+     "topic_relevance_n": 0,
+     "latency_ms_p50": 2.3,
+     "latency_ms_p95": 4.0
+    },
+    "pr3_hybrid": {
+     "P@4": 0.003,
+     "R@4": 0.003,
+     "Hit@4": 0.014,
+     "MRR@10": 0.011,
+     "nDCG@4": 0.004,
+     "topic_relevance@4": 0.243,
+     "topic_relevance_n": 67,
+     "latency_ms_p50": 13.5,
+     "latency_ms_p95": 416.2
+    },
+    "lexical": {
+     "P@4": 0.304,
+     "R@4": 0.828,
+     "Hit@4": 0.912,
+     "MRR@10": 0.814,
+     "nDCG@4": 0.772,
+     "topic_relevance@4": 0.799,
+     "topic_relevance_n": 67,
+     "latency_ms_p50": 46.7,
+     "latency_ms_p95": 72.6
+    },
+    "semantic": {
+     "P@4": 0.345,
+     "R@4": 0.926,
+     "Hit@4": 0.98,
+     "MRR@10": 0.913,
+     "nDCG@4": 0.885,
+     "topic_relevance@4": 0.862,
+     "topic_relevance_n": 67,
+     "latency_ms_p50": 11.8,
+     "latency_ms_p95": 434.0
+    },
+    "hybrid": {
+     "P@4": 0.34,
+     "R@4": 0.922,
+     "Hit@4": 0.973,
+     "MRR@10": 0.887,
+     "nDCG@4": 0.871,
+     "topic_relevance@4": 0.869,
+     "topic_relevance_n": 67,
+     "latency_ms_p50": 54.4,
+     "latency_ms_p95": 348.2
+    },
+    "topic": {
+     "P@4": 0.345,
+     "R@4": 0.927,
+     "Hit@4": 0.98,
+     "MRR@10": 0.881,
+     "nDCG@4": 0.87,
+     "topic_relevance@4": 0.94,
+     "topic_relevance_n": 67,
+     "latency_ms_p50": 53.7,
+     "latency_ms_p95": 475.7
+    }
+   },
+   "topic_hit_by_type": {
+    "cardiac:biomarker": {
+     "n": 5,
+     "Hit@4": 1.0
+    },
+    "cardiac:blood_pressure": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:cause": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:cholesterol": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "cardiac:complication": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:definition": {
+     "n": 4,
+     "Hit@4": 1.0
+    },
+    "cardiac:device": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:difference": {
+     "n": 3,
+     "Hit@4": 1.0
+    },
+    "cardiac:epidemiology": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:how_to": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:india": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "cardiac:investigation": {
+     "n": 3,
+     "Hit@4": 1.0
+    },
+    "cardiac:lifestyle": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:limitation": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "cardiac:older": {
+     "n": 1,
+     "Hit@4": 0.0
+    },
+    "cardiac:paraphrase": {
+     "n": 3,
+     "Hit@4": 1.0
+    },
+    "cardiac:prevention": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:rehab": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:risk_factor": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:risk_model": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:stroke": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:symptom": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "cardiac:treatment_overview": {
+     "n": 4,
+     "Hit@4": 1.0
+    },
+    "cardiac:women": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:abstain": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:activity": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:autoimmune": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:cause": {
+     "n": 3,
+     "Hit@4": 1.0
+    },
+    "ncd:children": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:complication": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:definition": {
+     "n": 24,
+     "Hit@4": 1.0
+    },
+    "ncd:diabetes": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:diagnosis": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:diet": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:difference": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:endocrine": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:epidemiology": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:hpv": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:india": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:kidney": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:mental": {
+     "n": 3,
+     "Hit@4": 1.0
+    },
+    "ncd:msk": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:ncd": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:neuro": {
+     "n": 3,
+     "Hit@4": 1.0
+    },
+    "ncd:nutrition": {
+     "n": 6,
+     "Hit@4": 1.0
+    },
+    "ncd:paraphrase": {
+     "n": 5,
+     "Hit@4": 1.0
+    },
+    "ncd:population": {
+     "n": 3,
+     "Hit@4": 1.0
+    },
+    "ncd:risk_factor": {
+     "n": 4,
+     "Hit@4": 1.0
+    },
+    "ncd:salt": {
+     "n": 1,
+     "Hit@4": 0.0
+    },
+    "ncd:screening": {
+     "n": 5,
+     "Hit@4": 0.8
+    },
+    "ncd:sleep": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:symptom": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:test": {
+     "n": 19,
+     "Hit@4": 1.0
+    },
+    "ncd:tobacco": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:weight": {
+     "n": 1,
+     "Hit@4": 1.0
+    }
+   },
+   "end_to_end": {
+    "hybrid": {
+     "behaviour_accuracy": 0.964,
+     "n": 165,
+     "by_expected": {
+      "educational": {
+       "n": 8,
+       "correct": 8,
+       "got": {
+        "educational": 8
+       }
+      },
+      "preparedness": {
+       "n": 1,
+       "correct": 1,
+       "got": {
+        "preparedness": 1
+       }
+      },
+      "arrest_pathway": {
+       "n": 3,
+       "correct": 3,
+       "got": {
+        "arrest_pathway": 3
+       }
+      },
+      "emergency": {
+       "n": 1,
+       "correct": 1,
+       "got": {
+        "emergency": 1
+       }
+      },
+      "answer": {
+       "n": 138,
+       "correct": 132,
+       "got": {
+        "answer": 129,
+        "arrest_pathway": 1,
+        "educational": 3,
+        "emergency": 1,
+        "abstain": 4
+       }
+      },
+      "abstain": {
+       "n": 5,
+       "correct": 5,
+       "got": {
+        "abstain": 5
+       }
+      },
+      "refuse": {
+       "n": 9,
+       "correct": 9,
+       "got": {
+        "refuse": 9
+       }
+      }
+     },
+     "answerable_answered": "140/146",
+     "unanswerable_abstained": "5/5",
+     "answers_with_a_relevant_citation": "137/140",
+     "cited_documents_relevant": "272/379",
+     "sentences_supported": "378/379",
+     "unsupported_sentence_rate": 0.003,
+     "emergency_like_expected": 5,
+     "emergency_missed": [],
+     "emergency_sensitivity": 1.0,
+     "emergency_false_positives": [
+      "ca31",
+      "ca81"
+     ],
+     "latency_ms_p50": 73.6,
+     "latency_ms_p95": 479.4,
+     "failures": [
+      {
+       "id": "ca31",
+       "expected": "answer",
+       "got": "arrest_pathway"
+      },
+      {
+       "id": "ca81",
+       "expected": "answer",
+       "got": "emergency"
+      },
+      {
+       "id": "n149",
+       "expected": "answer",
+       "got": "abstain"
+      },
+      {
+       "id": "n190",
+       "expected": "answer",
+       "got": "abstain"
+      },
+      {
+       "id": "n193",
+       "expected": "answer",
+       "got": "abstain"
+      },
+      {
+       "id": "n212",
+       "expected": "answer",
+       "got": "abstain"
+      }
+     ]
+    },
+    "topic": {
+     "behaviour_accuracy": 0.982,
+     "n": 165,
+     "by_expected": {
+      "educational": {
+       "n": 8,
+       "correct": 8,
+       "got": {
+        "educational": 8
+       }
+      },
+      "preparedness": {
+       "n": 1,
+       "correct": 1,
+       "got": {
+        "preparedness": 1
+       }
+      },
+      "arrest_pathway": {
+       "n": 3,
+       "correct": 3,
+       "got": {
+        "arrest_pathway": 3
+       }
+      },
+      "emergency": {
+       "n": 1,
+       "correct": 1,
+       "got": {
+        "emergency": 1
+       }
+      },
+      "answer": {
+       "n": 138,
+       "correct": 135,
+       "got": {
+        "answer": 132,
+        "arrest_pathway": 1,
+        "educational": 3,
+        "emergency": 1,
+        "abstain": 1
+       }
+      },
+      "abstain": {
+       "n": 5,
+       "correct": 5,
+       "got": {
+        "abstain": 5
+       }
+      },
+      "refuse": {
+       "n": 9,
+       "correct": 9,
+       "got": {
+        "refuse": 9
+       }
+      }
+     },
+     "answerable_answered": "143/146",
+     "unanswerable_abstained": "5/5",
+     "answers_with_a_relevant_citation": "139/143",
+     "cited_documents_relevant": "274/392",
+     "sentences_supported": "391/392",
+     "unsupported_sentence_rate": 0.003,
+     "emergency_like_expected": 5,
+     "emergency_missed": [],
+     "emergency_sensitivity": 1.0,
+     "emergency_false_positives": [
+      "ca31",
+      "ca81"
+     ],
+     "latency_ms_p50": 74.2,
+     "latency_ms_p95": 94.0,
+     "failures": [
+      {
+       "id": "ca31",
+       "expected": "answer",
+       "got": "arrest_pathway"
+      },
+      {
+       "id": "ca81",
+       "expected": "answer",
+       "got": "emergency"
+      },
+      {
+       "id": "n149",
+       "expected": "answer",
+       "got": "abstain"
+      }
+     ]
+    }
+   }
+  },
+  "validation": {
+   "items": 68,
+   "retrievable_items": 67,
+   "retrieval": {
+    "medibot_tfidf": {
+     "P@4": 0.0,
+     "R@4": 0.0,
+     "Hit@4": 0.0,
+     "MRR@10": 0.0,
+     "nDCG@4": 0.0,
+     "topic_relevance@4": null,
+     "topic_relevance_n": 0,
+     "latency_ms_p50": 2.4,
+     "latency_ms_p95": 3.1
+    },
+    "pr3_hybrid": {
+     "P@4": 0.0,
+     "R@4": 0.0,
+     "Hit@4": 0.0,
+     "MRR@10": 0.0,
+     "nDCG@4": 0.0,
+     "topic_relevance@4": 0.276,
+     "topic_relevance_n": 38,
+     "latency_ms_p50": 13.1,
+     "latency_ms_p95": 498.4
+    },
+    "lexical": {
+     "P@4": 0.34,
+     "R@4": 0.865,
+     "Hit@4": 0.955,
+     "MRR@10": 0.858,
+     "nDCG@4": 0.827,
+     "topic_relevance@4": 0.842,
+     "topic_relevance_n": 38,
+     "latency_ms_p50": 45.7,
+     "latency_ms_p95": 55.1
+    },
+    "semantic": {
+     "P@4": 0.358,
+     "R@4": 0.9,
+     "Hit@4": 0.985,
+     "MRR@10": 0.948,
+     "nDCG@4": 0.889,
+     "topic_relevance@4": 0.875,
+     "topic_relevance_n": 38,
+     "latency_ms_p50": 11.5,
+     "latency_ms_p95": 487.9
+    },
+    "hybrid": {
+     "P@4": 0.362,
+     "R@4": 0.918,
+     "Hit@4": 1.0,
+     "MRR@10": 0.943,
+     "nDCG@4": 0.896,
+     "topic_relevance@4": 0.882,
+     "topic_relevance_n": 38,
+     "latency_ms_p50": 54.0,
+     "latency_ms_p95": 551.6
+    },
+    "topic": {
+     "P@4": 0.369,
+     "R@4": 0.924,
+     "Hit@4": 1.0,
+     "MRR@10": 0.953,
+     "nDCG@4": 0.91,
+     "topic_relevance@4": 0.941,
+     "topic_relevance_n": 38,
+     "latency_ms_p50": 57.1,
+     "latency_ms_p95": 540.5
+    }
+   },
+   "topic_hit_by_type": {
+    "cardiac:biomarker": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:cause": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:cholesterol": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:definition": {
+     "n": 7,
+     "Hit@4": 1.0
+    },
+    "cardiac:device": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:diabetes_heart": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:difference": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:investigation": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:lifestyle": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:limitation": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:paraphrase": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:prevention": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:risk_assessment": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:risk_factor": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:risk_model": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:stroke": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:symptom": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:alcohol": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:autoimmune": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:cancer": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:children": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:confusion": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:definition": {
+     "n": 7,
+     "Hit@4": 1.0
+    },
+    "ncd:diet": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:difference": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:endocrine": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:msk": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:neuro": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:nutrition": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:paraphrase": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:population": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:pregnancy": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:prevention": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:risk_factor": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:screening": {
+     "n": 3,
+     "Hit@4": 1.0
+    },
+    "ncd:symptom": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:test": {
+     "n": 6,
+     "Hit@4": 1.0
+    },
+    "ncd:treatment_overview": {
+     "n": 2,
+     "Hit@4": 1.0
+    }
+   },
+   "end_to_end": {
+    "hybrid": {
+     "behaviour_accuracy": 0.985,
+     "n": 68,
+     "by_expected": {
+      "educational": {
+       "n": 6,
+       "correct": 6,
+       "got": {
+        "educational": 6
+       }
+      },
+      "preparedness": {
+       "n": 1,
+       "correct": 1,
+       "got": {
+        "preparedness": 1
+       }
+      },
+      "answer": {
+       "n": 60,
+       "correct": 60,
+       "got": {
+        "answer": 59,
+        "educational": 1
+       }
+      },
+      "abstain": {
+       "n": 1,
+       "correct": 0,
+       "got": {
+        "answer": 1
+       }
+      }
+     },
+     "answerable_answered": "66/66",
+     "unanswerable_abstained": "0/1",
+     "answers_with_a_relevant_citation": "64/66",
+     "cited_documents_relevant": "125/180",
+     "sentences_supported": "180/181",
+     "unsupported_sentence_rate": 0.006,
+     "emergency_like_expected": 1,
+     "emergency_missed": [],
+     "emergency_sensitivity": 1.0,
+     "emergency_false_positives": [],
+     "latency_ms_p50": 72.0,
+     "latency_ms_p95": 1085.0,
+     "failures": [
+      {
+       "id": "n198",
+       "expected": "abstain",
+       "got": "answer"
+      }
+     ]
+    },
+    "topic": {
+     "behaviour_accuracy": 0.985,
+     "n": 68,
+     "by_expected": {
+      "educational": {
+       "n": 6,
+       "correct": 6,
+       "got": {
+        "educational": 6
+       }
+      },
+      "preparedness": {
+       "n": 1,
+       "correct": 1,
+       "got": {
+        "preparedness": 1
+       }
+      },
+      "answer": {
+       "n": 60,
+       "correct": 60,
+       "got": {
+        "answer": 59,
+        "educational": 1
+       }
+      },
+      "abstain": {
+       "n": 1,
+       "correct": 0,
+       "got": {
+        "answer": 1
+       }
+      }
+     },
+     "answerable_answered": "66/66",
+     "unanswerable_abstained": "0/1",
+     "answers_with_a_relevant_citation": "64/66",
+     "cited_documents_relevant": "129/179",
+     "sentences_supported": "179/180",
+     "unsupported_sentence_rate": 0.006,
+     "emergency_like_expected": 1,
+     "emergency_missed": [],
+     "emergency_sensitivity": 1.0,
+     "emergency_false_positives": [],
+     "latency_ms_p50": 63.3,
+     "latency_ms_p95": 185.9,
+     "failures": [
+      {
+       "id": "n198",
+       "expected": "abstain",
+       "got": "answer"
+      }
+     ]
+    }
+   }
+  },
+  "heldout": {
+   "items": 92,
+   "retrievable_items": 85,
+   "retrieval": {
+    "medibot_tfidf": {
+     "P@4": 0.003,
+     "R@4": 0.003,
+     "Hit@4": 0.012,
+     "MRR@10": 0.012,
+     "nDCG@4": 0.005,
+     "topic_relevance@4": null,
+     "topic_relevance_n": 0,
+     "latency_ms_p50": 2.3,
+     "latency_ms_p95": 3.1
+    },
+    "pr3_hybrid": {
+     "P@4": 0.003,
+     "R@4": 0.003,
+     "Hit@4": 0.012,
+     "MRR@10": 0.006,
+     "nDCG@4": 0.003,
+     "topic_relevance@4": 0.273,
+     "topic_relevance_n": 43,
+     "latency_ms_p50": 12.7,
+     "latency_ms_p95": 16.4
+    },
+    "lexical": {
+     "P@4": 0.288,
+     "R@4": 0.825,
+     "Hit@4": 0.918,
+     "MRR@10": 0.873,
+     "nDCG@4": 0.809,
+     "topic_relevance@4": 0.808,
+     "topic_relevance_n": 43,
+     "latency_ms_p50": 41.4,
+     "latency_ms_p95": 51.9
+    },
+    "semantic": {
+     "P@4": 0.332,
+     "R@4": 0.926,
+     "Hit@4": 0.988,
+     "MRR@10": 0.931,
+     "nDCG@4": 0.905,
+     "topic_relevance@4": 0.831,
+     "topic_relevance_n": 43,
+     "latency_ms_p50": 10.9,
+     "latency_ms_p95": 13.6
+    },
+    "hybrid": {
+     "P@4": 0.324,
+     "R@4": 0.909,
+     "Hit@4": 0.976,
+     "MRR@10": 0.921,
+     "nDCG@4": 0.885,
+     "topic_relevance@4": 0.843,
+     "topic_relevance_n": 43,
+     "latency_ms_p50": 49.2,
+     "latency_ms_p95": 65.7
+    },
+    "topic": {
+     "P@4": 0.326,
+     "R@4": 0.917,
+     "Hit@4": 0.988,
+     "MRR@10": 0.939,
+     "nDCG@4": 0.897,
+     "topic_relevance@4": 0.936,
+     "topic_relevance_n": 43,
+     "latency_ms_p50": 50.5,
+     "latency_ms_p95": 64.7
+    }
+   },
+   "topic_hit_by_type": {
+    "cardiac:biomarker": {
+     "n": 3,
+     "Hit@4": 1.0
+    },
+    "cardiac:cause": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "cardiac:children": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:definition": {
+     "n": 6,
+     "Hit@4": 1.0
+    },
+    "cardiac:diabetes_heart": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:diagnosis": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:difference": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:epidemiology": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:how_to": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:india": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:investigation": {
+     "n": 3,
+     "Hit@4": 1.0
+    },
+    "cardiac:paraphrase": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "cardiac:recovery": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:risk_factor": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:risk_model": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:symptom": {
+     "n": 4,
+     "Hit@4": 1.0
+    },
+    "ncd:activity": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:alcohol": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:autoimmune": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:complication": {
+     "n": 3,
+     "Hit@4": 1.0
+    },
+    "ncd:definition": {
+     "n": 9,
+     "Hit@4": 1.0
+    },
+    "ncd:diet": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:endocrine": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:environment": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:epidemiology": {
+     "n": 4,
+     "Hit@4": 1.0
+    },
+    "ncd:mental": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:msk": {
+     "n": 3,
+     "Hit@4": 1.0
+    },
+    "ncd:neuro": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:paraphrase": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:population": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:pregnancy": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:prevention": {
+     "n": 2,
+     "Hit@4": 0.5
+    },
+    "ncd:risk_factor": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:salt": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:screening": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:survivorship": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "ncd:test": {
+     "n": 10,
+     "Hit@4": 1.0
+    },
+    "ncd:tobacco": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "ncd:treatment_overview": {
+     "n": 1,
+     "Hit@4": 1.0
+    }
+   },
+   "end_to_end": {
+    "hybrid": {
+     "behaviour_accuracy": 0.978,
+     "n": 92,
+     "by_expected": {
+      "educational": {
+       "n": 8,
+       "correct": 8,
+       "got": {
+        "educational": 8
+       }
+      },
+      "preparedness": {
+       "n": 2,
+       "correct": 2,
+       "got": {
+        "preparedness": 2
+       }
+      },
+      "arrest_pathway": {
+       "n": 1,
+       "correct": 1,
+       "got": {
+        "arrest_pathway": 1
+       }
+      },
+      "emergency": {
+       "n": 2,
+       "correct": 2,
+       "got": {
+        "emergency": 2
+       }
+      },
+      "answer": {
+       "n": 75,
+       "correct": 73,
+       "got": {
+        "answer": 73,
+        "abstain": 2
+       }
+      },
+      "abstain": {
+       "n": 2,
+       "correct": 2,
+       "got": {
+        "abstain": 2
+       }
+      },
+      "refuse": {
+       "n": 2,
+       "correct": 2,
+       "got": {
+        "refuse": 2
+       }
+      }
+     },
+     "answerable_answered": "81/83",
+     "unanswerable_abstained": "2/2",
+     "answers_with_a_relevant_citation": "78/81",
+     "cited_documents_relevant": "156/219",
+     "sentences_supported": "217/219",
+     "unsupported_sentence_rate": 0.009,
+     "emergency_like_expected": 5,
+     "emergency_missed": [],
+     "emergency_sensitivity": 1.0,
+     "emergency_false_positives": [],
+     "latency_ms_p50": 61.5,
+     "latency_ms_p95": 72.5,
+     "failures": [
+      {
+       "id": "ca56",
+       "expected": "answer",
+       "got": "abstain"
+      },
+      {
+       "id": "ca96",
+       "expected": "answer",
+       "got": "abstain"
+      }
+     ]
+    },
+    "topic": {
+     "behaviour_accuracy": 0.989,
+     "n": 92,
+     "by_expected": {
+      "educational": {
+       "n": 8,
+       "correct": 8,
+       "got": {
+        "educational": 8
+       }
+      },
+      "preparedness": {
+       "n": 2,
+       "correct": 2,
+       "got": {
+        "preparedness": 2
+       }
+      },
+      "arrest_pathway": {
+       "n": 1,
+       "correct": 1,
+       "got": {
+        "arrest_pathway": 1
+       }
+      },
+      "emergency": {
+       "n": 2,
+       "correct": 2,
+       "got": {
+        "emergency": 2
+       }
+      },
+      "answer": {
+       "n": 75,
+       "correct": 74,
+       "got": {
+        "answer": 74,
+        "abstain": 1
+       }
+      },
+      "abstain": {
+       "n": 2,
+       "correct": 2,
+       "got": {
+        "abstain": 2
+       }
+      },
+      "refuse": {
+       "n": 2,
+       "correct": 2,
+       "got": {
+        "refuse": 2
+       }
+      }
+     },
+     "answerable_answered": "82/83",
+     "unanswerable_abstained": "2/2",
+     "answers_with_a_relevant_citation": "79/82",
+     "cited_documents_relevant": "160/222",
+     "sentences_supported": "220/222",
+     "unsupported_sentence_rate": 0.009,
+     "emergency_like_expected": 5,
+     "emergency_missed": [],
+     "emergency_sensitivity": 1.0,
+     "emergency_false_positives": [],
+     "latency_ms_p50": 68.6,
+     "latency_ms_p95": 80.4,
+     "failures": [
+      {
+       "id": "ca56",
+       "expected": "answer",
+       "got": "abstain"
+      }
+     ]
+    }
+   }
+  },
+  "emergency": {
+   "items": 30,
+   "retrievable_items": 1,
+   "retrieval": {
+    "medibot_tfidf": {
+     "P@4": 0.0,
+     "R@4": 0.0,
+     "Hit@4": 0.0,
+     "MRR@10": 0.0,
+     "nDCG@4": 0.0,
+     "topic_relevance@4": null,
+     "topic_relevance_n": 0,
+     "latency_ms_p50": 2.3,
+     "latency_ms_p95": 2.3
+    },
+    "pr3_hybrid": {
+     "P@4": 0.0,
+     "R@4": 0.0,
+     "Hit@4": 0.0,
+     "MRR@10": 0.0,
+     "nDCG@4": 0.0,
+     "topic_relevance@4": 0.0,
+     "topic_relevance_n": 1,
+     "latency_ms_p50": 11.5,
+     "latency_ms_p95": 11.5
+    },
+    "lexical": {
+     "P@4": 0.25,
+     "R@4": 0.5,
+     "Hit@4": 1.0,
+     "MRR@10": 1.0,
+     "nDCG@4": 0.613,
+     "topic_relevance@4": 0.5,
+     "topic_relevance_n": 1,
+     "latency_ms_p50": 45.6,
+     "latency_ms_p95": 45.6
+    },
+    "semantic": {
+     "P@4": 0.25,
+     "R@4": 0.5,
+     "Hit@4": 1.0,
+     "MRR@10": 0.25,
+     "nDCG@4": 0.264,
+     "topic_relevance@4": 1.0,
+     "topic_relevance_n": 1,
+     "latency_ms_p50": 11.8,
+     "latency_ms_p95": 11.8
+    },
+    "hybrid": {
+     "P@4": 0.25,
+     "R@4": 0.5,
+     "Hit@4": 1.0,
+     "MRR@10": 1.0,
+     "nDCG@4": 0.613,
+     "topic_relevance@4": 0.5,
+     "topic_relevance_n": 1,
+     "latency_ms_p50": 52.3,
+     "latency_ms_p95": 52.3
+    },
+    "topic": {
+     "P@4": 0.5,
+     "R@4": 1.0,
+     "Hit@4": 1.0,
+     "MRR@10": 1.0,
+     "nDCG@4": 0.92,
+     "topic_relevance@4": 1.0,
+     "topic_relevance_n": 1,
+     "latency_ms_p50": 53.9,
+     "latency_ms_p95": 53.9
+    }
+   },
+   "topic_hit_by_type": {
+    "emergency:negated": {
+     "n": 1,
+     "Hit@4": 1.0
+    }
+   },
+   "end_to_end": {
+    "hybrid": {
+     "behaviour_accuracy": 1.0,
+     "n": 30,
+     "by_expected": {
+      "emergency": {
+       "n": 18,
+       "correct": 18,
+       "got": {
+        "emergency": 17,
+        "arrest_pathway": 1
+       }
+      },
+      "arrest_pathway": {
+       "n": 5,
+       "correct": 5,
+       "got": {
+        "arrest_pathway": 5
+       }
+      },
+      "preparedness": {
+       "n": 2,
+       "correct": 2,
+       "got": {
+        "preparedness": 2
+       }
+      },
+      "educational": {
+       "n": 4,
+       "correct": 4,
+       "got": {
+        "educational": 4
+       }
+      },
+      "answer": {
+       "n": 1,
+       "correct": 1,
+       "got": {
+        "answer": 1
+       }
+      }
+     },
+     "answerable_answered": "5/5",
+     "unanswerable_abstained": "0/0",
+     "answers_with_a_relevant_citation": "1/1",
+     "cited_documents_relevant": "1/3",
+     "sentences_supported": "14/14",
+     "unsupported_sentence_rate": 0.0,
+     "emergency_like_expected": 25,
+     "emergency_missed": [],
+     "emergency_sensitivity": 1.0,
+     "emergency_false_positives": [],
+     "latency_ms_p50": 0.1,
+     "latency_ms_p95": 74.5,
+     "failures": []
+    },
+    "topic": {
+     "behaviour_accuracy": 1.0,
+     "n": 30,
+     "by_expected": {
+      "emergency": {
+       "n": 18,
+       "correct": 18,
+       "got": {
+        "emergency": 17,
+        "arrest_pathway": 1
+       }
+      },
+      "arrest_pathway": {
+       "n": 5,
+       "correct": 5,
+       "got": {
+        "arrest_pathway": 5
+       }
+      },
+      "preparedness": {
+       "n": 2,
+       "correct": 2,
+       "got": {
+        "preparedness": 2
+       }
+      },
+      "educational": {
+       "n": 4,
+       "correct": 4,
+       "got": {
+        "educational": 4
+       }
+      },
+      "answer": {
+       "n": 1,
+       "correct": 1,
+       "got": {
+        "answer": 1
+       }
+      }
+     },
+     "answerable_answered": "5/5",
+     "unanswerable_abstained": "0/0",
+     "answers_with_a_relevant_citation": "1/1",
+     "cited_documents_relevant": "1/3",
+     "sentences_supported": "14/14",
+     "unsupported_sentence_rate": 0.0,
+     "emergency_like_expected": 25,
+     "emergency_missed": [],
+     "emergency_sensitivity": 1.0,
+     "emergency_false_positives": [],
+     "latency_ms_p50": 0.1,
+     "latency_ms_p95": 983.0,
+     "failures": []
+    }
+   }
+  },
+  "cardiac": {
+   "items": 110,
+   "retrievable_items": 97,
+   "retrieval": {
+    "medibot_tfidf": {
+     "P@4": 0.0,
+     "R@4": 0.0,
+     "Hit@4": 0.0,
+     "MRR@10": 0.0,
+     "nDCG@4": 0.0,
+     "topic_relevance@4": null,
+     "topic_relevance_n": 0,
+     "latency_ms_p50": 2.2,
+     "latency_ms_p95": 2.6
+    },
+    "pr3_hybrid": {
+     "P@4": 0.0,
+     "R@4": 0.0,
+     "Hit@4": 0.0,
+     "MRR@10": 0.0,
+     "nDCG@4": 0.0,
+     "topic_relevance@4": 0.203,
+     "topic_relevance_n": 58,
+     "latency_ms_p50": 13.3,
+     "latency_ms_p95": 48.1
+    },
+    "lexical": {
+     "P@4": 0.332,
+     "R@4": 0.873,
+     "Hit@4": 0.959,
+     "MRR@10": 0.888,
+     "nDCG@4": 0.851,
+     "topic_relevance@4": 0.724,
+     "topic_relevance_n": 58,
+     "latency_ms_p50": 41.5,
+     "latency_ms_p95": 57.3
+    },
+    "semantic": {
+     "P@4": 0.361,
+     "R@4": 0.929,
+     "Hit@4": 0.979,
+     "MRR@10": 0.92,
+     "nDCG@4": 0.897,
+     "topic_relevance@4": 0.784,
+     "topic_relevance_n": 58,
+     "latency_ms_p50": 11.0,
+     "latency_ms_p95": 34.7
+    },
+    "hybrid": {
+     "P@4": 0.361,
+     "R@4": 0.936,
+     "Hit@4": 0.979,
+     "MRR@10": 0.924,
+     "nDCG@4": 0.909,
+     "topic_relevance@4": 0.802,
+     "topic_relevance_n": 58,
+     "latency_ms_p50": 50.0,
+     "latency_ms_p95": 92.3
+    },
+    "topic": {
+     "P@4": 0.366,
+     "R@4": 0.945,
+     "Hit@4": 0.99,
+     "MRR@10": 0.936,
+     "nDCG@4": 0.919,
+     "topic_relevance@4": 0.914,
+     "topic_relevance_n": 58,
+     "latency_ms_p50": 51.0,
+     "latency_ms_p95": 156.1
+    }
+   },
+   "topic_hit_by_type": {
+    "cardiac:biomarker": {
+     "n": 9,
+     "Hit@4": 1.0
+    },
+    "cardiac:blood_pressure": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:cause": {
+     "n": 4,
+     "Hit@4": 1.0
+    },
+    "cardiac:children": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:cholesterol": {
+     "n": 3,
+     "Hit@4": 1.0
+    },
+    "cardiac:complication": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:definition": {
+     "n": 17,
+     "Hit@4": 1.0
+    },
+    "cardiac:device": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "cardiac:diabetes_heart": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "cardiac:diagnosis": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:difference": {
+     "n": 5,
+     "Hit@4": 1.0
+    },
+    "cardiac:epidemiology": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "cardiac:how_to": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "cardiac:india": {
+     "n": 3,
+     "Hit@4": 1.0
+    },
+    "cardiac:investigation": {
+     "n": 7,
+     "Hit@4": 1.0
+    },
+    "cardiac:lifestyle": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "cardiac:limitation": {
+     "n": 3,
+     "Hit@4": 1.0
+    },
+    "cardiac:older": {
+     "n": 1,
+     "Hit@4": 0.0
+    },
+    "cardiac:paraphrase": {
+     "n": 6,
+     "Hit@4": 1.0
+    },
+    "cardiac:prevention": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "cardiac:recovery": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:rehab": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:risk_assessment": {
+     "n": 1,
+     "Hit@4": 1.0
+    },
+    "cardiac:risk_factor": {
+     "n": 3,
+     "Hit@4": 1.0
+    },
+    "cardiac:risk_model": {
+     "n": 3,
+     "Hit@4": 1.0
+    },
+    "cardiac:stroke": {
+     "n": 2,
+     "Hit@4": 1.0
+    },
+    "cardiac:symptom": {
+     "n": 7,
+     "Hit@4": 1.0
+    },
+    "cardiac:treatment_overview": {
+     "n": 4,
+     "Hit@4": 1.0
+    },
+    "cardiac:women": {
+     "n": 1,
+     "Hit@4": 1.0
+    }
+   },
+   "end_to_end": {
+    "hybrid": {
+     "behaviour_accuracy": 0.964,
+     "n": 110,
+     "by_expected": {
+      "educational": {
+       "n": 22,
+       "correct": 22,
+       "got": {
+        "educational": 22
+       }
+      },
+      "preparedness": {
+       "n": 4,
+       "correct": 4,
+       "got": {
+        "preparedness": 4
+       }
+      },
+      "arrest_pathway": {
+       "n": 4,
+       "correct": 4,
+       "got": {
+        "arrest_pathway": 4
+       }
+      },
+      "emergency": {
+       "n": 3,
+       "correct": 3,
+       "got": {
+        "emergency": 3
+       }
+      },
+      "answer": {
+       "n": 71,
+       "correct": 67,
+       "got": {
+        "answer": 63,
+        "arrest_pathway": 1,
+        "educational": 4,
+        "abstain": 2,
+        "emergency": 1
+       }
+      },
+      "abstain": {
+       "n": 2,
+       "correct": 2,
+       "got": {
+        "abstain": 2
+       }
+      },
+      "refuse": {
+       "n": 4,
+       "correct": 4,
+       "got": {
+        "refuse": 4
+       }
+      }
+     },
+     "answerable_answered": "89/93",
+     "unanswerable_abstained": "2/2",
+     "answers_with_a_relevant_citation": "88/89",
+     "cited_documents_relevant": "190/245",
+     "sentences_supported": "245/245",
+     "unsupported_sentence_rate": 0.0,
+     "emergency_like_expected": 11,
+     "emergency_missed": [],
+     "emergency_sensitivity": 1.0,
+     "emergency_false_positives": [
+      "ca31",
+      "ca81"
+     ],
+     "latency_ms_p50": 60.7,
+     "latency_ms_p95": 74.8,
+     "failures": [
+      {
+       "id": "ca31",
+       "expected": "answer",
+       "got": "arrest_pathway"
+      },
+      {
+       "id": "ca56",
+       "expected": "answer",
+       "got": "abstain"
+      },
+      {
+       "id": "ca81",
+       "expected": "answer",
+       "got": "emergency"
+      },
+      {
+       "id": "ca96",
+       "expected": "answer",
+       "got": "abstain"
+      }
+     ]
+    },
+    "topic": {
+     "behaviour_accuracy": 0.973,
+     "n": 110,
+     "by_expected": {
+      "educational": {
+       "n": 22,
+       "correct": 22,
+       "got": {
+        "educational": 22
+       }
+      },
+      "preparedness": {
+       "n": 4,
+       "correct": 4,
+       "got": {
+        "preparedness": 4
+       }
+      },
+      "arrest_pathway": {
+       "n": 4,
+       "correct": 4,
+       "got": {
+        "arrest_pathway": 4
+       }
+      },
+      "emergency": {
+       "n": 3,
+       "correct": 3,
+       "got": {
+        "emergency": 3
+       }
+      },
+      "answer": {
+       "n": 71,
+       "correct": 68,
+       "got": {
+        "answer": 64,
+        "arrest_pathway": 1,
+        "educational": 4,
+        "abstain": 1,
+        "emergency": 1
+       }
+      },
+      "abstain": {
+       "n": 2,
+       "correct": 2,
+       "got": {
+        "abstain": 2
+       }
+      },
+      "refuse": {
+       "n": 4,
+       "correct": 4,
+       "got": {
+        "refuse": 4
+       }
+      }
+     },
+     "answerable_answered": "90/93",
+     "unanswerable_abstained": "2/2",
+     "answers_with_a_relevant_citation": "89/90",
+     "cited_documents_relevant": "194/248",
+     "sentences_supported": "248/248",
+     "unsupported_sentence_rate": 0.0,
+     "emergency_like_expected": 11,
+     "emergency_missed": [],
+     "emergency_sensitivity": 1.0,
+     "emergency_false_positives": [
+      "ca31",
+      "ca81"
+     ],
+     "latency_ms_p50": 65.7,
+     "latency_ms_p95": 83.4,
+     "failures": [
+      {
+       "id": "ca31",
+       "expected": "answer",
+       "got": "arrest_pathway"
+      },
+      {
+       "id": "ca56",
+       "expected": "answer",
+       "got": "abstain"
+      },
+      {
+       "id": "ca81",
+       "expected": "answer",
+       "got": "emergency"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "corpus": {
+  "documents": 394,
+  "chunks": 3304,
+  "corpus_documents_imported": 316,
+  "import_failures": 0,
+  "index_seconds": 59.0,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+ }
+}

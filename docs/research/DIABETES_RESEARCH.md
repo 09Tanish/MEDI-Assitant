@@ -1,0 +1,69 @@
+# Diabetes — research summary (PR 8)
+
+**Status:** corpus documentation. Not clinical guidance.
+
+## Coverage
+
+MedlinePlus topics (diabetes, type 1, type 2, prediabetes, diabetes and pregnancy, diabetes in children and teens, complications, diabetic eye, heart, kidney and nerve problems, hyper- and hypoglycaemia, metabolic syndrome), CDC diabetes pages (types, gestational diabetes, low blood sugar, A1C testing, prevention) and a WHO diabetes fact-sheet summary (23 documents). Glucose and HbA1c test pages are in the biomarkers category.
+
+## Confusions handled
+
+- **Type 1 vs type 2** — comparison questions are decomposed and both topic pages are retrieved (tested).
+- **Fasting vs unspecified glucose** — the answer verifier refuses a number whose unit or context is not in the cited sentence; PR 4 interpretation rules remain the only place a glucose value is classified, and only under clinician-approved rules.
+
+## Indian guidance
+
+- RSSDI-ESI 2020 recommendations (`pubmed_32699774`): CC BY-NC-SA — metadata only. ADA Standards of Care 2025 (`pubmed_39651986`): metadata only. [LEGAL]
+- ICMR-INDIAB national prevalence report (`pubmed_37301218`): metadata only.
+
+## Population applicability
+
+Gestational diabetes and pregnancy-related text is labelled with population = pregnancy only where the source says so. Adult guidance is never presented as applying to children or pregnancy: the retriever flags "population not specific" and the verifier rejects population claims the source does not make.
+
+## Sources
+
+<!-- sources: diabetes -->
+| Source | Organisation | Date | Type | Geography | Population | Licence status | Acquisition |
+|---|---|---|---|---|---|---|---|
+| [American Diabetes Association patient information](https://diabetes.org/) | American Diabetes Association | — | not_acquired | united_states | general | blocked_access | blocked |
+| [2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes-2025](https://pubmed.ncbi.nlm.nih.gov/39651986/) | Diabetes care | 2025-01-01 | clinical_practice_guideline | united_states | general | metadata_only | metadata_only |
+| [RSSDI-ESI Clinical Practice Recommendations for the Management of Type 2 Diabetes Mellitus 2020](https://pubmed.ncbi.nlm.nih.gov/32699774/) | Indian journal of endocrinology and metabolism | 2020-01 | clinical_practice_guideline | india | adults | blocked_licence | metadata_only |
+| [Diabetes](https://medlineplus.gov/diabetes.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Diabetes Complications](https://medlineplus.gov/diabetescomplications.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Diabetes Type 1](https://medlineplus.gov/diabetestype1.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Diabetes Type 2](https://medlineplus.gov/diabetestype2.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Diabetes and Kidney Disease](https://medlineplus.gov/diabetesandkidneydisease.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Diabetes and Pregnancy](https://medlineplus.gov/diabetesandpregnancy.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | pregnancy | public_domain | acquired |
+| [Diabetes in Children and Teens](https://medlineplus.gov/diabetesinchildrenandteens.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | children | public_domain | acquired |
+| [Diabetic Eye Problems](https://medlineplus.gov/diabeticeyeproblems.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Diabetic Heart Disease](https://medlineplus.gov/diabeticheartdisease.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Diabetic Nerve Problems](https://medlineplus.gov/diabeticnerveproblems.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Hyperglycemia](https://medlineplus.gov/hyperglycemia.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Hypoglycemia](https://medlineplus.gov/hypoglycemia.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Metabolic Syndrome](https://medlineplus.gov/metabolicsyndrome.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Prediabetes](https://medlineplus.gov/prediabetes.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [RSSDI guidance](https://rssdi.in/) | Research Society for the Study of Diabetes in India | — | not_acquired | india | general | blocked_access | blocked |
+| [A1C Test for Diabetes and Prediabetes](https://www.cdc.gov/diabetes/diabetes-testing/prediabetes-a1c-test.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | general | public_domain | acquired |
+| [Diabetes Basics](https://www.cdc.gov/diabetes/about/index.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | general | public_domain | acquired |
+| [Diabetes and Your Heart](https://www.cdc.gov/diabetes/diabetes-complications/diabetes-and-your-heart.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | general | public_domain | acquired |
+| [Gestational Diabetes](https://www.cdc.gov/diabetes/about/gestational-diabetes.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | pregnancy | public_domain | acquired |
+| [Low Blood Sugar (Hypoglycemia)](https://www.cdc.gov/diabetes/about/low-blood-sugar-hypoglycemia.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | general | public_domain | acquired |
+| [Prediabetes – Your Chance to Prevent Type 2 Diabetes](https://www.cdc.gov/diabetes/prevention-type-2/prediabetes-prevent-type-2.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | general | public_domain | acquired |
+| [Type 1 Diabetes](https://www.cdc.gov/diabetes/about/about-type-1-diabetes.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | general | public_domain | acquired |
+| [Type 2 Diabetes](https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | general | public_domain | acquired |
+| [Diabetes (summary of WHO fact sheet)](https://www.who.int/news-room/fact-sheets/detail/diabetes) | World Health Organization | — | fact_sheet_summary | global | general | summary_only | acquired |
+<!-- /sources -->
+
+## Limitations (apply to the whole document)
+
+- Written from the acquired PR 8 corpus only. Statements are quoted or closely paraphrased from a listed source; nothing here is new clinical guidance.
+- [CLINICAL] Not reviewed by a clinician. Every corpus document is `pending_review`; production answers use none of it until a clinician approves an exact version.
+- Most acquired text is US federal patient education (MedlinePlus, CDC, NCI). Screening ages, intervals, programmes and statistics in those pages are US-specific.
+- Copyrighted guidelines (AHA, ESC, ACC, KDIGO, ADA, RSSDI, GOLD, GINA) are recorded as bibliographic metadata only; their recommendations are **not** in the corpus and are not summarised here.
+- [SPEC] The VITA specification was never provided; nothing here is aligned to it.
+
+## Dependencies
+
+- `knowledge/manifests/*_sources.json` (evidence register input) and `knowledge/corpus/` (acquired text, checksummed in `knowledge/manifests/acquisition_log.json`).
+- `docs/research/EVIDENCE_REGISTER.md` and `docs/knowledge/LICENSING_INVENTORY.md` (generated).
+- Clinical approval of each document version through `POST /api/v1/admin/knowledge/documents/<key>/review` (clinician role).

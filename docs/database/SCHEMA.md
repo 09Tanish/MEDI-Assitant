@@ -179,6 +179,16 @@ User interests are never stored.
 * **Withdrawing `health_data_storage`, or account erasure,** deletes all program data.
 * **`rotate-encryption`** re-encrypts all three encrypted tables.
 
+## Revision 0009: evidence register (PR 8)
+
+| Table | Purpose | Notes |
+|---|---|---|
+| `knowledge_sources` | One row per investigated source (from `knowledge/manifests/`) | Bibliographic identity, category, topics, population, geography, study type, evidence grade (only if the source states one), applicability, limitations, copyright and licensing status, acquisition status (`pending`/`acquired`/`metadata_only`/`blocked`/`failed`), retrieval date, source and corpus SHA-256. **No approval columns.** Index on (category, acquisition_status). |
+| `knowledge_claims` | Statements PreventVital shows as its own text (arrest pathway steps, WHO original-summary sentences) | `claim_key` unique, `statement_sha`, `verified_in_source`, `review_status` (pending_review/approved/rejected), reviewer id/name/date. Reset to pending_review when the wording changes. |
+| `knowledge_ingestion_errors` | Acquisition/import/index failures | stage, source_id, doc_key, error_code, message, occurred/resolved timestamps. |
+
+Reference content only; no patient data in any of these tables.
+
 ## Extension points for later phases (not created yet)
 
 Future patient-owned tables (`assistant_memory`, account-linked conversations, dashboard state) must follow the pattern `program_enrollments` uses:
