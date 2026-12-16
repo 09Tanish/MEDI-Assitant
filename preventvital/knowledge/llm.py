@@ -190,8 +190,6 @@ class LocalTransformersLLM(LLMProvider):
         if not self._load():
             return Generation(None, "provider_unavailable")
         try:
-            import torch
-
             if self.prompt_version >= 2:
                 msgs = [
                     {"role": "system", "content": system + self.FORMAT_RULE},
@@ -202,6 +200,8 @@ class LocalTransformersLLM(LLMProvider):
             else:  # prompt v1 (PR 8B run 2), kept for reproducing that measurement
                 msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
             ids = self._tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt", return_dict=True)
+            import torch
+
             with torch.no_grad():
                 out = self._model.generate(
                     **ids, max_new_tokens=self.max_new_tokens, do_sample=False, pad_token_id=self._tok.eos_token_id
