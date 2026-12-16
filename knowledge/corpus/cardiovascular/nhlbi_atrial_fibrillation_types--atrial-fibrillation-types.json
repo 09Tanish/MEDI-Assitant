@@ -1,0 +1,52 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/atrial-fibrillation/types",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/atrial-fibrillation/types",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_atrial_fibrillation_types",
+   "source_sha256": "a874190a7dba68bfbfed29b316afcbd4f5f3fd928920fd29b7d5d87a7f9f4b0d",
+   "topics": [
+    "atrial_fibrillation",
+    "arrhythmia"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-11-30",
+  "source_url": "https://www.nhlbi.nih.gov/health/atrial-fibrillation/types",
+  "title": "Atrial Fibrillation: Types"
+ },
+ "sections": [
+  {
+   "heading": "Types",
+   "text": "Atrial fibrillation is a type of arrhythmia, or irregular heartbeat. The type of atrial fibrillation that you have depends on how often atrial fibrillation occurs and how it responds to treatment."
+  },
+  {
+   "heading": "Paroxysmal atrial fibrillation",
+   "text": "You may experience a brief event — a paroxysm — of atrial fibrillation. It may pass without symptoms, or you may feel it strongly. The event usually stops in less than 24 hours but may last up to a week. Paroxysmal atrial fibrillation can happen more than once. You may need treatment, or your symptoms may go away on their own.\nWhen this kind of atrial fibrillation occurs and it alternates with a heartbeat that is slower than normal, it is called tachy-brady syndrome."
+  },
+  {
+   "heading": "Persistent atrial fibrillation",
+   "text": "Persistent atrial fibrillation occurs when the abnormal heart rhythm you experience lasts for more than a week. It could eventually return to normal on its own, but you may need treatment to regulate your heartbeat."
+  },
+  {
+   "heading": "Long-term persistent atrial fibrillation",
+   "text": "Long-term persistent atrial fibrillation occurs when abnormal heart rhythms last for more than a year without getting better."
+  },
+  {
+   "heading": "Permanent atrial fibrillation",
+   "text": "Sometimes atrial fibrillation does not get better, even when you and your healthcare providers have tried to restore a normal heart rhythm with medicines or other treatments. At this point, your atrial fibrillation is considered permanent. Often, especially without treatment, atrial fibrillation may progress from paroxysmal to persistent to long-term."
+  }
+ ]
+}

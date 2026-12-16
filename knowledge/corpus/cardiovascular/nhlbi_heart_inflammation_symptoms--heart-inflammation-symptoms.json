@@ -1,0 +1,49 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/heart-inflammation/symptoms",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/heart-inflammation/symptoms",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_heart_inflammation_symptoms",
+   "source_sha256": "97c37a166878eeedc0abf46c8d5170ae55e0c4db91e84ca891e80194cb16df43",
+   "topics": [
+    "myocarditis",
+    "pericarditis",
+    "endocarditis"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2023-10-10",
+  "source_url": "https://www.nhlbi.nih.gov/health/heart-inflammation/symptoms",
+  "title": "Heart Inflammation: Symptoms"
+ },
+ "sections": [
+  {
+   "heading": "Symptoms",
+   "text": "The symptoms of heart inflammation can occur suddenly or progress slowly. You may have severe symptoms or almost no symptoms.\nIf a virus causes your heart inflammation, you may have a cough, runny nose, or gastrointestinal symptoms a few weeks before you notice any other symptoms of heart inflammation.\nSome symptoms of heart inflammation may feel like the flu and go away on their own after a few weeks. Other symptoms include chest pain or shortness of breath.\nThere are several common symptoms for each type of heart inflammation."
+  },
+  {
+   "heading": "Endocarditis symptoms",
+   "text": "Fever and chills\nNew or worsening heart murmur, or abnormal heart sounds"
+  },
+  {
+   "heading": "Myocarditis symptoms",
+   "text": "Chest pain and discomfort\nThe feeling of a racing or pounding heart"
+  },
+  {
+   "heading": "Pericarditis symptoms",
+   "text": "Chest pain that feels sharp, gets worse with breathing, and feels better with sitting up and leaning forward\nFast heartbeat\nFever"
+  }
+ ]
+}

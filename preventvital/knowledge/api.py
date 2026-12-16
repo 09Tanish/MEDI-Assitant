@@ -767,3 +767,45 @@ def admin_evaluation():
     import json as _json
 
     return jsonify({"available": True, "results": _json.loads(path.read_text())})
+
+
+@bp.get("/admin/knowledge/expansion")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_expansion():
+    """PR 8B dashboard: committed, measured artefacts only (backlog, coverage snapshots, review packages, PR 8B
+    evaluation). Nothing is computed from patient data; missing files are reported as unavailable."""
+    import json as _json
+
+    from ..config import BASE_DIR
+
+    def load(rel: str):
+        p = BASE_DIR / rel
+        return _json.loads(p.read_text()) if p.exists() else None
+
+    backlog = load("knowledge/backlog/gap_backlog.json")
+    results = load("docs/evaluation/phase8b_results_summary.json")
+    log = load("knowledge/manifests/acquisition_log.json") or {}
+    statuses: dict[str, int] = {}
+    for entry in log.values():
+        statuses[entry.get("status", "unknown")] = statuses.get(entry.get("status", "unknown"), 0) + 1
+    with transaction() as s:
+        docs = get_service().documents(s)
+        review: dict[str, int] = {}
+        for d in docs:
+            review[d.review_status] = review.get(d.review_status, 0) + 1
+        chunks = sum(d.chunk_count for d in docs)
+    return jsonify(
+        {
+            "acquisition": statuses,
+            "registry": {"documents": len(docs), "chunks": chunks, "review_status": review},
+            "coverage": {
+                "before": load("knowledge/backlog/coverage_snapshot_before.json"),
+                "after": load("knowledge/backlog/coverage_snapshot_after.json"),
+            },
+            "backlog": None
+            if backlog is None
+            else {"summary": backlog["summary"], "top_items": backlog["items"][:25], "totals": backlog["totals"]},
+            "review_packages": load("knowledge/review/packages/INDEX.json"),
+            "evaluation": results,
+        }
+    )

@@ -1,0 +1,51 @@
+{
+ "metadata": {
+  "category": "neurological",
+  "doc_key": "nhlbi/stroke/pregnancy",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/stroke/pregnancy",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_stroke_pregnancy",
+   "source_sha256": "de692f4ec2c0ca531edbb75f6ad8c2ea00ee037abe1583d5012b05bd27872556",
+   "topics": [
+    "stroke"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2025-02-04",
+  "source_url": "https://www.nhlbi.nih.gov/health/stroke/pregnancy",
+  "title": "Stroke: Stroke During Pregnancy"
+ },
+ "sections": [
+  {
+   "heading": "Stroke During Pregnancy",
+   "text": "The chance of having a stroke is higher when you are pregnant. Stroke occurs roughly 30 times out of every 100,000 pregnancies. This is about three times higher than the risk for other adults of the same age."
+  },
+  {
+   "heading": "Risk factors",
+   "text": "Women who develop diabetes during pregnancy have a higher risk of stroke.\nStroke risk is highest in the last month before delivery and in the first 6 weeks after giving birth."
+  },
+  {
+   "heading": "Treatment",
+   "text": "Talk with your healthcare provider about how to lower your risk of stroke during pregnancy. They will tell you when to stop taking medicines or when to start any new treatments. Your provider may recommend some of the following treatment changes when you are pregnant."
+  },
+  {
+   "heading": "Medicines",
+   "text": "Angiotensin-converting enzyme (ACE) inhibitors and angiotensin II receptor blockers (ARBs), medicines that lower the chance of stroke, should be stopped, because they increase the chance of injury to the fetus’s kidneys.\nChange from stronger drugs (called antiplatelets) that are designed to prevent blood clots to low-dose aspirin. Low-dose aspirin can also be used while breastfeeding.\nDo not use the medicine warfarin, because it could cause the fetus (unborn baby) to develop abnormally.\nStop using statins, which are medicines used to control cholesterol, for a short time until delivery."
+  },
+  {
+   "heading": "Procedures",
+   "text": "Endovascular thrombectomy is a procedure that uses a long, flexible tube called a catheter to remove a blood clot. This may be less risky for the fetus than breaking up the clot using medicines injected into the veins of the mother."
+  }
+ ]
+}

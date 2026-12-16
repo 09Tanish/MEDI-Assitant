@@ -94,8 +94,9 @@ def test_pathway_steps_are_traceable_to_the_corpus():
     results = {r["key"]: r for r in verify_pathway()}
     assert set(results) == {s.key for s in STEPS}
     unsourced = {k for k, r in results.items() if not r["verified_in_source"]}
-    # The only step without a source sentence is the product requirement to follow the dispatcher.
-    assert unsourced == {"follow_dispatcher"}
+    # PR 8B: follow_dispatcher is linked to CC BY research evidence (not a guideline); every step now has a source.
+    assert unsourced == set()
+    assert results["follow_dispatcher"]["evidence_type"] == "research_evidence"
 
 
 def test_pathway_response_is_fixed_and_labelled_pending_review():

@@ -35,6 +35,7 @@ from .retrieval import RetrievalResult, content_terms
 from .safety import precheck
 
 MIN_SUPPORT = 0.6
+STALE_BEFORE_YEAR = 2015  # PR 8B: sources published in or before this year carry an "may be outdated" note
 MAX_ANSWER_SENTENCES = 6
 INSUFFICIENT_TOKEN = "INSUFFICIENT_EVIDENCE"
 
@@ -142,8 +143,21 @@ def _populations_supported(body: str, cited_text: str) -> bool:
     return True
 
 
+_MARKER_RUN = re.compile(r"(?:\s*,?\s*\[\d{1,2}\])+")  # "[1], [2], [3]" as one run, commas included (PR 8B)
+
+
 def strip_markers(sentence: str) -> str:
-    return re.sub(r"\s+([.,;:!?])", r"\1", _MARKER.sub("", sentence)).strip()
+    text = re.sub(r"\s+([.,;:!?])", r"\1", _MARKER_RUN.sub("", sentence))
+    return re.sub(r"([.!?])\1+", r"\1", text).strip()  # "treated.." -> "treated."
+
+
+# Article furniture that a model can copy verbatim from a research paper; true to the passage but never an answer.
+_BOILERPLATE = re.compile(
+    r"\b(none declared|competing interests?|conflicts? of interest|no conflicts?|funding|funded by|"
+    r"author contributions?|acknowledg(e)?ments?|data availability|this (article|study) is (licensed|distributed)|"
+    r"creative commons|copyright|all rights reserved|ethics (approval|committee))\b",
+    re.I,
+)
 
 
 def split_sentences(text: str) -> list[str]:
@@ -193,6 +207,8 @@ def verify_sentence(sentence: str, evidence: dict[int, Evidence]) -> Verdict:
         return Verdict(False, "personal_data")
     if _DOSE.search(body) or any(p.search(body) for p in _PROHIBITED_OUTPUT):
         return Verdict(False, "prohibited_content")
+    if _BOILERPLATE.search(body):
+        return Verdict(False, "boilerplate")
     for ref in _URL.findall(body):
         if ref not in cited_text:
             return Verdict(False, "unsupported_reference")
@@ -210,7 +226,24 @@ def verify_sentence(sentence: str, evidence: dict[int, Evidence]) -> Verdict:
     support = len(terms & _terms(cited_text)) / len(terms)
     if support < MIN_SUPPORT:
         return Verdict(False, "unsupported_claim")
+    # PR 8B: the claim must also be carried by ONE passage (a single sentence or list line) of a cited chunk, so a
+    # sentence stitched from words scattered across a chunk, or across neighbouring sentences, is not accepted.
+    # A lexical support check, not a confidence score: it cannot detect reversed meaning with the same words.
+    if passage_support(terms, [evidence[n].text for n in cites]) < MIN_SUPPORT:
+        return Verdict(False, "no_supporting_passage")
     return Verdict(True, None, sorted(set(cites)))
+
+
+def passage_support(terms: set[str], texts: list[str]) -> float:
+    """Highest share of `terms` found in a single passage (one sentence, line or list item) of the cited text."""
+    best = 0.0
+    for text in texts:
+        units = [u for line in text.split("\n") for u in split_sentences(line)] or [text]
+        for unit in units:
+            best = max(best, len(terms & _terms(unit)) / len(terms))
+            if best >= 1.0:
+                return best
+    return best
 
 
 def build_prompt(question: str, evidence: list[Evidence]) -> str:
@@ -442,6 +475,15 @@ def evidence_notes(question: str, cited: list[Evidence]) -> list[str]:
     if _INDIA.search(question) and geos and "india" not in geos:
         notes.append("The sources found are not specific to India (" + ", ".join(sorted(geos)) + "); figures and "
                      "practices may differ in India.")
+    # PR 8B: research figures are population statistics, never a person's risk; old sources are labelled as such.
+    if any(e.doc_key.startswith("pmc/") for e in cited):
+        notes.append("Figures from research studies describe the population that was studied (its place, time and "
+                     "age group); they are not anyone's individual risk.")
+    old = sorted({(e.publication_date or "")[:4] for e in cited if (e.publication_date or "")[:4].isdigit()
+                  and int((e.publication_date or "")[:4]) <= STALE_BEFORE_YEAR})
+    if old:
+        notes.append("Some cited sources were published in " + ", ".join(old) + "; newer evidence or guidance may "
+                     "exist and has not been checked here.")
     flags = sorted({a for e in cited for a in e.applicability})
     if flags:
         groups = sorted({f.split(":", 1)[1] for f in flags})

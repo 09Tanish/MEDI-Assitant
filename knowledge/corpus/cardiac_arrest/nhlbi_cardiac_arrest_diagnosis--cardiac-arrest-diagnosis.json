@@ -1,0 +1,44 @@
+{
+ "metadata": {
+  "category": "cardiac_arrest",
+  "doc_key": "nhlbi/cardiac-arrest/diagnosis",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/cardiac-arrest/diagnosis",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_cardiac_arrest_diagnosis",
+   "source_sha256": "8e033258cd26d7e57b6f6a2d8f30ff752d0ab04122b1cb0e2d1980d4d11b321e",
+   "topics": [
+    "cardiac_arrest",
+    "sudden_cardiac_arrest"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-05-19",
+  "source_url": "https://www.nhlbi.nih.gov/health/cardiac-arrest/diagnosis",
+  "title": "Cardiac Arrest: Diagnosis"
+ },
+ "sections": [
+  {
+   "heading": "Diagnosis",
+   "text": "Cardiac arrests usually occur in people’s homes, where no healthcare provider is present to make a diagnosis. When first responders arrive and start treatment, they will see that the person is unconscious, not breathing, and does not respond to shouting or shaking. They will not be able to find a pulse. A heart imaging test called an electrocardiogram (ECG or EKG) will show a severe ventricular arrythmia or no heartbeat at all. These are all symptoms of cardiac arrest.\nSometimes a person is in the hospital when cardiac arrest occurs. Medical monitoring can alert hospital staff to abnormal heart rhythms or breathing problems.\nMost often, cardiac arrest is diagnosed after it occurs. Healthcare providers do this by ruling out other causes of a person’s collapse."
+  },
+  {
+   "heading": "After cardiac arrest",
+   "text": "After you have a cardiac arrest, first responders will ask witnesses what they saw. The emergency room doctor will do a physical exam and check your medical history and your family history. The doctor will also order tests to assess your condition. Test results can also help you and your doctor set up a treatment plan to reduce your risk of death or complications.\nTests may include:\nBlood tests\nHeart tests such as cardiac event monitoring, stress testing, and imaging tests\nGenetic testing: Some genes (jeen): The unit that passes heredity from parents to children. Genes are pieces of DNA and contain information for making a specific protein. changes increase the risk of cardiac arrest. If you have survived a cardiac arrest, your provider may order genetic tests for you and your blood relatives, depending on your family history.\nCardiac catheterization\nElectrophysiology (EP) study: An EP study is like an ECG that is done inside your heart. The doctor inserts long thin wires into a vein in the groin and then passes the wires into the heart. The wires measure the heart’s electrical activity. Learn more about electrophysiology studies."
+  },
+  {
+   "heading": "Some gene changes are linked with fatal cardiac arrests",
+   "text": "Up to 1 in 5 people who died of unexplained cardiac arrest had genes linked with heart problems, such as inherited (in-HAYR-ih-ted): The passing of genetic information from a parent to a child through genes. cardiomyopathies or arrhythmias."
+  }
+ ]
+}

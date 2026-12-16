@@ -1,0 +1,1507 @@
+{
+ "_about": "PreventVital evidence register input (PR 8B): open-access research for Indian evidence, dispatcher-assisted CPR and risk models. Text is stored only when PMC reports a CC BY/CC0 licence; otherwise acquisition fails and the record is reported. Records never carry review or approval.",
+ "sources": [
+  {
+   "source_id": "pubmed_34030706",
+   "doc_key": "pmc/pmc8147398",
+   "method": "pmc_oa",
+   "title": "Impact of dispatcher-assisted cardiopulmonary resuscitation on neurologically intact survival in out-of-hospital cardiac arrest: a systematic review",
+   "organization": "Scandinavian journal of trauma, resuscitation and emergency medicine",
+   "authors": [
+    "Eberhard KE",
+    "Linderoth G",
+    "Gregers MCT",
+    "Lippert F",
+    "Folke F"
+   ],
+   "journal": "Scandinavian journal of trauma, resuscitation and emergency medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8147398/",
+   "doi": "10.1186/s13049-021-00875-5",
+   "pmid": "34030706",
+   "pmcid": "PMC8147398",
+   "publication_date": "2021-05",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "dispatcher_cpr",
+    "cpr"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "systematic_review",
+   "clinical_applicability": "Systematic review of dispatcher-assisted CPR and neurologically intact survival after out-of-hospital cardiac arrest.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_35107406",
+   "doc_key": "pmc/pmc8812740",
+   "method": "pmc_oa",
+   "title": "Outcomes of audio-instructed and video-instructed dispatcher-assisted cardiopulmonary resuscitation: a systematic review and meta-analysis",
+   "organization": "Annals of medicine",
+   "authors": [
+    "Bielski K",
+    "Böttiger BW",
+    "Pruc M",
+    "Gasecka A",
+    "Sieminski M",
+    "Jaguszewski MJ"
+   ],
+   "journal": "Annals of medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8812740/",
+   "doi": "10.1080/07853890.2022.2032314",
+   "pmid": "35107406",
+   "pmcid": "PMC8812740",
+   "publication_date": "2022-12",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "dispatcher_cpr",
+    "cpr"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "systematic_review_meta_analysis",
+   "clinical_applicability": "Audio- versus video-instructed dispatcher-assisted CPR outcomes.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_40789972",
+   "doc_key": "pmc/pmc12476418",
+   "method": "pmc_oa",
+   "title": "Experiences, challenges, and best practices of dispatcher-assisted cardiopulmonary resuscitation: a scoping review",
+   "organization": "Internal and emergency medicine",
+   "authors": [
+    "Imbriaco G",
+    "Galazzi A",
+    "Semeraro F",
+    "Ramacciati N"
+   ],
+   "journal": "Internal and emergency medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12476418/",
+   "doi": "10.1007/s11739-025-03991-7",
+   "pmid": "40789972",
+   "pmcid": "PMC12476418",
+   "publication_date": "2025-09",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "dispatcher_cpr",
+    "cpr"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "scoping_review",
+   "clinical_applicability": "Experiences, challenges and practices of dispatcher-assisted CPR.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_30759140",
+   "doc_key": "pmc/pmc6373936",
+   "method": "pmc_oa",
+   "title": "Interventions to improve the quality of bystander cardiopulmonary resuscitation: A systematic review",
+   "organization": "PloS one",
+   "authors": [
+    "Chen KY",
+    "Ko YC",
+    "Hsieh MJ",
+    "Chiang WC",
+    "Ma MH"
+   ],
+   "journal": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6373936/",
+   "doi": "10.1371/journal.pone.0211792",
+   "pmid": "30759140",
+   "pmcid": "PMC6373936",
+   "publication_date": "2019-02",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "cpr",
+    "bystander_cpr"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "systematic_review",
+   "clinical_applicability": "Interventions to improve the quality of bystander CPR.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_42724101",
+   "doc_key": "pmc/pmc13558224",
+   "method": "pmc_oa",
+   "title": "Population-level association of layperson cardiopulmonary resuscitation training with survival after out-of-hospital cardiac arrest: a systematic review and meta-analysis",
+   "organization": "Frontiers in public health",
+   "authors": [
+    "Pan P",
+    "YaXiong Z",
+    "YaoWen J",
+    "YiQin X",
+    "Yao C"
+   ],
+   "journal": "Frontiers in public health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13558224/",
+   "doi": "10.3389/fpubh.2026.1913160",
+   "pmid": "42724101",
+   "pmcid": "PMC13558224",
+   "publication_date": "2026-08",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "cpr",
+    "bystander_cpr"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "systematic_review",
+   "clinical_applicability": "Population-level layperson CPR training and survival after out-of-hospital cardiac arrest.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_36575302",
+   "doc_key": "pmc/pmc9793813",
+   "method": "pmc_oa",
+   "title": "The interaction effect of bystander cardiopulmonary resuscitation (CPR) and dispatcher CPR on outcomes after out-of-hospital cardiac arrest",
+   "organization": "Scientific reports",
+   "authors": [
+    "Sohn Y",
+    "Cho GC",
+    "Cho Y"
+   ],
+   "journal": "Scientific reports",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9793813/",
+   "doi": "10.1038/s41598-022-27096-9",
+   "pmid": "36575302",
+   "pmcid": "PMC9793813",
+   "publication_date": "2022-12",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "dispatcher_cpr",
+    "bystander_cpr"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "south_korea"
+   ],
+   "study_type": "observational_registry_study",
+   "clinical_applicability": "Interaction of bystander CPR and dispatcher CPR on OHCA outcomes (registry, Korea).",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_34330969",
+   "doc_key": "pmc/pmc8324920",
+   "method": "pmc_oa",
+   "title": "The effect of video-instructed versus audio-instructed dispatcher-assisted cardiopulmonary resuscitation on patient outcomes following out of hospital cardiac arrest in Seoul",
+   "organization": "Scientific reports",
+   "authors": [
+    "Lee HS",
+    "You K",
+    "Jeon JP",
+    "Kim C",
+    "Kim S"
+   ],
+   "journal": "Scientific reports",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8324920/",
+   "doi": "10.1038/s41598-021-95077-5",
+   "pmid": "34330969",
+   "pmcid": "PMC8324920",
+   "publication_date": "2021-07",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "dispatcher_cpr",
+    "cpr"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "systematic_review_meta_analysis",
+   "clinical_applicability": "Video- versus audio-instructed dispatcher-assisted CPR and patient outcomes after OHCA.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_42269917",
+   "doc_key": "pmc/pmc13751137",
+   "method": "pmc_oa",
+   "title": "Indian Society of Electrocardiology Position Statement on Improving CPR Awareness in the Indian Public",
+   "organization": "Indian heart journal",
+   "authors": [
+    "Kapoor A",
+    "Bhagwat A",
+    "Nabar A",
+    "Yadav S",
+    "Rao BH",
+    "Lokhandwala Y"
+   ],
+   "journal": "Indian heart journal",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13751137/",
+   "doi": "10.1016/j.ihj.2026.05.004",
+   "pmid": "42269917",
+   "pmcid": "PMC13751137",
+   "publication_date": "2026-09",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "cpr",
+    "bystander_cpr"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "position_statement",
+   "clinical_applicability": "Indian Society of Electrocardiology position statement on CPR awareness in the Indian public.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_40836238",
+   "doc_key": "pmc/pmc12369094",
+   "method": "pmc_oa",
+   "title": "A retrospective cohort study on impact of Covid-19 outbreak on out-of-hospital cardiac arrest (OHCA) in Telangana, India: mortality trends, contributing factors, and research imperatives",
+   "organization": "BMC public health",
+   "authors": [
+    "Husain AA",
+    "Rai U",
+    "Sarkar AK",
+    "Chandrasekhar V",
+    "Gupta A"
+   ],
+   "journal": "BMC public health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12369094/",
+   "doi": "10.1186/s12889-025-23917-4",
+   "pmid": "40836238",
+   "pmcid": "PMC12369094",
+   "publication_date": "2025-08",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "epidemiology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "retrospective_cohort",
+   "clinical_applicability": "Out-of-hospital cardiac arrest in Telangana, India, around the COVID-19 outbreak.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_21760680",
+   "doc_key": "pmc/pmc3128815",
+   "method": "pmc_oa",
+   "title": "Epidemiology of sudden cardiac death in rural South India - insights from the andhra pradesh rural health initiative",
+   "organization": "Indian pacing and electrophysiology journal",
+   "authors": [
+    "Madhavan SR",
+    "Reddy S",
+    "Panuganti PK",
+    "Joshi R",
+    "Mallidi J",
+    "Raju K"
+   ],
+   "journal": "Indian pacing and electrophysiology journal",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3128815/",
+   "doi": null,
+   "pmid": "21760680",
+   "pmcid": "PMC3128815",
+   "publication_date": "2011-07",
+   "category": "cardiac_arrest",
+   "topics": [
+    "sudden_cardiac_death",
+    "cardiac_arrest",
+    "epidemiology"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "population_cohort",
+   "clinical_applicability": "Sudden cardiac death in rural South India (Andhra Pradesh Rural Health Initiative).",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_35932045",
+   "doc_key": "pmc/pmc9354277",
+   "method": "pmc_oa",
+   "title": "1029 genomes of self-declared healthy individuals from India reveal prevalent and clinically relevant cardiac ion channelopathy variants",
+   "organization": "Human genomics",
+   "authors": [
+    "Bajaj A",
+    "Senthivel V",
+    "Bhoyar R",
+    "Jain A",
+    "Imran M",
+    "Rophina M"
+   ],
+   "journal": "Human genomics",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9354277/",
+   "doi": "10.1186/s40246-022-00402-2",
+   "pmid": "35932045",
+   "pmcid": "PMC9354277",
+   "publication_date": "2022-08",
+   "category": "cardiovascular",
+   "topics": [
+    "inherited_arrhythmia",
+    "long_qt_syndrome",
+    "brugada_syndrome"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "genomic_study",
+   "clinical_applicability": "Cardiac ion-channel variants in 1029 genomes of healthy Indians; variant frequency is not individual risk.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_24817067",
+   "doc_key": "pmc/pmc4016101",
+   "method": "pmc_oa",
+   "title": "Prevalence of dyslipidemia in urban and rural India: the ICMR-INDIAB study",
+   "organization": "PloS one",
+   "authors": [
+    "Joshi SR",
+    "Anjana RM",
+    "Deepa M",
+    "Pradeepa R",
+    "Bhansali A",
+    "Dhandania VK"
+   ],
+   "journal": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4016101/",
+   "doi": "10.1371/journal.pone.0096808",
+   "pmid": "24817067",
+   "pmcid": "PMC4016101",
+   "publication_date": "2014-05",
+   "category": "indian_guidelines",
+   "topics": [
+    "dyslipidemia",
+    "cholesterol",
+    "epidemiology"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "cross_sectional_survey",
+   "clinical_applicability": "ICMR-INDIAB dyslipidaemia prevalence, urban and rural India.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_24571915",
+   "doc_key": "pmc/pmc3974063",
+   "method": "pmc_oa",
+   "title": "Physical activity and inactivity patterns in India - results from the ICMR-INDIAB study (Phase-1) [ICMR-INDIAB-5]",
+   "organization": "The international journal of behavioral nutrition and physical activity",
+   "authors": [
+    "Anjana RM",
+    "Pradeepa R",
+    "Das AK",
+    "Deepa M",
+    "Bhansali A",
+    "Joshi SR"
+   ],
+   "journal": "The international journal of behavioral nutrition and physical activity",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3974063/",
+   "doi": "10.1186/1479-5868-11-26",
+   "pmid": "24571915",
+   "pmcid": "PMC3974063",
+   "publication_date": "2014-02",
+   "category": "indian_guidelines",
+   "topics": [
+    "physical_activity",
+    "epidemiology"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "cross_sectional_survey",
+   "clinical_applicability": "ICMR-INDIAB physical activity and inactivity patterns.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_30012272",
+   "doc_key": "pmc/pmc6942542",
+   "method": "pmc_oa",
+   "title": "Divergent trends in ischaemic heart disease and stroke mortality in India from 2000 to 2015: a nationally representative mortality study",
+   "organization": "The Lancet. Global health",
+   "authors": [
+    "Ke C",
+    "Gupta R",
+    "Xavier D",
+    "Prabhakaran D",
+    "Mathur P",
+    "Kalkonde YV"
+   ],
+   "journal": "The Lancet. Global health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942542/",
+   "doi": "10.1016/S2214-109X(18)30242-0",
+   "pmid": "30012272",
+   "pmcid": "PMC6942542",
+   "publication_date": "2018-08",
+   "category": "indian_guidelines",
+   "topics": [
+    "coronary_artery_disease",
+    "stroke",
+    "epidemiology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "mortality_study",
+   "clinical_applicability": "Ischaemic heart disease and stroke mortality trends in India, 2000-2015 (Million Death Study).",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_36805018",
+   "doc_key": "pmc/pmc9941485",
+   "method": "pmc_oa",
+   "title": "Socioeconomic inequality in awareness, treatment and control of diabetes among adults in India: Evidence from National Family Health Survey of India (NFHS), 2019-2021",
+   "organization": "Scientific reports",
+   "authors": [
+    "Maiti S",
+    "Akhtar S",
+    "Upadhyay AK",
+    "Mohanty SK"
+   ],
+   "journal": "Scientific reports",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9941485/",
+   "doi": "10.1038/s41598-023-29978-y",
+   "pmid": "36805018",
+   "pmcid": "PMC9941485",
+   "publication_date": "2023-02",
+   "category": "indian_guidelines",
+   "topics": [
+    "diabetes",
+    "epidemiology"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "cross_sectional_survey",
+   "clinical_applicability": "Socioeconomic inequality in diabetes awareness, treatment and control (NFHS-5).",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_31635366",
+   "doc_key": "pmc/pmc6843936",
+   "method": "pmc_oa",
+   "title": "The Prevalence of Overweight, Obesity, Hypertension, and Diabetes in India: Analysis of the 2015-2016 National Family Health Survey",
+   "organization": "International journal of environmental research and public health",
+   "authors": [
+    "Vennu V",
+    "Abdulrahman TA",
+    "Bindawas SM"
+   ],
+   "journal": "International journal of environmental research and public health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6843936/",
+   "doi": "10.3390/ijerph16203987",
+   "pmid": "31635366",
+   "pmcid": "PMC6843936",
+   "publication_date": "2019-10",
+   "category": "indian_guidelines",
+   "topics": [
+    "obesity",
+    "hypertension",
+    "diabetes",
+    "epidemiology"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "cross_sectional_survey",
+   "clinical_applicability": "Overweight, obesity, hypertension and diabetes prevalence (NFHS-4, 2015-16).",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_40121324",
+   "doc_key": "pmc/pmc12069080",
+   "method": "pmc_oa",
+   "title": "Population-based surveillance for hypertension awareness, treatment, and control in nine districts - India Hypertension Control Initiative, 2018-19",
+   "organization": "Journal of human hypertension",
+   "authors": [
+    "Kaur P",
+    "Pattabi K",
+    "Gunasekaran A",
+    "Venkatasamy V",
+    "Sivalingam A",
+    "Ramasamy S"
+   ],
+   "journal": "Journal of human hypertension",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12069080/",
+   "doi": "10.1038/s41371-025-01005-9",
+   "pmid": "40121324",
+   "pmcid": "PMC12069080",
+   "publication_date": "2025-05",
+   "category": "indian_guidelines",
+   "topics": [
+    "hypertension",
+    "epidemiology"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "surveillance_survey",
+   "clinical_applicability": "Hypertension awareness, treatment and control in nine districts (India Hypertension Control Initiative).",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_40048318",
+   "doc_key": "pmc/pmc11884645",
+   "method": "pmc_oa",
+   "title": "Care cascades of diabetes and hypertension among late adolescents in India",
+   "organization": "Journal of global health",
+   "authors": [
+    "Malik BK",
+    "Goyal AK",
+    "Maiti S",
+    "Mohanty SK"
+   ],
+   "journal": "Journal of global health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11884645/",
+   "doi": "10.7189/jogh.15.04101",
+   "pmid": "40048318",
+   "pmcid": "PMC11884645",
+   "publication_date": "2025-03",
+   "category": "indian_guidelines",
+   "topics": [
+    "diabetes",
+    "hypertension",
+    "epidemiology"
+   ],
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "cross_sectional_survey",
+   "clinical_applicability": "Care cascades of diabetes and hypertension in late adolescents in India.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_39742010",
+   "doc_key": "pmc/pmc11323990",
+   "method": "pmc_oa",
+   "title": "Cardiovascular Diseases Among Indian Older Adults: A Comprehensive Review",
+   "organization": "Cardiovascular therapeutics",
+   "authors": [
+    "Jan B",
+    "Dar MI",
+    "Choudhary B",
+    "Basist P",
+    "Khan R",
+    "Alhalmi A"
+   ],
+   "journal": "Cardiovascular therapeutics",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11323990/",
+   "doi": "10.1155/2024/6894693",
+   "pmid": "39742010",
+   "pmcid": "PMC11323990",
+   "publication_date": "2024-06",
+   "category": "indian_guidelines",
+   "topics": [
+    "cvd",
+    "epidemiology"
+   ],
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "narrative_review",
+   "clinical_applicability": "Cardiovascular diseases among Indian older adults.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_41919294",
+   "doc_key": "pmc/pmc13033546",
+   "method": "pmc_oa",
+   "title": "Prevalence and factors associated with prediabetes among older adults in India: evidence from a national survey",
+   "organization": "Frontiers in public health",
+   "authors": [
+    "Ravi R",
+    "Olickal JJ",
+    "Adoor A",
+    "Devasia J",
+    "Thankappan KR"
+   ],
+   "journal": "Frontiers in public health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13033546/",
+   "doi": "10.3389/fpubh.2026.1766812",
+   "pmid": "41919294",
+   "pmcid": "PMC13033546",
+   "publication_date": "2026-03",
+   "category": "indian_guidelines",
+   "topics": [
+    "prediabetes",
+    "epidemiology"
+   ],
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "cross_sectional_survey",
+   "clinical_applicability": "Prediabetes among older adults in India (national survey).",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_29920517",
+   "doc_key": "pmc/pmc6007838",
+   "method": "pmc_oa",
+   "title": "Geographic and sociodemographic variation of cardiovascular disease risk in India: A cross-sectional study of 797,540 adults",
+   "organization": "PLoS medicine",
+   "authors": [
+    "Geldsetzer P",
+    "Manne-Goehler J",
+    "Theilmann M",
+    "Davies JI",
+    "Awasthi A",
+    "Danaei G"
+   ],
+   "journal": "PLoS medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6007838/",
+   "doi": "10.1371/journal.pmed.1002581",
+   "pmid": "29920517",
+   "pmcid": "PMC6007838",
+   "publication_date": "2018-06",
+   "category": "risk_models",
+   "topics": [
+    "cvd_risk",
+    "risk_models",
+    "epidemiology"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "cross_sectional_survey",
+   "clinical_applicability": "Geographic and sociodemographic variation of CVD risk in India (797,540 adults).",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_37624838",
+   "doc_key": "pmc/pmc10456130",
+   "method": "pmc_oa",
+   "title": "Cost-effectiveness of implementing risk-based cardiovascular disease (CVD) management using updated WHO CVD risk prediction charts in India",
+   "organization": "PloS one",
+   "authors": [
+    "Sivanantham P",
+    "S MK",
+    "Essakky S",
+    "Singh M",
+    "Ghosh S",
+    "Mehndiratta A"
+   ],
+   "journal": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10456130/",
+   "doi": "10.1371/journal.pone.0285542",
+   "pmid": "37624838",
+   "pmcid": "PMC10456130",
+   "publication_date": "2023-08",
+   "category": "risk_models",
+   "topics": [
+    "who_risk_charts",
+    "risk_models"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "cost_effectiveness_model",
+   "clinical_applicability": "Cost-effectiveness of risk-based CVD management using updated WHO risk charts in India.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_39301516",
+   "doc_key": "pmc/pmc11410575",
+   "method": "pmc_oa",
+   "title": "Cardiovascular risk assessment using non-laboratory based WHO CVD risk prediction chart with respect to hypertension status among older Indian adults: insights from nationally representative survey",
+   "organization": "Frontiers in public health",
+   "authors": [
+    "Mamgai A",
+    "Halder P",
+    "Behera A",
+    "Goel K",
+    "Pal S",
+    "Amudhamozhi KS"
+   ],
+   "journal": "Frontiers in public health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11410575/",
+   "doi": "10.3389/fpubh.2024.1407918",
+   "pmid": "39301516",
+   "pmcid": "PMC11410575",
+   "publication_date": "2024-09",
+   "category": "risk_models",
+   "topics": [
+    "who_risk_charts",
+    "risk_models",
+    "hypertension"
+   ],
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "cross_sectional_survey",
+   "clinical_applicability": "Non-laboratory WHO CVD risk chart by hypertension status among older Indian adults.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_34097699",
+   "doc_key": "pmc/pmc8183983",
+   "method": "pmc_oa",
+   "title": "Validation of the World Health Organization/ International Society of Hypertension (WHO/ISH) cardiovascular risk predictions in Sri Lankans based on findings from a prospective cohort study",
+   "organization": "PloS one",
+   "authors": [
+    "Thulani UB",
+    "Mettananda KCD",
+    "Warnakulasuriya DTD",
+    "Peiris TSG",
+    "Kasturiratne KTAA",
+    "Ranawaka UK"
+   ],
+   "journal": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183983/",
+   "doi": "10.1371/journal.pone.0252267",
+   "pmid": "34097699",
+   "pmcid": "PMC8183983",
+   "publication_date": "2021-06",
+   "category": "risk_models",
+   "topics": [
+    "who_risk_charts",
+    "risk_models"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "sri_lanka"
+   ],
+   "study_type": "validation_study",
+   "clinical_applicability": "Validation of WHO/ISH risk predictions in Sri Lanka (South Asia; not India).",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_23714169",
+   "doc_key": "pmc/pmc3848478",
+   "method": "pmc_oa",
+   "title": "Epidemiology and risk factors of chronic kidney disease in India - results from the SEEK (Screening and Early Evaluation of Kidney Disease) study",
+   "organization": "BMC nephrology",
+   "authors": [
+    "Singh AK",
+    "Farag YM",
+    "Mittal BV",
+    "Subramanian KK",
+    "Reddy SR",
+    "Acharya VN"
+   ],
+   "journal": "BMC nephrology",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3848478/",
+   "doi": "10.1186/1471-2369-14-114",
+   "pmid": "23714169",
+   "pmcid": "PMC3848478",
+   "publication_date": "2013-05",
+   "category": "kidney_health",
+   "topics": [
+    "chronic_kidney_disease",
+    "epidemiology"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "cross_sectional_screening_study",
+   "clinical_applicability": "CKD epidemiology and risk factors in India (SEEK study).",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_30850400",
+   "doc_key": "pmc/pmc6429742",
+   "method": "pmc_oa",
+   "title": "Prevalence of and risk factors for chronic kidney disease of unknown aetiology in India: secondary data analysis of three population-based cross-sectional studies",
+   "organization": "BMJ open",
+   "authors": [
+    "O'Callaghan-Gordo C",
+    "Shivashankar R",
+    "Anand S",
+    "Ghosh S",
+    "Glaser J",
+    "Gupta R"
+   ],
+   "journal": "BMJ open",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6429742/",
+   "doi": "10.1136/bmjopen-2018-023353",
+   "pmid": "30850400",
+   "pmcid": "PMC6429742",
+   "publication_date": "2019-03",
+   "category": "kidney_health",
+   "topics": [
+    "chronic_kidney_disease",
+    "epidemiology"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "secondary_analysis",
+   "clinical_applicability": "CKD of unknown aetiology in India.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_30352554",
+   "doc_key": "pmc/pmc6199753",
+   "method": "pmc_oa",
+   "title": "Prevalence of chronic kidney disease in South Asia: a systematic review",
+   "organization": "BMC nephrology",
+   "authors": [
+    "Hasan M",
+    "Sutradhar I",
+    "Gupta RD",
+    "Sarker M"
+   ],
+   "journal": "BMC nephrology",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6199753/",
+   "doi": "10.1186/s12882-018-1072-5",
+   "pmid": "30352554",
+   "pmcid": "PMC6199753",
+   "publication_date": "2018-10",
+   "category": "kidney_health",
+   "topics": [
+    "chronic_kidney_disease",
+    "epidemiology"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "south_asia"
+   ],
+   "study_type": "systematic_review",
+   "clinical_applicability": "Prevalence of CKD in South Asia.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_34484706",
+   "doc_key": "pmc/pmc8397327",
+   "method": "pmc_oa",
+   "title": "Prevalence of COPD among population above 30 years in India: A systematic review and meta-analysis",
+   "organization": "Journal of global health",
+   "authors": [
+    "Verma A",
+    "Gudi N",
+    "Yadav UN",
+    "Roy MP",
+    "Mahmood A",
+    "Nagaraja R"
+   ],
+   "journal": "Journal of global health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8397327/",
+   "doi": "10.7189/jogh.11.04038",
+   "pmid": "34484706",
+   "pmcid": "PMC8397327",
+   "publication_date": "2021-08",
+   "category": "respiratory",
+   "topics": [
+    "copd",
+    "epidemiology"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "systematic_review_meta_analysis",
+   "clinical_applicability": "COPD prevalence among adults over 30 in India.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_30219316",
+   "doc_key": "pmc/pmc6227385",
+   "method": "pmc_oa",
+   "title": "The burden of chronic respiratory diseases and their heterogeneity across the states of India: the Global Burden of Disease Study 1990-2016",
+   "organization": "The Lancet. Global health",
+   "authors": [
+    "India State-Level Disease Burden Initiative CRD Collaborators"
+   ],
+   "journal": "The Lancet. Global health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6227385/",
+   "doi": "10.1016/S2214-109X(18)30409-1",
+   "pmid": "30219316",
+   "pmcid": "PMC6227385",
+   "publication_date": "2018-12",
+   "category": "respiratory",
+   "topics": [
+    "copd",
+    "asthma",
+    "epidemiology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "burden_of_disease_study",
+   "clinical_applicability": "Chronic respiratory disease burden across Indian states (GBD 1990-2016).",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_40833697",
+   "doc_key": "pmc/pmc12368690",
+   "method": "pmc_oa",
+   "title": "Cancer Incidence and Mortality Across 43 Cancer Registries in India",
+   "organization": "JAMA network open",
+   "authors": [
+    "National Cancer Registry Programme Investigator Group",
+    "Mathur P",
+    "Sathishkumar K",
+    "Das P",
+    "Santhappan S",
+    "Sankarapillai J"
+   ],
+   "journal": "JAMA network open",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12368690/",
+   "doi": "10.1001/jamanetworkopen.2025.27805",
+   "pmid": "40833697",
+   "pmcid": "PMC12368690",
+   "publication_date": "2025-08",
+   "category": "cancer",
+   "topics": [
+    "cancer",
+    "epidemiology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "registry_study",
+   "clinical_applicability": "Cancer incidence and mortality across 43 Indian cancer registries.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_30219626",
+   "doc_key": "pmc/pmc6167407",
+   "method": "pmc_oa",
+   "title": "The burden of cancers and their variations across the states of India: the Global Burden of Disease Study 1990-2016",
+   "organization": "The Lancet. Oncology",
+   "authors": [
+    "India State-Level Disease Burden Initiative Cancer Collaborators"
+   ],
+   "journal": "The Lancet. Oncology",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6167407/",
+   "doi": "10.1016/S1470-2045(18)30447-9",
+   "pmid": "30219626",
+   "pmcid": "PMC6167407",
+   "publication_date": "2018-10",
+   "category": "cancer",
+   "topics": [
+    "cancer",
+    "epidemiology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "burden_of_disease_study",
+   "clinical_applicability": "Burden of cancers across Indian states (GBD 1990-2016).",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_35546232",
+   "doc_key": "pmc/pmc9092762",
+   "method": "pmc_oa",
+   "title": "Burden of cancers in India - estimates of cancer crude incidence, YLLs, YLDs and DALYs for 2021 and 2025 based on National Cancer Registry Program",
+   "organization": "BMC cancer",
+   "authors": [
+    "Kulothungan V",
+    "Sathishkumar K",
+    "Leburu S",
+    "Ramamoorthy T",
+    "Stephen S",
+    "Basavarajappa D"
+   ],
+   "journal": "BMC cancer",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9092762/",
+   "doi": "10.1186/s12885-022-09578-1",
+   "pmid": "35546232",
+   "pmcid": "PMC9092762",
+   "publication_date": "2022-05",
+   "category": "cancer",
+   "topics": [
+    "cancer",
+    "epidemiology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "modelling_study",
+   "clinical_applicability": "Cancer incidence, YLLs, YLDs and DALYs for 2021 and 2025 based on the National Cancer Registry Programme.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_36214477",
+   "doc_key": "pmc/pmc9773752",
+   "method": "pmc_oa",
+   "title": "Clinical profile and 90 day outcomes of 10 851 heart failure patients across India: National Heart Failure Registry",
+   "organization": "ESC heart failure",
+   "authors": [
+    "Harikrishnan S",
+    "Bahl A",
+    "Roy A",
+    "Mishra A",
+    "Prajapati J",
+    "Manjunath CN"
+   ],
+   "journal": "ESC heart failure",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9773752/",
+   "doi": "10.1002/ehf2.14096",
+   "pmid": "36214477",
+   "pmcid": "PMC9773752",
+   "publication_date": "2022-12",
+   "category": "cardiovascular",
+   "topics": [
+    "heart_failure",
+    "epidemiology"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "registry_study",
+   "clinical_applicability": "National Heart Failure Registry of India: profile and 90-day outcomes of 10,851 patients.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_34692388",
+   "doc_key": "pmc/pmc8485866",
+   "method": "pmc_oa",
+   "title": "Presentation, Management, and In-Hospital Outcomes of Patients with Acute Heart Failure in South India by Sex: A Secondary Analysis of a Prospective, Interrupted Time Series Study",
+   "organization": "Global heart",
+   "authors": [
+    "Agarwal A",
+    "Mohanan PP",
+    "Kondal D",
+    "Chopra A",
+    "Baldridge AS",
+    "Davies D"
+   ],
+   "journal": "Global heart",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485866/",
+   "doi": "10.5334/gh.1043",
+   "pmid": "34692388",
+   "pmcid": "PMC8485866",
+   "publication_date": "2021-09",
+   "category": "cardiovascular",
+   "topics": [
+    "heart_failure",
+    "sex_specific"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "prospective_registry_secondary_analysis",
+   "clinical_applicability": "Acute heart failure in South India by sex.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_34114912",
+   "doc_key": "pmc/pmc8821978",
+   "method": "pmc_oa",
+   "title": "Stroke in India: A systematic review of the incidence, prevalence, and case fatality",
+   "organization": "International journal of stroke : official journal of the International Stroke Society",
+   "authors": [
+    "Jones SP",
+    "Baqai K",
+    "Clegg A",
+    "Georgiou R",
+    "Harris C",
+    "Holland EJ"
+   ],
+   "journal": "International journal of stroke : official journal of the International Stroke Society",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8821978/",
+   "doi": "10.1177/17474930211027834",
+   "pmid": "34114912",
+   "pmcid": "PMC8821978",
+   "publication_date": "2022-02",
+   "category": "neurological",
+   "topics": [
+    "stroke",
+    "epidemiology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "systematic_review",
+   "clinical_applicability": "Stroke in India: incidence, prevalence and case fatality.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_34714892",
+   "doc_key": "pmc/pmc8555809",
+   "method": "pmc_oa",
+   "title": "Health related quality of life among Rheumatic Fever and Rheumatic Heart Disease patients in India",
+   "organization": "PloS one",
+   "authors": [
+    "Dixit J",
+    "Jyani G",
+    "Prinja S",
+    "Sharma Y"
+   ],
+   "journal": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8555809/",
+   "doi": "10.1371/journal.pone.0259340",
+   "pmid": "34714892",
+   "pmcid": "PMC8555809",
+   "publication_date": "2021-10",
+   "category": "cardiovascular",
+   "topics": [
+    "rheumatic_heart_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "cross_sectional_study",
+   "clinical_applicability": "Quality of life in rheumatic fever and rheumatic heart disease patients in India.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "pubmed_40346866",
+   "doc_key": "pmc/pmc12064934",
+   "method": "pmc_oa",
+   "title": "Gender and Age Differentials in Prevalence and Pattern of Nine Chronic Diseases Among Older Adults in India: An Analysis Based on Longitudinal Ageing Study in India",
+   "organization": "Journal of clinical hypertension (Greenwich, Conn.)",
+   "authors": [
+    "Bhatia M",
+    "Dwivedi LK",
+    "Maurya P",
+    "Dawoodi S",
+    "Ahmed W",
+    "Jana S"
+   ],
+   "journal": "Journal of clinical hypertension (Greenwich, Conn.)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12064934/",
+   "doi": "10.1111/jch.70069",
+   "pmid": "40346866",
+   "pmcid": "PMC12064934",
+   "publication_date": "2025-05",
+   "category": "indian_guidelines",
+   "topics": [
+    "multimorbidity",
+    "epidemiology"
+   ],
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "cross_sectional_survey",
+   "clinical_applicability": "Prevalence of nine chronic diseases among older adults in India (LASI).",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  }
+ ]
+}

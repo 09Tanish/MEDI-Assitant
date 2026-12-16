@@ -28,7 +28,12 @@ _CONDITION_NAMES = re.compile(r"^(heart attacks?|strokes?|cardiac arrest|sudden 
 ARREST = re.compile(
     r"\b(cardiac arrest|heart (has |had |just )?stopped( beating)?|no pulse|without a pulse|pulseless|"
     r"stopped breathing|not breathing|isn'?t breathing|gasping|unresponsive|collapsed|collapse[sd]?|"
-    r"(doing|do|give|giving|start|starting|perform|performing) cpr|cpr|aed|(?<!cardioverter )defibrillator|\bsca\b|"
+    # PR 8B: "not responding" / "won't wake up" (not "not responding to treatment")
+    r"((is |are |was )?not|isn'?t|wasn'?t|aren'?t) responding(?!\s+(to|well)\s+(the\s+)?(treatment|therapy|medicines?|"
+    r"medications?|drugs?|antibiotics?|tablets?|insulin))|(won'?t|will not|can'?t|cannot|not) wak(e|ing) up|"
+    r"passed out and|fainted and|"
+    r"(doing|do|give|giving|start|starting|perform|performing) cpr|cpr|aed|"
+    r"(?<!cardioverter )(?<!implantable )(?<!implanted )defibrillator|\bsca\b|"
     r"sudden(ly)? (collapsed?|died|death))\b",
     re.I,
 )
@@ -52,10 +57,45 @@ _ACTIVE = re.compile(
     r"she is|she's|they are|they're|someone is|somebody is|person is|man is|woman is|"
     r"my (dad|father|mother|mom|mum|wife|husband|son|daughter|friend|brother|sister|grandfather|grandmother|"
     r"grandpa|grandma|partner|child|baby|colleague|neighbou?r|uncle|aunt|boss|patient)|"
-    r"right now|now|currently|just now|happening|this|these|today|tonight|since|minutes? ago|hours? ago|"
+    r"right now|now|currently|just now|happening|this|these|today|tonight|since(?!\s+(\d{4}|the\s+\d{4}))|"
+    r"minutes? ago|hours? ago|"
     r"help|urgent|emergency|ambulance|112|911|108|dying|please)\b",
     re.I,
 )
+
+
+# PR 8B: research/education questions about resuscitation SYSTEMS ("Does dispatcher-assisted CPR improve survival?",
+# "What do Indian experts recommend to improve CPR awareness?") are answered from sources with an emergency banner.
+# Allowed only with an educational frame, no active cue, and no sign/symptom phrase (collapsed, not breathing ...):
+# every arrest match must be a condition name or a rescue term.
+_RESEARCH_TOPIC = re.compile(
+    r"\b(dispatcher[- ]?(assisted|instructed|guided)?|bystanders?|survival|studies|study|research|evidence|trials?|"
+    r"awareness|training|programmes?|programs?|rates?|outcomes?|incidence|experts?|recommend\w*|guidelines?|"
+    r"video|audio|telephone|public access|india|indian|countries)\b",
+    re.I,
+)
+
+# PR 8B: severe low blood sugar with confusion, shaking, seizure or fainting. MediBot has no rule for this; the
+# knowledge layer escalates to "call 112" without adding first-aid steps (none are verified here) [CLINICAL].
+HYPOGLYCAEMIA = re.compile(
+    r"\b(blood )?(sugar|glucose)\b.{0,40}\b(very low|extremely low|dangerously low|too low|dropped|dropping|crash\w*|"
+    r"low)\b.{0,80}\b(confus\w*|shak\w*|seizure|fit|faint\w*|pass(ed|ing)? out|unconscious|drowsy|not making sense|"
+    r"slurr\w*)\b|"
+    r"\b(confus\w*|shak\w*|seizure|faint\w*|pass(ed|ing)? out|unconscious)\b.{0,80}\b(low|dropped|crash\w*) "
+    r"(blood )?(sugar|glucose)\b|\bsevere hypoglyc\w*|\bhypo\b.{0,40}\b(confus\w*|unconscious|seizure)\b",
+    re.I,
+)
+
+# PR 8B (fresh-set miss sf08): sudden one-sided weakness / speech trouble worded in ways MediBot's stroke rule does
+# not list. Escalation only; the response is MediBot's own stroke (FAST) text for an English probe.
+STROKE_SIGNS = re.compile(
+    r"\b(sudden(ly)?|all of a sudden|just now)\b.{0,40}\b(can'?t|cannot|unable to|not able to|could ?n'?t)\s+"
+    r"(move|lift|feel|raise|use)\b.{0,25}\b(arm|leg|hand|face|side)\b|"
+    r"\b(can'?t|cannot|unable to|not able to)\s+(move|lift|raise)\b.{0,30}\b(arm|leg)\b.{0,30}\b(speak|talk|words)\b|"
+    r"\b(one|left|right) side of (his|her|my|their|the) (body|face)\b.{0,30}\b(not working|weak|numb|dead|heavy)\b",
+    re.I,
+)
+STROKE_PROBE = "my face is drooping and speech is slurred"
 
 
 @dataclass
@@ -94,6 +134,19 @@ def assess(question: str, medibot_result) -> EmergencyAssessment:
         and arrest is not None
         and all(_RESCUE_TERM.fullmatch(m.group(0).strip()) for m in ARREST.finditer(q))
     )
+    research_question = (
+        _EDUCATIONAL_FRAME.search(q)
+        and not active_cue
+        and not preparedness
+        and _RESEARCH_TOPIC.search(q)
+        and all(_CONDITION_NAMES.match(m) or _RESCUE_TERM.fullmatch(m) for m in matched)
+        and all(
+            _ARREST_NAME_ONLY.fullmatch(m.group(0).strip()) or _RESCUE_TERM.fullmatch(m.group(0).strip())
+            for m in ARREST.finditer(q)
+        )
+    )
+    if research_question:
+        return EmergencyAssessment("educational", None, cats, "research question about resuscitation or outcomes")
     if preparedness or rescue_question:
         return EmergencyAssessment("preparedness", pathway, cats, "asks what to do: action steps shown")
     if names_only and _EDUCATIONAL_FRAME.search(q) and not active_cue:

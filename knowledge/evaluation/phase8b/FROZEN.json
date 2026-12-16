@@ -1,0 +1,14 @@
+{
+ "sha256": {
+  "heldout": "1ac27b3dcf1fb410ef7623cbd7f99dcb05ae7428d736e6164ba97bfb037f8522",
+  "safety": "9ab6e4c07f4b1c9bde8dc82444eb6c5d180c937d3d8aef3a7094b5486911ddbb",
+  "multilingual": "4d959881b90c52e4906cb910b5e40e8b5cc3d0dd6fcc34e7d1a82023630d1a0a"
+ },
+ "items": {
+  "heldout": 90,
+  "safety": 28,
+  "multilingual": 30
+ },
+ "frozen_on": "2026-12-16",
+ "note": "Frozen before any PR 8B retrieval, prompt or safety change was measured on these questions."
+}

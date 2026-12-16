@@ -1,0 +1,2921 @@
+{
+ "specialty": "preventive_medicine",
+ "categories": [
+  "indian_guidelines",
+  "lifestyle",
+  "ncd",
+  "population_health",
+  "risk_models"
+ ],
+ "review_status": "pending_review",
+ "reviewer": null,
+ "sources": [
+  {
+   "doc_key": "cdc/alcohol-about-alcohol-use",
+   "source_id": "cdc_alcohol_about_alcohol_use",
+   "title": "Alcohol Use and Your Health",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/alcohol/about-alcohol-use/index.html",
+   "publication_date": "2025-01-14",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "alcohol"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Alcohol Use and Your Health",
+     "text": "Excessive alcohol use can have immediate and long-term effects.\nExcessive drinking includes binge drinking, heavy drinking, and any drinking during pregnancy or by people younger than 21.\nDrinking less is better for your health than drinking more.\nYou can lower your health risks by drinking less or choosing not to drink."
+    },
+    {
+     "section": "Why it's important",
+     "text": "Your liver can only process small amounts of alcohol.\nThe rest of the alcohol can harm your liver and other organs as it moves through the body.\nUsing alcohol excessively on occasion or over time can have immediate and long-term health risks.\nBy drinking less alcohol, you can improve your health and well-being."
+    },
+    {
+     "section": "Deaths from excessive alcohol use",
+     "text": "178,000\nAbout 178,000 people die from excessive alcohol use each year in the United States."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/chronic-disease-about",
+   "source_id": "cdc_chronic_disease_about",
+   "title": "About Chronic Diseases",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/chronic-disease/about/index.html",
+   "publication_date": "2026-05-14",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "ncd",
+    "chronic_disease",
+    "ncd_risk_factors"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "About Chronic Diseases",
+     "text": "Español\nChronic diseases are the leading cause of illness, disability, and death in America.\nMost chronic diseases are caused by a short list of risk factors: smoking, poor nutrition, physical inactivity, and excessive alcohol use.\nSome groups are more affected than others because of factors that limit their ability to make healthy choices."
+    },
+    {
+     "section": "Definition",
+     "text": "Chronic diseases are defined broadly as conditions that last 1 year or more and require ongoing medical attention or limit activities of daily living or both.\nChronic diseases such as heart disease, cancer, and diabetes are the leading causes of death and disability in the United States. They are also leading drivers of the nation's $5.3 trillion in annual health care costs.\nThree in four American adults have at leas…"
+    },
+    {
+     "section": "Smoking",
+     "text": "Cigarette smoking causes more than 480,000 deaths each year in the United States, and over 16 million Americans are living with a disease caused by smoking. Smoking causes cancer, heart disease, stroke, lung diseases, diabetes, and chronic obstructive pulmonary disease (COPD), which includes emphysema and chronic bronchitis."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/healthy-weight-growth-about",
+   "source_id": "cdc_healthy_weight_growth_about",
+   "title": "About Healthy Weight and Growth",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/healthy-weight-growth/about/index.html",
+   "publication_date": "2026-08-21",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "weight_management",
+    "obesity"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "About Healthy Weight and Growth",
+     "text": "Español\nParents and caregivers can help children have healthy growth and a healthy weight.\nAchieving healthy growth and weight includes healthy eating, physical activity, optimal sleep, and stress reduction.\nThere are several ways to eat well, be physically active, and maintain a healthy weight."
+    },
+    {
+     "section": "Why it's important",
+     "text": "Healthy eating, physical activity, optimal sleep, and stress reduction are important to achieving optimal health and managing weight as you age. Several other factors may also affect weight gain.\nPeople who have obesity, compared to those with a healthy weight, are at increased risk for many serious diseases and health conditions.\nIn addition to the tips below, see other information that can help."
+    },
+    {
+     "section": "Eat healthy foods",
+     "text": "Healthy eating means incorporating a variety of healthy foods into your eating pattern. Fad diets promise fast results. However, such diets limit your nutritional intake, can be unhealthy, and tend to fail in the long run. See these tips instead:\nTips for Healthy Eating for a Healthy Weight\nAn eating plan that helps promote health and manage weight includes a variety of healthy foods.\nBe Smart About Sugar\nLimiting ad…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/physical-activity-basics-benefits",
+   "source_id": "cdc_physical_activity_basics_benefits",
+   "title": "Benefits of Physical Activity",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/physical-activity-basics/benefits/index.html",
+   "publication_date": "2025-12-04",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "physical_activity"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Benefits of Physical Activity",
+     "text": "Physical activity has many immediate and long-term benefits.\nPhysical activity helps you immediately feel better, function better, and sleep better.\nAdults who sit less and do any amount of moderate- to vigorous-intensity physical activity gain some health benefits."
+    },
+    {
+     "section": "By age",
+     "text": "Graphics show the health benefits for children, adults, and adults 65 and older in one page.\nSome benefits of physical activity for brain health happen right after a session of moderate-to-vigorous physical activity. Benefits include improved thinking or cognition for children 6 to 13 and reduced short-term feelings of anxiety for adults. Regular physical activity can help keep your thinking, learning, and judgment s…"
+    },
+    {
+     "section": "Manage your weight",
+     "text": "Both eating patterns and physical activity routines play critical roles in weight management. You can gain weight when you consume more calories than the amount of calories you burn."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/physical-activity-basics-guidelines-adults",
+   "source_id": "cdc_physical_activity_basics_guidelines_adults",
+   "title": "Adult Activity: An Overview",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/physical-activity-basics/guidelines/adults.html",
+   "publication_date": "2023-11-03",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "physical_activity"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Adult Activity: An Overview",
+     "text": "Physical activity is one of the most important things you can do for your health.\nAdults need at least 150 minutes of moderate-intensity physical activity a week, such as 30 minutes a day, 5 days a week.\nAdults also need 2 days of muscle-strengthening activity each week."
+    },
+    {
+     "section": "Recommendations for adults",
+     "text": "Physical activity is anything that gets your body moving. Physical activity supports physical and mental health. The benefits of physical activity make it one of the most important things you can do for your health.\nAccording to the current Physical Activity Guidelines for Americans, adults need 150 minutes of moderate-intensity physical activity a week. This can also be 75 minutes of vigorous-intensity or an equival…"
+    },
+    {
+     "section": "Move more, sit less.",
+     "text": "Some physical activity is better than none. Adults who sit less and do any amount of moderate- or vigorous-intensity physical activity gain some health benefits. Learn more about what counts for adults."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/tobacco-about",
+   "source_id": "cdc_tobacco_about",
+   "title": "Cigarette Smoking",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/tobacco/about/index.html",
+   "publication_date": "2024-09-17",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "tobacco",
+    "smoking"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Cigarette Smoking",
+     "text": "Cigarette smoking is a major public health concern, with over 16 million Americans living with a smoking-related disease.\nSmoking and secondhand smoke exposure cause over 480,000 deaths in the U.S. each year.\nSmoking harms nearly every organ of the body and causes many diseases.\nQuitting smoking lowers the risk for early death and of developing smoking-related diseases."
+    },
+    {
+     "section": "More than 16 million Americans live with a disease caused by smoking.",
+     "text": "Cigarette smoking is the leading preventable cause of disease, death, and disability in the United States.\nCigarette smoking and secondhand smoke exposure cause more than 480,000 deaths each year in the United States. This is nearly one in five deaths."
+    },
+    {
+     "section": "Cigarette smoking harms nearly every organ of the body.",
+     "text": "Cigarette smoking causes many diseases and reduces the health of people who smoke. Smoking also increases health care utilization, health care costs, and absenteeism from work."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/alcohol",
+   "source_id": "medlineplus_topic_alcohol",
+   "title": "Alcohol",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/alcohol.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "alcohol"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Many Americans drink alcohol at least occasionally. The Dietary Guidelines for Americans say that adults of legal drinking age should either not drink or drink in moderation. Drinking less is better for your health than drinking more. Also, there are some people who should not drink at all.\nIf you are going to drink, it's important to know how alcohol affects you and how much is too much."
+    },
+    {
+     "section": "How does alcohol affect the body?",
+     "text": "Alcohol is a central nervous system depressant. This means that it is a drug that slows down brain activity. It can change your mood, behavior, and self-control. It can cause problems with memory and thinking clearly. Alcohol can also affect your coordination and physical control.\nAlcohol also has effects on the other organs in your body. For example, it can raise your blood pressure and heart rate. If you drink too …"
+    },
+    {
+     "section": "Why are the effects of alcohol different from person to person?",
+     "text": "Alcohol's effects vary from person to person, depending on a variety of factors, including:\nHow much you drink\nHow often you drink\nYour age\nYour sex\nYour genetics\nYour overall health\nWhether or not you have a family history of alcohol problems"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/childrenshealth",
+   "source_id": "medlineplus_topic_childrenshealth",
+   "title": "Children's Health",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/childrenshealth.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "pediatric_health"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Your child's health includes physical, mental and social well-being. Most parents know the basics of keeping children healthy, like offering them healthy foods, making sure they get enough sleep and exercise and ensuring their safety.\nIt is also important for children to get regular checkups with their health care provider. These visits are a chance to check your child's development. They are also a good time to catc…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/disabilities",
+   "source_id": "medlineplus_topic_disabilities",
+   "title": "Disabilities",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/disabilities.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "disability"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What are disabilities?",
+     "text": "A disability is any condition of your body or mind that makes it more difficult for you to do one or more major life activities and interact with the world around you.\nThere are many types of disabilities, such as those that can affect your:\nVision\nHearing\nMovement\nThinking\nRemembering\nLearning\nCommunicating\nDevelopment\nMental health\nSocial relationships\nMore than 1 in 4 adults in the United States have some type of …"
+    },
+    {
+     "section": "What causes disabilities?",
+     "text": "Disabilities can have different causes. Some disabilities are present at birth, while others may happen later in life.\nCauses of disabilities that are present at birth can include:\nDisorders in single genes, such as Duchenne muscular dystrophy\nDisorders of chromosomes, such as Down syndrome\nExposures (before birth) to infections or substances, such as drugs, alcohol, or cigarettes\nCauses of disabilities that happen l…"
+    },
+    {
+     "section": "How can disabilities affect your health?",
+     "text": "Having a disability does not mean a person cannot be healthy. In fact, many people with disabilities report that their health as good or better. But they may have or be at risk of health problems related to their disability, called \"secondary conditions.\" These conditions may include:\nBowel or bladder problems\nChronic pain\nDiabetes\nFatigue\nHeart disease\nInjuries\nMental health problems, including depression and substa…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/ecigarettes",
+   "source_id": "medlineplus_topic_ecigarettes",
+   "title": "E-Cigarettes",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/ecigarettes.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "tobacco"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What are e-cigarettes?",
+     "text": "E-cigarettes, or electronic cigarettes, are battery-operated devices that heat a liquid and turn it into an aerosol you breathe in. An aerosol is a mist of tiny particles. Using an e-cigarette is called vaping. E-cigarettes are also called vapes, vape pens, and mods.\nSome e-cigarettes look like regular cigarettes, cigars, or pipes. Others look like pens, USB flash drives, or other everyday items. Many are disposable.…"
+    },
+    {
+     "section": "What are the health risks of e-cigarettes?",
+     "text": "Researchers still have a lot to learn about the short- and long-term health effects of using e-cigarettes. We do know that:\nMost e-cigarettes contain nicotine, which is highly addictive.\nNicotine can harm the developing brains of children, teens, and young adults. It can also harm your fetus if you arepregnant.\nThe aerosol can contain harmful chemicals. People nearby can breathe in these chemicals as secondhand aeros…"
+    },
+    {
+     "section": "How can I quit smoking or vaping?",
+     "text": "Quitting smoking or vaping can be difficult because nicotine is highly addictive. Some people think e-cigarettes are safer than cigarettes and can help them quit smoking. But many adults who vape continue to smoke cigarettes. Smoking even a few cigarettes a day is harmful. If you try to quit, you may have nicotine withdrawal symptoms such as irritability, anxiety, moodiness, increased appetite, or trouble sleeping.\nY…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/environmentalhealth",
+   "source_id": "medlineplus_topic_environmentalhealth",
+   "title": "Environmental Health",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/environmentalhealth.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "environmental_health"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Our environment affects our health. If parts of the environment, like the air, water, or soil become polluted, it can lead to health problems. For example, asthma pollutants and chemicals in the air or in the home can trigger asthma attacks.\nSome environmental risks are a part of the natural world, like radon in the soil. Others are the result of human activities, like lead poisoning from paint, or exposure to asbest…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/exerciseandphysicalfitness",
+   "source_id": "medlineplus_topic_exerciseandphysicalfitness",
+   "title": "Exercise and Physical Fitness",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/exerciseandphysicalfitness.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "physical_activity"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What are the basics of exercise and physical fitness?",
+     "text": "Exercise is anything that gets your body moving. Regular exercise is one of the best things you can do for your health. It has many benefits, including improving your overall health and fitness, and reducing your risk for many chronic (long-term) diseases.\nEvery physical fitness routine is built on a few simple ideas. These include:\nMake exercise a habit, as your body adapts to the type of activity you do most often.…"
+    },
+    {
+     "section": "What are the different types of exercise?",
+     "text": "There are many different types of exercise. Before you start, check with your health care provider, especially if you have trouble moving, balancing, or worry that exercise might not be safe for you.\nA few main types of exercise include:\nAerobic exercises such as walking, running, or swimming are sometimes referred to as cardio. This is short for cardiovascular exercise. These exercises increase your breathing and he…"
+    },
+    {
+     "section": "How can I fit exercise into my day?",
+     "text": "Fitting regular exercise into your daily schedule may seem difficult at first. But you can start slowly and break your exercise time into chunks. Even small amounts of exercise can be helpful. You can work your way up to doing the recommended amount of exercise.How much exercise you needdepends on your age and health.\nTo get started, you don't need fancy equipment, but having the right tools can make it easier and mo…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/exerciseforchildren",
+   "source_id": "medlineplus_topic_exerciseforchildren",
+   "title": "Exercise for Children",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/exerciseforchildren.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "physical_activity"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Like adults, kids need exercise. Most children need at least an hour of physical activity every day. Regular exercise has many benefits for children. It can help them:\nFeel less stressed\nFeel better about themselves\nFeel more ready to learn in school\nKeep a healthy weight\nBuild and keep healthy bones, muscles and joints\nSleep better at night\nAs kids spend more time watching TV, they spend less time running and playin…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/exerciseforolderadults",
+   "source_id": "medlineplus_topic_exerciseforolderadults",
+   "title": "Exercise for Older Adults",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/exerciseforolderadults.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "physical_activity"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Exercise and physical activity are good for just about everyone, including older adults. There are four main types and each type is different. Doing them all will give you more benefits.:\nEndurance, or aerobic, activities increase your breathing and heart rate. Brisk walking or jogging, dancing, swimming, and biking are examples.\nStrength exercises make your muscles stronger. Lifting weights or using a resistance ban…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/genetictesting",
+   "source_id": "medlineplus_topic_genetictesting",
+   "title": "Genetic Testing",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/genetictesting.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "genetics"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is genetic testing?",
+     "text": "Genetic testing is a type of medical test that looks for changes, sometimes called variants or mutations, in your DNA. DNA contains the genetic instructions in all living things. Often, these changes have no effect, but sometimes, even a small change in DNA can cause disease or other health conditions.\nGenetic tests take a sample of your blood or tissues and check your cells to look for any changes in:\nGenes are part…"
+    },
+    {
+     "section": "What are the different ways to get genetic tests?",
+     "text": "Most of the time, genetic testing is done through your health care provider. This is called clinical testing. It is done to find out about an inherited disorder (passed down through families) and to help make decisions about your care.\nOther ways to get genetic testing include:\nResearch-based testing is a genetic test done as part of a research study (clinical trial).\nDirect-to-consumer (DTC) testing is a genetic tes…"
+    },
+    {
+     "section": "Why is genetic testing done?",
+     "text": "Genetic testing may be done for many different reasons, including to:\nFind genetic diseases in a fetus. This is a type of prenatal testing.\nScreen newborn babies for certain treatable conditions.\nLower the risk of genetic diseases in embryos that were created using assisted reproductive technology.\nFind out if you carry a gene for a certain disease that could be passed on to your children. This is called carrier test…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/healthdisparities",
+   "source_id": "medlineplus_topic_healthdisparities",
+   "title": "Health Disparities",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/healthdisparities.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "health_inequalities"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Health disparities are health differences between different groups of people. These health differences may include:\nHow many people get certain diseases\nHow severe the diseases are\nHow many people have complications because of the diseases\nHow many people die from a disease\nWhether people can get health care\nHow many people get screened for a disease\nThese groups of people may be based on:\nRace\nEthnicity\nImmigrant st…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/healthrisksofaninactivelifestyle",
+   "source_id": "medlineplus_topic_healthrisksofaninactivelifestyle",
+   "title": "Health Risks of an Inactive Lifestyle",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/healthrisksofaninactivelifestyle.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "physical_activity"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is an inactive lifestyle?",
+     "text": "Being a couch potato. Not exercising. A sedentary or inactive lifestyle. These all mean the same thing: a lifestyle with a lot of sitting and lying down, with very little or no exercise.\nPeople are spending more time doing sedentary activities. During our leisure time, we are often sitting while using a computer or other device, watching TV, or playing video games. Many of our jobs have become more sedentary, with lo…"
+    },
+    {
+     "section": "How does an inactive lifestyle affect your body?",
+     "text": "When you have an inactive lifestyle:\nYou burn fewer calories. This makes you more likely to gain weight\nYou may lose muscle strength and endurance, because you are not using your muscles as much\nYour bones may get weaker and lose some mineral content\nYour metabolism may be affected, and your body may have more trouble breaking down fats and sugars\nYour immune system may not work as well\nYou may have poorer blood circ…"
+    },
+    {
+     "section": "What are the health risks of an inactive lifestyle?",
+     "text": "Having an inactive lifestyle can increase your risk of developing chronic (long-term) diseases. This is sometimes referred to as \"sitting disease\". By not getting regular exercise, you raise your risk of:\nObesity\nHeart diseases, including coronary artery disease and heart attack\nHigh blood pressure\nHigh cholesterol\nStroke\nMetabolic syndrome\nType 2 diabetes\nCertain cancers, including colon, breast, and uterine cancers…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/healthscreening",
+   "source_id": "medlineplus_topic_healthscreening",
+   "title": "Health Screening",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/healthscreening.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "screening",
+    "prevention"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Screenings are tests that look for diseases before you have symptoms. Screening tests can find diseases early, when they're easier to treat. You can get some screenings in your doctor's office. Others need special equipment, so you may need to go to a different office or clinic.\nSome conditions that doctors commonly screen for include:\nBreast cancer and cervical cancer in women\nColorectal cancer\nDiabetes\nHigh blood p…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/howtopreventheartdisease",
+   "source_id": "medlineplus_topic_howtopreventheartdisease",
+   "title": "How to Prevent Heart Disease",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/howtopreventheartdisease.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "nutrition",
+    "heart_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Heart disease is the leading cause of the death in the United States. It is also a major cause of disability. But you can take steps to improve your health and help prevent heart disease. The first step is understanding your risk of heart disease. Your risk depends on many factors, some of which are changeable and others that are not. Learning about them and working on the things that you can change can lower your ri…"
+    },
+    {
+     "section": "What are the heart disease risk factors that I cannot change?",
+     "text": "There are some risk factors for heart disease that you cannot change:\nYour age. Your risk of heart disease increases as you get older. The risk is higher in:\nMen age 45 and older\nWomen age 55 and older\nYour sex. Some risk factors may affect heart disease risk differently in women than in men. For example:\nThe hormone estrogen provides women some protection against heart disease\nDiabetes raises the risk of heart disea…"
+    },
+    {
+     "section": "What are the heart disease risk factors I can change and what can I do to lower my risk?",
+     "text": "There are many heart disease risk factors that you can change. If you make these changes, you don't just help protect your heart. You can also improve your overall health and well-being.\nYou may have a lot of changes to make. If you need to, you can make the changes gradually, one at a time. What's most important is that you make them. Depending on your lifestyle, these changes could include:\nControlling your blood p…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/menopause",
+   "source_id": "medlineplus_topic_menopause",
+   "title": "Menopause",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/menopause.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "menopause"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is menopause?",
+     "text": "Menopause is the time in your life when you stop having your period and can no longer get pregnant. You have reached menopause when you have not had a period for 12 months.\nThe time leading up to menopause is called the menopausal transition, or perimenopause. This transition usually begins when you are in your 40s, but sometimes it can start earlier. It can last for several years. The most common age for reaching me…"
+    },
+    {
+     "section": "What is early and premature menopause?",
+     "text": "Early and premature menopause happens when your ovaries stop making hormones and your periods stop at a younger age than usual. When menopause happens before age 40, it's called premature menopause. If menopause happens before age 45, it's called early menopause.\nThis can happen on its own (with no known cause). It can also happen because of surgery to remove the ovaries. Surgery to remove the uterus alone will cause…"
+    },
+    {
+     "section": "What are the symptoms of menopause?",
+     "text": "During the menopausal transition, your ovaries start to make less of the estrogen and progesterone hormones. The changes in these hormones cause the symptoms of menopause, which can include:\nA change in your periods; they may be:\nIrregular, with more or less time in between periods.\nShorter or longer.\nLighter or heavier.\nHot flashes, a sudden warm feeling in your face, neck, and chest. They may cause you to sweat. If…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/menshealth",
+   "source_id": "medlineplus_topic_menshealth",
+   "title": "Men's Health",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/menshealth.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "men"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "mens_health"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Why is men's health important?",
+     "text": "Many men may not realize how important it is to take care of their health. Compared to women, men are more likely to smoke, drink alcohol, take part in behaviors such as unsafe driving or unprotected sex, and delay regular checkups or medical care.\nSome conditions only affect men, like prostate cancer and low testosterone. But many of the major health risks men face, such as colon cancer and heart disease, can often …"
+    },
+    {
+     "section": "How can screening tests help prevent serious illness?",
+     "text": "Screening tests look for a disease before symptoms appear, when it's often easier to treat. Regular screening can catch conditions like colon cancer, prostate cancer, and heart disease early. The screenings you need depend on your age and health history. They may include screening for:\nCertain types of cancer\nHigh blood pressure and cholesterol\nDiabetes\nSexually transmitted infections (STIs)\nMental health conditions\n…"
+    },
+    {
+     "section": "What steps can men take to improve their health?",
+     "text": "Making healthy choices every day can help you feel your best and prevent health problems. Here are a few steps to start with:\nGet the screening tests and recommended checkups for your age\nQuit smoking (or don't start)\nLimit alcohol use\nPay attention to your mental health and get support if you need it\nTalk with your provider about your family health history"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/olderadulthealth",
+   "source_id": "medlineplus_topic_olderadulthealth",
+   "title": "Older Adult Health",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/olderadulthealth.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "geriatric_health"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "People in the U.S. are living longer than ever before. Many older adults live active and healthy lives. But there's no getting around one thing: as we age, our bodies and minds change. You need to know what to expect. Some changes may just be part of normal aging, while others may be a warning sign of a medical problem. It is important to know the difference, and to let your health care provider know if you have any …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/quittingsmoking",
+   "source_id": "medlineplus_topic_quittingsmoking",
+   "title": "Quitting Smoking",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/quittingsmoking.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "tobacco_cessation",
+    "smoking"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What are the health risks of smoking tobacco?",
+     "text": "Quitting smoking is important for your health. Besides being the leading cause of cancer in the United States, smoking tobacco harms most organs of your body and causes many other health problems.\nTobacco smoke contains many chemicals and can even be harmful even if you don't smoke. Exposure to secondhand smoke can increase the risk of cancer and other diseases. If you're pregnant, it can harm your fetus.\nIt can be d…"
+    },
+    {
+     "section": "What are the benefits of quitting smoking?",
+     "text": "Tobacco use is the most common preventable cause of death. The more years you smoke and the more cigarettes you smoke each day, the higher your risk. Quitting smoking can help reduce your risk of health problems as well as improve the quality of your life.\nSome initial benefits of quitting include:\nLower heart rate and blood pressure\nLess carbon monoxide in the blood (carbon monoxide reduces the blood's ability to ca…"
+    },
+    {
+     "section": "How can I quit smoking?",
+     "text": "There are many ways to quit smoking. Common methods used to help quit smoking include:\nCounseling with a health care provider about your smoking habits, readiness to quit, and setting a quit date.\nSmoking aids such as nicotine replacement products or medicines to help reduce nicotine addiction. These may not be right for you if you are pregnant, breastfeeding, a teenager, or if you have certain medical issues or take…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/secondhandsmoke",
+   "source_id": "medlineplus_topic_secondhandsmoke",
+   "title": "Secondhand Smoke",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/secondhandsmoke.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "secondhand_smoke",
+    "tobacco"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Secondhand smoke is a mixture of the smoke that comes from the burning end of a cigarette, cigar, or pipe, and the smoke breathed out by the smoker. It contains more than 7,000 chemicals. Hundreds of those chemicals are toxic and about 70 can cause cancer.\nHealth effects of secondhand smoke include:\nEar infections in children\nMore frequent and severe asthma attacks in children\nHeart disease and lung cancer in adults …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/smokelesstobacco",
+   "source_id": "medlineplus_topic_smokelesstobacco",
+   "title": "Smokeless Tobacco",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/smokelesstobacco.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "smokeless_tobacco",
+    "tobacco"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Many people who chew tobacco or dip snuff think it's safer than smoking. But you don't have to smoke tobacco for it to be dangerous. Chewing or dipping carries risks like:\nCancer of the mouth\nDecay of exposed tooth roots\nPulling away of the gums from the teeth\nWhite patches or red sores in the mouth that can turn to cancer\nRecent research shows the dangers of smokeless tobacco may go beyond the mouth. It might also p…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/smoking",
+   "source_id": "medlineplus_topic_smoking",
+   "title": "Smoking",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/smoking.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "tobacco",
+    "smoking"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What are the health effects of smoking?",
+     "text": "There's no way around it; smoking is bad for your health. It harms nearly every organ of the body, even some that you would not expect. Cigarette smoking causes many cancers and other health problems. It is also the cause of nearly one in five deaths in the United States.\nSome of the many health problems that smoking can cause include:\nCancers. Smoking is the most common cause of lung and oral cancers. But it can als…"
+    },
+    {
+     "section": "What are the health risks of secondhand smoke?",
+     "text": "Your smoke is also bad for other people. If they breathe in your secondhand smoke, they can get many of the same problems as smokers do. These problems can include heart disease and lung cancer. Children exposed to secondhand smoke have a higher risk of ear infections, colds, pneumonia, bronchitis, and more severe asthma. If you breathe secondhand smoke while pregnant, you're more likely to have preterm labor and a b…"
+    },
+    {
+     "section": "Are other forms of tobacco also dangerous?",
+     "text": "Besides cigarettes, there are several other forms of tobacco. Some people smoke tobacco in cigars and water pipes (hookahs). These forms of tobacco also contain harmful chemicals and nicotine. Some cigars contain as much tobacco as an entire pack of cigarettes.\nE-cigarettes often look like cigarettes, but they work differently. They are battery-operated smoking devices. Using an e-cigarette is called vaping. Research…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/tuberculosis",
+   "source_id": "medlineplus_topic_tuberculosis",
+   "title": "Tuberculosis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/tuberculosis.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "tuberculosis_ncd_overlap"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is tuberculosis (TB)?",
+     "text": "Tuberculosis (TB) is a bacterial disease that usually attacks the lungs. But it can also attack other parts of the body, including the kidneys, spine, and brain.\nNot everyone infected with TB bacteria (germs) becomes sick. So, there are two types of TB conditions:\nInactive (latent) TB infection, where the TB germs live in your body but don't make you sick.\nTB disease (active TB) where you get sick from the TB germs. …"
+    },
+    {
+     "section": "What causes tuberculosis (TB)?",
+     "text": "TB is caused by bacteria (germs) called Mycobacterium tuberculosis. The germs spread from person to person through the air. People who have TB disease in their throat or lungs spread the germs in the air when they cough, sneeze, talk, or sing. If you breathe in the air that has the germs, you can get TB.\nTB is not spread by touching, kissing, or sharing food or dishes.\nYou're more likely to catch TB from people you l…"
+    },
+    {
+     "section": "Who is more likely to get infected with tuberculosis (TB) germs?",
+     "text": "Anyone who is near a person with TB disease can get infected with the germs. You are more likely to be near someone with TB disease if you:\nWere born in or often travel to countries where TB disease is common\nAre a health care worker\nWork or live in a place where TB is more common, such as shelters for people without homes, jails, and nursing homes"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/womenshealth",
+   "source_id": "medlineplus_topic_womenshealth",
+   "title": "Women's Health",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/womenshealth.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "womens_health"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Women have unique health issues. And some of the health issues that affect both men and women can affect women differently.\nUnique issues include pregnancy, menopause, and conditions of the female organs. Women can have a healthy pregnancy by getting early and regular prenatal care. They should also get recommended breast cancer, cervical cancer, and bone density screenings.\nWomen and men also have many of the same h…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/about-cancer-causes-prevention-risk-alcohol-alcohol-fact-sheet",
+   "source_id": "nci_about_cancer_causes_prevention_risk_alcohol_alcohol_fact_she",
+   "title": "Alcohol and Cancer Risk Fact Sheet",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/alcohol/alcohol-fact-sheet",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "alcohol"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is alcohol?",
+     "text": "Alcohol is the common term for ethanol or ethyl alcohol, a chemical substance found in alcoholic beverages such as beer, hard cider, malt liquor, wines, and distilled spirits (liquor). Alcohol is produced by the fermentation of sugars and starches by yeast. Alcohol is also found in some medicines, mouthwashes, and household products (including vanilla extract and other flavorings). This fact sheet focuses on cancer r…"
+    },
+    {
+     "section": "Does alcohol drinking cause cancer?",
+     "text": "There is strong scientific evidence that alcohol drinking can cause cancer (1, 2). The International Agency for Research on Cancer (IARC) classified alcohol as a Group 1 carcinogen (cancer-causing substance) in 1987 due to sufficient evidence that it causes cancers of the oral cavity, pharynx, larynx, esophagus, and liver in people. The National Toxicology Program has listed consumption of alcoholic beverages as a kn…"
+    },
+    {
+     "section": "How does alcohol cause cancer?",
+     "text": "Researchers have hypothesized multiple ways in which alcohol may increase the risk of cancer (23), including:\nmetabolizing (breaking down) ethanol in alcoholic drinks to acetaldehyde, which is a toxic chemical and a probable human carcinogen; acetaldehyde can damage both DNA and proteins\ngenerating reactive oxygen species (chemically reactive molecules that contain oxygen), which can damage DNA, proteins, and lipids …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/about-cancer-causes-prevention-risk-tobacco",
+   "source_id": "nci_about_cancer_causes_prevention_risk_tobacco",
+   "title": "Risk Factors: Tobacco",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "tobacco",
+    "smoking"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Tobacco",
+     "text": "Tobacco use is a leading cause of cancer and of death from cancer. People who use tobacco products or who are regularly around environmental tobacco smoke (also called secondhand smoke) have an increased risk of cancer because tobacco products and secondhand smoke have many chemicals that damage DNA.\nTobacco use causes many types of cancer, including cancer of the lung, larynx (voice box), mouth, esophagus, throat, b…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/heart-healthy-living",
+   "source_id": "nhlbi_heart_healthy_living",
+   "title": "Heart-Healthy Living: What Is Heart-Healthy Living?",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living",
+   "publication_date": "2024-04-23",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "heart_healthy_living",
+    "cvd_prevention"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is Heart-Healthy Living?",
+     "text": "Heart disease is a leading cause of death in the United States for both men and women. But you can do a lot to protect your heart and stay healthy.\nHeart-healthy living involves understanding your risk, making healthy choices, and taking steps to reduce your chances of getting heart disease, including coronary heart disease, the most common type. By taking preventive measures, you can lower your risk of developing he…"
+    },
+    {
+     "section": "10 Ways You Can Support Heart Health",
+     "text": "Get heart-healthy tips to help you reduce the risk of heart disease.\nDownload the fact sheet"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/heart-healthy-living/blood-pressure",
+   "source_id": "nhlbi_heart_healthy_living_blood_pressure",
+   "title": "Heart-Healthy Living: Get Your Blood Pressure and Cholesterol Checked",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/blood-pressure",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "heart_healthy_living",
+    "cvd_prevention"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Get Your Blood Pressure and Cholesterol Checked",
+     "text": "Two of the major risk factors for heart disease are high blood pressure and high blood cholesterol. If either of these numbers is high, work with your doctor to get it to a healthy range."
+    },
+    {
+     "section": "High blood pressure",
+     "text": "Blood pressure is the force of blood pushing against the walls of your arteries (ARR-tuh-ree): A blood vessel that carries blood from the heart to the organs. Most arteries carry oxygenated blood. The pulmonary arteries carry deoxygenated blood away from the heart to the lungs. as your heart pumps blood. If this pressure rises and stays high over time, it can damage your heart and your blood vessels and lead to plaqu…"
+    },
+    {
+     "section": "Tracking Your Numbers",
+     "text": "Track your blood pressure progress with the Tracking Your Numbers worksheet.\nDownload the worksheet"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/heart-healthy-living/children",
+   "source_id": "nhlbi_heart_healthy_living_children",
+   "title": "Heart-Healthy Living: For Children",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/children",
+   "publication_date": "2025-08-01",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "heart_healthy_living",
+    "cvd_prevention"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "For Children",
+     "text": "Eating right, being physically active, and reducing screen time are activities within your control. Yes or no?\nMore and more experts are answering: Yes AND No. Why?\nHealthy choices begin with you, but they also may be influenced by your environment — where you live, your family's traditions and habits, and/or where your child goes to school."
+    },
+    {
+     "section": "Eat Right",
+     "text": "Eating right is important to staying at a healthy weight and keeping an energy balance, the balance between the calories in what you eat and drink, and calories you burn when moving.\nThe same amount of ENERGY IN (calories consumed) and ENERGY OUT (calories burned) over time = weight stays the same\nMore IN than OUT over time = weight gain\nMore OUT than IN over time = weight loss\nThe best way to make sure you have ener…"
+    },
+    {
+     "section": "Get Active",
+     "text": "Whether it's taking a family walk on a Saturday morning or after dinner, or washing the car together, We Can!® encourages you to get active to maintain a healthy weight.\nBy getting active, you're using calories you store up from everything you eat over the course of a day. Everything your family eats and drinks (from what you eat for breakfast to what you drink with dinner) is stored as energy. If this stored energy …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/heart-healthy-living/healthy-foods",
+   "source_id": "nhlbi_heart_healthy_living_healthy_foods",
+   "title": "Heart-Healthy Living: Choose Heart-Healthy Foods",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods",
+   "publication_date": "2025-12-10",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "heart_healthy_living",
+    "cvd_prevention"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Choose Heart-Healthy Foods",
+     "text": "Heart-healthy eating involves choosing certain foods, such as fruits and vegetables, while limiting others, such as saturated fats and added sugars.\nYour doctor may recommend the heart-healthy Dietary Approaches to Stop Hypertension (DASH) eating plan because it has been proven to lower high blood pressure and “bad” LDL cholesterol in the blood. See Healthy Recipes to view a collection of recipes, cooking tips, and m…"
+    },
+    {
+     "section": "Foods to eat",
+     "text": "These foods are the foundation of a heart-healthy eating plan.\nVegetables such as leafy greens (spinach, collard greens, kale, cabbage), broccoli, and carrots\nFruits such as apples, bananas, oranges, pears, grapes, and prunes\nWhole grains such as plain oatmeal, brown rice, and whole-grain bread or tortillas\nFat-free or low-fat dairy foods such as milk, cheese, or yogurt\nProtein-rich foods:\nFish high in omega-3 fatty …"
+    },
+    {
+     "section": "Foods to limit",
+     "text": "A heart-healthy eating plan limits sodium (salt), saturated fat, added sugars, and alcohol. Understanding nutrition labels can help you choose healthier foods."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/heart-healthy-living/healthy-weight",
+   "source_id": "nhlbi_heart_healthy_living_healthy_weight",
+   "title": "Heart-Healthy Living: Aim for a Healthy Weight",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-weight",
+   "publication_date": "2025-12-11",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "heart_healthy_living",
+    "cvd_prevention"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Aim for a Healthy Weight",
+     "text": "A healthy weight for adults is generally a body mass index (BMI) between 18.5 and 24.9. The online BMI calculator will help you measure your BMI.\nAlways talk to your healthcare provider about what your BMI means for you. Talk to your child’s provider to determine if they have a healthy weight, because their BMI should be compared to growth charts specific to age and sex.\nFollowing a heart-healthy eating plan and bein…"
+    },
+    {
+     "section": "Health risks of overweight or obesity",
+     "text": "The more body fat that you have and the more you weigh, the more likely you are to develop heart disease, high blood pressure, type 2 diabetes, breathing problems, and certain cancers.\nLearn more about the impacts of overweight and obesity on your heart health."
+    },
+    {
+     "section": "Measuring waist circumference",
+     "text": "If most of your fat is around your waist rather than at your hips, you are at a higher risk for heart disease and type 2 diabetes. A waist circumference of more than 35 inches for women or more than 40 inches for men increases your risk.\nTo correctly measure your waist circumference, stand and place a tape measure around your middle, just above your hipbones. Measure your waist just after you breathe out."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/heart-healthy-living/manage-stress",
+   "source_id": "nhlbi_heart_healthy_living_manage_stress",
+   "title": "Heart-Healthy Living: Manage Stress",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/manage-stress",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "heart_healthy_living",
+    "cvd_prevention"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Manage Stress",
+     "text": "Research suggests that an emotionally upsetting event, particularly one involving anger, can serve as a trigger for a heart attack or angina in some people. Stress can contribute to high blood pressure and other heart disease risk factors. Some of the ways people cope with stress — drinking alcohol, using other substances, smoking, or overeating — are not healthy ways to manage stress.\nLearning how to manage stress a…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/heart-healthy-living/physical-activity",
+   "source_id": "nhlbi_heart_healthy_living_physical_activity",
+   "title": "Heart-Healthy Living: Get Regular Physical Activity",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/physical-activity",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "heart_healthy_living",
+    "cvd_prevention"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Get Regular Physical Activity",
+     "text": "Regular physical activity can:\nHelp you lose excess weight\nImprove physical fitness\nLower many heart disease risk factors such as “bad” LDL cholesterol (...koh-LES-teh-rol): Sometimes called the \"bad\" cholesterol because high LDL levels cause cholesterol to build up in arteries. High blood cholesterol increases the risk of developing coronary heart disease. levels, increase “good” HDL cholesterol (...koh-LES-the-rol)…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/heart-healthy-living/quit-smoking",
+   "source_id": "nhlbi_heart_healthy_living_quit_smoking",
+   "title": "Heart-Healthy Living: Quit Smoking",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/quit-smoking",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "heart_healthy_living",
+    "cvd_prevention"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Quit Smoking",
+     "text": "If you smoke, quit. Smoking can raise your risk of heart disease and heart attack and worsen other heart disease risk factors. Talk with your doctor about programs and products that can help you quit smoking. Also, try to avoid secondhand smoke. Smoking and Your Heart has more information about the negative impacts of smoking on your heart.\nIf you have trouble quitting smoking on your own, consider joining a support …"
+    },
+    {
+     "section": "Your Guide to a Healthy Heart",
+     "text": "Learn practical tips for establishing and maintaining a heart-healthy lifestyle.\nView the fact sheet"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/heart-healthy-living/risks",
+   "source_id": "nhlbi_heart_healthy_living_risks",
+   "title": "Heart-Healthy Living: Understand Your Risk for Heart Disease",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/risks",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "heart_healthy_living",
+    "cvd_prevention"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Understand Your Risk for Heart Disease",
+     "text": "The first step toward heart health is understanding your risk of heart disease. Your risk depends on many factors, some of which are changeable and others that are not. Risk factors are conditions or habits that make a person more likely to develop a disease. These risk factors may be different for each person.\nPreventing heart disease starts with knowing what your risks factors are and what you can do to lower them."
+    },
+    {
+     "section": "Risk factors for heart disease",
+     "text": "Have high blood pressure\nHave high blood cholesterol\nHave overweight or obesity\nHave prediabetes or diabetes\nSmoke\nDo not get regular physical activity\nHave a family history of early heart disease, for example if your father or brother was diagnosed before age 55, or your mother or sister was diagnosed before age 65\nHave a history of preeclampsia, which is a sudden rise in blood pressure and too much protein in the u…"
+    },
+    {
+     "section": "Women and heart disease",
+     "text": "Women generally get heart disease about 10 years later than men do, but it’s still women’s #1 killer. After menopause, women are more likely to get heart disease, in part because estrogen hormone levels drop. Women who have gone through early menopause, either naturally or because they have had a hysterectomy, are twice as likely to develop heart disease as women of the same age who have not gone through menopause. M…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/heart-healthy-living/sleep",
+   "source_id": "nhlbi_heart_healthy_living_sleep",
+   "title": "Heart-Healthy Living: Get Enough Good-Quality Sleep",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/sleep",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "heart_healthy_living",
+    "cvd_prevention"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Get Enough Good-Quality Sleep",
+     "text": "Sleep plays a vital role in good health and well-being throughout your life. During sleep, your body is working to support healthy brain function and maintain your physical health. Not getting enough sleep or good-quality sleep over time can raise your risk for chronic health problems. The amount of sleep you need each day will change over the course of your life. This table shows recent American Academy of Sleep Med…"
+    },
+    {
+     "section": "Sleep and heart health",
+     "text": "Sleep helps heal and repair your heart and blood vessels. It also helps:\nMaintain a healthy balance of the hormones that make you feel hungry or full\nSupport healthy growth and development\nSupport a healthy immune system\nOver time, not getting enough quality sleep, called sleep deficiency, can raise your risk of heart disease, obesity, high blood pressure, diabetes, and stroke."
+    },
+    {
+     "section": "How to sleep better",
+     "text": "You can take steps to improve your sleep habits. First, make sure that you allow yourself enough time to sleep. Learn strategies to avoid Sleep Deprivation and Deficiency.\nIt may help to:\nSpend time outside every day, if possible, and be physically active.\nAvoid nicotine and caffeine.\nAvoid heavy or large meals within a couple of hours before bedtime.\nAvoid alcoholic drinks before bed.\nGo to bed and wake up at the sa…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/sleep-deprivation",
+   "source_id": "nhlbi_sleep_deprivation",
+   "title": "Sleep Deprivation and Deficiency: What Are Sleep Deprivation and Deficiency?",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sleep"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Are Sleep Deprivation and Deficiency?",
+     "text": "Sleep deprivation is a condition that occurs if you don't get enough sleep. Sleep deficiency is a broader concept. It occurs if you have one or more of the following:\nYou don't get enough sleep (sleep deprivation)\nYou sleep at the wrong time of day\nYou don't sleep well or get all the different types of sleep your body needs\nYou have a sleep disorder that prevents you from getting enough sleep or causes poor-quality s…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/sleep-deprivation/body-clock",
+   "source_id": "nhlbi_sleep_deprivation_body_clock",
+   "title": "Sleep Deprivation and Deficiency: What Makes You Sleep?",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/body-clock",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sleep"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Makes You Sleep?",
+     "text": "Many factors play a role in preparing your body to fall asleep and wake up. You have an internal \"body clock\" that manages when you're awake and when your body is ready for sleep."
+    },
+    {
+     "section": "Your body clock",
+     "text": "The body clock typically has a 24-hour repeating rhythm (called the circadian rhythm). Two processes interact to control this rhythm.\nThe first is a pressure to sleep that builds with every hour that you're awake. This drive for sleep peaks in the evening when most people fall asleep. A compound called adenosine seems to be one factor linked to this drive for sleep. While you're awake, the level of adenosine in your …"
+    },
+    {
+     "section": "Hormones",
+     "text": "Your body releases chemicals in a daily rhythm that your body clock controls."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/sleep-deprivation/diagnosis-treatment",
+   "source_id": "nhlbi_sleep_deprivation_diagnosis_treatment",
+   "title": "Sleep Deprivation and Deficiency: Diagnosis",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/diagnosis-treatment",
+   "publication_date": "2026-07-30",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sleep"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How can my doctor tell if I am sleep deprived?",
+     "text": "Doctors might not identify sleep problems during routine office visits because patients are awake, so let your doctor know if you think you might have a sleep problem.\nFor example, talk with your doctor if you often feel sleepy during the day, don't wake up feeling refreshed and alert, or are having trouble adapting to shift work.\nTo get a better sense of your sleep problem, your doctor will ask you about your sleep …"
+    },
+    {
+     "section": "Sleep diary",
+     "text": "To help your doctor, consider keeping a sleep diary for a few weeks.\nWrite down when you go to sleep, wake up, and take naps. (For example, you might note: Went to bed at 10 p.m.; woke up at 3 a.m. and couldn't fall back asleep; napped after work for 2 hours.)\nWrite down how much you sleep each night, how alert and rested you feel in the morning, and how sleepy you feel at various times during the day.\nBROCHURE"
+    },
+    {
+     "section": "Sleep Diary",
+     "text": "Print and use this sleep diary to record the quality and quantity of your sleep and daytime habits that may affect your sleep. You can then bring the diary with you to review the information with your doctor.\nDownload the diary"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/sleep-deprivation/health-effects",
+   "source_id": "nhlbi_sleep_deprivation_health_effects",
+   "title": "Sleep Deprivation and Deficiency: How Sleep Affects Your Health",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects",
+   "publication_date": "2022-06-15",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sleep"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How Sleep Affects Your Health",
+     "text": "Getting enough quality sleep at the right times can help protect your mental health, physical health, quality of life, and safety."
+    },
+    {
+     "section": "How do I know if I’m not getting enough sleep?",
+     "text": "Sleep deficiency can cause you to feel very tired during the day. You may not feel refreshed and alert when you wake up. Sleep deficiency also can interfere with work, school, driving, and social functioning.\nHow sleepy you feel during the day can help you figure out whether you're having symptoms of problem sleepiness.\nYou might be sleep deficient if you often feel like you could doze off while:\nSitting and reading …"
+    },
+    {
+     "section": "Symptoms in children",
+     "text": "The symptoms of sleep deficiency may differ between children and adults. Children who are sleep deficient might be overly active and have problems paying attention. They also might misbehave, and their school performance can suffer.\nSleep-deficient children may feel angry and impulsive, have mood swings, feel sad or depressed, or lack motivation."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/sleep-deprivation/healthy-sleep-habits",
+   "source_id": "nhlbi_sleep_deprivation_healthy_sleep_habits",
+   "title": "Sleep Deprivation and Deficiency: Healthy Sleep Habits",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sleep"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Healthy Sleep Habits",
+     "text": "You can take steps to improve your sleep habits. First, make sure that you give yourself enough time to sleep. With enough sleep each night, you may find that you're happier and more productive during the day.\nSleep is often the first thing that busy people squeeze out of their schedules. Making time to sleep will help you protect your health and well-being now and in the future.\nTo improve your sleep habits, it also…"
+    },
+    {
+     "section": "Strategies for shift workers",
+     "text": "Some people have schedules that conflict with their internal body clocks. For example, shift workers may have trouble getting enough sleep. This can affect how they feel mentally and physically.\nIf you're a shift worker, you may find it helpful to:\nTake naps and raise the amount of time available for sleep\nKeep the lights bright at work\nLimit shift changes so your body clock can adjust\nLimit caffeine use to the first…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/sleep-deprivation/how-much-sleep",
+   "source_id": "nhlbi_sleep_deprivation_how_much_sleep",
+   "title": "Sleep Deprivation and Deficiency: How Much Sleep Is Enough",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/how-much-sleep",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sleep"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How Much Sleep Is Enough",
+     "text": "The amount of sleep you need each day will change over the course of your life. Although sleep needs vary from person to person, the chart below shows general recommendations for different age groups. This table reflects American Academy of Sleep Medicine (AASM) recommendations that the American Academy of Pediatrics (AAP) has endorsed.\n| Age\n| Recommended Amount of Sleep\n| Newborns 4 to 12 months\n| 12 to 16 hours a …"
+    },
+    {
+     "section": "Who is at risk of sleep deprivation and deficiency?",
+     "text": "Sleep deficiency, which includes sleep deprivation, affects people of all ages, races, and ethnicities. Certain groups of people may be more likely to be sleep deficient, including people who:\nHave limited time for sleep, such as caregivers or people working long hours or more than one job\nHave schedules that conflict with their internal body clocks, such as shift workers, first responders, teens who have early schoo…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc10328822",
+   "source_id": "pubmed_35945426",
+   "title": "The India Hypertension Control Initiative-early outcomes in 26 districts across five states of India, 2018-2020",
+   "organization": "Journal of human hypertension",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10328822/",
+   "publication_date": "2023-07",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "hypertension",
+    "public_health_programme"
+   ],
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Early outcomes of a hypertension control programme in five Indian states.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Hypertension is the leading single preventable risk factor for cardiovascular disease. The India Hypertension Control Initiative (IHCI) project was designed to improve hypertension control in public sector clinics. The project was launched in 2018–2019 in 26 districts across five states: Punjab (5), Madhya Pradesh (3), Kerala (4), Maharashtra (4), and Telangana (10), with five core strategies: standard treatment prot…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Cardiovascular diseases (CVD) were among the five leading causes of total disease burden in India in 2016. [ ] High blood pressure is the leading single risk factor for CVD in India. [ ] Blood pressure control using low-cost, generic antihypertensive drugs is considered by the World Health Organisation (WHO) to be one of the “best buys” for NCD control. Although hypertension can be treated in primary health care faci…"
+    },
+    {
+     "section": "Methods / Project sites and health facilities",
+     "text": "The project was implemented in 26 districts across five Indian states: Punjab (5), Madhya Pradesh (3), Kerala (4), Maharashtra (4), and Telangana (10). Adult patients visiting public sector health facilities were registered after screening and diagnosis during routine health care visits and thereafter initiated treatment.\nAll levels of health facilities were included in the intervention. The district and sub-district…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc10456130",
+   "source_id": "pubmed_37624838",
+   "title": "Cost-effectiveness of implementing risk-based cardiovascular disease (CVD) management using updated WHO CVD risk prediction charts in India",
+   "organization": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10456130/",
+   "publication_date": "2023-08",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "who_risk_charts",
+    "risk_models"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Cost-effectiveness of risk-based CVD management using updated WHO risk charts in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Introduction: The World Health Organization (WHO) has released the updated cardiovascular disease (CVD) risk prediction charts in 2019 for each of the 21 Global Burden of Disease regions. The WHO advocates countries to implement population-based CVD risk assessment and management using these updated charts for preventing and controlling CVDs.\nObjective: To assess the cost-effectiveness of implementing risk-based CVD …"
+    },
+    {
+     "section": "Introduction",
+     "text": "Globally, cardiovascular diseases (CVD) account for two-fifth (42%) of all deaths caused due to non-communicable diseases (NCD) [ ]. Nearly half (52%) of all premature deaths worldwide are due to CVDs. Each year, CVDs cause about 17.5 million deaths worldwide [ ]. Of this, more than 80% occur in the low and middle-income countries (LMICs) [ ]. Between 1990 and 2013, South Asian countries witnessed the most significan…"
+    },
+    {
+     "section": "Methodology",
+     "text": "We used the decision tree and Markov model to evaluate the cost-effectiveness of implementing the WHO-HEARTS technical package for CVD risk assessment in India by comparing it with the no screening scenario. Ethics approval was not required as the model was developed using data from secondary sources."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc11323990",
+   "source_id": "pubmed_39742010",
+   "title": "Cardiovascular Diseases Among Indian Older Adults: A Comprehensive Review",
+   "organization": "Cardiovascular therapeutics",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11323990/",
+   "publication_date": "2024-06",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "cvd",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Cardiovascular diseases among Indian older adults.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Cardiovascular diseases (CVDs) constitute an important cause of morbidity and mortality globally, and India is no exception to this trend. With the ongoing aging of the population in India, there is a notable surge in the prevalence and impact of CVDs among older adults. This review is aimed at providing a comprehensive overview of the current knowledge concerning the prevalence, risk factors, and management of CVDs …"
+    },
+    {
+     "section": "1. Introduction",
+     "text": "Cardiovascular diseases (CVDs) continue to be a significant hurdle, resulting in a higher number of deaths globally [ ]. Compared to Europeans, CVDs affect Indians at least 10 years earlier and impact them during the most productive midlife period [ ]. The noncommunicable diseases (NCDs) commonly include CVDs, various cancers, chronic respiratory illnesses, and diabetes, which are estimated to account for around 60% …"
+    },
+    {
+     "section": "2. Methodology / 2.1. Literature Search Strategy",
+     "text": "A systematic literature search was conducted in major electronic databases including Medline, PubMed, Web of Science, and Google Scholar, as well as the websites of the WHO, Indian Council of Medical Research (ICMR), and other relevant sources. The search was focused on identifying articles published in English from the year 2006 onwards, with the aim of capturing the most recent literature on CVDs among older adults…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc11410575",
+   "source_id": "pubmed_39301516",
+   "title": "Cardiovascular risk assessment using non-laboratory based WHO CVD risk prediction chart with respect to hypertension status among older Indian adults: insights from nationally representative survey",
+   "organization": "Frontiers in public health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11410575/",
+   "publication_date": "2024-09",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "who_risk_charts",
+    "risk_models",
+    "hypertension"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Non-laboratory WHO CVD risk chart by hypertension status among older Indian adults.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Introduction: Knowledge of the risk of developing cardiovascular diseases (CVD) in the population is an important risk management strategy for the prevention of this disease. This is especially true for India, which has resource-restrained settings with an increased risk in a younger population for the development of the disease. An important modifiable risk factor for CVD is hypertension, with its influence on the d…"
+    },
+    {
+     "section": "Introduction",
+     "text": "In 2019, of the nearly 2.5 billion healthy life years lost, 320.3 million were due to just two causes: ischemic heart disease and stroke ( ). While the age-standardised deaths and Disability Adjusted Life Years (DALYs) decreased in 2019 compared to 2000, these two diseases alone added 50.2 million DALYs. The deaths due to these two diseases increased by 2.8 million from 2000 to 2019, ranking first and second respecti…"
+    },
+    {
+     "section": "Methodology / Data source",
+     "text": "The study utilized baseline data from the first wave of the Longitudinal Ageing Study in India (LASI). LASI surveyed older Indian adults over 45 and their spouses using a multistage stratified area probability cluster sampling design in 2017–18. Primary sampling units (PSUs) were selected based on factors like household numbers, female literacy, Scheduled Caste/Tribe population, and male non-agricultural engagement. …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc11884645",
+   "source_id": "pubmed_40048318",
+   "title": "Care cascades of diabetes and hypertension among late adolescents in India",
+   "organization": "Journal of global health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11884645/",
+   "publication_date": "2025-03",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "diabetes",
+    "hypertension",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Care cascades of diabetes and hypertension in late adolescents in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Diabetes and hypertension are the most prevalent morbidities in India and are quickly becoming common among the younger age groups. Adolescents aged 10–19 years, accounting for one-fifth of the country’s population, are at an increasing risk of developing these conditions. We aim to examine the prevalence, awareness, treatment, and control (ATC) of diabetes and hypertension among late adolescents (15–19 y…"
+    },
+    {
+     "section": null,
+     "text": "Hypertension and diabetes are two of the most prevalent non-communicable diseases (NCDs) worldwide, accounting for 218 million and 76 million disability-adjusted life years in 2019, respectively [ ]. These conditions are the primary risk factors for many chronic diseases, including cardiovascular and respiratory diseases, and lead to treatment complications [ ]. In 2019, an estimated 10.4 million deaths were attribut…"
+    },
+    {
+     "section": null,
+     "text": "The late adolescents (15–19 years) have a significantly higher risk of developing hypertension than the early adolescents (10–14 years), possibly because of higher academic pressure, career concerns, and behavioural factors like substance use, unhealthy diet, prolonged exposure to social media, and less physical activities [ , ]. Other leading risk factors of hypertension and diabetes are genetic, metabolic, and life…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc12064934",
+   "source_id": "pubmed_40346866",
+   "title": "Gender and Age Differentials in Prevalence and Pattern of Nine Chronic Diseases Among Older Adults in India: An Analysis Based on Longitudinal Ageing Study in India",
+   "organization": "Journal of clinical hypertension (Greenwich, Conn.)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12064934/",
+   "publication_date": "2025-05",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "multimorbidity",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Prevalence of nine chronic diseases among older adults in India (LASI).",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "ABSTRACT: Non‐communicable diseases (NCDs) account for a major portion of morbidity and mortality worldwide, with older persons being especially vulnerable due to age‐related health concerns. The burden of chronic diseases among India's aging population is understudied, particularly in terms of gender and age differences. The study utilized data from the Longitudinal Ageing Study in India (LASI), wave 1 (2017–18), co…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Non‐communicable diseases (NCDs) represented the largest global burden and were the only disease group to show an increase in disability‐adjusted life years (DALYs) between 2010 and 2021, rising from 1.47 billion in 2010 to 1.73 billion in 2021 [ ]. This increase was primarily attributed to aging and population growth, as 165 of 204 countries experienced population growth during this period. Age‐standardized DALY rat…"
+    },
+    {
+     "section": "Methods / Data",
+     "text": "This study used data from the first wave of the Longitudinal Ageing Study in India (LASI) (2017‐2018). The LASI is a large‐scale, nationally representative survey that included 72,250 people aged 45 years and over, as well as their spouses (of any age), from all Indian states and union territories (UTs). To identify the final units of observation, the LASI employed multistage stratified sampling. The survey was carri…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc12069080",
+   "source_id": "pubmed_40121324",
+   "title": "Population-based surveillance for hypertension awareness, treatment, and control in nine districts - India Hypertension Control Initiative, 2018-19",
+   "organization": "Journal of human hypertension",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12069080/",
+   "publication_date": "2025-05",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "hypertension",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Hypertension awareness, treatment and control in nine districts (India Hypertension Control Initiative).",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Hypertension control is the crucial indicator for cardiovascular disease programs. We conducted a baseline cross-sectional survey to estimate hypertension awareness, treatment, and control in the selected districts in 2018–19, where the India Hypertension Control Initiative is being implemented. We conducted cross-sectional surveys in nine project districts for 18–69 years age group. The sample size was 624 per distr…"
+    },
+    {
+     "section": "Background",
+     "text": "Globally, of the 1.39 billion people with hypertension in 2010, nearly a billion lived in low and middle-income countries [ ]. Uncontrolled blood pressure is a major risk factor for CVD morbidity and mortality. The global monitoring framework for NCDs includes reducing the prevalence of raised blood pressure by 25% by 2025 [ ]. The India Hypertension Control Initiative (IHCI) is a multi-partner collaborative project …"
+    },
+    {
+     "section": "Methods / Study design, setting, and population",
+     "text": "We established population-based surveillance with repeat cross-sectional surveys to document awareness, treatment, and control trends over time. We conducted a baseline survey during 2018–19 and plan to do a follow-up resurvey in 2023 in the same districts. The survey included nine out of 25 districts where phase-1 of the India Hypertension Control Initiative program was implemented. Two districts in each of the four…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc13033546",
+   "source_id": "pubmed_41919294",
+   "title": "Prevalence and factors associated with prediabetes among older adults in India: evidence from a national survey",
+   "organization": "Frontiers in public health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13033546/",
+   "publication_date": "2026-03",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "prediabetes",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Prediabetes among older adults in India (national survey).",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Prediabetes is a reversible intermediate stage of dysglycemia that substantially increases the risk of diabetes and cardiovascular disease. India is witnessing a rapid rise in the burden of prediabetes; however, national evidence on biomarker-verified prediabetes among older adults remains limited. The present study aimed to estimate the prevalence of prediabetes and identify its associated factors among …"
+    },
+    {
+     "section": "Introduction",
+     "text": "Prediabetes represents a critical intermediate stage of dysglycemia characterized by blood glucose levels elevated beyond normal ranges yet remaining below the diagnostic threshold for diabetes mellitus ( ). Globally, the burden of prediabetes has reached alarming proportions, with an estimated 634.8 million adults representing 12.0% of the global adult population having impaired glucose tolerance in 2024 ( , ). Proj…"
+    },
+    {
+     "section": "Methods / Study design and data source",
+     "text": "We conducted a secondary, cross-sectional analytical study using wave-1 data from the LASI-a nationally representative survey of adults aged ≥45 years. LASI wave-1 employed multistage, stratified, area-probability sampling (three stages in rural areas; four in urban areas) across Indian states/UTs; fieldwork was done during April 2017–December 2018, except Sikkim that was done during 2020–2021."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc3974063",
+   "source_id": "pubmed_24571915",
+   "title": "Physical activity and inactivity patterns in India - results from the ICMR-INDIAB study (Phase-1) [ICMR-INDIAB-5]",
+   "organization": "The international journal of behavioral nutrition and physical activity",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3974063/",
+   "publication_date": "2014-02",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "physical_activity",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "ICMR-INDIAB physical activity and inactivity patterns.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: The rising prevalence of diabetes and obesity in India can be attributed, at least in part, to increasing levels of physical inactivity. However, there has been no nationwide survey in India on physical activity levels involving both the urban and rural areas in whole states of India. The aim of the present study was to assess physical activity patterns across India - as part of the Indian Council of Medi…"
+    },
+    {
+     "section": "Background",
+     "text": "The International Diabetes Federation estimates that more than 382 million people worldwide have diabetes as of 2013, and this number is projected to increase to 592 million by the year 2035 [ ]. Low and middle income countries are expected to contribute to most of this increase with China and India alone contributing to 163.5 million individuals with diabetes globally [ ].\nThe explosive increase in the prevalence of…"
+    },
+    {
+     "section": "Methods",
+     "text": "The study subjects were recruited from the ICMR-INDIAB study, a large ongoing cross-sectional, community based survey involving adults of both sexes aged 20 years and above. The study, when completed, will have sampled from all the 28 states of India, the National Capital Territory of Delhi and 2 union territories namely Chandigarh and Puducherry. In view of the complexity of the study and the logistics involved, the…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc4016101",
+   "source_id": "pubmed_24817067",
+   "title": "Prevalence of dyslipidemia in urban and rural India: the ICMR-INDIAB study",
+   "organization": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4016101/",
+   "publication_date": "2014-05",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "dyslipidemia",
+    "cholesterol",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "ICMR-INDIAB dyslipidaemia prevalence, urban and rural India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Aim: To study the pattern and prevalence of dyslipidemia in a large representative sample of four selected regions in India.\nMethods: Phase I of the Indian Council of Medical Research–India Diabetes (ICMR-INDIAB) study was conducted in a representative population of three states of India [Tamil Nadu, Maharashtra and Jharkhand] and one Union Territory [Chandigarh], and covered a population of 213 million people using …"
+    },
+    {
+     "section": "Introduction",
+     "text": "Cardiovascular disease (CVD) is the leading cause of death worldwide, and mortality due to CVD is higher in low- and middle-income countries , . In India, there has been an alarming increase in the prevalence of CVD over the past two decades so much so that accounts for 24% of all deaths among adults aged 25–69 years . Asian Indians have been found to develop CVD at a younger age than other populations . The likely c…"
+    },
+    {
+     "section": "Methods",
+     "text": "The methodology of the ICMR-INDIAB study has been published separately , . Briefly, this is a cross-sectional survey involving adults aged 20 years and above (age range: 20–90 years). The study plans to survey all the 28 states in India, the two Union Territories (UT) of Chandigarh and Puducherry and the National Capital Territory (NCT) of Delhi in a phased manner. Phase I of the ICMR-INDIAB study was conducted from …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc5720596",
+   "source_id": "pubmed_29150201",
+   "title": "Nations within a nation: variations in epidemiological transition across the states of India, 1990-2016 in the Global Burden of Disease Study",
+   "organization": "Lancet (London, England)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5720596/",
+   "publication_date": "2017-12-02",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "ncd",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Epidemiological transition across Indian states, 1990–2016.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: 18% of the world's population lives in India, and many states of India have populations similar to those of large countries. Action to effectively improve population health in India requires availability of reliable and comprehensive state-level estimates of disease burden and risk factors over time. Such comprehensive estimates have not been available so far for all major diseases and risk factors. Thus,…"
+    },
+    {
+     "section": "Introduction",
+     "text": "India has a population of 1·34 billion spread across 29 states and seven union territories. Many of the states have populations of similar sizes to large countries; ten states had more than 60 million people in 2017. The largest state, Uttar Pradesh, with a population of more than 220 million people, ranked fifth largest among all nations of the world. India has more than 2000 ethnic groups with genetically distinct …"
+    },
+    {
+     "section": "Methods / Overview",
+     "text": "The network of the India State-level Disease Burden Initiative collaborators worked closely on the data sources, analyses, and interpretation of the findings for the calculation of state-level disease burden and risk factor estimates as part of GBD 2016. This collaborative work benefitted immensely from the deliberations of the 14 expert groups formed under the India State-level Disease Burden Initiative. The work of…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc6007838",
+   "source_id": "pubmed_29920517",
+   "title": "Geographic and sociodemographic variation of cardiovascular disease risk in India: A cross-sectional study of 797,540 adults",
+   "organization": "PLoS medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6007838/",
+   "publication_date": "2018-06",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "cvd_risk",
+    "risk_models",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Geographic and sociodemographic variation of CVD risk in India (797,540 adults).",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Cardiovascular disease (CVD) is the leading cause of mortality in India. Yet, evidence on the CVD risk of India’s population is limited. To inform health system planning and effective targeting of interventions, this study aimed to determine how CVD risk—and the factors that determine risk—varies among states in India, by rural–urban location, and by individual-level sociodemographic characteristics.\nMeth…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Cardiovascular disease (CVD) is the leading cause of mortality worldwide, including in low- and middle-income countries [ ]. While the Global Burden of Disease project has recently highlighted the limited data availability for India [ ], it nonetheless estimated that the country contributed almost one-fifth (18.6%) of the global CVD burden, as measured by disability-adjusted life years, in 2016 [ ]. Although this pro…"
+    },
+    {
+     "section": "Methods / Data sources",
+     "text": "We pooled data from 2 large household surveys in India, the District Level Household Survey–4 (DLHS-4) and the second update of the Annual Health Survey (AHS), both of which were conducted between 2012 and 2014. These 2 surveys were combined because they (i) jointly covered most states (27 of 29) and union territories (5 of 7) of India (and no areas in India were covered by both surveys), (ii) were conducted simultan…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc6227386",
+   "source_id": "pubmed_30219317",
+   "title": "The changing patterns of cardiovascular diseases and their risk factors in the states of India: the Global Burden of Disease Study 1990-2016",
+   "organization": "The Lancet. Global health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6227386/",
+   "publication_date": "2018-12",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "cvd",
+    "epidemiology",
+    "cvd_risk_factors"
+   ],
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "State-level CVD burden and risk factors in India, 1990–2016.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: The burden of cardiovascular diseases is increasing in India, but a systematic understanding of its distribution and time trends across all the states is not readily available. In this report, we present a detailed analysis of how the patterns of cardiovascular diseases and major risk factors have changed across the states of India between 1990 and 2016.\nMethods: We analysed the prevalence and disability-…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Cardiovascular diseases are the leading cause of disease burden and deaths globally. , , The UN, alarmed by the increasing burden of non-communicable diseases (NCDs) and high disease severity and case-fatality in low-income and middle-income countries compared with high-income countries, acknowledged in 2012 that the rising burden of NCDs was one of the major threats to sustainable development in the 21st century. , …"
+    },
+    {
+     "section": "Methods / Overview",
+     "text": "The India State-Level Disease Burden Initiative has reported overall trends in diseases, injuries, and risk factors from 1990 to 2016 for every state of India. , This analysis was done as part of GBD 2016, which estimated disease burden due to 333 diseases and injuries and 84 risk factors using all available data sources that could be accessed and that met inclusion criteria. Disease grouping and risk grouping in GBD…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc6843936",
+   "source_id": "pubmed_31635366",
+   "title": "The Prevalence of Overweight, Obesity, Hypertension, and Diabetes in India: Analysis of the 2015-2016 National Family Health Survey",
+   "organization": "International journal of environmental research and public health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6843936/",
+   "publication_date": "2019-10",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "obesity",
+    "hypertension",
+    "diabetes",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Overweight, obesity, hypertension and diabetes prevalence (NFHS-4, 2015-16).",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Overweight, obesity, hypertension, and diabetes increase the risk of non-communicable diseases and all-cause mortality worldwide. Previous studies have not determined the prevalence of these conditions/diseases throughout India. Therefore, this study was aimed to address this limitation. Data on these conditions/diseases among men and women aged ≥ 18 years were obtained from the fourth National Family Health Survey c…"
+    },
+    {
+     "section": "1. Introduction",
+     "text": "India is the second most populous developing country with industrialization, and rapid urbanization has resulted in a significant number of people being overweight or obese and/or having elevated blood pressure and blood glucose [ , ]. These conditions/diseases increase the risk of non-communicable diseases [ ]. Moreover, the coexistence of these conditions/diseases causes a considerable rise in disease risk [ ]. It …"
+    },
+    {
+     "section": "2. Materials and Methods",
+     "text": "The flow of the current study sample is illustrated in Figure 1. Of the total 699,686 eligible respondents of the fourth National Family Health Survey (NFHS-4), 699,481 adults aged ≥ 18 years were included in the current study after excluding individuals aged younger than 18 years (n = 205). According to the current study sample ages, we classified respondents into two age groups: 18–34 years (n = 104,559) and 35–49 …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc6942542",
+   "source_id": "pubmed_30012272",
+   "title": "Divergent trends in ischaemic heart disease and stroke mortality in India from 2000 to 2015: a nationally representative mortality study",
+   "organization": "The Lancet. Global health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942542/",
+   "publication_date": "2018-08",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "coronary_artery_disease",
+    "stroke",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Ischaemic heart disease and stroke mortality trends in India, 2000-2015 (Million Death Study).",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Introduction: India accounts for about a fifth of cardiovascular deaths globally, but nationally representative data on mortality trends are not yet available. In this nationwide mortality study, we aimed to assess the trends in ischaemic heart disease and stroke mortality over 15 years using the Million Death Study.\nMethods: We determined national and subnational cardiovascular mortality rates and trends by sex and …"
+    },
+    {
+     "section": "Introduction",
+     "text": "Cardiovascular disease, comprising mostly ischaemic heart disease and stroke, is the leading cause of death worldwide, accounting for 17·7 million deaths annually. Of these deaths, 6·2 million (35%) occur in middle age (30–69 years). WHO estimates that India accounts for just over a fifth of these deaths and therefore reduction of global cardiovascular mortality greatly depends on India, where cardiovascular disease …"
+    },
+    {
+     "section": "Methods / Study design and setting",
+     "text": "In India, most deaths occur at home and are not captured in official records. To generate reliable vital statistics, the Registrar General of India (RGI) established the Sample Registration System in 1971. After every decennial census, the RGI partitions India into 1 million small units, each of about 150–300 households. The RGI then selects a random sample of these units to monitor deaths over the next decade. 6671 …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc7025029",
+   "source_id": "pubmed_31488387",
+   "title": "World Health Organization cardiovascular disease risk charts: revised models to estimate risk in 21 global regions",
+   "organization": "The Lancet. Global health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025029/",
+   "publication_date": "2019-10",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global",
+    "south_asia",
+    "india"
+   ],
+   "topics": [
+    "cvd_risk_model",
+    "who_risk_charts"
+   ],
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "WHO laboratory- and non-laboratory-based 10-year CVD risk charts recalibrated for 21 global regions, including South Asia.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: To help adapt cardiovascular disease risk prediction approaches to low-income and middle-income countries, WHO has convened an effort to develop, evaluate, and illustrate revised risk models. Here, we report the derivation, validation, and illustration of the revised WHO cardiovascular disease risk prediction charts that have been adapted to the circumstances of 21 global regions.\nMethods: In this model r…"
+    },
+    {
+     "section": "Introduction",
+     "text": "By the year 2030, the UN Sustainable Development Goals aim to reduce premature mortality from non-communicable diseases by a third. Cardiovascular diseases (which include coronary heart disease and stroke) are the most common non-communicable diseases globally, responsible for an estimated 17·8 million deaths in 2017, of which more than three quarters were in low-income and middle-income countries. To help reduce the…"
+    },
+    {
+     "section": "Methods / Study design",
+     "text": "In our model revision initiative, several interrelated components were involved (figure 1). First, we derived risk prediction models using individual participant data from 85 prospective cohorts in the Emerging Risk Factors Collaboration (ERFC). Second, we adjusted models to the contemporary circumstances of multiple global regions, recalibrating models using age-specific and sex-specific incidences and risk factor v…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc7255911",
+   "source_id": "pubmed_32518840",
+   "title": "Cardiovascular risk prediction in India: Comparison of the original and recalibrated Framingham prognostic models in urban populations",
+   "organization": "Wellcome Open Research",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255911/",
+   "publication_date": "2019-12-02",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "cvd_risk_model",
+    "framingham"
+   ],
+   "limitations": [
+    "Urban Indian cohorts only; PreventVital does not run any model from it."
+   ],
+   "clinical_applicability": "Original and recalibrated Framingham models compared in urban Indian populations.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Introduction: Cardiovascular diseases (CVDs) are the leading cause of death in India. The CVD risk approach is a cost-effective way to identify those at high risk, especially in a low resource setting. As there is no validated prognostic model for an Indian urban population, we have re-calibrated the original Framingham model using data from two urban Indian studies. Methods: We have estimated three risk score equati…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Currently, cardiovascular diseases (CVDs) account for two-thirds of the total non-communicable disease (NCD) burden in India . According to the 2016 Global Burden of Disease study, ischemic heart disease was the leading cause of the Disability-adjusted life years (DALYs), measured to be 3062 per 100,000 population in India . Also, the all-age death rate increased significantly between 1990 and 2016 for ischaemic hear…"
+    },
+    {
+     "section": "Methods / Data sources",
+     "text": "We used data from two studies:"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc7924800",
+   "source_id": "pubmed_33651825",
+   "title": "National noncommunicable disease monitoring survey (NNMS) in India: Estimating risk factor prevalence in adult population",
+   "organization": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7924800/",
+   "publication_date": "2021",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "ncd_risk_factors",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Indian national NCD risk factor survey (adults).",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: The primary objective of National NCD monitoring survey (NNMS) was to generate national-level estimates of key NCD indicators identified in the national NCD monitoring framework. This paper describes survey study protocol and prevalence of risk factors among adults (18–69 years).\nMaterials and methods: NNMS was a national level cross-sectional survey conducted during 2017–18. The estimated sample size was…"
+    },
+    {
+     "section": "1. Introduction",
+     "text": "In India, mortality from noncommunicable diseases (NCDs) accounted to 65% of total deaths in 2019 [ ] and, over a period of 26 years (1990–2016) the burden of diseases has transitioned from communicable to noncommunicable diseases [ ]. The total disability adjusted life years from NCDs was 30.5% in 1990 which increased in 2016 to 55.4% [ ]. The population attributable fraction (PAF) for cardiovascular diseases and ca…"
+    },
+    {
+     "section": "2. Materials and methods",
+     "text": "The National NCD Monitoring Survey was a population-based cross-sectional survey conducted in 2017–18. A National Technical Working Group (TWG), Core group and research team of investigators of ten implementing agencies and collaborators were constituted for the survey. The survey agencies were those with considerable experience of field surveys and especially involving NCD risk factor surveys. All the study particip…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc8183983",
+   "source_id": "pubmed_34097699",
+   "title": "Validation of the World Health Organization/ International Society of Hypertension (WHO/ISH) cardiovascular risk predictions in Sri Lankans based on findings from a prospective cohort study",
+   "organization": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183983/",
+   "publication_date": "2021-06",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "sri_lanka"
+   ],
+   "topics": [
+    "who_risk_charts",
+    "risk_models"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Validation of WHO/ISH risk predictions in Sri Lanka (South Asia; not India).",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Introduction and objectives: There are no cardiovascular (CV) risk prediction models for Sri Lankans. Different risk prediction models not validated for Sri Lankans are being used to predict CV risk of Sri Lankans. We validated the WHO/ISH (SEAR-B) risk prediction charts prospectively in a population-based cohort of Sri Lankans.\nMethod: We selected 40–64 year-old participants from the Ragama Medical Officer of Health…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Asians are reported to have a different cardiovascular disease (CVD) profile than those in western countries. Asians have more strokes than coronary heart diseases (CHD), tend to have CVDs at younger ages, and develop CVDs despite having low serum cholesterol levels and body mass indexes (BMIs) compared to Caucasians [ – ]. South Asians including Sri Lankans have a distinct genetic make-up, a higher prevalence of hyp…"
+    },
+    {
+     "section": "Methods / Study design",
+     "text": "This longitudinal study comprised baseline data extraction from a larger community-based study on non-communicable diseases, the Ragama Health Study (RHS) [ , ] and primary data collection to ascertain CVEs over 10 years."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc9941485",
+   "source_id": "pubmed_36805018",
+   "title": "Socioeconomic inequality in awareness, treatment and control of diabetes among adults in India: Evidence from National Family Health Survey of India (NFHS), 2019-2021",
+   "organization": "Scientific reports",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9941485/",
+   "publication_date": "2023-02",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "diabetes",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Socioeconomic inequality in diabetes awareness, treatment and control (NFHS-5).",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Diabetes is a growing epidemic and a major threat to most of the households in India. Yet, there is little evidence on the extent of awareness, treatment, and control (ATC) among adults in the country. In this study, we estimate the prevalence and ATC of diabetes among adults across various sociodemographic groups and states of India. We used data on 2,078,315 individuals aged 15 years and over from the recent fifth …"
+    },
+    {
+     "section": "Introduction",
+     "text": "Diabetes, a non-reversible chronic condition, is now a common disease. It is the major cause of mortality and morbidity, leading to increased treatment costs across the globe – . In 2021 alone, over 6.7 million deaths were attributed to diabetes, globally . The International Diabetes Federation (IDF) estimates that 537 million people worldwide were living with diabetes in 2021; this number is projected to increase to…"
+    },
+    {
+     "section": "Methods / Data source",
+     "text": "We used data from the fifth round of the National Family Health Survey (NFHS-5), a nationally-representative household-based survey conducted during 2019–21 in India. The survey was done across 707 districts in 28 states and 8 union territories of India. A total of 2,843,917 individuals from 636,699 households were successfully interviewed. Among the 2,843,917 individuals, 2,078,315 were adults above 15 years age.\nNF…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "who/fact-sheet/alcohol",
+   "source_id": "who_factsheet_alcohol",
+   "title": "Alcohol (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/alcohol",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Original summary with citation; WHO text not reproduced",
+   "content_kind": "original_summary",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "alcohol"
+   ],
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Alcohol-related harm",
+     "text": "WHO describes alcohol (ethanol) as a psychoactive and toxic substance that can cause dependence. Around 2.6 million deaths worldwide were caused by alcohol in 2019, including 1.6 million from noncommunicable diseases. WHO states that alcohol carries health risks even at low levels, although most harm comes from heavy episodic or heavy continuous drinking."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "who/fact-sheet/noncommunicable-diseases",
+   "source_id": "who_factsheet_noncommunicable_diseases",
+   "title": "Noncommunicable diseases (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/noncommunicable-diseases",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Original summary with citation; WHO text not reproduced",
+   "content_kind": "original_summary",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "ncd",
+    "ncd_risk_factors",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What noncommunicable diseases are",
+     "text": "WHO describes noncommunicable diseases (NCDs) as long-lasting conditions that arise from a mix of genetic, physiological, behavioural, environmental, social, economic and commercial factors. WHO reports that cardiovascular diseases account for the largest share of NCD deaths (20 million in 2023), followed by cancers (nearly 10 million), chronic respiratory diseases (4.5 million) and diabetes (2.4 million, including k…"
+    },
+    {
+     "section": "Premature deaths from NCDs",
+     "text": "According to WHO, 18 million NCD deaths each year happen before age 70, more than all other causes of death combined in that age group. The risk of dying early from an NCD is higher in low- and middle-income countries than in high-income countries. The Sustainable Development Goals aim to cut premature NCD mortality (dying between ages 30 and 70 from one of the four main NCDs) by one third by 2030; WHO reports that t…"
+    },
+    {
+     "section": "Metabolic risk factors",
+     "text": "WHO lists four metabolic changes driven by behavioural risk factors that raise NCD risk: high blood pressure, overweight or obesity, high blood glucose and abnormal blood lipids such as high cholesterol. High blood pressure is the leading metabolic risk factor for NCD deaths, contributing to 25% of them, followed by high blood glucose."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "who/fact-sheet/physical-activity",
+   "source_id": "who_factsheet_physical_activity",
+   "title": "Physical activity (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Original summary with citation; WHO text not reproduced",
+   "content_kind": "original_summary",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "physical_activity",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Benefits of physical activity",
+     "text": "WHO states that regular physical activity brings significant physical and mental health benefits. In adults it contributes to preventing and managing NCDs such as cardiovascular disease, cancer and diabetes, and it reduces symptoms of depression and anxiety. In children and adolescents it supports bone health, healthy growth of muscle and motor and cognitive development."
+    },
+    {
+     "section": "Global levels of inactivity",
+     "text": "WHO reports that 31% of adults and 86% of adolescents do not meet recommended physical activity levels. The global target is a 15% relative reduction in physical inactivity by 2030 compared with 2010."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "who/fact-sheet/tobacco",
+   "source_id": "who_factsheet_tobacco",
+   "title": "Tobacco and nicotine (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/tobacco",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Original summary with citation; WHO text not reproduced",
+   "content_kind": "original_summary",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "tobacco",
+    "smoking",
+    "secondhand_smoke"
+   ],
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Health effects of tobacco",
+     "text": "WHO states that tobacco damages nearly every organ, causing cancer, heart disease, stroke, lung disease, reduced fertility, weakened immunity and premature death. Tobacco kills more than 7 million people each year, including over 1.6 million non-smokers exposed to second-hand smoke. WHO stresses that all forms of tobacco use are harmful and there is no safe level of exposure."
+    },
+    {
+     "section": "Who uses tobacco",
+     "text": "According to WHO, around 80% of the world's 1.2 billion tobacco users live in low- and middle-income countries. Nicotine is highly addictive and is especially harmful for children, adolescents and young adults whose brains are still developing."
+    }
+   ],
+   "review_status": "pending_review"
+  }
+ ],
+ "source_count": 70,
+ "emergency_relevant_sources": 1,
+ "geographies": [
+  "global",
+  "india",
+  "south_asia",
+  "sri_lanka",
+  "united_states"
+ ],
+ "india_specific_sources": 19,
+ "conditions": [
+  "tuberculosis"
+ ],
+ "coverage_gaps": {
+  "tuberculosis": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ]
+ },
+ "known_conflicts_and_limits": [
+  "US federal sources (MedlinePlus, NHLBI, NIDDK, CDC, NCI) describe US practice and statistics.",
+  "Population statistics in research articles are not individual risk.",
+  "Automatic conflict notes are shown at answer time when cited sources give different figures for a similar statement (answer.evidence_notes); they are not resolved automatically."
+ ],
+ "questions_for_reviewer": [
+  "Is each passage accurate and current for general (non-personalised) health education in India?",
+  "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice and needs a visible note?",
+  "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",
+  "Indian epidemiology articles (CC BY) report prevalence for specific places and years: confirm the 'population figures are not individual risk' note is adequate.",
+  "WHO risk chart studies are documented only; no model is activated. Confirm none should be."
+ ],
+ "how_to_record_a_decision": "POST /api/v1/admin/knowledge/documents/<document_id>/review with {decision: approve|reject, notes} as a signed-in clinician; the reviewer and time are recorded by the server and audited. Nothing in this package is an approval."
+}

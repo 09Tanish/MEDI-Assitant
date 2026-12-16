@@ -194,19 +194,58 @@ CONDITIONS: dict[str, tuple[str, str, tuple[str, ...]]] = {
     "insomnia": ("Insomnia and sleep disorders", "mental_health", ("insomnia", "sleep_disorders")),
     "anemia": ("Anaemia", "nutrition", ("anemia", "iron_deficiency")),
     "malnutrition": ("Malnutrition", "nutrition", ("malnutrition",)),
+    # PR 8B: conditions added from the gap backlog once permitted sources were acquired. The original 71 conditions
+    # are listed first and unchanged, so before/after coverage can be compared on the same rows.
+    "conduction_disorders": (
+        "Heart block and conduction disorders",
+        "cardiovascular",
+        ("conduction_disorders", "heart_block", "sick_sinus_syndrome"),
+    ),
+    "inherited_arrhythmias": (
+        "Inherited arrhythmia syndromes (long QT, Brugada, CPVT, short QT)",
+        "cardiovascular",
+        ("inherited_arrhythmia", "long_qt_syndrome", "brugada_syndrome", "cpvt", "short_qt_syndrome"),
+    ),
+    "myocarditis": ("Myocarditis", "cardiovascular", ("myocarditis",)),
+    "venous_thromboembolism": (
+        "Venous thromboembolism (DVT and pulmonary embolism)",
+        "cardiovascular",
+        ("venous_thromboembolism", "pulmonary_embolism"),
+    ),
+    "familial_hypercholesterolaemia": (
+        "Familial hypercholesterolaemia",
+        "dyslipidemia",
+        ("familial_hypercholesterolaemia",),
+    ),
+    "rheumatic_heart_disease": ("Rheumatic heart disease", "cardiovascular", ("rheumatic_heart_disease",)),
+    "hepatitis_b_c": ("Viral hepatitis B and C", "liver_health", ("hepatitis_b_c",)),
+    "pancreatitis": ("Pancreatitis", "liver_health", ("chronic_pancreatitis",)),
+    "gout": ("Gout", "musculoskeletal", ("gout",)),
+    "bronchiectasis": ("Bronchiectasis", "respiratory", ("bronchiectasis",)),
+    "haemoglobinopathies": (
+        "Sickle cell disease and thalassaemia",
+        "nutrition",
+        ("sickle_cell_disease", "thalassemia", "sickle_cell_thalassaemia"),
+    ),
+    "tuberculosis": ("Tuberculosis (NCD overlap)", "population_health", ("tuberculosis_ncd_overlap",)),
+    "serious_mental_illness": ("Bipolar disorder and schizophrenia", "mental_health", ("bipolar_disorder", "schizophrenia")),
+    "bladder_cancer": ("Bladder cancer", "cancer", ("bladder_cancer",)),
+    "kidney_cancer": ("Kidney cancer", "cancer", ("kidney_cancer",)),
+    "uterine_cancer": ("Uterine cancer", "cancer", ("uterine_cancer",)),
+    "multiple_myeloma": ("Multiple myeloma", "cancer", ("multiple_myeloma",)),
 }
+ORIGINAL_CONDITION_COUNT = 71  # PR 8 rows; PR 8B rows follow them
 
 # Conditions the PR asked about for which no permitted source was acquired (reported, never filled).
 REQUESTED_NOT_ACQUIRED = {
-    "rheumatic_heart_disease": "Rheumatic heart disease: no dedicated source; only mentions in the GBD India CVD "
-    "article (CC BY) and the MedlinePlus heart valve diseases topic.",
-    "hepatitis_b_c": "Viral hepatitis B/C: outside the acquired NCD source set.",
-    "tuberculosis_ncd_overlap": "TB/NCD overlap: not covered by acquired sources.",
-    "sickle_cell_thalassaemia": "Haemoglobinopathies: not covered by acquired sources.",
-    "familial_hypercholesterolaemia": "Familial hypercholesterolaemia: the CDC page returned 404; not acquired.",
-    "chronic_pancreatitis": "Not covered by acquired sources.",
-    "gout": "Not covered by acquired sources.",
-    "bronchiectasis": "MedlinePlus has no separate health topic; not acquired.",
+    "rheumatic_heart_disease_education": "Rheumatic heart disease: no patient-education page was acquired (NHLBI has "
+    "no RHD topic; MedlinePlus covers it only within heart valve disease). PR 8B acquired one Indian CC BY quality-of-"
+    "life study; definition, prevention (rheumatic fever) and treatment dimensions remain missing.",
+    "lipoprotein_a_south_asian": "Lp(a) in South Asians: no CC BY source was found by the PR 8B PubMed Central search.",
+    "apolipoprotein_b_test": "ApoB: no MedlinePlus or other public-domain test page exists; not acquired.",
+    "cystatin_c_test": "Cystatin C: no MedlinePlus test page exists; not acquired.",
+    "indian_national_guidelines": "ICMR, MoHFW and RSSDI guideline texts: hosts unreachable from this environment or "
+    "licence not verified (see SOURCE_ACCESS_AND_LICENSING.md); not acquired.",
 }
 
 # --------------------------------------------------------------------------------------------- biomarker fields

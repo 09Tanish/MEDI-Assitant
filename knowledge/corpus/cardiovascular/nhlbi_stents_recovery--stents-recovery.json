@@ -1,0 +1,40 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/stents/recovery",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/stents/recovery",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_stents_recovery",
+   "source_sha256": "fae178f4c96317f55d77d8a558690055f6648b59fc0520eb25fd1edda3e7eb71",
+   "topics": [
+    "heart_procedures",
+    "coronary_artery_disease"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2023-11-30",
+  "source_url": "https://www.nhlbi.nih.gov/health/stents/recovery",
+  "title": "Stents: After You Get a Stent"
+ },
+ "sections": [
+  {
+   "heading": "Recovery",
+   "text": "Before you leave the hospital, your healthcare provider will give you instructions to follow at home.\nTake your medicines according to your provider’s directions. You may need to take medicines to prevent complications. For example, antiplatelet medicines can help stop a blood clot from forming in a coronary stent.\nResume normal physical activity and return to work when your provider says it’s okay. For most people, this can happen within a few days to a week.\nMake a follow-up appointment. Your provider will want to check on your progress and make sure there are no problems."
+  },
+  {
+   "heading": "Possible risks of the stenting procedure",
+   "text": "There are risks from placing a stent in an artery, including:\nAllergic reactions to the contrast dye used to look at blood vessels with X-rays\nArrhythmia, or an irregular heartbeat\nBleeding or discomfort where the catheter was inserted\nDamage to blood vessels from the catheter\nInfection\nRarely, damage to the kidneys from the contrast dye\nIt is rare for life-threatening problems to happen during a stenting procedure. However, people who have had other procedures to treat blocked arteries or who have congestive heart failure, kidney disease, or diabetes are usually at higher risk of serious complications, including:\nBlood flow being cut off from the gut or the lower part of the body during an aortic aneurysm repair\nHeart attack\nRupture or burst of an aortic aneurysm\nStroke\nTear in the artery (dissection)\nRisks from airway stent procedures include:\nArrhythmia\nCardiac arrest\nInfection\nMigration, or unexpected movement, of the stent\nNeeding a tracheostomy because the airways become blocked\nPneumothorax\nRespiratory failure"
+  }
+ ]
+}

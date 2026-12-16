@@ -1,0 +1,10 @@
+{
+ "sha256": {
+  "fresh": "90963b3d8025a1cd8c805ad0d92b682029098f25938b9d9d7fc051c86397c6fa"
+ },
+ "items": {
+  "fresh": 25
+ },
+ "frozen_on": "2026-12-16",
+ "note": "Written after run 1 exposed safety misses; frozen before any fix was implemented."
+}

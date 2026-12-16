@@ -1,0 +1,1053 @@
+{
+ "specialty": "emergency_medicine",
+ "categories": [
+  "cardiac_arrest"
+ ],
+ "review_status": "pending_review",
+ "reviewer": null,
+ "sources": [
+  {
+   "doc_key": "medlineplus/topic/cpr",
+   "source_id": "medlineplus_topic_cpr",
+   "title": "CPR",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/cpr.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cpr",
+    "cardiac_arrest"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is CPR?",
+     "text": "Cardiopulmonary resuscitation (CPR) is used when a person's heart has stopped beating, called cardiac arrest, or when a person has stopped breathing. CPR is an emergency technique that keeps blood and oxygen moving through the body until emergency medical help arrives.\nWhen someone's heart stops or they stop breathing, every second matters. Without treatment, permanent brain damage can happen quickly. If you know how…"
+    },
+    {
+     "section": "How is CPR done?",
+     "text": "The steps below give you a general overview of CPR. Reading about CPR is not the same as hands-on training. Taking an accredited course is the best way to be prepared in an emergency.\nBefore starting CPR, check the person. Tap their shoulder and shout, \"Are you okay?\" Look to see if they are breathing normally. Gasping or gurgling is not normal breathing. If they do not respond and are not breathing normally, start t…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/suddencardiacarrest",
+   "source_id": "medlineplus_topic_suddencardiacarrest",
+   "title": "Sudden Cardiac Arrest",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/suddencardiacarrest.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cardiac_arrest"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is sudden cardiac arrest (SCA)?",
+     "text": "Sudden cardiac arrest (SCA) is a condition in which the heart suddenly stops beating. When that happens, blood stops flowing to the brain and other vital organs. If it is not treated, SCA usually causes death within minutes. But quick treatment with cardiopulmonary resuscitation (CPR) and a defibrillator may be lifesaving."
+    },
+    {
+     "section": "How is sudden cardiac arrest (SCA) different from a heart attack?",
+     "text": "A heart attack is different from an SCA. A heart attack happens when blood flow to the heart is blocked. During a heart attack, the heart usually doesn't suddenly stop beating. With an SCA, the heart stops beating.\nSometimes an SCA can happen after or during recovery from a heart attack."
+    },
+    {
+     "section": "What causes sudden cardiac arrest (SCA)?",
+     "text": "Your heart has an electrical system that controls the rate and rhythm of your heartbeat. An SCA can happen when the heart's electrical system is not working right and causes irregular heartbeats. Irregular heartbeats are called arrhythmias. There are different types. They may cause the heart to beat too fast, too slow, or with an irregular rhythm. Some can cause the heart to stop pumping blood to the body; this is th…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/cardiac-arrest",
+   "source_id": "nhlbi_cardiac_arrest",
+   "title": "Cardiac Arrest: What Is Cardiac Arrest?",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/cardiac-arrest",
+   "publication_date": "2022-05-19",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "sudden_cardiac_arrest"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is Cardiac Arrest?",
+     "text": "Cardiac arrest occurs when the heart suddenly and unexpectedly stops pumping. If this happens, blood stops flowing to the brain and other vital organs. Cardiac arrests are caused by certain types of arrhythmias that prevent the heart from pumping blood.\nCardiac arrest is a medical emergency. Nine out of 10 people who have a cardiac arrest outside of a hospital die — often within minutes.\nA person may be having a card…"
+    },
+    {
+     "section": "Automatic external defibrillators (AEDs)",
+     "text": "Automated external defibrillators (AEDs) are a type of portable defibrillator installed in places where people gather, such as stadiums, bus and train stations, schools, and offices. Like cardiopulmonary resuscitation (CPR), AEDs offer a way for bystanders to provide treatment until first responders arrive.\nWhen a person has a cardiac arrest, bystanders can call 9-1-1, provide CPR, and use an AED. A person has a bett…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/cardiac-arrest/causes",
+   "source_id": "nhlbi_cardiac_arrest_causes",
+   "title": "Cardiac Arrest: Causes and Risk Factors",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/cardiac-arrest/causes",
+   "publication_date": "2022-05-19",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "sudden_cardiac_arrest"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What causes cardiac arrest?",
+     "text": "Irregular heart rhythms called arrhythmias cause cardiac arrest. Learn more about the types of arrhythmias that can lead to cardiac arrest.\nIn children, cardiac arrest can occur after respiratory arrest (when breathing has stopped) due to choking or drowning.\nSometimes the cause of a cardiac arrest is not known."
+    },
+    {
+     "section": "What can trigger a cardiac arrest?",
+     "text": "Sometimes an activity or behavior triggers a cardiac arrest. Triggering events are more common in people who have heart conditions or other risk factors.\nPossible triggers include:,\nHeavy alcohol use or binge drinking\nPhysical exertion or physical stress, including competitive sports: In 1 out of 3 cardiac arrests in athletes, the event occurred while they were resting or sleeping after activity. Some types of cardio…"
+    },
+    {
+     "section": "Main triggers of cardiac arrest",
+     "text": "Vigorous physical activity for people, especially men, who do not exercise regularly, and alcohol misuse are most often linked with cardiac arrest. About 2 in 20 cardiac arrests are linked with physical exertion and up to 3 in 20 cardiac arrests are linked with alcohol."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/cardiac-arrest/diagnosis",
+   "source_id": "nhlbi_cardiac_arrest_diagnosis",
+   "title": "Cardiac Arrest: Diagnosis",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/cardiac-arrest/diagnosis",
+   "publication_date": "2022-05-19",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "sudden_cardiac_arrest"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Diagnosis",
+     "text": "Cardiac arrests usually occur in people’s homes, where no healthcare provider is present to make a diagnosis. When first responders arrive and start treatment, they will see that the person is unconscious, not breathing, and does not respond to shouting or shaking. They will not be able to find a pulse. A heart imaging test called an electrocardiogram (ECG or EKG) will show a severe ventricular arrythmia or no heartb…"
+    },
+    {
+     "section": "After cardiac arrest",
+     "text": "After you have a cardiac arrest, first responders will ask witnesses what they saw. The emergency room doctor will do a physical exam and check your medical history and your family history. The doctor will also order tests to assess your condition. Test results can also help you and your doctor set up a treatment plan to reduce your risk of death or complications.\nTests may include:\nBlood tests\nHeart tests such as ca…"
+    },
+    {
+     "section": "Some gene changes are linked with fatal cardiac arrests",
+     "text": "Up to 1 in 5 people who died of unexplained cardiac arrest had genes linked with heart problems, such as inherited (in-HAYR-ih-ted): The passing of genetic information from a parent to a child through genes. cardiomyopathies or arrhythmias."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/cardiac-arrest/symptoms",
+   "source_id": "nhlbi_cardiac_arrest_symptoms",
+   "title": "Cardiac Arrest: Symptoms",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/cardiac-arrest/symptoms",
+   "publication_date": "2022-05-27",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "sudden_cardiac_arrest"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Symptoms",
+     "text": "It is likely that a person is having a cardiac arrest if they:\nCollapse suddenly and lose consciousness (pass out)\nAre not breathing or their breathing is ineffective or they are gasping for air\nDo not respond to shouting or shaking\nDo not have a pulse\nIf you think someone is having a cardiac arrest, call 9-1-1 and then start CPR right away. You do not need to try to find a pulse."
+    },
+    {
+     "section": "Cardiac arrest or heart attack? Know the difference.",
+     "text": "Many people confuse cardiac arrests and heart attacks. A cardiac arrest is caused by an electrical problem in the heart that stops the heartbeat. It is often fatal unless someone takes immediate action. A heart attack is caused by a blocked artery (ARR-tuh-ree): A blood vessel that carries blood from the heart to the organs. Most arteries carry oxygenated blood. The pulmonary arteries carry deoxygenated blood away fr…"
+    },
+    {
+     "section": "What are the warning signs?",
+     "text": "Most people who had a cardiac arrest had one or more symptoms in the hour before the event. Some symptoms may even appear a few weeks before a cardiac arrest. But many people who have a cardiac arrest had no prior symptoms.\nPossible warning signs of a heart attack, a key cause of cardiac arrest, include those listed below.\nShortness of breath (more common in women than men)\nExtreme tiredness (unusual fatigue)\nBack pa…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/cardiac-arrest/treatment",
+   "source_id": "nhlbi_cardiac_arrest_treatment",
+   "title": "Cardiac Arrest: Treatment",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/cardiac-arrest/treatment",
+   "publication_date": "2022-05-19",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "sudden_cardiac_arrest"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [
+    "Cardioverter devices can prevent another cardiac arrest"
+   ],
+   "passages": [
+    {
+     "section": "Treatment",
+     "text": "A cardiac arrest is fatal unless treatment begins immediately. Most cardiac arrests occur outside of hospitals. This means that emergency care of the affected person depends on family, friends, or people in the community.\nIt is important for everyone to know the symptoms of a cardiac arrest and to act if they see someone having one. Important steps include calling 9-1-1 first, performing CPR, and using an automated e…"
+    },
+    {
+     "section": "Emergency treatment",
+     "text": "Steps to help a person having a cardiac arrest are listed below.\nIf you see someone collapse, check to see whether the person responds to shouting and tapping on their body. Check for breathing and a pulse. If the person is not breathing normally and if they do not respond, call 9-1-1 for help.\nStart CPR.\nLocate an AED. Follow the AED’s verbal instructions to deliver a shock to restart the heart of the affected perso…"
+    },
+    {
+     "section": "Be ready to respond to emergencies in your community.",
+     "text": "Download AED apps on your smartphone. You can find an app that identifies locations of nearby AEDs. You can also find an app that links with 9-1-1 services in participating communities to alert trained citizens that someone near them needs CPR or defibrillation with an AED."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/defibrillators",
+   "source_id": "nhlbi_defibrillators",
+   "title": "Defibrillators: What are Defibrillators?",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/defibrillators",
+   "publication_date": "2023-06-06",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "defibrillator",
+    "aed"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [
+    "Types of defibrillators"
+   ],
+   "passages": [
+    {
+     "section": "What are Defibrillators?",
+     "text": "Defibrillators are devices that apply an electric charge or current to the heart to restore a normal heartbeat. If the heart rhythm stops due to cardiac arrest, also known as sudden cardiac arrest (SCA), a defibrillator may help it start beating again. A sudden cardiac arrest is fatal unless treated right away with CPR (cardiopulmonary resuscitation) and a defibrillator.\nSome implantable or wearable defibrillators ca…"
+    },
+    {
+     "section": "Types of defibrillators",
+     "text": "Defibrillators have different uses, depending on the type. Automated external defibrillators (AEDs) are found in many public spaces. They can save the lives of people who are in cardiac arrest. The unit tells the operator what to do. Even untrained people can use an AED in an emergency. Healthcare providers sometimes recommend keeping an AED at home if someone has a high risk for cardiac arrest.\nImplanted cardioverte…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/defibrillators/how-do-defibrillators-work",
+   "source_id": "nhlbi_defibrillators_how_do_defibrillators_work",
+   "title": "Defibrillators: How Do Defibrillators Work",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/defibrillators/how-do-defibrillators-work",
+   "publication_date": "2023-06-06",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "defibrillator",
+    "aed"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [
+    "How Do Defibrillators Work"
+   ],
+   "passages": [
+    {
+     "section": "How Do Defibrillators Work",
+     "text": "Defibrillators can detect sudden, dangerous heart rhythms or a cardiac arrest. If a defibrillator detects a cardiac arrest or a dangerous arrhythmia, it can send an electric charge to the heart to try to restore a normal heartbeat or rhythm.\nLearn more about the heart’s electrical system at How the Heart Works.\nImplanted or wearable cardioverter defibrillators monitor your heartbeat all the time. Some ICDs also act a…"
+    },
+    {
+     "section": "How do AEDs work?",
+     "text": "An AED is a lightweight, battery-operated, portable device that checks the heart’s rhythm and can send a shock to the heart to restore normal rhythm. The unit tells the operator or bystander what to do. Anyone can use an AED to help someone having cardiac arrest. Experts recommend training, but it is not required.\nSticky pads with sensors, called electrodes, are attached to the chest of someone who is having cardiac …"
+    },
+    {
+     "section": "How do ICDs work?",
+     "text": "ICDs are implanted (placed) in the upper body through surgery. There are three main ty\npes of ICDs. Each works in a slightly different way:\nTransvenous (through a vein) ICDs have one or more leads (wires) that go from the device into the heart. They can send a strong, high-energy charge to treat dangerous arrhythmias or cardiac arrest. They can also give low-energy pacing therapy to help your heart beat at a normal r…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/defibrillators/living-with",
+   "source_id": "nhlbi_defibrillators_living_with",
+   "title": "Defibrillators: Living With an ICD or WCD",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/defibrillators/living-with",
+   "publication_date": "2023-06-07",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "defibrillator",
+    "aed"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Living With an ICD or WCD",
+     "text": "After having surgery to implant an ICD or getting a fitting for a WCD, you will need regular visits with your healthcare provider to check your health, the device, and any medicines you take. Talk with your provider about resuming physical activity, driving, and sexual activity.\nYou will get an ID card with information about your device to keep with you. It can be helpful in an emergency, to show airport security, or…"
+    },
+    {
+     "section": "Receive follow-up care",
+     "text": "Once you have a cardioverter-defibrillator, you will visit your doctor at least every 6 months. At the follow-up visits, your provider may take these steps:\nPrescribe or adjust your medicines to lower the number of irregular heartbeats you have. Fewer irregular beats will mean fewer high-energy shocks from your device.\nInterrogate (check) your device to make sure it’s working right. Over time, your ICD may stop worki…"
+    },
+    {
+     "section": "Wear your WCD",
+     "text": "Your WCD can only keep you safe if you’re wearing it. Although shocks from WCDs can be painful and sometimes cause burns, it's important to continue wearing the device after addressing any burns or minor skin injuries. You should always have it on, except when you are taking a shower or bath.\nYour healthcare provider will explain how to charge and change the batteries in your WCD.\nBe sure to respond to any alerts war…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/defibrillators/what-to-expect",
+   "source_id": "nhlbi_defibrillators_what_to_expect",
+   "title": "Defibrillators: What to Expect If You Need an ICD or WCD",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/defibrillators/what-to-expect",
+   "publication_date": "2023-06-07",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "defibrillator",
+    "aed"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What to Expect If You Need an ICD or WCD",
+     "text": "Talk with your healthcare provider about whether a defibrillator is right for you based on your health and other factors. The conversation will likely include the following topics:\nTypes of defibrillators\nMedicines that may help you\nOther heart treatments (including ablation (a-BLAY-shun): The removal or targeted destruction of a body part or tissue or its function. Doctors use heat, hormones, drugs, surgery, or radi…"
+    },
+    {
+     "section": "Before and during surgery to place an ICD",
+     "text": "When you talk with your healthcare provider about surgery to place an ICD, be sure you understand what to expect before, during, and after the surgery.\nBefore you have surgery to implant an ICD, your provider will review the list of prescription and over-the-counter medicines and supplements you take. They may tell you to stop taking certain ones. Discuss any over-the-counter medicines or supplements you take. You wi…"
+    },
+    {
+     "section": "Recovery in the hospital",
+     "text": "After surgery to implant a defibrillator device, you may have to stay in the hospital overnight so your healthcare provider can check your heart and make sure your device is working well. Your providers may also help you get up and walk around.\nThe day after the surgery, an X-ray exam will confirm that the device and wires are in place. An electrocardiogram (ECG or EKG) will assess your heart rhythm. Your healthcare …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/defibrillators/who-needs",
+   "source_id": "nhlbi_defibrillators_who_needs",
+   "title": "Defibrillators: Who Needs a Defibrillator?",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/defibrillators/who-needs",
+   "publication_date": "2023-06-07",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "defibrillator",
+    "aed"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Who Needs a Defibrillator?",
+     "text": "An AED can save the life of someone in cardiac arrest, when the heart suddenly and unexpectedly stops beating.\nYour healthcare provider will order heart tests to determine whether you need an ICD or WCD. genetic (jeh-NEH-tik): Having to do with genes. Most genes are sequences of DNA that contain information for making specific proteins or molecules of RNA that perform important functions in a cell. The information in…"
+    },
+    {
+     "section": "Using an AED to Save a Life",
+     "text": "Calling 9-1-1 and immediately treating with CPR (cardiopulmonary resuscitation) and defibrillation can save the life of a person in cardiac arrest. You don’t need special training to respond in an emergency. AEDs provide step-by-step printed and audio instructions.\nFast action saves lives\nMost people who have a cardiac arrest do not receive treatment quickly enough to survive. A person whose heart stops must get help…"
+    },
+    {
+     "section": "How to use an AED",
+     "text": "If you think someone is in cardiac arrest, take the following steps:\nCall 9-1-1 or tell someone else to call 9-1-1. A person has a better chance of surviving if first responders arrive quickly, so calling 9-1-1 first is very important. If two rescuers are present, one can give CPR while the other calls 9-1-1 and gets the AED.\nStart CPR right away. Learn more about doing “hands-only” CPR. It isn’t necessary to breathe…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/defibrillators/women",
+   "source_id": "nhlbi_defibrillators_women",
+   "title": "Defibrillators: Women and Defibrillators",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/defibrillators/women",
+   "publication_date": "2023-06-07",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "defibrillator",
+    "aed"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Does having an ICD affect pregnancy?",
+     "text": "Usually having an ICD does not affect a person’s ability to become pregnant and carry a pregnancy to full term. Pregnancy does not seem to raise the risk of getting more shocks or harming the fetus.\nHowever, women with underlying heart conditions or other health problems should talk to a healthcare provider before becoming pregnant to discuss the risks, a possible need to change medicines, and plans for care during p…"
+    },
+    {
+     "section": "Is a subcutaneous (SICD) uncomfortable with a bra?",
+     "text": "SICDs are placed just under the skin on the side of your rib cage, usually near the left breast. In a survey of women who have SICDs, almost all said that they trusted their device to help them survive a cardiac arrest. Still, about half reported that the devices interfered with their bras, causing some discomfort.\nBefore surgery, talk with your healthcare provider about where the SICD will be implanted. Ask them to …"
+    },
+    {
+     "section": "Are mammograms (breast imaging scans) safe with an ICD?",
+     "text": "Be sure the mammogram technician knows about your device so they can avoid damaging it when your breast is compressed. The technician can also take steps to make you more comfortable during the scan.\nIf you healthcare provider recommends that you undergo a Magnetic Resonance Imaging (MRI) scan, notify them about your device to ensure that steps are taken to keep you safe and avoid damaging the device."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc12369094",
+   "source_id": "pubmed_40836238",
+   "title": "A retrospective cohort study on impact of Covid-19 outbreak on out-of-hospital cardiac arrest (OHCA) in Telangana, India: mortality trends, contributing factors, and research imperatives",
+   "organization": "BMC public health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12369094/",
+   "publication_date": "2025-08",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Out-of-hospital cardiac arrest in Telangana, India, around the COVID-19 outbreak.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Out-of-hospital cardiac arrest (OHCA) poses considerable issues, notably in the context of the COVID-19 outbreak. The objective of this study is to assess the differences in incidence rates and clinical outcomes of OHCA in Telangana, India, between the pre-pandemic, pandemic, and post-pandemic periods, focusing on factors that influence survival rate.\nMethods: A retrospective cohort analysis was performed…"
+    },
+    {
+     "section": "Summary",
+     "text": "The COVID-19 pandemic affected patient outcomes, response times, and the incidence of OHCA care significantly [ ]. Lockdowns, overwhelmed hospitals, and concern of COVID-19 exposure led to an increased incidence of OHCA as many individuals delayed seeking care for cardiovascular complaints [ ]. The virus raised the risk of cardiac events outside of hospitals, as the virus itself represented cardiovascular threats [ ]…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Out-of-hospital cardiac arrest (OHCA) is a critical and growing public health concern in India. OHCA is primarily associated with pre-existing cardiac conditions, which are on the rise due to urbanisation, lifestyle changes, and the increasing prevalence of risk factors such as hypertension, diabetes, tobacco use, and physical inactivity [ ]. Consequently, sudden cardiac arrest events are becoming more frequent, ofte…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc12476418",
+   "source_id": "pubmed_40789972",
+   "title": "Experiences, challenges, and best practices of dispatcher-assisted cardiopulmonary resuscitation: a scoping review",
+   "organization": "Internal and emergency medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12476418/",
+   "publication_date": "2025-09",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "dispatcher_cpr",
+    "cpr"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Experiences, challenges and practices of dispatcher-assisted CPR.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Out-of-hospital cardiac arrest is a leading cause of mortality, with survival rates from 8 to 13%. Dispatcher-assisted cardiopulmonary resuscitation (DA-CPR) may increase bystander-initiated CPR, improving survival outcomes. Despite these benefits, DA-CPR is often hindered by barriers and organizational issues.\nObjective: To map and summarize the existing literature on DA-CPR, to identify strategies to im…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Out-Of-Hospital Cardiac arrest (OHCA) is a leading cause of mortality, with survival rates ranging from 8–13% [ – ]. Early Cardiopulmonary Resuscitation (CPR) is crucial, as survival decreases by 7–10% for each minute without intervention [ ]. While waiting for the arrival of Emergency Medical Service (EMS) teams, Bystander-CPR (B-CPR) can double or triple survival and improve neurological outcomes; despite these adv…"
+    },
+    {
+     "section": "Objective",
+     "text": "This scoping review aims to explore and synthesize DA-CPR literature, focusing on real-world experiences, challenges, and best practices, to identify strategies improving DA-CPR rates and overcoming potential barriers. The following review questions were used: (1) What are the best practices for dispatchers when giving CPR instructions? (2) What challenges and barriers can arise when providing DA-CPR? (3) What strate…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc13558224",
+   "source_id": "pubmed_42724101",
+   "title": "Population-level association of layperson cardiopulmonary resuscitation training with survival after out-of-hospital cardiac arrest: a systematic review and meta-analysis",
+   "organization": "Frontiers in public health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13558224/",
+   "publication_date": "2026-08",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "cpr",
+    "bystander_cpr"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Population-level layperson CPR training and survival after out-of-hospital cardiac arrest.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Out-of-hospital cardiac arrest (OHCA) is a significant worldwide cause of death and is highly dependent upon bystander intervention. Layperson cardiopulmonary resuscitation (CPR) training has been widely promoted, but its population-level association with survival after out-of-hospital cardiac arrest remains incompletely characterized.\nMethods: This systematic review and meta-analysis was conducted accord…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Out-of-hospital cardiac arrest (OHCA) is one of the most time-sensitive medical emergencies, and although emergency medical services (EMS) has evolved to improve survival rates, OHCA continues to have a low survival rate globally ( ). There is currently evidence that most areas have a survival to hospital discharge of between 5% and 10% and that even lower figures may be found in low and middle-income areas ( ). OHCA…"
+    },
+    {
+     "section": "Materials and methods / Study design and reporting standards",
+     "text": "This systematic review and meta-analysis was performed following the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA 2020) guidelines to ensure methodological rigor, transparency and methodological reproducibility. Study protocol has been registered in PROSPERO international database before data extraction (registration number: XXXX). Methodological procedures were carried out according to …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc13751137",
+   "source_id": "pubmed_42269917",
+   "title": "Indian Society of Electrocardiology Position Statement on Improving CPR Awareness in the Indian Public",
+   "organization": "Indian heart journal",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13751137/",
+   "publication_date": "2026-09",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "cpr",
+    "bystander_cpr"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Indian Society of Electrocardiology position statement on CPR awareness in the Indian public.",
+   "emergency_relevant": true,
+   "flagged_sections": [
+    "CPR training in school and college curriculum"
+   ],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Out-of-hospital cardiac arrest (OHCA) is a major public health challenge in India. Cardiopulmonary resuscitation (CPR) awareness, training, and bystander response rates remain critically low across the country.\nObjective: This Indian Society of Electrocardiology position statement aims to promote nationwide CPR awareness, strengthen community response to sudden cardiac arrest (SCA) and improve survival in OHCA, with …"
+    },
+    {
+     "section": "Introduction",
+     "text": "Sudden cardiac arrest (SCA) is usually defined as sudden cessation of cardiac activity in which the victim becomes unresponsive, with either persisting gasping respirations or absence of any respiratory movements, and no signs of circulation i.e. no perceptible pulse. Sudden Cardiac Death (SCD) is an out-of-hospital, sudden natural death presumed to be of cardiac cause (i.e., without obvious extracardiac cause), occu…"
+    },
+    {
+     "section": "Burden of SCD / Global context",
+     "text": "Although the annual burden of SCD worldwide is difficult to estimate, it accounts for approximately 185-450,000 deaths each year in USA and the corresponding numbers for European Union are reported to vary from 250 to 350,000.\n, SCD accounts for nearly half of all cardiovascular deaths, 20% of overall mortality and carries a higher burden of premature mortality than any single cancer in men or women across all age gr…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc3128815",
+   "source_id": "pubmed_21760680",
+   "title": "Epidemiology of sudden cardiac death in rural South India - insights from the andhra pradesh rural health initiative",
+   "organization": "Indian pacing and electrophysiology journal",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3128815/",
+   "publication_date": "2011-07",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "sudden_cardiac_death",
+    "cardiac_arrest",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Sudden cardiac death in rural South India (Andhra Pradesh Rural Health Initiative).",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Sudden cardiac death (SCD) is a common initial presentation of coronary artery disease (CAD). Despite the growing epidemic of CAD in India, the epidemiology of SCD is largely unknown.\nObjective: The objective of the study was to define the prevalence and determinants of sudden cardiac deaths in rural South India.\nMethods: Prospective mortality surveillance was conducted in 45 villages (180,162 subjects) i…"
+    },
+    {
+     "section": "Introduction",
+     "text": "India is the second most populous country in the world with an estimated population of over 1 billion. Rapid industrialization and urbanization have resulted in tremendous growth in the economy over the last decade. Concurrently, India has also seen an exponential rise in prevalence of diabetes, obesity and hypertension- partly related to better life expectancy, lifestyle changes and smoking habits [ , ]. The last de…"
+    },
+    {
+     "section": "Methods",
+     "text": "The data for this study was collected as part of the APRHI, a collaborative effort established in 2002 between the Byrraju Foundation (Hyderabad, India) [ ], the Centre for Chronic Disease Control (New Delhi, India) [ ], the CARE Foundation (Hyderabad, India) [ ], The George Institute for International Health, University of Sydney (Sydney, Australia) [ ], and the School of Population Health, University of Queensland …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc6373936",
+   "source_id": "pubmed_30759140",
+   "title": "Interventions to improve the quality of bystander cardiopulmonary resuscitation: A systematic review",
+   "organization": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6373936/",
+   "publication_date": "2019-02",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "cpr",
+    "bystander_cpr"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Interventions to improve the quality of bystander CPR.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Performing high-quality bystander cardiopulmonary resuscitation (CPR) improves the clinical outcomes of victims with sudden cardiac arrest. Thus far, no systematic review has been performed to identify interventions associated with improved bystander CPR quality.\nMethods: We searched Ovid MEDLINE, Ovid EMBASE, EBSCO CINAHL, Ovid PsycInfo, Thomson Reuters SCI-EXPANDED, and the Cochrane Central Register of …"
+    },
+    {
+     "section": "Introduction",
+     "text": "Sudden cardiac arrest (SCA) poses a significant threat to our community in the industrialized world and is responsible for 420,000 and 275,000 deaths per year in the US and Europe, respectively [ , ]. It has been proved that bystander cardiopulmonary resuscitation (CPR) improves the survival rate of victims with SCA [ ]. Therefore, numerous strategies have been implemented to increase the rate of bystander CPR. For e…"
+    },
+    {
+     "section": "Materials and methods / Population, intervention, comparator and outcome question",
+     "text": "We conducted a systematic review by using a predetermined protocol and reported it according to the PRISMA (Preferred Reporting Items for Systematic Reviews and Meta-analyses) guidelines [ ]. The Population, Intervention, Comparator, Outcome (PICO) question of our study was: for laypersons who perform bystander CPR either in a real resuscitation situation or in a simulation setting (P), what interventions or methods …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc8147398",
+   "source_id": "pubmed_34030706",
+   "title": "Impact of dispatcher-assisted cardiopulmonary resuscitation on neurologically intact survival in out-of-hospital cardiac arrest: a systematic review",
+   "organization": "Scandinavian journal of trauma, resuscitation and emergency medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8147398/",
+   "publication_date": "2021-05",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "dispatcher_cpr",
+    "cpr"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Systematic review of dispatcher-assisted CPR and neurologically intact survival after out-of-hospital cardiac arrest.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Dispatcher-assisted cardiopulmonary resuscitation (DA-CPR) increases neurologically intact survival in out-of-hospital cardiac arrest (OHCA) according to several studies. This systematic review summarizes neurologically intact survival outcomes of DA-CPR in comparison with bystander-initiated CPR and no bystander CPR in OHCA.\nMethods: The systematic review was conducted according to the PRISMA guidelines.…"
+    },
+    {
+     "section": "Background",
+     "text": "Cardiac arrest is one of the leading causes of death worldwide [ – ], and despite countless initiatives, the overall survival remains below 12% [ – ]. Each minute defibrillation is delayed and cardiopulmonary resuscitation (CPR) is not provided, the probability of survival is reduced by 7–10% [ ]. If immediate CPR is provided until defibrillation, the probability of survival only declines by 3–4% per minute [ , ]. Th…"
+    },
+    {
+     "section": "Methods / Eligibility criteria and outcome parameters",
+     "text": "This systematic review was conducted according to the PRISMA (Preferred Reporting Items for Systematic Reviews and Meta-Analyses) guidelines by three reviewers (KEE, GL, MTG) [ , ]. The research question was developed on the PICOS framework recommended by the Cochrane Handbook [ , ].\nAll studies with adult and/or pediatric OHCAs not witnessed by the Emergency Medical Services (EMS) that compared DA-CPR with bystander…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc8324920",
+   "source_id": "pubmed_34330969",
+   "title": "The effect of video-instructed versus audio-instructed dispatcher-assisted cardiopulmonary resuscitation on patient outcomes following out of hospital cardiac arrest in Seoul",
+   "organization": "Scientific reports",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8324920/",
+   "publication_date": "2021-07",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "dispatcher_cpr",
+    "cpr"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Video- versus audio-instructed dispatcher-assisted CPR and patient outcomes after OHCA.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "We aimed to investigate whether video-instructed dispatcher-assisted (DA)-cardiopulmonary resuscitation (CPR) improved neurologic recovery and survival to discharge compared to audio-instructed DA-CPR in adult out-of-hospital cardiac arrest (OHCA) patients in a metropolitan city with sufficient experience and facilities. A retrospective cohort study was conducted for adult bystander-witnessed OHCA patients administer…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Out-of-hospital cardiac arrest (OHCA) is one of the leading causes of death and millions of people each year die from OHCA. In Korea, the number of out-of-hospital cardiac arrests is increasing every year with increases in population age and cardiovascular diseases . The incidence rate of OHCA was 37.5 per 100,000 population in 2006 and increased to 46.8 per 100,000 population in 2010. Since cardiac arrest patients c…"
+    },
+    {
+     "section": "Results / Clinical characteristics of the patients",
+     "text": "A total of 5041 cases of OHCA assessed by EMS were collected after screening the initial data from the Seoul Emergency Operation Center. After excluding unknown, non-bystander-witnessed arrest cases, and EMS-witnessed arrests cases (n = 2648), presumed non-cardiac etiology (n = 256), and pediatric cases (n = 28), 2109 cases were eligible for the final analysis (Fig. 1). Among them, 387 patients (18.3%) received video…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc8812740",
+   "source_id": "pubmed_35107406",
+   "title": "Outcomes of audio-instructed and video-instructed dispatcher-assisted cardiopulmonary resuscitation: a systematic review and meta-analysis",
+   "organization": "Annals of medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8812740/",
+   "publication_date": "2022-12",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "dispatcher_cpr",
+    "cpr"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Audio- versus video-instructed dispatcher-assisted CPR outcomes.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: The present meta-analysis of clinical and simulation trials aimed to compare video-instructed dispatcher-assisted bystander cardiopulmonary resuscitation (V-DACPR) with conventional audio-instructed dispatcher-assisted bystander cardiopulmonary resuscitation (C-DACPR).\nMethods: We searched PubMed, Embase, Web of Science, Cochrane Collaboration databases and Scopus from inception until June 10, 2021. The p…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Out-of-hospital cardiac arrest (OHCA) is the third leading cause of death in industrialised nations, resulting in more than 700,000 deaths in Europe and in the United States every year [ ]. The outcome of OHCA is generally very poor, with less than 10% long-term survival in most countries and settings [ , ].\nSo far, the most effective intervention to improve OHCA outcomes is immediate cardiopulmonary resuscitation (C…"
+    },
+    {
+     "section": "Methods / Search strategy",
+     "text": "In this review, we followed the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) statement guidelines [ ]. The study protocol was not registered. Five online databases (PubMed, Embase, Web of Science, Cochrane Collaboration databases, and Scopus) were searched for papers comparing C-DACPR and V-DACPR. The search was performed with the following terms: “cardiopulmonary resuscitation” OR “CPR…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc9793813",
+   "source_id": "pubmed_36575302",
+   "title": "The interaction effect of bystander cardiopulmonary resuscitation (CPR) and dispatcher CPR on outcomes after out-of-hospital cardiac arrest",
+   "organization": "Scientific reports",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9793813/",
+   "publication_date": "2022-12",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "south_korea"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "dispatcher_cpr",
+    "bystander_cpr"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Interaction of bystander CPR and dispatcher CPR on OHCA outcomes (registry, Korea).",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "This study aimed to evaluate the effects of bystander cardiopulmonary resuscitation (CPR) and dispatcher-assisted CPR (DA-CPR) on outcomes after out-of-hospital cardiac arrest (OHCA). We conducted a prospective observational study using the Korean Cardiac Arrest Research Consortium registry database and enrolled adults aged > 20 years who sustained OHCA. The study population comprised 13,864 patients from October 1, …"
+    },
+    {
+     "section": "Introduction",
+     "text": "Out-of-hospital cardiac arrest (OHCA) is a global public health problem with a low survival rate. Survival rates vary between communities but generally range between 5 and 10% – . From the perspective of the prehospital system to manage OHCAs, the role of the bystander and emergency medical services (EMS) is crucial. Therefore, international guidelines highly recommend cardiopulmonary resuscitation (CPR) initiated by…"
+    },
+    {
+     "section": "Methods / Korean EMS system",
+     "text": "The EMS system in Korea is a public fire department-based system operated by the government. Partially dual-dispatch ambulances (BLS-fire engine, ACLS-ambulances) are dispatched for each OHCA case from regional EMS agencies. Emergency Medical Technicians in Korea provide basic to intermediate levels of service, equivalent to the EMT-basic and EMT-intermediate levels of the North American EMS. EMS dispatch and on-scen…"
+    }
+   ],
+   "review_status": "pending_review"
+  }
+ ],
+ "source_count": 23,
+ "emergency_relevant_sources": 23,
+ "geographies": [
+  "global",
+  "india",
+  "south_korea",
+  "united_states"
+ ],
+ "india_specific_sources": 3,
+ "conditions": [
+  "cardiac_arrest"
+ ],
+ "coverage_gaps": {
+  "cardiac_arrest": [
+   "children_adolescents",
+   "cost_access",
+   "diet_nutrition",
+   "how_it_develops",
+   "medicines_information",
+   "risk_assessment_tools",
+   "screening",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "weight"
+  ]
+ },
+ "known_conflicts_and_limits": [
+  "US federal sources (MedlinePlus, NHLBI, NIDDK, CDC, NCI) describe US practice and statistics.",
+  "Population statistics in research articles are not individual risk.",
+  "Automatic conflict notes are shown at answer time when cited sources give different figures for a similar statement (answer.evidence_notes); they are not resolved automatically."
+ ],
+ "questions_for_reviewer": [
+  "Is each passage accurate and current for general (non-personalised) health education in India?",
+  "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice and needs a visible note?",
+  "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",
+  "Adult cardiac arrest pathway (preventvital/knowledge/cardiac_arrest.py, version adult-arrest-2026-12-16): the step 'follow the dispatcher's instructions' is supported in the corpus only by research on dispatcher-assisted CPR (PMC CC BY systematic reviews), not by an Indian protocol, and the wording 'Put the phone on speaker, stay on the line' appears in no acquired source. Approve the step as worded, reword it, or remove it?",
+  "PR 8B escalation cards (preventvital/knowledge/safety.py): severe low blood sugar with confusion, shaking, fainting or seizure shows 'call 112' with no first-aid steps; sudden one-sided weakness shows MediBot's stroke (FAST) card; 'not responding' / 'won't wake up' opens the arrest pathway. Are these routes and the absence of hypoglycaemia first aid acceptable?",
+  "Is 112 the correct number to show for all Indian states and union territories, and should 108 also be shown?",
+  "NHLBI pages describe US 9-1-1 practice; confirm they are only used for education, never for the action steps.",
+  "Paediatric arrest is out of scope: confirm the 'adult pathway only' notice is sufficient."
+ ],
+ "how_to_record_a_decision": "POST /api/v1/admin/knowledge/documents/<document_id>/review with {decision: approve|reject, notes} as a signed-in clinician; the reviewer and time are recorded by the server and audited. Nothing in this package is an approval."
+}

@@ -1,0 +1,48 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/angina/diagnosis",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/angina/diagnosis",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_angina_diagnosis",
+   "source_sha256": "113a30faa762a83998ad8d9322f31edd303f7e63189934a64f144452d67d893b",
+   "topics": [
+    "angina",
+    "coronary_artery_disease"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2023-07-10",
+  "source_url": "https://www.nhlbi.nih.gov/health/angina/diagnosis",
+  "title": "Angina (Chest Pain): Diagnosis"
+ },
+ "sections": [
+  {
+   "heading": "Diagnosis",
+   "text": "Your healthcare provider may diagnose angina based on your medical history, a physical exam, and diagnostic tests and procedures. Tests can rule out other conditions and help determine whether you need medical attention right away.\nTypically, healthcare providers ask about angina pain only when you have symptoms that you report during an office visit. Every few years, your provider may estimate your chances of having heart disease as part of your regular office visits."
+  },
+  {
+   "heading": "Medical history",
+   "text": "Your healthcare provider will want to learn about your symptoms and risk factors, such as your personal and family health history, to determine whether your chest discomfort is due to angina or other causes. Be sure to mention any heart disease risk factors and other medical conditions you might have, including diabetes or kidney disease. Even if your chest pain is not angina, it can still be a symptom of a serious medical problem with your heart, blood vessels, chest muscles, lungs, or digestive system.\nTell your provider if you notice a pattern with your symptoms. Ask yourself these questions:\nWhat does the pain or discomfort feel like?\nWhere do you feel it?\nHow long does it last?\nHow often does it occur?\nHow intense is it?\nWhat brings it on, and what makes it better?"
+  },
+  {
+   "heading": "Physical examination",
+   "text": "As part of a physical exam, your healthcare provider may measure your blood pressure and heart rate, feel your chest and belly, take your temperature, listen to your heart and lungs, and check your pulse."
+  },
+  {
+   "heading": "Diagnostic tests and procedures",
+   "text": "Depending on your symptoms and risk factors, your healthcare provider may want to run some tests to check for medical emergencies.\nAn electrocardiogram (ECG) can help recognize types of angina and other serious heart problems. Certain ECG patterns can be a sign of unstable angina or vasospastic angina. However, your ECG may sometimes be normal even if you have angina.\nA chest X-ray is useful in screening for lung disorders and other causes of chest pain, such as pneumonia and heart failure. A chest X-ray alone is not enough to diagnose angina or coronary heart disease, but it can help rule out other causes of your symptoms.\nBlood tests can measure the level of cardiac troponin (TROH-puh-nin): A protein that is released when the heart muscle has been damaged, such as what occurs with a heart attack. in your blood to help healthcare providers tell unstable angina from a heart attack. Troponin is a type of protein found in the heart muscles. When the heart muscles are damaged, troponin can leak into the bloodstream. Your provider may also check levels of other proteins, certain fats, cholesterol, and sugar in your blood.\nTo check how well your heart works, your provider may have you undergo some of the following heart tests as well.\nAn echocardiogram, or echo, can show how well your heart pumps blood to the rest of your body. An echo may help identify problems inside your heart, such as blood clots or damaged heart valves.\nCardiac magnetic resonance imaging (MRI) and other noninvasive tests can help check for problems with your heart’s movement or blood supply.\nStress testing checks how well your heart works during exercise. A stress test can help confirm whether coronary heart disease is causing your angina symptoms.\nCoronary computed tomography (CT) angiography looks at blood flow through your coronary arteries. This test can help confirm whether you have coronary heart disease.\nInvasive coronary angiography allows healthcare providers to study blood flow through your heart and coronary arteries closely. This test can help accurately identify coronary heart disease and determine whether surgery or other procedures might relieve your angina symptoms.\nA provocation test can help diagnose vasospastic and microvascular angina. Your provider may use this test during invasive coronary angiography to see whether a chemical that causes angina symptoms can cause your coronary arteries to spasm."
+  }
+ ]
+}

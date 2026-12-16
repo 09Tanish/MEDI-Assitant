@@ -1,0 +1,51 @@
+{
+ "metadata": {
+  "category": "nutrition",
+  "doc_key": "nhlbi/thalassemia/treatment",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/thalassemia/treatment",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_thalassemia_treatment",
+   "source_sha256": "4781b249fcd967b880bb4a639ad7e0dbb1e5a2c1e76a1b3d60d7f99a8cf3837b",
+   "topics": [
+    "thalassemia"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-06-01",
+  "source_url": "https://www.nhlbi.nih.gov/health/thalassemia/treatment",
+  "title": "Thalassemia: Treatment"
+ },
+ "sections": [
+  {
+   "heading": "How is thalassemia treated?",
+   "text": "Treatments for thalassemia depend on the type and how serious it is. If you are a carrier or have alpha or beta thalassemia trait, you likely have mild or no symptoms and may not need treatment.\nIf you have a more serious thalassemia type like hemoglobin H disease, beta thalassemia intermedia, or beta thalassemia major you may experience moderate to serious anemia symptoms. You may need treatments such as blood transfusions, medicine, a splenectomy, or a blood and bone marrow transplant."
+  },
+  {
+   "heading": "Blood transfusions",
+   "text": "Blood transfusions are the main way to treat moderate or severe thalassemia. This treatment gives you red blood cells with healthy hemoglobin.\nDuring a blood transfusion, a needle is used to insert an intravenous (IV) line into one of your blood vessels. You receive healthy blood through this line. The procedure usually takes 1 to 4 hours. How often blood transfusions are needed depends on how serious your condition and symptoms are.\nOccasional blood transfusions may be needed for people who have hemoglobin H disease or beta thalassemia intermedia. Specifically, a transfusion may be needed when your body is under stress, such as during an infection, pregnancy, or surgery.\nRegular blood transfusions (every 3 to 4 weeks) may be needed for people who have beta thalassemia major. These transfusions help maintain healthy hemoglobin and red blood cell levels."
+  },
+  {
+   "heading": "Iron chelation therapy",
+   "text": "The hemoglobin in red blood cells is an iron-rich protein (PRO-teen): Large molecule made up of building blocks called amino acids. Proteins make up the structure of a cell. Proteins are involved in structures, hormones, enzymes, muscle contraction, immune system responses, and other essential life functions. The amino acids involved are generally determined by a gene. . Regular blood transfusions can cause iron buildup, or iron overload, which can lead to potentially life-threatening complications.\nTo prevent this, doctors use iron chelation therapy in people who receive regular blood transfusions to remove excess iron from the body. Three medicines are used for iron chelation therapy:\nDeferasirox is a pill taken once daily. Side effects can include skin rash, nausea, and diarrhea.\nDeferiprone is a pill that may be used if other treatments do not work. It can lower your white blood cell numbers, which can put you at risk for infections.\nDeferoxamine is a liquid medicine that is given slowly under the skin, usually with a small portable pump used overnight. This therapy takes time and can be mildly painful. Side effects can include problems with vision and hearing.\nTalk to your doctor if you’re pregnant or thinking about becoming pregnant. You may need to switch to a different iron chelation therapy medicine.\nLearn more about thalassemia and pregnancy."
+  },
+  {
+   "heading": "Blood and bone marrow transplant",
+   "text": "A blood or bone marrow transplant, also called a hematopoietic stem cells (stem sel): A cell from which other types of cells develop. For example, blood cells develop from blood-forming stem cells. transplant, replaces blood-forming stem cells that aren’t working properly with healthy donor cells. A stem cell transplant is the only treatment that can cure thalassemia. However, only a small number of people who have severe thalassemia are able to find a good donor match and are a good fit for the procedure.\nLearn more about the blood and bone marrow transplant procedure."
+  },
+  {
+   "heading": "Other treatments",
+   "text": "Even though blood transfusions are the typical treatment, other treatments may be used.\nMedicines called luspatercept (Reblozyl) and hydroxyurea may be prescribed by a healthcare provider to treat thalassemia. Luspatercept can lessen the number of blood transfusions needed for people with moderate to severe anemia as a result of thalassemia. Hydroxyurea is usually used to treat sickle cell disease and can help lower the risk of health problems from thalassemia.\nSplenectomy is surgery to remove the spleen. Your provider may recommend splenectomy to improve your symptoms if you have mild to moderate thalassemia. However, removing the spleen lowers the body’s ability to fight infections."
+  }
+ ]
+}

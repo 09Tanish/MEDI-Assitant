@@ -95,6 +95,9 @@ jobs:
         run: |
           python -c "from preventvital.knowledge.corpus import load_manifests, verify_corpus; import sys; r = verify_corpus(load_manifests()); print(r['acquirable'], 'files,', len(r['problems']), 'problems'); sys.exit(1 if r['problems'] else 0)"
           python tools/build_ncd_eval.py --check
+          python tools/build_phase8b_eval.py --check
+          python tools/build_gap_backlog.py --check
+          python tools/build_review_packages.py --check
       - name: Evaluate (all splits; emergency miss fails the job)
         env:
           PYTHONPATH: .
@@ -102,8 +105,16 @@ jobs:
           python tools/evaluate_ncd.py --sets development,validation,heldout,emergency,cardiac \
             --out ncd_eval.json --markdown ncd_eval.md
           cat ncd_eval.md >> "$GITHUB_STEP_SUMMARY"
+      - name: PR 8B frozen sets (extractive; emergency miss fails the job)
+        env:
+          PYTHONPATH: .
+        run: |
+          python tools/evaluate_phase8b.py --workdir pr8b_eval --sets heldout,safety,multilingual,fresh \
+            --out pr8b_eval.json --summary pr8b_eval_summary.json --fail-on-emergency-miss
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ncd-cardiac-evaluation
-          path: ncd_eval.*
+          path: |
+            ncd_eval.*
+            pr8b_eval*.json

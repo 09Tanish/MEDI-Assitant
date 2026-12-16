@@ -1,0 +1,43 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/venous-thromboembolism/diagnosis",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/venous-thromboembolism/diagnosis",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_venous_thromboembolism_diagnosis",
+   "source_sha256": "d0045b3a797d68d18175a271eeb0d01de67ed8211abef48defe5fe8857438542",
+   "topics": [
+    "venous_thromboembolism"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-09-19",
+  "source_url": "https://www.nhlbi.nih.gov/health/venous-thromboembolism/diagnosis",
+  "title": "Venous Thromboembolism: Diagnosis"
+ },
+ "sections": [
+  {
+   "heading": "Diagnosis",
+   "text": "Your healthcare provider will diagnose deep vein thrombosis (DVT) with or without pulmonary embolism (PE) based on your medical history, a physical exam, and various imaging or blood test results. Your provider will identify your risk factors and rule out other causes of your symptoms."
+  },
+  {
+   "heading": "Medical history and physical exam",
+   "text": "Your provider may ask you about your risk factors and your symptoms. Your provider may examine your heart rate and the area that is affected and ask about your overall health, including:\nYour recent medical history, especially any paralysis or long periods without movement\nMedicines you are taking\nWhether you have been hospitalized recently, especially if you have had any surgeries, injuries, or infections\nWhether you have been treated for cancer (KAN-ser): Diseases in which cells divide more than they should. Cancer cells can spread to nearby tissues or to other parts of the body through the blood or other systems. Also known as malignancy."
+  },
+  {
+   "heading": "Diagnostic tests and procedures",
+   "text": "Your provider may first do blood tests and imaging tests to diagnose a VTE. The tests your provider runs will depend on your specific medical history and risk factors.\nComputed tomography pulmonary angiography (CTPA) takes pictures of your blood vessels and looks for blood clots in the lungs. It is the main test to diagnose pulmonary embolism.\nBlood tests measure substances in the blood that may be signs of a blood clot. D-dimer tests measure a substance in the blood that is released when the fibrin protein (PRO-teen): Large molecule made up of building blocks called amino acids. Proteins make up the structure of a cell. Proteins are involved in structures, hormones, enzymes, muscle contraction, immune system responses, and other essential life functions. The amino acids involved are generally determined by a gene. (proteins that help stop bleeding) in a clot dissolve. If the test shows high levels of the substance, you may have DVT. These tests may be used as a first step to look for signs of a blood clot in otherwise healthy people. Your provider can also check the oxygen (OK-sih-jen): A gas that is essential for humans and other animals to live. It is breathed into the lungs from the air. In the lungs, it enters the bloodstream, where red blood cells transport it to cells throughout your body. levels in your blood. Low blood oxygen can be a sign of a blood clot.\nVentilation perfusion (V/Q) scan measures air flow (ventilation) and blood flow (perfusion) in the lungs. If your lungs do not get the right amount of air or blood, you may have pulmonary embolism.\nPulmonary angiography confirms pulmonary embolism if, after other testing, your healthcare provider suspects you have one. This test requires inserting a tube into your blood vessel. It also uses X-rays to create video of the blood flow to your lung so your provider can identify any blood clots.\nOther imaging tests look at heart function, lung function, and how well blood flows through your veins, if the results of previous tests could not diagnose or rule out VTE."
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "metadata": {
+  "category": "liver_health",
+  "doc_key": "niddk/liver-disease/nafld-nash/diagnosis",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/diagnosis",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "niddk_liver_disease_nafld_nash_diagnosis",
+   "source_sha256": "b96c8888294d4a8a77fda746a347e7864206fdffb2c5865612c25ad5201943f9",
+   "topics": [
+    "masld"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+  "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+  "publication_date": "2021-04",
+  "source_url": "https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/diagnosis",
+  "title": "Diagnosis of NAFLD & NASH"
+ },
+ "sections": [
+  {
+   "heading": "How do doctors diagnose NAFLD?",
+   "text": "Doctors use your medical history, a physical exam, and tests to diagnose nonalcoholic fatty liver disease, or NAFLD (also referred to as metabolic dysfunction-associated steatotic liver disease, or MASLD)."
+  },
+  {
+   "heading": "Medical history",
+   "text": "Your doctor will ask if you have a history of health conditions or diseases that make you more likely to develop NAFLD, such as\noverweight or obesity\ninsulin resistance or type 2 diabetes\nhigh levels of triglycerides or abnormal levels of cholesterol in your blood\nmetabolic syndrome\nYour doctor will ask about diet and lifestyle factors that may make you more likely to develop NAFLD, such as a lack of physical activity, eating a diet high in sugar, or drinking sugary beverages.\nYour doctor will also ask about other causes of liver disease or fat in your liver. Your doctor will ask about your alcohol intake to find out whether fat in your liver is a sign of alcohol-associated liver disease or NAFLD.\nYour doctor will ask if you have a history of health conditions that make you more likely to develop NAFLD."
+  },
+  {
+   "heading": "Physical exam",
+   "text": "During a physical exam, a doctor usually examines your body and checks your weight and height to calculate your body mass index.\nYour doctor will also look for signs of nonalcoholic fatty liver, or NAFL (also referred to as metabolic dysfunction-associated steatotic liver, or MASL), or nonalcoholic steatohepatitis, or NASH (also referred to as metabolic dysfunction-associated steatohepatitis, or MASH), such as\nan enlarged liver\nsigns of insulin resistance, such as darkened skin patches over your knuckles, elbows, and knees\nsigns of cirrhosis, such as an enlarged spleen, ascites, and muscle loss"
+  },
+  {
+   "heading": "What tests do doctors use to diagnose NAFLD?",
+   "text": "Doctors use blood tests, imaging tests, and sometimes liver biopsy to diagnose NAFLD and to tell the difference between NAFL and NASH."
+  },
+  {
+   "heading": "Blood tests",
+   "text": "A health care professional may take a blood sample from you and send the sample to a lab. Your doctor may suspect you have NAFLD if your blood test shows increased levels of the liver enzymes alanine aminotransferase (ALT) and aspartate aminotransferase (AST).\nYour doctor may use the results of routine blood tests to calculate special scores, such as the FIB-4 or APRI. These scores can help doctors identify or rule out advanced liver fibrosis, or scarring.\nYour doctor may perform additional blood tests to find out if you have other health conditions that may increase your liver enzyme levels."
+  },
+  {
+   "heading": "Imaging tests",
+   "text": "Routine imaging tests can show fat in your liver. These tests can’t show inflammation or fibrosis, so your doctor can’t use these tests to find out whether you have NAFL or NASH. If you have cirrhosis, routine imaging tests may show nodules, or lumps, in your liver.\nYour doctor may use the following imaging tests to help diagnose NAFLD\nultrasound, which uses a device called a transducer that bounces safe, painless sound waves off your organs to create an image of their structure\ncomputed tomography (CT) scan, which uses a combination of x-rays and computer technology to create images of your liver\nmagnetic resonance imaging (MRI), which uses radio waves and magnets to produce detailed images of organs and soft tissues without using x-rays\nElastography is a newer type of imaging test that can help determine if you have advanced liver fibrosis. In some cases, doctors may order elastography tests to measure the stiffness of your liver. Increased liver stiffness may be a sign of fibrosis. Commonly used types of elastography are\nvibration-controlled transient elastography, a special type of ultrasound\nsheer wave elastography, another type of ultrasound to detect increased liver stiffness\nmagnetic resonance elastography, a special type of MRI to measure liver stiffness"
+  },
+  {
+   "heading": "Liver biopsy",
+   "text": "Liver biopsy is the only test that can prove a diagnosis of NASH and show clearly how severe the disease is. Liver biopsy can show fibrosis at earlier stages than elastography can. However, doctors don’t recommend liver biopsy for everyone with suspected NAFLD. Your doctor may recommend a liver biopsy if you are more likely to have NASH with advanced fibrosis or if your other tests show signs of advanced liver disease or cirrhosis. In some cases, doctors may recommend a liver biopsy to rule out other liver diseases.\nDuring a liver biopsy, a doctor will take small pieces of tissue from your liver. A pathologist will examine the tissue under a microscope to look for signs of damage or disease.\nView full-sized imageDuring a liver biopsy, a doctor will take a piece of tissue from your liver. A pathologist will examine the tissue under a microscope."
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/angina/types",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/angina/types",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_angina_types",
+   "source_sha256": "254469c83afd382549b03055cefd48ccbe971e04f852fa5ca4e06e2f61d1fc74",
+   "topics": [
+    "angina",
+    "coronary_artery_disease"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2023-07-10",
+  "source_url": "https://www.nhlbi.nih.gov/health/angina/types",
+  "title": "Angina (Chest Pain): Types"
+ },
+ "sections": [
+  {
+   "heading": "Types",
+   "text": "The different types of angina are identified based on cause or whether medicine or rest improves symptoms. Symptoms vary depending on the type of angina you have.\n| Stable angina\n| Pain lasts a few minutes and occurs in a pattern, such as during exercise or stress.\n| Rest or medicine relieves the pain.\n| Unstable angina\n| Pain can be stronger or last longer than stable angina and does not follow a pattern.\n| Unstable angina is a medical emergency.You may need medical attention right away.\n| Microvascular angina\n| Pain can be stronger or last longer than stable angina and can occur both during rest and after exercise.\n| Medicine may not relieve the pain.\n| Vasospastic angina (also variant angina)\n| Pain is strong and happens during rest, usually between midnight and early morning.\n| Medicine may not relieve the pain.\n| Refractory angina\n| Angina symptoms last for months.\n| Medicines or other interventions do not relieve the pain."
+  },
+  {
+   "heading": "Stable angina",
+   "text": "Stable angina is the most common type of angina in the United States. It follows a pattern that has been consistent for at least 2 months. That means the following factors have not changed:\nHow often your angina events occur\nWhat causes or triggers your angina\nHow long your angina events last\nHow well your angina responds to rest or medicines\nIf you have stable angina, you can learn its pattern and predict when an event will occur, such as during physical activity or mental stress. The pain usually goes away after you rest for a few minutes or take your angina medicine.\nTell your healthcare provider right away if you notice changes in the pattern of your angina, such as when pain lasts longer or happens more often. Pattern changes may be a sign that the condition causing your angina is getting worse. If this happens, stable angina can become unstable angina."
+  },
+  {
+   "heading": "Unstable angina",
+   "text": "Unstable angina does not follow a pattern. It may be new or occur more often and be more painful than stable angina. Unstable angina can occur with or without physical exertion. Rest or medicine may not relieve the pain.\nUnstable angina is a medical emergency because it can progress to a heart attack. You may need medical attention right away to restore blood flow to your heart muscle."
+  },
+  {
+   "heading": "Microvascular angina",
+   "text": "Microvascular angina can be a sign of coronary microvascular disease, a type of coronary heart disease affecting the tiny arteries of the heart. Microvascular angina events can be stable or unstable, and they can be more painful and last longer than other types of angina. Symptoms can occur during exercise or rest. Medicine may not relieve the pain."
+  },
+  {
+   "heading": "Vasospastic angina",
+   "text": "Vasospastic angina, also known as Prinzmetal angina or variant angina, is not very common. It occurs when a spasm — a sudden tightening of the muscles within the arteries of your heart — causes the arteries to narrow temporarily. A spasm of the coronary arteries can block blood flow to the heart and cause serious pain. This type of angina usually happens while you are at rest, between midnight and early morning, and in a pattern. Medicine can ease symptoms."
+  },
+  {
+   "heading": "Refractory angina",
+   "text": "Refractory angina occurs when angina symptoms cannot be managed with medicine or with other treatments, such as placing a stent."
+  }
+ ]
+}

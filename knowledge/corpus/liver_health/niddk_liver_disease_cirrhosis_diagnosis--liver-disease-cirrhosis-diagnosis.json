@@ -1,0 +1,55 @@
+{
+ "metadata": {
+  "category": "liver_health",
+  "doc_key": "niddk/liver-disease/cirrhosis/diagnosis",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.niddk.nih.gov/health-information/liver-disease/cirrhosis/diagnosis",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "niddk_liver_disease_cirrhosis_diagnosis",
+   "source_sha256": "ba79a79f4e4735c7352ce175c8a9241dd679f89d3d246c09a1246ab9cd0d7946",
+   "topics": [
+    "cirrhosis"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+  "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+  "publication_date": "2023-06",
+  "source_url": "https://www.niddk.nih.gov/health-information/liver-disease/cirrhosis/diagnosis",
+  "title": "Diagnosis of Cirrhosis"
+ },
+ "sections": [
+  {
+   "heading": "How do doctors diagnose cirrhosis?",
+   "text": "If your doctor suspects that you have cirrhosis, they may make a diagnosis based on your medical history, a physical exam, and the results of blood tests and imaging tests."
+  },
+  {
+   "heading": "Family and medical history",
+   "text": "Your doctor will ask if you have a history of alcohol use or health conditions that increase the risk of developing cirrhosis.\nYour doctor may ask about your symptoms and whether you have a history of health conditions that increase the risk of developing cirrhosis.\nWhen taking your medical history, your doctor may ask about\nany recent changes in weight or appetite\nalcohol use\nprescription and over-the-counter medicines or herbal supplements you take\nYour doctor may also ask if you have a family history of health conditions, including liver conditions."
+  },
+  {
+   "heading": "Physical exam",
+   "text": "In a physical exam, your doctor will\nlook for jaundice, or a yellowish tint to the whites of your eyes and skin\ncheck your skin for rashes and legs for swelling\nuse a stethoscope to listen to your heart, lungs, and abdomen—or belly\ntap or press on different areas of your abdomen to check for swelling or tenderness\ncheck to see if your liver has become larger\ncheck your outstretched hands for tremor"
+  },
+  {
+   "heading": "Blood tests",
+   "text": "Your doctor can use blood tests to tell how serious cirrhosis is.\nYour doctor may recommend the following blood tests\nliver tests that can show if liver enzyme levels are higher or lower than normal, which may be a sign of liver damage. Your doctor may suspect cirrhosis if you have\nhigher levels of the liver enzymes alanine aminotransferase (ALT), aspartate aminotransferase (AST), and alkaline phosphatase.\nhigher levels of bilirubin.\nlower levels of blood proteins called albumin or higher levels of blood proteins called immunoglobulins.\ncomplete blood count, which can show signs of infection and anemia that may be caused by internal bleeding.\ntests for viral infections to see if you have hepatitis B or hepatitis C.\ntests for autoimmune liver conditions, which include the anti-nuclear antibody (ANA), anti-smooth muscle antibody (SMA), and anti-mitochondrial antibody (AMA) tests.\nBased on the blood test results, your doctor may be able to diagnose certain causes of cirrhosis.\nYour doctor can use blood tests to tell how serious cirrhosis is."
+  },
+  {
+   "heading": "Imaging tests",
+   "text": "Imaging tests can show the size, shape, and texture of the liver and show how much fat is in the liver. Some tests can also measure the stiffness of the liver. Cirrhosis increases liver stiffness. Your doctor may use one or more of the following imaging tests\nultrasound uses a hand-held device, called a transducer, that bounces safe, painless sound waves off organs to create an image of their structure.\nmagnetic resonance imaging (MRI) uses radio waves and magnets to produce detailed images of organs and soft tissues without using x-rays.\nx-ray tests, such as computed tomography (CT) scans, use a combination of x-rays and computer technology to create images of the liver.\nelastography, a special test that measures the stiffness of the liver. An increase in liver stiffness may be a sign of fibrosis, or scarring. Your doctor can use stiffness measures to see if you may have cirrhosis and whether liver scarring is getting better or worse."
+  },
+  {
+   "heading": "Liver biopsy",
+   "text": "Your doctor may perform a liver biopsy to see how much scarring is in your liver. A liver biopsy can diagnose cirrhosis when the results of other tests are uncertain. The biopsy may also help your doctor identify the cause of cirrhosis and determine whether you need treatment.\nDuring a liver biopsy, a doctor will use a needle to take small pieces of tissue from the liver. A pathologist will examine the tissue under a microscope."
+  }
+ ]
+}

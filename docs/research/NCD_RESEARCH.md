@@ -43,6 +43,7 @@ Describe what the PR 8 corpus holds about NCDs as a group, how it is organised, 
 | [Men's Health](https://medlineplus.gov/menshealth.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | men | public_domain | acquired |
 | [Menopause](https://medlineplus.gov/menopause.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | women | public_domain | acquired |
 | [Older Adult Health](https://medlineplus.gov/olderadulthealth.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | older_adults | public_domain | acquired |
+| [Tuberculosis](https://medlineplus.gov/tuberculosis.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
 | [Women's Health](https://medlineplus.gov/womenshealth.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | women | public_domain | acquired |
 <!-- /sources -->
 

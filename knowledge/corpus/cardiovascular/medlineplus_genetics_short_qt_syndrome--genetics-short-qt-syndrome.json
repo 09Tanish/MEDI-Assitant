@@ -1,0 +1,49 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "medlineplus/genetics/short-qt-syndrome",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://medlineplus.gov/genetics/condition/short-qt-syndrome/",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "medlineplus_genetics_short_qt_syndrome",
+   "source_sha256": "d1c229724eac21b0602ec33e1a8f23874aae0cd63d81dc860a0381989be38fed",
+   "topics": [
+    "short_qt_syndrome",
+    "inherited_arrhythmia",
+    "arrhythmia"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+  "organization": "MedlinePlus (US National Library of Medicine)",
+  "publication_date": "2013-06-01",
+  "source_url": "https://medlineplus.gov/genetics/condition/short-qt-syndrome/",
+  "title": "Short QT syndrome"
+ },
+ "sections": [
+  {
+   "heading": "Description",
+   "text": "Short QT syndrome is a condition that can cause a disruption of the heart's normal rhythm (arrhythmia). In people with this condition, the heart (cardiac) muscle takes less time than usual to recharge between beats. The term \"short QT\" refers to a specific pattern of heart activity that is detected with an electrocardiogram (EKG), which is a test used to measure the electrical activity of the heart. In people with this condition, the part of the heartbeat known as the QT interval is abnormally short.\nIf untreated, the arrhythmia associated with short QT syndrome can lead to a variety of signs and symptoms, from dizziness and fainting (syncope) to cardiac arrest and sudden death. These signs and symptoms can occur any time from early infancy to old age. This condition may explain some cases of sudden infant death syndrome (SIDS), which is a major cause of unexplained death in babies younger than 1 year. However, some people with short QT syndrome never experience any health problems associated with the condition."
+  },
+  {
+   "heading": "Frequency",
+   "text": "Short QT syndrome appears to be rare. At least 70 cases have been identified worldwide since the condition was discovered in 2000. However, the condition may be underdiagnosed because some affected individuals never experience symptoms."
+  },
+  {
+   "heading": "Causes",
+   "text": "Mutations in the KCNH2, KCNJ2, and KCNQ1 genes can cause short QT syndrome. These genes provide instructions for making channels that transport positively charged atoms (ions) of potassium out of cells. In cardiac muscle, these ion channels play critical roles in maintaining the heart's normal rhythm. Mutations in the KCNH2, KCNJ2, or KCNQ1 gene increase the activity of the channels, which enhances the flow of potassium ions across the membrane of cardiac muscle cells. This change in ion transport alters the electrical activity of the heart and can lead to the abnormal heart rhythms characteristic of short QT syndrome.\nSome affected individuals do not have an identified mutation in the KCNH2, KCNJ2, or KCNQ1 gene. Changes in other genes that have not been identified may cause the disorder in these cases."
+  },
+  {
+   "heading": "Inheritance",
+   "text": "Short QT syndrome appears to have an autosomal dominant pattern of inheritance, which means one copy of the altered gene in each cell is sufficient to cause the disorder. Some affected individuals have a family history of short QT syndrome or related heart problems and sudden cardiac death. Other cases of short QT syndrome are classified as sporadic and occur in people with no apparent family history of related heart problems."
+  }
+ ]
+}

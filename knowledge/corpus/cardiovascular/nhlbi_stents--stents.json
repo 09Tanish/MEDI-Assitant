@@ -1,0 +1,52 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/stents",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/stents",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_stents",
+   "source_sha256": "4ba8013c6b2f79a1785fc44d56fc9a505456ee844bae3278ec32293c291307f5",
+   "topics": [
+    "heart_procedures",
+    "coronary_artery_disease"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2023-11-30",
+  "source_url": "https://www.nhlbi.nih.gov/health/stents",
+  "title": "Stents: What Are Stents?"
+ },
+ "sections": [
+  {
+   "heading": "What Are Stents?",
+   "text": "A stent is a small mesh tube typically used to hold open passages in the body, such as weak or narrowed blood vessels. Stents are often used to treat narrowing in the coronary arteries, which provide the heart with oxygen-rich blood. Stents can also help to treat an aneurysm, which is a bulge in the wall of an artery, as well as narrowed airways in the lungs. Stenting is a minimally invasive procedure, meaning it does not require a large, open incision in the body and is not considered major surgery. However, before you get a stent, you may need certain tests or some medicines to prepare for the procedure. Stents can be made of metal mesh, fabric, silicone, or combinations of materials. Stents for coronary arteries are usually made of metal mesh and sometimes covered with another material. Fabric stents, or stent grafts, are used in larger arteries such as the aorta. Stents used in the airways of the lungs are often made of silicone.\nAfter you receive a stent, and depending on its location in the body, you may need to take certain medicines, such as aspirin and other antiplatelet medicines that prevent your blood from forming clots. Your healthcare provider may recommend taking this medicine for a year or longer after receiving an artery stent to prevent complications. The most common problems are a stent becoming blocked, a blood clot forming in an artery stent, or an airway stent moving out of place."
+  },
+  {
+   "heading": "Types of stents",
+   "text": "Stents have different purposes. The materials used in stents can vary depending on where they will go in the body."
+  },
+  {
+   "heading": "Airway stents",
+   "text": "Some stents are used in the airways in the lungs. Airway stents are usually temporary.\nMetal stents are made of bare metal or covered with another material, such as silicone. They can be difficult to remove from the airways, so they are not common.\nSilicone stents are made of a material that can be molded to a certain shape. They are more common, because they are easy to insert and remove. Some silicone stents are 3D printed and can be custom fit for each person."
+  },
+  {
+   "heading": "Aortic aneurysm stents",
+   "text": "Stent grafts are used to treat aortic aneurysms. The stent graft is typically a tube made of leakproof polyester with metal mesh underneath. Stent grafts are used in larger arteries, such as the aorta, and provide a stable channel for the blood to flow through."
+  },
+  {
+   "heading": "Coronary or carotid artery stents",
+   "text": "Some stents are made specifically for the coronary or carotid arteries.\nBare metal stents are simple metal mesh tubes that can be used in both the coronary and carotid arteries.\nDrug-eluting stents are the most common type of stents used in the coronary arteries. Usually, these stents have a metal mesh structure and another layer that covers the metal. The outside layer is coated with medicine that is released into the artery over time to prevent the artery from narrowing again. Different types of drug-eluting stents are coated with different medicines. Sometimes the outer layer is biodegradable, meaning it breaks down and dissolves over time, leaving only the metal mesh part of the stent in the artery."
+  }
+ ]
+}

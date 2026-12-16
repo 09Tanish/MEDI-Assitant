@@ -1,0 +1,47 @@
+{
+ "metadata": {
+  "category": "respiratory",
+  "doc_key": "nhlbi/sleep-apnea/diagnosis",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/sleep-apnea/diagnosis",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_sleep_apnea_diagnosis",
+   "source_sha256": "5d290edc23d56a8505e8754efff865634036d3430069493909ae961210f57779",
+   "topics": [
+    "sleep_apnea"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2025-01-09",
+  "source_url": "https://www.nhlbi.nih.gov/health/sleep-apnea/diagnosis",
+  "title": "Sleep Apnea: Diagnosis"
+ },
+ "sections": [
+  {
+   "heading": "Diagnosis",
+   "text": "Your healthcare provider will ask about your symptoms, risk factors, and whether you have a family history of sleep apnea."
+  },
+  {
+   "heading": "Sleep study",
+   "text": "Your healthcare provider will ask you to see a sleep specialist or go to a center for a sleep study. Sleep studies can help diagnose which type of sleep apnea you have and how serious it is."
+  },
+  {
+   "heading": "Sleep diary",
+   "text": "A sleep diary can help you track how long and how well you sleep, as well as how sleepy you feel during the day. These details can help your provider diagnose your condition.\nSee a sample sleep diary."
+  },
+  {
+   "heading": "Tests to look for other medical conditions",
+   "text": "Your provider may order additional tests to check for other medical conditions that can cause sleep apnea. For example, they may order blood tests to determine your thyroid hormone levels or check for polycystic ovary syndrome (PAH-lee-SIS-tik OH-vuh-ree SIN-drome): A condition that can cause infertility, enlarged ovaries, irregular menstrual cycles, excessive body or facial hair, acne, and obesity.&nbsp;Also called PCOS. POCS increases the risk for diabetes, heart disease, high blood pressure and endometrial cancer. (PCOS).\nYour provider will also ask if you are using medicines, such as opioids, that could affect your sleep or cause breathing symptoms related to sleep apnea. They may also ask whether you have recently traveled to altitudes greater than 6,000 feet. Low oxygen environments can cause sleep apnea symptoms for a few weeks after traveling."
+  }
+ ]
+}

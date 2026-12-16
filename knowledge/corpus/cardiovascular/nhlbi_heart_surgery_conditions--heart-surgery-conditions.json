@@ -1,0 +1,71 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/heart-surgery/conditions",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/heart-surgery/conditions",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_heart_surgery_conditions",
+   "source_sha256": "ab9d487e18b8432021f534b3ec6744d91700310a7649f1217192fa4e6f813af6",
+   "topics": [
+    "heart_procedures"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-06-01",
+  "source_url": "https://www.nhlbi.nih.gov/health/heart-surgery/conditions",
+  "title": "Heart Surgery: Conditions Treated by Heart Surgery"
+ },
+ "sections": [
+  {
+   "heading": "Conditions Treated by Heart Surgery",
+   "text": "Heart surgery can be used to treat a variety of heart problems. The type of surgery you have will depend on what heart problem you have, your age, and your overall health, as well as other factors.\nThe most common conditions treated by heart surgery are listed below."
+  },
+  {
+   "heading": "Aneurysm",
+   "text": "An aortic aneurysm is a balloon-like bulge that occurs in the aorta, the main artery carrying oxygen (OK-sih-jen): A gas that is essential for humans and other animals to live. It is breathed into the lungs from the air. In the lungs, it enters the bloodstream, where red blood cells transport it to cells throughout your body. -rich blood to your body. A healthy aorta has thick walls, but certain medical problems, genetics (jeh-NEH-tik): Having to do with genes. Most genes are sequences of DNA that contain information for making specific proteins or molecules of RNA that perform important functions in a cell. The information in genes is passed from parents to children. conditions, and trauma can damage or weaken these walls. The force of blood pushing against the weakened or injured walls can cause an aneurysm.\nThere are two main ways that surgeons can repair aortic aneurysms: endovascular aneurysm repair (EVAR) and open surgical repair. The best procedure for you will depend on the size and location of the aneurysm and your age and overall health.\nSurgeons perform EVAR using a method called cardiac catheterization. This makes it a less invasive option compared to open surgical repair. During the procedure, your surgical team will make a small cut, usually in the groin, then guide a stent graft (a tube covered with fabric) through your blood vessels up to the aorta. The stent graft then expands and attaches to the aortic walls to provide support which helps restore normal blood flow in the vessel.\nOpen surgical repair is a type of open-heart surgery. During this procedure, your surgeon will make an incision (cut) in your chest to remove the aneurysm and sew a graft in its place. This graft is typically a tube made of leak-proof polyester."
+  },
+  {
+   "heading": "Arrhythmias",
+   "text": "Arrhythmias are problems with the rate or rhythm of the heartbeat. The heart can beat too quickly, too slowly, or with an irregular rhythm. If medicines or other procedures do not treat your arrhythmia, you may need surgery to place a device inside your body that helps control arrhythmias. These include pacemakers and implantable cardioverter defibrillators (ICDs).\nPacemakers send electrical pulses to help your heart beat at a normal rate and steady rhythm. You may need a temporary (short-term) or permanent (long-term) pacemaker. A temporary pacemaker is normally inserted through a vein (VANE): A blood vessel that carries blood from your organs and limbs back to your heart. in the neck and remains outside your body. You will need surgery to have a permanent pacemaker placed in your chest or abdomen. Learn more about the different types of pacemakers and how they work.\nICDs are placed through surgery in the chest or stomach area, where the device can check for arrhythmias. An ICD can give off a low-energy shock that speeds up or slows down an abnormal heart rate, or a high-energy shock to correct a fast or irregular heartbeat. Learn more about what to expect if you need an ICD."
+  },
+  {
+   "heading": "Atrial fibrillation",
+   "text": "Atrial fibrillation is one of the most common types of arrhythmias. Arrhythmias are problems with the rate or rhythm of the heartbeat.\nTo treat atrial fibrillation, surgeons can perform a type of surgery called a maze procedure (also called surgical ablation) to stop the faulty electrical heart signals that cause the heart to beat irregularly. During this procedure, a surgeon uses intense cold, heat, or a surgical knife called a scalpel to make several cuts in the upper chambers of the heart. These cuts form a maze of scar tissue. Because scar tissue cannot conduct electricity, the tissue blocks the faulty electrical signals that cause atrial fibrillation.\nThe procedure may require open-heart surgery, especially if it is done at the same time as another procedure, such as to repair heart valves. The maze procedure has a very high success rate in treating people with atrial fibrillation."
+  },
+  {
+   "heading": "Coronary heart disease",
+   "text": "Coronary heart disease is a type of heart disease that occurs when the coronary arteries (ARR-tuh-ree): A blood vessel that carries blood from the heart to the organs. Most arteries carry oxygenated blood. The pulmonary arteries carry deoxygenated blood away from the heart to the lungs. cannot deliver enough oxygen-rich blood to the heart. Depending on how serious your condition and symptoms are, you may need coronary artery bypass grafting (CABG), also called heart bypass surgery.\nCABG, pronounced like “cabbage,” uses healthy blood vessels from another part of the body and connects them to blood vessels above and below the blocked artery. This creates a new route for blood to flow that bypasses the narrowed or blocked coronary arteries. The blood vessels are usually arteries from the arm or chest, or veins from the legs.\nCABG may be performed in one of three ways.\nMinimally invasive CABG can be performed through small cuts in the chest.\nIn traditional CABG, the chest is cut open and a machine pumps your blood.\nIn “off-pump” CABG, the chest is cut open, but a machine for pumping blood is not used.\nLearn more about how to prepare for CABG and what to expect during the procedure."
+  },
+  {
+   "heading": "Heart failure",
+   "text": "Heart failure, also known as congestive heart failure, develops when your heart doesn’t pump enough blood for your body’s needs. This can happen if your heart can’t fill up with enough blood. It can also happen if your heart is too weak to pump properly.\nIf you have heart failure that does not improve with medicines or lifestyle changes, you may need surgery. The type of surgery depends on the cause of your heart failure.\nA biventricular pacemaker, also called cardiac resynchronization therapy, helps both sides of your heart contract at the same time to relieve your symptoms.\nAn implantable cardioverter defibrillator (ICD) checks your heart rate and uses electrical pulses to correct irregular heart rhythms.\nA mechanical heart pump, such as a ventricular assist device, helps the heart pump blood through the body when it can’t pump enough blood on its own. A different pump called a total artificial heart can be placed to provide circulation and replace heart chambers (called ventricles) that are diseased or damaged.\nA heart transplant replaces a diseased heart with a healthy heart from a deceased donor. This option is typically used when other treatments do not work. Though there are risks to this surgery, survival rates are 85% to 90% one year after surgery."
+  },
+  {
+   "heading": "Heart valve disease",
+   "text": "For the heart to work well, blood must flow in only one direction. The heart's valves make this possible. Healthy valves open and close in a precise way as the heart pumps blood. Heart valve repair or replacement may be necessary if something happens to the valves that leads to problems with blood flow in the heart’s chambers.\nLearn more about the different types of heart valve disease."
+  },
+  {
+   "heading": "Heart valve repair surgery",
+   "text": "Depending on the type of heart valve disease you have, there are several ways surgeons can repair a valve. For example, your surgeon may fix the flaps of your heart valve by patching tears or reattaching loose flaps. They may also use a balloon that stretches the opening of a valve and allows blood to flow through more effectively. They may also insert devices or stents to help valves that leak. The repair may be minimally invasive or require open-heart surgery.\nLearn more about heart valve repair."
+  },
+  {
+   "heading": "Heart valve replacement surgery",
+   "text": "Sometimes faulty or diseased heart valves cannot be repaired and must be replaced. Your surgeon will replace the faulty or diseased valve with either a mechanical or a biological heart valve. Learn more about the difference between mechanical and biological heart valves.\nSurgeons replace heart valves during open-heart surgery or with a minimally invasive procedure using a catheter — a thin tube threaded through a blood vessel to the heart. A common example of the procedure using a catheter is transcatheter aortic valve replacement (TAVR). TAVR, which is sometimes called transcatheter aortic valve implantation (TAVI), replaces the aortic valve to treat aortic stenosis, a condition in which the aortic valve is narrowed."
+  },
+  {
+   "heading": "Find a clinical trial",
+   "text": "The NHLBI leads and supports many clinical trials on heart surgeries and the conditions they treat. See if you or someone you love is eligible to join a clinical trial.\nFind heart surgery clinical trials"
+  }
+ ]
+}

@@ -17,18 +17,24 @@ National Cancer Institute (public text, credited to NCI), CDC screening pages an
 <!-- sources: cancer -->
 | Source | Organisation | Date | Type | Geography | Population | Licence status | Acquisition |
 |---|---|---|---|---|---|---|---|
+| [Burden of cancers in India - estimates of cancer crude incidence, YLLs, YLDs and DALYs for 2021 and 2025 based on National Cancer Registry Program](https://pmc.ncbi.nlm.nih.gov/articles/PMC9092762/) | BMC cancer | 2022-05 | modelling_study | india | general | cc_by | acquired |
 | [IARC monographs and cancer facts](https://www.iarc.who.int/) | International Agency for Research on Cancer | — | not_acquired | global | general | blocked_access | blocked |
+| [Cancer Incidence and Mortality Across 43 Cancer Registries in India](https://pmc.ncbi.nlm.nih.gov/articles/PMC12368690/) | JAMA network open | 2025-08 | registry_study | india | general | cc_by | acquired |
+| [Bladder Cancer](https://medlineplus.gov/bladdercancer.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Brain Tumors](https://medlineplus.gov/braintumors.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
 | [Breast Cancer](https://medlineplus.gov/breastcancer.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | women | public_domain | acquired |
 | [Cancer](https://medlineplus.gov/cancer.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
 | [Cervical Cancer](https://medlineplus.gov/cervicalcancer.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | women | public_domain | acquired |
 | [Colorectal Cancer](https://medlineplus.gov/colorectalcancer.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
 | [Esophageal Cancer](https://medlineplus.gov/esophagealcancer.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
 | [Head and Neck Cancer](https://medlineplus.gov/headandneckcancer.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Kidney Cancer](https://medlineplus.gov/kidneycancer.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
 | [Leukemia](https://medlineplus.gov/leukemia.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
 | [Liver Cancer](https://medlineplus.gov/livercancer.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
 | [Lung Cancer](https://medlineplus.gov/lungcancer.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
 | [Lymphoma](https://medlineplus.gov/lymphoma.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
 | [Mammography](https://medlineplus.gov/mammography.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | women | public_domain | acquired |
+| [Multiple Myeloma](https://medlineplus.gov/multiplemyeloma.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
 | [Oral Cancer](https://medlineplus.gov/oralcancer.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
 | [Ovarian Cancer](https://medlineplus.gov/ovariancancer.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | women | public_domain | acquired |
 | [Pancreatic Cancer](https://medlineplus.gov/pancreaticcancer.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
@@ -36,6 +42,7 @@ National Cancer Institute (public text, credited to NCI), CDC screening pages an
 | [Skin Cancer](https://medlineplus.gov/skincancer.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
 | [Stomach Cancer](https://medlineplus.gov/stomachcancer.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
 | [Thyroid Cancer](https://medlineplus.gov/thyroidcancer.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Uterine Cancer](https://medlineplus.gov/uterinecancer.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
 | [Cancer Prevention Overview](https://www.cancer.gov/about-cancer/causes-prevention/patient-prevention-overview-pdq) | National Cancer Institute (NIH) | — | pdq_patient_summary | united_states | general | public_domain | acquired |
 | [Cancer Survivorship](https://www.cancer.gov/about-cancer/coping/survivorship) | National Cancer Institute (NIH) | — | patient_education_page | united_states | general | public_domain | acquired |
 | [Causes of Stomach Cancer](https://www.cancer.gov/types/stomach/causes-risk-factors) | National Cancer Institute (NIH) | — | patient_education_page | united_states | general | public_domain | acquired |
@@ -52,6 +59,7 @@ National Cancer Institute (public text, credited to NCI), CDC screening pages an
 | [Types of Cancer Treatment](https://www.cancer.gov/about-cancer/treatment/types) | National Cancer Institute (NIH) | — | patient_education_page | united_states | general | public_domain | acquired |
 | [What Cancer Screening Tests Check for Cancer?](https://www.cancer.gov/about-cancer/screening/screening-tests) | National Cancer Institute (NIH) | — | patient_education_page | united_states | general | public_domain | acquired |
 | [What Is Cancer?](https://www.cancer.gov/about-cancer/understanding/what-is-cancer) | National Cancer Institute (NIH) | — | patient_education_page | united_states | general | public_domain | acquired |
+| [The burden of cancers and their variations across the states of India: the Global Burden of Disease Study 1990-2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC6167407/) | The Lancet. Oncology | 2018-10 | burden_of_disease_study | india | general | cc_by | acquired |
 | [Screening for Breast Cancer](https://www.cdc.gov/breast-cancer/screening/index.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | women | public_domain | acquired |
 | [Screening for Cervical Cancer](https://www.cdc.gov/cervical-cancer/screening/index.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | women | public_domain | acquired |
 | [Screening for Colorectal Cancer](https://www.cdc.gov/colorectal-cancer/screening/index.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | general | public_domain | acquired |

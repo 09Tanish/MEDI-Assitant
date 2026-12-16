@@ -1,0 +1,3324 @@
+{
+ "specialty": "general_medicine",
+ "categories": [
+  "autoimmune",
+  "liver_health",
+  "mental_health",
+  "musculoskeletal"
+ ],
+ "review_status": "pending_review",
+ "reviewer": null,
+ "sources": [
+  {
+   "doc_key": "cdc/arthritis-osteoarthritis",
+   "source_id": "cdc_arthritis_osteoarthritis",
+   "title": "Osteoarthritis",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/arthritis/osteoarthritis/index.html",
+   "publication_date": "2023-12-07",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "osteoarthritis"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Osteoarthritis",
+     "text": "Osteoarthritis (OA) is the most common type of arthritis.\nIt causes joint pain, stiffness, and swelling—usually in the hands, hips, back, or knees.\nThere is no cure for OA, but you can effectively manage it."
+    },
+    {
+     "section": "Overview",
+     "text": "Osteoarthritis is a disease that breaks down one or more joints in the body.\nIt most commonly affects the hands, hips, back, and knees.\nIt can cause pain, stiffness, and swelling in affected joint(s).\nOver time, it can lead to changes in bone, cartilage, and other joint tissues—resulting in disability or making it hard for someone to do work or daily tasks.\nOA is common among adults 45 and older. But it is not a regu…"
+    },
+    {
+     "section": "U.S. adults with osteoarthritis",
+     "text": "About 33 million U.S. adults have OA."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/falls-about",
+   "source_id": "cdc_falls_about",
+   "title": "About Older Adult Fall Prevention",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/falls/about/index.html",
+   "publication_date": "2026-09-04",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "falls",
+    "fall_prevention"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "About Older Adult Fall Prevention",
+     "text": "Falls can be prevented.\nFalls among adults 65 and older caused over 43,000 deaths in 2024, making it the leading cause of injury death for that group.\nIn 2024, emergency departments recorded about 4.5 million visits for older adult falls."
+    },
+    {
+     "section": "Falls can be prevented",
+     "text": "Falls are a threat to the health of older adults and can reduce their ability to remain independent. However, falls don't have to be inevitable as you age. You can reduce your chance of falling or help a loved one prevent falls.\nThere are proven ways to reduce and prevent falls, even for older adults. We identify older adults as anyone 65 years and older. CDC uses data and research to help prevent falls and save live…"
+    },
+    {
+     "section": "Falls Free Checkup",
+     "text": "Take the Falls Free Checkup questionnaire."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/mental-health-about",
+   "source_id": "cdc_mental_health_about",
+   "title": "About Mental Health",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/mental-health/about/index.html",
+   "publication_date": "2026-08-20",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "mental_health"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "About Mental Health",
+     "text": "Español\nMental health is a key component of overall health and is closely linked to physical health.\nFactors at the individual, family, community, and society levels can influence mental health.\nCDC promotes a public health approach to prevent mental health conditions before they develop or worsen.\nIf you live with a mental health condition or are experiencing mental distress, help is available."
+    },
+    {
+     "section": "Overview",
+     "text": "Mental and physical health are equally important components of overall health.\nMental health is closely linked to physical health.\nFor example, depression increases the risk for many types of physical, long-lasting (chronic) conditions like diabetes, heart disease, and stroke. Similarly, the presence of chronic conditions can increase the risk of developing a mental health condition.\nAddressing mental health and phys…"
+    },
+    {
+     "section": "What is mental health?",
+     "text": "Mental health is the component of behavioral health that includes our emotional, psychological, and social well-being. Mental health is a state of well-being that enables us to cope with the stresses of life, realize our abilities, learn well and work well, and contribute to our community."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/sleep-about",
+   "source_id": "cdc_sleep_about",
+   "title": "About Sleep",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/sleep/about/index.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sleep"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "About Sleep",
+     "text": "Good sleep is essential for our health and emotional well-being.\nGetting enough sleep and good sleep quality are essential for healthy sleep.\nThe amount of sleep you need changes as you age.\nTalk to your healthcare provider if you have problems sleeping."
+    },
+    {
+     "section": "Getting enough sleep",
+     "text": "The daily recommended hours of sleep you need changes as you age."
+    },
+    {
+     "section": "Health benefits of sleep",
+     "text": "Getting enough sleep can help you:\nGet sick less often.\nStay at a healthy weight.\nReduce stress and improve your mood.\nImprove your heart health and metabolism.\nLower your risk of chronic conditions like:\nType 2 diabetes.\nHeart disease.\nHigh blood pressure.\nStroke.\nLessen the risk of motor vehicle crashes and related injury or death.\nImprove your attention and memory to better perform daily activities."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/alcoholusedisorderaud",
+   "source_id": "medlineplus_topic_alcoholusedisorderaud",
+   "title": "Alcohol Use Disorder (AUD)",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/alcoholusedisorderaud.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "alcohol"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is alcohol use disorder (AUD)?",
+     "text": "For most adults, moderate alcohol use is probably not harmful. Your risk of developing an alcohol use disorder (AUD) depends on how much, how often, and how quickly you drink alcohol. Alcohol misuse means that drinking causes distress and harm. Over time alcohol misuse can increase your risk of AUD.\nAUD can range from mild to severe, depending on the symptoms. Severe AUD is sometimes called alcoholism or alcohol depe…"
+    },
+    {
+     "section": "What is binge drinking?",
+     "text": "Binge drinking is a type of alcohol misuse. It means drinking so much at once that your blood alcohol concentration (BAC) level is 0.08% or more. For a man, this usually happens after having 5 or more drinks within a few hours. For a woman, it is after about 4 or more drinks within a few hours. Not everyone who binge drinks has an AUD, but they are at higher risk for getting one."
+    },
+    {
+     "section": "What are the dangers of too much alcohol?",
+     "text": "Too much alcohol is dangerous. Heavy drinking can increase the risk of certain cancers. It may lead to liver diseases, such as alcohol-associated liver disease (ALD) and cirrhosis. It can also cause damage to the brain and other organs. Drinking during pregnancy can harm your fetus. Alcohol also increases the risk of death from car crashes, injuries, homicide, and suicide."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/anxiety",
+   "source_id": "medlineplus_topic_anxiety",
+   "title": "Anxiety",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/anxiety.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "anxiety",
+    "mental_health"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is anxiety?",
+     "text": "Anxiety is a feeling of fear, dread, and uneasiness. It might cause you to sweat, feel restless and tense, and have a rapid heartbeat. It can be a normal reaction to stress. For example, you might feel anxious when faced with a difficult problem at work, before taking a test, or before making an important decision. It can help you to cope. The anxiety may give you a boost of energy or help you focus. But for people w…"
+    },
+    {
+     "section": "What are anxiety disorders?",
+     "text": "Anxiety disorders are conditions in which you have anxiety that does not go away and can get worse over time. The symptoms can interfere with daily activities such as job performance, schoolwork, and relationships."
+    },
+    {
+     "section": "What are the types of anxiety disorders?",
+     "text": "There are several types of anxiety disorders, including:\nGeneralized anxiety disorder (GAD). People with GAD worry about ordinary issues such as health, money, work, and family. But their worries are excessive, and they have them almost every day for at least 6 months.\nPanic disorder. People with panic disorder have panic attacks. These are sudden, repeated periods of intense fear when there is no danger. The attacks…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/arthritis",
+   "source_id": "medlineplus_topic_arthritis",
+   "title": "Arthritis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/arthritis.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "arthritis",
+    "osteoarthritis"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is arthritis?",
+     "text": "If you feel pain and stiffness in your body or have trouble moving around, you might have arthritis. Any disorder that affects the joints is often called arthritis. Joints are places where two bones meet, such as your elbow or knee.\nMost types of arthritis can cause joint pain and inflammation (swelling). Over time, a swollen joint can become severely damaged. Some kinds of arthritis can also cause problems in your o…"
+    },
+    {
+     "section": "What are the types of arthritis?",
+     "text": "Common types of arthritis include:\nOsteoarthritis is the most common type of arthritis. It's often related to aging or injury.\nAutoimmune arthritis happens when your body's immune system attacks healthy cells in your body by mistake. Rheumatoid arthritis is the most common form of this type of arthritis.\nJuvenile arthritis is a type of arthritis that happens in children.\nInfectious arthritis is an infection that has …"
+    },
+    {
+     "section": "What are the symptoms of arthritis?",
+     "text": "Pain, redness, warmth, and joint inflammation are common arthritis symptoms. You may not be able to move your joint as well as it should. Other symptoms could include fever, weight loss, breathing difficulties, or a rash.\nSymptoms often get worse as you age. Some symptoms of arthritis may be signs of other illnesses."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/autoimmunediseases",
+   "source_id": "medlineplus_topic_autoimmunediseases",
+   "title": "Autoimmune Diseases",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/autoimmunediseases.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "autoimmune"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What are autoimmune diseases?",
+     "text": "Your immune system protects you from disease and infection by attacking germs that get into your body, such as viruses and bacteria. Your immune system can tell that the germs aren't part of you, so it destroys them. If you have an autoimmune disease, your immune system attacks the healthy cells of your organs and tissues by mistake.\nThere are more than 80 types of autoimmune diseases. They can affect almost any part…"
+    },
+    {
+     "section": "What causes autoimmune diseases?",
+     "text": "No one is sure why autoimmune diseases happen. But you can't catch them from other people.\nAutoimmune diseases do tend to run in families, which means that certain genes may make some people more likely to develop a problem. Viruses, certain chemicals, and other things in the environment may trigger an autoimmune disease if you already have the genes for it."
+    },
+    {
+     "section": "Who is at risk for autoimmune diseases?",
+     "text": "Millions of Americans of all ages have autoimmune diseases. Women develop many types of autoimmune diseases much more often than men. And if you have one autoimmune disease, you are more likely to get another."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/backpain",
+   "source_id": "medlineplus_topic_backpain",
+   "title": "Back Pain",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/backpain.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "back_pain"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "If you've ever groaned, \"Oh, my aching back!\", you are not alone. Back pain is one of the most common medical problems, affecting 8 out of 10 people at some point during their lives. Back pain can range from a dull, constant ache to a sudden, sharp pain. Acute back pain comes on suddenly and usually lasts from a few days to a few weeks. Back pain is called chronic if it lasts for more than three months.\nMost back pai…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/bipolardisorder",
+   "source_id": "medlineplus_topic_bipolardisorder",
+   "title": "Bipolar Disorder",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/bipolardisorder.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "bipolar_disorder"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is bipolar disorder?",
+     "text": "Bipolar disorder is a mood disorder that can cause intense mood swings:\nSometimes you may feel extremely \"up,\" elated, irritable, or energized. This is called a manic episode.\nOther times you may feel \"down,\" sad, indifferent, or hopeless. This is called a depressive episode.\nYou may have both manic and depressive symptoms together. This is called a mixed episode.\nAlong with mood swings, bipolar disorder causes chang…"
+    },
+    {
+     "section": "What are the types of bipolar disorder?",
+     "text": "There are three main types of bipolar disorder:\nBipolar I disorder involves manic episodes that last at least 7 days or manic symptoms so severe that you need immediate hospital care. Depressive episodes are also common. Those often last at least two weeks. This type of bipolar disorder can also involve mixed episodes.\nBipolar II disorder involves depressive episodes. But instead of full-blown manic episodes, there a…"
+    },
+    {
+     "section": "What causes bipolar disorder?",
+     "text": "The exact cause of bipolar disorder is unknown. Several factors likely play a role in the disorder. They include genetics, brain structure and function, and your environment."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/bonedensity",
+   "source_id": "medlineplus_topic_bonedensity",
+   "title": "Bone Density",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/bonedensity.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "bone_health"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is bone density?",
+     "text": "Your bones are made of living tissue. To keep them strong, your body breaks down old bone and replaces it with new bone. But when more bone is broken down than replaced, you lose bone density, also called bone mass. Bone density is a measure of the amount of calcium and other minerals in bone. Bones containing more minerals are denser. They tend to be stronger and less likely to fracture (break).\nLosing bone density …"
+    },
+    {
+     "section": "What can make you lose bone density?",
+     "text": "Your bones become less dense as you age. Other factors can also make you more likely to lose bone mass, such as:\nA family history of osteoporosis or low bone mass\nNot developing good bone mass when you are young\nHaving certain medical conditions, such as:\nEndocrine diseases\nCertain digestive diseases\nRheumatoid arthritis\nCertain types of cancer\nHIV\nAnorexia nervosa, a type of eating disorder\nTaking certain medicines,…"
+    },
+    {
+     "section": "Is there a test to measure your bone health?",
+     "text": "A bone density scan is the best way to measure your bone health. It compares your bone density, or mass, to that of a healthy person who is the same age and sex as you are. It can show:\nWhether you have low bone density\nWhether you have osteoporosis, a disease that makes your bones weak\nYour risk for breaking bones\nWhether your osteoporosis treatment is working"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/celiacdisease",
+   "source_id": "medlineplus_topic_celiacdisease",
+   "title": "Celiac Disease",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/celiacdisease.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "celiac_disease",
+    "autoimmune"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is celiac disease?",
+     "text": "Celiac disease is a chronic (long-term) digestive and immune disorder that damages your small intestine. The damage may prevent your body from absorbing vitamins, minerals, and other nutrients from the food you eat. This can lead to malnutrition and other serious health problems.\nCeliac disease is triggered by eating foods that contain gluten. Gluten is a protein found in wheat, barley, rye, and other grains. It may …"
+    },
+    {
+     "section": "What causes celiac disease?",
+     "text": "The exact cause of celiac disease is not known. Research suggests that celiac disease only happens in people who have certain genes and eat food that contains gluten. Researchers are studying other factors that may play a role in causing the disease."
+    },
+    {
+     "section": "Who is more likely to develop celiac disease?",
+     "text": "Celiac disease is more common if you:\nHave a family member who has the disease\nHave Down syndrome, Turner syndrome, or Williams syndrome\nAre White\nAre female"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/chronicpain",
+   "source_id": "medlineplus_topic_chronicpain",
+   "title": "Chronic Pain",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/chronicpain.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_pain"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is chronic pain?",
+     "text": "Pain is a signal from your nervous system that something may be wrong. It is an unpleasant feeling, such as a prick, tingle, sting, burn, or ache. Pain may be sharp or dull. You may feel pain in one area of your body or all over. Each person feels pain differently, even if the reason for the pain is the same.\nPain might be acute or chronic. The type of pain is based on how long and how often you have pain. Acute pain…"
+    },
+    {
+     "section": "What causes chronic pain?",
+     "text": "Sometimes, acute pain can become chronic pain. The original cause may have been an injury or infection, or you may have an ongoing cause of pain, such as arthritis or cancer. In some cases, there is no clear cause. Environmental factors and psychological factors such as mood and stress can make chronic pain worse."
+    },
+    {
+     "section": "What are the symptoms of chronic pain?",
+     "text": "Since people feel pain in different ways, two people could have the same issue, but each may have different symptoms. Chronic pain can occur anywhere in your body and may cause other symptoms such as fatigue, mood changes, or difficulty sleeping. If you have depression or stress, it may make chronic pain worse."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/cirrhosis",
+   "source_id": "medlineplus_topic_cirrhosis",
+   "title": "Cirrhosis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/cirrhosis.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cirrhosis",
+    "liver_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Cirrhosis is scarring of the liver. Scar tissue forms because of injury or long-term disease. Scar tissue cannot do what healthy liver tissue does - make protein, help fight infections, clean the blood, help digest food and store energy. Cirrhosis can lead to:\nEasy bruising or bleeding, or nosebleeds\nSwelling of the abdomen or legs\nExtra sensitivity to medicines\nHigh blood pressure in the vein entering the liver\nEnla…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/depression",
+   "source_id": "medlineplus_topic_depression",
+   "title": "Depression",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/depression.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "depression",
+    "mental_health"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is depression?",
+     "text": "Depression is more than a feeling of being sad or irritable for a few days. It's a serious mood disorder. As one of the most common mental disorders in the United States, depression can affect how you think, feel, and your everyday life. You may not know why you feel this way, but even basic daily activities such as sleeping, eating, or working may become difficult. Depression often needs long-term treatment, but get…"
+    },
+    {
+     "section": "What are the different types of depression?",
+     "text": "The most common types of depression are major depression and persistent depressive disorder.\nMajor depression symptoms include a depressed mood or a loss of interest. Symptoms affect your daily activities and last for at least two weeks.\nPersistent depressive disorder (also called dysthymia or dysthymic disorder) has less severe depressive symptoms, but they last longer, usually for at least two years.\nOther types of…"
+    },
+    {
+     "section": "What causes depression?",
+     "text": "There are a variety of things that may cause depression, including genetic, biological, environmental, and psychological factors. Depression can happen at any age and can affect anyone, but it's more common in women. This is often due to the physical and hormonal changes that women have during menstruation, pregnancy, the postpartum period, and menopause. Other mental disorders or chronic medical conditions such as d…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/falls",
+   "source_id": "medlineplus_topic_falls",
+   "title": "Falls",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/falls.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "falls",
+    "fall_prevention"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Falls can be dangerous at any age. Babies and young children can get hurt falling off furniture or down the stairs. Older children may fall off playground equipment. For older adults, falls can be especially serious. They are at higher risk of falling. They are also more likely to fracture (break) a bone when they fall, especially if they have osteoporosis. A broken bone, especially when it is in a hip, may even lead…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/fibromyalgia",
+   "source_id": "medlineplus_topic_fibromyalgia",
+   "title": "Fibromyalgia",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/fibromyalgia.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "fibromyalgia"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Fibromyalgia is chronic (long-lasting) condition that causes pain all over the body, fatigue, and other symptoms. There is no cure, but treatments can help with the symptoms."
+    },
+    {
+     "section": "What causes fibromyalgia?",
+     "text": "The exact cause of fibromyalgia is unknown. Studies of the brains of people with fibromyalgia found that they seem to process pain differently than people who don't have it. They may feel pain when others do not, and they may also have a more severe reaction to pain.\nFibromyalgia can run in families, so genetics may also play a role. Other factors may also be involved, such as having certain diseases that cause pain."
+    },
+    {
+     "section": "Who is at risk for fibromyalgia?",
+     "text": "Anyone can get fibromyalgia, but it is more common in:\nWomen; they are twice as likely to have fibromyalgia\nMiddle-aged people; your chance of having it increases as you get older\nPeople with certain diseases, such as lupus, rheumatoid arthritis, osteoarthritis or ankylosing spondylitis\nPeople who have a family member with fibromyalgia"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/gout",
+   "source_id": "medlineplus_topic_gout",
+   "title": "Gout",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/gout.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "gout"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is gout?",
+     "text": "Gout is a common type of inflammatory arthritis. It causes pain, swelling, and redness in one or more joints. It usually happens as a flare, which can last for a week or two and then gets better. The flares often begin in your big toe or a lower limb."
+    },
+    {
+     "section": "What causes gout?",
+     "text": "Gout happens when too much uric acid (urate) builds up in your body over a long time. Uric acid is a waste product your body makes when it breaks down purines. Purines are substances that are in your body's tissues and in many foods.\nWhen your body breaks down old cells or digests foods that contain purine, most of the uric acid that's made dissolves in your blood. Your kidneys filter the uric acid out of your blood,…"
+    },
+    {
+     "section": "Who is more likely to develop gout?",
+     "text": "Many people develop gout. You are more likely to get it if you:\nAre male.\nAre older; it usually develops in middle age.\nHave obesity.\nHave certain health conditions, such as:\nHeart failure\nHigh blood pressure\nMetabolic syndrome\nChronic kidney disease\nConditions that cause your cells to break down more quickly, such as psoriasis or some cancers\nRare genetic conditions that lead to increased uric acid\nHave a family his…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/healthysleep",
+   "source_id": "medlineplus_topic_healthysleep",
+   "title": "Healthy Sleep",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/healthysleep.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sleep"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is sleep?",
+     "text": "While you are sleeping your brain and body functions are still active. Sleep is a natural process that helps your body restore energy, supports learning and memory, and keeps you healthy.\nDuring sleep, your brain cycles through different stages of non-rapid eye movement (non-REM) sleep and rapid eye movement (REM) sleep. Non-REM sleep has three stages that range from light to deep sleep, while REM sleep is when most …"
+    },
+    {
+     "section": "How much sleep do I need?",
+     "text": "The amount of sleep you need depends on your age, lifestyle, health, and sleep patterns. The general recommendations for sleep are:\nBabies (4-12 months): 12-16 hours a day (including naps)\nChildren (1-2 years): 11-14 hours a day (including naps)\nChildren (3-5 years): 10-13 hours a day (including naps)\nChildren (6-12 years): 9-12 hours a day\nTeens (13-18 years): 8-10 hours a day\nAdults (18 years and older): 7-9 hours …"
+    },
+    {
+     "section": "What are the health effects of not getting enough sleep?",
+     "text": "Sleep is important for overall health. When you don't get enough sleep (sleep deprivation), it does more than just make you feel tired. It can impair your ability to think clearly, react quickly, and form memories. This increases your risk of making mistakes, taking risks, or getting into accidents.\nSleep deprivation can also affect your mood, leading to:\nIrritability\nProblems with relationships, especially for child…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/hepatitis",
+   "source_id": "medlineplus_topic_hepatitis",
+   "title": "Hepatitis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/hepatitis.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hepatitis_b_c",
+    "liver_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is hepatitis?",
+     "text": "Hepatitis is inflammation of the liver. Inflammation is swelling that happens when tissues of the body are injured or infected. It can damage your liver. This swelling and damage can affect how well your liver functions.\nHepatitis can be an acute (short-term) infection or a chronic (long-term) infection. Some types of hepatitis cause only acute infections. Other types can cause both acute and chronic infections."
+    },
+    {
+     "section": "What causes hepatitis?",
+     "text": "There are different types of hepatitis, with different causes:\nViral hepatitis is the most common type. It is caused by one of several viruses -- hepatitis viruses A, B, C, D, and E. In the United States, A, B, and C are the most common.\nAlcoholic hepatitis is caused by heavy alcohol use\nToxic hepatitis can be caused by certain poisons, chemicals, medicines, or supplements\nAutoimmune hepatitis is a chronic type in wh…"
+    },
+    {
+     "section": "How is viral hepatitis spread?",
+     "text": "Hepatitis A and hepatitis E usually spread through contact with food or water that was contaminated with an infected person's stool. You can also get hepatitis E by eating undercooked pork, deer, or shellfish.\nHepatitis B, hepatitis C, and hepatitis D spread through contact with the blood of someone who has the disease. Hepatitis B and D may also spread through contact with other body fluids. This can happen in many …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/hepatitisb",
+   "source_id": "medlineplus_topic_hepatitisb",
+   "title": "Hepatitis B",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/hepatitisb.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hepatitis_b_c"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is hepatitis?",
+     "text": "Hepatitis is inflammation of the liver. Inflammation is swelling that happens when tissues of the body are injured or infected. It can damage your liver. This swelling and damage can affect how well your liver functions."
+    },
+    {
+     "section": "What is hepatitis B?",
+     "text": "Hepatitis B is a type of viral hepatitis. It can cause an acute (short-term) or chronic (long-term) infection. People with an acute infection usually get better on their own without treatment. Some people with chronic hepatitis B will need treatment.\nThanks to a vaccine, hepatitis B is not very common in the United States. It is more common in certain parts of the world, such as sub-Saharan Africa and parts of Asia."
+    },
+    {
+     "section": "What causes hepatitis B?",
+     "text": "Hepatitis B is caused by the hepatitis B virus. The virus spreads through contact with blood, semen, or other body fluids from a person who has the virus."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/hepatitisc",
+   "source_id": "medlineplus_topic_hepatitisc",
+   "title": "Hepatitis C",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/hepatitisc.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hepatitis_b_c"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is hepatitis C?",
+     "text": "Hepatitis is inflammation of the liver. Inflammation is swelling that happens when tissues of the body are injured or infected. Inflammation can damage organs.\nThere are different types of hepatitis. One type, hepatitis C, is caused by the hepatitis C virus (HCV). Hepatitis C can range from a mild illness lasting a few weeks to a serious, lifelong illness.\nHepatitis C can be acute or chronic:\nAcute hepatitis C is a s…"
+    },
+    {
+     "section": "How is hepatitis C spread?",
+     "text": "Hepatitis C spreads through contact with the blood of someone who has HCV. This contact may be through:\nSharing drug needles or other drug materials with someone who has HCV. In the United States, this is the most common way that people get hepatitis C.\nGetting an accidental stick with a needle that was used on someone who has HCV. This can happen in health care settings.\nBeing tattooed or pierced with tools or inks …"
+    },
+    {
+     "section": "Who is more likely to get hepatitis C?",
+     "text": "You are more likely to get hepatitis C if you:\nHave injected drugs\nHad a blood transfusion or organ transplant before July 1992\nHave hemophilia and received clotting factor before 1987\nHave been on kidney dialysis\nHave been in contact with blood or infected needles at work\nHave had tattoos or body piercings\nHave worked or lived in a prison\nWere born to a mother with hepatitis C\nHave HIV\nHave had more than one sex par…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/insomnia",
+   "source_id": "medlineplus_topic_insomnia",
+   "title": "Insomnia",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/insomnia.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "insomnia",
+    "sleep"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is insomnia?",
+     "text": "Insomnia is a common sleep disorder. If you have it, you may have trouble falling asleep, staying asleep, or both. As a result, you may get too little sleep or have poor-quality sleep. You may not feel refreshed when you wake up."
+    },
+    {
+     "section": "What are the types of insomnia?",
+     "text": "Insomnia can be acute (short-term) or chronic (ongoing). Acute insomnia is common. Common causes include stress at work, family pressures, or a traumatic event. It usually lasts for days or weeks.\nChronic insomnia lasts for a month or longer. Most cases of chronic insomnia are secondary. This means they are the symptom or side effect of some other problem, such as certain medical conditions, medicines, and other slee…"
+    },
+    {
+     "section": "Who is at risk for insomnia?",
+     "text": "Insomnia is common. It affects women more often than men. You can get it at any age, but older adults are more likely to have it. You are also at higher risk of insomnia if you:\nHave a lot of stress\nAre depressed or have other emotional distress, such as divorce or death of a spouse\nHave a lower income\nWork at night or have frequent major shifts in your work hours\nTravel long distances with time changes\nHave an inact…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/liverdiseases",
+   "source_id": "medlineplus_topic_liverdiseases",
+   "title": "Liver Diseases",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/liverdiseases.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "liver_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Your liver is the largest organ inside your body. It helps your body digest food, store energy, and remove poisons.\nThere are many kinds of liver diseases:\nDiseases caused by viruses, such as hepatitis A, hepatitis B, and hepatitis C.\nDiseases caused by drugs, poisons, or too much alcohol. Examples include steatotic liver disease and cirrhosis.\nLiver cancer.\nInherited diseases, such as hemochromatosis and Wilson dise…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/lupus",
+   "source_id": "medlineplus_topic_lupus",
+   "title": "Lupus",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lupus.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "lupus",
+    "autoimmune"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is lupus?",
+     "text": "Lupus is a chronic (long-lasting) type of autoimmune disease. Autoimmune diseases happen when your immune system attacks healthy cells and tissues by mistake. This attack causes inflammation. It can also damage many parts of the body, including the joints, skin, kidneys, heart, lungs, and brain.\nThere are several types of lupus:\nSystemic lupus erythematosus (SLE) is the most common type. It can be mild or severe and …"
+    },
+    {
+     "section": "What causes lupus?",
+     "text": "The cause of lupus is unknown. Researchers are studying what might cause or trigger the disease, such as:\nGenetics\nEnvironmental factors, such as viral infections, sunlight, certain medicines, and smoking\nProblems with the immune system"
+    },
+    {
+     "section": "Who is more likely to get lupus?",
+     "text": "Anyone can get lupus, but women get it much more often than men.\nLupus is more common in African Americans than in White people. It is also more common in people of American Indian and Asian descent. African American and Hispanic women are more likely to have severe forms of lupus."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/mentaldisorders",
+   "source_id": "medlineplus_topic_mentaldisorders",
+   "title": "Mental Disorders",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/mentaldisorders.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "mental_disorders"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What are mental disorders?",
+     "text": "Mental disorders (or mental illnesses) are conditions that affect your thinking, feeling, mood, and behavior. They may happen over a short period of time or come and go. Some can be chronic (long-lasting). They can affect your ability to relate to others and function each day.."
+    },
+    {
+     "section": "What are some types of mental disorders?",
+     "text": "There are many different types of mental disorders. Some common ones include:\nAnxiety disorders, including panic disorder, obsessive-compulsive disorder, and phobias\nDepression, bipolar disorder, and other mood disorders\nEating disorders\nPersonality disorders\nPost-traumatic stress disorder (PTSD)\nPsychotic disorders, including schizophrenia"
+    },
+    {
+     "section": "What causes mental disorders?",
+     "text": "There is no single cause for mental illness. A number of factors can contribute to risk for mental illness, such as:\nYour genes and family history\nYour life experiences, such as stress or a history of abuse, especially if they happen in childhood\nBiological factors such as chemical imbalances in the brain\nA traumatic brain injury (TBI)\nPrenatal (before birth) exposure to viruses, toxic chemicals, or other substances …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/mentalhealth",
+   "source_id": "medlineplus_topic_mentalhealth",
+   "title": "Mental Health",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/mentalhealth.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "mental_health"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [
+    "What is mental health?"
+   ],
+   "passages": [
+    {
+     "section": "What is mental health?",
+     "text": "Mental health includes our emotional, psychological, and social well-being. It affects how we think, feel, and act as we cope with life. It also helps determine how we handle stress, relate to others, and make choices. Mental health is important at every stage of life, from childhood and adolescence through adulthood and aging."
+    },
+    {
+     "section": "What are mental disorders?",
+     "text": "Mental disorders are serious conditions that can affect your thinking, mood, and behavior. They may be occasional or long-lasting. They can affect your ability to relate to others and function each day. Mental disorders are common; many Americans will be diagnosed with one at some time in their life. But there are treatments. People with mental disorders can get better, and many of them recover completely."
+    },
+    {
+     "section": "Why is mental health important?",
+     "text": "Mental health is important because it can help you to:\nCope with the stresses of life\nBe physically healthy\nHave good relationships\nMake meaningful contributions to your community\nWork productively\nRealize your full potential\nYour mental health is also important because it can affect your physical health. For example, mental disorders can raise your risk for physical health problems such as stroke, type 2 diabetes, a…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/osteoarthritis",
+   "source_id": "medlineplus_topic_osteoarthritis",
+   "title": "Osteoarthritis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/osteoarthritis.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "osteoarthritis"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is osteoarthritis?",
+     "text": "Osteoarthritis, sometimes called OA, is a type of arthritis that only affects the joints, usually in the hands, knees, hips, neck, and lower back. It's the most common type of arthritis.\nIn a healthy joint, the ends of the bones are covered with a smooth, slippery tissue called cartilage. The cartilage pads the bones and helps them glide easily when you move the joint. With osteoarthritis, the cartilage breaks down a…"
+    },
+    {
+     "section": "What are the symptoms of osteoarthritis?",
+     "text": "Osteoarthritis affects people in different ways, and not everyone has pain. The most common symptoms are:\nPain when you move, which often gets better with rest\nStiffness, especially for the first 30 minutes after you get up from resting\nSwollen joints, especially after using the joint a lot\nLess movement in the joint than normal\nA joint that feels loose or unstable"
+    },
+    {
+     "section": "What causes osteoarthritis?",
+     "text": "Researchers aren't sure what causes osteoarthritis. They think that it could be caused by a combination of factors in the body and the environment. Your chance of developing osteoarthritis increases with age. They also know that some people are more likely to develop it than others."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/osteoporosis",
+   "source_id": "medlineplus_topic_osteoporosis",
+   "title": "Osteoporosis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/osteoporosis.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "osteoporosis",
+    "bone_health"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is osteoporosis?",
+     "text": "Osteoporosis is a disease in which your bones become weak and are likely to fracture (break). The disease can develop when your bone mineral density and bone mass decrease. It can also happen if the structure and strength of your bones change.\nOsteoporosis is called a \"silent\" disease because it doesn't usually cause symptoms. You may not even know you have the disease until you break a bone. This could happen with a…"
+    },
+    {
+     "section": "What causes osteoporosis?",
+     "text": "Your bones are made of living tissue. To keep them strong, your body breaks down old bone and replaces it with new bone. Osteoporosis develops when more bone is broken down than replaced. You lose bone mass and changes happen in the structure of your bone tissue. This can happen as you get older. Other risk factors can also lead to the development of osteoporosis or increase your chance of developing the disease."
+    },
+    {
+     "section": "Who is more likely to develop osteoporosis?",
+     "text": "Anyone can develop osteoporosis, but you are more likely to develop it if you have one or more risk factors:\nYour sex. Osteoporosis is more common in women, especially after menopause (postmenopausal).\nYour age. Your risk increases as you get older. It is most common in people over age 50.\nYour body size. It is more common in people who are slim and thin boned.\nYour race:\nWhite and Asian women are at highest risk.\nAf…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/pancreatitis",
+   "source_id": "medlineplus_topic_pancreatitis",
+   "title": "Pancreatitis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/pancreatitis.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_pancreatitis"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "The pancreas is a large gland behind the stomach and close to the first part of the small intestine. It secretes digestive juices into the small intestine through a tube called the pancreatic duct. The pancreas also releases the hormones insulin and glucagon into the bloodstream.\nPancreatitis is inflammation of the pancreas. It happens when digestive enzymes start digesting the pancreas itself. Pancreatitis can be ac…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/psoriasis",
+   "source_id": "medlineplus_topic_psoriasis",
+   "title": "Psoriasis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/psoriasis.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "psoriasis",
+    "autoimmune"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Psoriasis is a skin disease that causes itchy or sore patches of thick, red skin with silvery scales. You usually get the patches on your elbows, knees, scalp, back, face, palms and feet, but they can show up on other parts of your body. Some people who have psoriasis also get a form of arthritis called psoriatic arthritis.\nA problem with your immune system causes psoriasis. In a process called cell turnover, skin ce…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/rheumatoidarthritis",
+   "source_id": "medlineplus_topic_rheumatoidarthritis",
+   "title": "Rheumatoid Arthritis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/rheumatoidarthritis.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "rheumatoid_arthritis",
+    "autoimmune"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is rheumatoid arthritis?",
+     "text": "Rheumatoid arthritis (RA) is a form of arthritis that causes pain, swelling, and stiffness in your joints. RA is an autoimmune disease. Although it is most common in the wrist and fingers, this disease can cause your immune system to attack any joint tissue. The inflammation (swelling) that comes with RA can also affect other body parts. Inflammation could cause medical issues in your eyes, skin, heart, nerves, blood…"
+    },
+    {
+     "section": "Who is more likely to get rheumatoid arthritis?",
+     "text": "Rheumatoid arthritis can happen at any age, but your risk increases as you become an older adult. Your chance of developing RA can also increase if:\nYou're a woman. Women are more likely to get RA than men.\nYou have a family history. If a member of your family has RA, you're more likely to get the disease.\nYou're a smoker.Smoking over a long period of time increases your risk of getting RA and how serious the disease…"
+    },
+    {
+     "section": "What causes rheumatoid arthritis?",
+     "text": "No one knows what causes rheumatoid arthritis. A few things that might play a part in getting RA include:\nYour genes are parts of DNA in your cells that are passed down from your parents. Certain genes may increase your risk of getting rheumatoid arthritis, but not everyone with these genes gets RA.\nThe environment, which includes things such as cigarette smoke, sometimes triggers RA symptoms.\nHormones are chemical m…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/schizophrenia",
+   "source_id": "medlineplus_topic_schizophrenia",
+   "title": "Schizophrenia",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/schizophrenia.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "schizophrenia"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Schizophrenia is a serious brain illness. People who have it may hear voices that aren't there. They may think other people are trying to hurt them. Sometimes they don't make sense when they talk. The disorder makes it hard for them to keep a job or take care of themselves.\nSymptoms of schizophrenia usually start between ages 16 and 30. Men often develop symptoms at a younger age than women. People usually do not get…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/sleepapnea",
+   "source_id": "medlineplus_topic_sleepapnea",
+   "title": "Sleep Apnea",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/sleepapnea.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sleep_apnea",
+    "sleep"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Sleep apnea is a common disorder that causes your breathing to stop or get very shallow. Breathing pauses can last from a few seconds to minutes. They may occur 30 times or more an hour.\nThe most common type is obstructive sleep apnea. It causes your airway to collapse or become blocked during sleep. Normal breathing starts again with a snort or choking sound. People with sleep apnea often snore loudly. However, not …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/sleepdisorders",
+   "source_id": "medlineplus_topic_sleepdisorders",
+   "title": "Sleep Disorders",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/sleepdisorders.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sleep_disorders",
+    "sleep"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is sleep?",
+     "text": "While you are sleeping your brain and body functions are still active. Sleep is a natural process that helps your body restore energy, supports learning and memory, and keeps you healthy.\nIt's not just the number of hours of sleep you get that matters. The quality of your sleep is also important. During the night, your brain cycles through different stages of non-rapid eye movement (non-REM) sleep and rapid eye movem…"
+    },
+    {
+     "section": "What are sleep disorders?",
+     "text": "Sleep disorders are conditions that disturb your normal sleep patterns. There are many types of sleep disorders. Some general types include:\nInsomnia, which is trouble falling asleep or staying asleep.\nSleep-related breathing disorders such as sleep apnea, a condition in which you stop breathing for 10 seconds or more during sleep.\nSleep-related movement disorders such as restless leg syndrome (RLS), which involves t…"
+    },
+    {
+     "section": "What causes sleep disorders?",
+     "text": "There are different causes for different sleep disorders. They may include:\nOther health conditions, such as heart disease, lung disease, nerve disorders, or pain\nMental illnesses, including depression and anxiety\nMedicines\nGenetics\nSometimes the cause is unknown.\nOther factors that may contribute to sleep problems include:\nUsing caffeine or alcohol\nHaving an irregular schedule, such as working the night shift\nAging,…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/steatoticliverdisease",
+   "source_id": "medlineplus_topic_steatoticliverdisease",
+   "title": "Steatotic Liver Disease",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/steatoticliverdisease.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "masld",
+    "liver_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is steatotic liver disease?",
+     "text": "Your liver is the largest organ inside your body. It helps you digest food, store energy, and remove harmful substances (toxins). Steatotic liver disease, formerly called fatty liver disease, happens when too much fat builds up in your liver. It's typical to have some fat in your liver cells, but too much can be a problem.\nThere are two main types of steatotic liver disease:\nMetabolic dysfunction-associated steatotic…"
+    },
+    {
+     "section": "What is metabolic dysfunction-associated steatotic liver disease (MASLD)?",
+     "text": "MASLD is a type of steatotic liver disease that is not caused by heavy alcohol use. It used to be called nonalcoholic fatty liver disease. There are two main forms:\nSimple fatty liver, in which you have fat in your liver but little or no inflammation or liver damage. This form usually does not get bad enough to cause liver damage or complications.\nMetabolic dysfunction-associated steatohepatitis, or MASH (previously …"
+    },
+    {
+     "section": "What is alcohol-associated liver disease (ALD)?",
+     "text": "ALD is caused by heavy alcohol use. It used to be called alcoholic fatty liver disease, or alcoholic steatohepatitis.\nYour liver breaks down most of the alcohol you drink, so it can be removed from your body. But the process of breaking it down can create harmful substances. These substances can damage liver cells, cause inflammation, and weaken your body's natural defenses. The more alcohol that you drink, the more …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/stress",
+   "source_id": "medlineplus_topic_stress",
+   "title": "Stress",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/stress.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "stress",
+    "mental_health"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is stress?",
+     "text": "Stress is how your brain and body respond to a challenge or demand. When you are stressed, your body releases certain hormones. Hormones are chemicals that travel in your bloodstream and control how different parts of your body work. The hormones that are released when you are stressed make you alert and ready to act. They can raise your blood pressure, heart rate, and blood glucose (blood sugar) levels. This respons…"
+    },
+    {
+     "section": "What causes long-term stress?",
+     "text": "Long-term stress, or chronic stress, lasts for weeks, months, or longer. As you go about your life, your body is acting as if you're being threatened.\nCauses of long-term stress include:\nRoutine stress from the demands of work, school, family needs, money problems, and other daily pressures that don't stop.\nStress from sudden, difficult changes in your life, such as divorce, illness, losing your job, or other unhappy…"
+    },
+    {
+     "section": "How can long term-stress harm my health?",
+     "text": "People respond to stress in different ways. If you're stressed for a long time you may notice that you are:\nGetting sick more often than usual because stress weakens your body's ability to fight germs\nHaving stomach problems or trouble digesting food\nHaving trouble sleeping\nHaving headaches\nFeeling sad, angry, or easily upset\nWhen stress keeps going, your body acts as if you're always in danger. That's a lot of strai…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/suicide",
+   "source_id": "medlineplus_topic_suicide",
+   "title": "Suicide",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/suicide.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "suicide_prevention",
+    "mental_health"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is suicide?",
+     "text": "Suicide is the taking of one's own life. It is a death that happens when someone harms themselves because they want to end their life. A suicide attempt is when someone harms themselves to try to end their life, but they do not die.\nSuicide is a major public health problem and a leading cause of death in the United States. Both suicide and suicide attempts can have lasting harmful effects:\nPeople who survive a suicid…"
+    },
+    {
+     "section": "Who is at risk for suicide?",
+     "text": "Suicide does not discriminate. It can touch anyone, anywhere, at any time. But there are certain factors that can contribute to the risk of suicide, including:\nHaving attempted suicide before\nDepression and other mental health disorders\nAlcohol or drug use disorder\nFamily history of a mental health disorder\nFamily history of an alcohol or drug use disorder\nFamily history of suicide\nFamily violence, including intimate…"
+    },
+    {
+     "section": "What are the warning signs for suicide?",
+     "text": "The warning signs for suicide include:\nTalking about wanting to die or wanting to kill oneself\nMaking a plan or looking for a way to kill oneself, such as searching online\nBuying a gun or stockpiling pills\nFeeling empty, hopeless, trapped, or like there's no reason to live\nBeing in unbearable pain\nTalking about being a burden to others\nUsing more alcohol or drugs\nActing anxious or agitated; behaving recklessly\nSleepi…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/teendepression",
+   "source_id": "medlineplus_topic_teendepression",
+   "title": "Teen Depression",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/teendepression.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "depression"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is depression in teens?",
+     "text": "Depression in teens (ages 13-17) is a serious medical illness. It's more than just a feeling of being sad or \"blue\" for a few days. It is an intense feeling of sadness, hopelessness, and anger or frustration that lasts much longer. These feelings make it hard for you to function normally and do your usual activities. You may also have trouble focusing and have no motivation or energy. Depression can make you feel lik…"
+    },
+    {
+     "section": "What causes depression in teens?",
+     "text": "Many factors may play a role in depression, including:\nGenetics. Depression can run in families.\nBrain biology and chemistry.\nHormones. Hormone changes can contribute to depression.\nStressful childhood events such as trauma, the death of a loved one, bullying, and abuse."
+    },
+    {
+     "section": "Which teens are at risk of depression?",
+     "text": "Depression can happen at any age, but often begins in the teens or early adulthood. Certain teens are at higher risk of depression, such as those who:\nHave other mental health conditions, such as anxiety, eating disorders, and substance use\nHave other diseases, such as diabetes, cancer, and heart disease\nHave family members with mental illness\nHave a dysfunctional family/family conflict\nHave problems with friends or …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/digestive-diseases/celiac-disease/definition-facts",
+   "source_id": "niddk_digestive_diseases_celiac_disease_definition_facts",
+   "title": "Definition & Facts for Celiac Disease",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/definition-facts",
+   "publication_date": "2020-10",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "celiac_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Definition & Facts for Celiac Disease",
+     "text": "On this page:\nWhat is celiac disease?\nDoes celiac disease have other names?\nHow common is celiac disease?\nWho is more likely to develop celiac disease?\nWhat other health problems do people with celiac disease have?\nWhat are the complications of celiac disease?"
+    },
+    {
+     "section": "What is celiac disease?",
+     "text": "Celiac disease is a chronic digestive and immune disorder that damages the small intestine. The disease is triggered by eating foods containing gluten. Gluten is a protein found naturally in wheat, barley, and rye, and is common in foods such as bread, pasta, cookies, and cakes. Many products contain gluten, such as prepackaged foods, lip balms and lipsticks, toothpastes, vitamin and nutrient supplements, and, rarely…"
+    },
+    {
+     "section": "Does celiac disease have other names?",
+     "text": "Celiac disease is also called celiac sprue, nontropical sprue, and gluten-sensitive enteropathy."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/digestive-diseases/celiac-disease/diagnosis",
+   "source_id": "niddk_digestive_diseases_celiac_disease_diagnosis",
+   "title": "Diagnosis of Celiac Disease",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/diagnosis",
+   "publication_date": "2020-10",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "celiac_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How do doctors diagnose celiac disease?",
+     "text": "Doctors use information from your medical and family history, a physical exam, a dental exam, and medical test results to look for signs that you might have celiac disease and should be tested. Doctors typically diagnose celiac disease with blood tests and biopsies of the small intestine."
+    },
+    {
+     "section": "Medical and family history",
+     "text": "Your doctor will ask about your symptoms. Celiac disease isn’t diagnosed based on symptoms alone because some of the symptoms are like the symptoms of other digestive disorders, such as irritable bowel syndrome (IBS) or lactose intolerance. Some people with celiac disease have symptoms that affect parts of the body outside the digestive tract.\nThe doctor will review your medical history, including your history of con…"
+    },
+    {
+     "section": "Physical exam",
+     "text": "During a physical exam, a doctor may\ncheck for signs of weight loss or growth problems\nexamine your skin for rashes, such as dermatitis herpetiformis\nlisten to sounds in the abdomen using a stethoscope\ntap on the abdomen to check for pain or swelling\nIn some cases, a dentist may notice signs of celiac disease during an exam. Celiac disease may cause problems with the teeth and mouth, such as defects in tooth enamel o…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/digestive-diseases/celiac-disease/eating-diet-nutrition",
+   "source_id": "niddk_digestive_diseases_celiac_disease_eating_diet_nutrition",
+   "title": "Eating, Diet, & Nutrition for Celiac Disease",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition",
+   "publication_date": "2020-10",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "celiac_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Eating, Diet, & Nutrition for Celiac Disease",
+     "text": "On this page:\nHow will I need to change my diet if I have celiac disease?\nWhat foods and drinks contain gluten?\nHow can I identify and avoid foods and drinks that contain gluten?\nWhat should I eat if I have celiac disease?\nShould I start a gluten-free diet before I talk with my doctor?"
+    },
+    {
+     "section": "How will I need to change my diet if I have celiac disease?",
+     "text": "If you have celiac disease, you will need to remove foods and drinks that contain gluten from your diet. Following a gluten-free diet can relieve celiac disease symptoms and heal damage to the small intestine. People with celiac disease need to follow a gluten-free diet for life to prevent symptoms and intestinal damage from coming back. Your doctor or a registered dietitian can guide you on what to eat and drink to …"
+    },
+    {
+     "section": "What foods and drinks contain gluten?",
+     "text": "Gluten occurs naturally in certain grains, including\nwheat and types of wheat, such as durum, emmer, semolina, and spelt\nbarley, which may be found in malt, malt extract, malt vinegar, and brewer’s yeast\nrye\ntriticale, a cross between wheat and rye\nGluten is found in foods that contain ingredients made from these grains, including baked goods, baking mixes, breads, cereals, and pastas. Drinks such as beer, lagers, al…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/digestive-diseases/celiac-disease/symptoms-causes",
+   "source_id": "niddk_digestive_diseases_celiac_disease_symptoms_causes",
+   "title": "Symptoms & Causes of Celiac Disease",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/symptoms-causes",
+   "publication_date": "2020-10",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "celiac_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What are the symptoms of celiac disease?",
+     "text": "Symptoms of celiac disease vary widely, and a person may have multiple symptoms that come and go. If you have celiac disease, you may have digestive problems or other symptoms. Digestive symptoms are more common in children than in adults. Digestive symptoms of celiac disease may include\nbloating\nchronic diarrhea\nconstipation\ngas\nlactose intolerance due to damage to the small intestine\nloose, greasy, bulky, and bad-s…"
+    },
+    {
+     "section": "Dermatitis herpetiformis",
+     "text": "Dermatitis herpetiformis\nDermatitis herpetiformis is an itchy, blistering skin rash that usually appears on the elbows, knees, buttocks, back, or scalp. Among people with untreated celiac disease, about 2 to 3 percent of children and 10 to 20 percent of adults have dermatitis herpetiformis.3 Some people with celiac disease may have the rash and no other symptoms. After a person starts a gluten-free diet, the rash may…"
+    },
+    {
+     "section": "What causes celiac disease?",
+     "text": "Research suggests that celiac disease only occurs in people who have certain genes and eat food that contains gluten. Experts are studying other factors that may play a role in causing the disease."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/digestive-diseases/celiac-disease/treatment",
+   "source_id": "niddk_digestive_diseases_celiac_disease_treatment",
+   "title": "Treatment for Celiac Disease",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/treatment",
+   "publication_date": "2020-10",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "celiac_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Gluten-free diet",
+     "text": "Doctors treat celiac disease by helping people to follow a gluten-free diet. Gluten is a protein found naturally in certain grains, including wheat, barley, and rye. Gluten is also added to many other foods and products. In people who have celiac disease, consuming gluten triggers an abnormal immune system reaction that damages the small intestine.\nA registered dietitian will teach you how to avoid gluten while follo…"
+    },
+    {
+     "section": "Avoiding medicines and other products that may contain gluten",
+     "text": "In addition to prescribing a gluten-free diet, your doctor will want you to avoid all hidden sources of gluten. If you have celiac disease, ask a pharmacist about ingredients in\nherbal and nutritional supplements\nprescription and over-the-counter medicines\nvitamin and mineral supplements\nMedicines are rare sources of gluten. Even if gluten is present in a medicine, it is likely to be in such small quantities that it …"
+    },
+    {
+     "section": "Treatments for symptoms or complications",
+     "text": "A gluten-free diet will treat or prevent many of the symptoms and complications of celiac disease. Some symptoms may take longer to get better than others, and some symptoms may need additional help.\nDermatitis herpetiformis may not go away until a person has been following a gluten-free diet for 6 months to 2 years.7 In some cases, doctors may prescribe a medicine, such as dapsone, to help treat dermatitis herpetifo…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/digestive-diseases/pancreatitis/definition-facts",
+   "source_id": "niddk_digestive_diseases_pancreatitis_definition_facts",
+   "title": "Definition & Facts for Pancreatitis",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/pancreatitis/definition-facts",
+   "publication_date": "2017-02-13",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_pancreatitis"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Definition & Facts for Pancreatitis",
+     "text": "In this section:\nWhat is pancreatitis?\nHow common is pancreatitis?\nWho is more likely to get pancreatitis?\nWhat are the complications of pancreatitis?"
+    },
+    {
+     "section": "What is pancreatitis?",
+     "text": "Pancreatitis is inflammation of the pancreas. The pancreas is a large gland behind the stomach, close to the first part of the small intestine, called the duodenum. The pancreas has two main functions—to make insulin and to make digestive juices, or enzymes, to help you digest food. These enzymes digest food in the intestine. Pancreatitis occurs when the enzymes damage the pancreas, which causes inflammation. Pancrea…"
+    },
+    {
+     "section": "Acute pancreatitis",
+     "text": "Acute pancreatitis occurs suddenly and is a short-term condition. Most people with acute pancreatitis get better, and it goes away in several days with treatment. Some people can have a more severe form of acute pancreatitis, which requires a lengthy hospital stay."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/digestive-diseases/pancreatitis/diagnosis",
+   "source_id": "niddk_digestive_diseases_pancreatitis_diagnosis",
+   "title": "Diagnosis of Pancreatitis",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/pancreatitis/diagnosis",
+   "publication_date": "2017-11",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_pancreatitis"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How do doctors diagnose pancreatitis?",
+     "text": "To diagnose pancreatitis and find its causes, doctors use\nyour medical history\na physical exam\nlab and imaging tests\nA health care professional will ask\nabout your symptoms\nif you have a history of health conditions or concerns that make you more likely to get pancreatitis—including medicines you are taking\nif you have a personal or family medical history of pancreatitis or gallstones\nDuring a physical exam, the heal…"
+    },
+    {
+     "section": "What tests do health care professionals use to diagnose pancreatitis?",
+     "text": "Health care professionals may use lab or imaging tests to diagnose pancreatitis and find its causes. Diagnosing chronic pancreatitis can be hard in the early stages. Your doctor will also test for other conditions that have similar symptoms, such as peptic ulcers or pancreatic cancer."
+    },
+    {
+     "section": "Lab tests",
+     "text": "Lab tests to help diagnose pancreatitis include the following:\nBlood tests. A health care professional may take a blood sample from you and send the sample to a lab to test for\nhigh amylase and lipase levels—digestive enzymes made in your pancreas\nhigh blood glucose, also called blood sugar\nhigh levels of blood fats, called lipids\nsigns of infection or inflammation of the bile ducts, pancreas, gallbladder, or liver\np…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/digestive-diseases/pancreatitis/eating-diet-nutrition",
+   "source_id": "niddk_digestive_diseases_pancreatitis_eating_diet_nutrition",
+   "title": "Eating, Diet, & Nutrition for Pancreatitis",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/pancreatitis/eating-diet-nutrition",
+   "publication_date": "2017-11",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_pancreatitis"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Can what I eat help or prevent pancreatitis?",
+     "text": "During pancreatitis treatment, your doctor may tell you not to eat or drink for a while. Instead, your doctor may use a feeding tube to give you nutrition. Once you may start eating again, he or she will prescribe a healthy, low-fat eating plan that includes small, frequent meals.\nIf you have pancreatitis, drink plenty of fluids and limit caffeine. Health care professionals strongly advise people with pancreatitis no…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/digestive-diseases/pancreatitis/symptoms-causes",
+   "source_id": "niddk_digestive_diseases_pancreatitis_symptoms_causes",
+   "title": "Symptoms & Causes of Pancreatitis",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/pancreatitis/symptoms-causes",
+   "publication_date": "2017-11",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_pancreatitis"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What are the symptoms of pancreatitis?",
+     "text": "The main symptom of acute and chronic pancreatitis is\npain in your upper abdomen that may spread to your back\nPeople with acute or chronic pancreatitis may feel the pain in different ways."
+    },
+    {
+     "section": "Acute pancreatitis",
+     "text": "Acute pancreatitis usually starts with pain that\nbegins slowly or suddenly in your upper abdomen\nsometimes spreads to your back\ncan be mild or severe\nmay last for several days\nOther symptoms may include\nfever\nnausea and vomiting\nfast heartbeat\nswollen or tender abdomen\nPeople with acute pancreatitis usually look and feel seriously ill and need to see a doctor right away."
+    },
+    {
+     "section": "Chronic pancreatitis",
+     "text": "Most people with chronic pancreatitis\nfeel pain in the upper abdomen, although some people have no pain at all.\nThe pain may\nspread to your back\nbecome constant and severe\nbecome worse after eating\ngo away as your condition gets worse\nPeople with chronic pancreatitis may not have symptoms until they have complications.\nOther symptoms may include\ndiarrhea\nnausea\ngreasy, foul-smelling stools\nvomiting\nweight loss"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/digestive-diseases/pancreatitis/treatment",
+   "source_id": "niddk_digestive_diseases_pancreatitis_treatment",
+   "title": "Treatment for Pancreatitis",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/pancreatitis/treatment",
+   "publication_date": "2017-11",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_pancreatitis"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How do health care professionals treat pancreatitis?",
+     "text": "Treatment for acute or chronic pancreatitis may include\na hospital stay to treat dehydration with intravenous (IV) fluids and, if you can swallow them, fluids by mouth\npain medicine, and antibiotics by mouth or through an IV if you have an infection in your pancreas\na low-fat diet, or nutrition by feeding tube or IV if you can’t eat\nYour doctor may send you to a gastroenterologist or surgeon for one of the following …"
+    },
+    {
+     "section": "Acute pancreatitis",
+     "text": "Mild acute pancreatitis usually goes away in a few days with rest and treatment. If your pancreatitis is more severe, your treatment may also include:\nSurgery. Your doctor may recommend surgery to remove the gallbladder, called cholecystectomy, if gallstones cause your pancreatitis. Having surgery within a few days after you are admitted to the hospital lowers the chance of complications. If you have severe pancreati…"
+    },
+    {
+     "section": "Chronic pancreatitis",
+     "text": "Treatment for chronic pancreatitis may help relieve pain, improve how well the pancreas works, and manage complications.\nYour doctor may prescribe or provide the following:\nMedicines and vitamins. Your doctor may give you enzyme pills to help with digestion, or vitamins A, D, E, and K if you have malabsorption. He or she may also give you vitamin B-12 shots if you need them.\nTreatment for diabetes. Chronic pancreatit…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/liver-disease/cirrhosis/definition-facts",
+   "source_id": "niddk_liver_disease_cirrhosis_definition_facts",
+   "title": "Definition & Facts for Cirrhosis",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/liver-disease/cirrhosis/definition-facts",
+   "publication_date": "2021-10-15",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cirrhosis"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Definition & Facts for Cirrhosis",
+     "text": "In this section:\nWhat is cirrhosis?\nHow common is cirrhosis?\nWho is more likely to develop cirrhosis?\nWhat are the complications of cirrhosis?"
+    },
+    {
+     "section": "What is cirrhosis?",
+     "text": "Cirrhosis is a condition in which the liver is scarred and permanently damaged. Scar tissue replaces healthy liver tissue and prevents the liver from working normally. Scar tissue also partly blocks the flow of blood through the liver. As cirrhosis gets worse, the liver begins to fail.\nMany people are not aware they have cirrhosis, because they may not have any signs or symptoms until their liver is badly damaged.\nA …"
+    },
+    {
+     "section": "How common is cirrhosis?",
+     "text": "Researchers estimate that about 1 in 400 adults in the United States have cirrhosis.1 Researchers believe the actual numbers may be higher than that because many people with cirrhosis are not diagnosed. Many people with early stages of cirrhosis may not be diagnosed if they have few symptoms or do not feel ill."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/liver-disease/cirrhosis/diagnosis",
+   "source_id": "niddk_liver_disease_cirrhosis_diagnosis",
+   "title": "Diagnosis of Cirrhosis",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/liver-disease/cirrhosis/diagnosis",
+   "publication_date": "2023-06",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cirrhosis"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How do doctors diagnose cirrhosis?",
+     "text": "If your doctor suspects that you have cirrhosis, they may make a diagnosis based on your medical history, a physical exam, and the results of blood tests and imaging tests."
+    },
+    {
+     "section": "Family and medical history",
+     "text": "Your doctor will ask if you have a history of alcohol use or health conditions that increase the risk of developing cirrhosis.\nYour doctor may ask about your symptoms and whether you have a history of health conditions that increase the risk of developing cirrhosis.\nWhen taking your medical history, your doctor may ask about\nany recent changes in weight or appetite\nalcohol use\nprescription and over-the-counter medici…"
+    },
+    {
+     "section": "Physical exam",
+     "text": "In a physical exam, your doctor will\nlook for jaundice, or a yellowish tint to the whites of your eyes and skin\ncheck your skin for rashes and legs for swelling\nuse a stethoscope to listen to your heart, lungs, and abdomen—or belly\ntap or press on different areas of your abdomen to check for swelling or tenderness\ncheck to see if your liver has become larger\ncheck your outstretched hands for tremor"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/liver-disease/cirrhosis/eating-diet-nutrition",
+   "source_id": "niddk_liver_disease_cirrhosis_eating_diet_nutrition",
+   "title": "Eating, Diet, & Nutrition for Cirrhosis",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/liver-disease/cirrhosis/eating-diet-nutrition",
+   "publication_date": "2023-06",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cirrhosis"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How does cirrhosis affect eating, diet, and nutrition?",
+     "text": "Cirrhosis can lead to malnutrition, meaning that your body is not getting the right amount of the vitamins, minerals, and other nutrients it needs to stay healthy. Research suggests that 50% to 90% of people with cirrhosis have malnutrition.6\nPeople with cirrhosis are at risk for malnutrition for several reasons. The symptoms of cirrhosis, such as nausea and vomiting, may cause people with cirrhosis to eat and drink …"
+    },
+    {
+     "section": "What should I eat or drink if I have cirrhosis?",
+     "text": "What you eat and drink is important. Your doctor may refer you to a registered dietitian to help create healthy meal plans that fit your nutrition needs.\nMeal plans will vary depending on how severe cirrhosis is and other factors. Health care professionals can recommend a meal plan that will provide the amount of calories and nutrients, especially protein, that your body needs. Health care professionals may recommend…"
+    },
+    {
+     "section": "What should I avoid eating and drinking if I have cirrhosis?",
+     "text": "Avoid eating raw or undercooked shellfish, fish, and meat, and unpasteurized milk and milk products. Bacteria or viruses from these foods may cause severe infections in people with cirrhosis.\nYour doctor may recommend limiting sodium in foods and drinks.\nYou should completely stop drinking alcohol because it can cause more liver damage."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/liver-disease/cirrhosis/symptoms-causes",
+   "source_id": "niddk_liver_disease_cirrhosis_symptoms_causes",
+   "title": "Symptoms & Causes of Cirrhosis",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/liver-disease/cirrhosis/symptoms-causes",
+   "publication_date": "2023-06",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cirrhosis"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What are the symptoms of cirrhosis?",
+     "text": "You may have no symptoms in the earliest stage of cirrhosis. Symptoms of cirrhosis may not appear until the liver is badly damaged.\nEarly symptoms of cirrhosis may include\nfeeling tired or weak\nitching of the skin\npoor appetite\nlosing weight without trying\nnausea and vomiting\nmild pain or discomfort over the liver in the upper right side of the abdomen, or belly\nmuscle loss and weakness\nmuscle cramps\nsexual problems\n…"
+    },
+    {
+     "section": "What causes cirrhosis?",
+     "text": "Cirrhosis has different causes. Some people with cirrhosis have more than one cause of liver damage. For some people, the cause of cirrhosis is not known."
+    },
+    {
+     "section": "Most common causes",
+     "text": "The most common causes of cirrhosis are\nalcohol-associated liver disease, which is damage to the liver and its function from drinking too much alcohol\nbuildup of fat in the liver, called nonalcoholic fatty liver disease, which is more common in people with overweight, obesity, or other diseases or health conditions such as metabolic syndrome or type 2 diabetes\nlong-term, or chronic, infection with the hepatitis C or …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/liver-disease/cirrhosis/treatment",
+   "source_id": "niddk_liver_disease_cirrhosis_treatment",
+   "title": "Treatment for Cirrhosis",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/liver-disease/cirrhosis/treatment",
+   "publication_date": "2023-06",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cirrhosis"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Treatment for Cirrhosis",
+     "text": "In this section:\nHow do doctors treat cirrhosis?\nHow do doctors treat the causes of cirrhosis?\nHow do doctors treat the complications of cirrhosis?\nWhat can I do to help keep my cirrhosis from getting worse?\nWhen do doctors consider a liver transplant for cirrhosis?"
+    },
+    {
+     "section": "How do doctors treat cirrhosis?",
+     "text": "Doctors do not have specific treatments that can cure cirrhosis and reverse damage to the liver. However, treating the causes of cirrhosis may prevent cirrhosis or slow the liver damage. Treating the complications of cirrhosis may keep them from getting worse and prevent liver failure."
+    },
+    {
+     "section": "How do doctors treat the causes of cirrhosis?",
+     "text": "To treat the causes of cirrhosis, doctors often recommend lifestyle changes or prescribe medicines to prevent more liver damage. Doctors may recommend that people with cirrhosis stop activities, such as drinking alcohol and taking certain medicines, that may have caused cirrhosis or can make cirrhosis worse. For people who have cirrhosis and have overweight or obesity, doctors may recommend trying to lose weight."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/liver-disease/nafld-nash/definition-facts",
+   "source_id": "niddk_liver_disease_nafld_nash_definition_facts",
+   "title": "Definition & Facts of NAFLD & NASH",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/definition-facts",
+   "publication_date": "2021-04",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "masld"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Definition & Facts of NAFLD & NASH",
+     "text": "In this section:\nWhat is NAFLD?\nHow common is NAFLD?\nWho is more likely to develop NAFLD?\nWhat are the complications of NAFLD?"
+    },
+    {
+     "section": "What is NAFLD?",
+     "text": "Nonalcoholic fatty liver disease, or NAFLD (also referred to as metabolic dysfunction-associated steatotic liver disease, or MASLD), is a condition in which excess fat builds up in your liver. This buildup of fat is not caused by heavy alcohol use. When heavy alcohol use causes fat to build up in the liver, this condition is called alcohol-associated liver disease.\nTwo types of NAFLD are nonalcoholic fatty liver, or …"
+    },
+    {
+     "section": "NAFL",
+     "text": "NAFL is a form of NAFLD in which you have fat in your liver but little or no inflammation or liver damage. NAFL typically does not progress to cause liver damage or complications. However, NAFL can cause pain from enlargement of the liver."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/liver-disease/nafld-nash/diagnosis",
+   "source_id": "niddk_liver_disease_nafld_nash_diagnosis",
+   "title": "Diagnosis of NAFLD & NASH",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/diagnosis",
+   "publication_date": "2021-04",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "masld"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How do doctors diagnose NAFLD?",
+     "text": "Doctors use your medical history, a physical exam, and tests to diagnose nonalcoholic fatty liver disease, or NAFLD (also referred to as metabolic dysfunction-associated steatotic liver disease, or MASLD)."
+    },
+    {
+     "section": "Medical history",
+     "text": "Your doctor will ask if you have a history of health conditions or diseases that make you more likely to develop NAFLD, such as\noverweight or obesity\ninsulin resistance or type 2 diabetes\nhigh levels of triglycerides or abnormal levels of cholesterol in your blood\nmetabolic syndrome\nYour doctor will ask about diet and lifestyle factors that may make you more likely to develop NAFLD, such as a lack of physical activit…"
+    },
+    {
+     "section": "Physical exam",
+     "text": "During a physical exam, a doctor usually examines your body and checks your weight and height to calculate your body mass index.\nYour doctor will also look for signs of nonalcoholic fatty liver, or NAFL (also referred to as metabolic dysfunction-associated steatotic liver, or MASL), or nonalcoholic steatohepatitis, or NASH (also referred to as metabolic dysfunction-associated steatohepatitis, or MASH), such as\nan enl…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/liver-disease/nafld-nash/eating-diet-nutrition",
+   "source_id": "niddk_liver_disease_nafld_nash_eating_diet_nutrition",
+   "title": "Eating, Diet, & Nutrition for NAFLD & NASH",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/eating-diet-nutrition",
+   "publication_date": "2021-04",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "masld"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How can my diet help prevent or treat NAFLD?",
+     "text": "If you don’t have nonalcoholic fatty liver disease, or NAFLD (also referred to as metabolic dysfunction-associated steatotic liver disease, or MASLD), you may be able to prevent the condition by eating a healthy diet, limiting your portion sizes, and maintaining a healthy weight.\nIf you have NAFLD, your doctor may recommend gradually losing weight if you are overweight or have obesity.\nYour doctor may suggest changes…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/liver-disease/nafld-nash/symptoms-causes",
+   "source_id": "niddk_liver_disease_nafld_nash_symptoms_causes",
+   "title": "Symptoms & Causes of NAFLD & NASH",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/symptoms-causes",
+   "publication_date": "2021-04",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "masld"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What are the symptoms of NAFLD?",
+     "text": "Usually, nonalcoholic fatty liver disease, or NAFLD (also referred to as metabolic dysfunction-associated steatotic liver disease, or MASLD), is a silent disease with few or no symptoms. You may not have symptoms even if you develop cirrhosis due to nonalcoholic steatohepatitis, or NASH (also referred to as metabolic dysfunction-associated steatohepatitis, or MASH).\nIf you do have symptoms, you may feel tired or have…"
+    },
+    {
+     "section": "What causes NAFLD?",
+     "text": "Experts are still studying the causes of NAFLD. Research suggests that certain health conditions or diseases, your genes, and diet and the digestive system may make you more likely to develop NAFLD."
+    },
+    {
+     "section": "Health conditions and diseases",
+     "text": "You are more likely to develop NAFLD if you have the following health conditions or diseases\noverweight or obesity\ninsulin resistance or type 2 diabetes\nabnormal levels of fats in your blood, which may include\nhigh levels of triglycerides\nabnormal levels of cholesterol—high total cholesterol, high LDL cholesterol, or low HDL cholesterol\nmetabolic syndrome or one or more traits of metabolic syndrome. Metabolic syndrom…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/liver-disease/nafld-nash/treatment",
+   "source_id": "niddk_liver_disease_nafld_nash_treatment",
+   "title": "Treatment for NAFLD & NASH",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/treatment",
+   "publication_date": "2021-04",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "masld"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How do doctors treat NAFLD?",
+     "text": "Doctors recommend weight loss to treat nonalcoholic fatty liver disease, or NAFLD (also referred to as metabolic dysfunction-associated steatotic liver disease, or MASLD). Weight loss can reduce fat in the liver. Weight loss can also reduce inflammation and fibrosis—or scarring—in the liver due to nonalcoholic steatohepatitis, or NASH (also referred to as metabolic dysfunction-associated steatohepatitis, or MASH).\nIf…"
+    },
+    {
+     "section": "Medicines",
+     "text": "No medicines have been approved to treat NAFLD—either NAFL or NASH. However, researchers are studying medicines that may improve these conditions.\nFor safety reasons, talk with your doctor before using dietary supplements, such as vitamins, or any complementary or alternative medicines or medical practices. Some herbal remedies can actually damage your liver."
+    },
+    {
+     "section": "How do doctors treat the complications of NASH?",
+     "text": "If NASH leads to cirrhosis, doctors can treat many complications of cirrhosis with medicines, minor medical procedures, and surgery. People with liver failure or liver cancer may need a liver transplant to restore health."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/liver-disease/viral-hepatitis/hepatitis-a",
+   "source_id": "niddk_liver_disease_viral_hepatitis_hepatitis_a",
+   "title": "Hepatitis A",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/liver-disease/viral-hepatitis/hepatitis-a",
+   "publication_date": "2023-05-01",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hepatitis_b_c"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Hepatitis A",
+     "text": "In this section:\nWhat is hepatitis A?\nHow common is hepatitis A?\nWho is more likely to get hepatitis A?\nWhat are the complications of hepatitis A?\nWhat are the symptoms of hepatitis A?\nWhat causes hepatitis A?\nHow do doctors diagnose hepatitis A?\nHow do doctors treat hepatitis A?\nCan I prevent hepatitis A?\nHow can I prevent spreading hepatitis A to others?\nWhat should I eat and drink if I have hepatitis A?\nClinical T…"
+    },
+    {
+     "section": "What is hepatitis A?",
+     "text": "Hepatitis A is a viral infection that causes short-term liver inflammation and damage. Inflammation is swelling that occurs when tissues of the body become injured or infected.\nViruses invade cells in your body. Many viruses cause infections that can spread from person to person. The hepatitis A virus typically spreads through consuming food or water that has been contaminated by stool from a person infected with hep…"
+    },
+    {
+     "section": "How common is hepatitis A?",
+     "text": "Hepatitis A is less common in the United States than in some other parts of the world."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/liver-disease/viral-hepatitis/hepatitis-b",
+   "source_id": "niddk_liver_disease_viral_hepatitis_hepatitis_b",
+   "title": "Hepatitis B",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/liver-disease/viral-hepatitis/hepatitis-b",
+   "publication_date": "2024-02-09",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hepatitis_b_c"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Hepatitis B",
+     "text": "In this section:\nWhat is hepatitis B?\nHow common is hepatitis B?\nWho is more likely to get hepatitis B?\nShould I be screened for hepatitis B?\nWhat are the complications of hepatitis B?\nWhat are the symptoms of hepatitis B?\nWhat causes hepatitis B?\nHow do doctors diagnose hepatitis B?\nHow do doctors treat hepatitis B?\nHow do doctors treat the complications of hepatitis B?\nHow can I protect myself from hepatitis B infe…"
+    },
+    {
+     "section": "What is hepatitis B?",
+     "text": "Hepatitis B is a viral infection that causes liver inflammation and damage. Inflammation is swelling that occurs when tissues of the body become injured or infected. Inflammation can damage organs.\nViruses invade cells in your body. Many viruses cause infections that can spread from person to person. The hepatitis B virus spreads through contact with an infected person’s blood, semen, or other body fluids.\nYou can ta…"
+    },
+    {
+     "section": "Acute hepatitis B",
+     "text": "Acute hepatitis B is an infection that only lasts a short time, and then the virus goes away. Some people have symptoms, which can last several weeks. In some cases, symptoms last up to 6 months.1 If the virus doesn’t go away, chronic hepatitis B infection occurs.\nMost healthy adults and children older than age 5 years who have hepatitis B get better and don’t develop a chronic hepatitis B infection.2"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/liver-disease/viral-hepatitis/hepatitis-c",
+   "source_id": "niddk_liver_disease_viral_hepatitis_hepatitis_c",
+   "title": "Hepatitis C",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/liver-disease/viral-hepatitis/hepatitis-c",
+   "publication_date": "2023-11-07",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hepatitis_b_c"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Hepatitis C",
+     "text": "In this section:\nWhat is hepatitis C?\nHow common is hepatitis C?\nWho is more likely to get hepatitis C?\nShould I be screened for hepatitis C?\nWhat are the complications of hepatitis C?\nWhat are the symptoms of hepatitis C?\nWhat causes hepatitis C?\nHow do doctors diagnose hepatitis C?\nHow do doctors treat hepatitis C?\nHow do doctors treat the complications of hepatitis C?\nHow can I protect myself from hepatitis C infe…"
+    },
+    {
+     "section": "What is hepatitis C?",
+     "text": "Hepatitis C is a viral infection that causes liver inflammation and damage. Inflammation is swelling that occurs when tissues of the body become injured or infected. Inflammation can damage organs.\nViruses invade cells in your body. Many viruses cause infections that can spread from person to person. The hepatitis C virus spreads through contact with an infected person’s blood.\nAlthough no vaccine is available, you c…"
+    },
+    {
+     "section": "Acute hepatitis C",
+     "text": "Acute hepatitis C is an infection that only lasts a short time, and then the virus goes away. An infection may be diagnosed weeks or months after you encounter the hepatitis C virus.1"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/liver-disease/viral-hepatitis/hepatitis-d",
+   "source_id": "niddk_liver_disease_viral_hepatitis_hepatitis_d",
+   "title": "Hepatitis D",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/liver-disease/viral-hepatitis/hepatitis-d",
+   "publication_date": "2024-04-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hepatitis_b_c"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Hepatitis D",
+     "text": "In this section:\nWhat is hepatitis D?\nHow do hepatitis D and hepatitis B infections occur together?\nHow common is hepatitis D?\nWho is more likely to get hepatitis D?\nWhat are the complications of hepatitis D?\nWhat are the symptoms of hepatitis D?\nWhat causes hepatitis D?\nHow do doctors diagnose hepatitis D?\nHow do doctors treat hepatitis D?\nHow do doctors treat the complications of hepatitis D?\nHow can I protect myse…"
+    },
+    {
+     "section": "What is hepatitis D?",
+     "text": "Hepatitis D is a viral infection that causes liver inflammation and damage. Inflammation is swelling that occurs when tissues of the body become injured or infected. Inflammation can damage organs.\nViruses invade cells in your body. Many viruses cause infections that can spread from person to person.\nThe hepatitis D virus is unusual because it can only infect people who also have hepatitis B virus infection. In this …"
+    },
+    {
+     "section": "Acute hepatitis D",
+     "text": "Acute hepatitis D is an infection that only lasts a short time, and then the virus goes away. The symptoms of acute hepatitis D are the same as the symptoms of other types of hepatitis, but they are often more severe.1"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/liver-disease/viral-hepatitis/hepatitis-e",
+   "source_id": "niddk_liver_disease_viral_hepatitis_hepatitis_e",
+   "title": "Hepatitis E",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/liver-disease/viral-hepatitis/hepatitis-e",
+   "publication_date": "2020-09-15",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hepatitis_b_c"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Hepatitis E",
+     "text": "In this section:\nWhat is hepatitis E?\nHow common is hepatitis E?\nWho is more likely to have hepatitis E symptoms?\nWhat are the complications of hepatitis E?\nWhat are the symptoms of hepatitis E?\nWhat causes hepatitis E?\nHow do doctors diagnose hepatitis E?\nHow do doctors treat hepatitis E?\nIs a hepatitis E vaccine available?\nHow can I protect myself from hepatitis E infection?\nHow can I prevent spreading hepatitis E …"
+    },
+    {
+     "section": "What is hepatitis E?",
+     "text": "Hepatitis E is a viral infection that causes liver inflammation and damage. Inflammation is swelling that occurs when tissues of the body become injured or infected. Inflammation can damage organs.\nViruses invade cells in your body. The hepatitis E virus has different forms, called genotypes, that spread in different ways.\nThe most common hepatitis E genotypes are spread by drinking contaminated water. Rarer genotype…"
+    },
+    {
+     "section": "Acute hepatitis E",
+     "text": "The hepatitis E virus usually causes an acute infection. Acute hepatitis E is an infection that only lasts a short time, and then the virus goes away. In some cases, acute hepatitis E can be severe and lead to problems, such as acute liver failure."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/liver-disease/viral-hepatitis/what-is-viral-hepatitis",
+   "source_id": "niddk_liver_disease_viral_hepatitis_what_is_viral_hepatitis",
+   "title": "What Is Viral Hepatitis?",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/liver-disease/viral-hepatitis/what-is-viral-hepatitis",
+   "publication_date": "2024-12",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hepatitis_b_c"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is Viral Hepatitis?",
+     "text": "Viral hepatitis is an infection that causes liver inflammation and damage. Inflammation is swelling that occurs when tissues of the body become injured or infected. Inflammation can damage organs. Researchers have discovered several different viruses that cause hepatitis, including hepatitis A, B, C, D, and E.\nViral hepatitis is an infection that causes liver inflammation and damage.\nHepatitis A and hepatitis E typic…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "who/fact-sheet/depression",
+   "source_id": "who_factsheet_depression",
+   "title": "Depressive disorder (depression) (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/depression",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Original summary with citation; WHO text not reproduced",
+   "content_kind": "original_summary",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "depression",
+    "mental_health",
+    "suicide_prevention"
+   ],
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Depression",
+     "text": "WHO describes depression as a common mental disorder that differs from ordinary mood changes: it involves low mood or loss of interest or pleasure for long periods. WHO estimates that 5.2% of adults have depression and that women are affected more often than men. Depression can lead to suicide, and effective treatment exists for mild, moderate and severe depression."
+    }
+   ],
+   "review_status": "pending_review"
+  }
+ ],
+ "source_count": 66,
+ "emergency_relevant_sources": 0,
+ "geographies": [
+  "global",
+  "united_states"
+ ],
+ "india_specific_sources": 0,
+ "conditions": [
+  "fatty_liver_disease",
+  "cirrhosis",
+  "liver_disease",
+  "osteoporosis",
+  "osteoarthritis",
+  "back_pain",
+  "rheumatoid_arthritis",
+  "lupus",
+  "psoriasis",
+  "celiac_disease",
+  "depression",
+  "anxiety",
+  "insomnia",
+  "hepatitis_b_c",
+  "pancreatitis",
+  "gout",
+  "serious_mental_illness"
+ ],
+ "coverage_gaps": {
+  "fatty_liver_disease": [
+   "children_adolescents",
+   "cost_access",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "monitoring_follow_up",
+   "physical_activity",
+   "pregnancy",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "cirrhosis": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diagnosis",
+   "emergency_warning_signs",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "liver_disease": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "osteoporosis": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "symptoms",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "osteoarthritis": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "back_pain": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "definition",
+   "diagnosis",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "symptoms",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "treatment_overview",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "rheumatoid_arthritis": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "lupus": [
+   "children_adolescents",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "screening",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "psoriasis": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "definition",
+   "diagnosis",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "symptoms",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "treatment_overview",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "celiac_disease": [
+   "children_adolescents",
+   "cost_access",
+   "emergency_warning_signs",
+   "epidemiology",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "depression": [
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "health_equity",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "anxiety": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "insomnia": [
+   "children_adolescents",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "hepatitis_b_c": [
+   "children_adolescents",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "india_specific_evidence",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "risk_assessment_tools",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "pancreatitis": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "emergency_warning_signs",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "physical_activity",
+   "pregnancy",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "symptoms",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "gout": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "serious_mental_illness": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "weight",
+   "when_to_see_provider"
+  ]
+ },
+ "known_conflicts_and_limits": [
+  "US federal sources (MedlinePlus, NHLBI, NIDDK, CDC, NCI) describe US practice and statistics.",
+  "Population statistics in research articles are not individual risk.",
+  "Automatic conflict notes are shown at answer time when cited sources give different figures for a similar statement (answer.evidence_notes); they are not resolved automatically."
+ ],
+ "questions_for_reviewer": [
+  "Is each passage accurate and current for general (non-personalised) health education in India?",
+  "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice and needs a visible note?",
+  "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",
+  "Hepatitis and pancreatitis pages are outside the NCD core: approve or keep isolated?"
+ ],
+ "how_to_record_a_decision": "POST /api/v1/admin/knowledge/documents/<document_id>/review with {decision: approve|reject, notes} as a signed-in clinician; the reviewer and time are recorded by the server and audited. Nothing in this package is an approval."
+}

@@ -1,0 +1,1626 @@
+{
+ "specialty": "nephrology",
+ "categories": [
+  "kidney_health"
+ ],
+ "review_status": "pending_review",
+ "reviewer": null,
+ "sources": [
+  {
+   "doc_key": "cdc/kidney-disease-about",
+   "source_id": "cdc_kidney_disease_about",
+   "title": "Chronic Kidney Disease Basics",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/kidney-disease/about/index.html",
+   "publication_date": "2023-11-30",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_kidney_disease"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Chronic Kidney Disease Basics",
+     "text": "More than 1 in 7 American adults has chronic kidney disease (CKD), and as many as 9 in 10 don't know they have it.\nSpecific blood and urine tests are needed to check for CKD.\nCKD can be treated (the earlier treatment starts the better)."
+    },
+    {
+     "section": "Your hard-working kidneys",
+     "text": "Your kidneys, each just the size of a computer mouse, filter all the blood in your body every 30 minutes. They work hard to remove wastes, toxins, and excess fluid. They also:\nHelp control blood pressure.\nSignal the body to make red blood cells.\nHelp keep your bones healthy.\nRegulate blood chemicals that are essential to life.\nKidneys that function properly are critical for maintaining good health."
+    },
+    {
+     "section": "CKD",
+     "text": "CKD is a condition in which the kidneys are damaged and can't filter blood as well as they should. Because of this, excess fluid and waste remain in the body and may cause health problems such as heart disease.\nOther health problems related to CKD include:\nAnemia or low number of red blood cells.\nIncreased occurrence of infections.\nLow calcium levels, high potassium levels, and high phosphorus levels in the blood.\nLo…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/kidney-disease-risk-factors",
+   "source_id": "cdc_kidney_disease_risk_factors",
+   "title": "Risk Factors for Chronic Kidney Disease",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/kidney-disease/risk-factors/index.html",
+   "publication_date": "2023-11-29",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_kidney_disease"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Risk Factors for Chronic Kidney Disease",
+     "text": "Approximately 1 in 3 adults with diabetes has chronic kidney disease (CKD).\nAbout 1 in 5 adults with high blood pressure has CKD.\nAdults with heart failure also have a higher risk of CKD."
+    },
+    {
+     "section": "Diabetes",
+     "text": "CKD is common in people with diabetes. Approximately 1 in 3 adults with diabetes has CKD.\nEach kidney is made up of millions of tiny filters called nephrons. High blood sugar from diabetes can damage blood vessels in the kidneys and nephrons so they don't work well."
+    },
+    {
+     "section": "High blood pressure",
+     "text": "Approximately 1 in 5 adults with high blood pressure has CKD. High blood pressure can make blood vessels narrower, reducing blood flow. Over time, blood vessels throughout the body weaken, including in the kidneys.\nDamaged blood vessels in the kidneys may no longer work properly. When this happens, the kidneys can't remove all wastes and extra fluid from your body. Extra fluid can raise your blood pressure even more.…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/kidney-disease-testing",
+   "source_id": "cdc_kidney_disease_testing",
+   "title": "Testing for Chronic Kidney Disease",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/kidney-disease/testing/index.html",
+   "publication_date": "2023-11-29",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_kidney_disease",
+    "egfr",
+    "uacr"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Testing for Chronic Kidney Disease",
+     "text": "If you have diabetes or high blood pressure, you have a higher risk for chronic kidney disease (CKD).\nHaving your kidneys checked regularly gives you the best chance for finding and treating CKD early.\nLearn about kidney testing and what your results could mean."
+    },
+    {
+     "section": "CKD and kidney testing",
+     "text": "CKD happens when your kidneys become damaged over time and can't filter your blood as well. Diabetes is a leading cause of CKD, and there are often no symptoms until your kidneys are badly damaged.\nIf you find and treat kidney disease early, you may be able to manage CKD and prevent other health complications. But the only way to know how well your kidneys are working is to get tested."
+    },
+    {
+     "section": "Urine tests",
+     "text": "One of the earliest signs of kidney disease is when protein leaks into your urine (proteinuria). Urine testing can check for this. There are two types of urine tests that can check your protein levels.\nDipstick urine test. A dipstick is a chemically treated paper placed in your urine sample. It changes color if your levels are above normal. This test is often done as part of overall urine testing. It can also be done…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/chronickidneydisease",
+   "source_id": "medlineplus_topic_chronickidneydisease",
+   "title": "Chronic Kidney Disease",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/chronickidneydisease.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_kidney_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "You have two kidneys, each about the size of your fist. Their main job is to filter your blood. They remove wastes and extra water, which become urine. They also keep the body's chemicals balanced, help control blood pressure, and make hormones.\nChronic kidney disease (CKD) means that your kidneys are damaged and can't filter blood as they should. This damage can cause wastes to build up in your body. It can also cau…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/dialysis",
+   "source_id": "medlineplus_topic_dialysis",
+   "title": "Dialysis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/dialysis.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "dialysis",
+    "kidney_failure"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "When your kidneys are healthy, they clean your blood. They also make hormones that keep your bones strong and your blood healthy. When your kidneys fail, you need treatment to replace the work your kidneys used to do. Unless you have a kidney transplant, you will need a treatment called dialysis.\nThere are two main types of dialysis. Both types filter your blood to rid your body of harmful wastes, extra salt, and wat…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/kidneydiseases",
+   "source_id": "medlineplus_topic_kidneydiseases",
+   "title": "Kidney Diseases",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/kidneydiseases.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "You have two kidneys, each about the size of your fist. They are near the middle of your back, just below the rib cage. Inside each kidney there are about a million tiny structures called nephrons. They filter your blood. They remove wastes and extra water, which become urine. The urine flows through tubes called ureters. It goes to your bladder, which stores the urine until you go to the bathroom.\nMost kidney diseas…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/kidneyfailure",
+   "source_id": "medlineplus_topic_kidneyfailure",
+   "title": "Kidney Failure",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/kidneyfailure.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_failure",
+    "chronic_kidney_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Healthy kidneys clean your blood by removing excess fluid, minerals, and wastes. They also make hormones that keep your bones strong and your blood healthy. But if the kidneys are damaged, they don't work properly. Harmful wastes can build up in your body. Your blood pressure may rise. Your body may retain excess fluid and not make enough red blood cells. This is called kidney failure.\nIf your kidneys fail, you need …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/kidneystones",
+   "source_id": "medlineplus_topic_kidneystones",
+   "title": "Kidney Stones",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/kidneystones.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_stones"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "A kidney stone is a solid piece of material that forms in the kidney from substances in the urine. It may be as small as a grain of sand or as large as a pearl. Most kidney stones pass out of the body without help from a doctor. But sometimes a stone will not go away. It may get stuck in the urinary tract, block the flow of urine and cause great pain.\nThe following may be signs of kidney stones that need a doctor's h…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/kidneytransplantation",
+   "source_id": "medlineplus_topic_kidneytransplantation",
+   "title": "Kidney Transplantation",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/kidneytransplantation.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_transplant",
+    "kidney_failure"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "A kidney transplant is an operation that places a healthy kidney in your body. The transplanted kidney takes over the work of the two kidneys that failed, so you no longer need dialysis.\nDuring a transplant, the surgeon places the new kidney in your lower abdomen and connects the artery and vein of the new kidney to your artery and vein. Often, the new kidney will start making urine as soon as your blood starts flowi…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/anemia",
+   "source_id": "niddk_kidney_disease_anemia",
+   "title": "Anemia in Chronic Kidney Disease",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/anemia",
+   "publication_date": "2018-11-27",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_kidney_disease",
+    "anemia"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Anemia in Chronic Kidney Disease",
+     "text": "On this page:\nWhat is anemia?\nHow is anemia related to chronic kidney disease?\nDoes anemia in CKD have another name?\nHow common is anemia in CKD?\nWho is more likely to have anemia in CKD?\nWhat are the complications of anemia in someone with CKD?\nWhat are the symptoms of anemia in someone with CKD?\nSeek care right away\nWhat causes anemia in CKD?\nHow do health care professionals diagnose anemia in CKD?\nHow do health ca…"
+    },
+    {
+     "section": "What is anemia?",
+     "text": "Anemia is a condition in which your blood has a lower-than-normal amount of red blood cells or hemoglobin. Hemoglobin is the iron-rich protein that allows red blood cells to carry oxygen from your lungs to the rest of your body. With fewer red blood cells or less hemoglobin, your tissues and organs—such as your heart and brain—may not get enough oxygen to work properly."
+    },
+    {
+     "section": "How is anemia related to chronic kidney disease?",
+     "text": "Anemia is a common complication of chronic kidney disease (CKD). CKD means your kidneys are damaged and can’t filter blood the way they should. This damage can cause wastes and fluid to build up in your body. CKD can also cause other health problems.\nAnemia is less common in early kidney disease, and it often gets worse as kidney disease progresses and more kidney function is lost."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/chronic-kidney-disease-ckd/causes",
+   "source_id": "niddk_kidney_disease_chronic_kidney_disease_ckd_causes",
+   "title": "Causes of Chronic Kidney Disease in Adults",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/causes",
+   "publication_date": "2025-02",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_kidney_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What are the most common causes of CKD in adults?",
+     "text": "The most common causes of chronic kidney disease (CKD) in adults are diabetes and high blood pressure."
+    },
+    {
+     "section": "Diabetes",
+     "text": "High blood glucose levels, also called blood sugar levels, can damage your kidneys’ filters. Over time, your kidneys can become so damaged that they no longer do a good job filtering waste and extra fluid from your blood. Damaged kidneys can allow proteins your body needs to pass out of your blood and into your urine.\nKidney disease caused by diabetes is called diabetic kidney disease."
+    },
+    {
+     "section": "High blood pressure",
+     "text": "High blood pressure can damage blood vessels and other parts of the filtering system in the kidneys. If these parts of the kidneys’ filtering system are damaged, your kidneys may not work as well to remove waste and extra fluid from your body. Extra fluid in your body can raise your blood pressure even more, creating a dangerous cycle.\nThe causes of kidney disease in children are different than in adults. Learn more.…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease",
+   "source_id": "niddk_kidney_disease_chronic_kidney_disease_ckd_healthy_eating_adults_chroni",
+   "title": "Healthy Eating for Adults with Chronic Kidney Disease",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease",
+   "publication_date": "2025-01",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_kidney_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Healthy Eating for Adults with Chronic Kidney Disease",
+     "text": "In this section:\nWhy is healthy eating important for adults with CKD?\nWhat aspects of nutrition are important for adults with CKD?\nHow can I eat healthy with CKD?\nWhat is medical nutrition therapy?\nClinical Trials for Healthy Eating for Adults with CKD"
+    },
+    {
+     "section": "Why is healthy eating important for adults with CKD?",
+     "text": "Healthy kidneys balance salts and minerals in the blood. When you have chronic kidney disease (CKD), the kidneys can’t filter your blood the way they should. What you eat and drink can help your kidneys maintain a healthy balance of salts and minerals in your body and help you feel better.\nChoosing healthy foods and beverages—and avoiding foods high in sodium, potassium, and phosphorus—may prevent or delay some healt…"
+    },
+    {
+     "section": "Calories",
+     "text": "The foods and beverages you eat and drink give your body energy. The energy is measured in calories. If you consume fewer calories than your body uses, you may lose weight. Losing too much weight can make you sicker."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/chronic-kidney-disease-ckd/managing",
+   "source_id": "niddk_kidney_disease_chronic_kidney_disease_ckd_managing",
+   "title": "Managing Chronic Kidney Disease",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/managing",
+   "publication_date": "2016-10",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_kidney_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Managing Chronic Kidney Disease",
+     "text": "If you have chronic kidney disease (CKD), you can take steps to protect your kidneys from more damage.\nThe sooner you know you have kidney disease, the better. The steps you take to protect your kidneys from damage also may help prevent heart disease—and improve your health overall. Making these changes when you have no symptoms may be hard, but it’s worthwhile."
+    },
+    {
+     "section": "Control your blood pressure",
+     "text": "The most important step you can take to treat kidney disease is to control your blood pressure. High blood pressure can damage your kidneys. You can protect your kidneys by keeping your blood pressure at or less than the goal set by your health care provider. For most people, the blood pressure goal is less than 140/90 mm Hg.\nWork with your health care provider to develop a plan to meet your blood pressure goals. Ste…"
+    },
+    {
+     "section": "Meet your blood glucose goal if you have diabetes",
+     "text": "To reach your blood glucose goal, check your blood glucose level regularly. Use the results to guide decisions about food, physical activity, and medicines. Ask your health care provider how often you should check your blood glucose level.\nYour health care provider will also test your A1C. The A1C is a blood test that measures your average blood glucose level over the past 3 months. This test is different from the bl…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/chronic-kidney-disease-ckd/prevention",
+   "source_id": "niddk_kidney_disease_chronic_kidney_disease_ckd_prevention",
+   "title": "Preventing Chronic Kidney Disease",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/prevention",
+   "publication_date": "2016-10",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_kidney_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Preventing Chronic Kidney Disease",
+     "text": "You are more likely to develop kidney disease if you have\ndiabetes\nhigh blood pressure\nheart disease\na family history of kidney failure"
+    },
+    {
+     "section": "What can I do to keep my kidneys healthy?",
+     "text": "You can protect your kidneys by preventing or managing health conditions that cause kidney damage, such as diabetes and high blood pressure. The steps described below may help keep your whole body healthy, including your kidneys.\nDuring your next medical visit, you may want to ask your health care provider about your kidney health. Early kidney disease may not have any symptoms, so getting tested may be the only way …"
+    },
+    {
+     "section": "Make healthy food choices",
+     "text": "Choose foods that are healthy for your heart and your entire body: fresh fruits, fresh or frozen vegetables, whole grains, and low-fat or fat-free dairy products. Eat healthy meals, and cut back on salt and added sugars. Aim for less than 2,300 milligrams of sodium each day. Try to have less than 10 percent of your daily calories come from added sugars.\nTips for making healthy food choices\nCook with a mix of spices i…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/chronic-kidney-disease-ckd/tests-diagnosis",
+   "source_id": "niddk_kidney_disease_chronic_kidney_disease_ckd_tests_diagnosis",
+   "title": "Chronic Kidney Disease Tests & Diagnosis",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/tests-diagnosis",
+   "publication_date": "2016-10",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_kidney_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How can I tell if I have kidney disease?",
+     "text": "Early kidney disease usually doesn’t have any symptoms. Testing is the only way to know how well your kidneys are working. Get checked for kidney disease if you have\ndiabetes\nhigh blood pressure\nheart disease\na family history of kidney failure\nIf you have diabetes, get checked every year. If you have high blood pressure, heart disease, or a family history of kidney failure, talk with your health care provider about h…"
+    },
+    {
+     "section": "What tests do doctors use to diagnose and monitor kidney disease?",
+     "text": "To check for kidney disease, health care providers use\na blood test that checks how well your kidneys are filtering your blood, called GFR. GFR stands for glomerular filtration rate.\na urine test to check for albumin. Albumin is a protein that can pass into the urine when the kidneys are damaged.\nIf you have kidney disease, your health care provider will use the same two tests to help monitor your kidney disease and …"
+    },
+    {
+     "section": "Blood test for GFR",
+     "text": "Your health care provider will use a blood test to check your kidney function. The results of the test mean the following:\na GFR of 60 or more is in the normal range. Ask your health care provider when your GFR should be checked again.\na GFR of less than 60 may mean you have kidney disease. Talk with your health care provider about how to keep your kidney health at this level.\na GFR of 15 or less is called kidney fai…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/chronic-kidney-disease-ckd/what-if-my-kidneys-fail",
+   "source_id": "niddk_kidney_disease_chronic_kidney_disease_ckd_what_if_my_kidneys_fail",
+   "title": "What If My Kidneys Fail?",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/what-if-my-kidneys-fail",
+   "publication_date": "2016-10",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_kidney_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What If My Kidneys Fail?",
+     "text": "Some people live with kidney disease for years and are able to maintain kidney function. Others progress quickly to kidney failure.\nKidney failure means that your kidneys have lost most of their ability to function—less than 15 percent of normal kidney function. If your kidney function drops to this level, you may have symptoms from the buildup of waste products and extra water in your body.\nTo replace your lost kidn…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/chronic-kidney-disease-ckd/what-is-chronic-kidney-disease",
+   "source_id": "niddk_kidney_disease_chronic_kidney_disease_ckd_what_is_chronic_kidney_disea",
+   "title": "What Is Chronic Kidney Disease in Adults?",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/what-is-chronic-kidney-disease",
+   "publication_date": "2025-02",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_kidney_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is Chronic Kidney Disease in Adults?",
+     "text": "In this section:\nHow common is CKD in adults?\nWhich adults are more likely to develop CKD?\nWhat are the complications of CKD in adults?\nWhat are the symptoms of CKD in adults?\nClinical Trials for CKD in Adults\nChronic kidney disease (CKD) is a condition in which your kidneys are damaged or have a problem with their structure that prevents them from filtering blood the way they should. As a result, waste and extra flu…"
+    },
+    {
+     "section": "How common is CKD in adults?",
+     "text": "CKD is common among adults in the United States. Researchers estimate more than 35 million U.S. adults—more than 1 in every 7 adults—have CKD.1"
+    },
+    {
+     "section": "Which adults are more likely to develop CKD?",
+     "text": "You are at risk for developing CKD if you have\ndiabetes\nhigh blood pressure\nheart and blood vessel disease, also called cardiovascular disease\nfamily history of kidney disease\nYour risk for developing CKD increases with age.1 Also, the longer you’ve had diabetes, high blood pressure, or heart and blood vessel disease, the more likely you are to develop CKD.\nTalk with family members who may be at risk for kidney disea…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/high-blood-pressure",
+   "source_id": "niddk_kidney_disease_high_blood_pressure",
+   "title": "High Blood Pressure & Kidney Disease",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/high-blood-pressure",
+   "publication_date": "2020-02-25",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_kidney_disease",
+    "hypertension"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "High Blood Pressure & Kidney Disease",
+     "text": "On this page:\nWhat is high blood pressure?\nWhat are the kidneys and what do they do?\nHow does high blood pressure affect the kidneys?\nHow common are high blood pressure and kidney disease?\nWho is more likely to have high blood pressure or kidney disease?\nWhat are the symptoms of high blood pressure and kidney disease?\nHow do health care professionals diagnose high blood pressure and kidney disease?\nHow can I prevent …"
+    },
+    {
+     "section": "What is high blood pressure?",
+     "text": "Blood pressure is the force of blood pushing against blood vessel walls as your heart pumps out blood. High blood pressure, also called hypertension, is an increase in the amount of force that blood places on blood vessels as it moves through the body."
+    },
+    {
+     "section": "What are the kidneys and what do they do?",
+     "text": "Healthy kidneys filter about a half cup of blood every minute, removing wastes and extra water to make urine. The urine flows from each kidney to the bladder through a pair of thin tubes called ureters, one on each side of your bladder. Your bladder stores urine. Your kidneys, ureters, and bladder are part of your urinary tract system."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/high-blood-pressure/diabete-hypertension",
+   "source_id": "niddk_kidney_disease_high_blood_pressure_diabete_hypertension",
+   "title": "Pour les personnes atteintes de diabète ou d’hypertension artérielle",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/high-blood-pressure/diabete-hypertension",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_kidney_disease",
+    "hypertension"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Lors de votre prochaine visite de soins de santé, assurez-vous d’apprend",
+     "text": "Votre pression artérielle\nVotre DFG\nLa quantité d’albumine dans votre urine\nVotre taux de glycémie"
+    },
+    {
+     "section": "Pourquoi devrais-je être examiné(e) pour détecter une éventuelle maladie rénale?",
+     "text": "Le diabète et l’hypertension artérielle peuvent endommager les reins et provoquer des maladies du rein. Si vous êtes atteint de l’une de ces maladies, vous devez prévenir toute maladie du rein. Voici quelques autres raisons de vous faire examiner:\nLa maladie rénale, aux premiers stades de son évolution, ne présente aucun signe ou symptôme. La seule façon de savoir si vous avez une maladie du rein est de se faire exam…"
+    },
+    {
+     "section": "Comment vais-je être examiné(e) pour détecter une maladie rénale?",
+     "text": "Deux tests sont utilisés pour vérifier l’existence de la maladie du rein:\nUn test sanguin vérifie votre DFG, qui indique l’efficacité avec laquelle vos reins effectuent le filtrage du sang. Le DFG représente le débit de filtration glomérulaire. Voir l’image ci-dessous.\nUn DFG de 60 ou plus est dans la plage normale.\nUn DFG inférieur à 60 peut signifier une maladie rénale.\nUn DFG de 15 ou moins peut signifier une défa…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/kidney-failure/choosing-treatment",
+   "source_id": "niddk_kidney_disease_kidney_failure_choosing_treatment",
+   "title": "Choosing a Treatment for Kidney Failure",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/choosing-treatment",
+   "publication_date": "2018-01",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_failure"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Choosing a Treatment for Kidney Failure",
+     "text": "In this section:\nHow soon should I start learning about what type of treatment to have?\nWhat are my treatment options for kidney failure?\nWhat are the basics about hemodialysis?\nWhat are the basics about peritoneal dialysis?\nDoes dialysis cure kidney failure?\nWhen do I have to start dialysis?\nWhat are the basics about kidney transplant?\nWhat are the basics about conservative management?\nCan I eat the same foods with …"
+    },
+    {
+     "section": "How soon should I start learning about what type of treatment to have?",
+     "text": "Start learning early about treatment options—before you need one. You’ll have time to\nlearn about the different treatment options\ntalk with other people who are living with dialysis, a transplant, or conservative management\nshare your thoughts with your family and loved ones so they can learn about your treatment choices, too\nwork with your health care team to create a kidney failure treatment plan\nprepare yourself m…"
+    },
+    {
+     "section": "What are my treatment options for kidney failure?",
+     "text": "You can choose one of three treatment options to filter your blood and take over a small part of the work your damaged kidneys can no longer do. A fourth option offers care without replacing the work of the kidneys. None of these treatments will help your kidneys get better. However, they all can help you feel better.\nHemodialysis uses a machine to move your blood through a filter outside your body, removing wastes.\n…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/kidney-failure/conservative-management",
+   "source_id": "niddk_kidney_disease_kidney_failure_conservative_management",
+   "title": "Conservative Management for Kidney Failure",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/conservative-management",
+   "publication_date": "2016-05-11",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_failure"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Conservative Management for Kidney Failure",
+     "text": "In this section:\nWhat is conservative management?\nWhat happens if I choose conservative management?\nWho chooses conservative management?\nWhat should I eat while on conservative management?\nHow will I feel?\nHow long can I live if I choose conservative management?"
+    },
+    {
+     "section": "What is conservative management?",
+     "text": "Conservative management for kidney failure means that your health care team continues your care without dialysis or a kidney transplant. The focus of care is on your quality of life and symptom control.\nYou have the right to decide how your kidney failure will be treated. You can choose conservative management instead of dialysis or transplant."
+    },
+    {
+     "section": "What are other names for conservative management?",
+     "text": "You may hear conservative management called comprehensive conservative care, supportive care, nondialytic care, and comfort care. You also might hear the term “palliative care,” which is one part of conservative management. Palliative care addresses the physical, psychological, and spiritual needs of someone with a serious illness."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/kidney-failure/eating-right",
+   "source_id": "niddk_kidney_disease_kidney_failure_eating_right",
+   "title": "Eating Right with Kidney Failure",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/eating-right",
+   "publication_date": "2018-01",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_failure"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Why should I keep track of what I eat and drink?",
+     "text": "The choices you make about what to eat and drink can help you feel better and can make your kidney failure treatments work better. Eating the right foods may give you more energy and strength.\nHealthy kidneys balance the salts and minerals—such as calcium, phosphorus, sodium, and potassium—that circulate in your blood. When you have kidney failure, what you eat and drink may help you maintain a healthy balance of sal…"
+    },
+    {
+     "section": "How can I learn what I should eat?",
+     "text": "All dialysis and transplant centers have a dietitian who can help you plan your meals. A renal dietitian has special training in counseling people with kidney failure.\nNutrition counseling from a registered dietitian to help meet your medical or health goals is called medical nutrition therapy (MNT). Medicare pays for MNT for people with kidney disease with a written referral from your doctor. If you have insurance o…"
+    },
+    {
+     "section": "What will I need to change?",
+     "text": "You will need to keep track of what you eat and drink. Changes may need to be made based on your blood test results. Nutrients are substances found in food that your body needs to function and maintain health—for example, water, sodium, protein, phosphorus, potassium, vitamins, and other minerals. Your diet can supply nutrients that are lost through treatment, or you might need to limit certain nutrients you eat that…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/kidney-failure/financial-help-treatment",
+   "source_id": "niddk_kidney_disease_kidney_failure_financial_help_treatment",
+   "title": "Financial Help for Treatment of Kidney Failure",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/financial-help-treatment",
+   "publication_date": "2020-02",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_failure"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Financial Help for Treatment of Kidney Failure",
+     "text": "In this section:\nFederal Government health insurance\nJoint federal-state programs\nOther federal programs\nOther state programs\nPrivate health insurance\nHelp for special populations\nHelp from private organizations\nHelp paying for medicines\nKey Terms\nKidney failure treatment—hemodialysis, peritoneal dialysis, and kidney transplantation—is expensive. Many people with kidney failure need help paying for their care.\nFor ma…"
+    },
+    {
+     "section": "What is Medicare?",
+     "text": "Medicare is a federal health insurance program that pays health care costs for eligible people who are\nage 65 or older\nunder age 65 with certain disabilities and those who have received Social Security Disability Insurance (SSDI) for 2 years\nof any age with end-stage renal disease (ESRD)—permanent kidney failure treated with a kidney transplant or blood-filtering treatments called dialysis"
+    },
+    {
+     "section": "How can I get Medicare for kidney failure?",
+     "text": "Visit Medicare.gov and search on “I have end-stage renal disease” to find information about whether you qualify for Medicare and how to sign up."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/kidney-failure/hemodialysis",
+   "source_id": "niddk_kidney_disease_kidney_failure_hemodialysis",
+   "title": "Hemodialysis",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/hemodialysis",
+   "publication_date": "2018-01",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_failure"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Hemodialysis",
+     "text": "In this section:\nWhat happens during hemodialysis?\nWhere can I have hemodialysis?\nHow do I prepare for hemodialysis?\nWhat changes will I have to make when I start hemodialysis?\nHow will I know if my hemodialysis is working?\nWhat are possible problems from hemodialysis?\nWhat happens if I have been on dialysis and I decide to stop?\nHemodialysis is a treatment to filter wastes and water from your blood, as your kidneys …"
+    },
+    {
+     "section": "What happens during hemodialysis?",
+     "text": "During hemodialysis, your blood goes through a filter, called a dialyzer, outside your body. A dialyzer is sometimes called an “artificial kidney.”\nAt the start of a hemodialysis treatment, a dialysis nurse or technician places two needles into your arm. You may prefer to put in your own needles after you’re trained by your health care team. A numbing cream or spray can be used if placing the needles bothers you. Eac…"
+    },
+    {
+     "section": "What happens to my blood while it’s in the filter?",
+     "text": "Blood enters at one end of the filter and is forced into many, very thin, hollow fibers. As your blood passes through the hollow fibers, dialysis solution passes in the opposite direction on the outside of the fibers. Waste products from your blood move into the dialysis solution. Filtered blood remains in the hollow fibers and returns to your body.\nYour nephrologist—a doctor who specializes in kidney problems—will p…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/kidney-failure/hemodialysis/eating-nutrition",
+   "source_id": "niddk_kidney_disease_kidney_failure_hemodialysis_eating_nutrition",
+   "title": "Eating & Nutrition for Hemodialysis",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/hemodialysis/eating-nutrition",
+   "publication_date": "2016-09",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_failure",
+    "dialysis"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Eating & Nutrition for Hemodialysis",
+     "text": "On this page:\nHow does what I eat and drink affect my hemodialysis?\nHow can I learn what I should eat?\nDo I need to watch what I eat and drink?\nWhy is it important to keep track of how much liquid I eat or drink?\nWhat foods count as liquid and why?\nWhat is my dry weight?\nWhat do I need to know about potassium?\nWhat do I need to know about phosphorus?\nWhat do I need to know about protein?\nWhat do I need to know about …"
+    },
+    {
+     "section": "How does what I eat and drink affect my hemodialysis?",
+     "text": "Your choices about what to eat and drink while on hemodialysis can make a difference in how you feel and can make your treatments work better.\nBetween dialysis treatment sessions, wastes can build up in your blood and make you sick. You can reduce waste buildup by controlling what you eat and drink. You can match what you eat and drink with what your kidney treatments remove.\nSome foods cause wastes to build up quick…"
+    },
+    {
+     "section": "How can I learn what I should eat?",
+     "text": "Your dialysis center has a renal dietitian to help you plan your meals. A renal dietitian has special training in caring for the food and nutrition needs of people with kidney disease.\nUse this information to help you learn how to eat right to feel right on hemodialysis. Read one section at a time. Then, review with your renal dietitian the sections marked “Talk with Your Renal Dietitian.”\nKeep a copy of this informa…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/kidney-failure/kidney-transplant",
+   "source_id": "niddk_kidney_disease_kidney_failure_kidney_transplant",
+   "title": "Kidney Transplant",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/kidney-transplant",
+   "publication_date": "2018-01",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_failure"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Kidney Transplant",
+     "text": "In this section:\nWhat is the process for getting a kidney transplant?\nWho is on my transplant team?\nHow will I feel after my transplant?\nHow do I know my new kidney is working?\nWhat are the possible problems after a kidney transplant?\nWhat are the symptoms of transplant rejection?\nWhat are the side effects of anti-rejection medicines?\nWhat should I eat or avoid eating with a kidney transplant?\nHow do I pay for my tra…"
+    },
+    {
+     "section": "What is the process for getting a kidney transplant?",
+     "text": "If you want a kidney transplant, the process includes these steps:\nTell your doctor or nurse you want to have a kidney transplant.\nYour doctor will refer you to a transplant center for tests to see if you’re healthy enough to receive a transplant. Living donors need to be tested to make sure they’re healthy enough to donate a kidney.\nIf you don’t have a living donor, you’ll be placed on a waiting list to receive a ki…"
+    },
+    {
+     "section": "Talk with your doctor",
+     "text": "The first step is to talk with your doctor to find out whether you’re a candidate for a transplant. If you’re on dialysis, your dialysis team will also be part of the process. If you and your doctor think a kidney transplant is right for you, your doctor will refer you to a transplant center."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/kidney-failure/peritoneal-dialysis",
+   "source_id": "niddk_kidney_disease_kidney_failure_peritoneal_dialysis",
+   "title": "Peritoneal Dialysis",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/peritoneal-dialysis",
+   "publication_date": "2018-01",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_failure"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Peritoneal Dialysis",
+     "text": "You will find information about peritoneal dialysis on this page, including answers to the following questions:\nWhat is peritoneal dialysis and how does it work?\nWhat are the types of peritoneal dialysis?\nWhere can I do peritoneal dialysis?\nHow do I prepare for peritoneal dialysis?\nHow do I perform an exchange?\nWhat changes will I have to make when I start peritoneal dialysis?\nWhat are the possible problems from peri…"
+    },
+    {
+     "section": "What is peritoneal dialysis and how does it work?",
+     "text": "Peritoneal dialysis is a treatment for kidney failure that uses the lining of your abdomen, or belly, to filter your blood inside your body. Health care providers call this lining the peritoneum.\nA few weeks before you start peritoneal dialysis, a surgeon places a soft tube, called a catheter, in your belly.\nWhen you start treatment, dialysis solution—water with salt and other additives—flows from a bag through the c…"
+    },
+    {
+     "section": "How will I feel when the dialysis solution is inside my belly?",
+     "text": "You may feel the same as usual, or you may feel full or bloated. Your belly may enlarge a little. Some people need a larger size of clothing. You shouldn’t feel any pain. Most people look and feel normal despite a belly full of solution."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/kidney-failure/what-is-kidney-failure",
+   "source_id": "niddk_kidney_disease_kidney_failure_what_is_kidney_failure",
+   "title": "What is Kidney Failure?",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/what-is-kidney-failure",
+   "publication_date": "2018-01",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_failure"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is Kidney Failure?",
+     "text": "In this section:\nWhat are the symptoms of kidney failure?\nWhat health problems can people with kidney disease develop?\nHow can I live well with kidney failure?\nCan I be active with kidney failure?\nWill kidney failure affect my sleep?\nWill kidney failure affect my sex life?\nCan I keep working with kidney failure?\nHow will kidney failure affect how I feel about my life?\nWho will be on my health care team?\nIf your kidne…"
+    },
+    {
+     "section": "What are the symptoms of kidney failure?",
+     "text": "Symptoms of kidney failure may begin so slowly that you don’t notice them right away.\nHealthy kidneys prevent the buildup of wastes and extra fluid in your body and balance the salts and minerals in your blood—such as calcium, phosphorus, sodium, and potassium. Your kidneys also make hormones that help control blood pressure, make red blood cells, and keep your bones strong.\nKidney failure means your kidneys no longe…"
+    },
+    {
+     "section": "What health problems can people with kidney disease develop?",
+     "text": "Kidney disease can lead to other health problems. Your health care team will work with you to help you avoid or manage:\nHigh blood pressure. High blood pressure can be both a cause and a result of kidney disease. High blood pressure damages your kidneys, and damaged kidneys don’t work as well to help control your blood pressure. With kidney failure, your kidneys can’t get rid of extra water. Taking in too much water …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/kidneys-how-they-work",
+   "source_id": "niddk_kidney_disease_kidneys_how_they_work",
+   "title": "Your Kidneys & How They Work",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work",
+   "publication_date": "2018-06",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_function"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Your Kidneys & How They Work",
+     "text": "On this page:\nWhy are the kidneys important?\nHow do my kidneys work?\nHow does blood flow through my kidneys?\nClinical Trials\nThe kidneys are two bean-shaped organs, each about the size of a fist. They are located just below the rib cage, one on each side of your spine.\nHealthy kidneys filter about a half cup of blood every minute, removing wastes and extra water to make urine. The urine flows from the kidneys to the …"
+    },
+    {
+     "section": "Why are the kidneys important?",
+     "text": "Your kidneys remove wastes and extra fluid from your body. Your kidneys also remove acid that is produced by the cells of your body and maintain a healthy balance of water, salts, and minerals—such as sodium, calcium, phosphorus, and potassium—in your blood.\nWithout this balance, nerves, muscles, and other tissues in your body may not work normally.\nYour kidneys also make hormones that help\ncontrol your blood pressur…"
+    },
+    {
+     "section": "How do my kidneys work?",
+     "text": "Each of your kidneys is made up of about a million filtering units called nephrons. Each nephron includes a filter, called the glomerulus, and a tubule. The nephrons work through a two-step process: the glomerulus filters your blood, and the tubule returns needed substances to your blood and removes wastes.\nEach nephron has a glomerulus to filter your blood and a tubule that returns needed substances to your blood an…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/kidney-disease/mineral-bone-disorder",
+   "source_id": "niddk_kidney_disease_mineral_bone_disorder",
+   "title": "Mineral & Bone Disorder in Chronic Kidney Disease",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/mineral-bone-disorder",
+   "publication_date": "2021-11",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_kidney_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Mineral & Bone Disorder in Chronic Kidney Disease",
+     "text": "On this page:\nWhat is mineral and bone disorder in chronic kidney disease (CKD)?\nWhat causes mineral and bone disorder?\nHow common is mineral and bone disorder?\nWho is more likely to have mineral and bone disorder?\nWhat are the complications of mineral and bone disorder?\nWhat are the symptoms of mineral and bone disorder?\nHow do health care professionals diagnose mineral and bone disorder?\nHow do health care professi…"
+    },
+    {
+     "section": "What is mineral and bone disorder in chronic kidney disease (CKD)?",
+     "text": "Mineral and bone disorder in chronic kidney disease (CKD) is a disorder that can affect the bones, heart, and blood vessels of a person with CKD. Mineral and bone disease occurs when kidneys damaged by CKD can’t filter blood and regulate hormones the way they should. The hormone levels and levels of minerals, such as calcium and phosphorus, then become imbalanced, leading to damage."
+    },
+    {
+     "section": "Does mineral and bone disorder have other names?",
+     "text": "Mineral and bone disorder in CKD is also called CKD Mineral and Bone Disorder, or CKD-MBD.\nThe bone disease component of mineral and bone disorder is called renal osteodystrophy."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/urologic-diseases/kidney-stones/definition-facts",
+   "source_id": "niddk_urologic_diseases_kidney_stones_definition_facts",
+   "title": "Definition & Facts for Kidney Stones",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/definition-facts",
+   "publication_date": "2017-05",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_stones"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Definition & Facts for Kidney Stones",
+     "text": "In this section:\nWhat are kidney stones?\nDo kidney stones have another name?\nWhat type of kidney stones do I have?\nHow common are kidney stones?\nWho is more likely to develop kidney stones?\nWhat are the complications of kidney stones?"
+    },
+    {
+     "section": "What are kidney stones?",
+     "text": "Kidney stones are hard, pebble-like pieces of material that form in one or both of your kidneys when high levels of certain minerals are in your urine. Kidney stones rarely cause permanent damage if treated by a health care professional.\nKidney stones vary in size and shape. They may be as small as a grain of sand or as large as a pea. Rarely, some kidney stones are as big as golf balls. Kidney stones may be smooth o…"
+    },
+    {
+     "section": "Do kidney stones have another name?",
+     "text": "The scientific name for a kidney stone is renal calculus or nephrolith. You may hear health care professionals call this condition nephrolithiasis, urolithiasis, or urinary stones."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/urologic-diseases/kidney-stones/diagnosis",
+   "source_id": "niddk_urologic_diseases_kidney_stones_diagnosis",
+   "title": "Diagnosis of Kidney Stones",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/diagnosis",
+   "publication_date": "2017-05",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_stones"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How do health care professionals diagnose kidney stones?",
+     "text": "Health care professionals use your medical history, a physical exam, and lab and imaging tests to diagnose kidney stones.\nA health care professional will ask if you have a history of health conditions that make you more likely to develop kidney stones. The health care professional also may ask if you have a family history of kidney stones and about what you typically eat. During a physical exam, the health care profe…"
+    },
+    {
+     "section": "What tests do health care professionals use to diagnose kidney stones?",
+     "text": "Health care professionals may use lab or imaging tests to diagnose kidney stones."
+    },
+    {
+     "section": "Lab tests",
+     "text": "Urine tests can show whether your urine contains high levels of minerals that form kidney stones. Urine and blood tests can also help a health care professional find out what type of kidney stones you have.\nUrinalysis. Urinalysis involves a health care professional testing your urine sample. You will collect a urine sample at a doctor’s office or at a lab, and a health care professional will test the sample. Urinalys…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/urologic-diseases/kidney-stones/eating-diet-nutrition",
+   "source_id": "niddk_urologic_diseases_kidney_stones_eating_diet_nutrition",
+   "title": "Eating, Diet, & Nutrition for Kidney Stones",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition",
+   "publication_date": "2017-05",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_stones"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Can I help prevent kidney stones by changing what I eat or drink?",
+     "text": "Drinking enough liquid, mainly water, is the most important thing you can do to prevent kidney stones. Unless you have kidney failure, many health care professionals recommend that you drink six to eight, 8-ounce glasses a day. Talk with a health care professional about how much liquid you should drink.\nStudies have shown that the Dietary Approaches to Stop Hypertension (DASH) diet can reduce the risk of kidney stone…"
+    },
+    {
+     "section": "Does the type of kidney stone I had affect food choices I should make?",
+     "text": "Yes. If you have already had kidney stones, ask your health care professional which type of kidney stone you had. Based on the type of kidney stone you had, you may be able to prevent kidney stones by making changes in how much sodium, animal protein, calcium, or oxalate is in the food you eat.\nYou may need to change what you eat and drink for these types of kidney stones:\nCalcium Oxalate Stones\nCalcium Phosphate Sto…"
+    },
+    {
+     "section": "Calcium Oxalate Stones",
+     "text": "Reduce oxalate\nIf you’ve had calcium oxalate stones, you may want to avoid these foods to help reduce the amount of oxalate in your urine:\nnuts and nut products\npeanuts—which are legumes, not nuts, and are high in oxalate\nrhubarb\nspinach\nwheat bran\nTalk with a health care professional about other food sources of oxalate and how much oxalate should be in what you eat.\nReduce sodium\nYour chance of developing kidney sto…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/urologic-diseases/kidney-stones/symptoms-causes",
+   "source_id": "niddk_urologic_diseases_kidney_stones_symptoms_causes",
+   "title": "Symptoms & Causes of Kidney Stones",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/symptoms-causes",
+   "publication_date": "2017-05",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_stones"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What are the symptoms of kidney stones?",
+     "text": "Symptoms of kidney stones include\nsharp pains in your back, side, lower abdomen, or groin\npink, red, or brown blood in your urine, also called hematuria\na constant need to urinate\npain while urinating\ninability to urinate or can only urinate a small amount\ncloudy or bad-smelling urine\nSee a health care professional right away if you have any of these symptoms. These symptoms may mean you have a kidney stone or a more…"
+    },
+    {
+     "section": "What causes kidney stones?",
+     "text": "Kidney stones are caused by high levels of calcium, oxalate, and phosphorus in the urine. These minerals are normally found in urine and do not cause problems at low levels.\nCertain foods may increase the chances of having a kidney stone in people who are more likely to develop them."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/urologic-diseases/kidney-stones/treatment",
+   "source_id": "niddk_urologic_diseases_kidney_stones_treatment",
+   "title": "Treatment for Kidney Stones",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/treatment",
+   "publication_date": "2017-05",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_stones"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How do health care professionals treat kidney stones?",
+     "text": "Health care professionals usually treat kidney stones based on their size, location, and what type they are.\nSmall kidney stones may pass through your urinary tract without treatment. If you’re able to pass a kidney stone, a health care professional may ask you to catch the kidney stone in a special container. A health care professional will send the kidney stone to a lab to find out what type it is. A health care pr…"
+    },
+    {
+     "section": "Kidney stone removal",
+     "text": "A urologist can remove the kidney stone or break it into small pieces with the following treatments:\nShock wave lithotripsy. The doctor can use shock wave lithotripsy to blast the kidney stone into small pieces. The smaller pieces of the kidney stone then pass through your urinary tract. A doctor can give you anesthesia during this outpatient procedure.\nCystoscopy and ureteroscopy. During cystoscopy, the doctor uses …"
+    },
+    {
+     "section": "How can I prevent kidney stones?",
+     "text": "To help prevent future kidney stones, you also need to know what caused your previous kidney stones. Once you know what type of kidney stone you had, a health care professional can help you make changes to your eating, diet, and nutrition to prevent future kidney stones."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc3848478",
+   "source_id": "pubmed_23714169",
+   "title": "Epidemiology and risk factors of chronic kidney disease in India - results from the SEEK (Screening and Early Evaluation of Kidney Disease) study",
+   "organization": "BMC nephrology",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3848478/",
+   "publication_date": "2013-05",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "chronic_kidney_disease",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "CKD epidemiology and risk factors in India (SEEK study).",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: There is a rising incidence of chronic kidney disease that is likely to pose major problems for both healthcare and the economy in future years. In India, it has been recently estimated that the age-adjusted incidence rate of ESRD to be 229 per million population (pmp), and >100,000 new patients enter renal replacement programs annually.\nMethods: We cross-sectionally screened 6120 Indian subjects from 13 …"
+    },
+    {
+     "section": "Background",
+     "text": "Chronic kidney disease (CKD) is emerging to be an important chronic disease globally [ ]. One reason is the rapidly increasing worldwide incidence of diabetes [ ] and hypertension [ , ]. In India, given its population >1 billion, the rising incidence of CKD is likely to pose major problems for both healthcare and the economy in future years. Indeed, it has been recently estimated that the age-adjusted incidence rate …"
+    },
+    {
+     "section": "Methods",
+     "text": "Thirteen academic and private medical centers in India participated in the study under the name of “Screening and Early Evaluation of Kidney disease - SEEK.” Any Indian male and female with age over 18 years are eligible to participate in the screening. It was conducted between June 2005 to May 2007, coordinated from the Brigham and Women’s Hospital in Boston, Massachusetts, a teaching affiliate of Harvard Medical Sc…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc6199753",
+   "source_id": "pubmed_30352554",
+   "title": "Prevalence of chronic kidney disease in South Asia: a systematic review",
+   "organization": "BMC nephrology",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6199753/",
+   "publication_date": "2018-10",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "south_asia"
+   ],
+   "topics": [
+    "chronic_kidney_disease",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Prevalence of CKD in South Asia.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Chronic kidney disease (CKD) is becoming a major public health problem around the world. But the prevalence has not been reported in South Asian region as a whole. This study aimed to systematically review the existing data from population based studies in this region to bridge this gap.\nMethods: Articles published and reported prevalence of CKD according to K/DOQI practice guideline in eight South Asian …"
+    },
+    {
+     "section": "Background",
+     "text": "Globally, Chronic Kidney Disease (CKD) is one of the leading causes of death and disability. In 1990, CKD was the 27th leading cause of death which rose up and became 18th leading cause of death in 2010 [ ]. In 2013, around 1 million people died because of CKD related cause [ ]. Despite of being a global concern, CKD disproportionately affects the people from developing countries. A systematic review, conducted in 20…"
+    },
+    {
+     "section": "Methods / Search strategy",
+     "text": "We conducted a systematic review of relevant existing literatures from South Asian countries using PRISMA guideline [ ]. Two researchers separately searched the potential literatures in PubMed, Google Scholar, and POPLINE. In addition, they searched national online journal for India, Pakistan, Bangladesh, Nepal, and Sri Lanka. However, no national online journal was available for Bhutan, Maldives and Afghanistan. Dur…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc6429742",
+   "source_id": "pubmed_30850400",
+   "title": "Prevalence of and risk factors for chronic kidney disease of unknown aetiology in India: secondary data analysis of three population-based cross-sectional studies",
+   "organization": "BMJ open",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6429742/",
+   "publication_date": "2019-03",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "chronic_kidney_disease",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "CKD of unknown aetiology in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Objectives: To assess whether chronic kidney disease of unknown aetiology (CKDu) is present in India and to identify risk factors for it using population-based data and standardised methods.\nDesign: Secondary data analysis of three population-based cross-sectional studies conducted between 2010 and 2014.\nSetting: Urban and rural areas of Northern India (states of Delhi and Haryana) and Southern India (states of Tamil…"
+    },
+    {
+     "section": "Introduction",
+     "text": "High prevalence of chronic kidney disease of unknown aetiology (CKDu) has mainly been reported in the last decades among the working age populations of agricultural communities of tropical/subtropical regions, specifically in Central America and Sri Lanka. In Nicaragua and El Salvador, the estimated prevalence of estimated glomerular filtration rate (eGFR; the clinical measure of kidney function) below 60 mL/min per …"
+    },
+    {
+     "section": "Methods / Study population",
+     "text": "We used cross-sectional data from three population-based studies conducted in India: the ‘Centre for Cardiometabolic Risk Reduction in South Asia’ cohort study (CARRS study), the ‘Implementing a comprehensive diabetes prevention and management program’ study (UDAY study) and the ‘Prevalence of Coronary Heart Disease repeat survey’ study funded by the Indian Council of Medical Research (ICMR-CHD study). Details on stu…"
+    }
+   ],
+   "review_status": "pending_review"
+  }
+ ],
+ "source_count": 38,
+ "emergency_relevant_sources": 0,
+ "geographies": [
+  "india",
+  "south_asia",
+  "united_states"
+ ],
+ "india_specific_sources": 2,
+ "conditions": [
+  "chronic_kidney_disease",
+  "kidney_stones"
+ ],
+ "coverage_gaps": {
+  "chronic_kidney_disease": [
+   "emergency_warning_signs",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "pregnancy",
+   "prognosis_outlook",
+   "recovery_rehabilitation",
+   "risk_assessment_tools",
+   "screening",
+   "sex_specific",
+   "summary_key_points"
+  ],
+  "kidney_stones": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "india_specific_evidence",
+   "monitoring_follow_up",
+   "physical_activity",
+   "pregnancy",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "weight",
+   "when_to_see_provider"
+  ]
+ },
+ "known_conflicts_and_limits": [
+  "US federal sources (MedlinePlus, NHLBI, NIDDK, CDC, NCI) describe US practice and statistics.",
+  "Population statistics in research articles are not individual risk.",
+  "Automatic conflict notes are shown at answer time when cited sources give different figures for a similar statement (answer.evidence_notes); they are not resolved automatically."
+ ],
+ "questions_for_reviewer": [
+  "Is each passage accurate and current for general (non-personalised) health education in India?",
+  "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice and needs a visible note?",
+  "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",
+  "NIDDK CKD pages mention US dialysis financing; should those sections be excluded?"
+ ],
+ "how_to_record_a_decision": "POST /api/v1/admin/knowledge/documents/<document_id>/review with {decision: approve|reject, notes} as a signed-in clinician; the reviewer and time are recorded by the server and audited. Nothing in this package is an approval."
+}

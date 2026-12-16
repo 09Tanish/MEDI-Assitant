@@ -1,0 +1,59 @@
+{
+ "metadata": {
+  "category": "respiratory",
+  "doc_key": "nhlbi/sleep-apnea/treatment",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/sleep-apnea/treatment",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_sleep_apnea_treatment",
+   "source_sha256": "9b84d27e79d936c0a32d91d3d6504393380144e113b37d47e584d66a128713a9",
+   "topics": [
+    "sleep_apnea"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2025-01-09",
+  "source_url": "https://www.nhlbi.nih.gov/health/sleep-apnea/treatment",
+  "title": "Sleep Apnea: Treatment"
+ },
+ "sections": [
+  {
+   "heading": "Treatment",
+   "text": "If a sleep study shows that you have sleep apnea, your healthcare provider may talk to you about making lifelong healthy lifestyle changes. You may also benefit from a positive airway pressure or oral device, or other treatments to keep your airways open while you sleep."
+  },
+  {
+   "heading": "Healthy lifestyle changes",
+   "text": "Healthy lifestyle changes\nTo help treat your sleep apnea, healthy lifestyle changes can be very effective. These include getting regular physical activity, maintaining healthy sleeping habits and a healthy weight, limiting alcohol and caffeine intake, and quitting smoking. Your provider may also recommend that you sleep on your side — not on your back — as this can help keep your airway open while you sleep."
+  },
+  {
+   "heading": "Positive airway pressure (PAP)",
+   "text": "A PAP machine is the most common treatment for sleep apnea. There are different types of PAP machines. Talk to your provider about which type is most appropriate for you.\nA continuous PAP (CPAP) machine provides constant air pressure through your mouth and/or nose to keep your airways open and help you breathe during sleep.\nA bilevel PAP (BPAP) machine is like a CPAP machine, but it delivers different pressure based on whether you are inhaling or exhaling.\nAn auto-adjusting PAP (APAP) machine automatically adjusts the air pressure you receive during sleep.\nPAP machines often work best when they are paired with healthy lifestyle changes.\nSide effects may include congestion, dry eyes or mouth, nosebleeds, or a runny nose. If you experience stomach discomfort or bloating, you should stop using your PAP machine and contact your healthcare provider.\nLiving With Sleep Apnea has information about what to do if you have problems or side effects from your PAP device."
+  },
+  {
+   "heading": "Medicines",
+   "text": "The FDA recently approved a weight loss medicine for people with moderate to severe sleep apnea and obesity. This medicine is injected under the skin. If you receive this treatment, your healthcare provider will also recommend physical activity and a healthy eating plan. The medicine may cause serious side effects in some cases. Tell your provider if you have a personal or family history of depression, thyroid tumors (TOO-mer): An abnormal mass of tissue that results when cells divide more than they should or do not die when they should. Tumors may be benign (not cancerous) or malignant (cancerous). Also called neoplasm. , kidney disease, or diabetic retinopathy."
+  },
+  {
+   "heading": "Oral devices",
+   "text": "If you have sleep apnea, your provider may prescribe an oral device if you do not want to use or cannot tolerate a CPAP machine. You may be referred to a dentist or orthodontist. They will custom fit a device to your mouth so that it is comfortable and teach you how to use it for best results.\nOral devices (also called oral appliances) are placed in the mouth to prevent blocked airways while you sleep.\nThere are two types of oral devices.\nMandibular repositioning mouthpieces cover the upper and lower teeth and hold the lower jaw in place. They prevent the jaw from sliding backward and blocking the upper airway.\nTongue-retaining devices are mouthpieces that hold the tongue in a forward position to prevent it from blocking the upper airway.\nAnother type of device is used while you are awake.\nRemovable tongue muscle stimulators are mouthpieces that stimulate and tone the tongue. These are typically used once a day while you are awake. They can help prevent your tongue from falling backward and blocking the airway during sleep."
+  },
+  {
+   "heading": "Therapy for your mouth and facial muscles",
+   "text": "Exercises for your mouth and facial muscles, called orofacial therapy, may also be an effective treatment for sleep apnea in children and adults. This therapy helps to strengthen and reposition the tongue and muscles that control your lips, tongue, upper airway, and face."
+  },
+  {
+   "heading": "Surgical procedures",
+   "text": "Surgical options for sleep apnea include:\nHypoglossal nerve stimulation to stimulate the nerve under your tongue and keep your airways open. A device is implanted under the skin of your chest and connects to the nerve in your mouth.\nTonsillectomy to remove your tonsils\nSurgery to remove tissue from your mouth and throat, to help make your upper airway larger\nUpper or lower jaw advancement to move your upper jaw and lower jaw forward, to help make your upper airway larger\nWeight-loss surgery (also called bariatric surgery) if obesity contributes to your sleep apnea and other treatments do not work"
+  }
+ ]
+}

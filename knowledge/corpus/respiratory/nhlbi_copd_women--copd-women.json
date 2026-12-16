@@ -1,0 +1,47 @@
+{
+ "metadata": {
+  "category": "respiratory",
+  "doc_key": "nhlbi/copd/women",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/copd/women",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_copd_women",
+   "source_sha256": "79e8a1a28640f8fd919e497ff573874d089d1bc2d1422ec06bee93a5d7569b38",
+   "topics": [
+    "copd"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2024-10-06",
+  "source_url": "https://www.nhlbi.nih.gov/health/copd/women",
+  "title": "COPD: Women and COPD"
+ },
+ "sections": [
+  {
+   "heading": "Women and COPD",
+   "text": "Rates of COPD in all age groups under 75 are higher among women than men. COPD acts differently among women than among men."
+  },
+  {
+   "heading": "Diagnosis",
+   "text": "Women may be more likely to be diagnosed with severe COPD that develops relatively early, before 55 years old.\nMost people with COPD who never smoked are women.\nWomen who smoke the same amount as men appear to have more lung damage, and their lung function is poorer, according to some studies."
+  },
+  {
+   "heading": "Disease burden",
+   "text": "Compared with older men, older women may be more likely to experience serious symptoms of COPD, such as severe shortness of breath, even if they smoke less during their lifetime than men.\nMore women than men are hospitalized for COPD.\nWomen who have COPD tend to have more flare-ups.\nWomen with COPD are also more likely than men with COPD to struggle with anxiety and depression."
+  },
+  {
+   "heading": "Risk factors",
+   "text": "Women with insulin resistance are at higher risk of COPD.\nAlpha-1 antitrypsin (AAT) deficiency can lead to COPD in both women and men. This condition can also complicate pregnancy and birth. AAT deficiency can increase the risk of poorer lung function, including the risk of being diagnosed with COPD, before and during pregnancy. It may also raise the risk of complications such as preeclampsia, miscarriage, and preterm birth."
+  }
+ ]
+}

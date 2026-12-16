@@ -1,0 +1,45 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/heart-inflammation/treatment",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/heart-inflammation/treatment",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_heart_inflammation_treatment",
+   "source_sha256": "dfab75acbb4ec0ca2c1158bb4c1e2e5d056bc9af1609fd5e23143f9c66d8d954",
+   "topics": [
+    "myocarditis",
+    "pericarditis",
+    "endocarditis"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2023-10-10",
+  "source_url": "https://www.nhlbi.nih.gov/health/heart-inflammation/treatment",
+  "title": "Heart Inflammation: Treatment"
+ },
+ "sections": [
+  {
+   "heading": "Treatment",
+   "text": "Your healthcare provider may prescribe one or more medicines or procedures to treat heart inflammation, depending on the type and cause."
+  },
+  {
+   "heading": "Medications",
+   "text": "Antibiotics treat bacterial infections.\nAntifungal medicines treat fungal infections."
+  },
+  {
+   "heading": "Procedures",
+   "text": "Heart surgery can repair damage to valves or nearby heart tissue from endocarditis. It may involve removing infected tissues or repairing or replacing the affected valve."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "metadata": {
+  "category": "cardiac_arrest",
+  "doc_key": "nhlbi/defibrillators/how-do-defibrillators-work",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/defibrillators/how-do-defibrillators-work",
+   "flagged_sections": [
+    "How Do Defibrillators Work"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_defibrillators_how_do_defibrillators_work",
+   "source_sha256": "010f3ac62b8b82e30f9ce9d4dc84dd78a276405ce8105d5b2789c344dede8598",
+   "topics": [
+    "cardiac_arrest",
+    "defibrillator",
+    "aed"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2023-06-06",
+  "source_url": "https://www.nhlbi.nih.gov/health/defibrillators/how-do-defibrillators-work",
+  "title": "Defibrillators: How Do Defibrillators Work"
+ },
+ "sections": [
+  {
+   "heading": "How Do Defibrillators Work",
+   "text": "Defibrillators can detect sudden, dangerous heart rhythms or a cardiac arrest. If a defibrillator detects a cardiac arrest or a dangerous arrhythmia, it can send an electric charge to the heart to try to restore a normal heartbeat or rhythm.\nLearn more about the heart’s electrical system at How the Heart Works.\nImplanted or wearable cardioverter defibrillators monitor your heartbeat all the time. Some ICDs also act as pacemakers, delivering pacing therapy to help your heart beat at a normal rate and rhythm or help your heart chambers beat in sync. A healthcare provider programs the device for your condition.\nDuring office visits, your provider will “interrogate,” or check, your implanted or wearable device. A remote monitoring box in your home or a smartphone app may allow your healthcare provider to monitor your device and may alert them of shocks or pacing therapy given to your heart.\nDefibrillators have batteries that power the device, allowing it to check the heartbeat and send electrical pulses or shocks to treat the heart. Learn more about defibrillator battery life."
+  },
+  {
+   "heading": "How do AEDs work?",
+   "text": "An AED is a lightweight, battery-operated, portable device that checks the heart’s rhythm and can send a shock to the heart to restore normal rhythm. The unit tells the operator or bystander what to do. Anyone can use an AED to help someone having cardiac arrest. Experts recommend training, but it is not required.\nSticky pads with sensors, called electrodes, are attached to the chest of someone who is having cardiac arrest. The electrodes send information about the person's heart rhythm to a computer in the AED. The computer analyzes the heart rhythm to find out whether an electric shock is needed. If it is needed, the electrodes deliver one or more shocks. Learn more about using an AED to save a life.\nAEDs need regular maintenance to ensure they are ready for emergencies. Some AEDs have rechargeable batteries, but others need new batteries every few years."
+  },
+  {
+   "heading": "How do ICDs work?",
+   "text": "ICDs are implanted (placed) in the upper body through surgery. There are three main ty\npes of ICDs. Each works in a slightly different way:\nTransvenous (through a vein) ICDs have one or more leads (wires) that go from the device into the heart. They can send a strong, high-energy charge to treat dangerous arrhythmias or cardiac arrest. They can also give low-energy pacing therapy to help your heart beat at a normal rate and rhythm. Most people say they do not feel pacing therapy, but others say that it feels like their heart is fluttering. If low energy charges do not restore your normal heart rhythm, the device may switch to high-energy charges. This is called defibrillation therapy.\nSubcutaneous ICDs (SICDs) are surgically placed just under the skin on the side of your chest. They do not have leads entering the heart. SICDs can only give high-energy shocks. They do not have a pacemaker function to speed up or slow down heart rhythms.\nCardiac resynchronization therapy defibrillators (CRT-Ds) may help some people who have advanced heart failure that raises their risk of cardiac arrest. CRT-Ds have an extra heart lead so they can give three types of electrical therapy.\nLow-energy pacing keeps the heart beating at a normal rhythm.\nMedium-energy electrical pulses (cardioversion therapy) sync the pumping action of the heart’s ventricles (VEN-trih-kul): The lower chamber of the heart that pumps blood out of the heart to the lungs, the heart, or other parts of the body. The heart has a right and a left ventricle. and strengthen the heartbeat.\nHigh-energy defibrillation therapy treats cardiac arrest or dangerous arrhythmias.\nWhat does a high-energy shock feel like?\nSome say a shock feels like a kick in the chest. It might make you faint or fall down. But since people often pass out when a dangerous ventricular arrhythmia or cardiac arrest starts, they probably do not feel the device’s high-energy shocks.\nAfter defibrillation therapy, many people feel reassured that the shock kept them safe, but it can also be an upsetting experience. Most feel better soon, but others need more time to recover. Counseling and support groups can help relieve this stress."
+  },
+  {
+   "heading": "How do WCDs work?",
+   "text": "A WCD is like a vest worn under clothing next to the skin. Pads on the vest monitor your heart and can deliver high-energy charges to treat dangerous arrhythmias or cardiac arrest. The device includes a small box that records heart rhythms and contains a rechargeable battery. WCDs do not provide pacing therapy. They can only give high-energy defibrillation charges.\nIf your WCD detects a life-threatening arrhythmia, it will sound an alert. You can turn off the alert to prevent a shock if not needed. Just before the shock, the electrodes release a gel to ensure good contact with the skin. This all happens in about a minute. The device can give one or more charges to restore a normal heartbeat.\nAfter giving an electrical charge, the WCD’s sensors must be replaced. A WCD can send a record of your heart’s activity to your healthcare provider. Talk with your provider about taking care of your vest, including charging the battery.\nIt's important to always wear the device unless showering or bathing. Respond to any alerts warning of problems with the vest. Learn more about living with a WCD."
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "metadata": {
+  "category": "cardiac_arrest",
+  "doc_key": "nhlbi/defibrillators",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/defibrillators",
+   "flagged_sections": [
+    "Types of defibrillators"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_defibrillators",
+   "source_sha256": "e7a1b0891bfda5b8af3418c174387f7e4bddf7b1304c823eeecfe4e7cf5b5567",
+   "topics": [
+    "cardiac_arrest",
+    "defibrillator",
+    "aed"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2023-06-06",
+  "source_url": "https://www.nhlbi.nih.gov/health/defibrillators",
+  "title": "Defibrillators: What are Defibrillators?"
+ },
+ "sections": [
+  {
+   "heading": "What are Defibrillators?",
+   "text": "Defibrillators are devices that apply an electric charge or current to the heart to restore a normal heartbeat. If the heart rhythm stops due to cardiac arrest, also known as sudden cardiac arrest (SCA), a defibrillator may help it start beating again. A sudden cardiac arrest is fatal unless treated right away with CPR (cardiopulmonary resuscitation) and a defibrillator.\nSome implantable or wearable defibrillators can also correct certain dangerous arrhythmias, which are problems with the rate or rhythm of your heartbeat.\nHigh-risk arrhythmias\nYour healthcare provider may recommend an implanted cardioverter defibrillator (ICD) if you have a high risk arrythmia. Ventricular tachycardia (V-tach), which causes your heart to beat too rapidly, and ventricular fibrillation (V-fib), which causes the heart’s ventricles to twitch or quiver instead of pumping blood, are two dangerous arrhythmias. These arrhythmias are most likely to cause cardiac arrest.\nDefibrillators can lower the risk of sudden death among people who have a known arrhythmia or a high risk of a life-threatening arrhythmia from causes such as genetic (jeh-NEH-tik): Having to do with genes. Most genes are sequences of DNA that contain information for making specific proteins or molecules of RNA that perform important functions in a cell. The information in genes is passed from parents to children. diseases, heart failure, or a prior cardiac arrest."
+  },
+  {
+   "heading": "Types of defibrillators",
+   "text": "Defibrillators have different uses, depending on the type. Automated external defibrillators (AEDs) are found in many public spaces. They can save the lives of people who are in cardiac arrest. The unit tells the operator what to do. Even untrained people can use an AED in an emergency. Healthcare providers sometimes recommend keeping an AED at home if someone has a high risk for cardiac arrest.\nImplanted cardioverter defibrillators (ICDs) are small devices surgically placed in the chest. They are preprogramed to automatically detect cardiac arrest or a life-threatening arrhythmia. They then send a high-energy electric charge to stop the arrhythmia or restart the heart after cardiac arrest. Some ICDs also act as pacemakers by giving low-energy electrical pulses to help the heart beat at a normal rhythm. Others can send pulses of electricity to sync the rhythm of the heart’s lower chambers.\nWearable cardioverter defibrillators (WCDs) are vests with a rechargeable battery. Similar to the ICD, they automatically detect a life threatening rhythm and send an electrical charge to restore a normal rhythm. WCDs are usually for short-term use.\nIt takes time and effort to get used to living with a defibrillator. Learn about common complications and how to minimize disruption to daily activities in the living with a defibrillator section."
+  }
+ ]
+}

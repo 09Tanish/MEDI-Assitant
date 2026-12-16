@@ -1,0 +1,48 @@
+{
+ "metadata": {
+  "category": "respiratory",
+  "doc_key": "nhlbi/idiopathic-pulmonary-fibrosis/treatment",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/idiopathic-pulmonary-fibrosis/treatment",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_idiopathic_pulmonary_fibrosis_treatment",
+   "source_sha256": "2e4d455fc26ba8ec26edecd8f38f246d6a5723b754900b1a6e58d52b11b77839",
+   "topics": [
+    "pulmonary_fibrosis",
+    "interstitial_lung_disease"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-03-24",
+  "source_url": "https://www.nhlbi.nih.gov/health/idiopathic-pulmonary-fibrosis/treatment",
+  "title": "Pulmonary Fibrosis: Treatment"
+ },
+ "sections": [
+  {
+   "heading": "How is IPF treated?",
+   "text": "There is currently no cure for IPF. You may need medicines, pulmonary rehabilitation, procedures, or other treatments to slow down lung damage and help improve your quality of life."
+  },
+  {
+   "heading": "Medicines",
+   "text": "You may need the following medicines:\nNintedanib or pirfenidone can help your lungs work better. They may also help to prevent an acute exacerbation, which is an unexpected and sudden worsening of symptoms over a period of days or weeks, and may prolong survival.\nAntacids may help prevent stomach acid from getting into the lungs from reflux, making IPF worse."
+  },
+  {
+   "heading": "Other treatments",
+   "text": "You may need other treatments to treat IPF, including:\nOxygen therapy to decrease shortness of breath and improve the ability to exercise\nVentilator support to help with breathing"
+  },
+  {
+   "heading": "Surgery",
+   "text": "A lung transplant may be an option for some people who have serious IPF. The major complications of a lung transplant are infection and rejection of the new organ by the body. You will have to take medicines for the rest of your life to reduce the risk of rejection following a lung transplant."
+  }
+ ]
+}

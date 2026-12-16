@@ -1,0 +1,2683 @@
+{
+ "specialty": "oncology",
+ "categories": [
+  "cancer"
+ ],
+ "review_status": "pending_review",
+ "reviewer": null,
+ "sources": [
+  {
+   "doc_key": "cdc/breast-cancer-screening",
+   "source_id": "cdc_breast_cancer_screening",
+   "title": "Screening for Breast Cancer",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/breast-cancer/screening/index.html",
+   "publication_date": "2026-09-22",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "breast_cancer",
+    "cancer_screening"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Screening for Breast Cancer",
+     "text": "Español\nBreast cancer screening can help find breast cancer early, when it is easier to treat.\nThe U.S. Preventive Services Task Force recommends that women who are 40 to 74 years old and are at average risk for breast cancer get a mammogram every 2 years."
+    },
+    {
+     "section": "Overview",
+     "text": "Breast cancer screening means checking a woman's breasts for cancer before there are signs or symptoms of the disease. Your doctor can tell you about the best screening options for you. When you are told about the benefits and risks of screening and decide with your doctor whether screening is right for you—and if so, when to have it—this is called informed and shared decision-making.\nAlthough breast cancer screening…"
+    },
+    {
+     "section": "Screening recommendations",
+     "text": "The U.S. Preventive Services Task Force is an organization made up of doctors and disease experts who look at research and make recommendations on how doctors can help patients prevent diseases or find them early.\nThe Task Force recommends that women who are 40 to 74 years old and are at average risk for breast cancer get a mammogram every 2 years. Women should weigh the benefits and risks of screening tests (see bel…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/cervical-cancer-screening",
+   "source_id": "cdc_cervical_cancer_screening",
+   "title": "Screening for Cervical Cancer",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/cervical-cancer/screening/index.html",
+   "publication_date": "2025-02-26",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cervical_cancer",
+    "cancer_screening"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Screening for Cervical Cancer",
+     "text": "Español\nThe HPV test and the Pap test can help prevent cervical cancer or find it early.\nYou should start getting Pap tests at age 21. If you are 30 years old or older, talk to your doctor about testing options."
+    },
+    {
+     "section": "Screening tests",
+     "text": "The HPV test and the Pap test can help prevent cervical cancer or find it early.\nThe HPV test looks for the virus (human papillomavirus) that can cause cell changes on the cervix.\nThe Pap test (or Pap smear) looks for precancers, cell changes on the cervix that might become cervical cancer if they are not treated appropriately.\nBoth tests can be done in a doctor's office or clinic. During the Pap test, the doctor wil…"
+    },
+    {
+     "section": "Cindy's Story: Preventing Cervical Cancer",
+     "text": "Audio Description Low Resolution Video\nThis video tells the story of Cindy, who took action after precancerous cells were found during her routine cervical cancer screening. A 30-second version is also available: watch or download [1MB]."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/colorectal-cancer-screening",
+   "source_id": "cdc_colorectal_cancer_screening",
+   "title": "Screening for Colorectal Cancer",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/colorectal-cancer/screening/index.html",
+   "publication_date": "2026-06-17",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "colorectal_cancer",
+    "cancer_screening"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Screening for Colorectal Cancer",
+     "text": "Español\nThere are several tests, some of which can be done at home.\nMost people should begin screening for colorectal cancer at age 45."
+    },
+    {
+     "section": "Overview",
+     "text": "A screening test is used to look for a disease when a person doesn't have symptoms. When a person has symptoms, diagnostic tests are used to find out the cause of the symptoms.\nColorectal cancer almost always develops from abnormal growths in the colon or rectum, called polyps. Screening tests can find polyps so they can be removed before they turn into cancer. Screening tests can also find colorectal cancer early, w…"
+    },
+    {
+     "section": "Screening recommendations",
+     "text": "The U.S. Preventive Services Task Force (Task Force) recommends that adults age 45 to 75 be screened for colorectal cancer. The decision to be screened between ages 76 and 85 should be made on an individual basis. If you are older than 75, talk to your doctor about screening.\nYou may need to start screening earlier than 45, or get screened more often than other people, if you have:\nInflammatory bowel disease such as …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/lung-cancer-screening",
+   "source_id": "cdc_lung_cancer_screening",
+   "title": "Screening for Lung Cancer",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/lung-cancer/screening/index.html",
+   "publication_date": "2026-05-12",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "lung_cancer",
+    "cancer_screening"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Screening for Lung Cancer",
+     "text": "Español\nThe recommended screening test for lung cancer is low-dose computed tomography (also called a low-dose CT scan, or LDCT).\nLung cancer screening is recommended only for adults who are at high risk of getting lung cancer based on their smoking history and age."
+    },
+    {
+     "section": "Overview",
+     "text": "Screening means testing for a disease when there are no symptoms or history of that disease. Doctors recommend a screening test to find a disease early, when treatment may work better.\nThe recommended screening test for lung cancer is low-dose computed tomography (also called a low-dose CT scan, or LDCT). During an LDCT, you lie on a table, and an x-ray machine uses a small amount of radiation to make detailed images…"
+    },
+    {
+     "section": "Who should be screened?",
+     "text": "The U.S. Preventive Services Task Force (Task Force) recommends yearly lung cancer screening with LDCT for people who:\nHave a 20 pack-year or more smoking history, and\nSmoke now or have quit within the past 15 years, and\nAre between 50 and 80 years old.\nA pack-year is smoking an average of one pack of cigarettes per day for 1 year. For example, a person could have a 20 pack-year history by smoking one pack a day for …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/bladdercancer",
+   "source_id": "medlineplus_topic_bladdercancer",
+   "title": "Bladder Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/bladdercancer.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "bladder_cancer"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "The bladder is a hollow organ in your lower abdomen that stores urine. Bladder cancer occurs in the lining of the bladder. It is the sixth most common type of cancer in the United States.\nSymptoms include:\nBlood in your urine\nA frequent urge to urinate\nPain when you urinate\nLow back pain\nRisk factors for developing bladder cancer include smoking and exposure to certain chemicals in the workplace. People with a family…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/braintumors",
+   "source_id": "medlineplus_topic_braintumors",
+   "title": "Brain Tumors",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/braintumors.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "brain_tumors"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "A brain tumor is a growth of abnormal cells in the tissues of the brain. Brain tumors can be benign, with no cancer cells, or malignant, with cancer cells that grow quickly. Some are primary brain tumors, which start in the brain. Others are metastatic, and they start somewhere else in the body and move to the brain.\nBrain tumors can cause many symptoms. Some of the most common are:\nHeadaches, often in the morning\nNa…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/breastcancer",
+   "source_id": "medlineplus_topic_breastcancer",
+   "title": "Breast Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/breastcancer.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "breast_cancer",
+    "cancer"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is breast cancer?",
+     "text": "Breast cancer is a cancer that starts in breast tissue. It happens when cells in the breast change and grow out of control. New cells grow even when you don't need them, and old cells don't die when they should. These extra cells can form a mass called a tumor.\nSometimes the cancer does not spread any further. This is called \"in situ.\" If the cancer spreads outside the breast, the cancer is called \"invasive.\" It may …"
+    },
+    {
+     "section": "What are the types of breast cancer?",
+     "text": "There are different types of breast cancer. The types are based on which breast cells turn into cancer. The types include:\nDuctal carcinoma, which begins in the cells of the ducts. This is the most common type.\nLobular carcinoma, which begins in the lobules. It is more often found in both breasts than other types of breast cancer.\nInflammatory breast cancer, in which cancer cells block lymph vessels in the skin of th…"
+    },
+    {
+     "section": "What causes breast cancer?",
+     "text": "Breast cancer happens when there are changes in the genetic material (DNA). Often, the exact cause of these genetic changes is unknown.\nBut sometimes these genetic changes are inherited, meaning that you are born with them. Breast cancer that is caused by inherited genetic changes is called hereditary breast cancer.\nThere are also certain genetic changes that can raise your risk of breast cancer, including changes in…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/cancer",
+   "source_id": "medlineplus_topic_cancer",
+   "title": "Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/cancer.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cancer"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is cancer?",
+     "text": "Cancer is not just one disease but many diseases. Cancer begins in your cells, which are the building blocks of your body. Usually, your body forms new cells as needed, replacing old cells that die. Sometimes this process goes wrong. New cells grow even when you don't need them, and old cells don't die when they should. These extra cells can form a mass called a tumor.\nTumors can be benign or malignant. Benign tumors…"
+    },
+    {
+     "section": "What are the types of cancer?",
+     "text": "There are more than 100 different types of cancer. Cancer can start almost anywhere in your body. Most cancers are named for where they start. For example, lung cancer starts in the lung, and breast cancer starts in the breast.\nCancer may also be described by the type of cell that formed it, such as sarcoma if cancer begins in your bone and soft tissue. Carcinoma is the most common type of cancer. It is formed by epi…"
+    },
+    {
+     "section": "How does cancer develop?",
+     "text": "Cancer is a genetic disease. That means changes in your genes cause it. Changes in your genes are also called gene variants or mutations. Genes are parts of DNA in your cells that you inherit from your parents. However, only some cancers are caused by genes passed down from your parents.\nGenetic changes can occur to your genes over your lifetime that affect how your cells function. Usually, your body gets rid of dama…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/cervicalcancer",
+   "source_id": "medlineplus_topic_cervicalcancer",
+   "title": "Cervical Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/cervicalcancer.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cervical_cancer",
+    "cancer"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is cervical cancer?",
+     "text": "Cervical cancer is cancer that starts in the cells of the cervix. The cervix is part of the female reproductive system. It is the lower, narrow end of the uterus (womb), which opens into the vagina (birth canal).\nCervical cancer usually develops slowly. Before cervical cells become cancer, they start to look abnormal. These cells are called \"precancers.\" If they aren't destroyed or removed, they may become cancer cel…"
+    },
+    {
+     "section": "What causes cervical cancer?",
+     "text": "Almost all cervical cancers are caused by a long-lasting infection with a virus called human papillomavirus (HPV). There are many types of HPV. The types that cause cancer are called \"high-risk HPV.\" High-risk HPV is very common. It can be passed from one person to another through close skin-to-skin touching, usually during vaginal, anal, or oral sex. Most people who are infected have no symptoms and don't know they …"
+    },
+    {
+     "section": "Who is more likely to develop cervical cancer?",
+     "text": "Cervical cancer is most common in people over age 30. If you have a high-risk HPV infection in your cervix, you're more likely to develop cervical cancer if you:\nHave a weakened immune system because you:\nHave a disease that harms your immune system, such as HIV\nTake medicine to control your immune system, such as certain medicines to treat cancer or autoimmune diseases\nSmoke tobacco or breathe secondhand smoke.\nUse …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/colorectalcancer",
+   "source_id": "medlineplus_topic_colorectalcancer",
+   "title": "Colorectal Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/colorectalcancer.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "colorectal_cancer",
+    "cancer"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is colorectal cancer?",
+     "text": "Colorectal cancer is cancer that develops in the tissues of the colon or rectum. Your colon and rectum are part of your digestive system:\nYour colon is the first and longest part of your large intestine. It absorbs water and some nutrients from foods. It also changes the leftover waste products into stool (poop).\nYour rectum is the lower part of your large intestine. It's where your body stores stool.\nCancer that beg…"
+    },
+    {
+     "section": "What causes colorectal cancer?",
+     "text": "Colorectal cancer happens when there are changes in your genetic material (DNA). These changes are also called mutations or variants. Often, the genetic changes that lead to colorectal cancer happen during your lifetime and the exact cause is unknown. But certain genetic changes that raise your risk for colorectal cancer are inherited, meaning that you are born with them.\nBesides genetics, other factors, including yo…"
+    },
+    {
+     "section": "Who is more likely to develop colorectal cancer?",
+     "text": "Anyone can get colorectal cancer, but certain factors make you more likely to develop it:\nBeing older; your risk of getting colorectal cancer increases as you age.\nHaving a personal or family history of colorectal cancer.\nHaving a history of adenomas. Adenomas are colorectal polyps (growths) that look abnormal under a microscope or are 1 centimeter or larger. Adenomas are not cancer, but they can sometimes turn into …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/esophagealcancer",
+   "source_id": "medlineplus_topic_esophagealcancer",
+   "title": "Esophageal Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/esophagealcancer.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "esophageal_cancer",
+    "cancer"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "The esophagus is a hollow tube that carries food and liquids from your throat to your stomach. Early esophageal cancer usually does not cause symptoms. Later, you may have symptoms such as:\nPainful or difficult swallowing\nWeight loss\nA hoarse voice or cough that doesn't go away\nYou're at greater risk for getting esophageal cancer if you smoke, drink heavily, or have acid reflux. Your risk also goes up as you age\nYour…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/headandneckcancer",
+   "source_id": "medlineplus_topic_headandneckcancer",
+   "title": "Head and Neck Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/headandneckcancer.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "head_neck_cancer",
+    "cancer"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is head and neck cancer?",
+     "text": "Head and neck cancer is the name for cancers that develop in the mouth, nose and sinuses, salivary glands, and throat and voice box (larynx). Most head and neck cancers are squamous cell cancers. They begin in the moist tissues that line the head and neck. The cancer cells may spread into deeper tissue as the cancer grows.\nThere are other cancers that develop in the head and neck, such as brain cancer, eye cancer, an…"
+    },
+    {
+     "section": "Who is more likely to develop head and neck cancer?",
+     "text": "Anyone can get head and neck cancer, but you are more likely to develop it if you:\nUse tobacco or drink lots of alcohol. Your risk of developing head and neck cancer is even higher if you do both.\nAre male.\nAre over age 50.\nHave a history of head or neck cancer.\nHave HPV (for cancers in the tonsils and base of the tongue).\nAre exposed to wood dusts or certain other toxic substances at work (for upper throat, nose, an…"
+    },
+    {
+     "section": "What are the symptoms of head and neck cancer?",
+     "text": "The symptoms of head and neck cancer may include:\nA lump in the neck\nA sore in the mouth or the throat that does not heal and may be painful\nA sore throat that does not go away\nTrouble swallowing\nA change or hoarseness in the voice\nOther possible symptoms can depend on the specific type of head and neck cancer."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/kidneycancer",
+   "source_id": "medlineplus_topic_kidneycancer",
+   "title": "Kidney Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/kidneycancer.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_cancer"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "You have two kidneys. They are fist-sized organs on either side of your backbone above your waist. The tubes inside filter and clean your blood, taking out waste products and making urine. Kidney cancer forms in the lining of tiny tubes inside your kidneys.\nKidney cancer becomes more likely as you age. Risk factors include smoking, having certain genetic conditions, and misusing pain medicines for a long time.\nYou ma…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/leukemia",
+   "source_id": "medlineplus_topic_leukemia",
+   "title": "Leukemia",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/leukemia.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "leukemia",
+    "cancer"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is leukemia?",
+     "text": "Leukemia is a term for cancers of the blood cells. Leukemia starts in blood-forming tissues such as the bone marrow. Your bone marrow makes the cells which will develop into white blood cells, red blood cells, and platelets. Each type of cell has a different job:\nWhite blood cells help your body fight infection\nRed blood cells deliver oxygen from your lungs to your tissues and organs\nPlatelets help form clots to stop…"
+    },
+    {
+     "section": "What are the types of leukemia?",
+     "text": "There are different types of leukemia. Which type of leukemia you have depends on the type of blood cell that becomes cancer and whether it grows quickly or slowly.\nThe type of blood cell could be:\nLymphocytes, a type of white blood cell\nMyeloid cells, immature cells that become white blood cells, red blood cells, or platelets\nThe different types can grow quickly or slowly:\nAcute leukemia is fast growing. It usually …"
+    },
+    {
+     "section": "What causes leukemia?",
+     "text": "Leukemia happens when there are changes in the genetic material (DNA) in bone marrow cells. The cause of these genetic changes is unknown."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/livercancer",
+   "source_id": "medlineplus_topic_livercancer",
+   "title": "Liver Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/livercancer.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "liver_cancer",
+    "cancer"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Your liver is the largest organ inside your body. It helps your body digest food, store energy, and remove poisons. Primary liver cancer starts in the liver. Metastatic liver cancer starts somewhere else and spreads to your liver.\nRisk factors for primary liver cancer include :\nHaving hepatitis B or C\nHeavy alcohol use\nHaving cirrhosis, or scarring of the liver\nHaving hemochromatosis, an iron storage disease\nObesity …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/lungcancer",
+   "source_id": "medlineplus_topic_lungcancer",
+   "title": "Lung Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lungcancer.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "lung_cancer",
+    "cancer"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is lung cancer?",
+     "text": "Lung cancer is cancer that forms in tissues of the lung, usually in the cells that line the air passages. It is the leading cause of cancer death in both men and women.\nThere are two main types: small cell lung cancer and non-small cell lung cancer. These two types grow differently and are treated differently. Non-small cell lung cancer is the more common type."
+    },
+    {
+     "section": "Who is more likely to develop lung cancer?",
+     "text": "Anyone can develop lung cancer, but certain factors raise your risk of getting it:\nSmoking. This is the most important risk factor for lung cancer. Tobacco smoking causes about 9 out of 10 cases of lung cancer in men and about 8 out of 10 cases of lung cancer in women. The more years you smoke and the more cigarettes you smoke each day, the more your risk goes up. Your risk is also greater if you smoke a lot and drin…"
+    },
+    {
+     "section": "What are the symptoms of lung cancer?",
+     "text": "Lung cancer may not cause any signs or symptoms until the cancer is advanced. Sometimes the cancer is found during a chest x-ray done for another condition.\nThe symptoms of lung cancer may include:\nChest pain or discomfort\nA cough that doesn't go away or gets worse over time\nCoughing up blood\nTrouble breathing\nWheezing\nHoarseness\nLoss of appetite\nWeight loss for no known reason\nFeeling very tired\nTrouble swallowing\nS…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/lymphoma",
+   "source_id": "medlineplus_topic_lymphoma",
+   "title": "Lymphoma",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lymphoma.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "lymphoma",
+    "cancer"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Lymphoma is a cancer of a part of the immune system called the lymph system. There are many types of lymphoma. One type is Hodgkin disease. The rest are called non-Hodgkin lymphomas.\nNon-Hodgkin lymphomas begin when a type of white blood cell, called a T cell or B cell, becomes abnormal. The cell divides again and again, making more and more abnormal cells. These abnormal cells can spread to almost any other part of …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/mammography",
+   "source_id": "medlineplus_topic_mammography",
+   "title": "Mammography",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/mammography.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "breast_cancer",
+    "cancer_screening"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is a mammogram?",
+     "text": "A mammogram is an x-ray picture of the breast. Health care providers use mammograms to look for early signs of breast cancer that can't be felt during a breast exam. There are two types of mammograms: screening mammograms and diagnostic mammograms."
+    },
+    {
+     "section": "What is a screening mammogram?",
+     "text": "A screening mammogram is a mammogram usually done for women who have no signs or symptoms of breast cancer. Regular screening mammograms can help reduce the number of deaths from breast cancer among women ages 40 to 74. This is because they can find breast cancer early and treatment can start earlier, maybe before it has spread.\nBut screening mammograms can also have risks. They can sometimes find something that look…"
+    },
+    {
+     "section": "What is a diagnostic mammogram?",
+     "text": "A diagnostic mammogram takes a little longer to do than a screening mammogram. It's done for people who have a lump or other signs or symptoms of breast cancer. The signs can include breast pain, thickening of the skin of the breast, nipple discharge, or a change in breast size or shape. But these signs can also be caused by a breast condition that is benign (not cancer). A diagnostic mammogram may also be used if yo…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/multiplemyeloma",
+   "source_id": "medlineplus_topic_multiplemyeloma",
+   "title": "Multiple Myeloma",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/multiplemyeloma.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "multiple_myeloma",
+    "blood_cancers"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Multiple myeloma is a cancer that begins in plasma cells, a type of white blood cell. These cells are part of your immune system, which helps protect the body from germs and other harmful substances. In time, myeloma cells collect in the bone marrow and in the solid parts of bones.\nNo one knows the exact causes of multiple myeloma, but it is more common in older people and African Americans. It can run in families. C…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/oralcancer",
+   "source_id": "medlineplus_topic_oralcancer",
+   "title": "Oral Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/oralcancer.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "oral_cancer",
+    "cancer",
+    "tobacco"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is oral cancer?",
+     "text": "Oral cancer is cancer of the mouth. It is a type of head and neck cancer. Most oral cancers are squamous cell cancers. They begin in the flat cells that cover the surfaces of your mouth, tongue, and lips. The cancer cells may spread into deeper tissue as the cancer grows.\nMost oral cancers are related to tobacco use, heavy alcohol use, or an HPV infection."
+    },
+    {
+     "section": "Who is more likely to develop oral cancer?",
+     "text": "Anyone can get oral cancer, but you are more likely to develop it if you:\nUse tobacco or drink lots of alcohol. Your risk of developing oral cancer is even higher if you do both.\nAre male.\nAre over ago 40.\nHave HPV.\nHave a history of head or neck cancer.\nGet frequent sun exposure (for lip cancer)."
+    },
+    {
+     "section": "What are the symptoms of oral cancer?",
+     "text": "The symptoms of oral cancer may include:\nA white or red patch in your mouth\nA lip or mouth sore that won't heal\nBleeding, pain, or numbness in the lip or mouth\nLoose teeth or dentures that no longer fit well\nProblems or pain with swallowing\nA lump in your neck\nEar pain\nTrouble moving your mouth or jaw\nSwelling of the jaw\nA sore throat or feeling that something is caught in the throat\nIf you have any of these symptoms…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/ovariancancer",
+   "source_id": "medlineplus_topic_ovariancancer",
+   "title": "Ovarian Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/ovariancancer.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "ovarian_cancer",
+    "cancer"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is ovarian cancer?",
+     "text": "Cancer is a disease in which abnormal cells in the body grow out of control and form a tumor. Ovarian cancer is a cancerous tumor that forms in the tissues of an ovary. The ovaries are a pair of female reproductive glands that make eggs and female hormones."
+    },
+    {
+     "section": "What are the types of ovarian cancer?",
+     "text": "There are a few different types of ovarian cancer. The most common type is epithelial cancer. It begins in the cells that cover the ovary.\nThere are also two related types of epithelial cancer that can spread to the ovaries:\nFallopian tube cancer forms in the tissue lining a fallopian tube. The fallopian tubes are a pair of long, slender tubes on each side of the uterus. The uterus is the female reproductive organ wh…"
+    },
+    {
+     "section": "What causes ovarian cancer?",
+     "text": "Ovarian cancer happens when there are changes (mutations) in the genetic material (DNA). Often, the exact cause of these genetic changes is unknown.\nMost ovarian cancers are caused by genetic changes that happen during your lifetime. But sometimes these genetic changes are inherited, meaning that you are born with them. Ovarian cancer that is caused by inherited genetic changes is called hereditary ovarian cancer.\nTh…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/pancreaticcancer",
+   "source_id": "medlineplus_topic_pancreaticcancer",
+   "title": "Pancreatic Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/pancreaticcancer.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "pancreatic_cancer",
+    "cancer"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "The pancreas is a gland behind your stomach and in front of your spine. It produces the juices that help break down food and the hormones that help control blood sugar levels. Pancreatic cancer usually begins in the cells that produce the juices. Some risk factors for developing pancreatic cancer include:\nSmoking\nLong-term diabetes\nChronic pancreatitis\nCertain hereditary disorders\nPancreatic cancer is hard to catch e…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/prostatecancer",
+   "source_id": "medlineplus_topic_prostatecancer",
+   "title": "Prostate Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/prostatecancer.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "men"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "prostate_cancer",
+    "cancer"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is prostate cancer?",
+     "text": "Cancer is a disease in which cells in the body grow out of control. Prostate cancer begins in the cells of the prostate. The prostate is a gland in the male reproductive system. It lies just below the bladder. It makes fluid that is part of semen.\nProstate cancer is one of the most common types of cancer. It often grows very slowly. If it does not spread to other parts of the body, it may not cause serious problems. …"
+    },
+    {
+     "section": "What causes prostate cancer?",
+     "text": "Researchers don't know for sure what causes prostate cancer. They do know that it happens when there are changes in the genetic material (DNA).\nSometimes these genetic changes are inherited, meaning that you are born with them. There are also certain genetic changes that happen during your lifetime that can raise your risk of prostate cancer. But often the exact cause of these genetic changes is unknown."
+    },
+    {
+     "section": "Who is more likely to develop prostate cancer?",
+     "text": "Anyone who has a prostate can develop prostate cancer. But certain factors can make you more likely to develop it:\nAge. Your chance of developing prostate cancer increases as you get older. Prostate cancer is rare in people under age 50.\nFamily health history. Your risk of prostate cancer is higher if you have a parent, sibling, or child who has or has had prostate cancer.\nRace. African Americans are more likely to g…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/skincancer",
+   "source_id": "medlineplus_topic_skincancer",
+   "title": "Skin Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/skincancer.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "skin_cancer",
+    "cancer"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Skin cancer is the most common form of cancer in the United States. The two most common types are basal cell cancer and squamous cell cancer. They usually form on the head, face, neck, hands, and arms. Another type of skin cancer, melanoma, is more dangerous but less common.\nAnyone can get skin cancer, but it is more common in people who :\nSpend a lot of time in the sun or have been sunburned\nHave light-colored skin,…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/stomachcancer",
+   "source_id": "medlineplus_topic_stomachcancer",
+   "title": "Stomach Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/stomachcancer.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "stomach_cancer",
+    "cancer"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "The stomach is an organ between the esophagus and the small intestine. It mixes food with stomach acid and helps digest protein. Stomach cancer mostly affects older people - two-thirds of people who have it are over age 65. Your risk of getting it is also higher if you:\nHave had a Helicobacter pylori infection\nHave had stomach inflammation\nAre a man\nEat lots of salted, smoked, or pickled foods\nSmoke cigarettes\nHave a…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/thyroidcancer",
+   "source_id": "medlineplus_topic_thyroidcancer",
+   "title": "Thyroid Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/thyroidcancer.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "thyroid_cancer",
+    "cancer"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is thyroid cancer?",
+     "text": "Thyroid cancer is a cancer that starts in the tissues of the thyroid. Your thyroid is a small, butterfly-shaped gland in the front of your neck. It makes hormones that control the way the body uses energy. These hormones affect nearly every organ in your body and control many of your body's most important functions. For example, they affect your breathing, heart rate, weight, digestion, and moods."
+    },
+    {
+     "section": "What are the different types of thyroid cancer?",
+     "text": "There are different types of thyroid cancer; the main ones include:\nDifferentiated thyroid cancer, which includes papillary cancer and follicular cancer\nMedullary thyroid cancer\nAnaplastic thyroid cancer"
+    },
+    {
+     "section": "Who is more likely to develop thyroid cancer?",
+     "text": "Certain people are more likely to develop thyroid cancer. Your risk is higher if you:\nAre between ages 25 and 65\nAre a woman\nAre Asian\nWere exposed to certain types of radiation, including from radiation treatments to your head or neck as a child or from a radiation emergency\nHave had a goiter (enlarged thyroid)\nHaving certain genetic conditions, including certain types of multiple endocrine neoplasia\nHave a family h…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/uterinecancer",
+   "source_id": "medlineplus_topic_uterinecancer",
+   "title": "Uterine Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/uterinecancer.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "uterine_cancer"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is uterine cancer?",
+     "text": "Uterine cancer is a cancer that forms in tissues of the uterus, which is sometimes called the womb. The uterus is the place where a fetus grows during pregnancy.\nThere are two types of uterine cancer:\nEndometrial cancer is the most common type. This type of cancer begins in the cells lining the uterus, known as the endometrium.\nUterine sarcoma is a rare, more aggressive cancer that is harder to treat. This type of ca…"
+    },
+    {
+     "section": "Who is more likely to develop uterine cancer?",
+     "text": "Uterine cancer usually happens after menopause. The cause is unknown. However, some factors and conditions that change the balance of hormones in your body may increase your risk. These can include obesity or metabolic syndrome (a group of risk factors for certain health problems).\nOther factors and conditions that may increase your risk for:\nEndometrial cancer\nTaking estrogen-only hormone therapy after menopause.\nHa…"
+    },
+    {
+     "section": "What are the symptoms of uterine cancer?",
+     "text": "The most common symptom of both endometrial cancer and uterine sarcoma is abnormal vaginal bleeding. Both types of uterine cancer may also cause pelvic pain or pressure, unusual vaginal discharge, or an enlarged uterus or pelvic mass.\nLess common symptoms may include urinating (peeing) often, having trouble urinating, or pain during sexual intercourse."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/about-cancer-causes-prevention-patient-prevention-overview-pdq",
+   "source_id": "nci_about_cancer_causes_prevention_patient_prevention_overview_p",
+   "title": "Cancer Prevention Overview",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/about-cancer/causes-prevention/patient-prevention-overview-pdq",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cancer_prevention"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is Prevention?",
+     "text": "Go to Health Professional Version\nCancer prevention is action taken to lower the chance of getting cancer. In 2025, about 2 million people will be diagnosed with cancer in the United States. In addition to the physical problems and emotional distress caused by cancer, the high costs of care are also a burden to patients, their families, and to the public. By preventing cancer, the number of new cases of cancer is low…"
+    },
+    {
+     "section": "Key Points",
+     "text": "Carcinogenesis is the process in which normal cells turn into cancer cells.\nChanges (mutations) in genes occur during carcinogenesis."
+    },
+    {
+     "section": "Carcinogenesis is the process in which normal cells turn into cancer cells.",
+     "text": "Carcinogenesis is the series of steps that take place as a normal cell becomes a cancer cell. Cells are the smallest units of the body and they make up the body's tissues. Each cell contains genes that guide the way the body grows, develops, and repairs itself. There are many genes that control whether a cell lives or dies, divides (multiplies), or takes on special functions, such as becoming a nerve cell or a muscle…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/about-cancer-causes-prevention-risk-infectious-agents-hpv-and-cancer",
+   "source_id": "nci_about_cancer_causes_prevention_risk_infectious_agents_hpv_an",
+   "title": "HPV and Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/infectious-agents/hpv-and-cancer",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hpv",
+    "cervical_cancer",
+    "cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is HPV (human papillomavirus)?",
+     "text": "HPV is a group of more than 200 related viruses, some of which are spread through vaginal, anal, or oral sex. Sexually transmitted HPV types fall into two groups: low risk and high risk.\nHigh-risk HPVs can cause several types of cancer. There are 12 high-risk HPV types: HPV 16, 18, 31, 33, 35, 39, 45, 51, 52, 56, 58, and 59. Two of these, HPV 16 and HPV 18, are responsible for most HPV-related cancers.\nLow-risk HPV t…"
+    },
+    {
+     "section": "Facts about HPV",
+     "text": "HPV infection is common: Nearly all sexually active people are infected with HPV within months to a few years of becoming sexually active. Around half of these infections are with a high-risk HPV type.\nMost HPV infections go away on their own without causing cancer: Your immune system usually controls HPV infections so they are cleared by your body, within a year or two.\nHigh-risk HPV infections that persist can caus…"
+    },
+    {
+     "section": "What cancers are caused by HPV Infection?",
+     "text": "Long-lasting infections with high-risk HPVs can cause cancer in parts of the body where HPV infects cells. HPV infects the thin, flat cells (squamous cells) that line the inner surfaces of these organs. Most HPV-related cancers are called squamous cell carcinomas. Some cervical cancers come from HPV infection of glandular cells in the cervix and are called adenocarcinomas.\nHPV-related cancers include:\nStatistical Sum…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/about-cancer-coping-survivorship",
+   "source_id": "nci_about_cancer_coping_survivorship",
+   "title": "Cancer Survivorship",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/about-cancer/coping/survivorship",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cancer_survivorship"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Cancer Survivorship",
+     "text": "A person is considered a cancer survivor from the time of diagnosis through the balance of life. There are many types of survivors, including those living with cancer and those free of cancer. What being a survivor means to you may change over time, and some people might prefer another term entirely to describe themselves.\nTo learn about NCI survivorship research, see our Office of Cancer Survivorship page."
+    },
+    {
+     "section": "Choose an issue to learn more",
+     "text": "Life After Cancer Treatment\nLearn how to adjust to physical and emotional changes after cancer treatment, and coping with the fear of recurrence.\nFollow-Up Medical Care for Cancer Survivors\nInformation about your follow-up care plan, getting a wellness plan, and guidelines for a healthy lifestyle.\nLate Effects of Cancer Treatment\nCancer treatment can cause late effects that may not show up for months or years after t…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/about-cancer-diagnosis-staging-diagnosis",
+   "source_id": "nci_about_cancer_diagnosis_staging_diagnosis",
+   "title": "Tests and Procedures Used to Diagnose Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cancer_diagnosis"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How Cancer Is Diagnosed",
+     "text": "If you have a symptom or a screening test result that suggests cancer, your doctor will find out whether it is due to cancer or some other cause. There is no single test that can diagnose cancer. So your doctor may start by asking about your personal and family medical history and doing a physical exam. They may order lab tests, imaging tests (scans), or other tests or procedures. You may also need a biopsy, which is…"
+    },
+    {
+     "section": "Making sense of test results",
+     "text": "Results from lab tests, imaging, and biopsies are often posted in your patient portal before your doctor can discuss them with you. It is normal to feel anxious and want to know right away what the results are and what they mean. But your doctor is the best person to explain the results from all your tests and what they mean for you."
+    },
+    {
+     "section": "Lab tests used to diagnose cancer",
+     "text": "High or low levels of certain substances in your body can be a sign of cancer. So lab tests of your blood, urine, and other body fluids that measure these substances can help doctors make a diagnosis. However, abnormal lab results are not a sure sign of cancer. Lab test results are used along with the results of other tests, such as biopsies and imaging, to help diagnose and learn more about a person’s cancer.\nIt is …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/about-cancer-screening-screening-tests",
+   "source_id": "nci_about_cancer_screening_screening_tests",
+   "title": "What Cancer Screening Tests Check for Cancer?",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/about-cancer/screening/screening-tests",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cancer_screening"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Screening Tests",
+     "text": "Cancer screening tests aim to find cancer before it causes symptoms and when it may be easier to treat successfully. An effective screening test is one that\nfinds cancer early\nreduces the chance that someone who is screened regularly will die from the cancer\nhas more potential benefits than harms (possible harms of screening tests include bleeding or other physical damage, false-positive or false-negative test result…"
+    },
+    {
+     "section": "Recommended cancer screening tests",
+     "text": "Several cancer screening tests are considered effective and recommended by expert groups."
+    },
+    {
+     "section": "Breast cancer screening",
+     "text": "Screening mammography has been shown to reduce deaths from breast cancer among women ages 40 to 74, especially those ages 50 to 69.\nExpert groups generally recommend that women begin breast cancer screening at age 40.\nFor more information, see the Mammograms fact sheet and the Breast Cancer Screening summary."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/about-cancer-treatment-types",
+   "source_id": "nci_about_cancer_treatment_types",
+   "title": "Types of Cancer Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/about-cancer/treatment/types",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cancer_treatment"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Types of Cancer Treatment",
+     "text": "There are many types of cancer treatment. Some people with cancer have only one treatment. But most people have a combination of treatments, such as surgery with chemotherapy and radiation therapy.\nThe types of treatment that you receive will depend on the type of cancer you have and how advanced it is. To learn more about how specific cancers are treated, see the cancer treatment information for adult and childhood …"
+    },
+    {
+     "section": "Types of Cancer Treatment in Alphabetical Order",
+     "text": "Chemotherapy\nChemotherapy works by killing or stopping the growth of cancer and other fast-growing cells.\nHormone Therapy\nHormone therapy is a treatment that slows or stops the growth of breast and prostate cancers that use hormones to grow.\nHyperthermia\nHyperthermia is a type of treatment in which body tissue is heated to help damage and kill cancer cells.\nImmunotherapy\nImmunotherapy is a type of cancer treatment th…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/about-cancer-understanding-what-is-cancer",
+   "source_id": "nci_about_cancer_understanding_what_is_cancer",
+   "title": "What Is Cancer?",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/about-cancer/understanding/what-is-cancer",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "The Definition of Cancer",
+     "text": "Cancer is a disease in which some of the body’s cells grow uncontrollably and spread to other parts of the body.\nCancer can start almost anywhere in the human body, which is made up of trillions of cells. Normally, human cells grow and multiply (through a process called cell division) to form new cells as the body needs them. When cells grow old or become damaged, they die, and new cells take their place.\nSometimes t…"
+    },
+    {
+     "section": "Differences between Cancer Cells and Normal Cells",
+     "text": "Get email updates from NCI on cancer health information, news, and other topics\nCancer cells differ from normal cells in many ways. For instance, cancer cells:\ngrow in the absence of signals telling them to grow. Normal cells only grow when they receive such signals.\nignore signals that normally tell cells to stop dividing or to die (a process known as programmed cell death, or apoptosis).\ninvade into nearby areas an…"
+    },
+    {
+     "section": "How Does Cancer Develop?",
+     "text": "Cancer is a genetic disease—that is, it is caused by changes to genes that control the way our cells function, especially how they grow and divide.\nGenetic changes that cause cancer can happen because:\nof errors that occur as cells divide.\nof damage to DNA caused by harmful substances in the environment, such as the chemicals in tobacco smoke and ultraviolet rays from the sun. (Our Cancer Causes and Prevention sectio…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/types-breast-screening",
+   "source_id": "nci_types_breast_screening",
+   "title": "Screening for Breast Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/breast/screening",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "breast_cancer",
+    "cancer_screening"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Breast Cancer Screening",
+     "text": "Breast cancer screening is looking for breast cancer in people who do not have symptoms of the disease. This can help find breast cancer at an earlier stage. When breast cancer is found early, it may be easier to treat.\nBreast cancer screening has been found to reduce deaths from breast cancer and is an important part of routine health care for women."
+    },
+    {
+     "section": "Tests used to screen for breast cancer",
+     "text": "Several tests may be used to screen for breast cancer, with mammography being the standard test for most women. Some of these tests may also be used as part of diagnosing breast cancer."
+    },
+    {
+     "section": "Mammography",
+     "text": "A mammogram is an x-ray picture of the breast. Learn more about mammography, including who should be screened and when, what to expect during a mammogram, and how results are reported at Mammograms."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/types-cervical-screening",
+   "source_id": "nci_types_cervical_screening",
+   "title": "Cervical Cancer Screening",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/cervical/screening",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cervical_cancer",
+    "cancer_screening"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Cervical Cancer Screening",
+     "text": "Screening means checking for a disease before there are symptoms. Cervical cancer screening is an important part of routine health care for people who have a cervix."
+    },
+    {
+     "section": "What is cervical cancer screening?",
+     "text": "The goal of screening for cervical cancer is to find precancerous cervical cell changes, when treatment can prevent cervical cancer from developing. Sometimes, cancer is found during cervical screening. Cervical cancer found at an early stage is usually easier to treat. By the time symptoms appear, cervical cancer may have begun to spread, making treatment more difficult.\nThere are three main ways to screen for cervi…"
+    },
+    {
+     "section": "When to get screened for cervical cancer",
+     "text": "Cervical screening recommendations are developed by several organizations, including the United States Preventive Services Task Force (USPSTF) and the American Cancer Society (ACS). How often you should be screened for cervical cancer and which tests you should get will depend on your age and health history. Because HPV vaccination does not prevent infection with all high-risk HPV types, vaccinated people who have a …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/types-colorectal-patient-colorectal-screening-pdq",
+   "source_id": "nci_types_colorectal_patient_colorectal_screening_pdq",
+   "title": "Colorectal Cancer Screening",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/colorectal/patient/colorectal-screening-pdq",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "colorectal_cancer",
+    "cancer_screening"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is Screening?",
+     "text": "Go to Health Professional Version\nScreening is looking for cancer before a person has any symptoms. This can help find cancer at an early stage. When abnormal tissue or cancer is found early, it may be easier to treat. By the time symptoms appear, cancer may have begun to spread.\nScientists are trying to better understand which people are more likely to get certain types of cancer. They also study the things we do an…"
+    },
+    {
+     "section": "Key Points",
+     "text": "Colorectal cancer is a disease in which malignant (cancer) cells form in the tissues of the colon or the rectum.\nColorectal cancer is the second leading cause of death from cancer in the United States.\nDifferent factors increase or decrease the risk of getting colorectal cancer."
+    },
+    {
+     "section": "Colorectal cancer is a disease in which malignant (cancer) cells form in the tissues of the colon or the rectum.",
+     "text": "The colon and rectum are parts of the body's digestive system. The digestive system removes and processes nutrients (vitamins, minerals, carbohydrates, fats, proteins, and water) from foods and helps pass waste material out of the body. The digestive system is made up of the mouth, throat, esophagus, stomach, and the small and large intestines. The colon (large bowel) is the first part of the large intestine and is a…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/types-head-and-neck-patient-oral-screening-pdq",
+   "source_id": "nci_types_head_and_neck_patient_oral_screening_pdq",
+   "title": "Oral Cavity and Nasopharyngeal Cancers Screening",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/head-and-neck/patient/oral-screening-pdq",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "oral_cancer",
+    "cancer_screening"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is Screening?",
+     "text": "Go to Health Professional Version\nScreening is looking for cancer before a person has any symptoms. This can help find cancer at an early stage. When abnormal tissue or cancer is found early, it may be easier to treat. By the time symptoms appear, cancer may have begun to spread.\nScientists are trying to better understand which people are more likely to get certain types of cancer. They also study the things we do an…"
+    },
+    {
+     "section": "Key Points",
+     "text": "Oral cavity and nasopharyngeal cancers are diseases in which malignant (cancer) cells form in the mouth and throat.\nThe number of new cases of oral cavity and nasopharyngeal cancers and the number of deaths from these cancers vary by sex and geographic region.\nDifferent factors increase or decrease the risk of oral cavity and nasopharyngeal cancers."
+    },
+    {
+     "section": "Oral cavity and nasopharyngeal cancers are diseases in which malignant (cancer) cells form in the mouth and throat.",
+     "text": "Oral cavity cancer usually forms in the squamous cells (thin, flat cells lining the inside of the oral cavity).\nOral cavity cancer forms in any of these tissues of the oral cavity:\nthe lips\nthe front two thirds of the tongue\nthe gingiva (gums)\nthe buccal mucosa (the lining of the inside of the cheeks)\nthe floor (bottom) of the mouth under the tongue\nthe hard palate (the front of the roof of the mouth)\nthe retromolar …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/types-liver-what-is-liver-cancer-causes-risk-factors",
+   "source_id": "nci_types_liver_what_is_liver_cancer_causes_risk_factors",
+   "title": "Liver Cancer Causes, Risk Factors, and Prevention",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/liver/what-is-liver-cancer/causes-risk-factors",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "liver_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Liver Cancer Causes, Risk Factors, and Prevention",
+     "text": "Worldwide, liver cancer is the sixth most common cancer and the third leading cause of cancer death. In the United States, rates are highest in American Indian or Alaska Native individuals. Liver cancer is the sixth leading cause of cancer deaths in the United States."
+    },
+    {
+     "section": "Liver cancer causes and risk factors",
+     "text": "The most common type of liver cancer in adults, hepatocellular carcinoma (HCC), typically develops in people with chronic (long-lasting) liver disease caused by hepatitis virus infection or cirrhosis. Men are more likely to develop HCC than women. People with multiple risk factors have an even higher risk.\nMany risk factors have been associated with liver cancer. Not everyone with one or more of these risk factors wi…"
+    },
+    {
+     "section": "Liver cancer prevention",
+     "text": "Cancer prevention is action taken to lower the chance of getting cancer. By preventing cancer, the number of new cases of cancer in a group or population is lowered. Hopefully, this will lower the number of deaths caused by cancer.\nAnything that increases your chance of getting cancer is called a risk factor. Anything that lowers your chance of getting cancer is called a cancer protective factor. Prevention includes …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/types-lung-patient-lung-screening-pdq",
+   "source_id": "nci_types_lung_patient_lung_screening_pdq",
+   "title": "Lung Cancer Screening",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/lung/patient/lung-screening-pdq",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "lung_cancer",
+    "cancer_screening"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is Screening?",
+     "text": "Go to Health Professional Version\nScreening is looking for cancer before a person has any symptoms. This can help find cancer at an early stage. When abnormal tissue or cancer is found early, it may be easier to treat. By the time symptoms appear, cancer may have begun to spread.\nScientists are trying to better understand which people are more likely to get certain types of cancer. They also study the things we do an…"
+    },
+    {
+     "section": "Key Points",
+     "text": "Lung cancer is a disease in which malignant (cancer) cells form in the tissues of the lung.\nLung cancer is the leading cause of cancer death in the United States.\nDifferent factors increase or decrease the risk of lung cancer."
+    },
+    {
+     "section": "Lung cancer is a disease in which malignant (cancer) cells form in the tissues of the lung.",
+     "text": "The lungs are a pair of cone-shaped breathing organs in the chest. The lungs bring oxygen into the body as you breathe in. They release carbon dioxide, a waste product of the body's cells, as you breathe out. Each lung has sections called lobes. The left lung has two lobes. The right lung is slightly larger, and has three lobes. A thin membrane called the pleura surrounds the lungs. Two tubes called bronchi lead from…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/types-prostate-patient-prostate-screening-pdq",
+   "source_id": "nci_types_prostate_patient_prostate_screening_pdq",
+   "title": "Prostate Cancer Screening",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/prostate/patient/prostate-screening-pdq",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "men"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "prostate_cancer",
+    "cancer_screening"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is Screening?",
+     "text": "Go to Health Professional Version\nScreening is looking for cancer before a person has any symptoms. This can help find cancer at an early stage. When abnormal tissue or cancer is found early, it may be easier to treat. By the time symptoms appear, cancer may have begun to spread.\nScientists are trying to better understand which people are more likely to get certain types of cancer. They also study the things we do an…"
+    },
+    {
+     "section": "Key Points",
+     "text": "Prostate cancer is a disease in which malignant (cancer) cells form in the tissues of the prostate.\nProstate cancer is the most common nonskin cancer among men in the United States.\nDifferent factors increase or decrease the risk of developing prostate cancer."
+    },
+    {
+     "section": "Prostate cancer is a disease in which malignant (cancer) cells form in the tissues of the prostate.",
+     "text": "The prostate is a gland in the male reproductive system. It lies just below the bladder (the organ that collects and empties urine) and in front of the rectum (the lower part of the intestine). It is about the size of a walnut and surrounds part of the urethra (the tube that empties urine from the bladder). The prostate gland makes fluid that is part of the semen.\nAs men age, the prostate may get bigger. A bigger pro…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/types-skin-patient-skin-prevention-pdq",
+   "source_id": "nci_types_skin_patient_skin_prevention_pdq",
+   "title": "Skin Cancer Prevention",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/skin/patient/skin-prevention-pdq",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "skin_cancer",
+    "cancer_prevention"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is Prevention?",
+     "text": "Go to Health Professional Version\nCancer prevention is action taken to lower the chance of getting cancer. By preventing cancer, the number of new cases of cancer in a group or population is lowered. Hopefully, this will lower the number of deaths caused by cancer.\nTo prevent new cancers from starting, scientists look at risk factors and protective factors. Anything that increases your chance of developing cancer is …"
+    },
+    {
+     "section": "Key Points",
+     "text": "Skin cancer is a disease in which malignant (cancer) cells form in the tissues of the skin.\nThere are several types of skin cancer.\nSkin cancer is the most common cancer in the United States."
+    },
+    {
+     "section": "Skin cancer is a disease in which malignant (cancer) cells form in the tissues of the skin.",
+     "text": "The skin is the body's largest organ. It protects against heat, sunlight, injury, and infection. Skin also helps control body temperature and stores water, fat, and vitamin D. The skin has several layers, but the two main layers are the epidermis (upper or outer layer) and the dermis (lower or inner layer).\nThe epidermis is made up of three kinds of cells:\nSquamous cells are the thin, flat cells that make up most of …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/types-stomach-causes-risk-factors",
+   "source_id": "nci_types_stomach_causes_risk_factors",
+   "title": "Causes of Stomach Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/stomach/causes-risk-factors",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "stomach_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Stomach Cancer Causes and Risk Factors",
+     "text": "Stomach cancer is caused by certain changes to the way stomach cells function, especially how they grow and divide into new cells. There are many risk factors for stomach cancer, but many do not directly cause cancer. Instead, they increase the chance of DNA damage in cells that may lead to stomach cancer. Learn more about how cancer develops at What Is Cancer?\nA risk factor is anything that increases the chance of g…"
+    },
+    {
+     "section": "Who gets stomach cancer",
+     "text": "Stomach cancer is the fifth most common cancer worldwide. It is more common in countries in East Asia, Western Asia, Eastern Europe, and South America than in the United States and other Western countries.\nAnyone can get stomach cancer. In the United States, the disease occurs more often among Black, Hispanic, Asian or Pacific Islander, and American Indian or Alaska Native individuals than among White individuals. Ma…"
+    },
+    {
+     "section": "Risk factors for stomach cancer",
+     "text": "There are several risk factors for stomach cancer. Different risk factors may increase the risk of cancer in different parts of the stomach. For example, Helicobacter pylori (H. pylori) infection increases the risk of cancer in the lower and middle part of the stomach, while obesity and gastroesophageal reflux disease (GERD) increase the risk of cancer in the upper stomach."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc12368690",
+   "source_id": "pubmed_40833697",
+   "title": "Cancer Incidence and Mortality Across 43 Cancer Registries in India",
+   "organization": "JAMA network open",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12368690/",
+   "publication_date": "2025-08",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "cancer",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Cancer incidence and mortality across 43 Indian cancer registries.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Question: What are the recent patterns and trends in cancer incidence and mortality in India?\nFindings: In this cross-sectional National Cancer Registry Programme study, highlighting regional disparities in cancer rates across India, the lifetime risk of developing cancer in India was 11.0%, while Mizoram in the Northeastern region reported lifetime risks of 21.1% in males and 18.9% in females.\nMeaning: These finding…"
+    },
+    {
+     "section": "Introduction",
+     "text": "As one of the leading causes of mortality and morbidity, cancer is a significant worldwide health concern. Globally, cancer contributes to approximately 10 million deaths each year. In 2022, the Global Cancer Observatory (GCO) estimated the total number of cancer cases worldwide at approximately 20.0 million and projected these to increase to 32.6 million by 2045. The region of Southeast Asia is estimated to have a t…"
+    },
+    {
+     "section": "Methods",
+     "text": "This report presents cancer incidence and mortality from 43 PBCRs across India, of which 33 are operated under the National Centre for Disease Informatics and Research, 9 are managed by the Tata Memorial Centre (TMC), Mumbai, and 1 is managed under the Tamil Nadu Cancer Registry Programme, together constituting the NCRP. These PBCRs covering the varying periods between 2015 and 2019 represent approximately 18% of Ind…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc6167407",
+   "source_id": "pubmed_30219626",
+   "title": "The burden of cancers and their variations across the states of India: the Global Burden of Disease Study 1990-2016",
+   "organization": "The Lancet. Oncology",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6167407/",
+   "publication_date": "2018-10",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "cancer",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Burden of cancers across Indian states (GBD 1990-2016).",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Previous efforts to report estimates of cancer incidence and mortality in India and its different parts include the National Cancer Registry Programme Reports, Sample Registration System cause of death findings, Cancer Incidence in Five Continents Series, and GLOBOCAN. We present a comprehensive picture of the patterns and time trends of the burden of total cancer and specific cancer types in each state o…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Cancer is the second leading cause of death globally after cardiovascular diseases. Patients with cancer generally have a poorer prognosis in low-income and middle-income countries, including India, because of relatively low cancer awareness, late diagnosis, and the lack of or inequitable access to affordable curative services compared with patients in high-income countries. , India has a population of 1·3 billion sp…"
+    },
+    {
+     "section": "Methods / Overview",
+     "text": "The India State-Level Disease Burden Initiative recently reported the overall trends of diseases, injuries, and risk factors from 1990 to 2016 for every state of India. , This analysis was done as part of GBD 2016, which estimated disease burden due to 333 diseases and injuries and 84 risk factors in all age groups using all accessible data from multiple sources. The India State-Level Disease Burden Initiative was su…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc9092762",
+   "source_id": "pubmed_35546232",
+   "title": "Burden of cancers in India - estimates of cancer crude incidence, YLLs, YLDs and DALYs for 2021 and 2025 based on National Cancer Registry Program",
+   "organization": "BMC cancer",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9092762/",
+   "publication_date": "2022-05",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "cancer",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Cancer incidence, YLLs, YLDs and DALYs for 2021 and 2025 based on the National Cancer Registry Programme.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Cancer is the major cause of morbidity and mortality worldwide. The cancer burden varies within the regions of India posing great challenges in its prevention and control. The national burden assessment remains as a task which relies on statistical models in many developing countries, including India, due to cancer not being a notifiable disease. This study quantifies the cancer burden in India for 2016, …"
+    },
+    {
+     "section": "Background",
+     "text": "Cancer ranks either first or second among the leading causes of death before the age of 70 years across 91 out of the 172 countries worldwide [ ]. The GLOBOCAN 2018, reported 18.1 million new cancer cases and 9.6 million deaths globally [ ]. By 2040, the cancer incidence and mortality are expected to rise to 29.5 million and 16.3 million, respectively [ ]. New and challenging problems — rapid urbanization, population…"
+    },
+    {
+     "section": "Methods / Overview",
+     "text": "As a continued effort to the ICMR – Burden of Disease (BOD) study in 2004 [ ], the BOD – Noncommunicable Disease (NCD) study was undertaken by ICMR - Ministry of Health and Family Welfare, Government of India collaboration to update the burden estimates for 2015. The cancer burden aspect of the study was tasked to the ICMR-NCDIR, a nodal institute for the NCRP [ , ] to assess metrics of cancer burden in India. Incide…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "who/fact-sheet/breast-cancer",
+   "source_id": "who_factsheet_breast_cancer",
+   "title": "Breast cancer (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/breast-cancer",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Original summary with citation; WHO text not reproduced",
+   "content_kind": "original_summary",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "breast_cancer"
+   ],
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Breast cancer burden and risk",
+     "text": "WHO reports that breast cancer caused an estimated 694 000 deaths in 2024 and was the most common cancer in women in 164 of 186 countries. About 80% of breast cancers occur in women with no specific risk factors other than sex and age, and about 0.5–1% occur in men. WHO emphasises early diagnosis linked to comprehensive treatment, rehabilitation and palliative care."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "who/fact-sheet/cancer",
+   "source_id": "who_factsheet_cancer",
+   "title": "Cancer (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/cancer",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Original summary with citation; WHO text not reproduced",
+   "content_kind": "original_summary",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "cancer",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Global burden of cancer",
+     "text": "WHO reports that cancer is a leading cause of death worldwide, accounting for nearly 10 million deaths in 2024. The most common new cancers in 2024 were lung (2.6 million cases), breast (2.4 million), colon and rectum (2.0 million), prostate (1.5 million), non-melanoma skin (1.1 million) and stomach (1.0 million). The leading causes of cancer death were lung, colorectal, liver, breast and stomach cancer."
+    },
+    {
+     "section": "Cancer risk factors",
+     "text": "WHO lists tobacco use, alcohol, unhealthy diet, physical inactivity and air pollution as risk factors for cancer and other NCDs. About 10% of cancers diagnosed in 2022 were attributed to carcinogenic infections such as Helicobacter pylori, human papillomavirus (HPV) and hepatitis B and C viruses. Hepatitis B and C raise the risk of liver cancer and some HPV types raise the risk of cervical cancer."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "who/fact-sheet/cervical-cancer",
+   "source_id": "who_factsheet_cervical_cancer",
+   "title": "Cervical cancer (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/cervical-cancer",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Original summary with citation; WHO text not reproduced",
+   "content_kind": "original_summary",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "cervical_cancer",
+    "cancer_screening",
+    "hpv"
+   ],
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Cervical cancer burden and cause",
+     "text": "WHO reports that cervical cancer is the fifth most commonly diagnosed cancer in women globally, with around 604 000 new cases and 280 000 deaths in 2024, and the highest rates in low- and middle-income countries. It is caused by persistent infection with human papillomavirus (HPV), and women living with HIV are 6 times more likely to develop it."
+    },
+    {
+     "section": "Prevention and elimination targets",
+     "text": "According to WHO, cervical cancer is largely preventable through HPV vaccination and regular screening as recommended by national guidelines, and it can be cured if found early and treated promptly. WHO's elimination targets are 90% of girls fully vaccinated by age 15, 70% of women screened by ages 35 and 45, and 90% of women with pre-cancer or cancer receiving treatment. WHO notes that screening should follow nation…"
+    }
+   ],
+   "review_status": "pending_review"
+  }
+ ],
+ "source_count": 49,
+ "emergency_relevant_sources": 0,
+ "geographies": [
+  "global",
+  "india",
+  "united_states"
+ ],
+ "india_specific_sources": 3,
+ "conditions": [
+  "breast_cancer",
+  "cervical_cancer",
+  "oral_cancer",
+  "lung_cancer",
+  "colorectal_cancer",
+  "prostate_cancer",
+  "stomach_cancer",
+  "liver_cancer",
+  "esophageal_cancer",
+  "skin_cancer",
+  "ovarian_cancer",
+  "pancreatic_cancer",
+  "thyroid_cancer",
+  "blood_cancers",
+  "bladder_cancer",
+  "kidney_cancer",
+  "uterine_cancer",
+  "multiple_myeloma"
+ ],
+ "coverage_gaps": {
+  "breast_cancer": [
+   "children_adolescents",
+   "complications",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "health_equity",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "physical_activity",
+   "pregnancy",
+   "procedures_devices",
+   "prognosis_outlook",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "cervical_cancer": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "genetics_family_history",
+   "health_equity",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "risk_assessment_tools",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "oral_cancer": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "tobacco_alcohol",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "lung_cancer": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "weight"
+  ],
+  "colorectal_cancer": [
+   "children_adolescents",
+   "complications",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "tobacco_alcohol",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "prostate_cancer": [
+   "children_adolescents",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "self_management",
+   "sleep_stress",
+   "tobacco_alcohol",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "stomach_cancer": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "definition",
+   "diagnosis",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "symptoms",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "treatment_overview",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "liver_cancer": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "definition",
+   "diagnosis",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "symptoms",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "treatment_overview",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "esophageal_cancer": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "definition",
+   "diagnosis",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "symptoms",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "treatment_overview",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "skin_cancer": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diagnosis",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "risk_assessment_tools",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "symptoms",
+   "tobacco_alcohol",
+   "treatment_overview",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "ovarian_cancer": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "global_guidance",
+   "health_equity",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "pancreatic_cancer": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "definition",
+   "diagnosis",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "symptoms",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "treatment_overview",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "thyroid_cancer": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diagnosis",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "blood_cancers": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "bladder_cancer": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "definition",
+   "diagnosis",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "symptoms",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "treatment_overview",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "kidney_cancer": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "definition",
+   "diagnosis",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "symptoms",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "treatment_overview",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "uterine_cancer": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diagnosis",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "multiple_myeloma": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "definition",
+   "diagnosis",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "symptoms",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "treatment_overview",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ]
+ },
+ "known_conflicts_and_limits": [
+  "US federal sources (MedlinePlus, NHLBI, NIDDK, CDC, NCI) describe US practice and statistics.",
+  "Population statistics in research articles are not individual risk.",
+  "Automatic conflict notes are shown at answer time when cited sources give different figures for a similar statement (answer.evidence_notes); they are not resolved automatically."
+ ],
+ "questions_for_reviewer": [
+  "Is each passage accurate and current for general (non-personalised) health education in India?",
+  "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice and needs a visible note?",
+  "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",
+  "Screening schedules in US sources differ from Indian national programmes: add notes or exclude?"
+ ],
+ "how_to_record_a_decision": "POST /api/v1/admin/knowledge/documents/<document_id>/review with {decision: approve|reject, notes} as a signed-in clinician; the reviewer and time are recorded by the server and audited. Nothing in this package is an approval."
+}

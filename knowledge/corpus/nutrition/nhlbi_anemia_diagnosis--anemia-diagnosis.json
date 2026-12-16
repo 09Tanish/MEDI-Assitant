@@ -1,0 +1,51 @@
+{
+ "metadata": {
+  "category": "nutrition",
+  "doc_key": "nhlbi/anemia/diagnosis",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/anemia/diagnosis",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_anemia_diagnosis",
+   "source_sha256": "d63f7fdaa167fa860e90d847c0bc42db2d25b342eba16b2bb55163da8018028e",
+   "topics": [
+    "anemia"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2025-12-18",
+  "source_url": "https://www.nhlbi.nih.gov/health/anemia/diagnosis",
+  "title": "Anemia: Diagnosis"
+ },
+ "sections": [
+  {
+   "heading": "How will your doctor know you have anemia?",
+   "text": "To diagnose anemia, your doctor may ask you questions about your risk factors and order blood tests or other diagnostic tests. Your doctor may also ask about your medical history, what you eat, and whether other people in your family have been diagnosed with anemia. Your doctor may also do a physical exam to look for symptoms of anemia, such as a pale tongue or brittle nails. If you have anemia, your doctor may ask you to visit a hematologist (a doctor who specializes in blood diseases)."
+  },
+  {
+   "heading": "Blood tests",
+   "text": "The complete blood count is one of the most common blood tests. It's often done as part of a routine checkup. This test measures many different parts of your blood, including red blood cells, white blood cells, and platelets.\nRed blood cell levels that are higher or lower than normal could be a sign of anemia. Red blood cells carry oxygen from your lungs to the rest of your body.\nHemoglobin levels that are higher or lower than normal may be a sign of anemia. Hemoglobin is an iron-rich protein in red blood cells that carries oxygen.\nHematocrit levels that are too low may be a sign of anemia. Hematocrit (hee-MA-toh-krit): The amount of whole blood that is made up of red blood cells. The amount depends on the number and size of red blood cells. A hematocrit, or HCT, test is usually part of a complete blood count (CBC). It may be used to check for conditions such as anemia, dehydration, malnutrition, and leukemia. is a measure of how much space red blood cells take up in your blood.\nMean corpuscular volume (MCV) levels that are higher or lower than normal may be a sign of anemia. MCV is a measure of the average size of your red blood cells."
+  },
+  {
+   "heading": "Blood test results",
+   "text": "The table below shows some normal ranges for adults for different parts of the complete blood count (CBC) test. Some of the normal ranges differ between men and women. Other factors, such as age, high altitude, and race, also may affect normal ranges. Talk to your doctor about your results and whether they are outside an acceptable range based on your individual needs.\n| Blood Test\n| Normal Range Results*\n| Red blood cell (varies with altitude)\n| Adult men: 5 to 6 million cells/mcL\n| Adult women: 4 to 5 million cells/mcL\n| Hemoglobin (varies with altitude)\n| Adult men: 14 to 17 gm/dL\n| Adult women: 12 to 15 gm/dL\n| Hematocrit (varies with altitude)\n| Adult men: 41% to 50%\n| Adult women: 36% to 44%\n| Mean corpuscular volume\n| 80 to 95 femtoliter†\n* Cells/mcL = cells per microliter; gm/dL = grams per deciliter. † A femtoliter is a measure of volume."
+  },
+  {
+   "heading": "Bone marrow tests",
+   "text": "Bone marrow tests check whether your bone marrow is healthy and making normal amounts of blood cells. The two bone marrow tests are called aspiration and biopsy, and both are often done at the same time.\nAspiration is usually done first. During this procedure a small amount of bone marrow fluid is collected through a needle.\nBiopsy tests involve collecting a small amount of bone marrow tissue through a larger needle.\nBiopsy and aspiration tests can help find the cause of low or high blood cell counts. Before getting these tests, be sure to tell your doctor about current medicines you are taking, known allergies to medicines, if you are pregnant.\nBone marrow tests may require you to go to the hospital or a surgery center. Sometimes, however, they can be done in the doctor’s office or clinic. You will be awake for your test and may be given medicine to relax you during the test. You will lie on your side or stomach. Your doctor will clean and numb the top ridge of the back of a hipbone, where the needle will be inserted. You may feel a brief, sharp pain when the needle is inserted and when the bone marrow is aspirated. The bone marrow samples will be studied in a laboratory.\nAfter your test, you will have a small bandage on the site where the needle was inserted. Most people go home the same day. You will need a ride home if you received medicines to relax you during the test. You may have mild discomfort for about a week. Your doctor may have you take an over-the-counter pain medicine. Call your doctor if you are in serious pain or if you develop symptoms including:\nFever\nRedness\nSwelling\nDischarge at the needle injection site"
+  },
+  {
+   "heading": "Other diagnostic tests",
+   "text": "Your doctor may order other tests to learn whether you have any complications from anemia or to rule out other conditions.\nColonoscopy looks for bleeding or other problems such as tumors in your colon. For this test, you will be given medicine to help you relax, and a small camera will be put into your colon to view the colon directly. Your doctor may also check your stool for blood.\nEndoscopy looks for bleeding in the esophagus, stomach, and the first part of the small intestine. This involves inserting a tube with a tiny camera through your mouth down to your stomach and upper small intestine.\nGenetic (jeh-NEH-tik): Having to do with genes. Most genes are sequences of DNA that contain information for making specific proteins or molecules of RNA that perform important functions in a cell. The information in genes is passed from parents to children. tests look for changes in the genes that control how your body makes red blood cells.\nUrine tests check whether your kidneys are working properly. They can also tell whether there is any bleeding in your urinary tract, which is the body’s drainage system for removing urine."
+  }
+ ]
+}

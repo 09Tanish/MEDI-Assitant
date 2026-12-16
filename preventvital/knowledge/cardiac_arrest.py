@@ -10,9 +10,12 @@ marked pending clinical review until a clinician signs off each claim (knowledge
 Localisation, flagged rather than hidden:
   * The source (MedlinePlus, US) says "Call 911"; India's emergency number 112 is used instead. 112 is the number
     MediBot already uses for every emergency (chatbot/emergency_detector.py). [CLINICAL][SPEC] review required.
-  * "Stay on the line and follow the dispatcher's instructions" is a product requirement from the PR 8 brief. No
-    acquired source text states it, so it is recorded with verified_in_source = False until a reviewer checks it
-    against the full AHA/ILCOR/Indian guideline text (only their bibliographic records are held).
+  * "Stay on the line and follow the dispatcher's instructions" was a product requirement in PR 8 with no source
+    sentence. PR 8B links it to research evidence acquired under CC BY: a systematic review stating that
+    dispatcher-assisted CPR increases neurologically intact survival after out-of-hospital cardiac arrest
+    (PMID 34030706, PMC8147398). That is evidence that following dispatcher instructions helps, NOT an Indian
+    protocol or guideline instruction (AHA/ILCOR/IRC full texts are still not held), so the step carries
+    evidence_type "research_evidence" and stays pending clinical review.
   * Compression depth is quoted as the source gives it ("about 2 inches"); no unit conversion is added.
 
 This pathway is for adults and teens. For children the source says compressions and breaths are both needed;
@@ -33,6 +36,7 @@ from .corpus import CORPUS_DIR
 
 SCA_SOURCE = "medlineplus_topic_suddencardiacarrest"
 CPR_SOURCE = "medlineplus_topic_cpr"
+DISPATCHER_SOURCE = "pubmed_34030706"  # PR 8B: CC BY systematic review of dispatcher-assisted CPR (PMC8147398)
 PATHWAY_VERSION = "adult-arrest-2026-12-16"
 
 
@@ -44,6 +48,7 @@ class Step:
     location: str | None
     support: str | None  # exact sentence from the source; None = not verifiable in acquired sources
     localised: str | None = None
+    evidence_type: str = "patient_education"  # PR 8B: patient_education | research_evidence
 
 
 STEPS: tuple[Step, ...] = (
@@ -67,9 +72,11 @@ STEPS: tuple[Step, ...] = (
     Step(
         "follow_dispatcher",
         "Put the phone on speaker, stay on the line and follow the emergency operator's instructions.",
-        None,
-        None,
-        None,
+        DISPATCHER_SOURCE,
+        "Abstract",
+        "Dispatcher-assisted cardiopulmonary resuscitation (DA-CPR) increases neurologically intact survival in "
+        "out-of-hospital cardiac arrest (OHCA) according to several studies.",
+        evidence_type="research_evidence",
     ),
     Step(
         "get_aed",
@@ -149,6 +156,7 @@ def verify_pathway(base=CORPUS_DIR) -> list[dict]:
                 "location": st.location,
                 "verified_in_source": verified,
                 "localised": st.localised,
+                "evidence_type": st.evidence_type,
                 "statement": st.text,
             }
         )
@@ -184,6 +192,11 @@ def pathway_response(context: str = "active") -> dict:
                 {
                     "title": "MedlinePlus: Sudden Cardiac Arrest",
                     "url": "https://medlineplus.gov/suddencardiacarrest.html",
+                },
+                {
+                    "title": "Dispatcher-assisted CPR and neurologically intact survival: systematic review "
+                    "(Scand J Trauma Resusc Emerg Med 2021; CC BY)",
+                    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8147398/",
                 },
             ]
         ),

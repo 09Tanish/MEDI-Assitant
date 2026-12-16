@@ -1,0 +1,44 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/pacemakers/who-needs",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/pacemakers/who-needs",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_pacemakers_who_needs",
+   "source_sha256": "e78fd120f06962d1107dec91359367ad970deae266ceb2f1cf4b5e3c856a17ab",
+   "topics": [
+    "pacemaker",
+    "arrhythmia"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-03-24",
+  "source_url": "https://www.nhlbi.nih.gov/health/pacemakers/who-needs",
+  "title": "Pacemakers: Who Needs Them"
+ },
+ "sections": [
+  {
+   "heading": "Who Needs Them",
+   "text": "Pacemakers are used to treat certain types of arrhythmias, as well as heart failure, a condition that occurs when the heart cannot pump enough blood to the body. Not everyone with an arrhythmia needs a pacemaker."
+  },
+  {
+   "heading": "Pacemaker for arrhythmias",
+   "text": "The most common reason people get a pacemaker is their heart beats too slowly (called bradycardia), or it pauses, causing fainting spells or other symptoms. In some cases, the pacemaker may also be used to prevent or treat a heartbeat that is too fast (tachycardia) or irregular.\nThese problems may be caused by:\nProblems with electrical signaling in your heart\nBeta blockers, which are medicines to lower blood pressure but also can slow your heartbeat too much. A pacemaker helps prevent a slow heartbeat when you need to keep taking this medicine.\nCertain congenital heart defects\nHeart attack\nHeart transplant"
+  },
+  {
+   "heading": "Pacemakers for a weak heart",
+   "text": "Pacemakers may also be used to help your heart chambers beat in sync if your heart isn’t pumping enough blood to your body. This can happen because of:\nCertain congenital heart defects\nEnlarged or thick heart muscle that makes it harder to pump blood out of your ventricles. Learn more in the Cardiomyopathy Health Topic.\nHeart attack\nHeart failure"
+  }
+ ]
+}

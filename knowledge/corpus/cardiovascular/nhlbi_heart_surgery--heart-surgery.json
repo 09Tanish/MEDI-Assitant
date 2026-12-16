@@ -1,0 +1,35 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/heart-surgery",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/heart-surgery",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_heart_surgery",
+   "source_sha256": "0b84d1cc057be8e70f0da6c4568a447e2eadf22092e8c1566b1e535a2f08ec14",
+   "topics": [
+    "heart_procedures"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-06-01",
+  "source_url": "https://www.nhlbi.nih.gov/health/heart-surgery",
+  "title": "Heart Surgery: What Is Heart Surgery?"
+ },
+ "sections": [
+  {
+   "heading": "What Is Heart Surgery?",
+   "text": "Heart surgery is done to correct problems with the heart. Your provider may recommend surgery after lifestyle changes, medicines, or other procedures no longer work. Heart surgery may also be done in an emergency situation, such as a heart attack. Each year, more than 2 million people around the world have open-heart surgery to treat various heart problems.\nPeople of all ages can have heart surgery. This topic has information about heart surgery for adults. For more information about heart surgery for children, visit our Congenital Heart Defects topic.\nDepending on your heart problem, your healthcare provider may suggest different types of heart surgery. These can range from minimally invasive surgical options to open-heart surgeries that may require a longer recovery time. Before surgery, your provider may order tests to determine which type of heart surgery will work best for you.\nMany heart conditions can be treated with heart surgery. For example, using surgical techniques, surgeons can:\nRepair or replace heart valves, which control blood flow through the heart\nRepair abnormal or damaged structures in the heart\nImplant medical devices that help control the heartbeat or support heart function and blood flow\nReplace a damaged heart with a healthy heart from a donor\nAs with any type of surgery involving the heart, there are some risks. The risks are generally higher if surgery is done in an emergency situation (to treat a heart attack, for example) or if you have another health condition such as diabetes or kidney disease. For many people, the results of heart surgery are excellent. Heart surgery can reduce symptoms, improve quality of life, and improve the chances of survival."
+  }
+ ]
+}

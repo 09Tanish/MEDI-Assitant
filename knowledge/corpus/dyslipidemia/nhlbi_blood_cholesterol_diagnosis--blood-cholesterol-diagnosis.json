@@ -1,0 +1,52 @@
+{
+ "metadata": {
+  "category": "dyslipidemia",
+  "doc_key": "nhlbi/blood-cholesterol/diagnosis",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/blood-cholesterol/diagnosis",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_blood_cholesterol_diagnosis",
+   "source_sha256": "3a3ca19d13f082c7c437b3f9933ecafae24f7aa93306c37fcf60874fb57ac163",
+   "topics": [
+    "cholesterol",
+    "dyslipidemia"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2024-04-18",
+  "source_url": "https://www.nhlbi.nih.gov/health/blood-cholesterol/diagnosis",
+  "title": "Blood Cholesterol: Diagnosis"
+ },
+ "sections": [
+  {
+   "heading": "Diagnosis",
+   "text": "Your healthcare provider will diagnose you with high blood cholesterol based on your medical and family history, a physical exam, and a blood test of your cholesterol levels."
+  },
+  {
+   "heading": "Medical history and physical exam",
+   "text": "Your healthcare provider will ask about your eating habits, physical activity, family history, medicines you are taking, and other risk factors for heart or blood vessel diseases.\nDuring your physical exam, your provider will check for signs of very high blood cholesterol, such as xanthomas (zan-thoh-muh): A yellow nodule containing cells filled with fat. This can be located on the skin of the eyelids, the neck, the back, or in internal organs such as the stomach, and is associated with disturbances of lipid in the body. , or signs of other health conditions that can cause high blood cholesterol."
+  },
+  {
+   "heading": "Screening for high cholesterol",
+   "text": "Your healthcare provider may order a blood test called a lipid (LIH-pid): Another word for fat, a type of nutrient that the body needs in small amounts. Lipids include saturated fats, unsaturated fats, and trans fats. panel to screen for unhealthy cholesterol levels.\nYour healthcare provider may ask you to fast for 8 to 12 hours before a lipoprotein (LY-poh-PRO-teen): A complex molecule containing protein and lipids. Cholesterols such as high-density lipoproteins (HDLs) and low-density lipoproteins (LDLs) are types of lipoproteins. panel."
+  },
+  {
+   "heading": "Lipoprotein (lipid) panel",
+   "text": "A lipoprotein panel, also called a lipid panel or lipid profile, measures the levels of LDL and HDL cholesterol and triglycerides (try-GLIH-suh-ride): A type of fat or lipid. It is made of fatty acids and glycerides. These fats are found in lipoproteins, which transport the fats in the blood to parts of the body. These fats are stored in adipose tissue. in your blood. Cholesterol and triglyceride levels that are higher than normal may be signs of higher risk of coronary heart disease.\nA lipoprotein panel gives the following types of information:\nTotal cholesterol\nLDL (“bad”) cholesterol, which is the main source of cholesterol buildup and blockages in the arteries (ARR-tuh-ree): A blood vessel that carries blood from the heart to the organs. Most arteries carry oxygenated blood. The pulmonary arteries carry deoxygenated blood away from the heart to the lungs.\nHDL (“good”) cholesterol, which helps decrease cholesterol blockages in the arteries\nTriglycerides, which are another type of fat in your blood\nYour lipoprotein panel may also provide other potentially useful numbers, such as your non-HDL cholesterol (total cholesterol minus HDL cholesterol) and remnant LDL (total cholesterol minus LDL and HDL cholesterol).\nThe goal for a healthy lipid profile is to have non-HDL levels below 130 milligrams (mg) per deciliter (dL) with an HDL of at least 40 mg/dL for men and 50 mg/dL for women. Check with your provider on the lipid levels that are best for you.\n|\n|\n| Metric: Non-HDL cholesterol (mg/dL)\n| Metric: Non-HDL cholesterol (mg/DL), starting no later than age 9-11 y and earlier per clinical discretion\n| Blood lipids\n|\nMeasurement: Plasma total and HDL cholesterol with calculation of non-HDL cholesterol\nExample tools for measurement: Fasting or nonfasting blood sample\n| Scoring:\n| Scoring:\n| Points\n| Level\n| Points\n| Level\n| 100 60 40 20 ≥220\n| <130 130-159 160-189 190-219 ≥220\n| 100 60 40 20 0\n| <100 100-119 120-144 145-189 ≥190\n| If drug-treated level, subtract 20 points\n| If drug-treated level, subtract 20 points\nFor healthy persons, how often you get a lipid panel done depends on your age, risk factors, and family history of high blood cholesterol or cardiovascular diseases, such as atherosclerosis, heart attack, or stroke.\nHere is a general guide:\nAges 19 or younger: Screening begins at ages 9 to 11 and should be repeated every 5 years. Screening may be performed as early as age 2 if there is a family history of high blood cholesterol, heart attack, or stroke.\nAges 20 to 65: Younger adults should be screened every 5 years. Men ages 45 to 65 and women ages 55 to 65 should be screened every 1 to 2 years.\nOlder than 65: Older adults should be screened every year."
+  },
+  {
+   "heading": "Lipoprotein-a",
+   "text": "A lipoprotein-a, or Lp(a), test is not usually part of a routine lipid panel. High levels of Lp(a) may mean you are at higher risk of heart or blood vessel diseases, even if your other cholesterol levels are healthy. The genes (jeen): The unit that passes heredity from parents to children. Genes are pieces of DNA and contain information for making a specific protein. you inherit (in-HAYR-iht): To pass genetic information from a parent to a child through genes. from your parents determine how much Lp(a) you have. Your Lp(a) level is unlikely to change much from childhood to old age.\nYour healthcare provider may order an Lp(a) test if you have a family history of stroke, early heart disease, such as a heart attack, or do not know your family medical history. If you have a high Lp(a) level, your provider may prescribe statins (STA-tin): Drug that lowers the amount of cholesterol and certain fats in the blood. , a medicine to help lower your heart disease risk, even if your other cholesterol levels are in the healthy range.\nBrochure\nCholesterol & Your Health: What You Need to Know\nFind out what your cholesterol numbers mean and use a tool to estimate the risk of having a heart attack.\nView the brochure"
+  }
+ ]
+}

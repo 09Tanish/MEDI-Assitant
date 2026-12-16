@@ -1,0 +1,59 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/cardiomyopathy/diagnosis",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/cardiomyopathy/diagnosis",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_cardiomyopathy_diagnosis",
+   "source_sha256": "b6e06cc24f6d4e6b10e1000f975e6833c1fcad128697f96d5c74c7c583c5304b",
+   "topics": [
+    "cardiomyopathy"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2024-12-06",
+  "source_url": "https://www.nhlbi.nih.gov/health/cardiomyopathy/diagnosis",
+  "title": "Cardiomyopathy: Diagnosis"
+ },
+ "sections": [
+  {
+   "heading": "Diagnosis",
+   "text": "Your healthcare provider may screen you for cardiomyopathy if a close relative has this condition or has had another serious heart condition. Your healthcare provider will ask whether people in your family have died suddenly.\nYour provider may also notice signs (SINE): In medicine, signs are evidence of disease that can be found or measured during a physical exam, laboratory test, or medical procedure; some examples include fever, high blood pressure readings, high levels of cholesterol in the blood, high levels of immune cells or inflammatory markers in the blood or other body sample, increased body mass index, low oxygen or high carbon dioxide levels in the blood, and abnormal imaging, biopsy, or other test results. of cardiomyopathy during a routine exam. If you have symptoms of heart weakness, your provider will order tests:\nHeart tests and procedures such as imaging tests, electrocardiograms, and stress tests check the size and shape of your heart and assess how well it is working. They may also provide other information about the heart.\nBlood tests check the levels of substances in your blood that change if you have cardiomyopathy or complications such as heart failure.\nGenetic (jeh-NEH-tik): Having to do with genes. Most genes are sequences of DNA that contain information for making specific proteins or molecules of RNA that perform important functions in a cell. The information in genes is passed from parents to children. testing can identify inherited (in-HAYR-ih-ted): The passing of genetic information from a parent to a child through genes. types of cardiomyopathy. This is important if you or a blood relative has cardiomyopathy or another heart condition that runs in families. A genetic counselor can help you through the process.\nBe sure to let your provider know if you're planning a pregnancy or if you are pregnant. Not all tests and procedures are safe for pregnant women."
+  },
+  {
+   "heading": "Heart imaging and exams",
+   "text": "Your provider will order imaging tests to assess your heart’s shape and its ability to pump blood.\nEchocardiogram, or echo, uses sound waves to create moving pictures of your heart. The pictures show the size and shape of your heart and how well it is pumping blood.\nCardiac magnetic resonance imaging (MRI) uses radio waves, magnets, and a computer to create detailed pictures of your heart. This noninvasive test can provide information about the type and seriousness of heart disease to help find the best way to treat your condition.\nCardiac computed tomography (CT) scan, also called a “CAT scan,” uses X-rays to take detailed pictures of your heart and its blood vessels. With this noninvasive test, computers use the pictures to create a three-dimensional model of your heart.\nA chest X-ray uses fast imaging to look at the structures in and around your chest. It can help diagnose and check conditions such as heart failure.\nAn electrocardiogram detects and records your heart’s electrical activity. It is also called an ECG or EKG. An ECG can show how fast your heart is beating. It also shows the rhythm of your heartbeats and the pattern of electrical impulses passing through your heart.\nA heart stress test checks how your heart works under stress. During stress testing, you exercise on a treadmill or a stationary bike to make your heart beat quickly. If you can’t exercise, your provider may give you medicine to make your heart work harder, as it would during exercise. To check for low blood flow to your heart muscle, your provider will use an ECG, echocardiogram, or another imaging test while you exercise."
+  },
+  {
+   "heading": "Understanding Ejection Fraction",
+   "text": "When you and your provider talk about the results of an echocardiogram, you'll probably hear the term \"ejection fraction.\" This is the percentage of blood that your heart pumps out with every heartbeat. A normal ejection fraction is about 60%. The fraction is often lower in people who have cardiomyopathy or heart failure."
+  },
+  {
+   "heading": "Procedures",
+   "text": "Your provider may perform one or more heart procedures to help diagnose cardiomyopathy."
+  },
+  {
+   "heading": "Cardiac catheterization",
+   "text": "Cardiac catheterization is a medical procedure used to diagnose and treat some heart conditions. The procedure uses a long, thin, flexible tube called a catheter. A provider puts the tube into a blood vessel in your arm, groin, or upper thigh. Then they thread the tube to your heart."
+  },
+  {
+   "heading": "Heart biopsy",
+   "text": "A heart biopsy, or myocardial biopsy (BY-op-see): The process of taking a tissue sample from a person. The sample is examined in order to help diagnose the person’s disease. , is used to diagnose some types of cardiomyopathy. A provider removes a very small piece of your heart muscle to check for signs (SINE): In medicine, signs are evidence of disease that can be found or measured during a physical exam, laboratory test, or medical procedure; some examples include fever, high blood pressure readings, high levels of cholesterol in the blood, high levels of immune cells or inflammatory markers in the blood or other body sample, increased body mass index, low oxygen or high carbon dioxide levels in the blood, and abnormal imaging, biopsy, or other test results. of cardiomyopathy. This can be done during cardiac catheterization."
+  },
+  {
+   "heading": "Coronary angiography",
+   "text": "Coronary angiography uses contrast dye and X-ray pictures to detect blockages in the coronary arteries that are caused by plaque (Plak): A substance made up of fat, cholesterol, calcium, and other substances found in the blood. In some cardiovascular diseases, plaque builds up and hardens in arteries. Plaque buildup reduces blood flow and makes it more likely that blood clots will form in the arteries. These blood clots can partially or completely block blood flow and oxygen delivery to the heart, brain, kidneys, or legs, arms, or pelvis. buildup. Your provider may order this test to see if cardiomyopathy was caused by coronary heart disease."
+  }
+ ]
+}

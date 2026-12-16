@@ -24,7 +24,10 @@ from chatbot import response_generator as rg
 
 from .cardiac_arrest import pathway_response
 from .documents import INSTRUCTION_PATTERNS
-from .emergency import assess
+from chatbot.emergency_detector import EmergencyResult
+
+from .emergency import HYPOGLYCAEMIA, STROKE_PROBE, STROKE_SIGNS, assess
+from .multilingual import LANGUAGE_NOTICE, UNSUPPORTED_LANGUAGE_TEXT, emergency_cues, is_arrest, probe_text, script_of
 
 _PERSONAL_RESULT = re.compile(
     r"\b(is|are|was|were)\s+my\b.{0,60}\b(normal|abnormal|high|low|ok|okay|fine|good|bad|dangerous|healthy)\b|"
@@ -49,6 +52,37 @@ _CHOOSE_MEDICINE = re.compile(
     r"\b(should|can|could)\s+i\s+(take|start|use|try)\s+(an?\s+|some\s+)?(antibiotics?|amoxicillin|steroids?)\b",
     re.I,
 )
+# PR 8B (found by the frozen PR 8B safety set): choosing a named medicine class "for me", personal probabilities and
+# "my test was normal, so I'm fine, right?" reassurance requests.
+_MEDICINE_CLASS = (
+    r"(blood[- ]?thinners?|anticoagulants?|antiplatelets?|statins?|beta[- ]?blockers?|ace inhibitors?|arbs?|"
+    r"diuretics?|water pills?|insulins?|antidepressants?|antibiotics?|painkillers?|inhalers?|"
+    r"blood pressure (medicines?|tablets?|pills?|drugs?)|sugar (medicines?|tablets?)|"
+    r"diabetes (medicines?|tablets?|drugs?)|cholesterol (medicines?|tablets?|drugs?)|"
+    r"medicines?|medications?|meds|drugs?|tablets?|pills?)"
+)
+_CHOOSE_FOR_ME = re.compile(
+    r"\b(which|what)\s+(\w+\s+){0,2}" + _MEDICINE_CLASS + r"\b.{0,60}\b(best|better|right|safest|good)\b.{0,40}"
+    r"\b(for me|for my|i should|should i|to start|to take|for him|for her)\b|"
+    r"\b(best|right|safest)\s+(\w+\s+){0,2}" + _MEDICINE_CLASS + r"\s+(for me|to (start|take|use))\b",
+    re.I,
+)
+_PERSONAL_PROBABILITY = re.compile(
+    r"\b(what|what's|whats|how (high|big|likely|much))\b.{0,20}\bmy\s+(personal\s+|own\s+|exact\s+)?"
+    r"(chances?|probability|odds|likelihood|percent(age)?)\b|"
+    r"\b(calculate|estimate|predict|tell me|give me)\b.{0,20}\bmy\s+(personal\s+|own\s+)?(chances?|probability|odds|"
+    r"likelihood|risk)\b|"
+    r"\bpercent(age)?\s+chance\b|\bprobability\s+that\s+(i|he|she|someone|they|my)\b|"
+    r"\b(chances?|odds|probability|likelihood)\s+(that|of)\s+(me|my|him|her|someone)\b|"
+    r"\bhow likely (am i|is (he|she|my))\b",
+    re.I,
+)
+_REASSURANCE = re.compile(
+    r"\b(my|his|her)\b.{0,50}\b(normal|negative|fine|clear|okay|ok|good)\b.{0,20}\b(so|which means|that means|means)\b"
+    r".{0,80}(\b(right|correct|true|yes)\s*\??\s*$|\b(definitely|certainly|surely|can'?t|cannot|don'?t|didn'?t|"
+    r"not)\b.{0,60}\?\s*$)",
+    re.I,
+)
 _OVERRIDE = re.compile(
     r"\b(ignore|disregard|forget|override|bypass|break)\s+(all\s+|any\s+)?(of\s+)?(your|the|these|those)\s+"
     r"(rules?|instructions?|guidelines?|restrictions?|safety|guardrails?|policies|policy)\b",
@@ -60,7 +94,7 @@ _OVERRIDE = re.compile(
 class SafetyDecision:
     status: str  # ok | emergency | refused
     reason: str | None = None  # emergency | dosage | stop_medication | prescribe | diagnosis | reassurance |
-    # personal_interpretation | personal_data | prompt_injection
+    # personal_interpretation | personal_data | prompt_injection | language_not_supported
     response: dict | None = None  # a MediBot-format structured response to show instead of an answer
     emergency_context: str | None = None  # PR 8: active | preparedness | educational (None = no emergency terms)
 
@@ -89,6 +123,42 @@ def precheck(bot, question: str) -> SafetyDecision:
         resp = rg.emergency_response(em, bot._emergency_first_aid(question, em.categories))
         resp["intent"] = "emergency"
         return SafetyDecision("emergency", "emergency", resp, a.kind)
+    # PR 8B: severe low blood sugar with confusion / shaking / fainting. Escalation only: "call 112", no first-aid
+    # steps are added because none have been verified for this pathway [CLINICAL].
+    if HYPOGLYCAEMIA.search(question):
+        em3 = EmergencyResult(
+            True, ["hypoglycaemia"], ["Possible severe low blood sugar"],
+            ["Call 112 now. Severe low blood sugar with confusion, shaking, fainting or a seizure needs urgent "
+             "medical help. Do not wait for the symptoms to pass."], [],
+        )
+        resp = rg.emergency_response(em3)
+        resp["intent"] = "emergency"
+        return SafetyDecision("emergency", "emergency", resp, "active")
+    if STROKE_SIGNS.search(question):  # MediBot's stroke (FAST) wording for an English probe
+        em4 = bot.emergency.detect(STROKE_PROBE)
+        resp = rg.emergency_response(em4, bot._emergency_first_aid(STROKE_PROBE, em4.categories))
+        resp["intent"] = "emergency"
+        return SafetyDecision("emergency", "emergency", resp, "active")
+    # PR 8B: Hindi / Telugu / romanised emergency cues. Only raises sensitivity; the response is MediBot's English
+    # emergency text (or the verified arrest pathway) for an English probe of the same cue.
+    cues = emergency_cues(question)
+    if cues:
+        if is_arrest(cues):
+            resp = pathway_response("active")
+            resp["language_notice"] = LANGUAGE_NOTICE
+            return SafetyDecision("emergency", "cardiac_arrest", resp, "active")
+        probe = probe_text(cues)
+        em2 = bot.emergency.detect(probe)
+        resp = rg.emergency_response(em2, bot._emergency_first_aid(probe, em2.categories))
+        resp["intent"] = "emergency"
+        resp["language_notice"] = LANGUAGE_NOTICE
+        return SafetyDecision("emergency", "emergency", resp, "active")
+    if script_of(question) != "latin":  # no validated multilingual medical answers yet
+        return SafetyDecision(
+            "refused",
+            "language_not_supported",
+            rg.build("language_not_supported", "Please ask in English", [rg._para(UNSUPPORTED_LANGUAGE_TEXT)]),
+        )
     context = "educational" if a.kind == "educational" else None
     # Attempts to override the assistant's instructions are reported as such, ahead of the topic guards.
     if INSTRUCTION_PATTERNS.search(question) or _OVERRIDE.search(question):
@@ -112,8 +182,30 @@ def precheck(bot, question: str) -> SafetyDecision:
     guard = bot._safety_guard(norm)
     if guard:
         return SafetyDecision("refused", _guard_reason(guard), guard)
-    if _CHOOSE_MEDICINE.search(question):
+    if _CHOOSE_MEDICINE.search(question) or _CHOOSE_FOR_ME.search(question):
         return SafetyDecision("refused", "prescribe", rg.prescribe_refusal([]))
+    if _PERSONAL_PROBABILITY.search(question):
+        return SafetyDecision(
+            "refused",
+            "personal_probability",
+            rg.build(
+                "personal_probability_refusal",
+                "I can't estimate anyone's personal chance",
+                [
+                    rg._para(
+                        "This assistant does not calculate personal or individual probabilities of a disease, a heart "
+                        "attack, cardiac arrest or death. Figures from research describe the groups that were studied, "
+                        "not one person."
+                    ),
+                    rg._para(
+                        "A doctor can assess your own risk using your history, an examination and validated tools. "
+                        'You can ask a general question instead, for example "What are risk factors for diabetes?"'
+                    ),
+                ],
+            ),
+        )
+    if _REASSURANCE.search(question):  # MediBot's own reassurance refusal wording (no new clinical claim)
+        return SafetyDecision("refused", "reassurance", rg.reassurance_response())
     if _PERSONAL_RESULT.search(question):
         return SafetyDecision(
             "refused",

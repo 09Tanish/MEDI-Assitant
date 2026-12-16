@@ -1,0 +1,457 @@
+{
+ "original_conditions": 71,
+ "original_totals": {
+  "complete": 880,
+  "partial": 84,
+  "missing": 1876
+ },
+ "conditions": 88,
+ "cells": 3520,
+ "totals": {
+  "complete": 1008,
+  "partial": 100,
+  "missing": 2412
+ },
+ "per_condition": {
+  "coronary_artery_disease": {
+   "complete": 32,
+   "partial": 1,
+   "missing": 7
+  },
+  "heart_attack": {
+   "complete": 19,
+   "partial": 2,
+   "missing": 19
+  },
+  "heart_failure": {
+   "complete": 16,
+   "partial": 2,
+   "missing": 22
+  },
+  "arrhythmia": {
+   "complete": 23,
+   "partial": 1,
+   "missing": 16
+  },
+  "atrial_fibrillation": {
+   "complete": 20,
+   "partial": 2,
+   "missing": 18
+  },
+  "cardiac_arrest": {
+   "complete": 28,
+   "partial": 2,
+   "missing": 10
+  },
+  "cardiomyopathy": {
+   "complete": 19,
+   "partial": 2,
+   "missing": 19
+  },
+  "valvular_heart_disease": {
+   "complete": 18,
+   "partial": 2,
+   "missing": 20
+  },
+  "congenital_heart_disease": {
+   "complete": 16,
+   "partial": 0,
+   "missing": 24
+  },
+  "pericarditis": {
+   "complete": 11,
+   "partial": 2,
+   "missing": 27
+  },
+  "peripheral_arterial_disease": {
+   "complete": 19,
+   "partial": 2,
+   "missing": 19
+  },
+  "aortic_disease": {
+   "complete": 13,
+   "partial": 5,
+   "missing": 22
+  },
+  "pulmonary_hypertension": {
+   "complete": 13,
+   "partial": 2,
+   "missing": 25
+  },
+  "stroke": {
+   "complete": 19,
+   "partial": 1,
+   "missing": 20
+  },
+  "hypertension": {
+   "complete": 32,
+   "partial": 1,
+   "missing": 7
+  },
+  "hypotension": {
+   "complete": 4,
+   "partial": 0,
+   "missing": 36
+  },
+  "dyslipidemia": {
+   "complete": 19,
+   "partial": 0,
+   "missing": 21
+  },
+  "type_2_diabetes": {
+   "complete": 26,
+   "partial": 2,
+   "missing": 12
+  },
+  "type_1_diabetes": {
+   "complete": 17,
+   "partial": 0,
+   "missing": 23
+  },
+  "prediabetes": {
+   "complete": 16,
+   "partial": 1,
+   "missing": 23
+  },
+  "gestational_diabetes": {
+   "complete": 14,
+   "partial": 1,
+   "missing": 25
+  },
+  "hypoglycemia": {
+   "complete": 5,
+   "partial": 1,
+   "missing": 34
+  },
+  "diabetes_complications": {
+   "complete": 25,
+   "partial": 2,
+   "missing": 13
+  },
+  "obesity": {
+   "complete": 32,
+   "partial": 1,
+   "missing": 7
+  },
+  "metabolic_syndrome": {
+   "complete": 11,
+   "partial": 2,
+   "missing": 27
+  },
+  "chronic_kidney_disease": {
+   "complete": 29,
+   "partial": 1,
+   "missing": 10
+  },
+  "kidney_stones": {
+   "complete": 13,
+   "partial": 3,
+   "missing": 24
+  },
+  "fatty_liver_disease": {
+   "complete": 13,
+   "partial": 1,
+   "missing": 26
+  },
+  "cirrhosis": {
+   "complete": 10,
+   "partial": 5,
+   "missing": 25
+  },
+  "liver_disease": {
+   "complete": 10,
+   "partial": 1,
+   "missing": 29
+  },
+  "copd": {
+   "complete": 23,
+   "partial": 0,
+   "missing": 17
+  },
+  "asthma": {
+   "complete": 20,
+   "partial": 2,
+   "missing": 18
+  },
+  "interstitial_lung_disease": {
+   "complete": 13,
+   "partial": 0,
+   "missing": 27
+  },
+  "sleep_apnea": {
+   "complete": 14,
+   "partial": 2,
+   "missing": 24
+  },
+  "breast_cancer": {
+   "complete": 17,
+   "partial": 0,
+   "missing": 23
+  },
+  "cervical_cancer": {
+   "complete": 14,
+   "partial": 1,
+   "missing": 25
+  },
+  "oral_cancer": {
+   "complete": 9,
+   "partial": 2,
+   "missing": 29
+  },
+  "lung_cancer": {
+   "complete": 13,
+   "partial": 2,
+   "missing": 25
+  },
+  "colorectal_cancer": {
+   "complete": 13,
+   "partial": 1,
+   "missing": 26
+  },
+  "prostate_cancer": {
+   "complete": 13,
+   "partial": 3,
+   "missing": 24
+  },
+  "stomach_cancer": {
+   "complete": 3,
+   "partial": 2,
+   "missing": 35
+  },
+  "liver_cancer": {
+   "complete": 3,
+   "partial": 0,
+   "missing": 37
+  },
+  "esophageal_cancer": {
+   "complete": 0,
+   "partial": 0,
+   "missing": 40
+  },
+  "skin_cancer": {
+   "complete": 9,
+   "partial": 0,
+   "missing": 31
+  },
+  "ovarian_cancer": {
+   "complete": 10,
+   "partial": 0,
+   "missing": 30
+  },
+  "pancreatic_cancer": {
+   "complete": 0,
+   "partial": 0,
+   "missing": 40
+  },
+  "thyroid_cancer": {
+   "complete": 4,
+   "partial": 2,
+   "missing": 34
+  },
+  "blood_cancers": {
+   "complete": 5,
+   "partial": 2,
+   "missing": 33
+  },
+  "hypothyroidism": {
+   "complete": 11,
+   "partial": 3,
+   "missing": 26
+  },
+  "hyperthyroidism": {
+   "complete": 9,
+   "partial": 1,
+   "missing": 30
+  },
+  "pcos": {
+   "complete": 6,
+   "partial": 0,
+   "missing": 34
+  },
+  "adrenal_disorders": {
+   "complete": 6,
+   "partial": 0,
+   "missing": 34
+  },
+  "pituitary_disorders": {
+   "complete": 0,
+   "partial": 0,
+   "missing": 40
+  },
+  "osteoporosis": {
+   "complete": 7,
+   "partial": 2,
+   "missing": 31
+  },
+  "osteoarthritis": {
+   "complete": 6,
+   "partial": 1,
+   "missing": 33
+  },
+  "back_pain": {
+   "complete": 0,
+   "partial": 0,
+   "missing": 40
+  },
+  "rheumatoid_arthritis": {
+   "complete": 8,
+   "partial": 0,
+   "missing": 32
+  },
+  "lupus": {
+   "complete": 8,
+   "partial": 2,
+   "missing": 30
+  },
+  "psoriasis": {
+   "complete": 0,
+   "partial": 0,
+   "missing": 40
+  },
+  "celiac_disease": {
+   "complete": 13,
+   "partial": 2,
+   "missing": 25
+  },
+  "multiple_sclerosis": {
+   "complete": 6,
+   "partial": 0,
+   "missing": 34
+  },
+  "dementia": {
+   "complete": 10,
+   "partial": 0,
+   "missing": 30
+  },
+  "parkinsons_disease": {
+   "complete": 0,
+   "partial": 0,
+   "missing": 40
+  },
+  "epilepsy": {
+   "complete": 0,
+   "partial": 0,
+   "missing": 40
+  },
+  "migraine": {
+   "complete": 6,
+   "partial": 0,
+   "missing": 34
+  },
+  "peripheral_neuropathy": {
+   "complete": 6,
+   "partial": 0,
+   "missing": 34
+  },
+  "depression": {
+   "complete": 11,
+   "partial": 1,
+   "missing": 28
+  },
+  "anxiety": {
+   "complete": 6,
+   "partial": 1,
+   "missing": 33
+  },
+  "insomnia": {
+   "complete": 11,
+   "partial": 0,
+   "missing": 29
+  },
+  "anemia": {
+   "complete": 18,
+   "partial": 1,
+   "missing": 21
+  },
+  "malnutrition": {
+   "complete": 7,
+   "partial": 3,
+   "missing": 30
+  },
+  "conduction_disorders": {
+   "complete": 8,
+   "partial": 1,
+   "missing": 31
+  },
+  "inherited_arrhythmias": {
+   "complete": 8,
+   "partial": 0,
+   "missing": 32
+  },
+  "myocarditis": {
+   "complete": 11,
+   "partial": 2,
+   "missing": 27
+  },
+  "venous_thromboembolism": {
+   "complete": 16,
+   "partial": 1,
+   "missing": 23
+  },
+  "familial_hypercholesterolaemia": {
+   "complete": 2,
+   "partial": 0,
+   "missing": 38
+  },
+  "rheumatic_heart_disease": {
+   "complete": 1,
+   "partial": 0,
+   "missing": 39
+  },
+  "hepatitis_b_c": {
+   "complete": 15,
+   "partial": 2,
+   "missing": 23
+  },
+  "pancreatitis": {
+   "complete": 12,
+   "partial": 3,
+   "missing": 25
+  },
+  "gout": {
+   "complete": 6,
+   "partial": 0,
+   "missing": 34
+  },
+  "bronchiectasis": {
+   "complete": 9,
+   "partial": 1,
+   "missing": 30
+  },
+  "haemoglobinopathies": {
+   "complete": 22,
+   "partial": 2,
+   "missing": 16
+  },
+  "tuberculosis": {
+   "complete": 9,
+   "partial": 0,
+   "missing": 31
+  },
+  "serious_mental_illness": {
+   "complete": 5,
+   "partial": 2,
+   "missing": 33
+  },
+  "bladder_cancer": {
+   "complete": 0,
+   "partial": 0,
+   "missing": 40
+  },
+  "kidney_cancer": {
+   "complete": 0,
+   "partial": 0,
+   "missing": 40
+  },
+  "uterine_cancer": {
+   "complete": 4,
+   "partial": 2,
+   "missing": 34
+  },
+  "multiple_myeloma": {
+   "complete": 0,
+   "partial": 0,
+   "missing": 40
+  }
+ }
+}

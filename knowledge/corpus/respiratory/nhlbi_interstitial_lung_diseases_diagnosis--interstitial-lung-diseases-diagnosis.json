@@ -1,0 +1,43 @@
+{
+ "metadata": {
+  "category": "respiratory",
+  "doc_key": "nhlbi/interstitial-lung-diseases/diagnosis",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/interstitial-lung-diseases/diagnosis",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_interstitial_lung_diseases_diagnosis",
+   "source_sha256": "79b52569b36caa2d882247ccd7c9e33f4b05e26fd201dff88bc86055ccec4287",
+   "topics": [
+    "interstitial_lung_disease"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-03-24",
+  "source_url": "https://www.nhlbi.nih.gov/health/interstitial-lung-diseases/diagnosis",
+  "title": "Interstitial Lung Diseases: Diagnosis"
+ },
+ "sections": [
+  {
+   "heading": "Diagnosis",
+   "text": "Your healthcare provider will diagnose your ILD based on your symptoms, your medical and family histories, your risk factors, and the results from tests and procedures. You may need to see a pulmonologist, a doctor who specializes in lung diseases."
+  },
+  {
+   "heading": "Diagnostic tests",
+   "text": "Your healthcare provider may order one of these common tests to help diagnose an ILD.\nBlood tests are used to look for signs of an infection or an autoimmune (AW-toh-ih-MYOON): A term describing cells and antibodies that a person’s body makes to attack its own tissues, as happens in autoimmune diseases. disease that can cause an ILD.\nLung tests include imaging tests like chest X-rays and CT scans that take pictures of your lungs. You may also do lung function tests that measure how much air you breathe out or how much air your lungs can hold. These tests help your doctor see how well your lungs are working."
+  },
+  {
+   "heading": "Other tests",
+   "text": "Sometimes your doctor may order other tests if they need more information to help diagnose an ILD.\nBronchoalveolar lavage (BAL): During this test, your healthcare provider will collect fluid from your lungs. This fluid will be tested for high levels of white blood cells and other immune cells or for substances in your environment that can cause lung scarring.\nLung Biopsies (BY-op-see): The process of taking a tissue sample from a person. The sample is examined in order to help diagnose the person’s disease. : Your healthcare provider will take a very small sample of your lung tissue. Your healthcare provider will check this sample to see if your lung tissue shows signs of inflammation, scarring, or other changes that happen when you have an ILD."
+  }
+ ]
+}

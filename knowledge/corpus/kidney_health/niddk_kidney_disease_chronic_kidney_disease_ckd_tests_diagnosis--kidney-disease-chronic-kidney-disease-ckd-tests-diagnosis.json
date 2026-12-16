@@ -1,0 +1,51 @@
+{
+ "metadata": {
+  "category": "kidney_health",
+  "doc_key": "niddk/kidney-disease/chronic-kidney-disease-ckd/tests-diagnosis",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/tests-diagnosis",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "niddk_kidney_disease_chronic_kidney_disease_ckd_tests_diagnosis",
+   "source_sha256": "cb1f58015ba9637f32c540dfb29e94c362bb344a9580d79602e41a7e72e5e17b",
+   "topics": [
+    "chronic_kidney_disease"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+  "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+  "publication_date": "2016-10",
+  "source_url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/tests-diagnosis",
+  "title": "Chronic Kidney Disease Tests & Diagnosis"
+ },
+ "sections": [
+  {
+   "heading": "How can I tell if I have kidney disease?",
+   "text": "Early kidney disease usually doesn’t have any symptoms. Testing is the only way to know how well your kidneys are working. Get checked for kidney disease if you have\ndiabetes\nhigh blood pressure\nheart disease\na family history of kidney failure\nIf you have diabetes, get checked every year. If you have high blood pressure, heart disease, or a family history of kidney failure, talk with your health care provider about how often you should get tested. The sooner you know you have kidney disease, the sooner you can get treatment to help protect your kidneys."
+  },
+  {
+   "heading": "What tests do doctors use to diagnose and monitor kidney disease?",
+   "text": "To check for kidney disease, health care providers use\na blood test that checks how well your kidneys are filtering your blood, called GFR. GFR stands for glomerular filtration rate.\na urine test to check for albumin. Albumin is a protein that can pass into the urine when the kidneys are damaged.\nIf you have kidney disease, your health care provider will use the same two tests to help monitor your kidney disease and make sure your treatment plan is working.\nWatch a video on how to check for kidney disease."
+  },
+  {
+   "heading": "Blood test for GFR",
+   "text": "Your health care provider will use a blood test to check your kidney function. The results of the test mean the following:\na GFR of 60 or more is in the normal range. Ask your health care provider when your GFR should be checked again.\na GFR of less than 60 may mean you have kidney disease. Talk with your health care provider about how to keep your kidney health at this level.\na GFR of 15 or less is called kidney failure. Most people below this level need dialysis or a kidney transplant. Talk with your health care provider about your treatment options.\nYou can’t raise your GFR, but you can try to keep it from going lower. Learn more about what you can do to keep your kidneys healthy.\nCreatinine. Creatinine is a waste product from the normal breakdown of muscles in your body. Your kidneys remove creatinine from your blood. Providers use the amount of creatinine in your blood to estimate your GFR. As kidney disease gets worse, the level of creatinine goes up."
+  },
+  {
+   "heading": "Urine Test for Albumin",
+   "text": "If you are at risk for kidney disease, your provider may check your urine for albumin.\nAlbumin is a protein found in your blood. A healthy kidney doesn’t let albumin pass into the urine. A damaged kidney lets some albumin pass into the urine. The less albumin in your urine, the better. Having albumin in the urine is called albuminuria.\nA health care provider can check for albumin in your urine in two ways:\nDipstick test for albumin. A provider uses a urine sample to look for albumin in your urine. You collect the urine sample in a container in a health care provider’s office or lab. For the test, a provider places a strip of chemically treated paper, called a dipstick, into the urine. The dipstick changes color if albumin is present in the urine.\nUrine albumin-to-creatinine ratio (UACR). This test measures and compares the amount of albumin with the amount of creatinine in your urine sample. Providers use your UACR to estimate how much albumin would pass into your urine over 24 hours. A urine albumin result of\n30 mg/g or less is normal\nmore than 30 mg/g may be a sign of kidney disease\nIf you have albumin in your urine, your provider may want you to repeat the urine test one or two more times to confirm the results. Talk with your provider about what your specific numbers mean for you.\nIf you have kidney disease, measuring the albumin in your urine helps your provider know which treatment is best for you. A urine albumin level that stays the same or goes down may mean that treatments are working."
+  },
+  {
+   "heading": "How do I know if my kidney disease is getting worse?",
+   "text": "You can keep track of your test results (PDF, 262 KB) over time. You can tell that your treatments are working if your\nGFR stays the same\nurine albumin stays the same or goes down\nYour health care provider will work with you to manage your kidney disease."
+  }
+ ]
+}

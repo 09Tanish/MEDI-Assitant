@@ -1,0 +1,35 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/heart-surgery/risks",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/heart-surgery/risks",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_heart_surgery_risks",
+   "source_sha256": "bcbd6790120689c10e1bca263128459b0ed53f675722969aa34fa2e19c4da06b",
+   "topics": [
+    "heart_procedures"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-06-01",
+  "source_url": "https://www.nhlbi.nih.gov/health/heart-surgery/risks",
+  "title": "Heart Surgery: Risks"
+ },
+ "sections": [
+  {
+   "heading": "Risks",
+   "text": "Like any surgery, heart surgery has risks. Your provider will talk with you about the benefits and risks of your procedure before you have surgery. Risks will vary depending on the heart problem, type of surgery, and your overall health. Some risks include:\nArrhythmias (irregular heartbeats)\nBleeding\nBlood clots that can cause stroke or venous thromboembolism (VTE)\nDamage to tissues including the heart, kidneys, liver, and lungs\nInfection, fever, swelling, or other signs of inflammation (IN-fluh-MAY-shun): A reaction to injury of the body. The signs of inflammation are swelling, redness, or pain. at the incision site\nMemory loss and other issues, such as problems concentrating or thinking clearly, which often improve within a year after surgery\nPneumonia\nDeath is also a risk of heart surgery. However, heart surgery is more likely to be life-threatening in people who are very sick before the surgery.\nIn general, the risk of complications is higher if heart surgery is done in an emergency situation (for example, during a heart attack). The risk is also higher if you have other diseases or conditions, such as diabetes, kidney disease, lung disease, or peripheral artery disease (PAD)."
+  }
+ ]
+}

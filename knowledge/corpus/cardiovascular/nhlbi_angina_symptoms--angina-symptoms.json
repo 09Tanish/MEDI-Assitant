@@ -1,0 +1,64 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/angina/symptoms",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/angina/symptoms",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_angina_symptoms",
+   "source_sha256": "ed44467c38d54b0a71419aead2a59d00a667f1e373ee477d43e9efa60d4b94e2",
+   "topics": [
+    "angina",
+    "coronary_artery_disease"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2023-07-10",
+  "source_url": "https://www.nhlbi.nih.gov/health/angina/symptoms",
+  "title": "Angina (Chest Pain): Symptoms"
+ },
+ "sections": [
+  {
+   "heading": "Symptoms",
+   "text": "Symptoms vary based on the type of angina you have. Angina symptoms can differ in severity, location in the body, timing, and degree of relief you get from rest or medicines. Symptoms can also be different for men and women."
+  },
+  {
+   "heading": "Common symptoms",
+   "text": "The main symptom of angina is chest pain or discomfort. Angina can feel like pain, pressure, tightness, discomfort, squeezing, heaviness, or burning in the chest. It can be difficult to tell exactly where the pain is coming from. Angina pain usually starts behind the breastbone and grows more intense over a few minutes. The pain or discomfort can also be felt in areas far from the source of the pain, such as the shoulders, arms, neck, back, and jaw.\nAside from pain in the upper body, symptoms of angina may include:\nShortness of breath\nExtreme tiredness\nLight-headedness or fainting\nNausea, or feeling sick to the stomach\nHeartburn or indigestion\nSweating\nWeakness\nIt can be difficult to tell the difference between the symptoms of angina and of a heart attack. Call 9-1-1 if you feel chest discomfort that does not go away with rest or medicine. Angina can also lead to a heart attack and other complications that can be life-threatening."
+  },
+  {
+   "heading": "Angina in women",
+   "text": "Symptoms of angina can be different for women and men. It is more common for women to feel angina pain in the arms, neck, back, and jaw — areas far from the source of the pain. Women also more often show other symptoms of angina aside from chest pain, such as shortness of breath, nausea, and light-headedness. Sometimes these are not recognized as symptoms of a heart condition. This can cause delays in treatment for women."
+  },
+  {
+   "heading": "Stable angina",
+   "text": "Pain that occurs during physical activity or mental stress\nPattern of symptoms that has not changed in the last 2 months\nPain that is relieved by rest or medicines\nSymptoms that go away within 5 minutes"
+  },
+  {
+   "heading": "Unstable angina",
+   "text": "Changes in your stable angina symptoms\nPain that lasts longer than 20 minutes or goes away and then comes back\nPain that grows worse\nPain that is not relieved by rest or medicines\nPain during rest or sleep\nIntense pain"
+  },
+  {
+   "heading": "Microvascular angina",
+   "text": "Intense pain\nPain that lasts a long time\nShortness of breath\nPain that is not easily relieved by medicines\nPain that happens during physical or emotional stress or during rest"
+  },
+  {
+   "heading": "Vasospastic angina",
+   "text": "Pain that starts at night or in the early morning hours\nPattern of symptoms that happen during rest or sleep\nPain that is relieved by medicines\nSymptoms that last around 15 minutes"
+  },
+  {
+   "heading": "Refractory angina",
+   "text": "Symptoms that last more than 3 months\nPain that cannot be managed with medicines or other treatments"
+  }
+ ]
+}

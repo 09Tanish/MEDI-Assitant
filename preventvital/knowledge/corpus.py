@@ -135,6 +135,9 @@ class SourceRecord(BaseModel):
     license: str = Field(max_length=120)  # the short licence string stored on the registry document
     root: list[str | None] | None = None  # html_page: [tag, id-or-class substring]
     drop_headings: list[str] = Field(default_factory=list, max_length=20)
+    # PR 8B: heading for untitled lead text on multi-page topics (e.g. NHLBI "Treatment" subpages), taken from the
+    # page's own title so that coverage profiles can see what the lead text is about. Never invented content.
+    lead_heading: str | None = Field(default=None, max_length=120)
     summary_sections: list[SummarySection] = Field(default_factory=list, max_length=12)
     blocked_reason: str | None = Field(default=None, max_length=300)
 
@@ -347,9 +350,22 @@ def _html_page(rec: SourceRecord) -> tuple[list[dict], object, dict]:
     if "A.D.A.M." in body or "adam.com" in body.lower():
         raise AcquisitionError("licensed_content", "The page contains licensed (A.D.A.M.) content; not reusable.")
     sections = page.sections
+    if rec.lead_heading and sections and sections[0]["heading"] is None:
+        sections = [{**sections[0], "heading": rec.lead_heading}] + sections[1:]
     # CDC pages start with an audience/date banner ("For Everyone May 15, 2024"): keep the date, drop the banner.
     meta = re.search(r'<meta property="cdc:last_updated" content="([A-Z][a-z]+\.? \d{1,2}, \d{4})"', raw)
     page_date = _page_date(f"Last updated {meta.group(1)}") if meta else _page_date(body)
+    if not page_date:  # PR 8B: NHLBI <time datetime>, NIDDK "Last Reviewed Month YYYY", MedlinePlus Genetics
+        t = re.search(r'Last updated on\s*<time datetime="(\d{4}-\d{2}-\d{2})', raw)
+        if t:
+            page_date = t.group(1)
+        else:
+            plain = re.sub(r"<[^>]+>", " ", raw)
+            page_date = _page_date(" ".join(plain.split()))
+            m = None if page_date else re.search(r"Last [Rr]eviewed\s+([A-Z][a-z]+) (\d{4})", plain)
+            if m:
+                mon = _page_date(f"Last reviewed {m.group(1)} 1, {m.group(2)}")
+                page_date = mon[:7] if mon else None
     if sections and re.match(r"^(For Everyone|Health Care Providers|Public Health)\b", sections[0]["text"]):
         lines = sections[0]["text"].split("\n")
         rest = "\n".join(lines[1:]).strip()
