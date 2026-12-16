@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Health profile – PreventVital</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/health_profile.css') }}">
+</head>
+<body>
+<main class="container py-4 hp-page" id="healthProfilePage">
+  <header class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h4 mb-0">Health profile</h1>
+    <nav class="d-flex flex-wrap gap-2">
+      <a href="/labs" class="btn btn-sm btn-outline-secondary">Lab reports</a>
+      <a href="/programs" class="btn btn-sm btn-outline-secondary">Programs</a>
+      <a href="/" class="btn btn-sm btn-outline-secondary">MediBot chat</a>
+    </nav>
+  </header>
+  <div class="hp-emergency" role="note">
+    If you have chest pain, severe breathlessness, fainting, sudden weakness or confusion, call <strong>112</strong> now.
+    Entering numbers on this page does not check for an emergency.
+  </div>
+  <p class="text-muted small">
+    Record your own measurements, habits, medical and family history and goals. Everything you enter is shown back
+    to you as you entered it. PreventVital does not label values normal or abnormal, does not score your lifestyle,
+    does not diagnose and does not estimate your risk. Use synthetic or your own data only.
+  </p>
+  <div id="alert" class="alert d-none" role="alert" aria-live="polite"></div>
+  <div id="emergencyCard"></div>
+
+  <section id="authSection" class="card mb-3 d-none">
+    <div class="card-body">
+      <h2 class="h6">Sign in or create an account</h2>
+      <form id="authForm" class="row g-2" autocomplete="on">
+        <div class="col-md-5"><input id="email" type="email" class="form-control" placeholder="Email" required autocomplete="username" aria-label="Email"></div>
+        <div class="col-md-4"><input id="password" type="password" class="form-control" placeholder="Password" required autocomplete="current-password" minlength="12" aria-label="Password"></div>
+        <div class="col-md-3 d-flex gap-2">
+          <button type="submit" class="btn btn-primary" data-mode="login">Sign in</button>
+          <button type="submit" class="btn btn-outline-primary" data-mode="register">Register</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div id="profile" class="d-none">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <span id="whoami" class="small text-muted"></span>
+      <button id="logoutBtn" class="btn btn-sm btn-link">Sign out</button>
+    </div>
+    <section class="card mb-3"><div class="card-body" id="privacy"></div></section>
+    <section class="card mb-3 d-none" data-needs="tracking"><div class="card-body" id="completeness"></div></section>
+    <div class="row g-3 mb-3 d-none" data-needs="tracking">
+      <div class="col-lg-6"><section class="card h-100"><div class="card-body" id="bpEntry"></div></section></div>
+      <div class="col-lg-6"><section class="card h-100"><div class="card-body" id="otherEntry"></div></section></div>
+    </div>
+    <section class="card mb-3 d-none" data-needs="tracking"><div class="card-body" id="trends"></div></section>
+    <section class="card mb-3 d-none" data-needs="tracking"><div class="card-body" id="measurements"></div></section>
+    <section class="card mb-3 d-none" data-needs="tracking"><div class="card-body" id="calculations"></div></section>
+    <div class="row g-3 mb-3 d-none" data-needs="tracking">
+      <div class="col-lg-6"><section class="card h-100"><div class="card-body" id="sleep"></div></section></div>
+      <div class="col-lg-6"><section class="card h-100"><div class="card-body" id="activity"></div></section></div>
+    </div>
+    <section class="card mb-3 d-none" data-needs="tracking"><div class="card-body" id="lifestyle"></div></section>
+    <section class="card mb-3 d-none" data-needs="tracking"><div class="card-body" id="goals"></div></section>
+    <section class="card mb-3 d-none" data-needs="history"><div class="card-body" id="medicalHistory"></div></section>
+    <section class="card mb-3 d-none" data-needs="history"><div class="card-body" id="familyHistory"></div></section>
+    <section class="card mb-3 d-none" data-needs="tracking"><div class="card-body" id="readiness"></div></section>
+  </div>
+</main>
+<script src="{{ url_for('static', filename='js/health_profile.js') }}"></script>
+<script src="{{ url_for('static', filename='js/health_profile_page.js') }}"></script>
+</body>
+</html>

@@ -43,6 +43,27 @@ PURPOSES: dict[str, ConsentPurpose] = {p.key: p for p in (
         "normal or abnormal. You can delete a report at any time. If you withdraw this consent, all your "
         "uploaded reports and extracted results are deleted.",
         requires=("health_data_storage",)),
+    # PR 9. Separate purposes so that a user can keep measurements without medical history (or the reverse), and so
+    # that withdrawing one deletes only what it covered. Both build on health_data_storage.
+    ConsentPurpose(
+        "health_tracking", DRAFT, "Record my vital signs, lifestyle and goals",
+        "PreventVital will store, encrypted, the measurements you enter or import (blood pressure, heart rate, "
+        "breathing rate, oxygen saturation, temperature, height, weight, waist), your answers about activity, "
+        "sitting time, sleep, diet, tobacco, alcohol and stress, and the goals you set, so that you can see your "
+        "history and trends. Your values are shown back to you; PreventVital does not label them normal or "
+        "abnormal, does not score your lifestyle and does not diagnose. Measurements you enter are recorded as "
+        "reported by you, not as clinically verified. They are not used by any score or risk assessment unless a "
+        "clinically approved configuration is in place. You can correct or delete any entry; if you withdraw this "
+        "consent, all of it is deleted.",
+        requires=("health_data_storage",)),
+    ConsentPurpose(
+        "medical_history_storage", DRAFT, "Record my medical and family history",
+        "PreventVital will store, encrypted, the medical history you choose to enter (conditions, medicines, "
+        "previous heart events, allergies) and your family history. It is labelled as reported by you and is not "
+        "confirmed as a diagnosis. Family history is information about other people: record only the relationship "
+        "and the condition, never names. You can edit or delete any entry; if you withdraw this consent, all of it "
+        "is deleted.",
+        requires=("health_data_storage",)),
     ConsentPurpose(
         "personalized_ai", DRAFT, "Personalise VITA with my health information",
         "VITA, the assistant, may use a minimal summary of your stored health information to tailor general "

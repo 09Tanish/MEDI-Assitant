@@ -132,6 +132,13 @@ def rotate_lab_encryption() -> dict:
             for row in s.scalars(select(model)):
                 flag_modified(row, "record")
                 counts["rows"] += 1
+        from .health.models import ENCRYPTED_COLUMNS  # PR 9: vital signs, lifestyle, history, goals
+        for model, attrs in ENCRYPTED_COLUMNS.items():
+            for row in s.scalars(select(model)):
+                for attr in attrs:
+                    if getattr(row, attr) is not None:
+                        flag_modified(row, attr)
+                counts["rows"] += 1
     audit.record("security.key_rotation", details={"rotated": counts["rows"] + counts["files"], "scope": "labs"})
     return counts
 

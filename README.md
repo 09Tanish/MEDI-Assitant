@@ -197,6 +197,33 @@ No clinical programs or policies ship. They are approved only through the API by
 with an attestation. See `docs/clinical/PROGRAM_ELIGIBILITY_METHODOLOGY.md` and
 `docs/architecture/PHASE7_PREVENTIVE_PROGRAMS.md`.
 
+### Personal health profile (PR 9)
+
+Open `/health-profile` (signed in). Users can record the following:
+
+* Blood pressure, heart rate, breathing rate, SpO2, temperature, height, weight and waist. Each value keeps its unit,
+  method, context and provenance. Device exports wait for the user's confirmation, and corrections never overwrite
+  the original.
+* Lifestyle answers about activity, sitting, sleep, diet, smoked and smokeless tobacco, alcohol and stress.
+* User-reported medical and family history.
+* Personal goals.
+
+The page shows history, trend charts and a BMI with its formula, inputs and limitations.
+
+What it never does:
+
+* label a value normal or abnormal;
+* score lifestyle;
+* diagnose;
+* estimate risk.
+
+Two new consents cover this data: `health_tracking` and `medical_history_storage`. Both require `health_data_storage`,
+both start unticked, and withdrawing either one deletes the data it covers.
+
+Future approved engines read the data only through `preventvital/health/integration.py`. See
+`docs/architecture/PHASE9_HEALTH_INTELLIGENCE.md`, `docs/clinical/VITAL_SIGNS_AND_LIFESTYLE_DATA.md` and
+`docs/clinical/CVD_INPUT_READINESS.md`.
+
 ### Lab reports: system requirements
 
 OCR of scanned PDFs and photos needs the **Tesseract** engine (`apt install tesseract-ocr`, `brew install tesseract`, or the Windows installer). Text PDFs work without it; image uploads then fail with a clear `ocr_unavailable` message. Uploaded files are stored encrypted in `PREVENTVITAL_LAB_STORAGE_DIR` (default `database/lab_files/` in development). In production, lab uploads are disabled (HTTP 503) until that variable points at persistent storage.
