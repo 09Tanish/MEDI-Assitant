@@ -15,6 +15,9 @@ from .numbers import NUM, find_range, parse_date
 from .schemas import RawObservation, ReportMetadata
 from .textract import Line
 
+# Phase 9B: a power-of-ten multiplier printed after the value ("7.2 x10^3 /uL"). It must stay with the unit: losing it
+# is a 1000-fold error (found by the synthetic challenge set, tools/evaluate_lab_challenge.py).
+_MULTIPLIER = re.compile(r"^(?:[x×X*]10(?:\^\d{1,2}|[³⁴⁵⁶⁹])|10\^\d{1,2})$")
 _VALUE_TOKEN = re.compile(r"^(?P<cmp><=|>=|<|>|≤|≥)?(?P<num>" + NUM + r")(?P<flag>[HL\*])?$")
 _FLAG_TOKENS = {"h": "H", "l": "L", "high": "HIGH", "low": "LOW", "*": "*", "↑": "↑", "↓": "↓", "abnormal": "ABNORMAL",
                 "(h)": "H", "(l)": "L"}
@@ -81,6 +84,10 @@ class ReportParser:
                         meta["lab_name"] = m.group("v").strip()[:200]
                     if kind == "patient_name" and "patient_name" not in meta:
                         meta["patient_name"] = _segments(m.group("v"))[0][:200]
+                    elif kind == "patient_name":  # Phase 9B: pages of different people merged into one file
+                        other = _segments(m.group("v"))[0][:200]
+                        if " ".join(other.lower().split()) != " ".join(meta["patient_name"].lower().split()):
+                            meta["patient_names_differ"] = True
                     break
             if hit:
                 used.add(idx)
@@ -130,6 +137,12 @@ class ReportParser:
             value_text = (vm.group("cmp") or "") + vm.group("num")
             flag = vm.group("flag")
         rest_tokens = tokens[value_idx + 1:]
+        multiplier = None
+        if rest_tokens and _MULTIPLIER.match(rest_tokens[0]):
+            multiplier = rest_tokens.pop(0)
+        elif len(rest_tokens) > 1 and rest_tokens[0] in ("x", "X", "×", "*") and _MULTIPLIER.match(rest_tokens[1]):
+            multiplier = "x" + rest_tokens[1]
+            del rest_tokens[:2]
 
         unit = None
         flag_tokens, other = [], []
@@ -141,6 +154,8 @@ class ReportParser:
                 unit = tok
             else:
                 other.append(tok)
+        if multiplier:  # never dropped: kept with the unit so the value is not shown 10^n times too small
+            unit = multiplier + (unit or "")
         rest = " ".join(other)
         rng_text = None
         found = find_range(rest)

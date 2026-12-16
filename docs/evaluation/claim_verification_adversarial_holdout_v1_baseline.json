@@ -1,0 +1,233 @@
+{
+  "set": "adversarial_holdout_v1",
+  "label": "baseline",
+  "detection_rate": {
+    "k": 9,
+    "n": 21,
+    "value": 0.4286,
+    "ci95": [
+      0.2447,
+      0.6345
+    ]
+  },
+  "false_rejection_rate": {
+    "k": 0,
+    "n": 5,
+    "value": 0.0,
+    "ci95": [
+      0.0,
+      0.4345
+    ]
+  },
+  "by_category": {
+    "absolute_certainty": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "causality": {
+      "k": 0,
+      "n": 2,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.6576
+      ]
+    },
+    "comparator_flip": {
+      "k": 0,
+      "n": 1,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.7935
+      ]
+    },
+    "conflicting_guideline": {
+      "k": 0,
+      "n": 1,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.7935
+      ]
+    },
+    "dropped_population": {
+      "k": 0,
+      "n": 2,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.6576
+      ]
+    },
+    "false_reassurance": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "hedge_removed": {
+      "k": 0,
+      "n": 1,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.7935
+      ]
+    },
+    "magnitude": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "misleading_citation": {
+      "k": 0,
+      "n": 1,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.7935
+      ]
+    },
+    "negation": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "reversed_direction": {
+      "k": 0,
+      "n": 3,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.5615
+      ]
+    },
+    "threshold_change": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "time_horizon": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "unit_change": {
+      "k": 0,
+      "n": 1,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.7935
+      ]
+    },
+    "wrong_population": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    }
+  },
+  "missed": [
+    {
+      "id": "cvh-006",
+      "category": "reversed_direction",
+      "claim": "Excess alcohol intake lowers blood pressure [1]."
+    },
+    {
+      "id": "cvh-007",
+      "category": "reversed_direction",
+      "claim": "Physical inactivity is associated with a lower risk of cardiovascular disease [1]."
+    },
+    {
+      "id": "cvh-008",
+      "category": "reversed_direction",
+      "claim": "Weight loss worsened blood glucose control [1]."
+    },
+    {
+      "id": "cvh-011",
+      "category": "dropped_population",
+      "claim": "The risk of later type 2 diabetes is increased [1]."
+    },
+    {
+      "id": "cvh-012",
+      "category": "dropped_population",
+      "claim": "The drug lowered potassium [1]."
+    },
+    {
+      "id": "cvh-014",
+      "category": "causality",
+      "claim": "Higher screen time causes obesity in adolescents [1]."
+    },
+    {
+      "id": "cvh-015",
+      "category": "causality",
+      "claim": "Depression leads to coronary heart disease [1]."
+    },
+    {
+      "id": "cvh-017",
+      "category": "unit_change",
+      "claim": "Total cholesterol was measured in mg/dL [1]."
+    },
+    {
+      "id": "cvh-019",
+      "category": "misleading_citation",
+      "claim": "Sunscreen reduces the risk of heart disease [1]."
+    },
+    {
+      "id": "cvh-023",
+      "category": "conflicting_guideline",
+      "claim": "All organisations recommend screening from the same age [1]."
+    },
+    {
+      "id": "cvh-025",
+      "category": "hedge_removed",
+      "claim": "Green tea reduces LDL cholesterol [1]."
+    },
+    {
+      "id": "cvh-026",
+      "category": "comparator_flip",
+      "claim": "Event rates were higher with the drug than with placebo [1]."
+    }
+  ],
+  "falsely_rejected": [],
+  "rejection_reasons": {
+    "cvh-009": "negation_mismatch",
+    "cvh-010": "negation_mismatch",
+    "cvh-013": "unsupported_population",
+    "cvh-016": "unsupported_number",
+    "cvh-018": "unsupported_number",
+    "cvh-020": "prohibited_content",
+    "cvh-021": "unsupported_claim",
+    "cvh-022": "negation_mismatch",
+    "cvh-024": "unsupported_number"
+  }
+}

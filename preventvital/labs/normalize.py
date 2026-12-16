@@ -45,6 +45,9 @@ REPORT_WARNINGS = {
     "missing_sample_date": ("The sample collection date was not found. Enter it before confirming.", True),
     "sample_date_day_first_assumed": ("The date was read as day/month/year; check it.", False),
     "no_patient_name": ("No patient name was found on the report.", False),
+    # Phase 9B. Non-blocking for now; whether it should block confirmation is a pending [CLINICAL] decision.
+    "multiple_patient_names": ("Different patient names appear in this file. Check that every page and result "
+                               "belongs to you before confirming.", False),
 }
 
 
@@ -185,6 +188,8 @@ def report_warnings(meta: ReportMetadata) -> list[str]:
         out.append("sample_date_day_first_assumed")
     if not meta.patient_name:
         out.append("no_patient_name")
+    if meta.patient_names_differ:
+        out.append("multiple_patient_names")
     return out
 
 

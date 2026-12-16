@@ -220,11 +220,39 @@ encrypted text column (`record` or `details`).
 
 Downgrading to 0009 drops these tables and their data.
 
+## Revision 0011: clinical assurance (Phase 9B)
+
+Governance and safety records. No table holds patient health records; incident descriptions may contain personal
+text and are encrypted.
+
+### `release_gate_decisions` (not owned, not encrypted)
+
+Append-only human attestations that one release gate of one capability `passed`, `failed` or was `revoked`:
+`capability_id`, `gate_id`, `decision`, `capability_fingerprint` (stale when the capability definition changes),
+`evidence_ref`, `rationale`, `decided_by` (FK users), `decider_name`, `decider_role`, `attested`, `created_at`.
+The latest decision per gate counts.
+
+### `incident_reports` (reporter-linked, encrypted)
+
+`reporter_user_id` (FK users, `SET NULL`), `capability_id`, `category`, `reported_severity`, `status`,
+`description` (**EncryptedText**), `triage` (**EncryptedJSON** history with hazard links), `triaged_by`,
+timestamps. Account erasure replaces the description and removes the reporter link.
+
+### `review_items` and `review_decisions` (governance content only)
+
+`review_items`: `item_type`, `ref`, `version`, `title`, `content` (JSON; identifiers, emails and phone numbers are
+refused), `content_checksum`, `required_reviewers`, `status`, `created_by`; unique (`item_type`, `ref`, `version`).
+`review_decisions`: one per reviewer per item version (unique `item_id`, `reviewer_user_id`) with `decision`,
+`reviewer_name`, `qualification`, `comments`, `coi_declared`, `coi_details`, `content_checksum`.
+
+Downgrading to 0010 drops these tables and their data.
+
 ## Running migrations
 
 ```bash
 flask --app app preventvital migrate          # recommended (handles legacy databases)
 DATABASE_URL=postgresql://... alembic upgrade head
+DATABASE_URL=postgresql://... alembic downgrade 0010   # removes Phase 9B gate decisions, incident reports and review records
 DATABASE_URL=postgresql://... alembic downgrade 0009   # removes all PR 9 personal health data tables and their data
 DATABASE_URL=postgresql://... alembic downgrade 0007   # removes program configs, policies, eligibility runs, enrollments and activity records
 DATABASE_URL=postgresql://... alembic downgrade 0006   # removes risk rules and stored risk evaluations

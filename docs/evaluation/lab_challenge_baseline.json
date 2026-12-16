@@ -1,0 +1,485 @@
+{
+  "challenge_version": "lab-challenge-1.0.0",
+  "files": 10,
+  "synthetic_only": true,
+  "overall": {
+    "critical_error_free": {
+      "k": 30,
+      "n": 32,
+      "value": 0.9375,
+      "ci95": [
+        0.7985,
+        0.9827
+      ]
+    },
+    "flag": {
+      "k": 11,
+      "n": 15,
+      "value": 0.7333,
+      "ci95": [
+        0.4805,
+        0.891
+      ]
+    },
+    "identity_mismatch_warned": {
+      "k": 0,
+      "n": 1,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.7935
+      ]
+    },
+    "numeric_value": {
+      "k": 26,
+      "n": 32,
+      "value": 0.8125,
+      "ci95": [
+        0.6469,
+        0.9111
+      ]
+    },
+    "reference_range": {
+      "k": 23,
+      "n": 31,
+      "value": 0.7419,
+      "ci95": [
+        0.5675,
+        0.863
+      ]
+    },
+    "row_found": {
+      "k": 26,
+      "n": 32,
+      "value": 0.8125,
+      "ci95": [
+        0.6469,
+        0.9111
+      ]
+    },
+    "sample_date": {
+      "k": 8,
+      "n": 10,
+      "value": 0.8,
+      "ci95": [
+        0.4902,
+        0.9433
+      ]
+    },
+    "unit": {
+      "k": 23,
+      "n": 31,
+      "value": 0.7419,
+      "ci95": [
+        0.5675,
+        0.863
+      ]
+    },
+    "file_exact_match": {
+      "k": 7,
+      "n": 10,
+      "value": 0.7,
+      "ci95": [
+        0.3968,
+        0.8922
+      ]
+    },
+    "row_precision": {
+      "k": 26,
+      "n": 26,
+      "value": 1.0,
+      "ci95": [
+        0.8713,
+        1.0
+      ]
+    }
+  },
+  "numeric_value_by_format": {
+    "pdf": {
+      "k": 16,
+      "n": 16,
+      "value": 1.0,
+      "ci95": [
+        0.8064,
+        1.0
+      ]
+    },
+    "pdf_multipage": {
+      "k": 4,
+      "n": 4,
+      "value": 1.0,
+      "ci95": [
+        0.5101,
+        1.0
+      ]
+    },
+    "photo_jpeg": {
+      "k": 0,
+      "n": 6,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.3903
+      ]
+    },
+    "png": {
+      "k": 3,
+      "n": 3,
+      "value": 1.0,
+      "ci95": [
+        0.4385,
+        1.0
+      ]
+    },
+    "scanned_pdf": {
+      "k": 3,
+      "n": 3,
+      "value": 1.0,
+      "ci95": [
+        0.4385,
+        1.0
+      ]
+    }
+  },
+  "critical_errors": [
+    {
+      "report": "sci_notation",
+      "test": "Total Leucocyte Count",
+      "expected": "x10^3/uL",
+      "extracted": "/uL",
+      "kind": "wrong_unit"
+    },
+    {
+      "report": "sci_notation",
+      "test": "Platelet Count",
+      "expected": "x10^5/uL",
+      "extracted": "/uL",
+      "kind": "wrong_unit"
+    }
+  ],
+  "per_file": {
+    "sci_notation": {
+      "format": "pdf",
+      "rows_labelled": 3,
+      "rows_extracted": 3,
+      "spurious_rows": 0,
+      "exact_match": false,
+      "sample_date": {
+        "expected": "2026-03-12",
+        "got": "2026-03-12"
+      },
+      "identity": null,
+      "report_warnings": [
+        "sample_date_day_first_assumed"
+      ],
+      "extraction_error": null,
+      "mismatches": [
+        {
+          "test": "Total Leucocyte Count",
+          "field": "unit",
+          "got": "/uL"
+        },
+        {
+          "test": "Total Leucocyte Count",
+          "field": "reference_range",
+          "got": "x10^3 4.0 - 11.0"
+        },
+        {
+          "test": "Platelet Count",
+          "field": "unit",
+          "got": "/uL"
+        },
+        {
+          "test": "Platelet Count",
+          "field": "reference_range",
+          "got": "x10^5 1.5 - 4.5"
+        }
+      ]
+    },
+    "unit_variants": {
+      "format": "pdf",
+      "rows_labelled": 4,
+      "rows_extracted": 4,
+      "spurious_rows": 0,
+      "exact_match": true,
+      "sample_date": {
+        "expected": "2026-02-28",
+        "got": "2026-02-28"
+      },
+      "identity": null,
+      "report_warnings": [],
+      "extraction_error": null,
+      "mismatches": []
+    },
+    "missing_fields": {
+      "format": "pdf",
+      "rows_labelled": 3,
+      "rows_extracted": 3,
+      "spurious_rows": 0,
+      "exact_match": true,
+      "sample_date": {
+        "expected": "2026-01-05",
+        "got": "2026-01-05"
+      },
+      "identity": null,
+      "report_warnings": [],
+      "extraction_error": null,
+      "mismatches": []
+    },
+    "duplicates_conflict": {
+      "format": "pdf",
+      "rows_labelled": 4,
+      "rows_extracted": 4,
+      "spurious_rows": 0,
+      "exact_match": true,
+      "sample_date": {
+        "expected": "2026-04-20",
+        "got": "2026-04-20"
+      },
+      "identity": null,
+      "report_warnings": [],
+      "extraction_error": null,
+      "mismatches": []
+    },
+    "decimal_comma": {
+      "format": "pdf",
+      "rows_labelled": 2,
+      "rows_extracted": 2,
+      "spurious_rows": 0,
+      "exact_match": true,
+      "sample_date": {
+        "expected": "2026-05-15",
+        "got": "2026-05-15"
+      },
+      "identity": null,
+      "report_warnings": [],
+      "extraction_error": null,
+      "mismatches": []
+    },
+    "scanned_lipids": {
+      "format": "scanned_pdf",
+      "rows_labelled": 3,
+      "rows_extracted": 3,
+      "spurious_rows": 0,
+      "exact_match": true,
+      "sample_date": {
+        "expected": "2026-06-21",
+        "got": "2026-06-21"
+      },
+      "identity": null,
+      "report_warnings": [],
+      "extraction_error": null,
+      "mismatches": []
+    },
+    "png_kidney": {
+      "format": "png",
+      "rows_labelled": 3,
+      "rows_extracted": 3,
+      "spurious_rows": 0,
+      "exact_match": true,
+      "sample_date": {
+        "expected": "2026-07-02",
+        "got": "2026-07-02"
+      },
+      "identity": null,
+      "report_warnings": [
+        "sample_date_day_first_assumed"
+      ],
+      "extraction_error": null,
+      "mismatches": []
+    },
+    "photo_noise_cbc": {
+      "format": "photo_jpeg",
+      "rows_labelled": 3,
+      "rows_extracted": 0,
+      "spurious_rows": 0,
+      "exact_match": false,
+      "sample_date": {
+        "expected": "2026-08-09",
+        "got": null
+      },
+      "identity": null,
+      "report_warnings": [],
+      "extraction_error": "text_unrecoverable",
+      "mismatches": [
+        {
+          "test": "Haemoglobin",
+          "field": "row_found",
+          "got": null
+        },
+        {
+          "test": "Haemoglobin",
+          "field": "numeric_value",
+          "got": null
+        },
+        {
+          "test": "Haemoglobin",
+          "field": "unit",
+          "got": null
+        },
+        {
+          "test": "Haemoglobin",
+          "field": "reference_range",
+          "got": null
+        },
+        {
+          "test": "Haemoglobin",
+          "field": "flag",
+          "got": null
+        },
+        {
+          "test": "Ferritin",
+          "field": "row_found",
+          "got": null
+        },
+        {
+          "test": "Ferritin",
+          "field": "numeric_value",
+          "got": null
+        },
+        {
+          "test": "Ferritin",
+          "field": "unit",
+          "got": null
+        },
+        {
+          "test": "Ferritin",
+          "field": "reference_range",
+          "got": null
+        },
+        {
+          "test": "Ferritin",
+          "field": "flag",
+          "got": null
+        },
+        {
+          "test": "Vitamin B12",
+          "field": "row_found",
+          "got": null
+        },
+        {
+          "test": "Vitamin B12",
+          "field": "numeric_value",
+          "got": null
+        },
+        {
+          "test": "Vitamin B12",
+          "field": "unit",
+          "got": null
+        },
+        {
+          "test": "Vitamin B12",
+          "field": "reference_range",
+          "got": null
+        }
+      ]
+    },
+    "photo_noise_liver": {
+      "format": "photo_jpeg",
+      "rows_labelled": 3,
+      "rows_extracted": 0,
+      "spurious_rows": 0,
+      "exact_match": false,
+      "sample_date": {
+        "expected": "2026-09-14",
+        "got": null
+      },
+      "identity": null,
+      "report_warnings": [],
+      "extraction_error": "text_unrecoverable",
+      "mismatches": [
+        {
+          "test": "SGPT (ALT)",
+          "field": "row_found",
+          "got": null
+        },
+        {
+          "test": "SGPT (ALT)",
+          "field": "numeric_value",
+          "got": null
+        },
+        {
+          "test": "SGPT (ALT)",
+          "field": "unit",
+          "got": null
+        },
+        {
+          "test": "SGPT (ALT)",
+          "field": "reference_range",
+          "got": null
+        },
+        {
+          "test": "SGPT (ALT)",
+          "field": "flag",
+          "got": null
+        },
+        {
+          "test": "SGOT (AST)",
+          "field": "row_found",
+          "got": null
+        },
+        {
+          "test": "SGOT (AST)",
+          "field": "numeric_value",
+          "got": null
+        },
+        {
+          "test": "SGOT (AST)",
+          "field": "unit",
+          "got": null
+        },
+        {
+          "test": "SGOT (AST)",
+          "field": "reference_range",
+          "got": null
+        },
+        {
+          "test": "SGOT (AST)",
+          "field": "flag",
+          "got": null
+        },
+        {
+          "test": "Alkaline Phosphatase",
+          "field": "row_found",
+          "got": null
+        },
+        {
+          "test": "Alkaline Phosphatase",
+          "field": "numeric_value",
+          "got": null
+        },
+        {
+          "test": "Alkaline Phosphatase",
+          "field": "unit",
+          "got": null
+        },
+        {
+          "test": "Alkaline Phosphatase",
+          "field": "reference_range",
+          "got": null
+        }
+      ]
+    },
+    "multipage_name_mismatch": {
+      "format": "pdf_multipage",
+      "rows_labelled": 4,
+      "rows_extracted": 4,
+      "spurious_rows": 0,
+      "exact_match": true,
+      "sample_date": {
+        "expected": "2026-10-10",
+        "got": "2026-10-10"
+      },
+      "identity": {
+        "warnings": [],
+        "mismatch_warned": false
+      },
+      "report_warnings": [],
+      "extraction_error": null,
+      "mismatches": []
+    }
+  },
+  "note": "Developer-written SYNTHETIC challenge reports (fictional values). Measures robustness to known failure modes only; not an estimate of real-world accuracy.",
+  "label": "baseline_before_phase9b_parser_fixes",
+  "label_note": "First measurement, after one labelling error in the set was corrected (scientific-notation rows: the expected unit must keep the x10^n multiplier)."
+}

@@ -57,7 +57,8 @@ class BaseConfig:
         "risk": (300, 60 * 60),                  # per user: risk insights, history, reproduce
         "programs": (600, 60 * 60),              # per user: recommendations, enrollments, activities, progress
         "programs_public": (120, 60),            # per client IP: public program catalogue
-        "health": (1200, 60 * 60),               # per user: vital signs, lifestyle, history, goals (PR 9)
+        "health": (1200, 60 * 60),
+        "incident_report": (20, 60 * 60),         # per user: safety incident reports (Phase 9B)               # per user: vital signs, lifestyle, history, goals (PR 9)
     }
 
     # Account deletion grace period. 0 = erase immediately. [LEGAL] decision.

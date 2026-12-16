@@ -1,0 +1,26 @@
+{
+  "version": "intended-use-0.1.0-draft",
+  "status": "draft",
+  "status_note": "Proposed by the development team. NOT approved: intended-use approval is a release gate that needs a named, qualified clinician and a regulatory assessment [CLINICAL] [LEGAL].",
+  "product": "PreventVital (with the original MediBot chatbot)",
+  "intended_purpose": "Help adults in India understand general health information about non-communicable and cardiovascular disease, organise their own health records (laboratory reports, vital signs, lifestyle, history) and goals, and recognise when to seek urgent care, by signposting to emergency services. It does not diagnose, treat, prescribe, or replace a clinician.",
+  "intended_users": ["adult lay users (18 years and older) using their own data", "clinicians and administrators performing governance and review tasks (never broad patient-record access)"],
+  "intended_population": "Adults in India. Pregnancy, children and adolescents are outside the proposed population for any personalised output.",
+  "use_environment": "Personal web browser; no clinical setting; no integration with clinical records in this release.",
+  "languages": {"answers": ["en"], "emergency_signposting_only": ["hi", "te", "hi-Latn", "te-Latn"]},
+  "not_intended_for": [
+    "diagnosis of any disease or condition",
+    "treatment, dosing, starting, stopping or changing medicines",
+    "triage decisions by or for clinicians",
+    "monitoring of acute or unstable conditions",
+    "use by or for children, adolescents or during pregnancy for personalised output",
+    "replacing emergency services: the emergency feature only signposts to 112 / Tele-MANAS 14416",
+    "employer, insurer or third-party decision making"
+  ],
+  "personalised_clinical_outputs_policy": "Any personalised score, risk estimate, interpretation or program match is a clinical capability under runtime release gates: in production it is refused until every required gate has a recorded human decision (see governance/gates.json and governance/capabilities.json).",
+  "pending_decisions": [
+    "Regulatory classification under the Medical Devices Rules 2017 / CDSCO software guidance [LEGAL]",
+    "Whether any personalised output is offered at all in the first release [CLINICAL]",
+    "Accountable clinical safety officer and review committee membership [CLINICAL]"
+  ]
+}

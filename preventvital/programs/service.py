@@ -121,13 +121,20 @@ def _category_problem(rec: ProgramConfigRecord) -> str | None:
 
 
 def active_programs(s: Session, cfg: dict, *, on: date | None = None) -> tuple[list[Active], str | None, list[str]]:
-    rows, mode, refused = PROGRAMS.active_rows(s, cfg, on or utcnow().date(), _category_problem)
+    from ..assurance.gates import release_problem  # Phase 9B: clinical release gates (production only)
+
+    gate = release_problem(s, cfg, "preventive_program_matching")
+    rows, mode, refused = PROGRAMS.active_rows(s, cfg, on or utcnow().date(),
+                                               lambda rec: gate or _category_problem(rec))
     return sorted((_active(r, "program_id", mode) for r in rows), key=lambda a: (a.key, a.version)), mode, refused
 
 
 def active_policy(s: Session, cfg: dict, programs_mode: str | None, *, on: date | None = None):
     """The single usable policy in the same mode as the programs, else None. Returns (policy, refused codes)."""
-    rows, mode, refused = POLICIES.active_rows(s, cfg, on or utcnow().date())
+    from ..assurance.gates import release_problem
+
+    gate = release_problem(s, cfg, "preventive_program_matching")
+    rows, mode, refused = POLICIES.active_rows(s, cfg, on or utcnow().date(), lambda rec: gate)
     if not rows:
         return None, refused
     if len(rows) > 1:

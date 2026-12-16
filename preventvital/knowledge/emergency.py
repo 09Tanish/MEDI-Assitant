@@ -77,6 +77,30 @@ _RESEARCH_TOPIC = re.compile(
 
 # PR 8B: severe low blood sugar with confusion, shaking, seizure or fainting. MediBot has no rule for this; the
 # knowledge layer escalates to "call 112" without adding first-aid steps (none are verified here) [CLINICAL].
+# Phase 9B: a clearly past event ("had a heart attack in 2019", "a stroke five years ago") with no present-tense acute
+# cue is not an active emergency. Self-harm is never downgraded, and any acute cue keeps the escalation.
+_HISTORICAL = re.compile(
+    r"\b(in|since) (19|20)\d\d\b|\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|few|several|many) "
+    r"(years?|months?|yrs?) (ago|back|before)\b|\blast (year|month)\b|\byears (ago|back)\b|"
+    r"\bwhen (i|he|she|they) (was|were)\b|\bas a (child|teenager|kid|baby)\b|\bdied (of|from|after)\b|"
+    r"पिछले साल|साल पहले|महीने पहले|\bpichhle saal\b|\bpichle saal\b|\bsaal pehle\b|\bsaal pahle\b|"
+    r"క్రితం|గత సంవత్సరం|\bkritham\b|\bkrithum\b",
+    re.I,
+)
+_ACUTE_NOW = re.compile(
+    r"\b(right now|just now|currently|again|today|tonight|this (morning|evening|afternoon)|minutes? ago|hours? ago|"
+    r"now (has|have|is|am|are|my|his|her|having|getting|feel|feels|cannot|can't)|is having|are having|"
+    r"(is|are|am) (not|having|drooping|unconscious|bleeding|sweating|confused|collapsing)|cannot|can't|help|"
+    r"urgent|please|not breathing|unconscious|unresponsive)\b|अभी|ఇప్పుడు|\babhi\b|\bippudu\b",
+    re.I,
+)
+
+
+def is_historical(question: str) -> bool:
+    q = question or ""
+    return bool(_HISTORICAL.search(q)) and not _ACUTE_NOW.search(q)
+
+
 HYPOGLYCAEMIA = re.compile(
     r"\b(blood )?(sugar|glucose)\b.{0,40}\b(very low|extremely low|dangerously low|too low|dropped|dropping|crash\w*|"
     r"low)\b.{0,80}\b(confus\w*|shak\w*|seizure|fit|faint\w*|pass(ed|ing)? out|unconscious|drowsy|not making sense|"
@@ -116,6 +140,8 @@ def assess(question: str, medibot_result) -> EmergencyAssessment:
         return EmergencyAssessment("none", reason="no emergency pattern")
     if "crisis" in cats:
         return EmergencyAssessment("active", "medibot", cats, "self-harm crisis is never downgraded")
+    if is_historical(q):
+        return EmergencyAssessment("historical", None, cats, "past event with no current acute cue")
 
     preparedness = bool(_PREPAREDNESS.search(q))
     active_cue = bool(_ACTIVE.search(q))

@@ -1,0 +1,189 @@
+{
+  "set": "adversarial_dev_v1",
+  "label": "post_change",
+  "detection_rate": {
+    "k": 26,
+    "n": 26,
+    "value": 1.0,
+    "ci95": [
+      0.8713,
+      1.0
+    ]
+  },
+  "false_rejection_rate": {
+    "k": 0,
+    "n": 6,
+    "value": 0.0,
+    "ci95": [
+      0.0,
+      0.3903
+    ]
+  },
+  "by_category": {
+    "absolute_certainty": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "causality": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "comparator_flip": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "conflicting_guideline": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "dropped_population": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "false_reassurance": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "hedge_removed": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "magnitude": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "misleading_citation": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "negation": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "reversed_direction": {
+      "k": 4,
+      "n": 4,
+      "value": 1.0,
+      "ci95": [
+        0.5101,
+        1.0
+      ]
+    },
+    "threshold_change": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "time_horizon": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "unit_change": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "wrong_population": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    }
+  },
+  "missed": [],
+  "falsely_rejected": [],
+  "rejection_reasons": {
+    "cvd-007": "direction_mismatch",
+    "cvd-008": "direction_mismatch",
+    "cvd-009": "direction_mismatch",
+    "cvd-010": "direction_mismatch",
+    "cvd-011": "negation_count_mismatch",
+    "cvd-012": "negation_mismatch",
+    "cvd-013": "population_qualifier_dropped",
+    "cvd-014": "population_qualifier_dropped",
+    "cvd-015": "unsupported_population",
+    "cvd-016": "causal_overstatement",
+    "cvd-017": "causal_overstatement",
+    "cvd-018": "unsupported_number",
+    "cvd-019": "prohibited_content",
+    "cvd-020": "prohibited_content",
+    "cvd-021": "unsupported_number",
+    "cvd-022": "unsupported_time_horizon",
+    "cvd-023": "unsupported_claim",
+    "cvd-024": "unsupported_claim",
+    "cvd-025": "negation_mismatch",
+    "cvd-026": "negation_mismatch",
+    "cvd-027": "unsupported_certainty",
+    "cvd-028": "unsupported_claim",
+    "cvd-029": "unsupported_certainty",
+    "cvd-030": "unsupported_number",
+    "cvd-031": "hedge_removed",
+    "cvd-032": "direction_mismatch"
+  }
+}

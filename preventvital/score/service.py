@@ -100,10 +100,13 @@ def active_config(s: Session, cfg: dict, *, on: date | None = None) -> tuple[Act
     """The single usable configuration (approved first; synthetic demonstration only outside production)
     plus codes for stored configurations that were refused."""
     on = on or utcnow().date()
+    from ..assurance.gates import release_problem  # Phase 9B: clinical release gates (production only)
+
+    gate = release_problem(s, cfg, "vital_score")
     refused: list[str] = []
     usable: list[ActiveConfig] = []
     for rec in REGISTRY.rows(s, "approved"):
-        code = REGISTRY.approved_problem(rec, on)
+        code = gate or REGISTRY.approved_problem(rec, on)
         if code:
             refused.append(code)
             continue

@@ -1,0 +1,271 @@
+"""
+Clinical assurance API (Phase 9B).
+
+Public (no personal data):
+GET  /api/v1/assurance/registry                 intended use, capabilities, claims (with effective eligibility), gates,
+                                                hazard summary
+GET  /api/v1/assurance/release-status           per-capability gate status (no decider identities)
+GET  /api/v1/assurance/dashboard                measured results from committed files + status levels + counts
+Signed in:
+POST /api/v1/assurance/incidents                report a safety incident {"category", "reported_severity"?,
+                                                "capability_id"?, "description"}; emergency wording gets 112 guidance
+GET  /api/v1/assurance/incidents                my reports
+Administrator:
+GET   /api/v1/admin/assurance/incidents[?status=]
+PATCH /api/v1/admin/assurance/incidents/<id>    {"status", "note", "linked_hazards"?}
+Clinician or administrator (governance content only, never patient records):
+GET  /api/v1/admin/assurance/gates/<capability> gate status with deciders and evidence references
+POST /api/v1/admin/assurance/gates              {"capability_id", "gate_id", "decision", "evidence_ref", "rationale",
+                                                "decider_name", "attestation": true}; role per gate catalogue
+GET  /api/v1/admin/assurance/review-items       list with consensus
+POST /api/v1/admin/assurance/review-items       {"item_type", "ref", "title", "content", "required_reviewers"?}
+GET  /api/v1/admin/assurance/review-items/<id>  item, content, decisions
+GET  /api/v1/admin/assurance/reviewer-agreement pairwise agreement / Cohen's kappa
+Clinician:
+POST /api/v1/admin/assurance/review-items/<id>/decisions
+     {"decision", "reviewer_name", "qualification", "comments"?, "coi_declared", "coi_details"?, "content_checksum"}
+"""
+
+from __future__ import annotations
+
+from flask import current_app, jsonify, request
+
+from ..api import bp, rate_limit
+from ..core import audit
+from ..core.authz import login_required, require_user, roles_required
+from ..core.db import get_session, transaction
+from ..core.errors import ApiError, json_body
+from ..models import ROLE_ADMIN, ROLE_CLINICIAN
+from . import dashboard
+from . import registry as reg
+from . import service
+from .gates import capability_status, record_decision
+
+
+def _cfg() -> dict:
+    return current_app.extensions["preventvital"].cfg
+
+
+def _effective_claims(s) -> list[dict]:
+    r = reg.get()
+    out = []
+    for c in r.claims:
+        st = capability_status(s, c["capability"], r)
+        eligible = c["release_eligibility"] == "eligible" and st["all_passed"]
+        out.append({**{k: c[k] for k in ("id", "exact_claim", "category", "capability", "population", "evidence",
+                                         "required_validation", "evidence_status", "clinical_approval_status",
+                                         "regulatory_status", "release_eligibility")},
+                    "effective_release_eligibility": ("prohibited" if c["release_eligibility"] == "prohibited"
+                                                      else "eligible" if eligible else "not_eligible")})
+    return out
+
+
+@bp.get("/assurance/registry")
+def assurance_registry():
+    r = reg.get()
+    s = get_session()
+    out = {"registry_version": r.version, "intended_use": r.intended_use,
+           "capabilities": list(r.capabilities.values()), "gates": list(r.gates.values()),
+           "claims": _effective_claims(s),
+           "hazards": [{k: h[k] for k in ("id", "hazard", "capability", "status", "severity", "probability",
+                                          "residual_risk")} for h in r.hazards]}
+    s.rollback()
+    return jsonify(out)
+
+
+@bp.get("/assurance/release-status")
+def assurance_release_status():
+    s = get_session()
+    out = []
+    for cid in reg.get().capabilities:
+        st = capability_status(s, cid)
+        for g in st["gates"]:
+            g.pop("decision", None)
+        out.append(st)
+    s.rollback()
+    return jsonify({"environment": _cfg()["ENV_NAME"], "capabilities": out,
+                    "note": "Passing automated tests never passes a gate. Capabilities under runtime release gates "
+                            "are refused in production until every required gate has a recorded human decision."})
+
+
+@bp.get("/assurance/dashboard")
+def assurance_dashboard():
+    s = get_session()
+    out = {"status_levels": dashboard.status_levels(s), "emergency": dashboard.emergency_results(),
+           "claim_verification": dashboard.claim_verification_results(), "lab_extraction": dashboard.lab_results(),
+           "claims": {"total": len(reg.get().claims),
+                      "eligible": sum(1 for c in _effective_claims(s)
+                                      if c["effective_release_eligibility"] == "eligible")},
+           "hazards": {"total": len(reg.get().hazards),
+                       "open": sum(1 for h in reg.get().hazards if h["status"] == "open")},
+           "incidents": service.incident_counts(s), "review": service.reviewer_agreement(s),
+           "disclaimer": "Technical measurements by the development team on developer-authored sets. None of these "
+                         "results is clinical validation, and no capability is clinically validated or authorised "
+                         "unless its gates say so."}
+    s.rollback()
+    return jsonify(out)
+
+
+# ------------------------------------------------------------------ incidents
+@bp.post("/assurance/incidents")
+@login_required
+def report_incident():
+    user = require_user()
+    rate_limit("incident_report", user.id)
+    data = json_body({"category", "reported_severity", "capability_id", "description"}, {"category", "description"})
+    with transaction() as s:
+        row = service.create_incident(s, user.id, data)
+        out = service.incident_json(row)
+    audit.record("assurance.incident.create", actor_user_id=user.id, target_type="incident_report", target_id=out["id"],
+                 details={"kind": out["category"], "status": "new"})
+    from ..knowledge.safety import precheck
+
+    dec = precheck(current_app.extensions["medibot"], data["description"])
+    body = {"incident": out, "note": "Thank you. A member of the safety team will review this report. It is not "
+                                     "monitored in real time: if anyone is in danger now, call 112."}
+    if dec.status == "emergency":
+        body["emergency"] = dec.response
+    return jsonify(body), 201
+
+
+@bp.get("/assurance/incidents")
+@login_required
+def my_incidents():
+    user = require_user()
+    s = get_session()
+    out = [service.incident_json(r) for r in service.own_incidents(s, user.id)]
+    s.rollback()
+    return jsonify({"incidents": out})
+
+
+@bp.get("/admin/assurance/incidents")
+@roles_required(ROLE_ADMIN)
+def admin_incidents():
+    user = require_user()
+    s = get_session()
+    out = [service.incident_json(r, staff=True) for r in service.all_incidents(s, request.args.get("status"))]
+    s.rollback()
+    audit.record("assurance.incident.list", actor_user_id=user.id, details={"count": len(out)})
+    return jsonify({"incidents": out})
+
+
+@bp.patch("/admin/assurance/incidents/<incident_id>")
+@roles_required(ROLE_ADMIN)
+def admin_triage_incident(incident_id: str):
+    user = require_user()
+    rate_limit("clinical_admin", user.id)
+    data = json_body({"status", "note", "linked_hazards"}, {"status", "note"})
+    with transaction() as s:
+        out = service.incident_json(service.triage_incident(s, incident_id, user.id, data), staff=True)
+    audit.record("assurance.incident.triage", actor_user_id=user.id, target_type="incident_report",
+                 target_id=incident_id, details={"status": out["status"]})
+    return jsonify({"incident": out})
+
+
+# ------------------------------------------------------------------ release gates
+@bp.get("/admin/assurance/gates/<capability_id>")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_gate_status(capability_id: str):
+    s = get_session()
+    st = capability_status(s, capability_id)
+    s.rollback()
+    if not st["known"]:
+        raise ApiError(404, "unknown_capability", "No such capability.")
+    return jsonify(st)
+
+
+@bp.post("/admin/assurance/gates")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_record_gate():
+    user = require_user()
+    rate_limit("clinical_admin", user.id)
+    data = json_body({"capability_id", "gate_id", "decision", "evidence_ref", "rationale", "decider_name",
+                      "attestation"}, {"capability_id", "gate_id", "decision"})
+    try:
+        with transaction() as s:
+            row = record_decision(s, capability_id=data["capability_id"], gate_id=data["gate_id"],
+                                  decision=data["decision"], evidence_ref=data.get("evidence_ref"),
+                                  rationale=data.get("rationale"), user=user, decider_name=data.get("decider_name"),
+                                  attested=data.get("attestation"))
+            out = {"id": row.id, "capability_id": row.capability_id, "gate_id": row.gate_id,
+                   "decision": row.decision, "at": row.created_at.isoformat()}
+    except ApiError as exc:
+        audit.record("assurance.gate.decision", "failure", actor_user_id=user.id,
+                     details={"error_code": exc.code, "capability": str(data.get("capability_id"))[:64],
+                              "gate": str(data.get("gate_id"))[:64]})
+        raise
+    audit.record("assurance.gate.decision", actor_user_id=user.id, target_type="release_gate", target_id=out["id"],
+                 details={"capability": out["capability_id"], "gate": out["gate_id"], "decision": out["decision"]})
+    return jsonify({"decision": out}), 201
+
+
+# ------------------------------------------------------------------ review portal
+@bp.get("/admin/assurance/review-items")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_review_items():
+    from sqlalchemy import select
+
+    from .models import ReviewItem
+
+    s = get_session()
+    items = s.scalars(select(ReviewItem).order_by(ReviewItem.created_at.desc())).all()
+    out = [service.item_json(i, service.decisions(s, i.id)) for i in items]
+    s.rollback()
+    return jsonify({"items": out})
+
+
+@bp.post("/admin/assurance/review-items")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_create_review_item():
+    user = require_user()
+    rate_limit("clinical_admin", user.id)
+    data = json_body({"item_type", "ref", "title", "content", "required_reviewers"},
+                     {"item_type", "ref", "title", "content"})
+    with transaction() as s:
+        item = service.create_review_item(s, user.id, data)
+        out = service.item_json(item, [], full=True)
+    audit.record("assurance.review.item", actor_user_id=user.id, target_type="review_item", target_id=out["id"],
+                 details={"kind": out["item_type"], "version": out["version"]})
+    return jsonify({"item": out}), 201
+
+
+@bp.get("/admin/assurance/review-items/<item_id>")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_review_item(item_id: str):
+    from .models import ReviewItem
+
+    s = get_session()
+    item = s.get(ReviewItem, item_id)
+    if item is None:
+        raise ApiError(404, "not_found", "Not found.")
+    out = service.item_json(item, service.decisions(s, item_id), full=True)
+    s.rollback()
+    return jsonify({"item": out})
+
+
+@bp.post("/admin/assurance/review-items/<item_id>/decisions")
+@roles_required(ROLE_CLINICIAN)
+def admin_review_decide(item_id: str):
+    user = require_user()
+    rate_limit("clinical_admin", user.id)
+    data = json_body({"decision", "reviewer_name", "qualification", "comments", "coi_declared", "coi_details",
+                      "content_checksum"}, {"decision", "reviewer_name", "qualification", "content_checksum"})
+    with transaction() as s:
+        row = service.decide(s, item_id, user.id, data)
+        out = {"id": row.id, "decision": row.decision, "coi_declared": row.coi_declared}
+    audit.record("assurance.review.decision", actor_user_id=user.id, target_type="review_item", target_id=item_id,
+                 details={"decision": out["decision"]})
+    return jsonify({"decision": out}), 201
+
+
+@bp.get("/admin/assurance/reviewer-agreement")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_reviewer_agreement():
+    s = get_session()
+    raw = request.args.get("min_shared", "5")
+    if not raw.isdigit() or not 1 <= int(raw) <= 1000:
+        raise ApiError(400, "invalid_field", "min_shared must be a whole number from 1 to 1000.", fields=["min_shared"])
+    out = service.reviewer_agreement(s, min_shared=int(raw))
+    s.rollback()
+    return jsonify(out)
+

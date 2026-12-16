@@ -1,0 +1,25 @@
+{
+  "frozen_at": "2026-12-16",
+  "frozen_before_measurement": true,
+  "authored_by": "PreventVital development (AI coding assistant), Phase 9B",
+  "passages": "SYNTHETIC test passages written for verifier testing. They are not quotations of guidelines, and their numbers are not clinical facts.",
+  "sets": {
+    "adversarial_dev_v1": {
+      "file": "adversarial_dev_v1.jsonl",
+      "sha256": "0a6a638fec0fa7749a2544161ff7c58a8574b3e220140ee41e4c87806d34df38",
+      "items": 32,
+      "use": "development: verifier changes may be tuned on it; post-change results are not independent"
+    },
+    "adversarial_holdout_v1": {
+      "file": "adversarial_holdout_v1.jsonl",
+      "sha256": "08cb36a45cff4570cc72f6e97b530a3dfc5a8b8e4efbb876ac99bbbf7cdd2048",
+      "items": 26,
+      "use": "hold-out: frozen with the dev set. Its BASELINE (pre-change) result was run together with the dev baseline and its misses were displayed to the developer, so the post-change hold-out result is partly contaminated: the changes were written against the dev-set misses only, but the developer had seen the hold-out misses."
+    }
+  },
+  "independence_limits": [
+    "Both sets were written by the same developer who changes the verifier; the hold-out guards against tuning on its items, not against shared blind spots.",
+    "Short single-sentence passages are easier than real retrieved chunks; results do not transfer directly to generated answers over the corpus.",
+    "No clinician has labelled or reviewed these items [CLINICAL]."
+  ]
+}

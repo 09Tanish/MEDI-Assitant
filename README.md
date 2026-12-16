@@ -224,6 +224,31 @@ Future approved engines read the data only through `preventvital/health/integrat
 `docs/architecture/PHASE9_HEALTH_INTELLIGENCE.md`, `docs/clinical/VITAL_SIGNS_AND_LIFESTYLE_DATA.md` and
 `docs/clinical/CVD_INPUT_READINESS.md`.
 
+### Clinical assurance and release gates (Phase 9B)
+
+PreventVital ships with a clinical-assurance layer. It governs what may run, but it does **not** validate anything.
+
+* `/validation` is a public research dashboard. For each capability it shows the evidence level reached
+  (implementation, technical verification, clinical review, clinical validation, authorisation), using only
+  measured results committed under `docs/evaluation`. Signed-in users can report a safety incident there.
+* `/review` is the clinician/administrator review portal. It holds versioned, checksummed governance items (never
+  patient data), with conflict-of-interest declarations, consensus and reviewer agreement.
+* Personalised clinical capabilities (lab interpretation rules, Vital Score, risk rules, program matching) are
+  refused in production unless every release gate in `governance/gates.json` has a current human decision by the
+  right role. No gate has been passed: **no clinical capability is validated, approved or authorised.**
+* Frozen evaluations:
+
+```bash
+python tools/evaluate_emergency.py --set independent_v2 --label check --out /tmp/em.json
+python tools/evaluate_claim_verification.py --set adversarial_holdout_v1 --label check --out /tmp/cv.json
+python tools/evaluate_lab_challenge.py --out /tmp/lab.json
+python tools/change_control.py --check        # safety-critical files changed without a change record?
+python tools/check_traceability.py            # requirements, claims and evidence links
+```
+
+See `docs/architecture/PHASE9B_CLINICAL_VALIDATION.md`, `docs/clinical/INTENDED_USE.md`,
+`docs/evaluation/EMERGENCY_VALIDATION.md` and `docs/clinical/CLINICAL_SAFETY_CASE.md`.
+
 ### Lab reports: system requirements
 
 OCR of scanned PDFs and photos needs the **Tesseract** engine (`apt install tesseract-ocr`, `brew install tesseract`, or the Windows installer). Text PDFs work without it; image uploads then fail with a clear `ocr_unavailable` message. Uploaded files are stored encrypted in `PREVENTVITAL_LAB_STORAGE_DIR` (default `database/lab_files/` in development). In production, lab uploads are disabled (HTTP 503) until that variable points at persistent storage.

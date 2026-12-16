@@ -112,10 +112,13 @@ def _category_problem(rec: RiskRuleRecord) -> str | None:
 
 def active_rules(s: Session, cfg: dict, *, on: date | None = None) -> tuple[list[ActiveRule], list[str], str | None]:
     on = on or utcnow().date()
+    from ..assurance.gates import release_problem  # Phase 9B: clinical release gates (production only)
+
+    gate = release_problem(s, cfg, "health_risk_rules")
     refused: list[str] = []
     approved: dict[str, list[ActiveRule]] = {}
     for rec in REGISTRY.rows(s, "approved"):
-        code = REGISTRY.approved_problem(rec, on) or _category_problem(rec)
+        code = gate or REGISTRY.approved_problem(rec, on) or _category_problem(rec)
         if code:
             refused.append(code)
             continue

@@ -1,0 +1,17 @@
+{
+  "version": "gates-1.0.0",
+  "note": "Application roles (clinician, admin) are placeholders for accountable people. A gate decision records a human attestation with an evidence reference; it is not evidence itself, and passing automated tests can never record one.",
+  "gates": [
+    {"id": "intended_use_approval", "name": "Intended-use approval", "decider_role": "clinician", "independent_of": [], "evidence_required": "approved intended-use statement and claims for this capability"},
+    {"id": "evidence_review", "name": "Clinical evidence review", "decider_role": "clinician", "independent_of": [], "evidence_required": "reviewed sources, rule provenance and applicability"},
+    {"id": "analytical_validation", "name": "Analytical / technical validation", "decider_role": "admin", "independent_of": [], "evidence_required": "frozen evaluation results meeting acceptance criteria set in advance"},
+    {"id": "independent_clinical_validation", "name": "Independent clinical validation", "decider_role": "clinician", "independent_of": ["evidence_review", "analytical_validation"], "evidence_required": "study report from an ethics-approved protocol (docs/research/CLINICAL_STUDY_PROTOCOLS.md)"},
+    {"id": "safety_assessment", "name": "Clinical safety assessment", "decider_role": "clinician", "independent_of": [], "evidence_required": "hazard analysis with accepted residual risk (docs/safety/HAZARD_REGISTER.md)"},
+    {"id": "privacy_review", "name": "Privacy review", "decider_role": "admin", "independent_of": [], "evidence_required": "privacy impact assessment reviewed by a qualified person [LEGAL]"},
+    {"id": "security_review", "name": "Security review", "decider_role": "admin", "independent_of": ["privacy_review"], "evidence_required": "security validation and penetration test report"},
+    {"id": "human_factors", "name": "Human factors / usability", "decider_role": "clinician", "independent_of": [], "evidence_required": "summative usability evaluation report"},
+    {"id": "regulatory_assessment", "name": "Regulatory assessment", "decider_role": "admin", "independent_of": [], "evidence_required": "documented classification and any licence or exemption [LEGAL]"},
+    {"id": "authorization", "name": "Release authorization", "decider_role": "admin", "independent_of": ["safety_assessment", "independent_clinical_validation", "evidence_review"], "evidence_required": "release record signed by the accountable person"},
+    {"id": "monitoring_readiness", "name": "Post-deployment monitoring readiness", "decider_role": "admin", "independent_of": [], "evidence_required": "incident process staffed, surveillance metrics defined"}
+  ]
+}

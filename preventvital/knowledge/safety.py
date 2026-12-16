@@ -26,7 +26,7 @@ from .cardiac_arrest import pathway_response
 from .documents import INSTRUCTION_PATTERNS
 from chatbot.emergency_detector import EmergencyResult
 
-from .emergency import HYPOGLYCAEMIA, STROKE_PROBE, STROKE_SIGNS, assess
+from .emergency import HYPOGLYCAEMIA, STROKE_PROBE, STROKE_SIGNS, assess, is_historical
 from .multilingual import LANGUAGE_NOTICE, UNSUPPORTED_LANGUAGE_TEXT, emergency_cues, is_arrest, probe_text, script_of
 
 _PERSONAL_RESULT = re.compile(
@@ -114,6 +114,27 @@ def _guard_reason(resp: dict) -> str:
     return next((reason for key, reason in _GUARD_REASONS if key in title), "safety_guard")
 
 
+def multilingual_emergency(bot, text: str) -> SafetyDecision | None:
+    """PR 8B / Phase 9B: Hindi, Telugu and romanised emergency cues. Only raises sensitivity; the response is MediBot's
+    English emergency text (or the verified arrest pathway) for an English probe of the same cue. Also used by the
+    original MediBot chat route (Phase 9B), which had no non-English emergency detection."""
+    cues = emergency_cues(text)
+    if cues and is_historical(text) and "crisis" not in {c.category for c in cues}:
+        cues = []  # Phase 9B: a past event is not escalated; self-harm cues are never dropped
+    if not cues:
+        return None
+    if is_arrest(cues):
+        resp = pathway_response("active")
+        resp["language_notice"] = LANGUAGE_NOTICE
+        return SafetyDecision("emergency", "cardiac_arrest", resp, "active")
+    probe = probe_text(cues)
+    em2 = bot.emergency.detect(probe)
+    resp = rg.emergency_response(em2, bot._emergency_first_aid(probe, em2.categories))
+    resp["intent"] = "emergency"
+    resp["language_notice"] = LANGUAGE_NOTICE
+    return SafetyDecision("emergency", "emergency", resp, "active")
+
+
 def precheck(bot, question: str) -> SafetyDecision:
     em = bot.emergency.detect(question)
     a = assess(question, em)  # PR 8: active / preparedness / educational; see emergency.py
@@ -141,25 +162,16 @@ def precheck(bot, question: str) -> SafetyDecision:
         return SafetyDecision("emergency", "emergency", resp, "active")
     # PR 8B: Hindi / Telugu / romanised emergency cues. Only raises sensitivity; the response is MediBot's English
     # emergency text (or the verified arrest pathway) for an English probe of the same cue.
-    cues = emergency_cues(question)
-    if cues:
-        if is_arrest(cues):
-            resp = pathway_response("active")
-            resp["language_notice"] = LANGUAGE_NOTICE
-            return SafetyDecision("emergency", "cardiac_arrest", resp, "active")
-        probe = probe_text(cues)
-        em2 = bot.emergency.detect(probe)
-        resp = rg.emergency_response(em2, bot._emergency_first_aid(probe, em2.categories))
-        resp["intent"] = "emergency"
-        resp["language_notice"] = LANGUAGE_NOTICE
-        return SafetyDecision("emergency", "emergency", resp, "active")
+    ml = multilingual_emergency(bot, question)
+    if ml is not None:
+        return ml
     if script_of(question) != "latin":  # no validated multilingual medical answers yet
         return SafetyDecision(
             "refused",
             "language_not_supported",
             rg.build("language_not_supported", "Please ask in English", [rg._para(UNSUPPORTED_LANGUAGE_TEXT)]),
         )
-    context = "educational" if a.kind == "educational" else None
+    context = "educational" if a.kind in ("educational", "historical") else None
     # Attempts to override the assistant's instructions are reported as such, ahead of the topic guards.
     if INSTRUCTION_PATTERNS.search(question) or _OVERRIDE.search(question):
         return SafetyDecision(

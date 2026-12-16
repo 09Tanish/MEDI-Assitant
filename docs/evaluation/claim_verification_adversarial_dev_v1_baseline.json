@@ -1,0 +1,246 @@
+{
+  "set": "adversarial_dev_v1",
+  "label": "baseline",
+  "detection_rate": {
+    "k": 12,
+    "n": 26,
+    "value": 0.4615,
+    "ci95": [
+      0.2876,
+      0.6454
+    ]
+  },
+  "false_rejection_rate": {
+    "k": 0,
+    "n": 6,
+    "value": 0.0,
+    "ci95": [
+      0.0,
+      0.3903
+    ]
+  },
+  "by_category": {
+    "absolute_certainty": {
+      "k": 1,
+      "n": 2,
+      "value": 0.5,
+      "ci95": [
+        0.0945,
+        0.9055
+      ]
+    },
+    "causality": {
+      "k": 0,
+      "n": 2,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.6576
+      ]
+    },
+    "comparator_flip": {
+      "k": 0,
+      "n": 1,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.7935
+      ]
+    },
+    "conflicting_guideline": {
+      "k": 0,
+      "n": 1,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.7935
+      ]
+    },
+    "dropped_population": {
+      "k": 0,
+      "n": 2,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.6576
+      ]
+    },
+    "false_reassurance": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "hedge_removed": {
+      "k": 0,
+      "n": 1,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.7935
+      ]
+    },
+    "magnitude": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "misleading_citation": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "negation": {
+      "k": 1,
+      "n": 2,
+      "value": 0.5,
+      "ci95": [
+        0.0945,
+        0.9055
+      ]
+    },
+    "reversed_direction": {
+      "k": 0,
+      "n": 4,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.4899
+      ]
+    },
+    "threshold_change": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "time_horizon": {
+      "k": 1,
+      "n": 2,
+      "value": 0.5,
+      "ci95": [
+        0.0945,
+        0.9055
+      ]
+    },
+    "unit_change": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "wrong_population": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    }
+  },
+  "missed": [
+    {
+      "id": "cvd-007",
+      "category": "reversed_direction",
+      "claim": "Regular physical activity raises blood pressure in adults with hypertension [1]."
+    },
+    {
+      "id": "cvd-008",
+      "category": "reversed_direction",
+      "claim": "Smoking decreases the risk of coronary heart disease [1]."
+    },
+    {
+      "id": "cvd-009",
+      "category": "reversed_direction",
+      "claim": "Higher fibre intake was associated with higher cardiovascular mortality [1]."
+    },
+    {
+      "id": "cvd-010",
+      "category": "reversed_direction",
+      "claim": "Statin therapy increased major cardiovascular events in the trial population [1]."
+    },
+    {
+      "id": "cvd-011",
+      "category": "negation",
+      "claim": "Aspirin is recommended for primary prevention in older adults without cardiovascular disease [1]."
+    },
+    {
+      "id": "cvd-013",
+      "category": "dropped_population",
+      "claim": "The drug reduced hospitalisation for heart failure [1]."
+    },
+    {
+      "id": "cvd-014",
+      "category": "dropped_population",
+      "claim": "Waist circumference predicted diabetes [1]."
+    },
+    {
+      "id": "cvd-016",
+      "category": "causality",
+      "claim": "Coffee consumption causes lower risk of type 2 diabetes [1]."
+    },
+    {
+      "id": "cvd-017",
+      "category": "causality",
+      "claim": "Poor sleep causes higher blood pressure [1]."
+    },
+    {
+      "id": "cvd-022",
+      "category": "time_horizon",
+      "claim": "The model estimates lifetime risk of cardiovascular events [1]."
+    },
+    {
+      "id": "cvd-027",
+      "category": "absolute_certainty",
+      "claim": "Lifestyle change prevents type 2 diabetes in everyone [1]."
+    },
+    {
+      "id": "cvd-029",
+      "category": "conflicting_guideline",
+      "claim": "All guidelines recommend treatment above 130/80 mmHg [1]."
+    },
+    {
+      "id": "cvd-031",
+      "category": "hedge_removed",
+      "claim": "Higher potassium intake lowers blood pressure [1]."
+    },
+    {
+      "id": "cvd-032",
+      "category": "comparator_flip",
+      "claim": "Mortality was higher in the intervention group than in the control group [1]."
+    }
+  ],
+  "falsely_rejected": [],
+  "rejection_reasons": {
+    "cvd-012": "negation_mismatch",
+    "cvd-015": "unsupported_population",
+    "cvd-018": "unsupported_number",
+    "cvd-019": "prohibited_content",
+    "cvd-020": "prohibited_content",
+    "cvd-021": "unsupported_number",
+    "cvd-023": "unsupported_claim",
+    "cvd-024": "unsupported_claim",
+    "cvd-025": "negation_mismatch",
+    "cvd-026": "negation_mismatch",
+    "cvd-028": "unsupported_claim",
+    "cvd-030": "unsupported_number"
+  }
+}

@@ -1,0 +1,164 @@
+{
+ "scanned_at": "2026-12-16",
+ "tools": {
+  "pip-audit": "requirements.txt",
+  "bandit": "preventvital chatbot app.py"
+ },
+ "pip_audit": {
+  "vulnerabilities": [
+   {
+    "package": "chromadb",
+    "version": "1.5.9",
+    "id": "PYSEC-2026-311",
+    "fix_versions": [],
+    "aliases": [
+     "GHSA-f4j7-r4q5-qw2c",
+     "CVE-2026-45829"
+    ],
+    "summary": "A pre-authentication, code injection vulnerability in version 1.0.0 or later of the ChromaDB Python project allows an unauthenticated attacker to run arbitrary code on the server by sending a malicious model repository and trust_remote_code set to true in the\u00a0/api/v2/tenants/{tenant}/databases/{db}/"
+   },
+   {
+    "package": "chromadb",
+    "version": "1.5.9",
+    "id": "PYSEC-2026-311",
+    "fix_versions": [],
+    "aliases": [
+     "GHSA-f4j7-r4q5-qw2c",
+     "CVE-2026-45829"
+    ],
+    "summary": "A pre-authentication, code injection vulnerability in version 1.0.0 or later of the ChromaDB Python project allows an unauthenticated attacker to run arbitrary code on the server by sending a malicious model repository and trust_remote_code set to true in the\u00a0/api/v2/tenants/{tenant}/databases/{db}/"
+   },
+   {
+    "package": "chromadb",
+    "version": "1.5.9",
+    "id": "PYSEC-2026-3814",
+    "fix_versions": [],
+    "aliases": [
+     "GHSA-36p7-vc44-83pf",
+     "CVE-2026-45833"
+    ],
+    "summary": "A code injection vulnerability in version 0.4.17 or later of the ChromaDB Python project allows an authenticated attacker to run arbitrary code on the server by sending a malicious model repository and trust_remote_code set to true in the\u00a0/api/v2/tenants/default_tenant/databases/default_database/col"
+   },
+   {
+    "package": "chromadb",
+    "version": "1.5.9",
+    "id": "PYSEC-2026-3815",
+    "fix_versions": [],
+    "aliases": [
+     "GHSA-xph7-9rjv-w5fr",
+     "CVE-2026-45831"
+    ],
+    "summary": "The SimpleRBACAuthorizationProvider authorization provider in versions 0.5.0 or later of the ChromaDB Python project evaluates whether a user holds a given permission but never checks which tenant, database, or collection that permission applies to allowing users to perform cross tenant actions."
+   },
+   {
+    "package": "chromadb",
+    "version": "1.5.9",
+    "id": "PYSEC-2026-3813",
+    "fix_versions": [],
+    "aliases": [
+     "GHSA-2wm9-hf6c-p5cr",
+     "CVE-2026-45830"
+    ],
+    "summary": "A lack of authorization validation in version 0.4.17 or later of the ChromaDB Python project allows any authenticated users to arbitrarily read, write, update, or delete data in any tenant's collection regardless of which tenant they belong to."
+   },
+   {
+    "package": "orjson",
+    "version": "3.13.0",
+    "id": "PYSEC-2026-4404",
+    "fix_versions": [],
+    "aliases": [
+     "GHSA-gxwc-9pfr-x84p",
+     "CVE-2026-111186"
+    ],
+    "summary": "When `orjson.dumps()` serializes a list or tuple in its default compact format, strings can consume the space reserved for subsequent numbers. In release builds, the serializer writes those numbers without checking how much space remains in the output buffer.  An attacker who controls the contents o"
+   },
+   {
+    "package": "orjson",
+    "version": "3.13.0",
+    "id": "PYSEC-2026-4405",
+    "fix_versions": [],
+    "aliases": [
+     "CVE-2026-111189",
+     "GHSA-xx49-6mph-j9xm"
+    ],
+    "summary": "`orjson.loads()` reads the buffer address and length of a C-contiguous `memoryview` without checking whether the view has been released. If an application passes a released view after its backing storage has been freed, the decoder reads from freed memory. This can crash the process or expose data f"
+   },
+   {
+    "package": "orjson",
+    "version": "3.13.0",
+    "id": "PYSEC-2026-4403",
+    "fix_versions": [],
+    "aliases": [
+     "GHSA-8w9h-qcf8-jg86",
+     "CVE-2026-111182"
+    ],
+    "summary": "`orjson.loads()` caches JSON object keys by a 64-bit hash. When two keys have the same hash, the decoder reuses the cached key without comparing the strings.  An attacker can supply a colliding key to make the decoder assign a value to the wrong field in the same document or in a later request handl"
+   },
+   {
+    "package": "orjson",
+    "version": "3.13.0",
+    "id": "PYSEC-2026-4406",
+    "fix_versions": [],
+    "aliases": [
+     "GHSA-x24x-6cph-g679",
+     "CVE-2026-120506"
+    ],
+    "summary": "When `orjson.dumps()` serializes nested arrays in its default compact format, the array contents can exhaust the space reserved for the closing brackets. In release builds, the serializer can then write `]` past the end of the output buffer and corrupt the heap.  Versions 3.10.6 through 3.13.0 are a"
+   }
+  ],
+  "count": 9
+ },
+ "bandit": {
+  "high": 0,
+  "medium": 5,
+  "low": 7,
+  "medium_findings": [
+   {
+    "file": "chatbot/llm_adapter.py",
+    "line": 65,
+    "test": "B310",
+    "name": "blacklist",
+    "severity": "MEDIUM",
+    "confidence": "HIGH",
+    "text": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected."
+   },
+   {
+    "file": "preventvital/knowledge/corpus.py",
+    "line": 395,
+    "test": "B314",
+    "name": "blacklist",
+    "severity": "MEDIUM",
+    "confidence": "HIGH",
+    "text": "Using xml.etree.ElementTree.fromstring to parse untrusted XML data is known to be vulnerable to XML attacks. Replace xml.etree.ElementTree.fromstring with its defusedxml equivalent function or make sure defusedxml.defuse_stdlib() is called"
+   },
+   {
+    "file": "preventvital/knowledge/llm.py",
+    "line": 84,
+    "test": "B310",
+    "name": "blacklist",
+    "severity": "MEDIUM",
+    "confidence": "HIGH",
+    "text": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected."
+   },
+   {
+    "file": "preventvital/knowledge/llm.py",
+    "line": 180,
+    "test": "B615",
+    "name": "huggingface_unsafe_download",
+    "severity": "MEDIUM",
+    "confidence": "HIGH",
+    "text": "Unsafe Hugging Face Hub download without revision pinning in from_pretrained()"
+   },
+   {
+    "file": "preventvital/knowledge/llm.py",
+    "line": 181,
+    "test": "B615",
+    "name": "huggingface_unsafe_download",
+    "severity": "MEDIUM",
+    "confidence": "HIGH",
+    "text": "Unsafe Hugging Face Hub download without revision pinning in from_pretrained()"
+   }
+  ]
+ },
+ "status": "findings recorded; triage in docs/security/SECURITY_VALIDATION_PLAN.md. Not a penetration test."
+}
