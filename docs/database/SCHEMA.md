@@ -1,4 +1,4 @@
-# Database schema (revision 0007)
+# Database schema (revision 0008)
 
 SQLAlchemy 2 models in `preventvital/models.py`; Alembic migrations in `migrations/versions/`.
 `tests/foundation/test_migrations.py` fails if models and migrations drift apart. It checks SQLite always, and PostgreSQL when `PREVENTVITAL_TEST_POSTGRES_URL` is set.
@@ -131,9 +131,57 @@ Models in `preventvital/knowledge/models.py`. These tables hold reference docume
 ### `risk_evaluation_inputs` (OwnedMixin)
 `id` PK; `user_id` → users (CASCADE); `evaluation_id` → risk_evaluations (CASCADE); `observation_id` → lab_observations (CASCADE); `report_id` → lab_reports (CASCADE); UNIQUE `(evaluation_id, observation_id)`; each FK indexed. Used to delete every evaluation derived from a report when it is deleted. Evaluations and links are also erased on `lab_report_processing` / `health_data_storage` withdrawal and account erasure, and re-encrypted by `rotate-encryption`.
 
+## Revision 0008: preventive programs (PR 7)
+
+### `program_configs` and `program_prioritization_policies` (not patient data: not owned, not encrypted)
+These tables have the same governance columns as `risk_rule_configs`: `version`, `synthetic`, `config` JSON (validated, verbatim), `checksum`, `effective_date`, `expiry_date`, `status` CHECK `draft`/`approved`/`retired`/`rejected`/`demo_active`, and the creator, approver, review and retirement columns.
+
+* `program_configs` adds `program_id` and `category`, with UNIQUE `(program_id, version)` and an index on `(category, status)`.
+* `program_prioritization_policies` adds `policy_id`, with UNIQUE `(policy_id, version)`.
+
+An ORM listener refuses changes to identity, configuration, checksum or dates once a row has left `draft`. User ids have no FK.
+
+### `program_evaluations` (OwnedMixin, encrypted)
+`id` PK; `user_id` → users (CASCADE, indexed); `status` CHECK `current`/`superseded`; `synthetic`; `engine_version`; `program_count`; `input_fingerprint` (keyed HMAC); `evaluated_at`. Index `(user_id, status)`.
+
+The fingerprint covers the engine, mode, program and policy checksums, inputs, risk and score evidence, population used, notices and result reasons.
+
+`record` is **EncryptedJSON**. It holds:
+
+* the program and policy snapshots;
+* the lab inputs and population used;
+* the risk and Vital Score evidence;
+* the per-program results with condition trees;
+* the primary selection;
+* critical notices and refusal codes.
+
+User interests are never stored.
+
+### `program_evaluation_inputs` (OwnedMixin)
+`id` PK; `user_id` → users (CASCADE); `evaluation_id` → program_evaluations (CASCADE); `observation_id` → lab_observations (CASCADE); `report_id` → lab_reports (CASCADE); UNIQUE `(evaluation_id, observation_id)`. Rows link to every observation a run read, either directly or through the risk evaluation or Vital Score it used. Deleting a report uses these links to delete the runs derived from it.
+
+### `program_enrollments` (OwnedMixin, encrypted)
+`id` PK; `user_id` → users (CASCADE, indexed); `enrolled_at`, `updated_at`, `left_at`.
+
+* `program_key` is a keyed HMAC of the program id, so the clear columns do not reveal which program a user joined.
+* `open_slot` is `'open'` while the enrollment is active or paused, and NULL once it is left (CHECK). UNIQUE `(user_id, program_key, open_slot)` therefore allows only one open enrollment per program.
+* `status` CHECK `active`/`paused`/`left`; `synthetic`.
+* `basis` CHECK `eligible`/`self_selected`.
+* `evidence_status` CHECK `recorded`/`invalidated`/`none`.
+* `record` is **EncryptedJSON**. It holds the program snapshot, the user's goals and any eligibility snapshot.
+
+### `program_activity_records` (OwnedMixin, encrypted)
+`id` PK; `user_id` → users (CASCADE); `enrollment_id` → program_enrollments (CASCADE, indexed); `completed_at`. `record` is **EncryptedJSON** and holds the activity id, kind, optional note and goal status.
+
+### Lifecycle
+* **Report deletion** deletes the linked runs and invalidates enrollment evidence from them.
+* **Withdrawing `lab_report_processing`** deletes all runs and invalidates evidence. Enrollments and activities are kept.
+* **Withdrawing `health_data_storage`, or account erasure,** deletes all program data.
+* **`rotate-encryption`** re-encrypts all three encrypted tables.
+
 ## Extension points for later phases (not created yet)
 
-Future patient-owned tables (`program_enrollments`, `assistant_memory`, account-linked conversations) must:
+Future patient-owned tables (`assistant_memory`, account-linked conversations, dashboard state) must follow the pattern `program_enrollments` uses:
 
 1. inherit `OwnedMixin` (adds `user_id` → users, CASCADE, indexed);
 2. be read only through `owned_query()` / `get_owned_or_404()`;
@@ -148,6 +196,7 @@ Their columns are intentionally not designed yet: they depend on the product spe
 ```bash
 flask --app app preventvital migrate          # recommended (handles legacy databases)
 DATABASE_URL=postgresql://... alembic upgrade head
+DATABASE_URL=postgresql://... alembic downgrade 0007   # removes program configs, policies, eligibility runs, enrollments and activity records
 DATABASE_URL=postgresql://... alembic downgrade 0006   # removes risk rules and stored risk evaluations
 DATABASE_URL=postgresql://... alembic downgrade 0004   # removes clinical rules and stored interpretations
 DATABASE_URL=postgresql://... alembic downgrade 0002   # removes the lab tables and their data (files on disk stay; delete them separately)

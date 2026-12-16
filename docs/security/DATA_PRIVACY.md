@@ -127,3 +127,41 @@ All automated tests use synthetic data (`@example.test` addresses, fake conditio
 * **Risk rule records** are not personal data apart from the approving clinician's user id and the name they enter.
   **[LEGAL]** Retention must be decided.
 * **Not reviewed.** This has not had a DPDP legal review. Do not describe it as DPDP-compliant.
+
+## 12. Preventive programs (PR 7)
+
+* **What is stored, all encrypted.**
+  * Eligibility runs (`program_evaluations`) hold the same kinds of inputs as risk evaluations, plus the risk and
+    Vital Score evidence that was used.
+  * Enrollments hold the program snapshot, the user's own goals and, when the basis is `eligible`, a snapshot of the
+    eligibility explanation.
+  * Activity records hold the activity, an optional note and the goal status.
+
+  Clear columns hold no health values. The program a user joined is stored only as a keyed HMAC (`program_key`).
+  Interest topics a user selects are used for that request only and are **not stored**.
+* **Legal basis.**
+  * Recommendations use the existing lab consents (`health_data_storage` and `lab_report_processing`).
+  * Enrollment and progress need `health_data_storage`.
+  * Browsing the catalogue needs no account and uses no personal data.
+
+  No new purpose was added. **[LEGAL]** Confirm the notice covers program matching and participation tracking.
+* **Voluntary.** No one is enrolled automatically, and the join confirmation is never preselected. Users can pause,
+  resume, leave or delete their participation at any time.
+* **Deletion and invalidation.**
+  * Deleting a lab report deletes the eligibility runs that read it, directly or through a risk evaluation or Vital
+    Score. Enrollments that relied on those runs lose their eligibility snapshot and are marked "evidence
+    invalidated", but the user's own participation, goals and activity records are kept, because the report deletion
+    did not ask for them to be removed.
+  * Withdrawing `lab_report_processing` deletes all runs and invalidates all enrollment evidence.
+  * Withdrawing `health_data_storage`, or account erasure, deletes every program record.
+  * Key rotation re-encrypts all three encrypted tables.
+
+  Tests cover each case.
+* **No external processing, no language model.** Eligibility is deterministic local code. Nothing is sent to an
+  external AI service, and program data is not given to the knowledge Q&A or chatbot.
+* **Audit and logs.** User actions are audited with record ids, statuses and counts only. No program ids, goals,
+  notes or lab values are logged (tested).
+* **No employer sharing.** Program participation is not shared with employers or anyone else. **[LEGAL]**
+* **Demonstration programs** are synthetic, labelled, impossible in production, and hidden if a database is moved
+  into production.
+* **Not reviewed.** This has not had a DPDP legal review. Do not describe it as DPDP-compliant.
