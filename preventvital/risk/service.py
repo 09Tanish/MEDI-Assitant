@@ -162,8 +162,13 @@ _OBS_FIELDS = tuple(dict.fromkeys(("observation_id", "report_id", "confirmed_at"
 
 
 def _inputs(s: Session, cfg: dict, user_id: str, rules: list[ActiveRule], pop: dict) -> list[dict]:
-    wanted = {o["test_id"] for r in rules for o in r.config["observations"]}
-    rows = [r for r in labs.confirmed_history(s, user_id) if r.get("test_id") in wanted]
+    return observation_inputs(s, cfg, user_id, {o["test_id"] for r in rules for o in r.config["observations"]}, pop)
+
+
+def observation_inputs(s: Session, cfg: dict, user_id: str, wanted: set[str] | None, pop: dict) -> list[dict]:
+    """Confirmed observations (all tests when `wanted` is None), each with its PR 4 deterministic interpretation
+    computed from approved clinical rules only. Shared with the program engine (PR 7)."""
+    rows = [r for r in labs.confirmed_history(s, user_id) if wanted is None or r.get("test_id") in wanted]
     clinical_rules: dict[str, list[dict]] = {}
     out = []
     for r in rows:
@@ -199,6 +204,12 @@ def _critical_notices(inputs: list[dict]) -> list[dict]:
                             "The laboratory marked this result as critical. Contact your doctor or the laboratory "
                             "promptly; if you feel unwell, call 112."})
     return notices
+
+
+def critical_notices(s: Session, cfg: dict, user_id: str) -> list[dict]:
+    """Critical notices over ALL confirmed results (approved critical-value rules or laboratory critical flags),
+    independent of any risk rule. Used by features that must show them first (PR 7 programs)."""
+    return _critical_notices(observation_inputs(s, cfg, user_id, None, profile_population(s, user_id)))
 
 
 # ------------------------------------------------------------------ evaluation

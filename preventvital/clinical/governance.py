@@ -187,3 +187,31 @@ class Registry:
     def rows(self, s: Session, status: str):
         return s.scalars(select(self.model).where(self.model.status == status)
                          .order_by(self._col(), self.model.version)).all()
+
+    def active_rows(self, s: Session, cfg: dict, on: date, extra_problem: Callable[[Any], str | None] | None = None):
+        """(rows, mode, refused): every usable approved row (one version per key); if there are none, every usable
+        demonstration row outside production. Mode is "approved", "demonstration" or None."""
+        refused: list[str] = []
+        by_key: dict[str, list] = {}
+        for rec in self.rows(s, "approved"):
+            code = self.approved_problem(rec, on) or (extra_problem(rec) if extra_problem else None)
+            if code:
+                refused.append(code)
+                continue
+            by_key.setdefault(getattr(rec, self.key), []).append(rec)
+        usable = []
+        for versions in by_key.values():
+            if len(versions) > 1:
+                refused.append("multiple_approved_versions")  # only possible by editing the database
+                continue
+            usable.extend(versions)
+        if usable:
+            return usable, "approved", sorted(set(refused))
+        demos = []
+        for rec in self.rows(s, "demo_active"):
+            code = self.demo_problem(cfg, rec) or (extra_problem(rec) if extra_problem else None)
+            if code:
+                refused.append(code)
+                continue
+            demos.append(rec)
+        return demos, ("demonstration" if demos else None), sorted(set(refused))
