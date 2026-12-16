@@ -47,7 +47,7 @@ _CUES: dict[str, tuple[str, list[str]]] = {
     "unconscious": (
         "he is unconscious",
         [
-            r"बेहोश|होश नहीं|गिर (पड़ा|पड़ी|गया|गई|गये)",
+            r"बेहोश|होश नहीं|होश में नहीं|गिर (पड़ा|पड़ी|गया|गई|गये)",
             r"స్పృహ (లేదు|తప్పి)|స్పృహ కోల్పోయ|కుప్పకూలి|పడిపోయా(డు|రు|ది)",
             r"\b(behosh|behoshi|hosh\s+nahi)\b|\bgir\s+(gaya|gayi|gaye|pada|padi)\b",
             r"\b(sprha|spruha|spruha)\s+(ledu|tappi)\w*|\b(padipoyadu|padipoyindi|kuppakulipoyadu)\b",
@@ -56,16 +56,17 @@ _CUES: dict[str, tuple[str, list[str]]] = {
     "chest_pain": (
         "severe chest pain",
         [
-            r"सीने में दर्द|छाती में दर्द|सीने में जकड़न|दिल का दौरा|हार्ट अटैक",
-            r"ఛాతీ (నొప్పి|లో నొప్పి)|గుండె (నొప్పి|పోటు)|హార్ట్ ఎటాక్",
-            r"\b(seene|sine|chhati|chati)\s+(me|mein|main)\s+(dard|jakdan)\b|\bdil\s+ka\s+daura\b",
-            r"\b(chathi|chaati|chati)\s+(noppi|lo\s+noppi)\b|\bgunde\s+(noppi|potu)\b",
+            r"(सीने|छाती)( में)?\s?(\S+\s){0,3}(दर्द|जकड़न|दबाव|भारीपन)|दिल का दौरा|हार्ट अटैक",
+            r"ఛాతీ\S*\s?(\S+\s){0,3}నొప్పి|గుండె (నొప్పి|పోటు)|హార్ట్ ఎటాక్",
+            r"\b(seene|sine|seena|chhati|chhaati|chati)\s+(me|mein|main|mai)\s+(\w+\s+){0,3}(dard|jakdan|dabav|dabaav)\b|"
+            r"\bdil\s+ka\s+daura\b",
+            r"\b(chathi|chaati|chati|chaathi)\s*(lo)?\s+(\w+\s+){0,3}noppi\w*|\bgunde\s+(noppi|potu)\b",
         ],
     ),
     "stroke": (
         "my face is drooping and speech is slurred",
         [
-            r"लकवा|चेहरा (टेढ़ा|लटक)|बोलने में (दिक्कत|परेशानी)|ज़ुबान लड़खड़ा",
+            r"लकवा|चेहरा (टेढ़ा|लटक)|एक तरफ\S* (का )?(शरीर|हाथ|पैर)|बोलने में (दिक्कत|परेशानी)|ज़ुबान लड़खड़ा",
             r"పక్షవాతం|ముఖం (వంకర|జారి)|మాట (తడబడ|రావడం లేదు)",
             r"\b(lakwa|lakva|laqwa)\b|\bchehra\s+(tedha|latak)\w*",
             r"\b(pakshavatham|pakshavatam)\b|\bmukham\s+vankara\w*",
@@ -76,7 +77,7 @@ _CUES: dict[str, tuple[str, list[str]]] = {
         [
             r"सांस (लेने में|नहीं ले पा)|साँस (लेने में|नहीं ले पा)|दम घुट",
             r"ఊపిరి (ఆడటం కష్టం|తీసుకోలేక)|ఆయాసం",
-            r"\b(saans|sans)\s+(lene\s+me|nahi\s+le\s+pa)\w*|\bdam\s+ghut\w*",
+            r"\b(saans|sans)\s+(lene\s+(me|mein)|nahi\s+le\s+pa)\w*|\bdam\s+ghut\w*",
             r"\b(oopiri|upiri)\s+(kashtam|teesukoleka)\w*|\baayasam\b",
         ],
     ),

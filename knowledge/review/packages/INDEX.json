@@ -1,0 +1,79 @@
+{
+ "cardiology": {
+  "sources": 237,
+  "emergency_relevant": 12,
+  "india_specific": 4,
+  "conditions": 21,
+  "review_status": "pending_review"
+ },
+ "emergency_medicine": {
+  "sources": 23,
+  "emergency_relevant": 23,
+  "india_specific": 3,
+  "conditions": 1,
+  "review_status": "pending_review"
+ },
+ "general_medicine": {
+  "sources": 66,
+  "emergency_relevant": 0,
+  "india_specific": 0,
+  "conditions": 17,
+  "review_status": "pending_review"
+ },
+ "preventive_medicine": {
+  "sources": 70,
+  "emergency_relevant": 1,
+  "india_specific": 19,
+  "conditions": 1,
+  "review_status": "pending_review"
+ },
+ "endocrinology": {
+  "sources": 62,
+  "emergency_relevant": 2,
+  "india_specific": 0,
+  "conditions": 12,
+  "review_status": "pending_review"
+ },
+ "nephrology": {
+  "sources": 38,
+  "emergency_relevant": 0,
+  "india_specific": 2,
+  "conditions": 2,
+  "review_status": "pending_review"
+ },
+ "pulmonology": {
+  "sources": 60,
+  "emergency_relevant": 13,
+  "india_specific": 2,
+  "conditions": 5,
+  "review_status": "pending_review"
+ },
+ "oncology": {
+  "sources": 49,
+  "emergency_relevant": 0,
+  "india_specific": 3,
+  "conditions": 18,
+  "review_status": "pending_review"
+ },
+ "neurology": {
+  "sources": 22,
+  "emergency_relevant": 13,
+  "india_specific": 1,
+  "conditions": 7,
+  "review_status": "pending_review"
+ },
+ "clinical_biochemistry": {
+  "sources": 119,
+  "emergency_relevant": 3,
+  "india_specific": 0,
+  "conditions": 0,
+  "review_status": "pending_review"
+ },
+ "nutrition": {
+  "sources": 64,
+  "emergency_relevant": 0,
+  "india_specific": 0,
+  "conditions": 4,
+  "review_status": "pending_review"
+ }
+}

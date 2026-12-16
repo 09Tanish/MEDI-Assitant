@@ -143,9 +143,66 @@
       if (!d.available) { panel().appendChild(el("p", { text: "No committed evaluation results." })); return; }
       panel().appendChild(el("pre", { class: "small eval-json", text: JSON.stringify(d.results.summary || d.results, null, 2) }));
     },
+    async expansion() {
+      const p = panel();
+      const d = await call("GET", "/admin/knowledge/expansion");
+      p.appendChild(el("h2", { class: "h6", text: "Corpus and review" }));
+      p.appendChild(kv(Object.assign({ "registry documents": d.registry.documents, chunks: d.registry.chunks },
+        Object.fromEntries(Object.entries(d.registry.review_status || {}).map(([k, v]) => ["review: " + k, v])),
+        Object.fromEntries(Object.entries(d.acquisition || {}).map(([k, v]) => ["acquisition: " + k, v])))));
+      const cb = (d.coverage || {}).before, ca = (d.coverage || {}).after;
+      if (cb && ca) {
+        p.appendChild(el("h2", { class: "h6", text: "Coverage (condition x dimension cells)" }));
+        p.appendChild(table(["", "complete", "partial", "missing", "cells"], [
+          ["before PR 8B (" + cb.conditions + " conditions)", cb.totals.complete, cb.totals.partial, cb.totals.missing, cb.cells],
+          ["after, same " + ca.original_conditions + " conditions", ca.original_totals.complete, ca.original_totals.partial, ca.original_totals.missing, cb.cells],
+          ["after, all " + ca.conditions + " conditions", ca.totals.complete, ca.totals.partial, ca.totals.missing, ca.cells]]));
+      }
+      if (d.backlog) {
+        p.appendChild(el("h2", { class: "h6", text: "Research backlog (highest priority first)" }));
+        p.appendChild(kv(Object.assign({ "open items": d.backlog.summary.open_items, "high importance": d.backlog.summary.high_importance,
+          "emergency relevant": d.backlog.summary.emergency_relevant, "India relevant": d.backlog.summary.india_relevant })));
+        p.appendChild(table(["rank", "condition", "dimension", "status", "specialty", "score"], d.backlog.top_items.map((i) =>
+          [i.rank, i.condition, i.dimension, i.status, i.specialty, i.priority_score])));
+      }
+      if (d.review_packages) {
+        p.appendChild(el("h2", { class: "h6", text: "Clinical review packages (all pending review)" }));
+        p.appendChild(table(["specialty", "sources", "emergency relevant", "India specific", "status"],
+          Object.entries(d.review_packages).map(([k, v]) => [k, v.sources, v.emergency_relevant, v.india_specific, v.review_status])));
+      }
+      p.appendChild(el("h2", { class: "h6", text: "PR 8B evaluation (measured; synthetic questions)" }));
+      if (!d.evaluation) p.appendChild(el("p", { class: "small", text: "No committed PR 8B results." }));
+      else p.appendChild(el("pre", { class: "small eval-json", text: JSON.stringify(d.evaluation, null, 2) }));
+    },
     async submit() {
       const p = panel();
       if (!roles.includes("admin")) { p.appendChild(el("p", { text: "Only administrators can submit sources." })); return; }
+      p.appendChild(el("h2", { class: "h6", text: "Upload a permitted document" }));
+      p.appendChild(el("p", { class: "small text-muted", text: "Upload only documents whose licence permits storage (public domain, CC BY, or your organisation's own). The file is parsed safely, screened for embedded instructions and stored as pending review: it is never used in production until a clinician approves it." }));
+      const u = el("form", { class: "row g-2", id: "uploadForm" });
+      u.appendChild(el("div", { class: "col-12" }, [el("label", { class: "form-label small", for: "u_file", text: "File (PDF, HTML, Markdown or text)" }),
+        el("input", { class: "form-control form-control-sm", id: "u_file", name: "file", type: "file", required: "required", accept: ".pdf,.html,.htm,.md,.txt" })]));
+      [["title", "Title", true], ["organization", "Organization", true], ["license", "Licence (e.g. CC BY 4.0)", true],
+        ["source_url", "Source URL", false], ["publication_date", "Publication date (YYYY-MM-DD)", false], ["category", "Category", false]].forEach(([n, l, req]) => {
+        const attrs = { class: "form-control form-control-sm", id: "u_" + n, name: n };
+        if (req) attrs.required = "required";
+        u.appendChild(el("div", { class: "col-md-6" }, [el("label", { class: "form-label small", for: "u_" + n, text: l }), el("input", attrs)]));
+      });
+      u.appendChild(el("div", { class: "col-12" }, [el("button", { class: "btn btn-sm btn-primary", type: "submit", text: "Upload for review" })]));
+      u.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        if (!csrf) csrf = (await call("GET", "/auth/csrf")).csrf_token;
+        const fd = new FormData(u);
+        [...fd.keys()].forEach((k) => { if (fd.get(k) === "") fd.delete(k); });
+        try {
+          const res = await fetch(API + "/admin/knowledge/documents", { method: "POST", body: fd, credentials: "same-origin", headers: { "X-CSRF-Token": csrf, Accept: "application/json" } });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || ("Upload failed (" + res.status + ")"));
+          alertMsg("Stored as " + data.document.review_status + " (" + data.outcome + ", " + data.document.chunk_count + " chunks).", "success");
+        } catch (e) { alertMsg(e.message); }
+      });
+      p.appendChild(u);
+      p.appendChild(el("h2", { class: "h6 mt-4", text: "Record a source candidate (not fetched)" }));
       p.appendChild(el("p", { class: "small text-muted", text: "A submitted URL is checked against the fetch allowlist and private-network rules but is NOT fetched. Its licence must be verified and a manifest entry reviewed before acquisition." }));
       const f = el("form", { class: "row g-2" });
       [["url", "URL"], ["title", "Title"], ["organization", "Organization"], ["category", "Category (e.g. cardiovascular)"]].forEach(([n, l]) => {

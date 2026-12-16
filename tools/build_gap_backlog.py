@@ -24,10 +24,13 @@ import json
 import sys
 from pathlib import Path
 
-from preventvital.knowledge.profiles import (
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from preventvital.knowledge.profiles import (  # noqa: E402
     ALL_CONDITION_DIMENSIONS,
-    CONDITIONS,
     COMPLETE_CHARS,
+    CONDITIONS,
+    ORIGINAL_CONDITION_COUNT,
     REQUESTED_NOT_ACQUIRED,
     condition_profiles,
     coverage_matrix,
@@ -221,7 +224,12 @@ def build() -> dict:
 
 
 def snapshot(data: dict) -> dict:
+    original = list(CONDITIONS)[:ORIGINAL_CONDITION_COUNT]
     return {
+        "original_conditions": ORIGINAL_CONDITION_COUNT,
+        "original_totals": {
+            st: sum(data["per_condition"][c][st] for c in original) for st in ("complete", "partial", "missing")
+        },
         "conditions": data["conditions"],
         "cells": data["cells"],
         "totals": data["totals"],

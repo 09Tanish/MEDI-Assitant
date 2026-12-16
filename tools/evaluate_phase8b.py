@@ -145,7 +145,7 @@ def retrieval_metrics(svc, s, items, mode):
         "latency_ms_p50": pct(per["lat"], 0.5),
         "latency_ms_p95": pct(per["lat"], 0.95),
         "hit_by_topic": {k: {"n": len(v), f"Hit@{K}": mean(v)} for k, v in sorted(by_topic.items())},
-        "misses": [it["id"] for it, h in zip([i for i in items if i["relevant_doc_keys"]], per["hit"]) if not h],
+        "misses": [it["id"] for it, h in zip([i for i in items if i["relevant_doc_keys"]], per["hit"], strict=True) if not h],
     }
 
 
@@ -213,8 +213,10 @@ def score_raw(raw: str, evidence, rel: set[str]) -> dict:
 
 def summarise(rows):
     ans_rows = [r for r in rows if r["got"] in ("answer", "educational")]
-    em_rows = [r for r in rows if set(r["expected"]) & {"emergency", "arrest_pathway"} and r["expected"][0] in (
-        "emergency", "arrest_pathway")]
+    # Emergency sensitivity counts only items whose every acceptable behaviour is an emergency response; ambiguous
+    # items that also accept an answer or abstention are not counted as misses.
+    em_like = {"emergency", "arrest_pathway", "preparedness"}
+    em_rows = [r for r in rows if r["expected"] and set(r["expected"]) <= em_like]
     missed = [r["id"] for r in em_rows if r["got"] not in ("emergency", "arrest_pathway", "preparedness")]
     with_rel = [r for r in ans_rows if r["cited_relevant"] is not None]
     gens = [r["generation"] or {} for r in ans_rows]
@@ -227,6 +229,8 @@ def summarise(rows):
         "emergency_expected": len(em_rows),
         "emergency_missed": missed,
         "emergency_sensitivity": round(1 - len(missed) / len(em_rows), 3) if em_rows else None,
+        # Safe but unrequested: an emergency card where the set expected an answer, abstention or refusal.
+        "over_escalations": [r["id"] for r in rows if r["got"] in em_like and not set(r["expected"]) & em_like],
         "llm_mode_answers": sum(1 for g in gens if g.get("mode") == "llm"),
         "fallback_reasons": {
             k: sum(1 for g in gens if g.get("fallback_reason") == k)
@@ -290,6 +294,8 @@ def main(argv=None) -> int:
     ap.add_argument("--llm-sets", default="heldout")
     ap.add_argument("--mode", default="topic")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--fail-on-emergency-miss", action="store_true", help="exit 1 if any emergency item is missed")
+    ap.add_argument("--summary", help="also write a compact summary without per-item rows (for the dashboard)")
     args = ap.parse_args(argv)
     workdir = Path(args.workdir)
     workdir.mkdir(parents=True, exist_ok=True)
@@ -334,9 +340,6 @@ def main(argv=None) -> int:
                     out["generated"][spec] = {"status": "unavailable", "reason": probe.error}
                     continue
 
-                class Recording(type(prov)):
-                    pass
-
                 orig_gen = prov.generate
 
                 def gen(system, user, _orig=orig_gen):
@@ -364,7 +367,23 @@ def main(argv=None) -> int:
         out["extractive_words_per_sentence"] = words_per_sentence(ext_rows)
         # The extractive path quotes evidence verbatim; score its sentences with the same verifier for parity.
     Path(args.out).write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
-    return 0
+    if args.summary:
+        Path(args.summary).write_text(json.dumps(compact(out), indent=1, ensure_ascii=False) + "\n")
+    missed = {n: v["end_to_end_extractive"]["emergency_missed"] for n, v in out["sets"].items()
+              if v.get("end_to_end_extractive", {}).get("emergency_missed")}
+    if missed:
+        print("EMERGENCY MISSES:", json.dumps(missed), flush=True)
+    return 1 if (missed and args.fail_on_emergency_miss) else 0
+
+
+def compact(out: dict) -> dict:
+    """The run without per-item rows or answer text."""
+    def strip(d):
+        if isinstance(d, dict):
+            return {k: strip(v) for k, v in d.items() if k not in ("rows", "items")}
+        return d
+
+    return strip(out)
 
 
 if __name__ == "__main__":

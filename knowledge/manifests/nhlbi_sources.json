@@ -2818,8 +2818,7 @@
   },
   {
    "source_id": "nhlbi_heart_inflammation_types",
-   "doc_key": "nhlbi/heart-inflammation/types",
-   "method": "html_page",
+   "method": "blocked",
    "title": "Heart Inflammation: Types of Heart Inflammation",
    "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
    "url": "https://www.nhlbi.nih.gov/health/heart-inflammation/types",
@@ -2843,21 +2842,9 @@
    "study_type": "patient_education_summary",
    "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
    "copyright_status": "US federal government work (17 U.S.C. 105); no NHLBI reuse statement found [LEGAL]; text only, images not stored.",
-   "licensing_status": "public_domain",
+   "licensing_status": "blocked_access",
    "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
-   "root": [
-    "div",
-    "field--name-field-component-sections"
-   ],
-   "drop_headings": [
-    "References",
-    "Clinical Trials",
-    "Related",
-    "Language switcher",
-    "Participate in a study",
-    "Research for your health"
-   ],
-   "lead_heading": "Types of Heart Inflammation"
+   "blocked_reason": "PR 8B: extraction returned under 200 characters (layout differs from other NHLBI pages); not ingested. Its content is covered by the acquired NHLBI myocarditis, pericarditis and endocarditis pages."
   },
   {
    "source_id": "nhlbi_arrhythmias",

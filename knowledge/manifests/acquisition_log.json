@@ -632,7 +632,8 @@
  "icmr_website": {
   "status": "blocked",
   "licensing_status": "blocked_access",
-  "reason": "icmr.gov.in is not on the source allowlist; ICMR-INDIAB is recorded through PubMed."
+  "reason": "PR 8B: www.icmr.gov.in timed out from the build environment (Dec 2026); reuse terms not verified. ICMR-INDIAB is recorded through PubMed/PMC instead [LEGAL].",
+  "attempted": "2026-12-16"
  },
  "ilcor_website": {
   "status": "blocked",
@@ -4977,7 +4978,8 @@
  "mohfw_np_ncd_operational_guidelines": {
   "status": "blocked",
   "licensing_status": "blocked_access",
-  "reason": "mohfw.gov.in is not on the source allowlist; reuse terms not verified. Needed for Indian screening pathways [CLINICAL][LEGAL]."
+  "reason": "PR 8B: host allowed in the environment but main.mohfw.gov.in/mohfw.gov.in were unreachable from the build environment (Dec 2026); reuse terms not verified. Needed for Indian screening pathways [CLINICAL][LEGAL].",
+  "attempted": "2026-12-16"
  },
  "nci_about_cancer_causes_prevention_patient_prevention_overview_p": {
   "status": "acquired",
@@ -7283,11 +7285,11 @@
   "page_date": "2023-10-10"
  },
  "nhlbi_heart_inflammation_types": {
-  "error_code": "too_little_text",
-  "error": "Less than 200 characters of content were extracted.",
+  "status": "blocked",
+  "licensing_status": "blocked_access",
+  "reason": "PR 8B: extraction returned under 200 characters (layout differs from other NHLBI pages); not ingested. Its content is covered by the acquired NHLBI myocarditis, pericarditis and endocarditis pages.",
   "attempted": "2026-12-16",
-  "licensing_status": "public_domain",
-  "status": "failed"
+  "error_code": "too_little_text"
  },
  "nhlbi_heart_surgery": {
   "status": "acquired",

@@ -24,7 +24,6 @@ from dataclasses import dataclass, field
 
 import numpy as np
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
 
 MODES = ("hybrid", "lexical", "semantic", "topic")  # topic = PR 8 topic-aware hybrid (see _topic_search)
 TOKEN_PATTERN = r"(?u)\b\w[\w\-]*\w\b|\b\w\b"
@@ -113,8 +112,8 @@ class LexicalIndex:
                 ngram_range=(1, 2), sublinear_tf=True, token_pattern=TOKEN_PATTERN, stop_words="english", lowercase=True
             )
             self._char = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True, lowercase=True)
-            self._wm = self._word.fit_transform(texts)
-            self._cm = self._char.fit_transform(texts)
+            self._wm = self._word.fit_transform(texts).tocsr()
+            self._cm = self._char.fit_transform(texts).tocsr()
             vocab = self._word.vocabulary_
             self._idf = {term: float(self._word.idf_[i]) for term, i in vocab.items() if " " not in term}
             self._max_idf = float(self._word.idf_.max())
@@ -138,11 +137,14 @@ class LexicalIndex:
         """(combined score, word-level score). Character n-grams alone never make a chunk evidence."""
         if not self.records:
             return np.zeros(0), np.zeros(0)
+        # TF-IDF rows are already L2-normalised (TfidfVectorizer norm="l2"), so cosine similarity is a sparse dot
+        # product. PR 8B: avoids re-normalising the whole matrix per query (sklearn.cosine_similarity does), which
+        # dominated latency once the corpus grew past ~10k chunks. Scores are unchanged.
         try:
-            w = cosine_similarity(self._word.transform([query]), self._wm)[0]
+            w = np.asarray((self._wm @ self._word.transform([query]).T).todense()).ravel()
         except ValueError:
             w = np.zeros(len(self.records))
-        c = cosine_similarity(self._char.transform([query]), self._cm)[0]
+        c = np.asarray((self._cm @ self._char.transform([query]).T).todense()).ravel()
         return 0.65 * w + 0.35 * c, w
 
 

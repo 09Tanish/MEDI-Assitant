@@ -35,6 +35,7 @@ from .retrieval import RetrievalResult, content_terms
 from .safety import precheck
 
 MIN_SUPPORT = 0.6
+STALE_BEFORE_YEAR = 2015  # PR 8B: sources published in or before this year carry an "may be outdated" note
 MAX_ANSWER_SENTENCES = 6
 INSUFFICIENT_TOKEN = "INSUFFICIENT_EVIDENCE"
 
@@ -210,21 +211,21 @@ def verify_sentence(sentence: str, evidence: dict[int, Evidence]) -> Verdict:
     support = len(terms & _terms(cited_text)) / len(terms)
     if support < MIN_SUPPORT:
         return Verdict(False, "unsupported_claim")
-    # PR 8B: the claim must also be carried by ONE passage (a sentence or two adjacent sentences) of a cited chunk,
-    # so a sentence stitched from words scattered across a chunk is not accepted. A support check, not a confidence.
+    # PR 8B: the claim must also be carried by ONE passage (a single sentence or list line) of a cited chunk, so a
+    # sentence stitched from words scattered across a chunk, or across neighbouring sentences, is not accepted.
+    # A lexical support check, not a confidence score: it cannot detect reversed meaning with the same words.
     if passage_support(terms, [evidence[n].text for n in cites]) < MIN_SUPPORT:
         return Verdict(False, "no_supporting_passage")
     return Verdict(True, None, sorted(set(cites)))
 
 
 def passage_support(terms: set[str], texts: list[str]) -> float:
-    """Highest share of `terms` found in a single passage (1-2 adjacent sentences, lines or list items)."""
+    """Highest share of `terms` found in a single passage (one sentence, line or list item) of the cited text."""
     best = 0.0
     for text in texts:
         units = [u for line in text.split("\n") for u in split_sentences(line)] or [text]
-        for i in range(len(units)):
-            window = _terms(" ".join(units[i : i + 2]))
-            best = max(best, len(terms & window) / len(terms))
+        for unit in units:
+            best = max(best, len(terms & _terms(unit)) / len(terms))
             if best >= 1.0:
                 return best
     return best
@@ -459,6 +460,15 @@ def evidence_notes(question: str, cited: list[Evidence]) -> list[str]:
     if _INDIA.search(question) and geos and "india" not in geos:
         notes.append("The sources found are not specific to India (" + ", ".join(sorted(geos)) + "); figures and "
                      "practices may differ in India.")
+    # PR 8B: research figures are population statistics, never a person's risk; old sources are labelled as such.
+    if any(e.doc_key.startswith("pmc/") for e in cited):
+        notes.append("Figures from research studies describe the population that was studied (its place, time and "
+                     "age group); they are not anyone's individual risk.")
+    old = sorted({(e.publication_date or "")[:4] for e in cited if (e.publication_date or "")[:4].isdigit()
+                  and int((e.publication_date or "")[:4]) <= STALE_BEFORE_YEAR})
+    if old:
+        notes.append("Some cited sources were published in " + ", ".join(old) + "; newer evidence or guidance may "
+                     "exist and has not been checked here.")
     flags = sorted({a for e in cited for a in e.applicability})
     if flags:
         groups = sorted({f.split(":", 1)[1] for f in flags})

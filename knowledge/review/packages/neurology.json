@@ -1,0 +1,1173 @@
+{
+ "specialty": "neurology",
+ "categories": [
+  "neurological"
+ ],
+ "review_status": "pending_review",
+ "reviewer": null,
+ "sources": [
+  {
+   "doc_key": "cdc/stroke-about",
+   "source_id": "cdc_stroke_about",
+   "title": "About Stroke",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/stroke/about/index.html",
+   "publication_date": "2024-10-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "stroke"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "About Stroke",
+     "text": "Español\nStroke causes parts of the brain to become damaged or die.\nQuick treatment is critical for stroke.\nThere are two types of stroke: ischemic and hemorrhagic.\nA transient ischemic attack is sometimes called a “mini-stroke.\""
+    },
+    {
+     "section": "What it is",
+     "text": "A stroke, sometimes called a brain attack, occurs when something blocks blood supply to part of the brain or when a blood vessel in the brain bursts.\nIn either case, parts of the brain become damaged or die. A stroke can cause lasting brain damage, long-term disability, or even death.\nLearn about the health conditions and lifestyle habits that can increase your risk for stroke."
+    },
+    {
+     "section": "What happens in the brain during a stroke?",
+     "text": "The brain controls our movements, stores our memories, and is the source of our thoughts, emotions, and language. The brain also controls many functions of the body, like breathing and digestion.\nTo work properly, your brain needs oxygen. Your arteries deliver oxygen-rich blood to all parts of your brain. If something happens to block the flow of blood, brain cells start to die within minutes, because they can't get …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/stroke-signs-symptoms",
+   "source_id": "cdc_stroke_signs_symptoms",
+   "title": "Signs and Symptoms of Stroke",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/stroke/signs-symptoms/index.html",
+   "publication_date": "2026-05-19",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "stroke",
+    "emergency_signs"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Signs and Symptoms of Stroke",
+     "text": "Español\nDuring a stroke, every minute counts.\nFast treatment can lessen the brain damage that stroke can cause."
+    },
+    {
+     "section": "Signs and symptoms",
+     "text": "By knowing the signs and symptoms of stroke, you can take quick action and perhaps save a life—maybe even your own."
+    },
+    {
+     "section": "What are the signs of stroke in men and women?",
+     "text": "Sudden trouble walking, dizziness, loss of balance, or lack of coordination.\nSudden trouble seeing.\nSudden numbness or weakness in the face, arm, or leg, especially on one side of the body.\nSudden confusion, trouble speaking, or difficulty understanding speech.\nSudden severe headache with no known cause.\nCall 9-1-1 right away if you or someone else has any of these symptoms."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/alzheimersdisease",
+   "source_id": "medlineplus_topic_alzheimersdisease",
+   "title": "Alzheimer's Disease",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/alzheimersdisease.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "alzheimers_disease",
+    "dementia"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is Alzheimer's disease?",
+     "text": "Alzheimer's disease (AD) is the most common form of dementia among older people. Dementia is a brain disorder that seriously affects thinking and memory skills. If you have AD, it can impair your ability to reason or learn new skills until it becomes difficult to complete daily activities.\nAD begins slowly over many years. It first involves the parts of the brain that control thought, memory, and language. It may be …"
+    },
+    {
+     "section": "What are the symptoms of Alzheimer's disease?",
+     "text": "People with AD may have trouble remembering recent events or the names of people they know. Behavior may vary from person to person and day to day. AD progresses in stages. Late-onset AD occurs in adults aged 65 and older, which is when most people develop the disease. Early-onset AD happens before age 65, which is not common.\nSome symptoms of AD can include:\nGetting lost in familiar places\nRepeating the same questio…"
+    },
+    {
+     "section": "Who is more likely to develop Alzheimer's disease?",
+     "text": "Researchers don't fully understand what causes AD. Age is the biggest risk factor. Your risk is also higher if a family member has had the disease. Although people who develop Alzheimer's don't always have a history of the disease in their families.\nResearchers believe the causes of AD may be a combination of age-related changes in the brain, along with genetic, health, and lifestyle factors. Some medical conditions …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/dementia",
+   "source_id": "medlineplus_topic_dementia",
+   "title": "Dementia",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/dementia.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "dementia"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is dementia?",
+     "text": "Dementia is a loss of mental functions that is severe enough to affect your daily life and activities. These functions include:\nMemory\nLanguage skills\nVisual perception (your ability to make sense of what you see)\nProblem solving\nTrouble with everyday tasks\nThe ability to focus and pay attention\nIt is normal to become a bit more forgetful as you age. But dementia is not a normal part of aging. It is a serious disorde…"
+    },
+    {
+     "section": "What are the types of dementia?",
+     "text": "The most common types of dementia are known as neurodegenerative disorders. These are diseases in which the cells of the brain stop working or die. They include:\nAlzheimer's disease, which is the most common form of dementia among older people. People with Alzheimer's have plaques and tangles in their brain. These are abnormal buildups of different proteins. Beta-amyloid protein clumps up and forms plaques in between…"
+    },
+    {
+     "section": "Who is at risk for dementia?",
+     "text": "Certain factors can raise your risk for developing dementia, including:\nAging. This is the biggest risk factor for dementia.\nSmoking\nUncontrolled diabetes\nHigh blood pressure\nDrinking too much alcohol\nHaving close family members who have dementia"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/epilepsy",
+   "source_id": "medlineplus_topic_epilepsy",
+   "title": "Epilepsy",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/epilepsy.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "epilepsy"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Epilepsy is a brain disorder that causes people to have recurring seizures. The seizures happen when clusters of nerve cells, or neurons, in the brain send out the wrong signals. People may have strange sensations and emotions or behave strangely. They may have violent muscle spasms or lose consciousness.\nEpilepsy has many possible causes, including illness, brain injury, and abnormal brain development. In many cases…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/hemorrhagicstroke",
+   "source_id": "medlineplus_topic_hemorrhagicstroke",
+   "title": "Hemorrhagic Stroke",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/hemorrhagicstroke.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "stroke"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is a hemorrhagic stroke?",
+     "text": "A stroke happens when there is a loss of blood flow to part of the brain. Your brain cells cannot get the oxygen and nutrients they need from blood, and they start to die within a few minutes. This can cause lasting brain damage, long-term disability, or even death.\nThere are two main types of strokes, ischemic and hemorrhagic. A hemorrhagic stroke is less common but often more severe. It occurs when a blood vessel i…"
+    },
+    {
+     "section": "What are the types of hemorrhagic stroke?",
+     "text": "Hemorrhagic strokes are classified by where the bleeding happens:\nIntracerebral hemorrhage. Bleeding occurs directly into the brain tissue. This is the most common type of hemorrhagic stroke.\nSubarachnoid hemorrhage. Bleeding occurs in the space between the brain and the thin layers of tissues covering it. This often happens when a weak spot in an artery (called an aneurysm) bursts on the brain's surface."
+    },
+    {
+     "section": "What causes hemorrhagic stroke?",
+     "text": "Common causes include:\nAneurysm. A bulge or \"ballooning\" in a weakened artery wall that can burst.\nArteriovenous malformation (AVM). A tangled group of abnormal blood vessels that can rupture inside the brain.\nHigh blood pressure (hypertension). Over time, it can weaken blood vessel walls and increase the risk of them breaking open.\nHead trauma. Brain injury can cause bleeding."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/memory",
+   "source_id": "medlineplus_topic_memory",
+   "title": "Memory",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/memory.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cognitive_decline"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Every day, you have different experiences and you learn new things. Your brain cannot store all of that information, so it has to decide what is worth remembering. Memory is the process of storing and then remembering this information. There are different types of memory. Short-term memory stores information for a few seconds or minutes. Long-term memory stores it for a longer period of time.\nMemory doesn't always wo…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/migraine",
+   "source_id": "medlineplus_topic_migraine",
+   "title": "Migraine",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/migraine.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "migraine"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What are migraines?",
+     "text": "Migraines are a recurring type of headache. They cause moderate to severe pain that is throbbing or pulsing. The pain is often on one side of your head. You may also have other symptoms, such as nausea and weakness. You may be sensitive to light and sound."
+    },
+    {
+     "section": "What causes migraines?",
+     "text": "Researchers believe that migraine has a genetic cause. There are also a number of factors that can trigger a migraine. These factors vary from person to person, and they include:\nStress\nAnxiety\nHormonal changes in women\nBright or flashing lights\nLoud noises\nStrong smells\nMedicines\nToo much or not enough sleep\nSudden changes in weather or environment\nOverexertion (too much physical activity)\nTobacco\nCaffeine or caffei…"
+    },
+    {
+     "section": "Who is at risk for migraines?",
+     "text": "About 12% of Americans get migraines. They can affect anyone, but you are more likely to have them if you:\nAre a woman. Women are three times more likely than men to get migraines.\nHave a family history of migraines. Most people with migraines have family members who have migraines.\nHave other medical conditions, such as depression, anxiety, bipolar disorder, sleep disorders, and epilepsy."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/multiplesclerosis",
+   "source_id": "medlineplus_topic_multiplesclerosis",
+   "title": "Multiple Sclerosis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/multiplesclerosis.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "multiple_sclerosis",
+    "autoimmune"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is multiple sclerosis?",
+     "text": "Multiple sclerosis (MS) is a disease that affects your brain and spinal cord, also called the central nervous system. MS damages myelin, the protective coating around your nerve cells. Myelin helps nerves send messages quickly. When it's damaged, messages between your brain and body slow down or get blocked. This leads to MS symptoms."
+    },
+    {
+     "section": "What are the types of multiple sclerosis?",
+     "text": "Not everyone with MS has the same experience. MS is grouped into types based on how the disease changes over time. Types of MS include:\nRelapsing-remitting MS. The most common type. People have flare-ups of new or worsening symptoms (relapses), followed by periods of recovery with few or no symptoms.\nSecondary-progressive MS. Some people with relapse-remitting MS later develop this type. Symptoms slowly get worse ove…"
+    },
+    {
+     "section": "What causes multiple sclerosis?",
+     "text": "No one knows the exact cause of MS. Many believe it is an autoimmune disease. This means your immune system mistakenly attacks healthy cells. In MS, the immune system attacks myelin.\nSeveral factors may work together to raise the risk of MS, including:\nA previous infection with Epstein-Barr virus, which is the most common cause of mononucleosis (mono).\nEnvironmental influences, such as smoking, little sun exposure, o…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/parkinsonsdisease",
+   "source_id": "medlineplus_topic_parkinsonsdisease",
+   "title": "Parkinson's Disease",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/parkinsonsdisease.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "parkinsons_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Parkinson's disease (PD) is a type of movement disorder. It happens when nerve cells in the brain don't produce enough of a brain chemical called dopamine. Sometimes it is genetic, but most cases do not seem to run in families. Exposure to chemicals in the environment might play a role.\nSymptoms begin gradually, often on one side of the body. Later they affect both sides. They include:\nTrembling of hands, arms, legs,…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/peripheralnervedisorders",
+   "source_id": "medlineplus_topic_peripheralnervedisorders",
+   "title": "Peripheral Nerve Disorders",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/peripheralnervedisorders.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "peripheral_neuropathy"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What are peripheral nerves?",
+     "text": "Nerves are like wires that carry messages back and forth between your brain and your body. Your peripheral nerves branch off from your brain and spinal cord and connect to all parts of your body, including your muscles and organs. Peripheral nerves carry messages from your brain that control your movement, breathing, heartbeat, digestion, and more. They also carry messages from your body to your brain, so you can fee…"
+    },
+    {
+     "section": "What are peripheral nerve disorders?",
+     "text": "Peripheral nerve disorders happen when one or more peripheral nerves are damaged. Damaged nerves may not carry messages correctly, or they may not work at all. As a result, you may have pain, trouble walking, or a variety of other problems, depending on which nerves are involved.\nPeripheral nerve disorders are very common. There are more than 100 different types."
+    },
+    {
+     "section": "What causes peripheral nerve disorders?",
+     "text": "Many things can damage nerves and lead to peripheral nerve disorders:\nDiabetes is the most common cause of peripheral nerve disorders. Most people with diabetes will develop diabetic nerve problems.\nPhysical injury (trauma) that stretches, crushes, squeezes, cuts, or puts pressure on one or more nerves. Some examples of peripheral nerve disorders from physical injury include complex regional pain syndrome and brachia…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/stroke",
+   "source_id": "medlineplus_topic_stroke",
+   "title": "Stroke",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/stroke.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "stroke"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is a stroke?",
+     "text": "A stroke happens when there is a loss of blood flow to part of the brain. Your brain cells cannot get the oxygen and nutrients they need from blood, and they start to die within a few minutes. This can cause lasting brain damage, long-term disability, or even death.\nIf you think that you or someone else is having a stroke, call 911 right away. Immediate treatment may save someone's life and increase the chances for s…"
+    },
+    {
+     "section": "What are the types of stroke?",
+     "text": "There are two types of stroke:\nIschemic stroke is caused by a blood clot that blocks or plugs a blood vessel in the brain. This is the most common type; about 80% of strokes are ischemic.\nHemorrhagic stroke is caused by a blood vessel that breaks and bleeds into the brain.\nAnother condition that's similar to a stroke is a transient ischemic attack (TIA). It's sometimes called a \"mini-stroke.\" TIAs happen when the blo…"
+    },
+    {
+     "section": "Who is at risk for a stroke?",
+     "text": "Certain factors can raise your risk of a stroke. The major risk factors include:\nHigh blood pressure. This is the primary risk factor for a stroke.\nDiabetes.\nHeart diseases. Atrial fibrillation and other heart diseases can cause blood clots that lead to stroke.\nSmoking. When you smoke, you damage your blood vessels and raise your blood pressure.\nA personal or family history of stroke or TIA\nAge. Your risk of stroke i…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/strokerehabilitation",
+   "source_id": "medlineplus_topic_strokerehabilitation",
+   "title": "Stroke Rehabilitation",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/strokerehabilitation.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "stroke"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is stroke rehabilitation?",
+     "text": "Stroke rehabilitation is a program for people who have had a stroke. A stroke happens when there is a loss of blood flow to part of the brain. Your brain cells cannot get the oxygen and nutrients they need from blood, and they start to die within a few minutes. This can cause lasting brain damage, long-term disability, or even death.\nStroke rehabilitation can help you relearn skills you lost because of the damage. It…"
+    },
+    {
+     "section": "Who needs stroke rehabilitation?",
+     "text": "Rehabilitation is for people who have lost abilities needed for daily life. Stroke rehabilitation is recommended for anyone affected by stroke. Most people who take part in a treatment program recover better than those who don't.\nThe effects of a stroke depend on the parts of your brain that were affected. Your health care provider may recommend care based on your needs.\nThe types of disabilities a stroke can cause i…"
+    },
+    {
+     "section": "When should stroke rehabilitation begin?",
+     "text": "The sooner you begin rehabilitation, the more likely you are to regain lost skills and abilities. Treatment may start while you're still in the hospital. Most likely it will begin within 24 to 48 hours after the stroke."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/stroke",
+   "source_id": "nhlbi_stroke",
+   "title": "Stroke: What Is a Stroke?",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/stroke",
+   "publication_date": "2023-05-26",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "stroke"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is a Stroke?",
+     "text": "A stroke can occur when blood flow to the brain is blocked or there is sudden bleeding in the brain. There are two types of strokes. A stroke that occurs because blood flow to the brain is blocked is called an ischemic stroke. The brain cannot get oxygen and nutrients from the blood. Without oxygen and nutrients, brain cells begin to die within minutes. A stroke that occurs because of sudden bleeding in the brain is …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/stroke/causes",
+   "source_id": "nhlbi_stroke_causes",
+   "title": "Stroke: Causes and Risk Factors",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/stroke/causes",
+   "publication_date": "2023-05-26",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "stroke"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Causes and Risk Factors",
+     "text": "Strokes are caused by blocked blood flow to the brain (ischemic stroke) or sudden bleeding in the brain (hemorrhagic stroke). Many things raise your risk of stroke. Some of these risk factors can be changed to help prevent a stroke or future strokes."
+    },
+    {
+     "section": "Ischemic stroke",
+     "text": "About 87% of strokes are ischemic. The blockage in the brain is usually caused by a piece of plaque (Plak): A substance made up of fat, cholesterol, calcium, and other substances found in the blood. In some cardiovascular diseases, plaque builds up and hardens in arteries. Plaque buildup reduces blood flow and makes it more likely that blood clots will form in the arteries. These blood clots can partially or complete…"
+    },
+    {
+     "section": "Inflammation",
+     "text": "Chronic (long-term) inflammation (IN-fluh-MAY-shun): A reaction to injury of the body. The signs of inflammation are swelling, redness, or pain. contributes to ischemic stroke. Researchers are still trying to understand this fully. Research shows that inflammation can damage the blood vessels and contribute to atherosclerosis. Ischemic stroke can also lead to inflammation that further damages brain cells."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/stroke/diagnosis",
+   "source_id": "nhlbi_stroke_diagnosis",
+   "title": "Stroke: Diagnosis",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/stroke/diagnosis",
+   "publication_date": "2023-05-26",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "stroke"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Diagnosis",
+     "text": "Your doctor will diagnose a stroke based on your symptoms, your medical history, a physical exam, and test results. Your healthcare provider will want to find out the type of stroke you have had, its cause, the part of the brain that is affected, and whether you have bleeding in the brain. If your doctor thinks you have had a transient ischemic attack (TIA), they will look for the cause to try to prevent a future str…"
+    },
+    {
+     "section": "Diagnostic tests",
+     "text": "Your healthcare provider will order tests to help rule out other health problems with similar signs or symptoms.\nImaging tests look at the blood vessels in your brain. These images will help determine what type of stroke you had and exactly where it happened in your brain. The faster these tests can be done, the better your doctor can diagnose and treat you. There are several imaging tests used to diagnose stroke.\nCo…"
+    },
+    {
+     "section": "Medical history and physical exam",
+     "text": "Your doctor will ask you or a family member about your risk factors for stroke. Tell your provider if you or someone in your family has had a stroke. Your provider will also ask about your signs and symptoms and when they began. During a physical exam, your provider will check you for the following:\nConfusion\nCoordination and balance\nMental alertness\nNumbness or weakness in your face, arms, and legs\nTrouble speaking …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/stroke/pregnancy",
+   "source_id": "nhlbi_stroke_pregnancy",
+   "title": "Stroke: Stroke During Pregnancy",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/stroke/pregnancy",
+   "publication_date": "2025-02-04",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "stroke"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Stroke During Pregnancy",
+     "text": "The chance of having a stroke is higher when you are pregnant. Stroke occurs roughly 30 times out of every 100,000 pregnancies. This is about three times higher than the risk for other adults of the same age."
+    },
+    {
+     "section": "Risk factors",
+     "text": "Women who develop diabetes during pregnancy have a higher risk of stroke.\nStroke risk is highest in the last month before delivery and in the first 6 weeks after giving birth."
+    },
+    {
+     "section": "Treatment",
+     "text": "Talk with your healthcare provider about how to lower your risk of stroke during pregnancy. They will tell you when to stop taking medicines or when to start any new treatments. Your provider may recommend some of the following treatment changes when you are pregnant."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/stroke/recovery",
+   "source_id": "nhlbi_stroke_recovery",
+   "title": "Stroke: Recovery",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/stroke/recovery",
+   "publication_date": "2023-05-26",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "stroke"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Recovery",
+     "text": "It can take weeks, months, or even years to recover from a stroke. Some people recover fully, while others have long-term or lifelong disabilities. Healthcare providers who are experts in stroke will work with you to manage your care. You may see specialists in neurology (brain, spinal cord, and nerves), rehabilitation, or mental health. You should also take steps to prevent another stroke and stay aware of possible …"
+    },
+    {
+     "section": "Healthy lifestyle changes",
+     "text": "Heart-healthy lifestyle changes can help you recover from a stroke and may help prevent another one.\nChoose heart-healthy foods.\nAim for a healthy weight.\nManage stress.\nGet regular physical activity.\nQuit smoking.\nGet enough good-quality sleep."
+    },
+    {
+     "section": "Watch your condition",
+     "text": "It is important to get regular medical care after a stroke. Follow your treatment plan and talk with your healthcare provider about how often you should schedule office visits.\nTalk with your healthcare provider about how much care you need. Some people return home after leaving the hospital. Others receive ongoing care at another facility.\nTake all medicines as prescribed. If heart-healthy lifestyle changes are not …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/stroke/symptoms",
+   "source_id": "nhlbi_stroke_symptoms",
+   "title": "Stroke: Symptoms",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/stroke/symptoms",
+   "publication_date": "2023-05-26",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "stroke"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Symptoms",
+     "text": "The signs and symptoms of a stroke often occur quickly. However, they can develop over hours or even days. This sometimes happens when a transient ischemic attack (TIA) — a blockage that breaks up before it damages your brain — turns into a stroke.\nThe type of symptoms depends on the type of stroke and the area of the brain that is affected.\nSigns of a TIA or stroke may include:\nSudden confusion, trouble speaking, or…"
+    },
+    {
+     "section": "Complications",
+     "text": "A stroke can cause lasting brain damage, long-term disability, or death. When you have a stroke, your doctor may rate how serious it is. A serious stroke means more brain was damaged. When there is significant damage, your doctor may call it a massive stroke. This can mean there may be severe complications.\nAfter a stroke, you may develop complications.\nDangerous blood clots may form. Being unable to move around for …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/stroke/treatment",
+   "source_id": "nhlbi_stroke_treatment",
+   "title": "Stroke: Treatment",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/stroke/treatment",
+   "publication_date": "2023-05-26",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "stroke"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Treatment",
+     "text": "A stroke requires emergency care. You will probably receive treatment in a specialized stroke unit of the hospital. A team of specialists are in charge of your care. Treatment depends on whether the stroke was ischemic or hemorrhagic, how much time has passed since symptoms started, and whether you have other medical conditions."
+    },
+    {
+     "section": "Treating an ischemic stroke",
+     "text": "Treatment for an ischemic stroke or transient ischemic attack (TIA) may include medicines and medical procedures."
+    },
+    {
+     "section": "Medicines",
+     "text": "The main treatment for an ischemic stroke is a medicine called tissue plasminogen activator (tPA). It breaks up the blood clots that block blood flow to your brain. A healthcare provider will inject tPA into a vein in your arm. This type of medicine must be given within 3 hours after stroke symptoms start. People who may still have large parts of the brain without major damage may benefit from tPA even after 4.5 hour…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc8821978",
+   "source_id": "pubmed_34114912",
+   "title": "Stroke in India: A systematic review of the incidence, prevalence, and case fatality",
+   "organization": "International journal of stroke : official journal of the International Stroke Society",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8821978/",
+   "publication_date": "2022-02",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "stroke",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Stroke in India: incidence, prevalence and case fatality.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: The burden of stroke is increasing in India; stroke is now the fourth leading cause of death and the fifth leading cause of disability. Previous research suggests that the incidence of stroke in India ranges between 105 and 152/100,000 people per year. However, there is a paucity of available data and a lack of uniform methods across published studies.\nAim: To identify high-quality prospective studies rep…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Stroke is a significant global health problem and a major cause of mortality and morbidity in developed countries and increasingly in low-middle income countries (LMICs). Seventy percent of strokes occur in LMICs, and the subsequent disease burden is greater than that of high-income countries. Life expectancy in India has recently increased to over 60 years of age , leading to an increase in age-related, non-communic…"
+    },
+    {
+     "section": "Methods / Search strategy and study selection",
+     "text": "The search strategy used terms for stroke that were taken from the Cochrane Stroke Strategy together with an adapted filter to identify epidemiology studies and additional terms for India. – We adapted the strategy to search Medline (OVID), Embase (OVID), IMSEAR via Global Index Medicus, Science Citation Index Expanded (SCI-EXPANDED), Social Sciences Citation Index, and Arts & Humanities Citation Index within ISI Web…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "who/fact-sheet/dementia",
+   "source_id": "who_factsheet_dementia",
+   "title": "Dementia (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/dementia",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Original summary with citation; WHO text not reproduced",
+   "content_kind": "original_summary",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "dementia",
+    "alzheimers_disease"
+   ],
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Dementia",
+     "text": "WHO reports that 57 million people were living with dementia in 2021, over 60% of them in low- and middle-income countries, with nearly 10 million new cases each year. Dementia results from various diseases and injuries of the brain; Alzheimer disease is the most common form and may account for 60–70% of cases. Dementia is the fifth leading cause of death and a major cause of disability and dependency among older peo…"
+    }
+   ],
+   "review_status": "pending_review"
+  }
+ ],
+ "source_count": 22,
+ "emergency_relevant_sources": 13,
+ "geographies": [
+  "global",
+  "india",
+  "united_states"
+ ],
+ "india_specific_sources": 1,
+ "conditions": [
+  "stroke",
+  "multiple_sclerosis",
+  "dementia",
+  "parkinsons_disease",
+  "epilepsy",
+  "migraine",
+  "peripheral_neuropathy"
+ ],
+ "coverage_gaps": {
+  "stroke": [
+   "children_adolescents",
+   "cost_access",
+   "diet_nutrition",
+   "genetics_family_history",
+   "health_equity",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sleep_stress",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "multiple_sclerosis": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "dementia": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "health_equity",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "parkinsons_disease": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "definition",
+   "diagnosis",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "symptoms",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "treatment_overview",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "epilepsy": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "definition",
+   "diagnosis",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "symptoms",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "treatment_overview",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "migraine": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "peripheral_neuropathy": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ]
+ },
+ "known_conflicts_and_limits": [
+  "US federal sources (MedlinePlus, NHLBI, NIDDK, CDC, NCI) describe US practice and statistics.",
+  "Population statistics in research articles are not individual risk.",
+  "Automatic conflict notes are shown at answer time when cited sources give different figures for a similar statement (answer.evidence_notes); they are not resolved automatically."
+ ],
+ "questions_for_reviewer": [
+  "Is each passage accurate and current for general (non-personalised) health education in India?",
+  "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice and needs a visible note?",
+  "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",
+  "Stroke recognition text (FAST/BE-FAST): confirm the emergency wording is consistent with 112 advice."
+ ],
+ "how_to_record_a_decision": "POST /api/v1/admin/knowledge/documents/<document_id>/review with {decision: approve|reject, notes} as a signed-in clinician; the reviewer and time are recorded by the server and audited. Nothing in this package is an approval."
+}

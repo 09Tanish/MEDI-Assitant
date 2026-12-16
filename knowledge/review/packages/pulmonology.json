@@ -1,0 +1,2590 @@
+{
+ "specialty": "pulmonology",
+ "categories": [
+  "respiratory"
+ ],
+ "review_status": "pending_review",
+ "reviewer": null,
+ "sources": [
+  {
+   "doc_key": "cdc/asthma-about",
+   "source_id": "cdc_asthma_about",
+   "title": "About Asthma",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/asthma/about/index.html",
+   "publication_date": "2023-10-26",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "asthma"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "About Asthma",
+     "text": "Español\nAsthma is a disease that affects your lungs.\nIt is one of the most common long-term diseases of children, but adults can have asthma, too.\nAsthma causes wheezing, breathlessness, chest tightness, and coughing at night or early in the morning."
+    },
+    {
+     "section": "Symptoms",
+     "text": "Asthma causes wheezing, breathlessness, chest tightness, and coughing at night or early in the morning. If you have asthma, you have it all the time, but you will have asthma attacks only when something bothers your lungs.\nAn asthma attack may include coughing, chest tightness, wheezing, and trouble breathing. The attack happens in your body's airways, which are the paths that carry air to your lungs. As the air move…"
+    },
+    {
+     "section": "Diagnosis",
+     "text": "It can be hard to tell if someone has asthma, especially in children under age 5. A doctor can help you find out if you have asthma.\nDuring a checkup, a doctor may ask if you cough a lot, especially at night. He or she may also ask whether your breathing problems are worse after physical activity or at certain times of year. The doctor may ask about chest tightness, wheezing, and colds lasting more than 10 days. He o…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/copd-about",
+   "source_id": "cdc_copd_about",
+   "title": "About COPD",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/copd/about/index.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "copd"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "About COPD",
+     "text": "Chronic obstructive pulmonary disease (COPD) prevents airflow to the lungs, causing breathing problems.\nIt is a leading cause of death in the United States.\nSmoking is the main cause of COPD, but nonsmokers can get it.\nTalk with your doctor if you have COPD symptoms or previously smoked."
+    },
+    {
+     "section": "What it is",
+     "text": "COPD is a group of lung diseases that get worse over time.\nThe most common COPD types are emphysema and chronic bronchitis.\nThere is no cure for COPD, but it can be treated.\nNearly 16 million U.S. adults have COPD,and many more do not know they have it."
+    },
+    {
+     "section": "Symptoms",
+     "text": "Common signs and symptoms include:\nFrequent coughing or wheezing.\nShortness of breath doing everyday activities.\nTrouble taking deep breaths.\nExcess phlegm or mucus."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/airpollution",
+   "source_id": "medlineplus_topic_airpollution",
+   "title": "Air Pollution",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/airpollution.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "air_pollution",
+    "environmental_health"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Air pollution is a mixture of solid particles and gases in the air. Car emissions, chemicals from factories, dust, pollen and mold spores may be suspended as particles. Ozone, a gas, is a major part of air pollution in cities. When ozone forms air pollution, it's also called smog.\nSome air pollutants are poisonous. Inhaling them can increase the chance you'll have health problems. People with heart or lung disease, o…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/asthma",
+   "source_id": "medlineplus_topic_asthma",
+   "title": "Asthma",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/asthma.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "asthma"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is asthma?",
+     "text": "Asthma is a chronic (long-term) lung disease. It affects your airways, the tubes that carry air in and out of your lungs. When you have asthma, your airways can become inflamed and narrowed. This can cause wheezing, coughing, and tightness in your chest. When these symptoms get worse than usual, it is called an asthma attack or flare-up."
+    },
+    {
+     "section": "What causes asthma?",
+     "text": "The exact cause of asthma is unknown. Genetics and your environment likely play a role in who gets asthma.\nAn asthma attack can happen when you are exposed to an asthma trigger. An asthma trigger is something that can set off or worsen your asthma symptoms. Different triggers can cause different types of asthma:\nAllergic asthma is caused by allergens. Allergens are substances that cause an allergic reaction. They can…"
+    },
+    {
+     "section": "Who is at risk for asthma?",
+     "text": "Asthma affects people of all ages, but it often starts during childhood. Certain factors can raise your risk of having asthma:\nBeing exposed to secondhand smoke when your mother is pregnant with you or when you are a small child.\nBeing exposed to certain substances at work, such as chemical irritants or industrial dusts.\nGenetics and family history. You are more likely to have asthma if one of your parents has it, es…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/asthmainchildren",
+   "source_id": "medlineplus_topic_asthmainchildren",
+   "title": "Asthma in Children",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/asthmainchildren.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "asthma"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is asthma?",
+     "text": "Asthma is a chronic (long-term) lung disease. It affects your airways, the tubes that carry air in and out of your lungs. When you have asthma, your airways can become inflamed and narrowed. This can cause wheezing, coughing, and tightness in your chest. When these symptoms get worse than usual, it is called an asthma attack or flare-up."
+    },
+    {
+     "section": "How does asthma affect children?",
+     "text": "Asthma often starts during childhood, usually before age 5. Many children have asthma - it is the most common chronic disease of childhood. It can cause children to miss school and end up in the hospital. But treatments can help manage asthma."
+    },
+    {
+     "section": "What causes asthma in children?",
+     "text": "The exact cause of asthma is unknown. Genetics and environment likely play a role in which children get asthma.\nAn asthma attack can happen when your child is exposed to an asthma trigger. An asthma trigger is something that can set off or worsen asthma symptoms. Different triggers can cause different types of asthma:\nAllergic asthma is caused by allergens. Allergens are substances that cause an allergic reaction. Th…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/chronicbronchitis",
+   "source_id": "medlineplus_topic_chronicbronchitis",
+   "title": "Chronic Bronchitis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/chronicbronchitis.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_bronchitis",
+    "copd"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is chronic bronchitis?",
+     "text": "Chronic bronchitis is a type of COPD (chronic obstructive pulmonary disease). COPD is a group of lung diseases that make it hard to breathe and get worse over time. The other main type of COPD is emphysema. Most people with COPD have both emphysema and chronic bronchitis, but how severe each type is can be different from person to person.\nChronic bronchitis is inflammation (swelling) and irritation of the bronchial t…"
+    },
+    {
+     "section": "What causes chronic bronchitis?",
+     "text": "The cause of chronic bronchitis is usually long-term exposure to irritants that damage your lungs and airways. In the United States, cigarette smoke is the main cause. Pipe, cigar, and other types of tobacco smoke can also cause chronic bronchitis, especially if you inhale them.\nExposure to other inhaled irritants can contribute to chronic bronchitis. These include secondhand smoke, air pollution, and chemical fumes …"
+    },
+    {
+     "section": "Who is at risk for chronic bronchitis?",
+     "text": "The risk factors for chronic bronchitis include:\nSmoking. This the main risk factor. Up to 75% of people who have chronic bronchitis smoke or used to smoke.\nLong-term exposure to other lung irritants, such as secondhand smoke, air pollution, and chemical fumes and dusts from the environment or workplace.\nAge. Most people who have chronic bronchitis are at least 40 years old when their symptoms begin.\nGenetics. This i…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/copd",
+   "source_id": "medlineplus_topic_copd",
+   "title": "COPD",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/copd.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "copd"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is COPD?",
+     "text": "COPD (chronic obstructive pulmonary disease) is a group of lung diseases that make it hard to breathe and get worse over time.\nNormally, the airways and air sacs in your lungs are elastic or stretchy. When you breathe in, the airways bring air to the air sacs. The air sacs fill up with air, like a small balloon. When you breathe out, the air sacs deflate, and the air goes out. If you have COPD, less air flows in and …"
+    },
+    {
+     "section": "What are the types of COPD?",
+     "text": "COPD includes two main types:\nEmphysema affects the air sacs in your lungs, as well as the walls between them. They become damaged and are less elastic.\nChronic bronchitis, in which the lining of your airways is constantly irritated and inflamed. This causes the lining to swell and make mucus.\nMost people with COPD have both emphysema and chronic bronchitis, but how severe each type is can be different from person to…"
+    },
+    {
+     "section": "What causes COPD?",
+     "text": "The cause of COPD is usually long-term exposure to irritants that damage your lungs and airways. In the United States, cigarette smoke is the main cause. Pipe, cigar, and other types of tobacco smoke can also cause COPD, especially if you inhale them.\nExposure to other inhaled irritants can contribute to COPD. These include secondhand smoke, air pollution, and chemical fumes or dusts from the environment or workplace…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/emphysema",
+   "source_id": "medlineplus_topic_emphysema",
+   "title": "Emphysema",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/emphysema.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "emphysema",
+    "copd"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is emphysema?",
+     "text": "Emphysema is a type of COPD (chronic obstructive pulmonary disease). COPD is a group of lung diseases that make it hard to breathe and get worse over time. The other main type of COPD is chronic bronchitis. Most people with COPD have both emphysema and chronic bronchitis, but how severe each type is can be different from person to person.\nEmphysema affects the air sacs in your lungs. Normally, these sacs are elastic …"
+    },
+    {
+     "section": "What causes emphysema?",
+     "text": "The cause of emphysema is usually long-term exposure to irritants that damage your lungs and the airways. In the United States, cigarette smoke is the main cause. Pipe, cigar, and other types of tobacco smoke can also cause emphysema, especially if you inhale them.\nExposure to other inhaled irritants can contribute to emphysema. These include secondhand smoke, air pollution, and chemical fumes or dusts from the envir…"
+    },
+    {
+     "section": "Who is at risk for emphysema?",
+     "text": "The risk factors for emphysema include:\nSmoking. This the main risk factor. Up to 75% of people who have emphysema smoke or used to smoke.\nLong-term exposure to other lung irritants, such as secondhand smoke, air pollution, and chemical fumes and dusts from the environment or workplace.\nAge. Most people who have emphysema are at least 40 years old when their symptoms begin.\nGenetics. This includes alpha-1 antitrypsin…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/interstitiallungdiseases",
+   "source_id": "medlineplus_topic_interstitiallungdiseases",
+   "title": "Interstitial Lung Diseases",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/interstitiallungdiseases.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "interstitial_lung_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Interstitial lung disease is the name for a large group of diseases that inflame or scar the lungs. The inflammation and scarring make it hard to get enough oxygen. The scarring is called pulmonary fibrosis.\nBreathing in dust or other particles in the air is responsible for some types of interstitial lung diseases. Specific types include:\nBlack lung disease among coal miners, from inhaling coal dust\nFarmer's lung, fr…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/lungdiseases",
+   "source_id": "medlineplus_topic_lungdiseases",
+   "title": "Lung Diseases",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lungdiseases.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "lung_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "When you breathe, your lungs take in oxygen from the air and deliver it to the bloodstream. The cells in your body need oxygen to work and grow. During a normal day, you breathe nearly 25,000 times. People with lung disease have difficulty breathing. Millions of people in the U.S. have lung disease. If all types of lung disease are lumped together, it is the number three killer in the United States.\nThe term lung dis…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/occupationalhealth",
+   "source_id": "medlineplus_topic_occupationalhealth",
+   "title": "Occupational Health",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/occupationalhealth.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "occupational_health"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Occupational health problems occur at work or because of the kind of work you do. These problems can include:\nCuts, fractures (broken bones), and sprains and strains\nLoss of limbs\nRepetitive motion disorders\nHearing problems caused by exposure to noise\nVision problems\nIllness caused by breathing, touching, or swallowing unsafe substances\nIllness caused by exposure to radiation\nExposure to germs in health care setting…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/pulmonaryfibrosis",
+   "source_id": "medlineplus_topic_pulmonaryfibrosis",
+   "title": "Pulmonary Fibrosis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/pulmonaryfibrosis.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "pulmonary_fibrosis",
+    "interstitial_lung_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Pulmonary fibrosis is a condition in which the tissue deep in your lungs becomes scarred over time. This tissue gets thick and stiff. That makes it hard for you to catch your breath, and your blood may not get enough oxygen.\nCauses of pulmonary fibrosis include environmental pollutants, some medicines, some connective tissue diseases, and interstitial lung disease. Interstitial lung disease is the name for a large gr…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/pulmonaryrehabilitation",
+   "source_id": "medlineplus_topic_pulmonaryrehabilitation",
+   "title": "Pulmonary Rehabilitation",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/pulmonaryrehabilitation.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "pulmonary_rehabilitation"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is pulmonary rehabilitation?",
+     "text": "Pulmonary rehabilitation, also known as pulmonary rehab or PR, is a program for people who have chronic (ongoing) breathing problems. It can help improve your ability to function and quality of life. PR does not replace your medical treatment. Instead, you use them together.\nPR is often an outpatient program that you do in a hospital or clinic. Some people have PR in their homes. You work with a team of health care p…"
+    },
+    {
+     "section": "Who needs pulmonary rehabilitation?",
+     "text": "Your health care provider may recommend pulmonary rehabilitation (PR) if you have a chronic lung disease or another condition that makes it hard for you to breathe and limits your activities. For example, PR may help you if you:\nHave COPD (chronic obstructive pulmonary disease). The two main types are emphysema and chronic bronchitis. In COPD, your airways (tubes that carry air in and out of your lungs) are partially…"
+    },
+    {
+     "section": "What does pulmonary rehabilitation include?",
+     "text": "When you first start pulmonary rehabilitation (PR), your team of health care providers will want to learn more about your health. You will have lung function, exercise, and possibly blood tests. Your team will go over your medical history and current treatments. They may check on your mental health and ask about your diet. Then they will work together to create a plan that is right for you. It may include:\nExercise t…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/asthma",
+   "source_id": "nhlbi_asthma",
+   "title": "Asthma: What Is Asthma?",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/asthma",
+   "publication_date": "2024-04-17",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "asthma"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is Asthma?",
+     "text": "Asthma is a chronic (KRAH-nik): Describes a condition, disease, sign, or symptom that lasts persistently, recurs frequently, or worsens progressively over a long time. *!*! (long-term) condition that affects the airways in the lungs. The airways are tubes that carry air in and out of your lungs. If you have asthma, your airways can become inflamed and narrowed at times. This makes it harder for air to flow out of you…"
+    },
+    {
+     "section": "Asthma Facts for Patients and Families",
+     "text": "Get basic facts about what asthma is and how it affects your airways.\nView the fact sheet\nYou can find asthma guides, tip sheets, and other resources through the NHLBI’s Learn More Breathe Better® Asthma program."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/asthma/attacks",
+   "source_id": "nhlbi_asthma_attacks",
+   "title": "Asthma: Asthma Attack",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/asthma/attacks",
+   "publication_date": "2024-04-17",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "asthma"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Asthma Attack",
+     "text": "Asthma attacks, or flare-ups, happen when swelling or tightening narrows the airways, making it harder to breathe. During an asthma attack, symptoms get much worse. Attacks can come on quickly or gradually and may be life-threatening. People with asthma that is difficult to treat may get asthma attacks more often."
+    },
+    {
+     "section": "What does an asthma attack feel like?",
+     "text": "Asthma attacks can be very scary. For some people, an attack starts with coughing. Your chest may feel tight or like someone is sitting on it. Some people say it feels like having the air sucked out of you or trying to suck air in through a straw. You may start to wheeze or feel lightheaded."
+    },
+    {
+     "section": "Have a plan for asthma attacks",
+     "text": "Follow your asthma action plan to help you know what to do and when to call 9-1-1 for emergency care. You should also use your reliever inhaler as soon as you start to have symptoms. Your asthma action plan should explain how to tell if your asthma is getting worse and when to increase your reliever and controller medicines.\nYou may be able to manage an asthma flare-up with just your reliever inhaler. If you have a s…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/asthma/causes",
+   "source_id": "nhlbi_asthma_causes",
+   "title": "Asthma: Causes and Triggers",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/asthma/causes",
+   "publication_date": "2024-04-17",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "asthma"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What causes asthma?",
+     "text": "The exact causes for developing asthma are unknown and may be different from person to person. However, asthma can also occur when the body’s natural defenses against germs and sickness react strongly to a new substance in the lungs.\nAsthma usually starts during childhood when the body’s defense system is still taking shape. However some people don’t show signs (SINE): In medicine, signs are evidence of disease that …"
+    },
+    {
+     "section": "How asthma affects the lungs",
+     "text": "Normally, the body’s natural defense system helps fight infections. But it may also respond to things you breathe in, such as pollen or mold. In some people, the defense system reacts strongly by creating inflammation (IN-fluh-MAY-shun): A reaction to injury of the body. The signs of inflammation are swelling, redness, or pain. . The airways may also become too sensitive, or hyperresponsive, and narrow too much when …"
+    },
+    {
+     "section": "Can I prevent asthma?",
+     "text": "Because the exact cause is unknown, you may not be able to prevent asthma in yourself or your children.\nHowever, you can take steps to help prevent asthma from developing. They include doing your best to keep your home free of dampness and mold, avoiding air pollution as much as possible, and making a healthy lifestyle a priority for you and your family, for example, by adding more fruits and vegetables to your diet."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/asthma/children",
+   "source_id": "nhlbi_asthma_children",
+   "title": "Asthma: Asthma in Children",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/asthma/children",
+   "publication_date": "2024-05-02",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "asthma"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Asthma in Children",
+     "text": "Asthma usually starts during childhood, when the body’s natural defense system is still developing. Viral infections and exposure to allergens (AL-er-jen): A substance that when eaten or breathed in can trigger a response in the immune system that results in an allergic reaction. such as cigarette smoke can raise your child’s risk of developing asthma. Having a parent who has asthma (especially a mother) also raises …"
+    },
+    {
+     "section": "Asthma in Kids",
+     "text": "Learn how asthma looks in children and how you can help your child with asthma live a full and active life.\nView the fact sheet"
+    },
+    {
+     "section": "Diagnosing asthma in young children",
+     "text": "It can be hard to tell whether a child under age 6 has asthma or another condition that affects breathing. Young children often cannot do the most common diagnostic test for asthma, a spirometry test. Instead, your child’s healthcare provider will want to know about your child’s medical history and symptoms. If you think your child is wheezing, you can record their breathing on a smartphone to help your provider conf…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/asthma/diagnosis",
+   "source_id": "nhlbi_asthma_diagnosis",
+   "title": "Asthma: Diagnosis",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/asthma/diagnosis",
+   "publication_date": "2024-04-17",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "asthma"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Diagnosis",
+     "text": "Talk to your healthcare provider if you or your child have asthma symptoms. Tell them about any possible risk factors you have. You may need to see a team of healthcare professionals, including your primary care provider, an asthma specialist, or an allergy specialist (called an allergist).\nFACT SHEET"
+    },
+    {
+     "section": "Tips for Talking With Your Healthcare Provider",
+     "text": "Get tips for talking to your healthcare provider and sample questions to ask at your next appointment.\nView the fact sheet"
+    },
+    {
+     "section": "Diagnostic tests",
+     "text": "Your healthcare provider may want to run some tests to diagnose your asthma."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/asthma/living-with",
+   "source_id": "nhlbi_asthma_living_with",
+   "title": "Asthma: Managing Asthma",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/asthma/living-with",
+   "publication_date": "2024-04-17",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "asthma"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How to manage your asthma at home",
+     "text": "Take steps to help keep your asthma under control:\nLook for training or support groups. Ask your healthcare provider about asthma community groups.\nKnow your asthma. Educate yourself so you can understand the purpose of your medicines and how to prevent symptoms (SIMP-tum): A problem that a patient experiences that may indicate disease but cannot be seen and does not show up on medical tests or procedures; some examp…"
+    },
+    {
+     "section": "Monitoring Your Asthma",
+     "text": "Learn more about managing your asthma to help keep it under control. This fact sheet includes a tool to help you track your symptoms and tips on measuring peak flow.\nView the fact sheet"
+    },
+    {
+     "section": "Know your asthma triggers",
+     "text": "Follow these steps to avoid triggers:\nKeep pets with fur out of your home or bedrooms if animal fur triggers asthma symptoms.\nRemove dust and mold from your house.\nRemove yourself from what is triggering your symptoms in the workplace. If you have occupational asthma, even low levels of allergens (AL-er-jen): A substance that when eaten or breathed in can trigger a response in the immune system that results in an all…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/asthma/symptoms",
+   "source_id": "nhlbi_asthma_symptoms",
+   "title": "Asthma: Symptoms",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/asthma/symptoms",
+   "publication_date": "2024-04-17",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "asthma"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Symptoms",
+     "text": "Symptoms (SIMP-tum): A problem that a patient experiences that may indicate disease but cannot be seen and does not show up on medical tests or procedures; some examples include headache, fatigue, nausea, or pain. of asthma may include:\nWheezing, which is a whistling sound when you breathe out\nCoughing, especially at night or early morning\nShortness of breath\nChest tightness\nOther conditions can cause these symptoms.…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/asthma/treatment-action-plan",
+   "source_id": "nhlbi_asthma_treatment_action_plan",
+   "title": "Asthma: Treatment and Action Plan",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/asthma/treatment-action-plan",
+   "publication_date": "2024-04-17",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "asthma"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Treatment and Action Plan",
+     "text": "Treatment for asthma usually depends on your age, how serious your symptoms are, and how your body responds to medicines. For some people, asthma can be hard to control even after stepping up treatment."
+    },
+    {
+     "section": "How is asthma treated?",
+     "text": "Some people take daily medicines to control and prevent symptoms (SIMP-tum): A problem that a patient experiences that may indicate disease but cannot be seen and does not show up on medical tests or procedures; some examples include headache, fatigue, nausea, or pain. . You can also carry medicines, such as a reliever inhaler, to use during an asthma attack. Your healthcare provider may adjust your treatment until y…"
+    },
+    {
+     "section": "Quick-relief medicines",
+     "text": "Quick-relief medicines, or relievers, help prevent or ease symptoms during an asthma attack. They may be the only medicines you need if your asthma is mild or happens only with physical activity.\nYour healthcare provider will probably prescribe a quick-relief inhaler for you to carry at all times. For the treatment to work well, make sure to learn how to use your asthma inhaler correctly.\nThe following are common rel…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/bronchiectasis",
+   "source_id": "nhlbi_bronchiectasis",
+   "title": "Bronchiectasis: What Is Bronchiectasis?",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/bronchiectasis",
+   "publication_date": "2023-10-27",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "bronchiectasis"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is Bronchiectasis?",
+     "text": "Bronchiectasis is a condition that occurs when the tubes that carry air in and out of your lungs get damaged, causing them to widen and become loose and scarred. These tubes are called airways.\nAlthough the cause of bronchiectasis is unknown, bronchiectasis usually results from an infection or other condition that injures the walls of your airways or keeps the airways from clearing the mucus they make.\nInjured airway…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/bronchiectasis/causes",
+   "source_id": "nhlbi_bronchiectasis_causes",
+   "title": "Bronchiectasis: Causes and Risk Factors",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/bronchiectasis/causes",
+   "publication_date": "2023-10-29",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "bronchiectasis"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Causes and Risk Factors",
+     "text": "Identifying the primary cause of bronchiectasis can be difficult, since different factors lead to injury to the airway walls.\nIn the past, childhood infections such as whooping cough and measles caused many U.S. cases of bronchiectasis. However, these infections are now less common, because of vaccines and antibiotics. These days, childhood bronchiectasis is usually caused by cystic fibrosis (CF), primary ciliary dys…"
+    },
+    {
+     "section": "How do you get it?",
+     "text": "Bronchiectasis can be congenital (kun-JEH-nih-tul): Present at birth, such as a condition, physical trait, or disease. It may be genetic or not genetic in cause. or acquired (developed over time).\nCongenital bronchiectasis affects infants and children. It results from genetic factors that affect how the lungs form in a fetus.\nAcquired bronchiectasis occurs as a result of another condition or factor. This type of bron…"
+    },
+    {
+     "section": "What raises your risk?",
+     "text": "If you have a condition that damages your lungs or increases the risk of lung infections, you may have a higher risk of bronchiectasis. Examples of such conditions include:\nCystic fibrosis, which causes almost half of the cases of bronchiectasis in the United States\nDisorders that weaken theimmune system, such as common variable immunodeficiency (CVID) and, less often, HIV\nAllergic bronchopulmonary aspergillosis, whi…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/bronchiectasis/diagnosis",
+   "source_id": "nhlbi_bronchiectasis_diagnosis",
+   "title": "Bronchiectasis: Diagnosis",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/bronchiectasis/diagnosis",
+   "publication_date": "2023-10-27",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "bronchiectasis"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Diagnosis",
+     "text": "If bronchiectasis is suspected, your healthcare provider will first take a detailed family and medical history to determine whether you have an underlying lung condition that can cause bronchiectasis. Your provider may think you have bronchiectasis if you have certain symptoms, including a daily cough that produces large amounts of sputum (a mix of saliva and fluid from the lungs that may contain mucus) for at least …"
+    },
+    {
+     "section": "Chest X-ray",
+     "text": "A chest X-ray is a fast and painless imaging test to look at the structures in and around your chest, but it cannot detect bronchiectasis — except in extreme cases. This test can help diagnose and check conditions that may occur with or worsen bronchiectasis, such as pneumonia, heart failure, lung cancer, tuberculosis, sarcoidosis, and pulmonary fibrosis (lung tissue scarring). Healthcare providers may use chest X-ra…"
+    },
+    {
+     "section": "Chest CT scan",
+     "text": "A chest computed tomography (kum-PYOO-ted to-MOG-rah-fee): An imaging procedure that uses a computer to create detailed, high-quality pictures of the body. (CT) scan is a key test for bronchiectasis, because it enables your healthcare provider to see what is happening in your lungs. The CT scan is able to look at your lungs in more fine detail and see where in the lungs the airways may be irritated or damaged. For a …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/bronchiectasis/living-with",
+   "source_id": "nhlbi_bronchiectasis_living_with",
+   "title": "Bronchiectasis: Living With",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/bronchiectasis/living-with",
+   "publication_date": "2023-10-29",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "bronchiectasis"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Living With",
+     "text": "Early diagnosis and treatment of bronchiectasis can prevent further damage to your lungs. People who have bronchiectasis should get ongoing medical care and try to follow a healthy lifestyle."
+    },
+    {
+     "section": "Ongoing care",
+     "text": "If you have bronchiectasis, work closely with your healthcare provider and lung and infectious disease specialists to learn how to improve your quality of life. This involves learning as much as you can about bronchiectasis and any underlying conditions that you have. You may work with a respiratory therapist to learn how to clear your airways.\nTake steps to avoid lung infections. Ask your provider about getting flu,…"
+    },
+    {
+     "section": "Healthy lifestyle",
+     "text": "Following a healthy lifestyle is important for overall health and well-being.\nQuit smoking. Talk with your healthcare provider about programs and products that can help you quit smoking. Also, try to avoid secondhand smoke. If you have trouble quitting smoking on your own, consider joining a support group. Many hospitals, workplaces, and community groups offer classes to help people quit smoking. For more information…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/bronchiectasis/symptoms",
+   "source_id": "nhlbi_bronchiectasis_symptoms",
+   "title": "Bronchiectasis: Symptoms",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/bronchiectasis/symptoms",
+   "publication_date": "2023-10-27",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "bronchiectasis"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Symptoms",
+     "text": "The early airway damage that leads to bronchiectasis often begins in childhood. However, symptoms may not appear until months or even years after repeated lung infections.\nRepeated lung infections create a cycle of lung damage and flare-ups. These infections lead to inflammation (IN-fluh-MAY-shun): A reaction to injury of the body. The signs of inflammation are swelling, redness, or pain. and mucus (MYOO-kus): A clea…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/bronchiectasis/treatment",
+   "source_id": "nhlbi_bronchiectasis_treatment",
+   "title": "Bronchiectasis: Treatment",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/bronchiectasis/treatment",
+   "publication_date": "2023-10-29",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "bronchiectasis"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How is bronchiectasis treated?",
+     "text": "The goals of treatment are to:\nTreat any underlying conditions and lung infections\nRemove mucus (a slimy substance) from your lungs\nPrevent complications\nThese goals are achieved through medicines, hydration, and chest physical therapy (CPT). If bronchiectasis occurs in only a section of the lungs or if you have a lot of bleeding, your healthcare provider may recommend surgery. If bronchiectasis is widespread and cau…"
+    },
+    {
+     "section": "Antibiotics",
+     "text": "Oral antibiotics are often used as the main treatment for repeated lung infections ( exacerbations (eg-ZAS-er-BAY-shun): An increase in how severe a disease is, or its signs and symptoms. ) due to bronchiectasis. The normal course of treatment is 14 days.\nResearch for a therapy to treat non–cystic fibrosis bronchiectasis is ongoing.\nFor hard-to-treat infections, your healthcare provider may prescribe intravenous (IV)…"
+    },
+    {
+     "section": "Expectorants and mucus-thinning medicines",
+     "text": "Your healthcare provider may prescribe expectorants and mucus (MYOO-kus): A clear, thick secretion made by the membranes that line some organs of the body, including the nose, mouth, throat, and vagina. thinners to help you cough up mucus.\nExpectorants help loosen the mucus in your lungs. They are often combined with decongestants, which may provide extra relief. Mucus thinners, such as acetylcysteine, loosen the muc…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/copd",
+   "source_id": "nhlbi_copd",
+   "title": "COPD: What Is COPD?",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/copd",
+   "publication_date": "2024-11-08",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "copd"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is COPD?",
+     "text": "COPD, or chronic (KRAH-nik): Describes a condition, disease, sign, or symptom that lasts persistently, recurs frequently, or worsens progressively over a long time. *!*! obstructive pulmonary disease, is a condition caused by damage to the airways or other parts of the lung. This damage leads to inflammation (IN-fluh-MAY-shun): A reaction to injury of the body. The signs of inflammation are swelling, redness, or pain…"
+    },
+    {
+     "section": "COPD in Rural Communities Infographic",
+     "text": "Learn what makes COPD a disease of rural America and how to take action.\nView the infographic.\nThe good news is that COPD can often be prevented, mainly by not smoking. In the United States and other high-income countries, cigarette smoking is the main cause of COPD. Most people who have COPD smoke or used to smoke. Worldwide, however, tobacco is related to just half of all COPD cases. In the developing world, air po…"
+    },
+    {
+     "section": "A Quick Guide on COPD",
+     "text": "This guide provides an overview of COPD and its symptoms.\nView the quick guide."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/copd/causes",
+   "source_id": "nhlbi_copd_causes",
+   "title": "COPD: Causes and Risk Factors",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/copd/causes",
+   "publication_date": "2024-10-04",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "copd"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Causes and Risk Factors",
+     "text": "Cigarette smoking is the most common cause of COPD in the United States. Long-term smoking or breathing in tobacco smoke or pollutants in the air damages the lungs and airways."
+    },
+    {
+     "section": "How COPD affects the lungs",
+     "text": "In healthy lungs, the air that is breathed in travels down bronchial tubes (BRONG-ke-al...): The bronchial tubes, or bronchi, are two tubes that branch off the trachea, or windpipe. Bronchial tubes carry air to the lungs. The most common problem with the bronchi is bronchitis, an inflammation of the tubes. , which often branch many times into thousands of smaller, thinner tubes called bronchioles. These tubes end in …"
+    },
+    {
+     "section": "What raises your risk of COPD?",
+     "text": "The following may raise your risk of COPD:\nSmoking: This is the main risk factor for COPD. Three out of four people who have COPD smoke or used to smoke. People who have a family history of COPD are more likely to develop the disease if they smoke.\nOther lung irritants: These may include long-term exposure to air pollution, chemical fumes and dust from the environment or workplace, smoke from home cooking and heating…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/copd/diagnosis",
+   "source_id": "nhlbi_copd_diagnosis",
+   "title": "COPD: Diagnosis",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/copd/diagnosis",
+   "publication_date": "2024-10-04",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "copd"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How will your healthcare provider find out whether you have COPD?",
+     "text": "Your provider will diagnose COPD based on your symptoms, your medical and family histories, and test results.\nDiscuss your smoking habits or whether you have had contact with secondhand smoke, air pollution, chemical fumes, or dust.\nIf you have persistent shortness of breath that gets worse over time, let your provider know, because this is the main symptom of COPD.\nIf you have an ongoing cough, tell them how long yo…"
+    },
+    {
+     "section": "Spirometry",
+     "text": "The main test for COPD is spirometry. It can detect COPD before symptoms (SIMP-tum): A problem that a patient experiences that may indicate disease but cannot be seen and does not show up on medical tests or procedures; some examples include headache, fatigue, nausea, or pain. are recognized. Your provider may also use the test results to find out how serious your COPD is and help set your treatment goals.\nSpirometry…"
+    },
+    {
+     "section": "Peak expiratory flow test",
+     "text": "This test measures how fast you can blow air out using maximum effort. This test can be done during spirometry or with a small handheld device."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/copd/living-with",
+   "source_id": "nhlbi_copd_living_with",
+   "title": "COPD: Living With",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/copd/living-with",
+   "publication_date": "2024-10-06",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "copd"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Living With",
+     "text": "COPD has no cure yet. However, lifestyle changes and treatments can help you feel better, stay more active, and slow the progress of the disease.\nCall your healthcare provider if you notice that your symptoms are worsening or if you have signs of an infection, such as a fever. Your provider may change or adjust your treatments to relieve and treat symptoms (SIMP-tum): A problem that a patient experiences that may ind…"
+    },
+    {
+     "section": "How to manage COPD at home",
+     "text": "Join a COPD self-management program. Ask your healthcare provider for a program that will help you learn about COPD and interventions that can make it easier to manage the disease and have a better quality of life. This might help you deal with fatigue (fuh-TEEG): A condition following a period of mental or physical activity that is marked by extreme tiredness or weariness and inability to function due to lack of ene…"
+    },
+    {
+     "section": "The COPD Caregiver’s Toolkit",
+     "text": "Are you caring for someone with COPD? The NHLBI offers information and tools to help.\nView the toolkit."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/copd/prevention",
+   "source_id": "nhlbi_copd_prevention",
+   "title": "COPD: Prevention",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/copd/prevention",
+   "publication_date": "2024-10-06",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "copd"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Prevention",
+     "text": "There is no routine screening for COPD. However, many people do not know they have COPD until they have serious symptoms (SIMP-tum): A problem that a patient experiences that may indicate disease but cannot be seen and does not show up on medical tests or procedures; some examples include headache, fatigue, nausea, or pain. . If you have risk factors for COPD, talk to your healthcare provider."
+    },
+    {
+     "section": "Prevent COPD before it starts",
+     "text": "The best way to prevent COPD is to quit smoking or, if you don’t smoke, not to start. Also try to avoid lung irritants that can contribute to COPD, such as air pollution, chemical fumes, dust, and secondhand smoke.\nSmoking is the leading cause of COPD. If you smoke, talk with your provider about programs and products that can help you quit."
+    },
+    {
+     "section": "Quit smoking",
+     "text": "Quitting smoking is the most important step you can take to help slow the progression of COPD. It can help you live longer, too. Talk with your provider about how best to quit. Some people use e-cigarettes or vape to try to quit smoking tobacco, but this is not a good idea for smokers who have COPD.\nIf you have trouble quitting smoking on your own, consider joining a support group. Many hospitals, workplaces, and com…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/copd/symptoms",
+   "source_id": "nhlbi_copd_symptoms",
+   "title": "COPD: Symptoms",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/copd/symptoms",
+   "publication_date": "2024-10-04",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "copd"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Symptoms",
+     "text": "At first, COPD may cause no symptoms (SIMP-tum): A problem that a patient experiences that may indicate disease but cannot be seen and does not show up on medical tests or procedures; some examples include headache, fatigue, nausea, or pain. or only mild symptoms. As the disease gets worse, symptoms usually become more serious. There may be times when symptoms suddenly worsen — known as a flare-up or an exacerbation …"
+    },
+    {
+     "section": "COPD symptoms",
+     "text": "Common symptoms of COPD include:\nShortness of breath, especially with physical activity. You may feel like breathing takes more effort or that you are gasping for air.\nAn ongoing cough or a cough that produces a lot of mucus (MYOO-kus): A clear, thick secretion made by the membranes that line some organs of the body, including the nose, mouth, throat, and vagina. , sometimes called a smoker’s cough. This is often the…"
+    },
+    {
+     "section": "Portraits of Lung Health at Any Age",
+     "text": "Learn how to recognize the symptoms of COPD and manage the disease, no matter how old you are.\nView the infographic."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/copd/treatment",
+   "source_id": "nhlbi_copd_treatment",
+   "title": "COPD: Treatment",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/copd/treatment",
+   "publication_date": "2024-10-06",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "copd"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Treatment",
+     "text": "If you are diagnosed with COPD, your healthcare provider will determine your treatment plan based on your symptoms (SIMP-tum): A problem that a patient experiences that may indicate disease but cannot be seen and does not show up on medical tests or procedures; some examples include headache, fatigue, nausea, or pain. and whether you have mild or severe COPD."
+    },
+    {
+     "section": "Medicines",
+     "text": "Medicines to treat COPD symptoms include bronchodilators and steroids or nonsteroid medicines that reduce inflammation (IN-fluh-MAY-shun): A reaction to injury of the body. The signs of inflammation are swelling, redness, or pain. . A new add-on medicine approved in 2024 may help to control your disease. Your healthcare provider may prescribe an inhaler for you to always carry. Inhalers allow the medicine to go strai…"
+    },
+    {
+     "section": "Pulmonary rehabilitation",
+     "text": "Pulmonary rehabilitation is a supervised program that includes exercise training, health education, and breathing techniques for people who have certain lung conditions or have had a lung transplant. Your provider may talk to you about pulmonary rehabilitation to help you breathe easier and improve your quality of life. Some people find it helpful to do a rehabilitation program using the phone, the web, or a mobile a…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/copd/women",
+   "source_id": "nhlbi_copd_women",
+   "title": "COPD: Women and COPD",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/copd/women",
+   "publication_date": "2024-10-06",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "copd"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Women and COPD",
+     "text": "Rates of COPD in all age groups under 75 are higher among women than men. COPD acts differently among women than among men."
+    },
+    {
+     "section": "Diagnosis",
+     "text": "Women may be more likely to be diagnosed with severe COPD that develops relatively early, before 55 years old.\nMost people with COPD who never smoked are women.\nWomen who smoke the same amount as men appear to have more lung damage, and their lung function is poorer, according to some studies."
+    },
+    {
+     "section": "Disease burden",
+     "text": "Compared with older men, older women may be more likely to experience serious symptoms of COPD, such as severe shortness of breath, even if they smoke less during their lifetime than men.\nMore women than men are hospitalized for COPD.\nWomen who have COPD tend to have more flare-ups.\nWomen with COPD are also more likely than men with COPD to struggle with anxiety and depression."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/idiopathic-pulmonary-fibrosis",
+   "source_id": "nhlbi_idiopathic_pulmonary_fibrosis",
+   "title": "Pulmonary Fibrosis: What Is Idiopathic Pulmonary Fibrosis?",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/idiopathic-pulmonary-fibrosis",
+   "publication_date": "2023-06-26",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "pulmonary_fibrosis",
+    "interstitial_lung_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is Idiopathic Pulmonary Fibrosis?",
+     "text": "Idiopathic pulmonary fibrosis (IPF) is a serious chronic (long term) disease that affects the tissue surrounding the air sacs, or alveoli, in the lungs. This condition develops when that lung tissue becomes thick and stiff for unknown reasons. Over time, these changes can cause permanent scarring in the lungs, called fibrosis, that makes it progressively more difficult to breathe. Your risk for IPF is higher if you s…"
+    },
+    {
+     "section": "What Is Pulmonary Fibrosis?",
+     "text": "View the fact sheet"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/idiopathic-pulmonary-fibrosis/causes",
+   "source_id": "nhlbi_idiopathic_pulmonary_fibrosis_causes",
+   "title": "Pulmonary Fibrosis: Causes and Risk Factors",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/idiopathic-pulmonary-fibrosis/causes",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "pulmonary_fibrosis",
+    "interstitial_lung_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What causes IPF?",
+     "text": "IPF is a type of interstitial lung disease. It is caused by lung tissue becoming thick and stiff and eventually forming scar tissue within the lungs. The scarring, or fibrosis, seems to result from a cycle of damage and healing that occurs in the lungs. Over time, the healing process stops working correctly and scar tissue forms. What causes these changes in the first place is unknown.\nTo understand IPF it helps to u…"
+    },
+    {
+     "section": "What are the risk factors?",
+     "text": "You may have an increased risk for IPF because of your age, family history and genetics, lifestyle habits, or your sex.\nAge: The risk of developing IPF increases as you get older. IPF is diagnosed most often in people who are in their 60s or 70s.\nLifestyle habits: Smoking is a common risk factor among people who have IPF.\nSex: IPF is more common among men than women.\nFamily history and genetics: Your risk for IPF is …"
+    },
+    {
+     "section": "Can I prevent IPF?",
+     "text": "Currently, there are no screening methods to determine who may develop IPF. If you have certain risk factors, especially a family history of IPF, your doctor may ask you to have a lung function test or an imaging test, such as a high-resolution chest CT scan, to look for scarring in the lungs."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/idiopathic-pulmonary-fibrosis/diagnosis",
+   "source_id": "nhlbi_idiopathic_pulmonary_fibrosis_diagnosis",
+   "title": "Pulmonary Fibrosis: Diagnosis",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/idiopathic-pulmonary-fibrosis/diagnosis",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "pulmonary_fibrosis",
+    "interstitial_lung_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How will my doctor find out if I have IPF?",
+     "text": "Your doctor will diagnose IPF based on your symptoms, your medical and family history, your risk factors, and the results from tests and procedures. Idiopathic means that your doctors cannot determine a cause of your disease at the time of diagnosis. They will rule out other medical reasons or conditions that may be causing your symptoms before diagnosing you with IPF. This may be done by doing other tests and talkin…"
+    },
+    {
+     "section": "Medical history and physical exam",
+     "text": "To help determine whether you have IPF and rule out other possible causes of lung problems, your doctor may ask about your medical history and possible risk factors.\nYour doctor may look for signs of IPF during a physical exam, such as:\nBlue hands and feet from not enough oxygen in the blood\nClubbing (KLUB-ing): Changes in the areas under and around the toenails and fingernails that may occur due to heart and lung di…"
+    },
+    {
+     "section": "Diagnostic tests and procedures",
+     "text": "To diagnose IPF, your doctor may order some of the following tests and procedures.\nHigh resolution chest CT scan, or HRCT: This is used to take pictures of the inside of your lungs and look for scarring or inflammation (IN-fluh-MAY-shun): A reaction to injury of the body. The signs of inflammation are swelling, redness, or pain. . CT scans can also help distinguish between types of lung diseases. For IPF, doctors loo…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/idiopathic-pulmonary-fibrosis/living-with",
+   "source_id": "nhlbi_idiopathic_pulmonary_fibrosis_living_with",
+   "title": "Pulmonary Fibrosis: Living With",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/idiopathic-pulmonary-fibrosis/living-with",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "pulmonary_fibrosis",
+    "interstitial_lung_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Living With",
+     "text": "If you have been diagnosed with IPF, it is important to continue your treatment plan. Talk to your doctor about how often to schedule follow-up care and how to monitor and understand your condition so you know when to get medical help. You may need lifestyle changes and pulmonary rehabilitation to help you manage the disease.\nIt is important to know that the progression of IPF is different for each person and cannot …"
+    },
+    {
+     "section": "What health problems can IPF cause?",
+     "text": "Complications of IPF may include:\nDepression and anxiety\nLung cancer (KAN-ser): Diseases in which cells divide more than they should. Cancer cells can spread to nearby tissues or to other parts of the body through the blood or other systems. Also known as malignancy.\nPulmonary hypertension\nRespiratory failure\nSleep problems or disorders"
+    },
+    {
+     "section": "Receive routine follow-up care",
+     "text": "Regular checkups with your doctor may be part of your follow-up and treatment. Tell your doctor if you suddenly experience a worsening of symptoms over a period of days or weeks. This event is called an exacerbation. Sometimes a trigger or other factor may cause it, but often there is no obvious cause. Exacerbations from IPF can be life threatening and are more common in advanced stages of IPF. People who have an exa…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/idiopathic-pulmonary-fibrosis/symptoms",
+   "source_id": "nhlbi_idiopathic_pulmonary_fibrosis_symptoms",
+   "title": "Pulmonary Fibrosis: Symptoms",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/idiopathic-pulmonary-fibrosis/symptoms",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "pulmonary_fibrosis",
+    "interstitial_lung_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Symptoms",
+     "text": "The symptoms of IPF develop over time. Symptoms may be different between people and may develop slowly or quickly."
+    },
+    {
+     "section": "What are the symptoms of IPF?",
+     "text": "The most common symptoms are:\nShortness of breath that gets worse over time. At first, you may be short of breath only during exercise. Over time, you may feel breathless even at rest.\nA dry cough that gets worse. You may have repeated bouts of coughing that you cannot control.\nOther symptoms may include:\nAching muscles and joints\nClubbing (KLUB-ing): Changes in the areas under and around the toenails and fingernails…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/idiopathic-pulmonary-fibrosis/treatment",
+   "source_id": "nhlbi_idiopathic_pulmonary_fibrosis_treatment",
+   "title": "Pulmonary Fibrosis: Treatment",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/idiopathic-pulmonary-fibrosis/treatment",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "pulmonary_fibrosis",
+    "interstitial_lung_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How is IPF treated?",
+     "text": "There is currently no cure for IPF. You may need medicines, pulmonary rehabilitation, procedures, or other treatments to slow down lung damage and help improve your quality of life."
+    },
+    {
+     "section": "Medicines",
+     "text": "You may need the following medicines:\nNintedanib or pirfenidone can help your lungs work better. They may also help to prevent an acute exacerbation, which is an unexpected and sudden worsening of symptoms over a period of days or weeks, and may prolong survival.\nAntacids may help prevent stomach acid from getting into the lungs from reflux, making IPF worse."
+    },
+    {
+     "section": "Other treatments",
+     "text": "You may need other treatments to treat IPF, including:\nOxygen therapy to decrease shortness of breath and improve the ability to exercise\nVentilator support to help with breathing"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/interstitial-lung-diseases",
+   "source_id": "nhlbi_interstitial_lung_diseases",
+   "title": "Interstitial Lung Diseases: What Are Interstitial Lung Diseases?",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/interstitial-lung-diseases",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "interstitial_lung_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Are Interstitial Lung Diseases?",
+     "text": "Interstitial lung diseases (ILDs) are a group of several disorders that can cause scarring in your lungs. The scar tissue in your lungs affects your lungs’ ability to carry oxygen and can make it harder for you to breathe normally.\nIn ILDs, scarring damages tissues in or around the lungs’ air sacs, or alveoli, and airways. The lung interstitium (... in-ter-STIH-shee-um): A space in the lungs where lung tissue comes i…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/interstitial-lung-diseases/causes",
+   "source_id": "nhlbi_interstitial_lung_diseases_causes",
+   "title": "Interstitial Lung Diseases: Causes and Risk Factors",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/interstitial-lung-diseases/causes",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "interstitial_lung_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Causes and Risk Factors",
+     "text": "ILDs are caused by damage to your lungs from things in your environment, your lifestyle habits, or another health condition."
+    },
+    {
+     "section": "What causes ILDs?",
+     "text": "When you breathe in, air enters your airways and travels down into your air sacs, or alveoli, in your lungs. Normally, your air sacs are elastic, meaning that their size and shape can change easily. Air sacs can expand when air gets into your lungs and contract to help get air out of your lungs.\nWhen you injure your lungs, your body will normally repair the damage and heal your lungs. If the injury leads to an ILD, t…"
+    },
+    {
+     "section": "What raises the risk of ILDs?",
+     "text": "Many things can damage your lungs and raise your risk of an ILD.\nFamily history: You have a higher risk of ILDs if a close relative has an ILD. Mutations, or changes in your genes, can make you more likely to develop scar tissue in your lungs.\nEnvironment and occupation: Exposure to mold, chemicals, or bacteria at work or in your environment can damage your lungs. Breathing in dust from mining and construction work o…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/interstitial-lung-diseases/diagnosis",
+   "source_id": "nhlbi_interstitial_lung_diseases_diagnosis",
+   "title": "Interstitial Lung Diseases: Diagnosis",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/interstitial-lung-diseases/diagnosis",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "interstitial_lung_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Diagnosis",
+     "text": "Your healthcare provider will diagnose your ILD based on your symptoms, your medical and family histories, your risk factors, and the results from tests and procedures. You may need to see a pulmonologist, a doctor who specializes in lung diseases."
+    },
+    {
+     "section": "Diagnostic tests",
+     "text": "Your healthcare provider may order one of these common tests to help diagnose an ILD.\nBlood tests are used to look for signs of an infection or an autoimmune (AW-toh-ih-MYOON): A term describing cells and antibodies that a person’s body makes to attack its own tissues, as happens in autoimmune diseases. disease that can cause an ILD.\nLung tests include imaging tests like chest X-rays and CT scans that take pictures o…"
+    },
+    {
+     "section": "Other tests",
+     "text": "Sometimes your doctor may order other tests if they need more information to help diagnose an ILD.\nBronchoalveolar lavage (BAL): During this test, your healthcare provider will collect fluid from your lungs. This fluid will be tested for high levels of white blood cells and other immune cells or for substances in your environment that can cause lung scarring.\nLung Biopsies (BY-op-see): The process of taking a tissue …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/interstitial-lung-diseases/living-with",
+   "source_id": "nhlbi_interstitial_lung_diseases_living_with",
+   "title": "Interstitial Lung Diseases: Living With",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/interstitial-lung-diseases/living-with",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "interstitial_lung_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Living With",
+     "text": "If you have an ILD, it is important to continue your treatment plan. Talk to your healthcare provider about how often you need check-ups and how to monitor your condition."
+    },
+    {
+     "section": "What kinds of health problems can ILDs cause?",
+     "text": "Without treatment, ILDs may cause the following complications:\nCollapsed lung (pneumothorax)\nFrequent lung infections\nHigh blood pressure in your lungs (pulmonary hypertension) caused by scar tissue in the lungs’ arteries\nIn children, problems growing\nLung cancer\nRespiratory failure\nRight-sided heart failure, which is often a result of pulmonary hypertension\nVenous thromboembolism, including deep vein thrombosis and …"
+    },
+    {
+     "section": "Manage your condition",
+     "text": "Your doctor may ask you to take the following steps to help avoid complications:\nAvoid substances in your environment that can make your ILD worse.\nGet routine follow-up care. You may need repeated lung tests to see whether your lung damage is getting worse. Tell your doctor if your symptoms get worse or if you get new symptoms.\nGet routine vaccines. Pneumococcal, flu (influenza), and COVID-19 vaccines can help preve…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/interstitial-lung-diseases/symptoms",
+   "source_id": "nhlbi_interstitial_lung_diseases_symptoms",
+   "title": "Interstitial Lung Diseases: Symptoms",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/interstitial-lung-diseases/symptoms",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "interstitial_lung_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Symptoms",
+     "text": "Symptoms of ILDs may be different depending on the type of ILD you have and how serious it is. They can happen quickly or slowly and get worse over time. Some people may not have symptoms at first, but symptoms can develop as your disease worsens.\nSymptoms of ILDs include:\nShortness of breath\nA dry cough\nAbnormal sounds when you breathe\nChest pain and discomfort\nExtreme tiredness\nClubbing, a widening and rounding at …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/interstitial-lung-diseases/treatment",
+   "source_id": "nhlbi_interstitial_lung_diseases_treatment",
+   "title": "Interstitial Lung Diseases: Treatment",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/interstitial-lung-diseases/treatment",
+   "publication_date": "2022-03-24",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "interstitial_lung_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Treatment",
+     "text": "Your treatment for ILDs will depend on the cause of your condition and how serious your symptoms are. Your healthcare provider will work with you to decide on a treatment plan for you.\nTreatment for ILDs does not cure your lung damage, but it can prevent lung damage from getting worse and can help you breathe easier."
+    },
+    {
+     "section": "Healthy lifestyle changes",
+     "text": "If your ILD is caused by substances in your environment or at work, you will need to avoid these substances. If you smoke, your doctor will ask you to stop smoking. Smoking can make your lung damage worse and can raise your risk of health problems."
+    },
+    {
+     "section": "Medicines",
+     "text": "Depending on the type of ILD you have, your doctor may prescribe medicine to help you breathe easier. These medicines work in different ways:\nBronchodilators can relax the muscles around your airways. This helps open your airways and makes breathing easier. Most often, this medicine is taken using a device called an inhaler. Side effects can include dizziness, shakiness, headache, and sleep changes.\nCorticosteroids c…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/sleep-apnea",
+   "source_id": "nhlbi_sleep_apnea",
+   "title": "Sleep Apnea: What Is Sleep Apnea?",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/sleep-apnea",
+   "publication_date": "2025-01-09",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sleep_apnea"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is Sleep Apnea?",
+     "text": "Sleep apnea is a common condition that occurs when your breathing stops and restarts many times while you sleep. This can prevent your body from getting enough oxygen. If someone tells you that you snore or gasp for air during sleep, you may want to talk to your healthcare provider. You may also want to ask your provider about sleep apnea if you experience other symptoms of poor sleep quality, such as excessive dayti…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/sleep-apnea/causes",
+   "source_id": "nhlbi_sleep_apnea_causes",
+   "title": "Sleep Apnea: Causes and Risk Factors",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/sleep-apnea/causes",
+   "publication_date": "2025-01-09",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sleep_apnea"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What causes sleep apnea?",
+     "text": "Obstructive sleep apnea is caused by conditions that block airflow through your upper airway during sleep. For example, your tongue may fall backward and block your airway.\nCentral sleep apnea is caused by problems with the way your brain controls your breathing while you sleep.\nYour age, family history, lifestyle habits, other medical conditions, and some features of your body (for example, your neck or tongue) can …"
+    },
+    {
+     "section": "What raises the risk of obstructive sleep apnea?",
+     "text": "Many conditions can cause obstructive sleep apnea. Some factors, such as unhealthy lifestyle habits, can be changed. Other factors, such as age and family history, cannot be changed.\nAge: Sleep apnea can occur at any age, but your risk increases as you get older. As you age, fatty tissue can build up in your neck and tongue.\nObesity: People with obesity can have increased fat deposits in their neck that can block the…"
+    },
+    {
+     "section": "What raises the risk of central sleep apnea?",
+     "text": "The following factors can raise your risk for central sleep apnea.\nHealth conditions: Some conditions that affect how your brain controls your airways and chest muscles can raise your risk. These include heart failure, stroke, amyotrophic lateral sclerosis, and myasthenia gravis. Your hormone levels can also affect how your brain controls your breathing.\nOpioid use: Opioid use disorder or long-term use of prescribed …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/sleep-apnea/causes-and-risk-factors",
+   "source_id": "nhlbi_sleep_apnea_causes_and_risk_factors",
+   "title": "Sleep Apnea: Causes and Risk Factors",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/sleep-apnea/causes-and-risk-factors",
+   "publication_date": "2025-01-09",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sleep_apnea"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What causes sleep apnea?",
+     "text": "Obstructive sleep apnea is caused by conditions that block airflow through your upper airway during sleep. For example, your tongue may fall backward and block your airway.\nCentral sleep apnea is caused by problems with the way your brain controls your breathing while you sleep.\nYour age, family history, lifestyle habits, other medical conditions, and some features of your body (for example, your neck or tongue) can …"
+    },
+    {
+     "section": "What raises the risk of obstructive sleep apnea?",
+     "text": "Many conditions can cause obstructive sleep apnea. Some factors, such as unhealthy lifestyle habits, can be changed. Other factors, such as age and family history, cannot be changed.\nAge: Sleep apnea can occur at any age, but your risk increases as you get older. As you age, fatty tissue can build up in your neck and tongue.\nObesity: People with obesity can have increased fat deposits in their neck that can block the…"
+    },
+    {
+     "section": "What raises the risk of central sleep apnea?",
+     "text": "The following factors can raise your risk for central sleep apnea.\nHealth conditions: Some conditions that affect how your brain controls your airways and chest muscles can raise your risk. These include heart failure, stroke, amyotrophic lateral sclerosis, and myasthenia gravis. Your hormone levels can also affect how your brain controls your breathing.\nOpioid use: Opioid use disorder or long-term use of prescribed …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/sleep-apnea/children",
+   "source_id": "nhlbi_sleep_apnea_children",
+   "title": "Sleep Apnea: Sleep Apnea in Children",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/sleep-apnea/children",
+   "publication_date": "2025-02-12",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sleep_apnea"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Sleep Apnea in Children",
+     "text": "Sleep apnea can occur in people of any age, including in babies. Among children, it is most common between ages 2 and 8."
+    },
+    {
+     "section": "Symptoms",
+     "text": "Some of the symptoms of sleep apnea in young children are similar to adults while others are different. During the day, you may notice that your child has:\nBehavioral problems, such as being overactive or aggressive\nTrouble paying attention at school\nDry mouth or headaches in the morning\nSleepiness\nDuring the night, you may notice:\nSnoring\nMouth breathing\nBreathing that starts and stops\nWaking up often\nBedwetting"
+    },
+    {
+     "section": "Diagnosis",
+     "text": "To get diagnosed for sleep apnea, your child will need to have a sleep study. Sleep studies help diagnose which type of sleep apnea your child has and how serious it is.\nIn addition, their healthcare provider will look in their nose and mouth for large tonsils or other structures that could be blocking the airway. The provider may also measure your child's blood oxygen levels overnight using pulse oximetry."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/sleep-apnea/diagnosis",
+   "source_id": "nhlbi_sleep_apnea_diagnosis",
+   "title": "Sleep Apnea: Diagnosis",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/sleep-apnea/diagnosis",
+   "publication_date": "2025-01-09",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sleep_apnea"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Diagnosis",
+     "text": "Your healthcare provider will ask about your symptoms, risk factors, and whether you have a family history of sleep apnea."
+    },
+    {
+     "section": "Sleep study",
+     "text": "Your healthcare provider will ask you to see a sleep specialist or go to a center for a sleep study. Sleep studies can help diagnose which type of sleep apnea you have and how serious it is."
+    },
+    {
+     "section": "Sleep diary",
+     "text": "A sleep diary can help you track how long and how well you sleep, as well as how sleepy you feel during the day. These details can help your provider diagnose your condition.\nSee a sample sleep diary."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/sleep-apnea/living-with",
+   "source_id": "nhlbi_sleep_apnea_living_with",
+   "title": "Sleep Apnea: Living With",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/sleep-apnea/living-with",
+   "publication_date": "2025-01-09",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sleep_apnea"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Living With",
+     "text": "If you have been diagnosed with sleep apnea, you will need to schedule regular checkups to make sure that your treatment is working. You may need to repeat your sleep study during this period, especially if you gain or lose a lot of weight."
+    },
+    {
+     "section": "How sleep apnea affects your health",
+     "text": "Untreated sleep apnea prevents you from getting enough rest, which can cause problems with concentrating, remembering things, making decisions, or controlling your behavior.\nSleep apnea affects many parts of your body. It can cause low oxygen levels during sleep and prevent you from getting enough quality sleep. Also, it takes a lot of effort to restart breathing many times during sleep, and this can damage your orga…"
+    },
+    {
+     "section": "Using and maintaining your PAP machine",
+     "text": "It is important to use your PAP machine for all sleep, including naps. If you are traveling, bring your breathing device with you. Be patient, as it may take time to adjust to breathing with the help of a PAP machine.\nAdjust the mask every night while lying down with the machine on to ensure it fits properly.\nWear your mask for part of the day, such as while watching TV, to get used to how it feels.\nTalk to your heal…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/sleep-apnea/symptoms",
+   "source_id": "nhlbi_sleep_apnea_symptoms",
+   "title": "Sleep Apnea: Symptoms",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/sleep-apnea/symptoms",
+   "publication_date": "2025-01-09",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sleep_apnea"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Symptoms",
+     "text": "While asleep, you may have these symptoms of sleep apnea:\nBreathing that starts and stops\nFrequent loud snoring (more common in men)\nGasping for air\nYou may not know you have these symptoms until someone tells you. Or you may notice the following symptoms yourself:\nDaytime sleepiness and tiredness, which can lead to problems with learning, focusing, and reacting\nDry mouth\nFatigue (more common in women)\nHeadache (more…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/sleep-apnea/treatment",
+   "source_id": "nhlbi_sleep_apnea_treatment",
+   "title": "Sleep Apnea: Treatment",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/sleep-apnea/treatment",
+   "publication_date": "2025-01-09",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sleep_apnea"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Treatment",
+     "text": "If a sleep study shows that you have sleep apnea, your healthcare provider may talk to you about making lifelong healthy lifestyle changes. You may also benefit from a positive airway pressure or oral device, or other treatments to keep your airways open while you sleep."
+    },
+    {
+     "section": "Healthy lifestyle changes",
+     "text": "Healthy lifestyle changes\nTo help treat your sleep apnea, healthy lifestyle changes can be very effective. These include getting regular physical activity, maintaining healthy sleeping habits and a healthy weight, limiting alcohol and caffeine intake, and quitting smoking. Your provider may also recommend that you sleep on your side — not on your back — as this can help keep your airway open while you sleep."
+    },
+    {
+     "section": "Positive airway pressure (PAP)",
+     "text": "A PAP machine is the most common treatment for sleep apnea. There are different types of PAP machines. Talk to your provider about which type is most appropriate for you.\nA continuous PAP (CPAP) machine provides constant air pressure through your mouth and/or nose to keep your airways open and help you breathe during sleep.\nA bilevel PAP (BPAP) machine is like a CPAP machine, but it delivers different pressure based …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/sleep-apnea/women",
+   "source_id": "nhlbi_sleep_apnea_women",
+   "title": "Sleep Apnea: Sleep Apnea and Women",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/sleep-apnea/women",
+   "publication_date": "2025-02-04",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sleep_apnea"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Sleep Apnea and Women",
+     "text": "Women may be at increased risk for sleep apnea during pregnancy, or during and after menopause, in part because of hormone changes. Hormone problems in women who have polycystic ovary syndrome (PCOS) may also raise the risk for sleep apnea."
+    },
+    {
+     "section": "Sleep apnea symptoms in women",
+     "text": "Sleep apnea symptoms may be different in women compared with men. Women more often have the following symptoms:\nAnxiety\nDaytime sleepiness\nDepression\nHeadaches, especially in the morning\nInsomnia\nTiredness\nWaking up often during sleep\nBecause you may not have sleep apnea symptoms, such as snoring, you may not think that you have this condition. It is important to talk to your healthcare provider if you have any of th…"
+    },
+    {
+     "section": "Sleep apnea and pregnancy",
+     "text": "During pregnancy, a woman can experience changes in their upper airway or in the way their brain controls breathing. These changes can raise a woman's risk for sleep apnea or make their sleep apnea worse. Sleep apnea is often more serious in the third trimester of pregnancy and may improve after the baby is born. Pregnant women who are older or who have obesity have a higher risk for sleep apnea. Sleep apnea can caus…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc6227385",
+   "source_id": "pubmed_30219316",
+   "title": "The burden of chronic respiratory diseases and their heterogeneity across the states of India: the Global Burden of Disease Study 1990-2016",
+   "organization": "The Lancet. Global health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6227385/",
+   "publication_date": "2018-12",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "copd",
+    "asthma",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Chronic respiratory disease burden across Indian states (GBD 1990-2016).",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: India has 18% of the global population and an increasing burden of chronic respiratory diseases. However, a systematic understanding of the distribution of chronic respiratory diseases and their trends over time is not readily available for all of the states of India. Our aim was to report the trends in the burden of chronic respiratory diseases and the heterogeneity in their distribution in all states of…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Chronic respiratory diseases include chronic obstructive pulmonary disease (COPD), asthma, pneumoconiosis, interstitial lung diseases, and pulmonary sarcoidosis. Of these diseases, COPD and asthma are the most common. COPD is one of the leading non-communicable causes of death globally, as well as in India. , , India has a population of 1·3 billion people living in 29 states and seven union territories, many of which…"
+    },
+    {
+     "section": "Methods / Overview",
+     "text": "The India State-Level Disease Burden Initiative has reported the overall trends of diseases, injuries, and risk factors for every state of India from 1990 to 2016. , This analysis was done as part of GBD 2016, which used all accessible data to estimate disease burden due to 333 diseases and injuries and 84 risk factors. The India State-Level Disease Burden Initiative was supported by the efforts of several expert gro…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc8397327",
+   "source_id": "pubmed_34484706",
+   "title": "Prevalence of COPD among population above 30 years in India: A systematic review and meta-analysis",
+   "organization": "Journal of global health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8397327/",
+   "publication_date": "2021-08",
+   "retrieval_date": "2026-12-16",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "copd",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings (prevalence, incidence, survival) describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "COPD prevalence among adults over 30 in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: By 2030, Sustainable Development Goal 3.4 aims to reduce the premature mortality caused by non-communicable diseases through prevention and treatment. Chronic obstructive pulmonary disease is the second leading cause of mortality and disability-adjusted life years in India. This review was conducted to estimate the prevalence of COPD using systematic review and meta-analysis technique.\nMethod: Search was …"
+    },
+    {
+     "section": null,
+     "text": "Chronic Obstructive Pulmonary Disease (COPD) is a “common preventable, and treatable disease that is characterized by persistent respiratory symptoms and airflow limitation due to abnormalities in the airway and (or) alveolar abnormalities usually caused by significant exposure to noxious particles or gases” [ ]. According to the World Health Organization (WHO), COPD is among the leading causes of deaths globally [ ]…"
+    },
+    {
+     "section": null,
+     "text": "According to the WHO’s estimates, nearly 65 million people have moderate to severe COPD that accounts for 5% of deaths (41.9 deaths per 100 000 individuals) globally and COPD remained the most prevalent disease-specific chronic respiratory disease (CRD) in 2017 [ , ]. COPD also imposes a significant burden owing to high health care costs and impaired health-related quality of life [ ]. It is the leading cause of disa…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "who/fact-sheet/asthma",
+   "source_id": "who_factsheet_asthma",
+   "title": "Asthma (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/asthma",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Original summary with citation; WHO text not reproduced",
+   "content_kind": "original_summary",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "asthma"
+   ],
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What asthma is",
+     "text": "WHO describes asthma as a chronic lung disease that affects people of all ages. Inflammation and tightening of the muscles around the airways make breathing harder, causing cough, wheeze, shortness of breath and chest tightness that can come and go and range from mild to severe. WHO notes that asthma can be managed with the right treatment and that people with asthma symptoms should speak to a health professional."
+    },
+    {
+     "section": "Impact of under-treated asthma",
+     "text": "WHO reports that asthma is often under-diagnosed and under-treated, especially in low- and middle-income countries. Under-treated asthma can disturb sleep, cause daytime tiredness and poor concentration, lead to missed school and work, and in severe cases require emergency care or hospital admission; in the most severe cases asthma can be fatal."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "who/fact-sheet/chronic-obstructive-pulmonary-disease-copd",
+   "source_id": "who_factsheet_chronic_obstructive_pulmonary_disease_copd",
+   "title": "Chronic obstructive pulmonary disease (COPD) (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Original summary with citation; WHO text not reproduced",
+   "content_kind": "original_summary",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "copd",
+    "epidemiology",
+    "tobacco",
+    "air_pollution"
+   ],
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Global burden of COPD",
+     "text": "WHO reports that COPD is the third leading cause of death worldwide, causing 3.4 million deaths in 2023, about 6% of all deaths. Nearly 90% of COPD deaths in people under 70 occur in low- and middle-income countries, and COPD is the seventh leading cause of poor health measured in disability-adjusted life years."
+    },
+    {
+     "section": "Causes of COPD",
+     "text": "According to WHO, tobacco smoking accounts for over 70% of COPD cases in high-income countries, but 30–40% in low- and middle-income countries, where household air pollution is also a major risk factor."
+    }
+   ],
+   "review_status": "pending_review"
+  }
+ ],
+ "source_count": 60,
+ "emergency_relevant_sources": 13,
+ "geographies": [
+  "global",
+  "india",
+  "united_states"
+ ],
+ "india_specific_sources": 2,
+ "conditions": [
+  "copd",
+  "asthma",
+  "interstitial_lung_disease",
+  "sleep_apnea",
+  "bronchiectasis"
+ ],
+ "coverage_gaps": {
+  "copd": [
+   "children_adolescents",
+   "cost_access",
+   "diet_nutrition",
+   "genetics_family_history",
+   "health_equity",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "sleep_stress",
+   "summary_key_points",
+   "weight"
+  ],
+  "asthma": [
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "genetics_family_history",
+   "health_equity",
+   "monitoring_follow_up",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight"
+  ],
+  "interstitial_lung_disease": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "sleep_apnea": [
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "india_specific_evidence",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "prevention",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "bronchiectasis": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ]
+ },
+ "known_conflicts_and_limits": [
+  "US federal sources (MedlinePlus, NHLBI, NIDDK, CDC, NCI) describe US practice and statistics.",
+  "Population statistics in research articles are not individual risk.",
+  "Automatic conflict notes are shown at answer time when cited sources give different figures for a similar statement (answer.evidence_notes); they are not resolved automatically."
+ ],
+ "questions_for_reviewer": [
+  "Is each passage accurate and current for general (non-personalised) health education in India?",
+  "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice and needs a visible note?",
+  "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",
+  "Asthma action plan content (NHLBI) is generic: acceptable without an Indian equivalent?"
+ ],
+ "how_to_record_a_decision": "POST /api/v1/admin/knowledge/documents/<document_id>/review with {decision: approve|reject, notes} as a signed-in clinician; the reviewer and time are recorded by the server and audited. Nothing in this package is an approval."
+}

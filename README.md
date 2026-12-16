@@ -111,6 +111,33 @@ adult pathway (call 112, CPR, AED) before any retrieval. `/knowledge` adds topic
 `/knowledge/admin` is the admin/clinician dashboard. See `docs/architecture/PHASE8_NCD_CARDIAC_KNOWLEDGE.md`,
 `docs/research/` and `docs/evaluation/NCD_CARDIAC_RAG_EVALUATION.md`.
 
+### Knowledge expansion and RAG validation (PR 8B)
+
+```bash
+PYTHONPATH=. python tools/build_gap_backlog.py --check       # coverage grid, before/after snapshots, prioritised backlog
+PYTHONPATH=. python tools/build_review_packages.py --check   # 11 specialty review packages (all pending_review)
+PYTHONPATH=. python tools/build_phase8b_eval.py --check      # frozen PR 8B evaluation sets (checksums)
+PYTHONPATH=. python tools/evaluate_phase8b.py --workdir /tmp/pv8b --out run.json \
+    --sets development,heldout,safety,multilingual,fresh \
+    [--llm local:Qwen/Qwen2.5-1.5B-Instruct]                  # optional generated-answer evaluation (CPU, slow)
+```
+
+PR 8B adds NHLBI (283 pages) and NIDDK (84) patient education, 47 MedlinePlus lab-test pages, 43 MedlinePlus
+topics and Genetics summaries, and 37 CC BY PubMed Central articles, mostly Indian epidemiology and
+dispatcher-assisted CPR. That makes 810 acquired documents from 851 investigated sources (888 registry documents,
+10,188 chunks), all **pending clinical review**.
+
+It also adds:
+* knowledge-layer safety additions: hypoglycaemia and stroke escalation, "not responding", personal-probability,
+  medicine-choice and reassurance refusals;
+* Hindi/Telugu/romanised emergency-cue recognition (emergency only, never multilingual answers);
+* an optional in-process local LLM provider (`PREVENTVITAL_LLM_PROVIDER=local`);
+* an admin/clinician Expansion dashboard tab and an admin document-upload form.
+
+ICMR and MoHFW material could not be acquired; see `docs/research/SOURCE_ACCESS_AND_LICENSING.md`. Measured results
+are in `docs/evaluation/ADVANCED_MEDICAL_RAG_EVALUATION.md` and `docs/evaluation/GENERATED_LLM_EVALUATION.md`.
+Architecture: `docs/architecture/PHASE8B_KNOWLEDGE_EXPANSION.md`.
+
 ### Clinical rules and interpretation (PR 4)
 
 ```bash
@@ -306,7 +333,8 @@ medibot/
 ├── templates/labs.html, static/js/labs.js   minimal lab review page (/labs)
 ├── templates/knowledge.html, static/js/knowledge.js   cited Q&A demo (/knowledge)
 ├── templates/knowledge_admin.html, static/js/knowledge_admin.js   knowledge admin/clinician dashboard (/knowledge/admin)
-├── knowledge/                  PR 8 evidence register (manifests/), acquired corpus (corpus/), evaluation sets (evaluation/)
+├── knowledge/                  PR 8/8B evidence register (manifests/), acquired corpus (corpus/), evaluation sets
+│                               (evaluation/), gap backlog (backlog/), clinical review packages (review/)
 ├── static/diagrams/            original heart diagrams (CC0, pending clinical review)
 ├── samples/rag_eval/           synthetic RAG evaluation questions
 ├── samples/lab_reports/        synthetic sample reports + labels

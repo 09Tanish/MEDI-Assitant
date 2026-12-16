@@ -238,6 +238,8 @@ def _knowledge_config(cfg: dict, db_path: str | None) -> None:
             cfg[key] = env(var)
     cfg["KNOWLEDGE_CHROMA_PORT"] = _env_int("PREVENTVITAL_CHROMA_PORT", cfg["KNOWLEDGE_CHROMA_PORT"])
     cfg["KNOWLEDGE_TOP_K"] = _env_int("PREVENTVITAL_KNOWLEDGE_TOP_K", cfg["KNOWLEDGE_TOP_K"])
+    cfg["KNOWLEDGE_LLM_MAX_NEW_TOKENS"] = _env_int(
+        "PREVENTVITAL_KNOWLEDGE_LLM_MAX_NEW_TOKENS", cfg["KNOWLEDGE_LLM_MAX_NEW_TOKENS"])
     mode = env("PREVENTVITAL_KNOWLEDGE_DEFAULT_MODE")
     if mode:
         if mode not in ("hybrid", "lexical", "semantic", "topic"):

@@ -1,0 +1,2968 @@
+{
+ "specialty": "endocrinology",
+ "categories": [
+  "diabetes",
+  "endocrine"
+ ],
+ "review_status": "pending_review",
+ "reviewer": null,
+ "sources": [
+  {
+   "doc_key": "cdc/diabetes-about",
+   "source_id": "cdc_diabetes_about",
+   "title": "Diabetes Basics",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/diabetes/about/index.html",
+   "publication_date": "2026-01-01",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Diabetes Basics",
+     "text": "Español\nDiabetes is a chronic (long-lasting) health condition that affects how your body turns food into energy.\nThere are three main types of diabetes: type 1, type 2, and gestational diabetes (diabetes while pregnant)."
+    },
+    {
+     "section": "Overview",
+     "text": "Your body breaks down most of the food you eat into sugar (glucose) and releases it into your bloodstream. When your blood sugar goes up, it signals your pancreas to release insulin. Insulin acts like a key to let the blood sugar into your body's cells for use as energy.\nWith diabetes, your body doesn't make enough insulin or can't use it as well as it should. When there isn't enough insulin or cells stop responding …"
+    },
+    {
+     "section": "DSMES Services",
+     "text": "Ask your doctor to recommend a diabetes educator. You can also search the Find a DSMES Program for a list of educators in your community."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/diabetes-about-about-type-1-diabetes",
+   "source_id": "cdc_diabetes_about_about_type_1_diabetes",
+   "title": "Type 1 Diabetes",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/diabetes/about/about-type-1-diabetes.html",
+   "publication_date": "2026-09-11",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "type_1_diabetes"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Type 1 Diabetes",
+     "text": "Español\nWith type 1 diabetes, your pancreas doesn't make insulin or makes very little insulin.\nPeople with type 1 diabetes need to take insulin every day.\nCurrently, type 1 diabetes can't be prevented, but it can be treated effectively."
+    },
+    {
+     "section": "What is type 1 diabetes?",
+     "text": "If you have type 1 diabetes, your pancreas doesn't make insulin or makes very little insulin. Insulin helps blood sugar enter the cells in your body for use as energy.\nWithout insulin, blood sugar can't get into cells and builds up in the bloodstream. High blood sugar is damaging to the body and causes many of the symptoms and complications of diabetes.\nType 1 diabetes was once called insulin-dependent or juvenile di…"
+    },
+    {
+     "section": "Signs and symptoms",
+     "text": "People with type 1 diabetes in its early stages don't have any symptoms. As type 1 progresses, symptoms can appear suddenly, in just a few weeks or months, and can be severe.\nSome type 1 diabetes symptoms are similar to symptoms of other health conditions. Don't guess! If you think you could have type 1 diabetes, see your doctor to get your blood sugar tested. Untreated diabetes can lead to very serious—even fatal—he…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/diabetes-about-about-type-2-diabetes",
+   "source_id": "cdc_diabetes_about_about_type_2_diabetes",
+   "title": "Type 2 Diabetes",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "type_2_diabetes"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Type 2 Diabetes",
+     "text": "Español\nAbout 1 in 8 Americans has diabetes; most have type 2.\nMore children, teens, and young adults are developing type 2 diabetes than in the past.\nType 2 diabetes can be prevented or delayed with lifestyle changes."
+    },
+    {
+     "section": "Overview",
+     "text": "More than 40 million Americans have diabetes (about 1 in 8), and about 90% to 95% of them have type 2 diabetes. Type 2 diabetes most often develops in people 45 or older, but more and more children, teens, and young adults are also developing it."
+    },
+    {
+     "section": "Symptoms",
+     "text": "Type 2 diabetes symptoms often develop over several years and can go on for a long time without being noticed. Sometimes there aren't any noticeable symptoms at all."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/diabetes-about-gestational-diabetes",
+   "source_id": "cdc_diabetes_about_gestational_diabetes",
+   "title": "Gestational Diabetes",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/diabetes/about/gestational-diabetes.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "pregnancy"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "gestational_diabetes",
+    "pregnancy"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Español"
+    },
+    {
+     "section": "Gestational Diabetes",
+     "text": "Gestational diabetes can develop during pregnancy in women who don't already have diabetes.\nIt usually develops around the 24th week of pregnancy.\nGestational diabetes may not cause symptoms, so testing for it between 24 and 28 weeks is important."
+    },
+    {
+     "section": "Overview",
+     "text": "Gestational diabetes can develop during pregnancy in women who don't already have diabetes. Every year, 5% to 9% of U.S. pregnancies are affected by gestational diabetes. Managing gestational diabetes can help make sure you have a healthy pregnancy and a healthy baby."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/diabetes-about-low-blood-sugar-hypoglycemia",
+   "source_id": "cdc_diabetes_about_low_blood_sugar_hypoglycemia",
+   "title": "Low Blood Sugar (Hypoglycemia)",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/diabetes/about/low-blood-sugar-hypoglycemia.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hypoglycemia"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Español"
+    },
+    {
+     "section": "Low Blood Sugar (Hypoglycemia)",
+     "text": "Low blood sugar can be dangerous if left untreated.\nBlood sugar below 70 mg/dL is considered low.\nLow blood sugar is especially common in people with type 1 diabetes."
+    },
+    {
+     "section": "Overview",
+     "text": "Blood sugar levels change often during the day. When they drop below 70 mg/dL, this is called having low blood sugar.\nAt this level, you need to take action to bring it back up. Low blood sugar is especially common in people with type 1 diabetes.\nKnowing how to spot low blood sugar is important because it can be dangerous if left untreated. Read more about what causes low blood sugar and common symptoms."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/diabetes-diabetes-complications-diabetes-and-your-heart",
+   "source_id": "cdc_diabetes_diabetes_complications_diabetes_and_your_heart",
+   "title": "Diabetes and Your Heart",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/diabetes/diabetes-complications/diabetes-and-your-heart.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes_cardiovascular",
+    "heart_disease"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Español"
+    },
+    {
+     "section": "Diabetes and Your Heart",
+     "text": "People with diabetes have twice the risk for heart disease.\nThe longer you have diabetes, the higher your risk of heart disease.\nYou can improve your heart health by changing certain lifestyle habits."
+    },
+    {
+     "section": "What is heart disease?",
+     "text": "Heart disease includes several kinds of problems that affect your heart. \"Cardiovascular disease\" is similar but includes all types of heart disease, stroke, and blood vessel disease. The most common type of heart disease is coronary artery disease, which affects blood flow to the heart.\nCoronary artery disease is caused by the buildup of plaque in blood vessels that supply oxygen and blood to the heart. Plaque is ma…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/diabetes-diabetes-testing-prediabetes-a1c-test",
+   "source_id": "cdc_diabetes_diabetes_testing_prediabetes_a1c_test",
+   "title": "A1C Test for Diabetes and Prediabetes",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/diabetes/diabetes-testing/prediabetes-a1c-test.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hba1c",
+    "prediabetes",
+    "diabetes"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Español"
+    },
+    {
+     "section": "A1C Test for Diabetes and Prediabetes",
+     "text": "The A1C test—also known as the hemoglobin A1C or HbA1c test—is a simple blood test.\nYour A1C is used to diagnose prediabetes and diabetes, and monitor your progress.\nFind out more about the test, and your A1C goals."
+    },
+    {
+     "section": "What does the A1C test measure?",
+     "text": "When you check your blood sugar at home, it's a snapshot of a single point in time. But your blood sugar constantly changes, so this doesn't give you a complete picture. The A1C test measures your average blood sugar levels over the past 3 months.\nWhen sugar enters your bloodstream, it attaches to hemoglobin, a protein in your red blood cells. Everybody has some sugar attached to their hemoglobin, but people with hig…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/diabetes-prevention-type-2-prediabetes-prevent-type-2",
+   "source_id": "cdc_diabetes_prevention_type_2_prediabetes_prevent_type_2",
+   "title": "Prediabetes – Your Chance to Prevent Type 2 Diabetes",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/diabetes/prevention-type-2/prediabetes-prevent-type-2.html",
+   "publication_date": "2023-11-30",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "prediabetes",
+    "type_2_diabetes"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Prediabetes – Your Chance to Prevent Type 2 Diabetes",
+     "text": "Español\nMore than 2 in 5 American adults have prediabetes.\nPrediabetes raises the risk of type 2 diabetes and other health problems.\nMaking lifestyle changes can cut your risk of type 2 diabetes in half."
+    },
+    {
+     "section": "What is prediabetes?",
+     "text": "With prediabetes, blood sugar levels are higher than normal but not high enough for a type 2 diabetes diagnosis.\nPrediabetes is a serious health condition that increases your risk of developing type 2 diabetes, heart disease, and stroke.\nThe good news? If you have prediabetes, the CDC-led National Diabetes Prevention Program lifestyle change program can help. When you join, you'll learn to make lifestyle changes that…"
+    },
+    {
+     "section": "Prediabetes Test",
+     "text": "Could you have prediabetes?\nTake the Risk Test"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/adrenalglanddisorders",
+   "source_id": "medlineplus_topic_adrenalglanddisorders",
+   "title": "Adrenal Gland Disorders",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/adrenalglanddisorders.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "adrenal_disorders"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What are adrenal glands?",
+     "text": "Your adrenal glands are two small organs that sit on top of each kidney. The adrenal glands make different types of hormones you need to stay alive and healthy. Hormones are chemicals that travel in your bloodstream and control how different parts of your body work.\nThe adrenal glands make the hormones cortisol, aldosterone, adrenaline, and noradrenaline. They also make hormones that your body uses to make sex hormon…"
+    },
+    {
+     "section": "What are adrenal gland disorders?",
+     "text": "When you have an adrenal gland disorder, your body makes too much or too little of one or more hormones. The symptoms depend on the type of problem you have and how much it affects the hormone levels in your body.\nThere are many types of adrenal gland disorders, including:\nAddison Disease - a condition in which the adrenal glands don't make enough cortisol\nCushing Syndrome - a condition caused by too much cortisol in…"
+    },
+    {
+     "section": "What causes adrenal gland disorders?",
+     "text": "The cause of adrenal gland disorders depends on the type of disorder you have. Causes can include:\nMedicines such as steroids.\nA problem in another gland, such as the pituitary gland. The pituitary gland releases hormones that affect how the adrenal glands work.\nChanges in genes (mutations). These changes can cause the adrenal glands to make too much or too little of one or more hormones.\nInfections.\nIn many cases th…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/diabetes",
+   "source_id": "medlineplus_topic_diabetes",
+   "title": "Diabetes",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabetes.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is diabetes?",
+     "text": "Diabetes, also known as diabetes mellitus, is a disease in which your blood glucose, or blood sugar, levels are too high. Glucose is your body's main source of energy. Your body can make glucose, but it also comes from the food you eat. Insulin is a hormone made by your pancreas. Insulin helps move glucose from your bloodstream into your cells, where it can be used for energy.\nIf you have diabetes, your body can't ma…"
+    },
+    {
+     "section": "What are the types of diabetes?",
+     "text": "There are different types of diabetes:\nType 1 diabetes. If you have type 1 diabetes, your body makes little or no insulin. It happens when your immune system attacks and destroys the cells that produce insulin.\nType 2 diabetes. This is the most common form of diabetes. If you have type 2 diabetes, your body may still be able to make insulin, but your cells don't respond well to insulin. They can't easily take up enou…"
+    },
+    {
+     "section": "What causes diabetes?",
+     "text": "The different types of diabetes have different causes:\nResearchers think type 1 diabetes is caused by genes and factors in the environment that might trigger the disease.\nType 2 diabetes is caused by several factors, including lifestyle factors and genes. The lifestyle factors include not being physically active and being overweight or having obesity.\nResearchers think gestational diabetes is caused by the hormonal c…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/diabetesandkidneydisease",
+   "source_id": "medlineplus_topic_diabetesandkidneydisease",
+   "title": "Diabetes and Kidney Disease",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabetesandkidneydisease.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetic_kidney_disease",
+    "chronic_kidney_disease",
+    "diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is diabetes?",
+     "text": "Diabetes is a disease in which your blood glucose, or blood sugar, levels are too high. Glucose comes from foods you eat. The cells of your body need glucose for energy. A hormone called insulin helps the glucose get into your cells.\nWith type 1 diabetes, your body doesn't make insulin. With type 2 diabetes, your body doesn't make or use insulin well. Without enough insulin, glucose builds up in your blood and causes…"
+    },
+    {
+     "section": "How does diabetes affect your kidneys?",
+     "text": "You have two kidneys, each about the size of your fist. They remove waste and extra fluids from your blood. The waste and extra fluid leave your body as urine (pee). Over time, high blood glucose levels from diabetes can damage the blood vessels in your kidneys. Many people with diabetes also have high blood pressure, which can also damage the kidneys. When your kidneys are damaged, they can't filter blood like they …"
+    },
+    {
+     "section": "Who is more likely to develop kidney disease from diabetes?",
+     "text": "If you have diabetes, you are more likely to get kidney disease if you:\nHave had diabetes for a long time\nHave high blood glucose and/or blood pressure levels\nSmoke\nHave obesity\nHave an inactive lifestyle\nHave heart disease\nHave a family history of kidney failure"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/diabetesandpregnancy",
+   "source_id": "medlineplus_topic_diabetesandpregnancy",
+   "title": "Diabetes and Pregnancy",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabetesandpregnancy.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "pregnancy"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "gestational_diabetes",
+    "diabetes",
+    "pregnancy"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is diabetes?",
+     "text": "If you have diabetes, your blood glucose, or blood sugar, levels are too high. Glucose comes from the foods you eat. A hormone called insulin helps the glucose get into your cells to give them energy. With type 1 diabetes, your body does not make insulin. With type 2 diabetes, your body does not make or use insulin well. Without enough insulin, the glucose stays in your blood."
+    },
+    {
+     "section": "What is gestational diabetes?",
+     "text": "Some people already have diabetes before they get pregnant. But others may develop diabetes during pregnancy. This type of diabetes is called gestational diabetes. It usually develops around the 24th week of pregnancy. It happens when your body can't make the extra insulin it needs during pregnancy. Researchers think gestational diabetes is caused by the hormonal changes of pregnancy, along with genetic and lifestyle…"
+    },
+    {
+     "section": "Who is more likely to develop gestational diabetes?",
+     "text": "Anyone who is pregnant could develop gestational diabetes. But you are more likely to develop it if you:\nAre overweight or have obesity\nHave a family history of diabetes\nHad gestational diabetes in a previous pregnancy\nHave given birth to a baby weighing 9 pounds or more\nHave polycystic ovary syndrome (PCOS)\nAre African American, Hispanic/Latino, American Indian, Alaska Native, Native Hawaiian, or Pacific Islander pe…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/diabetescomplications",
+   "source_id": "medlineplus_topic_diabetescomplications",
+   "title": "Diabetes Complications",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabetescomplications.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes_complications",
+    "diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is diabetes?",
+     "text": "If you have diabetes, your blood glucose, or blood sugar, levels are too high. Glucose comes from the foods you eat. A hormone called insulin helps the glucose get into your cells to give them energy.\nWith type 1 diabetes, your body does not make insulin. With type 2 diabetes, your body does not make or use insulin well. Without enough insulin, the glucose stays in your blood."
+    },
+    {
+     "section": "What health problems can diabetes cause?",
+     "text": "Over time, having too much glucose in your blood can cause complications, including:\nEye disease, due to changes in fluid levels, swelling in the tissues, and damage to the blood vessels in the eyes.\nFoot problems, caused by damage to the nerves and reduced blood flow to your feet.\nGum disease and other dental problems, because a high amount of glucose in your saliva helps harmful bacteria grow in your mouth. The bac…"
+    },
+    {
+     "section": "What other problems can people with diabetes have?",
+     "text": "If you have diabetes, you need to watch out for blood glucose levels that are too high (hyperglycemia) or too low for you (hypoglycemia). These can happen quickly and can become dangerous. Some of the causes include having another illness or infection and certain medicines. They can also happen if you don't get the right amount of diabetes medicines. To try to prevent these problems, make sure to take your diabetes m…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/diabetesinchildrenandteens",
+   "source_id": "medlineplus_topic_diabetesinchildrenandteens",
+   "title": "Diabetes in Children and Teens",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabetesinchildrenandteens.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Until recently, the common type of diabetes in children and teens was type 1. It was called juvenile diabetes. With Type 1 diabetes, the pancreas does not make insulin. Insulin is a hormone that helps glucose,or sugar, get into your cells to give them energy. Without insulin, too much sugar stays in the blood.\nNow younger people are also getting type 2 diabetes. Type 2 diabetes used to be called adult-onset diabetes.…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/diabetestype1",
+   "source_id": "medlineplus_topic_diabetestype1",
+   "title": "Diabetes Type 1",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabetestype1.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "type_1_diabetes",
+    "diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is type 1 diabetes?",
+     "text": "Diabetes means your blood glucose, also called blood sugar, is too high. With type 1 diabetes, your body makes little or no insulin. Insulin is a hormone from your pancreas that helps glucose move from your body into your cells, where it is used for energy. Your body can make glucose, but it also comes from the food you eat. Without insulin, too much glucose stays in your blood.\nOver time, high blood glucose can lead…"
+    },
+    {
+     "section": "What causes type 1 diabetes?",
+     "text": "Type 1 diabetes is an autoimmune disease. Your immune system mistakenly attacks the cells in your pancreas that make insulin. Researchers don't yet know exactly why this happens. Genes and environmental factors may play a role in triggering the disease."
+    },
+    {
+     "section": "Who is more likely to develop type 1 diabetes?",
+     "text": "Type 1 diabetes often begins in children and young adults, but it can appear at any age. Having a parent or sibling with type 1 diabetes may increase your chance of developing it."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/diabetestype2",
+   "source_id": "medlineplus_topic_diabetestype2",
+   "title": "Diabetes Type 2",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabetestype2.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "type_2_diabetes",
+    "diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is type 2 diabetes?",
+     "text": "Type 2 diabetes is a disease in which your blood glucose, or blood sugar, levels are too high. Glucose is your main source of energy. It comes from the foods you eat. A hormone called insulin helps the glucose get into your cells to give them energy. If you have diabetes, your body doesn't make enough insulin or doesn't use insulin well. The glucose then stays in your blood and not enough goes into your cells.\nOver t…"
+    },
+    {
+     "section": "What causes type 2 diabetes?",
+     "text": "Type 2 diabetes may be caused by a combination of factors:\nBeing overweight or having obesity\nNot being physically active\nGenetics and family history\nType 2 diabetes usually starts with insulin resistance. This is a condition in which your cells don't respond normally to insulin. As a result, your body needs more insulin to help the glucose enter your cells. At first, your body makes more insulin to try to get cells …"
+    },
+    {
+     "section": "Who is at risk for type 2 diabetes?",
+     "text": "You are at higher risk of developing type 2 diabetes if you:\nAre over age 45. Children, teenagers, and younger adults can get type 2 diabetes, but it is more common in middle-aged and older people.\nHave prediabetes, which means that your blood glucose is high for you but not high enough to be called diabetes\nHad diabetes in pregnancy or gave birth to a baby weighing 9 pounds or more.\nHave a family history of diabetes…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/diabeticeyeproblems",
+   "source_id": "medlineplus_topic_diabeticeyeproblems",
+   "title": "Diabetic Eye Problems",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabeticeyeproblems.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetic_retinopathy",
+    "diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is diabetes?",
+     "text": "Diabetes is a disease in which your blood glucose, or blood sugar, levels are too high. Glucose comes from foods you eat. The cells of your body need glucose for energy. A hormone called insulin helps the glucose get into your cells.\nWith type 1 diabetes, your body doesn't make insulin. With type 2 diabetes, your body doesn't make or use insulin well. Without enough insulin, glucose builds up in your blood and causes…"
+    },
+    {
+     "section": "What eye problems can diabetes cause?",
+     "text": "Over time, high blood glucose may damage the blood vessels and lenses in your eyes. This can lead to serious diabetic eye problems which can harm your vision and sometimes cause blindness. Some common diabetic eye problems include:\nDiabetic retinopathy, which is the leading cause of blindness in American adults. It affects blood vessels in the retina (the light-sensitive layer of tissue in the back of your eye). The …"
+    },
+    {
+     "section": "Who is more likely to develop diabetic eye problems?",
+     "text": "Anyone with diabetes can develop diabetic eye disease. But your risk of developing it is higher if you have diabetes and:\nHave had diabetes for a long time\nDon't have good control over your high blood glucose or high blood pressure\nAre pregnant\nHave high blood cholesterol\nSmoke tobacco"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/diabeticheartdisease",
+   "source_id": "medlineplus_topic_diabeticheartdisease",
+   "title": "Diabetic Heart Disease",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabeticheartdisease.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes_cardiovascular",
+    "diabetes",
+    "heart_disease"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is diabetes?",
+     "text": "Diabetes is a disease in which your blood glucose, or blood sugar, levels are too high. Glucose comes from foods you eat. The cells of your body need glucose for energy. A hormone called insulin helps the glucose get into your cells.\nWith type 1 diabetes, your body doesn't make insulin. With type 2 diabetes, your body doesn't make or use insulin well. Without enough insulin, glucose builds up in your blood and causes…"
+    },
+    {
+     "section": "What is diabetic heart disease?",
+     "text": "Diabetic heart disease is a term for heart disease in people who have diabetes. If you have diabetes, you are much more likely to develop heart disease or have a stroke than people who don't have diabetes. And you may start having these problems at a younger age.\nOver time, the effects of high blood sugar from diabetes can include damage to the blood vessels and nerves in your heart. This damage increases your chance…"
+    },
+    {
+     "section": "Who is more likely to develop diabetic heart disease?",
+     "text": "Diabetes puts you at serious risk for heart disease. It also makes you more likely to develop other conditions that raise your risk even more, including:\nHigh blood pressure\nHigh blood levels of LDL \"bad\" cholesterol\nHigh triglycerides (a type of fat in your blood) with low blood levels of HDL \"good\" cholesterol\nYour risk for heart disease is also higher if you\nAre male\nSmoke\nHave obesity\nHave too much belly fat arou…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/diabeticnerveproblems",
+   "source_id": "medlineplus_topic_diabeticnerveproblems",
+   "title": "Diabetic Nerve Problems",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/diabeticnerveproblems.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetic_neuropathy",
+    "diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "If you have diabetes, your blood glucose, or blood sugar, levels are too high. Over time, this can damage the covering on your nerves or the blood vessels that bring oxygen to your nerves. Damaged nerves may stop sending messages, or may send messages slowly or at the wrong times.\nThis damage is called diabetic neuropathy. Over half of people with diabetes get it. Symptoms may include:\nNumbness in your hands, legs, o…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/hormones",
+   "source_id": "medlineplus_topic_hormones",
+   "title": "Hormones",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/hormones.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hormones"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Hormones are your body's chemical messengers. They travel in your bloodstream to tissues or organs. They work slowly, over time, and affect many different processes, including:\nGrowth and development\nMetabolism - how your body gets energy from the foods you eat\nSexual function\nReproduction\nMood\nEndocrine glands, which are special groups of cells, make hormones. The major endocrine glands are the pituitary, pineal, th…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/hyperglycemia",
+   "source_id": "medlineplus_topic_hyperglycemia",
+   "title": "Hyperglycemia",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/hyperglycemia.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hyperglycemia",
+    "diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is blood glucose?",
+     "text": "Blood glucose, or blood sugar, is the main sugar found in your blood. It is your body's primary source of energy. It comes from the food you eat. Your body breaks down most of that food into glucose and releases it into your bloodstream. When your blood glucose goes up, it signals your pancreas to release insulin. Insulin is a hormone that helps the glucose get into your cells to be used for energy.\nFor people with d…"
+    },
+    {
+     "section": "What is hyperglycemia?",
+     "text": "Hyperglycemia means high blood glucose. It most often affects people who have diabetes. When you have diabetes, your body doesn't make enough insulin or can't use it the right way. Too much glucose stays in your blood and doesn't reach your cells."
+    },
+    {
+     "section": "What causes hyperglycemia?",
+     "text": "A key part of managing diabetes is controlling your blood glucose levels. To do this, you need to follow a diabetes meal plan and get regular physical activity. You might also need to take diabetes medicines. You have to balance all of these to keep your blood glucose at the right levels. But if you eat too much food or the wrong foods, don't take your medicines correctly, or don't get physical activity, you can get …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/hyperthyroidism",
+   "source_id": "medlineplus_topic_hyperthyroidism",
+   "title": "Hyperthyroidism",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/hyperthyroidism.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hyperthyroidism",
+    "thyroid"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is hyperthyroidism?",
+     "text": "Hyperthyroidism, or overactive thyroid, happens when your thyroid gland makes more thyroid hormones than your body needs.\nYour thyroid is a small, butterfly-shaped gland in the front of your neck. It makes hormones that control the way the body uses energy. These hormones affect nearly every organ in your body and control many of your body's most important functions. For example, they affect your breathing, heart rat…"
+    },
+    {
+     "section": "What causes hyperthyroidism?",
+     "text": "Hyperthyroidism has several causes. They include:\nGraves' disease, an autoimmune disorder in which your immune system attacks your thyroid and causes it to make too much hormone. This is the most common cause.\nThyroid nodules, which are growths on your thyroid. They are usually benign (not cancer). But they may become overactive and make too much thyroid hormone. Thyroid nodules are more common in older adults.\nThyro…"
+    },
+    {
+     "section": "Who is at risk for hyperthyroidism?",
+     "text": "You are at higher risk for hyperthyroidism if you:\nAre a woman\nAre older than age 60\nHave been pregnant or had a baby within the past 6 months\nHave had thyroid surgery or a thyroid problem, such as goiter\nHave a family history of thyroid disease\nHave pernicious anemia, in which the body cannot make enough healthy red blood cells because it does not have enough vitamin B12\nHave type 1 diabetes or primary adrenal insuf…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/hypoglycemia",
+   "source_id": "medlineplus_topic_hypoglycemia",
+   "title": "Hypoglycemia",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/hypoglycemia.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hypoglycemia",
+    "diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is blood glucose?",
+     "text": "Blood glucose, or blood sugar, is the main sugar found in your blood. It is your body's primary source of energy. It comes from the food you eat. Your body breaks down most of that food into glucose and releases it into your bloodstream. When your blood glucose goes up, it signals your pancreas to release insulin. Insulin is a hormone that helps the glucose get into your cells to be used for energy.\nFor people with d…"
+    },
+    {
+     "section": "What is hypoglycemia?",
+     "text": "Hypoglycemia means low glucose. It happens when the level of glucose in your blood drops below what is healthy for you:\nFor many people with diabetes, this means a blood glucose level lower than 70 mg/dL. Your number might be different, so check with your health care team to find out what blood glucose level is too low for you.\nFor people who don't have diabetes, hypoglycemia is typically a blood glucose level lower …"
+    },
+    {
+     "section": "What causes hypoglycemia?",
+     "text": "Hypoglycemia is common in people who have diabetes type 1 or who have diabetes type 2 and take insulin or other diabetes medicines. It can happen:\nAs a side effect of insulin or some other medicines that help your pancreas release insulin into your blood. These medicines can lower your blood glucose level.\nIf you don't eat or drink enough carbohydrates (carbs). Carbs are the main source of glucose for your body.\nIf y…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/hypothyroidism",
+   "source_id": "medlineplus_topic_hypothyroidism",
+   "title": "Hypothyroidism",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/hypothyroidism.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hypothyroidism",
+    "thyroid"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is hypothyroidism?",
+     "text": "Hypothyroidism, or underactive thyroid, happens when your thyroid gland doesn't make enough thyroid hormones to meet your body's needs.\nYour thyroid is a small, butterfly-shaped gland in the front of your neck. It makes hormones that control the way the body uses energy. These hormones affect nearly every organ in your body and control many of your body's most important functions. For example, they affect your breath…"
+    },
+    {
+     "section": "What causes hypothyroidism?",
+     "text": "Hypothyroidism has several causes. They include:\nHashimoto's disease, an autoimmune disorder where your immune system attacks your thyroid. This is the most common cause.\nThyroiditis, inflammation of the thyroid\nCongenital hypothyroidism, hypothyroidism that is present at birth\nSurgical removal of part or all of the thyroid\nRadiation treatment of the thyroid\nCertain medicines\nIn rare cases, a pituitary disease or too…"
+    },
+    {
+     "section": "Who is at risk for hypothyroidism?",
+     "text": "You are at higher risk for hypothyroidism if you:\nAre a woman\nAre older than age 60\nHave had a thyroid problem before, such as a goiter\nHave had surgery to correct a thyroid problem\nHave received radiation treatment to the thyroid, neck, or chest\nHave a family history of thyroid disease\nWere pregnant or had a baby in the past 6 months\nHave Turner syndrome, a genetic disorder that affects females\nHave pernicious anemi…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/metabolicsyndrome",
+   "source_id": "medlineplus_topic_metabolicsyndrome",
+   "title": "Metabolic Syndrome",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/metabolicsyndrome.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "metabolic_syndrome",
+    "insulin_resistance"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is metabolic syndrome?",
+     "text": "Metabolic syndrome is the name for a group of risk factors for heart disease, diabetes, and other health problems. You can have just one risk factor, but people often have several of them together. When you have at least three of them, it is called metabolic syndrome. These risk factors include:\nA large waistline, also called abdominal obesity or \"having an apple shape.\" Too much fat around the stomach is a greater r…"
+    },
+    {
+     "section": "What causes metabolic syndrome?",
+     "text": "Metabolic syndrome has several causes that act together:\nOverweight and obesity\nAn inactive lifestyle\nInsulin resistance, a condition in which the body can't use insulin properly. Insulin is a hormone that helps move blood sugar into your cells to give them energy. Insulin resistance can lead to high blood sugar levels.\nAge - your risk goes up as get older\nGenetics - ethnicity and family history\nPeople who have metab…"
+    },
+    {
+     "section": "Who is at risk for metabolic syndrome?",
+     "text": "The most important risk factors for metabolic syndrome are:\nAbdominal obesity (a large waistline)\nAn inactive lifestyle\nInsulin resistance\nThere are certain groups of people who have an increased risk of metabolic syndrome:\nSome racial and ethnic groups. Mexican Americans have the highest rate of metabolic syndrome, followed by White and Black people.\nPeople who have diabetes\nPeople who have a sibling or parent who h…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/pituitarydisorders",
+   "source_id": "medlineplus_topic_pituitarydisorders",
+   "title": "Pituitary Disorders",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/pituitarydisorders.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "pituitary_disorders"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Your pituitary gland is a pea-sized gland at the base of your brain. The pituitary is the \"master control gland\" - it makes hormones that affect growth and the functions of other glands in the body.\nWith pituitary disorders, you often have too much or too little of one of your hormones. Injuries can cause pituitary disorders, but the most common cause is a pituitary tumor."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/polycysticovarysyndrome",
+   "source_id": "medlineplus_topic_polycysticovarysyndrome",
+   "title": "Polycystic Ovary Syndrome",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/polycysticovarysyndrome.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "pcos"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is polycystic ovary syndrome (PCOS)?",
+     "text": "Polycystic ovary syndrome (PCOS), also known as polyendocrine metabolic ovary syndrome (PMOS), is the name of a hormonal disorder. PCOS affects the ovaries, as well as many other parts of the body.\nIf you have PCOS, you usually have at least two of these problems:\nNot ovulating. Normally, your ovaries make the egg that is released each month as part of a healthy menstrual cycle. This is called ovulation. But with PCO…"
+    },
+    {
+     "section": "What causes polycystic ovary syndrome (PCOS)?",
+     "text": "The exact cause of PCOS is unknown. Research has shown that different factors may play a role, including:\nGenetics. PCOS tends to run in families.\nImbalances in androgen levels.\nInsulin resistance. This is a condition in which your body can't use insulin properly. Insulin is a hormone that helps move blood glucose (also called blood sugar) into your cells to give them energy. Insulin resistance can lead to high blood…"
+    },
+    {
+     "section": "What are the symptoms of polycystic ovary syndrome (PCOS)?",
+     "text": "PCOS often develops as young as age 11 or 12, around the time of your first period. But you can develop it later.\nThe symptoms can vary from person to person. Some women have few or even no symptoms. They may not realize they have PCOS until they have trouble getting pregnant. Other women may have more severe symptoms.\nThe symptoms of PCOS may include:\nIrregular or missed menstrual periods.\nToo much hair on the face,…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/prediabetes",
+   "source_id": "medlineplus_topic_prediabetes",
+   "title": "Prediabetes",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/prediabetes.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "prediabetes",
+    "diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is prediabetes?",
+     "text": "Prediabetes means that your blood glucose, or blood sugar, levels are higher than normal but not high enough to be called diabetes. Glucose comes from the foods you eat. Too much glucose in your blood can damage your body over time.\nIf you have prediabetes, you are more likely to develop type 2 diabetes, heart disease, and stroke. But if you make some lifestyle changes now, you may be able to delay or prevent type 2 …"
+    },
+    {
+     "section": "What causes prediabetes?",
+     "text": "Prediabetes usually happens when your body has a problem with insulin. Insulin is a hormone that helps the glucose get into your cells to give them energy. A problem with insulin could be:\nInsulin resistance, a condition in which the body can't use its insulin properly. It makes it hard for your cells to get glucose from your blood. This can cause your blood sugar levels to rise.\nYour body can't make enough insulin t…"
+    },
+    {
+     "section": "Who is at risk for prediabetes?",
+     "text": "About 1 out of every 3 adults has prediabetes. It is more common in people who:\nAre overweight or have obesity\nAre age 45 or older\nHave a parent, brother, or sister with diabetes\nAre African American, Alaska Native, American Indian, Asian American, Hispanic/Latino, Native Hawaiian, or Pacific Islander American\nAre not physically active\nHave health conditions such as high blood pressure and high cholesterol\nHave had g…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "medlineplus/topic/thyroiddiseases",
+   "source_id": "medlineplus_topic_thyroiddiseases",
+   "title": "Thyroid Diseases",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/thyroiddiseases.html",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "thyroid"
+   ],
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Your thyroid is a small, butterfly-shaped gland in the front of your neck. It makes hormones that control the way the body uses energy. These hormones affect nearly every organ in your body and control many of your body's most important functions. For example, they affect your breathing, heart rate, weight, digestion, and moods.\nThyroid diseases cause your thyroid to make either too much or too little of the hormones…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/metabolic-syndrome",
+   "source_id": "nhlbi_metabolic_syndrome",
+   "title": "Metabolic Syndrome: What Is Metabolic Syndrome?",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/metabolic-syndrome",
+   "publication_date": "2022-05-18",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "metabolic_syndrome"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is Metabolic Syndrome?",
+     "text": "Metabolic syndrome is a group of conditions that together raise your risk of coronary heart disease, diabetes, stroke, and other serious health problems. Metabolic syndrome is also called insulin resistance syndrome.\nYou may have metabolic syndrome if you have three or more of the following conditions.\nA large waistline: This is also called abdominal obesity or \"having an apple shape.\" Extra fat in your stomach area …"
+    },
+    {
+     "section": "What is High Blood Pressure?",
+     "text": "Learn about what blood pressure is, why it’s important to control it, and steps you can take to manage it.\nView the fact sheet\nLearn about the importance of a healthy diet and exercise at our Aim for a Healthy Weight page."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/metabolic-syndrome/causes",
+   "source_id": "nhlbi_metabolic_syndrome_causes",
+   "title": "Metabolic Syndrome: Causes and Risk Factors",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/metabolic-syndrome/causes",
+   "publication_date": "2022-05-18",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "metabolic_syndrome"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Causes and Risk Factors",
+     "text": "Metabolic syndrome has several causes, and each affects the other. You can control some of these causes, such as your diet and physical activity levels. Other causes, such as your age and your genes, cannot be controlled."
+    },
+    {
+     "section": "What causes metabolic syndrome?",
+     "text": "A person’s weight is a major cause of metabolic syndrome. Fat cells, especially in your abdomen, can raise your levels of chemicals called free fatty acids. Free fatty acids can raise your levels of other chemicals and Hormone (HOR-moan): Substance made in glands throughout the body. Hormones are released into the blood to travel throughout the body to control other body functions. that affect the way your body contr…"
+    },
+    {
+     "section": "What raises the risk of metabolic syndrome?",
+     "text": "Your risk of metabolic syndrome is affected by some things you can control, such as your lifestyle habits, and some that you cannot control, such as your age or family history."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/metabolic-syndrome/diagnosis",
+   "source_id": "nhlbi_metabolic_syndrome_diagnosis",
+   "title": "Metabolic Syndrome: Diagnosis",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/metabolic-syndrome/diagnosis",
+   "publication_date": "2022-05-18",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "metabolic_syndrome"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Diagnosis",
+     "text": "If you have any risk factors for metabolic syndrome, your healthcare provider will do blood tests to screen for this condition. They may screen for the conditions that make up metabolic syndrome during a routine checkup. Your provider may also measure your waist size, weight, and blood pressure.\nYour provider will diagnose metabolic syndrome based on your medical and family history, a physical exam, and diagnostic te…"
+    },
+    {
+     "section": "Medical history and physical exam",
+     "text": "To diagnose metabolic syndrome, your provider will ask whether you or others in your family have any symptoms or risk factors. They may also ask you about your diet and whether you exercise regularly.\nDuring your physical exam, your provider will measure your waist. You may have abdominal obesity, one of the conditions of metabolic syndrome, if your waist measures more than 40 inches for men and 35 inches for women. …"
+    },
+    {
+     "section": "Diagnostic tests and procedures",
+     "text": "To diagnose metabolic syndrome, your provider will check your blood pressure and do blood tests to measure your blood sugar, cholesterol, and triglyceride levels."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/metabolic-syndrome/living-with",
+   "source_id": "nhlbi_metabolic_syndrome_living_with",
+   "title": "Metabolic Syndrome: Living With",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/metabolic-syndrome/living-with",
+   "publication_date": "2022-05-18",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "metabolic_syndrome"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Living With",
+     "text": "If you have been diagnosed with metabolic syndrome, it is important that you follow your treatment plan. You will need regular follow-up care to manage your condition and prevent complications."
+    },
+    {
+     "section": "What health problems can metabolic syndrome cause?",
+     "text": "Metabolic syndrome can cause plaque buildup (atherosclerosis) and blood clots in your blood vessels. This can slow down or block blood flow to your organs. Also, high blood sugar levels can damage your blood vessels. Having damaged or blocked blood vessels raises your risk of the following heart and blood vessel diseases and other serious conditions:\nCoronary heart disease\nErectile dysfunction\nHeart failure\nLong-term…"
+    },
+    {
+     "section": "Take Diabetes to Heart",
+     "text": "Learn about how to manage diabetes to lower your risk of heart disease.\nView the fact sheet"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/metabolic-syndrome/symptoms",
+   "source_id": "nhlbi_metabolic_syndrome_symptoms",
+   "title": "Metabolic Syndrome: Symptoms",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/metabolic-syndrome/symptoms",
+   "publication_date": "2022-05-18",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "metabolic_syndrome"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Symptoms",
+     "text": "If you have metabolic syndrome, your symptoms will depend on which of the five conditions you have. Some symptoms can be seen, while others are not as obvious. For example, you or your healthcare provider may notice that you have a large waistline. However, high blood pressure, high blood triglycerides, and low HDL cholesterol, or “good” cholesterol, usually do not cause any symptoms.\nHigh blood sugar may cause the f…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhlbi/metabolic-syndrome/treatment",
+   "source_id": "nhlbi_metabolic_syndrome_treatment",
+   "title": "Metabolic Syndrome: Treatment",
+   "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/metabolic-syndrome/treatment",
+   "publication_date": "2022-05-27",
+   "retrieval_date": "2026-12-16",
+   "licence": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "metabolic_syndrome"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Treatment",
+     "text": "The main goals of treating metabolic syndrome are to lower your risk of heart disease and to prevent type 2 diabetes if it hasn’t already developed. If you already have type 2 diabetes, treatment can lower your risk of heart disease by controlling all your risk factors.\nHeart-healthy lifestyle changes are the first line of treatment for metabolic syndrome. You may have to see a dietitian and a physical therapist to h…"
+    },
+    {
+     "section": "Healthy lifestyle changes",
+     "text": "The heart-healthy lifestyle changes listed below can help you control your risk factors and prevent complications. Learn more about each of these lifestyle changes on our Heart-Healthy Living page.\nChoose heart-healthy foods\nHeart-healthy eating may include the DASH (Dietary Approaches to Stop Hypertension) eating plan. A heart-healthy eating plan includes fruits, vegetables, and whole grains and limits saturated fat…"
+    },
+    {
+     "section": "Healthy Eating, Proven Results",
+     "text": "Learn about the DASH eating plan and how it can help prevent heart disease.\nView the fact sheet"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/healthy-living-with-diabetes",
+   "source_id": "niddk_diabetes_overview_healthy_living_with_diabetes",
+   "title": "Healthy Living with Diabetes",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+   "publication_date": "2023-10",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Healthy Living with Diabetes",
+     "text": "On this page:\nHow can I plan what to eat or drink when I have diabetes?\nHow can physical activity help manage my diabetes?\nWhat can I do to reach or maintain a healthy weight?\nShould I quit smoking?\nHow can I take care of my mental health?\nClinical Trials for Healthy Living with Diabetes\nHealthy living is a way to manage diabetes. To have a healthy lifestyle, take steps now to plan healthy meals and snacks, do physic…"
+    },
+    {
+     "section": "How can I plan what to eat or drink when I have diabetes?",
+     "text": "What you choose to eat, how much you eat, and when you eat are parts of a meal plan. Having healthy foods and drinks can help keep your blood glucose, blood pressure, and cholesterol levels in the ranges your health care professional recommends. If you have overweight or obesity, a healthy meal plan—along with regular physical activity, getting enough sleep, and other healthy behaviors—may help you reach and maintain…"
+    },
+    {
+     "section": "Choose healthy foods and drinks",
+     "text": "There is no right or wrong way to choose healthy foods and drinks that may help manage your diabetes. Healthy meal plans for people who have diabetes may include\ndairy or plant-based dairy products\nfruits\nnonstarchy vegetables\nprotein foods\nwhole grains\nTry to choose foods that include nutrients such as vitamins, calcium, fiber, and healthy fats. Also try to choose drinks with little or no added sugar, such as tap or…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/insulin-medicines-treatments",
+   "source_id": "niddk_diabetes_overview_insulin_medicines_treatments",
+   "title": "Insulin, Medicines, & Other Diabetes Treatments",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/insulin-medicines-treatments",
+   "publication_date": "2021-03-25",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Insulin, Medicines, & Other Diabetes Treatments",
+     "text": "On this page:\nWhat medicines might I take for diabetes?\nWhat type of diabetes do I have?\nWhat are the different types of insulin?\nWhat are the different ways to take insulin?\nWhat oral medicines treat type 2 diabetes?\nWhat other injectable medicines treat diabetes?\nWhat should I know about side effects of diabetes medicines?\nWhat questions should I ask about my diabetes medicines?\nDo I have other treatment options fo…"
+    },
+    {
+     "section": "What medicines might I take for diabetes?",
+     "text": "The medicine you take depends on the type of diabetes you have and how well the medicine controls your blood glucose levels, also called blood sugar levels. Other factors, such as any other health conditions you may have, medication costs, your insurance coverage and copays, access to care, and your lifestyle, may affect what diabetes medicine you take."
+    },
+    {
+     "section": "Type 1 diabetes",
+     "text": "If you have type 1 diabetes, you must take insulin because your pancreas does not make it. You will need to take insulin several times during the day, including when you eat and drink, to control your blood glucose level.\nThere are different ways to take insulin. You can use a needle and syringe, an insulin pen, or an insulin pump. An artificial pancreas—also called an automated insulin delivery system—may be another…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/managing-diabetes",
+   "source_id": "niddk_diabetes_overview_managing_diabetes",
+   "title": "Managing Diabetes",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/managing-diabetes",
+   "publication_date": "2023-10",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Managing Diabetes",
+     "text": "On this page:\nWhat are the diabetes ABCs?\nHow can a healthy lifestyle help manage my diabetes?\nWhat types of medicines should I take?\nHow can I check my blood glucose level at home?\nHow can I keep track of my progress?\nWhat special situations should I plan for?\nWho should be on my health care team?\nClinical Trials for Managing Diabetes\nDiabetes can affect almost every part of your body, including your heart, eyes, ki…"
+    },
+    {
+     "section": "What are the diabetes ABCs?",
+     "text": "The diabetes ABCs can help you manage your blood glucose, blood pressure, and cholesterol levels. If you smoke, quitting is also important. Managing your ABCs may lower your chances of having health problems from diabetes, such as a heart attack, stroke, kidney disease, blindness, and foot or leg amputations."
+    },
+    {
+     "section": "A is for the A1C blood glucose test",
+     "text": "The A1C test shows your average blood glucose level over the last 3 months. This test is done at a health care professional’s office or lab. For most people with diabetes, their goal is an A1C level below 7%.1 Your A1C goal may be different if you have other health problems.2 Ask your health care team how often you should have the test and what your goal should be."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/preventing-problems/diabetic-eye-disease",
+   "source_id": "niddk_diabetes_overview_preventing_problems_diabetic_eye_disease",
+   "title": "Diabetic Eye Disease",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+   "publication_date": "2017-05",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes_complications"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Diabetic Eye Disease",
+     "text": "On this page:\nWhat is diabetic eye disease?\nHow does diabetes affect my eyes?\nHow common is diabetic eye disease?\nWho is more likely to develop diabetic eye disease?\nWhat are the symptoms of diabetic eye disease?\nWhen should I see a doctor right away?\nHow do doctors diagnose eye problems from diabetes?\nHow do doctors treat diabetic eye disease?\nWhat can I do to protect my eyes?\nWhat if I already have some vision loss…"
+    },
+    {
+     "section": "What is diabetic eye disease?",
+     "text": "Diabetic eye disease is a group of eye problems that can affect people with diabetes. These conditions include diabetic retinopathy, diabetic macular edema, cataracts, and glaucoma.\nOver time, diabetes can cause damage to your eyes that can lead to poor vision or even blindness. But you can take steps to prevent diabetic eye disease, or keep it from getting worse, by taking care of your diabetes.\nThe best ways to man…"
+    },
+    {
+     "section": "How does diabetes affect my eyes?",
+     "text": "Diabetes affects your eyes when your blood glucose, also called blood sugar, is too high.\nIn the short term, you are not likely to have vision loss from high blood glucose. People sometimes have blurry vision for a few days or weeks when they’re changing their diabetes care plan or medicines. High glucose can change fluid levels or cause swelling in the tissues of your eyes that help you to focus, causing blurred vis…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/preventing-problems/diabetic-kidney-disease",
+   "source_id": "niddk_diabetes_overview_preventing_problems_diabetic_kidney_disease",
+   "title": "Diabetic Kidney Disease",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-kidney-disease",
+   "publication_date": "2017-02",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes_complications"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Diabetic Kidney Disease",
+     "text": "In this section:\nWhat is diabetic kidney disease?\nHow does diabetes cause kidney disease?\nWhat increases my chances of diabetic kidney disease?\nHow can I tell if I have diabetic kidney disease?\nHow can I keep my kidneys healthy if I have diabetes?\nHow can I cope with the stress of managing my diabetes?\nDoes diabetic kidney disease get worse over time?"
+    },
+    {
+     "section": "What is diabetic kidney disease?",
+     "text": "Diabetic kidney disease is a type of kidney disease caused by diabetes.\nDiabetes is the leading cause of kidney disease. About 1 out of 3 adults with diabetes has kidney disease.1\nThe main job of the kidneys is to filter wastes and extra water out of your blood to make urine. Your kidneys also help control blood pressure and make hormones that your body needs to stay healthy.\nWhen your kidneys are damaged, they can’t…"
+    },
+    {
+     "section": "What are other names for diabetic kidney disease?",
+     "text": "Diabetic kidney disease is also called DKD, chronic kidney disease, CKD, kidney disease of diabetes, or diabetic nephropathy."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/preventing-problems/foot-problems",
+   "source_id": "niddk_diabetes_overview_preventing_problems_foot_problems",
+   "title": "Diabetes & Foot Problems",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/foot-problems",
+   "publication_date": "2017-01",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes_complications"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Diabetes & Foot Problems",
+     "text": "In this section:\nHow can diabetes affect my feet?\nWhat can I do to keep my feet healthy?\nWhen should I see my health care provider about foot problems?\nClinical Trials\nFoot problems are common in people with diabetes. You might be afraid you’ll lose a toe, foot, or leg to diabetes, or know someone who has, but you can lower your chances of having diabetes-related foot problems by taking care of your feet every day. M…"
+    },
+    {
+     "section": "How can diabetes affect my feet?",
+     "text": "Over time, diabetes may cause nerve damage, also called diabetic neuropathy, that can cause tingling and pain, and can make you lose feeling in your feet. When you lose feeling in your feet, you may not feel a pebble inside your sock or a blister on your foot, which can lead to cuts and sores. Cuts and sores can become infected.\nDiabetes also can lower the amount of blood flow in your feet. Not having enough blood fl…"
+    },
+    {
+     "section": "What can I do to keep my feet healthy?",
+     "text": "Work with your health care team to make a diabetes self-care plan, which is an action plan for how you will manage your diabetes. Your plan should include foot care. A foot doctor, also called a podiatrist, and other specialists may be part of your health care team.\nInclude these steps in your foot care plan:"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/preventing-problems/gum-disease-dental-problems",
+   "source_id": "niddk_diabetes_overview_preventing_problems_gum_disease_dental_problems",
+   "title": "Diabetes, Gum Disease, & Other Dental Problems",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/gum-disease-dental-problems",
+   "publication_date": "2022-01",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes_complications"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Diabetes, Gum Disease, & Other Dental Problems",
+     "text": "On this page:\nHow can diabetes affect my mouth?\nWhat are the most common mouth problems from diabetes?\nHow will I know if I have mouth problems from diabetes?\nWhat should I do if I have mouth problems from diabetes?\nHow can I prepare for dental work?\nHow can I keep my mouth healthy?\nClinical Trials for Diabetes and Gum Disease\nDiabetes affects many parts of your body, including your mouth. People with diabetes are mo…"
+    },
+    {
+     "section": "How can diabetes affect my mouth?",
+     "text": "Diabetes can affect your mouth by changing your saliva—the fluid that keeps your mouth wet. Saliva helps prevent tooth decay by washing away pieces of food, preventing bacteria from growing, and fighting the acids produced by bacteria. Saliva also has minerals that help protect tissues in your mouth and fight tooth decay.\nDiabetes and some medicines used to treat diabetes can cause the salivary glands in your mouth t…"
+    },
+    {
+     "section": "Gum disease",
+     "text": "Gum disease, also called periodontal gum disease, is the most common and serious mouth problem related to diabetes. Untreated, the disease advances in stages, from inflamed gums to tooth loss. High levels of blood glucose increase the risk that gum disease will progress from mild to severe.1\nGum disease advances in stages, from inflamed gums to tooth loss."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/preventing-problems/heart-disease-stroke",
+   "source_id": "niddk_diabetes_overview_preventing_problems_heart_disease_stroke",
+   "title": "Diabetes, Heart Disease, & Stroke",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/heart-disease-stroke",
+   "publication_date": "2021-04",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes_complications"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Diabetes, Heart Disease, & Stroke",
+     "text": "On this page:\nWhat is the link between diabetes, heart disease, and stroke?\nWhat else increases my chances of heart disease or stroke if I have diabetes?\nHow can I lower my chances of a heart attack or stroke if I have diabetes?\nHow do doctors diagnose heart disease in people with diabetes?\nWhat are the warning signs of heart attack and stroke?\nClinical Trials for Diabetes, Heart Disease, & Stroke\nHaving diabetes mea…"
+    },
+    {
+     "section": "What is the link between diabetes, heart disease, and stroke?",
+     "text": "High blood glucose from diabetes can damage your blood vessels and the nerves that control your heart and blood vessels. Over time, this damage can lead to heart disease.1\nPeople with diabetes tend to develop heart disease at a younger age than people without diabetes. Adults with diabetes are nearly twice as likely to have heart disease or stroke as adults without diabetes.2,3\nThe good news is that the steps you tak…"
+    },
+    {
+     "section": "What else increases my chances of heart disease or stroke if I have diabetes?",
+     "text": "Your risk for heart disease is greater if you are male rather than female, whether you have diabetes or not.2 If you do have diabetes, other factors add to your chances of developing heart disease or having a stroke."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia",
+   "source_id": "niddk_diabetes_overview_preventing_problems_low_blood_glucose_hypoglycemia",
+   "title": "Low Blood Glucose (Hypoglycemia)",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia",
+   "publication_date": "2021-07",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes_complications"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Low Blood Glucose (Hypoglycemia)",
+     "text": "On this page:\nWhat is low blood glucose?\nHow common is low blood glucose?\nWho is more likely to develop low blood glucose?\nWhat are the symptoms of low blood glucose?\nWhat are the complications of low blood glucose?\nWhat causes low blood glucose in people with diabetes?\nHow can I prevent low blood glucose if I have diabetes?\nHow do I treat low blood glucose?\nWhat if I have severe low blood glucose and can’t treat mys…"
+    },
+    {
+     "section": "What is low blood glucose?",
+     "text": "Low blood glucose, also called low blood sugar or hypoglycemia, occurs when the level of glucose in your blood drops below what is healthy for you. For many people with diabetes, this means a blood glucose reading lower than 70 milligrams per deciliter (mg/dL).1 Your number might be different, so check with your doctor or health care team to find out what blood glucose level is low for you."
+    },
+    {
+     "section": "How common is low blood glucose?",
+     "text": "Low blood glucose is common among people with type 1 diabetes and among people with type 2 diabetes who take insulin or some other diabetes medicines. In a large global study of people with diabetes who take insulin, 4 in 5 people with type 1 diabetes and nearly half of those with type 2 diabetes reported a low blood sugar event at least once over a 4-week period.2\nSeverely low blood glucose, defined as when your blo…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/preventing-problems/sexual-bladder-problems",
+   "source_id": "niddk_diabetes_overview_preventing_problems_sexual_bladder_problems",
+   "title": "Diabetes, Sexual, & Bladder Problems",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/sexual-bladder-problems",
+   "publication_date": "2018-06",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes_complications"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Diabetes, Sexual, & Bladder Problems",
+     "text": "In this section:\nCan sexual and bladder problems be symptoms of diabetes?\nWhen should I see a doctor about my sexual or bladder problems?\nWhat makes me more likely to develop sexual or bladder problems?\nWhat sexual problems can men with diabetes have?\nWhat sexual problems can women with diabetes have?\nWhat bladder problems can men and women with diabetes have?\nHow can I prevent and treat my sexual or bladder problems…"
+    },
+    {
+     "section": "Can sexual and bladder problems be symptoms of diabetes?",
+     "text": "Yes. Changes in sexual function or bladder habits may be a sign that you have diabetes. Nerve damage caused by diabetes, also called diabetic neuropathy, can damage parts of your body—like your genitals or urinary tract. For example, men with diabetes may develop erectile dysfunction (ED) 10 to 15 years earlier than men without diabetes.1\nTalk with a health care professional if you have any symptoms of diabetes, incl…"
+    },
+    {
+     "section": "When should I see a doctor about my sexual or bladder problems?",
+     "text": "See a health care professional for problems with sex or your bladder. These problems could be a sign that you need to manage your diabetes differently. You may find it embarrassing and difficult to talk about these things. However, remember that health care professionals are trained to speak with people about every kind of health problem. Everyone deserves to have healthy relationships and enjoy the activities they l…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/preventing-type-2-diabetes",
+   "source_id": "niddk_diabetes_overview_preventing_type_2_diabetes",
+   "title": "Preventing Type 2 Diabetes",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes",
+   "publication_date": "2016-11",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Preventing Type 2 Diabetes",
+     "text": "Perhaps you have learned that you have a high chance of developing type 2 diabetes, the most common type of diabetes. You might be overweight or have a parent, brother, or sister with type 2 diabetes. Maybe you had gestational diabetes, which is diabetes that develops during pregnancy. These are just a few examples of factors that can raise your chances of developing type 2 diabetes.\nDiabetes can cause serious health…"
+    },
+    {
+     "section": "How can I lower my chances of developing type 2 diabetes?",
+     "text": "Research such as the Diabetes Prevention Program shows that you can do a lot to reduce your chances of developing type 2 diabetes. Here are some things you can change to lower your risk:\nLose weight and keep it off. You may be able to prevent or delay diabetes by losing 5 to 7 percent of your starting weight.1 For instance, if you weigh 200 pounds, your goal would be to lose about 10 to 14 pounds.\nMove more. Get at l…"
+    },
+    {
+     "section": "What should I do if my health care professional told me I have prediabetes?",
+     "text": "Prediabetes is when your blood glucose, also called blood sugar, levels are higher than normal, but not high enough to be called diabetes. Having prediabetes is serious because it raises your chance of developing type 2 diabetes. Many of the same factors that raise your chance of developing type 2 diabetes put you at risk for prediabetes.\nOther names for prediabetes include impaired fasting glucose or impaired glucos…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/risk-factors-type-2-diabetes",
+   "source_id": "niddk_diabetes_overview_risk_factors_type_2_diabetes",
+   "title": "Risk Factors for Type 2 Diabetes",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/risk-factors-type-2-diabetes",
+   "publication_date": "2022-07",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Risk Factors for Type 2 Diabetes",
+     "text": "Your chances of developing type 2 diabetes depend on a combination of risk factors. Although you can’t change risk factors related to family history, age, race, or ethnicity, you may be able to avoid some risk factors by maintaining a healthy weight and being physically active.1\nRead about risk factors for type 2 diabetes below, and see which ones apply to you. Acting on the factors you can change may help delay or p…"
+    },
+    {
+     "section": "What are the risk factors for type 2 diabetes?",
+     "text": "Diabetes type 2 can affect people at any age.\nYou can develop type 2 diabetes at any age, even during childhood. You are more likely to develop type 2 diabetes if you1\nare overweight or have obesity.\nare age 35 or older. Children and teens can also develop type 2 diabetes, but the risk increases as a person gets older.\nhave a family history of diabetes.\nare African American, American Indian, Asian American, Hispanic/…"
+    },
+    {
+     "section": "Does your weight put you at risk for type 2 diabetes?",
+     "text": "If you have overweight or obesity, you may be able to prevent or delay type 2 diabetes by losing weight and being more physically active.1\nTo see if your weight may put you at risk for type 2 diabetes, learn your body mass index (BMI) and waist circumference."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/symptoms-causes",
+   "source_id": "niddk_diabetes_overview_symptoms_causes",
+   "title": "Symptoms & Causes of Diabetes",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/symptoms-causes",
+   "publication_date": "2024-10",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Symptoms & Causes of Diabetes",
+     "text": "In this section:\nWhat are the symptoms of diabetes?\nWhat causes type 1 diabetes?\nWhat causes type 2 diabetes?\nWhat causes gestational diabetes?\nWhat else can cause diabetes?\nClinical Trials for Symptoms and Causes of Diabetes"
+    },
+    {
+     "section": "What are the symptoms of diabetes?",
+     "text": "Common symptoms of diabetes include\nincreased urination\nfeeling very thirsty\nfeeling very hungry, even after you have eaten\nblurred vision\nfatigue\nsores that do not heal\nfrequent infections, such as urinary tract infections, skin infections, or yeast infections\nThere are different types of diabetes. People with any type of diabetes can have these symptoms. Some other symptoms, and how quickly the symptoms develop, de…"
+    },
+    {
+     "section": "Type 1 diabetes symptoms",
+     "text": "In addition to some of the common diabetes symptoms listed above, people with type 1 diabetes may also have an unexplained weight loss. Most people don’t know they have type 1 diabetes until they develop diabetes symptoms.\nSymptoms of type 1 diabetes usually develop quickly, over a few days or weeks. Type 1 diabetes is often diagnosed in children and young adults, but it can begin at any age. Children with type 1 dia…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/tests-diagnosis",
+   "source_id": "niddk_diabetes_overview_tests_diagnosis",
+   "title": "Diabetes Tests & Diagnosis",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+   "publication_date": "2022-07",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Diabetes Tests & Diagnosis",
+     "text": "In this section:\nWho should be tested for diabetes?\nWhat tests are used to diagnose diabetes?\nWhat test results tell me if I have diabetes or prediabetes?\nWhich tests help my doctor know what kind of diabetes I have?\nYour doctor can diagnose diabetes, prediabetes, and gestational diabetes using blood tests. The blood tests show if your blood glucose level, also called blood sugar, is higher than the range that is hea…"
+    },
+    {
+     "section": "Who should be tested for diabetes?",
+     "text": "Anyone who has symptoms of diabetes should be tested for the disease. Some people will not have any symptoms but may have risk factors for type 2 diabetes and need to be tested. Most pregnant women should also be tested for gestational diabetes. Testing helps doctors find diabetes sooner, so they can work with their patients to manage the disease and prevent health problems.\nIf you have Medicare, it may cover the cos…"
+    },
+    {
+     "section": "Type 1 diabetes",
+     "text": "Doctors often diagnose type 1 diabetes in children and young adults when they have diabetes symptoms, such as feeling thirsty and having to urinate more often, or if they may have diabetic ketoacidosis. Symptoms in adults may be less specific.1\nType 1 diabetes can run in families. A study called TrialNet offers free testing to relatives of people with type 1 diabetes, even if the relatives don’t have symptoms."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/what-is-diabetes",
+   "source_id": "niddk_diabetes_overview_what_is_diabetes",
+   "title": "What Is Diabetes?",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes",
+   "publication_date": "2022-01-18",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is Diabetes?",
+     "text": "Diabetes is a disease that occurs when your blood glucose, also called blood sugar, is too high. Glucose is your body’s main source of energy. Your body can make glucose, but glucose also comes from the food you eat.\nInsulin is a hormone made by the pancreas that helps glucose get into your cells to be used for energy. If you have diabetes, your body doesn’t make enough—or any—insulin, or doesn’t use insulin properly…"
+    },
+    {
+     "section": "What are the different types of diabetes?",
+     "text": "The most common types of diabetes are type 1, type 2, and gestational diabetes."
+    },
+    {
+     "section": "Type 1 diabetes",
+     "text": "If you have type 1 diabetes, your body makes little or no insulin. Your immune system attacks and destroys the cells in your pancreas that make insulin. Type 1 diabetes is usually diagnosed in children and young adults, although it can appear at any age. People with type 1 diabetes need to take insulin every day to stay alive."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/what-is-diabetes/gestational/after-your-baby-is-born",
+   "source_id": "niddk_diabetes_overview_what_is_diabetes_gestational_after_your_baby_is_born",
+   "title": "After Your Baby is Born",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/gestational/after-your-baby-is-born",
+   "publication_date": "2017-05",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "gestational_diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "After I have my baby, how can I find out whether I have diabetes?",
+     "text": "You should get tested for diabetes no later than 12 weeks after your baby is born. If your blood glucose is still high, you may have type 2 diabetes. Even if your blood glucose is normal, you still have a greater chance of developing type 2 diabetes in the future. Therefore, you should be tested for diabetes every 3 years."
+    },
+    {
+     "section": "How can I prevent or delay type 2 diabetes later in life?",
+     "text": "You can do a lot to prevent or delay type 2 diabetes. Here are steps you should take if you had gestational diabetes:\nBe more active and make healthy food choices to get back to a healthy weight.\nBreastfeed your baby. Breastfeeding gives your baby the right balance of nutrients and helps you burn calories.\nIf your test results show that you could get diabetes and you are overweight, ask your doctor about what changes…"
+    },
+    {
+     "section": "How can I help my child be healthy?",
+     "text": "You can help your child be healthy by showing him or her how to make healthy lifestyle choices, including\nbeing physically active\nlimiting time watching TV, playing video games, or using a mobile device or computer\nmaking healthy food choices\nstaying at a healthy weight\nMaking healthy choices helps the whole family and may protect your child from developing obesity or diabetes later in life.\nLearn more about helping …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/what-is-diabetes/gestational/definition-facts",
+   "source_id": "niddk_diabetes_overview_what_is_diabetes_gestational_definition_facts",
+   "title": "Definition & Facts of Gestational Diabetes",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/gestational/definition-facts",
+   "publication_date": "2017-05",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "gestational_diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is gestational diabetes?",
+     "text": "Gestational diabetes is a type of diabetes that develops during pregnancy. Diabetes means your blood glucose, also called blood sugar, is too high. Too much glucose in your blood is not good for you or your baby.\nGestational diabetes is usually diagnosed in the 24th to 28th week of pregnancy. Managing your gestational diabetes can help you and your baby stay healthy. You can protect your own and your baby’s health by…"
+    },
+    {
+     "section": "How can gestational diabetes affect my baby?",
+     "text": "High blood glucose levels during pregnancy can cause problems for your baby, such as\nbeing born too early\nweighing too much, which can make delivery difficult and injure your baby\nhaving low blood glucose, also called hypoglycemia, right after birth\nhaving breathing problems\nHigh blood glucose also can increase the chance that you will have a miscarriage or a stillborn baby.1 Stillborn means the baby dies in the womb…"
+    },
+    {
+     "section": "How can gestational diabetes affect me?",
+     "text": "If you have gestational diabetes, you are more likely to develop preeclampsia, which is when you develop high blood pressure and too much protein in your urine during the second half of pregnancy.\nPreeclampsia can cause serious or life-threatening problems for you and your baby. The only cure for preeclampsia is to give birth. If you have preeclampsia and have reached 37 weeks of pregnancy, your doctor may want to de…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/what-is-diabetes/gestational/management-treatment",
+   "source_id": "niddk_diabetes_overview_what_is_diabetes_gestational_management_treatment",
+   "title": "Managing & Treating Gestational Diabetes",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/gestational/management-treatment",
+   "publication_date": "2019-01-14",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "gestational_diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "How can I manage my gestational diabetes?",
+     "text": "Many women with gestational diabetes can manage their blood glucose levels by following a healthy eating plan and being physically active. Some women also may need diabetes medicine."
+    },
+    {
+     "section": "Follow a healthy eating plan",
+     "text": "Your health care team will help you make a healthy eating plan with food choices that are good for you and your baby. The plan will help you know which foods to eat, how much to eat, and when to eat. Food choices, amounts, and timing are all important in keeping your blood glucose levels in your target range.\nIf you’re not eating enough or your blood glucose is too high, your body might make ketones. Ketones in your …"
+    },
+    {
+     "section": "Be physically active",
+     "text": "Physical activity can help you reach your target blood glucose levels. If your blood pressure or cholesterol levels are too high, being physically active can help you reach healthy levels. Physical activity can also relieve stress, strengthen your heart and bones, improve muscle strength, and keep your joints flexible. Being physically active will also help lower your chances of having type 2 diabetes in the future.\n…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/what-is-diabetes/gestational/prevention",
+   "source_id": "niddk_diabetes_overview_what_is_diabetes_gestational_prevention",
+   "title": "Preventing Gestational Diabetes",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/gestational/prevention",
+   "publication_date": "2017-05",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "gestational_diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What increases my chance of developing gestational diabetes?",
+     "text": "Your chance of developing gestational diabetes are higher if you\nare overweight\nhad gestational diabetes before\nhave a parent, brother, or sister with type 2 diabetes\nhave prediabetes, meaning your blood glucose levels are higher than normal yet not high enough for a diagnosis of diabetes\nare African American, American Indian, Asian American, Hispanic/Latina, or Pacific Islander American\nhave a hormonal disorder call…"
+    },
+    {
+     "section": "How can I lower my chance of developing gestational diabetes?",
+     "text": "If you are thinking about becoming pregnant and are overweight, you can lower your chance of developing gestational diabetes by losing extra weight and increasing physical activity before you become pregnant. Taking these steps can improve how your body uses insulin and help your blood glucose levels stay normal.\nOnce you are pregnant, don’t try to lose weight. You need to gain some weight for your baby to be healthy…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/what-is-diabetes/gestational/symptoms-causes",
+   "source_id": "niddk_diabetes_overview_what_is_diabetes_gestational_symptoms_causes",
+   "title": "Symptoms & Causes of Gestational Diabetes",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/gestational/symptoms-causes",
+   "publication_date": "2017-05",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "gestational_diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What are the symptoms of gestational diabetes?",
+     "text": "Usually, gestational diabetes has no symptoms. If you do have symptoms, they may be mild, such as being thirstier than normal or having to urinate more often."
+    },
+    {
+     "section": "What causes gestational diabetes?",
+     "text": "Gestational diabetes occurs when your body can’t make the extra insulin needed during pregnancy. Insulin, a hormone made in your pancreas, helps your body use glucose for energy and helps control your blood glucose levels.\nDuring pregnancy, your body makes special hormones and goes through other changes, such as weight gain. Because of these changes, your body’s cells don’t use insulin well, a condition called insuli…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/what-is-diabetes/gestational/tests-diagnosis",
+   "source_id": "niddk_diabetes_overview_what_is_diabetes_gestational_tests_diagnosis",
+   "title": "Tests & Diagnosis for Gestational Diabetes",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/gestational/tests-diagnosis",
+   "publication_date": "2017-05",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "gestational_diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "When will I be tested for gestational diabetes?",
+     "text": "Testing for gestational diabetes usually occurs between 24 and 28 weeks of pregnancy.\nIf you have an increased chance of developing gestational diabetes, your doctor may test for diabetes during the first visit after you become pregnant."
+    },
+    {
+     "section": "How do doctors diagnose gestational diabetes?",
+     "text": "Doctors use blood tests to diagnose gestational diabetes. You may have the glucose challenge test, the oral glucose tolerance test, or both. These tests show how well your body uses glucose."
+    },
+    {
+     "section": "Glucose Challenge Test",
+     "text": "You may have the glucose challenge test first. Another name for this blood test is the glucose screening test. In this test, a health care professional will draw your blood 1 hour after you drink a sweet liquid containing glucose. You do not need to fast for this test. Fasting means having nothing to eat or drink except water. If your blood glucose is too high—140 or more—you may need to return for an oral glucose to…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance",
+   "source_id": "niddk_diabetes_overview_what_is_diabetes_prediabetes_insulin_resistance",
+   "title": "Insulin Resistance & Prediabetes",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance",
+   "publication_date": "2023-11-29",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "prediabetes",
+    "insulin_resistance"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Insulin Resistance & Prediabetes",
+     "text": "On this page:\nWhat are insulin resistance and prediabetes?\nHow common is prediabetes?\nWho is more likely to develop insulin resistance and prediabetes?\nWhat health problems can people with insulin resistance and prediabetes develop?\nWhat are the symptoms of insulin resistance and prediabetes?\nWhat causes insulin resistance and prediabetes?\nHow do health care professionals diagnose insulin resistance and prediabetes?\n…"
+    },
+    {
+     "section": "What are insulin resistance and prediabetes?",
+     "text": "Insulin resistance is a condition in which your body doesn’t respond to insulin the way it should. Insulin is a hormone made by your pancreas. Insulin resistance can lead to increased blood glucose levels, also called blood sugar levels, and weight gain. People have prediabetes if they have blood glucose levels that are higher than normal but not high enough to be diagnosed as type 2 diabetes.\nIf your blood glucose l…"
+    },
+    {
+     "section": "How common is prediabetes?",
+     "text": "In 2021, about 97.6 million people in the United States ages 18 and older had prediabetes.1 The number of adults in the United States with prediabetes, in different age groups, hasn’t changed in the last 15 years.1\nPeople with prediabetes may be more at risk for developing type 2 diabetes. But not everyone with prediabetes develops type 2 diabetes. You can take steps to lower your risk."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/what-is-diabetes/type-1-diabetes",
+   "source_id": "niddk_diabetes_overview_what_is_diabetes_type_1_diabetes",
+   "title": "Type 1 Diabetes",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/type-1-diabetes",
+   "publication_date": "2025-02",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "type_1_diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Type 1 Diabetes",
+     "text": "On this page:\nWhat is type 1 diabetes?\nHow common is type 1 diabetes?\nWho is more likely to have type 1 diabetes?\nWhat health problems can people with type 1 diabetes develop?\nWhat are the symptoms of type 1 diabetes?\nWhat causes type 1 diabetes?\nHow do health care professionals diagnose type 1 diabetes?\nHow can I manage type 1 diabetes?\nCan I delay or prevent type 1 diabetes in me or in my family members who may be …"
+    },
+    {
+     "section": "What is type 1 diabetes?",
+     "text": "Type 1 diabetes is a disease that occurs when your body makes little or no insulin. Insulin is a hormone that helps blood glucose, also called blood sugar, get into the body’s cells to be used as energy. When your body doesn’t have enough insulin, glucose in your blood can’t get into the cells. As a result, your cells lack energy, your blood glucose level goes up, and you develop diabetes.\nA problem with the body’s i…"
+    },
+    {
+     "section": "How common is type 1 diabetes?",
+     "text": "In 2021, about 1.7 million U.S. adults ages 20 years or older—or 5.7% of adults with diagnosed diabetes—had type 1 diabetes and were taking insulin.1 Overall, 5% to 10% of people with diabetes have type 1 diabetes.2\nThe number of young people with type 1 diabetes has been increasing over the last two decades. In 2021, about 304,000 children and teens younger than age 20 had type 1 diabetes.1"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/what-is-diabetes/type-2-diabetes",
+   "source_id": "niddk_diabetes_overview_what_is_diabetes_type_2_diabetes",
+   "title": "Type 2 Diabetes",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/type-2-diabetes",
+   "publication_date": "2017-05",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "type_2_diabetes"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Type 2 Diabetes",
+     "text": "On this page:\nWhat is type 2 diabetes?\nWho is more likely to develop type 2 diabetes?\nWhat are the symptoms of diabetes?\nWhat causes type 2 diabetes?\nHow do health care professionals diagnose type 2 diabetes?\nHow can I manage my type 2 diabetes?\nWhat medicines do I need to treat my type 2 diabetes?\nWhat health problems can people with diabetes develop?\nHow can I lower my chances of developing type 2 diabetes?"
+    },
+    {
+     "section": "What is type 2 diabetes?",
+     "text": "Type 2 diabetes, the most common type of diabetes, is a disease that occurs when your blood glucose, also called blood sugar, is too high. Blood glucose is your main source of energy and comes mainly from the food you eat. Insulin, a hormone made by the pancreas, helps glucose get into your cells to be used for energy. In type 2 diabetes, your body doesn’t make enough insulin or doesn’t use insulin well. Too much glu…"
+    },
+    {
+     "section": "Who is more likely to develop type 2 diabetes?",
+     "text": "You can develop type 2 diabetes at any age, even during childhood. However, type 2 diabetes occurs most often in middle-aged and older people. You are more likely to develop type 2 diabetes if you are age 45 or older, have a family history of diabetes, or are overweight or have obesity. Diabetes is more common in people who are African American, Hispanic/Latino, American Indian, Asian American, or Pacific Islander.\nP…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/endocrine-diseases/hyperthyroidism",
+   "source_id": "niddk_endocrine_diseases_hyperthyroidism",
+   "title": "Hyperthyroidism (Overactive Thyroid)",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/hyperthyroidism",
+   "publication_date": "2020-11-21",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hyperthyroidism"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Hyperthyroidism (Overactive Thyroid)",
+     "text": "On this page:\nWhat is hyperthyroidism?\nHow common is hyperthyroidism?\nWho is more likely to develop hyperthyroidism?\nIs hyperthyroidism during pregnancy a problem?\nWhat are the complications of hyperthyroidism?\nWhat are the symptoms of hyperthyroidism?\nWhat causes hyperthyroidism?\nHow do doctors diagnose hyperthyroidism?\nHow do doctors treat hyperthyroidism?\nHow does eating, diet, and nutrition affect hyperthyroidism…"
+    },
+    {
+     "section": "What is hyperthyroidism?",
+     "text": "Hyperthyroidism, also called overactive thyroid, is when the thyroid gland makes more thyroid hormones than your body needs. The thyroid is a small, butterfly-shaped gland in the front of your neck. Thyroid hormones control the way the body uses energy, so they affect nearly every organ in your body, even the way your heart beats. With too much thyroid hormone, many of your body’s functions speed up.\nThe thyroid is a…"
+    },
+    {
+     "section": "How common is hyperthyroidism?",
+     "text": "About 1 out of 100 Americans ages 12 years and older have hyperthyroidism.1"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/endocrine-diseases/hypothyroidism",
+   "source_id": "niddk_endocrine_diseases_hypothyroidism",
+   "title": "Hypothyroidism (Underactive Thyroid)",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/hypothyroidism",
+   "publication_date": "2020-08-10",
+   "retrieval_date": "2026-12-16",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hypothyroidism"
+   ],
+   "limitations": [
+    "Summary-level patient education from a US federal institute; not a clinical guideline.",
+    "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
+   ],
+   "clinical_applicability": "General health education for the public from a US federal research institute; not a clinical guideline and not reviewed for Indian practice.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Hypothyroidism (Underactive Thyroid)",
+     "text": "On this page:\nWhat is hypothyroidism?\nHow common is hypothyroidism?\nWho is more likely to develop hypothyroidism?\nIs hypothyroidism during pregnancy a problem?\nWhat are the complications of hypothyroidism?\nWhat are the symptoms of hypothyroidism?\nWhat causes hypothyroidism?\nHow do doctors diagnose hypothyroidism?\nHow do doctors treat hypothyroidism?\nHow does eating, diet, and nutrition affect hypothyroidism?\nClinical…"
+    },
+    {
+     "section": "What is hypothyroidism?",
+     "text": "Hypothyroidism, also called underactive thyroid, is when the thyroid gland doesn’t make enough thyroid hormones to meet your body’s needs. The thyroid is a small, butterfly-shaped gland in the front of your neck. Thyroid hormones control the way your body uses energy, so they affect nearly every organ in your body, even the way your heart beats. Without enough thyroid hormones, many of your body’s functions slow down…"
+    },
+    {
+     "section": "How common is hypothyroidism?",
+     "text": "Nearly 5 out of 100 Americans ages 12 years and older have hypothyroidism, although most cases are mild or have few obvious symptoms.1"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "who/fact-sheet/diabetes",
+   "source_id": "who_factsheet_diabetes",
+   "title": "Diabetes (summary of WHO fact sheet)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+   "publication_date": null,
+   "retrieval_date": "2026-12-16",
+   "licence": "Original summary with citation; WHO text not reproduced",
+   "content_kind": "original_summary",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "diabetes",
+    "epidemiology"
+   ],
+   "limitations": [
+    "Original PreventVital summary of a WHO fact sheet; consult the fact sheet for full context.",
+    "Global estimates; Indian figures differ and are covered by Indian sources where available."
+   ],
+   "clinical_applicability": "Global population-level epidemiology and prevention messages. Population statistics do not estimate any individual's risk.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Global burden of diabetes",
+     "text": "WHO reports that the number of people living with diabetes rose from 200 million in 1990 to 830 million in 2022, with prevalence rising faster in low- and middle-income countries. More than half of people with diabetes were not taking medication for it in 2022. In 2023, diabetes and diabetes-related kidney disease caused around 2.4 million deaths, and around 10% of cardiovascular deaths were caused by high blood gluc…"
+    },
+    {
+     "section": "Complications and prevention",
+     "text": "According to WHO, diabetes can cause blindness, kidney failure, heart attacks, stroke and lower-limb amputation. A healthy diet, regular physical activity, keeping a healthy body weight and avoiding tobacco can prevent or delay type 2 diabetes. Diabetes can be treated, and its consequences avoided through regular screening for complications and timely treatment."
+    }
+   ],
+   "review_status": "pending_review"
+  }
+ ],
+ "source_count": 62,
+ "emergency_relevant_sources": 2,
+ "geographies": [
+  "global",
+  "united_states"
+ ],
+ "india_specific_sources": 0,
+ "conditions": [
+  "type_2_diabetes",
+  "type_1_diabetes",
+  "prediabetes",
+  "gestational_diabetes",
+  "hypoglycemia",
+  "diabetes_complications",
+  "metabolic_syndrome",
+  "hypothyroidism",
+  "hyperthyroidism",
+  "pcos",
+  "adrenal_disorders",
+  "pituitary_disorders"
+ ],
+ "coverage_gaps": {
+  "type_2_diabetes": [
+   "children_adolescents",
+   "cost_access",
+   "emergency_warning_signs",
+   "genetics_family_history",
+   "health_equity",
+   "monitoring_follow_up",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "risk_assessment_tools",
+   "screening",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points"
+  ],
+  "type_1_diabetes": [
+   "children_adolescents",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "risk_assessment_tools",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "prediabetes": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "monitoring_follow_up",
+   "physical_activity",
+   "pregnancy",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "risk_assessment_tools",
+   "screening",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "when_to_see_provider"
+  ],
+  "gestational_diabetes": [
+   "complications",
+   "cost_access",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "symptoms",
+   "tobacco_alcohol",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "hypoglycemia": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "symptoms",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "diabetes_complications": [
+   "children_adolescents",
+   "cost_access",
+   "diet_nutrition",
+   "global_guidance",
+   "health_equity",
+   "india_specific_evidence",
+   "monitoring_follow_up",
+   "physical_activity",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "risk_assessment_tools",
+   "screening",
+   "summary_key_points",
+   "types_classification"
+  ],
+  "metabolic_syndrome": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "types_classification",
+   "when_to_see_provider"
+  ],
+  "hypothyroidism": [
+   "children_adolescents",
+   "cost_access",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "hyperthyroidism": [
+   "children_adolescents",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "pcos": [
+   "children_adolescents",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "adrenal_disorders": [
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "symptoms",
+   "tobacco_alcohol",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ],
+  "pituitary_disorders": [
+   "causes",
+   "children_adolescents",
+   "complications",
+   "cost_access",
+   "definition",
+   "diagnosis",
+   "diet_nutrition",
+   "emergency_warning_signs",
+   "epidemiology",
+   "genetics_family_history",
+   "global_guidance",
+   "health_equity",
+   "how_it_develops",
+   "india_specific_evidence",
+   "medicines_information",
+   "monitoring_follow_up",
+   "older_adults",
+   "physical_activity",
+   "pregnancy",
+   "prevention",
+   "procedures_devices",
+   "prognosis_outlook",
+   "public_health_programmes",
+   "recovery_rehabilitation",
+   "related_conditions",
+   "research_clinical_trials",
+   "risk_assessment_tools",
+   "risk_factors",
+   "screening",
+   "self_management",
+   "sex_specific",
+   "sleep_stress",
+   "summary_key_points",
+   "symptoms",
+   "tests_investigations",
+   "tobacco_alcohol",
+   "treatment_overview",
+   "types_classification",
+   "weight",
+   "when_to_see_provider"
+  ]
+ },
+ "known_conflicts_and_limits": [
+  "US federal sources (MedlinePlus, NHLBI, NIDDK, CDC, NCI) describe US practice and statistics.",
+  "Population statistics in research articles are not individual risk.",
+  "Automatic conflict notes are shown at answer time when cited sources give different figures for a similar statement (answer.evidence_notes); they are not resolved automatically."
+ ],
+ "questions_for_reviewer": [
+  "Is each passage accurate and current for general (non-personalised) health education in India?",
+  "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice and needs a visible note?",
+  "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",
+  "NIDDK diabetes pages use US diagnostic programmes and language: note needed for India?"
+ ],
+ "how_to_record_a_decision": "POST /api/v1/admin/knowledge/documents/<document_id>/review with {decision: approve|reject, notes} as a signed-in clinician; the reviewer and time are recorded by the server and audited. Nothing in this package is an approval."
+}

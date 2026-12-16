@@ -1,0 +1,226 @@
+"""
+PR 8B: clinical review packages, one per specialty, generated from the corpus and evidence register.
+
+A package lists what a clinician needs to approve or reject document versions through the existing review endpoint:
+each source (identity, URL, date, licence, population, geography, limitations), short verbatim passages (the
+source's own text, never a PreventVital summary), the topics and coverage gaps it relates to, emergency relevance,
+open questions for the reviewer, and the review status (always `pending_review` here: approvals happen only through
+POST /api/v1/admin/knowledge/documents/<id>/review by a signed-in clinician, which records the reviewer).
+
+No reviewer names, sign-offs or approval dates are generated or implied.
+
+Outputs: knowledge/review/packages/<specialty>.json and knowledge/review/packages/INDEX.json
+Usage:   PYTHONPATH=. python tools/build_review_packages.py [--check]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from preventvital.knowledge.corpus import corpus_files, load_manifests  # noqa: E402
+from preventvital.knowledge.profiles import CONDITIONS, condition_profiles  # noqa: E402
+
+OUT = ROOT / "knowledge" / "review" / "packages"
+PASSAGE_CHARS = 420
+MAX_PASSAGES = 3
+
+SPECIALTIES: dict[str, dict] = {
+    "cardiology": {"categories": {"cardiovascular", "hypertension", "dyslipidemia"}},
+    "emergency_medicine": {"categories": {"cardiac_arrest"}},
+    "general_medicine": {"categories": {"liver_health", "musculoskeletal", "autoimmune", "mental_health"}},
+    "preventive_medicine": {"categories": {"lifestyle", "ncd", "population_health", "indian_guidelines", "risk_models"}},
+    "endocrinology": {"categories": {"diabetes", "endocrine"}},
+    "nephrology": {"categories": {"kidney_health"}},
+    "pulmonology": {"categories": {"respiratory"}},
+    "oncology": {"categories": {"cancer"}},
+    "neurology": {"categories": {"neurological"}},
+    "clinical_biochemistry": {"categories": {"biomarkers"}},
+    "nutrition": {"categories": {"nutrition"}},
+}
+# Questions a reviewer must answer before approval. Generic ones apply to every package.
+GENERIC_QUESTIONS = [
+    "Is each passage accurate and current for general (non-personalised) health education in India?",
+    "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice "
+    "and needs a visible note?",
+    "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",
+]
+SPECIFIC_QUESTIONS = {
+    "emergency_medicine": [
+        "Adult cardiac arrest pathway (preventvital/knowledge/cardiac_arrest.py, version adult-arrest-2026-12-16): "
+        "the step 'follow the dispatcher's instructions' is supported in the corpus only by research on "
+        "dispatcher-assisted CPR (PMC CC BY systematic reviews), not by an Indian protocol, and the wording 'Put "
+        "the phone on speaker, stay on the line' appears in no acquired source. Approve the step as worded, reword "
+        "it, or remove it?",
+        "PR 8B escalation cards (preventvital/knowledge/safety.py): severe low blood sugar with confusion, shaking, "
+        "fainting or seizure shows 'call 112' with no first-aid steps; sudden one-sided weakness shows MediBot's "
+        "stroke (FAST) card; 'not responding' / 'won't wake up' opens the arrest pathway. Are these routes and the "
+        "absence of hypoglycaemia first aid acceptable?",
+        "Is 112 the correct number to show for all Indian states and union territories, and should 108 also be shown?",
+        "NHLBI pages describe US 9-1-1 practice; confirm they are only used for education, never for the action steps.",
+        "Paediatric arrest is out of scope: confirm the 'adult pathway only' notice is sufficient.",
+    ],
+    "cardiology": [
+        "Inherited arrhythmia summaries (MedlinePlus Genetics) quote population frequencies from non-Indian studies: "
+        "acceptable with the population note?",
+        "Familial hypercholesterolaemia: no Indian source was acquired; is the US genetics summary acceptable?",
+    ],
+    "clinical_biochemistry": [
+        "Test pages quote example ranges; PreventVital never uses them as thresholds. Confirm no page should be "
+        "withheld because its example ranges conflict with Indian laboratory practice.",
+        "Acute-care markers (troponin, CK-MB, BNP/NT-proBNP, D-dimer) are education-only: confirm wording.",
+    ],
+    "preventive_medicine": [
+        "Indian epidemiology articles (CC BY) report prevalence for specific places and years: confirm the "
+        "'population figures are not individual risk' note is adequate.",
+        "WHO risk chart studies are documented only; no model is activated. Confirm none should be.",
+    ],
+    "endocrinology": ["NIDDK diabetes pages use US diagnostic programmes and language: note needed for India?"],
+    "nephrology": ["NIDDK CKD pages mention US dialysis financing; should those sections be excluded?"],
+    "pulmonology": ["Asthma action plan content (NHLBI) is generic: acceptable without an Indian equivalent?"],
+    "oncology": ["Screening schedules in US sources differ from Indian national programmes: add notes or exclude?"],
+    "neurology": ["Stroke recognition text (FAST/BE-FAST): confirm the emergency wording is consistent with 112 advice."],
+    "nutrition": ["Haemoglobinopathy and anaemia pages are US-focused; is Indian context required before approval?"],
+    "general_medicine": ["Hepatitis and pancreatitis pages are outside the NCD core: approve or keep isolated?"],
+}
+EMERGENCY_TOPICS = {
+    "cardiac_arrest",
+    "sudden_cardiac_arrest",
+    "cpr",
+    "dispatcher_cpr",
+    "bystander_cpr",
+    "heart_attack",
+    "stroke",
+    "aed",
+    "defibrillator",
+    "hypoglycemia",
+    "pulmonary_embolism",
+    "asthma",
+}
+
+
+def _docs() -> list[dict]:
+    out = []
+    for p in corpus_files():
+        d = json.loads(p.read_text())
+        d["_source_id"] = p.name.split("--", 1)[0]
+        out.append(d)
+    return out
+
+
+def build() -> dict[str, dict]:
+    records = {r.source_id: r for r in load_manifests()}
+    docs = _docs()
+    profiles = condition_profiles(docs)
+    packages = {}
+    for spec, cfg in SPECIALTIES.items():
+        mine = [d for d in docs if d["metadata"].get("category") in cfg["categories"]]
+        sources = []
+        for d in sorted(mine, key=lambda x: x["metadata"]["doc_key"]):
+            meta, extra = d["metadata"], d["metadata"]["extra"]
+            rec = records.get(d["_source_id"])
+            passages = [
+                {"section": s.get("heading"), "text": s["text"][:PASSAGE_CHARS] + ("…" if len(s["text"]) > PASSAGE_CHARS else "")}
+                for s in d["sections"][:MAX_PASSAGES]
+            ]
+            topics = extra.get("topics") or []
+            sources.append(
+                {
+                    "doc_key": meta["doc_key"],
+                    "source_id": d["_source_id"],
+                    "title": meta["title"],
+                    "organization": meta["organization"],
+                    "url": meta.get("source_url"),
+                    "publication_date": meta.get("publication_date"),
+                    "retrieval_date": extra.get("retrieval_date"),
+                    "licence": meta.get("license"),
+                    "content_kind": extra.get("content_kind"),
+                    "population": extra.get("population"),
+                    "geography": extra.get("geography"),
+                    "topics": topics,
+                    "limitations": rec.limitations if rec else [],
+                    "clinical_applicability": rec.clinical_applicability if rec else None,
+                    "emergency_relevant": bool(set(topics) & EMERGENCY_TOPICS),
+                    "flagged_sections": extra.get("flagged_sections") or [],
+                    "passages": passages,
+                    "review_status": "pending_review",
+                }
+            )
+        conds = [c for c, (_n, cat, _t) in CONDITIONS.items() if cat in cfg["categories"]]
+        gaps = {
+            c: sorted(k for k, v in profiles[c]["dimensions"].items() if v["status"] != "complete") for c in conds
+        }
+        geos = {g for s in sources for g in (s["geography"] or [])}
+        packages[spec] = {
+            "specialty": spec,
+            "categories": sorted(cfg["categories"]),
+            "review_status": "pending_review",
+            "reviewer": None,
+            "sources": sources,
+            "source_count": len(sources),
+            "emergency_relevant_sources": sum(1 for s in sources if s["emergency_relevant"]),
+            "geographies": sorted(geos),
+            "india_specific_sources": sum(1 for s in sources if "india" in (s["geography"] or [])),
+            "conditions": conds,
+            "coverage_gaps": gaps,
+            "known_conflicts_and_limits": [
+                "US federal sources (MedlinePlus, NHLBI, NIDDK, CDC, NCI) describe US practice and statistics.",
+                "Population statistics in research articles are not individual risk.",
+                "Automatic conflict notes are shown at answer time when cited sources give different figures for a "
+                "similar statement (answer.evidence_notes); they are not resolved automatically.",
+            ],
+            "questions_for_reviewer": GENERIC_QUESTIONS + SPECIFIC_QUESTIONS.get(spec, []),
+            "how_to_record_a_decision": "POST /api/v1/admin/knowledge/documents/<document_id>/review with "
+            "{decision: approve|reject, notes} as a signed-in clinician; the reviewer and time are recorded by the "
+            "server and audited. Nothing in this package is an approval.",
+        }
+    return packages
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    args = ap.parse_args()
+    packages = build()
+    blobs = {k: json.dumps(v, indent=1, ensure_ascii=False) + "\n" for k, v in packages.items()}
+    index = {
+        k: {
+            "sources": v["source_count"],
+            "emergency_relevant": v["emergency_relevant_sources"],
+            "india_specific": v["india_specific_sources"],
+            "conditions": len(v["conditions"]),
+            "review_status": v["review_status"],
+        }
+        for k, v in packages.items()
+    }
+    index_blob = json.dumps(index, indent=1) + "\n"
+    if args.check:
+        ok = all((OUT / f"{k}.json").exists() and (OUT / f"{k}.json").read_text() == b for k, b in blobs.items())
+        ok = ok and (OUT / "INDEX.json").read_text() == index_blob
+        # A committed package can never carry a reviewer or an approval, even if edited by hand.
+        for path in OUT.glob("*.json"):
+            if path.name == "INDEX.json":
+                continue
+            pkg = json.loads(path.read_text())
+            if pkg.get("reviewer") is not None or pkg.get("review_status") != "pending_review" or any(
+                src.get("review_status") != "pending_review" for src in pkg.get("sources", [])
+            ):
+                print(f"{path.name}: carries a reviewer or a status other than pending_review")
+                ok = False
+        print("review packages up to date" if ok else "review packages are stale or invalid")
+        return 0 if ok else 1
+    OUT.mkdir(parents=True, exist_ok=True)
+    for k, b in blobs.items():
+        (OUT / f"{k}.json").write_text(b)
+    (OUT / "INDEX.json").write_text(index_blob)
+    print(index_blob)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
