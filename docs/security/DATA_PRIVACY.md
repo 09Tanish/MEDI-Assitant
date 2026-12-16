@@ -165,3 +165,43 @@ All automated tests use synthetic data (`@example.test` addresses, fake conditio
 * **Demonstration programs** are synthetic, labelled, impossible in production, and hidden if a database is moved
   into production.
 * **Not reviewed.** This has not had a DPDP legal review. Do not describe it as DPDP-compliant.
+
+## Personal health data (PR 9)
+
+* **What is stored.**
+  * Vital-sign measurements, device imports, lifestyle answers, goals and BMI calculations, under the new purpose
+    `health_tracking`.
+  * User-reported medical history and family history, under the new purpose `medical_history_storage`.
+  * Both purposes require `health_data_storage`. Both are draft notices, and neither is pre-ticked. **[LEGAL]**
+    Review the wording, especially for family history, which is information about third parties.
+* **Minimisation.**
+  * Family history stores relationship categories only. There is no name field, and unknown fields are refused.
+  * Medicines are stored by name and reason, with no dose.
+  * Nothing is collected that the forms do not show.
+* **Encryption.**
+  * Every value, note, device description and answer is encrypted in a `record` / `details` column.
+  * The clear columns hold only:
+    * the measurement kind, lifestyle domain or history category;
+    * the source kind;
+    * the confirmation and current/superseded status;
+    * timestamps.
+  * Key rotation re-encrypts every table listed in `preventvital.health.models.ENCRYPTED_COLUMNS` (tested).
+* **Deletion.**
+  * A single entry can be deleted. Deleting a measurement also deletes its correction chain, provenance and any BMI
+    that used it.
+  * Withdrawing `health_tracking` deletes tracking data. Withdrawing `medical_history_storage` deletes history.
+  * Withdrawing `health_data_storage` deletes both. Account erasure deletes both.
+  * Each case is tested.
+* **Isolation and audit.**
+  * Owner-only queries. Another user's record returns 404, and the attempt is audited as
+    `authz.cross_user_denied`.
+  * Audit events hold ids, kinds and counts only.
+  * Logs contain no values or notes (tested).
+* **No sharing and no AI processing.**
+  * Health data is not sent to any external service or language model.
+  * The chatbot does not read it.
+  * VITA personalisation is not implemented.
+  * The integration interface refuses any consumer without an approved configuration and requires
+    `personalized_ai` for VITA.
+* **Not a compliance claim.** These measures have not been independently reviewed.
+

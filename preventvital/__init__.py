@@ -73,6 +73,11 @@ def _register_pages(app: Flask) -> None:
         # Static shell; static/js/programs.js mounts the reusable Preventive Programs component.
         return render_template("programs.html")
 
+    @app.get("/health-profile")
+    def health_profile_page():
+        # Static shell; static/js/health_profile.js mounts the reusable health-profile components.
+        return render_template("health_profile.html")
+
 
 def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None = None,
                     overrides: dict | None = None) -> PreventVital:
@@ -90,6 +95,7 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     from .score import api as _score_api  # noqa: F401  (Vital Score, governance; deletion and erasure handlers)
     from .risk import api as _risk_api  # noqa: F401  (Health Risk Engine, governance; deletion and erasure handlers)
     from .programs import api as _programs_api  # noqa: F401  (programs, enrollment; deletion and erasure handlers)
+    from .health import api as _health_api  # noqa: F401  (vital signs, lifestyle, history, goals; erasure handlers)
     from .core.security import init_security
 
     db = Database(cfg["DATABASE_URL"])

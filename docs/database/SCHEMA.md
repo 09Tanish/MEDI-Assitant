@@ -201,11 +201,31 @@ Future patient-owned tables (`assistant_memory`, account-linked conversations, d
 
 Their columns are intentionally not designed yet: they depend on the product specification and clinical sign-off. **[SPEC]**
 
+## Revision 0010: personal health data (PR 9)
+
+Every table below uses `OwnedMixin` (`user_id` → users, ON DELETE CASCADE, indexed). Every health value is in an
+encrypted text column (`record` or `details`).
+
+| Table | Clear columns | Notes |
+|---|---|---|
+| `health_observations` | `kind`, `source_kind` (CHECK self_reported / device_imported / clinician_recorded), `confirmation` (CHECK user_confirmed / pending_confirmation), `status` (CHECK current / superseded), `measured_at`, `supersedes_id` (→ self, SET NULL), `created_at`, `created_by` | Index `(user_id, kind, measured_at)` |
+| `health_provenance_events` | `observation_id` (→ observations, CASCADE), `action` (CHECK), `actor_user_id`, `channel`, `at` | Encrypted `details` |
+| `health_calculations` | `kind`, `formula_version`, `calculated_at` | BMI record with its inputs and limitations |
+| `health_calculation_inputs` | `calculation_id` (CASCADE), `observation_id` (CASCADE) | |
+| `health_lifestyle_records` | `domain`, `recorded_for`, `created_at`, `updated_at` | Index `(user_id, domain)` |
+| `health_history_entries` | `category`, `created_at`, `updated_at` | |
+| `health_family_history` | `entry_type` (CHECK relative_condition / premature_cvd_answer), `created_at`, `updated_at` | |
+| `health_goals` | `status` (CHECK active / completed / stopped), `created_at`, `updated_at` | |
+| `health_goal_checkins` | `goal_id` (CASCADE), `at` | |
+
+Downgrading to 0009 drops these tables and their data.
+
 ## Running migrations
 
 ```bash
 flask --app app preventvital migrate          # recommended (handles legacy databases)
 DATABASE_URL=postgresql://... alembic upgrade head
+DATABASE_URL=postgresql://... alembic downgrade 0009   # removes all PR 9 personal health data tables and their data
 DATABASE_URL=postgresql://... alembic downgrade 0007   # removes program configs, policies, eligibility runs, enrollments and activity records
 DATABASE_URL=postgresql://... alembic downgrade 0006   # removes risk rules and stored risk evaluations
 DATABASE_URL=postgresql://... alembic downgrade 0004   # removes clinical rules and stored interpretations
