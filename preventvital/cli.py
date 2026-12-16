@@ -12,6 +12,7 @@ Operator commands:  flask --app app preventvital <command>
   clinical ...        clinical rule configurations: import (as draft), list, readiness (see clinical/cli.py)
   score ...           Vital Score configurations: import (as draft), list, readiness, demo-activate (non-production)
   risk ...            Health risk rules: import (as draft), list, readiness, demo-activate (non-production)
+  programs ...        Preventive programs and prioritization policies: import (as draft), list, readiness, demo-activate
 """
 from __future__ import annotations
 
@@ -123,9 +124,11 @@ def rotate_lab_encryption() -> dict:
                     store.rotate(row.storage_key)
                     counts["files"] += 1
         from .interpretation.models import LabInterpretation
+        from .programs.models import ProgramActivityRecord, ProgramEnrollment, ProgramEvaluation
         from .risk.models import RiskEvaluation
         from .score.models import VitalScoreSnapshot
-        for model in (LabInterpretation, VitalScoreSnapshot, RiskEvaluation):
+        for model in (LabInterpretation, VitalScoreSnapshot, RiskEvaluation, ProgramEvaluation, ProgramEnrollment,
+                      ProgramActivityRecord):
             for row in s.scalars(select(model)):
                 flag_modified(row, "record")
                 counts["rows"] += 1
@@ -173,5 +176,7 @@ from .score.cli import score_group  # noqa: E402
 group.add_command(score_group)
 
 from .risk.cli import risk_group  # noqa: E402
+from .programs.cli import programs_group  # noqa: E402
 
 group.add_command(risk_group)
+group.add_command(programs_group)

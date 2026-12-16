@@ -1,0 +1,25 @@
+{
+  "policy_id": "synthetic-demo-priority",
+  "version": 1,
+  "title": "Synthetic prioritization policy",
+  "synthetic": true,
+  "rationale": "Synthetic demonstration order with no clinical meaning: diabetes prevention, then heart health.",
+  "order": [
+    {
+      "category": "diabetes_prevention"
+    },
+    {
+      "category": "heart_health"
+    }
+  ],
+  "clinical_references": [
+    {
+      "title": "Synthetic fixture: not a clinical source",
+      "organization": "PreventVital test suite"
+    }
+  ],
+  "limitations": [
+    "DEMONSTRATION ONLY: every criterion, threshold, interval and text in this program is arbitrary and has no clinical meaning."
+  ],
+  "effective_date": "2026-01-01"
+}

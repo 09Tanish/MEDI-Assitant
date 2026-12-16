@@ -194,3 +194,4 @@ from .clinical import models as _clinical_models  # noqa: E402,F401
 from .interpretation import models as _interpretation_models  # noqa: E402,F401
 from .score import models as _score_models  # noqa: E402,F401
 from .risk import models as _risk_models  # noqa: E402,F401
+from .programs import models as _program_models  # noqa: E402,F401
