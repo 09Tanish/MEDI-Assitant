@@ -1,0 +1,41 @@
+{
+ "metadata": {
+  "category": "nutrition",
+  "doc_key": "who/fact-sheet/salt-reduction",
+  "extra": {
+   "content_kind": "original_summary",
+   "final_url": "https://www.who.int/news-room/fact-sheets/detail/sodium-reduction",
+   "flagged_sections": [],
+   "geography": [
+    "global"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "who_factsheet_salt_reduction",
+   "source_sha256": "704a93a21ee4965d6f8dd0980dec17ace81ffff19ac1c29b0ef951a9bc16c45a",
+   "topics": [
+    "sodium",
+    "nutrition",
+    "hypertension"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Original summary with citation; WHO text not reproduced",
+  "organization": "World Health Organization",
+  "publication_date": null,
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/salt-reduction",
+  "title": "Sodium reduction (summary of WHO fact sheet)"
+ },
+ "sections": [
+  {
+   "heading": "Sodium and health",
+   "text": "WHO estimates that 1.7 million deaths each year were associated with eating too much sodium in 2023. Excess sodium is a well-established cause of raised blood pressure and higher cardiovascular risk, and in many countries much of the sodium in the diet comes from processed foods."
+  },
+  {
+   "heading": "WHO sodium recommendation",
+   "text": "For adults, WHO recommends less than 2000 mg of sodium a day, equivalent to less than 5 g of salt. For children aged 2–15 years WHO recommends adjusting the adult amount downward according to energy needs; the recommendation does not cover infants who are breastfed. WHO also recommends that all salt consumed be iodized."
+  }
+ ]
+}

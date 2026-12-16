@@ -1,0 +1,40 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "who/fact-sheet/cancer",
+  "extra": {
+   "content_kind": "original_summary",
+   "final_url": "https://www.who.int/news-room/fact-sheets/detail/cancer",
+   "flagged_sections": [],
+   "geography": [
+    "global"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "who_factsheet_cancer",
+   "source_sha256": "eb8448691b96cab93924fb2d7d573745394f64bba0dd9186c0397369aa50c783",
+   "topics": [
+    "cancer",
+    "epidemiology"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Original summary with citation; WHO text not reproduced",
+  "organization": "World Health Organization",
+  "publication_date": null,
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/cancer",
+  "title": "Cancer (summary of WHO fact sheet)"
+ },
+ "sections": [
+  {
+   "heading": "Global burden of cancer",
+   "text": "WHO reports that cancer is a leading cause of death worldwide, accounting for nearly 10 million deaths in 2024. The most common new cancers in 2024 were lung (2.6 million cases), breast (2.4 million), colon and rectum (2.0 million), prostate (1.5 million), non-melanoma skin (1.1 million) and stomach (1.0 million). The leading causes of cancer death were lung, colorectal, liver, breast and stomach cancer."
+  },
+  {
+   "heading": "Cancer risk factors",
+   "text": "WHO lists tobacco use, alcohol, unhealthy diet, physical inactivity and air pollution as risk factors for cancer and other NCDs. About 10% of cancers diagnosed in 2022 were attributed to carcinogenic infections such as Helicobacter pylori, human papillomavirus (HPV) and hepatitis B and C viruses. Hepatitis B and C raise the risk of liver cancer and some HPV types raise the risk of cervical cancer."
+  }
+ ]
+}

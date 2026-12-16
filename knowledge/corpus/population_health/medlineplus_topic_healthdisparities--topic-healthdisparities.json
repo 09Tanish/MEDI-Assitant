@@ -1,0 +1,35 @@
+{
+ "metadata": {
+  "category": "population_health",
+  "doc_key": "medlineplus/topic/healthdisparities",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://wsearch.nlm.nih.gov/ws/query?db=healthTopics&term=title%3A%22Health%20Disparities%22&retmax=8",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "medlineplus_topic_healthdisparities",
+   "source_sha256": "c1f648e1ae6e2baa007c0a59a662628d5c7db4cf63c87344807bd240937fe323",
+   "topics": [
+    "health_inequalities"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+  "organization": "MedlinePlus (US National Library of Medicine)",
+  "publication_date": null,
+  "source_url": "https://medlineplus.gov/healthdisparities.html",
+  "title": "Health Disparities"
+ },
+ "sections": [
+  {
+   "heading": null,
+   "text": "Health disparities are health differences between different groups of people. These health differences may include:\nHow many people get certain diseases\nHow severe the diseases are\nHow many people have complications because of the diseases\nHow many people die from a disease\nWhether people can get health care\nHow many people get screened for a disease\nThese groups of people may be based on:\nRace\nEthnicity\nImmigrant status\nDisability\nSex or gender\nSexual orientation\nGeography\nIncome\nLevel of education\nNIH: National Institute on Minority Health and Health Disparities"
+  }
+ ]
+}

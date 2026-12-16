@@ -1,0 +1,57 @@
+{
+ "metadata": {
+  "category": "ncd",
+  "doc_key": "cdc/chronic-disease-about",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.cdc.gov/chronic-disease/about/index.html",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "cdc_chronic_disease_about",
+   "source_sha256": "b74ada8004d18d8b998906630ff9581746303525ee4d60947ba1ca89d59d1b4b",
+   "topics": [
+    "ncd",
+    "chronic_disease",
+    "ncd_risk_factors"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+  "organization": "US Centers for Disease Control and Prevention",
+  "publication_date": "2026-05-14",
+  "source_url": "https://www.cdc.gov/chronic-disease/about/index.html",
+  "title": "About Chronic Diseases"
+ },
+ "sections": [
+  {
+   "heading": "About Chronic Diseases",
+   "text": "Español\nChronic diseases are the leading cause of illness, disability, and death in America.\nMost chronic diseases are caused by a short list of risk factors: smoking, poor nutrition, physical inactivity, and excessive alcohol use.\nSome groups are more affected than others because of factors that limit their ability to make healthy choices."
+  },
+  {
+   "heading": "Definition",
+   "text": "Chronic diseases are defined broadly as conditions that last 1 year or more and require ongoing medical attention or limit activities of daily living or both.\nChronic diseases such as heart disease, cancer, and diabetes are the leading causes of death and disability in the United States. They are also leading drivers of the nation's $5.3 trillion in annual health care costs.\nThree in four American adults have at least one chronic condition, and over half have two or more chronic conditions.\nAmong adults ages 65 and older, more than 90% have at least one chronic condition.\nAmong midlife adults ages 35–64, more than 75% have at least one condition.\nAmong younger adults ages 18–34, 60% have at least one condition.\nMany preventable chronic diseases are caused by a short list of risk behaviors: smoking, poor nutrition, physical inactivity, and excessive alcohol use."
+  },
+  {
+   "heading": "Smoking",
+   "text": "Cigarette smoking causes more than 480,000 deaths each year in the United States, and over 16 million Americans are living with a disease caused by smoking. Smoking causes cancer, heart disease, stroke, lung diseases, diabetes, and chronic obstructive pulmonary disease (COPD), which includes emphysema and chronic bronchitis."
+  },
+  {
+   "heading": "Poor nutrition and physical inactivity",
+   "text": "Poor nutrition and physical inactivity are significant risk factors for obesity and other chronic diseases, such as type 2 diabetes, heart disease, stroke, certain cancers, and depression."
+  },
+  {
+   "heading": "Excessive alcohol use",
+   "text": "Over time, excessive alcohol use can lead to serious problems, including alcohol use disorder and problems with learning, memory, and mental health. Chronic health conditions linked to excessive alcohol use include high blood pressure, heart disease, stroke, liver disease, and some kinds of cancer."
+  },
+  {
+   "heading": "Who is at risk",
+   "text": "Some groups are at higher risk of chronic diseases because of conditions where they are born, live, work, and age. These nonmedical factors, called social determinants of health, can be positive or negative. When they are negative, they limit the opportunities to make healthy choices and get good medical care.\nFor example, some communities lack safe spaces like parks for people to be active, or grocery stores that sell fresh fruits and vegetables. In some rural areas, it's hard to get medical care because of doctor shortages, hospital closures, or long distances to care. This makes it challenging to get preventive screenings or specialist follow-up care.\nKeep Reading Addressing Social Determinants of Health and Chronic Diseases"
+  }
+ ]
+}

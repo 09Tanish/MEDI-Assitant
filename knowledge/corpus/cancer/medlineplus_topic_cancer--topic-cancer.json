@@ -1,0 +1,59 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "medlineplus/topic/cancer",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://wsearch.nlm.nih.gov/ws/query?db=healthTopics&term=title%3A%22Cancer%22&retmax=8",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "medlineplus_topic_cancer",
+   "source_sha256": "798ab13988943635e9d3323a02747ef736d341ed16a1c88a4695d35a75eb9be2",
+   "topics": [
+    "cancer"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+  "organization": "MedlinePlus (US National Library of Medicine)",
+  "publication_date": null,
+  "source_url": "https://medlineplus.gov/cancer.html",
+  "title": "Cancer"
+ },
+ "sections": [
+  {
+   "heading": "What is cancer?",
+   "text": "Cancer is not just one disease but many diseases. Cancer begins in your cells, which are the building blocks of your body. Usually, your body forms new cells as needed, replacing old cells that die. Sometimes this process goes wrong. New cells grow even when you don't need them, and old cells don't die when they should. These extra cells can form a mass called a tumor.\nTumors can be benign or malignant. Benign tumors aren't cancer, while malignant ones are. Cells from malignant tumors can invade nearby tissues. They can also break away and spread to other parts of your body. The spread of cancer from one part of the body to another is called metastasis. Symptoms and treatment depend on the type of cancer and how advanced it is."
+  },
+  {
+   "heading": "What are the types of cancer?",
+   "text": "There are more than 100 different types of cancer. Cancer can start almost anywhere in your body. Most cancers are named for where they start. For example, lung cancer starts in the lung, and breast cancer starts in the breast.\nCancer may also be described by the type of cell that formed it, such as sarcoma if cancer begins in your bone and soft tissue. Carcinoma is the most common type of cancer. It is formed by epithelial cells, the cells that cover the inside and outside surfaces of your body."
+  },
+  {
+   "heading": "How does cancer develop?",
+   "text": "Cancer is a genetic disease. That means changes in your genes cause it. Changes in your genes are also called gene variants or mutations. Genes are parts of DNA in your cells that you inherit from your parents. However, only some cancers are caused by genes passed down from your parents.\nGenetic changes can occur to your genes over your lifetime that affect how your cells function. Usually, your body gets rid of damaged cells before they turn cancerous, but this ability goes down as you age. Other factors that may affect your risk of developing cancer include:\nExposure to ultraviolet (UV) rays from the sun\nSmoking\nYour diet\nPhysical inactivity"
+  },
+  {
+   "heading": "What are the symptoms of cancer?",
+   "text": "Cancer symptoms depend on the type of cancer. For example, some symptoms that cancer may cause include:\nA lump in your breast\nBlood in your urine (pee) or stool (poop)\nBleeding or bruising for no known reason\nA sore that doesn't heal\nTrouble swallowing\nA new mole or a change to a mole you already have\nCancer may cause various symptoms but often doesn't cause pain. Don't wait until you're having pain before seeing your health care provider. See your provider if you have symptoms that don't get better in a few weeks."
+  },
+  {
+   "heading": "How is cancer diagnosed?",
+   "text": "There is no single test that can diagnose cancer. The tests ordered are usually based on your symptoms. Your provider may:\nAsk about your medical history\nAsk about your family health history, including relatives who have had cancer\nDo a physical exam\nDo a screening test such as a mammogram, colonoscopy, or Pap test\nOrder blood tests or imaging tests\nTo find out if you have cancer, your provider may order a biopsy. A biopsy is a procedure of removing and examining tissue, cells, or fluids from your body."
+  },
+  {
+   "heading": "What are the treatments for cancer?",
+   "text": "Treatment depends on the type of cancer and how advanced it is. Most treatment plans include surgery, radiation, and/or chemotherapy. Some may involve hormone therapy, immunotherapy or other types of biological therapy, or stem cell transplantation."
+  },
+  {
+   "heading": "Can cancer be prevented?",
+   "text": "It's usually not possible to know exactly why cancer develops in some people but not others. There are some things that you can't control that may increase or decrease your risk of getting cancer, such as inheriting certain genes or your age. But some lifestyle habits may increase your risk of certain types of cancer. Avoid or reduce lifestyle habits such as:\nSmoking and tobacco use\nHaving too much sun exposure\nDrinking too much alcohol\nNot getting enough physical activity\nHaving obesity\nNIH: National Cancer Institute"
+  }
+ ]
+}

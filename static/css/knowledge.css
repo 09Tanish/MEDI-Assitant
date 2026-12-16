@@ -4,3 +4,12 @@
 .knowledge-page .citations li { margin-bottom: .4rem; }
 .knowledge-page .insufficient { background: var(--bs-tertiary-bg); }
 .source-excerpt { border-left: 4px solid var(--bs-border-color); padding: .5rem 1rem; white-space: pre-wrap; }
+.knowledge-page { max-width: 1040px; }
+.topic-list { max-height: 28rem; overflow-y: auto; }
+.topic-list .topic-btn { display: block; width: 100%; text-align: left; margin-bottom: .25rem; }
+.topic-list .topic-btn.no-sources { opacity: .7; }
+.topic-detail .dims { columns: 2; }
+.topic-sources li { margin-bottom: .5rem; }
+.evidence-notes li { margin-bottom: .25rem; }
+.diagrams figure { margin: 0; }
+@media (max-width: 575px) { .topic-detail .dims { columns: 1; } .topic-list { max-height: 14rem; } }

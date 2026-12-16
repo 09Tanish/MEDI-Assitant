@@ -1,0 +1,2681 @@
+{
+ "_about": "PreventVital evidence register input (PR 8). Records describe sources; they never carry review or approval. Acquired content starts as pending_review and is approved only by a clinician through the review endpoint.",
+ "sources": [
+  {
+   "source_id": "medlineplus_test_troponin_test",
+   "doc_key": "medlineplus/test/troponin-test",
+   "method": "html_page",
+   "title": "Troponin Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/troponin-test/",
+   "category": "biomarkers",
+   "topics": [
+    "troponin",
+    "heart_attack",
+    "panel_cardiac"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_natriuretic_peptide_tests_bnp_nt_probnp",
+   "doc_key": "medlineplus/test/natriuretic-peptide-tests-bnp-nt-probnp",
+   "method": "html_page",
+   "title": "Natriuretic Peptide Tests (BNP, NT-proBNP)",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/natriuretic-peptide-tests-bnp-nt-probnp/",
+   "category": "biomarkers",
+   "topics": [
+    "bnp",
+    "nt_probnp",
+    "heart_failure",
+    "panel_cardiac"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_creatine_kinase_test",
+   "doc_key": "medlineplus/test/creatine-kinase-test",
+   "method": "html_page",
+   "title": "Creatine Kinase Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/creatine-kinase-test/",
+   "category": "biomarkers",
+   "topics": [
+    "ck_mb",
+    "creatine_kinase",
+    "panel_cardiac"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_c_reactive_protein_crp_test",
+   "doc_key": "medlineplus/test/c-reactive-protein-crp-test",
+   "method": "html_page",
+   "title": "C-Reactive Protein (CRP) Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/c-reactive-protein-crp-test/",
+   "category": "biomarkers",
+   "topics": [
+    "crp",
+    "hs_crp",
+    "inflammation",
+    "panel_inflammation"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_lipoprotein_a_blood_test",
+   "doc_key": "medlineplus/test/lipoprotein-a-blood-test",
+   "method": "html_page",
+   "title": "Lipoprotein (a) Blood Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/lipoprotein-a-blood-test/",
+   "category": "biomarkers",
+   "topics": [
+    "lipoprotein_a",
+    "cholesterol",
+    "panel_lipid"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_cholesterol_levels",
+   "doc_key": "medlineplus/test/cholesterol-levels",
+   "method": "html_page",
+   "title": "Cholesterol Levels",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/cholesterol-levels/",
+   "category": "biomarkers",
+   "topics": [
+    "cholesterol",
+    "ldl",
+    "hdl",
+    "triglycerides",
+    "lipid_profile",
+    "panel_lipid"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_triglycerides_test",
+   "doc_key": "medlineplus/test/triglycerides-test",
+   "method": "html_page",
+   "title": "Triglycerides Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/triglycerides-test/",
+   "category": "biomarkers",
+   "topics": [
+    "triglycerides",
+    "lipid_profile",
+    "panel_lipid"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_heart_disease_risk_assessment",
+   "doc_key": "medlineplus/test/heart-disease-risk-assessment",
+   "method": "html_page",
+   "title": "Heart Disease Risk Assessment",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/heart-disease-risk-assessment/",
+   "category": "biomarkers",
+   "topics": [
+    "cvd_risk_assessment",
+    "cholesterol",
+    "panel_cardiac"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_hemoglobin_a1c_hba1c_test",
+   "doc_key": "medlineplus/test/hemoglobin-a1c-hba1c-test",
+   "method": "html_page",
+   "title": "Hemoglobin A1C (HbA1c) Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/",
+   "category": "biomarkers",
+   "topics": [
+    "hba1c",
+    "diabetes",
+    "panel_diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_blood_glucose_test",
+   "doc_key": "medlineplus/test/blood-glucose-test",
+   "method": "html_page",
+   "title": "Blood Glucose Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/blood-glucose-test/",
+   "category": "biomarkers",
+   "topics": [
+    "glucose",
+    "fasting_glucose",
+    "ogtt",
+    "diabetes",
+    "panel_diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_insulin_in_blood_test",
+   "doc_key": "medlineplus/test/insulin-in-blood-test",
+   "method": "html_page",
+   "title": "Insulin in Blood Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/insulin-in-blood-test/",
+   "category": "biomarkers",
+   "topics": [
+    "insulin",
+    "insulin_resistance",
+    "panel_diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_c_peptide_test",
+   "doc_key": "medlineplus/test/c-peptide-test",
+   "method": "html_page",
+   "title": "C-Peptide Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/c-peptide-test/",
+   "category": "biomarkers",
+   "topics": [
+    "c_peptide",
+    "diabetes",
+    "panel_diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_glucose_in_urine_test",
+   "doc_key": "medlineplus/test/glucose-in-urine-test",
+   "method": "html_page",
+   "title": "Glucose in Urine Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/glucose-in-urine-test/",
+   "category": "biomarkers",
+   "topics": [
+    "urine_glucose",
+    "diabetes",
+    "panel_diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_creatinine_test",
+   "doc_key": "medlineplus/test/creatinine-test",
+   "method": "html_page",
+   "title": "Creatinine Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/creatinine-test/",
+   "category": "biomarkers",
+   "topics": [
+    "creatinine",
+    "kidney_function",
+    "panel_kidney"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_estimated_glomerular_filtration_rate_egfr_and_gfr_tests",
+   "doc_key": "medlineplus/test/estimated-glomerular-filtration-rate-egfr-and-gfr-tests",
+   "method": "html_page",
+   "title": "Estimated Glomerular Filtration Rate (eGFR) and GFR Tests",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/estimated-glomerular-filtration-rate-egfr-and-gfr-tests/",
+   "category": "biomarkers",
+   "topics": [
+    "egfr",
+    "kidney_function",
+    "chronic_kidney_disease",
+    "panel_kidney"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_bun_blood_urea_nitrogen",
+   "doc_key": "medlineplus/test/bun-blood-urea-nitrogen",
+   "method": "html_page",
+   "title": "BUN (Blood Urea Nitrogen)",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/bun-blood-urea-nitrogen/",
+   "category": "biomarkers",
+   "topics": [
+    "bun",
+    "urea",
+    "kidney_function",
+    "panel_kidney"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_microalbumin_creatinine_ratio",
+   "doc_key": "medlineplus/test/microalbumin-creatinine-ratio",
+   "method": "html_page",
+   "title": "Microalbumin Creatinine Ratio",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/microalbumin-creatinine-ratio/",
+   "category": "biomarkers",
+   "topics": [
+    "uacr",
+    "albuminuria",
+    "chronic_kidney_disease",
+    "panel_kidney"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_protein_in_urine",
+   "doc_key": "medlineplus/test/protein-in-urine",
+   "method": "html_page",
+   "title": "Protein in Urine",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/protein-in-urine/",
+   "category": "biomarkers",
+   "topics": [
+    "urine_protein",
+    "proteinuria",
+    "panel_kidney"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_albumin_blood_test",
+   "doc_key": "medlineplus/test/albumin-blood-test",
+   "method": "html_page",
+   "title": "Albumin Blood Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/albumin-blood-test/",
+   "category": "biomarkers",
+   "topics": [
+    "albumin",
+    "liver_function",
+    "panel_liver"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_alt_blood_test",
+   "doc_key": "medlineplus/test/alt-blood-test",
+   "method": "html_page",
+   "title": "ALT Blood Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/alt-blood-test/",
+   "category": "biomarkers",
+   "topics": [
+    "alt",
+    "liver_function",
+    "panel_liver"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_ast_test",
+   "doc_key": "medlineplus/test/ast-test",
+   "method": "html_page",
+   "title": "AST Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/ast-test/",
+   "category": "biomarkers",
+   "topics": [
+    "ast",
+    "liver_function",
+    "panel_liver"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_alkaline_phosphatase",
+   "doc_key": "medlineplus/test/alkaline-phosphatase",
+   "method": "html_page",
+   "title": "Alkaline Phosphatase",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/alkaline-phosphatase/",
+   "category": "biomarkers",
+   "topics": [
+    "alp",
+    "liver_function",
+    "bone_health",
+    "panel_liver"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_gamma_glutamyl_transferase_ggt_test",
+   "doc_key": "medlineplus/test/gamma-glutamyl-transferase-ggt-test",
+   "method": "html_page",
+   "title": "Gamma-glutamyl Transferase (GGT) Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/gamma-glutamyl-transferase-ggt-test/",
+   "category": "biomarkers",
+   "topics": [
+    "ggt",
+    "liver_function",
+    "panel_liver"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_bilirubin_blood_test",
+   "doc_key": "medlineplus/test/bilirubin-blood-test",
+   "method": "html_page",
+   "title": "Bilirubin Blood Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/bilirubin-blood-test/",
+   "category": "biomarkers",
+   "topics": [
+    "bilirubin",
+    "liver_function",
+    "panel_liver"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_liver_function_tests",
+   "doc_key": "medlineplus/test/liver-function-tests",
+   "method": "html_page",
+   "title": "Liver Function Tests",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/liver-function-tests/",
+   "category": "biomarkers",
+   "topics": [
+    "liver_function",
+    "panel_liver"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_total_protein_and_albumin_globulin_a_g_ratio",
+   "doc_key": "medlineplus/test/total-protein-and-albumin-globulin-a-g-ratio",
+   "method": "html_page",
+   "title": "Total Protein and Albumin/Globulin (A/G) Ratio",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/total-protein-and-albumin-globulin-a-g-ratio/",
+   "category": "biomarkers",
+   "topics": [
+    "total_protein",
+    "albumin",
+    "panel_liver"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_tsh_thyroid_stimulating_hormone_test",
+   "doc_key": "medlineplus/test/tsh-thyroid-stimulating-hormone-test",
+   "method": "html_page",
+   "title": "TSH (Thyroid-stimulating hormone) Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/tsh-thyroid-stimulating-hormone-test/",
+   "category": "biomarkers",
+   "topics": [
+    "tsh",
+    "thyroid",
+    "panel_thyroid"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_triiodothyronine_t3_tests",
+   "doc_key": "medlineplus/test/triiodothyronine-t3-tests",
+   "method": "html_page",
+   "title": "Triiodothyronine (T3) Tests",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/triiodothyronine-t3-tests/",
+   "category": "biomarkers",
+   "topics": [
+    "t3",
+    "free_t3",
+    "thyroid",
+    "panel_thyroid"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_thyroxine_t4_test",
+   "doc_key": "medlineplus/test/thyroxine-t4-test",
+   "method": "html_page",
+   "title": "Thyroxine (T4) Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/thyroxine-t4-test/",
+   "category": "biomarkers",
+   "topics": [
+    "t4",
+    "free_t4",
+    "thyroid",
+    "panel_thyroid"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_thyroid_antibody_tests",
+   "doc_key": "medlineplus/test/thyroid-antibody-tests",
+   "method": "html_page",
+   "title": "Thyroid Antibody Tests",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/thyroid-antibody-tests/",
+   "category": "biomarkers",
+   "topics": [
+    "thyroid_antibodies",
+    "autoimmune_thyroid",
+    "panel_thyroid"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_complete_blood_count_cbc",
+   "doc_key": "medlineplus/test/complete-blood-count-cbc",
+   "method": "html_page",
+   "title": "Complete Blood Count (CBC)",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/",
+   "category": "biomarkers",
+   "topics": [
+    "cbc",
+    "hemoglobin",
+    "wbc",
+    "platelets",
+    "panel_hematology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_hemoglobin_test",
+   "doc_key": "medlineplus/test/hemoglobin-test",
+   "method": "html_page",
+   "title": "Hemoglobin Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/hemoglobin-test/",
+   "category": "biomarkers",
+   "topics": [
+    "hemoglobin",
+    "anemia",
+    "panel_hematology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_red_blood_cell_rbc_count",
+   "doc_key": "medlineplus/test/red-blood-cell-rbc-count",
+   "method": "html_page",
+   "title": "Red Blood Cell (RBC) Count",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/red-blood-cell-rbc-count/",
+   "category": "biomarkers",
+   "topics": [
+    "rbc",
+    "anemia",
+    "panel_hematology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_red_blood_cell_rbc_indices",
+   "doc_key": "medlineplus/test/red-blood-cell-rbc-indices",
+   "method": "html_page",
+   "title": "Red Blood Cell (RBC) Indices",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/red-blood-cell-rbc-indices/",
+   "category": "biomarkers",
+   "topics": [
+    "mcv",
+    "mch",
+    "mchc",
+    "anemia",
+    "panel_hematology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_white_blood_count_wbc",
+   "doc_key": "medlineplus/test/white-blood-count-wbc",
+   "method": "html_page",
+   "title": "White Blood Count (WBC)",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/white-blood-count-wbc/",
+   "category": "biomarkers",
+   "topics": [
+    "wbc",
+    "panel_hematology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_platelet_tests",
+   "doc_key": "medlineplus/test/platelet-tests",
+   "method": "html_page",
+   "title": "Platelet Tests",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/platelet-tests/",
+   "category": "biomarkers",
+   "topics": [
+    "platelets",
+    "panel_hematology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_hematocrit_test",
+   "doc_key": "medlineplus/test/hematocrit-test",
+   "method": "html_page",
+   "title": "Hematocrit Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/hematocrit-test/",
+   "category": "biomarkers",
+   "topics": [
+    "hematocrit",
+    "panel_hematology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_reticulocyte_count",
+   "doc_key": "medlineplus/test/reticulocyte-count",
+   "method": "html_page",
+   "title": "Reticulocyte Count",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/reticulocyte-count/",
+   "category": "biomarkers",
+   "topics": [
+    "reticulocytes",
+    "anemia",
+    "panel_hematology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_ferritin_blood_test",
+   "doc_key": "medlineplus/test/ferritin-blood-test",
+   "method": "html_page",
+   "title": "Ferritin Blood Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/ferritin-blood-test/",
+   "category": "biomarkers",
+   "topics": [
+    "ferritin",
+    "iron_deficiency",
+    "panel_hematology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_iron_tests",
+   "doc_key": "medlineplus/test/iron-tests",
+   "method": "html_page",
+   "title": "Iron Tests",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/iron-tests/",
+   "category": "biomarkers",
+   "topics": [
+    "iron",
+    "transferrin_saturation",
+    "iron_deficiency",
+    "panel_hematology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_vitamin_d_test",
+   "doc_key": "medlineplus/test/vitamin-d-test",
+   "method": "html_page",
+   "title": "Vitamin D Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/vitamin-d-test/",
+   "category": "biomarkers",
+   "topics": [
+    "vitamin_d",
+    "panel_nutrition"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_vitamin_b_test",
+   "doc_key": "medlineplus/test/vitamin-b-test",
+   "method": "html_page",
+   "title": "Vitamin B Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/vitamin-b-test/",
+   "category": "biomarkers",
+   "topics": [
+    "vitamin_b12",
+    "folate",
+    "panel_nutrition"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_calcium_blood_test",
+   "doc_key": "medlineplus/test/calcium-blood-test",
+   "method": "html_page",
+   "title": "Calcium Blood Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/calcium-blood-test/",
+   "category": "biomarkers",
+   "topics": [
+    "calcium",
+    "panel_electrolyte"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_magnesium_blood_test",
+   "doc_key": "medlineplus/test/magnesium-blood-test",
+   "method": "html_page",
+   "title": "Magnesium Blood Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/magnesium-blood-test/",
+   "category": "biomarkers",
+   "topics": [
+    "magnesium",
+    "panel_electrolyte"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_electrolyte_panel",
+   "doc_key": "medlineplus/test/electrolyte-panel",
+   "method": "html_page",
+   "title": "Electrolyte Panel",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/electrolyte-panel/",
+   "category": "biomarkers",
+   "topics": [
+    "electrolytes",
+    "sodium_blood",
+    "potassium",
+    "chloride",
+    "bicarbonate",
+    "panel_electrolyte"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_sodium_blood_test",
+   "doc_key": "medlineplus/test/sodium-blood-test",
+   "method": "html_page",
+   "title": "Sodium Blood Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/sodium-blood-test/",
+   "category": "biomarkers",
+   "topics": [
+    "sodium_blood",
+    "panel_electrolyte"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_potassium_blood_test",
+   "doc_key": "medlineplus/test/potassium-blood-test",
+   "method": "html_page",
+   "title": "Potassium Blood Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/potassium-blood-test/",
+   "category": "biomarkers",
+   "topics": [
+    "potassium",
+    "panel_electrolyte"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_chloride_blood_test",
+   "doc_key": "medlineplus/test/chloride-blood-test",
+   "method": "html_page",
+   "title": "Chloride Blood Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/chloride-blood-test/",
+   "category": "biomarkers",
+   "topics": [
+    "chloride",
+    "panel_electrolyte"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_phosphate_in_blood_test",
+   "doc_key": "medlineplus/test/phosphate-in-blood-test",
+   "method": "html_page",
+   "title": "Phosphate in Blood Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/phosphate-in-blood-test/",
+   "category": "biomarkers",
+   "topics": [
+    "phosphate",
+    "panel_electrolyte"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_carbon_dioxide_co2_in_blood",
+   "doc_key": "medlineplus/test/carbon-dioxide-co2-in-blood",
+   "method": "html_page",
+   "title": "Carbon Dioxide (CO2) in Blood",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/carbon-dioxide-co2-in-blood/",
+   "category": "biomarkers",
+   "topics": [
+    "bicarbonate",
+    "panel_electrolyte"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_erythrocyte_sedimentation_rate_esr",
+   "doc_key": "medlineplus/test/erythrocyte-sedimentation-rate-esr",
+   "method": "html_page",
+   "title": "Erythrocyte Sedimentation Rate (ESR)",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/erythrocyte-sedimentation-rate-esr/",
+   "category": "biomarkers",
+   "topics": [
+    "esr",
+    "inflammation",
+    "panel_inflammation"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_prothrombin_time_test_and_inr_ptinr",
+   "doc_key": "medlineplus/test/prothrombin-time-test-and-inr-ptinr",
+   "method": "html_page",
+   "title": "Prothrombin Time Test and INR (PT/INR)",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/prothrombin-time-test-and-inr-ptinr/",
+   "category": "biomarkers",
+   "topics": [
+    "pt",
+    "inr",
+    "coagulation",
+    "panel_coagulation"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_partial_thromboplastin_time_ptt_test",
+   "doc_key": "medlineplus/test/partial-thromboplastin-time-ptt-test",
+   "method": "html_page",
+   "title": "Partial Thromboplastin Time (PTT) Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/partial-thromboplastin-time-ptt-test/",
+   "category": "biomarkers",
+   "topics": [
+    "aptt",
+    "coagulation",
+    "panel_coagulation"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_d_dimer_test",
+   "doc_key": "medlineplus/test/d-dimer-test",
+   "method": "html_page",
+   "title": "D-Dimer Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/d-dimer-test/",
+   "category": "biomarkers",
+   "topics": [
+    "d_dimer",
+    "coagulation",
+    "panel_coagulation"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_measuring_blood_pressure",
+   "doc_key": "medlineplus/test/measuring-blood-pressure",
+   "method": "html_page",
+   "title": "Measuring Blood Pressure",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/measuring-blood-pressure/",
+   "category": "biomarkers",
+   "topics": [
+    "blood_pressure",
+    "hypertension",
+    "panel_vital_signs"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_pulse_oximetry",
+   "doc_key": "medlineplus/test/pulse-oximetry",
+   "method": "html_page",
+   "title": "Pulse Oximetry",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/pulse-oximetry/",
+   "category": "biomarkers",
+   "topics": [
+    "oxygen_saturation",
+    "panel_vital_signs"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_electrocardiogram",
+   "doc_key": "medlineplus/test/electrocardiogram",
+   "method": "html_page",
+   "title": "Electrocardiogram",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/electrocardiogram/",
+   "category": "biomarkers",
+   "topics": [
+    "ecg",
+    "arrhythmia",
+    "panel_investigation"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_echocardiography",
+   "doc_key": "medlineplus/test/echocardiography",
+   "method": "html_page",
+   "title": "Echocardiography",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/echocardiography/",
+   "category": "biomarkers",
+   "topics": [
+    "echocardiography",
+    "ejection_fraction",
+    "panel_investigation"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_stress_tests",
+   "doc_key": "medlineplus/test/stress-tests",
+   "method": "html_page",
+   "title": "Stress Tests",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/stress-tests/",
+   "category": "biomarkers",
+   "topics": [
+    "stress_test",
+    "panel_investigation"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_lung_function_tests",
+   "doc_key": "medlineplus/test/lung-function-tests",
+   "method": "html_page",
+   "title": "Lung Function Tests",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/lung-function-tests/",
+   "category": "biomarkers",
+   "topics": [
+    "spirometry",
+    "copd",
+    "asthma",
+    "panel_investigation"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_uric_acid_test",
+   "doc_key": "medlineplus/test/uric-acid-test",
+   "method": "html_page",
+   "title": "Uric Acid Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/uric-acid-test/",
+   "category": "biomarkers",
+   "topics": [
+    "uric_acid",
+    "panel_other"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_fasting_for_a_blood_test",
+   "doc_key": "medlineplus/test/fasting-for-a-blood-test",
+   "method": "html_page",
+   "title": "Fasting for a Blood Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/fasting-for-a-blood-test/",
+   "category": "biomarkers",
+   "topics": [
+    "fasting",
+    "panel_other"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_colorectal_cancer_screening_tests",
+   "doc_key": "medlineplus/test/colorectal-cancer-screening-tests",
+   "method": "html_page",
+   "title": "Colorectal Cancer Screening Tests",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/colorectal-cancer-screening-tests/",
+   "category": "biomarkers",
+   "topics": [
+    "colorectal_cancer",
+    "cancer_screening",
+    "panel_screening"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_pap_smear",
+   "doc_key": "medlineplus/test/pap-smear",
+   "method": "html_page",
+   "title": "Pap Smear",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/pap-smear/",
+   "category": "biomarkers",
+   "topics": [
+    "cervical_cancer",
+    "cancer_screening",
+    "panel_screening"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_human_papillomavirus_hpv_test",
+   "doc_key": "medlineplus/test/human-papillomavirus-hpv-test",
+   "method": "html_page",
+   "title": "Human Papillomavirus (HPV) Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/human-papillomavirus-hpv-test/",
+   "category": "biomarkers",
+   "topics": [
+    "hpv",
+    "cervical_cancer",
+    "cancer_screening",
+    "panel_screening"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_prostate_specific_antigen_psa_test",
+   "doc_key": "medlineplus/test/prostate-specific-antigen-psa-test",
+   "method": "html_page",
+   "title": "Prostate-Specific Antigen (PSA) Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/prostate-specific-antigen-psa-test/",
+   "category": "biomarkers",
+   "topics": [
+    "psa",
+    "prostate_cancer",
+    "cancer_screening",
+    "panel_screening"
+   ],
+   "population": [
+    "men"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_skin_cancer_screening",
+   "doc_key": "medlineplus/test/skin-cancer-screening",
+   "method": "html_page",
+   "title": "Skin Cancer Screening",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/skin-cancer-screening/",
+   "category": "biomarkers",
+   "topics": [
+    "skin_cancer",
+    "cancer_screening",
+    "panel_screening"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_mental_health_screening",
+   "doc_key": "medlineplus/test/mental-health-screening",
+   "method": "html_page",
+   "title": "Mental Health Screening",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/mental-health-screening/",
+   "category": "biomarkers",
+   "topics": [
+    "mental_health",
+    "screening",
+    "panel_screening"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_cortisol_test",
+   "doc_key": "medlineplus/test/cortisol-test",
+   "method": "html_page",
+   "title": "Cortisol Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/cortisol-test/",
+   "category": "biomarkers",
+   "topics": [
+    "cortisol",
+    "adrenal_disorders",
+    "panel_endocrine"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_aldosterone_test",
+   "doc_key": "medlineplus/test/aldosterone-test",
+   "method": "html_page",
+   "title": "Aldosterone Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/aldosterone-test/",
+   "category": "biomarkers",
+   "topics": [
+    "aldosterone",
+    "adrenal_disorders",
+    "panel_endocrine"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "medlineplus_test_parathyroid_hormone_pth_test",
+   "doc_key": "medlineplus/test/parathyroid-hormone-pth-test",
+   "method": "html_page",
+   "title": "Parathyroid Hormone (PTH) Test",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/lab-tests/parathyroid-hormone-pth-test/",
+   "category": "biomarkers",
+   "topics": [
+    "pth",
+    "calcium",
+    "panel_endocrine"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_test_information",
+   "clinical_applicability": "Explains what a test measures and why it may be ordered. Any ranges quoted are the page's general examples; reference ranges vary by laboratory and are not PreventVital thresholds.",
+   "limitations": [
+    "Ranges, where mentioned, are general examples; laboratories set their own reference ranges.",
+    "Does not replace laboratory-specific interpretation by a clinician."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. content refused at acquisition.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "root": [
+    "article",
+    null
+   ],
+   "drop_headings": [
+    "References"
+   ]
+  },
+  {
+   "source_id": "pubmed_30153967",
+   "method": "pubmed_metadata",
+   "title": "Fourth Universal Definition of Myocardial Infarction (2018)",
+   "organization": "Journal of the American College of Cardiology",
+   "authors": [
+    "Thygesen K",
+    "Alpert JS",
+    "Jaffe AS",
+    "Chaitman BR",
+    "et al."
+   ],
+   "journal": "Journal of the American College of Cardiology",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30153967/",
+   "doi": "10.1016/j.jacc.2018.08.1038",
+   "pmid": "30153967",
+   "pmcid": null,
+   "publication_date": "2018-10-30",
+   "category": "biomarkers",
+   "topics": [
+    "troponin",
+    "heart_attack",
+    "myocardial_infarction"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": null,
+   "study_type": "consensus_statement",
+   "clinical_applicability": "International consensus definition of myocardial infarction including troponin criteria (clinician use).",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "Publisher copyright; not in the PMC Open Access subset",
+   "licensing_status": "metadata_only",
+   "license": "Bibliographic metadata only"
+  }
+ ]
+}

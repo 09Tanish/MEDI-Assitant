@@ -32,13 +32,42 @@
   </form>
 
   <div id="alert" class="alert d-none" role="alert" aria-live="polite"></div>
+  <div id="banner" class="alert alert-danger d-none" role="note"></div>
   <section id="result" class="d-none" aria-live="polite">
     <div id="notice" class="alert alert-warning d-none"></div>
     <div id="safety" class="d-none"></div>
     <div id="answer" class="card mb-3"><div class="card-body" id="answerBody"></div></div>
+    <ul id="notes" class="small evidence-notes d-none"></ul>
     <h2 class="h6" id="citationsTitle">Sources</h2>
     <ol id="citations" class="citations"></ol>
     <p id="meta" class="small text-muted"></p>
+  </section>
+
+  <section id="topics" class="mt-4" aria-labelledby="topicsTitle">
+    <h2 class="h5" id="topicsTitle">Browse by condition</h2>
+    <p class="small text-muted">What the indexed sources cover for each condition, and what they do not.
+      A topic with few sources is incomplete; nothing is written to fill the gaps.</p>
+    <div class="row g-3">
+      <nav class="col-md-4" aria-label="Conditions"><div id="topicList" class="topic-list"></div></nav>
+      <div class="col-md-8"><div id="topicDetail" class="small text-muted">Choose a condition.</div></div>
+    </div>
+  </section>
+
+  <section class="mt-4" aria-labelledby="diagramsTitle">
+    <h2 class="h5" id="diagramsTitle">Diagrams</h2>
+    <p class="small text-muted">Original simplified drawings for general education. Not reviewed by a clinician yet;
+      not for diagnosis.</p>
+    <div class="row g-3 diagrams">
+      <figure class="col-md-4"><img src="{{ url_for('static', filename='diagrams/heart_anatomy.svg') }}"
+        alt="Simplified heart showing four chambers, valves and the direction of blood flow" class="img-fluid">
+        <figcaption class="small">Heart chambers and blood flow</figcaption></figure>
+      <figure class="col-md-4"><img src="{{ url_for('static', filename='diagrams/heart_electrical.svg') }}"
+        alt="Simplified heart electrical system from the SA node through the AV node to the ventricles" class="img-fluid">
+        <figcaption class="small">The heart's electrical system</figcaption></figure>
+      <figure class="col-md-4"><img src="{{ url_for('static', filename='diagrams/attack_vs_arrest.svg') }}"
+        alt="Comparison: a heart attack is a blood-flow problem; cardiac arrest is an electrical problem where the heart stops pumping" class="img-fluid">
+        <figcaption class="small">Heart attack vs cardiac arrest</figcaption></figure>
+    </div>
   </section>
 
   <div class="modal fade" id="sourceModal" tabindex="-1" aria-hidden="true" aria-labelledby="sourceTitle">

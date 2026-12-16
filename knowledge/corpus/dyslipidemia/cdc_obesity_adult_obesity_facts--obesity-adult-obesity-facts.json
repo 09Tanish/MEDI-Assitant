@@ -1,0 +1,55 @@
+{
+ "metadata": {
+  "category": "dyslipidemia",
+  "doc_key": "cdc/obesity-adult-obesity-facts",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.cdc.gov/obesity/adult-obesity-facts/index.html",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "adults"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "cdc_obesity_adult_obesity_facts",
+   "source_sha256": "741126f1b4ede99a1c319000532087857ba6cbcaba35f96bef04553ecfbc359d",
+   "topics": [
+    "obesity"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+  "organization": "US Centers for Disease Control and Prevention",
+  "publication_date": "2024-05-14",
+  "source_url": "https://www.cdc.gov/obesity/adult-obesity-facts/index.html",
+  "title": "Adult Obesity Facts"
+ },
+ "sections": [
+  {
+   "heading": "Adult Obesity Facts",
+   "text": "Obesity is a serious, common, and costly chronic disease. More than 2 in 5 U.S. adults have obesity.\nObesity affects some groups more than others, including non-Hispanic Black adults and adults with less education.\nMany adults with obesity have other serious chronic diseases, including diabetes and heart disease.\nObesity accounts for nearly $173 billion in medical expenditures in 2019 dollars."
+  },
+  {
+   "heading": "Many U.S. adults have obesity",
+   "text": "The prevalence of obesity among U.S. adults 20 and over was 41.9% during 2017–March 2020. During the same time, the prevalence of severe obesity among U.S. adults was 9.2%. This means that more than 100 million adults have obesity, and more than 22 million adults have severe obesity.\nThe prevalence of obesity increased from 30.5% in 1999-2000to 41.9% in 2017–March 2020. During the same time, the prevalence of severe obesity increased from 4.7% to 9.2%.\nNote: Obesity is defined as having a body mass index (BMI) of 30.0 or higher. Severe obesity is defined as having a BMI of 40.0 or higher."
+  },
+  {
+   "heading": "Obesity Prevalence Maps",
+   "text": "View adult obesity prevalence by U.S. state and territory, based on data from the Behavioral Risk Factor Surveillance System."
+  },
+  {
+   "heading": "Obesity affects some groups more than others",
+   "text": "In 2017–March 2020, non-Hispanic Black adults had the highest obesity prevalence (49.9%) followed by Hispanic (45.6%), non-Hispanic White (41.4%), and non-Hispanic Asian (16.1%) adults.\nIn 2017–March 2020, obesity prevalence was highest among U.S. adults with a high school diploma or some college education (46.4%) followed by those with less than a high school diploma (40.1%) and those with a college degree or above (34.2%).\nIn 2017–March 2020, differences by age group were not statistically significant. Obesity prevalence was 39.8% among U.S. adults aged 20–39 years, 44.3% among adults aged 40–59 years, and 41.5% among adults aged 60 years and older..\nKeep Reading: National Center for Health Statistics (NCHS) Data Brief"
+  },
+  {
+   "heading": "Obesity is serious and expensive",
+   "text": "Many adults with obesity have other serious chronic diseases. For example, 58% of U.S. adults with obesity have high blood pressure, a risk factor for heart disease. Also, approximately 23% of U.S. adults with obesity have diabetes.\nHealth care for obesity is expensive for patients and the health care system. In 2019 dollars, annual medical costs for adults with obesity were $1,861 higher per person than adults with healthy weight. For adults with severe obesity, the excess costs were $3,097 per person. This accounts for nearly $173 billion in medical expenditures in 2019 dollars."
+  },
+  {
+   "heading": "Person-First Language",
+   "text": "CDC encourages the use of person-first language when discussing obesity and other chronic diseases. For example, say \"adults with obesity\" rather than \"obese adults.\" Read more about People-First Language for Obesity or Weight Bias and Stigma.\nMay 14, 2024\nContent Source:\nNational Center for Chronic Disease Prevention and Health Promotion (NCCDPHP)\nReferences\nStierman B, Afful J, Carroll MD, et al. National Health and Nutrition Examination Survey 2017–March 2020 prepandemic data files development of files and prevalence estimates for selected health outcomes. Natl Health Stat Report. 2021;158.\nWard ZJ, Bleich S, Long MW, Gortmaker SL. Association of body mass index with health care expenditures in the United States by age and sex. PLoS One. 2021;16(3):e0247307. doi: 10.1371/journal.pone.0247307\nSources\nDivision of Nutrition, Physical Activity, and Obesity, National Center for Chronic Disease Prevention and Health Promotion\nFlegal KM, Carroll MD, Ogden CL, Johnson CL. Prevalence and trends in obesity among U.S. adults, 1999-2000. JAMA. 2002;288(14):1723–7. doi: 10.1001/jama.288.14.1723"
+  }
+ ]
+}

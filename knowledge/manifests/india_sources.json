@@ -1,0 +1,234 @@
+{
+ "_about": "PreventVital evidence register input (PR 8). Records describe sources; they never carry review or approval. Acquired content starts as pending_review and is approved only by a clinician through the review endpoint.",
+ "sources": [
+  {
+   "source_id": "pubmed_37301218",
+   "method": "pubmed_metadata",
+   "title": "Metabolic non-communicable disease health report of India: the ICMR-INDIAB national cross-sectional study (ICMR-INDIAB-17)",
+   "organization": "The lancet. Diabetes & endocrinology",
+   "authors": [
+    "Anjana RM",
+    "Unnikrishnan R",
+    "Deepa M",
+    "Pradeepa R",
+    "et al."
+   ],
+   "journal": "The lancet. Diabetes & endocrinology",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37301218/",
+   "doi": "10.1016/S2213-8587(23)00119-5",
+   "pmid": "37301218",
+   "pmcid": null,
+   "publication_date": "2023-07",
+   "category": "indian_guidelines",
+   "topics": [
+    "diabetes",
+    "hypertension",
+    "obesity",
+    "dyslipidemia",
+    "epidemiology"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": null,
+   "study_type": "national_cross_sectional_survey",
+   "clinical_applicability": "Indian adult population prevalence estimates (population-level).",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "Publisher copyright; not in the PMC Open Access subset",
+   "licensing_status": "metadata_only",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "pubmed_30219317",
+   "method": "pmc_oa",
+   "title": "The changing patterns of cardiovascular diseases and their risk factors in the states of India: the Global Burden of Disease Study 1990-2016",
+   "organization": "The Lancet. Global health",
+   "authors": [
+    "India State-Level Disease Burden Initiative CVD Collaborators"
+   ],
+   "journal": "The Lancet. Global health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6227386/",
+   "doi": "10.1016/S2214-109X(18)30407-8",
+   "pmid": "30219317",
+   "pmcid": "PMC6227386",
+   "publication_date": "2018-12",
+   "category": "indian_guidelines",
+   "topics": [
+    "cvd",
+    "epidemiology",
+    "cvd_risk_factors"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": null,
+   "study_type": "burden_of_disease_study",
+   "clinical_applicability": "State-level CVD burden and risk factors in India, 1990–2016.",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "PMC licence: CC BY",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "doc_key": "pmc/pmc6227386"
+  },
+  {
+   "source_id": "pubmed_33651825",
+   "method": "pmc_oa",
+   "title": "National noncommunicable disease monitoring survey (NNMS) in India: Estimating risk factor prevalence in adult population",
+   "organization": "PloS one",
+   "authors": [
+    "Mathur P",
+    "Kulothungan V",
+    "Leburu S",
+    "Krishnan A",
+    "et al."
+   ],
+   "journal": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7924800/",
+   "doi": "10.1371/journal.pone.0246712",
+   "pmid": "33651825",
+   "pmcid": "PMC7924800",
+   "publication_date": "2021",
+   "category": "indian_guidelines",
+   "topics": [
+    "ncd_risk_factors",
+    "epidemiology"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": null,
+   "study_type": "national_cross_sectional_survey",
+   "clinical_applicability": "Indian national NCD risk factor survey (adults).",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "PMC licence: CC BY",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "doc_key": "pmc/pmc7924800"
+  },
+  {
+   "source_id": "pubmed_35945426",
+   "method": "pmc_oa",
+   "title": "The India Hypertension Control Initiative-early outcomes in 26 districts across five states of India, 2018-2020",
+   "organization": "Journal of human hypertension",
+   "authors": [
+    "Kaur P",
+    "Kunwar A",
+    "Sharma M",
+    "Durgad K",
+    "et al."
+   ],
+   "journal": "Journal of human hypertension",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10328822/",
+   "doi": "10.1038/s41371-022-00742-5",
+   "pmid": "35945426",
+   "pmcid": "PMC10328822",
+   "publication_date": "2023-07",
+   "category": "indian_guidelines",
+   "topics": [
+    "hypertension",
+    "public_health_programme"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": null,
+   "study_type": "programme_evaluation",
+   "clinical_applicability": "Early outcomes of a hypertension control programme in five Indian states.",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "PMC licence: CC BY",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "doc_key": "pmc/pmc10328822"
+  },
+  {
+   "source_id": "pubmed_29150201",
+   "method": "pmc_oa",
+   "title": "Nations within a nation: variations in epidemiological transition across the states of India, 1990-2016 in the Global Burden of Disease Study",
+   "organization": "Lancet (London, England)",
+   "authors": [
+    "India State-Level Disease Burden Initiative Collaborators"
+   ],
+   "journal": "Lancet (London, England)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5720596/",
+   "doi": "10.1016/S0140-6736(17)32804-0",
+   "pmid": "29150201",
+   "pmcid": "PMC5720596",
+   "publication_date": "2017-12-02",
+   "category": "indian_guidelines",
+   "topics": [
+    "ncd",
+    "epidemiology"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": null,
+   "study_type": "burden_of_disease_study",
+   "clinical_applicability": "Epidemiological transition across Indian states, 1990–2016.",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "PMC licence: CC BY",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "doc_key": "pmc/pmc5720596"
+  },
+  {
+   "source_id": "mohfw_np_ncd_operational_guidelines",
+   "method": "blocked",
+   "title": "NP-NCD operational guidelines and population-based screening",
+   "organization": "Ministry of Health and Family Welfare, India",
+   "url": "https://www.mohfw.gov.in/",
+   "category": "indian_guidelines",
+   "topics": [],
+   "geography": [
+    "india"
+   ],
+   "study_type": "not_acquired",
+   "copyright_status": "See reason",
+   "licensing_status": "blocked_access",
+   "license": "Not acquired",
+   "blocked_reason": "mohfw.gov.in is not on the source allowlist; reuse terms not verified. Needed for Indian screening pathways [CLINICAL][LEGAL]."
+  },
+  {
+   "source_id": "icmr_website",
+   "method": "blocked",
+   "title": "ICMR guidelines and reports",
+   "organization": "Indian Council of Medical Research",
+   "url": "https://www.icmr.gov.in/",
+   "category": "indian_guidelines",
+   "topics": [],
+   "geography": [
+    "india"
+   ],
+   "study_type": "not_acquired",
+   "copyright_status": "See reason",
+   "licensing_status": "blocked_access",
+   "license": "Not acquired",
+   "blocked_reason": "icmr.gov.in is not on the source allowlist; ICMR-INDIAB is recorded through PubMed."
+  }
+ ]
+}

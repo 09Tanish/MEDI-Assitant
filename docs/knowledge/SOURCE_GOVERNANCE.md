@@ -20,7 +20,7 @@ Rules for what may enter the medical knowledge index, and how it becomes usable 
 
 * **Licensing:** only material whose licence permits storage and display. The `license` field is mandatory; "unknown" and "none" are rejected. Public-domain US government material (MedlinePlus, CDC) and material under an explicit licence or written permission qualify.
   * WHO, NHS, ICMR and RSSDI publications each have their own terms. Check them before ingesting full text. **[LEGAL]**
-  * The importer does not fetch anything. There is no scraper, and restricted or copyrighted publications must not be collected automatically.
+  * The document importer does not fetch anything. Since PR 8 a separate, controlled acquisition step (`knowledge acquire`) fetches **only** manifest-listed URLs on an allowlisted host, after the licence was recorded in the manifest (§6). There is no crawler, and restricted or copyrighted publications are never collected: they are recorded as metadata or blocked.
 * **Provenance:** organisation, title, source URL, publication date, guideline version (where one exists) and source page are recorded per document or chunk. The SHA-256 checksum of the exact bytes ingested is also recorded.
 * **Priority organisations:**
   * The list is ICMR, WHO, CDC, NHS, MedlinePlus and RSSDI, where licensed (`documents.PRIORITY_ORGANIZATIONS`).
@@ -58,3 +58,12 @@ flask --app app preventvital knowledge health
 * Licence confirmation for each organisation's material. **[LEGAL]**
 * Retention of tombstoned (deleted) document metadata. **[LEGAL]**
 * None of the bundled MediBot entries has been clinically reviewed. No content in this repository is approved.
+
+## 6. PR 8: evidence register and controlled acquisition
+
+* **Manifests** (`knowledge/manifests/*_sources.json`, 356 records) are the evidence register input. Each record states method, organisation, URL/identifiers, dates, category, topics, population, geography, study type, applicability, limitations, copyright note, licensing status and licence string. **Records cannot carry review or approval fields** (`FORBIDDEN_MANIFEST_KEYS`; unknown keys are rejected), so no import can approve itself.
+* **Licensing statuses:** `public_domain` and `cc_by` (full text stored), `summary_only` (an original summary written for the project, e.g. WHO fact sheets), `metadata_only` (bibliographic record only), `blocked_licence`, `blocked_access`. See `LICENSING_INVENTORY.md`. [LEGAL]
+* **Fetcher safeguards** (`preventvital/knowledge/acquisition.py`): https only; host allowlist; no credentials, non-default ports or IP literals; DNS results in private, loopback, link-local or reserved ranges refused (SSRF); redirects followed manually (max 3) and re-validated; 5 MiB and 25 s limits; content-type check; HTML parsed with the standard-library parser (no script execution); navigation, footers, reference markers and flattened tables removed; instruction-like text flagged; duplicates detected by checksum.
+* **Integrity:** every acquired file's SHA-256 is in `acquisition_log.json`; `knowledge verify-sources` checks files, checksums, manifest identity and licence, and that no file carries approval fields. Measured on the committed corpus: 0 problems.
+* **Candidate URLs** submitted by an administrator are validated against the same rules but **not fetched**; they become `pending` register entries until a manifest record with a verified licence is merged through code review.
+* Review workflow: `REVIEW_WORKFLOW.md`. Updates: `UPDATE_PROCEDURES.md`. Traceability: `TRACEABILITY.md`.

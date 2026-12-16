@@ -69,6 +69,14 @@ class IngestOutcome:
     index_error: str | None = None
 
 
+def _provenance(d: KnowledgeDocument) -> dict:
+    extra = d.extra or {}
+    as_tuple = lambda v: tuple(str(x) for x in v) if isinstance(v, list) else ()  # noqa: E731
+    return {"topics": as_tuple(extra.get("topics")), "population": as_tuple(extra.get("population")),
+            "geography": as_tuple(extra.get("geography")), "publication_date": d.publication_date,
+            "content_kind": extra.get("content_kind")}
+
+
 class KnowledgeService:
     def __init__(self, cfg: dict) -> None:
         self.cfg = cfg
@@ -137,6 +145,10 @@ class KnowledgeService:
             "organization": doc.organization,
             "category": doc.category or "",
             "review_status": doc.review_status,
+            # PR 8: provenance carried into the vector store (Chroma metadata must be scalar)
+            "publication_date": doc.publication_date or "",
+            "content_kind": str((doc.extra or {}).get("content_kind") or ""),
+            "geography": ",".join((doc.extra or {}).get("geography") or []),
         }
 
     def _index_document(self, doc: KnowledgeDocument) -> tuple[bool, str | None]:
@@ -346,6 +358,7 @@ class KnowledgeService:
                     c.text,
                     c.text_sha,
                     list(c.flags or []),
+                    **_provenance(d),
                 )
             )
         return out
@@ -391,7 +404,8 @@ class KnowledgeService:
         result = self.retriever(s, "approved").search(query, mode=mode, top_k=top_k, filters=filters)
         if result.insufficient and allow_unreviewed:
             dev = self.retriever(s, "unreviewed_dev").search(query, mode=mode, top_k=top_k, filters=filters)
-            dev.notes = result.notes + dev.notes + ["no approved evidence; development-only unreviewed collection used"]
+            merged = result.notes + dev.notes + ["no approved evidence; development-only unreviewed collection used"]
+            dev.notes = list(dict.fromkeys(merged))  # same note from both collections shown once
             return dev
         return result
 

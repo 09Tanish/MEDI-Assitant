@@ -1,0 +1,35 @@
+{
+ "metadata": {
+  "category": "population_health",
+  "doc_key": "medlineplus/topic/childrenshealth",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://wsearch.nlm.nih.gov/ws/query?db=healthTopics&term=title%3A%22Children%27s%20Health%22&retmax=8",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "children"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "medlineplus_topic_childrenshealth",
+   "source_sha256": "645a2bbae5c092a52935c3dfd399f7366b87a7764cdb73e9009b47b94bcf73d3",
+   "topics": [
+    "pediatric_health"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+  "organization": "MedlinePlus (US National Library of Medicine)",
+  "publication_date": null,
+  "source_url": "https://medlineplus.gov/childrenshealth.html",
+  "title": "Children's Health"
+ },
+ "sections": [
+  {
+   "heading": null,
+   "text": "Your child's health includes physical, mental and social well-being. Most parents know the basics of keeping children healthy, like offering them healthy foods, making sure they get enough sleep and exercise and ensuring their safety.\nIt is also important for children to get regular checkups with their health care provider. These visits are a chance to check your child's development. They are also a good time to catch or prevent problems.\nOther than checkups, school-age children should be seen for:\nSignificant weight gain or loss\nSleep problems or change in behavior\nFever higher than 102\nRashes or skin infections\nFrequent sore throats\nBreathing problems"
+  }
+ ]
+}

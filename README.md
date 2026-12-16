@@ -91,6 +91,26 @@ Sources must be licensed for this use, and become usable for production answers 
 
 `rotate-encryption` also re-encrypts lab report columns and stored lab files.
 
+### NCD and cardiac knowledge corpus (PR 8)
+
+```bash
+flask --app app preventvital knowledge verify-sources       # committed corpus vs manifests and checksums (offline)
+flask --app app preventvital knowledge import-corpus        # register + claims + incremental import (pending_review)
+flask --app app preventvital knowledge corpus-status
+flask --app app preventvital knowledge coverage --format markdown
+flask --app app preventvital knowledge search "heart attack vs cardiac arrest" --mode topic
+flask --app app preventvital knowledge acquire --only <source_id>   # re-fetch a manifest source (allowlisted hosts only)
+PYTHONPATH=. python tools/evaluate_ncd.py --sets development        # measured evaluation (held-out set is frozen)
+PYTHONPATH=. python tools/build_knowledge_docs.py                   # regenerate register / licensing / coverage docs
+```
+
+The repository ships 316 acquired documents (MedlinePlus federal text, CDC, NCI, CC BY PubMed Central articles, and
+original summaries of WHO fact sheets) from 356 investigated sources. All are **pending clinical review**; production
+answers use none of them until a clinician approves each version. Cardiac arrest questions get a fixed, source-traced
+adult pathway (call 112, CPR, AED) before any retrieval. `/knowledge` adds topic navigation and diagrams;
+`/knowledge/admin` is the admin/clinician dashboard. See `docs/architecture/PHASE8_NCD_CARDIAC_KNOWLEDGE.md`,
+`docs/research/` and `docs/evaluation/NCD_CARDIAC_RAG_EVALUATION.md`.
+
 ### Clinical rules and interpretation (PR 4)
 
 ```bash
@@ -193,6 +213,7 @@ Tests use synthetic data only.
 | `PREVENTVITAL_KNOWLEDGE_DIR` | dev/test: `database/knowledge_index`; prod: unset (keyword retrieval only) | Chroma vector index directory |
 | `PREVENTVITAL_KNOWLEDGE_VECTOR_STORE` | `chroma-persistent` | or `chroma-http` with `PREVENTVITAL_CHROMA_HOST` / `_PORT` |
 | `PREVENTVITAL_EMBEDDING_BACKEND` / `_MODEL` | `sentence-transformers` / `all-MiniLM-L6-v2` (tests: `hashing`) | Local embedding model |
+| `PREVENTVITAL_KNOWLEDGE_DEFAULT_MODE` | `topic` | Retrieval mode for `/knowledge/ask`: `topic`, `hybrid`, `lexical`, `semantic` |
 | `PREVENTVITAL_KNOWLEDGE_ALLOW_UNREVIEWED` | dev `1`, otherwise `0`; **always off in production** | Use pending_review sources (labelled) |
 | `PREVENTVITAL_LLM_PROVIDER` | `none` (extractive answers) | `none`, `mock`, `ollama`, `hosted` (+ `PREVENTVITAL_LLM_MODEL`, `PREVENTVITAL_LLM_API_BASE`, key in `PREVENTVITAL_LLM_API_KEY`) |
 | `MEDIBOT_HOST` / `MEDIBOT_PORT` | `127.0.0.1` / `5000` | Server address |
@@ -284,6 +305,9 @@ medibot/
 │   └── api/                    /api/v1 endpoints
 ├── templates/labs.html, static/js/labs.js   minimal lab review page (/labs)
 ├── templates/knowledge.html, static/js/knowledge.js   cited Q&A demo (/knowledge)
+├── templates/knowledge_admin.html, static/js/knowledge_admin.js   knowledge admin/clinician dashboard (/knowledge/admin)
+├── knowledge/                  PR 8 evidence register (manifests/), acquired corpus (corpus/), evaluation sets (evaluation/)
+├── static/diagrams/            original heart diagrams (CC0, pending clinical review)
 ├── samples/rag_eval/           synthetic RAG evaluation questions
 ├── samples/lab_reports/        synthetic sample reports + labels
 ├── tools/                      lab_samples.py (generator), evaluate_lab_extraction.py, evaluate_rag.py

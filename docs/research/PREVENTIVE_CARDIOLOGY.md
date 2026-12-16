@@ -1,0 +1,98 @@
+# Preventive cardiology — research summary (PR 8)
+
+**Status:** corpus documentation. Not clinical guidance; no individual prescriptions.
+
+## What is in the corpus
+
+Lifestyle and risk-factor education from MedlinePlus and CDC (physical activity, nutrition, salt, smoking, alcohol, weight, sleep, stress, cholesterol, blood pressure), WHO fact-sheet summaries (physical activity, tobacco, healthy diet, alcohol) and dyslipidaemia pages (LDL, HDL, triglycerides, cholesterol tests).
+
+## Rules PreventVital applies
+
+- **No individualised exercise or diet prescriptions.** Answers quote general public-health text with citations; questions asking for a personal plan are refused by the existing PR 3 safety guards.
+- **No targets invented.** Where a source states a general recommendation (for example a weekly activity amount) it is quoted with the source and its geography; PreventVital does not tailor it.
+- **Risk-factor education is separate from risk scoring.** The Vital Score (PR 5) and Health Risk Engine (PR 6) use only clinician-approved configurations; nothing in this corpus activates or changes them.
+
+## Confusions handled
+
+LDL vs HDL; fasting vs unspecified glucose; population statistics vs individual probability.
+
+## Gaps
+
+- Indian dietary guidelines (ICMR-NIN) blocked. [LEGAL]
+- ESC 2021 prevention and ACC/AHA 2019 primary prevention guidelines: metadata only. [LEGAL]
+
+## Sources
+
+<!-- sources: lifestyle,nutrition,dyslipidemia -->
+| Source | Organisation | Date | Type | Geography | Population | Licence status | Acquisition |
+|---|---|---|---|---|---|---|---|
+| [Cholesterol](https://medlineplus.gov/cholesterol.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [HDL: The "Good" Cholesterol](https://medlineplus.gov/hdlthegoodcholesterol.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [LDL: The "Bad" Cholesterol](https://medlineplus.gov/ldlthebadcholesterol.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Obesity](https://medlineplus.gov/obesity.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Obesity in Children](https://medlineplus.gov/obesityinchildren.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | children | public_domain | acquired |
+| [Triglycerides](https://medlineplus.gov/triglycerides.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Weight Control](https://medlineplus.gov/weightcontrol.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Obesity and Cancer Fact Sheet](https://www.cancer.gov/about-cancer/causes-prevention/risk/obesity/obesity-fact-sheet) | National Cancer Institute (NIH) | — | patient_education_page | united_states | general | public_domain | acquired |
+| [About Cholesterol](https://www.cdc.gov/cholesterol/about/index.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | general | public_domain | acquired |
+| [Adult Obesity Facts](https://www.cdc.gov/obesity/adult-obesity-facts/index.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | adults | public_domain | acquired |
+| [LDL and HDL Cholesterol and Triglycerides](https://www.cdc.gov/cholesterol/about/ldl-and-hdl-cholesterol-and-triglycerides.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | general | public_domain | acquired |
+| [Obesity and overweight (summary of WHO fact sheet)](https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight) | World Health Organization | — | fact_sheet_summary | global | general | summary_only | acquired |
+| [Alcohol](https://medlineplus.gov/alcohol.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | adults | public_domain | acquired |
+| [Exercise and Physical Fitness](https://medlineplus.gov/exerciseandphysicalfitness.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Exercise for Children](https://medlineplus.gov/exerciseforchildren.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | children | public_domain | acquired |
+| [Exercise for Older Adults](https://medlineplus.gov/exerciseforolderadults.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | older_adults | public_domain | acquired |
+| [Health Screening](https://medlineplus.gov/healthscreening.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [How to Prevent Heart Disease](https://medlineplus.gov/howtopreventheartdisease.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Quitting Smoking](https://medlineplus.gov/quittingsmoking.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Secondhand Smoke](https://medlineplus.gov/secondhandsmoke.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Smokeless Tobacco](https://medlineplus.gov/smokelesstobacco.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Smoking](https://medlineplus.gov/smoking.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Alcohol and Cancer Risk Fact Sheet](https://www.cancer.gov/about-cancer/causes-prevention/risk/alcohol/alcohol-fact-sheet) | National Cancer Institute (NIH) | — | patient_education_page | united_states | general | public_domain | acquired |
+| [Risk Factors: Tobacco](https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco) | National Cancer Institute (NIH) | — | patient_education_page | united_states | general | public_domain | acquired |
+| [About Healthy Weight and Growth](https://www.cdc.gov/healthy-weight-growth/about/index.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | general | public_domain | acquired |
+| [Adult Activity: An Overview](https://www.cdc.gov/physical-activity-basics/guidelines/adults.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | adults | public_domain | acquired |
+| [Alcohol Use and Your Health](https://www.cdc.gov/alcohol/about-alcohol-use/index.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | general | public_domain | acquired |
+| [Benefits of Physical Activity](https://www.cdc.gov/physical-activity-basics/benefits/index.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | general | public_domain | acquired |
+| [Cigarette Smoking](https://www.cdc.gov/tobacco/about/index.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | general | public_domain | acquired |
+| [Alcohol (summary of WHO fact sheet)](https://www.who.int/news-room/fact-sheets/detail/alcohol) | World Health Organization | — | fact_sheet_summary | global | general | summary_only | acquired |
+| [Physical activity (summary of WHO fact sheet)](https://www.who.int/news-room/fact-sheets/detail/physical-activity) | World Health Organization | — | fact_sheet_summary | global | general | summary_only | acquired |
+| [Tobacco and nicotine (summary of WHO fact sheet)](https://www.who.int/news-room/fact-sheets/detail/tobacco) | World Health Organization | — | fact_sheet_summary | global | general | summary_only | acquired |
+| [ICMR-NIN Dietary Guidelines for Indians](https://www.nin.res.in/) | ICMR-National Institute of Nutrition | — | not_acquired | india | general | blocked_access | blocked |
+| [Anemia](https://medlineplus.gov/anemia.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [B Vitamins](https://medlineplus.gov/bvitamins.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Calcium](https://medlineplus.gov/calcium.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Carbohydrates](https://medlineplus.gov/carbohydrates.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Dietary Fats](https://medlineplus.gov/dietaryfats.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Dietary Fiber](https://medlineplus.gov/dietaryfiber.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Dietary Proteins](https://medlineplus.gov/dietaryproteins.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Folic Acid](https://medlineplus.gov/folicacid.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Iron](https://medlineplus.gov/iron.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Malnutrition](https://medlineplus.gov/malnutrition.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Minerals](https://medlineplus.gov/minerals.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Nutrition](https://medlineplus.gov/nutrition.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Nutrition for Older Adults](https://medlineplus.gov/nutritionforolderadults.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | older_adults | public_domain | acquired |
+| [Sodium](https://medlineplus.gov/sodium.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Vitamin D](https://medlineplus.gov/vitamind.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Vitamins](https://medlineplus.gov/vitamins.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [About Sodium and Health](https://www.cdc.gov/salt/about/index.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | general | public_domain | acquired |
+| [Healthy Eating Tips](https://www.cdc.gov/nutrition/features/healthy-eating-tips.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | general | public_domain | acquired |
+| [Anaemia (summary of WHO fact sheet)](https://www.who.int/news-room/fact-sheets/detail/anaemia) | World Health Organization | — | fact_sheet_summary | global | general | summary_only | acquired |
+| [Healthy diet (summary of WHO fact sheet)](https://www.who.int/news-room/fact-sheets/detail/healthy-diet) | World Health Organization | — | fact_sheet_summary | global | general | summary_only | acquired |
+| [Malnutrition (summary of WHO fact sheet)](https://www.who.int/news-room/fact-sheets/detail/malnutrition) | World Health Organization | — | fact_sheet_summary | global | general | summary_only | acquired |
+| [Sodium reduction (summary of WHO fact sheet)](https://www.who.int/news-room/fact-sheets/detail/salt-reduction) | World Health Organization | — | fact_sheet_summary | global | general | summary_only | acquired |
+<!-- /sources -->
+
+## Limitations (apply to the whole document)
+
+- Written from the acquired PR 8 corpus only. Statements are quoted or closely paraphrased from a listed source; nothing here is new clinical guidance.
+- [CLINICAL] Not reviewed by a clinician. Every corpus document is `pending_review`; production answers use none of it until a clinician approves an exact version.
+- Most acquired text is US federal patient education (MedlinePlus, CDC, NCI). Screening ages, intervals, programmes and statistics in those pages are US-specific.
+- Copyrighted guidelines (AHA, ESC, ACC, KDIGO, ADA, RSSDI, GOLD, GINA) are recorded as bibliographic metadata only; their recommendations are **not** in the corpus and are not summarised here.
+- [SPEC] The VITA specification was never provided; nothing here is aligned to it.
+
+## Dependencies
+
+- `knowledge/manifests/*_sources.json` (evidence register input) and `knowledge/corpus/` (acquired text, checksummed in `knowledge/manifests/acquisition_log.json`).
+- `docs/research/EVIDENCE_REGISTER.md` and `docs/knowledge/LICENSING_INVENTORY.md` (generated).
+- Clinical approval of each document version through `POST /api/v1/admin/knowledge/documents/<key>/review` (clinician role).

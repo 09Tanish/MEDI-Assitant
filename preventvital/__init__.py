@@ -53,6 +53,11 @@ def _register_pages(app: Flask) -> None:
         # Static shell; questions go to /api/v1/knowledge/ask from static/js/knowledge.js.
         return render_template("knowledge.html")
 
+    @app.get("/knowledge/admin")
+    def knowledge_admin_page():
+        # Static shell only; every action goes through role-checked /api/v1/admin/knowledge endpoints.
+        return render_template("knowledge_admin.html")
+
     @app.get("/vital-score")
     def vital_score_page():
         # Static shell; static/js/vital_score.js mounts the reusable score component from the authenticated API.

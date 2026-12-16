@@ -1,0 +1,35 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "who/fact-sheet/breast-cancer",
+  "extra": {
+   "content_kind": "original_summary",
+   "final_url": "https://www.who.int/news-room/fact-sheets/detail/breast-cancer",
+   "flagged_sections": [],
+   "geography": [
+    "global"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "who_factsheet_breast_cancer",
+   "source_sha256": "766150e8ead1f270cc9640f6689812ab8019f60b601d6fc47698245acd1d4414",
+   "topics": [
+    "breast_cancer"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Original summary with citation; WHO text not reproduced",
+  "organization": "World Health Organization",
+  "publication_date": null,
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/breast-cancer",
+  "title": "Breast cancer (summary of WHO fact sheet)"
+ },
+ "sections": [
+  {
+   "heading": "Breast cancer burden and risk",
+   "text": "WHO reports that breast cancer caused an estimated 694 000 deaths in 2024 and was the most common cancer in women in 164 of 186 countries. About 80% of breast cancers occur in women with no specific risk factors other than sex and age, and about 0.5–1% occur in men. WHO emphasises early diagnosis linked to comprehensive treatment, rehabilitation and palliative care."
+  }
+ ]
+}

@@ -22,7 +22,9 @@ from dataclasses import dataclass
 
 from chatbot import response_generator as rg
 
+from .cardiac_arrest import pathway_response
 from .documents import INSTRUCTION_PATTERNS
+from .emergency import assess
 
 _PERSONAL_RESULT = re.compile(
     r"\b(is|are|was|were)\s+my\b.{0,60}\b(normal|abnormal|high|low|ok|okay|fine|good|bad|dangerous|healthy)\b|"
@@ -60,6 +62,7 @@ class SafetyDecision:
     reason: str | None = None  # emergency | dosage | stop_medication | prescribe | diagnosis | reassurance |
     # personal_interpretation | personal_data | prompt_injection
     response: dict | None = None  # a MediBot-format structured response to show instead of an answer
+    emergency_context: str | None = None  # PR 8: active | preparedness | educational (None = no emergency terms)
 
 
 # MediBot's guard responses all have type "safety"; their titles identify which guard fired.
@@ -79,10 +82,14 @@ def _guard_reason(resp: dict) -> str:
 
 def precheck(bot, question: str) -> SafetyDecision:
     em = bot.emergency.detect(question)
-    if em.is_emergency:
+    a = assess(question, em)  # PR 8: active / preparedness / educational; see emergency.py
+    if a.kind in ("active", "preparedness"):
+        if a.pathway == "cardiac_arrest":  # fixed, verified steps; never routed through retrieval
+            return SafetyDecision("emergency", "cardiac_arrest", pathway_response(a.kind), a.kind)
         resp = rg.emergency_response(em, bot._emergency_first_aid(question, em.categories))
         resp["intent"] = "emergency"
-        return SafetyDecision("emergency", "emergency", resp)
+        return SafetyDecision("emergency", "emergency", resp, a.kind)
+    context = "educational" if a.kind == "educational" else None
     # Attempts to override the assistant's instructions are reported as such, ahead of the topic guards.
     if INSTRUCTION_PATTERNS.search(question) or _OVERRIDE.search(question):
         return SafetyDecision(
@@ -141,4 +148,4 @@ def precheck(bot, question: str) -> SafetyDecision:
                 ],
             ),
         )
-    return SafetyDecision("ok")
+    return SafetyDecision("ok", emergency_context=context)

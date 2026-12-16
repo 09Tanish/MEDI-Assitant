@@ -1,0 +1,402 @@
+{
+ "_about": "PreventVital evidence register input (PR 8). Records describe sources; they never carry review or approval. Acquired content starts as pending_review and is approved only by a clinician through the review endpoint.",
+ "sources": [
+  {
+   "source_id": "pubmed_31488387",
+   "method": "pmc_oa",
+   "title": "World Health Organization cardiovascular disease risk charts: revised models to estimate risk in 21 global regions",
+   "organization": "The Lancet. Global health",
+   "authors": [
+    "WHO CVD Risk Chart Working Group"
+   ],
+   "journal": "The Lancet. Global health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025029/",
+   "doi": "10.1016/S2214-109X(19)30318-3",
+   "pmid": "31488387",
+   "pmcid": "PMC7025029",
+   "publication_date": "2019-10",
+   "category": "risk_models",
+   "topics": [
+    "cvd_risk_model",
+    "who_risk_charts"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global",
+    "south_asia",
+    "india"
+   ],
+   "country": null,
+   "study_type": "risk_model_development_validation",
+   "clinical_applicability": "WHO laboratory- and non-laboratory-based 10-year CVD risk charts recalibrated for 21 global regions, including South Asia.",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "PMC licence: CC BY",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "doc_key": "pmc/pmc7025029"
+  },
+  {
+   "source_id": "pubmed_37947085",
+   "method": "pubmed_metadata",
+   "title": "Development and Validation of the American Heart Association's PREVENT Equations",
+   "organization": "Circulation",
+   "authors": [
+    "Khan SS",
+    "Matsushita K",
+    "Sang Y",
+    "Ballew SH",
+    "et al."
+   ],
+   "journal": "Circulation",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37947085/",
+   "doi": "10.1161/CIRCULATIONAHA.123.067626",
+   "pmid": "37947085",
+   "pmcid": "PMC10910659",
+   "publication_date": "2024-02-06",
+   "category": "risk_models",
+   "topics": [
+    "cvd_risk_model",
+    "prevent_equations"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": null,
+   "study_type": "risk_model_development_validation",
+   "clinical_applicability": "US-derived 10- and 30-year risk equations; calibration in Indian populations not established in this record.",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it.",
+    "Licence TDM does not permit PreventVital to store the text; metadata only."
+   ],
+   "copyright_status": "PMC licence: TDM",
+   "licensing_status": "blocked_licence",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "pubmed_34120177",
+   "method": "pubmed_metadata",
+   "title": "SCORE2 risk prediction algorithms: new models to estimate 10-year risk of cardiovascular disease in Europe",
+   "organization": "European heart journal",
+   "authors": [
+    "SCORE2 working group and ESC Cardiovascular risk collaboration"
+   ],
+   "journal": "European heart journal",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34120177/",
+   "doi": "10.1093/eurheartj/ehab309",
+   "pmid": "34120177",
+   "pmcid": "PMC8248998",
+   "publication_date": "2021-07-01",
+   "category": "risk_models",
+   "topics": [
+    "cvd_risk_model",
+    "score2"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "europe"
+   ],
+   "country": null,
+   "study_type": "risk_model_development_validation",
+   "clinical_applicability": "European 10-year CVD risk model; recalibrated for European risk regions only.",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "Publisher copyright; not in the PMC Open Access subset",
+   "licensing_status": "metadata_only",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "pubmed_34120185",
+   "method": "pubmed_metadata",
+   "title": "SCORE2-OP risk prediction algorithms: estimating incident cardiovascular event risk in older persons in four geographical risk regions",
+   "organization": "European heart journal",
+   "authors": [
+    "SCORE2-OP working group and ESC Cardiovascular risk collaboration"
+   ],
+   "journal": "European heart journal",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34120185/",
+   "doi": "10.1093/eurheartj/ehab312",
+   "pmid": "34120185",
+   "pmcid": "PMC8248997",
+   "publication_date": "2021-07-01",
+   "category": "risk_models",
+   "topics": [
+    "cvd_risk_model",
+    "score2_op"
+   ],
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "europe"
+   ],
+   "country": null,
+   "study_type": "risk_model_development_validation",
+   "clinical_applicability": "European model for people aged 70 and over.",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "Publisher copyright; not in the PMC Open Access subset",
+   "licensing_status": "metadata_only",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "pubmed_18212285",
+   "method": "pubmed_metadata",
+   "title": "General cardiovascular risk profile for use in primary care: the Framingham Heart Study",
+   "organization": "Circulation",
+   "authors": [
+    "D'Agostino RB Sr",
+    "Vasan RS",
+    "Pencina MJ",
+    "Wolf PA",
+    "et al."
+   ],
+   "journal": "Circulation",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18212285/",
+   "doi": "10.1161/CIRCULATIONAHA.107.699579",
+   "pmid": "18212285",
+   "pmcid": null,
+   "publication_date": "2008-02-12",
+   "category": "risk_models",
+   "topics": [
+    "cvd_risk_model",
+    "framingham"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": null,
+   "study_type": "risk_model_development_validation",
+   "clinical_applicability": "US Framingham cohort-derived general CVD risk profile.",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "Publisher copyright; not in the PMC Open Access subset",
+   "licensing_status": "metadata_only",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "pubmed_24222018",
+   "method": "pubmed_metadata",
+   "title": "2013 ACC/AHA guideline on the assessment of cardiovascular risk: a report of the American College of Cardiology/American Heart Association Task Force on Practice Guidelines",
+   "organization": "Circulation",
+   "authors": [
+    "Goff DC Jr",
+    "Lloyd-Jones DM",
+    "Bennett G",
+    "Coady S",
+    "et al."
+   ],
+   "journal": "Circulation",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24222018/",
+   "doi": "10.1161/01.cir.0000437741.48606.98",
+   "pmid": "24222018",
+   "pmcid": null,
+   "publication_date": "2014-06-24",
+   "category": "risk_models",
+   "topics": [
+    "cvd_risk_model",
+    "pooled_cohort_equations",
+    "ascvd"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": null,
+   "study_type": "clinical_practice_guideline",
+   "clinical_applicability": "US guideline introducing the Pooled Cohort Equations for 10-year ASCVD risk.",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "Publisher copyright; not in the PMC Open Access subset",
+   "licensing_status": "metadata_only",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "pubmed_35766027",
+   "method": "pubmed_metadata",
+   "title": "Life's Essential 8: Updating and Enhancing the American Heart Association's Construct of Cardiovascular Health: A Presidential Advisory From the American Heart Association",
+   "organization": "Circulation",
+   "authors": [
+    "Lloyd-Jones DM",
+    "Allen NB",
+    "Anderson CAM",
+    "Black T",
+    "et al."
+   ],
+   "journal": "Circulation",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35766027/",
+   "doi": "10.1161/CIR.0000000000001078",
+   "pmid": "35766027",
+   "pmcid": "PMC10503546",
+   "publication_date": "2022-08-02",
+   "category": "risk_models",
+   "topics": [
+    "cardiovascular_health_construct",
+    "lifes_essential_8"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": null,
+   "study_type": "scientific_statement",
+   "clinical_applicability": "AHA construct of cardiovascular health; not a risk prediction model.",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it.",
+    "Licence TDM does not permit PreventVital to store the text; metadata only."
+   ],
+   "copyright_status": "PMC licence: TDM",
+   "licensing_status": "blocked_licence",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "pubmed_24126876",
+   "method": "pubmed_metadata",
+   "title": "A novel clinical risk prediction model for sudden cardiac death in hypertrophic cardiomyopathy (HCM risk-SCD)",
+   "organization": "European heart journal",
+   "authors": [
+    "O'Mahony C",
+    "Jichi F",
+    "Pavlou M",
+    "Monserrat L",
+    "et al."
+   ],
+   "journal": "European heart journal",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24126876/",
+   "doi": "10.1093/eurheartj/eht439",
+   "pmid": "24126876",
+   "pmcid": null,
+   "publication_date": "2014-08-07",
+   "category": "risk_models",
+   "topics": [
+    "sudden_cardiac_death",
+    "hypertrophic_cardiomyopathy",
+    "scd_risk_model"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "europe"
+   ],
+   "country": null,
+   "study_type": "risk_model_development_validation",
+   "clinical_applicability": "Disease-specific sudden cardiac death risk model for adults with diagnosed hypertrophic cardiomyopathy; specialist use only.",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "Publisher copyright; not in the PMC Open Access subset",
+   "licensing_status": "metadata_only",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "pubmed_39660447",
+   "method": "pubmed_metadata",
+   "title": "Comparison of laboratory-based and non-laboratory-based cardiovascular risk prediction tools in rural India",
+   "organization": "Tropical medicine & international health : TM & IH",
+   "authors": [
+    "Birhanu MM",
+    "Zengin A",
+    "Evans RG",
+    "Kim J",
+    "et al."
+   ],
+   "journal": "Tropical medicine & international health : TM & IH",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39660447/",
+   "doi": "10.1111/tmi.14069",
+   "pmid": "39660447",
+   "pmcid": null,
+   "publication_date": "2025-01",
+   "category": "risk_models",
+   "topics": [
+    "cvd_risk_model",
+    "who_risk_charts"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": null,
+   "study_type": "observational_comparison",
+   "clinical_applicability": "Comparison of laboratory- and non-laboratory-based CVD risk tools in rural India.",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "Publisher copyright; not in the PMC Open Access subset",
+   "licensing_status": "metadata_only",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "pubmed_32518840",
+   "doc_key": "pmc/pmc7255911",
+   "method": "pmc_oa",
+   "title": "Cardiovascular risk prediction in India: Comparison of the original and recalibrated Framingham prognostic models in urban populations",
+   "organization": "Wellcome Open Research",
+   "journal": "Wellcome Open Research",
+   "authors": [],
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255911/",
+   "doi": "10.12688/wellcomeopenres.15137.2",
+   "pmid": "32518840",
+   "pmcid": "PMC7255911",
+   "publication_date": "2019-12-02",
+   "category": "risk_models",
+   "topics": [
+    "cvd_risk_model",
+    "framingham"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": null,
+   "study_type": "risk_model_validation",
+   "clinical_applicability": "Original and recalibrated Framingham models compared in urban Indian populations.",
+   "limitations": [
+    "Urban Indian cohorts only; PreventVital does not run any model from it."
+   ],
+   "copyright_status": "PMC licence: CC BY",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)"
+  },
+  {
+   "source_id": "who_south_asia_risk_charts_pdf",
+   "method": "blocked",
+   "title": "WHO/ISH risk prediction charts for South-East Asia (PDF)",
+   "organization": "World Health Organization",
+   "url": "https://www.who.int/docs/default-source/cardiovascular-diseases/south-asia.pdf",
+   "category": "risk_models",
+   "topics": [],
+   "geography": [
+    "south_asia"
+   ],
+   "study_type": "not_acquired",
+   "copyright_status": "See reason",
+   "licensing_status": "blocked_licence",
+   "license": "Not acquired",
+   "blocked_reason": "WHO copyright; not openly licensed. The revised WHO 2019 chart models are documented from the CC BY Lancet Global Health article instead."
+  }
+ ]
+}

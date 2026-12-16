@@ -1,0 +1,40 @@
+{
+ "metadata": {
+  "category": "nutrition",
+  "doc_key": "who/fact-sheet/anaemia",
+  "extra": {
+   "content_kind": "original_summary",
+   "final_url": "https://www.who.int/news-room/fact-sheets/detail/anaemia",
+   "flagged_sections": [],
+   "geography": [
+    "global"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "who_factsheet_anaemia",
+   "source_sha256": "b8a590f11ad3efe3507de4081f23e90222713f9fe344b996ae28d405921b34f8",
+   "topics": [
+    "anemia",
+    "iron_deficiency"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Original summary with citation; WHO text not reproduced",
+  "organization": "World Health Organization",
+  "publication_date": null,
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/anaemia",
+  "title": "Anaemia (summary of WHO fact sheet)"
+ },
+ "sections": [
+  {
+   "heading": "What anaemia is",
+   "text": "WHO describes anaemia as having fewer red blood cells, or less haemoglobin in them, than normal, so that the blood carries less oxygen to the body's tissues. Causes include poor nutrition, infections, chronic diseases, heavy menstruation, pregnancy-related issues and family history; iron deficiency is a common cause."
+  },
+  {
+   "heading": "Who is most affected",
+   "text": "According to WHO, the groups most vulnerable to anaemia are young children (especially under 2 years), menstruating adolescent girls and women, and pregnant and postpartum women. In 2019, 30% of non-pregnant women and 37% of pregnant women aged 15–49 years were affected. The WHO South-East Asia Region is among the most affected, with an estimated 244 million women and 83 million children with anaemia."
+  }
+ ]
+}

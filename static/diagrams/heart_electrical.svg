@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" font-size="13">
+  <title id="t">The heart's electrical system (schematic)</title>
+  <desc id="d">Schematic, not to scale. Each heartbeat starts at the sinoatrial (SA) node, spreads across the atria, passes through the atrioventricular (AV) node and travels down the bundle of His and bundle branches to the ventricles. Original PreventVital drawing, CC0, pending clinical review, not for diagnosis.</desc>
+  <metadata>{"author":"PreventVital project (original drawing)","license":"CC0-1.0","review_status":"pending_review","basis":"medlineplus_topic_arrhythmia; general conduction-system descriptions","diagnostic_use":false}</metadata>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#a60"/></marker></defs>
+  <rect width="400" height="320" fill="#fff"/>
+  <path d="M200 40 C320 40 360 120 330 200 C300 270 230 300 200 300 C170 300 100 270 70 200 C40 120 80 40 200 40z" fill="#f6e3e3" stroke="#755"/>
+  <circle cx="120" cy="80" r="12" fill="#f0a020" stroke="#a60"/><text x="140" y="70">SA node</text>
+  <circle cx="200" cy="150" r="11" fill="#f0a020" stroke="#a60"/><text x="220" y="146">AV node</text>
+  <line x1="130" y1="90" x2="190" y2="142" stroke="#a60" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="200" y1="162" x2="200" y2="200" stroke="#a60" stroke-width="3" marker-end="url(#a)"/>
+  <text x="210" y="190" font-size="11">Bundle of His</text>
+  <path d="M200 205 C170 230 140 250 120 260" fill="none" stroke="#a60" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M200 205 C230 230 260 250 280 260" fill="none" stroke="#a60" stroke-width="3" marker-end="url(#a)"/>
+  <text x="60" y="285" font-size="11">Right bundle branch</text><text x="250" y="285" font-size="11">Left bundle branch</text>
+  <text x="200" y="20" text-anchor="middle" font-size="12">Signal: SA node → atria → AV node → ventricles</text>
+  <text x="200" y="314" text-anchor="middle" font-size="9" fill="#666">Schematic · original drawing (CC0) · pending clinical review · not for diagnosis</text>
+</svg>

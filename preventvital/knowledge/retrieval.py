@@ -26,7 +26,7 @@ import numpy as np
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-MODES = ("hybrid", "lexical", "semantic")
+MODES = ("hybrid", "lexical", "semantic", "topic")  # topic = PR 8 topic-aware hybrid (see _topic_search)
 TOKEN_PATTERN = r"(?u)\b\w[\w\-]*\w\b|\b\w\b"
 _QUESTION_WORDS = {
     "what",
@@ -91,6 +91,12 @@ class ChunkRecord:
     text: str
     text_sha: str
     flags: list[str]
+    # PR 8 provenance used for filtering and display (from the document's `extra`; empty for older documents)
+    topics: tuple[str, ...] = ()
+    population: tuple[str, ...] = ()
+    geography: tuple[str, ...] = ()
+    publication_date: str | None = None
+    content_kind: str | None = None
 
     @property
     def index_text(self) -> str:
@@ -152,6 +158,8 @@ class Hit:
     fused: float = 0.0
     lexical_norm: float | None = None
     semantic_norm: float | None = None
+    adjusted: float | None = None  # PR 8 topic-aware score (fused x topic/population factors); None = not reranked
+    applicability: list[str] = field(default_factory=list)  # e.g. ["population_not_stated:children"]
 
     def passes(self, min_lexical: float, min_semantic: float, min_coverage: float = 0.0) -> bool:
         lexical_ok = (self.lexical or 0) >= min_lexical and self.lexical_word > 0 and self.coverage >= min_coverage
@@ -178,10 +186,27 @@ def _minmax(values: dict[str, float]) -> dict[str, float]:
     return {k: (v - lo) / (hi - lo) if hi > lo else 1.0 for k, v in values.items()}
 
 
+_LIST_FILTERS = ("topics", "population", "geography")
+
+
 def _matches(r: ChunkRecord, filters: dict | None) -> bool:
+    """Equality filters; list fields (topics/population/geography) match when they share any value.
+
+    A document without population/geography metadata does not match a population/geography filter: absence of
+    applicability metadata is not evidence of applicability.
+    """
     if not filters:
         return True
-    return all(getattr(r, k) == v for k, v in filters.items() if v is not None)
+    for k, v in filters.items():
+        if v is None:
+            continue
+        if k in _LIST_FILTERS:
+            wanted = {v} if isinstance(v, str) else set(v)
+            if not wanted & set(getattr(r, k)):
+                return False
+        elif getattr(r, k) != v:
+            return False
+    return True
 
 
 class HybridRetriever:
@@ -190,6 +215,8 @@ class HybridRetriever:
     ) -> None:
         self.records = {r.chunk_id: r for r in records}
         self.lexical = lexical
+        # PR 8: stems of every word in the indexed text, to notice questions about things no source mentions
+        self.vocabulary_stems = {t[:5] for r in records for t in content_terms(r.index_text)}
         self.embedder = embedder
         self.store = store
         self.collection = collection
@@ -216,7 +243,10 @@ class HybridRetriever:
             ]
             where = clauses[0] if len(clauses) == 1 else ({"$and": clauses} if clauses else None)
         vec = self.embedder.embed_query(query)
-        return [(cid, s) for cid, s in self.store.query(self.collection, vec, n, where) if cid in self.records]
+        post = {k: v for k, v in (filters or {}).items() if k not in ("doc_key", "organization", "category")}
+        # filters Chroma cannot express (list fields) are applied here, so over-fetch to keep n candidates
+        raw = self.store.query(self.collection, vec, n * 4 if post else n, where)
+        return [(cid, s) for cid, s in raw if cid in self.records and _matches(self.records[cid], post)][:n]
 
     def search(
         self,
@@ -230,6 +260,8 @@ class HybridRetriever:
         """`gate=False` returns the raw fused ranking (used by the evaluation to measure ranking separately)."""
         if mode not in MODES:
             raise ValueError(mode)
+        if mode == "topic":
+            return self._topic_search(query, top_k=top_k, filters=filters, gate=gate)
         t0 = time.perf_counter()
         cfg = self.cfg
         top_k = top_k or cfg["KNOWLEDGE_TOP_K"]
@@ -283,3 +315,103 @@ class HybridRetriever:
         result.insufficient = not chosen
         result.latency_ms = (time.perf_counter() - t0) * 1000
         return result
+
+
+# ------------------------------------------------------------------------------------------ PR 8: topic-aware search
+TOPIC_BOOST = 1.5  # evidence whose topics match the question's topics (retrieval ordering only)
+CONFUSION_PENALTY = 0.4  # evidence only about a known look-alike topic (heart attack vs cardiac arrest, ...)
+POPULATION_PENALTY = 0.8  # question names a population the source does not state it covers
+
+
+def _record_topics(r: ChunkRecord) -> set[str]:
+    from .terminology import query_topics
+
+    return set(r.topics) | query_topics(r.title)
+
+
+def _topic_search(self, query: str, *, top_k: int | None = None, filters: dict | None = None,
+                  gate: bool = True) -> RetrievalResult:
+    """Abbreviation expansion + comparison decomposition + hybrid retrieval + topic-aware reranking.
+
+    Reranking only reorders evidence that already passed the hybrid gate (or the raw ranking when gate=False);
+    it never adds text and never changes what a source says.
+    """
+    from .terminology import CONFUSIONS, decompose, expand_abbreviations, query_populations, query_topics
+
+    t0 = time.perf_counter()
+    top_k = top_k or self.cfg["KNOWLEDGE_TOP_K"]
+    pool = max(top_k * 4, 16)
+    expanded, used = expand_abbreviations(query)
+    subjects = decompose(query)
+    notes: list[str] = []
+    if used:
+        notes.append("abbreviations expanded: " + ", ".join(used))
+    runs = [HybridRetriever.search(self, expanded, mode="hybrid", top_k=pool, filters=filters, gate=gate)]
+    if subjects:
+        notes.append("comparison question decomposed into: " + " | ".join(subjects))
+        runs += [HybridRetriever.search(self, expand_abbreviations(sub)[0], mode="hybrid", top_k=pool,
+                                        filters=filters, gate=gate) for sub in subjects]
+    result = RetrievalResult(query, "topic", self.collection,
+                             semantic_available=all(r.semantic_available for r in runs))
+    for r in runs:
+        result.notes += [n for n in r.notes if n not in result.notes]
+    q_topics = query_topics(query) | {t for sub in subjects for t in query_topics(sub)}
+    q_pops = query_populations(query) - {"women", "men"}
+    confusable = {c for t in q_topics for c in CONFUSIONS.get(t, ())} - q_topics
+    hits: dict[str, Hit] = {}
+    for r in runs:
+        for h in r.hits:
+            if h.record.chunk_id not in hits:
+                hits[h.record.chunk_id] = h
+                h.adjusted = 0.0
+            hits[h.record.chunk_id].adjusted = max(hits[h.record.chunk_id].adjusted, h.fused)
+    for h in hits.values():
+        rt = _record_topics(h.record)
+        factor = 1.0
+        if q_topics & rt:
+            factor *= TOPIC_BOOST
+        elif confusable & rt:
+            factor *= CONFUSION_PENALTY
+        pops = set(h.record.population)
+        h.applicability = []
+        for p in sorted(q_pops):
+            if p in pops:
+                continue
+            if "general" in pops:  # general-audience page: not stated to apply to this group, but not excluded
+                h.applicability.append(f"population_not_specific:{p}")
+            else:  # written for another group (e.g. adults): do not let it pass as guidance for this one
+                h.applicability.append(f"population_not_stated:{p}")
+                factor *= POPULATION_PENALTY
+        h.adjusted = (h.adjusted or 0.0) * factor
+    ranked = sorted(hits.values(), key=lambda h: (-(h.adjusted or 0.0), h.record.chunk_id))
+    # For comparison questions make sure each subject is represented in the evidence.
+    if subjects and len(runs) == 3:
+        ordered: list[Hit] = []
+        firsts = [next((h for h in run.hits if h.record.chunk_id in hits), None) for run in runs[1:]]
+        for h in firsts + ranked:
+            if h is not None and h not in ordered:
+                ordered.append(h)
+        ranked = ordered
+    per_doc: dict[str, int] = {}
+    seen_text: set[str] = set()
+    for h in ranked:
+        cap = self.cfg["KNOWLEDGE_MAX_CHUNKS_PER_DOC"]
+        if h.record.text_sha in seen_text or per_doc.get(h.record.doc_key, 0) >= cap:
+            continue
+        seen_text.add(h.record.text_sha)
+        per_doc[h.record.doc_key] = per_doc.get(h.record.doc_key, 0) + 1
+        result.hits.append(h)
+        if len(result.hits) >= top_k:
+            break
+    if q_topics:
+        notes.append("question topics: " + ", ".join(sorted(q_topics)))
+    if q_pops and result.hits and all(h.applicability for h in result.hits):
+        notes.append("no retrieved source states that it applies specifically to: " + ", ".join(sorted(q_pops)))
+    result.notes = notes + result.notes
+    result.candidates = len(hits)
+    result.insufficient = not result.hits
+    result.latency_ms = (time.perf_counter() - t0) * 1000
+    return result
+
+
+HybridRetriever._topic_search = _topic_search

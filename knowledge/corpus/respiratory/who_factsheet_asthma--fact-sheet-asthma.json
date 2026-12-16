@@ -1,0 +1,39 @@
+{
+ "metadata": {
+  "category": "respiratory",
+  "doc_key": "who/fact-sheet/asthma",
+  "extra": {
+   "content_kind": "original_summary",
+   "final_url": "https://www.who.int/news-room/fact-sheets/detail/asthma",
+   "flagged_sections": [],
+   "geography": [
+    "global"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "who_factsheet_asthma",
+   "source_sha256": "be806e469e78285af63fc8c6222c31fd8d84317626b357a40a8afa41f7adc306",
+   "topics": [
+    "asthma"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Original summary with citation; WHO text not reproduced",
+  "organization": "World Health Organization",
+  "publication_date": null,
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/asthma",
+  "title": "Asthma (summary of WHO fact sheet)"
+ },
+ "sections": [
+  {
+   "heading": "What asthma is",
+   "text": "WHO describes asthma as a chronic lung disease that affects people of all ages. Inflammation and tightening of the muscles around the airways make breathing harder, causing cough, wheeze, shortness of breath and chest tightness that can come and go and range from mild to severe. WHO notes that asthma can be managed with the right treatment and that people with asthma symptoms should speak to a health professional."
+  },
+  {
+   "heading": "Impact of under-treated asthma",
+   "text": "WHO reports that asthma is often under-diagnosed and under-treated, especially in low- and middle-income countries. Under-treated asthma can disturb sleep, cause daytime tiredness and poor concentration, lead to missed school and work, and in severe cases require emergency care or hospital admission; in the most severe cases asthma can be fatal."
+  }
+ ]
+}

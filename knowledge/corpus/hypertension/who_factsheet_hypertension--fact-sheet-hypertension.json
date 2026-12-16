@@ -1,0 +1,40 @@
+{
+ "metadata": {
+  "category": "hypertension",
+  "doc_key": "who/fact-sheet/hypertension",
+  "extra": {
+   "content_kind": "original_summary",
+   "final_url": "https://www.who.int/news-room/fact-sheets/detail/hypertension",
+   "flagged_sections": [],
+   "geography": [
+    "global"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "who_factsheet_hypertension",
+   "source_sha256": "2d92a61ba4fa1495a79d4e0ef0ccc0d10aaa4a91e2ea57d58aaa6c72171c29c1",
+   "topics": [
+    "hypertension",
+    "epidemiology"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Original summary with citation; WHO text not reproduced",
+  "organization": "World Health Organization",
+  "publication_date": null,
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/hypertension",
+  "title": "Hypertension (summary of WHO fact sheet)"
+ },
+ "sections": [
+  {
+   "heading": "Global burden of hypertension",
+   "text": "WHO estimates that 1.4 billion adults aged 30–79 years had hypertension in 2024, 33% of people in that age range, and two-thirds of them live in low- and middle-income countries. About 600 million adults with hypertension (44%) do not know they have it, about 630 million (44%) are diagnosed and treated, and about 320 million (23%) have it under control."
+  },
+  {
+   "heading": "Why hypertension matters",
+   "text": "WHO describes hypertension as a major cause of premature death worldwide. One global NCD target is to reduce the prevalence of uncontrolled hypertension by 25% between 2010 and 2025."
+  }
+ ]
+}

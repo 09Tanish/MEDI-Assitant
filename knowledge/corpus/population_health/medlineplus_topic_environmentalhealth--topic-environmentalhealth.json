@@ -1,0 +1,35 @@
+{
+ "metadata": {
+  "category": "population_health",
+  "doc_key": "medlineplus/topic/environmentalhealth",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://wsearch.nlm.nih.gov/ws/query?db=healthTopics&term=title%3A%22Environmental%20Health%22&retmax=8",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "medlineplus_topic_environmentalhealth",
+   "source_sha256": "894342badfc5f495a599bf4e087ddcecb5ae2618927b5aa7487c5e5cfd8ca46c",
+   "topics": [
+    "environmental_health"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+  "organization": "MedlinePlus (US National Library of Medicine)",
+  "publication_date": null,
+  "source_url": "https://medlineplus.gov/environmentalhealth.html",
+  "title": "Environmental Health"
+ },
+ "sections": [
+  {
+   "heading": null,
+   "text": "Our environment affects our health. If parts of the environment, like the air, water, or soil become polluted, it can lead to health problems. For example, asthma pollutants and chemicals in the air or in the home can trigger asthma attacks.\nSome environmental risks are a part of the natural world, like radon in the soil. Others are the result of human activities, like lead poisoning from paint, or exposure to asbestos or mercury from mining or industrial use.\nNIH: National Institute of Environmental Health Sciences"
+  }
+ ]
+}

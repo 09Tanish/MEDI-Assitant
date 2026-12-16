@@ -1,0 +1,353 @@
+{
+ "_about": "PreventVital evidence register input (PR 8). Records describe sources; they never carry review or approval. Acquired content starts as pending_review and is approved only by a clinician through the review endpoint.",
+ "sources": [
+  {
+   "source_id": "medlineplus_topic_chronickidneydisease",
+   "doc_key": "medlineplus/topic/chronickidneydisease",
+   "method": "medlineplus_topic",
+   "title": "Chronic Kidney Disease",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/chronickidneydisease.html",
+   "category": "kidney_health",
+   "topics": [
+    "chronic_kidney_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_kidneyfailure",
+   "doc_key": "medlineplus/topic/kidneyfailure",
+   "method": "medlineplus_topic",
+   "title": "Kidney Failure",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/kidneyfailure.html",
+   "category": "kidney_health",
+   "topics": [
+    "kidney_failure",
+    "chronic_kidney_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_dialysis",
+   "doc_key": "medlineplus/topic/dialysis",
+   "method": "medlineplus_topic",
+   "title": "Dialysis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/dialysis.html",
+   "category": "kidney_health",
+   "topics": [
+    "dialysis",
+    "kidney_failure"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_kidneytransplantation",
+   "doc_key": "medlineplus/topic/kidneytransplantation",
+   "method": "medlineplus_topic",
+   "title": "Kidney Transplantation",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/kidneytransplantation.html",
+   "category": "kidney_health",
+   "topics": [
+    "kidney_transplant",
+    "kidney_failure"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_kidneystones",
+   "doc_key": "medlineplus/topic/kidneystones",
+   "method": "medlineplus_topic",
+   "title": "Kidney Stones",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/kidneystones.html",
+   "category": "kidney_health",
+   "topics": [
+    "kidney_stones"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "medlineplus_topic_kidneydiseases",
+   "doc_key": "medlineplus/topic/kidneydiseases",
+   "method": "medlineplus_topic",
+   "title": "Kidney Diseases",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "url": "https://medlineplus.gov/kidneydiseases.html",
+   "category": "kidney_health",
+   "topics": [
+    "kidney_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus."
+  },
+  {
+   "source_id": "cdc_kidney_disease_about",
+   "doc_key": "cdc/kidney-disease-about",
+   "method": "html_page",
+   "title": "Chronic Kidney Disease Basics",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/kidney-disease/about/index.html",
+   "category": "kidney_health",
+   "topics": [
+    "chronic_kidney_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_kidney_disease_risk_factors",
+   "doc_key": "cdc/kidney-disease-risk-factors",
+   "method": "html_page",
+   "title": "Risk Factors for Chronic Kidney Disease",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/kidney-disease/risk-factors/index.html",
+   "category": "kidney_health",
+   "topics": [
+    "chronic_kidney_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "cdc_kidney_disease_testing",
+   "doc_key": "cdc/kidney-disease-testing",
+   "method": "html_page",
+   "title": "Testing for Chronic Kidney Disease",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/kidney-disease/testing/index.html",
+   "category": "kidney_health",
+   "topics": [
+    "chronic_kidney_disease",
+    "egfr",
+    "uacr"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "copyright_status": "Public domain (CDC) with listed third-party exceptions",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "root": [
+    "main",
+    null
+   ],
+   "drop_headings": [
+    "Resources",
+    "What CDC is doing",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information"
+   ]
+  },
+  {
+   "source_id": "pubmed_38490803",
+   "method": "pubmed_metadata",
+   "title": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+   "organization": "Kidney international",
+   "authors": [
+    "Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group"
+   ],
+   "journal": "Kidney international",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38490803/",
+   "doi": "10.1016/j.kint.2023.10.018",
+   "pmid": "38490803",
+   "pmcid": null,
+   "publication_date": "2024-04",
+   "category": "kidney_health",
+   "topics": [
+    "chronic_kidney_disease"
+   ],
+   "population": [
+    "adults",
+    "children"
+   ],
+   "geography": [
+    "global"
+   ],
+   "country": null,
+   "study_type": "clinical_practice_guideline",
+   "clinical_applicability": "International CKD evaluation and management guideline (clinician use).",
+   "limitations": [
+    "Research or guideline document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "copyright_status": "Publisher copyright; not in the PMC Open Access subset",
+   "licensing_status": "metadata_only",
+   "license": "Bibliographic metadata only"
+  },
+  {
+   "source_id": "kdigo_website",
+   "method": "blocked",
+   "title": "KDIGO guideline documents",
+   "organization": "KDIGO",
+   "url": "https://kdigo.org/",
+   "category": "kidney_health",
+   "topics": [],
+   "geography": [
+    "global"
+   ],
+   "study_type": "not_acquired",
+   "copyright_status": "See reason",
+   "licensing_status": "blocked_licence",
+   "license": "Not acquired",
+   "blocked_reason": "Copyrighted guideline; site not on the allowlist. KDIGO 2024 recorded through PubMed metadata."
+  }
+ ]
+}

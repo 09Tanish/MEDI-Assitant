@@ -1,0 +1,36 @@
+{
+ "metadata": {
+  "category": "nutrition",
+  "doc_key": "who/fact-sheet/malnutrition",
+  "extra": {
+   "content_kind": "original_summary",
+   "final_url": "https://www.who.int/news-room/fact-sheets/detail/malnutrition",
+   "flagged_sections": [],
+   "geography": [
+    "global"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "who_factsheet_malnutrition",
+   "source_sha256": "f5b70cfff043528ee1a2a59dfaed8d55746241c15653768e405eecaa294f5248",
+   "topics": [
+    "malnutrition",
+    "obesity"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Original summary with citation; WHO text not reproduced",
+  "organization": "World Health Organization",
+  "publication_date": null,
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/malnutrition",
+  "title": "Malnutrition (summary of WHO fact sheet)"
+ },
+ "sections": [
+  {
+   "heading": "Forms of malnutrition",
+   "text": "WHO uses malnutrition to cover undernutrition (wasting, stunting, underweight), inadequate vitamins or minerals, overweight and obesity, and the diet-related NCDs that result. In 2022, 2.5 billion adults were overweight, including 890 million living with obesity, while 390 million were underweight. Nearly half of deaths among children under 5 are linked to undernutrition, mostly in low- and middle-income countries."
+  }
+ ]
+}
