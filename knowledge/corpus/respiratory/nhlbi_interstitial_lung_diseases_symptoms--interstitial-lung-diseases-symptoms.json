@@ -1,0 +1,35 @@
+{
+ "metadata": {
+  "category": "respiratory",
+  "doc_key": "nhlbi/interstitial-lung-diseases/symptoms",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/interstitial-lung-diseases/symptoms",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_interstitial_lung_diseases_symptoms",
+   "source_sha256": "8983d03cafef130dac1fc2b798976ecf480e3b10080345bf26d0165abc60b0dd",
+   "topics": [
+    "interstitial_lung_disease"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-03-24",
+  "source_url": "https://www.nhlbi.nih.gov/health/interstitial-lung-diseases/symptoms",
+  "title": "Interstitial Lung Diseases: Symptoms"
+ },
+ "sections": [
+  {
+   "heading": "Symptoms",
+   "text": "Symptoms of ILDs may be different depending on the type of ILD you have and how serious it is. They can happen quickly or slowly and get worse over time. Some people may not have symptoms at first, but symptoms can develop as your disease worsens.\nSymptoms of ILDs include:\nShortness of breath\nA dry cough\nAbnormal sounds when you breathe\nChest pain and discomfort\nExtreme tiredness\nClubbing, a widening and rounding at the ends of your fingers or toes along with a downward sloping of the nails\nSymptoms in children who have ILDs may be different from symptoms in adults. Adults and children can have the same types of ILD, but there are some types that are unique to each group."
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/pacemakers/how-it-works",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/pacemakers/how-it-works",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_pacemakers_how_it_works",
+   "source_sha256": "663f8e02293002825f4a355de07d76a537345a57bf6f47a162cfad69584165d7",
+   "topics": [
+    "pacemaker",
+    "arrhythmia"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-03-24",
+  "source_url": "https://www.nhlbi.nih.gov/health/pacemakers/how-it-works",
+  "title": "Pacemakers: How They Work"
+ },
+ "sections": [
+  {
+   "heading": "How They Work",
+   "text": "Pacemakers use low-energy electrical pulses to control the rate and rhythm of your heartbeat. Traditional pacemakers send the electrical pulses through wires, also known as leads. Wireless pacemakers are a newer kind of pacemaker without wires.\nLearn more about your heart’s electrical system in our How the Heart Works Health Topic."
+  },
+  {
+   "heading": "Traditional transvenous pacemakers",
+   "text": "Traditional pacemakers (also called transvenous pacemakers) have three main parts.\nA pulse generator creates the electrical pulses.\nWires (also called leads) are implanted inside the veins and carry the pulses to your heart.\nElectrodes sense your natural heartbeat. When your heartbeat is slower than normal, the electrodes deliver electrical impulses to your heart to make it beat normally.\nThe device can send data to your doctor remotely. Your doctor will use these recordings to set up your pacemaker so it works better for you.\nA traditional pacemaker generator is placed outside of your heart, either in your chest or abdomen. It is connected via wires to electrodes inside one to three heart chambers.\nSingle- and double-lead pacemakers send pulses to the right side of the heart. A biventricular pacemaker sends pulses to both ventricles and an atrium. The pulses help coordinate electrical signaling between the two ventricles to help your heart pump blood. This type of pacemaker is also called a cardiac resynchronization therapy (CRT) device."
+  },
+  {
+   "heading": "Wireless pacemakers",
+   "text": "Wireless, or leadless, pacemakers are smaller than traditional types (about the size of a large pill capsule). The pulse generator and electrodes are all in one device that is placed inside a chamber of your heart through a small tube inserted in one of your veins. No surgery is needed. Once in place, the pacemaker then sends pulses to the right ventricle.\nYour doctor may recommend a wireless pacemaker if you have a slow heartbeat, or if you have an electrical block, which is when the flow of electricity to the heart is delayed between the upper and lower chambers of your heart. Depending on the type, this kind of pacemaker may sense the right atrium (upper chamber), which allows it to match the signals that it sends to the ventricle. This helps the two chambers beat in sync."
+  },
+  {
+   "heading": "Other types of pacemakers",
+   "text": "In another type of pacemaker, the electrodes are placed on the surface of your heart rather than inside your heart. This type of pacemaker requires surgery.\nLearn more about the different types of pacemakers in What to Expect.\nDoctors also treat life threatening arrhythmias with a similar device called an implantable cardioverter defibrillator (ICD). The device constantly tracks your heart rate. If your heart shows an irregular and very fast rhythm, the ICD delivers an electric shock to reset your heart rhythm to prevent sudden cardiac arrest. Visit our Defibrillators Health Topic to learn more."
+  }
+ ]
+}

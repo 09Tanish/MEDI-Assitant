@@ -1,0 +1,52 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/heart/heart-beats",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_heart_heart_beats",
+   "source_sha256": "4dfbb6a85b371b906123b8720262901f3c3d7af0e06651fb77b1bd80eec24893",
+   "topics": [
+    "heart_anatomy",
+    "heart_physiology"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2025-06-25",
+  "source_url": "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+  "title": "How the Heart Works: How the Heart Beats"
+ },
+ "sections": [
+  {
+   "heading": "How the Heart Beats",
+   "text": "Your heartbeat is the contraction of your heart to pump blood to your lungs and the rest of your body. Your heart's electrical system determines how fast your heart beats."
+  },
+  {
+   "heading": "Your heartbeat",
+   "text": "The contraction of the atria and ventricles makes a heartbeat. When your heart beats, it makes a “lub-DUB” sound. You may have heard this if you listened with a stethoscope or with your ear on someone's chest.\nAfter your atria pump blood into the ventricles, the valves between the atria and ventricles close to prevent backflow. The “lub” is the sound of these valves closing.\nAfter your ventricles contract to pump blood away from the heart, the aortic and pulmonary valves close and make the “dub” sound."
+  },
+  {
+   "heading": "What is a normal pulse?",
+   "text": "Your pulse is the rate your heart beats. It is also called your heart rate. To find your pulse without a heartrate monitor or watch, gently place your index and middle fingers on the artery located on the inner wrist of either arm, below your thumb. You should feel a pulsing or tapping against your fingers.\nWatch the second hand or set the timer on your stopwatch or phone and count the number of beats you feel in 30 seconds. Double that number to find out your heart rate or pulse for 1 minute.\nAt rest, a heart rate of 60 to 100 beats per minute is normal.\nWhen you exercise, your heart beats faster, and your heart rate speeds up to get more oxygen to your muscles.\nSignals from your body’s nervous system and hormones (HOR-mone): Substance made in glands throughout the body. Hormones are released into the blood to travel throughout the body to control other body functions. from your endocrine system control how fast and hard your heart beats. These signals and hormones allow you to adapt to changes in the amount of oxygen and nutrients your body needs."
+  },
+  {
+   "heading": "Electrical activity",
+   "text": "Electrical signals cause muscles to contract. Your heart has a special electrical system called the cardiac conduction system. This system controls the rate and rhythm of the heartbeat.\nWith each heartbeat, an electrical signal travels from the top of the heart to the bottom. As the signal travels, it causes the heart to contract and pump blood. The heartbeat process includes the following steps.\nThe signal begins in a group of cells, called pacemaker cells, located in the sinoatrial (SA) node in the right atrium.\nThe electrical signal travels through the atria, causing them to pump blood into the ventricles.\nThe electrical signal then moves down to a group of pacemaker cells called the atrioventricular (AV) node, located between the atria and the ventricles. Here the signal slows down slightly, allowing the ventricles time to finish filling with blood.\nThe AV node fires another signal that travels along the walls of your ventricles, causing them to contract and pump blood out of your heart.\nThe ventricles relax, and the heartbeat process starts all over again in the SA node.\nSome conditions affect the heart's electrical system. Examples are included below.\nArrhythmia is an irregular heart rhythm. Atrial fibrillation is one of the most common types of arrhythmia.\nConduction disorders can happen when electrical signals either do not generate properly, do not travel properly through the heart, or both."
+  },
+  {
+   "heading": "Blood pressure",
+   "text": "Your blood pressure is the force of the blood pushing against the walls of your arteries as the heart pumps blood. It is made up of two numbers: systolic and diastolic.\nSystolic pressure is the pressure when the ventricles pump blood out of the heart. The pressure on your arteries is highest during this time.\nDiastolic pressure is the pressure between beats, when the heart is filling with blood. The pressure on your arteries is lowest during this time.\nFor most adults, healthy blood pressure is usually less than 120 over 80, which is written as your systolic pressure number over your diastolic pressure number.\nHigh blood pressure is what happens when blood flows through blood vessels at higher-than-normal pressures."
+  }
+ ]
+}

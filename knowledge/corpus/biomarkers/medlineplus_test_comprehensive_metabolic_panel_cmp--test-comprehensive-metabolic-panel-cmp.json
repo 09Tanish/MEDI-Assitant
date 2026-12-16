@@ -1,0 +1,66 @@
+{
+ "metadata": {
+  "category": "biomarkers",
+  "doc_key": "medlineplus/test/comprehensive-metabolic-panel-cmp",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://medlineplus.gov/lab-tests/comprehensive-metabolic-panel-cmp/",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "medlineplus_test_comprehensive_metabolic_panel_cmp",
+   "source_sha256": "50ddee43da43d48bcc09cb4392be4867bf893aa9c81ed5a91a5c92ce5ed2693c",
+   "topics": [
+    "cmp",
+    "electrolytes",
+    "liver_function",
+    "kidney_function"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+  "organization": "MedlinePlus (US National Library of Medicine)",
+  "publication_date": "2023-12-04",
+  "source_url": "https://medlineplus.gov/lab-tests/comprehensive-metabolic-panel-cmp/",
+  "title": "Comprehensive Metabolic Panel (CMP)"
+ },
+ "sections": [
+  {
+   "heading": "What is a comprehensive metabolic panel (CMP)?",
+   "text": "A comprehensive metabolic panel (CMP) is a routine blood test that measures 14 different substances in a sample of your blood. It provides important information about your metabolism (how your body uses food and energy) and the balance of certain chemicals in your body.\nA CMP includes tests that measure your blood levels of:\nGlucose, also called \"blood sugar.\" Glucose is your body's main source of energy.\nCalcium. This is one of the most important minerals in your body. Most of it is stored in your bones and teeth. Having the right amount of calcium in your blood is necessary for your nerves, muscles, and heart to work properly.\nSodium, potassium, bicarbonate, and chloride. These are electrolytes, electrically charged minerals that help control the amount of fluid in your body. They also help control the balance of acids and bases (pH balance) in your body.\nAlbumin. This is the main protein in your blood. It's made in your liver.\nTotal protein. This is the total amount of protein in your blood. It includes albumin and globulins, which are mainly made in your liver.\nALP (alkaline phosphatase), ALT (alanine transaminase), and AST (aspartate aminotransferase). These are types of enzymes that are mainly made in your liver. Enzymes are proteins that speed up certain chemical reactions in your body.\nBilirubin. This is a waste product your body makes when it breaks down old red blood cells. Your liver removes most of the bilirubin from your body.\nBUN (blood urea nitrogen) and creatinine. These are waste products that your kidneys filter out of your blood and remove from your body through urine (pee).\nOther names: chem 14, chemistry panel, chemistry screen, metabolic panel"
+  },
+  {
+   "heading": "What is it used for?",
+   "text": "A CMP is commonly used as part of a routine checkup. It can provide information about your overall health and help find certain conditions before you have symptoms. For example, a CMP can check your:\nLiver and kidney health\nBlood glucose\nProtein levels\nFluid and electrolyte balance, which can affect the acid-base balance in your blood\nMetabolism\nA CMP may also be used to help:\nDiagnose the cause of certain symptoms you may have\nGuide treatment for many diseases\nCheck to see if treatment is working and/or if it's causing certain side effects"
+  },
+  {
+   "heading": "Why do I need a CMP?",
+   "text": "Your health care provider may order a CMP as part of a routine checkup. You may also need this test if you:\nHave signs or symptoms that could be caused by liver or kidney disease, or metabolic disorders\nHave a general symptom, such as fatigue, that could be caused by many different types of conditions\nHad an abnormal CMP result in the past\nAre being treated for certain medical conditions and your provider wants to find out if your treatment is working and/or affecting your liver or kidneys"
+  },
+  {
+   "heading": "What happens during a CMP?",
+   "text": "A health care professional will take a blood sample from a vein in your arm, using a small needle. After the needle is inserted, a small amount of blood will be collected into a test tube or vial. You may feel a little sting when the needle goes in or out. This usually takes less than five minutes."
+  },
+  {
+   "heading": "Will I need to do anything to prepare for the test?",
+   "text": "You may need to fast (not eat or drink) for several hours before the test."
+  },
+  {
+   "heading": "Are there any risks to the test?",
+   "text": "There is very little risk to having a blood test. You may have slight pain or bruising at the spot where the needle was put in, but most symptoms go away quickly."
+  },
+  {
+   "heading": "What do the results mean?",
+   "text": "The results of your CMP test will usually list the levels of each of the 14 substances that were measured. To understand what your results mean, your provider will compare all the results. Your provider will also consider your health history, any medicines you take, and other things that could affect your test results. Ask your provider to explain what your CMP results say about your health.\nIn general, if you have one or more results that aren't normal, it may be a sign of a health condition. For example, high blood glucose may be a sign of diabetes. You will likely need more tests to confirm or rule out a specific diagnosis.\nIf you have questions about your results, talk with your provider.\nLearn more about laboratory tests, reference ranges, and understanding results."
+  },
+  {
+   "heading": "Is there anything else I need to know about a CMP?",
+   "text": "Another test called a basic metabolic panel (BMP) is similar to a CMP. A BMP includes 8 of the 14 tests that are part of a CMP. A BMP does not include a measurement of:\nTotal protein\nAlbumin\nBilirubin\nLiver enzymes (ALP, ALT, and AST)\nYour provider may choose a CMP or a BMP, depending on your health history and needs."
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "metadata": {
+  "category": "nutrition",
+  "doc_key": "nhlbi/thalassemia/diagnosis",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/thalassemia/diagnosis",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_thalassemia_diagnosis",
+   "source_sha256": "76857d726ee4e71ef4b8665ed6bc46bb1003a5282b7055f57a0136a37f226266",
+   "topics": [
+    "thalassemia"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-06-01",
+  "source_url": "https://www.nhlbi.nih.gov/health/thalassemia/diagnosis",
+  "title": "Thalassemia: Diagnosis"
+ },
+ "sections": [
+  {
+   "heading": "Diagnosis",
+   "text": "The ways that a healthcare provider diagnoses thalassemia depends on the type of thalassemia you have. If you have minor or no symptoms, your provider may suspect thalassemia based on the results of a routine blood test. Other types of thalassemia cause more severe symptoms that can be found earlier in life, usually before a child is 2 years old.\nTo determine whether you or your child have thalassemia, your provider may ask about your risk factors, including your family’s and your medical history. Since thalassemia is inherited through genes, your provider may also ask whether someone in your family has thalassemia.\nYour provider might also order blood or genetic tests."
+  },
+  {
+   "heading": "Blood and genetic tests",
+   "text": "Your provider may order the following tests to determine whether you or your child have thalassemia:\nComplete blood count (CBC) measures the amount of hemoglobin and different types of blood cells (such as red blood cells) in your blood. People who have thalassemia have fewer healthy red blood cells and less hemoglobin than normal. Depending on the type of thalassemia, your red blood cells may look smaller and show signs of disease under a microscope.\nSpecial hemoglobin tests measure the types of hemoglobin in a sample of blood. This test can help to distinguish between different medical conditions caused by problems with hemoglobin.\nGenetic testing can help determine what specific type of thalassemia you have."
+  }
+ ]
+}

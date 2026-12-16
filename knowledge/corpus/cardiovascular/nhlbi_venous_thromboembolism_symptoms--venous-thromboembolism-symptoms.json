@@ -1,0 +1,35 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/venous-thromboembolism/symptoms",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/venous-thromboembolism/symptoms",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_venous_thromboembolism_symptoms",
+   "source_sha256": "cec5eea360e914fdf1c432003705ef1db7aae8c5c883cc5a317cee7807c728e9",
+   "topics": [
+    "venous_thromboembolism"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-09-19",
+  "source_url": "https://www.nhlbi.nih.gov/health/venous-thromboembolism/symptoms",
+  "title": "Venous Thromboembolism: Symptoms"
+ },
+ "sections": [
+  {
+   "heading": "Symptoms",
+   "text": "Symptoms of VTE can include:\nSwollen and tender legs that are painful to the touch, if you have blood clots that block blood flow to your leg veins (deep vein thrombosis or DVT)\nShortness of breath and pain when breathing, if you have a blood clot that travels to the lungs (pulmonary embolism)\nThe symptoms of VTE are not the same for everyone. Sometimes VTE does not cause symptoms until serious complications develop. Because the symptoms of DVT and pulmonary embolism are different, it’s important to know the warning signs if you are at risk of VTE."
+  }
+ ]
+}

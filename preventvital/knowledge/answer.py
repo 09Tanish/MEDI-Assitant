@@ -210,7 +210,24 @@ def verify_sentence(sentence: str, evidence: dict[int, Evidence]) -> Verdict:
     support = len(terms & _terms(cited_text)) / len(terms)
     if support < MIN_SUPPORT:
         return Verdict(False, "unsupported_claim")
+    # PR 8B: the claim must also be carried by ONE passage (a sentence or two adjacent sentences) of a cited chunk,
+    # so a sentence stitched from words scattered across a chunk is not accepted. A support check, not a confidence.
+    if passage_support(terms, [evidence[n].text for n in cites]) < MIN_SUPPORT:
+        return Verdict(False, "no_supporting_passage")
     return Verdict(True, None, sorted(set(cites)))
+
+
+def passage_support(terms: set[str], texts: list[str]) -> float:
+    """Highest share of `terms` found in a single passage (1-2 adjacent sentences, lines or list items)."""
+    best = 0.0
+    for text in texts:
+        units = [u for line in text.split("\n") for u in split_sentences(line)] or [text]
+        for i in range(len(units)):
+            window = _terms(" ".join(units[i : i + 2]))
+            best = max(best, len(terms & window) / len(terms))
+            if best >= 1.0:
+                return best
+    return best
 
 
 def build_prompt(question: str, evidence: list[Evidence]) -> str:

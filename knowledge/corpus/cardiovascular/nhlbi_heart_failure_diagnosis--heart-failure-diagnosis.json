@@ -1,0 +1,47 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/heart-failure/diagnosis",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/heart-failure/diagnosis",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_heart_failure_diagnosis",
+   "source_sha256": "43dd1fd36b7e6029a52e548f70289d955aa5158159f3ceaf0ccb3f702b31e546",
+   "topics": [
+    "heart_failure"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-03-24",
+  "source_url": "https://www.nhlbi.nih.gov/health/heart-failure/diagnosis",
+  "title": "Heart Failure: Diagnosis"
+ },
+ "sections": [
+  {
+   "heading": "How will I find out if I have heart failure?",
+   "text": "Your doctor will diagnose heart failure based on your medical history, a physical exam, and test results. Bring a list of your symptoms to your appointment, including how often they happen and when they started. Also, bring a list of any prescription and over-the-counter medicines you take. Let your provider know if you have any risk factors for heart failure.\nYou may also be referred to a cardiologist for these tests and treatment. A cardiologist is a doctor who specializes in diagnosing and treating heart diseases."
+  },
+  {
+   "heading": "Blood tests",
+   "text": "Your provider may order blood tests to check the levels of certain molecules, such as brain natriuretic peptide (BNP). These levels rise during heart failure. Blood tests can also show how well your liver and your kidneys are working."
+  },
+  {
+   "heading": "Tests to measure your ejection fraction",
+   "text": "Your provider may order an echocardiography (echo) or other imaging tests to measure your ejection fraction. Your ejection fraction is the percent of the blood in the lower left chamber of your heart (the left ventricle) that is pumped out of your heart with each heartbeat. Ejection fraction measures how well your heart pumps. This helps diagnose the type of heart failure you have and guides your treatment.\nIf 40% or less of the blood in your left ventricle is pumped out in one beat, you have heart failure with reduced ejection fraction.\nIf 50% or more of the blood in your left ventricle is pumped out in one beat, you have heart failure with preserved ejection fraction.\nIf your ejection fraction is somewhere in between 41% to 49%, you may be diagnosed with heart failure with borderline ejection fraction."
+  },
+  {
+   "heading": "Other tests",
+   "text": "Other imaging tests show how well your heart is working, such as a cardiac CT scan, cardiac MRI, or nuclear heart scan. You may also need cardiac catheterization with coronary angiography to look inside the arteries in your heart and see if they are blocked.\nTests for your heart’s electrical activity may also be necessary. This might include an electrocardiogram (EKG) or a Holter or event monitor that you wear for 24 to 48 hours or more while going about your normal activities.\nA stress test measures how much exercise your body can handle and how well it works during physical activity. Some heart problems are easier to diagnose when your heart is working hard and beating fast."
+  }
+ ]
+}

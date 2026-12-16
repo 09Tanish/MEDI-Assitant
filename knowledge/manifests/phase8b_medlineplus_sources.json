@@ -1,0 +1,1501 @@
+{
+ "_about": "PreventVital evidence register input (PR 8B): MedlinePlus health topics and MedlinePlus Genetics condition summaries chosen from the coverage gap backlog. Records describe sources; they never carry review or approval.",
+ "sources": [
+  {
+   "source_id": "medlineplus_topic_angina",
+   "doc_key": "medlineplus/topic/angina",
+   "method": "medlineplus_topic",
+   "title": "Angina",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/angina.html",
+   "category": "cardiovascular",
+   "topics": [
+    "angina",
+    "coronary_artery_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_heartsurgery",
+   "doc_key": "medlineplus/topic/heartsurgery",
+   "method": "medlineplus_topic",
+   "title": "Heart Surgery",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/heartsurgery.html",
+   "category": "cardiovascular",
+   "topics": [
+    "heart_procedures"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_coronaryarterybypasssurgery",
+   "doc_key": "medlineplus/topic/coronaryarterybypasssurgery",
+   "method": "medlineplus_topic",
+   "title": "Coronary Artery Bypass Surgery",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/coronaryarterybypasssurgery.html",
+   "category": "cardiovascular",
+   "topics": [
+    "heart_procedures",
+    "coronary_artery_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_mitralvalveprolapse",
+   "doc_key": "medlineplus/topic/mitralvalveprolapse",
+   "method": "medlineplus_topic",
+   "title": "Mitral Valve Prolapse",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/mitralvalveprolapse.html",
+   "category": "cardiovascular",
+   "topics": [
+    "valvular_heart_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_pulmonaryembolism",
+   "doc_key": "medlineplus/topic/pulmonaryembolism",
+   "method": "medlineplus_topic",
+   "title": "Pulmonary Embolism",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/pulmonaryembolism.html",
+   "category": "cardiovascular",
+   "topics": [
+    "pulmonary_embolism",
+    "venous_thromboembolism"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_deepveinthrombosis",
+   "doc_key": "medlineplus/topic/deepveinthrombosis",
+   "method": "medlineplus_topic",
+   "title": "Deep Vein Thrombosis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/deepveinthrombosis.html",
+   "category": "cardiovascular",
+   "topics": [
+    "venous_thromboembolism"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_bloodclots",
+   "doc_key": "medlineplus/topic/bloodclots",
+   "method": "medlineplus_topic",
+   "title": "Blood Clots",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/bloodclots.html",
+   "category": "cardiovascular",
+   "topics": [
+    "venous_thromboembolism"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_bloodthinners",
+   "doc_key": "medlineplus/topic/bloodthinners",
+   "method": "medlineplus_topic",
+   "title": "Blood Thinners",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/bloodthinners.html",
+   "category": "cardiovascular",
+   "topics": [
+    "anticoagulants",
+    "atrial_fibrillation",
+    "venous_thromboembolism"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_howtopreventhighbloodpressure",
+   "doc_key": "medlineplus/topic/howtopreventhighbloodpressure",
+   "method": "medlineplus_topic",
+   "title": "How to Prevent High Blood Pressure",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/howtopreventhighbloodpressure.html",
+   "category": "hypertension",
+   "topics": [
+    "hypertension",
+    "cvd_prevention"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_howtolowercholesterolwithdiet",
+   "doc_key": "medlineplus/topic/howtolowercholesterolwithdiet",
+   "method": "medlineplus_topic",
+   "title": "How to Lower Cholesterol with Diet",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/howtolowercholesterolwithdiet.html",
+   "category": "dyslipidemia",
+   "topics": [
+    "cholesterol",
+    "dyslipidemia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_highcholesterolinchildrenandteens",
+   "doc_key": "medlineplus/topic/highcholesterolinchildrenandteens",
+   "method": "medlineplus_topic",
+   "title": "High Cholesterol in Children and Teens",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/highcholesterolinchildrenandteens.html",
+   "category": "dyslipidemia",
+   "topics": [
+    "cholesterol",
+    "dyslipidemia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_strokerehabilitation",
+   "doc_key": "medlineplus/topic/strokerehabilitation",
+   "method": "medlineplus_topic",
+   "title": "Stroke Rehabilitation",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/strokerehabilitation.html",
+   "category": "neurological",
+   "topics": [
+    "stroke"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_hemorrhagicstroke",
+   "doc_key": "medlineplus/topic/hemorrhagicstroke",
+   "method": "medlineplus_topic",
+   "title": "Hemorrhagic Stroke",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/hemorrhagicstroke.html",
+   "category": "neurological",
+   "topics": [
+    "stroke"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_healthrisksofaninactivelifestyle",
+   "doc_key": "medlineplus/topic/healthrisksofaninactivelifestyle",
+   "method": "medlineplus_topic",
+   "title": "Health Risks of an Inactive Lifestyle",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/healthrisksofaninactivelifestyle.html",
+   "category": "lifestyle",
+   "topics": [
+    "physical_activity"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_ecigarettes",
+   "doc_key": "medlineplus/topic/ecigarettes",
+   "method": "medlineplus_topic",
+   "title": "E-Cigarettes",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/ecigarettes.html",
+   "category": "lifestyle",
+   "topics": [
+    "tobacco"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_potassium",
+   "doc_key": "medlineplus/topic/potassium",
+   "method": "medlineplus_topic",
+   "title": "Potassium",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/potassium.html",
+   "category": "nutrition",
+   "topics": [
+    "potassium",
+    "electrolytes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_gout",
+   "doc_key": "medlineplus/topic/gout",
+   "method": "medlineplus_topic",
+   "title": "Gout",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/gout.html",
+   "category": "musculoskeletal",
+   "topics": [
+    "gout"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_arthritis",
+   "doc_key": "medlineplus/topic/arthritis",
+   "method": "medlineplus_topic",
+   "title": "Arthritis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/arthritis.html",
+   "category": "musculoskeletal",
+   "topics": [
+    "arthritis",
+    "osteoarthritis"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_fibromyalgia",
+   "doc_key": "medlineplus/topic/fibromyalgia",
+   "method": "medlineplus_topic",
+   "title": "Fibromyalgia",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/fibromyalgia.html",
+   "category": "musculoskeletal",
+   "topics": [
+    "fibromyalgia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_hepatitis",
+   "doc_key": "medlineplus/topic/hepatitis",
+   "method": "medlineplus_topic",
+   "title": "Hepatitis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/hepatitis.html",
+   "category": "liver_health",
+   "topics": [
+    "hepatitis_b_c",
+    "liver_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_hepatitisb",
+   "doc_key": "medlineplus/topic/hepatitisb",
+   "method": "medlineplus_topic",
+   "title": "Hepatitis B",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/hepatitisb.html",
+   "category": "liver_health",
+   "topics": [
+    "hepatitis_b_c"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_hepatitisc",
+   "doc_key": "medlineplus/topic/hepatitisc",
+   "method": "medlineplus_topic",
+   "title": "Hepatitis C",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/hepatitisc.html",
+   "category": "liver_health",
+   "topics": [
+    "hepatitis_b_c"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_pancreatitis",
+   "doc_key": "medlineplus/topic/pancreatitis",
+   "method": "medlineplus_topic",
+   "title": "Pancreatitis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/pancreatitis.html",
+   "category": "liver_health",
+   "topics": [
+    "chronic_pancreatitis"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_tuberculosis",
+   "doc_key": "medlineplus/topic/tuberculosis",
+   "method": "medlineplus_topic",
+   "title": "Tuberculosis",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/tuberculosis.html",
+   "category": "population_health",
+   "topics": [
+    "tuberculosis_ncd_overlap"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_thalassemia",
+   "doc_key": "medlineplus/topic/thalassemia",
+   "method": "medlineplus_topic",
+   "title": "Thalassemia",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/thalassemia.html",
+   "category": "nutrition",
+   "topics": [
+    "thalassemia",
+    "sickle_cell_thalassaemia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_bladdercancer",
+   "doc_key": "medlineplus/topic/bladdercancer",
+   "method": "medlineplus_topic",
+   "title": "Bladder Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/bladdercancer.html",
+   "category": "cancer",
+   "topics": [
+    "bladder_cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_kidneycancer",
+   "doc_key": "medlineplus/topic/kidneycancer",
+   "method": "medlineplus_topic",
+   "title": "Kidney Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/kidneycancer.html",
+   "category": "cancer",
+   "topics": [
+    "kidney_cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_uterinecancer",
+   "doc_key": "medlineplus/topic/uterinecancer",
+   "method": "medlineplus_topic",
+   "title": "Uterine Cancer",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/uterinecancer.html",
+   "category": "cancer",
+   "topics": [
+    "uterine_cancer"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_braintumors",
+   "doc_key": "medlineplus/topic/braintumors",
+   "method": "medlineplus_topic",
+   "title": "Brain Tumors",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/braintumors.html",
+   "category": "cancer",
+   "topics": [
+    "brain_tumors"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_multiplemyeloma",
+   "doc_key": "medlineplus/topic/multiplemyeloma",
+   "method": "medlineplus_topic",
+   "title": "Multiple Myeloma",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/multiplemyeloma.html",
+   "category": "cancer",
+   "topics": [
+    "multiple_myeloma",
+    "blood_cancers"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_bipolardisorder",
+   "doc_key": "medlineplus/topic/bipolardisorder",
+   "method": "medlineplus_topic",
+   "title": "Bipolar Disorder",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/bipolardisorder.html",
+   "category": "mental_health",
+   "topics": [
+    "bipolar_disorder"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_schizophrenia",
+   "doc_key": "medlineplus/topic/schizophrenia",
+   "method": "medlineplus_topic",
+   "title": "Schizophrenia",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/schizophrenia.html",
+   "category": "mental_health",
+   "topics": [
+    "schizophrenia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_mentaldisorders",
+   "doc_key": "medlineplus/topic/mentaldisorders",
+   "method": "medlineplus_topic",
+   "title": "Mental Disorders",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/mentaldisorders.html",
+   "category": "mental_health",
+   "topics": [
+    "mental_disorders"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_topic_teendepression",
+   "doc_key": "medlineplus/topic/teendepression",
+   "method": "medlineplus_topic",
+   "title": "Teen Depression",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/teendepression.html",
+   "category": "mental_health",
+   "topics": [
+    "depression"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_summary",
+   "clinical_applicability": "General health education for the public; not a clinical guideline. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Not copyrighted (US federal work); A.D.A.M. and other licensed content excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [],
+   "summary_sections": []
+  },
+  {
+   "source_id": "medlineplus_genetics_familial_hypercholesterolemia",
+   "doc_key": "medlineplus/genetics/familial-hypercholesterolemia",
+   "method": "html_page",
+   "title": "Familial hypercholesterolemia",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/genetics/condition/familial-hypercholesterolemia/",
+   "category": "dyslipidemia",
+   "topics": [
+    "familial_hypercholesterolaemia",
+    "cholesterol"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_genetics_summary",
+   "clinical_applicability": "Genetics condition summary for the public. Frequency figures describe studied populations, not an individual's risk, and may not reflect Indian populations.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Public domain per medlineplus.gov/about/using/usingcontent (Genetics page summaries); images excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [
+    "Additional Information",
+    "Genetic Testing Information",
+    "Genetic and Rare Diseases",
+    "Patient Support",
+    "Clinical Trials",
+    "Catalog of Genes",
+    "Scientific Articles",
+    "References",
+    "Other Names",
+    "Learn more about"
+   ],
+   "summary_sections": [],
+   "root": [
+    "article",
+    null
+   ]
+  },
+  {
+   "source_id": "medlineplus_genetics_brugada_syndrome",
+   "doc_key": "medlineplus/genetics/brugada-syndrome",
+   "method": "html_page",
+   "title": "Brugada syndrome",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/genetics/condition/brugada-syndrome/",
+   "category": "cardiovascular",
+   "topics": [
+    "brugada_syndrome",
+    "inherited_arrhythmia",
+    "arrhythmia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_genetics_summary",
+   "clinical_applicability": "Genetics condition summary for the public. Frequency figures describe studied populations, not an individual's risk, and may not reflect Indian populations.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Public domain per medlineplus.gov/about/using/usingcontent (Genetics page summaries); images excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [
+    "Additional Information",
+    "Genetic Testing Information",
+    "Genetic and Rare Diseases",
+    "Patient Support",
+    "Clinical Trials",
+    "Catalog of Genes",
+    "Scientific Articles",
+    "References",
+    "Other Names",
+    "Learn more about"
+   ],
+   "summary_sections": [],
+   "root": [
+    "article",
+    null
+   ]
+  },
+  {
+   "source_id": "medlineplus_genetics_romano_ward_syndrome",
+   "doc_key": "medlineplus/genetics/romano-ward-syndrome",
+   "method": "html_page",
+   "title": "Romano-Ward syndrome (long QT)",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/genetics/condition/romano-ward-syndrome/",
+   "category": "cardiovascular",
+   "topics": [
+    "long_qt_syndrome",
+    "inherited_arrhythmia",
+    "arrhythmia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_genetics_summary",
+   "clinical_applicability": "Genetics condition summary for the public. Frequency figures describe studied populations, not an individual's risk, and may not reflect Indian populations.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Public domain per medlineplus.gov/about/using/usingcontent (Genetics page summaries); images excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [
+    "Additional Information",
+    "Genetic Testing Information",
+    "Genetic and Rare Diseases",
+    "Patient Support",
+    "Clinical Trials",
+    "Catalog of Genes",
+    "Scientific Articles",
+    "References",
+    "Other Names",
+    "Learn more about"
+   ],
+   "summary_sections": [],
+   "root": [
+    "article",
+    null
+   ]
+  },
+  {
+   "source_id": "medlineplus_genetics_catecholaminergic_polymorphic_ventricular_tachycardia",
+   "doc_key": "medlineplus/genetics/catecholaminergic-polymorphic-ventricular-tachycardia",
+   "method": "html_page",
+   "title": "Catecholaminergic polymorphic ventricular tachycardia",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/genetics/condition/catecholaminergic-polymorphic-ventricular-tachycardia/",
+   "category": "cardiovascular",
+   "topics": [
+    "cpvt",
+    "inherited_arrhythmia",
+    "arrhythmia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_genetics_summary",
+   "clinical_applicability": "Genetics condition summary for the public. Frequency figures describe studied populations, not an individual's risk, and may not reflect Indian populations.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Public domain per medlineplus.gov/about/using/usingcontent (Genetics page summaries); images excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [
+    "Additional Information",
+    "Genetic Testing Information",
+    "Genetic and Rare Diseases",
+    "Patient Support",
+    "Clinical Trials",
+    "Catalog of Genes",
+    "Scientific Articles",
+    "References",
+    "Other Names",
+    "Learn more about"
+   ],
+   "summary_sections": [],
+   "root": [
+    "article",
+    null
+   ]
+  },
+  {
+   "source_id": "medlineplus_genetics_arrhythmogenic_right_ventricular_cardiomyopathy",
+   "doc_key": "medlineplus/genetics/arrhythmogenic-right-ventricular-cardiomyopathy",
+   "method": "html_page",
+   "title": "Arrhythmogenic right ventricular cardiomyopathy",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/genetics/condition/arrhythmogenic-right-ventricular-cardiomyopathy/",
+   "category": "cardiovascular",
+   "topics": [
+    "cardiomyopathy",
+    "inherited_arrhythmia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_genetics_summary",
+   "clinical_applicability": "Genetics condition summary for the public. Frequency figures describe studied populations, not an individual's risk, and may not reflect Indian populations.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Public domain per medlineplus.gov/about/using/usingcontent (Genetics page summaries); images excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [
+    "Additional Information",
+    "Genetic Testing Information",
+    "Genetic and Rare Diseases",
+    "Patient Support",
+    "Clinical Trials",
+    "Catalog of Genes",
+    "Scientific Articles",
+    "References",
+    "Other Names",
+    "Learn more about"
+   ],
+   "summary_sections": [],
+   "root": [
+    "article",
+    null
+   ]
+  },
+  {
+   "source_id": "medlineplus_genetics_short_qt_syndrome",
+   "doc_key": "medlineplus/genetics/short-qt-syndrome",
+   "method": "html_page",
+   "title": "Short QT syndrome",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/genetics/condition/short-qt-syndrome/",
+   "category": "cardiovascular",
+   "topics": [
+    "short_qt_syndrome",
+    "inherited_arrhythmia",
+    "arrhythmia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_genetics_summary",
+   "clinical_applicability": "Genetics condition summary for the public. Frequency figures describe studied populations, not an individual's risk, and may not reflect Indian populations.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Public domain per medlineplus.gov/about/using/usingcontent (Genetics page summaries); images excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [
+    "Additional Information",
+    "Genetic Testing Information",
+    "Genetic and Rare Diseases",
+    "Patient Support",
+    "Clinical Trials",
+    "Catalog of Genes",
+    "Scientific Articles",
+    "References",
+    "Other Names",
+    "Learn more about"
+   ],
+   "summary_sections": [],
+   "root": [
+    "article",
+    null
+   ]
+  },
+  {
+   "source_id": "medlineplus_genetics_familial_atrial_fibrillation",
+   "doc_key": "medlineplus/genetics/familial-atrial-fibrillation",
+   "method": "html_page",
+   "title": "Familial atrial fibrillation",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/genetics/condition/familial-atrial-fibrillation/",
+   "category": "cardiovascular",
+   "topics": [
+    "atrial_fibrillation",
+    "inherited_arrhythmia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_genetics_summary",
+   "clinical_applicability": "Genetics condition summary for the public. Frequency figures describe studied populations, not an individual's risk, and may not reflect Indian populations.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Public domain per medlineplus.gov/about/using/usingcontent (Genetics page summaries); images excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [
+    "Additional Information",
+    "Genetic Testing Information",
+    "Genetic and Rare Diseases",
+    "Patient Support",
+    "Clinical Trials",
+    "Catalog of Genes",
+    "Scientific Articles",
+    "References",
+    "Other Names",
+    "Learn more about"
+   ],
+   "summary_sections": [],
+   "root": [
+    "article",
+    null
+   ]
+  },
+  {
+   "source_id": "medlineplus_genetics_progressive_familial_heart_block",
+   "doc_key": "medlineplus/genetics/progressive-familial-heart-block",
+   "method": "html_page",
+   "title": "Progressive familial heart block",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/genetics/condition/progressive-familial-heart-block/",
+   "category": "cardiovascular",
+   "topics": [
+    "heart_block",
+    "conduction_disorders",
+    "inherited_arrhythmia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_genetics_summary",
+   "clinical_applicability": "Genetics condition summary for the public. Frequency figures describe studied populations, not an individual's risk, and may not reflect Indian populations.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Public domain per medlineplus.gov/about/using/usingcontent (Genetics page summaries); images excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [
+    "Additional Information",
+    "Genetic Testing Information",
+    "Genetic and Rare Diseases",
+    "Patient Support",
+    "Clinical Trials",
+    "Catalog of Genes",
+    "Scientific Articles",
+    "References",
+    "Other Names",
+    "Learn more about"
+   ],
+   "summary_sections": [],
+   "root": [
+    "article",
+    null
+   ]
+  },
+  {
+   "source_id": "medlineplus_genetics_sick_sinus_syndrome",
+   "doc_key": "medlineplus/genetics/sick-sinus-syndrome",
+   "method": "html_page",
+   "title": "Sick sinus syndrome",
+   "organization": "MedlinePlus (US National Library of Medicine)",
+   "authors": [],
+   "url": "https://medlineplus.gov/genetics/condition/sick-sinus-syndrome/",
+   "category": "cardiovascular",
+   "topics": [
+    "sick_sinus_syndrome",
+    "conduction_disorders",
+    "arrhythmia"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_genetics_summary",
+   "clinical_applicability": "Genetics condition summary for the public. Frequency figures describe studied populations, not an individual's risk, and may not reflect Indian populations.",
+   "limitations": [
+    "Summary-level patient education; not a substitute for clinical guidelines.",
+    "Written for a US audience; Indian epidemiology and programmes are not covered."
+   ],
+   "copyright_status": "Public domain per medlineplus.gov/about/using/usingcontent (Genetics page summaries); images excluded.",
+   "licensing_status": "public_domain",
+   "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+   "drop_headings": [
+    "Additional Information",
+    "Genetic Testing Information",
+    "Genetic and Rare Diseases",
+    "Patient Support",
+    "Clinical Trials",
+    "Catalog of Genes",
+    "Scientific Articles",
+    "References",
+    "Other Names",
+    "Learn more about"
+   ],
+   "summary_sections": [],
+   "root": [
+    "article",
+    null
+   ]
+  }
+ ]
+}

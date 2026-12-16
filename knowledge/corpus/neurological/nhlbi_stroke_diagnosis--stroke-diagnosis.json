@@ -1,0 +1,43 @@
+{
+ "metadata": {
+  "category": "neurological",
+  "doc_key": "nhlbi/stroke/diagnosis",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/stroke/diagnosis",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_stroke_diagnosis",
+   "source_sha256": "961f6f3abce0e00073a2b9d1680f6b2e0cec31854d378367bc644d5731b93ccf",
+   "topics": [
+    "stroke"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2023-05-26",
+  "source_url": "https://www.nhlbi.nih.gov/health/stroke/diagnosis",
+  "title": "Stroke: Diagnosis"
+ },
+ "sections": [
+  {
+   "heading": "Diagnosis",
+   "text": "Your doctor will diagnose a stroke based on your symptoms, your medical history, a physical exam, and test results. Your healthcare provider will want to find out the type of stroke you have had, its cause, the part of the brain that is affected, and whether you have bleeding in the brain. If your doctor thinks you have had a transient ischemic attack (TIA), they will look for the cause to try to prevent a future stroke."
+  },
+  {
+   "heading": "Diagnostic tests",
+   "text": "Your healthcare provider will order tests to help rule out other health problems with similar signs or symptoms.\nImaging tests look at the blood vessels in your brain. These images will help determine what type of stroke you had and exactly where it happened in your brain. The faster these tests can be done, the better your doctor can diagnose and treat you. There are several imaging tests used to diagnose stroke.\nComputed tomography (CT) uses X-rays to take clear, detailed pictures of your brain. It is often done right after a suspected stroke. A brain CT scan can show whether there is bleeding in the brain or damage to the brain cells from a stroke.\nMagnetic resonance imaging (MRI) uses magnets and radio waves to create pictures of your brain. An MRI may be used instead of — or in addition to — a CT scan to diagnose a stroke. This test can identify changes in brain tissue and damage to brain cells.\nOther imaging tests may include digital subtraction angiography (DSA) and positron emission tomography (PET) to look for narrowed blood vessels in the neck, an aneurysm (AN-yur-izm): A widening of an artery, a type of blood vessel in the body, or of one of the chambers of the heart. It is usually due to a weakness in the wall of the artery or chamber. , or an arteriovenous malformation (AVM, or tangled blood vessels) in the brain.\nYour doctor may also order other tests.\nBlood tests will test the red blood cell and platelet count and glucose (sugar) levels in your blood to make sure they are stable. These tests can also help determine whether a specific medicine can treat your stroke. Your doctor may also do blood tests to see how well your blood is clotting and to look for muscle damage.\nElectrocardiogram (EKG) can help find heart problems that may have led to a stroke. For example, this test can help diagnose atrial fibrillation or a previous heart attack.\nLumbar puncture (also called a spinal tap) may be used if the imaging scan does not find any bleeding in the brain but your provider still thinks you may have had a hemorrhagic stroke. In this test, a needle is used to collect fluid from around your spine. The fluid is tested for substances that come from damaged blood cells."
+  },
+  {
+   "heading": "Medical history and physical exam",
+   "text": "Your doctor will ask you or a family member about your risk factors for stroke. Tell your provider if you or someone in your family has had a stroke. Your provider will also ask about your signs and symptoms and when they began. During a physical exam, your provider will check you for the following:\nConfusion\nCoordination and balance\nMental alertness\nNumbness or weakness in your face, arms, and legs\nTrouble speaking or seeing clearly\nThe exam helps your provider determine how severe your stroke was and plan treatment.\nYour doctor will look for signs of carotid artery disease, a common cause of ischemic stroke. They will listen to your Carotid artery (kuh-ROT-id AHR-tuh-ree): One of the two arteries that carry blood from the heart to the head. A carotid artery can be found on each side of the neck, and each one splits into two branches. with a stethoscope. A whooshing sound called a bruit may suggest changed or lowered blood flow from plaque (Plak): A substance made up of fat, cholesterol, calcium, and other substances found in the blood. In some cardiovascular diseases, plaque builds up and hardens in arteries. Plaque buildup reduces blood flow and makes it more likely that blood clots will form in the arteries. These blood clots can partially or completely block blood flow and oxygen delivery to the heart, brain, kidneys, or legs, arms, or pelvis. buildup in the carotid arteries."
+  }
+ ]
+}

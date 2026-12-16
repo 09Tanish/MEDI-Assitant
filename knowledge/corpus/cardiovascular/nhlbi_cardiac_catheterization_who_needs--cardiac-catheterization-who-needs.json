@@ -1,0 +1,40 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/cardiac-catheterization/who-needs",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/cardiac-catheterization/who-needs",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_cardiac_catheterization_who_needs",
+   "source_sha256": "cc2c61b243ce702ffaa96d1da71a610407588deea2a0b509347aecb4b4b36ae3",
+   "topics": [
+    "cardiac_catheterization",
+    "heart_tests"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-03-24",
+  "source_url": "https://www.nhlbi.nih.gov/health/cardiac-catheterization/who-needs",
+  "title": "Cardiac Catheterization: Who Needs It"
+ },
+ "sections": [
+  {
+   "heading": "Who Needs It",
+   "text": "Your healthcare provider may recommend cardiac catheterization to find out what is causing symptoms of a heart problem or to treat or repair a heart problem.\nCardiac catheterization can be used for different purposes.\nGive a better understanding of other test results, such as echocardiography (echo), cardiac MRI, and cardiac CT scan. This is especially helpful if the results from those tests could not identify the problem or differ from what your doctor finds when examining you.\nDiagnose heart conditions such as arrhythmia, heart attack, pulmonary hypertension, cardiomyopathy, coronary heart disease, and heart valve diseases, including aortic stenosis (ste-NO-sis): A narrowing of a tubular structure or opening. For example, in aortic stenosis, the aortic valve is abnormally narrowed. and mitral regurgitation.\nEvaluate you before a possible heart surgery, such as a heart transplant.\nMeasure oxygen levels and blood pressure in the chambers of your heart and the pulmonary (PUL-muh-NAYR-ee): Having to do with the lungs. arteries.\nYour doctor may do other procedures to diagnose or treat your condition during cardiac catheterization.\nCollect biopsies of small samples of heart tissue for more laboratory testing. Biopsies can be used for genetic (jeh-NEH-tik): Having to do with genes. Most genes are sequences of DNA that contain information for making specific proteins or molecules of RNA that perform important functions in a cell. The information in genes is passed from parents to children. testing, to check for myocarditis (a type of heart inflammation), or to look for transplant rejection.\nUse coronary angiography to look at the heart or blood vessels by injecting dye through the catheter.\nPerform minor heart surgery to treat congenital heart defects and replace or widen narrowed heart valves.\nUse percutaneous coronary intervention (PCI) to open narrowed or blocked areas of the coronary arteries. PCI may include balloon dilation, also known as angioplasty (AN-jee-oh-plas-tee): A procedure that involves opening a blood vessel. It can be done by several methods, including placement of a stent. , or stent placement. Most people who have heart attacks or underlying heart disease have narrowed or blocked coronary arteries.\nApply catheter ablation to treat arrythmias."
+  },
+  {
+   "heading": "Who should not have cardiac catheterization?",
+   "text": "Your doctor may wait to do the procedure or recommend that you do not have cardiac catheterization if you have any of the following conditions:\nAbnormal electrolytes (uh-LEK-truh-lite): A substance, such as sodium or potassium, that is found in body fluids and conducts electricity. The kidneys control the amount of electrolytes in the body. levels in your blood\nacute (uh-KYOOT): Describes a condition, disease, sign, or symptom that comes on suddenly and strongly but lasts only for a short time. gastrointestinal bleeding\nAcute kidney failure, or serious kidney disease that is not being treated with dialysis\nAcute stroke\nBlood that is too thin from blood-thinning medicines or other causes\nHigh levels of digoxin, a heart medicine used to treat heart failure or arrhythmia, in your blood\nPrevious serious allergic reaction to the dye that is used during cardiac catheterization\nSevere anemia, which is a lower-than-normal amount of red blood cells or hemoglobin (HEE-moh-GLOH-bin): A protein in red blood cells that carries oxygen throughout the body.\nUnexplained fever\nUntreated infection"
+  }
+ ]
+}

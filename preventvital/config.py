@@ -111,6 +111,7 @@ class BaseConfig:
     KNOWLEDGE_OLLAMA_URL = "http://localhost:11434"
     KNOWLEDGE_HOSTED_API_BASE: str | None = None    # OpenAI-compatible endpoint (key via env only)
     KNOWLEDGE_LLM_TIMEOUT_SECONDS = 30
+    KNOWLEDGE_LLM_MAX_NEW_TOKENS = 220              # PR 8B: local provider output cap
 
     # Mail transport for password-reset messages: none | console | memory | smtp
     MAIL_TRANSPORT = "none"

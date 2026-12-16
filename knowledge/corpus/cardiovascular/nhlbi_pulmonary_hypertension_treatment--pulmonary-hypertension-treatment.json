@@ -1,0 +1,51 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/pulmonary-hypertension/treatment",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/pulmonary-hypertension/treatment",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_pulmonary_hypertension_treatment",
+   "source_sha256": "dfb9b958a285b1df5f9b3844e86d74a1c3791997d01a4dbcefc443ce3530d42e",
+   "topics": [
+    "pulmonary_hypertension"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-03-24",
+  "source_url": "https://www.nhlbi.nih.gov/health/pulmonary-hypertension/treatment",
+  "title": "Pulmonary Hypertension: Treatment"
+ },
+ "sections": [
+  {
+   "heading": "Treatment",
+   "text": "If you are diagnosed with pulmonary hypertension, your doctor will determine your treatment plan based on the cause of disease, if it is known. There is usually no cure for pulmonary hypertension, but there are ways to keep your symptoms from getting worse. Your doctor will recommend the best management plan for you."
+  },
+  {
+   "heading": "Healthy lifestyle changes",
+   "text": "Depending on the cause of your pulmonary hypertension, your doctor may recommend healthy lifestyle changes.\nHeart-healthy eating includes eating less salt, to lower blood pressure or cholesterol if high levels of these contributed to the cause of your pulmonary hypertension. Eating less salt will help control your body fluids and may improve heart function.\nPhysical activity that may be supervised through an exercise program such as pulmonary rehabilitation."
+  },
+  {
+   "heading": "Medicine",
+   "text": "Medicines to treat pulmonary hypertension may include:\nAnticoagulation or blood thinners to prevent blood clots in people whose pulmonary hypertension is caused by chronic blood clots in the lungs. These thinners also can help some people who have pulmonary arterial hypertension, heart failure, or other risk factors for blood clots.\nDigitalis or digoxin to control the rate blood is pumped throughout the body.\nVasodilator therapy to relax blood vessels and lower blood pressure in the pulmonary artery most affected in people who have pulmonary arterial hypertension. This includes calcium channel blockers such as nifedipine and diltiazem, as well as newer groups of medicines called endothelin receptor antagonists and phosphodiesterase type 5 inhibitors."
+  },
+  {
+   "heading": "Procedures and therapies",
+   "text": "Your doctor may recommend a procedure, surgery, or therapy to treat pulmonary hypertension.\nOxygen therapy if oxygen levels in the blood are too low.\nBalloon atrial septostomy to decrease pressure in the right heart chambers and improve the output of the left heart and oxygenation of the blood. In this procedure, a small hole is made in the wall between the right and left atria (AY-tree-uhm): One of the two upper chambers of the heart that collect blood as it flows into the heart. The heart has a right and a left atrium. to allow blood to flow from the right to the left atrium.\nBalloon pulmonary angioplasty to lower the blood pressure in your pulmonary artery and improve heart function in people who cannot have a pulmonary endarterectomy.\nPulmonary endarterectomy surgery to remove blood clots from the inside of the blood vessels of the lungs."
+  },
+  {
+   "heading": "Treatments for other conditions",
+   "text": "Your doctor may recommend medicines or procedures to treat the condition that is causing your pulmonary hypertension.\nBlood pressure medicines such as angiotensin-converting enzymes inhibitors, beta blockers, or calcium channel blockers when left heart disease is the cause\nBlood transfusions or hydroxyurea to treat sickle cell disease\nHeart valve repair\nIron supplements to increase blood iron levels and improve anemia"
+  }
+ ]
+}

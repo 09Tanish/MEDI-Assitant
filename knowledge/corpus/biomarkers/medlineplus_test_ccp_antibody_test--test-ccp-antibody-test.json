@@ -1,0 +1,64 @@
+{
+ "metadata": {
+  "category": "biomarkers",
+  "doc_key": "medlineplus/test/ccp-antibody-test",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://medlineplus.gov/lab-tests/ccp-antibody-test/",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "medlineplus_test_ccp_antibody_test",
+   "source_sha256": "65d46258e4c627393702676260ce54b281051a5f91c00f8b55cf62943197d723",
+   "topics": [
+    "rheumatoid_arthritis",
+    "autoimmune"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, National Library of Medicine). Credit: MedlinePlus.",
+  "organization": "MedlinePlus (US National Library of Medicine)",
+  "publication_date": "2024-06-03",
+  "source_url": "https://medlineplus.gov/lab-tests/ccp-antibody-test/",
+  "title": "CCP Antibody Test"
+ },
+ "sections": [
+  {
+   "heading": "What is a CCP antibody test?",
+   "text": "This test looks for CCP (cyclic citrullinated peptide) antibodies in your blood. CCP antibodies, also called anti-CCP antibodies, are a type of antibody called autoantibodies. Antibodies and autoantibodies are proteins made by the immune system:\nAntibodies protect you from disease by fighting foreign substances like viruses and bacteria.\nAutoantibodies like CCP antibodies are abnormal proteins. Instead of protecting your body, they attack your body's healthy cells by mistake.\nCCP antibodies target healthy tissues in the joints. Joints are places in your body where two bones meet, such as your elbows, wrists, and knees. If CCP antibodies are found in your blood, it can be a sign of rheumatoid arthritis. Rheumatoid arthritis is an autoimmune disease that gets worse over time. It causes pain, swelling, stiffness, and a loss of function in your joints.\nCCP antibodies are found in most people who have rheumatoid arthritis. They are almost never found in people who don't have the disease.\nOther names: Cyclic citrullinated peptide antibody, anticitrullinated peptide antibody, citrulline antibody, anti-cyclic citrullinated peptide, anti-CCP antibody, ACPA"
+  },
+  {
+   "heading": "What is it used for?",
+   "text": "A CCP antibody test is used to help diagnose or rule out rheumatoid arthritis.\nIt's often done along with or after a rheumatoid factor (RF) test. Rheumatoid factors are another type of autoantibody. RF tests used to be the main test to help diagnose rheumatoid arthritis. However, RF factors can be found in people with other autoimmune diseases and even in some healthy people. And some people with RA have little to no RF factors. Doing both tests provides a more accurate diagnosis than only using RF testing results."
+  },
+  {
+   "heading": "Why do I need a CCP antibody test?",
+   "text": "You may need this test if you have symptoms of rheumatoid arthritis. These include:\nJoint pain\nJoint stiffness, especially in the morning\nJoint swelling\nFatigue\nLow-grade fever\nYou may also need this test if other tests couldn't confirm or rule out a diagnosis of rheumatoid arthritis."
+  },
+  {
+   "heading": "What happens during a CCP antibody test?",
+   "text": "A health care professional will take a blood sample from a vein in your arm, using a small needle. After the needle is inserted, a small amount of blood will be collected into a test tube or vial. You may feel a little sting when the needle goes in or out. This usually takes less than five minutes."
+  },
+  {
+   "heading": "Will I need to do anything to prepare for the test?",
+   "text": "Be sure to tell your provider about all medicines, vitamins, and dietary supplements you are taking. You may need to stop taking certain substances for 8 hours before your test."
+  },
+  {
+   "heading": "Are there any risks to the test?",
+   "text": "There is very little risk to having a blood test. You may have slight pain or bruising at the spot where the needle was put in, but most symptoms go away quickly."
+  },
+  {
+   "heading": "What do the results mean?",
+   "text": "If your CCP antibody results were positive, it means these antibodies were found in your blood. A negative result means no CCP antibodies were found. The meaning of these results may depend on the results of a rheumatoid factor (RF) test as well as a physical exam.\nIf you have symptoms of rheumatoid arthritis, and your results show:\nPositive CCP antibodies and positive RF, it means that you probably have rheumatoid arthritis.\nPositive CCP antibodies and negative RF, it could mean you are in the early stages of rheumatoid arthritis or will develop it in the future.\nNegative CCP antibodies and negative RF, it means you are less likely to have rheumatoid arthritis. Your provider may need to do more tests to help find out what is causing your symptoms.\nSometimes, CCP antibodies may be found in other conditions such as:\nOther autoimmune disorders such as Sjögren's disease or lupus\nActive tuberculosis (TB)\nChronic lung disease\nTo understand the results of a CCP antibody test, your provider will consider your symptoms, medical history, physical exam, and the results of other tests.\nLearn more about laboratory tests, reference ranges, and understanding results."
+  },
+  {
+   "heading": "Is there anything else I need to know about a CCP antibody test?",
+   "text": "Rheumatoid arthritis can be difficult to diagnose, especially in its early stages. Your provider may order one or more tests in addition to CCP antibody and RF tests. These include x-rays of your joints and the following blood tests:\nErythrocyte sedimentation rate (ESR)\nSynovial fluid analysis\nC-reactive protein\nAntinuclear antibody\nThese blood tests can show increased protein in the blood, which may be a sign of having a medical condition that causes inflammation. Inflammation can be a symptom of rheumatoid arthritis."
+  }
+ ]
+}

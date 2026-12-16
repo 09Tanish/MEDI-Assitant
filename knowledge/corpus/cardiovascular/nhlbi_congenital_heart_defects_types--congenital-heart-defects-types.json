@@ -1,0 +1,59 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/congenital-heart-defects/types",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/congenital-heart-defects/types",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_congenital_heart_defects_types",
+   "source_sha256": "94eef991de4560e665168ebd603ef4be09cab14689d1a874e785e9c730ccd6f7",
+   "topics": [
+    "congenital_heart_disease"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-03-24",
+  "source_url": "https://www.nhlbi.nih.gov/health/congenital-heart-defects/types",
+  "title": "Congenital Heart Defects: Types"
+ },
+ "sections": [
+  {
+   "heading": "Types",
+   "text": "There are many types of congenital (kun-JEH-nih-tul): Present at birth, such as a condition, physical trait, or disease. It may be genetic or not genetic in cause. heart defects. They range from simple to complex and critical.\nSimple defects may get better on their own without surgery. Sometimes, a baby with a simple defect will not have any symptoms (SIMP-tum): A problem that a patient experiences that may indicate disease but cannot be seen and does not show up on medical tests or procedures; some examples include headache, fatigue, nausea, or pain. . Examples of simple heart defects include atrial and ventricular septal defects, patent ductus arteriosus, and pulmonary stenosis (ste-NO-sis): A narrowing of a tubular structure or opening. For example, in aortic stenosis, the aortic valve is abnormally narrowed. .\nComplex and critical defects may cause life-threatening symptoms that require immediate treatment. An example of a critical heart condition is the Tetralogy of Fallot. Babies born with this or another critical congenital heart defect typically have low levels of oxygen (OK-sih-jen): A gas that is essential for humans and other animals to live. It is breathed into the lungs from the air. In the lungs, it enters the bloodstream, where red blood cells transport it to cells throughout your body. soon after birth and need surgery within the first year of life."
+  },
+  {
+   "heading": "Atrial septal defect",
+   "text": "An atrial septal defect is a hole in the wall of the heart between the left and right atria, which are the two upper chambers of the heart. The hole causes blood to flow from the left atrium and mix with the right atrium, instead of going to the rest of the body. An atrial septal defect is considerered a simple congenital heart defect because the hole may close on its own as the heart grows during childhood."
+  },
+  {
+   "heading": "Ventricular septal defect",
+   "text": "A ventricular septal defect is a hole in the wall between the left and right ventricles, which are the two lower chambers of the heart. Blood may flow from the left ventricle and mix with blood in the right ventricle, instead of going to the rest of the body. If the hole is large, the heart and lungs may need to work harder to pump blood. In addition, it may cause fluid to build up in the lungs."
+  },
+  {
+   "heading": "Patent ductus arteriosus",
+   "text": "This common type of simple congenital heart defect occurs when a connection between the heart’s two major arteries, the aorta (ay-OAR-tuh): The main artery that carries oxygen-rich blood to your body. and the pulmonary artery, does not close properly after birth. This leaves an opening through which blood can flow when it should not. In many cases, small openings may close on their own."
+  },
+  {
+   "heading": "Pulmonary stenosis",
+   "text": "Pulmonary stenosis is a type of heart valve disease in which the pulmonary valve is too narrow or stiff. This affects how well blood can move from the heart to the pulmonary artery, the blood vessel that connects the heart to the lungs. Many children with pulmonary stenosis do not need treatment."
+  },
+  {
+   "heading": "Tetralogy of Fallot",
+   "text": "Tetralogy of Fallot is the most common complex congenital heart disorder and is a combination of four defects:\nPulmonary stenosis (ste-NO-sis): A narrowing of a tubular structure or opening. For example, in aortic stenosis, the aortic valve is abnormally narrowed.\nA large ventricular septal defect\nAn overriding aorta. With this defect, the major blood vessel that carries blood to the body (aorta) is out of place. Instead of being above the left ventricles (VEN-trih-kul): The lower chamber of the heart that pumps blood out of the heart to the lungs, the heart, or other parts of the body. The heart has a right and a left ventricle. , it is located between the two ventricles. As a result, oxygen (OK-sih-jen): A gas that is essential for humans and other animals to live. It is breathed into the lungs from the air. In the lungs, it enters the bloodstream, where red blood cells transport it to cells throughout your body. -poor blood from the right ventricle can flow directly into the aorta instead of into the blood vessel that carries blood to the lungs (pulmonary artery)\nRight ventricular hypertrophy is when the heart has to work harder than normal which makes the muscle of the right ventricle thicker than normal"
+  },
+  {
+   "heading": "Other critical congenital heart defects",
+   "text": "There are other types of critical congenital heart defects including:\nCoarctation of the aorta\nDouble-outlet right ventricle\nD-transposition of the great arteries\nEbstein’s anomaly\nHypoplastic left heart syndrome\nInterrupted aortic arch\nPulmonary atresia with intact ventricular septum\nSingle ventricle\nTotal anomalous pulmonary venous return\nTricuspid atresia\nTruncus arteriosus"
+  }
+ ]
+}

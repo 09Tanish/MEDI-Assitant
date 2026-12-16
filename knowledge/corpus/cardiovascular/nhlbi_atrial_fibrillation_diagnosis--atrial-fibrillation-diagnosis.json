@@ -1,0 +1,60 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/atrial-fibrillation/diagnosis",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/atrial-fibrillation/diagnosis",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_atrial_fibrillation_diagnosis",
+   "source_sha256": "32f15f2673f1c08e8d0f9efbe6a987891bfd0f7dd8e86ec1bb0d6367d8eab88a",
+   "topics": [
+    "atrial_fibrillation",
+    "arrhythmia"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-11-30",
+  "source_url": "https://www.nhlbi.nih.gov/health/atrial-fibrillation/diagnosis",
+  "title": "Atrial Fibrillation: Diagnosis"
+ },
+ "sections": [
+  {
+   "heading": "Diagnosis",
+   "text": "A healthcare provider will diagnose atrial fibrillation based on your medical and family history, a physical exam, the results from an electrocardiogram (EKG), and possibly other tests and procedures. If you have atrial fibrillation, your provider will also look for any disease that may be causing it and assess your risk of developing dangerous blood clots. This will help in planning the best way to treat you."
+  },
+  {
+   "heading": "Screening methods",
+   "text": "Screening, or checking for symptoms and risk factors, helps healthcare providers decide whether diagnostic testing is needed. Your healthcare provider may screen you for atrial fibrillation only when you have risk factors. However, they may also check for symptoms of atrial fibrillation as part of your regular medical care. Your provider may also recommend healthy lifestyle changes to help you lower your risk of developing atrial fibrillation. Screening steps may be part of your regular care if you are 65 or older or if you have other risk factors. Your provider may check your pulse for an irregular speed or unusual heart rhythm even if you have no symptoms.\nIf you had a stroke and there is no clear cause, your provider may recommend screening for atrial fibrillation with a Holter or event monitor or a loop recorder.\nSeveral devices are now available to detect and record your heart’s rhythm similar to the way an EKG does. These devices may also allow the data to be sent to your healthcare provider by email.\nFact Sheet"
+  },
+  {
+   "heading": "Taking Care of Our Hearts, Together",
+   "text": "Learn more about how healthy lifestyle changes can help prevent heart disease.\nView the fact sheet"
+  },
+  {
+   "heading": "Medical history",
+   "text": "Your provider will ask about your eating and physical activity habits, family history, and other risk factors for atrial fibrillation and heart disease. You may also be asked whether you have any other symptoms. This information can help your provider determine whether you have other conditions that may be causing you to have atrial fibrillation."
+  },
+  {
+   "heading": "Physical examination",
+   "text": "Your provider will do a complete physical examination, paying close attention to your heart and lungs. During this examination, they will:\nCheck for signs of too much thyroid hormone, such as a thyroid gland that is larger than normal\nCheck for swelling in your legs, ankles, or feet, which could be a sign of heart failure or a heart that is larger than normal and doesn’t pump blood properly\nCheck your pulse to find out how fast your heart is beating\nListen to the rhythm of your heartbeat\nListen to your lungs to check for signs of heart failure or infection\nMeasure your blood pressure, height, and weight"
+  },
+  {
+   "heading": "Diagnostic tests",
+   "text": "To diagnose atrial fibrillation, your provider will likely do one or more heart or blood tests.\nElectrocardiograms, or EKGs, record your heart’s electrical activity. Data from your pacemaker or implanted defibrillator, if you have one, may also be helpful. If the diagnosis is unclear from the EKG or if more information is needed, your provider may order additional testing.\nBlood tests check the level of substances in the blood, such as potassium and thyroid hormone. This can help find the cause of your atrial fibrillation and show how well your liver and kidneys are working, which can help your healthcare provider decide which medicines are most appropriate.\nEchocardiography (ultrasound) looks at the heart valves, chamber sizes and heart pumping function. This test may show heart valve diseases, areas of heart muscle that are not pumping normally, and any previous injury to the heart muscle caused by poor blood flow. It may also identify harmful blood clots in the heart’s chambers.\nCardiac magnetic resonance imaging (MRI) and other imaging tests may be performed in some cases so your provider can see the structure of the left upper chamber of the heart (left atrium) and how well it is working. This information can help determine if there is a risk for complications from atrial fibrillation. The images can also help identify other causes of atrial fibrillation and allow providers to create a treatment plan based on your specific condition."
+  },
+  {
+   "heading": "Other tests",
+   "text": "Your healthcare provider may order other tests to record abnormal heart rhythms that occur under specific conditions or outside of the clinic, confirm whether you have atrial fibrillation or another arrhythmia, and find the best treatment.\nChest X-rays look for signs of complications from atrial fibrillation, such as fluid buildup in the lungs or a heart that is larger than normal.\nAn electrophysiology study records your heart’s electrical signals if your provider wants more detail about what is causing a particular EKG reading or to distinguish among possible types of arrhythmias.\nHolter and event monitors record your heart’s electrical activity over long periods of time while you do normal, day-to-day activities. These portable EKG monitors can help assess the cause of symptoms, like palpitations or dizziness, that happen outside the healthcare provider’s office. Most portable monitors will send data directly to your provider.\nA loop recorder records the heart’s electrical activity. Some loop recorder models are worn outside the body, and some require minor surgery to place the device under the skin in the chest area. Implanted devices can record data for months and are used to detect patterns in abnormal heart rhythms that do not happen very often.\nA sleep study can determine whether sleep disorders such as sleep apnea might be causing your symptoms.\nA stress test or exercise stress test studies changes in your heart’s activity that occur when your heart rate increases after exercise. If you cannot exercise, your provider may give you medicine to make your heart work hard and beat fast.\nTransesophageal echocardiography checks for blood clots that may be forming in the heart’s upper chambers because of atrial fibrillation. It uses sound waves to take pictures of your heart through the esophagus.\nA walking test measures your heart activity while you walk for 6 minutes. This can help determine how well your body can control your heart rate under normal circumstances."
+  }
+ ]
+}

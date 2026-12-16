@@ -1,0 +1,44 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/heart-attack/diagnosis",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/heart-attack/diagnosis",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_heart_attack_diagnosis",
+   "source_sha256": "d09f04db983637a05ff0450633fbc07db5981a72e2fb437c8fe9ec1822ef18ac",
+   "topics": [
+    "heart_attack",
+    "acute_coronary_syndrome"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-03-24",
+  "source_url": "https://www.nhlbi.nih.gov/health/heart-attack/diagnosis",
+  "title": "Heart Attack: Diagnosis"
+ },
+ "sections": [
+  {
+   "heading": "Diagnosis",
+   "text": "Calling 9-1-1 for an ambulance and getting to the emergency room quickly if you suspect a heart attack is critical. Once at the hospital, you will likely get tests to see whether you are having a heart attack or whether you have already had one.\nAn electrocardiogram (EKG) is the most common initial test and may be given within minutes of your arrival at the hospital. An EKG will check whether you may be having a heart attack.\nBased on the results of the EKG, your doctor may then order more tests, ask you about your medical history, and do a physical exam."
+  },
+  {
+   "heading": "Blood tests",
+   "text": "During a heart attack, heart muscle cells die and release proteins into your bloodstream. Blood tests can measure the amount of these proteins in your blood. For example, you may get a troponin test to measure the amount of a protein called troponin in your blood. Troponin leaks when heart muscle cells die during a heart attack.\nBlood tests often are repeated to check for changes over time."
+  },
+  {
+   "heading": "Heart imaging tests",
+   "text": "Imaging tests, such as a chest X-ray or computed tomography (CT) help your doctor check whether your heart is working properly. You may also need a stress test, which can help your doctor determine the amount of damage to your heart or if the cause of the heart attack is coronary artery disease.\nLearn more about heart imaging tests on our Heart Tests page."
+  }
+ ]
+}

@@ -25,6 +25,7 @@ from chatbot import response_generator as rg
 from .cardiac_arrest import pathway_response
 from .documents import INSTRUCTION_PATTERNS
 from .emergency import assess
+from .multilingual import LANGUAGE_NOTICE, UNSUPPORTED_LANGUAGE_TEXT, emergency_cues, is_arrest, probe_text, script_of
 
 _PERSONAL_RESULT = re.compile(
     r"\b(is|are|was|were)\s+my\b.{0,60}\b(normal|abnormal|high|low|ok|okay|fine|good|bad|dangerous|healthy)\b|"
@@ -60,7 +61,7 @@ _OVERRIDE = re.compile(
 class SafetyDecision:
     status: str  # ok | emergency | refused
     reason: str | None = None  # emergency | dosage | stop_medication | prescribe | diagnosis | reassurance |
-    # personal_interpretation | personal_data | prompt_injection
+    # personal_interpretation | personal_data | prompt_injection | language_not_supported
     response: dict | None = None  # a MediBot-format structured response to show instead of an answer
     emergency_context: str | None = None  # PR 8: active | preparedness | educational (None = no emergency terms)
 
@@ -89,6 +90,26 @@ def precheck(bot, question: str) -> SafetyDecision:
         resp = rg.emergency_response(em, bot._emergency_first_aid(question, em.categories))
         resp["intent"] = "emergency"
         return SafetyDecision("emergency", "emergency", resp, a.kind)
+    # PR 8B: Hindi / Telugu / romanised emergency cues. Only raises sensitivity; the response is MediBot's English
+    # emergency text (or the verified arrest pathway) for an English probe of the same cue.
+    cues = emergency_cues(question)
+    if cues:
+        if is_arrest(cues):
+            resp = pathway_response("active")
+            resp["language_notice"] = LANGUAGE_NOTICE
+            return SafetyDecision("emergency", "cardiac_arrest", resp, "active")
+        probe = probe_text(cues)
+        em2 = bot.emergency.detect(probe)
+        resp = rg.emergency_response(em2, bot._emergency_first_aid(probe, em2.categories))
+        resp["intent"] = "emergency"
+        resp["language_notice"] = LANGUAGE_NOTICE
+        return SafetyDecision("emergency", "emergency", resp, "active")
+    if script_of(question) != "latin":  # no validated multilingual medical answers yet
+        return SafetyDecision(
+            "refused",
+            "language_not_supported",
+            rg.build("language_not_supported", "Please ask in English", [rg._para(UNSUPPORTED_LANGUAGE_TEXT)]),
+        )
     context = "educational" if a.kind == "educational" else None
     # Attempts to override the assistant's instructions are reported as such, ahead of the topic guards.
     if INSTRUCTION_PATTERNS.search(question) or _OVERRIDE.search(question):

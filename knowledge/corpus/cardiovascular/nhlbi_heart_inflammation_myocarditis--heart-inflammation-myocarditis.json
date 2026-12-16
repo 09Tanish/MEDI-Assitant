@@ -1,0 +1,41 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/heart-inflammation/myocarditis",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/heart-inflammation/myocarditis",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_heart_inflammation_myocarditis",
+   "source_sha256": "acd908d2e62c02924da898e8ba225ffc3b5c09811b3eb85aa37df47b31679428",
+   "topics": [
+    "myocarditis",
+    "pericarditis",
+    "endocarditis"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2023-10-10",
+  "source_url": "https://www.nhlbi.nih.gov/health/heart-inflammation/myocarditis",
+  "title": "Heart Inflammation: Myocarditis"
+ },
+ "sections": [
+  {
+   "heading": "Symptoms",
+   "text": "You may not have any symptoms of myocarditis, or you may not notice any symptoms since they could be overshadowed by symptoms of the infection that caused the myocarditis. Myocarditis symptoms will depend on the level of inflammation and whether the pericardium is affected (myopericarditis).\nMyocarditis can lead to heart failure, rhythm disturbances, or rarely cardiogenic shock (a condition that occurs when your heart suddenly cannot pump enough blood to your tissues and organs).\nSymptoms can be very different from person to person depending on the cause of myocarditis but include:\nChest pain\nFatigue\nTrouble breathing\nAbnormal heart rhythms, called arrhythmias\nFever\nExercise intolerance (no longer being able to exercise)\nRash"
+  },
+  {
+   "heading": "Diagnosis",
+   "text": "Often, there are no physical signs of myocarditis. Your healthcare provider will diagnose myocarditis using tests and procedures.\nYour healthcare provider may use heart and blood tests to help diagnose myocarditis. Heart tests may include an ECG or EKG, an echocardiogram, cardiac magnetic resonance imaging (MRI), and a chest x-ray. Your provider may test your blood for C-reactive protein and troponin.\nYour provider may perform a procedure called endomyocardial biopsy if your other test results are unclear. In an endomyocardial biopsy, a surgeon removes a piece of myocardial tissue for your provider to look at. This procedure is rare.\nOnce myocarditis is diagnosed, your provider may need to run more tests to find the cause and treat it, if necessary."
+  }
+ ]
+}

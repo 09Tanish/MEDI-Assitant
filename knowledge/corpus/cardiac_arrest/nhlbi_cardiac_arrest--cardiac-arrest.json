@@ -1,0 +1,40 @@
+{
+ "metadata": {
+  "category": "cardiac_arrest",
+  "doc_key": "nhlbi/cardiac-arrest",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/cardiac-arrest",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_cardiac_arrest",
+   "source_sha256": "4f97c4e6b41a2eabc875bb7a2f399d3ad2e8a282c10c926f5575c2dd6c6347b0",
+   "topics": [
+    "cardiac_arrest",
+    "sudden_cardiac_arrest"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2022-05-19",
+  "source_url": "https://www.nhlbi.nih.gov/health/cardiac-arrest",
+  "title": "Cardiac Arrest: What Is Cardiac Arrest?"
+ },
+ "sections": [
+  {
+   "heading": "What Is Cardiac Arrest?",
+   "text": "Cardiac arrest occurs when the heart suddenly and unexpectedly stops pumping. If this happens, blood stops flowing to the brain and other vital organs. Cardiac arrests are caused by certain types of arrhythmias that prevent the heart from pumping blood.\nCardiac arrest is a medical emergency. Nine out of 10 people who have a cardiac arrest outside of a hospital die — often within minutes.\nA person may be having a cardiac arrest if they:\nCollapse suddenly and lose consciousness (pass out)\nAre not breathing or their breathing is ineffective or they are gasping for air\nDo not respond to shouting or shaking\nDo not have a pulse\nThe main cause of cardiac arrest is ventricular fibrillation or ventricular tachycardia, which are types of arrhythmias. Important risk factors include prior cardiac arrest, coronary heart disease, heart valve disease, congenital heart defects, and arrhythmias caused by faulty genes (jeen): The unit that passes heredity from parents to children. Genes are pieces of DNA and contain information for making a specific protein. . However, half of cardiac arrests happen to people who did not know they had a heart problem.\nCardiac arrest is a common cause of death.\nCardiac arrest causes about 300,000 to 450,000 deaths in the United States each year.\nCardiac arrest causes about half of the deaths linked with heart attack and stroke.\nCalling 911 and immediately treating with cardiopulmonary resuscitation (CPR) and defibrillation can save the life of a person in cardiac arrest. A defibrillator is a device that sends an electric shock to the heart to try to restore its normal rhythm. Most people who have a cardiac arrest do not receive treatment quickly enough to survive."
+  },
+  {
+   "heading": "Automatic external defibrillators (AEDs)",
+   "text": "Automated external defibrillators (AEDs) are a type of portable defibrillator installed in places where people gather, such as stadiums, bus and train stations, schools, and offices. Like cardiopulmonary resuscitation (CPR), AEDs offer a way for bystanders to provide treatment until first responders arrive.\nWhen a person has a cardiac arrest, bystanders can call 9-1-1, provide CPR, and use an AED. A person has a better chance of surviving when first responders arrive quickly, so calling 9-1-1 first is very important.\nEveryone has a role in recognizing the signs of cardiac arrest and taking action to save lives.\nKnow where to find AEDs. AEDs are in many public places, including offices, schools, shopping malls, grocery stores, airports, event venues, and gyms. Check to see whether your office or school has an AED.\nLearn how to use an AED. AEDs are not hard to use, but training is very helpful. AED training is often provided along with CPR training. Many major health organizations offer classes. Some training is available online. Find a course near you.\nTake action to increase public access to AEDs. AEDs save lives. You can suggest installing AEDs in the places people gather and work in your community and beyond. Be alert when you travel, too, as AEDs are also important on ships, trains, and aircraft, where emergency help may not be available."
+  }
+ ]
+}

@@ -47,6 +47,9 @@ ALLOWED_HOSTS = frozenset(
         "www.who.int",  # WHO copyright: read for original summaries only, never stored verbatim
         "www.ilcor.org",  # metadata only
         "pmc-oa-opendata.s3.amazonaws.com",  # PMC Open Access subset: per-article licence metadata and text
+        # PR 8B
+        "www.nhlbi.nih.gov",  # NHLBI: US federal work (17 U.S.C. 105); text only, images never stored
+        "www.niddk.nih.gov",  # NIDDK: "copyright free ... acknowledge NIDDK" (niddk.nih.gov/copyright, May 2024)
     }
 )
 CONTENT_TYPES = {

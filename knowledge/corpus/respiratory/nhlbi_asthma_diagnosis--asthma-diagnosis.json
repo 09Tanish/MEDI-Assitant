@@ -1,0 +1,55 @@
+{
+ "metadata": {
+  "category": "respiratory",
+  "doc_key": "nhlbi/asthma/diagnosis",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/asthma/diagnosis",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_asthma_diagnosis",
+   "source_sha256": "9089b6a838d4bd26e3f5ba8e6a7519a20a27f0a1e813b5d335ba407d8078a490",
+   "topics": [
+    "asthma"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2024-04-17",
+  "source_url": "https://www.nhlbi.nih.gov/health/asthma/diagnosis",
+  "title": "Asthma: Diagnosis"
+ },
+ "sections": [
+  {
+   "heading": "Diagnosis",
+   "text": "Talk to your healthcare provider if you or your child have asthma symptoms. Tell them about any possible risk factors you have. You may need to see a team of healthcare professionals, including your primary care provider, an asthma specialist, or an allergy specialist (called an allergist).\nFACT SHEET"
+  },
+  {
+   "heading": "Tips for Talking With Your Healthcare Provider",
+   "text": "Get tips for talking to your healthcare provider and sample questions to ask at your next appointment.\nView the fact sheet"
+  },
+  {
+   "heading": "Diagnostic tests",
+   "text": "Your healthcare provider may want to run some tests to diagnose your asthma."
+  },
+  {
+   "heading": "Lung function tests",
+   "text": "Lung function tests measure how well you can breathe in and out:\nSpirometry measures how much air you breathe out and how fast. Some people feel lightheaded or tired from the breathing effort for this test.\nPeak expiratory flow (PEF) tests measure how fast you can blow air out using maximum effort. The test can be done during spirometry or with a small handheld device.\nBronchodilator responsiveness tests measure how much better you can blow air after inhaling a fast-acting bronchodilator, a medicine that helps open your airways by relaxing the muscles around them. The test compares your spirometry or PEF results before and after the medicine."
+  },
+  {
+   "heading": "Challenge tests",
+   "text": "Challenge tests, also called bronchial provocation tests, assess how sensitive your airways are. These tests compare how fast you can blow air before and after a challenge agent. Challenge agents are substances or activities that may tighten the muscles in your airways if they become irritated from being too sensitive, including:\nInhaled medicines such as methacholine, mannitol, or histamine\nAllergens (AL-er-jen): A substance that when eaten or breathed in can trigger a response in the immune system that results in an allergic reaction. or irritants that cause no reaction in people who do not have asthma\nExercise, which cools and dries the airways\nHyperventilation, or breathing in short, quick breaths"
+  },
+  {
+   "heading": "Other diagnostic tests",
+   "text": "Your healthcare provider may want to run other tests to help diagnose your asthma. Some of them can also assess your risk of asthma flare-ups and predict how well you will respond to medicine:\nAllergy tests can find which allergens, such as pet dander or pollen, cause a reaction in your body when you are around them. Your provider may run these tests if you have a history of allergies.\nFractional exhaled nitric oxide (FeNO) tests measure how much nitric oxide is in your breath. High levels of nitric oxide may mean that your airways are inflamed, which can make it hard to breathe. This test does not require heavy breathing and has few risks.\nBlood tests can measure levels of white blood cells A type of cell that is part of the body’s immune system. White blood cells help the body fight infection and other diseases. , which can indicate inflammation. Blood tests can also help find your allergies.\nA chest CT scan may show whether the walls of your airways are thicker.\nMost diagnostic tests for asthma do not work well for young children. This can make it difficult to diagnose asthma in children."
+  }
+ ]
+}

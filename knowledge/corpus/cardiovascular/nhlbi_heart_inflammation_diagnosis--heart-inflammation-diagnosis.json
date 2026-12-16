@@ -1,0 +1,41 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "nhlbi/heart-inflammation/diagnosis",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.nhlbi.nih.gov/health/heart-inflammation/diagnosis",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-16",
+   "source_id": "nhlbi_heart_inflammation_diagnosis",
+   "source_sha256": "97053142ab7369bc0ddc2d2e8ec5c7d4a3cff074527910413e12719e721d118e",
+   "topics": [
+    "myocarditis",
+    "pericarditis",
+    "endocarditis"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, NHLBI/NIH). Credit: NHLBI.",
+  "organization": "National Heart, Lung, and Blood Institute (NHLBI, NIH)",
+  "publication_date": "2023-10-10",
+  "source_url": "https://www.nhlbi.nih.gov/health/heart-inflammation/diagnosis",
+  "title": "Heart Inflammation: Diagnosis"
+ },
+ "sections": [
+  {
+   "heading": "Diagnosis",
+   "text": "Because symptoms vary by type and from one person to the next, heart inflammation may be hard to diagnose. Your healthcare provider may do a physical exam and order tests."
+  },
+  {
+   "heading": "History and physical exam",
+   "text": "To help diagnose heart inflammation, your healthcare provider may ask some basic questions.\nHave you had endocarditis, myocarditis, or pericarditis in the past?\nHave you had a recent illness or injury to the chest?\nHave you had any symptoms such as fever, chest pain, or shortness of breath?\nDo you have any other medical conditions or risk factors for heart inflammation, including exposure to certain medicines or toxins or a travel history that may be significant?\nThey may also examine you and do one or more of the following:\nCheck your legs for swelling, a sign of heart failure\nCheck your skin for any changes that endocarditis can cause\nCheck your temperature for fever\nCheck for a spleen that is larger than normal due to an infection or for abdominal pain, which can be a symptom of endocarditis\nListen to your heart for a new murmur that may be heard with endocarditis, a pericardial friction rub (a grating sound) that may be heard with pericarditis, or a heart rhythm that is not normal\nListen to your lungs\nPerform an electrocardiogram (EKG or ECG) to measure electrical signals from your heart and your heart rhythm."
+  }
+ ]
+}
