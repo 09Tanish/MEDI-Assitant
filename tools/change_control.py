@@ -47,6 +47,9 @@ TRACKED = [
     "preventvital/labs/parser.py",
     "preventvital/labs/normalize.py",
     "preventvital/labs/catalogue.py",
+    "preventvital/labs/service.py",           # Phase 12: confirmation stores the full printed range (HAZ-035)
+    "preventvital/interpretation/service.py",  # Phase 12: deterministic report summary (REQ-041)
+    "tools/illustrations.py",                  # Phase 12: illustration licence rules and SVG sanitizer (HAZ-036)
     "preventvital/clinical/governance.py",
     "preventvital/clinical/service.py",
     "preventvital/assurance/gates.py",

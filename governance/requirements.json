@@ -566,6 +566,54 @@
     "tests/vita/test_orchestrator.py::test_sentences_about_the_conversation_are_dropped"
    ],
    "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-041",
+   "source_section": "P12-§12,§15",
+   "requirement": "The report summary counts each confirmed observation once from the existing deterministic comparison, keeps the printed range text, reports missing information and unavailable comparisons with reasons, shows numerical changes only between compatible results without judgement, and adds no clinical calculation.",
+   "implementation": [
+    "preventvital/interpretation/service.py",
+    "preventvital/interpretation/api.py",
+    "preventvital/labs/service.py",
+    "frontend/src/pages/LabsPage.tsx"
+   ],
+   "verification": [
+    "tests/interpretation/test_report_summary.py::test_corrections_replace_values_and_are_counted_once",
+    "tests/interpretation/test_report_summary.py::test_interval_boundaries_inclusive_exclusive_one_and_two_sided",
+    "tests/interpretation/test_report_summary.py::test_previous_compatible_result_and_arithmetic_change",
+    "tests/interpretation/test_report_summary.py::test_summary_is_deterministic_and_never_calls_a_model"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-042",
+   "source_section": "P12-§8,§9",
+   "requirement": "Medical illustrations are stored locally with a registry of source, licence, attribution, modification permission, checksums, topics, biomarkers, alt text and clinical review status; SVGs are sanitized; unreviewed anatomical illustrations are labelled as not clinically reviewed.",
+   "implementation": [
+    "tools/illustrations.py",
+    "assets/illustrations/sources.json",
+    "frontend/src/components/health/MedicalIllustration.tsx"
+   ],
+   "verification": [
+    "tests/test_illustrations.py::test_committed_registry_matches_sources",
+    "tests/test_illustrations.py::test_served_svgs_are_sanitized",
+    "tests/test_illustrations.py::test_registry_is_complete_local_and_unreviewed_where_anatomical"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-043",
+   "source_section": "P12-§20",
+   "requirement": "Clinical status is shown with words and an icon as well as colour; above and below the printed range share one style; red is reserved for the laboratory's critical flag or approved urgent guidance.",
+   "implementation": [
+    "frontend/src/components/health/status.tsx",
+    "frontend/src/styles/tokens.css"
+   ],
+   "verification": [
+    "frontend/src/test/phase12.test.tsx",
+    "frontend/scripts/contrast.mjs"
+   ],
+   "status": "implemented_technically_verified"
   }
  ]
 }

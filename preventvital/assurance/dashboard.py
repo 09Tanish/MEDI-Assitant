@@ -108,3 +108,27 @@ def status_levels(s: Session) -> list[dict]:
             "gates_passed": len(passed), "gates_required": len(cap["required_gates"]),
         })
     return out
+
+
+def research_overview() -> dict:
+    """Evidence provenance and the latest recorded security scan, for the research dashboard (Phase 12, §19).
+
+    Read-only: it reports committed files as they are. Dates are git commit dates recorded by
+    tools/build_evidence_index.py; a missing file is reported as not available, never estimated.
+    """
+    index = _load("evidence_index.json") or {"files": [], "note": "Evidence index not built."}
+    sec_dir = EVAL_DIR.parent / "security"
+    scans = sorted(sec_dir.glob("scan_results_*.json")) if sec_dir.is_dir() else []
+    security: dict = {"status": "not_available"}
+    if scans:
+        d = json.loads(scans[-1].read_text())
+        vulns = (d.get("pip_audit") or {}).get("vulnerabilities") or []
+        bandit = d.get("bandit") or {}
+        security = {"status": "recorded", "source": f"docs/security/{scans[-1].name}",
+                    "scanned_at": d.get("scanned_at"), "tools": d.get("tools"), "summary": d.get("status"),
+                    "dependency_advisories": len({(v.get("package"), v.get("id")) for v in vulns}),
+                    "affected_packages": sorted({v.get("package") for v in vulns if v.get("package")}),
+                    "static_analysis": {k: bandit.get(k) for k in ("high", "medium", "low")},
+                    "medium_findings": [{"file": f.get("file"), "line": f.get("line"), "test": f.get("test"),
+                                         "text": f.get("text")} for f in bandit.get("medium_findings") or []]}
+    return {"evidence": index, "security": security}

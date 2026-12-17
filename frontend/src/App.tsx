@@ -2,13 +2,37 @@ import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { Logo } from "@/brand/Logo"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { api } from "@/lib/api"
-import type { Me } from "@/lib/types"
+import type { Me, User } from "@/lib/types"
 import * as React from "react"
 import { SignInPage } from "@/pages/SignInPage"
 
-const OverviewPage = React.lazy(() => import("@/pages/OverviewPage").then((m) => ({ default: m.OverviewPage })))
-const SettingsPage = React.lazy(() => import("@/pages/SettingsPage").then((m) => ({ default: m.SettingsPage })))
-const VitaPage = React.lazy(() => import("@/pages/VitaPage").then((m) => ({ default: m.VitaPage })))
+type PageC = React.ComponentType<{ user: User }>
+type PublicC = React.ComponentType<{ user: User | null }>
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyC = React.ComponentType<any>
+const page = (name: string, load: () => Promise<Record<string, unknown>>) =>
+  React.lazy(() => load().then((m) => ({ default: m[name] as AnyC })))
+// Every page is code-split; the server's data-page attribute chooses one (preventvital/__init__.py).
+const PAGES: Record<string, React.LazyExoticComponent<PageC>> = {
+  overview: page("OverviewPage", () => import("@/pages/OverviewPage")),
+  settings: page("SettingsPage", () => import("@/pages/SettingsPage")),
+  vita: page("VitaPage", () => import("@/pages/VitaPage")),
+  labs: page("LabsPage", () => import("@/pages/LabsPage")),
+  trends: page("TrendsPage", () => import("@/pages/TrendsPage")),
+  "health-profile": page("HealthProfilePage", () => import("@/pages/HealthProfilePage")),
+  "vital-score": page("VitalScorePage", () => import("@/pages/VitalScorePage")),
+  risks: page("RisksPage", () => import("@/pages/RisksPage")),
+  programs: page("ProgramsPage", () => import("@/pages/ProgramsPage")),
+  review: page("ReviewPage", () => import("@/pages/ReviewPage")),
+  research: page("ResearchPage", () => import("@/pages/ResearchPage")),
+  "knowledge-admin": page("KnowledgeAdminPage", () => import("@/pages/KnowledgeAdminPage")),
+}
+// Pages that worked without an account before Phase 12 keep working without one (general education and published
+// validation results use no personal data).
+const PUBLIC: Record<string, React.LazyExoticComponent<PublicC>> = {
+  knowledge: page("KnowledgePage", () => import("@/pages/KnowledgePage")),
+  validation: page("ValidationPage", () => import("@/pages/ValidationPage")),
+}
 
 function Loading() {
   return (
@@ -24,13 +48,13 @@ export function App({ page }: { page: string }) {
   if (me.isLoading) return <Loading />
   if (me.isError)
     return <p className="p-6 text-sm" role="alert">PreventVital is unavailable right now. In an emergency call 112.</p>
-  const user = me.data?.user
-  if (!user) return <SignInPage onSignedIn={() => qc.invalidateQueries()} />
+  const user = me.data?.user ?? null
+  const pub = PUBLIC[page]
+  if (!user && !pub) return <SignInPage onSignedIn={() => qc.invalidateQueries()} />
   return (
     <TooltipProvider delayDuration={200}>
       <React.Suspense fallback={<Loading />}>
-        {page === "overview" ? <OverviewPage user={user} /> : page === "settings" ? <SettingsPage user={user} />
-          : <VitaPage user={user} />}
+        {pub ? React.createElement(pub, { user }) : React.createElement(PAGES[page] ?? PAGES.vita, { user: user! })}
       </React.Suspense>
     </TooltipProvider>
   )

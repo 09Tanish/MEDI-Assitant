@@ -1,0 +1,49 @@
+// One small dot plot per test with confirmed results (Phase 12, "My Trends"). Each series is the server's trend
+// for that test; nothing is combined across tests or units.
+import { useQueries } from "@tanstack/react-query"
+import { ArrowRight } from "lucide-react"
+import { Skeleton } from "@/components/ui/skeleton"
+import { api } from "@/lib/api"
+import type { Trend } from "@/lib/health"
+import { BiomarkerSparkline } from "./BiomarkerSparkline"
+import { fmtDate, fmtDelta } from "./status"
+
+export function SmallMultipleCharts({ tests, onSelect }: { tests: { test_id: string; test_name: string; results: number }[]
+  onSelect?: (testId: string) => void }) {
+  const qs = useQueries({ queries: tests.map((t) => ({ queryKey: ["lab-trend", t.test_id],
+    queryFn: () => api<Trend>("GET", `/labs/trends/${encodeURIComponent(t.test_id)}`) })) })
+  return (
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-label="Tests with confirmed results">
+      {tests.map((t, i) => {
+        const tr = qs[i].data
+        const plotted = tr?.points.filter((p) => p.plotted) ?? []
+        const last = plotted[plotted.length - 1]
+        return (
+          <li key={t.test_id}>
+            <button type="button" onClick={() => onSelect?.(t.test_id)}
+              className="flex w-full min-w-0 flex-col gap-2 rounded-xl border bg-card p-4 text-left transition-colors
+                hover:border-primary/50 focus-visible:border-primary">
+              <span className="flex items-start justify-between gap-2">
+                <span className="font-semibold">{t.test_name}</span>
+                <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              </span>
+              {!tr ? <Skeleton className="h-8" /> : (
+                <span className="flex items-end justify-between gap-3">
+                  <BiomarkerSparkline points={tr.points} unit={tr.plot_unit} label={t.test_name} />
+                  <span className="text-right">
+                    <span className="block text-lg font-semibold tabular-nums">{last ? `${last.plot_value}` : "—"}
+                      <span className="ml-1 text-xs font-normal text-muted-foreground">{tr.plot_unit}</span></span>
+                    <span className="block text-xs text-muted-foreground">{last ? fmtDate(last.sample_date) : "Not plottable"}</span>
+                  </span>
+                </span>
+              )}
+              <span className="text-xs text-muted-foreground">{t.results} confirmed result{t.results > 1 ? "s" : ""}
+                {last?.change_from_previous ? ` · last change ${fmtDelta(last.change_from_previous.delta, last.change_from_previous.unit)}` : ""}
+                {tr && tr.excluded_count ? ` · ${tr.excluded_count} not plotted` : ""}</span>
+            </button>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}

@@ -1,20 +1,21 @@
 import * as React from "react"
-import { ChevronRight, LogOut, Menu, Monitor, Moon, MoreHorizontal, PanelLeftClose, PanelLeftOpen, Sun,
-  UserRound } from "lucide-react"
+import { ChevronRight, LogOut, Menu, Monitor, Moon, MoreHorizontal, PanelLeftClose, PanelLeftOpen, Phone, Sun,
+  Type, UserRound } from "lucide-react"
 import { useQueryClient } from "@tanstack/react-query"
 import { Logo } from "@/brand/Logo"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup,
-  DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
+  DropdownMenuCheckboxItem, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { api, resetCsrf } from "@/lib/api"
+import { usePrefs } from "@/lib/prefs"
 import { type Theme, useTheme } from "@/lib/theme"
 import type { User } from "@/lib/types"
 import { cn } from "@/lib/utils"
-import { NAV, navFor, type NavItem } from "./nav"
+import { groupsFor, itemFor, MOBILE_ITEMS, type NavItem } from "./nav"
 
 const COLLAPSE_KEY = "pv-sidebar-collapsed"
 
@@ -44,19 +45,16 @@ function NavLink({ item, active, collapsed, onNavigate }: {
 function NavList({ current, roles, collapsed, onNavigate }: {
   current: string; roles?: string[]; collapsed?: boolean; onNavigate?: () => void
 }) {
-  const staff = navFor(roles)
   return (
     <nav aria-label="Main" className="flex flex-col gap-1">
-      {NAV.map((i) => <NavLink key={i.key} item={i} active={i.key === current} collapsed={collapsed}
-        onNavigate={onNavigate} />)}
-      {staff.length > 0 && (
-        <>
-          <div className={cn("mt-4 mb-1 px-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase",
-            collapsed && "sr-only")}>Clinical assurance</div>
-          {staff.map((i) => <NavLink key={i.key} item={i} active={i.key === current} collapsed={collapsed}
+      {groupsFor(roles).map((g) => (
+        <div key={g.key} className="flex flex-col gap-1" role="group" aria-label={g.label ?? undefined}>
+          {g.label && <div className={cn("mt-4 mb-1 px-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase",
+            collapsed && "sr-only")}>{g.label}</div>}
+          {g.items.map((i) => <NavLink key={i.key} item={i} active={i.key === current} collapsed={collapsed}
             onNavigate={onNavigate} />)}
-        </>
-      )}
+        </div>
+      ))}
     </nav>
   )
 }
@@ -81,6 +79,28 @@ export function ThemeMenu() {
           <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
           <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+export function DisplayMenu() {
+  const { largeText, setLargeText, view, setView } = usePrefs()
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="icon" className="size-11" aria-label={`Display: ${view} view${largeText
+          ? ", large text" : ""}. Change display`}><Type aria-hidden="true" /></Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-60">
+        <DropdownMenuLabel>View</DropdownMenuLabel>
+        <DropdownMenuRadioGroup value={view} onValueChange={(v) => setView(v as "simple" | "detailed")}>
+          <DropdownMenuRadioItem value="simple">Simple</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="detailed">Detailed (tables and method notes open)</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuCheckboxItem checked={largeText} onCheckedChange={(v) => setLargeText(!!v)}>
+          Large text</DropdownMenuCheckboxItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )
@@ -131,7 +151,7 @@ export function AppShell({ current, title, user, children, actions, fullHeight }
     try { localStorage.setItem(COLLAPSE_KEY, c ? "0" : "1") } catch { /* ignore */ }
     return !c
   })
-  const mobileItems = NAV.filter((i) => i.mobile)
+  const mobileItems = MOBILE_ITEMS
   return (
     // overflow-x-clip: no horizontal overflow can make mobile browsers pan the viewport sideways. clip (not hidden)
     // creates no scroll container, so the sticky header still sticks; popovers are portalled outside this element.
@@ -139,7 +159,9 @@ export function AppShell({ current, title, user, children, actions, fullHeight }
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md
         focus:bg-card focus:px-3 focus:py-2 focus:shadow">Skip to content</a>
       {/* desktop sidebar */}
-      <aside aria-label="Sidebar" className={cn("sticky top-0 hidden h-dvh shrink-0 flex-col border-r bg-sidebar lg:flex",
+      {/* The outer column carries the background and border to the bottom of long pages; the inner panel sticks. */}
+      <div className="hidden shrink-0 border-r bg-sidebar lg:block">
+      <aside aria-label="Sidebar" className={cn("sticky top-0 flex h-dvh flex-col",
         "transition-[width] duration-200", collapsed ? "w-[76px]" : "w-64")}>
         <div className={cn("flex h-16 items-center gap-2 border-b px-4", collapsed && "justify-center px-0")}>
           <a href="/overview" aria-label="PreventVital home" className="rounded-md">
@@ -158,6 +180,7 @@ export function AppShell({ current, title, user, children, actions, fullHeight }
           </Button>
         </div>
       </aside>
+      </div>
 
       {/* mobile drawer */}
       <Sheet open={drawer} onOpenChange={setDrawer}>
@@ -168,6 +191,10 @@ export function AppShell({ current, title, user, children, actions, fullHeight }
           </SheetHeader>
           <div className="overflow-y-auto p-3">
             <NavList current={current} roles={user?.roles} onNavigate={() => setDrawer(false)} />
+            <div className="mt-4 flex items-center gap-1 border-t pt-3 sm:hidden">
+              <span className="flex-1 px-3 text-sm text-muted-foreground">Display and theme</span>
+              <DisplayMenu /><ThemeMenu />
+            </div>
           </div>
         </SheetContent>
       </Sheet>
@@ -183,11 +210,19 @@ export function AppShell({ current, title, user, children, actions, fullHeight }
               <li className="hidden sm:block"><a href="/overview" className="text-muted-foreground hover:text-foreground">
                 PreventVital</a></li>
               <li className="hidden sm:block" aria-hidden="true"><ChevronRight className="size-4 text-muted-foreground" /></li>
+              {itemFor(current)?.parent && <>
+                <li className="hidden text-muted-foreground md:block">{itemFor(current)!.parent}</li>
+                <li className="hidden md:block" aria-hidden="true"><ChevronRight className="size-4 text-muted-foreground" /></li>
+              </>}
               <li className="truncate font-semibold" aria-current="page">{title}</li>
             </ol>
           </nav>
           {actions}
-          <ThemeMenu />
+          <a href="tel:112" className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-emergency/30
+            bg-emergency-soft px-3 text-sm font-semibold text-emergency-strong hover:bg-emergency hover:text-emergency-foreground"
+            aria-label="Emergency 112 (call)">
+            <Phone className="size-4" aria-hidden="true" /><span className="hidden sm:inline">Emergency</span> 112</a>
+          <div className="hidden items-center sm:flex"><DisplayMenu /><ThemeMenu /></div>
           {user ? <AccountMenu user={user} /> : null}
         </header>
         <main id="main" tabIndex={-1} className={cn("flex-1 pb-20 lg:pb-0", fullHeight && "flex min-h-0 flex-col")}>
@@ -206,7 +241,7 @@ export function AppShell({ current, title, user, children, actions, fullHeight }
                 <a href={i.href} aria-current={active ? "page" : undefined}
                   className={cn("flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium",
                     active ? "text-primary" : "text-muted-foreground")}>
-                  <Icon className="size-5" aria-hidden="true" />{i.label}
+                  <Icon className="size-5" aria-hidden="true" />{i.short ?? i.label}
                 </a>
               </li>
             )

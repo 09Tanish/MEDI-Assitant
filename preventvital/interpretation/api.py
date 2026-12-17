@@ -8,6 +8,7 @@ GET /api/v1/labs/observations/<id>/interpretations          all stored versions,
 GET /api/v1/labs/observations/<id>/interpretations/<iid>/reproduce   re-run the engine on a stored record
 GET /api/v1/labs/observations/<id>/card                     explanation card
 GET /api/v1/labs/reports/<id>/cards                         cards for every confirmed result of a report
+GET /api/v1/labs/reports/<id>/summary                       "understand your report" counts built from those cards
 GET /api/v1/labs/trends                                     tests with confirmed results
 GET /api/v1/labs/trends/<test_id>                           chronological series for one test
 """
@@ -118,4 +119,24 @@ def lab_trend(test_id: str):
         out = service.trend(s, user.id, test_id)
     finally:
         s.rollback()
+    return jsonify(out)
+
+
+@bp.get("/labs/reports/<report_id>/summary")
+def lab_report_summary(report_id: str):
+    user = _user()
+    report = get_owned_or_404(LabReport, report_id)
+    if report.status == "deleted":
+        raise ApiError(404, "not_found", "Not found.")
+    if report.status != "confirmed":
+        raise ApiError(409, "report_not_confirmed", "Review and confirm this report before viewing its summary.")
+    with transaction() as s:
+        out = service.report_summary(s, _cfg(), user.id, s.get(LabReport, report_id))
+    audit.record(
+        "lab.summary.view",
+        actor_user_id=user.id,
+        target_type="lab_report",
+        target_id=report_id,
+        details={"count": out["totals"]["observations"]},
+    )
     return jsonify(out)

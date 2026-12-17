@@ -11,7 +11,7 @@
   {% if assets.js %}<script type="module" src="{{ url_for('static', filename='app/' + assets.js) }}"></script>{% endif %}
 </head>
 <body>
-  <div id="root" data-page="{{ page }}" data-style-nonce="{{ style_nonce }}">
+  <div id="root" data-page="{{ page }}" data-style-nonce="{{ style_nonce }}" data-photo-uploads="{{ 1 if photo_uploads else 0 }}">
     {% if not assets.js %}
     <main>
       <h1>{{ title }}</h1>
@@ -21,6 +21,7 @@
     </main>
     {% endif %}
   </div>
-  <noscript><p>PreventVital needs JavaScript for this page. In an emergency call 112.</p></noscript>
+  <noscript><p>PreventVital needs JavaScript for this page. In an emergency call 112.{% if classic %}
+    The earlier version of this page is at <a href="{{ classic }}">{{ classic }}</a>.{% endif %}</p></noscript>
 </body>
 </html>

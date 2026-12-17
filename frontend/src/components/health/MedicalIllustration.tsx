@@ -1,0 +1,48 @@
+// Governed medical illustrations (Phase 12, §8-§9). Every image comes from the local illustration registry
+// (src/illustrations/registry.json, documented in docs/design/MEDICAL_ILLUSTRATION_REGISTRY.md) with its licence and
+// attribution. Anatomical or procedural images that are not clinically reviewed are labelled as such and are never
+// presented as approved medical education.
+import registry from "@/illustrations/registry.json"
+import { cn } from "@/lib/utils"
+
+export interface IllustrationAsset {
+  id: string; title: string; kind: "anatomical" | "procedural" | "decorative" | "icon"; path: string; alt: string
+  creator: string; license: string; license_url: string; attribution: string; source_page: string
+  modified: boolean; modifications: string; clinical_review_status: "not_reviewed" | "approved" | "not_applicable"
+  topics: string[]; biomarkers: string[]
+}
+const ASSETS = (registry as { assets: IllustrationAsset[] }).assets
+const BY_ID = new Map(ASSETS.map((a) => [a.id, a]))
+
+export function illustrationFor(testOrTopic: string | null | undefined): string | null {
+  if (!testOrTopic) return null
+  const a = ASSETS.find((x) => x.biomarkers.includes(testOrTopic) || x.topics.includes(testOrTopic))
+  return a?.id ?? null
+}
+
+export function MedicalIllustration({ id, size = "md", className, caption }: { id: string; size?: "sm" | "md" | "lg"
+  className?: string; caption?: string }) {
+  const a = BY_ID.get(id)
+  if (!a) return null
+  const decorative = a.kind === "decorative" || a.kind === "icon"
+  const box = size === "sm" ? "max-h-36" : size === "lg" ? "max-h-80" : "max-h-56"
+  if (decorative) {
+    return <img src={a.path} alt="" aria-hidden="true" className={cn("w-auto object-contain", box, className)}
+      loading="lazy" decoding="async" />
+  }
+  const reviewed = a.clinical_review_status === "approved"
+  return (
+    <figure className={cn("flex flex-col gap-1.5 rounded-xl bg-brand-pale-blue p-3", className)}>
+      <img src={a.path} alt={a.alt} className={cn("mx-auto w-auto object-contain", box)} loading="lazy" decoding="async" />
+      <figcaption className="text-xs text-muted-foreground">
+        {caption && <span className="block text-foreground">{caption}</span>}
+        {!reviewed && <span className="mr-1 inline-flex rounded-full border border-status-missing/30 bg-status-missing-soft
+          px-1.5 font-semibold text-status-missing">Illustration only: not clinically reviewed</span>}
+        <span>{a.creator}. </span>
+        <a className="underline" href={a.license_url} target="_blank" rel="noopener noreferrer">{a.license}</a>
+        {" · "}<a className="underline" href={a.source_page} target="_blank" rel="noopener noreferrer">Source</a>
+        {a.modified && <span title={a.modifications}> · Adapted for this app</span>}
+      </figcaption>
+    </figure>
+  )
+}

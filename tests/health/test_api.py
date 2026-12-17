@@ -394,5 +394,5 @@ def test_no_values_or_notes_in_logs(user, caplog):
 
 
 def test_health_profile_page_is_a_static_shell(api):
-    r = api.client.get("/health-profile")
+    r = api.client.get("/classic/health-profile")
     assert r.status_code == 200 and b"health_profile.js" in r.data and b"112" in r.data

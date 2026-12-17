@@ -7,11 +7,12 @@ import { Textarea } from "@/components/ui/textarea"
 
 export const MAX_CHARS = 1000
 
-export function Composer({ onSend, busy, personal, setPersonal, personalAvailable }: {
+export function Composer({ onSend, busy, personal, setPersonal, personalAvailable, initialText }: {
   onSend: (text: string) => void; busy: boolean; personal: boolean; setPersonal: (v: boolean) => void
-  personalAvailable: boolean
+  personalAvailable: boolean; initialText?: string
 }) {
-  const [text, setText] = React.useState("")
+  // A contextual "Ask VITA" link (Phase 12) only PRE-FILLS the question; the person reads it and presses Send.
+  const [text, setText] = React.useState(initialText ?? "")
   const ref = React.useRef<HTMLTextAreaElement>(null)
   const send = () => {
     const t = text.trim()

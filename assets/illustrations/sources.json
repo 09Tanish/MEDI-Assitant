@@ -1,0 +1,267 @@
+{
+ "version": 1,
+ "note": "Source records for medical illustrations. Build with python tools/illustrations.py. Clinical review of anatomical illustrations is a Phase 18 responsibility; none is reviewed.",
+ "assets": [
+  {
+   "id": "red-blood-cells",
+   "title": "Red blood cells",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0761_RedBloodCells.png",
+   "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Blausen_0761_RedBloodCells.png/960px-Blausen_0761_RedBloodCells.png",
+   "original_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Blausen_0761_RedBloodCells.png",
+   "commons_original_sha1": "77fad8583e2e6bd0267cd686f5f99be6fed23faf",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "license": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "modification_permitted": true,
+   "original_file": "960px-Blausen_0761_RedBloodCells.png",
+   "original_sha256": "a61026278e03ce6ea5046fa364d8de068695f8471f0c304790ab88e0a63576da",
+   "modifications_note": "Wikimedia standard 960 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content unchanged.",
+   "topics": [
+    "blood",
+    "red_blood_cells",
+    "haemoglobin"
+   ],
+   "biomarkers": [
+    "hemoglobin"
+   ],
+   "alt": "Illustration of several red blood cells: smooth, round, red discs that are thinner in the middle.",
+   "clinical_review_status": "not_reviewed",
+   "acquired": "2026-12-17"
+  },
+  {
+   "id": "pancreas",
+   "title": "Anatomy of the pancreas",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0698_PancreasAnatomy.png",
+   "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Blausen_0698_PancreasAnatomy.png/960px-Blausen_0698_PancreasAnatomy.png",
+   "original_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Blausen_0698_PancreasAnatomy.png",
+   "commons_original_sha1": "42e0f617105e020741e95be82fda710d1f72fe20",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "license": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "modification_permitted": true,
+   "original_file": "960px-Blausen_0698_PancreasAnatomy.png",
+   "original_sha256": "9c57a267e31e832bcc93fe3dbeb0e24d191ef9edc48a0517bdbc41ea0a8f53b5",
+   "modifications_note": "Wikimedia standard 960 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content unchanged.",
+   "topics": [
+    "pancreas",
+    "blood_glucose",
+    "diabetes"
+   ],
+   "biomarkers": [
+    "hba1c",
+    "glucose_fasting"
+   ],
+   "alt": "Labelled illustration of the pancreas beside the duodenum, showing the head and tail of the pancreas, the pancreatic duct, the accessory duct and the common bile duct.",
+   "clinical_review_status": "not_reviewed",
+   "acquired": "2026-12-17"
+  },
+  {
+   "id": "artery-wall",
+   "title": "Structure of an artery wall",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0055_ArteryWallStructure.png",
+   "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Blausen_0055_ArteryWallStructure.png/960px-Blausen_0055_ArteryWallStructure.png",
+   "original_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Blausen_0055_ArteryWallStructure.png",
+   "commons_original_sha1": "fcf06cdccc4d22ff8b693e6de3e254655bd82a46",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "license": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "modification_permitted": true,
+   "original_file": "960px-Blausen_0055_ArteryWallStructure.png",
+   "original_sha256": "6903de85dd1b8f020548261efae9a4f05b3a885123dbfdaf57f7912316397648",
+   "modifications_note": "Wikimedia standard 960 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content unchanged.",
+   "topics": [
+    "arteries",
+    "blood_lipids",
+    "cholesterol"
+   ],
+   "biomarkers": [
+    "cholesterol_total",
+    "ldl_cholesterol",
+    "hdl_cholesterol",
+    "triglycerides"
+   ],
+   "alt": "Labelled cross-section of a healthy artery wall showing its three layers (tunica externa, tunica media and tunica intima), smooth muscle, endothelium and the elastic membranes.",
+   "clinical_review_status": "not_reviewed",
+   "acquired": "2026-12-17"
+  },
+  {
+   "id": "kidney",
+   "title": "Kidney anatomy",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0592_KidneyAnatomy_01.png",
+   "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Blausen_0592_KidneyAnatomy_01.png/960px-Blausen_0592_KidneyAnatomy_01.png",
+   "original_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Blausen_0592_KidneyAnatomy_01.png",
+   "commons_original_sha1": "5ec2a0b034ffe614abc9bce424bc61ddc705362d",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "license": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "modification_permitted": true,
+   "original_file": "960px-Blausen_0592_KidneyAnatomy_01.png",
+   "original_sha256": "3b0576e937230fcabe7bcdfbf9add35b9f63e15dcba1873348d1b5c89bca3182",
+   "modifications_note": "Wikimedia standard 960 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content unchanged.",
+   "topics": [
+    "kidney",
+    "kidney_function"
+   ],
+   "biomarkers": [
+    "creatinine"
+   ],
+   "alt": "Labelled cross-section of a kidney with its position in the body: renal cortex, medulla, pyramids, pelvis, calyces, renal artery and vein, and the ureter.",
+   "clinical_review_status": "not_reviewed",
+   "acquired": "2026-12-17"
+  },
+  {
+   "id": "liver",
+   "title": "Position of the liver",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0616_Liver_Location.png",
+   "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Blausen_0616_Liver_Location.png/500px-Blausen_0616_Liver_Location.png",
+   "original_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Blausen_0616_Liver_Location.png",
+   "commons_original_sha1": "e2db2ff4cdbff1372af6dca535ceaf71d6a25fc8",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "license": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "modification_permitted": true,
+   "original_file": "500px-Blausen_0616_Liver_Location.png",
+   "original_sha256": "eb280c68708b7ccee382909692547d25e0e2eabf3b97775685c21e375d183d68",
+   "modifications_note": "Wikimedia standard 500 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content unchanged.",
+   "topics": [
+    "liver",
+    "liver_function"
+   ],
+   "biomarkers": [
+    "alt",
+    "ast"
+   ],
+   "alt": "Illustration of the upper body showing where the liver sits, below the lungs and heart on the right side, with the falciform ligament labelled.",
+   "clinical_review_status": "not_reviewed",
+   "acquired": "2026-12-17"
+  },
+  {
+   "id": "heart",
+   "title": "Anatomy of the heart",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0462_HeartAnatomy.png",
+   "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Blausen_0462_HeartAnatomy.png/500px-Blausen_0462_HeartAnatomy.png",
+   "original_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Blausen_0462_HeartAnatomy.png",
+   "commons_original_sha1": "efe23d036c872e8c5e8126a4fbceb3adffef8f4b",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "license": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "modification_permitted": true,
+   "original_file": "500px-Blausen_0462_HeartAnatomy.png",
+   "original_sha256": "ea943525270bf23d2295166b8d733b9a115d6bd1b68fc3a4312f1b423a33c177",
+   "modifications_note": "Wikimedia standard 500 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content unchanged.",
+   "topics": [
+    "heart",
+    "blood_pressure",
+    "heart_rate",
+    "cardiovascular"
+   ],
+   "biomarkers": [],
+   "alt": "Labelled cut-away illustration of the heart showing the four chambers (left and right atria and ventricles), the four valves, the aorta and the pulmonary artery.",
+   "clinical_review_status": "not_reviewed",
+   "acquired": "2026-12-17"
+  },
+  {
+   "id": "thyroid",
+   "title": "Thyroid and parathyroid glands",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Illu_thyroid_parathyroid.jpg",
+   "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Illu_thyroid_parathyroid.jpg/250px-Illu_thyroid_parathyroid.jpg",
+   "original_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Illu_thyroid_parathyroid.jpg",
+   "commons_original_sha1": "13fd1316e9fd383e2dc9642a3dcd0048a1982f92",
+   "creator": "U.S. National Cancer Institute SEER Program (uploaded by CFCF)",
+   "license": "Public domain",
+   "attribution": "U.S. National Cancer Institute, SEER Training Modules (public domain), via Wikimedia Commons.",
+   "modification_permitted": true,
+   "original_file": "250px-Illu_thyroid_parathyroid.jpg",
+   "original_sha256": "49717d2a40874ac5b39bca43e077365476f9f43fddc53a3b48a2f6881427cc67",
+   "modifications_note": "Wikimedia standard 250 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content unchanged.",
+   "topics": [
+    "thyroid"
+   ],
+   "biomarkers": [
+    "tsh"
+   ],
+   "alt": "Labelled illustration of the front of the neck showing the butterfly-shaped thyroid gland and the small parathyroid glands behind it.",
+   "clinical_review_status": "not_reviewed",
+   "acquired": "2026-12-17"
+  },
+  {
+   "id": "bone",
+   "title": "Compact and spongy bone",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Illu_compact_spongy_bone.jpg",
+   "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Illu_compact_spongy_bone.jpg/500px-Illu_compact_spongy_bone.jpg",
+   "original_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Illu_compact_spongy_bone.jpg",
+   "commons_original_sha1": "8a924b3eb4dd9781d78161fab4cd2fb880345023",
+   "creator": "U.S. National Cancer Institute SEER Program",
+   "license": "Public domain",
+   "attribution": "U.S. National Cancer Institute, SEER Training Modules (public domain), via Wikimedia Commons.",
+   "modification_permitted": true,
+   "original_file": "500px-Illu_compact_spongy_bone.jpg",
+   "original_sha256": "021654c691521fc52f72a6d3946647f1f3feed15162d3cf31d4febcbba2643ce",
+   "modifications_note": "Wikimedia standard 500 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content unchanged.",
+   "topics": [
+    "bone",
+    "vitamin_d"
+   ],
+   "biomarkers": [
+    "vitamin_d_25oh"
+   ],
+   "alt": "Labelled cut-away of bone tissue showing the dense outer compact bone with osteons and Haversian canals and the lighter, honeycomb-like spongy bone inside.",
+   "clinical_review_status": "not_reviewed",
+   "acquired": "2026-12-17"
+  },
+  {
+   "id": "blood-components",
+   "title": "Components of a blood sample",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Illu_blood_components.svg",
+   "download_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Illu_blood_components.svg",
+   "original_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Illu_blood_components.svg",
+   "commons_original_sha1": "a266ff5e8a97016b564e017d7cf5e6714322e0bc",
+   "creator": "MesserWoland, based on a U.S. National Cancer Institute SEER Training Module image",
+   "license": "CC BY-SA 3.0",
+   "attribution": "MesserWoland, \"Illu blood components.svg\", based on a U.S. National Cancer Institute SEER image. CC BY-SA 3.0, via Wikimedia Commons. Line and label colour changed to PreventVital navy; the modified file is shared under CC BY-SA 3.0.",
+   "modification_permitted": true,
+   "original_file": "Illu_blood_components.svg",
+   "original_sha256": "98fdf7bd721bcc993386b54347cf13cc7120467cdfe1c470c19a275b4002ced3",
+   "modifications_note": "Sanitized (editor metadata removed); viewBox added for responsive scaling; black leader lines and label text recoloured to PreventVital navy #101828. The blood layer colours are unchanged.",
+   "topics": [
+    "blood_sample",
+    "blood"
+   ],
+   "biomarkers": [
+    "vitamin_b12"
+   ],
+   "alt": "Diagram of a blood sample in a tube separated into layers: plasma at the top, then a thin layer of white blood cells and platelets, and red blood cells at the bottom.",
+   "clinical_review_status": "not_reviewed",
+   "acquired": "2026-12-17",
+   "recolour": {
+    "map": {
+     "black": "#101828",
+     "#000000": "#101828"
+    },
+    "element_ids": [
+     "path7760",
+     "path7762",
+     "path13373",
+     "path13381",
+     "path10510",
+     "path10512",
+     "text10429",
+     "text10433",
+     "text10439",
+     "text10445",
+     "path11585",
+     "path11579"
+    ]
+   }
+  }
+ ]
+}

@@ -429,12 +429,17 @@ def confirm_report(s: Session, report: LabReport, exclude: list[str]) -> LabRepo
     sample_date = date.fromisoformat(meta["sample_date"])
     now = utcnow()
     for o in included:
-        n = _effective_result(o, cfg).normalized
+        res = _effective_result(o, cfg)
+        n = res.normalized
         scorable = bool(n.test_id and n.canonical_value is not None and n.comparator is None)
         confirmed = ConfirmedObservation(
             test_id=n.test_id, test_name=n.test_name or (o.user_values or {}).get("printed_name")
             or o.raw["printed_name"], loinc=n.loinc, value=n.value, comparator=n.comparator, unit=n.unit,
-            reference_range_text=n.reference_range.text if n.reference_range else None,
+            # The FULL printed range text is kept (Phase 12 fix, HAZ-035): storing only the parsed numeric
+            # span dropped a unit or context wording ("2.0 - 3.0 mmol/L", "Desirable < 200") and so
+            # defeated the interpretation engine's unit-mismatch and context-specific guards.
+            reference_range_text=(res.raw.reference_range_text or n.reference_range.text).strip()
+            if n.reference_range else None,
             printed_flag=n.printed_flag, canonical_value=n.canonical_value, canonical_unit=n.canonical_unit,
             sample_date=sample_date, scorable=scorable)
         o.confirmed = confirmed.model_dump(mode="json")

@@ -11,6 +11,7 @@ import { Switch } from "@/components/ui/switch"
 import { api, ApiError } from "@/lib/api"
 import { type Theme, useTheme } from "@/lib/theme"
 import type { User } from "@/lib/types"
+import { type ViewMode, usePrefs } from "@/lib/prefs"
 
 interface Purpose { purpose: string; title: string; notice: string; notice_version: string; requires: string[]
   available: boolean }
@@ -22,6 +23,7 @@ const SHOWN = ["health_data_storage", "personalized_ai", "conversation_memory", 
 export function SettingsPage({ user }: { user: User }) {
   const qc = useQueryClient()
   const { theme, setTheme } = useTheme()
+  const { view, setView, largeText, setLargeText } = usePrefs()
   const purposes = useQuery({ queryKey: ["purposes"], queryFn: () => api<{ purposes: Purpose[] }>("GET", "/consents/purposes") })
   const mine = useQuery({ queryKey: ["my-consents"], queryFn: () => api<MyConsents>("GET", "/me/consents") })
   const [error, setError] = React.useState<string | null>(null)
@@ -61,7 +63,7 @@ export function SettingsPage({ user }: { user: User }) {
           {error && <p className="rounded-lg bg-caution p-3 text-sm text-caution-foreground" role="alert">{error}</p>}
         </div>
         <Card>
-          <CardHeader><CardTitle>Appearance</CardTitle><CardDescription>Applies on this device.</CardDescription></CardHeader>
+          <CardHeader><CardTitle>Display</CardTitle><CardDescription>Theme, view and text size. Saved on this device only.</CardDescription></CardHeader>
           <CardContent>
             <fieldset className="flex flex-wrap gap-2">
               <legend className="sr-only">Theme</legend>
@@ -70,6 +72,21 @@ export function SettingsPage({ user }: { user: User }) {
                   aria-pressed={theme === t} onClick={() => setTheme(t)}>{t}</Button>
               ))}
             </fieldset>
+            <fieldset className="mt-5 flex flex-col gap-2">
+              <legend className="text-sm font-semibold">How results are shown</legend>
+              <p className="text-xs text-muted-foreground">Both views show the same information. Detailed view opens method notes
+                and the table behind every chart by default.</p>
+              <div className="flex flex-wrap gap-2">
+                {(["simple", "detailed"] as ViewMode[]).map((v) => (
+                  <Button key={v} variant={view === v ? "default" : "outline"} className="min-h-11 capitalize"
+                    aria-pressed={view === v} onClick={() => setView(v)}>{v} view</Button>))}
+              </div>
+            </fieldset>
+            <div className="mt-5 flex items-center justify-between gap-4">
+              <div><Label htmlFor="large-text" className="text-sm font-semibold">Larger text</Label>
+                <p id="large-text-d" className="text-xs text-muted-foreground">Increases the text size on every page.</p></div>
+              <Switch id="large-text" aria-describedby="large-text-d" checked={largeText} onCheckedChange={setLargeText} />
+            </div>
           </CardContent>
         </Card>
         <Card>

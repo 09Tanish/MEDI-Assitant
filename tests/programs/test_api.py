@@ -669,5 +669,5 @@ def test_no_llm_and_no_values_in_logs(app, demo, caplog, monkeypatch):
 
 
 def test_programs_page_served(api):
-    r = api.client.get("/programs")
+    r = api.client.get("/classic/programs")
     assert r.status_code == 200 and b"programs.js" in r.data

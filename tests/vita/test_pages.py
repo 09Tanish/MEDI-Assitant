@@ -9,7 +9,13 @@ import pytest
 from preventvital.core.security import CSP
 
 
-@pytest.mark.parametrize("path,page", [("/vita", "vita"), ("/overview", "overview"), ("/settings", "settings")])
+SPA = [("/vita", "vita"), ("/overview", "overview"), ("/settings", "settings"), ("/labs", "labs"),
+       ("/trends", "trends"), ("/health-profile", "health-profile"), ("/vital-score", "vital-score"),
+       ("/risks", "risks"), ("/programs", "programs"), ("/knowledge", "knowledge"), ("/review", "review"),
+       ("/validation", "validation"), ("/research", "research"), ("/knowledge/admin", "knowledge-admin")]
+
+
+@pytest.mark.parametrize("path,page", SPA)
 def test_spa_pages_are_served_with_the_unchanged_csp(api, path, page):
     r = api.get(path)
     assert r.status_code == 200
@@ -24,7 +30,7 @@ def test_spa_pages_are_served_with_the_unchanged_csp(api, path, page):
     # no inline scripts, inline event handlers or inline style attributes
     assert not re.search(r"<script(?![^>]*\bsrc=)[^>]*>", html)
     assert not re.search(r"\son[a-z]+=", html) and "style=" not in html
-    assert api.get("/labs").headers["Content-Security-Policy"] == CSP  # other pages unchanged
+    assert api.get("/classic/labs").headers["Content-Security-Policy"] == CSP  # other pages unchanged
 
 
 def test_spa_bundle_is_built_and_linked(api):
@@ -48,6 +54,31 @@ def test_built_assets_contain_no_inline_style_or_eval():
                                   "/validation", "/review", "/knowledge/admin"])
 def test_existing_pages_still_work(api, path):
     assert api.get(path).status_code == 200
+
+
+# Phase 12: the earlier server-rendered pages stay available, unchanged, while the React replacements are adopted.
+CLASSIC = {"labs": "labs.js", "knowledge": "knowledge.js", "knowledge/admin": "knowledge_admin.js",
+           "vital-score": "vital_score.js", "risks": "risk_insights.js", "programs": "programs.js",
+           "health-profile": "health_profile.js", "validation": "validation.js", "review": "review.js"}
+
+
+@pytest.mark.parametrize("name,script", sorted(CLASSIC.items()))
+def test_classic_pages_are_kept(api, name, script):
+    r = api.get(f"/classic/{name}")
+    assert r.status_code == 200 and script in r.get_data(as_text=True)
+    assert r.headers["Content-Security-Policy"] == CSP
+
+
+@pytest.mark.parametrize("path", ["/labs", "/knowledge", "/vital-score", "/health-profile", "/review"])
+def test_spa_pages_link_to_the_classic_page_without_javascript(api, path):
+    html = api.get(path).get_data(as_text=True)
+    assert f'href="/classic{path}"' in html and "112" in html
+
+
+def test_spa_pages_expose_no_personal_data_before_sign_in(api):
+    for path, _ in SPA:
+        html = api.get(path).get_data(as_text=True)
+        assert "@" not in html.replace("@import", "") and "mg/dL" not in html
 
 
 def test_anonymous_medibot_chat_still_works(api):

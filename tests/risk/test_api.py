@@ -309,5 +309,5 @@ def test_no_llm_and_no_content_logged(patient, app, caplog, monkeypatch):
 
 
 def test_page_served(api):
-    resp = api.client.get("/risks")
+    resp = api.client.get("/classic/risks")
     assert resp.status_code == 200 and b"risk_insights.js" in resp.data

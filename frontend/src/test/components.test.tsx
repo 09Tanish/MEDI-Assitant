@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { EmergencyPanel } from "@/components/vita/EmergencyPanel"
 import { CitationCard } from "@/components/vita/Citations"
 import { Composer, MAX_CHARS } from "@/components/vita/Composer"
-import { navFor, NAV } from "@/components/shell/nav"
+import { ALL_ITEMS, groupsFor, MOBILE_ITEMS, navFor, NAV } from "@/components/shell/nav"
 import { applyTheme, storedTheme } from "@/lib/theme"
 import type { Citation, EmergencyInfo } from "@/lib/types"
 import { Logo, logoSupplied } from "@/brand/Logo"
@@ -66,13 +66,17 @@ describe("Composer", () => {
 })
 
 describe("navigation", () => {
-  it("lists the Phase 10 destinations and only shows staff pages to staff roles", () => {
-    expect(NAV.map((n) => n.label)).toEqual(["Overview", "VITA AI", "Lab reports", "Vital Score", "Risk insights",
-      "Health profile", "Preventive programs", "Medical knowledge", "Settings"])
+  it("lists the Phase 12 destinations and only shows staff pages to staff roles", () => {
+    expect(NAV.map((n) => n.label)).toEqual(["Home", "My Reports", "My Trends", "VITA AI", "Health Profile",
+      "Vital Score", "Risk Insights", "Preventive Programs", "Medical Knowledge", "Settings"])
+    // Reserved for Phase 22 and not shown in Phase 12.
+    for (const reserved of ["My Body", "My Journey", "My Doctor"]) expect(ALL_ITEMS.map((i) => i.label)).not.toContain(reserved)
     expect(navFor([])).toEqual([])
     expect(navFor(["user"])).toEqual([])
-    expect(navFor(["clinician"]).map((n) => n.key)).toEqual(["validation", "review"])
-    expect(navFor(["admin"]).map((n) => n.key)).toEqual(["validation", "review", "knowledge-admin"])
+    expect(navFor(["clinician"]).map((n) => n.key)).toEqual(["review", "validation", "knowledge-admin"])
+    expect(navFor(["admin"]).map((n) => n.key)).toEqual(["review", "validation", "research", "knowledge-admin"])
+    expect(groupsFor(["user"]).map((g) => g.key)).not.toContain("staff")
+    expect(MOBILE_ITEMS.length).toBeLessThanOrEqual(5)
   })
 })
 

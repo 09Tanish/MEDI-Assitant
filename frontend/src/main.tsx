@@ -4,9 +4,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { setNonce } from "get-nonce"
 import { App } from "./App"
 import { applyTheme, storedTheme, ThemeProvider } from "./lib/theme"
+import { applyLargeText, PrefsProvider, storedLargeText } from "./lib/prefs"
 import "./styles/index.css"
 
-applyTheme(storedTheme()) // before first paint of React content (no inline script: CSP script-src 'self')
+applyTheme(storedTheme())
+applyLargeText(storedLargeText()) // before first paint of React content (no inline script: CSP script-src 'self')
 
 const root = document.getElementById("root")!
 const page = root.dataset.page ?? "vita"
@@ -18,7 +20,7 @@ const qc = new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWin
 ReactDOM.createRoot(root).render(
   <React.StrictMode>
     <QueryClientProvider client={qc}>
-      <ThemeProvider><App page={page} /></ThemeProvider>
+      <ThemeProvider><PrefsProvider><App page={page} /></PrefsProvider></ThemeProvider>
     </QueryClientProvider>
   </React.StrictMode>,
 )
