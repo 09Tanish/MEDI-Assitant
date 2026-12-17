@@ -53,6 +53,16 @@ TRACKED = [
     "preventvital/assurance/registry.py",
     "preventvital/health/catalogue.py",
     "preventvital/health/calculations.py",
+    "preventvital/health/integration.py",       # Phase 10: clinical-input authorisation and own-record reads
+    "preventvital/vita/service.py",
+    "preventvital/vita/router.py",
+    "preventvital/vita/generation.py",
+    "preventvital/vita/context.py",
+    "preventvital/vita/conversations.py",
+    "preventvital/labs/files.py",               # Phase 10: photo uploads disabled
+    "preventvital/labs/textract.py",
+    "governance/vita_generation.json",
+    "frontend/src/components/vita/EmergencyPanel.tsx",
     "governance/intended_use.json",
     "governance/gates.json",
     "governance/capabilities.json",

@@ -53,15 +53,17 @@ because applying an eligibility rule is a clinical decision **[CLINICAL]**.
 ## Interface a future, approved implementation would use
 
 ```text
-integration.engine_inputs(session, user_id,
-    ConsumerContext("who_cvd_south_asia", mode="approved", configuration_id=<approved config>, configuration_version=n),
+integration.engine_inputs(session, cfg, user_id,
+    ClinicalRequest("who_cvd_south_asia", configuration_id=<id>, configuration_version=n, configuration_checksum=<sha256>),
     ["vital.systolic_bp", "derived.bmi", "lifestyle.tobacco_status", "history.diabetes", "history.cardiovascular",
      "history.cardiac_event"],
-    production=..., as_of=...)
+    as_of=...)
 ```
 
-* Without an approved configuration the call returns `status: refused` and no data. A demonstration configuration is
-  refused in production.
+* Today the call is always refused (`capability_not_implemented`). Since Phase 10 the caller cannot assert approval:
+  the server resolves the named configuration in the consumer's own registry and verifies approval, integrity, the
+  active version, the checksum, release gates and the inputs the configuration declares
+  (`docs/security/VITA_CONTEXT_AUTHORIZATION.md`). Production is read from server configuration, not from the caller.
 * Each input comes back as `available` (with value, unit, timestamp, source kind, method and verification flag) or as
   `missing`, `no_consent`, `pending_confirmation_only`, `declined`, `unsure`, `reported_present` or
   `reported_absent`.

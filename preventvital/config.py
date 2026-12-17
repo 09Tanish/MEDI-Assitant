@@ -57,8 +57,9 @@ class BaseConfig:
         "risk": (300, 60 * 60),                  # per user: risk insights, history, reproduce
         "programs": (600, 60 * 60),              # per user: recommendations, enrollments, activities, progress
         "programs_public": (120, 60),            # per client IP: public program catalogue
-        "health": (1200, 60 * 60),
-        "incident_report": (20, 60 * 60),         # per user: safety incident reports (Phase 9B)               # per user: vital signs, lifestyle, history, goals (PR 9)
+        "health": (1200, 60 * 60),               # per user: vital signs, lifestyle, history, goals (PR 9)
+        "incident_report": (20, 60 * 60),        # per user: safety incident reports (Phase 9B)
+        "vita": (240, 60 * 60),                  # per user: VITA messages, context and conversations (Phase 10)
     }
 
     # Account deletion grace period. 0 = erase immediately. [LEGAL] decision.
@@ -79,6 +80,10 @@ class BaseConfig:
     LAB_OCR_TIMEOUT_SECONDS = 60
     LAB_LOW_CONFIDENCE = 0.80                   # extraction confidence below this needs attention
     LAB_MAX_REPORTS_PER_USER = 500
+    # Phase 10 (§20, docs/clinical/LAB_PHOTO_INVESTIGATION.md): camera-photo formats (JPG, HEIC) are not supported
+    # for release. On synthetic simulated photos OCR lost decimal points and misread digits (tenfold errors), so
+    # photo uploads are refused unless explicitly enabled for evaluation outside production. PDF and PNG remain.
+    LAB_PHOTO_UPLOADS = False
     LAB_PROCESS_INLINE = True                   # extract during the upload request
 
     # Medical knowledge retrieval (PR 3). Retrieval/engineering settings only, not clinical values.
@@ -120,6 +125,12 @@ class BaseConfig:
     KNOWLEDGE_LLM_TIMEOUT_SECONDS = 30
     KNOWLEDGE_LLM_MAX_NEW_TOKENS = 220              # PR 8B: local provider output cap
 
+    # VITA (Phase 10). Stored conversations are deleted this many days after their last message. Engineering /
+    # privacy default, not a legal decision [LEGAL]. Generation is extractive unless a model is listed as approved
+    # in governance/vita_generation.json (none is).
+    VITA_CONVERSATION_RETENTION_DAYS = 90
+    VITA_MAX_MESSAGE_CHARS = 1000
+
     # Mail transport for password-reset messages: none | console | memory | smtp
     MAIL_TRANSPORT = "none"
     PUBLIC_BASE_URL = "http://127.0.0.1:5000"
@@ -144,6 +155,7 @@ class TestingConfig(BaseConfig):
     # Deterministic, offline embeddings for the test suite (not semantic; see knowledge/embeddings.py).
     KNOWLEDGE_EMBEDDING_BACKEND = "hashing"
     KNOWLEDGE_ALLOW_UNREVIEWED = False   # tests opt in explicitly
+    LAB_PHOTO_UPLOADS = True             # the extraction tests exercise the photo path; production refuses it
 
 
 class ProductionConfig(BaseConfig):
@@ -212,6 +224,8 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
         # Development/testing: next to the database file (git-ignored). Production must opt in explicitly.
         base = Path(db_path).parent if db_path else BASE_DIR / "database"
         cfg["LAB_STORAGE_DIR"] = str(base / "lab_files")
+    if os.environ.get("PREVENTVITAL_LAB_PHOTO_UPLOADS") in ("0", "1"):
+        cfg["LAB_PHOTO_UPLOADS"] = os.environ["PREVENTVITAL_LAB_PHOTO_UPLOADS"] == "1"
     _knowledge_config(cfg, db_path)
     if overrides:
         overrides = dict(overrides)
@@ -220,6 +234,7 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
         cfg.update(overrides)
     if cfg["ENV_NAME"] == "production":
         cfg["KNOWLEDGE_ALLOW_UNREVIEWED"] = False   # unreviewed content never reaches production answers
+        cfg["LAB_PHOTO_UPLOADS"] = False            # photo extraction is a documented release limitation
     validate_config(cfg)
     return cfg
 
@@ -271,5 +286,10 @@ def validate_config(cfg: dict) -> None:
         # PR 8B: measured on the frozen sets, small local models produced mostly unsupported drafts and at least one
         # wrong claim that passed lexical verification. Evaluation/development only until a model is reviewed.
         problems.append("PREVENTVITAL_LLM_PROVIDER=local is for evaluation only and is refused in production")
+    if cfg.get("KNOWLEDGE_VECTOR_STORE", "chroma-persistent") != "chroma-persistent":
+        # Phase 10 (docs/security/DEPENDENCY_ADVISORIES.md): CVE-2026-45829/-45833/-45830/-45831 affect the Chroma
+        # SERVER API and have no fixed release. Only the embedded store is allowed in production.
+        problems.append("PREVENTVITAL_KNOWLEDGE_VECTOR_STORE must be chroma-persistent in production: the Chroma "
+                        "server (chroma-http) has unfixed advisories")
     if problems:
         raise ConfigError("Unsafe production configuration: " + "; ".join(problems))

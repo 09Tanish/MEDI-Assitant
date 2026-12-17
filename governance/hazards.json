@@ -122,7 +122,7 @@
    "hazard": "A lab value, unit, decimal point or range is extracted wrongly",
    "hazardous_situation": "User sees an incorrect value attributed to their report",
    "harm": "Wrong self-management decisions or false reassurance",
-   "causes": "OCR noise, layout variation, unit ambiguity",
+   "causes": "OCR noise, layout variation, unit ambiguity; photographs (simulated photos produced lost decimal points and misread digits, Phase 10)",
    "capability": "lab_report_extraction",
    "existing_controls": [
     {
@@ -132,11 +132,16 @@
     {
      "control": "Synthetic challenge evaluation",
      "ref": "tools/evaluate_lab_challenge.py"
+    },
+    {
+     "control": "Photo uploads (JPG, HEIC) disabled; refused in production (Phase 10 photo investigation)",
+     "ref": "preventvital/labs/files.py"
     }
    ],
    "verification": [
     "tests/labs",
-    "tests/assurance/test_lab_challenge.py"
+    "tests/assurance/test_lab_challenge.py",
+    "tests/foundation/test_phase10_hardening.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -596,6 +601,140 @@
    ],
    "verification": [
     "tests/foundation"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-024",
+   "key": "vita_unauthorised_context",
+   "hazard": "VITA reads or shows health records the user did not authorise, or another user's records",
+   "hazardous_situation": "Personal data disclosed in an answer",
+   "harm": "Privacy harm; decisions based on someone else's data",
+   "causes": "Missing consent check; cross-user query; context gathered beyond the question's need",
+   "capability": "vita_personalization",
+   "existing_controls": [
+    {
+     "control": "personalized_ai consent plus group consents; owner-scoped reads; per-message switch",
+     "ref": "preventvital/health/integration.py"
+    },
+    {
+     "control": "Router limits record kinds to what the question needs",
+     "ref": "preventvital/vita/router.py"
+    }
+   ],
+   "verification": [
+    "tests/vita/test_vita.py",
+    "tests/health/test_integration.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-025",
+   "key": "vita_implied_clinical_judgement",
+   "hazard": "VITA implies a personal value is normal, abnormal, safe or dangerous, or reassures",
+   "hazardous_situation": "User relies on an assistant judgement that no clinician approved",
+   "harm": "False reassurance or unnecessary alarm",
+   "causes": "Generative wording; misleading presentation such as colour or arrows; missing-as-normal",
+   "capability": "vita_personalization",
+   "existing_controls": [
+    {
+     "control": "Extractive only, no approved generative model; values shown as recorded with a no-judgement notice",
+     "ref": "preventvital/vita/service.py"
+    },
+    {
+     "control": "Generation policy lists no approved model",
+     "ref": "governance/vita_generation.json"
+    }
+   ],
+   "verification": [
+    "tests/vita/test_vita.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-026",
+   "key": "forged_clinical_approval",
+   "hazard": "A caller obtains health inputs for a clinical engine by asserting an approval it does not have",
+   "hazardous_situation": "Unapproved clinical logic runs on personal data",
+   "harm": "Misleading assessment",
+   "causes": "Caller-supplied approval mode, configuration id or production flag trusted (Phase 9 interface)",
+   "capability": "vital_score",
+   "existing_controls": [
+    {
+     "control": "Server-side verification of consumer, stored active configuration, version, checksum, declared inputs and release gate",
+     "ref": "preventvital/health/integration.py"
+    }
+   ],
+   "verification": [
+    "tests/health/test_integration.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-027",
+   "key": "vita_conversation_retention",
+   "hazard": "Personal VITA conversations are stored without consent, kept past retention, or exposed",
+   "hazardous_situation": "Sensitive text held or disclosed contrary to the user's choice",
+   "harm": "Privacy harm",
+   "causes": "Storage without consent; no purge for inactive users; plaintext storage; text in audit logs or the knowledge index",
+   "capability": "vita_conversation_memory",
+   "existing_controls": [
+    {
+     "control": "Storage only with conversation_memory and health_data_storage consent; encrypted; withdrawal and erasure delete",
+     "ref": "preventvital/vita/conversations.py"
+    },
+    {
+     "control": "Retention purge for all users",
+     "ref": "preventvital/cli.py"
+    }
+   ],
+   "verification": [
+    "tests/vita/test_vita.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-028",
+   "key": "emergency_guidance_obscured",
+   "hazard": "Emergency guidance is hidden, delayed or visually weakened by the interface",
+   "hazardous_situation": "User does not see the instruction to call 112 or Tele-MANAS 14416",
+   "harm": "Delayed emergency care",
+   "causes": "Toasts, collapsed sections, animation, low contrast, emergency handled after retrieval",
+   "capability": "emergency_signposting",
+   "existing_controls": [
+    {
+     "control": "Emergency precheck before any routing or retrieval; expanded role=alert panel with tel: links; contrast checked",
+     "ref": "frontend/src/components/vita/EmergencyPanel.tsx"
+    }
+   ],
+   "verification": [
+    "tests/vita/test_vita.py",
+    "frontend/src/test/components.test.tsx"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",

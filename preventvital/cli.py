@@ -5,6 +5,7 @@ Operator commands:  flask --app app preventvital <command>
   revision            show the current migration revision
   create-admin        create the first administrator (password is prompted, never an argument)
   process-deletions   execute account deletion requests whose grace period has ended
+  purge-vita-conversations  delete VITA conversations past their retention date (schedule daily)
   rotate-encryption   re-encrypt health data and stored lab files with the first key in PREVENTVITAL_DATA_KEYS
   process-lab-reports run extraction for lab reports still waiting (when LAB_PROCESS_INLINE is off)
   generate-key        print a new random data encryption key
@@ -86,6 +87,16 @@ def process_deletions():
     click.echo(f"Processed {len(completed)} deletion request(s).")
 
 
+@group.command("purge-vita-conversations")
+def purge_vita_conversations():
+    """Phase 10: enforce VITA_CONVERSATION_RETENTION_DAYS for every user, including users who never sign in again."""
+    from .vita.conversations import purge_expired
+    with independent_session() as s:
+        n = purge_expired(s)
+    audit.record("vita.conversations.purged", details={"count": n, "reason": "retention"})
+    click.echo(f"Deleted {n} expired VITA conversation(s).")
+
+
 def rotate_encryption() -> int:
     """Re-encrypt every encrypted column with the current primary key."""
     count = 0
@@ -134,7 +145,8 @@ def rotate_lab_encryption() -> dict:
                 counts["rows"] += 1
         from .assurance.models import ENCRYPTED_COLUMNS as ASSURANCE_ENCRYPTED  # Phase 9B: incident reports
         from .health.models import ENCRYPTED_COLUMNS  # PR 9: vital signs, lifestyle, history, goals
-        for model, attrs in {**ENCRYPTED_COLUMNS, **ASSURANCE_ENCRYPTED}.items():
+        from .vita.models import ENCRYPTED_COLUMNS as VITA_ENCRYPTED  # Phase 10: conversations
+        for model, attrs in {**ENCRYPTED_COLUMNS, **ASSURANCE_ENCRYPTED, **VITA_ENCRYPTED}.items():
             for row in s.scalars(select(model)):
                 for attr in attrs:
                     if getattr(row, attr) is not None:

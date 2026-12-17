@@ -172,6 +172,11 @@ Completeness distinguishes these states:
 
 ## Clinical integration interface
 
+> **Superseded in Phase 10.** The interface below trusted a caller-supplied `mode="approved"`. It was replaced by
+> `engine_inputs(session, cfg, user_id, ClinicalRequest(...), requested_ids)`, which verifies the configuration on
+> the server, and a separate consent-gated `own_records` path for VITA. See
+> `docs/security/VITA_CONTEXT_AUTHORIZATION.md`. The text below records the PR 9 design.
+
 `integration.engine_inputs(session, user_id, ConsumerContext(consumer, mode, configuration_id), requested_ids,
 production=…, as_of=…)` is the only way a scoring, risk, program or assistant component can read this data.
 

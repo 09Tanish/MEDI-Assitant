@@ -57,10 +57,13 @@
       <div class="card-body">
         <h2 class="h6">Upload a report</h2>
         <form id="uploadForm" class="d-flex gap-2 flex-wrap">
-          <input id="fileInput" type="file" class="form-control w-auto" accept=".pdf,.jpg,.jpeg,.png,.heic,application/pdf,image/jpeg,image/png,image/heic" required>
+          <input id="fileInput" type="file" class="form-control w-auto" accept="{% if photo_uploads %}.pdf,.jpg,.jpeg,.png,.heic,application/pdf,image/jpeg,image/png,image/heic{% else %}.pdf,.png,application/pdf,image/png{% endif %}" required>
           <button class="btn btn-primary" type="submit">Upload</button>
         </form>
-        <div class="form-text">PDF, JPG, PNG or HEIC, up to 20 MB. Processing happens on this server.</div>
+        {% if photo_uploads %}<div class="form-text">PDF, JPG, PNG or HEIC, up to 20 MB. Processing happens on this server.
+          Photo reading is enabled for evaluation only and is not reliable: check every value.</div>
+        {% else %}<div class="form-text">PDF or PNG, up to 20 MB. Processing happens on this server. Photos of reports
+          (JPG, HEIC) are not supported yet: ask your laboratory for the PDF.</div>{% endif %}
       </div>
     </div>
     <div class="card mb-3">

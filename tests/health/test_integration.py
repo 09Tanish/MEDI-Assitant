@@ -1,18 +1,23 @@
-"""The clinical integration interface (PR 9): only approved configurations get data; missing is never normal."""
+"""The clinical integration interface. Phase 10: approval is verified on the server, never taken from the caller;
+reading a user's own records (VITA) is a separate, consent-gated path that needs no clinical configuration.
+Missing is never normal. Every value here is SYNTHETIC."""
 
 from __future__ import annotations
 
+import dataclasses
 from datetime import datetime, timezone
 
+import pytest
 from sqlalchemy import select
 
+from preventvital.core.errors import ApiError
 from preventvital.health import integration as hi
 from preventvital.models import AuditEvent, User
+from tests.score.conftest import demo_activate, set_production, store_config, synthetic
 
 from .conftest import H, bp, single, tracked
 
-APPROVED = hi.ConsumerContext("health_risk", "approved", "synthetic-approved-config", 1)
-DEMO = hi.ConsumerContext("vital_score", "demonstration", "synthetic-demo-config", 1)
+FORGED = hi.ClinicalRequest("health_risk", "synthetic-approved-config", 1, "0" * 64)
 
 
 def _uid(app, api):
@@ -21,84 +26,219 @@ def _uid(app, api):
         return s.scalar(select(User.id).where(User.email == email))
 
 
-def _inputs(app, api, ctx, ids, *, production=False):
+def _engine(app, api, req, ids, **kw):
+    uid = _uid(app, api)
+    ext = app.extensions["preventvital"]
+    with app.app_context(), ext.db.session_factory() as s:
+        return hi.engine_inputs(s, ext.cfg, uid, req, ids, **kw)
+
+
+def _own(app, api, ids, **kw):
     uid = _uid(app, api)
     with app.app_context(), app.extensions["preventvital"].db.session_factory() as s:
-        return hi.engine_inputs(s, uid, ctx, ids, production=production)
+        return hi.own_records(s, uid, ids, **kw)
 
 
-def test_unapproved_or_unknown_consumers_get_nothing(app, user):
+def _personal(api):
+    assert api.grant("personalized_ai").status_code in (200, 201)
+    return api
+
+
+def _active_score(app):
+    """The demonstration score configuration the score service would actually run (synthetic, non-production)."""
+    from preventvital.score import service
+    ext = app.extensions["preventvital"]
+    demo_activate(app)
+    with ext.db.session_factory() as s:
+        active, _ = service.active_config(s, ext.cfg)
+    assert active is not None
+    return active
+
+
+def _request(active, **changes):
+    req = hi.ClinicalRequest("vital_score", active.formula_id, active.version, active.checksum)
+    return dataclasses.replace(req, **changes)
+
+
+def _declare(monkeypatch, inputs):
+    """Simulate a FUTURE configuration schema that declares health inputs, by wrapping the real resolver."""
+    cap, real = hi.CLINICAL_CONSUMERS["vital_score"]
+
+    def resolver(s, cfg):
+        return [dataclasses.replace(a, config={**a.config, "health_inputs": inputs}) for a in real(s, cfg)]
+    monkeypatch.setitem(hi.CLINICAL_CONSUMERS, "vital_score", (cap, resolver))
+
+
+# ------------------------------------------------------------------------ forged / stale / unauthorised requests
+def test_forged_approval_context_gets_nothing(app, user):
+    """Claiming approval with an id that matches no stored, approved configuration is refused (§3 regression)."""
     user.post(f"{H}/vitals", bp())
-    for ctx in (hi.ConsumerContext("health_risk", "draft", "x"), hi.ConsumerContext("health_risk", "approved", None),
-                hi.ConsumerContext("someone_else", "approved", "x")):
-        out = _inputs(app, user, ctx, ["vital.systolic_bp"])
-        assert out["status"] == "refused" and out["inputs"] == {}
-    out = _inputs(app, user, DEMO, ["vital.systolic_bp"], production=True)
-    assert out["reason"] == "demonstration_configuration_refused_in_production" and out["inputs"] == {}
+    out = _engine(app, user, FORGED, ["vital.systolic_bp"])
+    assert out["status"] == "refused" and out["reason"] == "configuration_not_found" and out["inputs"] == {}
+    # the old interface trusted mode="approved"; it no longer exists
+    assert not hasattr(hi, "ConsumerContext")
+    assert "mode" not in {f.name for f in dataclasses.fields(hi.ClinicalRequest)}
 
 
-def test_approved_consumer_gets_latest_confirmed_value_with_provenance(app, user):
+def test_stored_but_unapproved_configuration_is_refused(app, user):
+    store_config(app, synthetic(formula_id="synthetic-draft-only"))  # draft, never approved or activated
+    out = _engine(app, user, hi.ClinicalRequest("vital_score", "synthetic-draft-only", 1, "x"), ["vital.weight"])
+    assert out["reason"] == "configuration_not_active" and out["inputs"] == {}
+
+
+def test_stale_version_and_checksum_mismatch_are_refused(app, user):
+    active = _active_score(app)
+    out = _engine(app, user, _request(active, configuration_version=active.version + 1), ["vital.weight"])
+    assert out["reason"] == "stale_configuration_version"
+    out = _engine(app, user, _request(active, configuration_checksum="f" * 64), ["vital.weight"])
+    assert out["reason"] == "configuration_checksum_mismatch"
+
+
+def test_configuration_of_another_consumer_is_not_accepted(app, user):
+    active = _active_score(app)
+    out = _engine(app, user, _request(active, consumer="health_risk"), ["vital.weight"])
+    assert out["reason"] == "configuration_not_found"
+
+
+def test_unauthorized_consumers_are_refused(app, user):
+    for consumer, reason in (("someone_else", "unauthorized_consumer"), ("", "unauthorized_consumer"),
+                             ("vita", "assistant_is_not_a_clinical_consumer"),
+                             ("who_cvd_south_asia", "capability_not_implemented")):
+        out = _engine(app, user, hi.ClinicalRequest(consumer, "x", 1, "x"), ["vital.weight"])
+        assert out["status"] == "refused" and out["reason"] == reason and out["inputs"] == {}
+    out = _engine(app, user, {"consumer": "vital_score", "mode": "approved"}, ["vital.weight"])
+    assert out["reason"] == "invalid_request"
+
+
+def test_current_configurations_declare_no_health_inputs(app, user):
+    """No configuration schema declares health inputs, so no engine can read vital signs yet [CLINICAL]."""
+    active = _active_score(app)
+    out = _engine(app, user, _request(active), ["vital.systolic_bp"])
+    assert out["reason"] == "inputs_not_declared_by_configuration"
+
+
+def test_production_is_derived_from_server_config_not_the_caller(app, user, monkeypatch):
+    active = _active_score(app)
+    _declare(monkeypatch, ["vital.weight"])
+    assert _engine(app, user, _request(active), ["vital.weight"])["status"] == "ok"
+    set_production(app, monkeypatch)  # demonstration configurations stop resolving; release gates apply
+    out = _engine(app, user, _request(active), ["vital.weight"])
+    assert out["status"] == "refused" and out["inputs"] == {}
+    assert out["reason"] in ("configuration_not_active", "release_gate:release_gate_not_passed")
+    with pytest.raises(TypeError):
+        _engine(app, user, _request(active), ["vital.weight"], production=False)
+
+
+def test_verified_request_reports_server_derived_mode(app, user, monkeypatch):
+    active = _active_score(app)
+    _declare(monkeypatch, ["vital.weight", "derived.bmi"])
+    out = _engine(app, user, _request(active), ["vital.weight"])
+    assert out["status"] == "ok" and out["mode"] == "demonstration"
+    assert out["verified"]["checksum"] == active.checksum and out["verified"]["production"] is False
+    assert _engine(app, user, _request(active), ["vital.systolic_bp"])["reason"] == \
+        "inputs_not_declared_by_configuration"
+
+
+def test_reads_and_refusals_are_audited(app, user, monkeypatch):
+    _engine(app, user, FORGED, ["vital.weight"])
+    active = _active_score(app)
+    _declare(monkeypatch, ["vital.weight"])
+    _engine(app, user, _request(active), ["vital.weight"])
+    with app.extensions["preventvital"].db.session_factory() as s:
+        events = {(a.action, (a.details or {}).get("reason")) for a in s.scalars(select(AuditEvent))}
+    assert ("health.inputs.refused", "configuration_not_found") in events
+    assert any(a == "health.inputs.read" for a, _ in events)
+
+
+def test_unknown_input_ids_are_rejected(app, user):
+    with pytest.raises(ApiError):
+        _engine(app, user, FORGED, ["vital.glucose"])
+    with pytest.raises(ApiError):
+        _personal(user)
+        _own(app, user, ["vital.glucose"])
+
+
+# ----------------------------------------------------------------------------- own records (display only)
+def test_own_records_need_personalisation_consent(app, user):
+    user.post(f"{H}/vitals", bp())
+    out = _own(app, user, ["vital.systolic_bp"])
+    assert out["status"] == "refused" and out["reason"] == "personalized_ai_consent_missing" and out["inputs"] == {}
+
+
+def test_own_records_need_no_clinical_configuration(app, user):
+    """Showing a user's own reading does not require an invented scoring configuration."""
+    _personal(user)
     user.post(f"{H}/vitals", bp(sys=130, dia=85, measured_at="2026-12-01T08:00:00+05:30"))
     user.post(f"{H}/vitals", bp(sys=126, dia=80, measured_at="2026-12-05T08:00:00+05:30"))
     user.post(f"{H}/vitals/import", {"device": {"name": "Synthetic"}, "readings": [
         bp(sys=150, dia=95, measured_at="2026-12-09T08:00:00+05:30")]})  # pending: must not be used
-    out = _inputs(app, user, APPROVED, ["vital.systolic_bp", "vital.weight", "derived.bmi"])
-    assert out["status"] == "ok"
+    out = _own(app, user, ["vital.systolic_bp", "vital.weight", "derived.bmi"])
+    assert out["status"] == "ok" and out["purpose"] == "own_records"
     sbp = out["inputs"]["vital.systolic_bp"]
-    assert sbp["value"] == "126" and sbp["source_kind"] == "self_reported" and sbp["independently_verified"] is False
+    assert sbp["value"] == "126" and sbp["unit"] == "mmHg" and sbp["source_kind"] == "self_reported"
+    assert sbp["confirmation_status"] == "user_confirmed" and sbp["verification_status"] == "not_verified"
+    assert sbp["independently_verified"] is False and sbp["limitations"] and sbp["method"] == "automated_upper_arm"
     assert out["inputs"]["vital.weight"] == {"status": "missing"}
     assert out["inputs"]["derived.bmi"] == {"status": "missing"}
     assert "must not be replaced" in out["missing_data_rule"]
 
 
-def test_pending_only_and_demo_outside_production(app, user):
+def test_pending_only_values_are_not_used(app, user):
+    _personal(user)
     user.post(f"{H}/vitals/import", {"device": {"name": "Synthetic"}, "readings": [single("weight", 70, "kg")]})
-    out = _inputs(app, user, DEMO, ["vital.weight"])
-    assert out["status"] == "ok" and out["inputs"]["vital.weight"] == {"status": "pending_confirmation_only"}
+    assert _own(app, user, ["vital.weight"])["inputs"]["vital.weight"] == {"status": "pending_confirmation_only"}
 
 
-def test_history_absence_is_user_reported_not_assumed(app, user):
+def test_history_is_user_reported_not_a_diagnosis(app, user):
+    _personal(user)
     user.post(f"{H}/history", {"category": "diabetes", "none_reported": True})
+    user.post(f"{H}/history", {"category": "hypertension", "details": {"year_diagnosed": 2020}})
     user.post(f"{H}/lifestyle", {"domain": "tobacco", "answers": {"status": "prefer_not_to_say"}})
-    out = _inputs(app, user, APPROVED, ["history.diabetes", "history.hypertension", "lifestyle.tobacco_status",
-                                        "family.premature_cvd_answer"])["inputs"]
+    out = _own(app, user, ["history.diabetes", "history.hypertension", "history.cardiovascular",
+                           "lifestyle.tobacco_status", "family.premature_cvd_answer"])["inputs"]
     assert out["history.diabetes"] == {"status": "reported_absent", "source_kind": "self_reported",
                                        "independently_verified": False}
-    assert out["history.hypertension"] == {"status": "missing"}
+    assert out["history.hypertension"]["status"] == "reported_present"
+    assert out["history.hypertension"]["verification_status"] == "user_reported_not_a_confirmed_diagnosis"
+    assert out["history.cardiovascular"] == {"status": "missing"}
     assert out["lifestyle.tobacco_status"] == {"status": "declined"}
     assert out["family.premature_cvd_answer"] == {"status": "missing"}
 
 
-def test_inputs_without_consent_are_reported_as_such(app, api):
-    tracked(api)  # no medical_history_storage consent
-    out = _inputs(app, api, APPROVED, ["history.diabetes", "vital.weight"])["inputs"]
+def test_inputs_without_group_consent_are_reported_as_such(app, api):
+    _personal(tracked(api))  # no medical_history_storage consent
+    out = _own(app, api, ["history.diabetes", "vital.weight"])["inputs"]
     assert out["history.diabetes"] == {"status": "no_consent"} and out["vital.weight"] == {"status": "missing"}
 
 
-def test_vita_needs_personalisation_consent_and_reads_are_audited(app, user):
-    out = _inputs(app, user, hi.ConsumerContext("vita", "approved", "synthetic"), ["vital.weight"])
-    assert out["status"] == "refused" and out["reason"] == "personalized_ai_consent_missing"
-    _inputs(app, user, APPROVED, ["vital.weight"])
-    with app.extensions["preventvital"].db.session_factory() as s:
-        actions = [a.action for a in s.scalars(select(AuditEvent))]
-    assert "health.inputs.refused" in actions and "health.inputs.read" in actions
-
-
-def test_unknown_input_ids_are_rejected(app, user):
-    import pytest
-
-    from preventvital.core.errors import ApiError
-    with pytest.raises(ApiError):
-        _inputs(app, user, APPROVED, ["vital.glucose"])
-
-
 def test_values_after_as_of_are_not_used(app, user):
+    _personal(user)
     user.post(f"{H}/vitals", bp(sys=126, dia=80, measured_at="2026-12-05T08:00:00+05:30"))
-    uid = _uid(app, user)
-    with app.app_context(), app.extensions["preventvital"].db.session_factory() as s:
-        out = hi.engine_inputs(s, uid, APPROVED, ["vital.systolic_bp"], production=False,
-                               as_of=datetime(2026, 12, 1, tzinfo=timezone.utc))
+    out = _own(app, user, ["vital.systolic_bp"], as_of=datetime(2026, 12, 1, tzinfo=timezone.utc))
     assert out["inputs"]["vital.systolic_bp"] == {"status": "missing"}
+
+
+def test_own_series_and_isolation(app, user, new_api):
+    _personal(user)
+    user.post(f"{H}/vitals", bp(sys=130, dia=85, measured_at="2026-12-01T08:00:00+05:30"))
+    user.post(f"{H}/vitals", bp(sys=126, dia=80, measured_at="2026-12-05T08:00:00+05:30"))
+    other = _personal(tracked(new_api(), history=True))
+    other.post(f"{H}/vitals", bp(sys=180, dia=110))
+    ext = app.extensions["preventvital"]
+    me, them = _uid(app, user), _uid(app, other)  # resolve outside the app context (requests share `g` inside it)
+    with app.app_context(), ext.db.session_factory() as s:
+        mine = hi.own_series(s, me, "blood_pressure")
+        theirs = hi.own_series(s, them, "blood_pressure")
+    assert [r["values"]["systolic"]["value"] for r in mine["readings"]] == ["126", "130"]
+    assert [r["values"]["systolic"]["value"] for r in theirs["readings"]] == ["180"]
+    assert mine["total_confirmed"] == 2
+
+
+def test_own_lab_results_need_lab_consent(app, user):
+    _personal(user)
+    ext, uid = app.extensions["preventvital"], _uid(app, user)
+    with app.app_context(), ext.db.session_factory() as s:
+        assert hi.own_lab_results(s, uid)["status"] == "no_consent"
 
 
 def test_who_readiness_lists_inputs_and_computes_no_risk(app, user):

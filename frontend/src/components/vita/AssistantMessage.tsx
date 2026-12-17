@@ -1,0 +1,212 @@
+import * as React from "react"
+import { AlertTriangle, Check, Copy, Info, Lock, RotateCcw, Sparkles } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import type { Block, PersonalItem, VitaResponse } from "@/lib/types"
+import { cn } from "@/lib/utils"
+import { CiteMark, CitationList } from "./Citations"
+import { EmergencyPanel } from "./EmergencyPanel"
+import { HistoryChart } from "./HistoryChart"
+import { MediBotBlocks } from "./MediBotBlocks"
+
+const VERIFY: Record<string, string> = {
+  not_verified: "Not clinically verified", clinician_recorded: "Recorded by a clinician",
+  copied_from_report_confirmed_by_user: "From your lab report, confirmed by you",
+  user_reported_not_a_confirmed_diagnosis: "Reported by you; not a confirmed diagnosis",
+}
+
+const MODE_LABEL: Record<string, string> = {
+  general_education: "General information", preventive_education: "Prevention information",
+  personal_explanation: "Your records", health_history: "Your history", profile_gaps: "Your profile",
+  unavailable_assessment: "Assessment status", emergency: "Emergency", refused: "Not answered",
+}
+
+export function plainText(r: VitaResponse): string {
+  const out: string[] = []
+  if (r.emergency) out.push(`Emergency: call ${r.emergency.call}. ${r.emergency.mental_health.name} ${r.emergency.mental_health.number}.`)
+  if (r.response?.blocks) for (const b of r.response.blocks) out.push([b.title, b.text, ...(b.items ?? [])].filter(Boolean).join("\n"))
+  for (const b of r.blocks) {
+    if (b.type === "notice") out.push(b.text)
+    else if (b.type === "answer") out.push(b.sentences.map((s) => s.text + (s.citations.length ? ` [${s.citations.join(",")}]` : "")).join(" "))
+    else if (b.type === "personal_values" || b.type === "history")
+      out.push(b.title + "\n" + b.items.map((i) => `${i.label}: ${i.value ?? "—"} ${i.unit ?? ""} (${i.date ?? "no date"})`).join("\n"))
+    else if (b.type === "assessment_status") out.push(`${b.title}: ${b.text}`)
+    else if (b.type === "profile_gaps") out.push(b.title + "\n" + b.items.map((i) => i.label).join("\n"))
+  }
+  for (const c of r.citations) out.push(`[${c.n}] ${c.title}${c.organization ? ", " + c.organization : ""}${c.source_url ? " " + c.source_url : ""}`)
+  return out.join("\n\n")
+}
+
+function Notice({ tone, text }: { tone: "info" | "warning"; text: string }) {
+  const warn = tone === "warning"
+  return (
+    <p className={cn("flex gap-2 rounded-lg p-3 text-sm", warn ? "bg-caution text-caution-foreground"
+      : "bg-info text-info-foreground")}>
+      {warn ? <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        : <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />}
+      <span>{text}</span>
+    </p>
+  )
+}
+
+function ValueRow({ i }: { i: PersonalItem }) {
+  return (
+    <li className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+      <div className="min-w-0">
+        <div className="font-medium">{i.label}</div>
+        <div className="text-xs text-muted-foreground">
+          {[i.date ? i.date.slice(0, 10) : "No date", i.source, VERIFY[i.verification_status] ?? i.verification_status]
+            .filter(Boolean).join(" · ")}
+        </div>
+        {i.reference_range_text && <div className="text-xs text-muted-foreground">
+          Laboratory's printed range: {i.reference_range_text}
+          {i.printed_flag_text ? ` · Printed flag: ${i.printed_flag_text}` : ""}</div>}
+      </div>
+      <div className="shrink-0 text-base font-semibold tabular-nums">
+        {i.comparator ?? ""}{i.value ?? "—"} <span className="text-sm font-normal text-muted-foreground">{i.unit}</span>
+      </div>
+    </li>
+  )
+}
+
+function BlockView({ b, idPrefix, openCite }: { b: Block; idPrefix: string; openCite: (n: number) => void }) {
+  switch (b.type) {
+    case "notice":
+      return <Notice tone={b.tone} text={b.text} />
+    case "answer":
+      return (
+        <div>
+          {b.title && <h3 className="mb-1 text-sm font-semibold">{b.title}</h3>}
+          {b.response?.blocks && !b.sentences.length ? <MediBotBlocks blocks={b.response.blocks} /> : (
+            <p className="text-[15px] leading-relaxed">
+              {b.sentences.map((s, i) => (
+                <span key={i}>{s.text}{s.citations.map((n) => <CiteMark key={n} n={n} idPrefix={idPrefix}
+                  onOpen={openCite} />)}{" "}</span>
+              ))}
+            </p>
+          )}
+          {b.notice && <p className="mt-2 text-xs text-muted-foreground">{b.notice}</p>}
+          {b.evidence_notes?.length ? (
+            <ul className="mt-2 list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+              {b.evidence_notes.map((n, i) => <li key={i}>{n}</li>)}
+            </ul>
+          ) : null}
+        </div>
+      )
+    case "personal_values":
+      return (
+        <section className="rounded-lg border bg-card p-3" aria-label={b.title}>
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-sm font-semibold">{b.title}</h3>
+            <a href={b.link} className="text-xs font-medium text-primary hover:underline">Open records</a>
+          </div>
+          <ul className="divide-y">{b.items.map((i, k) => <ValueRow key={k} i={i} />)}</ul>
+        </section>
+      )
+    case "history":
+      return (
+        <section className="rounded-lg border bg-card p-3" aria-label={b.title}>
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-sm font-semibold">{b.title}</h3>
+            <a href={b.link} className="text-xs font-medium text-primary hover:underline">Open records</a>
+          </div>
+          <p className="text-xs text-muted-foreground">{b.total_confirmed} confirmed reading(s)
+            {b.pending_confirmation ? `; ${b.pending_confirmation} awaiting your confirmation (not shown)` : ""}</p>
+          <HistoryChart items={b.items} />
+          {b.changes.length > 0 && (
+            <ul className="my-2 flex flex-col gap-1 text-sm">
+              {b.changes.map((c, k) => (
+                <li key={k} className="rounded-md bg-muted px-3 py-2">
+                  <span className="font-medium capitalize">{c.component === "value" ? "Change" : c.component}</span>:{" "}
+                  {c.from} → {c.to} {c.unit} (<span className="tabular-nums">{c.difference} {c.unit}</span>),{" "}
+                  {c.from_date?.slice(0, 10)} to {c.to_date?.slice(0, 10)}
+                </li>
+              ))}
+            </ul>
+          )}
+          <details className="mt-1">
+            <summary className="min-h-9 cursor-pointer py-2 text-xs font-medium text-primary">All readings (table)</summary>
+            <ul className="divide-y">{b.items.map((i, k) => <ValueRow key={k} i={i} />)}</ul>
+          </details>
+        </section>
+      )
+    case "assessment_status":
+      return (
+        <section className="rounded-lg border bg-card p-3" aria-label={b.title}>
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-sm font-semibold">{b.title}</h3>
+            <a href={b.link} className="text-xs font-medium text-primary hover:underline">Open page</a>
+          </div>
+          <p className="mt-1 text-sm">{b.text}</p>
+          {b.items.length > 0 && <dl className="mt-2 grid grid-cols-1 gap-1 text-xs sm:grid-cols-2">
+            {b.items.map((x, k) => <div key={k} className="rounded bg-muted px-2 py-1.5"><dt className="text-muted-foreground">
+              {x.label}</dt><dd className="font-medium break-words">{x.value.replace(/_/g, " ")}</dd></div>)}
+          </dl>}
+        </section>
+      )
+    case "profile_gaps":
+      return (
+        <section className="rounded-lg border bg-card p-3" aria-label={b.title}>
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-sm font-semibold">{b.title}</h3>
+            <a href={b.link} className="text-xs font-medium text-primary hover:underline">Add information</a>
+          </div>
+          <p className="text-xs text-muted-foreground">{b.recorded_count} of {b.item_count} items recorded. {b.note}</p>
+          {b.consents_missing.length > 0 && <p className="mt-1 text-xs">Not shown because consent is not given:{" "}
+            {b.consents_missing.join(", ").replace(/_/g, " ")}</p>}
+          <ul className="mt-2 flex flex-wrap gap-1.5">
+            {b.items.map((x, k) => <li key={k}><Badge variant="outline">{x.label}</Badge></li>)}
+          </ul>
+        </section>
+      )
+  }
+}
+
+export function AssistantMessage({ r, idPrefix, onRetry }: { r: VitaResponse; idPrefix: string; onRetry?: () => void }) {
+  const [openN, setOpenN] = React.useState<number | null>(null)
+  const [copied, setCopied] = React.useState(false)
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(plainText(r))
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1500)
+    } catch { /* clipboard unavailable */ }
+  }
+  return (
+    <article className="flex gap-3" aria-label="VITA response">
+      <span className="mt-1 hidden size-8 shrink-0 items-center justify-center rounded-full bg-brand-gradient text-white
+        sm:flex" aria-hidden="true"><Sparkles className="size-4" /></span>
+      <div className="min-w-0 flex-1">
+        {r.emergency && <EmergencyPanel info={r.emergency} response={r.response} />}
+        {!r.emergency && (
+          <div className="mb-2 flex flex-wrap items-center gap-1.5">
+            <Badge variant="secondary">{MODE_LABEL[r.mode] ?? r.mode}</Badge>
+            {r.personal_context_used && <Badge variant="outline" className="gap-1"><Lock className="size-3"
+              aria-hidden="true" />Used your records</Badge>}
+            {r.citations.length > 0 && <Badge variant="outline">Quoted from {r.citations.length} source
+              {r.citations.length > 1 ? "s" : ""}</Badge>}
+            {r.unreviewed && <Badge variant="outline">Includes unreviewed sources (development)</Badge>}
+          </div>
+        )}
+        {r.emergency_banner && <Notice tone="warning" text={r.emergency_banner} />}
+        {!r.emergency && r.response?.blocks && (
+          <div className="rounded-lg border bg-card p-3">
+            {r.response.title && <h3 className="mb-2 text-sm font-semibold">{r.response.title}</h3>}
+            <MediBotBlocks blocks={r.response.blocks} />
+          </div>
+        )}
+        <div className="flex flex-col gap-3">
+          {r.blocks.map((b, i) => <BlockView key={i} b={b} idPrefix={idPrefix} openCite={setOpenN} />)}
+        </div>
+        <CitationList citations={r.citations} idPrefix={idPrefix} openN={openN} setOpenN={setOpenN} />
+        <div className="mt-2 flex items-center gap-1 text-muted-foreground">
+          <Button variant="ghost" size="sm" className="min-h-9" onClick={copy} aria-label="Copy response">
+            {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}{copied ? "Copied" : "Copy"}
+          </Button>
+          {onRetry && <Button variant="ghost" size="sm" className="min-h-9" onClick={onRetry}>
+            <RotateCcw aria-hidden="true" />Ask again</Button>}
+        </div>
+      </div>
+    </article>
+  )
+}

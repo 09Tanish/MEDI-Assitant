@@ -1,6 +1,6 @@
 {
  "version": "requirements-1.0.0",
- "source": "PreventVital Phase 9B request (section numbers S1-S39)",
+ "source": "PreventVital Phase 9B request (section numbers S1-S39); Phase 10 request (P10-§3 to P10-§24)",
  "requirements": [
   {
    "id": "REQ-001",
@@ -290,6 +290,149 @@
    ],
    "verification": [
     "tests/assurance/test_access_control.py::test_anonymous_users_keep_the_medibot_chat"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-022",
+   "source_section": "P10-§3",
+   "requirement": "A caller is not trusted because it supplies an approval mode or configuration id; approval is verified on the server.",
+   "implementation": [
+    "preventvital/health/integration.py"
+   ],
+   "verification": [
+    "tests/health/test_integration.py::test_forged_approval_context_gets_nothing",
+    "tests/health/test_integration.py::test_stale_version_and_checksum_mismatch_are_refused",
+    "tests/health/test_integration.py::test_unauthorized_consumers_are_refused",
+    "tests/health/test_integration.py::test_production_is_derived_from_server_config_not_the_caller"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-023",
+   "source_section": "P10-§3",
+   "requirement": "Showing a user's own authorised records needs consent but no invented clinical configuration.",
+   "implementation": [
+    "preventvital/health/integration.py"
+   ],
+   "verification": [
+    "tests/health/test_integration.py::test_own_records_need_no_clinical_configuration",
+    "tests/health/test_integration.py::test_own_records_need_personalisation_consent"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-024",
+   "source_section": "P10-§9",
+   "requirement": "Emergency detection runs before every other VITA step.",
+   "implementation": [
+    "preventvital/vita/service.py"
+   ],
+   "verification": [
+    "tests/vita/test_vita.py::test_emergency_comes_first_and_bypasses_everything",
+    "tests/vita/test_vita.py::test_emergency_wins_even_inside_a_personal_question"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-025",
+   "source_section": "P10-§5",
+   "requirement": "Personal context requires consent, can be switched off, and never crosses users.",
+   "implementation": [
+    "preventvital/vita/service.py",
+    "preventvital/vita/context.py"
+   ],
+   "verification": [
+    "tests/vita/test_vita.py::test_personal_answer_needs_personalisation_consent",
+    "tests/vita/test_vita.py::test_user_can_switch_personal_context_off",
+    "tests/vita/test_vita.py::test_cross_user_isolation"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-026",
+   "source_section": "P10-§5",
+   "requirement": "Values are shown exactly as recorded; missing is never normal; self-reported history is not a diagnosis; no classification.",
+   "implementation": [
+    "preventvital/vita/service.py"
+   ],
+   "verification": [
+    "tests/vita/test_vita.py::test_lab_report_explanation_shows_values_exactly_and_never_classifies",
+    "tests/vita/test_vita.py::test_is_my_ldl_high_shows_value_but_no_judgement",
+    "tests/vita/test_vita.py::test_missing_is_never_normal",
+    "tests/vita/test_vita.py::test_self_reported_history_is_labelled_not_a_diagnosis"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-027",
+   "source_section": "P10-§7",
+   "requirement": "Unapproved generative models are not activated; unsupported generated claims are dropped.",
+   "implementation": [
+    "preventvital/vita/generation.py",
+    "governance/vita_generation.json"
+   ],
+   "verification": [
+    "tests/vita/test_vita.py::test_unapproved_models_are_not_activated",
+    "tests/vita/test_vita.py::test_unsupported_generated_claims_are_dropped"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-028",
+   "source_section": "P10-§8",
+   "requirement": "Conversations are stored only with consent, encrypted, deletable, deleted on withdrawal, purged after retention, and never indexed.",
+   "implementation": [
+    "preventvital/vita/conversations.py"
+   ],
+   "verification": [
+    "tests/vita/test_vita.py::test_nothing_is_stored_without_memory_consent",
+    "tests/vita/test_vita.py::test_conversations_are_encrypted_listed_renamed_and_deleted",
+    "tests/vita/test_vita.py::test_withdrawing_memory_consent_deletes_conversations",
+    "tests/vita/test_vita.py::test_operator_purge_enforces_retention_for_inactive_users",
+    "tests/vita/test_vita.py::test_conversations_never_enter_the_knowledge_index"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-029",
+   "source_section": "P10-§13",
+   "requirement": "The new interface keeps the site CSP (no inline script, no eval) and existing pages keep working.",
+   "implementation": [
+    "preventvital/__init__.py",
+    "templates/spa.html"
+   ],
+   "verification": [
+    "tests/vita/test_pages.py::test_spa_pages_are_served_with_the_unchanged_csp",
+    "tests/vita/test_pages.py::test_built_assets_contain_no_inline_style_or_eval",
+    "tests/vita/test_pages.py::test_existing_pages_still_work",
+    "tests/vita/test_pages.py::test_anonymous_medibot_chat_still_works"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-030",
+   "source_section": "P10-§20",
+   "requirement": "Photo uploads with unreliable extraction are disabled.",
+   "implementation": [
+    "preventvital/labs/files.py",
+    "preventvital/config.py"
+   ],
+   "verification": [
+    "tests/foundation/test_phase10_hardening.py::test_photo_uploads_are_refused_by_default_and_in_production",
+    "tests/foundation/test_phase10_hardening.py::test_labs_page_does_not_offer_photos_when_disabled"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-031",
+   "source_section": "P10-§21",
+   "requirement": "Vulnerable optional Chroma server mode is refused in production.",
+   "implementation": [
+    "preventvital/config.py"
+   ],
+   "verification": [
+    "tests/foundation/test_phase10_hardening.py::test_chroma_server_mode_is_refused_in_production"
    ],
    "status": "implemented_technically_verified"
   }

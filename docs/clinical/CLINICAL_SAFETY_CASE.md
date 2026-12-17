@@ -1,4 +1,4 @@
-# Clinical safety case (Phase 9B, draft)
+# Clinical safety case (Phase 9B, draft; updated in Phase 10)
 
 Status key: **[VERIFIED]** checked here · **[PROPOSED]** argument not yet supported by evidence · **[PENDING]**
 decision owed · **[UNAVAILABLE]** evidence absent · **[CLINICAL]/[LEGAL]**.
@@ -27,10 +27,11 @@ unacceptable clinical risk, and functions whose risk is not yet assessed cannot 
 | **G6** Personal health information is protected | Encryption at rest, role separation, consent, erasure, no report logging | `docs/security/PRIVACY_IMPACT_ASSESSMENT.md`, `SECURITY_VALIDATION_PLAN.md` | partly; external review **[UNAVAILABLE]** |
 | **G7** Problems in use are detected and acted on | Incident reporting with triage, hazard links, change control with regression | `docs/safety/INCIDENT_RESPONSE.md`, `docs/quality/CHANGE_CONTROL.md`; `tests/assurance/test_incidents.py`, `test_change_control.py` | **[VERIFIED]** mechanism; process owner **[PENDING]** |
 | **G8** Users understand the limits | Disclaimers, source labels, emergency wording | Usability study P-04 | **[UNAVAILABLE]** |
+| **G9** (Phase 10) VITA explains only the user's own authorised records, without judgement | Server-verified authorisation (approval context can no longer be forged); consent plus a per-message switch; extractive only (no generative model approved); values as recorded with provenance; missing never normal; emergency first; personal answers gated in production | `docs/security/VITA_CONTEXT_AUTHORIZATION.md`, `docs/evaluation/VITA_PERSONALIZATION_EVALUATION.md`; `tests/vita`, `tests/health/test_integration.py`; HAZ-024 to HAZ-028 | **[VERIFIED]** technically on synthetic data; clinical and usability review **[UNAVAILABLE]** |
 
 ## 3. Hazards [VERIFIED register; estimates UNAVAILABLE]
 
-23 hazards in `governance/hazards.json`, rendered in `docs/safety/HAZARD_REGISTER.md`. Each has causes, controls,
+28 hazards in `governance/hazards.json` (HAZ-024 to HAZ-028 added in Phase 10), rendered in `docs/safety/HAZARD_REGISTER.md`. Each has causes, controls,
 verification and a capability. **Severity, probability and residual risk are recorded as `not_estimated` /
 `not_evaluated`** because no clinician has estimated them; the registry validator rejects a numeric severity
 without a stated basis (`tests/assurance/test_registry.py::test_hazard_severity_cannot_be_invented_without_a_basis`).
@@ -40,8 +41,12 @@ without a stated basis (`tests/assurance/test_registry.py::test_hazard_severity_
 1. Every evaluation set was written by the developer. No independent, clinician-labelled set exists.
 2. Hindi and Telugu emergency coverage was 0% on the original chat path before Phase 9B; the fix is verified only on
    developer-written sentences.
-3. Phone photos of lab reports are refused (0/6 values extracted). Safe, but a usability gap.
-4. Two dependency advisories without fixes (chromadb, orjson) — `SECURITY_VALIDATION_PLAN.md`.
+3. Phone photos of lab reports are not supported. Phase 10 investigation (`LAB_PHOTO_INVESTIGATION.md`): a denoise
+   fix doubled recall on held-out simulated photos but tripled tenfold errors (lost decimal points), so it was
+   rejected and photo uploads were disabled. This is a usability gap and a release limitation.
+4. Two dependency advisories without fixes (chromadb, orjson): `docs/security/DEPENDENCY_ADVISORIES.md`. The
+   vulnerable Chroma server mode is refused in production.
+6. (Phase 10) The new interface and VITA have had no usability or human-factors study.
 5. No penetration test, no DPDP legal review, no clinical safety officer.
 
 ## 5. Conclusion today

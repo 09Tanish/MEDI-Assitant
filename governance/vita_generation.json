@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "purpose": "Which text-generation models VITA may use to phrase medical answers. VITA uses extractive answers (verbatim sentences from approved sources) unless a model is listed under approved_models. Approval requires a recorded clinical and safety review of measured generated-answer results; none has taken place.",
+  "default_mode": "extractive",
+  "approved_models": [],
+  "evaluated_not_approved": [
+    {
+      "provider": "local",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "evidence": "docs/evaluation/LLM_COMPARISON.md",
+      "finding": "Phase 9B v2 evaluation: 18 of 442 generated sentences fully supported by the cited evidence; pipeline relevant-citation 70/78 versus 72/78 extractive.",
+      "decision": "not_approved_for_production_medical_generation"
+    },
+    {
+      "provider": "local",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "evidence": "docs/evaluation/LLM_COMPARISON.md",
+      "finding": "Phase 9B v2 evaluation: 18 of 298 generated sentences fully supported by the cited evidence; pipeline relevant-citation 68/78 versus 72/78 extractive.",
+      "decision": "not_approved_for_production_medical_generation"
+    }
+  ],
+  "requirements_for_any_future_approval": [
+    "Every substantive sentence is verified against cited evidence by the existing claim verifier; unsupported sentences are dropped and the answer falls back to extractive text or abstains.",
+    "Citations, publication dates, population applicability, numbers, units, negation and limitations are preserved (measured on the frozen Phase 9B generated-answer set).",
+    "The user's personal values are never sent to the generator; personal values are shown by deterministic code only.",
+    "A named clinical reviewer and the safety-assessment gate approve the measured results [CLINICAL]."
+  ]
+}

@@ -28,6 +28,7 @@ import io
 import json
 import random
 import sys
+import zlib
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -126,7 +127,9 @@ def render(spec: dict) -> tuple[bytes, str]:
     if fmt == "pdf":
         return pdf, "x.pdf"
     if fmt == "photo_jpeg":
-        return _photo(pdf, hash(spec["id"]) & 0xFFFF), "x.jpg"
+        # zlib.crc32, not hash(): str hashes are randomised per process, which made the photo noise (and
+        # so the photo results) differ between runs before Phase 10.
+        return _photo(pdf, zlib.crc32(spec["id"].encode()) & 0xFFFF), "x.jpg"
     with pymupdf.open(stream=pdf, filetype="pdf") as doc:
         pix = doc[0].get_pixmap(dpi=150 if fmt == "scanned_pdf" else 200)
         img = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
@@ -154,7 +157,7 @@ def _n(v):
     return " ".join(str(v).split()).lower().replace(" ", "") if v not in (None, "") else None
 
 
-def evaluate() -> dict:
+def evaluate(specs: list[dict] | None = None, renderer=None) -> dict:
     from preventvital.config import load_config
     from preventvital.labs.catalogue import name_key
     from preventvital.labs.files import inspect_upload
@@ -165,8 +168,8 @@ def evaluate() -> dict:
     counts: dict[str, list[int]] = defaultdict(lambda: [0, 0])  # metric -> [correct, total]
     fmt_counts: dict[str, list[int]] = defaultdict(lambda: [0, 0])
     critical, files, extracted_total, spurious_total = [], {}, 0, 0
-    for spec in SPECS:
-        data, fname = render(spec)
+    for spec in (SPECS if specs is None else specs):
+        data, fname = (renderer or render)(spec)
         info = inspect_upload(data, fname, cfg)
         try:
             res = run_extraction(data, info.kind, cfg)

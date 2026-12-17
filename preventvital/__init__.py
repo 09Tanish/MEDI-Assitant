@@ -8,6 +8,7 @@ new account features live under /api/v1.
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 from dataclasses import dataclass
 
 from flask import Flask
@@ -46,7 +47,8 @@ def _register_pages(app: Flask) -> None:
     @app.get("/labs")
     def labs_page():
         # Static shell; all data is loaded by static/js/labs.js through the authenticated API.
-        return render_template("labs.html")
+        photos = bool(app.extensions["preventvital"].cfg.get("LAB_PHOTO_UPLOADS"))
+        return render_template("labs.html", photo_uploads=photos)
 
     @app.get("/knowledge")
     def knowledge_page():
@@ -88,6 +90,55 @@ def _register_pages(app: Flask) -> None:
         # Phase 9B: clinician review portal shell; every action is enforced by role in the API.
         return render_template("review.html")
 
+    # Phase 10: the React interface (frontend/, built into static/app). Same origin; every data call goes through
+    # the authenticated API with the existing session cookie and CSRF header. The bundle is loaded as external
+    # module scripts and stylesheets only (script-src 'self'); style-src adds a per-response nonce, see _spa.
+    spa_pages = {"/vita": ("vita", "VITA AI"), "/overview": ("overview", "Overview"), "/settings": ("settings",
+                                                                                                    "Settings")}
+
+    def _spa(page: str, title: str):
+        import secrets
+
+        from flask import make_response
+
+        from .core.security import CSP
+        nonce = secrets.token_urlsafe(18)
+        resp = make_response(render_template("spa.html", page=page, title=title, assets=spa_assets(app),
+                                             favicon=brand_favicon(app), style_nonce=nonce))
+        # The only CSP difference from every other page: a per-response nonce for the scroll-lock <style> element
+        # that the interface's dialogs and menus insert. Scripts stay 'self' only; no 'unsafe-inline' anywhere.
+        resp.headers["Content-Security-Policy"] = CSP.replace("style-src 'self'", f"style-src 'self' 'nonce-{nonce}'")
+        return resp
+
+    for path, (page, title) in spa_pages.items():
+        app.add_url_rule(path, f"spa_{page}", (lambda p=page, t=title: _spa(p, t)), methods=["GET"])
+
+
+def spa_assets(app: Flask) -> dict:
+    """Entry script and stylesheets from the Vite manifest (re-read when the build changes)."""
+    import json
+    manifest = Path(app.static_folder) / "app" / ".vite" / "manifest.json"
+    try:
+        mtime = manifest.stat().st_mtime
+    except OSError:
+        return {"js": None, "css": []}
+    cached = app.extensions.get("pv_spa_manifest")
+    if not cached or cached[0] != mtime:
+        entry = json.loads(manifest.read_text(encoding="utf-8")).get("index.html", {})
+        cached = (mtime, {"js": entry.get("file"), "css": list(entry.get("css", []))})
+        app.extensions["pv_spa_manifest"] = cached
+    return cached[1]
+
+
+def brand_favicon(app: Flask) -> str:
+    """The supplied PreventVital symbol once installed (frontend/scripts/brand-assets.mjs), else the existing icon."""
+    brand = Path(app.static_folder) / "brand"
+    for name in ("preventvital-favicon.png", "preventvital-symbol.svg", "preventvital-symbol.png",
+                 "preventvital-logo.svg"):
+        if (brand / name).exists():
+            return f"brand/{name}"
+    return "favicon.svg"
+
 
 def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None = None,
                     overrides: dict | None = None) -> PreventVital:
@@ -107,6 +158,7 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     from .programs import api as _programs_api  # noqa: F401  (programs, enrollment; deletion and erasure handlers)
     from .health import api as _health_api  # noqa: F401  (vital signs, lifestyle, history, goals; erasure handlers)
     from .assurance import api as _assurance_api  # noqa: F401  (Phase 9B: gates, incidents, review; erasure handler)
+    from .vita import api as _vita_api  # noqa: F401  (Phase 10: VITA messages, context, conversations; erasure)
     from .core.security import init_security
 
     db = Database(cfg["DATABASE_URL"])

@@ -1,0 +1,51 @@
+{
+  "source": "source.webp",
+  "source_sha256": "14d99b9f80b1bcf7c2abe18e0e7dedf8d904ba92aae92b3703fbda587b86b6e0",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "symbol_rows": [
+    187,
+    927
+  ],
+  "wordmark_rows": [
+    944,
+    1086
+  ],
+  "max_roundtrip_error_on_white": 4,
+  "outputs": {
+    "preventvital-logo.png": {
+      "size": [
+        446,
+        400
+      ],
+      "aspect_source": 1.1158,
+      "aspect_output": 1.115
+    },
+    "preventvital-symbol.png": {
+      "size": [
+        256,
+        256
+      ],
+      "aspect_source": 1.0,
+      "aspect_output": 1.0
+    },
+    "preventvital-wordmark.png": {
+      "size": [
+        593,
+        96
+      ],
+      "aspect_source": 6.1737,
+      "aspect_output": 6.1771
+    },
+    "preventvital-favicon.png": {
+      "size": [
+        64,
+        64
+      ],
+      "aspect_source": 1.0,
+      "aspect_output": 1.0
+    }
+  }
+}

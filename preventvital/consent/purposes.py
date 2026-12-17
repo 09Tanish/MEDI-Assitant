@@ -27,6 +27,9 @@ DRAFT = "0.1-draft"
 # The lab notice changed materially when lab processing was implemented (PR 2): earlier grants
 # (given while the feature was announced as unavailable) do not cover it.
 LAB_NOTICE_VERSION = "0.2-draft"
+# Phase 10: VITA now reads the user's own records and stores conversations; earlier grants (given for the announced,
+# unimplemented features) do not cover what is now implemented.
+VITA_NOTICE_VERSION = "0.2-draft"
 
 PURPOSES: dict[str, ConsentPurpose] = {p.key: p for p in (
     ConsentPurpose(
@@ -65,14 +68,20 @@ PURPOSES: dict[str, ConsentPurpose] = {p.key: p for p in (
         "is deleted.",
         requires=("health_data_storage",)),
     ConsentPurpose(
-        "personalized_ai", DRAFT, "Personalise VITA with my health information",
-        "VITA, the assistant, may use a minimal summary of your stored health information to tailor general "
-        "educational answers. VITA does not diagnose or prescribe.",
+        "personalized_ai", VITA_NOTICE_VERSION, "Let VITA show and explain my own health records",
+        "When you ask about your own records, VITA, the assistant, reads only what the question needs from the "
+        "information you have stored and allowed (measurements, confirmed lab results, lifestyle and history "
+        "answers) and shows it to you exactly as recorded, with its date and source. VITA does not decide whether a "
+        "value is normal, does not diagnose or prescribe, and never sends your values to the medical reference "
+        "search or to any external service. You can switch personal context off for any message.",
         requires=("health_data_storage",)),
     ConsentPurpose(
-        "conversation_memory", DRAFT, "Let VITA remember things I choose",
-        "VITA may keep notes from your conversations that you can see, edit and delete. Nothing sensitive "
-        "is saved without your confirmation.",
+        "conversation_memory", VITA_NOTICE_VERSION, "Save my VITA conversations",
+        "PreventVital will store your VITA conversations, encrypted, so you can return to them. Saved "
+        "conversations can include health information you typed or that VITA showed you. You can rename or delete "
+        "any conversation; conversations are deleted automatically after a period without use; if you withdraw "
+        "this consent, all of them are deleted. Conversations are never added to the medical reference library. "
+        "Without this consent VITA still answers, and nothing is saved.",
         requires=("health_data_storage",)),
     ConsentPurpose(
         "third_party_ai_processing", DRAFT, "Allow processing by an external AI provider",

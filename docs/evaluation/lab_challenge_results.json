@@ -449,5 +449,5 @@
   },
   "note": "Developer-written SYNTHETIC challenge reports (fictional values). Measures robustness to known failure modes only; not an estimate of real-world accuracy.",
   "label": "after_phase9b_parser_fixes_not_independent",
-  "label_note": "Measured after parser changes made in response to this same set: NOT an independent result."
+  "label_note": "Measured after parser changes made in response to this same set: NOT an independent result. Phase 10: photo noise is now seeded with zlib.crc32 (previously Python's per-process hash()), so photo results are reproducible; the production pipeline is unchanged."
 }

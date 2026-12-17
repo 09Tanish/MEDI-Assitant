@@ -43,6 +43,28 @@ jobs:
           HF_HUB_OFFLINE: "1"
         run: python -m pytest -q
 
+  frontend:
+    # Phase 10: React/TypeScript interface. Typecheck, component tests, colour-contrast check, production build, and
+    # a check that the committed bundle in static/app/ is exactly what this source builds (Flask serves it as-is).
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run contrast
+      - run: npm run build
+      - name: Committed bundle matches the source
+        run: git diff --exit-code --stat -- ../static/app && test -z "$(git status --porcelain -- ../static/app)"
+
   security:
     # Phase 9B: dependency vulnerability audit and static security analysis. Findings are reported, then reviewed
     # (docs/security/SECURITY_VALIDATION_PLAN.md); high-severity bandit findings fail the job.

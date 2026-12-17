@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ title }} – PreventVital</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="{{ url_for('static', filename=favicon) }}">
+  {% for css in assets.css %}<link rel="stylesheet" href="{{ url_for('static', filename='app/' + css) }}">
+  {% endfor %}
+  {% if assets.js %}<script type="module" src="{{ url_for('static', filename='app/' + assets.js) }}"></script>{% endif %}
+</head>
+<body>
+  <div id="root" data-page="{{ page }}" data-style-nonce="{{ style_nonce }}">
+    {% if not assets.js %}
+    <main>
+      <h1>{{ title }}</h1>
+      <p>The interface bundle has not been built. Run <code>npm ci &amp;&amp; npm run build</code> in
+        <code>frontend/</code>. The MediBot chatbot is available at <a href="/">the home page</a>.</p>
+      <p><strong>In an emergency call 112</strong> (Tele-MANAS mental-health helpline: 14416).</p>
+    </main>
+    {% endif %}
+  </div>
+  <noscript><p>PreventVital needs JavaScript for this page. In an emergency call 112.</p></noscript>
+</body>
+</html>
