@@ -170,6 +170,7 @@ MiniLM and ChromaDB were kept; no comparative evidence justified replacing them.
 | Inventory | baseline `121300a` collects 1,326 tests; Phase 18 collects **1,371** (+45, 0 removed) |
 | Full suite (default environment) | 1,363 passed, 2 failed, 6 skipped. The failures: `test_review_packages_cover_all_specialties_without_approvals` (expected package set did not include the two new Phase 18 packages; test updated, 65/65 in that file now pass) and `test_encrypted_at_rest` (pre-existing flaky test, audit A17; passed 5/5 on rerun) |
 | Skipped 6 | all environment-gated; run separately below |
+| CI | see the PR. One CI run of `55c7d8a` hit a second pre-existing flaky test (audit A18); the other run of the same commit passed |
 | PostgreSQL 16 (`PREVENTVITAL_TEST_POSTGRES_URL`) | 34 passed, 0 skipped (migrations to 0013, knowledge store, backup/restore, operations rehearsal) |
 | Real embeddings (`PREVENTVITAL_TEST_REAL_EMBEDDINGS=1`) | 3 passed |
 | Frontend | typecheck OK; 20/20 tests; contrast check OK; bundle rebuilt |
