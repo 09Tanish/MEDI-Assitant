@@ -11,7 +11,7 @@
   "preventvital/knowledge/cardiac_arrest.py": "b4897554b493060e2d5f7c89c0055aafcc4f6948a63249ce107283110cdea259",
   "preventvital/knowledge/retrieval.py": "5cc144d2daee3e1a12b4a3a693997c6c287f7534d3ec709feafe3ec58740fb79",
   "preventvital/knowledge/embeddings.py": "ea3f7268e57963e18e54e4fc1e9b9148c417f45cfbee0177d642d293d8881db5",
-  "preventvital/config.py": "33776a8a02525deee05cbf1536dd12d53df90f77fb042bb8242c05b6c6bdc7d3",
+  "preventvital/config.py": "644734945b22e3f0e7073375f0d65af30e9f06a32d8b43904f26bcc2080e6849",
   "preventvital/labs/parser.py": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078",
   "preventvital/labs/normalize.py": "d7be74f0bf2c38825d4ee4c14cf02f8a951b7b3ea3c34131f776b7972ddcb09d",
   "preventvital/labs/catalogue.py": "406a05bd77bccc03a836778bd43dd2b7eb602c038dba72ad6251a21109018d57",
@@ -23,7 +23,7 @@
   "preventvital/health/calculations.py": "32239e186487e5c4f9dac59ac7957471af0ce3b6ce97be3fa0378ae2f76e44b0",
   "preventvital/health/integration.py": "8cb02eecebedd6b2c30e122258836a3e7a61d5cc038b025757bb23c2566ba9f1",
   "preventvital/vita/service.py": "8d8ea8935bfae076792259d17ab7506dc7d233b29055ec7f21a42b7e04f5deb7",
-  "preventvital/vita/router.py": "e09242fa5381986fdcf2489a37f7e831c2ce0b991b70b0edeeadef038c9dbd16",
+  "preventvital/vita/router.py": "332226ae919abb3075fc71e99c5728cf0a1d307197835f0f1a48483f286bf398",
   "preventvital/vita/generation.py": "f781eee32094121ecb8b683dd899b206734f1d91a0e5267aa964e01bbc476ac4",
   "preventvital/vita/context.py": "b7f6c114b4e30f71e92cefd9f95c841a95dca79db09d21b76323209dc67badd8",
   "preventvital/vita/conversations.py": "ed0028567abbacbfeebd7c1969945c4563e98c418df4204c39678b3414b8232d",
@@ -31,13 +31,18 @@
   "preventvital/labs/textract.py": "9ec7c8f03c1f337f710126d8623beaa928c16e41ba13ac1bdba45d6468ef20c3",
   "governance/vita_generation.json": "ef19efbe112540663bc606b2fa8e1e2a7ee69860042baf53204f338c4344abb9",
   "frontend/src/components/vita/EmergencyPanel.tsx": "9f82123817b35caef5c7b5973da50be64b14109b4544165e44437ea5285116b3",
+  "preventvital/vita/tools.py": "b1a7207607ef0256ac4fcd2e928d0b2559ef9528281c4f3c43eb503c4e084d97",
+  "preventvital/vita/verify.py": "6de83af539153ffd00111449547590ecc57c8f503e9a9da78b546fba2ae2569a",
+  "preventvital/vita/orchestrator.py": "ea6d730511b5ce995829a45eec4e8efc9dcb5b772a80c411da39c6bc8a62a1d8",
+  "preventvital/vita/providers.py": "e193b20f50190722dedbfa82b6d3eff62c70480287dd2d0d39a50a0cd29174a9",
+  "evaluation/vita_tools/manifest.json": "0ee4ba566946242471551ce1fa2b4e53a0d16cb5445140d566aaf757605ba443",
   "governance/intended_use.json": "03cbec0f41893999a8a93f91f282d98987a29b166889a859ce2233c6ca30d822",
   "governance/gates.json": "9a5acf2dafca16ef8996d593dd19e407f8345e183ad0e7d37486f5d912f974d6",
-  "governance/capabilities.json": "e8c8f5696719d599858e9f342fb58e5a60893bff2ddfd671a7e23a7226918d09",
+  "governance/capabilities.json": "52c902d523487b65ba2f71425dcc66a5d91b454347405f125b68ceb8a4e18c9b",
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
-  "governance/hazards.json": "6c361affbd1f9d5eaa8a9a3a2ed93b67f6d058fc64628b7ebcef3657a3a680e2",
+  "governance/hazards.json": "24889ea615a8dbec31eda23b47bdadb854924d8411d56fd3e17f4b536e89081e",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "c5344f21ff7857c62ea7fbf4e32133b03ce120a2d1586d141b85f17dc21bf736",
+  "governance/requirements.json": "54f32a79f59416da060ec4328384062f2a421ed3384f08228fc126f5eabf82ef",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "26ad73dfcbc6ed85c25ae15b1694ee4113e708bfa494a5b77af0b8eac89a9dcb"
@@ -304,6 +309,74 @@
     "governance/requirements.json": {
      "previous": "e30fc55b3a3b41f101e98f52da66e31484bba93177cc866e2398631630475f9c",
      "new": "c5344f21ff7857c62ea7fbf4e32133b03ce120a2d1586d141b85f17dc21bf736"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-004",
+   "date": "2026-12-17",
+   "summary": "Phase 11: VITA read-only tool registry (14 tools reusing existing services; server-side authorisation by session user, consent, per-message switch, release gate and approved configuration; audited), provider-independent chat adapters (OpenAI-compatible, Anthropic, scripted), orchestrator with intent allowlists, call/round/time limits and deterministic fallback, fact and evidence sentence verification, router rule for questions about the user's own history/goals/lifestyle; production refuses any VITA LLM mode; capability vita_model_assisted_answers (not approved), REQ-032..040, HAZ-029..034. After the post-fix evaluation run: model reasoning (<thought> blocks, sentences about the user, tools or instructions) is removed or dropped before verification; provider base URLs limited to http(s).",
+   "rationale": "Phase 11 request sections 3-11. Model-drafted text is research-only, shown only after verification and never replaces the deterministic answer. Post-fix verifier and router changes follow the frozen initial evaluation findings (timestamps, lab units read as doses, printed ranges, unrouted own-record questions) and are reported separately.",
+   "regression_evidence": [
+    "tests/vita/test_tools.py",
+    "tests/vita/test_orchestrator.py",
+    "tests/vita (Phase 10 tests unchanged and passing)",
+    "evaluation/vita_tools/llm_eval_v1.json frozen before tuning",
+    "docs/evaluation/PHASE11_LLM_EVALUATION.md (initial and post-fix)",
+    "full suite, PostgreSQL and real-embedding evaluation before merge"
+   ],
+   "hazards": [
+    "HAZ-001",
+    "HAZ-005",
+    "HAZ-029",
+    "HAZ-030",
+    "HAZ-031",
+    "HAZ-032",
+    "HAZ-033",
+    "HAZ-034"
+   ],
+   "artifacts": {
+    "preventvital/config.py": {
+     "previous": "33776a8a02525deee05cbf1536dd12d53df90f77fb042bb8242c05b6c6bdc7d3",
+     "new": "644734945b22e3f0e7073375f0d65af30e9f06a32d8b43904f26bcc2080e6849"
+    },
+    "preventvital/vita/router.py": {
+     "previous": "e09242fa5381986fdcf2489a37f7e831c2ce0b991b70b0edeeadef038c9dbd16",
+     "new": "332226ae919abb3075fc71e99c5728cf0a1d307197835f0f1a48483f286bf398"
+    },
+    "preventvital/vita/tools.py": {
+     "previous": null,
+     "new": "b1a7207607ef0256ac4fcd2e928d0b2559ef9528281c4f3c43eb503c4e084d97"
+    },
+    "preventvital/vita/verify.py": {
+     "previous": null,
+     "new": "6de83af539153ffd00111449547590ecc57c8f503e9a9da78b546fba2ae2569a"
+    },
+    "preventvital/vita/orchestrator.py": {
+     "previous": null,
+     "new": "ea6d730511b5ce995829a45eec4e8efc9dcb5b772a80c411da39c6bc8a62a1d8"
+    },
+    "preventvital/vita/providers.py": {
+     "previous": null,
+     "new": "e193b20f50190722dedbfa82b6d3eff62c70480287dd2d0d39a50a0cd29174a9"
+    },
+    "evaluation/vita_tools/manifest.json": {
+     "previous": null,
+     "new": "0ee4ba566946242471551ce1fa2b4e53a0d16cb5445140d566aaf757605ba443"
+    },
+    "governance/capabilities.json": {
+     "previous": "e8c8f5696719d599858e9f342fb58e5a60893bff2ddfd671a7e23a7226918d09",
+     "new": "52c902d523487b65ba2f71425dcc66a5d91b454347405f125b68ceb8a4e18c9b"
+    },
+    "governance/hazards.json": {
+     "previous": "6c361affbd1f9d5eaa8a9a3a2ed93b67f6d058fc64628b7ebcef3657a3a680e2",
+     "new": "24889ea615a8dbec31eda23b47bdadb854924d8411d56fd3e17f4b536e89081e"
+    },
+    "governance/requirements.json": {
+     "previous": "c5344f21ff7857c62ea7fbf4e32133b03ce120a2d1586d141b85f17dc21bf736",
+     "new": "54f32a79f59416da060ec4328384062f2a421ed3384f08228fc126f5eabf82ef"
     }
    },
    "approval_status": "pending_review",

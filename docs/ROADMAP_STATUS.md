@@ -1,0 +1,21 @@
+# Implementation status against the master roadmap
+
+The **Master Roadmap V3.0 is frozen and is not stored or edited in this repository.** This file only records the
+implementation status of each delivered phase so reviewers can trace it. It does not change the roadmap's scope,
+order or wording.
+
+| Phase | Pull request (stacked) | Status | Main record |
+|---|---|---|---|
+| 0–1 Foundation | PR 1 | Delivered | `docs/architecture/PHASE0_AUDIT.md`, `PHASE1_FOUNDATION.md` |
+| 2 Lab report intelligence | PR 2 | Delivered | `docs/architecture/PHASE2_LAB_INTELLIGENCE.md` |
+| 3 Medical RAG | PR 3 | Delivered | `docs/architecture/PHASE3_MEDICAL_RAG.md` |
+| 4 Lab interpretation | PR 4 | Delivered (rules require clinical approval) | `docs/architecture/PHASE4_LAB_INTERPRETATION.md` |
+| 5 Vital Score | PR 5 | Delivered (no approved configuration) | `docs/architecture/PHASE5_VITAL_SCORE.md` |
+| 6 Health risk engine | PR 6 | Delivered (no approved rules) | `docs/architecture/PHASE6_HEALTH_RISK_ENGINE.md` |
+| 7 Preventive programs | PR 7 | Delivered (no approved programs) | `docs/architecture/PHASE7_PREVENTIVE_PROGRAMS.md` |
+| 8 / 8B Medical knowledge | PR 8 / PR 8B | Delivered | `docs/architecture/PHASE8_NCD_CARDIAC_KNOWLEDGE.md`, `PHASE8B_KNOWLEDGE_EXPANSION.md` |
+| 9 Health intelligence | PR 9 | Delivered | `docs/architecture/PHASE9_HEALTH_INTELLIGENCE.md` |
+| 9B Clinical validation | PR 9B | Delivered (assurance package; no clinical approvals) | `docs/architecture/PHASE9B_CLINICAL_VALIDATION.md` |
+| 10 Personalised VITA and design system | #12 | Delivered | `docs/architecture/PHASE10_PERSONALIZED_VITA.md` |
+| 11 VITA backend tools and LLM integration | #13 (this phase) | Delivered, awaiting review. Tools active; model-assisted answers research-only and not approved | `docs/architecture/PHASE11_VITA_TOOLS.md`, `docs/evaluation/PHASE11_LLM_EVALUATION.md` |
+| 12 onwards | — | **Not started**. Phase 12 waits for review of Phase 11 | — |

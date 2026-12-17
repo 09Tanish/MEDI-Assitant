@@ -43,6 +43,12 @@ _WHY_UNAVAILABLE = re.compile(r"\b(unavailable|not available|why|missing|can't|c
 _GAPS = re.compile(r"\b(missing|incomplete|gaps?|what else|not recorded|haven't recorded|complete|add|fill in)\b.{0,40}"
                    r"\b(profile|information|record|data|details)\b|\b(profile|record)\b.{0,30}\b(missing|incomplete|"
                    r"gaps?)\b", re.I)
+# Phase 11: "What medical history / health goals / lifestyle information have I recorded?" asks about the user's own
+# profile records, not general education.
+_RECORDS = re.compile(r"\b(medical history|health history|conditions?|health goals?|goals?|lifestyle|habits?|"
+                      r"smok\w*|tobacco|alcohol|diet|physical activity|exercise|sleep)\b", re.I)
+_RECORDED = re.compile(r"\b(recorded|entered|saved|set|added|listed|stored)\b", re.I)
+_ASKED_BY_USER = re.compile(r"\b(have|did) i\b", re.I)
 _PREVENT = re.compile(r"\b(prevent|prevention|preventive|lower (the |my |your )?risk|reduce (the |my |your )?risk|"
                       r"risk factors?|"
                       r"healthy (habits|lifestyle|diet|eating)|screening|lifestyle changes?|stay healthy)\b", re.I)
@@ -108,6 +114,9 @@ def route(question: str) -> Route:
                  "health_risk" if _RISK.search(q) else "preventive_programs")
         return Route("unavailable_assessment", assessment=which)
     if mine and _GAPS.search(q):
+        return Route("profile_gaps")
+    own_records = (mine or _ASKED_BY_USER.search(q)) and _RECORDS.search(q) and _RECORDED.search(q)
+    if own_records and not (_PREVENT.search(q) or vital_kind(q) or lab_tests_named(q) or _JUDGE.search(q)):
         return Route("profile_gaps")
     kind = vital_kind(q)
     tests = lab_tests_named(q)

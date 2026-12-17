@@ -25,6 +25,7 @@ import os
 import socket
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 from typing import Any, Callable
@@ -100,6 +101,9 @@ class OpenAICompatibleChat(ChatProvider):
         key = os.environ.get(self.key_env) if self.key_env else None
         if self.key_env and not key:
             return ChatTurn(error="provider_not_configured")
+        # http(s) only: never file:, ftp: or a custom scheme (the urlopen below relies on this)
+        if urllib.parse.urlsplit(self.base_url).scheme not in ("https", "http"):
+            return ChatTurn(error="provider_not_configured")
         payload = {"model": self.model, "messages": self._messages(system, messages), **self.extra}
         if "max_completion_tokens" not in payload and "max_tokens" not in payload:
             payload["max_completion_tokens"] = max_tokens
@@ -114,7 +118,7 @@ class OpenAICompatibleChat(ChatProvider):
         req = urllib.request.Request(f"{self.base_url}/chat/completions", data=json.dumps(payload).encode(),
                                      headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:  # noqa: S310 - configured URL only
+            with urllib.request.urlopen(req, timeout=self.timeout) as resp:  # nosec B310
                 data = json.loads(resp.read().decode())
         except urllib.error.HTTPError as exc:
             code = exc.code
@@ -125,8 +129,8 @@ class OpenAICompatibleChat(ChatProvider):
                     body = json.loads(exc.read().decode() or "{}").get("error") or {}
                 except (ValueError, OSError, AttributeError):
                     body = {}
-                if isinstance(body, dict) and (body.get("type") == "insufficient_quota"
-                                               or body.get("code") in ("insufficient_quota", "credit_balance_exhausted")):
+                quota = ("insufficient_quota", "credit_balance_exhausted")
+                if isinstance(body, dict) and (body.get("type") in quota or body.get("code") in quota):
                     err = "quota_exhausted"
             log.info("VITA provider %s HTTP %s", self.name, code)
             return ChatTurn(error=err, latency_ms=int((time.perf_counter() - started) * 1000))

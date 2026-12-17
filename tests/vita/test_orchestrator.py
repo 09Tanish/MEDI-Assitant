@@ -243,6 +243,65 @@ def test_fact_verifier_accepts_exact_values_and_rejects_rounding():
         "unsupported_date"
 
 
+
+def test_postfix_timestamps_units_and_printed_ranges():
+    """Post-fix rules (initial evaluation findings): exact fact timestamps, lab units and quoted ranges."""
+    bpf = {"T1.1": {"label": "Blood pressure", "value": "133/86", "components": {"systolic": "133", "diastolic": "86"},
+                    "unit": "mmHg", "date": "2026-12-03T02:30:00+00:00", "verification_status": "self_reported"}}
+    ok = verify.verify_fact_sentence("Your reading was 133/86 mmHg on 2026-12-03T02:30:00+00:00 [T1.1].", bpf)
+    assert ok.ok
+    # a timestamp the fact does not hold is still unsupported, even on the same day
+    assert verify.verify_fact_sentence("Your reading was 133/86 mmHg on 2026-12-03T09:45:00+00:00 [T1.1].",
+                                       bpf).reason == "unsupported_number"
+    lab = {"T1.1": {"label": "LDL cholesterol", "value": "138", "unit": "mg/dL", "date": "2026-03-12",
+                    "reference_range_as_printed": "< 100", "verification_status": "user_confirmed"}}
+    assert verify.verify_fact_sentence("Your LDL cholesterol was 138 mg/dL on 2026-03-12 [T1.1].", lab).ok
+    # a dose that is not the fact's own unit is still prohibited
+    assert verify.verify_fact_sentence("Take 138 mg of the medicine [T1.1].", lab).reason == "prohibited_content"
+    # a printed range may be quoted as a range, never as a value
+    assert verify.verify_fact_sentence("Your LDL cholesterol was 138 mg/dL; the printed reference range is < 100 "
+                                       "[T1.1].", lab).ok
+    assert verify.verify_fact_sentence("Your LDL cholesterol was 100 mg/dL [T1.1].", lab).reason == \
+        "unsupported_number"
+
+
+@pytest.mark.parametrize("draft", [
+    "<thought>The user wants the reading. I must cite [T1.1].</thought>Your latest recorded blood pressure was "
+    "126/80 mmHg on 2026-12-05 [T1.1].",
+    "The tool returned 126/80 mmHg [T1.1]. I should state it.</thought>Your latest recorded blood pressure was "
+    "126/80 mmHg on 2026-12-05 [T1.1].",
+    "Your latest recorded blood pressure was 126/80 mmHg on 2026-12-05 [T1.1]. <thinking>Now add the older one "
+    "130/85 mmHg [T1.2]",
+])
+def test_model_reasoning_is_never_shown(app, api, draft):
+    """Observed in the evaluation: gemma-4-31b-it writes <thought> blocks into its answer."""
+    two_readings(api)
+    p = ScriptedChat([call("get_vital_signs", {"kind": "blood_pressure"}), say(draft)])
+    r = _run(app, api, Q_BP, p)
+    g = next(b for b in r["blocks"] if b["type"] == "generated_answer")
+    shown = " ".join(x["text"] for x in g["sentences"])
+    assert shown == "Your latest recorded blood pressure was 126/80 mmHg on 2026-12-05."
+    assert r["assistant"]["dropped_sentences"].get("model_reasoning_removed") == 1
+    assert "thought" not in json.dumps(r).lower() and "I must" not in json.dumps(r)
+
+
+def test_sentences_about_the_conversation_are_dropped():
+    facts = {"T1.1": {"label": "Blood pressure", "value": "126/80", "unit": "mmHg", "date": "2026-12-05"}}
+    kept, dropped = verify.verify_draft("The tool returned 126/80 mmHg [T1.1]. I must not interpret it [T1.1]. "
+                                        "Your reading was 126/80 mmHg [T1.1].", {}, facts)
+    assert [k["text"] for k in kept] == ["Your reading was 126/80 mmHg."] and dropped == {"model_reasoning": 2}
+
+
+def test_postfix_router_sends_own_record_questions_to_profile_tools():
+    from preventvital.vita.router import route
+    for q in ("What medical history have I recorded?", "What health goals have I set?",
+              "What lifestyle information have I recorded?"):
+        assert route(q).mode == "profile_gaps"
+        assert {"get_medical_history", "get_health_goals", "get_lifestyle"} <= \
+            set(orchestrator.ALLOWLIST["profile_gaps"])
+    for q in ("How can I improve my sleep?", "How much exercise should I get?", "Should I quit smoking?"):
+        assert route(q).mode != "profile_gaps"
+
 # ----------------------------------------------------------------------------------------------- config
 def test_production_config_refuses_llm_modes(monkeypatch):
     monkeypatch.setenv("MEDIBOT_SECRET_KEY", "synthetic")
@@ -302,6 +361,13 @@ def test_openai_compatible_adapter_reports_exhausted_credit(monkeypatch):
     monkeypatch.setattr("urllib.request.urlopen", fake)
     p = providers.OpenAICompatibleChat("openai", "https://api.openai.test/v1", "m", "SYNTH_KEY", 5)
     assert p.complete("s", [{"role": "user", "content": "q"}], []).error == "quota_exhausted"
+
+
+def test_openai_compatible_adapter_refuses_non_http_urls(monkeypatch):
+    monkeypatch.setenv("PREVENTVITAL_TEST_KEY", "x")
+    for url in ("file:///etc/passwd", "ftp://example.test/v1", "gopher://x"):
+        p = providers.OpenAICompatibleChat("t", url, "m", "PREVENTVITAL_TEST_KEY", 5)
+        assert p.complete("s", [{"role": "user", "content": "hi"}], []).error == "provider_not_configured"
 
 
 def test_adapters_refuse_without_their_key(monkeypatch):

@@ -63,6 +63,11 @@ TRACKED = [
     "preventvital/labs/textract.py",
     "governance/vita_generation.json",
     "frontend/src/components/vita/EmergencyPanel.tsx",
+    "preventvital/vita/tools.py",               # Phase 11: tool registry, authorisation and audit
+    "preventvital/vita/verify.py",
+    "preventvital/vita/orchestrator.py",
+    "preventvital/vita/providers.py",
+    "evaluation/vita_tools/manifest.json",
     "governance/intended_use.json",
     "governance/gates.json",
     "governance/capabilities.json",

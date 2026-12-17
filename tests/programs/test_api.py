@@ -5,6 +5,8 @@ Synthetic data only."""
 
 from __future__ import annotations
 
+import re
+
 import pytest
 from sqlalchemy import select, text, update
 
@@ -573,6 +575,8 @@ def test_health_data_is_encrypted_at_rest(app, demo):
             for t in ("program_evaluations", "program_enrollments", "program_activity_records")
             for r in conn.execute(text(f"SELECT * FROM {t}")).all()
         )
+    # Stored timestamps ("...06:31:56.212897") can contain "6.1" by chance: remove them before the plaintext check.
+    raw = re.sub(r"\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(\.\d+)?|datetime\.datetime\([^)]*\)", "<time>", raw)
     for plain in ("My private goal", "secret note", DIABETES, "HbA1c", "6.1", 'eligible"', "blood sugar"):
         assert plain not in raw
 

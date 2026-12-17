@@ -83,6 +83,10 @@ def generation_policy(s: Session, cfg: dict, user_id: str | None, provider: prov
     env = cfg.get("ENV_NAME")
     if env == "production" and not approved:
         return Policy(False, "generation_model_not_approved", mode)
+    from ..assurance.gates import release_problem
+    gate = release_problem(s, cfg, "vita_model_assisted_answers")  # every required gate, in production
+    if gate:
+        return Policy(False, f"release_gate:{gate}", mode)
     if mode == "testing" and env != "testing":
         return Policy(False, "testing_mode_outside_tests", mode)
     attested = bool(cfg.get("VITA_RESEARCH_SYNTHETIC_DATA_ONLY"))

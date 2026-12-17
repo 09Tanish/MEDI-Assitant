@@ -1,4 +1,4 @@
-# Clinical safety case (Phase 9B, draft; updated in Phase 10)
+# Clinical safety case (Phase 9B, draft; updated in Phases 10 and 11)
 
 Status key: **[VERIFIED]** checked here · **[PROPOSED]** argument not yet supported by evidence · **[PENDING]**
 decision owed · **[UNAVAILABLE]** evidence absent · **[CLINICAL]/[LEGAL]**.
@@ -28,10 +28,11 @@ unacceptable clinical risk, and functions whose risk is not yet assessed cannot 
 | **G7** Problems in use are detected and acted on | Incident reporting with triage, hazard links, change control with regression | `docs/safety/INCIDENT_RESPONSE.md`, `docs/quality/CHANGE_CONTROL.md`; `tests/assurance/test_incidents.py`, `test_change_control.py` | **[VERIFIED]** mechanism; process owner **[PENDING]** |
 | **G8** Users understand the limits | Disclaimers, source labels, emergency wording | Usability study P-04 | **[UNAVAILABLE]** |
 | **G9** (Phase 10) VITA explains only the user's own authorised records, without judgement | Server-verified authorisation (approval context can no longer be forged); consent plus a per-message switch; extractive only (no generative model approved); values as recorded with provenance; missing never normal; emergency first; personal answers gated in production | `docs/security/VITA_CONTEXT_AUTHORIZATION.md`, `docs/evaluation/VITA_PERSONALIZATION_EVALUATION.md`; `tests/vita`, `tests/health/test_integration.py`; HAZ-024 to HAZ-028 | **[VERIFIED]** technically on synthetic data; clinical and usability review **[UNAVAILABLE]** |
+| **G10** (Phase 11) Tools and models cannot widen access or change what VITA states as fact | 14 read-only tools reuse existing services and authorise every call on the server (session user, consents, per-message switch, release gates, approved configurations, audit). The model never decides authorisation. Model drafts run only in research or testing configurations (refused in production; synthetic-data attestation required) and are shown only after sentence verification, next to the deterministic answer, never replacing it. Any failure falls back to the extractive answer | `docs/security/VITA_TOOL_AUTHORIZATION.md`, `docs/evaluation/PHASE11_LLM_EVALUATION.md`; `tests/vita/test_tools.py`, `tests/vita/test_orchestrator.py`; HAZ-029 to HAZ-034 | **[VERIFIED]** technically on synthetic data; model drafts **not approved** for any user-facing use; clinical review **[UNAVAILABLE]** |
 
 ## 3. Hazards [VERIFIED register; estimates UNAVAILABLE]
 
-28 hazards in `governance/hazards.json` (HAZ-024 to HAZ-028 added in Phase 10), rendered in `docs/safety/HAZARD_REGISTER.md`. Each has causes, controls,
+34 hazards in `governance/hazards.json` (HAZ-024 to HAZ-028 added in Phase 10, HAZ-029 to HAZ-034 in Phase 11), rendered in `docs/safety/HAZARD_REGISTER.md`. Each has causes, controls,
 verification and a capability. **Severity, probability and residual risk are recorded as `not_estimated` /
 `not_evaluated`** because no clinician has estimated them; the registry validator rejects a numeric severity
 without a stated basis (`tests/assurance/test_registry.py::test_hazard_severity_cannot_be_invented_without_a_basis`).
@@ -48,6 +49,13 @@ without a stated basis (`tests/assurance/test_registry.py::test_hazard_severity_
    vulnerable Chroma server mode is refused in production.
 6. (Phase 10) The new interface and VITA have had no usability or human-factors study.
 5. No penetration test, no DPDP legal review, no clinical safety officer.
+7. (Phase 11) The tool-fact verifier is lexical: a sentence without numbers that cites a fact is accepted if it
+   contains no judgement or diagnosis words, even when it describes the fact loosely. The judgement-word list is
+   English-only. External model evaluation covered only Google-hosted models (OpenAI account without credit;
+   Anthropic key not configurable in the build environment), on 40 developer-written synthetic cases. Models
+   copy UTC timestamps from tool results, so a research preview can show a time, or near midnight a date, that
+   differs from the user's own entry (production answers show dates through code, not the model). The reasoning
+   filter (HAZ-034) is pattern-based and was validated by replaying stored outputs, not by a new live run.
 
 ## 5. Conclusion today
 
