@@ -1,0 +1,75 @@
+# Known limitations of the R1 research MVP candidate (0.13.0, R1-rc.1)
+
+Every item here is a reason the candidate must not be presented as a clinical service. Items are grouped; each
+names where it is recorded in more detail.
+
+## Clinical and evidence
+
+1. **No clinical validation and no clinical approvals.** No lab interpretation rule, Vital Score configuration, risk
+   rule, preventive program or model has passed its release gate. In production these features report
+   `configuration_unavailable` (`docs/clinical/CLINICAL_SAFETY_CASE.md`).
+2. **Knowledge answers abstain in production** until an administrator reviews sources: the corpus (851 sources,
+   9,983 chunks) is imported `pending_review`.
+3. Every evaluation set (emergency, claim verification, lab challenge, VITA tools) was written by the developer.
+   There is no independent clinician-labelled set.
+4. Hazard severity, probability and acceptability are `not_estimated`: no clinical safety committee exists
+   (`docs/safety/HAZARD_REGISTER.md`).
+5. The 9 medical illustrations (CC BY 3.0, CC BY-SA 3.0 and public domain) are **not clinically reviewed**. They are
+   off in production and labelled "research material" elsewhere. Clinical review is Phase 18 work.
+6. Model-assisted VITA answers are research-only and are not available in production.
+
+## Product
+
+7. Phone photos of lab reports are not supported (refused in production). Scanned PDFs use Tesseract OCR with
+   English only.
+8. Hindi and Telugu: emergency detection was extended in Phase 9B, but only on developer-written sentences.
+   The interface is English only.
+9. No usability or human-factors study has been run (protocol defined in Phase 12, not executed).
+10. Trend views show changes in numbers only; they do not judge improvement or worsening.
+10a. **Account deletion has no page.** It works through the account API (`POST /api/v1/me/deletion-requests`, tested
+    end to end in the browser journey) but a user cannot start it from the interface. **Data export does not exist.**
+    The Settings page says so (corrected in the final verification; it previously pointed to account pages that do
+    not exist). Adding these pages is new work, not part of Phase 13.
+10b. Dosage refusal relies on deterministic patterns. A gap was found and fixed during final verification (S13-12);
+    other phrasings may still reach the general abstention instead of the explicit refusal. The abstention gives no
+    dose, but this is not proof that every dosage question is refused explicitly.
+
+## Accessibility (Phase 13 §13)
+
+11. Automated checks: axe-core 4.14.1 (WCAG 2.0/2.1/2.2 A and AA rules) reports 0 violations on all React pages for
+    a patient, an administrator and a signed-out visitor, at 1366 px light and 390 px dark with large text.
+    A scripted keyboard walkthrough of 11 pages found a skip link as the first stop on every page and a
+    visible focus indicator on every stop, after the fixes in this phase.
+12. **No screen-reader testing was possible** in this environment (no NVDA, JAWS, VoiceOver or TalkBack). No
+    testing by people who use assistive technology. Automated checks find only part of all accessibility problems;
+    **WCAG conformance is not claimed**.
+13. The `/classic/*` pages (kept for continuity) were checked for loading only. They were not re-audited.
+
+## Security and privacy
+
+14. Developer self-review only; no penetration test; no independent review (`docs/security/RELEASE_SECURITY_REVIEW.md`).
+15. **No DPDP Act legal review.** Retention periods, breach notification and grievance handling are unconfirmed. **[LEGAL]**
+16. chromadb and orjson: 8 advisories without fixes (chromadb: 2 Critical, 2 High; orjson: severity not published);
+    mitigated by the embedded-only configuration, **not resolved** (`docs/security/DEPENDENCY_ADVISORIES.md`).
+17. Rate limits are in memory, per process. The release must run one instance with one worker.
+18. The original MediBot `/api/chat` has no application rate limit (left unchanged by rule); platform limits needed.
+
+## Operations
+
+19. **Not deployed.** No hosting account, credentials or paid resources were available. The Render blueprint has
+    not been applied and its plan names were not checked against a live account.
+20. Backups and restores were tested on synthetic data locally and in a container, not on hosting infrastructure.
+    RPO and RTO are not agreed. No on-call rota or incident owner exists.
+21. Performance was measured on loopback with synthetic data and one worker (`PHASE13_INTEGRATION_DEPLOYMENT.md`
+    §8). Production latency and capacity are unknown. In production configuration, personal VITA answers are refused
+    until gates pass, so their measured times are those of the refusal path.
+22. The semantic embedding model is not in the default image; the container uses the hashing embedder. Retrieval
+    quality figures from Phase 8 used the semantic model.
+23. The container image is 1.76 GB (Tesseract, PostgreSQL client, scientific Python stack).
+
+## Process
+
+24. None of PRs #1–#15 has been reviewed or merged. The candidate is a stack of unreviewed changes.
+25. Phases 14–25 are named (14–17 independent clinical research; 18–25 advanced improvement, order 18, 20, 21, 23,
+    19, 22, 24, 25) but their detailed scope, and the content of releases R2–R4, are not supplied
+    (`docs/architecture/MASTER_PROJECT_ROADMAP.md`).

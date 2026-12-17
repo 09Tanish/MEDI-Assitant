@@ -80,6 +80,7 @@ def _register_pages(app: Flask) -> None:
     classic_of = {f"/{k}": f"/classic/{k}" for k in classic}
 
     def _spa(path: str, page: str, title: str):
+        policy = app.extensions["preventvital"].cfg["ILLUSTRATION_POLICY"]
         import secrets
 
         from flask import make_response
@@ -88,11 +89,22 @@ def _register_pages(app: Flask) -> None:
         nonce = secrets.token_urlsafe(18)
         resp = make_response(render_template("spa.html", page=page, title=title, assets=spa_assets(app),
                                              favicon=brand_favicon(app), style_nonce=nonce,
-                                             photo_uploads=_photos(), classic=classic_of.get(path)))
+                                             photo_uploads=_photos(), classic=classic_of.get(path),
+                                             illustration_policy=policy))
         # The only CSP difference from every other page: a per-response nonce for the scroll-lock <style> element
         # that the interface's dialogs and menus insert. Scripts stay 'self' only; no 'unsafe-inline' anywhere.
         resp.headers["Content-Security-Policy"] = CSP.replace("style-src 'self'", f"style-src 'self' 'nonce-{nonce}'")
         return resp
+
+    # Phase 13: unreviewed medical illustrations are research/demonstration material. With the policy "off" (the
+    # production default) the files are not served at all, not merely hidden by the interface.
+    @app.before_request
+    def _illustration_policy():
+        from flask import abort, request
+        if (request.path.startswith("/static/illustrations/")
+                and app.extensions["preventvital"].cfg["ILLUSTRATION_POLICY"] != "research_labelled"):
+            abort(404)
+        return None
 
     for path, (page, title) in spa_pages.items():
         app.add_url_rule(path, f"spa_{page.replace('-', '_')}", (lambda p=path, g=page, t=title: _spa(p, g, t)),
@@ -156,6 +168,8 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     app.extensions["preventvital"] = ext
     app.config["PREVENTVITAL_ENV"] = cfg["ENV_NAME"]
     init_security(app, cfg)
+    from .ops import init_ops
+    init_ops(app)   # Phase 13: /api/ready, safe database-failure responses, structured logs
     app.register_blueprint(bp)
     _register_pages(app)
     app.teardown_appcontext(close_session)

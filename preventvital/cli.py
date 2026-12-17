@@ -117,6 +117,25 @@ _LAB_ENCRYPTED = {
 }
 
 
+def rotation_targets() -> dict:
+    """Every model and encrypted column that `rotate-encryption` re-encrypts. A test compares this with every
+    EncryptedText/EncryptedJSON column in the schema, so a new encrypted column cannot be left on an old key."""
+    from .assurance.models import ENCRYPTED_COLUMNS as ASSURANCE_ENCRYPTED  # Phase 9B: incident reports
+    from .health.models import ENCRYPTED_COLUMNS as HEALTH_ENCRYPTED  # PR 9: vital signs, lifestyle, history, goals
+    from .interpretation.models import LabInterpretation
+    from .labs import models as lab_models
+    from .programs.models import ProgramActivityRecord, ProgramEnrollment, ProgramEvaluation
+    from .risk.models import RiskEvaluation
+    from .score.models import VitalScoreSnapshot
+    from .vita.models import ENCRYPTED_COLUMNS as VITA_ENCRYPTED  # Phase 10: conversations
+    targets = {UserProfile: ("display_name", "health_data")}
+    targets.update({getattr(lab_models, name): attrs for name, attrs in _LAB_ENCRYPTED.items()})
+    targets.update({m: ("record",) for m in (LabInterpretation, VitalScoreSnapshot, RiskEvaluation, ProgramEvaluation,
+                                             ProgramEnrollment, ProgramActivityRecord)})
+    targets.update({**HEALTH_ENCRYPTED, **ASSURANCE_ENCRYPTED, **VITA_ENCRYPTED})
+    return targets
+
+
 def rotate_lab_encryption() -> dict:
     """Re-encrypt lab report columns and stored files with the current primary key."""
     from .labs import models as lab_models
@@ -134,19 +153,9 @@ def rotate_lab_encryption() -> dict:
                 if name == "LabReport" and row.storage_key and store is not None and store.exists(row.storage_key):
                     store.rotate(row.storage_key)
                     counts["files"] += 1
-        from .interpretation.models import LabInterpretation
-        from .programs.models import ProgramActivityRecord, ProgramEnrollment, ProgramEvaluation
-        from .risk.models import RiskEvaluation
-        from .score.models import VitalScoreSnapshot
-        for model in (LabInterpretation, VitalScoreSnapshot, RiskEvaluation, ProgramEvaluation, ProgramEnrollment,
-                      ProgramActivityRecord):
-            for row in s.scalars(select(model)):
-                flag_modified(row, "record")
-                counts["rows"] += 1
-        from .assurance.models import ENCRYPTED_COLUMNS as ASSURANCE_ENCRYPTED  # Phase 9B: incident reports
-        from .health.models import ENCRYPTED_COLUMNS  # PR 9: vital signs, lifestyle, history, goals
-        from .vita.models import ENCRYPTED_COLUMNS as VITA_ENCRYPTED  # Phase 10: conversations
-        for model, attrs in {**ENCRYPTED_COLUMNS, **ASSURANCE_ENCRYPTED, **VITA_ENCRYPTED}.items():
+        for model, attrs in rotation_targets().items():
+            if model.__name__ in _LAB_ENCRYPTED or model.__name__ == "UserProfile":
+                continue  # lab tables done above (with their files); profiles by rotate_encryption()
             for row in s.scalars(select(model)):
                 for attr in attrs:
                     if getattr(row, attr) is not None:

@@ -1,5 +1,6 @@
 // My Trends (Phase 12): confirmed laboratory values per test (server-built, compatible series only), a laboratory
 // history table, and recorded vital-sign readings. No trend is labelled better or worse: no approved methodology exists.
+import { cn } from "@/lib/utils"
 import * as React from "react"
 import { useQuery } from "@tanstack/react-query"
 import { FlaskConical, HeartPulse } from "lucide-react"
@@ -52,7 +53,7 @@ function LabTrends() {
               {tests.map((t) => <option key={t.test_id} value={t.test_id}>{t.test_name} ({t.results})</option>)}</select></div>
           {tr.data && <AskVitaActions name={tr.data.test_name} />}
         </div>
-        <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start">
+        <div className={cn("grid min-w-0 gap-4 lg:items-start", chosen && illustrationFor(chosen) && "lg:grid-cols-[minmax(0,1fr)_16rem]")}>
           {tr.isLoading ? <Skeleton className="h-60" /> : tr.data ? <HistoricalTrendChart trend={tr.data} range={range} /> : <div />}
           {chosen && illustrationFor(chosen) && <MedicalIllustration id={illustrationFor(chosen)!} size="md" />}
         </div>

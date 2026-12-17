@@ -61,7 +61,9 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
     except KnowledgeBaseError as exc:
         log.error("Cannot start MediBot: %s", exc)
         raise
-    store = SessionStore(Database(db_path) if db_path else Database())
+    # Phase 13: containers keep the anonymous chat store on the data volume (MEDIBOT_DB_PATH), not in the image.
+    legacy_path = db_path or os.environ.get("MEDIBOT_DB_PATH")
+    store = SessionStore(Database(legacy_path) if legacy_path else Database())
     app.extensions["medibot"] = bot
     app.extensions["medibot_store"] = store
     # Accounts, consent, privacy and security (/api/v1). Anonymous chat below is unchanged.

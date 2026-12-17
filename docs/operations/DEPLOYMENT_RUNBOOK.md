@@ -1,0 +1,127 @@
+# Deployment runbook (Phase 13 release candidate)
+
+**Status on 2026-12-17: not deployed.** No hosting account, credentials or paid resources were available to this
+project, so **no live deployment was performed**. Everything below was built and tested in a local container
+against PostgreSQL 16 (§"What was verified"). Do not describe PreventVital as deployed or as in production use
+until an operator has done the steps in this file and recorded the results.
+
+PreventVital is a **research MVP**. A deployment must not be presented as a clinical service. Clinical capabilities
+stay unavailable in production until their release gates are approved (`docs/quality/R1_RELEASE_ACCEPTANCE.md`).
+
+## 1. What runs
+
+| Component | How it runs in the release candidate |
+|---|---|
+| Flask API, original MediBot chat and server-rendered pages | One container (`Dockerfile`), gunicorn (`deploy/gunicorn.conf.py`): 1 worker, 4 threads, 120 s timeout, 30 s graceful shutdown, worker recycled after 1000 ± 100 requests |
+| React frontend | Pre-built into `static/app` (CI checks the committed bundle matches the source). Served by Flask; no Node.js at run time |
+| Database | PostgreSQL 16 (managed). Migrations run at start (`deploy/entrypoint.sh` → `flask preventvital migrate`) unless `PREVENTVITAL_SKIP_MIGRATE=1` |
+| Report storage | Encrypted files on a **persistent disk** mounted at `/data` (`/data/lab_files`, mode 0700, files 0600). Never on the container's own disk |
+| Knowledge index | Embedded Chroma in `/data/knowledge_index` (`chroma-persistent`; production refuses `chroma-http`). Default embeddings: `hashing` (the semantic model is not in the image unless built with `WITH_SEMANTIC_EMBEDDINGS=1`) |
+| OCR | Tesseract 5.3.4 (`tesseract-ocr-eng`) in the image |
+| Legacy chat history | SQLite at `MEDIBOT_DB_PATH=/data/medibot_chat.db` |
+| Language models | **None.** Production refuses every model provider other than `none`, `VITA_LLM_MODE=research` and `MEDIBOT_USE_OLLAMA=1` (`preventvital/config.py`) |
+
+## 2. Required configuration (environment variables only)
+
+Secrets are set in the hosting provider's secret store. **Never commit them, and never put them in `render.yaml`.**
+
+| Variable | Secret? | Value |
+|---|---|---|
+| `PREVENTVITAL_ENV` | no | `production` (set in the image) |
+| `DATABASE_URL` | yes | PostgreSQL URL from the managed database |
+| `MEDIBOT_SECRET_KEY` | yes | 64+ random characters (`python -c "import secrets;print(secrets.token_urlsafe(64))"`) |
+| `PREVENTVITAL_DATA_KEYS` | yes | Comma-separated Fernet keys, newest first (`python -c "from cryptography.fernet import Fernet;print(Fernet.generate_key().decode())"`) |
+| `PREVENTVITAL_BACKUP_KEY` | yes | A **different** Fernet key, kept somewhere other than the data keys (see `BACKUP_AND_RECOVERY.md`) |
+| `PREVENTVITAL_LAB_STORAGE_DIR` | no | `/data/lab_files` (must be absolute; production refuses a relative path) |
+| `PREVENTVITAL_KNOWLEDGE_DIR` | no | `/data/knowledge_index` |
+| `MEDIBOT_DB_PATH` | no | `/data/medibot_chat.db` (set in the image) |
+| `PREVENTVITAL_TRUSTED_PROXY_COUNT` | no | `1` behind one HTTPS-terminating proxy (Render), so client IPs and HTTPS are read correctly |
+| `PREVENTVITAL_ILLUSTRATION_POLICY` | no | `off` (forced in production: the 9 illustrations are not clinically reviewed) |
+| `PREVENTVITAL_LOG_FORMAT` | no | `json` (set in the image) |
+| `WEB_CONCURRENCY`, `GUNICORN_TIMEOUT` | no | `1`, `120`. **Keep one worker**: login rate limits are held in memory per process |
+
+## 3. First deployment (Render, using `render.yaml`)
+
+`render.yaml` describes one web service (Docker, `starter` plan, 1 instance, 10 GB disk at `/data`,
+health check `/api/ready`) and one PostgreSQL 16 database (`basic-256mb`). Plan names and prices must be confirmed
+by the operator in Render's dashboard; they were not checked against a live account. **[SPEC]**
+
+1. Create the Blueprint from the repository. Render asks for the `sync: false` values: `PREVENTVITAL_DATA_KEYS`,
+   `PREVENTVITAL_BACKUP_KEY` and `PREVENTVITAL_PUBLIC_BASE_URL` (the service's public `https://` address). Render
+   generates `MEDIBOT_SECRET_KEY` itself (`generateValue: true`); `DATABASE_URL` comes from the database. (Corrected
+   at final verification: this step previously listed `MEDIBOT_SECRET_KEY` as operator-entered.)
+2. Store copies of the data keys and the backup key **outside Render** (two people, separate places). Losing the
+   data keys makes every stored report unreadable; there is no recovery.
+3. Deploy. The entrypoint runs migrations to revision `0012`, then starts gunicorn.
+4. Check: `curl https://<host>/api/ready` returns `{"status":"ready"}` with `database.revision` `0012`,
+   `encryption` `ok`, `report_storage` `ok`.
+5. Check headers: `curl -I https://<host>/overview` shows `Strict-Transport-Security`, `Content-Security-Policy`
+   (no `unsafe-inline` scripts), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`.
+6. Check `https://<host>/static/illustrations/heart.webp` returns 404.
+7. Load the knowledge corpus (administrator shell): `flask --app app preventvital knowledge import-corpus`. Every
+   source is imported `pending_review`, so production knowledge answers **abstain** until sources are reviewed.
+8. Create the first administrator: `flask --app app preventvital create-admin` (roles are never assignable through registration).
+9. Run a backup and a restore rehearsal (`BACKUP_AND_RECOVERY.md` §3) and record the result.
+10. Record the deployment in the change log with the image digest, the migration revision and the check results.
+
+## 4. Upgrades
+
+1. Take a backup and `verify` it (`BACKUP_AND_RECOVERY.md`).
+2. Deploy the new image. Migrations run at start. Every migration has a downgrade, tested on SQLite and PostgreSQL
+   (`tests/foundation/test_migrations.py`), but **roll back by restoring the backup**, not by downgrading a live
+   database with patient data.
+3. Check `/api/ready`. Readiness reports `migrations_pending` if the database is behind the code.
+
+## 5. Health endpoints
+
+| Endpoint | Meaning | Use |
+|---|---|---|
+| `GET /api/health` | The process answers | Container `HEALTHCHECK` (liveness) |
+| `GET /api/ready` | Database reachable at the code's migration revision; encryption keys work; report storage present, marked, private, writable, with free space, sampled files present and readable with the current keys | Load balancer / Render health check. 503 with a `code` when not ready |
+
+Readiness codes: `database_unreachable`, `migrations_pending`, `encryption_unavailable`, `storage_missing`,
+`storage_marker_missing` (new or wiped volume attached to an existing database), `storage_permissions_too_open`,
+`storage_unwritable`, `storage_low_space`, `stored_files_missing`, `data_key_mismatch`.
+
+## 6. Logging
+
+JSON lines to stdout: time, level, logger, message, request id, method, **route pattern**, status, duration. No query
+strings, bodies, report contents, names, emails or record IDs (`tests/integration/test_operations.py::test_access_log_and_json_format_hold_no_personal_data`).
+Retain platform logs for the shortest period that supports incident response. **[LEGAL]**
+
+## 7. What was verified (local container, 2026-12-17)
+
+* Image built from `Dockerfile` (Ubuntu 24.04, Python 3.12.3, Tesseract 5.3.4, pg_dump 16.16): 1.77 GB, runs as uid
+  10001, no build certificate left in the image.
+* Production mode on PostgreSQL 16: `/api/ready` ready at `0012`; security headers present; illustrations 404; JSON logs.
+* Restart keeps data and readiness. A fresh container on an **empty** volume against the same database: 503
+  `storage_marker_missing`. Started with a wrong data key: 503 `data_key_mismatch`.
+* PostgreSQL stopped: `/api/health` 200, `/api/ready` 503 `database_unreachable`, original MediBot chat still 200;
+  recovered when PostgreSQL restarted.
+* Backup, verify and restore rehearsal inside the container (`BACKUP_AND_RECOVERY.md` §5).
+
+**Not verified:** a real HTTPS certificate, Render's proxy and disk behaviour, a managed PostgreSQL service, network
+latency, more than one instance, and load beyond the measurements in `PHASE13_INTEGRATION_DEPLOYMENT.md` §8.
+
+## 8. What the repository owner or operator must provide (final verification, 2026-12-17)
+
+Nothing below exists yet; none of it was invented or provisioned in this work. A local container run is not a
+public deployment.
+
+| Item | Why | Who |
+|---|---|---|
+| Review and merge of PRs #1–#15, in order, with merge commits | The deployable code is on the PR #15 branch only | Repository owner |
+| A Render account (or another host) and approval of the cost of a paid web service with a persistent disk and a paid PostgreSQL 16 database | Report files must not live on an ephemeral disk; free databases expire | Owner (budget decision) |
+| Confirmation of plan names, prices and region in the provider's dashboard | `render.yaml` plan names were not checked against a live account **[SPEC]** | Operator |
+| `PREVENTVITAL_DATA_KEYS` and `PREVENTVITAL_BACKUP_KEY`, generated by the operator, with offline escrow held by two named people | Losing the data keys makes stored health data unrecoverable | Owner + operator **[LEGAL]** custody decision |
+| The public `https://` address (`PREVENTVITAL_PUBLIC_BASE_URL`) and, if used, a custom domain and its DNS | Links in e-mails and absolute URLs | Operator |
+| An outgoing e-mail service (SMTP) and `PREVENTVITAL_MAIL_TRANSPORT=smtp` with its settings, if account e-mails such as password reset are wanted | Production defaults to `none`: no e-mail is sent; not configured in `render.yaml` | Operator |
+| Rate limiting or a WAF in front of the anonymous `/api/chat` | S13-8: the original MediBot chat has no application limit | Operator |
+| A decision on backup schedule, off-platform storage, RPO and RTO | Not agreed (`BACKUP_AND_RECOVERY.md`) | Owner |
+| Security reviewer sign-off on S13-8, S13-10 (8 unfixed dependency advisories) | Release condition | Independent security reviewer |
+| DPDP legal review of notices, retention and breach handling | Notice wording is a draft **[LEGAL]** | Owner's legal adviser |
+| Clinical review before enabling any clinical capability or illustration | Release gates stay closed without it | Clinical safety lead and clinical reviewers |
+
+After deployment the operator should run §3 steps 4–10 and record: image digest, migration revision, readiness
+output, header check, a backup with `verify`, a restore rehearsal into a separate database, and a rollback drill
+(restore into a new database and point a new deployment at it).

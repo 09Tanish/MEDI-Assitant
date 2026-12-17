@@ -1,3 +1,6 @@
+> **Superseded in Phase 13** by `docs/architecture/MASTER_PROJECT_ROADMAP.md`, which records the complete roadmap as
+> supplied in the Phase 13 specification (phases 0–25, R1–R4). This file is kept unchanged below as the Phase 12 record.
+
 # Master Roadmap V3.0: record of what has been supplied
 
 The Master Roadmap V3.0 document itself is not in this repository. The Phase 12 specification asks for the agreed

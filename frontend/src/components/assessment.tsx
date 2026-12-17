@@ -75,7 +75,7 @@ export function References({ refs }: { refs?: Reference[] | null }) {
 export function SupportingTable({ rows, caption }: { rows?: SupportingObservation[]; caption: string }) {
   if (!rows?.length) return null
   return (
-    <div className="mt-2 overflow-x-auto">
+    <div className="mt-2 overflow-x-auto rounded-md" tabIndex={0} role="region" aria-label={caption}>
       <table className="w-full min-w-[28rem] text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead><tr className="border-b text-left text-xs text-muted-foreground">

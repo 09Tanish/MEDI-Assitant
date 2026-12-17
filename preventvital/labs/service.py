@@ -34,7 +34,7 @@ from ..core.db import utcnow
 from ..core.errors import ApiError
 from ..privacy.erasure import on_account_erasure
 from .catalogue import get_catalogue
-from .files import EncryptedFileStore, UploadRejected, inspect_upload
+from .files import EncryptedFileStore, StorageUnavailable, UploadRejected, inspect_upload
 from .models import LabExtractionJob, LabObservation, LabReport, LabRevision
 from .normalize import (REPORT_WARNINGS, WARNINGS, ObservationResult, blocking, cross_check, normalize,
                         report_warnings)
@@ -68,7 +68,7 @@ def file_store(cfg: dict | None = None) -> EncryptedFileStore:
     cfg = cfg or _cfg()
     if not cfg.get("LAB_STORAGE_DIR"):
         raise ApiError(503, "labs_unavailable", "Lab report storage is not configured on this server.")
-    return EncryptedFileStore(cfg["LAB_STORAGE_DIR"])
+    return EncryptedFileStore(cfg["LAB_STORAGE_DIR"], cfg.get("LAB_STORAGE_MIN_FREE_BYTES", 0))
 
 
 def missing_consents(s: Session, user_id: str) -> list[str]:
@@ -239,7 +239,12 @@ def create_report(s: Session, user_id: str, data: bytes, filename: str | None) -
     if s.scalar(select(LabReport.id).where(LabReport.user_id == user_id, LabReport.content_hmac == digest,
                                            LabReport.status != "deleted").limit(1)):
         notices.append("duplicate_upload")
-    key = store.put(data)
+    try:
+        key = store.put(data)
+    except StorageUnavailable as exc:
+        audit.record("lab.report.upload", "error", actor_user_id=user_id, details={"error_code": exc.code})
+        raise ApiError(503, "storage_unavailable", "Your report could not be stored right now. Nothing was saved. "
+                       "Please try again later.") from exc
     report = LabReport(user_id=user_id, status="uploaded", original_filename=(filename or "")[:255] or None,
                        content_type=info.content_type, file_kind="pdf" if info.kind == "pdf" else "image",
                        size_bytes=info.size_bytes, content_hmac=digest, storage_key=key, page_count=info.pages)

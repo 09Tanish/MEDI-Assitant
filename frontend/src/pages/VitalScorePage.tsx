@@ -142,7 +142,7 @@ function ScoreView() {
         </Panel>
       </div>
       <Section title="Results used" description="The confirmed laboratory values the formula read.">
-        <Panel className="overflow-x-auto p-0 sm:p-0">
+        <Panel className="p-0 sm:p-0"><div className="overflow-x-auto rounded-2xl" tabIndex={0} role="region" aria-label="Results used in the score">
           {!used.length ? <p className="p-4 text-sm text-muted-foreground">None.</p> : (
             <table className="w-full min-w-[34rem] text-sm"><caption className="sr-only">Results used in the score</caption>
               <thead><tr className="border-b text-left text-xs text-muted-foreground">{["Test", "Value used", "Sample date",
@@ -151,7 +151,7 @@ function ScoreView() {
                 <td className="px-4 py-2">{p.label}</td><td className="px-4 py-2 tabular-nums">{p.value_used} {p.unit}</td>
                 <td className="px-4 py-2">{fmtDate(p.input?.sample_date)}</td><td className="px-4 py-2 tabular-nums">{p.parameter_score}</td>
                 <td className="px-4 py-2 tabular-nums">{p.contribution_to_overall ?? "–"}</td></tr>)}</tbody></table>)}
-        </Panel>
+        </div></Panel>
         {missing.length > 0 && <Panel>
           <SubLabel>Not used</SubLabel>
           <Bullets items={missing.map((p) => `${p.label} (${p.domain}): ${REASONS[p.excluded_reason ?? ""] ?? p.excluded_reason}`)} />

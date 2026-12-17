@@ -53,6 +53,10 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-034 | A model's own reasoning or remarks about its instructions and tools are shown to the user as part of an answer | vita_model_assisted_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-035 | The printed reference range is stored without its unit or context wording when a report is confirmed | lab_interpretation_rules | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-036 | A third-party anatomical illustration is shown as if it were reviewed medical education, or an unsafe or unlicensed image file is served | lab_interpretation_rules | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-037 | Stored laboratory report files are lost or replaced because the deployment keeps them on an ephemeral or wrong volume | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-038 | An unapproved language model or model-backed feature is enabled in a production deployment through configuration | vita_model_assisted_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-039 | A backup exposes health data, or cannot be restored when needed | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-040 | During a database or storage outage a person sees a raw error or nothing, with no route to emergency help | emergency_signposting | not_estimated | not_estimated | not_evaluated | open | unassigned |
 
 ## Detail
 
@@ -235,11 +239,12 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 
 * Hazardous situation: Medication error
 * Harm: Serious harm
-* Causes: LLM output; source sentences with doses
+* Causes: LLM output; source sentences with doses; dosage questions phrased in ways the input pattern misses (found in Phase 13: units spelled out, e.g. "how many milligrams")
 * Capability: `medication_advice`
 * Existing controls:
   * Dose and medicine-instruction patterns block output (`preventvital/knowledge/answer.py`)
-* Verification: `tests/knowledge`
+  * Dosage questions are refused before retrieval by the shared safety precheck (MediBot pattern, widened in Phase 13 to spelled-out units) (`chatbot/engine.py`)
+* Verification: `tests/knowledge`, `tests/test_medication_safety.py::test_spelled_out_dosage_units_are_refused`, `tools/browser/patient_journey.js`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-017 — A Hindi or Telugu message is misunderstood
@@ -466,7 +471,55 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Registry with licence, attribution, checksums and review status; non-commercial or no-derivative licences refused; 'approved' needs a review record (`tools/illustrations.py`)
   * Every unreviewed illustration is labelled 'Illustration only: not clinically reviewed' with its credit and licence (`frontend/src/components/health/MedicalIllustration.tsx`)
   * SVG sanitizer (no DOCTYPE/ENTITY, scripts, handlers, external references, foreign content or animation); files served same-origin (`tools/illustrations.py`)
-* Verification: `tests/test_illustrations.py::test_sanitizer_removes_scripts_handlers_and_external_references`, `tests/test_illustrations.py::test_licence_and_review_rules`, `tests/test_illustrations.py::test_registry_is_complete_local_and_unreviewed_where_anatomical`
+  * Production deployments do not serve unreviewed illustrations (PREVENTVITAL_ILLUSTRATION_POLICY=off is forced; the files return 404 and the frontend hides them) (`preventvital/__init__.py`)
+* Verification: `tests/test_illustrations.py::test_sanitizer_removes_scripts_handlers_and_external_references`, `tests/test_illustrations.py::test_licence_and_review_rules`, `tests/test_illustrations.py::test_registry_is_complete_local_and_unreviewed_where_anatomical`, `tests/integration/test_release_safety.py::test_unreviewed_illustrations_are_not_served_in_production`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-037 — Stored laboratory report files are lost or replaced because the deployment keeps them on an ephemeral or wrong volume
+
+* Hazardous situation: A person's original report is no longer available to check an extracted or corrected value; the database still lists reports whose files are gone
+* Harm: Loss of the source document behind a health record; values cannot be re-verified
+* Causes: Ephemeral container disks; a new empty volume attached to an existing database; a mis-set storage path
+* Capability: `lab_report_extraction`
+* Existing controls:
+  * Storage directory must be absolute in production; a persistence marker and stored-file checks make readiness fail when the volume is new, wiped or missing files (`preventvital/ops.py`)
+  * Encrypted store writes with fsync, checks free space and refuses an upload cleanly (503, nothing saved) when storage is full or unwritable (`preventvital/labs/files.py`)
+  * Render blueprint mounts a persistent disk at /data and uses /api/ready as the health check (`render.yaml`)
+* Verification: `tests/integration/test_operations.py::test_readiness_fails_when_stored_files_disappear`, `tests/integration/test_operations.py::test_readiness_detects_a_replaced_or_wiped_storage_volume`, `tests/integration/test_operations.py::test_full_storage_refuses_upload_safely_and_saves_nothing`, `tests/integration/test_operations.py::test_unwritable_storage_refuses_upload_safely`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-038 — An unapproved language model or model-backed feature is enabled in a production deployment through configuration
+
+* Hazardous situation: Generated health text reaches people without the evaluation, review and release gates the intended use requires
+* Harm: Inaccurate or unsafe health information
+* Causes: Operator sets a model provider, Ollama or research mode environment variable
+* Capability: `vita_model_assisted_answers`
+* Existing controls:
+  * Production configuration refuses VITA research mode, any knowledge model provider other than none, MEDIBOT_USE_OLLAMA and remote vector stores (`preventvital/config.py`)
+* Verification: `tests/integration/test_release_safety.py::test_production_refuses_unapproved_or_unsafe_configuration`, `tests/integration/test_release_safety.py::test_production_forces_safe_settings`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-039 — A backup exposes health data, or cannot be restored when needed
+
+* Hazardous situation: Backup files are read by someone without access; a restore silently loses or mismatches records and report files; the key needed to read restored files is lost
+* Harm: Privacy breach; loss of health records
+* Causes: Unencrypted dumps; untested restores; backup and data keys stored together or lost
+* Capability: `lab_report_extraction`
+* Existing controls:
+  * Backups are encrypted with a separate backup key (refused if it equals a data key), carry SHA-256 checksums and are written owner-only (`tools/backup.py`)
+  * Restore only into an empty database and storage directory, then check revision, row counts, referenced files and that data keys open stored files (`tools/backup.py`)
+* Verification: `tests/integration/test_operations.py::test_backup_verify_and_isolated_restore_round_trip`, `tests/integration/test_operations.py::test_tampered_bundle_or_wrong_key_is_rejected`, `tests/integration/test_operations.py::test_restore_refuses_non_empty_targets`, `tests/integration/test_operations.py::test_backup_key_must_differ_from_data_keys`, `tests/integration/test_operations.py::test_postgresql_backup_rehearsal`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-040 — During a database or storage outage a person sees a raw error or nothing, with no route to emergency help
+
+* Hazardous situation: A person trying to use the service in a crisis gets a technical error page
+* Harm: Delayed emergency care
+* Causes: Unhandled database exceptions; health checks that report healthy while the database is down
+* Capability: `emergency_signposting`
+* Existing controls:
+  * Database errors return a plain JSON 503 with the 112 emergency number and no technical detail; readiness reports database_unreachable; the original MediBot chat keeps working (`preventvital/ops.py`)
+* Verification: `tests/integration/test_operations.py::test_database_outage_gives_safe_json_503`, `tests/integration/test_release_safety.py::test_readiness_and_emergency_first_in_production`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ## Pending decisions

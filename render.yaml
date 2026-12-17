@@ -1,40 +1,56 @@
-# Render Blueprint: https://render.com/docs/blueprint-spec
-# Not verified against a live Render deployment in this change; check before relying on it.
+# Render Blueprint for the PreventVital R1 research MVP (Phase 13): https://render.com/docs/blueprint-spec
+#
+# NOT DEPLOYED: no Render account, API key or paid plan was available when this was written. The container image
+# (Dockerfile) was built and run locally against PostgreSQL 16; see docs/operations/DEPLOYMENT_RUNBOOK.md.
+#
+# Why these plans: report files must not live on an ephemeral disk (§10). Render attaches persistent disks only to
+# paid web services, and the free PostgreSQL plan expires. Both choices cost money and need the owner's approval.
+# Render takes daily snapshots of persistent disks; the application backup (tools/backup.py) is still required.
 databases:
   - name: preventvital-db
-    plan: free            # Render's free PostgreSQL expires after a limited period; use a paid plan for real data
+    plan: basic-256mb        # paid; the free plan expires and must never hold real records
     databaseName: preventvital
-    ipAllowList: []       # only reachable from Render services
+    postgresMajorVersion: "16"
+    ipAllowList: []           # reachable only from Render services in the same account/region
 
 services:
   - type: web
-    name: medibot
-    runtime: python
-    plan: free
-    buildCommand: pip install -r requirements.txt && python setup_offline_data.py
-    # Apply migrations, then start. One worker: anonymous chat sessions and the auth
-    # rate limiter live in process memory.
-    startCommand: flask --app app preventvital migrate && gunicorn "app:create_app()" --workers 1 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT
-    healthCheckPath: /api/health
-    # Lab report uploads (PR 2) stay DISABLED here (HTTP 503): the free plan has no persistent disk
-    # and no tesseract-ocr system package. To enable them, use a native environment or Docker image
-    # with tesseract-ocr, attach a persistent disk, and set PREVENTVITAL_LAB_STORAGE_DIR to its path.
-    # Knowledge retrieval (PR 3): no vector index here (no persistent disk; PREVENTVITAL_KNOWLEDGE_DIR unset),
-    # so /api/v1/knowledge/ask uses keyword retrieval over APPROVED sources only and /api/v1/knowledge/ready
-    # reports 503 until sources are approved. Set PREVENTVITAL_KNOWLEDGE_DIR on a persistent disk (or
-    # PREVENTVITAL_KNOWLEDGE_VECTOR_STORE=chroma-http) and install requirements-rag.txt for semantic search.
+    name: preventvital
+    runtime: docker
+    plan: starter             # paid: required for a persistent disk
+    dockerfilePath: ./Dockerfile
+    numInstances: 1           # one instance: the disk attaches to one instance; rate limits are in-process
+    healthCheckPath: /api/ready   # 503 until migrations, encryption keys and report storage are all usable
+    disk:
+      name: preventvital-data
+      mountPath: /data
+      sizeGB: 10
     envVars:
-      - key: PYTHON_VERSION
-        value: "3.12.7"
       - key: PREVENTVITAL_ENV
         value: production
       - key: MEDIBOT_SECRET_KEY
         generateValue: true
-      # Encryption key for health data. Back it up somewhere other than Render:
-      # if it is lost, encrypted health data cannot be recovered.
+      # Health-data encryption key. Copy it to the offline key escrow BEFORE the first upload
+      # (docs/operations/BACKUP_AND_RECOVERY.md). If it is lost, encrypted health data cannot be recovered.
       - key: PREVENTVITAL_DATA_KEYS
-        generateValue: true
+        sync: false           # entered by the operator; never generated into a place without escrow
+      - key: PREVENTVITAL_BACKUP_KEY
+        sync: false           # different from every data key
       - key: DATABASE_URL
         fromDatabase:
           name: preventvital-db
           property: connectionString
+      - key: PREVENTVITAL_LAB_STORAGE_DIR
+        value: /data/lab_files
+      - key: PREVENTVITAL_KNOWLEDGE_DIR
+        value: /data/knowledge_index
+      - key: PREVENTVITAL_EMBEDDING_BACKEND
+        value: hashing        # the image is built without PyTorch; keyword + hashing retrieval (measured, see docs)
+      - key: PREVENTVITAL_TRUSTED_PROXY_COUNT
+        value: "1"
+      - key: PREVENTVITAL_PUBLIC_BASE_URL
+        sync: false
+      - key: PREVENTVITAL_ILLUSTRATION_POLICY
+        value: "off"          # unreviewed illustrations are research/demo material; enable only for such a deployment
+      - key: GUNICORN_TIMEOUT
+        value: "120"

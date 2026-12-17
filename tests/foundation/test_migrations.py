@@ -24,6 +24,10 @@ RISK_TABLES = {"risk_rule_configs", "risk_evaluations", "risk_evaluation_inputs"
 PROGRAM_TABLES = {"program_configs", "program_prioritization_policies", "program_evaluations",   # migration 0008
                   "program_evaluation_inputs", "program_enrollments", "program_activity_records"}
 EVIDENCE_TABLES = {"knowledge_sources", "knowledge_claims", "knowledge_ingestion_errors"}       # migration 0009
+HEALTH_TABLES = {"health_observations", "health_provenance_events", "health_calculations",       # migration 0010
+                 "health_calculation_inputs", "health_lifestyle_records"}
+ASSURANCE_TABLES = {"review_items", "review_decisions", "incident_reports", "release_gate_decisions"}  # 0011
+VITA_TABLES = {"vita_conversations", "vita_messages"}                                             # migration 0012
 
 
 def _tables(url):
@@ -38,7 +42,7 @@ def _check_upgrade_downgrade_cycle(url):
     migrate.upgrade(url)
     assert migrate.current_revision(url) == "0012"
     expected = (FOUNDATION_TABLES | LAB_TABLES | KNOWLEDGE_TABLES | INTERP_TABLES | SCORE_TABLES | RISK_TABLES
-                | PROGRAM_TABLES | EVIDENCE_TABLES)
+                | PROGRAM_TABLES | EVIDENCE_TABLES | HEALTH_TABLES | ASSURANCE_TABLES | VITA_TABLES)
     assert expected | {"conversations", "messages"} <= _tables(url)
     engine = create_engine(url)
     with engine.connect() as conn:
@@ -50,6 +54,13 @@ def _check_upgrade_downgrade_cycle(url):
                                                                          "idx_conv_owner", "idx_msg_conv"})]
         assert diff == [], f"models and migrations differ: {diff}"
     engine.dispose()
+    # Phase 13: every later migration is reversed one step at a time as well
+    migrate.downgrade(url, "0011")
+    assert not (VITA_TABLES & _tables(url)) and ASSURANCE_TABLES <= _tables(url)
+    migrate.downgrade(url, "0010")
+    assert not (ASSURANCE_TABLES & _tables(url)) and HEALTH_TABLES <= _tables(url)
+    migrate.downgrade(url, "0009")
+    assert not (HEALTH_TABLES & _tables(url)) and EVIDENCE_TABLES <= _tables(url)
     migrate.downgrade(url, "0008")
     assert not (EVIDENCE_TABLES & _tables(url)) and PROGRAM_TABLES <= _tables(url)
     migrate.downgrade(url, "0007")
@@ -137,3 +148,34 @@ def test_postgresql_upgrade_downgrade_and_append_only():
         with admin.begin() as conn:
             conn.execute(text(f'DROP SCHEMA "{schema}" CASCADE'))
         admin.dispose()
+
+
+def test_upgrade_preserves_existing_records_across_the_latest_migrations(tmp_path):
+    """Phase 13: a database holding (synthetic) accounts and reports at an earlier supported revision keeps them
+    unchanged through downgrade of the newest migrations and the upgrade back to head."""
+    from tests.foundation.conftest import Api
+    from tests.interpretation.conftest import confirm_report
+    from tests.labs.conftest import consented
+
+    from app import create_app
+    app = create_app(db_path=str(tmp_path / "pv.db"), env="testing")
+    client = Api(app)
+    consented(client, "keep.me@example.test")
+    confirm_report(client)
+    url = app.extensions["preventvital"].cfg["DATABASE_URL"]
+    app.extensions["preventvital"].db.dispose()
+    tables = ("users", "consent_records", "lab_reports", "lab_observations", "audit_events", "auth_sessions")
+
+    def snapshot():
+        engine = create_engine(url)
+        with engine.connect() as conn:
+            out = {t: conn.execute(text(f"SELECT * FROM {t} ORDER BY 1")).all() for t in tables}  # nosec B608
+        engine.dispose()
+        return out
+
+    before = snapshot()
+    assert before["lab_observations"] and before["users"]
+    migrate.downgrade(url, "0009")       # the state of a Phase 8B-era installation
+    assert snapshot() == before
+    migrate.upgrade(url)
+    assert migrate.current_revision(url) == "0012" and snapshot() == before

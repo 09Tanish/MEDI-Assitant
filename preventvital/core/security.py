@@ -62,7 +62,7 @@ def init_security(app: Flask, cfg: dict) -> None:
     @app.before_request
     def _request_id_and_https():
         g.request_id = uuid.uuid4().hex
-        if cfg["FORCE_HTTPS"] and not request.is_secure and request.path != "/api/health":
+        if cfg["FORCE_HTTPS"] and not request.is_secure and request.path not in ("/api/health", "/api/ready"):
             return redirect(request.url.replace("http://", "https://", 1), code=308)
         return None
 

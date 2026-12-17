@@ -14,9 +14,17 @@ export interface IllustrationAsset {
 const ASSETS = (registry as { assets: IllustrationAsset[] }).assets
 const BY_ID = new Map(ASSETS.map((a) => [a.id, a]))
 
+// Phase 13 release policy (set by the server, PREVENTVITAL_ILLUSTRATION_POLICY): unreviewed anatomical or procedural
+// images are shown only in research / demonstration builds ("research_labelled"), always with their label.
+export function unreviewedIllustrationsAllowed(): boolean {
+  if (typeof document === "undefined") return false
+  return document.getElementById("root")?.dataset.illustrations === "research_labelled"
+}
+
 export function illustrationFor(testOrTopic: string | null | undefined): string | null {
   if (!testOrTopic) return null
-  const a = ASSETS.find((x) => x.biomarkers.includes(testOrTopic) || x.topics.includes(testOrTopic))
+  const a = ASSETS.find((x) => (x.biomarkers.includes(testOrTopic) || x.topics.includes(testOrTopic))
+    && (x.clinical_review_status !== "not_reviewed" || unreviewedIllustrationsAllowed()))
   return a?.id ?? null
 }
 
@@ -31,6 +39,7 @@ export function MedicalIllustration({ id, size = "md", className, caption }: { i
       loading="lazy" decoding="async" />
   }
   const reviewed = a.clinical_review_status === "approved"
+  if (!reviewed && !unreviewedIllustrationsAllowed()) return null
   return (
     <figure className={cn("flex flex-col gap-1.5 rounded-xl bg-brand-pale-blue p-3", className)}>
       <img src={a.path} alt={a.alt} className={cn("mx-auto w-auto object-contain", box)} loading="lazy" decoding="async" />

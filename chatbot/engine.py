@@ -26,6 +26,9 @@ logger = logging.getLogger(__name__)
 MAX_MESSAGE_LENGTH = 1000
 
 _DOSAGE = re.compile(r"\b(dose|dosage|dosing|how (much|many)\b.{0,30}\b(take|give|tablets?|pills?|mg|ml)|"
+                     # Phase 13: "how many milligrams of <medicine> should I take" is longer than the window above
+                     r"how (much|many) (milligrams?|micrograms?|millilit(re|er)s?|mcg|mg|ml|drops?|puffs?|"
+                     r"units? of insulin)\b|"
                      r"\d+\s?(mg|ml|mcg)|maximum (amount|daily)|how often (can|should) i take)\b")
 _STOP_MED = re.compile(r"\b(stop|quit|discontinue|skip|come off|get off)\b.{0,25}\b(taking|my|the)?\s?"
                        r"(medication|medicine|meds|tablets?|pills?|insulin|inhaler|prescription|metformin|antibiotics?)\b")
