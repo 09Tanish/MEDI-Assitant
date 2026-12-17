@@ -35,6 +35,7 @@ pymupdf.TOOLS.mupdf_display_errors(False)   # MuPDF must not print document cont
 
 KINDS = {"pdf": "application/pdf", "jpeg": "image/jpeg", "png": "image/png", "heic": "image/heic"}
 EXTENSIONS = {".pdf": "pdf", ".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png", ".heic": "heic", ".heif": "heic"}
+PHOTO_KINDS = frozenset({"jpeg", "heic"})   # camera formats; see LAB_PHOTO_UPLOADS in config.py
 _HEIF_BRANDS = {b"heic", b"heix", b"hevc", b"hevx", b"heim", b"heis", b"mif1", b"msf1"}
 _STORAGE_KEY = re.compile(r"^[0-9a-f]{32}$")
 
@@ -82,6 +83,10 @@ def inspect_upload(data: bytes, filename: str | None, cfg: dict) -> InspectedFil
         raise UploadRejected("type_mismatch", "The file's contents do not match its extension.", 415)
     if kind == "pdf":
         return _inspect_pdf(data, cfg)
+    if kind in PHOTO_KINDS and not cfg.get("LAB_PHOTO_UPLOADS", False):
+        raise UploadRejected("photo_not_supported", "Photos (JPG, HEIC) of reports are not supported yet because "
+                             "text recognition on photos was not reliable in testing. Please upload the PDF from "
+                             "your laboratory, or a PNG scan.", 415)
     if kind == "heic" and not HEIF_AVAILABLE:
         raise UploadRejected("unsupported_type", "HEIC support is not installed on this server.", 415)
     return _inspect_image(data, kind, cfg)

@@ -247,6 +247,35 @@ refused), `content_checksum`, `required_reviewers`, `status`, `created_by`; uniq
 
 Downgrading to 0010 drops these tables and their data.
 
+## Revision 0012: VITA conversations (Phase 10)
+
+Written only with the `conversation_memory` and `health_data_storage` consents. Deleted on consent withdrawal,
+account erasure, user deletion, and after `VITA_CONVERSATION_RETENTION_DAYS` (90).
+
+### `vita_conversations` (OwnedMixin, encrypted)
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | string(32) PK | |
+| `user_id` | FK users | owner; every query is owner-scoped |
+| `title` | EncryptedText | first 80 characters of the first question, or a user-chosen name |
+| `created_at`, `updated_at` | datetime (UTC) | index `ix_vita_conversations_user_updated` (user_id, updated_at) |
+| `expires_at` | datetime (UTC) | retention deadline |
+
+### `vita_messages` (OwnedMixin, encrypted)
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | string(32) PK | |
+| `conversation_id` | FK vita_conversations, ON DELETE CASCADE | index `ix_vita_messages_conversation_created` |
+| `user_id` | FK users | owner |
+| `role` | `user` or `assistant` (check constraint) | |
+| `content` | EncryptedJSON | the question text, or the full VITA response |
+| `created_at` | datetime (UTC) | |
+
+Nothing from these tables is written to the knowledge index or the audit log (audit records mode, status and
+outcome only).
+
 ## Running migrations
 
 ```bash

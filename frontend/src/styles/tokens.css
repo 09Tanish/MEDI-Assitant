@@ -1,0 +1,80 @@
+/* PreventVital design tokens (Phase 10). Contrast of every text pair is checked by scripts/contrast.mjs.
+   Brand: purple #7025B5, royal blue #075BD5, magenta #EC289C, cyan #00BDE8, navy #101828.
+   Emergency red and caution amber are separate from the brand palette and never used decoratively. */
+:root {
+  --brand-purple: #7025B5;
+  --brand-blue: #075BD5;
+  --brand-magenta: #EC289C;
+  --brand-magenta-text: #C0177F; /* magenta as TEXT: #EC289C is 3.9:1 on white, below 4.5 */
+  --brand-cyan: #00BDE8;         /* decorative only: 2.2:1 on white */
+  --brand-navy: #101828;
+
+  --background: #F8F9FC;
+  --foreground: #101828;
+  --card: #FFFFFF;
+  --card-foreground: #101828;
+  --popover: #FFFFFF;
+  --popover-foreground: #101828;
+  --primary: #7025B5;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F1EAFB;
+  --secondary-foreground: #4A1680;
+  --muted: #EEF1F6;
+  --muted-foreground: #475467;
+  --accent: #EFE6FA;
+  --accent-foreground: #4A1680;
+  --destructive: #B42318;
+  --border: #E2E8F0;
+  --border-strong: #7A8699;
+  --input: #E2E8F0;
+  --ring: #7025B5;
+
+  --emergency: #B42318;
+  --emergency-foreground: #FFFFFF;
+  --emergency-strong: #B42318;
+  --emergency-soft: #FEF3F2;
+  --caution: #FEF0C7;
+  --caution-foreground: #7A2E0E;
+  --info: #EFF6FF;
+  --info-foreground: #1849A9;
+
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #101828;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #101828;
+  --foreground: #F8F9FC;
+  --card: #172033;
+  --card-foreground: #F8F9FC;
+  --popover: #172033;
+  --popover-foreground: #F8F9FC;
+  --primary: #C4A1F0;
+  --primary-foreground: #101828;
+  --secondary: #2A1F45;
+  --secondary-foreground: #F8F9FC;
+  --muted: #1E293B;
+  --muted-foreground: #98A2B3;
+  --accent: #2A1F45;
+  --accent-foreground: #F8F9FC;
+  --destructive: #B42318; /* button background (white label 6.6:1); not used as text on dark surfaces */
+  --border: #263248;
+  --border-strong: #5B6B85;
+  --input: #263248;
+  --ring: #C4A1F0;
+  --brand-blue: #7DB4FF;
+  --brand-magenta-text: #F472B6;
+
+  --emergency: #B42318;
+  --emergency-foreground: #FFFFFF;
+  --emergency-strong: #FDA29B;
+  --emergency-soft: #3A1210;
+  --caution: #2A1E08;
+  --caution-foreground: #FEC84B;
+  --info: #0F2347;
+  --info-foreground: #7DB4FF;
+
+  --sidebar: #0B1120;
+  --sidebar-foreground: #F8F9FC;
+}

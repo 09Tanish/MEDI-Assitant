@@ -1,0 +1,224 @@
+import * as React from "react"
+import { ChevronRight, LogOut, Menu, Monitor, Moon, MoreHorizontal, PanelLeftClose, PanelLeftOpen, Sun,
+  UserRound } from "lucide-react"
+import { useQueryClient } from "@tanstack/react-query"
+import { Logo } from "@/brand/Logo"
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup,
+  DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { api, resetCsrf } from "@/lib/api"
+import { type Theme, useTheme } from "@/lib/theme"
+import type { User } from "@/lib/types"
+import { cn } from "@/lib/utils"
+import { NAV, navFor, type NavItem } from "./nav"
+
+const COLLAPSE_KEY = "pv-sidebar-collapsed"
+
+function NavLink({ item, active, collapsed, onNavigate }: {
+  item: NavItem; active: boolean; collapsed?: boolean; onNavigate?: () => void
+}) {
+  const Icon = item.icon
+  const link = (
+    <a href={item.href} onClick={onNavigate} aria-current={active ? "page" : undefined}
+      className={cn("flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors",
+        "hover:bg-accent hover:text-accent-foreground",
+        active ? "bg-accent text-accent-foreground" : "text-muted-foreground",
+        collapsed && "justify-center px-0")}>
+      <Icon className={cn("size-5 shrink-0", active && "text-primary")} aria-hidden="true" />
+      <span className={cn(collapsed && "sr-only")}>{item.label}</span>
+    </a>
+  )
+  if (!collapsed) return link
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>{link}</TooltipTrigger>
+      <TooltipContent side="right">{item.label}</TooltipContent>
+    </Tooltip>
+  )
+}
+
+function NavList({ current, roles, collapsed, onNavigate }: {
+  current: string; roles?: string[]; collapsed?: boolean; onNavigate?: () => void
+}) {
+  const staff = navFor(roles)
+  return (
+    <nav aria-label="Main" className="flex flex-col gap-1">
+      {NAV.map((i) => <NavLink key={i.key} item={i} active={i.key === current} collapsed={collapsed}
+        onNavigate={onNavigate} />)}
+      {staff.length > 0 && (
+        <>
+          <div className={cn("mt-4 mb-1 px-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase",
+            collapsed && "sr-only")}>Clinical assurance</div>
+          {staff.map((i) => <NavLink key={i.key} item={i} active={i.key === current} collapsed={collapsed}
+            onNavigate={onNavigate} />)}
+        </>
+      )}
+    </nav>
+  )
+}
+
+const THEME_ICON: Record<Theme, React.ReactNode> = {
+  light: <Sun aria-hidden="true" />, dark: <Moon aria-hidden="true" />, system: <Monitor aria-hidden="true" />,
+}
+
+export function ThemeMenu() {
+  const { theme, setTheme } = useTheme()
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="icon" className="size-11" aria-label={`Theme: ${theme}. Change theme`}>
+          {THEME_ICON[theme]}
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuLabel>Theme</DropdownMenuLabel>
+        <DropdownMenuRadioGroup value={theme} onValueChange={(v) => setTheme(v as Theme)}>
+          <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+function AccountMenu({ user }: { user: User }) {
+  const qc = useQueryClient()
+  const signOut = async () => {
+    try { await api("POST", "/auth/logout") } finally {
+      resetCsrf()
+      qc.clear()
+      window.location.assign("/vita")
+    }
+  }
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="icon" className="size-11 rounded-full" aria-label="Account menu">
+          <span className="flex size-8 items-center justify-center rounded-full bg-secondary text-secondary-foreground">
+            <UserRound className="size-4" aria-hidden="true" />
+          </span>
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-64">
+        <DropdownMenuLabel className="font-normal">
+          <div className="truncate text-sm font-medium">{user.email}</div>
+          <div className="text-xs text-muted-foreground">{user.roles.join(", ") || "patient"}</div>
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem asChild><a href="/settings">Settings and privacy</a></DropdownMenuItem>
+        <DropdownMenuItem asChild><a href="/health-profile">Health profile</a></DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={signOut}><LogOut aria-hidden="true" /> Sign out</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+export function AppShell({ current, title, user, children, actions, fullHeight }: {
+  current: string; title: string; user: User | null; children: React.ReactNode; actions?: React.ReactNode
+  fullHeight?: boolean
+}) {
+  const [collapsed, setCollapsed] = React.useState(() => {
+    try { return localStorage.getItem(COLLAPSE_KEY) === "1" } catch { return false }
+  })
+  const [drawer, setDrawer] = React.useState(false)
+  const toggle = () => setCollapsed((c) => {
+    try { localStorage.setItem(COLLAPSE_KEY, c ? "0" : "1") } catch { /* ignore */ }
+    return !c
+  })
+  const mobileItems = NAV.filter((i) => i.mobile)
+  return (
+    // overflow-x-clip: no horizontal overflow can make mobile browsers pan the viewport sideways. clip (not hidden)
+    // creates no scroll container, so the sticky header still sticks; popovers are portalled outside this element.
+    <div className="flex min-h-dvh overflow-x-clip bg-background">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md
+        focus:bg-card focus:px-3 focus:py-2 focus:shadow">Skip to content</a>
+      {/* desktop sidebar */}
+      <aside aria-label="Sidebar" className={cn("sticky top-0 hidden h-dvh shrink-0 flex-col border-r bg-sidebar lg:flex",
+        "transition-[width] duration-200", collapsed ? "w-[76px]" : "w-64")}>
+        <div className={cn("flex h-16 items-center gap-2 border-b px-4", collapsed && "justify-center px-0")}>
+          <a href="/overview" aria-label="PreventVital home" className="rounded-md">
+            <Logo variant={collapsed ? "symbol" : "full"} size={collapsed ? 36 : 30} />
+          </a>
+        </div>
+        <div className="flex-1 overflow-y-auto p-3">
+          <NavList current={current} roles={user?.roles} collapsed={collapsed} />
+        </div>
+        <div className="border-t p-3">
+          <Button variant="ghost" className={cn("min-h-11 w-full justify-start gap-3 text-muted-foreground",
+            collapsed && "justify-center")} onClick={toggle} aria-expanded={!collapsed}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
+            {collapsed ? <PanelLeftOpen aria-hidden="true" /> : <PanelLeftClose aria-hidden="true" />}
+            {!collapsed && <span>Collapse</span>}
+          </Button>
+        </div>
+      </aside>
+
+      {/* mobile drawer */}
+      <Sheet open={drawer} onOpenChange={setDrawer}>
+        <SheetContent side="left" className="w-[85vw] max-w-xs p-0">
+          <SheetHeader className="border-b">
+            <SheetTitle><Logo size={28} /></SheetTitle>
+            <SheetDescription className="sr-only">Navigation</SheetDescription>
+          </SheetHeader>
+          <div className="overflow-y-auto p-3">
+            <NavList current={current} roles={user?.roles} onNavigate={() => setDrawer(false)} />
+          </div>
+        </SheetContent>
+      </Sheet>
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b bg-background/95 px-3 backdrop-blur
+          supports-[backdrop-filter]:bg-background/80 sm:px-6">
+          <Button variant="ghost" size="icon" className="size-11 lg:hidden" aria-label="Open navigation"
+            onClick={() => setDrawer(true)}><Menu aria-hidden="true" /></Button>
+          <a href="/overview" className="lg:hidden" aria-label="PreventVital home"><Logo variant="symbol" size={30} /></a>
+          <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
+            <ol className="flex min-w-0 items-center gap-1 text-sm">
+              <li className="hidden sm:block"><a href="/overview" className="text-muted-foreground hover:text-foreground">
+                PreventVital</a></li>
+              <li className="hidden sm:block" aria-hidden="true"><ChevronRight className="size-4 text-muted-foreground" /></li>
+              <li className="truncate font-semibold" aria-current="page">{title}</li>
+            </ol>
+          </nav>
+          {actions}
+          <ThemeMenu />
+          {user ? <AccountMenu user={user} /> : null}
+        </header>
+        <main id="main" tabIndex={-1} className={cn("flex-1 pb-20 lg:pb-0", fullHeight && "flex min-h-0 flex-col")}>
+          {children}
+        </main>
+      </div>
+
+      {/* mobile bottom navigation */}
+      <nav aria-label="Primary" className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t bg-card lg:hidden">
+        <ul className="grid grid-cols-5">
+          {mobileItems.map((i) => {
+            const Icon = i.icon
+            const active = i.key === current
+            return (
+              <li key={i.key}>
+                <a href={i.href} aria-current={active ? "page" : undefined}
+                  className={cn("flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium",
+                    active ? "text-primary" : "text-muted-foreground")}>
+                  <Icon className="size-5" aria-hidden="true" />{i.label}
+                </a>
+              </li>
+            )
+          })}
+          <li>
+            <button type="button" onClick={() => setDrawer(true)} className="flex min-h-14 w-full flex-col items-center
+              justify-center gap-0.5 text-[11px] font-medium text-muted-foreground">
+              <MoreHorizontal className="size-5" aria-hidden="true" />More
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  )
+}

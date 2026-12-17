@@ -29,7 +29,9 @@ TECHNICAL_EVIDENCE = {
     "emergency_signposting": ["emergency_independent_v1_baseline.json", "emergency_independent_v2_holdout.json"],
     "knowledge_rag_answers": ["claim_verification_adversarial_holdout_v1_post_change.json",
                               "phase8b_results_summary.json"],
-    "lab_report_extraction": ["lab_challenge_results.json"],
+    "lab_report_extraction": ["lab_challenge_results.json", "lab_photo_probe.json"],
+    "vita_personalization": ["vita_personalization_first_run.json"],
+    "vita_conversation_memory": ["vita_personalization_first_run.json"],
     "health_tracking": [],
 }
 

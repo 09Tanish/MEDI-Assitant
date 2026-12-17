@@ -1,0 +1,632 @@
+{
+  "probe_version": "lab-photo-probe-1.0.0",
+  "synthetic_only": true,
+  "reports": 4,
+  "degradations": [
+    "clean_photo",
+    "rotate_3deg",
+    "heavy_speckle",
+    "low_resolution",
+    "uneven_light",
+    "perspective",
+    "low_contrast",
+    "rotated_90"
+  ],
+  "files": 32,
+  "retry_off": {
+    "overall": {
+      "critical_error_free": {
+        "k": 90,
+        "n": 96,
+        "value": 0.9375,
+        "ci95": [
+          0.8703,
+          0.971
+        ]
+      },
+      "flag": {
+        "k": 6,
+        "n": 24,
+        "value": 0.25,
+        "ci95": [
+          0.12,
+          0.449
+        ]
+      },
+      "numeric_value": {
+        "k": 24,
+        "n": 96,
+        "value": 0.25,
+        "ci95": [
+          0.1741,
+          0.3451
+        ]
+      },
+      "reference_range": {
+        "k": 23,
+        "n": 96,
+        "value": 0.2396,
+        "ci95": [
+          0.1653,
+          0.3339
+        ]
+      },
+      "row_found": {
+        "k": 27,
+        "n": 96,
+        "value": 0.2812,
+        "ci95": [
+          0.2011,
+          0.3783
+        ]
+      },
+      "sample_date": {
+        "k": 12,
+        "n": 32,
+        "value": 0.375,
+        "ci95": [
+          0.2293,
+          0.5475
+        ]
+      },
+      "unit": {
+        "k": 22,
+        "n": 96,
+        "value": 0.2292,
+        "ci95": [
+          0.1565,
+          0.3227
+        ]
+      },
+      "file_exact_match": {
+        "k": 3,
+        "n": 32,
+        "value": 0.0938,
+        "ci95": [
+          0.0324,
+          0.2422
+        ]
+      },
+      "row_precision": {
+        "k": 27,
+        "n": 39,
+        "value": 0.6923,
+        "ci95": [
+          0.5358,
+          0.8143
+        ]
+      }
+    },
+    "critical_errors": [
+      {
+        "report": "thyroid:clean_photo",
+        "test": "TSH",
+        "expected": "uIU/mL",
+        "extracted": "ulU/mL.",
+        "kind": "wrong_unit"
+      },
+      {
+        "report": "thyroid:low_resolution",
+        "test": "TSH",
+        "expected": "uIU/mL",
+        "extracted": "ulU/mL",
+        "kind": "wrong_unit"
+      },
+      {
+        "report": "thyroid:perspective",
+        "test": "Free T3",
+        "expected": "3.4",
+        "extracted": "4",
+        "kind": "wrong_numeric_value"
+      },
+      {
+        "report": "glucose:perspective",
+        "test": "Fasting Blood Sugar",
+        "expected": "112",
+        "extracted": "442",
+        "kind": "wrong_numeric_value"
+      },
+      {
+        "report": "blood:clean_photo",
+        "test": "Platelet Count",
+        "expected": "x10^5/uL",
+        "extracted": "/uL",
+        "kind": "wrong_unit"
+      },
+      {
+        "report": "blood:perspective",
+        "test": "Haemoglobin",
+        "expected": "14.2",
+        "extracted": "2",
+        "kind": "wrong_numeric_value"
+      }
+    ],
+    "by_degradation": {
+      "clean_photo": {
+        "files": 4,
+        "values_correct": 12,
+        "values_labelled": 12,
+        "unreadable": 0,
+        "errors": {},
+        "value_recall": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "ci95": [
+            0.7575,
+            1.0
+          ]
+        }
+      },
+      "rotate_3deg": {
+        "files": 4,
+        "values_correct": 0,
+        "values_labelled": 12,
+        "unreadable": 4,
+        "errors": {
+          "text_unrecoverable": 4
+        },
+        "value_recall": {
+          "k": 0,
+          "n": 12,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.2425
+          ]
+        }
+      },
+      "heavy_speckle": {
+        "files": 4,
+        "values_correct": 0,
+        "values_labelled": 12,
+        "unreadable": 4,
+        "errors": {
+          "text_unrecoverable": 4
+        },
+        "value_recall": {
+          "k": 0,
+          "n": 12,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.2425
+          ]
+        }
+      },
+      "low_resolution": {
+        "files": 4,
+        "values_correct": 11,
+        "values_labelled": 12,
+        "unreadable": 0,
+        "errors": {},
+        "value_recall": {
+          "k": 11,
+          "n": 12,
+          "value": 0.9167,
+          "ci95": [
+            0.6461,
+            0.9851
+          ]
+        }
+      },
+      "uneven_light": {
+        "files": 4,
+        "values_correct": 0,
+        "values_labelled": 12,
+        "unreadable": 4,
+        "errors": {
+          "text_unrecoverable": 4
+        },
+        "value_recall": {
+          "k": 0,
+          "n": 12,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.2425
+          ]
+        }
+      },
+      "perspective": {
+        "files": 4,
+        "values_correct": 1,
+        "values_labelled": 12,
+        "unreadable": 0,
+        "errors": {},
+        "value_recall": {
+          "k": 1,
+          "n": 12,
+          "value": 0.0833,
+          "ci95": [
+            0.0149,
+            0.3539
+          ]
+        }
+      },
+      "low_contrast": {
+        "files": 4,
+        "values_correct": 0,
+        "values_labelled": 12,
+        "unreadable": 4,
+        "errors": {
+          "text_unrecoverable": 4
+        },
+        "value_recall": {
+          "k": 0,
+          "n": 12,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.2425
+          ]
+        }
+      },
+      "rotated_90": {
+        "files": 4,
+        "values_correct": 0,
+        "values_labelled": 12,
+        "unreadable": 0,
+        "errors": {},
+        "value_recall": {
+          "k": 0,
+          "n": 12,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.2425
+          ]
+        }
+      }
+    }
+  },
+  "retry_on": {
+    "overall": {
+      "critical_error_free": {
+        "k": 78,
+        "n": 96,
+        "value": 0.8125,
+        "ci95": [
+          0.723,
+          0.878
+        ]
+      },
+      "flag": {
+        "k": 13,
+        "n": 24,
+        "value": 0.5417,
+        "ci95": [
+          0.3507,
+          0.7211
+        ]
+      },
+      "numeric_value": {
+        "k": 53,
+        "n": 96,
+        "value": 0.5521,
+        "ci95": [
+          0.4525,
+          0.6476
+        ]
+      },
+      "reference_range": {
+        "k": 44,
+        "n": 96,
+        "value": 0.4583,
+        "ci95": [
+          0.3622,
+          0.5577
+        ]
+      },
+      "row_found": {
+        "k": 65,
+        "n": 96,
+        "value": 0.6771,
+        "ci95": [
+          0.5783,
+          0.7622
+        ]
+      },
+      "sample_date": {
+        "k": 23,
+        "n": 32,
+        "value": 0.7188,
+        "ci95": [
+          0.5463,
+          0.8444
+        ]
+      },
+      "unit": {
+        "k": 49,
+        "n": 96,
+        "value": 0.5104,
+        "ci95": [
+          0.412,
+          0.6081
+        ]
+      },
+      "file_exact_match": {
+        "k": 3,
+        "n": 32,
+        "value": 0.0938,
+        "ci95": [
+          0.0324,
+          0.2422
+        ]
+      },
+      "row_precision": {
+        "k": 65,
+        "n": 77,
+        "value": 0.8442,
+        "ci95": [
+          0.7471,
+          0.9085
+        ]
+      }
+    },
+    "critical_errors": [
+      {
+        "report": "thyroid:clean_photo",
+        "test": "TSH",
+        "expected": "uIU/mL",
+        "extracted": "ulU/mL.",
+        "kind": "wrong_unit"
+      },
+      {
+        "report": "thyroid:rotate_3deg",
+        "test": "TSH",
+        "expected": "3.1",
+        "extracted": "34",
+        "kind": "wrong_numeric_value"
+      },
+      {
+        "report": "thyroid:heavy_speckle",
+        "test": "TSH",
+        "expected": "3.1",
+        "extracted": "34",
+        "kind": "wrong_numeric_value"
+      },
+      {
+        "report": "thyroid:heavy_speckle",
+        "test": "Free T4",
+        "expected": "ng/dL",
+        "extracted": "ng/L",
+        "kind": "wrong_unit"
+      },
+      {
+        "report": "thyroid:low_resolution",
+        "test": "TSH",
+        "expected": "uIU/mL",
+        "extracted": "ulU/mL",
+        "kind": "wrong_unit"
+      },
+      {
+        "report": "thyroid:perspective",
+        "test": "TSH",
+        "expected": "uIU/mL",
+        "extracted": "ulU/mL",
+        "kind": "wrong_unit"
+      },
+      {
+        "report": "thyroid:perspective",
+        "test": "Free T4",
+        "expected": "1.2",
+        "extracted": "12",
+        "kind": "wrong_numeric_value"
+      },
+      {
+        "report": "thyroid:perspective",
+        "test": "Free T3",
+        "expected": "3.4",
+        "extracted": "34",
+        "kind": "wrong_numeric_value"
+      },
+      {
+        "report": "thyroid:low_contrast",
+        "test": "TSH",
+        "expected": "3.1",
+        "extracted": "31",
+        "kind": "wrong_numeric_value"
+      },
+      {
+        "report": "thyroid:low_contrast",
+        "test": "Free T4",
+        "expected": "1.2",
+        "extracted": "12",
+        "kind": "wrong_numeric_value"
+      },
+      {
+        "report": "thyroid:low_contrast",
+        "test": "Free T3",
+        "expected": "pg/mL",
+        "extracted": "pg/mt",
+        "kind": "wrong_unit"
+      },
+      {
+        "report": "glucose:rotate_3deg",
+        "test": "Serum Creatinine",
+        "expected": "0.8",
+        "extracted": "8",
+        "kind": "wrong_numeric_value"
+      },
+      {
+        "report": "glucose:heavy_speckle",
+        "test": "Serum Creatinine",
+        "expected": "0.8",
+        "extracted": "8",
+        "kind": "wrong_numeric_value"
+      },
+      {
+        "report": "glucose:perspective",
+        "test": "Serum Creatinine",
+        "expected": "0.8",
+        "extracted": "8",
+        "kind": "wrong_numeric_value"
+      },
+      {
+        "report": "glucose:low_contrast",
+        "test": "HbA1c",
+        "expected": "6.1",
+        "extracted": "64",
+        "kind": "wrong_numeric_value"
+      },
+      {
+        "report": "glucose:low_contrast",
+        "test": "Serum Creatinine",
+        "expected": "0.8",
+        "extracted": "8",
+        "kind": "wrong_numeric_value"
+      },
+      {
+        "report": "lipid:low_contrast",
+        "test": "Triglycerides",
+        "expected": "mg/dL",
+        "extracted": "mg/d",
+        "kind": "wrong_unit"
+      },
+      {
+        "report": "blood:clean_photo",
+        "test": "Platelet Count",
+        "expected": "x10^5/uL",
+        "extracted": "/uL",
+        "kind": "wrong_unit"
+      }
+    ],
+    "by_degradation": {
+      "clean_photo": {
+        "files": 4,
+        "values_correct": 12,
+        "values_labelled": 12,
+        "unreadable": 0,
+        "errors": {},
+        "value_recall": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "ci95": [
+            0.7575,
+            1.0
+          ]
+        }
+      },
+      "rotate_3deg": {
+        "files": 4,
+        "values_correct": 7,
+        "values_labelled": 12,
+        "unreadable": 0,
+        "errors": {},
+        "value_recall": {
+          "k": 7,
+          "n": 12,
+          "value": 0.5833,
+          "ci95": [
+            0.3195,
+            0.8067
+          ]
+        }
+      },
+      "heavy_speckle": {
+        "files": 4,
+        "values_correct": 8,
+        "values_labelled": 12,
+        "unreadable": 0,
+        "errors": {},
+        "value_recall": {
+          "k": 8,
+          "n": 12,
+          "value": 0.6667,
+          "ci95": [
+            0.3906,
+            0.8619
+          ]
+        }
+      },
+      "low_resolution": {
+        "files": 4,
+        "values_correct": 11,
+        "values_labelled": 12,
+        "unreadable": 0,
+        "errors": {},
+        "value_recall": {
+          "k": 11,
+          "n": 12,
+          "value": 0.9167,
+          "ci95": [
+            0.6461,
+            0.9851
+          ]
+        }
+      },
+      "uneven_light": {
+        "files": 4,
+        "values_correct": 0,
+        "values_labelled": 12,
+        "unreadable": 4,
+        "errors": {
+          "text_unrecoverable": 4
+        },
+        "value_recall": {
+          "k": 0,
+          "n": 12,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.2425
+          ]
+        }
+      },
+      "perspective": {
+        "files": 4,
+        "values_correct": 7,
+        "values_labelled": 12,
+        "unreadable": 0,
+        "errors": {},
+        "value_recall": {
+          "k": 7,
+          "n": 12,
+          "value": 0.5833,
+          "ci95": [
+            0.3195,
+            0.8067
+          ]
+        }
+      },
+      "low_contrast": {
+        "files": 4,
+        "values_correct": 8,
+        "values_labelled": 12,
+        "unreadable": 0,
+        "errors": {},
+        "value_recall": {
+          "k": 8,
+          "n": 12,
+          "value": 0.6667,
+          "ci95": [
+            0.3906,
+            0.8619
+          ]
+        }
+      },
+      "rotated_90": {
+        "files": 4,
+        "values_correct": 0,
+        "values_labelled": 12,
+        "unreadable": 1,
+        "errors": {
+          "no_results_found": 1
+        },
+        "value_recall": {
+          "k": 0,
+          "n": 12,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.2425
+          ]
+        }
+      }
+    }
+  },
+  "decision": "experimental denoise retry REJECTED (more critical errors); photo uploads disabled",
+  "note": "Synthetic, simulated degradations; held out from the development of the denoise retry. Not real photographs; not an estimate of real-world accuracy."
+}

@@ -20,12 +20,13 @@ MediBot is an educational health-information assistant that runs **entirely on y
 | **Privacy: accounts (new, opt-in)** | If you create an account, health information is stored **only after you give explicit consent** for that purpose (nothing is pre-selected). It is **encrypted** in the database. You can withdraw consent at any time (the covered data is then deleted) or delete your whole account. |
 | **User profile** | Optional: age, sex, allergies, conditions and medications. These are used only for general notes, such as an allergy warning on a medicine page or a note that older adults are at higher risk from flu. |
 | **Accounts and security (new)** | Registration, login, logout, password change and reset, Argon2id password hashing, server-side revocable sessions, CSRF protection, rate limiting, roles (patient, clinician, administrator), append-only audit log, security headers, HTTPS enforcement in production. API only for now; the account screens arrive with the dashboard phase. |
-| **Lab reports (new, sign-in + consent)** | Upload a PDF, JPG, PNG or HEIC report (≤ 20 MB) at **/labs**. Text is extracted **on the server** (PyMuPDF text and tables; Tesseract OCR for scans and photos); nothing is sent to external AI services. Results are mapped to a 13-test catalogue, units are recognised and converted with documented factors, and structural problems (missing values or units, unreadable numbers, duplicates, conflicts, low confidence, missing sample date) are flagged. **You** compare with the original, correct, and confirm; only confirmed results are kept as history. The lab's own printed flag is shown as printed; the app never decides whether a value is normal. Files and extracted values are encrypted. |
+| **Lab reports (new, sign-in + consent)** | Upload a PDF or PNG report (≤ 20 MB) at **/labs**. **Photos (JPG, HEIC) are not supported since Phase 10**: OCR on simulated photos lost decimal points, so they are refused (see `docs/clinical/LAB_PHOTO_INVESTIGATION.md`). Text is extracted **on the server** (PyMuPDF text and tables; Tesseract OCR for scans); nothing is sent to external AI services. Results are mapped to a 13-test catalogue, units are recognised and converted with documented factors, and structural problems (missing values or units, unreadable numbers, duplicates, conflicts, low confidence, missing sample date) are flagged. **You** compare with the original, correct, and confirm; only confirmed results are kept as history. The lab's own printed flag is shown as printed; the app never decides whether a value is normal. Files and extracted values are encrypted. |
 | **Knowledge Q&A with sources (new, anonymous OK)** | At **/knowledge**, ask a general health question. The answer is built only from indexed reference documents, **every sentence links to its source** (document, version, section, page), and you can open the cited excerpt. If the sources don't cover the question, you get an "I won't guess" response. Emergency detection and all MediBot safety refusals run first. Only clinician-**approved** sources are used in production. Unreviewed sources (currently all of them) are used only in development, under a DEVELOPMENT ONLY label. Questions are not stored and are never combined with your profile or lab results. |
 | **Lab result explanations and trends (new, PR 4)** | On **/labs**, each confirmed result gets an explanation card: your value and original unit, the range printed by the lab, the lab's own flag, and a deterministic comparison ("above the range printed by the laboratory"). This is **arithmetic, not a diagnosis**: a value inside the range does not mean you are healthy. Borderline and critical-value interpretation run only from **clinician-approved, cited, versioned rules**. **None ship with this software**, so the page says plainly that critical-value screening is unavailable. General education about what a test measures comes from approved sources only, with citations, and never includes your values. Trends list your confirmed values over time; the change shown is arithmetic only, never "improving" or "worsening". No language model is involved. |
 | **Vital Score framework (PR 5)** | At **/vital-score**, a versioned, auditable score framework over your confirmed lab results: domains, parameter contributions, input coverage, history and a plain explanation. **No clinically approved scoring methodology ships**, so the page normally says **"Vital Score unavailable"** and shows no number. A score appears only with a configuration a clinician has approved. A synthetic formula exists for development and demonstrations only, is labelled "DEMONSTRATION ONLY — Synthetic score, not medically validated.", and is refused in production. Missing results are never counted as poor results, and a change in score is never called improvement or deterioration. |
 | **Health risk insights (PR 6)** | At **/risks**, a deterministic, explainable rule engine for eight supported categories (prediabetes risk indicators, dyslipidemia, fatty liver patterns, anemia indicators, vitamin D and B12 deficiency, kidney function changes, thyroid imbalance). Supported categories are names, not diagnoses. **No clinical risk rules ship**, so the page normally says **"Risk insights unavailable"**. A rule runs only after a clinician approves a cited, versioned configuration. Each flag shows the results used, dates, conditions met, missing information, sources, limitations and the rule's own follow-up text. A rule that does not match is never shown as "healthy", and missing data is never treated as normal. Critical lab results are shown before any risk insight. Synthetic rules are labelled "DEMONSTRATION ONLY — Synthetic risk rules, not medically validated." and are refused in production. |
 | **Preventive programs (new, PR 7)** | At **/programs**, a governed catalogue of preventive education programs (diabetes prevention, heart health, nutrition, weight management, vitamin deficiency education; more via configuration). **No clinical programs ship**, so the page normally says **"Preventive programs are not available"**. Once a clinician approves a cited, versioned program, signed-in users with lab consents see a deterministic eligibility state (eligible, not eligible, insufficient information, not applicable, or general education with no claim), the verified results and rule behind it, missing information, sources and limitations. An approved prioritization policy may mark one primary program; otherwise the list is unranked. Users join only by their own choice (never automatically), and can pause, resume, leave, track activities and goal check-ins, and delete their participation. Progress counts completed activities only, never a health improvement. Critical lab results are shown first. Synthetic programs are labelled "DEMONSTRATION ONLY — Synthetic program criteria, not medically validated." and are refused in production. |
+| **VITA AI (Phase 10, sign-in)** | At **/vita**, a new React interface. VITA answers general questions from approved sources, with citations. With your consent and the "Use my records" switch on, it shows and explains **your own records**: lab values exactly as confirmed, dated blood pressure history with simple arithmetic changes, missing profile items, and why an assessment is unavailable. It **never** says whether a value is normal, high or low, never diagnoses or advises on medication, and handles emergencies first (112; Tele-MANAS 14416). No generative model is approved, so answers are extractive. Conversations are saved only with the "Save my VITA conversations" consent: encrypted, kept for 90 days, deletable, and deleted when you withdraw consent. New **/overview** and **/settings** pages; all other pages are unchanged. |
 | **Extras** | Medical FAQ, first-aid guide, medication lookup, health tips, conversation export (.txt), dark mode, voice input and read-aloud. |
 | **Optional local LLM** | Ollama can rephrase knowledge-base answers. It is off by default and safety-filtered. The app works fully without it. |
 
@@ -249,9 +250,34 @@ python tools/check_traceability.py            # requirements, claims and evidenc
 See `docs/architecture/PHASE9B_CLINICAL_VALIDATION.md`, `docs/clinical/INTENDED_USE.md`,
 `docs/evaluation/EMERGENCY_VALIDATION.md` and `docs/clinical/CLINICAL_SAFETY_CASE.md`.
 
+### VITA AI and the new interface (Phase 10)
+
+The React/TypeScript interface lives in `frontend/`, and its built bundle is committed in `static/app/`, so the
+server needs no Node toolchain. To rebuild after changing the frontend:
+
+```bash
+cd frontend && npm ci && npm run typecheck && npm test && npm run contrast && npm run build
+```
+
+Schedule the retention purge daily:
+
+```bash
+flask --app app preventvital purge-vita-conversations
+```
+
+Further reading:
+
+* `docs/architecture/PHASE10_PERSONALIZED_VITA.md`
+* `docs/architecture/FRONTEND_ARCHITECTURE.md`
+* `docs/design/DESIGN_SYSTEM.md`
+* `docs/security/VITA_CONTEXT_AUTHORIZATION.md`
+* `docs/evaluation/VITA_PERSONALIZATION_EVALUATION.md`
+
+The supplied PreventVital logo is not yet installed. See `docs/design/BRAND_GUIDELINES.md`.
+
 ### Lab reports: system requirements
 
-OCR of scanned PDFs and photos needs the **Tesseract** engine (`apt install tesseract-ocr`, `brew install tesseract`, or the Windows installer). Text PDFs work without it; image uploads then fail with a clear `ocr_unavailable` message. Uploaded files are stored encrypted in `PREVENTVITAL_LAB_STORAGE_DIR` (default `database/lab_files/` in development). In production, lab uploads are disabled (HTTP 503) until that variable points at persistent storage.
+OCR of scanned PDFs and PNG images needs the **Tesseract** engine (`apt install tesseract-ocr`, `brew install tesseract`, or the Windows installer). Text PDFs work without it; image uploads then fail with a clear `ocr_unavailable` message. Uploaded files are stored encrypted in `PREVENTVITAL_LAB_STORAGE_DIR` (default `database/lab_files/` in development). In production, lab uploads are disabled (HTTP 503) until that variable points at persistent storage.
 
 Synthetic sample reports and their labels are in `samples/lab_reports/` (regenerate with `python tools/lab_samples.py samples/lab_reports`). Field-level extraction metrics on them:
 
@@ -290,7 +316,8 @@ Tests use synthetic data only.
 | `PREVENTVITAL_DELETION_GRACE_SECONDS` | `0` | Delay before account erasure |
 | `PREVENTVITAL_LAB_STORAGE_DIR` | dev/test: `database/lab_files`; prod: unset (labs off) | Encrypted lab report files |
 | `PREVENTVITAL_KNOWLEDGE_DIR` | dev/test: `database/knowledge_index`; prod: unset (keyword retrieval only) | Chroma vector index directory |
-| `PREVENTVITAL_KNOWLEDGE_VECTOR_STORE` | `chroma-persistent` | or `chroma-http` with `PREVENTVITAL_CHROMA_HOST` / `_PORT` |
+| `PREVENTVITAL_KNOWLEDGE_VECTOR_STORE` | `chroma-persistent` | or `chroma-http` with `PREVENTVITAL_CHROMA_HOST` / `_PORT` (development only: **refused in production**, see `docs/security/DEPENDENCY_ADVISORIES.md`) |
+| `PREVENTVITAL_LAB_PHOTO_UPLOADS` | `0` | `1` accepts JPG/HEIC photos for evaluation outside production. **Always off in production** |
 | `PREVENTVITAL_EMBEDDING_BACKEND` / `_MODEL` | `sentence-transformers` / `all-MiniLM-L6-v2` (tests: `hashing`) | Local embedding model |
 | `PREVENTVITAL_KNOWLEDGE_DEFAULT_MODE` | `topic` | Retrieval mode for `/knowledge/ask`: `topic`, `hybrid`, `lexical`, `semantic` |
 | `PREVENTVITAL_KNOWLEDGE_ALLOW_UNREVIEWED` | dev `1`, otherwise `0`; **always off in production** | Use pending_review sources (labelled) |

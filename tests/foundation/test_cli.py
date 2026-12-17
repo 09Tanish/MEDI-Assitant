@@ -28,8 +28,8 @@ def test_create_admin_enforces_password_policy(app):
 
 def test_migrate_and_revision_commands(app):
     runner = app.test_cli_runner()
-    assert "0011" in runner.invoke(args=["preventvital", "migrate"]).output
-    assert runner.invoke(args=["preventvital", "revision"]).output.strip() == "0011"
+    assert "0012" in runner.invoke(args=["preventvital", "migrate"]).output
+    assert runner.invoke(args=["preventvital", "revision"]).output.strip() == "0012"
 
 
 def test_generate_key_outputs_valid_fernet_key(app):

@@ -69,7 +69,7 @@ All automated tests use synthetic data (`@example.test` addresses, fake conditio
 
 * Questions to `/api/v1/knowledge/ask` are processed in memory. They are not stored, audited or logged, and are never combined with profiles, lab results or conversation history.
 * Retrieval and the default answer mode run on the server. The optional `hosted` LLM provider is the only path to an external AI service. It is used only for signed-in users with `third_party_ai_processing` consent; everyone else gets local (extractive or Ollama) answers.
-* Personalised explanations are not implemented. They will require sign-in plus `personalized_ai` consent, and must use approved sources only. **[SPEC]**
+* Personalised explanations were implemented in Phase 10 as VITA (section "VITA AI (Phase 10)" below). Questions to `/api/v1/knowledge/ask` are still never combined with personal data.
 * Knowledge documents are reference material and must not contain personal data.
 
 ## 9. Lab interpretations (PR 4)
@@ -200,7 +200,7 @@ All automated tests use synthetic data (`@example.test` addresses, fake conditio
 * **No sharing and no AI processing.**
   * Health data is not sent to any external service or language model.
   * The chatbot does not read it.
-  * VITA personalisation is not implemented.
+  * VITA personalisation was not implemented at that time (superseded in Phase 10; see below).
   * The integration interface refuses any consumer without an approved configuration and requires
     `personalized_ai` for VITA.
 * **Not a compliance claim.** These measures have not been independently reviewed.
@@ -220,3 +220,21 @@ Review items and gate decisions must never contain patient data; the review API 
 email addresses and Indian mobile numbers. The incident form asks users not to include names or contact details and says reports are not monitored in real time (112 / Tele-MANAS 14416 for emergencies);
 the description passes through the emergency check before it is stored. Description text is never logged.
 The full privacy risk assessment is in `docs/security/PRIVACY_IMPACT_ASSESSMENT.md`.
+
+
+## VITA AI (Phase 10)
+
+| Data | Purpose | Consent | Stored | Encrypted | Deleted when |
+|---|---|---|---|---|---|
+| Records read to answer a question (vitals, lab results, history, lifestyle) | Showing and explaining the user's own data | `personalized_ai` plus the record group's own consent; the per-message "Use my records" switch | Not copied: read at question time | n/a | n/a |
+| VITA conversation titles and messages (questions and full responses) | Conversation history for the user | `conversation_memory` + `health_data_storage` | `vita_conversations`, `vita_messages` | Yes | User deletes one or all; withdrawal of either consent; account erasure; 90 days after the last activity (`purge-vita-conversations`) |
+| Audit events `vita.message` | Security and accountability | (legitimate security need **[LEGAL]**) | `audit_events` | No: mode, status and outcome only, **never text** | Kept (pseudonymous) |
+
+* Without `conversation_memory`, nothing is written. The interface says so beside the composer.
+* Personal data and conversations are **never** added to the shared knowledge index. Retrieval for education uses
+  the test or topic name only, never the user's value.
+* No external AI service is called: generation is extractive and no generative model is approved
+  (`governance/vita_generation.json`).
+* Notices `personalized_ai` and `conversation_memory` were rewritten for VITA (`0.2-draft`), so earlier grants of the
+  older text do not count. They remain drafts for legal review **[LEGAL]**.
+* Lab photos (JPG, HEIC) are no longer accepted (`docs/clinical/LAB_PHOTO_INVESTIGATION.md`).

@@ -1,25 +1,39 @@
 """
-Clinical integration interface for personal health data (PR 9).
+Clinical integration interface for personal health data (PR 9; approval verification rewritten in Phase 10).
 
-The ONLY read path through which a scoring, risk, program or assistant component may use the new measurements.
+Two separate read paths, with separate permissions:
 
-    engine_inputs(s, user_id, ConsumerContext(...), requested_ids, production=..., as_of=...)
+1. `engine_inputs(s, cfg, user_id, ClinicalRequest(...), requested_ids)` — for CLINICAL ASSESSMENT (Vital Score,
+   health risk, program matching, a future CVD model). The caller only *names* the configuration it runs
+   (consumer, configuration id, version, checksum). Nothing it says about approval is trusted. The server
+   independently verifies, in order:
+     consumer authorisation   the consumer is a registered clinical consumer (VITA is not one)
+     implementation           the consumer's capability is implemented
+     release gates            `assurance.gates.release_problem` for the consumer's capability (production)
+     existence                a stored configuration with that id exists in the consumer's own registry
+     approval + integrity     the owning service's active-configuration selector accepts it: approved by someone
+                              other than its author, effective and unexpired, checksum and metadata intact (or a
+                              synthetic demonstration configuration, and then only outside production)
+     version                  the named version is the one currently active (an older approval is stale)
+     checksum                 the caller's checksum equals the stored one
+     applicability            every requested input is declared by the configuration (`health_inputs`)
+     consent                  per input group, as before
+   The mode ("approved" / "demonstration") and the production flag are derived on the server, never taken from
+   the caller. Today no configuration schema declares `health_inputs`, so every clinical request is refused with
+   `inputs_not_declared_by_configuration`: no engine reads vital signs, lifestyle or history yet [CLINICAL].
 
-Rules enforced here:
-* The consumer must name a configuration that is clinically approved (`mode="approved"`). A synthetic demonstration
-  configuration (`mode="demonstration"`) is accepted only outside production. Anything else gets no data.
-* Consent is checked per input group (vital signs/lifestyle: `health_tracking`; history: `medical_history_storage`;
-  the assistant additionally needs `personalized_ai`). Inputs without consent are reported as `no_consent`.
-* Only current (not superseded), user-confirmed measurements at or before `as_of` are returned.
+2. `own_records(...)`, `own_series(...)`, `own_lab_results(...)` — for SHOWING AND EXPLAINING a user's own recorded
+   data to that user (VITA). No clinical configuration is needed, because nothing is assessed: values are returned
+   exactly as recorded, with provenance, and nothing is classified. Requires the user's own consents for the data
+   group plus `personalized_ai`. The user id always comes from the authenticated session of the caller's request.
+
+Rules for both paths:
+* Only current (not superseded), user-confirmed measurements at or before `as_of` are returned as values.
 * Missing information is reported as `missing` (or `no_consent`, `pending_confirmation_only`). It is NEVER replaced by
   a default, a normal value or a population value. A "none to report" history answer is returned as
   `reported_absent`, labelled user-reported, and is not the same as a verified absence.
-* Every value carries its provenance (source kind, method, whether independently verified).
+* Every value carries its provenance (source kind, method, confirmation and verification status, limitations).
 * This module computes nothing clinical. It does not implement any cardiovascular risk calculator.
-
-No existing engine calls this module yet: the shipped Vital Score, Health Risk and program configurations are defined
-on laboratory tests only, and adding vital-sign parameters to them needs a configuration-schema change plus clinical
-approval [CLINICAL]. The WHO readiness view below only reports which inputs exist.
 """
 
 from __future__ import annotations
@@ -30,6 +44,7 @@ from datetime import datetime
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from ..clinical.service import is_production
 from ..consent import service as consent
 from ..core import audit
 from ..core.db import utcnow
@@ -37,8 +52,8 @@ from ..core.errors import ApiError
 from . import service as svc
 from .models import HealthCalculation, HealthFamilyHistory, HealthHistoryEntry, HealthLifestyleRecord
 
-INTERFACE_VERSION = "health-inputs-1.0.0"
-CONSUMERS = ("vital_score", "health_risk", "preventive_programs", "vita", "who_cvd_south_asia")
+INTERFACE_VERSION = "health-inputs-2.0.0"
+_RECORDED = ("available", "reported_present", "reported_absent")
 
 # input id -> (group, kind/domain/category, component/field, unit)
 INPUTS: dict[str, tuple[str, str, str | None, str | None]] = {
@@ -66,29 +81,122 @@ INPUTS: dict[str, tuple[str, str, str | None, str | None]] = {
 _PURPOSE = {"vital": svc.TRACKING, "derived": svc.TRACKING, "lifestyle": svc.TRACKING, "history": svc.HISTORY,
             "family": svc.HISTORY}
 
+LIMITATIONS = {
+    "self_reported": "Entered by you; not checked by a clinician.",
+    "device_import": "Imported from a device and confirmed by you; device accuracy is not verified.",
+    "history": "Reported by you; this is not a confirmed diagnosis.",
+    "derived": "Calculated from your recorded height and weight; it inherits their limitations.",
+    "lab": "Copied from your laboratory report and confirmed by you; the laboratory's printed reference range "
+           "applies to that laboratory and method only.",
+}
+
+
+# ------------------------------------------------------------------------- clinical consumers (server side)
+def _score_active(s, cfg):
+    from ..score import service as score
+    active, _ = score.active_config(s, cfg)
+    return [active] if active else []
+
+
+def _risk_active(s, cfg):
+    from ..risk import service as risk
+    rules, _, _ = risk.active_rules(s, cfg)
+    return rules
+
+
+def _programs_active(s, cfg):
+    from ..programs import service as programs
+    rows, _, _ = programs.active_programs(s, cfg)
+    return rows
+
+
+def _registry(consumer):
+    if consumer == "vital_score":
+        from ..score.service import REGISTRY
+    elif consumer == "health_risk":
+        from ..risk.service import REGISTRY
+    else:
+        from ..programs.service import PROGRAMS as REGISTRY
+    return REGISTRY
+
+
+# consumer -> (release-gate capability, resolver of the configurations the owning service would actually run)
+CLINICAL_CONSUMERS: dict[str, tuple[str, object]] = {
+    "vital_score": ("vital_score", _score_active),
+    "health_risk": ("health_risk_rules", _risk_active),
+    "preventive_programs": ("preventive_program_matching", _programs_active),
+    "who_cvd_south_asia": ("who_cvd_risk_estimate", None),  # not implemented: always refused
+}
+
 
 @dataclass(frozen=True)
-class ConsumerContext:
-    consumer: str                 # one of CONSUMERS
-    mode: str                     # "approved" | "demonstration" (as returned by the governance registries)
-    configuration_id: str | None  # the approved configuration that asks for the inputs
-    configuration_version: int | None = None
+class ClinicalRequest:
+    """What a clinical engine says about itself. Nothing here is trusted; see `verify_clinical_request`."""
+    consumer: str
+    configuration_id: str
+    configuration_version: int
+    configuration_checksum: str
 
 
-def refusal(ctx: ConsumerContext, production: bool) -> str | None:
-    if ctx.consumer not in CONSUMERS:
-        return "unknown_consumer"
-    if ctx.mode == "approved" and ctx.configuration_id:
-        return None
-    if ctx.mode == "demonstration" and ctx.configuration_id and not production:
-        return None
-    if ctx.mode == "demonstration" and production:
-        return "demonstration_configuration_refused_in_production"
-    return "no_approved_configuration"
+def _key(row) -> str:
+    for attr in ("formula_id", "rule_id", "key"):
+        if hasattr(row, attr):
+            return getattr(row, attr)
+    raise AttributeError("active configuration without a key")
+
+
+def verify_clinical_request(s: Session, cfg: dict, req: ClinicalRequest, requested: list[str]) -> tuple[dict | None,
+                                                                                                         str | None]:
+    """(verified, None) or (None, refusal code). Read-only; derives everything from server-side state."""
+    if not isinstance(req, ClinicalRequest):
+        return None, "invalid_request"
+    if req.consumer == "vita":
+        return None, "assistant_is_not_a_clinical_consumer"
+    if req.consumer not in CLINICAL_CONSUMERS:
+        return None, "unauthorized_consumer"
+    capability, resolver = CLINICAL_CONSUMERS[req.consumer]
+    if resolver is None:
+        return None, "capability_not_implemented"
+    from ..assurance.gates import release_problem
+    gate = release_problem(s, cfg, capability)
+    if gate:
+        return None, f"release_gate:{gate}"
+    if not (isinstance(req.configuration_id, str) and req.configuration_id and isinstance(
+            req.configuration_version, int) and isinstance(req.configuration_checksum, str)):
+        return None, "configuration_not_identified"
+    reg = _registry(req.consumer)
+    stored = s.scalars(select(reg.model).where(getattr(reg.model, reg.key) == req.configuration_id)).all()
+    if not stored:
+        return None, "configuration_not_found"
+    active = [a for a in resolver(s, cfg) if _key(a) == req.configuration_id]
+    if not active:
+        return None, "configuration_not_active"  # not approved, retired, expired, tampered or refused here
+    current = active[0]
+    if current.version != req.configuration_version:
+        return None, "stale_configuration_version"
+    if current.checksum != req.configuration_checksum:
+        return None, "configuration_checksum_mismatch"
+    declared = current.config.get("health_inputs") or []
+    if not set(requested) <= set(declared):
+        return None, "inputs_not_declared_by_configuration"
+    return {"consumer": req.consumer, "capability": capability, "configuration_id": req.configuration_id,
+            "configuration_version": current.version, "checksum": current.checksum, "mode": current.mode,
+            "production": is_production(cfg)}, None
 
 
 def _consented(s: Session, user_id: str, purpose: str) -> bool:
     return all(consent.has_consent(s, user_id, p) for p in svc.REQUIRED[purpose])
+
+
+def _obs_view(o, comp: str) -> dict:
+    c = o.record["components"][comp]
+    src = o.source_kind
+    return {"status": "available", "value": c["value"], "unit": c["unit"], "measured_at": o.measured_at.isoformat(),
+            "observation_id": o.id, "source_kind": src, "method": o.record.get("method"),
+            "context": o.record.get("context"), "confirmation_status": o.confirmation,
+            "independently_verified": src == "clinician_recorded",
+            "verification_status": "clinician_recorded" if src == "clinician_recorded" else "not_verified",
+            "limitations": [LIMITATIONS["device_import" if src == "device_import" else "self_reported"]]}
 
 
 def _vital(s, user_id, kind, comp, unit, as_of) -> dict:
@@ -96,11 +204,7 @@ def _vital(s, user_id, kind, comp, unit, as_of) -> dict:
     confirmed = [o for o in rows if o.confirmation == "user_confirmed"]
     if not confirmed:
         return {"status": "pending_confirmation_only" if rows else "missing"}
-    o = max(confirmed, key=lambda r: (r.measured_at, r.id))
-    c = o.record["components"][comp]
-    return {"status": "available", "value": c["value"], "unit": c["unit"], "measured_at": o.measured_at.isoformat(),
-            "observation_id": o.id, "source_kind": o.source_kind, "method": o.record.get("method"),
-            "context": o.record.get("context"), "independently_verified": o.source_kind == "clinician_recorded"}
+    return _obs_view(max(confirmed, key=lambda r: (r.measured_at, r.id)), comp)
 
 
 def _bmi(s, user_id, as_of) -> dict:
@@ -112,7 +216,8 @@ def _bmi(s, user_id, as_of) -> dict:
     c = max(rows, key=lambda r: (r.record["inputs"][0]["measured_at"], r.id))
     return {"status": "available", "value": c.record["value"], "unit": c.record["unit"],
             "measured_at": c.record["inputs"][0]["measured_at"], "formula_version": c.formula_version,
-            "inputs": c.record["inputs"], "independently_verified": False}
+            "inputs": c.record["inputs"], "source_kind": "calculated", "independently_verified": False,
+            "verification_status": "not_verified", "limitations": [LIMITATIONS["derived"]]}
 
 
 def _lifestyle(s, user_id, domain, field, unit, as_of) -> dict:
@@ -125,7 +230,8 @@ def _lifestyle(s, user_id, domain, field, unit, as_of) -> dict:
             if val == "prefer_not_to_say":
                 return {"status": "declined"}
             return {"status": "available", "value": val, "unit": unit, "recorded_for": r.recorded_for.isoformat(),
-                    "source_kind": "self_reported", "independently_verified": False}
+                    "source_kind": "self_reported", "independently_verified": False,
+                    "verification_status": "not_verified", "limitations": [LIMITATIONS["self_reported"]]}
     return {"status": "missing"}
 
 
@@ -137,7 +243,8 @@ def _history(s, user_id, category) -> dict:
     if rows[0].record.get("none_reported"):
         return {"status": "reported_absent", "source_kind": "self_reported", "independently_verified": False}
     return {"status": "reported_present", "entries": [h.record["details"] for h in rows],
-            "source_kind": "self_reported", "independently_verified": False}
+            "source_kind": "self_reported", "independently_verified": False,
+            "verification_status": "user_reported_not_a_confirmed_diagnosis", "limitations": [LIMITATIONS["history"]]}
 
 
 def _family(s, user_id) -> dict:
@@ -148,24 +255,11 @@ def _family(s, user_id) -> dict:
     if f.record["answer"] in ("unsure", "prefer_not_to_say"):
         return {"status": "declined" if f.record["answer"] == "prefer_not_to_say" else "unsure"}
     return {"status": "available", "value": f.record["answer"], "question": f.record["question"],
-            "source_kind": "self_reported", "independently_verified": False}
+            "source_kind": "self_reported", "independently_verified": False,
+            "verification_status": "user_reported_not_a_confirmed_diagnosis", "limitations": [LIMITATIONS["history"]]}
 
 
-def engine_inputs(s: Session, user_id: str, ctx: ConsumerContext, requested: list[str], *, production: bool,
-                  as_of: datetime | None = None) -> dict:
-    unknown = [r for r in requested if r not in INPUTS]
-    if unknown:
-        raise ApiError(400, "unknown_inputs", "Unknown health input ids.", fields=sorted(unknown))
-    why = refusal(ctx, production)
-    if why is None and ctx.consumer == "vita" and not consent.has_consent(s, user_id, "personalized_ai"):
-        why = "personalized_ai_consent_missing"
-    base = {"interface_version": INTERFACE_VERSION, "consumer": ctx.consumer, "mode": ctx.mode,
-            "configuration_id": ctx.configuration_id, "configuration_version": ctx.configuration_version}
-    if why:
-        audit.record("health.inputs.refused", "denied", actor_user_id=user_id, target_type="health_inputs",
-                     details={"scope": ctx.consumer, "reason": why})
-        return {**base, "status": "refused", "reason": why, "inputs": {}}
-    as_of = as_of or utcnow()
+def _read(s, user_id, requested, as_of) -> dict:
     out = {}
     for rid in requested:
         group, key, field, unit = INPUTS[rid]
@@ -181,12 +275,110 @@ def engine_inputs(s: Session, user_id: str, ctx: ConsumerContext, requested: lis
             out[rid] = _history(s, user_id, key)
         else:
             out[rid] = _family(s, user_id)
-    n = sum(1 for x in out.values() if x["status"] in ("available", "reported_present", "reported_absent"))
+    return out
+
+
+def _check_ids(requested: list[str]) -> None:
+    unknown = [r for r in requested if r not in INPUTS]
+    if unknown:
+        raise ApiError(400, "unknown_inputs", "Unknown health input ids.", fields=sorted(unknown))
+
+
+MISSING_RULE = ("Inputs that are not available are reported as such and must not be replaced by default or normal "
+                "values.")
+
+
+def engine_inputs(s: Session, cfg: dict, user_id: str, req: ClinicalRequest, requested: list[str], *,
+                  as_of: datetime | None = None) -> dict:
+    """Inputs for a clinical engine, after server-side verification of its configuration (see module docstring)."""
+    _check_ids(requested)
+    verified, why = verify_clinical_request(s, cfg, req, requested)
+    base = {"interface_version": INTERFACE_VERSION, "consumer": getattr(req, "consumer", None),
+            "configuration_id": getattr(req, "configuration_id", None)}
+    if why:
+        audit.record("health.inputs.refused", "denied", actor_user_id=user_id, target_type="health_inputs",
+                     details={"scope": str(base["consumer"])[:40], "reason": why})
+        return {**base, "status": "refused", "reason": why, "inputs": {}}
+    as_of = as_of or utcnow()
+    out = _read(s, user_id, requested, as_of)
+    n = sum(1 for x in out.values() if x["status"] in _RECORDED)
     audit.record("health.inputs.read", actor_user_id=user_id, target_type="health_inputs",
-                 details={"scope": ctx.consumer, "mode": ctx.mode, "count": n})
-    return {**base, "status": "ok", "as_of": as_of.isoformat(), "inputs": out,
-            "missing_data_rule": "Inputs that are not available are reported as such and must not be replaced by "
-                                 "default or normal values."}
+                 details={"scope": req.consumer, "mode": verified["mode"], "count": n})
+    return {**base, "status": "ok", "verified": verified, "mode": verified["mode"], "as_of": as_of.isoformat(),
+            "inputs": out, "missing_data_rule": MISSING_RULE}
+
+
+# ------------------------------------------------------------------ own records (display and explanation only)
+def own_records_refusal(s: Session, user_id: str) -> str | None:
+    return None if consent.has_consent(s, user_id, "personalized_ai") else "personalized_ai_consent_missing"
+
+
+def own_records(s: Session, user_id: str, requested: list[str], *, as_of: datetime | None = None) -> dict:
+    """The user's own recorded values for display/explanation to that user. Assesses nothing."""
+    _check_ids(requested)
+    why = own_records_refusal(s, user_id)
+    if why:
+        return {"interface_version": INTERFACE_VERSION, "purpose": "own_records", "status": "refused",
+                "reason": why, "inputs": {}}
+    as_of = as_of or utcnow()
+    out = _read(s, user_id, requested, as_of)
+    audit.record("health.own_records.read", actor_user_id=user_id, target_type="health_inputs",
+                 details={"scope": "vita", "count": sum(1 for x in out.values() if x["status"] in _RECORDED)})
+    return {"interface_version": INTERFACE_VERSION, "purpose": "own_records", "status": "ok",
+            "as_of": as_of.isoformat(), "inputs": out, "missing_data_rule": MISSING_RULE}
+
+
+SERIES_KINDS = {"blood_pressure": ("systolic", "diastolic"), "heart_rate": ("value",), "weight": ("value",),
+                "oxygen_saturation": ("value",), "body_temperature": ("value",), "respiratory_rate": ("value",),
+                "waist_circumference": ("value",), "height": ("value",)}
+
+
+def own_series(s: Session, user_id: str, kind: str, *, limit: int = 20) -> dict:
+    """Confirmed readings of one kind, newest first, exactly as recorded (no classification)."""
+    if kind not in SERIES_KINDS:
+        raise ApiError(400, "invalid_field", "Unknown measurement kind.", fields=["kind"])
+    if own_records_refusal(s, user_id):
+        return {"status": "refused", "reason": "personalized_ai_consent_missing", "readings": []}
+    if not _consented(s, user_id, svc.TRACKING):
+        return {"status": "no_consent", "readings": []}
+    rows = [o for o in svc.list_observations(s, user_id, kind=kind, limit=500) if o.confirmation == "user_confirmed"]
+    pending = sum(1 for o in svc.list_observations(s, user_id, kind=kind, limit=500)
+                  if o.confirmation != "user_confirmed")
+    readings = []
+    for o in rows[:limit]:
+        comps = {c: _obs_view(o, c) for c in SERIES_KINDS[kind] if c in o.record["components"]}
+        readings.append({"observation_id": o.id, "measured_at": o.measured_at.isoformat(),
+                         "source_kind": o.source_kind, "method": o.record.get("method"),
+                         "context": o.record.get("context"), "values": {
+                             c: {"value": v["value"], "unit": v["unit"]} for c, v in comps.items()},
+                         "verification_status": "clinician_recorded" if o.source_kind == "clinician_recorded"
+                         else "not_verified"})
+    audit.record("health.own_records.read", actor_user_id=user_id, target_type="health_inputs",
+                 details={"scope": "vita", "count": len(readings)})
+    return {"status": "ok", "kind": kind, "readings": readings, "total_confirmed": len(rows),
+            "pending_confirmation": pending}
+
+
+def own_lab_results(s: Session, user_id: str, *, test_id: str | None = None, limit: int = 60) -> dict:
+    """The user's confirmed laboratory results (newest sample first), values exactly as confirmed. Requires the
+    lab consents plus `personalized_ai`. The printed reference range and flag are the laboratory's own text."""
+    if own_records_refusal(s, user_id):
+        return {"status": "refused", "reason": "personalized_ai_consent_missing", "results": []}
+    if not all(consent.has_consent(s, user_id, p) for p in ("health_data_storage", "lab_report_processing")):
+        return {"status": "no_consent", "results": []}
+    from ..labs import service as labs
+    rows = labs.confirmed_history(s, user_id, test_id)[:limit]
+    results = [{"observation_id": r["observation_id"], "report_id": r["report_id"], "test_id": r.get("test_id"),
+                "test_name": r.get("test_name"), "value": r.get("value"), "comparator": r.get("comparator"),
+                "unit": r.get("unit"), "reference_range_text": r.get("reference_range_text"),
+                "printed_flag": r.get("printed_flag"), "printed_flag_text": r.get("printed_flag_text"),
+                "sample_date": r.get("sample_date"),
+                "source_kind": "laboratory_report", "confirmation_status": "user_confirmed",
+                "verification_status": "copied_from_report_confirmed_by_user", "limitations": [LIMITATIONS["lab"]]}
+               for r in rows]
+    audit.record("health.own_records.read", actor_user_id=user_id, target_type="lab_results",
+                 details={"scope": "vita", "count": len(results)})
+    return {"status": "ok", "results": results}
 
 
 # ------------------------------------------------------------------------------- WHO South Asia readiness
@@ -202,9 +394,6 @@ WHO_SOURCE = {
 WHO_STATUS = ("not_implemented", "No WHO risk calculation is implemented or activated in PreventVital. The regional "
               "model coefficients are not in the repository, the charts' licence was not cleared, and no clinician "
               "has approved the method or the action that would follow from a result [CLINICAL].")
-
-
-_RECORDED = ("available", "reported_present", "reported_absent")
 
 
 def who_cvd_readiness(s: Session, user_id: str) -> dict:

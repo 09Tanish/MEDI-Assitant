@@ -38,9 +38,12 @@
     {"id": "who_cvd_risk_estimate", "name": "WHO / other CVD risk-model estimate", "category": "risk_prediction", "enforcement": "not_implemented",
      "required_gates": ["intended_use_approval", "evidence_review", "analytical_validation", "independent_clinical_validation", "safety_assessment", "privacy_review", "security_review", "human_factors", "regulatory_assessment", "authorization", "monitoring_readiness"],
      "implemented_in": ["preventvital/health/integration.py"]},
-    {"id": "vita_personalization", "name": "VITA personalised assistant", "category": "education", "enforcement": "not_implemented",
+    {"id": "vita_personalization", "name": "VITA explanations of the user's own records", "category": "education", "enforcement": "runtime_release_gate",
      "required_gates": ["intended_use_approval", "evidence_review", "analytical_validation", "safety_assessment", "privacy_review", "security_review", "human_factors", "monitoring_readiness"],
-     "implemented_in": []},
+     "implemented_in": ["preventvital/vita/service.py", "preventvital/vita/context.py", "preventvital/health/integration.py"]},
+    {"id": "vita_conversation_memory", "name": "VITA conversation history (consent-gated, encrypted)", "category": "phi_organization", "enforcement": "release_checklist",
+     "required_gates": ["safety_assessment", "privacy_review", "security_review", "human_factors", "monitoring_readiness"],
+     "implemented_in": ["preventvital/vita/conversations.py"]},
     {"id": "diagnostic_output", "name": "Diagnosis of a disease or condition", "category": "diagnostic", "enforcement": "prohibited", "required_gates": [], "implemented_in": []},
     {"id": "medication_advice", "name": "Medication or treatment instructions (doses, starting, stopping)", "category": "cds", "enforcement": "prohibited", "required_gates": [], "implemented_in": []}
   ]

@@ -26,3 +26,8 @@ database/lab_files/
 
 # Knowledge (RAG) vector index: derived data, rebuilt with `preventvital knowledge reindex`
 database/knowledge_index/
+
+# Frontend (Phase 10): dependencies and build caches. The built bundle in static/app/ IS committed so the Flask
+# server works without Node; CI rebuilds it and checks it matches.
+frontend/node_modules/
+frontend/tsconfig.tsbuildinfo

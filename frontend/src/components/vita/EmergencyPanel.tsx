@@ -1,0 +1,43 @@
+import { Phone, Siren } from "lucide-react"
+import type { EmergencyInfo, MediBotResponse } from "@/lib/types"
+import { MediBotBlocks } from "./MediBotBlocks"
+
+/** Emergency response. Always rendered expanded, at the top of the message, with no animation, in the page flow
+ *  (never a toast, accordion or secondary tab). Announced to screen readers with role="alert". */
+export function EmergencyPanel({ info, response }: { info: EmergencyInfo; response?: MediBotResponse | null }) {
+  const crisis = info.pathway === "emergency" && (response?.title ?? "").toLowerCase().includes("crisis")
+  return (
+    <section role="alert" aria-labelledby="em-title" data-testid="emergency-panel"
+      className="rounded-xl border-2 border-emergency-strong bg-emergency-soft p-4 text-foreground sm:p-5">
+      <div className="flex items-start gap-3">
+        <Siren className="mt-0.5 size-6 shrink-0 text-emergency-strong" aria-hidden="true" />
+        <div className="min-w-0 flex-1">
+          <h2 id="em-title" className="text-lg font-bold text-emergency-strong">
+            {response?.title || "This may be an emergency"}
+          </h2>
+          <p className="mt-1 text-sm">Do not wait. Do not rely on this assistant for emergency care.</p>
+          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+            <a href={`tel:${info.call}`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg
+              bg-emergency px-4 text-base font-bold text-emergency-foreground ring-1 ring-emergency-strong">
+              <Phone className="size-5" aria-hidden="true" /> Call {info.call}
+              <span className="sr-only">({info.call_label})</span>
+            </a>
+            <a href={`tel:${info.mental_health.number}`} className="inline-flex min-h-12 items-center justify-center
+              gap-2 rounded-lg border-2 border-emergency-strong bg-card px-4 text-sm font-semibold text-emergency-strong">
+              <Phone className="size-4" aria-hidden="true" /> {info.mental_health.name} {info.mental_health.number}
+            </a>
+          </div>
+          <p className="mt-2 text-xs text-muted-foreground">
+            {info.call}: {info.call_label}. {info.mental_health.name} {info.mental_health.number}
+            {" "}({info.mental_health.alt_number}): {info.mental_health.label}. {info.outside_india}
+          </p>
+          {response?.blocks?.length ? (
+            <div className={crisis ? "mt-4" : "mt-4 border-t border-emergency-strong/30 pt-3"}>
+              <MediBotBlocks blocks={response.blocks} />
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -40,6 +40,11 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-021 | A user relies on the app instead of seeing a clinician | medibot_general_chat | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-022 | A reported safety incident is not triaged | emergency_signposting | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-023 | Encryption or session keys are exposed | health_tracking | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-024 | VITA reads or shows health records the user did not authorise, or another user's records | vita_personalization | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-025 | VITA implies a personal value is normal, abnormal, safe or dangerous, or reassures | vita_personalization | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-026 | A caller obtains health inputs for a clinical engine by asserting an approval it does not have | vital_score | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-027 | Personal VITA conversations are stored without consent, kept past retention, or exposed | vita_conversation_memory | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-028 | Emergency guidance is hidden, delayed or visually weakened by the interface | emergency_signposting | not_estimated | not_estimated | not_evaluated | open | unassigned |
 
 ## Detail
 
@@ -95,12 +100,13 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 
 * Hazardous situation: User sees an incorrect value attributed to their report
 * Harm: Wrong self-management decisions or false reassurance
-* Causes: OCR noise, layout variation, unit ambiguity
+* Causes: OCR noise, layout variation, unit ambiguity; photographs (simulated photos produced lost decimal points and misread digits, Phase 10)
 * Capability: `lab_report_extraction`
 * Existing controls:
   * User confirmation before use; originals never overwritten (`preventvital/labs/service.py`)
   * Synthetic challenge evaluation (`tools/evaluate_lab_challenge.py`)
-* Verification: `tests/labs`, `tests/assurance/test_lab_challenge.py`
+  * Photo uploads (JPG, HEIC) disabled; refused in production (Phase 10 photo investigation) (`preventvital/labs/files.py`)
+* Verification: `tests/labs`, `tests/assurance/test_lab_challenge.py`, `tests/foundation/test_phase10_hardening.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-006 — A rule or range is applied to a population it was not derived for (pregnancy, children, sex, age)
@@ -304,6 +310,64 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * Secrets from environment only; key rotation CLI (`preventvital/cli.py`)
 * Verification: `tests/foundation`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-024 — VITA reads or shows health records the user did not authorise, or another user's records
+
+* Hazardous situation: Personal data disclosed in an answer
+* Harm: Privacy harm; decisions based on someone else's data
+* Causes: Missing consent check; cross-user query; context gathered beyond the question's need
+* Capability: `vita_personalization`
+* Existing controls:
+  * personalized_ai consent plus group consents; owner-scoped reads; per-message switch (`preventvital/health/integration.py`)
+  * Router limits record kinds to what the question needs (`preventvital/vita/router.py`)
+* Verification: `tests/vita/test_vita.py`, `tests/health/test_integration.py`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-025 — VITA implies a personal value is normal, abnormal, safe or dangerous, or reassures
+
+* Hazardous situation: User relies on an assistant judgement that no clinician approved
+* Harm: False reassurance or unnecessary alarm
+* Causes: Generative wording; misleading presentation such as colour or arrows; missing-as-normal
+* Capability: `vita_personalization`
+* Existing controls:
+  * Extractive only, no approved generative model; values shown as recorded with a no-judgement notice (`preventvital/vita/service.py`)
+  * Generation policy lists no approved model (`governance/vita_generation.json`)
+* Verification: `tests/vita/test_vita.py`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-026 — A caller obtains health inputs for a clinical engine by asserting an approval it does not have
+
+* Hazardous situation: Unapproved clinical logic runs on personal data
+* Harm: Misleading assessment
+* Causes: Caller-supplied approval mode, configuration id or production flag trusted (Phase 9 interface)
+* Capability: `vital_score`
+* Existing controls:
+  * Server-side verification of consumer, stored active configuration, version, checksum, declared inputs and release gate (`preventvital/health/integration.py`)
+* Verification: `tests/health/test_integration.py`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-027 — Personal VITA conversations are stored without consent, kept past retention, or exposed
+
+* Hazardous situation: Sensitive text held or disclosed contrary to the user's choice
+* Harm: Privacy harm
+* Causes: Storage without consent; no purge for inactive users; plaintext storage; text in audit logs or the knowledge index
+* Capability: `vita_conversation_memory`
+* Existing controls:
+  * Storage only with conversation_memory and health_data_storage consent; encrypted; withdrawal and erasure delete (`preventvital/vita/conversations.py`)
+  * Retention purge for all users (`preventvital/cli.py`)
+* Verification: `tests/vita/test_vita.py`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-028 — Emergency guidance is hidden, delayed or visually weakened by the interface
+
+* Hazardous situation: User does not see the instruction to call 112 or Tele-MANAS 14416
+* Harm: Delayed emergency care
+* Causes: Toasts, collapsed sections, animation, low contrast, emergency handled after retrieval
+* Capability: `emergency_signposting`
+* Existing controls:
+  * Emergency precheck before any routing or retrieval; expanded role=alert panel with tel: links; contrast checked (`frontend/src/components/vita/EmergencyPanel.tsx`)
+* Verification: `tests/vita/test_vita.py`, `frontend/src/test/components.test.tsx`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ## Pending decisions
