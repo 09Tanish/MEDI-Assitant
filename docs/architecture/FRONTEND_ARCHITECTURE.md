@@ -57,7 +57,7 @@ frontend/
   src/lib/                  api client, types, theme, utils
   src/styles/               tokens.css, index.css
   scripts/contrast.mjs      WCAG contrast check of every token pair (fails the build on a failure)
-  scripts/brand-assets.mjs  installs the supplied logo files unchanged
+  scripts/brand-assets.mjs  installs the supplied logo files (see tools/derive_brand_assets.py)
 ```
 
 ## Role-aware navigation

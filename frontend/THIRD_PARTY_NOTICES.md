@@ -60,6 +60,7 @@ Their licence is shipped next to them as `static/app/licenses/Inter-OFL-1.1.txt`
 
 ## Brand assets
 
-The PreventVital heart-and-DNA logo was **not supplied** with this phase. See `docs/design/BRAND_GUIDELINES.md`.
-Nothing in this repository imitates it. The interface shows a text wordmark until the original files are added
-with `node scripts/brand-assets.mjs <logo files>`, which copies them unchanged.
+The PreventVital heart-and-DNA logo (`public/brand/`) is the project's own artwork, supplied by the project owner
+on 2026-12-17. It is not third-party material and is not covered by the licences above. The interface variants are
+crops of the supplied file with the background made transparent, scaled uniformly; nothing was redrawn. See
+`docs/design/BRAND_GUIDELINES.md`.

@@ -6,6 +6,7 @@ import { Composer, MAX_CHARS } from "@/components/vita/Composer"
 import { navFor, NAV } from "@/components/shell/nav"
 import { applyTheme, storedTheme } from "@/lib/theme"
 import type { Citation, EmergencyInfo } from "@/lib/types"
+import { Logo, logoSupplied } from "@/brand/Logo"
 
 const EMERGENCY: EmergencyInfo = {
   call: "112", call_label: "India emergency number", outside_india: "Outside India, call your local number.",
@@ -85,5 +86,20 @@ describe("theme", () => {
     expect(document.documentElement.classList.contains("dark")).toBe(true)
     applyTheme("light")
     expect(document.documentElement.classList.contains("dark")).toBe(false)
+  })
+})
+
+describe("Logo", () => {
+  it("renders only the supplied artwork, with one accessible name", () => {
+    expect(logoSupplied).toBe(true)
+    for (const variant of ["full", "symbol", "inline"] as const) {
+      const { unmount, container } = render(<Logo variant={variant} size={30} />)
+      expect(screen.getByRole("img", { name: "PreventVital" })).toBeInTheDocument()
+      const srcs = [...container.querySelectorAll("img")].map((i) => i.getAttribute("src"))
+      expect(srcs.length).toBeGreaterThan(0)
+      for (const s of srcs) expect(s).toMatch(/^\/static\/app\/brand\/preventvital-(logo|symbol|wordmark)\.png$/)
+      expect(container.querySelector("svg")).toBeNull()
+      unmount()
+    }
   })
 })

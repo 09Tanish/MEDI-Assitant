@@ -273,7 +273,7 @@ Further reading:
 * `docs/security/VITA_CONTEXT_AUTHORIZATION.md`
 * `docs/evaluation/VITA_PERSONALIZATION_EVALUATION.md`
 
-The supplied PreventVital logo is not yet installed. See `docs/design/BRAND_GUIDELINES.md`.
+The supplied PreventVital heart-and-DNA logo is installed (`frontend/public/brand/`), with the original file kept unchanged. See `docs/design/BRAND_GUIDELINES.md`.
 
 ### Lab reports: system requirements
 

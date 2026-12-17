@@ -133,7 +133,8 @@ def spa_assets(app: Flask) -> dict:
 def brand_favicon(app: Flask) -> str:
     """The supplied PreventVital symbol once installed (frontend/scripts/brand-assets.mjs), else the existing icon."""
     brand = Path(app.static_folder) / "brand"
-    for name in ("preventvital-symbol.svg", "preventvital-symbol.png", "preventvital-logo.svg"):
+    for name in ("preventvital-favicon.png", "preventvital-symbol.svg", "preventvital-symbol.png",
+                 "preventvital-logo.svg"):
         if (brand / name).exists():
             return f"brand/{name}"
     return "favicon.svg"

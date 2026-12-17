@@ -143,7 +143,7 @@ export function AppShell({ current, title, user, children, actions, fullHeight }
         "transition-[width] duration-200", collapsed ? "w-[76px]" : "w-64")}>
         <div className={cn("flex h-16 items-center gap-2 border-b px-4", collapsed && "justify-center px-0")}>
           <a href="/overview" aria-label="PreventVital home" className="rounded-md">
-            <Logo variant={collapsed ? "symbol" : "full"} size={collapsed ? 36 : 30} />
+            <Logo variant={collapsed ? "symbol" : "inline"} size={collapsed ? 36 : 30} />
           </a>
         </div>
         <div className="flex-1 overflow-y-auto p-3">

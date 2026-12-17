@@ -52,3 +52,9 @@ def test_existing_pages_still_work(api, path):
 
 def test_anonymous_medibot_chat_still_works(api):
     assert api.post("/api/chat", {"message": "What is diabetes?"}).status_code == 200
+
+
+def test_spa_favicon_is_the_supplied_symbol(api):
+    page = api.get("/vita").get_data(as_text=True)
+    assert 'href="/static/brand/preventvital-favicon.png"' in page
+    assert api.get("/static/brand/preventvital-favicon.png").status_code == 200

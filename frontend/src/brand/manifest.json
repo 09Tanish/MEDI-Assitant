@@ -1,6 +1,8 @@
 {
-  "logo_supplied": false,
-  "note": "The official PreventVital heart-and-DNA logo has not been added to the repository yet. Run `node scripts/brand-assets.mjs <full-logo file> [<symbol file>]` to install it unchanged; until then a text wordmark is shown. No substitute heart graphic is drawn.",
-  "full": null,
-  "symbol": null
+  "logo_supplied": true,
+  "note": "Supplied stacked logo, split at the blank band between symbol and wordmark, white background unmixed to transparency and scaled uniformly by tools/derive_brand_assets.py. Not redrawn or recoloured. See brand/derivation.json.",
+  "full": "brand/preventvital-logo.png",
+  "symbol": "brand/preventvital-symbol.png",
+  "wordmark": "brand/preventvital-wordmark.png",
+  "original": "brand/preventvital-logo-original.webp"
 }

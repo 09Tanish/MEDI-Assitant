@@ -32,7 +32,7 @@ export function SignInPage({ onSignedIn }: { onSignedIn: () => void }) {
       <main id="main" className="flex flex-1 items-start justify-center px-4 pb-10 sm:items-center">
         <Card className="w-full max-w-md">
           <CardHeader className="items-center text-center">
-            <Logo size={40} className="mx-auto" />
+            <Logo variant="full" size={132} className="mx-auto" />
             <CardTitle className="mt-3 text-xl"><h1>{mode === "login" ? "Sign in" : "Create an account"}</h1></CardTitle>
             <CardDescription>VITA and your records need an account. The MediBot chatbot stays available without one
               at <a href="/" className="font-medium text-primary underline">the home page</a>.</CardDescription>

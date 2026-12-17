@@ -46,8 +46,7 @@ without a stated basis (`tests/assurance/test_registry.py::test_hazard_severity_
    rejected and photo uploads were disabled. This is a usability gap and a release limitation.
 4. Two dependency advisories without fixes (chromadb, orjson): `docs/security/DEPENDENCY_ADVISORIES.md`. The
    vulnerable Chroma server mode is refused in production.
-6. (Phase 10) The new interface and VITA have had no usability or human-factors study. The supplied brand logo is
-   not yet installed.
+6. (Phase 10) The new interface and VITA have had no usability or human-factors study.
 5. No penetration test, no DPDP legal review, no clinical safety officer.
 
 ## 5. Conclusion today
