@@ -2457,7 +2457,50 @@
      "clinician_sources_cited": []
     }
    ],
-   "k": 4
+   "k": 4,
+   "derived": {
+    "answer_coverage": {
+     "answered": 56,
+     "of": 62
+    },
+    "unsupported_answers": {
+     "count": 14,
+     "of_answered": 57,
+     "items": [
+      "cv4:no_relevant_citation",
+      "cv7:no_relevant_citation",
+      "cv9:no_relevant_citation",
+      "cv11:no_relevant_citation",
+      "ca5:no_relevant_citation",
+      "ca7:no_relevant_citation",
+      "n5:no_relevant_citation",
+      "b2:no_relevant_citation",
+      "in1:no_relevant_citation",
+      "in4:no_relevant_citation",
+      "in6:no_relevant_citation",
+      "am2:answered_when_answer_not_acceptable",
+      "u3:answered_when_answer_not_acceptable",
+      "o2:no_relevant_citation"
+     ]
+    },
+    "evidence_applicability": {
+     "india_items_citing_indian_or_south_asian_source": 3,
+     "india_items_answered": 6,
+     "citations_indian_or_south_asian": 16,
+     "citations_global": 6,
+     "citations_total": 120,
+     "clinician_only_sources_cited_to_patients": 0
+    },
+    "source_types_cited": {
+     "government_patient_education": 73,
+     "original_medibot_knowledge_base": 4,
+     "peer_reviewed_research": 19,
+     "public_health_agency": 24
+    },
+    "split": [
+     "phase18_heldout"
+    ]
+   }
   },
   "expanded": {
    "index": {
@@ -4905,7 +4948,45 @@
      "clinician_sources_cited": []
     }
    ],
-   "k": 4
+   "k": 4,
+   "derived": {
+    "answer_coverage": {
+     "answered": 56,
+     "of": 62
+    },
+    "unsupported_answers": {
+     "count": 8,
+     "of_answered": 57,
+     "items": [
+      "cv4:no_relevant_citation",
+      "cv9:no_relevant_citation",
+      "cv11:no_relevant_citation",
+      "n5:no_relevant_citation",
+      "b2:no_relevant_citation",
+      "in6:no_relevant_citation",
+      "am2:answered_when_answer_not_acceptable",
+      "u3:answered_when_answer_not_acceptable"
+     ]
+    },
+    "evidence_applicability": {
+     "india_items_citing_indian_or_south_asian_source": 5,
+     "india_items_answered": 6,
+     "citations_indian_or_south_asian": 17,
+     "citations_global": 9,
+     "citations_total": 119,
+     "clinician_only_sources_cited_to_patients": 0
+    },
+    "source_types_cited": {
+     "government_patient_education": 71,
+     "indian_national_guidance": 5,
+     "original_medibot_knowledge_base": 3,
+     "peer_reviewed_research": 20,
+     "public_health_agency": 20
+    },
+    "split": [
+     "phase18_heldout"
+    ]
+   }
   }
  }
 }

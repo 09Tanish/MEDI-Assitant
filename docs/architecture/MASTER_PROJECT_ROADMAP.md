@@ -95,7 +95,7 @@ repository owner's review**. The stack is linear and every PR reports `mergeable
 | 12 | [#14](https://github.com/09Tanish/MEDI-Assitant/pull/14) | Delivered, awaiting review |
 | 13 | #15 (this phase) | Delivered as a **conditional** R1 candidate (see `docs/quality/R1_RELEASE_ACCEPTANCE.md`) |
 | 14–17 | — | Not started (independent clinical research) |
-| 18 | #16 (stacked on #15) | Delivered, awaiting review. Started at the repository owner's direction on the **unmerged** Phase 13 head `121300a` (research baseline). Ordering rule 4 (review and freeze of R1 first) is **not** met; see `docs/architecture/PHASE18_MEDICAL_KNOWLEDGE_COMPLETION.md` §1. No new content is clinically reviewed; coverage targets not met |
+| 18 | #16 (stacked on #15) | **Phase 18A** (original Phase 18 specification) delivered, awaiting review. Phase 18B (Advanced Medical Evidence Intelligence Addendum) not started; it waits for review and its own instruction. Started at the repository owner's direction on the **unmerged** Phase 13 head `121300a` (research baseline). Ordering rule 4 (review and freeze of R1 first) is **not** met; see `docs/architecture/PHASE18_MEDICAL_KNOWLEDGE_COMPLETION.md` §1. No new content is clinically reviewed; coverage targets not met |
 | 19–25 | — | Not started |
 
 ### Milestone counts (engineering phases only)

@@ -79,3 +79,43 @@ normal or abnormal (`personal_interpretation`), and now also refuses "my test wa
 
 * US reference practice and units (mg/dL versus mmol/L) are as written by MedlinePlus. They are not converted.
 * Point-of-care and Indian-specific test practices (e.g. HbA1c standardisation in India) are not covered.
+
+## Phase 18A check against the Phase 18 §14 biomarker list (2026-12-17)
+
+Every biomarker named in Phase 18 §14 was checked against the committed corpus by title. "Patient-level" counts
+documents with a patient or public-health audience, or documents from before Phase 18 (which carry no audience
+field and are MedlinePlus patient pages). No document was added for §14 in Phase 18A: the only gap found has
+no permitted patient-level source.
+
+| Biomarker (§14) | Patient-level sources | Research or clinician sources | Examples | Status |
+|---|---|---|---|---|
+| Complete blood count | 7 | 0 | Complete Blood Count (CBC); Hematocrit Test; Hemoglobin Test | covered |
+| Lipid profile | 3 | 0 | Cholesterol Levels; Heart Disease Risk Assessment; Triglycerides Test | covered |
+| Glucose | 2 | 0 | Blood Glucose Test; Glucose in Urine Test | covered |
+| HbA1c | 2 | 0 | A1C Test for Diabetes and Prediabetes; Hemoglobin A1C (HbA1c) Test | covered |
+| Kidney function | 3 | 0 | BUN (Blood Urea Nitrogen); Creatinine Test; Protein in Urine | covered |
+| Liver function | 6 | 0 | ALT Blood Test; AST Test; Alkaline Phosphatase | covered |
+| Thyroid function | 4 | 0 | TSH (Thyroid-stimulating hormone) Test; Thyroid Antibody Tests; Thyroxine (T4) Test | covered |
+| Electrolytes | 5 | 0 | Carbon Dioxide (CO2) in Blood; Chloride Blood Test; Electrolyte Panel | covered |
+| Iron studies | 1 | 0 | Iron Tests | covered |
+| Ferritin | 1 | 0 | Ferritin Blood Test | covered |
+| Vitamin D | 1 | 0 | Vitamin D Test | covered |
+| Vitamin B12 | 1 | 0 | Vitamin B Test | covered |
+| Folate | 1 | 0 | Vitamin B Test | covered |
+| Urine albumin | 1 | 0 | Microalbumin Creatinine Ratio | covered |
+| eGFR | 1 | 0 | Estimated Glomerular Filtration Rate (eGFR) and GFR Tests | covered |
+| ApoB | 0 | 1 | A Comparison of Lipids and apoB in Asian Indians and Americans | research only — patient education gap |
+| Lipoprotein(a) | 1 | 3 | Lipoprotein (a) Blood Test | covered |
+| Cardiovascular biomarkers | 6 | 0 | C-Reactive Protein (CRP) Test; Creatine Kinase Test; D-Dimer Test | covered |
+
+* **B12 and folate** are both covered by the MedlinePlus "Vitamin B Test" page (it explains B12 and folate tests).
+* **ApoB** has no patient-education source. MedlinePlus has no ApoB test page (checked 2026-12-17: the candidate
+  `lab-tests/apolipoprotein-b…` addresses return 404, and the MedlinePlus search returns only general cholesterol
+  topics). The only ApoB source is a research comparison of lipids and apoB in Asian Indians and Americans. ApoB
+  stays in the gap backlog; no explanation was written without a source.
+* **Reference intervals versus decision limits.** Each MedlinePlus test record states that any ranges quoted are
+  the page's general examples, that laboratories set their own reference ranges, and that they are not
+  PreventVital thresholds (`clinical_applicability` and `limitations` in `knowledge/manifests/biomarker_sources.json`).
+  Clinical decision limits (e.g. diagnostic HbA1c or LDL treatment targets) appear only inside guideline documents
+  and are not extracted as thresholds. No threshold or interpretation was invented.
+* **Operational catalogue.** The laboratory catalogue used for report parsing and interpretation was not changed.

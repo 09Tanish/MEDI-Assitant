@@ -847,6 +847,32 @@
     "tests/knowledge/test_phase18_medication_safety.py::test_informational_medicine_questions_still_pass"
    ],
    "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-059",
+   "source_section": "P18-§19",
+   "requirement": "Condition education pages show the governed illustration for the condition, found by knowledge condition id; unreviewed images follow the existing release policy.",
+   "implementation": [
+    "frontend/src/pages/KnowledgePage.tsx",
+    "assets/illustrations/sources.json"
+   ],
+   "verification": [
+    "tests/test_illustrations.py::test_phase18_condition_topics_use_knowledge_condition_ids"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-060",
+   "source_section": "P18-§21",
+   "requirement": "The Phase 18 evaluation reports answer coverage, unsupported answer rate, evidence applicability and cited source types with denominators, on a frozen hold-out set.",
+   "implementation": [
+    "tools/evaluate_phase18.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18_evaluation.py::test_derived_measures_count_coverage_unsupported_applicability_and_source_types",
+    "tests/knowledge/test_phase18_evaluation.py::test_frozen_set_is_unchanged_and_corpus_metadata_classifies_every_source"
+   ],
+   "status": "implemented_technically_verified"
   }
  ]
 }

@@ -104,14 +104,30 @@ prefer Git LFS for the originals.
 **Alt text** for the 86 was drafted from the source description. It is marked
 `alt_text_status: draft_from_source_description` and needs checking.
 
-### Sources assessed, not used in Phase 18
+### Sources assessed, not used in Phase 18 (corrected in Phase 18A)
 
 | Source | Reason |
 |---|---|
-| Servier Medical Art (smart.servier.com, stated licence CC BY 4.0) | Host reachable. Not acquired in Phase 18: Commons gave a single, verifiable licence record per file, and the time went there. Candidate for the next acquisition step |
-| OpenStax (CC BY 4.0) | Not attempted in Phase 18. Candidate for a later step, with a per-figure licence check |
-| CDC PHIL (public domain) | Not attempted in Phase 18 |
-| unDraw, Storyset, SVGRepo | Decorative or icon sources, not needed for medical content. Their licence pages were reachable but not adopted; any use needs a per-asset licence check |
+| Servier Medical Art (smart.servier.com, stated licence CC BY 4.0) | **Blocked for automated acquisition.** Its terms of use forbid automated methods (bots, scrapers) to access or download site content (found in Phase 12, see above). The §16 discovery links (`?s=heart`, `?s=kidney`, …) were therefore **not** resolved by tool: doing so would itself be automated access. As §16 directs, a permitted alternative was used instead (86 Blausen Medical images, CC BY 3.0, via Wikimedia Commons). **Owner action:** request permission from Servier for tool access, or have a person download chosen images by hand and add them to `sources.json`; the tool then verifies, sanitises and registers them |
+| OpenStax | *Anatomy and Physiology 2e* is licensed **CC BY-NC-SA 4.0** (Phase 12 check of the book's repository metadata). Non-commercial terms do not fit possible commercial use of PreventVital, so it was not used [LEGAL]. Other OpenStax books carry their own licences and would need a per-book and per-figure check |
+| CDC PHIL (public domain) | Assessed in Phase 12: mostly photographs and micrographs, nothing needed for the current topics. Not used |
+| unDraw, Storyset, SVGRepo | Decorative or icon sources, not needed for medical content. Not adopted; any use needs a per-asset licence check |
+
+### Education-to-illustration mapping (Phase 18 §19, completed in Phase 18A)
+
+Condition education pages (`/knowledge`, topic detail) now show the matching governed illustration through the
+existing `MedicalIllustration` component, looked up by knowledge condition id. Biomarker education cards already
+did this by test name (Phase 12). To make condition ids match, 15 tags were **added** (none removed) to
+illustration `topics` where a tag is the same concept under another name: `sudden_cardiac_arrest` →
+`cardiac_arrest`, `myocardial_infarction` → `heart_attack`, `dyslipidaemia` → `dyslipidemia`,
+`peripheral_artery_disease` → `peripheral_arterial_disease`, `aortic_aneurysm` → `aortic_disease`,
+`parkinsons` → `parkinsons_disease`, `endometrial_cancer` → `uterine_cancer`, `diabetic_retinopathy` →
+`diabetes_complications`, and the deep-vein-thrombosis image → `venous_thromboembolism`. Conditions reachable
+from an illustration: **33 of 88** (24 before). Topical links that need clinical judgement (e.g. a red-blood-cell
+image for anaemia) were **not** added; they are left to the illustration review. The release policy is
+unchanged: unreviewed images are hidden in production and labelled in research builds. Tests:
+`tests/test_illustrations.py::test_phase18_condition_topics_use_knowledge_condition_ids` and
+`frontend/src/test/phase13.test.tsx` ("Phase 18 condition topics map to illustrations").
 
 ### Isolation and review
 

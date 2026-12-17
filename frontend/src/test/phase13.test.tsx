@@ -32,3 +32,16 @@ describe("unreviewed illustration policy", () => {
     expect(screen.getByText(/Illustration only: not clinically reviewed/)).toBeTruthy()
   })
 })
+
+describe("Phase 18 condition topics map to illustrations", () => {
+  it("finds an illustration by knowledge condition id only when the policy allows unreviewed images", () => {
+    setPolicy("off")
+    expect(illustrationFor("cardiac_arrest")).toBeNull()
+    setPolicy("research_labelled")
+    for (const condition of ["cardiac_arrest", "heart_attack", "dyslipidemia", "peripheral_arterial_disease",
+      "venous_thromboembolism", "parkinsons_disease"]) {
+      expect(illustrationFor(condition)).not.toBeNull()
+    }
+    expect(illustrationFor("not_a_condition")).toBeNull()
+  })
+})

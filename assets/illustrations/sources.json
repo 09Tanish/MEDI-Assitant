@@ -280,7 +280,8 @@
    "original_storage": "external",
    "modifications_note": "Wikimedia standard 960 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content and colours unchanged.",
    "topics": [
-    "aortic_aneurysm"
+    "aortic_aneurysm",
+    "aortic_disease"
    ],
    "biomarkers": [],
    "alt": "Medical illustration (Blausen Medical) showing abdominal aortic aneurysm.",
@@ -590,7 +591,8 @@
    "original_storage": "external",
    "modifications_note": "Wikimedia standard 960 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content and colours unchanged.",
    "topics": [
-    "parkinsons"
+    "parkinsons",
+    "parkinsons_disease"
    ],
    "biomarkers": [],
    "alt": "Medical illustration (Blausen Medical) showing basal ganglia.",
@@ -931,7 +933,8 @@
    "modifications_note": "Wikimedia standard 960 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content and colours unchanged.",
    "topics": [
     "cardiomyopathy",
-    "sudden_cardiac_arrest"
+    "sudden_cardiac_arrest",
+    "cardiac_arrest"
    ],
    "biomarkers": [],
    "alt": "Medical illustration (Blausen Medical) showing cardiomyopathy hypertrophic.",
@@ -1157,7 +1160,8 @@
    "original_storage": "external",
    "modifications_note": "Wikimedia standard 960 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content and colours unchanged.",
    "topics": [
-    "dyslipidaemia"
+    "dyslipidaemia",
+    "dyslipidemia"
    ],
    "biomarkers": [],
    "alt": "Medical illustration (Blausen Medical) showing plaque and Cholesterol.",
@@ -1298,7 +1302,8 @@
    "original_storage": "external",
    "modifications_note": "Wikimedia standard 960 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content and colours unchanged.",
    "topics": [
-    "thrombosis"
+    "thrombosis",
+    "venous_thromboembolism"
    ],
    "biomarkers": [],
    "alt": "Medical illustration (Blausen Medical) showing deep vein thrombosis.",
@@ -1497,7 +1502,8 @@
    "modifications_note": "Wikimedia standard 960 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content and colours unchanged.",
    "topics": [
     "type_2_diabetes",
-    "diabetic_retinopathy"
+    "diabetic_retinopathy",
+    "diabetes_complications"
    ],
    "biomarkers": [],
    "alt": "Medical illustration (Blausen Medical) showing diabetic retinopathy.",
@@ -1583,7 +1589,8 @@
    "modifications_note": "Wikimedia standard 960 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content and colours unchanged.",
    "topics": [
     "arrhythmia",
-    "sudden_cardiac_arrest"
+    "sudden_cardiac_arrest",
+    "cardiac_arrest"
    ],
    "biomarkers": [],
    "alt": "Medical illustration (Blausen Medical) showing cardiac conduction system.",
@@ -1724,7 +1731,8 @@
    "original_storage": "external",
    "modifications_note": "Wikimedia standard 960 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content and colours unchanged.",
    "topics": [
-    "endometrial_cancer"
+    "endometrial_cancer",
+    "uterine_cancer"
    ],
    "biomarkers": [],
    "alt": "Medical illustration (Blausen Medical) showing endometrial cancer.",
@@ -1753,7 +1761,8 @@
    "modifications_note": "Wikimedia standard 960 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content and colours unchanged.",
    "topics": [
     "eye",
-    "diabetic_retinopathy"
+    "diabetic_retinopathy",
+    "diabetes_complications"
    ],
    "biomarkers": [],
    "alt": "Medical illustration (Blausen Medical) showing anatomy of the Eye.",
@@ -1924,7 +1933,8 @@
    "modifications_note": "Wikimedia standard 960 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content and colours unchanged.",
    "topics": [
     "myocardial_infarction",
-    "coronary_artery_disease"
+    "coronary_artery_disease",
+    "heart_attack"
    ],
    "biomarkers": [],
    "alt": "Medical illustration (Blausen Medical) showing myocardial Infarction or Heart Attack.",
@@ -2122,7 +2132,8 @@
    "modifications_note": "Wikimedia standard 960 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content and colours unchanged.",
    "topics": [
     "sudden_cardiac_arrest",
-    "arrhythmia"
+    "arrhythmia",
+    "cardiac_arrest"
    ],
    "biomarkers": [],
    "alt": "Medical illustration (Blausen Medical) showing implantable cardioverter defibrillator.",
@@ -2206,7 +2217,8 @@
    "original_storage": "external",
    "modifications_note": "Wikimedia standard 960 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content and colours unchanged.",
    "topics": [
-    "peripheral_artery_disease"
+    "peripheral_artery_disease",
+    "peripheral_arterial_disease"
    ],
    "biomarkers": [],
    "alt": "Medical illustration (Blausen Medical) showing arteries of the Leg.",
@@ -2403,7 +2415,8 @@
    "original_storage": "external",
    "modifications_note": "Wikimedia standard 960 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content and colours unchanged.",
    "topics": [
-    "parkinsons"
+    "parkinsons",
+    "parkinsons_disease"
    ],
    "biomarkers": [],
    "alt": "Medical illustration (Blausen Medical) showing parkinsons disease.",
@@ -2431,7 +2444,8 @@
    "original_storage": "external",
    "modifications_note": "Wikimedia standard 960 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content and colours unchanged.",
    "topics": [
-    "peripheral_artery_disease"
+    "peripheral_artery_disease",
+    "peripheral_arterial_disease"
    ],
    "biomarkers": [],
    "alt": "Medical illustration (Blausen Medical) showing peripheral artery disease.",
@@ -2460,7 +2474,8 @@
    "modifications_note": "Wikimedia standard 960 px rendition of the original; re-encoded as WebP (max 720 px) for the web. Image content and colours unchanged.",
    "topics": [
     "atherosclerosis",
-    "myocardial_infarction"
+    "myocardial_infarction",
+    "heart_attack"
    ],
    "biomarkers": [],
    "alt": "Medical illustration (Blausen Medical) showing plaque stable vs unstable.",

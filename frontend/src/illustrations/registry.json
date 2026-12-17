@@ -262,7 +262,8 @@
    "original_sha256": "0b0f25a4c32325c6b5bd67a5b62626cd1f75ae02d6841bc7d66ca57ee619ec54",
    "modified_sha256": "84779fbfd0a1ffc23e6dadde694f2d3c6e31e365cac27b4a7e78f9c76b1684b3",
    "topics": [
-    "aortic_aneurysm"
+    "aortic_aneurysm",
+    "aortic_disease"
    ],
    "biomarkers": [],
    "clinical_review_status": "not_reviewed"
@@ -517,7 +518,8 @@
    "original_sha256": "d4aad0db1973140dd0562c7fa535d855eecae688832be44e894a91f885374ce8",
    "modified_sha256": "7c6a2aa1d086039fae0c8eb462fdb862cc9c456119604738498b02a0e2038980",
    "topics": [
-    "parkinsons"
+    "parkinsons",
+    "parkinsons_disease"
    ],
    "biomarkers": [],
    "clinical_review_status": "not_reviewed"
@@ -798,7 +800,8 @@
    "modified_sha256": "a6afe9cd8ce2505bae2180cbaa8c47dff0ffcb54572f6689a678a5586999621e",
    "topics": [
     "cardiomyopathy",
-    "sudden_cardiac_arrest"
+    "sudden_cardiac_arrest",
+    "cardiac_arrest"
    ],
    "biomarkers": [],
    "clinical_review_status": "not_reviewed"
@@ -984,7 +987,8 @@
    "original_sha256": "1ef944d08f160026cb6e5cd78f441e82c68a4ffe45430744b5b3296176026821",
    "modified_sha256": "e03b82bf2244f6f3c3f3749415b73b6fc0737e2ebbdfad6af34b63ab3adbc496",
    "topics": [
-    "dyslipidaemia"
+    "dyslipidaemia",
+    "dyslipidemia"
    ],
    "biomarkers": [],
    "clinical_review_status": "not_reviewed"
@@ -1100,7 +1104,8 @@
    "original_sha256": "16137b877e7d45e6fce9860fb59310aebad7a53217b1acd2ed2261c8025fd0f5",
    "modified_sha256": "30feb5ce7b3d168ba6260f86091a602242a7ccb5205dbb717a17d3df5f832710",
    "topics": [
-    "thrombosis"
+    "thrombosis",
+    "venous_thromboembolism"
    ],
    "biomarkers": [],
    "clinical_review_status": "not_reviewed"
@@ -1264,7 +1269,8 @@
    "modified_sha256": "49891db1574de8a45f143839a7810d0124b96e4aecbe97b3443a626aab376410",
    "topics": [
     "type_2_diabetes",
-    "diabetic_retinopathy"
+    "diabetic_retinopathy",
+    "diabetes_complications"
    ],
    "biomarkers": [],
    "clinical_review_status": "not_reviewed"
@@ -1335,7 +1341,8 @@
    "modified_sha256": "9412b6fc2087600753e977a6cc8175e32c9c3b76caf9c368ec179324695fc267",
    "topics": [
     "arrhythmia",
-    "sudden_cardiac_arrest"
+    "sudden_cardiac_arrest",
+    "cardiac_arrest"
    ],
    "biomarkers": [],
    "clinical_review_status": "not_reviewed"
@@ -1451,7 +1458,8 @@
    "original_sha256": "7aa63dc9c621ebf71d158efe56ed1289290ae22e7c192dafebe339c85053a9aa",
    "modified_sha256": "3ff1f8cde6f271eadc7ba493baeeea81999d2e46cc335b764c0f5df119e24e63",
    "topics": [
-    "endometrial_cancer"
+    "endometrial_cancer",
+    "uterine_cancer"
    ],
    "biomarkers": [],
    "clinical_review_status": "not_reviewed"
@@ -1475,7 +1483,8 @@
    "modified_sha256": "99fec62f3ec63be578cc20c0c7089bccf021ea46b75f185c6878ee8c373721c2",
    "topics": [
     "eye",
-    "diabetic_retinopathy"
+    "diabetic_retinopathy",
+    "diabetes_complications"
    ],
    "biomarkers": [],
    "clinical_review_status": "not_reviewed"
@@ -1616,7 +1625,8 @@
    "modified_sha256": "029cd105381baed0165f6fcc6b8a7200d880098d9e9e6464c1b28a0edf9bc1fa",
    "topics": [
     "myocardial_infarction",
-    "coronary_artery_disease"
+    "coronary_artery_disease",
+    "heart_attack"
    ],
    "biomarkers": [],
    "clinical_review_status": "not_reviewed"
@@ -1779,7 +1789,8 @@
    "modified_sha256": "5fdbc0cf445ab91c6d0a211d764f63458cd9243bb271f3cf8599fd84139db9eb",
    "topics": [
     "sudden_cardiac_arrest",
-    "arrhythmia"
+    "arrhythmia",
+    "cardiac_arrest"
    ],
    "biomarkers": [],
    "clinical_review_status": "not_reviewed"
@@ -1848,7 +1859,8 @@
    "original_sha256": "b42e98e04b326e6741bc0e6daf6fcf1a504d6fa615cc30f72929a8771486be5e",
    "modified_sha256": "2ddb0a6cb41a0746b76b4d6d3f2ca37961f110073095949e237b6d153fa60ede",
    "topics": [
-    "peripheral_artery_disease"
+    "peripheral_artery_disease",
+    "peripheral_arterial_disease"
    ],
    "biomarkers": [],
    "clinical_review_status": "not_reviewed"
@@ -2010,7 +2022,8 @@
    "original_sha256": "a11302e32e9fed4017d3c34b25b0d7d0c82e0ab53eca3c458ad782a10556186f",
    "modified_sha256": "6841918fbbd47da4188f5db7613715c4198f67470c339cc027d3845891df2950",
    "topics": [
-    "parkinsons"
+    "parkinsons",
+    "parkinsons_disease"
    ],
    "biomarkers": [],
    "clinical_review_status": "not_reviewed"
@@ -2033,7 +2046,8 @@
    "original_sha256": "a24e8ce3b281bac383374d3c84afd4e0ad00b092cd86f9a141a9d5d34beeda0c",
    "modified_sha256": "29766ac7082374389af5abcb7e9f491405cb6a6c804217310994ff7e074a2542",
    "topics": [
-    "peripheral_artery_disease"
+    "peripheral_artery_disease",
+    "peripheral_arterial_disease"
    ],
    "biomarkers": [],
    "clinical_review_status": "not_reviewed"
@@ -2057,7 +2071,8 @@
    "modified_sha256": "c08e55adb2b6f97b8a10d7447458a1b4a376c17452ff12464f41268d085098f2",
    "topics": [
     "atherosclerosis",
-    "myocardial_infarction"
+    "myocardial_infarction",
+    "heart_attack"
    ],
    "biomarkers": [],
    "clinical_review_status": "not_reviewed"

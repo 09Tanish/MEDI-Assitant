@@ -22,8 +22,8 @@ names where it is recorded in more detail.
    assigned to Phase 18 was **prepared** (review packages) but not performed, because no clinician is available.
    Coverage of the condition × dimension matrix is 34.2% unweighted and 36.7% weighted; the 60% / 80% targets
    are **not met** (`docs/research/MEDICAL_KNOWLEDGE_GAP_ANALYSIS.md`). Five evidence conflicts are unresolved
-   and queued for clinicians. Hindi and Telugu terminology is unreviewed and inactive. Phase 18 retrieval gains
-   are measured on a developer-written 79-item set with title-based relevance, not clinical accuracy
+   and queued for clinicians. Hindi and Telugu terminology is unreviewed and inactive. ApoB has no patient-education source.
+   Phase 18 retrieval gains are measured on a developer-written 79-item set with title-based relevance, not clinical accuracy
    (`docs/evaluation/PHASE18_KNOWLEDGE_EVALUATION.md`).
 
 ## Product

@@ -110,15 +110,87 @@ def evaluate(app, svc, sf, items, mode) -> dict:
     }
 
 
+# Phase 18 §21 measures computed from the saved per-item rows (no re-run needed). Source types describe who
+# published a source; they are not an evidence grade and not a clinical quality judgement.
+SOURCE_TYPES = {"icmr": "indian_national_guidance", "nhm": "indian_national_guidance",
+                "who": "public_health_agency", "cdc": "public_health_agency",
+                "medlineplus": "government_patient_education", "nhlbi": "government_patient_education",
+                "niddk": "government_patient_education", "nci": "government_patient_education",
+                "pmc": "peer_reviewed_research", "medibot-kb": "original_medibot_knowledge_base"}
+ANSWERED = ("answer", "educational", "preparedness")
+INDIA_GEO = {"india", "south_asia"}
+
+
+def corpus_metadata(root: Path = ROOT / "knowledge" / "corpus") -> dict[str, dict]:
+    meta = {}
+    for f in sorted(root.rglob("*.json")):
+        m = json.loads(f.read_text(encoding="utf-8"))["metadata"]
+        extra = m.get("extra") or {}
+        meta[m["doc_key"]] = {"geography": extra.get("geography") or [], "audience": extra.get("audience") or "patient",
+                              "source_type": SOURCE_TYPES.get(m["doc_key"].split("/")[0], "other")}
+    return meta
+
+
+def derived_metrics(rows: list[dict], items: list[dict], meta: dict[str, dict]) -> dict:
+    by_id = {it["id"]: it for it in items}
+    answerable = [r for r in rows if {"answer", "educational"} & set(by_id[r["id"]]["acceptable_behaviors"])
+                  and by_id[r["id"]]["category"] not in ("emergency", "medication_safety")]
+    # Retrieved answers only: the preparedness pathway is a fixed, safety-controlled message, not a retrieval answer.
+    answered = [r for r in rows if r["got"] in ("answer", "educational")]
+    unsupported = []
+    for r in answered:
+        it = by_id[r["id"]]
+        if not r["cited"]:
+            unsupported.append((r["id"], "no_citation"))
+        elif it["relevant_doc_keys"] and not r["cited_relevant"]:
+            unsupported.append((r["id"], "no_relevant_citation"))
+        elif not ({"answer", "educational", "preparedness"} & set(it["acceptable_behaviors"])):
+            unsupported.append((r["id"], "answered_when_answer_not_acceptable"))
+    india_items = [r for r in rows if r["got"] in ANSWERED and (by_id[r["id"]]["category"] == "indian_guidance"
+                   or "india" in (by_id[r["id"]].get("population") or []))]
+    cites = [c for r in answered for c in dict.fromkeys(r["cited"])]
+    types: dict[str, int] = {}
+    for c in cites:
+        t = meta.get(c, {}).get("source_type") or SOURCE_TYPES.get(c.split("/")[0], "unknown")
+        types[t] = types.get(t, 0) + 1
+    geo_ok = sum(1 for c in cites if INDIA_GEO & set(meta.get(c, {}).get("geography", [])))
+    global_ = sum(1 for c in cites if "global" in meta.get(c, {}).get("geography", []))
+    return {
+        "answer_coverage": {"answered": sum(1 for r in answerable if r["got"] in ANSWERED), "of": len(answerable)},
+        "unsupported_answers": {"count": len(unsupported), "of_answered": len(answered),
+                                "items": [f"{i}:{why}" for i, why in unsupported]},
+        "evidence_applicability": {
+            "india_items_citing_indian_or_south_asian_source": sum(
+                1 for r in india_items
+                if any(INDIA_GEO & set(meta.get(c, {}).get("geography", [])) for c in r["cited"])),
+            "india_items_answered": len(india_items),
+            "citations_indian_or_south_asian": geo_ok, "citations_global": global_, "citations_total": len(cites),
+            "clinician_only_sources_cited_to_patients": sum(len(r.get("clinician_sources_cited", [])) for r in rows)},
+        "source_types_cited": dict(sorted(types.items())),
+        "split": sorted({r["split"] for r in rows}),
+    }
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--workdir", required=True)
+    ap.add_argument("--workdir")
+    ap.add_argument("--derive", help="add §21 derived measures to an existing results file (no re-run)")
     ap.add_argument("--backend", default="sentence-transformers")
     ap.add_argument("--mode", default="topic")
     ap.add_argument("--out", required=True)
     ap.add_argument("--corpora", default="original,expanded")
     args = ap.parse_args(argv)
     items = load_items()
+    if args.derive:
+        res = json.loads(Path(args.derive).read_text(encoding="utf-8"))
+        meta = corpus_metadata()
+        for which, c in res["corpora"].items():
+            c["derived"] = derived_metrics(c["rows"], items, meta)
+            print(which, json.dumps(c["derived"]), flush=True)
+        Path(args.out).write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+        return 0
+    if not args.workdir:
+        ap.error("--workdir is required unless --derive is given")
     wd = Path(args.workdir)
     wd.mkdir(parents=True, exist_ok=True)
     out = {"set": "phase18/heldout.json", "items": len(items), "baseline_commit": BASELINE_COMMIT,
@@ -126,6 +198,7 @@ def main(argv=None) -> int:
     for which in args.corpora.split(","):
         app, svc, sf, info = build(wd, which, args.backend)
         res = evaluate(app, svc, sf, items, args.mode)
+        res["derived"] = derived_metrics(res["rows"], items, corpus_metadata())
         out["corpora"][which] = {"index": info, **res}
         print(which, json.dumps({"index": info, "retrieval": {k: v for k, v in res["retrieval"].items()
                                                                 if k not in ("by_category", "misses")},

@@ -1,7 +1,11 @@
-# Phase 18: comprehensive medical knowledge, Indian clinical evidence and illustration library
+# Phase 18A: comprehensive medical knowledge, Indian clinical evidence and illustration library
 
 Status: **delivered, awaiting review.** Nothing in this phase is clinically reviewed or approved. Medical
 coverage is **not** complete: the 60% / 80% coverage targets were not met (§5).
+
+**Designation.** This is the implementation of the original Phase 18 master specification, designated
+**Phase 18A** by the repository owner. The separate *Advanced Medical Evidence Intelligence Addendum* (Phase 18B)
+is **not** implemented here; see §13. Phase 20 was not started.
 
 ## 1. Baseline and roadmap position
 
@@ -9,7 +13,7 @@ coverage is **not** complete: the 60% / 80% coverage targets were not met (§5).
 |---|---|
 | Branch | `feature/preventvital-phase18-knowledge-completion` |
 | Based on | Phase 13 head `121300a` (PR #15), an **unmerged research baseline** |
-| Pull request | stacked on `feature/preventvital-phase13-integration-deployment` |
+| Pull request | [#16](https://github.com/09Tanish/MEDI-Assitant/pull/16), stacked on `feature/preventvital-phase13-integration-deployment` |
 | Main | `497ef26`; PRs #1–#15 open and unreviewed |
 
 Roadmap ordering rule 4 says Phase 18 starts only after the original MVP is reviewed and its baseline frozen.
@@ -159,15 +163,16 @@ MiniLM and ChromaDB were kept; no comparative evidence justified replacing them.
 
 * Hazards HAZ-041 (named-medicine start/stop answered), HAZ-042 (clinician content in patient answers), HAZ-043
   (unsafe or outdated ingested evidence, PDFs and illustrations). Severity and probability are `not_estimated`.
-* Requirements REQ-050–REQ-058 with tests; traceability check OK.
-* Change control CHG-2026-007.
+* Requirements REQ-050–REQ-060 with tests (REQ-059 and REQ-060 added in the Phase 18A pass); traceability check OK.
+* Change control CHG-2026-007 (safety fix, audience isolation, illustration storage) and CHG-2026-008 (Phase 18A requirements).
 * Safety case §4 item 10; known limitations item 7; roadmap and roadmap status updated.
 
 ## 11. Tests
 
 | Run | Result |
 |---|---|
-| Inventory | baseline `121300a` collects 1,326 tests; Phase 18 collects **1,371** (+45, 0 removed) |
+| Inventory | baseline `121300a` collects 1,326 tests; first Phase 18 commit 1,371 (+45); after the Phase 18A pass **1,375** (+49 in total, 0 removed) |
+| Full suite after the Phase 18A pass | **1,369 passed, 0 failed, 6 skipped** (6 environment-gated; PostgreSQL and real-embedding runs: 37 passed) |
 | Full suite (default environment) | 1,363 passed, 2 failed, 6 skipped. The failures: `test_review_packages_cover_all_specialties_without_approvals` (expected package set did not include the two new Phase 18 packages; test updated, 65/65 in that file now pass) and `test_encrypted_at_rest` (pre-existing flaky test, audit A17; passed 5/5 on rerun) |
 | Skipped 6 | all environment-gated; run separately below |
 | CI | see the PR. One CI run of `55c7d8a` hit a second pre-existing flaky test (audit A18); the other run of the same commit passed |
@@ -181,7 +186,8 @@ removed. Changes to the inventory are additions, plus updates to existing tests 
 changed behaviour:
 
 * New: `test_phase18_medication_safety.py` (20), `test_phase18_lifecycle.py` (18), `test_terminology_map.py`
-  (5), two new tests in `test_illustrations.py`.
+  (5), `test_phase18_evaluation.py` (3, Phase 18A), three new tests in `test_illustrations.py` (one in Phase 18A);
+  frontend: one new test (21 in total).
 * Updated: migration head 0012 → 0013 (`test_cli`, `test_migrations`, `test_operations`, the CI container readiness check and the deployment runbook); the licence test in
   `test_pr8_corpus` accepts `reuse_permitted`; the host test in `test_pr8b` includes the two new hosts;
   `test_illustrations` checks externally stored originals by web checksum; `test_pr8b` expects the two new
@@ -196,3 +202,69 @@ changed behaviour:
 4. Two oversized Indian documents not ingested.
 5. Gate behaviour on ambiguous and unanswerable questions (am2, u3) is left for Phase 19.
 6. External storage for illustration originals needs an owner decision (e.g. Git LFS) [SPEC].
+
+## 13. Phase 18A completion check and the advanced improvements
+
+### 13.1 Items completed in the Phase 18A pass
+
+A section-by-section check of the original specification found four items that were incomplete in the first
+Phase 18 commit. They were completed without new clinical logic:
+
+| § | Gap found | Completed |
+|---|---|---|
+| 14 | No per-biomarker check against the §14 list | Table in `docs/research/MEDICAL_BIOMARKER_EXPANSION.md`: 17 of 18 groups have patient-level sources; **ApoB** has research only (MedlinePlus has no ApoB page) and stays a gap |
+| 16 | Registry document contradicted itself on Servier (terms forbid automated download) and OpenStax (CC BY-NC-SA) | Corrected; Servier discovery links not resolved by tool, permitted alternative used, owner action recorded |
+| 19 | Condition education pages did not show illustrations; illustration tags used different names from condition ids | Topic detail shows the governed illustration; 15 naming-equivalence tags added; 24 → 33 of 88 conditions reachable |
+| 21 | Answer coverage, unsupported answer rate, evidence applicability and source types not reported | `derived_metrics` in `tools/evaluate_phase18.py`; results in the evaluation document §3a |
+
+### 13.2 Specification compliance
+
+| § | Requirement | Status |
+|---|---|---|
+| 3 | Cross-module audit | Done: `docs/quality/PRE_PHASE18_AUDIT.md` (C1, A1–A18) |
+| 4 | Verify baseline; distinguish acquired / indexed / reviewed / approved / retired | Done (§1) |
+| 5 | Gap matrix, weighted and unweighted, historical denominator | Done (§5) |
+| 6–8 | Tiered research; cardiovascular; cardiac arrest without probabilities or calculators | Done (research documents; no calculator activated) |
+| 9 | Indian evidence with applicability | Done (53 Indian documents; applicability fields) |
+| 10–11 | International sources and research databases; titles, dates, versions, permissions | Done for sources acquired; sources not acquired are listed with reasons in `MEDICAL_SOURCE_REGISTRY.md` |
+| 12 | Per-source structured record in the existing registry | Done (corpus metadata and manifests; no new governance service) |
+| 13 | Lifecycle: versions, duplicates, superseded, retraction, conflicts, integrity, retirement, snapshots, rollback | Done (§4) |
+| 14 | Biomarker knowledge without new thresholds; catalogue unchanged | Done, ApoB patient education gap |
+| 15 | Versioned terminology, Hindi and Telugu, unreviewed and inactive | Done (§6) |
+| 16–17 | Illustrations acquired, governed, sanitised, licensed; none active unreviewed | Done (§7); Servier blocked by its terms |
+| 18 | RAG ingestion reusing MiniLM and ChromaDB; untrusted content; retired exclusion | Done (§3) |
+| 19 | Patient education mapped to illustrations, no Phase 22 explorer | Done (§13.1) |
+| 20 | Coverage targets 60% / 80% | **Not met**: 34.2% unweighted, 36.7% weighted; reported, not fabricated |
+| 21 | Frozen set; identical settings; all listed measures | Done (evaluation document §2, §3, §3a) |
+| 22 | Security review of the new ingestion path | Done (`THREAT_MODEL.md` §8, `DEPENDENCY_ADVISORIES.md`) |
+| 23 | Review queues with reviewer identity, role, version, decision, limitations, date; no artificial approvals | Done: review packages; the existing assurance `review_decisions` table records reviewer id, name, qualification, decision, comments (limitations), conflict of interest, content checksum and date for each item version; reviewers must hold the clinician role |
+| 24 | Tests and CI | Done (§11); final counts in the PR |
+| 25 | Documents | Done |
+| 26 | Acceptance criteria | Met as engineering criteria, **except** the coverage objective (a research objective, reported as not met) and clinical review (needs clinicians) |
+
+### 13.3 The 14 advanced improvements (Phase 18B)
+
+The owner's Phase 18A instruction asks which of "the 14 advanced improvements" are already supported. **The
+Advanced Medical Evidence Intelligence Addendum that lists them has not been supplied to this work**, so the 14
+items cannot be named or mapped here without inventing them. Nothing from that addendum was implemented.
+
+When the addendum is supplied, each of its items can be mapped against the evidence-intelligence capabilities
+that already exist (all technically verified, none clinically validated):
+
+| Existing capability | Where |
+|---|---|
+| Structured per-source provenance (identity, licence, permission basis, audience, population, geography, checksums, review status) | `preventvital/knowledge/corpus.py`, manifests |
+| Version management and registry rollback to `pending_review` | `preventvital/knowledge/service.py` |
+| Exact, near and identifier duplicate detection; retirement | `preventvital/knowledge/lifecycle.py` |
+| Superseded-guideline detection (`supersedes`) | `lifecycle.py` |
+| Retraction monitoring (PubMed) | `lifecycle.py`, `tools/evidence_lifecycle.py` |
+| Numeric conflict detection with a clinical review queue (never auto-resolved) | `lifecycle.py`, `knowledge/review/lifecycle_queue.json` |
+| Immutable, checksum-verified snapshots and comparison | `lifecycle.py` |
+| Audience isolation (clinician content withheld from patients) | `service.py`, `retrieval.py` |
+| Reviewed / unreviewed separation and production gate | `retrieval.py`, `config.py` |
+| Claim-level verification of answers against cited evidence | Phase 9B claim verification |
+| Weighted coverage and gap backlog | `preventvital/knowledge/coverage.py`, `knowledge/backlog/` |
+| Frozen evaluations with derived §21 measures | `tools/evaluate_phase18.py` |
+| Versioned terminology with review gating | `preventvital/knowledge/terminology_map.py` |
+| Two-reviewer assurance review items and release gates | `preventvital/assurance/` |
+

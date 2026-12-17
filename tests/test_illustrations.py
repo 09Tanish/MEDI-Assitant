@@ -148,3 +148,24 @@ def test_recoloured_blood_sample_keeps_its_meaningful_layer_colours():
     for colour in ("#ecf7d5", "#a5aeb5", "#a66b49"):  # plasma, white cells and platelets, red cells
         assert colour in svg
     assert "#101828" in svg and "viewbox=" in svg
+
+
+# Phase 18 §19: educational condition topics map to illustrations by knowledge condition id. Aliases are naming
+# equivalences only (no clinical judgement); topical links are left to the clinician review of illustrations.
+CONDITION_TAG_ALIASES = {"sudden_cardiac_arrest": "cardiac_arrest", "myocardial_infarction": "heart_attack",
+                         "dyslipidaemia": "dyslipidemia", "peripheral_artery_disease": "peripheral_arterial_disease",
+                         "aortic_aneurysm": "aortic_disease", "parkinsons": "parkinsons_disease",
+                         "endometrial_cancer": "uterine_cancer", "diabetic_retinopathy": "diabetes_complications"}
+
+
+def test_phase18_condition_topics_use_knowledge_condition_ids():
+    from preventvital.knowledge.profiles import CONDITIONS
+    assert set(CONDITION_TAG_ALIASES.values()) <= set(CONDITIONS)
+    mapped = set()
+    for rec in SOURCES.values():
+        for tag, condition in CONDITION_TAG_ALIASES.items():
+            if tag in rec["topics"]:
+                assert condition in rec["topics"], (rec["id"], tag)
+        mapped |= set(rec["topics"]) & set(CONDITIONS)
+    # every Tier 1 cardiovascular emergency topic with an illustration is reachable from its education page
+    assert {"cardiac_arrest", "heart_attack", "coronary_artery_disease", "heart_failure", "hypertension"} <= mapped
