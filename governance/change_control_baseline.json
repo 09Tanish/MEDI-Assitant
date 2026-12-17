@@ -2,6 +2,7 @@
  "artifacts": {
   "chatbot/emergency_detector.py": "8d41a48ae65aa3b8e3ab4c9ed30da9c4e6afa8b44474ec402dff7afe039da325",
   "chatbot/response_generator.py": "ad4fd841a84889a84e56563761e657062b1ab0defd29a78fbf1d82212c2a2bc8",
+  "chatbot/engine.py": "fe1ca56fd1e7a6b3706fd56899c4e0dbbb374ecc921a9bb4336629c3989d9df5",
   "preventvital/knowledge/safety.py": "ecb50cd20c490973121784595f9ac05155831cd038cba9cc36403709b1146efa",
   "preventvital/knowledge/emergency.py": "5f76b233f50a1b41362d890bbd2f16c106d06d285eba3074a40e7ca35630973a",
   "preventvital/knowledge/multilingual.py": "14766ea77796a8d70e8efaaf068d19c01c2947d4e0f24d39cec7ccbadba56b3e",
@@ -46,9 +47,9 @@
   "governance/gates.json": "9a5acf2dafca16ef8996d593dd19e407f8345e183ad0e7d37486f5d912f974d6",
   "governance/capabilities.json": "52c902d523487b65ba2f71425dcc66a5d91b454347405f125b68ceb8a4e18c9b",
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
-  "governance/hazards.json": "c57da75332690ecabe5027e738182057677b3f0786462030a865fdd19dd4311e",
+  "governance/hazards.json": "365834195f0c6c72df3eff98a6581064497fa5c5779644867007bcd7e41188de",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "dc44e35edef8e7fee39c70b4f77c3a506e376359f2442abea60c78f1c9d3660a",
+  "governance/requirements.json": "16456c26e6b8a9860437c8cfeb6246e7b33c1dbbd1f9ab1810716e225e445672",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "26ad73dfcbc6ed85c25ae15b1694ee4113e708bfa494a5b77af0b8eac89a9dcb"
@@ -433,7 +434,7 @@
   {
    "change_id": "CHG-2026-006",
    "date": "2026-12-17",
-   "summary": "Phase 13: integration, security and deployment for the original research MVP. Readiness endpoint (/api/ready) checking database revision, encryption keys and persistent report storage; safe JSON 503 with 112 on database errors; redacted access and JSON logs; encrypted report store gains a persistence marker, owner-only permissions, free-space checks, fsync and clean refusal on storage failure; encrypted backup/verify/restore/rehearse tool with a separate backup key; production refuses every model provider other than none, MEDIBOT_USE_OLLAMA and relative storage paths (security fix); production does not serve unreviewed illustrations; Dockerfile, gunicorn config and Render blueprint (not deployed). ops.py, tools/backup.py and preventvital/__init__.py placed under change control; HAZ-037..040, REQ-044..049. No new clinical calculation, threshold or rule.",
+   "summary": "Phase 13: integration, security and deployment for the original research MVP. Readiness endpoint (/api/ready) checking database revision, encryption keys and persistent report storage; safe JSON 503 with 112 on database errors; redacted access and JSON logs; encrypted report store gains a persistence marker, owner-only permissions, free-space checks, fsync and clean refusal on storage failure; encrypted backup/verify/restore/rehearse tool with a separate backup key; production refuses every model provider other than none, MEDIBOT_USE_OLLAMA and relative storage paths (security fix); production does not serve unreviewed illustrations; Dockerfile, gunicorn config and Render blueprint (not deployed). ops.py, tools/backup.py and preventvital/__init__.py placed under change control; HAZ-037..040, REQ-044..049. No new clinical calculation, threshold or rule. Final verification (same record): key rotation covers every encrypted column; backup requires a PostgreSQL client of the server's exact major version and checks every encrypted column after restore; the MediBot dosage pattern (chatbot/engine.py, now under change control) also refuses dosage questions with spelled-out units (S13-12).",
    "rationale": "Phase 13 request sections 7-12, 14 and 18. Before this change production accepted hosted, Ollama or mock knowledge models and the legacy Ollama switch, which would have enabled unapproved model output; readiness did not detect a lost storage volume; there was no tested backup or restore.",
    "regression_evidence": [
     "tests/integration",
@@ -444,14 +445,19 @@
     "tests/vita/test_orchestrator.py",
     "frontend/src/test/phase13.test.tsx",
     "container smoke test and restore rehearsal recorded in docs/operations/BACKUP_AND_RECOVERY.md",
-    "full suite, PostgreSQL and real-embedding evaluation before merge"
+    "full suite, PostgreSQL and real-embedding evaluation before merge",
+    "tests/integration/test_key_rotation.py",
+    "tests/integration/test_backup_postgres.py",
+    "tests/test_medication_safety.py::test_spelled_out_dosage_units_are_refused",
+    "tools/browser/patient_journey.js"
    ],
    "hazards": [
     "HAZ-036",
     "HAZ-037",
     "HAZ-038",
     "HAZ-039",
-    "HAZ-040"
+    "HAZ-040",
+    "HAZ-016"
    ],
    "artifacts": {
     "preventvital/config.py": {
@@ -480,11 +486,15 @@
     },
     "governance/hazards.json": {
      "previous": "d116de2a0d0034357cbea6c404f2112f9c48a57ee3bdf0ebe9553ab2548af24c",
-     "new": "c57da75332690ecabe5027e738182057677b3f0786462030a865fdd19dd4311e"
+     "new": "365834195f0c6c72df3eff98a6581064497fa5c5779644867007bcd7e41188de"
     },
     "governance/requirements.json": {
      "previous": "837927b705210ba80767ba7aecfca8dd4394208bc2bac914a1f4cb03c67c2db1",
-     "new": "dc44e35edef8e7fee39c70b4f77c3a506e376359f2442abea60c78f1c9d3660a"
+     "new": "16456c26e6b8a9860437c8cfeb6246e7b33c1dbbd1f9ab1810716e225e445672"
+    },
+    "chatbot/engine.py": {
+     "previous": null,
+     "new": "fe1ca56fd1e7a6b3706fd56899c4e0dbbb374ecc921a9bb4336629c3989d9df5"
     }
    },
    "approval_status": "pending_review",

@@ -26,6 +26,13 @@ names where it is recorded in more detail.
    The interface is English only.
 9. No usability or human-factors study has been run (protocol defined in Phase 12, not executed).
 10. Trend views show changes in numbers only; they do not judge improvement or worsening.
+10a. **Account deletion has no page.** It works through the account API (`POST /api/v1/me/deletion-requests`, tested
+    end to end in the browser journey) but a user cannot start it from the interface. **Data export does not exist.**
+    The Settings page says so (corrected in the final verification; it previously pointed to account pages that do
+    not exist). Adding these pages is new work, not part of Phase 13.
+10b. Dosage refusal relies on deterministic patterns. A gap was found and fixed during final verification (S13-12);
+    other phrasings may still reach the general abstention instead of the explicit refusal. The abstention gives no
+    dose, but this is not proof that every dosage question is refused explicitly.
 
 ## Accessibility (Phase 13 §13)
 
@@ -42,7 +49,8 @@ names where it is recorded in more detail.
 
 14. Developer self-review only; no penetration test; no independent review (`docs/security/RELEASE_SECURITY_REVIEW.md`).
 15. **No DPDP Act legal review.** Retention periods, breach notification and grievance handling are unconfirmed. **[LEGAL]**
-16. chromadb and orjson: 8 advisories without fixes; mitigated, not resolved (`docs/security/DEPENDENCY_ADVISORIES.md`).
+16. chromadb and orjson: 8 advisories without fixes (chromadb: 2 Critical, 2 High; orjson: severity not published);
+    mitigated by the embedded-only configuration, **not resolved** (`docs/security/DEPENDENCY_ADVISORIES.md`).
 17. Rate limits are in memory, per process. The release must run one instance with one worker.
 18. The original MediBot `/api/chat` has no application rate limit (left unchanged by rule); platform limits needed.
 
@@ -57,9 +65,11 @@ names where it is recorded in more detail.
     until gates pass, so their measured times are those of the refusal path.
 22. The semantic embedding model is not in the default image; the container uses the hashing embedder. Retrieval
     quality figures from Phase 8 used the semantic model.
-23. The container image is 1.77 GB (Tesseract, PostgreSQL client, scientific Python stack).
+23. The container image is 1.76 GB (Tesseract, PostgreSQL client, scientific Python stack).
 
 ## Process
 
 24. None of PRs #1–#15 has been reviewed or merged. The candidate is a stack of unreviewed changes.
-25. Phases 14–25 and releases R2–R4 are not specified in the material supplied (`docs/architecture/MASTER_PROJECT_ROADMAP.md`).
+25. Phases 14–25 are named (14–17 independent clinical research; 18–25 advanced improvement, order 18, 20, 21, 23,
+    19, 22, 24, 25) but their detailed scope, and the content of releases R2–R4, are not supplied
+    (`docs/architecture/MASTER_PROJECT_ROADMAP.md`).

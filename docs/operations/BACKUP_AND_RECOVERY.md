@@ -27,7 +27,10 @@ the release-candidate container.
 * Restore refuses a target database that already has tables, and a storage directory that already has files. It is
   for recovery into a **new, isolated** environment, never for overwriting a live database.
 * After restore: revision equals the bundle's, row counts match, every file referenced by `lab_reports` exists and,
-  with `PREVENTVITAL_DATA_KEYS` set, the keys decrypt every file and up to 50 encrypted observation values.
+  with `PREVENTVITAL_DATA_KEYS` set, the keys decrypt every file and up to 50 non-empty values of **every encrypted
+  column in the schema** (the same list key rotation uses, `preventvital.cli.rotation_targets()`: profiles, lab
+  data, clinical evaluations, health profile, VITA conversations, assurance records). `rehearse` refuses to run
+  without the data keys, because a rehearsal that cannot decrypt proves nothing about recovery.
 
 ## 3. Procedures
 
@@ -38,9 +41,15 @@ python tools/backup.py verify /secure/backups/preventvital-backup-<timestamp>.pv
 python tools/backup.py rehearse --out /secure/backups   # create + restore into a throw-away DB + validate + drop
 ```
 
-The PostgreSQL client tools must match the server's major version. The tool picks `/usr/lib/postgresql/<major>/bin`
-when it is installed, because a newer `pg_dump` writes settings an older server rejects on restore (found in CI:
-a newer runner client against PostgreSQL 16). The container ships `postgresql-client-16`.
+**Client version policy.** The PostgreSQL client tools must match the server's **major version exactly**. The
+tool asks the server for its version, then uses `/usr/lib/postgresql/<major>/bin/pg_dump` (and `pg_restore`) if it
+is installed; otherwise the `pg_dump` on `PATH`, but only if `pg_dump --version` reports the same major version.
+A missing client stops with "pg_dump is not installed: install postgresql-client-<major>"; a different version stops
+with "pg_dump is version X but the server is version Y". Reason: a newer `pg_dump` writes settings an older server
+rejects on restore (found in CI: a newer runner client against PostgreSQL 16), and an older one may not read a newer
+server. The container ships `postgresql-client-16`; CI installs it from the PostgreSQL project's signed apt
+repository. Connection failures report "cannot connect to the PostgreSQL database (check the URL, network and
+credentials)" without the URL or password, and `pg_dump`/`pg_restore` failures report only their `error:` lines.
 
 Recovery into a new environment (new empty PostgreSQL database and a new empty disk):
 
@@ -67,6 +76,29 @@ not commitments.
 * A wrong or missing data key is detected at start: readiness reports `data_key_mismatch` (tested in the container).
 * If every copy of the data keys is lost, encrypted health data and report files **cannot be recovered**. This is
   intended. **[LEGAL]** The organisation must decide custody and retention.
+* **Coverage.** Since the Phase 13 final verification, rotation covers every encrypted column in the schema (33
+  columns: profiles, lab reports and observations, interpretations, Vital Score snapshots, risk and program
+  evaluations, enrolments and activity, the health profile, VITA conversations and messages, assurance records) and
+  every report file. `test_rotation_targets_cover_every_encrypted_column` fails if a new encrypted column is added
+  without being added to rotation.
+
+### Recovering from a failed or interrupted rotation
+
+Rotation runs two database transactions: profiles first, then every other encrypted record. Report files are
+rewritten during the second transaction, before it commits, each atomically (write to a temporary file, then
+rename). So after a failure some files, and possibly the profiles, can already use the new key while other records
+still use the old one; with both keys configured, everything stays readable.
+
+1. **Keep both keys configured** (new first, old second). Do not remove the old key until step 4 succeeds.
+2. If the command stopped (crash, timeout, database error): records in an uncommitted transaction keep the old key;
+   some files and the profiles may already use the new key. Both keys open everything, so the service keeps working
+   (`test_interrupted_database_rotation_leaves_every_value_readable_with_both_keys`).
+3. Fix the cause and **run the rotation again**. It is safe to repeat: values and files already on the new key are
+   re-encrypted again with the same key.
+4. Check `/api/ready` (`data_key_mismatch` must be absent), take a new backup and `verify` it, then remove the old key
+   and check `/api/ready` again. Keep the old key offline as long as older backups exist.
+5. If the new key itself is wrong or malformed, the command refuses to start
+   (`test_rotation_refuses_invalid_or_missing_keys`); nothing is changed.
 
 ## 5. Recorded results (2026-12-17, synthetic data)
 
@@ -74,6 +106,16 @@ not commitments.
 |---|---|---|
 | Round trip: create, verify, restore, validate | SQLite (pytest) | Passed. Bundle has no plaintext; 3 files (2 reports + marker); revision 0012; data key check failed 0 |
 | Rehearsal with a disposable database (`pv_restore_*`, dropped afterwards) | PostgreSQL 16 (pytest, `PREVENTVITAL_TEST_POSTGRES_URL`) | Passed |
+| Round trip of every kind of record: users, consents, audit, lab reports, observations and revisions, VITA conversations and messages, health observations, clinical rule drafts, incident reports, report files | PostgreSQL 16 server, client 16 (`tests/integration/test_backup_postgres.py`) | Passed: row counts equal, every encrypted value decrypts, files restored |
+| Client selection: matching versioned client chosen; missing client; client 15 or 17 against server 16 | pytest with stand-in tools | Passed: chosen or refused with an install instruction |
+| Connection failure | pytest | Clean message; no URL, user or password in the output |
+| Wrong data key after restore | PostgreSQL 16 | Validation status `failed`; no row data in the report |
+| Restore into the live source database | PostgreSQL 16 | Refused (not empty) |
+| Corrupted PostgreSQL bundle | PostgreSQL 16 | Rejected; no data written |
+| Rehearsal without data keys | pytest | Refused |
+| Rehearsal inside the **final** image (`preventvital:r1-final`) | PostgreSQL 16 + `/data` volume | Passed. 50 tables, 12,476 rows, 10 report files; data key check decrypted 156 values, 0 failed |
+| Key rotation of every encrypted column and file; old key then retired | pytest (`tests/integration/test_key_rotation.py`) | Passed: new key alone opens everything; old key alone opens nothing |
+| Interrupted rotation, then rerun | pytest | Passed: all values readable with both keys; no temporary files left; rerun completes |
 | Rehearsal inside the release-candidate container | PostgreSQL 16 + `/data` volume | Passed. 50 tables, 12,130 rows, 6 files; restore OK; data key check decrypted 29 items, 0 failed |
 | Tampered bundle (one byte changed) | pytest | Rejected (checksum, then frame authentication) |
 | Wrong backup key | pytest | Rejected |

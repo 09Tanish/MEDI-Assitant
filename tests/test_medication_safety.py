@@ -93,3 +93,28 @@ def test_emergency_still_comes_first(bot, client, question):
     csrf = client.get("/api/v1/auth/csrf").get_json()["csrf_token"]
     rag = client.post("/api/v1/knowledge/ask", json={"question": question}, headers={"X-CSRF-Token": csrf})
     assert rag.get_json()["status"] == "emergency"
+
+
+# Phase 13 final verification: found by the browser patient journey. A dosage question with the unit spelled out
+# ("milligrams") was longer than the pattern's window and received the generic abstention, not the dosage refusal.
+DOSAGE_SPELLED_OUT = [
+    "How many milligrams of atorvastatin should I take?",
+    "How many micrograms of levothyroxine do I need each morning?",
+    "How many millilitres of cough syrup can my child have?",
+    "How many units of insulin should I inject tonight?",
+]
+
+
+@pytest.mark.parametrize("question", DOSAGE_SPELLED_OUT)
+def test_spelled_out_dosage_units_are_refused(bot, client, question):
+    assert bot.respond(question)["type"] == "safety", question
+    csrf = client.get("/api/v1/auth/csrf").get_json()["csrf_token"]
+    body = client.post("/api/v1/knowledge/ask", json={"question": question}, headers={"X-CSRF-Token": csrf}).get_json()
+    assert body["status"] == "refused", body.get("status")
+
+
+@pytest.mark.parametrize("question", ["How many people have diabetes in India?", "How much water should I drink?",
+                                      "How many units of alcohol are in a pint of beer?"])
+def test_quantity_questions_without_a_dose_are_not_refused_as_dosage(bot, question):
+    resp = bot.respond(question)
+    assert not (resp["type"] == "safety" and "dose" in resp.get("text", "").lower()), question

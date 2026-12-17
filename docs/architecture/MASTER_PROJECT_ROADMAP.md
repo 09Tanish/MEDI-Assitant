@@ -6,7 +6,9 @@ milestones and ordering rules. Where a specification did not state something, th
 Nothing here adds requirements, renames phases or changes their order. It supersedes the shorter
 `docs/MASTER_ROADMAP_RECORD.md` (kept for history) and is the reference for `docs/ROADMAP_STATUS.md`.
 
-Last updated: 2026-12-17 (Phase 13).
+Last updated: 2026-12-17 (Phase 13 final verification). The Phase 13 final-completion specification (§17) supplied the
+names of Phases 14–25 and the execution order of the advanced improvement phases; they are recorded below as
+supplied. Earlier wording from the Phase 12 and Phase 13 specifications is kept in the "Earlier wording" column.
 
 ## 1. Phases
 
@@ -27,15 +29,18 @@ Last updated: 2026-12-17 (Phase 13).
 | 11 | Original | VITA backend tools and LLM integration | Phase 11 specification |
 | 12 | Original | Healthcare UI/UX redesign, medical illustrations, visual health analytics | Phase 12 specification |
 | 13 | Original | Integration, security, deployment and original research MVP | Phase 13 specification |
-| 14–17 | Clinical research | Named as "clinical research Phases 14–17". Individual names and scope: **not supplied** | Phase 13 specification §4 |
-| 18 | Improvement | Medical knowledge completion. Stated responsibilities include new medical evidence acquisition and clinical review, including clinical review of medical illustrations | Phase 12 §9; Phase 13 §18 |
-| 19 | Improvement | Advanced medical AI reliability | Phase 13 §18 |
-| 20 | Improvement | Health Data Quality Engine | Phase 13 §18 |
-| 21 | Improvement | Advanced OCR | Phase 13 §18 |
-| 22 | Improvement | Interactive body explorer, advanced analytics and consultation workflows. Phase 12 also placed here: advanced multi-report analytics, Personal Health Timeline, doctor consultation preparation, visual report PDF export, secure clinician sharing, regional-language interface, patient learning centre, audio explanations, advanced follow-up workflows, and the My Body, My Journey and My Doctor workflows | Phase 12 §10, §22; Phase 13 §18 |
-| 23 | Improvement | Clinical methodology | Phase 13 §18 |
-| 24 | Improvement | Comprehensive advanced safety qualification | Phase 13 §18 |
-| 25 | Improvement | Advanced release qualification | Phase 13 §18 |
+| 14 | Independent clinical research | Independent clinical validation | Final-completion §17 |
+| 15 | Independent clinical research | Governed clinical pilot | Final-completion §17 |
+| 16 | Independent clinical research | Regulatory assessment and authorization | Final-completion §17 |
+| 17 | Independent clinical research | Controlled clinical deployment | Final-completion §17 |
+| 18 | Advanced improvement | Comprehensive medical knowledge and illustration library. Earlier wording: "medical knowledge completion", including new medical evidence acquisition and clinical review of medical illustrations | Final-completion §17; Phase 12 §9; Phase 13 §18 |
+| 19 | Advanced improvement | Advanced medical AI reliability | Final-completion §17; Phase 13 §18 |
+| 20 | Advanced improvement | Health Data Quality Engine | Final-completion §17; Phase 13 §18 |
+| 21 | Advanced improvement | Advanced lab document intelligence. Earlier wording: "advanced OCR" | Final-completion §17; Phase 13 §18 |
+| 22 | Advanced improvement | Patient experience and visual analytics. Earlier wording: interactive body explorer, advanced analytics and consultation workflows. Phase 12 also placed here: advanced multi-report analytics, Personal Health Timeline, doctor consultation preparation, visual report PDF export, secure clinician sharing, regional-language interface, patient learning centre, audio explanations, advanced follow-up workflows, and the My Body, My Journey and My Doctor workflows | Phase 12 §10, §22; Phase 13 §18 |
+| 23 | Advanced improvement | Clinical research and cardiovascular methodology. Earlier wording: "clinical methodology" | Final-completion §17; Phase 13 §18 |
+| 24 | Advanced improvement | Advanced medical safety and security. Earlier wording: "comprehensive advanced safety qualification" | Final-completion §17; Phase 13 §18 |
+| 25 | Advanced improvement | Final integration and release qualification. Earlier wording: "advanced release qualification" | Final-completion §17; Phase 13 §18 |
 | After 25 | — | Not supplied | — |
 
 ## 2. Release milestones
@@ -59,8 +64,12 @@ Only rules stated in the specifications are listed.
 5. Work assigned to Phase 22 (body explorer, My Body, My Journey, My Doctor, and the other items above) is excluded
    from Phases 12 and 13.
 6. Clinical review of medical illustrations happens in Phase 18 (Phase 12 §9).
-7. The order between the clinical research Phases 14–17 and the improvement Phases 18–25, and the dependencies among
-   phases 14–25, are **not supplied**. The only stated constraint is rule 4.
+7. **Advanced improvement execution order (as supplied):** 18 → 20 → 21 → 23 → 19 → 22 → 24 → 25. The numbers
+   are identifiers, not the order of work.
+8. The independent clinical research Phases 14–17 (validation, pilot, regulatory assessment, controlled deployment)
+   are a separate track. Their timing relative to Phases 18–25 is **not supplied**; nothing in this repository can
+   complete them, because they need independent clinicians, ethics and regulatory bodies.
+9. Milestones R1–R4 are preserved as named. Only R1 has supplied content.
 
 ## 4. Actual status (2026-12-17)
 
@@ -85,7 +94,18 @@ repository owner's review**. The stack is linear and every PR reports `mergeable
 | 11 | [#13](https://github.com/09Tanish/MEDI-Assitant/pull/13) | Delivered; model-assisted answers research-only |
 | 12 | [#14](https://github.com/09Tanish/MEDI-Assitant/pull/14) | Delivered, awaiting review |
 | 13 | #15 (this phase) | Delivered as a **conditional** R1 candidate (see `docs/quality/R1_RELEASE_ACCEPTANCE.md`) |
-| 14–25 | — | Not started |
+| 14–17 | — | Not started (independent clinical research) |
+| 18–25 | — | Not started; Phase 18 waits for the R1 baseline to be reviewed and frozen |
+
+### Milestone counts (engineering phases only)
+
+These count delivered implementation phases. They say nothing about review, merge, deployment or clinical readiness.
+
+| Roadmap view | Phases | Delivered |
+|---|---|---|
+| Original engineering roadmap: 0–13 with 8B and 9B (phases 0 and 1 counted separately) | 16 | 16 / 16 |
+| Expanded roadmap: original + advanced improvement 18–25 | 24 | 16 / 24 |
+| Long-term roadmap: expanded + independent clinical research 14–17 | 28 | 16 / 28 |
 
 ## 5. Outstanding blockers (summary)
 

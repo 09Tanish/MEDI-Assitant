@@ -239,11 +239,12 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 
 * Hazardous situation: Medication error
 * Harm: Serious harm
-* Causes: LLM output; source sentences with doses
+* Causes: LLM output; source sentences with doses; dosage questions phrased in ways the input pattern misses (found in Phase 13: units spelled out, e.g. "how many milligrams")
 * Capability: `medication_advice`
 * Existing controls:
   * Dose and medicine-instruction patterns block output (`preventvital/knowledge/answer.py`)
-* Verification: `tests/knowledge`
+  * Dosage questions are refused before retrieval by the shared safety precheck (MediBot pattern, widened in Phase 13 to spelled-out units) (`chatbot/engine.py`)
+* Verification: `tests/knowledge`, `tests/test_medication_safety.py::test_spelled_out_dosage_units_are_refused`, `tools/browser/patient_journey.js`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-017 — A Hindi or Telugu message is misunderstood

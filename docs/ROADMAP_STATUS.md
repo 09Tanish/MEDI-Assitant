@@ -19,5 +19,10 @@ order or wording.
 | 10 Personalised VITA and design system | #12 | Delivered | `docs/architecture/PHASE10_PERSONALIZED_VITA.md` |
 | 11 VITA backend tools and LLM integration | #13 | Delivered, awaiting review. Tools active; model-assisted answers research-only and not approved | `docs/architecture/PHASE11_VITA_TOOLS.md`, `docs/evaluation/PHASE11_LLM_EVALUATION.md` |
 | 12 Patient-friendly UI/UX redesign | #14 | Delivered, awaiting review. No new clinical logic; illustrations not clinically reviewed; usability study defined, not run | `docs/architecture/PHASE12_UI_UX_REDESIGN.md`, `docs/design/` |
-| 13 Integration, security, deployment, R1 candidate | #15 (this phase) | Delivered as **conditional** R1 candidate 0.13.0 R1-rc.1. Not deployed live; no PR reviewed or merged; no clinical approvals | `docs/architecture/PHASE13_INTEGRATION_DEPLOYMENT.md`, `docs/quality/R1_RELEASE_ACCEPTANCE.md` |
-| 14–25 | — | **Not started.** Phase 18 must not start until the original MVP is reviewed and its baseline frozen | `docs/architecture/MASTER_PROJECT_ROADMAP.md` |
+| 13 Integration, security, deployment, R1 candidate | #15 (this phase) | Delivered as **conditional** R1 candidate 0.13.0 R1-rc.1; final verification complete (2026-12-17). Not deployed live; no PR reviewed or merged; no clinical approvals | `docs/architecture/PHASE13_INTEGRATION_DEPLOYMENT.md`, `docs/quality/R1_RELEASE_ACCEPTANCE.md` |
+| 14–17 Independent clinical research (validation, governed pilot, regulatory assessment, controlled deployment) | — | **Not started.** Needs independent clinicians, ethics and regulatory bodies | `docs/architecture/MASTER_PROJECT_ROADMAP.md` |
+| 18–25 Advanced improvement, in the order 18, 20, 21, 23, 19, 22, 24, 25 | — | **Not started.** Phase 18 must not start until the R1 baseline is reviewed and frozen | `docs/architecture/MASTER_PROJECT_ROADMAP.md` |
+
+Milestone counts (engineering phases delivered; not review, merge, deployment or clinical readiness): original
+engineering roadmap **16 / 16**, expanded roadmap **16 / 24**, long-term roadmap **16 / 28**.
+

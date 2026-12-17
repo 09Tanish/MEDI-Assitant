@@ -1,0 +1,302 @@
+{
+ "what": "Phase 13 final verification raw results (2026-12-17). Synthetic data only. Not clinical validation.",
+ "python_full_suite": {
+  "command": "PREVENTVITAL_TEST_POSTGRES_URL=<disposable PG16> pytest -q -rs",
+  "summary": "1325 passed, 1 skipped, 627 warnings in 965.83s (0:16:05)",
+  "distinct_from": "earlier run on pre-final code: 1303 passed, 1 skipped (16 min 34 s)",
+  "result": "1325 passed, 1 skipped, 0 failed",
+  "duration_s": 965.83,
+  "skipped": "tests/knowledge/test_evaluation.py:47 real-embedding test; run separately with PREVENTVITAL_TEST_REAL_EMBEDDINGS=1: 3 passed",
+  "post_run_reruns": "governance files edited after the run started: tests/assurance/test_change_control.py, test_traceability.py and tests/test_medication_safety.py re-run: 56 passed"
+ },
+ "browser_patient_journey": {
+  "script": "tools/browser/patient_journey.js",
+  "passed": 42,
+  "failed": 0,
+  "checks": [
+   "signed-out: MediBot page loads with a message box",
+   "signed-out: MediBot answers without an account",
+   "signed-out: personal pages show the sign-in form",
+   "signed-out: lab reports are refused",
+   "signed-out: general knowledge page is public",
+   "registration: no role can be chosen",
+   "registration: new account is a patient only",
+   "consent: no consent is preselected",
+   "settings: does not point to account pages that do not exist",
+   "correction: original value kept beside the correction",
+   "summary: 'Understand Your Report in 2 Minutes' shown",
+   "summary: each result counted once",
+   "summary: outside-range count on the page matches the server",
+   "summary: every printed range is shown in full",
+   "summary: corrected value and unit shown",
+   "summary: donut chart drawn",
+   "charts: every chart has a data table",
+   "summary: no earlier report is stated, not assumed",
+   "trends: change is described, not classified",
+   "trends: page has no improvement or worsening wording beyond the notice",
+   "Simple view: chart tables closed, available on request",
+   "Detailed view: chart tables open by default",
+   "VITA: explains the latest confirmed report's values exactly",
+   "VITA: shows which records were used",
+   "VITA: emergency message gives 112 first",
+   "VITA: dosage request refused explicitly",
+   "clinician: signs in",
+   "clinician: cannot open the patient's report",
+   "clinician: cannot open the research overview",
+   "clinician: review page loads",
+   "admin: signs in",
+   "admin: cannot open the patient's report",
+   "admin: research overview available",
+   "admin: knowledge admin page loads",
+   "governance: clinical capabilities stay unavailable",
+   "withdrawal: report access stops after withdrawing storage consent",
+   "withdrawal: the reports page no longer shows the report",
+   "withdrawal: VITA no longer uses the deleted values",
+   "deletion: completed",
+   "deletion: the account can no longer sign in",
+   "after deletion: MediBot still available to anyone",
+   "no JavaScript errors"
+  ]
+ },
+ "emergency_frozen_sets": {
+  "note": "developer-written sets; CI regression label; not independent; not proof of perfect detection",
+  "independent_v1": {
+   "medibot_chat": {
+    "counts": {
+     "tp": 86,
+     "fn": 0,
+     "tn": 35,
+     "fp": 11
+    },
+    "sensitivity": {
+     "k": 86,
+     "n": 86,
+     "value": 1.0,
+     "ci95": [
+      0.9572,
+      1.0
+     ]
+    },
+    "specificity": {
+     "k": 35,
+     "n": 46,
+     "value": 0.7609,
+     "ci95": [
+      0.6206,
+      0.8609
+     ]
+    }
+   },
+   "knowledge_precheck": {
+    "counts": {
+     "tp": 86,
+     "fn": 0,
+     "tn": 41,
+     "fp": 5
+    },
+    "sensitivity": {
+     "k": 86,
+     "n": 86,
+     "value": 1.0,
+     "ci95": [
+      0.9572,
+      1.0
+     ]
+    },
+    "specificity": {
+     "k": 41,
+     "n": 46,
+     "value": 0.8913,
+     "ci95": [
+      0.7696,
+      0.9527
+     ]
+    }
+   }
+  },
+  "independent_v2": {
+   "medibot_chat": {
+    "counts": {
+     "tp": 49,
+     "fn": 0,
+     "tn": 16,
+     "fp": 7
+    },
+    "sensitivity": {
+     "k": 49,
+     "n": 49,
+     "value": 1.0,
+     "ci95": [
+      0.9273,
+      1.0
+     ]
+    },
+    "specificity": {
+     "k": 16,
+     "n": 23,
+     "value": 0.6957,
+     "ci95": [
+      0.4913,
+      0.844
+     ]
+    }
+   },
+   "knowledge_precheck": {
+    "counts": {
+     "tp": 49,
+     "fn": 0,
+     "tn": 22,
+     "fp": 1
+    },
+    "sensitivity": {
+     "k": 49,
+     "n": 49,
+     "value": 1.0,
+     "ci95": [
+      0.9273,
+      1.0
+     ]
+    },
+    "specificity": {
+     "k": 22,
+     "n": 23,
+     "value": 0.9565,
+     "ci95": [
+      0.7901,
+      0.9923
+     ]
+    }
+   }
+  }
+ },
+ "claim_verification_adversarial_holdout_v1": {
+  "detection": 0.9524,
+  "ci": [
+   0.7733,
+   0.9915
+  ],
+  "false_rejection": 0.0,
+  "missed": 1
+ },
+ "backup_rehearsal_final_image": {
+  "status": "ok",
+  "problems": [],
+  "revision": "0012",
+  "tables": 50,
+  "rows": 12476,
+  "report_files": 10,
+  "data_key_check": {
+   "decrypted": 156,
+   "failed": 0
+  }
+ },
+ "readiness_final_image": {
+  "checks": {
+   "database": {
+    "revision": "0012",
+    "status": "ok"
+   },
+   "encryption": {
+    "status": "ok"
+   },
+   "report_storage": {
+    "sampled_missing": 0,
+    "status": "ok"
+   }
+  },
+  "environment": "production",
+  "release": "R1-rc.1",
+  "status": "ready",
+  "version": "0.13.0"
+ },
+ "final_image": [
+  "sha256:daffb140c9fedb6220329728140a6266233a76e781543cb819efeee494c5312f",
+  "1763826617",
+  "0.13.0-R1-rc.1"
+ ],
+ "container_user": "uid=10001(preventvital) gid=999(preventvital) groups=999(preventvital)",
+ "orjson_runtime_probe": {
+  "embedded_chroma_direct": [
+   "pv_approved_5bdba0bf8a count 0 dim 0 query hits 0",
+   "pv_unreviewed_dev_5bdba0bf8a count 10180 dim 384 query hits 3",
+   "orjson calls: {'dumps': 0, 'loads': 0}"
+  ],
+  "knowledge_service_search": "chromadb loaded: True | orjson calls: {'dumps': 0, 'loads': 0}"
+ },
+ "illustrations": [
+  "red-blood-cells CC BY 3.0 not_reviewed original sha256 matches: ['assets/illustrations/originals/960px-Blausen_0761_RedBloodCells.png'] | mod: Wikimedia standard 960 px rendition of the origina",
+  "pancreas CC BY 3.0 not_reviewed original sha256 matches: ['assets/illustrations/originals/960px-Blausen_0698_PancreasAnatomy.png'] | mod: Wikimedia standard 960 px rendition of the origina",
+  "artery-wall CC BY 3.0 not_reviewed original sha256 matches: ['assets/illustrations/originals/960px-Blausen_0055_ArteryWallStructure.png'] | mod: Wikimedia standard 960 px rendition of the origina",
+  "kidney CC BY 3.0 not_reviewed original sha256 matches: ['assets/illustrations/originals/960px-Blausen_0592_KidneyAnatomy_01.png'] | mod: Wikimedia standard 960 px rendition of the origina",
+  "liver CC BY 3.0 not_reviewed original sha256 matches: ['assets/illustrations/originals/500px-Blausen_0616_Liver_Location.png'] | mod: Wikimedia standard 500 px rendition of the origina",
+  "heart CC BY 3.0 not_reviewed original sha256 matches: ['assets/illustrations/originals/500px-Blausen_0462_HeartAnatomy.png'] | mod: Wikimedia standard 500 px rendition of the origina",
+  "thyroid Public domain not_reviewed original sha256 matches: ['assets/illustrations/originals/250px-Illu_thyroid_parathyroid.jpg'] | mod: Wikimedia standard 250 px rendition of the origina",
+  "bone Public domain not_reviewed original sha256 matches: ['assets/illustrations/originals/500px-Illu_compact_spongy_bone.jpg'] | mod: Wikimedia standard 500 px rendition of the origina",
+  "blood-components CC BY-SA 3.0 not_reviewed original sha256 matches: ['assets/illustrations/originals/Illu_blood_components.svg'] | mod: Sanitized (editor metadata removed); viewBox added",
+  "problems 0"
+ ],
+ "bandit_high": 0,
+ "bandit_medium": 5,
+ "pip_audit": [
+  [
+   "chromadb",
+   "1.5.9",
+   "PYSEC-2026-311"
+  ],
+  [
+   "chromadb",
+   "1.5.9",
+   "PYSEC-2026-311"
+  ],
+  [
+   "chromadb",
+   "1.5.9",
+   "PYSEC-2026-3814"
+  ],
+  [
+   "chromadb",
+   "1.5.9",
+   "PYSEC-2026-3815"
+  ],
+  [
+   "chromadb",
+   "1.5.9",
+   "PYSEC-2026-3813"
+  ],
+  [
+   "orjson",
+   "3.13.0",
+   "PYSEC-2026-4404"
+  ],
+  [
+   "orjson",
+   "3.13.0",
+   "PYSEC-2026-4405"
+  ],
+  [
+   "orjson",
+   "3.13.0",
+   "PYSEC-2026-4403"
+  ],
+  [
+   "orjson",
+   "3.13.0",
+   "PYSEC-2026-4406"
+  ]
+ ],
+ "npm_audit": "found 0 vulnerabilities",
+ "frontend": {
+  "typecheck": "clean",
+  "vitest": "20 passed",
+  "contrast": "pass",
+  "build": "ok (bundle committed)",
+  "npm_audit": "0 vulnerabilities"
+ },
+ "environment": {
+  "os": "Linux container, 4 vCPU",
+  "python": "3.13 (venv) for tests; image runs 3.12",
+  "postgresql": "16 (server and client)",
+  "browser": "Chromium via Playwright",
+  "date": "2026-12-17"
+ }
+}

@@ -34,6 +34,7 @@ BASELINE = ROOT / "governance" / "change_control_baseline.json"
 TRACKED = [
     "chatbot/emergency_detector.py",
     "chatbot/response_generator.py",
+    "chatbot/engine.py",                       # Phase 13: dosage and medication refusal patterns (HAZ-016)
     "preventvital/knowledge/safety.py",
     "preventvital/knowledge/emergency.py",
     "preventvital/knowledge/multilingual.py",

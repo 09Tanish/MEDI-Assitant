@@ -419,16 +419,22 @@
    "hazard": "The system gives a dose or tells a user to start/stop a medicine",
    "hazardous_situation": "Medication error",
    "harm": "Serious harm",
-   "causes": "LLM output; source sentences with doses",
+   "causes": "LLM output; source sentences with doses; dosage questions phrased in ways the input pattern misses (found in Phase 13: units spelled out, e.g. \"how many milligrams\")",
    "capability": "medication_advice",
    "existing_controls": [
     {
      "control": "Dose and medicine-instruction patterns block output",
      "ref": "preventvital/knowledge/answer.py"
+    },
+    {
+     "control": "Dosage questions are refused before retrieval by the shared safety precheck (MediBot pattern, widened in Phase 13 to spelled-out units)",
+     "ref": "chatbot/engine.py"
     }
    ],
    "verification": [
-    "tests/knowledge"
+    "tests/knowledge",
+    "tests/test_medication_safety.py::test_spelled_out_dosage_units_are_refused",
+    "tools/browser/patient_journey.js"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",

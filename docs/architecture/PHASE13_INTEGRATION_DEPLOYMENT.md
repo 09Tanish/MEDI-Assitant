@@ -48,6 +48,20 @@ All are open and `mergeable`; each branch is an ancestor of the next, so merging
 the previous one (rebase not needed: the stack is linear), re-running CI on `main` after each merge. Then retarget
 #15 to `main`. Shared history was not rewritten and no PR was merged during this phase.
 
+Re-checked at final verification (2026-12-17): all 15 PRs open, `mergeable: true`, 0 reviews; `main` still 497ef26;
+#15 head is the final commit recorded in §11. Practical points for the owner:
+
+* **Merge method.** Use merge commits (or rebase-merge), **not squash**. Squashing #1 would give `main` a commit that
+  #2's branch does not contain, and every later PR would then show the earlier phases' changes again and may conflict.
+* **Retargeting.** After #N merges, change #N+1's base to `main` (GitHub does this automatically only if the merged
+  branch is deleted). Its diff should then show only its own phase.
+* **Migrations.** 0001–0012 run in order with `preventvital migrate` (the container entrypoint runs it). After each
+  merge, `main` is at that phase's last migration; no migration depends on a later phase.
+* **CI.** Each PR's CI ran on its own head. After each merge, let CI run on `main` before merging the next one;
+  the `container` job exists only from #15.
+* **Reviews.** Each PR needs the owner's review; #4–#7 and #11 also contain clinical governance code that a clinical
+  reviewer should see, and #15 the deployment and backup code that the security reviewer should see.
+
 ## 3. Module integration
 
 | Consumer | Reuses | How verified |
@@ -163,3 +177,63 @@ Demo server, synthetic patient and administrator accounts, Chromium (Playwright)
 
 Live deployment; owner review and merge; independent security review; clinical approvals; usability study;
 screen-reader testing; Phases 14–25. See `docs/quality/KNOWN_LIMITATIONS.md`.
+
+## 11. Final verification and R1 qualification (2026-12-17)
+
+Run on the final code of this branch. Raw results: `docs/evaluation/phase13_final_verification.json`. All data
+synthetic; all databases disposable.
+
+**Defects found and fixed during final verification**
+
+| Found by | Defect | Fix and regression test |
+|---|---|---|
+| CI (`test` job) | Backup restore on CI failed: the runner's newer `pg_restore` did not match the PostgreSQL 16 server | Exact client-version policy in `tools/backup.py`; CI installs `postgresql-client-16` from the PostgreSQL apt repository (signature checking unchanged); `tests/integration/test_backup_postgres.py` |
+| CI (`container` job) | Forced-HTTPS apt failed in a bare image without a CA bundle | HTTPS apt only when a build CA is supplied; apt signature verification unchanged |
+| Review of rotation coverage | Key rotation re-encrypted only lab data and profiles; the other encrypted columns (clinical evaluations, health profile, VITA, assurance) kept the old key, so the old key could never be retired | `rotation_targets()` covers all 33 encrypted columns; `tests/integration/test_key_rotation.py` (coverage, full rotation, interrupted rotation, bad keys) |
+| Review of backup validation | The post-restore data-key check sampled only lab observations | It now samples every encrypted column; rehearsal refuses to run without data keys |
+| Browser patient journey | "How many milligrams of atorvastatin should I take?" missed the dosage pattern (abstained, no dose given, but no explicit refusal) | Pattern widened; `test_spelled_out_dosage_units_are_refused`, plus a false-positive guard (S13-12, HAZ-016) |
+| Browser patient journey | Settings pointed to account pages that do not exist; data export does not exist | Text corrected (S13-13); limitation recorded |
+
+**Readiness coverage (§6).** Tested failure codes: `database_unreachable`, `migrations_pending` (wrong revision),
+`data_keys_missing`, `encryption_unavailable`, `storage_marker_missing`, `stored_files_missing`,
+`storage_permissions_too_open`, `storage_low_space`, `storage_unreadable`, `data_key_mismatch` (wrong key and an
+undecryptable file). `tests/integration/test_operations.py`.
+
+**Container (final image `preventvital:r1-final`, built with the build-proxy configuration).** Runs as uid 10001
+(`preventvital`); `/api/ready` 200 on PostgreSQL 16 at revision 0012 with version 0.13.0 / R1-rc.1; CSP, HSTS,
+`nosniff`, `no-referrer` and `DENY` headers; illustrations 404; emergency chat reply contains 112; Tesseract 5.3.4;
+React assets present; `/data` and `/data/lab_files` mode 0700 owned by the service user; backup rehearsal: 50
+tables, 12,476 rows, 10 files, 156 encrypted values decrypted, 0 failed. The ordinary (no build CA) build is the
+one CI's `container` job runs.
+
+**Browser patient journey (`tools/browser/patient_journey.js`).** Fresh server and database; UI-driven from
+registration to consent withdrawal; deletion through the API because no page exists. 42 of 42 checks passed,
+covering: signed-out MediBot and public pages; registration without role choice; no preselected consent; upload,
+correction (original 138 kept, corrected 140 shown), confirmation; summary counts against the server, every printed
+range in full, donut, chart tables, explicit "no earlier report"; second report and trends without judgement words;
+Simple and Detailed views; VITA with the latest report's exact values, records-used panel, emergency 112 first,
+explicit dosage refusal; clinician and administrator cannot open the patient's report; research overview admin-only;
+consent withdrawal stops access and VITA no longer uses the values; deletion completes and sign-in then fails;
+MediBot still answers anonymously; no JavaScript errors.
+
+**Governance (§11).** Existing tests already cover each requested case; none was added:
+unapproved and expired or future configurations (`tests/score/test_api.py::test_unapproved_expired_and_future_configs_refused`,
+same in `tests/risk`), synthetic configurations (`test_synthetic_never_scores_in_production`,
+`test_production_rejects_synthetic_configurations`), retired (`test_new_approval_retires_previous`,
+`test_draft_review_retire_lifecycle`), tampered (`test_tampered_approved_configuration_refused`,
+`test_config_content_tamper_refused`, `test_tampered_or_incomplete_approved_rows_are_refused`), unauthorised
+approval (`test_roles_enforced`, `test_rule_api_role_enforcement`, `test_gate_decisions_need_the_catalogue_role_and_attestation`),
+self-approval (`test_no_configuration_may_approve_itself`, `test_clinician_cannot_approve_own_submission`,
+`test_independent_gates_need_a_different_decider`), missing gates (`test_one_missing_gate_keeps_the_capability_refused`,
+`test_every_runtime_gated_capability_is_refused_in_production`), no automatic approval
+(`test_no_code_path_records_gate_decisions_automatically`), and no bypass through VITA tools (`tests/vita`). No
+clinician approval was created.
+
+**Performance (§13).** Not re-measured. The code changed after the rc.1 measurements (§8) only in the operator CLI
+(rotation), the backup tool, one regular expression and one sentence of interface text; none is on a measured
+request path. The §8 numbers stand for the same request paths; they are not throughput or scalability claims.
+
+**Regression on the final code.** Python 1325 passed, 1 skipped, 0 failed (SQLite + PostgreSQL 16, 16 min 5 s);
+real embeddings 3 passed; frontend clean, 20 passed; full table in `docs/quality/R1_RELEASE_ACCEPTANCE.md` §2a. The
+earlier run (1303 passed, 1 skipped) was on code before final verification and is kept only for comparison.
+

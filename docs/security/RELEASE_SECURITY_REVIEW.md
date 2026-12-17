@@ -23,6 +23,10 @@ secret-pattern search of the changed files, and checks against the release-candi
 | S13-9 | Rate limiting | Limits are kept in process memory. They reset on restart and are not shared between instances | Low with one instance | **Accepted for R1** with `WEB_CONCURRENCY=1` and one instance. A shared store is required before scaling out |
 | S13-10 | Dependencies | chromadb (4 advisories) and orjson (4 advisories) without fixed releases | See §4 | **Open, mitigated** (embedded store only) |
 | S13-11 | Dev-only code | Bandit medium findings: `urlopen` with operator-configured URLs (`chatbot/llm_adapter.py`, `knowledge/llm.py`), Hugging Face downloads without a pinned revision (`knowledge/llm.py`), `ElementTree.fromstring` on PubMed/PMC XML (`knowledge/corpus.py`) | Low in production | Model paths cannot start in production (S13-1). XML parsing runs only in administrator corpus acquisition, not in request handling; Python's expat blocks external entities and entity-expansion attacks. Pin revisions before any model is approved |
+| S13-12 | Medication safety (found by the browser patient journey, final verification) | "How many milligrams of atorvastatin should I take?" was not caught by the dosage pattern: the phrase between "how many" and "take" was longer than its 30-character window. VITA and the knowledge endpoint gave the general abstention ("I won't guess… ask a qualified healthcare professional"), so **no dose was given**, but the explicit dosage refusal did not appear | Medium (safety control gap) | **Fixed.** `chatbot/engine.py` `_DOSAGE` also matches "how much/many" directly followed by a dose unit (milligrams, micrograms, millilitres, mcg, mg, ml, drops, puffs, units of insulin). Regression tests: `test_spelled_out_dosage_units_are_refused` (MediBot and knowledge endpoint) and `test_quantity_questions_without_a_dose_are_not_refused_as_dosage` (e.g. "units of alcohol" stays answerable). Frozen emergency and claim-verification results unchanged. Pattern coverage of other phrasings is not proven |
+| S13-13 | Privacy UI accuracy | Settings said "Account deletion, data export and consent history are on the existing account pages". No such pages exist; data export does not exist at all | Low (misleading privacy information) | **Fixed (text).** The page now says account deletion is available through the account service but has no page in this version, and that data export is not available yet. Recorded in `KNOWN_LIMITATIONS.md`; building those pages is new work outside Phase 13 |
+| S13-14 | Key rotation coverage (final verification) | `rotate-encryption` re-encrypted profiles, lab columns and files only. Interpretations, Vital Score snapshots, risk and program records, the health profile, VITA conversations and assurance records kept the old key, so a compromised key could not be retired without losing them | Medium | **Fixed.** `rotation_targets()` lists every encrypted column; a test fails if a new encrypted column is not covered; full and interrupted rotation tested (`tests/integration/test_key_rotation.py`) |
+| S13-15 | Backup validation (final verification) | The post-restore data-key check sampled only lab observations; a restore whose other encrypted data could not be opened would pass | Low | **Fixed.** Samples every encrypted column; `rehearse` requires the data keys |
 
 No High finding remains open.
 
@@ -62,14 +66,20 @@ No High finding remains open.
 
 ## 4. chromadb and orjson reassessment
 
-Detail: `docs/security/DEPENDENCY_ADVISORIES.md` (updated 2026-12-17). Summary: every chromadb advisory concerns
-the Chroma **server** HTTP API and its authorisation; production uses the embedded client only (`chroma-http` is
-refused), so no Chroma port exists. orjson is reached only through chromadb serialising administrator-ingested
-metadata and server-computed embeddings; no user-controlled string reaches it. Residual risk: low, not zero.
-**Release implication:** acceptable for a research MVP only with the security reviewer's sign-off.
+Detail, with every advisory's ID, published severity, exposure, patched version, mitigations, residual risk and
+release-blocking decision: `docs/security/DEPENDENCY_ADVISORIES.md`, "Phase 13 final verification". Summary:
+
+* chromadb: 2 **Critical** and 2 **High** (published). All four concern the Chroma **server** HTTP API and its
+  authorisation. Production refuses `chroma-http`, so the server never runs and no Chroma port exists.
+* orjson: 4 advisories with **no published severity** in the sources reachable here (memory-safety and parsing
+  defects). orjson is called only by the Chroma server and HTTP client (static check) and made **0 calls** on the
+  embedded path in a runtime check with a 10,180-chunk index. PreventVital does not call it; Flask uses `json`.
+* No fixed release exists for any of the eight; they are **unresolved**, not resolved.
+* Decision proposed by this review: not release-blocking for the embedded configuration of a research MVP;
+  **release-blocking** for any configuration that runs a Chroma server. This needs the security reviewer's sign-off.
 
 ## 5. Not done
 
-Penetration test; independent code review; threat-model review by a second person; DPDP legal review; denial of
+Penetration test (none has been carried out); independent code review; threat-model review by a second person; DPDP legal review; denial of
 service and load testing beyond the measurements in `PHASE13_INTEGRATION_DEPLOYMENT.md`; review of the hosting
 provider's controls; dependency licence review for the container image.

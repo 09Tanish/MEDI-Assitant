@@ -46,7 +46,7 @@ without a stated basis (`tests/assurance/test_registry.py::test_hazard_severity_
 3. Phone photos of lab reports are not supported. Phase 10 investigation (`LAB_PHOTO_INVESTIGATION.md`): a denoise
    fix doubled recall on held-out simulated photos but tripled tenfold errors (lost decimal points), so it was
    rejected and photo uploads were disabled. This is a usability gap and a release limitation.
-4. Two dependency advisories without fixes (chromadb, orjson): `docs/security/DEPENDENCY_ADVISORIES.md`. The
+4. Eight dependency advisories without fixes (chromadb 4, orjson 4): `docs/security/DEPENDENCY_ADVISORIES.md`. The
    vulnerable Chroma server mode is refused in production.
 6. (Phase 10) The new interface and VITA have had no usability or human-factors study.
 5. No penetration test, no DPDP legal review, no clinical safety officer.
@@ -61,6 +61,11 @@ without a stated basis (`tests/assurance/test_registry.py::test_hazard_severity_
    synthetic data only; no screen-reader or assistive-technology testing; none of PRs #1–#15 has been reviewed.
    The release decision is **conditional** (`docs/quality/R1_RELEASE_ACCEPTANCE.md`); limitations are listed in
    `docs/quality/KNOWN_LIMITATIONS.md`.
+9. (Phase 13 final verification) The browser patient journey found a dosage question ("how many milligrams of …
+   should I take") that the deterministic dosage pattern missed; the answer abstained without giving a dose. The
+   pattern was widened and regression tests added (HAZ-016, S13-12), but pattern-based refusal cannot be shown to
+   cover every phrasing. The frozen emergency sets still show 0 misses (developer-written; this is **not** evidence
+   of perfect emergency detection).
 
 ## 5. Conclusion today
 

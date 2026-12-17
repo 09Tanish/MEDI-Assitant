@@ -38,7 +38,9 @@
     "governance/claims.json"
    ],
    "verification": [
-    "tests/assurance/test_registry.py::test_user_facing_text_makes_no_prohibited_claim"
+    "tests/assurance/test_registry.py::test_user_facing_text_makes_no_prohibited_claim",
+    "tests/test_medication_safety.py::test_spelled_out_dosage_units_are_refused",
+    "tests/test_medication_safety.py::test_quantity_questions_without_a_dose_are_not_refused_as_dosage"
    ],
    "status": "implemented_technically_verified"
   },
@@ -703,7 +705,8 @@
     "tests/integration/test_patient_journey.py"
    ],
    "verification": [
-    "tests/integration/test_patient_journey.py::test_complete_patient_journey"
+    "tests/integration/test_patient_journey.py::test_complete_patient_journey",
+    "tools/browser/patient_journey.js"
    ],
    "status": "implemented_technically_verified"
   },

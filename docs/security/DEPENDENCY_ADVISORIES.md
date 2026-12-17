@@ -88,3 +88,39 @@ What changed in Phase 13:
 Conclusion unchanged: exposure in the supported production configuration is limited to code paths that the
 advisories do not describe, plus administrator-controlled content. Residual risk is low, not zero. Release still
 requires the security reviewer's sign-off (`docs/security/RELEASE_SECURITY_REVIEW.md`, finding S13-10).
+
+## Phase 13 final verification: advisory-by-advisory table (2026-12-17)
+
+**Sources.** Severities and CVSS vectors come from the OSV records of the GitHub advisories
+(`osv-vulnerabilities.storage.googleapis.com/PyPI/<GHSA>.json`, fetched 2026-12-17). PyPI's vulnerability data, fetched
+the same day, confirms the IDs and that no fixed version is listed. OSV publishes **no severity** for the four orjson
+advisories (their GHSA records were not available from OSV; the PYSEC records carry no score). Their severity column
+says so; the assessment beside it is this project's own, not a published score. `chromadb 1.5.9` and `orjson 3.13.0`
+are the latest releases on PyPI, so **no safe upgrade exists** for any of the eight.
+
+**How exposure was checked.**
+1. Static: in `chromadb`, `orjson` is called only in `chromadb/server/fastapi/` (the Chroma HTTP server) and in
+   `chromadb/api/{fastapi,async_fastapi,base_http_client}.py` (the HTTP client). In `torch` it is used only by the
+   profiler trace writer. PreventVital's own code does not import orjson.
+2. Runtime: with `orjson.dumps` and `orjson.loads` wrapped to count calls, the embedded (persistent) Chroma client
+   opened a copy of the 10,180-chunk synthetic demo index, counted, read, ran a filtered vector query and added an
+   entry: **0 orjson calls** (`$scratch/p13/orjson_probe2.py`; output recorded in
+   `docs/evaluation/phase13_final_verification.json`). A knowledge search through `KnowledgeService` likewise made 0 calls.
+3. Configuration: production refuses `chroma-http` (`validate_config`), so neither the Chroma server nor its HTTP
+   client runs in the supported configuration; the container exposes only the application port.
+
+| ID (aliases) | Package and version | Published severity | Exposure in supported production configuration | Patched version | Mitigations | Residual risk | Release-blocking? |
+|---|---|---|---|---|---|---|---|
+| GHSA-f4j7-r4q5-qw2c (CVE-2026-45829, PYSEC-2026-311): pre-authentication code injection through `trust_remote_code` in the collections endpoint | chromadb 1.5.9 | **Critical** (CVSS 3.1 AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H) | None reachable: the vulnerable endpoint belongs to the Chroma HTTP server, which is never started; production refuses `chroma-http` | None published | Embedded client only; config refusal; no Chroma port; embedding model loaded locally from a fixed name | Low: a future configuration change could re-expose it; the refusal is tested | Not blocking **for the embedded configuration**, subject to security-reviewer sign-off (S13-10). **Blocking** for any deployment that runs a Chroma server |
+| GHSA-36p7-vc44-83pf (CVE-2026-45833, PYSEC-2026-3814): authenticated code injection with UPDATE_COLLECTION | chromadb 1.5.9 | **Critical** (CVSS 4.0 AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H) | None reachable: server endpoint only | None | As above | Low | As above |
+| GHSA-2wm9-hf6c-p5cr (CVE-2026-45830, PYSEC-2026-3813): missing tenant authorisation | chromadb 1.5.9 | **High** (CVSS 3.1 AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H) | None: single embedded tenant, no Chroma authentication layer in use | None | Embedded client; no multi-tenant Chroma | Low | As above |
+| GHSA-xph7-9rjv-w5fr (CVE-2026-45831, PYSEC-2026-3815): SimpleRBAC ignores the resource scope | chromadb 1.5.9 | **High** (CVSS 3.1 AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H) | None: the RBAC provider is a server feature and is not configured | None | As above | Low | As above |
+| PYSEC-2026-4404 (CVE-2026-111186, GHSA-gxwc-9pfr-x84p): heap overflow in `dumps()` of lists of strings and numbers | orjson 3.13.0 (via chromadb) | **Not published** by the sources reachable here. Project assessment: memory corruption, potentially high where attacker data reaches `dumps()` | None observed: 0 calls on the embedded path; callers are the Chroma server and HTTP client | None | As above; PreventVital does not call orjson | Low | Not blocking for the embedded configuration, subject to sign-off |
+| PYSEC-2026-4405 (CVE-2026-111189, GHSA-xx49-6mph-j9xm): use after free in `loads()` of a released memoryview | orjson 3.13.0 | **Not published**. Project assessment: needs a caller passing released memoryviews; none in this application | None observed | None | As above | Low | As above |
+| PYSEC-2026-4403 (CVE-2026-111182, GHSA-8w9h-qcf8-jg86): key hash collision assigns values to the wrong field in `loads()` | orjson 3.13.0 | **Not published**. Project assessment: authorisation bypass where orjson parses untrusted JSON; Flask request parsing here uses the standard `json` module | None observed | None | As above | Low | As above |
+| PYSEC-2026-4406 (CVE-2026-120506, GHSA-x24x-6cph-g679): heap overflow in `dumps()` of nested arrays | orjson 3.13.0 | **Not published**. OSV lists an upstream fixing commit (506b3fa) but no released version | None observed | Fix committed upstream, **not released** | As above | Low | As above |
+
+**What remains.** Eight advisories remain **unresolved**: none is fixed, none is described here as fixed. The decision
+not to block R1 rests on the embedded configuration and on the evidence above. It is the project's own assessment
+and needs the security reviewer's sign-off (S13-10). An independent penetration test has **not** been carried out.
+Re-run `pip-audit` before any release and upgrade as soon as fixed releases appear.
