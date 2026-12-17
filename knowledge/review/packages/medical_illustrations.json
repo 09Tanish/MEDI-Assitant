@@ -181,7 +181,8 @@
    "alt": "Medical illustration (Blausen Medical) showing abdominal aortic aneurysm.",
    "alt_text_status": "draft_from_source_description",
    "topics": [
-    "aortic_aneurysm"
+    "aortic_aneurysm",
+    "aortic_disease"
    ],
    "served_path": "/static/illustrations/abdominal-aortic-aneurysm.webp",
    "emergency_relevant": false,
@@ -370,7 +371,8 @@
    "alt": "Medical illustration (Blausen Medical) showing basal ganglia.",
    "alt_text_status": "draft_from_source_description",
    "topics": [
-    "parkinsons"
+    "parkinsons",
+    "parkinsons_disease"
    ],
    "served_path": "/static/illustrations/basal-ganglia.webp",
    "emergency_relevant": false,
@@ -579,7 +581,8 @@
    "alt_text_status": "draft_from_source_description",
    "topics": [
     "cardiomyopathy",
-    "sudden_cardiac_arrest"
+    "sudden_cardiac_arrest",
+    "cardiac_arrest"
    ],
    "served_path": "/static/illustrations/cardiomyopathy-hypertrophic.webp",
    "emergency_relevant": true,
@@ -717,7 +720,8 @@
    "alt": "Medical illustration (Blausen Medical) showing plaque and Cholesterol.",
    "alt_text_status": "draft_from_source_description",
    "topics": [
-    "dyslipidaemia"
+    "dyslipidaemia",
+    "dyslipidemia"
    ],
    "served_path": "/static/illustrations/cholesterol.webp",
    "emergency_relevant": false,
@@ -803,7 +807,8 @@
    "alt": "Medical illustration (Blausen Medical) showing deep vein thrombosis.",
    "alt_text_status": "draft_from_source_description",
    "topics": [
-    "thrombosis"
+    "thrombosis",
+    "venous_thromboembolism"
    ],
    "served_path": "/static/illustrations/deep-vein-thrombosis.webp",
    "emergency_relevant": false,
@@ -925,7 +930,8 @@
    "alt_text_status": "draft_from_source_description",
    "topics": [
     "type_2_diabetes",
-    "diabetic_retinopathy"
+    "diabetic_retinopathy",
+    "diabetes_complications"
    ],
    "served_path": "/static/illustrations/diabetic-retinopathy.webp",
    "emergency_relevant": false,
@@ -978,7 +984,8 @@
    "alt_text_status": "draft_from_source_description",
    "topics": [
     "arrhythmia",
-    "sudden_cardiac_arrest"
+    "sudden_cardiac_arrest",
+    "cardiac_arrest"
    ],
    "served_path": "/static/illustrations/cardiac-conduction-system.webp",
    "emergency_relevant": true,
@@ -1064,7 +1071,8 @@
    "alt": "Medical illustration (Blausen Medical) showing endometrial cancer.",
    "alt_text_status": "draft_from_source_description",
    "topics": [
-    "endometrial_cancer"
+    "endometrial_cancer",
+    "uterine_cancer"
    ],
    "served_path": "/static/illustrations/endometrial-cancer.webp",
    "emergency_relevant": false,
@@ -1082,7 +1090,8 @@
    "alt_text_status": "draft_from_source_description",
    "topics": [
     "eye",
-    "diabetic_retinopathy"
+    "diabetic_retinopathy",
+    "diabetes_complications"
    ],
    "served_path": "/static/illustrations/eye-anatomy.webp",
    "emergency_relevant": false,
@@ -1187,10 +1196,11 @@
    "alt_text_status": "draft_from_source_description",
    "topics": [
     "myocardial_infarction",
-    "coronary_artery_disease"
+    "coronary_artery_disease",
+    "heart_attack"
    ],
    "served_path": "/static/illustrations/heart-attack.webp",
-   "emergency_relevant": false,
+   "emergency_relevant": true,
    "review_status": "pending_review"
   },
   {
@@ -1308,7 +1318,8 @@
    "alt_text_status": "draft_from_source_description",
    "topics": [
     "sudden_cardiac_arrest",
-    "arrhythmia"
+    "arrhythmia",
+    "cardiac_arrest"
    ],
    "served_path": "/static/illustrations/implantable-cardioverter-defibrillator.webp",
    "emergency_relevant": true,
@@ -1359,7 +1370,8 @@
    "alt": "Medical illustration (Blausen Medical) showing arteries of the Leg.",
    "alt_text_status": "draft_from_source_description",
    "topics": [
-    "peripheral_artery_disease"
+    "peripheral_artery_disease",
+    "peripheral_arterial_disease"
    ],
    "served_path": "/static/illustrations/leg-arteries.webp",
    "emergency_relevant": false,
@@ -1479,7 +1491,8 @@
    "alt": "Medical illustration (Blausen Medical) showing parkinsons disease.",
    "alt_text_status": "draft_from_source_description",
    "topics": [
-    "parkinsons"
+    "parkinsons",
+    "parkinsons_disease"
    ],
    "served_path": "/static/illustrations/parkinsons-disease.webp",
    "emergency_relevant": false,
@@ -1496,7 +1509,8 @@
    "alt": "Medical illustration (Blausen Medical) showing peripheral artery disease.",
    "alt_text_status": "draft_from_source_description",
    "topics": [
-    "peripheral_artery_disease"
+    "peripheral_artery_disease",
+    "peripheral_arterial_disease"
    ],
    "served_path": "/static/illustrations/peripheral-artery-disease.webp",
    "emergency_relevant": false,
@@ -1514,10 +1528,11 @@
    "alt_text_status": "draft_from_source_description",
    "topics": [
     "atherosclerosis",
-    "myocardial_infarction"
+    "myocardial_infarction",
+    "heart_attack"
    ],
    "served_path": "/static/illustrations/plaque-stable-vs-unstable.webp",
-   "emergency_relevant": false,
+   "emergency_relevant": true,
    "review_status": "pending_review"
   },
   {
@@ -1660,7 +1675,7 @@
   }
  ],
  "source_count": 95,
- "emergency_relevant_sources": 22,
+ "emergency_relevant_sources": 24,
  "geographies": [],
  "india_specific_sources": 0,
  "conditions": [],
