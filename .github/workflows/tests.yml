@@ -27,7 +27,12 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install OCR engine (tesseract) for lab report tests
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng postgresql-client-16
+        run: |
+          # postgresql-client-16 matches the PostgreSQL 16 service (backup/restore rehearsal); it comes from the
+          # PostgreSQL project's apt repository, added with the script shipped in the runner's postgresql-common.
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng postgresql-client-16
       - run: pip install -r requirements.txt
       - name: Clinical assurance checks (Phase 9B; change control, traceability, frozen evaluations)
         run: |
