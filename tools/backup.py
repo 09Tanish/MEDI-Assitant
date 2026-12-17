@@ -93,13 +93,41 @@ def _pg_args(url: str) -> tuple[list[str], dict]:
     return args, env
 
 
-def _pg_tool(name: str) -> str:
+def _server_major(url: str) -> int | None:
+    engine = create_engine(_normalize(url))
+    try:
+        with engine.connect() as conn:
+            return int(conn.execute(text("SHOW server_version_num")).scalar_one()) // 10000
+    except Exception:  # nosec B110 - only used to pick a matching client; the dump itself reports real errors
+        return None
+    finally:
+        engine.dispose()
+
+
+def _pg_tool(name: str, url: str | None = None) -> str:
+    """The client tool matching the server's major version when installed (Debian/Ubuntu keep each version under
+    /usr/lib/postgresql/<major>/bin). A newer pg_dump writes settings an older server rejects on restore
+    (for example `transaction_timeout` from version 17 on a version 16 server), so a matching client is preferred."""
+    major = _server_major(url) if url else None
+    if major:
+        matching = Path(f"/usr/lib/postgresql/{major}/bin/{name}")
+        if matching.is_file():
+            return str(matching)
     found = shutil.which(name)
     if found:
         return found
     for cand in sorted(Path("/usr/lib/postgresql").glob(f"*/bin/{name}"), reverse=True):
         return str(cand)
     raise BackupError(f"{name} is not installed (install the PostgreSQL client matching the server version)")
+
+
+def _run_pg(cmd: list[str], env: dict, what: str) -> None:
+    """Run pg_dump/pg_restore; on failure raise BackupError with the tool's own error lines only (never data rows)."""
+    proc = subprocess.run(cmd, env=env, capture_output=True, timeout=3600)  # nosec B603 - fixed argument list
+    if proc.returncode != 0:
+        lines = [ln for ln in proc.stderr.decode("utf-8", "replace").splitlines() if ": error:" in ln]
+        detail = "; ".join(ln.strip()[:200] for ln in lines[:3]) or f"exit status {proc.returncode}"
+        raise BackupError(f"{what} failed: {detail}")
 
 
 def _row_counts(url: str) -> dict[str, int]:
@@ -178,8 +206,8 @@ def create_backup(database_url: str, storage_dir: str | None, out_dir: str, back
         elif dialect == "postgresql":
             dump = work / "database.pgdump"
             args, env = _pg_args(url)
-            subprocess.run([_pg_tool("pg_dump"), "--format=custom", "--no-owner", "--no-privileges", *args,  # nosec
-                            "--file", str(dump)], env=env, check=True, capture_output=True, timeout=3600)
+            _run_pg([_pg_tool("pg_dump", url), "--format=custom", "--no-owner", "--no-privileges", *args,
+                     "--file", str(dump)], env, "pg_dump")
         else:
             raise BackupError(f"unsupported database: {dialect}")
         files_dir = work / "files"
@@ -275,9 +303,8 @@ def restore_backup(bundle: str, database_url: str, storage_dir: str, backup_key:
             out.close()
         else:
             args, env = _pg_args(url)
-            subprocess.run([_pg_tool("pg_restore"), "--no-owner", "--no-privileges", "--exit-on-error",  # nosec
-                            *args, str(work / m["database_file"])], env=env, check=True, capture_output=True,
-                           timeout=3600)
+            _run_pg([_pg_tool("pg_restore", url), "--no-owner", "--no-privileges", "--exit-on-error",
+                     *args, str(work / m["database_file"])], env, "pg_restore")
         target_files.mkdir(parents=True, exist_ok=True, mode=0o700)
         os.chmod(target_files, 0o700)
         for name in m["files"]:

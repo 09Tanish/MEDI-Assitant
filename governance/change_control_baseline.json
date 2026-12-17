@@ -33,7 +33,7 @@
   "preventvital/labs/files.py": "c3bd98c52e318e0c692c4f6d0964a744173c723af596b5717b1306e530db1f73",
   "preventvital/labs/textract.py": "9ec7c8f03c1f337f710126d8623beaa928c16e41ba13ac1bdba45d6468ef20c3",
   "preventvital/ops.py": "728e6bc31c3245e9ca714558ad0ec5a1f17986d52f3a152a5f2b94dc4348175a",
-  "tools/backup.py": "945552a893544a8ebe76a84abd982c7880f8bba7775af40b66cb05a9373b9b91",
+  "tools/backup.py": "2d6864446ea8fd2ef159461c5c78e498b5623d2d386ff6ff491d9a71bd25c0dd",
   "preventvital/__init__.py": "f3297b82f332d3c95a1834d49ca981b30b926497bd9bb18be12585f6672c551b",
   "governance/vita_generation.json": "ef19efbe112540663bc606b2fa8e1e2a7ee69860042baf53204f338c4344abb9",
   "frontend/src/components/vita/EmergencyPanel.tsx": "9f82123817b35caef5c7b5973da50be64b14109b4544165e44437ea5285116b3",
@@ -472,7 +472,7 @@
     },
     "tools/backup.py": {
      "previous": null,
-     "new": "945552a893544a8ebe76a84abd982c7880f8bba7775af40b66cb05a9373b9b91"
+     "new": "2d6864446ea8fd2ef159461c5c78e498b5623d2d386ff6ff491d9a71bd25c0dd"
     },
     "preventvital/__init__.py": {
      "previous": null,

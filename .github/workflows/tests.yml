@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install OCR engine (tesseract) for lab report tests
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng postgresql-client-16
       - run: pip install -r requirements.txt
       - name: Clinical assurance checks (Phase 9B; change control, traceability, frozen evaluations)
         run: |

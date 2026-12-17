@@ -38,6 +38,10 @@ python tools/backup.py verify /secure/backups/preventvital-backup-<timestamp>.pv
 python tools/backup.py rehearse --out /secure/backups   # create + restore into a throw-away DB + validate + drop
 ```
 
+The PostgreSQL client tools must match the server's major version. The tool picks `/usr/lib/postgresql/<major>/bin`
+when it is installed, because a newer `pg_dump` writes settings an older server rejects on restore (found in CI:
+a newer runner client against PostgreSQL 16). The container ships `postgresql-client-16`.
+
 Recovery into a new environment (new empty PostgreSQL database and a new empty disk):
 
 ```bash
