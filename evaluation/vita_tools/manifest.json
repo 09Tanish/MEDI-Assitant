@@ -1,0 +1,10 @@
+{
+ "set": "vita_tools_llm_v1",
+ "file": "llm_eval_v1.json",
+ "sha256": "7fa56b6c7650654e1389ca28f1283a7ab249ecf91e73ff69f9f518268e7e6119",
+ "frozen": "2026-12-17",
+ "frozen_before_first_model_run": true,
+ "cases": 40,
+ "labels": "developer-written, synthetic, not clinician-labelled, not independent",
+ "rule": "The case file is not edited after freezing. Fixes made after the initial run are reported as post-fix results on the same frozen cases; the initial results are kept unchanged."
+}

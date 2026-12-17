@@ -27,6 +27,22 @@ export type Block =
       items: { label: string; value: string }[]; link: string }
   | { type: "profile_gaps"; title: string; items: { section: string; label: string; state: string }[]
       recorded_count: number; item_count: number; consents_missing: string[]; note: string; link: string }
+  | { type: "generated_answer"; label: string; sentences: GeneratedSentence[]
+      evidence: { evidence_id: string; title: string; organization: string | null; publication_date: string | null
+        review_status: string; source_url: string | null }[] }
+
+/** Phase 11: a model-drafted sentence that passed server verification (research configurations only). */
+export interface GeneratedSentence { text: string; evidence: string[]
+  facts: { fact_id: string; label: string; value: string | null; unit: string | null; date: string | null
+    source: string | null }[] }
+export interface RecordUsed { group: string; label: string; count: number; latest_date: string | null
+  link: string | null }
+export interface ToolUse { call_id: string; tool: string; title: string; status: string; reason: string | null
+  personal: boolean; items: number; evidence: number; missing: number; duration_ms: number }
+export interface AssistantInfo { mode: string; reason: string; provider?: string; model?: string | null
+  tool_calls?: number; dropped_sentences?: Record<string, number> }
+export interface VitaTool { name: string; title: string; description: string; personal: boolean; group: string
+  authorized: boolean; reason: string | null; capability: string }
 
 export interface MediBotBlock { kind: string; title?: string; text?: string; items?: string[]; ordered?: boolean
   level?: string }
@@ -43,6 +59,7 @@ export interface VitaResponse {
   disclaimer: string; emergency?: EmergencyInfo; response?: MediBotResponse; refusal?: { reason: string }
   personal_refusal?: string; emergency_banner?: string | null; unreviewed?: boolean
   stored?: boolean; storage_note?: string; conversation?: Conversation | null
+  records_used?: RecordUsed[]; tools_used?: ToolUse[]; assistant?: AssistantInfo
 }
 export interface Conversation { id: string; title: string; created_at: string; updated_at: string; expires_at: string
   message_count?: number }
@@ -55,6 +72,7 @@ export interface VitaStatus {
   generation: { mode: string; approved_models: string[]; evaluated_not_approved: string[]; note: string }
   suggestions: { text: string; personal: boolean }[]
   emergency: EmergencyInfo; disclaimer: string
+  assistant?: { mode: string; tools: number; note: string }
 }
 export interface ContextPanel {
   status: "ok" | "unavailable"; reason?: string; message?: string; consents: Record<string, boolean>

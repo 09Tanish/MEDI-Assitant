@@ -8,6 +8,7 @@ import { CiteMark, CitationList } from "./Citations"
 import { EmergencyPanel } from "./EmergencyPanel"
 import { HistoryChart } from "./HistoryChart"
 import { MediBotBlocks } from "./MediBotBlocks"
+import { RecordsUsed } from "./RecordsUsed"
 
 const VERIFY: Record<string, string> = {
   not_verified: "Not clinically verified", clinician_recorded: "Recorded by a clinician",
@@ -32,6 +33,7 @@ export function plainText(r: VitaResponse): string {
       out.push(b.title + "\n" + b.items.map((i) => `${i.label}: ${i.value ?? "—"} ${i.unit ?? ""} (${i.date ?? "no date"})`).join("\n"))
     else if (b.type === "assessment_status") out.push(`${b.title}: ${b.text}`)
     else if (b.type === "profile_gaps") out.push(b.title + "\n" + b.items.map((i) => i.label).join("\n"))
+    else if (b.type === "generated_answer") out.push(b.label + "\n" + b.sentences.map((s) => s.text).join(" "))
   }
   for (const c of r.citations) out.push(`[${c.n}] ${c.title}${c.organization ? ", " + c.organization : ""}${c.source_url ? " " + c.source_url : ""}`)
   return out.join("\n\n")
@@ -159,6 +161,31 @@ function BlockView({ b, idPrefix, openCite }: { b: Block; idPrefix: string; open
           </ul>
         </section>
       )
+    case "generated_answer":
+      return (
+        <section className="rounded-lg border border-dashed bg-card p-3" aria-label="Research preview">
+          <div className="mb-1 flex flex-wrap items-center gap-1.5">
+            <Badge variant="outline">Research preview</Badge>
+            <span className="text-xs text-muted-foreground">Checked sentence by sentence</span>
+          </div>
+          <p className="text-[15px] leading-relaxed">
+            {b.sentences.map((s, i) => (
+              <span key={i}>{s.text}
+                {s.facts.map((f) => (
+                  <span key={f.fact_id} className="mx-0.5 inline-flex items-center rounded bg-muted px-1.5 text-xs
+                    text-muted-foreground" title={`${f.label}: ${f.value ?? "—"} ${f.unit ?? ""}${f.date ? ", " +
+                    f.date.slice(0, 10) : ""}`}>{f.label}</span>
+                ))}
+                {s.evidence.map((e) => <sup key={e} className="mx-0.5 text-xs text-primary">{e}</sup>)}{" "}
+              </span>
+            ))}
+          </p>
+          {b.evidence.length > 0 && <ul className="mt-2 text-xs text-muted-foreground">
+            {b.evidence.map((e) => <li key={e.evidence_id}>{e.evidence_id}: {e.title}{e.organization ? `, ${
+              e.organization}` : ""}{e.publication_date ? ` (${e.publication_date})` : ""}</li>)}</ul>}
+          <p className="mt-2 text-xs text-muted-foreground">{b.label}</p>
+        </section>
+      )
   }
 }
 
@@ -199,6 +226,7 @@ export function AssistantMessage({ r, idPrefix, onRetry }: { r: VitaResponse; id
           {r.blocks.map((b, i) => <BlockView key={i} b={b} idPrefix={idPrefix} openCite={setOpenN} />)}
         </div>
         <CitationList citations={r.citations} idPrefix={idPrefix} openN={openN} setOpenN={setOpenN} />
+        {!r.emergency && <RecordsUsed records={r.records_used} tools={r.tools_used} />}
         <div className="mt-2 flex items-center gap-1 text-muted-foreground">
           <Button variant="ghost" size="sm" className="min-h-9" onClick={copy} aria-label="Copy response">
             {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}{copied ? "Copied" : "Copy"}

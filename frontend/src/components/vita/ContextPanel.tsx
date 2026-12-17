@@ -1,7 +1,8 @@
 import { FileText, ShieldCheck } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
-import type { ContextPanel as Ctx } from "@/lib/types"
+import type { ContextPanel as Ctx, VitaTool } from "@/lib/types"
+import { ToolAccessList } from "./RecordsUsed"
 
 const VERIFY: Record<string, string> = {
   not_verified: "not verified", user_reported_not_a_confirmed_diagnosis: "reported by you",
@@ -19,7 +20,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 /** What VITA could use from the user's own records, and what is missing. Shows statuses and dates rather than
  *  every value: values appear only in answers the user asks for and on the records pages. */
-export function ContextPanel({ data, loading }: { data?: Ctx; loading: boolean }) {
+export function ContextPanel({ data, loading, tools }: { data?: Ctx; loading: boolean; tools?: VitaTool[] }) {
   if (loading) return <div className="flex flex-col gap-2 p-4">{[1, 2, 3].map((k) => <Skeleton key={k} className="h-16" />)}</div>
   if (!data) return <p className="p-4 text-sm text-muted-foreground">Context is unavailable.</p>
   if (data.status !== "ok")
@@ -87,6 +88,9 @@ export function ContextPanel({ data, loading }: { data?: Ctx; loading: boolean }
         <a href="/health-profile" className="mt-2 inline-flex min-h-9 items-center text-xs font-medium text-primary underline">
           Update your health profile</a>
       </Section>
+      {tools?.length ? <Section title="What VITA can access">
+        <ToolAccessList tools={tools} />
+      </Section> : null}
       <Section title="Privacy">
         <ul className="flex flex-col gap-1.5 text-xs text-muted-foreground">
           {data.notes?.map((n, k) => <li key={k} className="flex gap-1.5"><ShieldCheck className="size-3.5 shrink-0

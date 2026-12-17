@@ -103,3 +103,47 @@ describe("Logo", () => {
     }
   })
 })
+
+describe("RecordsUsed (Phase 11)", () => {
+  it("lists record groups and tool statuses without values or reasoning", async () => {
+    const { RecordsUsed } = await import("@/components/vita/RecordsUsed")
+    const { container } = render(<RecordsUsed
+      records={[{ group: "vital_signs", label: "Vital signs", count: 2, latest_date: "2026-12-05T02:30:00+00:00",
+        link: "/health-profile" }]}
+      tools={[{ call_id: "T1", tool: "get_vital_signs", title: "Vital signs", status: "ok", reason: null,
+        personal: true, items: 2, evidence: 0, missing: 0, duration_ms: 3 },
+      { call_id: "T2", tool: "get_lab_reports", title: "Laboratory reports", status: "refused",
+        reason: "consent_missing:lab_report_processing", personal: true, items: 0, evidence: 0, missing: 0,
+        duration_ms: 1 }]} />)
+    const text = container.textContent ?? ""
+    expect(text).toContain("Records used for this answer (1)")
+    expect(text).toContain("latest 2026-12-05")
+    expect(text).toContain("needs the lab report processing consent")
+    expect(screen.getByRole("link", { name: "Vital signs" })).toHaveAttribute("href", "/health-profile")
+    expect(text).not.toMatch(/126|reasoning|thought/i)
+  })
+
+  it("renders nothing when no record or tool was used", async () => {
+    const { RecordsUsed } = await import("@/components/vita/RecordsUsed")
+    const { container } = render(<RecordsUsed records={[]} tools={[]} />)
+    expect(container.innerHTML).toBe("")
+  })
+})
+
+describe("Research preview block (Phase 11)", () => {
+  it("is labelled as a research preview and shows which facts each sentence used", async () => {
+    const { AssistantMessage } = await import("@/components/vita/AssistantMessage")
+    render(<AssistantMessage idPrefix="g" r={{
+      mode: "health_history", status: "answered", citations: [], personal_context_used: true, generation: {},
+      disclaimer: "", records_used: [], tools_used: [],
+      blocks: [{ type: "generated_answer", label: "Research preview: not clinically approved.", evidence: [],
+        sentences: [{ text: "Your latest blood pressure was 126/80 mmHg.", evidence: [],
+          facts: [{ fact_id: "T1.1", label: "Blood pressure", value: "126/80", unit: "mmHg",
+            date: "2026-12-05", source: "self_reported" }] }] }],
+    }} />)
+    const block = screen.getByRole("region", { name: "Research preview" })
+    expect(block).toHaveTextContent("Research preview")
+    expect(block).toHaveTextContent("not clinically approved")
+    expect(block).toHaveTextContent("Blood pressure")
+  })
+})
