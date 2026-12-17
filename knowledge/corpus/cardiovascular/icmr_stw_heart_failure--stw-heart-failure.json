@@ -1,0 +1,154 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "icmr/stw/heart_failure",
+  "extra": {
+   "audience": "clinician",
+   "content_kind": "verbatim_permitted_reuse",
+   "final_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768823345_cardiology_1-3.pdf",
+   "flagged_sections": [],
+   "geography": [
+    "india"
+   ],
+   "guideline_series": "icmr_stw_heart_failure",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "population": [
+    "adults"
+   ],
+   "retrieval_date": "2026-12-17",
+   "source_id": "icmr_stw_heart_failure",
+   "source_sha256": "bc975cec3871945972a0c2518f9735ed6b28e5027f0f2736506f27fc9c569a8a",
+   "topics": [
+    "heart_failure"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+  "organization": "Indian Council of Medical Research (ICMR)",
+  "publication_date": null,
+  "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768823345_cardiology_1-3.pdf",
+  "title": "ICMR Standard Treatment Workflow: Heart failure: a breathless patient"
+ },
+ "sections": [
+  {
+   "heading": null,
+   "page": 1,
+   "text": "January/ 2026\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+  },
+  {
+   "heading": "Standard Treatment Workflow (STW) HEART FAILURE: A BREATHLESS PATIENT",
+   "page": 1,
+   "text": "ICD-11-BD10-BD1Z"
+  },
+  {
+   "heading": "SYMPTOMS",
+   "page": 1,
+   "text": "Cardiomegaly\nPulmonary\nOedema\nPleural\nEffusions\n1. Dyspnea/ orthopnea/PND\n2. Pink frothy sputum\n3. Pitting oedema\n4. Recent weight gain\n5. Easy fatiguability\n6. H/o CHF/ MI"
+  },
+  {
+   "heading": "ADDITIONAL INFORMATION",
+   "page": 1,
+   "text": "• Prior history of respiratory illness like\nasthma or COPD\n• Known patient of anemia, CHF similar\nillness in past with response to therapy\n• Prior history of RHD, CAD, pregnancy,\ncancer chemotherapy\n• Risk factors: HT, DM, smoking,\nhyperlipidemia or premature CAD in\nfirst degree relatives\nAscites"
+  },
+  {
+   "heading": "SIGNS",
+   "page": 1,
+   "text": "Hepatomegaly\n1.\nTachypnoea\n2.\nTachycardia or irregular pulse\n3.\nRaised JVP\n4. Basal crepitations\n5.\nCardiomegaly\n6.\nPresence of murmurs\n7.\nSystemic desaturation\nPitting\nOedema"
+  },
+  {
+   "heading": "COMMON ETIOLOGY AND INDICATORS",
+   "page": 1,
+   "text": "1. Ischemic cardiomyopathy: past MI\n2. Diabetic/hypertensive heart disease\n(cardiomyopathy)\n3. RHD: existing valvular disease\n4. Post-viral: acute onset breathlessness\nwithin last 3 months\n5. Peri-partum cardiomyopathy-onset in\nlast trimester or after delivery\n6. Idiopathic cardiomyopathy\n7. Post-cancer chemotherapy"
+  },
+  {
+   "heading": "MANAGEMENT AT PHC REFER TO COMMUNITY HEALTH CENTRE",
+   "page": 1,
+   "text": "• Rule out respiratory cause: Breathlessness\nwith fever, cough and expectoration or\nknown patient of asthma or COPD\n• Likely CHF: Decongest with furosemide"
+  },
+  {
+   "heading": "MANAGEMENT AT CHC",
+   "page": 1,
+   "text": "• Admit and stabilize\n• Send for routine investigations\n• ECG: Rule out acute ST-Elevation MI,\ntachyarrhythmia\n• X-ray chest: Rule out respiratory etiology\n• Decongest with intravenous furosemide\n• O2 therapy if systemic saturation < 90%\n• Start ARNI and spironolactone orally\n• Consider β blockers after decongestion\n• SGLT2 inhibitors"
+  },
+  {
+   "heading": "REFER IF FOLLOWING",
+   "page": 1,
+   "text": "• BP < 90 mmHg or > 200 mmHg\n• Heart rate < 50/min or > 120/min\n• Respiratory rate > 30/min or cyanosis\n• Oliguria\n• Altered sensorium"
+  },
+  {
+   "heading": "REFER IF FOLLOWING",
+   "page": 1,
+   "text": "• Low oxygen saturation\n• Low BP and high/low heart\nrate\n• Abnormal electrolytes and\nrenal parameters\n• Admit and re-assess\n• Optimise therapy with furosemide/ARNI/\nspironolactone/ O2 and stabilize\n• Consider non-invasive ventilation if marked respiratory\ndistress and O2 saturation < 90%\n• Echocardiography: confirm diagnosis of HFrEF: LV\nejection fraction < 35%\n• Search for etiological diagnosis\n• Consider β blockers after decongestion\n• Refer back to CHC/ PHC after stabilization"
+  },
+  {
+   "heading": "MANAGEMENT AT TERTIARY HOSPITAL",
+   "page": 1,
+   "text": "1. Re-assess and confirm diagnosis of HF\n2. Categorize acute (< 3 months) vs chronic (> 3 months) and HFrEF\n(EF 35%) vs HFpEF (EF 35-50%)\n3. Optimize therapy with furosemide, ARNI, β blockers (HFrEF,\nHFMrEF, HFpEF) spironolactone and O2\n4. Consider ivabradine, vericiguat and lanoxin\n5. Pneumococcal and influenza vaccines\n6. Investigate for etiology and manage\n7. Consider non-pharmacological invasive therapy\na. ICD: In selected patients (Ref Arrhythmia STW)\nb. BiV: Consider in NYHA class II/ III Symptomatic patient,"
+  },
+  {
+   "heading": "REFER TO TERTIARY CARE IF",
+   "page": 1,
+   "text": "• CHF uncontrolled,\n• Unstable hemodynamics\n• Suspected ongoing ischemia\n• Abnormal electrolytes\n• Abnormal renal functions\n• Structural heart disease\n• Unclear etiology\nEF <35%, QRS >150msec in sinus rhythm with LBBB\nmorphology and optimal medical therapy of >3 months\n8. Etiology based Interventions\na.\nValvular intervention\nb. PCI/CABG\nc.\nTachyarrhythmia management"
+  },
+  {
+   "heading": "CONSIDER AT ALL LEVELS",
+   "page": 1,
+   "text": "Physical\nControl of DM/\nModeration\nSecondary CVD\nprevention with aspirin\nSalt\nrestriction\nWeight\nReduction\nSmoking\nCessation\nactivity\nHTN/ Lipids\nof alcohol\nand statins"
+  },
+  {
+   "heading": "INVESTIGATIONS BASIC INVESTIGATIONS WHAT TO LOOK FOR IN X RAY",
+   "page": 1,
+   "text": "• Cardiomegaly\n• Pulmonary venous\ncongestion\n• Pneumonia or other\nlung pathology"
+  },
+  {
+   "heading": "DESIRABLE INVESTIGATIONS",
+   "page": 1,
+   "text": "• 2D Echocardiography\n• BNP/NT pro-BNP\n• Troponin\n• Lipid profile\n• Thyroid function test\n• Iron profile"
+  },
+  {
+   "heading": "WHAT TO LOOK FOR IN AN ECG?",
+   "page": 1,
+   "text": "• Pathological Q wave\n• Conduction abnormalities,\nespecially LBBB\n• Chamber enlargement\n• Atrial fibrillation\nNote: If ST elevation present, manage as"
+  },
+  {
+   "heading": "STEMI",
+   "page": 1,
+   "text": "• Hemogram, ESR\n• Blood sugar\n• Urine examination\n• Urea/ Creatinine\n• Sodium/ Potassium\n• ECG\n• Chest X-ray PA view"
+  },
+  {
+   "heading": "OPTIONAL INVESTIGATION",
+   "page": 1,
+   "text": "• Prolonged ECG monitoring\n• Coronary angiography\n• Radionuclide imaging\n• CT scan\n• MRI\n• PET\n• Myocardial biopsy\n• Electrophysiological study"
+  },
+  {
+   "heading": "COMMON DRUGS AND DOSAGE FOR CHF",
+   "page": 1,
+   "text": "• CARVEDILOL Dose 3.125 to 25 mg twice daily PO\nMETOPROLOL 12.5-50mg twice daily PO\nBISOPROLOL 1.25-10mg once a day PO"
+  },
+  {
+   "heading": "FUROSEMIDE",
+   "page": 1,
+   "text": "• Dose 20-80 mg daily PO\n• Intravenous 10-80 mg SOS in acute stage\n• Change to oral when symptoms subside\n• Monitor serum electrolytes, creatinine\nand uric acid on therapy"
+  },
+  {
+   "heading": "ARNI",
+   "page": 1,
+   "text": "• Dose 50 to 200 mg twice daily PO\n• Start with low dose with BP >100\nmmHg, normal electrolyte and\ncreatinine less than 2.5 mg/dl\n• Uptitrate dose 1-2 weekly till maximum\ntolerable dose\n• Keep watch on BP and electrolytes\nbefore every increment and on\nfollow-up"
+  },
+  {
+   "heading": "PRECAUTIONS",
+   "page": 1,
+   "text": "• Start after decongestion with low dose with BP > 100\nmmHg and HR >60/min\n• Uptitrate dose 1-2 weekly till maximum tolerable dose\n• Keep watch on BP, heart rate and recipitation of CHF\nsymptoms\n• Increase diuretics and reduce carvedilol to manage\nreappearance of CHF"
+  },
+  {
+   "heading": "SPIRONOLACTONE",
+   "page": 1,
+   "text": "• Dose 25-50 mg once daily PO\n• Keep watch on serum potassium and\ncreatinine every 2-4 weekly"
+  },
+  {
+   "heading": "MONITOR, MANAGE, AND MAINTAIN HEART HEALTH",
+   "page": 1,
+   "text": "This STW has been prepared by national experts of India with feasibility considerations for various levels of healthcare system in the country. These broad guidelines are advisory, and\nare based on expert opinions and available scientific evidence. There may be variations in the management of an individual patient based on his/her specific condition, as decided by\nthe treating physician. There will be no indemnity for direct or indirect consequences. Kindly visit our web portal ( stw.icmr.org.in ) for more information.\n© Indian Council of Medical Research and Department of Health Research, Ministry of Health & Family Welfare, Government of India."
+  }
+ ]
+}

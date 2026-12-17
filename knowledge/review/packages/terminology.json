@@ -1,0 +1,1314 @@
+{
+ "specialty": "terminology",
+ "categories": [],
+ "review_status": "pending_review",
+ "reviewer": null,
+ "sources": [
+  {
+   "ref": "terminology:1.0.0:heart_attack",
+   "title": "Terminology heart_attack (EMERGENCY TERM)",
+   "medical_name": "Myocardial infarction",
+   "kind": "condition",
+   "emergency_term": true,
+   "patient_terms_en": [
+    "heart attack"
+   ],
+   "abbreviations": [
+    "MI",
+    "AMI",
+    "STEMI",
+    "NSTEMI"
+   ],
+   "translations": {
+    "hi": {
+     "text": "दिल का दौरा",
+     "transliteration": "dil ka daura"
+    },
+    "te": {
+     "text": "గుండెపోటు",
+     "transliteration": "gundepotu"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity? Emergency term: also requires controlled safety review before any activation.",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:cardiac_arrest",
+   "title": "Terminology cardiac_arrest (EMERGENCY TERM)",
+   "medical_name": "Sudden cardiac arrest",
+   "kind": "condition",
+   "emergency_term": true,
+   "patient_terms_en": [
+    "heart stopped",
+    "collapsed and not breathing"
+   ],
+   "abbreviations": [
+    "SCA",
+    "OHCA",
+    "IHCA"
+   ],
+   "translations": {
+    "hi": {
+     "text": "हृदय गति रुकना",
+     "transliteration": "hriday gati rukna"
+    },
+    "te": {
+     "text": "గుండె ఆగిపోవడం",
+     "transliteration": "gunde aagipovadam"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity? Emergency term: also requires controlled safety review before any activation.",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:stroke",
+   "title": "Terminology stroke (EMERGENCY TERM)",
+   "medical_name": "Stroke (cerebrovascular accident)",
+   "kind": "condition",
+   "emergency_term": true,
+   "patient_terms_en": [
+    "stroke",
+    "brain attack",
+    "paralysis on one side"
+   ],
+   "abbreviations": [
+    "CVA",
+    "TIA"
+   ],
+   "translations": {
+    "hi": {
+     "text": "लकवा / स्ट्रोक",
+     "transliteration": "lakwa / stroke"
+    },
+    "te": {
+     "text": "పక్షవాతం",
+     "transliteration": "pakshavaatam"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity? Emergency term: also requires controlled safety review before any activation.",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:chest_pain",
+   "title": "Terminology chest_pain (EMERGENCY TERM)",
+   "medical_name": "Chest pain",
+   "kind": "symptom",
+   "emergency_term": true,
+   "patient_terms_en": [
+    "chest pain",
+    "chest tightness",
+    "pressure in the chest"
+   ],
+   "abbreviations": [],
+   "translations": {
+    "hi": {
+     "text": "सीने में दर्द",
+     "transliteration": "seene mein dard"
+    },
+    "te": {
+     "text": "ఛాతీ నొప్పి",
+     "transliteration": "chaati noppi"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity? Emergency term: also requires controlled safety review before any activation.",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:breathlessness",
+   "title": "Terminology breathlessness (EMERGENCY TERM)",
+   "medical_name": "Dyspnoea",
+   "kind": "symptom",
+   "emergency_term": true,
+   "patient_terms_en": [
+    "shortness of breath",
+    "breathlessness",
+    "can't breathe"
+   ],
+   "abbreviations": [
+    "SOB"
+   ],
+   "translations": {
+    "hi": {
+     "text": "सांस फूलना",
+     "transliteration": "saans phoolna"
+    },
+    "te": {
+     "text": "ఆయాసం",
+     "transliteration": "aayaasam"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity? Emergency term: also requires controlled safety review before any activation.",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:unconsciousness",
+   "title": "Terminology unconsciousness (EMERGENCY TERM)",
+   "medical_name": "Loss of consciousness",
+   "kind": "symptom",
+   "emergency_term": true,
+   "patient_terms_en": [
+    "unconscious",
+    "passed out",
+    "not responding"
+   ],
+   "abbreviations": [
+    "LOC"
+   ],
+   "translations": {
+    "hi": {
+     "text": "बेहोश",
+     "transliteration": "behosh"
+    },
+    "te": {
+     "text": "స్పృహ తప్పడం",
+     "transliteration": "sprha tappadam"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity? Emergency term: also requires controlled safety review before any activation.",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:fainting",
+   "title": "Terminology fainting (EMERGENCY TERM)",
+   "medical_name": "Syncope",
+   "kind": "symptom",
+   "emergency_term": true,
+   "patient_terms_en": [
+    "fainting",
+    "blackout"
+   ],
+   "abbreviations": [],
+   "translations": {
+    "hi": {
+     "text": "बेहोशी",
+     "transliteration": "behoshi"
+    },
+    "te": {
+     "text": "కళ్లు తిరిగి పడిపోవడం",
+     "transliteration": "kallu tirigi padipovadam"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity? Emergency term: also requires controlled safety review before any activation.",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:palpitations",
+   "title": "Terminology palpitations",
+   "medical_name": "Palpitations",
+   "kind": "symptom",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "racing heart",
+    "heart pounding",
+    "fluttering"
+   ],
+   "abbreviations": [],
+   "translations": {
+    "hi": {
+     "text": "दिल की धड़कन तेज़ होना",
+     "transliteration": "dil ki dhadkan tez hona"
+    },
+    "te": {
+     "text": "గుండె దడ",
+     "transliteration": "gunde dada"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:cpr",
+   "title": "Terminology cpr (EMERGENCY TERM)",
+   "medical_name": "Cardiopulmonary resuscitation",
+   "kind": "procedure",
+   "emergency_term": true,
+   "patient_terms_en": [
+    "CPR",
+    "chest compressions"
+   ],
+   "abbreviations": [
+    "CPR",
+    "BLS"
+   ],
+   "translations": {
+    "hi": {
+     "text": "सीपीआर",
+     "transliteration": "see-pee-aar"
+    },
+    "te": {
+     "text": "సీపీఆర్",
+     "transliteration": "see-pee-aar"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity? Emergency term: also requires controlled safety review before any activation.",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:aed",
+   "title": "Terminology aed (EMERGENCY TERM)",
+   "medical_name": "Automated external defibrillator",
+   "kind": "device",
+   "emergency_term": true,
+   "patient_terms_en": [
+    "defibrillator",
+    "shock machine"
+   ],
+   "abbreviations": [
+    "AED"
+   ],
+   "translations": {
+    "hi": {
+     "text": "एईडी (डिफिब्रिलेटर)",
+     "transliteration": "AED (defibrillator)"
+    },
+    "te": {
+     "text": "ఏఈడీ (డిఫిబ్రిలేటర్)",
+     "transliteration": "AED (defibrillator)"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity? Emergency term: also requires controlled safety review before any activation.",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:hypertension",
+   "title": "Terminology hypertension",
+   "medical_name": "Hypertension",
+   "kind": "condition",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "high blood pressure",
+    "high BP"
+   ],
+   "abbreviations": [
+    "HTN",
+    "BP"
+   ],
+   "translations": {
+    "hi": {
+     "text": "उच्च रक्तचाप / हाई बीपी",
+     "transliteration": "uchch raktchaap / high BP"
+    },
+    "te": {
+     "text": "అధిక రక్తపోటు / హై బీపీ",
+     "transliteration": "adhika raktapotu / high BP"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:type_2_diabetes",
+   "title": "Terminology type_2_diabetes",
+   "medical_name": "Type 2 diabetes mellitus",
+   "kind": "condition",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "diabetes",
+    "sugar problem",
+    "high sugar"
+   ],
+   "abbreviations": [
+    "T2DM",
+    "DM"
+   ],
+   "translations": {
+    "hi": {
+     "text": "मधुमेह / शुगर",
+     "transliteration": "madhumeh / sugar"
+    },
+    "te": {
+     "text": "మధుమేహం / షుగర్",
+     "transliteration": "madhumeham / sugar"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:prediabetes",
+   "title": "Terminology prediabetes",
+   "medical_name": "Prediabetes",
+   "kind": "condition",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "borderline diabetes",
+    "borderline sugar"
+   ],
+   "abbreviations": [
+    "IFG",
+    "IGT"
+   ],
+   "translations": {
+    "hi": {
+     "text": "प्री-डायबिटीज़",
+     "transliteration": "pre-diabetes"
+    },
+    "te": {
+     "text": "ప్రీ-డయాబెటిస్",
+     "transliteration": "pre-diabetes"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:hypoglycaemia",
+   "title": "Terminology hypoglycaemia (EMERGENCY TERM)",
+   "medical_name": "Hypoglycaemia",
+   "kind": "condition",
+   "emergency_term": true,
+   "patient_terms_en": [
+    "low sugar",
+    "sugar dropped"
+   ],
+   "abbreviations": [],
+   "translations": {
+    "hi": {
+     "text": "शुगर कम होना",
+     "transliteration": "sugar kam hona"
+    },
+    "te": {
+     "text": "షుగర్ తగ్గిపోవడం",
+     "transliteration": "sugar taggipovadam"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity? Emergency term: also requires controlled safety review before any activation.",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:dyslipidaemia",
+   "title": "Terminology dyslipidaemia",
+   "medical_name": "Dyslipidaemia",
+   "kind": "condition",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "high cholesterol",
+    "fat in blood"
+   ],
+   "abbreviations": [],
+   "translations": {
+    "hi": {
+     "text": "कोलेस्ट्रॉल बढ़ना",
+     "transliteration": "cholesterol badhna"
+    },
+    "te": {
+     "text": "కొలెస్ట్రాల్ పెరగడం",
+     "transliteration": "cholesterol peragadam"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:heart_failure",
+   "title": "Terminology heart_failure",
+   "medical_name": "Heart failure",
+   "kind": "condition",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "weak heart",
+    "heart not pumping well"
+   ],
+   "abbreviations": [
+    "HF",
+    "CHF",
+    "HFrEF",
+    "HFpEF"
+   ],
+   "translations": {
+    "hi": {
+     "text": "हृदय विफलता",
+     "transliteration": "hriday viphalta"
+    },
+    "te": {
+     "text": "గుండె వైఫల్యం",
+     "transliteration": "gunde vaiphalyam"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:coronary_artery_disease",
+   "title": "Terminology coronary_artery_disease",
+   "medical_name": "Coronary artery disease",
+   "kind": "condition",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "blocked heart arteries",
+    "heart blockage"
+   ],
+   "abbreviations": [
+    "CAD",
+    "CHD",
+    "IHD"
+   ],
+   "translations": {
+    "hi": {
+     "text": "हृदय की धमनियों में रुकावट",
+     "transliteration": "hriday ki dhamaniyon mein rukaavat"
+    },
+    "te": {
+     "text": "గుండె రక్తనాళాల్లో అడ్డంకి",
+     "transliteration": "gunde raktanaalaallo addanki"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:atrial_fibrillation",
+   "title": "Terminology atrial_fibrillation",
+   "medical_name": "Atrial fibrillation",
+   "kind": "condition",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "irregular heartbeat"
+   ],
+   "abbreviations": [
+    "AF",
+    "AFib"
+   ],
+   "translations": {
+    "hi": {
+     "text": "अनियमित धड़कन",
+     "transliteration": "aniyamit dhadkan"
+    },
+    "te": {
+     "text": "క్రమం లేని గుండె చప్పుడు",
+     "transliteration": "kramam leni gunde chappudu"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:obesity",
+   "title": "Terminology obesity",
+   "medical_name": "Obesity",
+   "kind": "condition",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "overweight",
+    "excess weight"
+   ],
+   "abbreviations": [
+    "BMI"
+   ],
+   "translations": {
+    "hi": {
+     "text": "मोटापा",
+     "transliteration": "motaapa"
+    },
+    "te": {
+     "text": "ఊబకాయం",
+     "transliteration": "oobakaayam"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:chronic_kidney_disease",
+   "title": "Terminology chronic_kidney_disease",
+   "medical_name": "Chronic kidney disease",
+   "kind": "condition",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "kidney disease",
+    "weak kidneys"
+   ],
+   "abbreviations": [
+    "CKD",
+    "eGFR"
+   ],
+   "translations": {
+    "hi": {
+     "text": "गुर्दे की पुरानी बीमारी",
+     "transliteration": "gurde ki puraani bimaari"
+    },
+    "te": {
+     "text": "దీర్ఘకాలిక మూత్రపిండాల వ్యాధి",
+     "transliteration": "deerghakaalika mootrapindaala vyaadhi"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:fatty_liver",
+   "title": "Terminology fatty_liver",
+   "medical_name": "Metabolic dysfunction-associated steatotic liver disease",
+   "kind": "condition",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "fatty liver"
+   ],
+   "abbreviations": [
+    "MASLD",
+    "NAFLD"
+   ],
+   "translations": {
+    "hi": {
+     "text": "फैटी लिवर",
+     "transliteration": "fatty liver"
+    },
+    "te": {
+     "text": "ఫ్యాటీ లివర్",
+     "transliteration": "fatty liver"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:anaemia",
+   "title": "Terminology anaemia",
+   "medical_name": "Anaemia",
+   "kind": "condition",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "low blood",
+    "low haemoglobin"
+   ],
+   "abbreviations": [],
+   "translations": {
+    "hi": {
+     "text": "खून की कमी / एनीमिया",
+     "transliteration": "khoon ki kami / anaemia"
+    },
+    "te": {
+     "text": "రక్తహీనత",
+     "transliteration": "raktaheenata"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:hypothyroidism",
+   "title": "Terminology hypothyroidism",
+   "medical_name": "Hypothyroidism",
+   "kind": "condition",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "underactive thyroid",
+    "thyroid problem"
+   ],
+   "abbreviations": [
+    "TSH"
+   ],
+   "translations": {
+    "hi": {
+     "text": "थायरॉइड की कमी",
+     "transliteration": "thyroid ki kami"
+    },
+    "te": {
+     "text": "థైరాయిడ్ తక్కువగా పనిచేయడం",
+     "transliteration": "thyroid takkuvaga panicheyadam"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:asthma",
+   "title": "Terminology asthma",
+   "medical_name": "Asthma",
+   "kind": "condition",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "wheezing illness"
+   ],
+   "abbreviations": [],
+   "translations": {
+    "hi": {
+     "text": "दमा",
+     "transliteration": "dama"
+    },
+    "te": {
+     "text": "ఉబ్బసం",
+     "transliteration": "ubbasam"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:copd",
+   "title": "Terminology copd",
+   "medical_name": "Chronic obstructive pulmonary disease",
+   "kind": "condition",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "smoker's lung",
+    "chronic bronchitis"
+   ],
+   "abbreviations": [
+    "COPD"
+   ],
+   "translations": {
+    "hi": {
+     "text": "सीओपीडी (फेफड़ों की पुरानी बीमारी)",
+     "transliteration": "COPD (phephdon ki puraani bimaari)"
+    },
+    "te": {
+     "text": "సీఓపీడీ (దీర్ఘకాలిక ఊపిరితిత్తుల వ్యాధి)",
+     "transliteration": "COPD (deerghakaalika oopiritittula vyaadhi)"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:tuberculosis",
+   "title": "Terminology tuberculosis",
+   "medical_name": "Tuberculosis",
+   "kind": "condition",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "TB"
+   ],
+   "abbreviations": [
+    "TB"
+   ],
+   "translations": {
+    "hi": {
+     "text": "टीबी / क्षय रोग",
+     "transliteration": "TB / kshay rog"
+    },
+    "te": {
+     "text": "క్షయ / టీబీ",
+     "transliteration": "kshaya / TB"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:cancer",
+   "title": "Terminology cancer",
+   "medical_name": "Cancer",
+   "kind": "condition",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "cancer",
+    "tumour"
+   ],
+   "abbreviations": [],
+   "translations": {
+    "hi": {
+     "text": "कैंसर",
+     "transliteration": "cancer"
+    },
+    "te": {
+     "text": "క్యాన్సర్",
+     "transliteration": "cancer"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:depression",
+   "title": "Terminology depression",
+   "medical_name": "Depression",
+   "kind": "condition",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "feeling low",
+    "sadness that won't go"
+   ],
+   "abbreviations": [],
+   "translations": {
+    "hi": {
+     "text": "अवसाद / डिप्रेशन",
+     "transliteration": "avsaad / depression"
+    },
+    "te": {
+     "text": "కుంగుబాటు / డిప్రెషన్",
+     "transliteration": "kungubaatu / depression"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:smokeless_tobacco",
+   "title": "Terminology smokeless_tobacco",
+   "medical_name": "Smokeless tobacco use",
+   "kind": "risk_factor",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "gutka",
+    "khaini",
+    "chewing tobacco"
+   ],
+   "abbreviations": [],
+   "translations": {
+    "hi": {
+     "text": "गुटखा / खैनी / चबाने वाला तंबाकू",
+     "transliteration": "gutkha / khaini / chabaane vaala tambaaku"
+    },
+    "te": {
+     "text": "గుట్కా / ఖైనీ / నమిలే పొగాకు",
+     "transliteration": "gutka / khaini / namile pogaaku"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:smoking",
+   "title": "Terminology smoking",
+   "medical_name": "Tobacco smoking",
+   "kind": "risk_factor",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "smoking",
+    "beedi",
+    "cigarette"
+   ],
+   "abbreviations": [],
+   "translations": {
+    "hi": {
+     "text": "धूम्रपान / बीड़ी",
+     "transliteration": "dhoomrapaan / beedi"
+    },
+    "te": {
+     "text": "ధూమపానం / బీడీ",
+     "transliteration": "dhoomapaanam / beedi"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:hba1c",
+   "title": "Terminology hba1c",
+   "medical_name": "Glycated haemoglobin (HbA1c)",
+   "kind": "biomarker",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "three-month sugar test",
+    "A1c"
+   ],
+   "abbreviations": [
+    "HbA1c",
+    "A1C"
+   ],
+   "translations": {
+    "hi": {
+     "text": "एचबीए1सी (तीन महीने की शुगर जांच)",
+     "transliteration": "HbA1c (teen mahine ki sugar jaanch)"
+    },
+    "te": {
+     "text": "హెచ్‌బీఏ1సీ (మూడు నెలల షుగర్ పరీక్ష)",
+     "transliteration": "HbA1c (moodu nelala sugar pareeksha)"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:fasting_glucose",
+   "title": "Terminology fasting_glucose",
+   "medical_name": "Fasting plasma glucose",
+   "kind": "biomarker",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "fasting sugar"
+   ],
+   "abbreviations": [
+    "FBS",
+    "FPG"
+   ],
+   "translations": {
+    "hi": {
+     "text": "खाली पेट शुगर",
+     "transliteration": "khaali pet sugar"
+    },
+    "te": {
+     "text": "పరగడుపున షుగర్",
+     "transliteration": "paragadupuna sugar"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:haemoglobin",
+   "title": "Terminology haemoglobin",
+   "medical_name": "Haemoglobin",
+   "kind": "biomarker",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "Hb",
+    "blood level"
+   ],
+   "abbreviations": [
+    "Hb",
+    "Hgb"
+   ],
+   "translations": {
+    "hi": {
+     "text": "हीमोग्लोबिन",
+     "transliteration": "haemoglobin"
+    },
+    "te": {
+     "text": "హిమోగ్లోబిన్",
+     "transliteration": "haemoglobin"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:ldl_cholesterol",
+   "title": "Terminology ldl_cholesterol",
+   "medical_name": "LDL cholesterol",
+   "kind": "biomarker",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "bad cholesterol"
+   ],
+   "abbreviations": [
+    "LDL-C"
+   ],
+   "translations": {
+    "hi": {
+     "text": "एलडीएल (खराब कोलेस्ट्रॉल)",
+     "transliteration": "LDL (kharaab cholesterol)"
+    },
+    "te": {
+     "text": "ఎల్‌డీఎల్ (చెడు కొలెస్ట్రాల్)",
+     "transliteration": "LDL (chedu cholesterol)"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:hdl_cholesterol",
+   "title": "Terminology hdl_cholesterol",
+   "medical_name": "HDL cholesterol",
+   "kind": "biomarker",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "good cholesterol"
+   ],
+   "abbreviations": [
+    "HDL-C"
+   ],
+   "translations": {
+    "hi": {
+     "text": "एचडीएल (अच्छा कोलेस्ट्रॉल)",
+     "transliteration": "HDL (achchha cholesterol)"
+    },
+    "te": {
+     "text": "హెచ్‌డీఎల్ (మంచి కొలెస్ట్రాల్)",
+     "transliteration": "HDL (manchi cholesterol)"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:triglycerides",
+   "title": "Terminology triglycerides",
+   "medical_name": "Triglycerides",
+   "kind": "biomarker",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "blood fats"
+   ],
+   "abbreviations": [
+    "TG"
+   ],
+   "translations": {
+    "hi": {
+     "text": "ट्राइग्लिसराइड",
+     "transliteration": "triglyceride"
+    },
+    "te": {
+     "text": "ట్రైగ్లిజరైడ్స్",
+     "transliteration": "triglycerides"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:lipoprotein_a",
+   "title": "Terminology lipoprotein_a",
+   "medical_name": "Lipoprotein(a)",
+   "kind": "biomarker",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "Lp little a"
+   ],
+   "abbreviations": [
+    "Lp(a)"
+   ],
+   "translations": {
+    "hi": {
+     "text": "लिपोप्रोटीन (ए)",
+     "transliteration": "lipoprotein (a)"
+    },
+    "te": {
+     "text": "లైపోప్రోటీన్ (ఏ)",
+     "transliteration": "lipoprotein (a)"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:apolipoprotein_b",
+   "title": "Terminology apolipoprotein_b",
+   "medical_name": "Apolipoprotein B",
+   "kind": "biomarker",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "apo B"
+   ],
+   "abbreviations": [
+    "ApoB"
+   ],
+   "translations": {
+    "hi": {
+     "text": "एपोलिपोप्रोटीन बी",
+     "transliteration": "apolipoprotein B"
+    },
+    "te": {
+     "text": "అపోలైపోప్రోటీన్ బీ",
+     "transliteration": "apolipoprotein B"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:creatinine",
+   "title": "Terminology creatinine",
+   "medical_name": "Serum creatinine",
+   "kind": "biomarker",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "kidney test"
+   ],
+   "abbreviations": [
+    "Cr",
+    "eGFR"
+   ],
+   "translations": {
+    "hi": {
+     "text": "क्रिएटिनिन",
+     "transliteration": "creatinine"
+    },
+    "te": {
+     "text": "క్రియాటినిన్",
+     "transliteration": "creatinine"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:urine_albumin",
+   "title": "Terminology urine_albumin",
+   "medical_name": "Urine albumin-to-creatinine ratio",
+   "kind": "biomarker",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "urine protein"
+   ],
+   "abbreviations": [
+    "UACR",
+    "ACR"
+   ],
+   "translations": {
+    "hi": {
+     "text": "पेशाब में प्रोटीन (एल्ब्यूमिन)",
+     "transliteration": "peshaab mein protein (albumin)"
+    },
+    "te": {
+     "text": "మూత్రంలో ప్రోటీన్ (ఆల్బుమిన్)",
+     "transliteration": "mootramlo protein (albumin)"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:tsh",
+   "title": "Terminology tsh",
+   "medical_name": "Thyroid-stimulating hormone",
+   "kind": "biomarker",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "thyroid test"
+   ],
+   "abbreviations": [
+    "TSH"
+   ],
+   "translations": {
+    "hi": {
+     "text": "टीएसएच (थायरॉइड जांच)",
+     "transliteration": "TSH (thyroid jaanch)"
+    },
+    "te": {
+     "text": "టీఎస్‌హెచ్ (థైరాయిడ్ పరీక్ష)",
+     "transliteration": "TSH (thyroid pareeksha)"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:vitamin_d",
+   "title": "Terminology vitamin_d",
+   "medical_name": "25-hydroxyvitamin D",
+   "kind": "biomarker",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "vitamin D"
+   ],
+   "abbreviations": [
+    "25(OH)D"
+   ],
+   "translations": {
+    "hi": {
+     "text": "विटामिन डी",
+     "transliteration": "vitamin D"
+    },
+    "te": {
+     "text": "విటమిన్ డీ",
+     "transliteration": "vitamin D"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:vitamin_b12",
+   "title": "Terminology vitamin_b12",
+   "medical_name": "Vitamin B12 (cobalamin)",
+   "kind": "biomarker",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "B12"
+   ],
+   "abbreviations": [
+    "B12"
+   ],
+   "translations": {
+    "hi": {
+     "text": "विटामिन बी12",
+     "transliteration": "vitamin B12"
+    },
+    "te": {
+     "text": "విటమిన్ బీ12",
+     "transliteration": "vitamin B12"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:ferritin",
+   "title": "Terminology ferritin",
+   "medical_name": "Serum ferritin",
+   "kind": "biomarker",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "iron stores"
+   ],
+   "abbreviations": [],
+   "translations": {
+    "hi": {
+     "text": "फेरिटिन (आयरन भंडार)",
+     "transliteration": "ferritin (iron bhandaar)"
+    },
+    "te": {
+     "text": "ఫెరిటిన్ (ఐరన్ నిల్వలు)",
+     "transliteration": "ferritin (iron nilvalu)"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:troponin",
+   "title": "Terminology troponin (EMERGENCY TERM)",
+   "medical_name": "Cardiac troponin",
+   "kind": "biomarker",
+   "emergency_term": true,
+   "patient_terms_en": [
+    "heart attack blood test"
+   ],
+   "abbreviations": [
+    "cTn",
+    "hs-cTn"
+   ],
+   "translations": {
+    "hi": {
+     "text": "ट्रोपोनिन",
+     "transliteration": "troponin"
+    },
+    "te": {
+     "text": "ట్రోపోనిన్",
+     "transliteration": "troponin"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity? Emergency term: also requires controlled safety review before any activation.",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:ecg",
+   "title": "Terminology ecg",
+   "medical_name": "Electrocardiogram",
+   "kind": "test",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "heart tracing"
+   ],
+   "abbreviations": [
+    "ECG",
+    "EKG"
+   ],
+   "translations": {
+    "hi": {
+     "text": "ईसीजी",
+     "transliteration": "ECG"
+    },
+    "te": {
+     "text": "ఈసీజీ",
+     "transliteration": "ECG"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:echocardiogram",
+   "title": "Terminology echocardiogram",
+   "medical_name": "Echocardiogram",
+   "kind": "test",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "heart ultrasound"
+   ],
+   "abbreviations": [
+    "Echo"
+   ],
+   "translations": {
+    "hi": {
+     "text": "इको (दिल का अल्ट्रासाउंड)",
+     "transliteration": "echo (dil ka ultrasound)"
+    },
+    "te": {
+     "text": "ఎకో (గుండె అల్ట్రాసౌండ్)",
+     "transliteration": "echo (gunde ultrasound)"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:blood_pressure_reading",
+   "title": "Terminology blood_pressure_reading",
+   "medical_name": "Blood pressure measurement",
+   "kind": "test",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "BP check"
+   ],
+   "abbreviations": [
+    "SBP",
+    "DBP",
+    "mmHg"
+   ],
+   "translations": {
+    "hi": {
+     "text": "बीपी जांच",
+     "transliteration": "BP jaanch"
+    },
+    "te": {
+     "text": "బీపీ పరీక్ష",
+     "transliteration": "BP pareeksha"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:waist_circumference",
+   "title": "Terminology waist_circumference",
+   "medical_name": "Waist circumference",
+   "kind": "measurement",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "waist size",
+    "belly fat"
+   ],
+   "abbreviations": [
+    "WC"
+   ],
+   "translations": {
+    "hi": {
+     "text": "कमर का माप",
+     "transliteration": "kamar ka maap"
+    },
+    "te": {
+     "text": "నడుము చుట్టుకొలత",
+     "transliteration": "nadumu chuttukolata"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  },
+  {
+   "ref": "terminology:1.0.0:cardiac_rehabilitation",
+   "title": "Terminology cardiac_rehabilitation",
+   "medical_name": "Cardiac rehabilitation",
+   "kind": "procedure",
+   "emergency_term": false,
+   "patient_terms_en": [
+    "heart rehab"
+   ],
+   "abbreviations": [
+    "CR"
+   ],
+   "translations": {
+    "hi": {
+     "text": "हृदय पुनर्वास",
+     "transliteration": "hriday punarvaas"
+    },
+    "te": {
+     "text": "గుండె పునరావాసం",
+     "transliteration": "gunde punaraavaasam"
+    }
+   },
+   "review_question": "Is each translation and transliteration accurate, understandable to patients and free of harmful ambiguity?",
+   "review_status": "pending_review"
+  }
+ ],
+ "source_count": 50,
+ "emergency_relevant_sources": 11,
+ "geographies": [
+  "india"
+ ],
+ "india_specific_sources": 50,
+ "conditions": [],
+ "coverage_gaps": {},
+ "known_conflicts_and_limits": [
+  "Hindi and Telugu wording was drafted for the project and is unreviewed; no translation is active and emergency detection does not use them."
+ ],
+ "questions_for_reviewer": [
+  "Is each translation accurate, natural and unambiguous for patients?",
+  "Is each transliteration the common spoken form?",
+  "Emergency terms: would any wording delay or misdirect a call for help?"
+ ],
+ "how_to_record_a_decision": "Assurance review item (type terminology_mapping, two reviewers); an emergency term also needs a controlled safety review before activation. Nothing here is an approval."
+}

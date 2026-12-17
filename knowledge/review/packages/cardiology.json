@@ -605,6 +605,528 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "icmr/stw/acute_aortic_syndrome",
+   "source_id": "icmr_stw_acute_aortic_syndrome",
+   "title": "ICMR Standard Treatment Workflow: Acute aortic syndrome",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726643579_1_acute_aortic_syndrome.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "aortic_disease"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2024\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow ACUTE AORTIC SYNDROME",
+     "text": "ICD-10-M31.4"
+    },
+    {
+     "section": "ACUTE AORTIC SYNDROME",
+     "text": "Acute aortic syndrome (AAS) is a term used to describe a constellation of life - threatening aortic diseases that have\nsimilar presentation, but appear to have distinct demographic, clinical, pathological and survival characteristics"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/acute_rheumatic_fever",
+   "source_id": "icmr_stw_acute_rheumatic_fever",
+   "title": "ICMR Standard Treatment Workflow: Acute rheumatic fever (paediatric cardiology)",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726651147_1_acute_rheumatic_fever.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "rheumatic_heart_disease"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2024\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) ACUTE RHEUMATIC FEVER",
+     "text": "ICD-10-I01.9\nRheumatic fever (RF) is an acute, nonsuppurative inflammatory disease complicating untreated\nor partially treated Group A Streptococcus (GAS) pharyngitis"
+    },
+    {
+     "section": "PATHOPHYSIOLOGY",
+     "text": "Precipitating event:\nGroup A Streptococcal pharyngitis\nRisk factors:\nOvercrowding\nPoor orodental & personal hygiene limited\naccess to healthcare\nRepeated or ongoing infections\nRepeated group A\nStreptococcus infections\nFirst\nepisode\n------------------------\nSusceptible host:\nSchool going children\n(5-15 years age)\nRHD\nPriming of immune response\nof ARF\nExaggerated T-cell mediated immune\nMolecular mimicry between group A…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/atrial_fibrillation",
+   "source_id": "icmr_stw_atrial_fibrillation",
+   "title": "ICMR Standard Treatment Workflow: Atrial fibrillation",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768823343_cardiology_1-1.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "atrial_fibrillation",
+    "arrhythmia"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "January/ 2026\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) ATRIAL FIBRILLATION",
+     "text": "ICD-11-BC81.31"
+    },
+    {
+     "section": "CATEGORIZE AF SYMPTOMS",
+     "text": "- Rapid rate palpitations with or without"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/bradyarrhythmia",
+   "source_id": "icmr_stw_bradyarrhythmia",
+   "title": "ICMR Standard Treatment Workflow: Bradyarrhythmias in symptomatic patients",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1771492063_bradyarrthymia13_2_2.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "conduction_disorders",
+    "arrhythmia"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "January/ 2025\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) BRADYARRTHYMIAS IN SYMPTOMATIC PATIENTS",
+     "text": "ICD-11-MC81.1"
+    },
+    {
+     "section": "WHEN TO",
+     "text": "Syncope/ presyncope/ dizziness"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/chronic_limb_ischaemia",
+   "source_id": "icmr_stw_chronic_limb_ischaemia",
+   "title": "ICMR Standard Treatment Workflow: Chronic lower limb ischaemia",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726643577_4_chronic_lower_limb_ischemia.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "peripheral_arterial_disease"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2024\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow CHRONIC LOWER LIMB ISCHEMIA (CLLI)",
+     "text": "ICD-10-M62.262"
+    },
+    {
+     "section": "CLINICAL EVALUATION PRESENTATION HISTORY",
+     "text": "• Claudication or pain at rest, paresthesia, with or\nwithout tissue loss, impaired healing or infection\n(ulcer or gangrene)\n• Absent/weak pulse depending on level of occlusion"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/heart_failure",
+   "source_id": "icmr_stw_heart_failure",
+   "title": "ICMR Standard Treatment Workflow: Heart failure: a breathless patient",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768823345_cardiology_1-3.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "heart_failure"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "January/ 2026\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) HEART FAILURE: A BREATHLESS PATIENT",
+     "text": "ICD-11-BD10-BD1Z"
+    },
+    {
+     "section": "SYMPTOMS",
+     "text": "Cardiomegaly\nPulmonary\nOedema\nPleural\nEffusions\n1. Dyspnea/ orthopnea/PND\n2. Pink frothy sputum\n3. Pitting oedema\n4. Recent weight gain\n5. Easy fatiguability\n6. H/o CHF/ MI"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/hypertension_adults",
+   "source_id": "icmr_stw_hypertension_adults",
+   "title": "ICMR Standard Treatment Workflow: Hypertension in adults",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1778941063_hypertensioninadults_final.pdf",
+   "publication_date": "2026-05",
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "hypertension",
+    "blood_pressure"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "May/2026\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) HYPERTENSION IN ADULTS",
+     "text": "ICD-11 BA00"
+    },
+    {
+     "section": "CLASSIFICATION BLOOD PRESSURE LEVELS",
+     "text": "Hypertension is a SILENT KILLER\nas the majority of patients with high BP are asymptomatic!\nNormal\nSystolic <120 AND\nOnly way to know if BP is high is to measure it accurately!\nDiastolic<80"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/paediatric_heart_failure",
+   "source_id": "icmr_stw_paediatric_heart_failure",
+   "title": "ICMR Standard Treatment Workflow: Paediatric heart failure",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726651147_3_pediatric_heart_failure.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "heart_failure"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2024\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) PEDIATRIC HEART FAILURE",
+     "text": "ICD-10-I50.9"
+    },
+    {
+     "section": "MODIFIED ROSS CLASSIFICATION OF HEART FAILURE",
+     "text": "• Class I: No symptoms/limitations\n• Class II: Mild tachypnea/sweating during feeds in infants/\ndyspnoea on exertion in older children but no growth\nfailure"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/stable_angina",
+   "source_id": "icmr_stw_stable_angina",
+   "title": "ICMR Standard Treatment Workflow: Stable angina",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768823342_cardiology_1-6.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "coronary_artery_disease",
+    "angina"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "January/ 2026\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) STABLE ANGINA",
+     "text": "ICD-11-BA40.1"
+    },
+    {
+     "section": "PATIENT PRESENTING CONSIDER ANGINA IF WITH CHEST PAIN ACUTE CORONARY SYNDROME",
+     "text": "• Angina at rest or lasting more than 20 minutes\n• Recent worsening of stable angina (crescendo) to\nCCS class III\n• New onset effort angina of less than 1 month in\nCCS class II/ III\n• Post infarction angina\nFor management: refer to STEMI/ NSTEMI STW"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/stemi",
+   "source_id": "icmr_stw_stemi",
+   "title": "ICMR Standard Treatment Workflow: ST elevation myocardial infarction (STEMI)",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768823342_cardiology_1-5.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "heart_attack",
+    "acute_coronary_syndrome"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Department of Health Research\nMinistry of Health and Family Welfare, Government of India\nJanuary/ 2026"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) ST ELEVATION MYOCARDIAL INFARCTION (STEMI)",
+     "text": "ICD-11-BA41.0"
+    },
+    {
+     "section": "CONSIDER ANGINA IF ACUTE CORONARY SYNDROME",
+     "text": "1. Angina at rest or lasting more than 20 minutes\n2. Recent worsening of stable angina (crescendo) to CCS\nclass III\n3. New onset effort angina of less than 1 month in CCS class"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/surgery_cad",
+   "source_id": "icmr_stw_surgery_cad",
+   "title": "ICMR Standard Treatment Workflow: Surgery for coronary artery disease",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726643576_5_surgery_for_cad.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "coronary_artery_disease"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2024\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) SURGICAL MANAGEMENT OF CORONARY ARTERY DISEASE",
+     "text": "ICD-10-I25.10"
+    },
+    {
+     "section": "HEART TEAM APPROACH PREOPERATIVE ASSESSMENT PRE OPERATIVE REQUISITES",
+     "text": "• ECG\n• Echocardiography\nDecision to operate is a joint decision of the\nheart team consisting of a Cardiac Surgeon,\nInterventional Cardiologist, attending\nCardiologist or primary physician and the\npatient\n• + Stress testing"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/ua_nstemi",
+   "source_id": "icmr_stw_ua_nstemi",
+   "title": "ICMR Standard Treatment Workflow: Unstable angina / NSTEMI",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768823342_cardiology_1-4.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "heart_attack",
+    "acute_coronary_syndrome"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "January/ 2026\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) UNSTABLE ANGINA/NSTEMI",
+     "text": "ICD-11-BA40.0"
+    },
+    {
+     "section": "CONSIDER ANGINA IF ACUTE CORONARY SYNDROME",
+     "text": "1.Angina at rest or lasting more than 20 minutes\n2.Recent worsening of stable angina (crescendo)\nto CCS class III\n3.New onset effort angina of less than 1 month in\nCCS class II/ III\n4.Post infarction angina\n• Diffuse retrosternal pain, heaviness or\nconstriction. Radiation to arms or neck or back\n• Associated with sweating\n• Easily reproduced with post-meal exertion\n• Consider atypical presentation: Exertional\nfatigue…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "medlineplus/genetics/arrhythmogenic-right-ventricular-cardiomyopathy",
    "source_id": "medlineplus_genetics_arrhythmogenic_right_ventricular_cardiomyopathy",
    "title": "Arrhythmogenic right ventricular cardiomyopathy",
@@ -9408,6 +9930,533 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc11609390",
+   "source_id": "pubmed_39624353",
+   "title": "Phenotypes of South Asian patients with atrial fibrillation and holistic integrated care management: cluster analysis of data from KERALA-AF Registry",
+   "organization": "The Lancet regional health. Southeast Asia",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11609390/",
+   "publication_date": "2024-12",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "south_asia"
+   ],
+   "topics": [
+    "atrial_fibrillation"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Phenotypes of South Asian patients with atrial fibrillation.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Patients with atrial fibrillation (AF) frequently experience multimorbidity. Cluster analysis, a machine learning method for classifying patients with similar phenotypes, has not yet been used in South Asian AF patients.\nMethods: The Kerala Atrial Fibrillation Registry is a prospective multicentre cohort study in Kerala, India, and the largest prospective AF registry in South Asia. Hierarchical clustering…"
+    },
+    {
+     "section": null,
+     "text": "Research in contextEvidence before this studyPrior to our investigation, there was a significant lack of data on multimorbidity in atrial fibrillation (AF) patients in India. The few existing AF cohort studies in India involved relatively small sample sizes and did not adequately capture the complex comorbid conditions prevalent in the Indian population. Additionally, AF in Indian and South Asian populations may pres…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Atrial fibrillation (AF) is the most common arrhythmia seen in clinical practice and is associated with high mortality and morbidity from stroke, heart failure and dementia. Nonetheless, there are regional and ethnic differences in the epidemiology of AF and risk outcomes such as stroke and bleeding. , Also, AF is not a homogeneous condition, and guidelines have suggested that AF is classified according to disease su…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc11731180",
+   "source_id": "pubmed_39804647",
+   "title": "Cigar, Pipe, and Smokeless Tobacco Use and Cardiovascular Outcomes From Cross Cohort Collaboration",
+   "organization": "JAMA network open",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11731180/",
+   "publication_date": "2025-01",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "tobacco",
+    "smokeless_tobacco",
+    "heart_disease"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Cigar, pipe and smokeless tobacco use and cardiovascular outcomes.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "This cohort study investigates the association of noncigarette tobacco products with cardiovascular health outcomes and mortality."
+    },
+    {
+     "section": "Introduction",
+     "text": "Cardiovascular disease (CVD) is a major cause of morbidity and mortality worldwide, also causing substantial strain on global health care resources. , Combustible cigarette smoking is a well-established causal risk factor for CVD and is estimated to be responsible for 20% of global deaths from coronary heart disease (CHD). , , , , , Although combustible cigarette use has decreased, noncigarette tobacco product usage …"
+    },
+    {
+     "section": "Methods",
+     "text": "This cohort study was approved by the Johns Hopkins School of Medicine Institutional Review Board, which granted a waiver regarding informed consent because this study used only data previously collected under individual cohort–level IRBs. The study adhered to the Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) reporting guideline for observational studies."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc11741589",
+   "source_id": "pubmed_39823460",
+   "title": "Unhealthy behaviours associated with uncontrolled hypertension among adults in India- Insights from a national survey",
+   "organization": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11741589/",
+   "publication_date": "2025",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "hypertension"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Behaviours associated with uncontrolled hypertension among Indian adults.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Non-communicable diseases (NCDs) are governed by a cluster of unhealthy behaviours and their determinants, like tobacco and alcohol, unhealthy diet, lack of physical activity, overweight and obesity, pollution (air, water, and soil), and stress. Regulation of these unhealthy behaviours plays a crucial role in blood pressure control among individuals on hypertensive treatment, especially those suffering fr…"
+    },
+    {
+     "section": "Introduction",
+     "text": "With rapid demographic transition and increasing proportions of the ageing population, Non-Communicable Diseases (NCDs) are expected to overwhelm the global health system. They are estimated to be responsible for the maximum out-of-pocket expenditure on health. Hypertension or high blood pressure (BP) is a preeminent cause of cardiovascular diseases (CVD), which are the leading causes of NCD-related morbidity and mor…"
+    },
+    {
+     "section": "Methodology / Study setting",
+     "text": "Globally, India is the seventh largest country geographically and the second-most populous country, with over 140 crores of population. India has twenty-eight states and eight union territories (UT). The states and UTs are further divided into districts as the administrative units. Districts are divided into census enumeration blocks (CEB)/wards in urban areas and villages/taluk in rural areas."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc12862870",
+   "source_id": "pubmed_41614676",
+   "title": "Premature coronary artery disease in women: sex-specific risk factors, pathogenetic mechanisms and clinical implications",
+   "organization": "Annals of medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12862870/",
+   "publication_date": "2026-12",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "coronary_artery_disease",
+    "women_heart_health"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Premature coronary artery disease in women: sex-specific risk factors.",
+   "emergency_relevant": false,
+   "flagged_sections": [
+    "Sex-specific risk factors / Issues concurrent with pregnancy"
+   ],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Introduction: Premature coronary artery disease (PCAD) in women, defined as onset ≤65 years, accounts for 20–30% of CAD cases. The clinical implications, pathogenic processes, and sex-specific risk factors of female PCAD are summarized in this review.\nDiscussion: Women have unique patterns in the traditional metabolic risk factors of smoking, diabetes, obesity, and hypertension. Elevated triglyceride-rich lipoprotein…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Cardiovascular diseases (CVD) remain the leading cause of death worldwide. In 2019, 17.1 million deaths worldwide were attributed to CVD, which is a significant increase from 1999 [ ]. Over 9 million deaths are predicted to be attributable to coronary artery disease (CAD) by 2030 [ ]. The 2023 Report on Cardiovascular Health and Diseases in China states that CVD-related deaths account for 45% of all fatalities. There…"
+    },
+    {
+     "section": "Traditional risk elements",
+     "text": "While established risk factors such as hypertension, dyslipidaemia, diabetes mellitus and smoking affect the general population, they frequently exert a disproportionately heavier burden on young women. It has been discovered that these factors all have a substantial impact on the pathogenesis of PCAD in women, often acting as more potent risk multipliers in females than in males. It has been demonstrated that severa…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc13156729",
+   "source_id": "pubmed_41956250",
+   "title": "Dyslipidaemia and cardiovascular risk - Key considerations in South Asians",
+   "organization": "Clinical medicine (London, England)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13156729/",
+   "publication_date": "2026-07",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "south_asia"
+   ],
+   "topics": [
+    "dyslipidemia",
+    "lipoprotein_a",
+    "south_asian"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Dyslipidaemia and cardiovascular risk in South Asians.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Cardiovascular disease remains the leading global cause of mortality. It disproportionately affects South Asians, who face an approximately two-fold higher risk of atherosclerotic cardiovascular disease (CVD), with a particularly pronounced excess risk of coronary heart disease and myocardial infarction, when compared to White Caucasians. Dyslipidaemia is a major modifiable CVD risk factor, with South Asians being pr…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Cardiovascular disease (CVD) causes a quarter of all deaths in the UK and is the largest cause of mortality worldwide. Its impact extends beyond individuals to families, caregivers and economies. With the growing healthcare needs of an ageing, multimorbid population, CVD prevention is a research and policy priority. However, cardiovascular (CV) risk is not equally distributed. South Asians are 1.5 times more likely t…"
+    },
+    {
+     "section": "Cardiovascular risk in people of South Asian heritage",
+     "text": "There have been significant advances in CVD primary and secondary prevention over the last 50 years. In the UK, there has been a 30% reduction in incident atherosclerotic CVD over the last two decades, which has been attributed to improved risk factor modification. While this demonstrates the substantial benefit of preventative strategies, it is important to note differences in CVD rates by ethnicity remain.\nSouth As…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc13378420",
+   "source_id": "pubmed_42491777",
+   "title": "Implementation and Strategies to Support Adoption of the World Heart Federation Roadmap on Cardiac Rehabilitation: A Pathway to Improve Lifelong Cardiovascular Health",
+   "organization": "Global heart",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13378420/",
+   "publication_date": "2026",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "cardiac_rehabilitation",
+    "heart_disease"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "World Heart Federation roadmap on cardiac rehabilitation.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "An ageing population means more people are living longer with cardiovascular disease. As a result, health systems face sustained pressures to provide effective long-term care. Cardiac rehabilitation has evolved from group-based exercise-based programs to comprehensive secondary prevention, with a growing focus on supporting lifelong cardiovascular health. The World Heart Federation (WHF) recently published a Roadmap …"
+    },
+    {
+     "section": "Introduction",
+     "text": "Cardiovascular disease (CVD) remains the leading cause of disease burden and death worldwide, disproportionately affecting low, low-middle, and middle socio-demographic index regions ( ). Advances in diagnostics, revascularisation, medications, and interdisciplinary care ( ) have substantially improved survival after acute events. While these developments represent major progress, they have also contributed to an inc…"
+    },
+    {
+     "section": "Overview of Roadblock Solutions",
+     "text": "Five interconnected roadblocks and corresponding solutions were identified and are detailed in the published the Roadmap ( ), which reframes terminology and solutions to be grounded in unity, person-centredness, and future-focused thinking; and is designed to be adaptable across diverse contexts and resource settings (Figure 1). The five key solutions are: ( ) emphasizing focus on lifelong cardiovascular health, ( ) …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc13651774",
+   "source_id": "pubmed_42857687",
+   "title": "Are Current Lipid Guidelines Adequate for South Asian Patients? A Narrative Review",
+   "organization": "Global heart",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13651774/",
+   "publication_date": "2026",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "south_asia"
+   ],
+   "topics": [
+    "dyslipidemia",
+    "lipoprotein_a",
+    "apolipoprotein_b",
+    "south_asian"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Applicability of lipid guidelines to South Asian patients.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "South Asians, who account for nearly one quarter of the world’s population, experience a disproportionately high burden of atherosclerotic cardiovascular disease (ASCVD), often presenting 5–10 years earlier than European populations. This review evaluates whether contemporary lipid-management frameworks adequately address cardiovascular risk in South Asians. South Asians exhibit a distinct lipid phenotype characteris…"
+    },
+    {
+     "section": "1. Introduction",
+     "text": "Cardiovascular disease is the leading cause of mortality globally, yet its burden is not distributed equally. South Asians, encompassing the populations of India, Pakistan, Bangladesh, Sri Lanka, and Nepal, together with their diaspora communities across the UK, US, Canada, and Australia, comprise approximately 25% of the global population and experience atherosclerotic cardiovascular disease (ASCVD) at a rate and se…"
+    },
+    {
+     "section": "2. The South Asian Lipid Phenotype / 2.1 Atherogenic dyslipidaemia and ApoB discordance",
+     "text": "South Asians exhibit a distinct atherogenic dyslipidaemia characterised by hypertriglyceridaemia, reduced HDL-C, elevated ApoB, and an increased proportion of sdLDL particles, a pattern that persists even when LDL-C remains within the normal range (Table 1) ( ). This discordance between LDL-C and atherogenic particle burden has important clinical implications: a substantial proportion of South Asian patients present …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc13656649",
+   "source_id": "pubmed_42856082",
+   "title": "Lipoprotein(a)-dependent cardiovascular risk in different populations: are thresholds the same?",
+   "organization": "Annals of medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13656649/",
+   "publication_date": "2026-12",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "dyslipidemia",
+    "lipoprotein_a"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Whether Lp(a) risk thresholds differ between populations.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Lipoprotein(a) [Lp(a)] is a genetically determined, independent and causal risk factor for atherosclerotic cardiovascular disease (ASCVD) and aortic stenosis. Large prospective cohort studies together with Mendelian Randomization studies have established its role in cardiovascular risk which has led to the introduction of screening and the development of Lp(a)-lowering therapies. However, interpretation o…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Over the last few decades, large prospective epidemiological studies together with Mendelian randomization studies have firmly established lipoprotein(a) [Lp(a)] as a causal risk factor for atherosclerotic cardiovascular disease (ASCVD) and aortic stenosis (AS) independent of the traditional cardiovascular risk factors [ ]. Despite this, the interpretation of Lp(a) levels in clinical practice remains challenging, par…"
+    },
+    {
+     "section": "Discussion / Differences across population groups",
+     "text": "Median Lp(a) levels and the distribution of Lp(a) vary significantly across people of different ancestry [ , ]. Those of African descent have median Lp(a) levels 3–4 times that of their European counterparts [ ]. South Asians have median Lp(a) levels which fall between that of Africans and Europeans, while those of East Asian ancestry have the lowest Lp(a) levels [ ].\nThese population-level differences are primarily …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc4869344",
+   "source_id": "pubmed_27184891",
+   "title": "The relationship between Lp(a) and CVD outcomes: a systematic review",
+   "organization": "Lipids in health and disease",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4869344/",
+   "publication_date": "2016-05",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "dyslipidemia",
+    "lipoprotein_a"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Lp(a) and cardiovascular outcomes.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Electronic supplementary material: The online version of this article (doi:10.1186/s12944-016-0258-8) contains supplementary material, which is available to authorized users."
+    },
+    {
+     "section": "Background",
+     "text": "Cardiovascular disease (CVD) is a leading cause of death and disability [ , ]. Elevated levels of low-density lipoprotein cholesterol (LDL-C) are a major contributor to atherosclerosis leading to subsequent CVD events. Numerous clinical trials of lipid lowering drugs have found that reducing LDL-C levels substantially reduces the risk of CVD [ – ] suggesting a strong direct relationship between plasma LDL-C levels an…"
+    },
+    {
+     "section": "Methods",
+     "text": "To reduce the risks of bias and error, this review adhered to a pre-specified protocol and methods recommended by the Cochrane Collaboration [ ], and the Centre for Reviews and Dissemination (York, United Kingdom) [ ] which are widely regarded as ‘gold standard’ methodologies.\nThis review included prospective studies, which assessed the relationship between Lp(a) and CVD outcomes. These studies included randomised co…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc7218762",
+   "source_id": "pubmed_32489801",
+   "title": "Cardiac Rehabilitation in India: Results from the International Council of Cardiovascular Prevention and Rehabilitation's Global Audit of Cardiac Rehabilitation",
+   "organization": "Global heart",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7218762/",
+   "publication_date": "2020-04",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "cardiac_rehabilitation",
+    "heart_disease",
+    "coronary_artery_disease"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Cardiac rehabilitation availability and delivery in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background:: Cardiac rehabilitation (CR) is recommended in clinical practice guidelines for comprehensive secondary prevention. While India has a high burden of cardiovascular diseases (CVD), availability and nature of services delivered there is unknown. In this study, we undertook secondary analysis of the Indian data from the global CR audit and survey, conducted by the International Council of Cardiovascular Prev…"
+    },
+    {
+     "section": "Introduction",
+     "text": "India has a high burden of cardiovascular disease (CVD) [ ], which, given the health system, results in high costs incurred to patients [ ], with many of them being unable to afford even the basic preventive medications [ ]. Thus, there is need for cost-effective measures for controlling CVD. Cardiac rehabilitation (CR) is one such cost-effective intervention [ ].\nCR is a well-established multidisciplinary model of c…"
+    },
+    {
+     "section": "Material and Methods",
+     "text": "ICCPR, a member of the World Heart Federation, facilitated program identification for this audit. This was a cross-sectional study, details of which have been reported elsewhere [ ]. In this report, we summarize CR availability and provision in India specifically. With regard to the former, CR density (i.e. number of CR spots per incident ischemic heart disease [IHD] case annually) was computed using Global Burden of…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc7824978",
+   "source_id": "pubmed_33598387",
+   "title": "A Comparison of Lipids and apoB in Asian Indians and Americans",
+   "organization": "Global heart",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7824978/",
+   "publication_date": "2021-01",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india",
+    "united_states"
+   ],
+   "topics": [
+    "dyslipidemia",
+    "apolipoprotein_b"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Lipids and apoB in Asian Indians compared with Americans.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background and aims:: Apolipoprotein B (apoB) integrates and extends the information from the conventional measures of atherogenic cholesterol and triglyceride. To illustrate how apoB could simplify and improve the management of dyslipoproteinemia, we compared conventional lipid markers and apoB in a sample of Americans and Asian Indians.\nMethods:: Data from the US National Health and Nutrition Examination Survey (NH…"
+    },
+    {
+     "section": "Introduction",
+     "text": "The conventional lipid panel can be complex and confusing. HDL cholesterol (HDL-C) is used to estimate risk, but not thereafter, even though it is always measured and reported. Of the four proatherogenic lipid markers- total cholesterol (TC), triglycerides (TG), low-density lipoprotein cholesterol (LDL-C), non-high-density lipoprotein cholesterol (non-HDL-C)- the major guidelines have designated LDL-C to be the princ…"
+    },
+    {
+     "section": "Methods / Study setting and populations",
+     "text": "Data describing the American population were derived from the National Health and Nutrition Examination Survey (NHANES 2009-2010 & 2011-2012), which is designed to be representative of the United States non-institutionalized civilian population. Detailed methods used in NHANES are published elsewhere and are available for public access on the Internet [ ]. The measurements of apoB were compliant with the WHO-IFCC apo…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc8303989",
+   "source_id": "pubmed_34299342",
+   "title": "Cardiomyopathies: An Overview",
+   "organization": "International journal of molecular sciences",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8303989/",
+   "publication_date": "2021-07",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "cardiomyopathy"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Overview of cardiomyopathies.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Cardiomyopathies are a heterogeneous group of pathologies characterized by structural and functional alterations of the heart. Aims: The purpose of this narrative review is to focus on the most important cardiomyopathies and their epidemiology, diagnosis, and management. Methods: Clinical trials were identified by Pubmed until 30 March 2021. The search keywords were “cardiomyopathies, sudden cardiac arres…"
+    },
+    {
+     "section": "1. Introduction",
+     "text": "Cardiomyopathies are a heterogeneous group of pathologies characterized by structural and functional alterations of the heart [ ]. The recently proposed MOGE(S) nosology system embodies all of these characteristics, and describes the morphofunctional phenotype (M), organ(s) involvement (O), genetic inheritance pattern (G), etiological annotation (E), including genetic defect or underlying disease/substrate, and the f…"
+    },
+    {
+     "section": "2. Methods",
+     "text": "Clinical trials were identified by Pubmed until 30 March 2021. The search keywords were “cardiomyopathies, sudden cardiac arrest, dilated cardiomyopathy, hypertrophic cardiomyopathy, restrictive cardiomyopathy, arrhythmogenic cardiomyopathy, takotsubo syndrome”. The studies were selected and their references were reviewed for potential inclusion. Studies written in languages other than English were excluded. Three au…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc8485866",
    "source_id": "pubmed_34692388",
    "title": "Presentation, Management, and In-Hospital Outcomes of Patients with Acute Heart Failure in South India by Sex: A Secondary Analysis of a Prospective, Interrupted Time Series Study",
@@ -9488,6 +10537,93 @@
     {
      "section": "Methodology",
      "text": "A cross-sectional study was conducted to assess the HRQOL of 702 patients suffering from RF and RHD, enrolled in a population-based RF/RHD registry covering two districts of Punjab (Ropar and Mohali) and one union territory, Chandigarh. The patients were interviewed using the EQ-5D-5L, EQ-VAS and TTO tools and followed up for a period of one year. Detailed sample selection is shown in Fig 1."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc9064091",
+   "source_id": "pubmed_35503788",
+   "title": "Association of lipoprotein (a) with coronary artery disease in a South Asian population: A case-control study",
+   "organization": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9064091/",
+   "publication_date": "2022",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "south_asia"
+   ],
+   "topics": [
+    "dyslipidemia",
+    "lipoprotein_a",
+    "coronary_artery_disease"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Lp(a) and coronary artery disease in a South Asian population.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Introduction: Coronary artery disease (CAD), the leading cause of mortality worldwide, is characterised by an earlier onset and more severe disease in South Asians as compared to Western populations.\nMethods: This is an observational study on 928 individuals who attended three tertiary care centres in Kerala, India from 2014-to 2017. The demographic, anthropometric, behavioural factors and the lipoprotein (Lp(a)) and…"
+    },
+    {
+     "section": "Background",
+     "text": "Hyperlipidaemia is one of the major risk factors for ASCVD (atherosclerotic CVD), with elevated levels of low-density lipoprotein cholesterol (LDL-C) being a major contributor to subsequent CVD events [ , ]. Despite numerous clinical trials have shown that reducing LDL-C levels, substantially reduces the risk of CVD suggesting a strong causality, individuals continue to have residual CVD risk and suffer from CVD even…"
+    },
+    {
+     "section": "Methods / Setting and case definition",
+     "text": "Cases included consecutive patients admitted with an Acute Coronary Syndrome (ACS) at the Departments of Cardiology, MAGJ and Lisie hospitals, between 2014–2017. The diagnosis of ACS included an acute ST-Elevation Myocardial Infarction (STEMI), Non-ST Elevation Myocardial Infarction (NSTEMI) and Unstable Angina (UA) as per the Fourth Universal definition of myocardial infarction. Cases also included patients with doc…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc9213429",
+   "source_id": "pubmed_35729323",
+   "title": "National high prevalence, and low awareness, treatment and control of dyslipidaemia among people aged 15-69 years in Mongolia in 2019",
+   "organization": "Scientific reports",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9213429/",
+   "publication_date": "2022-06",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "dyslipidemia",
+    "cholesterol"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "National prevalence, awareness, treatment and control of dyslipidaemia in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "The aim of the study was to evaluate the prevalence, distribution and correlates of dyslipidaemia among people (15–69 years) in Mongolia. National data were analyzed from 4,895 individuals (15–69 years, median age = 35 years) that took part in the Mongolia cross-sectional STEPS survey in 2019, and had complete lipid measurements. Dyslipidaemia was defined using the guidelines of the Adult Treatment Panel III. The pre…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Dyslipidaemia constitutes one or a combination of elevated triglycerides (TG), high low-density lipoprotein cholesterol (LDL-C), low high-density lipoprotein cholesterol (HDL-C), and elevated total cholesterol (TC) , . Dyslipidaemias are associated with changes in the plasma lipid profile leading to major clinical conditions, such as cardiovascular disease (CVD), and the global burden has increased significantly over…"
+    },
+    {
+     "section": "Methods / Participants and procedures",
+     "text": "Cross-sectional national data with complete lipid measurements from the 2019 Mongolia STEPS survey were analyzed; the study response rate was 98.1% . According to STEPS survey procedures,“Socio-demographic and behavioural information was collected in Step 1. Physical measurements such as height, weight, and blood pressure were collected in Step 2. Biochemical measurements were collected to assess blood glucose and ch…"
     }
    ],
    "review_status": "pending_review"
@@ -9700,14 +10836,15 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 237,
- "emergency_relevant_sources": 12,
+ "source_count": 263,
+ "emergency_relevant_sources": 14,
  "geographies": [
   "global",
   "india",
+  "south_asia",
   "united_states"
  ],
- "india_specific_sources": 4,
+ "india_specific_sources": 20,
  "conditions": [
   "coronary_artery_disease",
   "heart_attack",
@@ -9735,12 +10872,7 @@
   "coronary_artery_disease": [
    "children_adolescents",
    "cost_access",
-   "global_guidance",
-   "prognosis_outlook",
-   "public_health_programmes",
-   "research_clinical_trials",
-   "summary_key_points",
-   "weight"
+   "summary_key_points"
   ],
   "heart_attack": [
    "children_adolescents",
@@ -9748,9 +10880,7 @@
    "cost_access",
    "diet_nutrition",
    "genetics_family_history",
-   "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "monitoring_follow_up",
    "physical_activity",
    "prognosis_outlook",
@@ -9766,14 +10896,11 @@
    "weight"
   ],
   "heart_failure": [
-   "children_adolescents",
    "cost_access",
-   "diet_nutrition",
    "genetics_family_history",
    "global_guidance",
    "health_equity",
    "medicines_information",
-   "monitoring_follow_up",
    "older_adults",
    "physical_activity",
    "pregnancy",
@@ -9796,7 +10923,6 @@
    "cost_access",
    "diet_nutrition",
    "global_guidance",
-   "india_specific_evidence",
    "physical_activity",
    "pregnancy",
    "prognosis_outlook",
@@ -9816,7 +10942,6 @@
    "diet_nutrition",
    "global_guidance",
    "how_it_develops",
-   "india_specific_evidence",
    "older_adults",
    "physical_activity",
    "pregnancy",
@@ -9825,7 +10950,6 @@
    "recovery_rehabilitation",
    "research_clinical_trials",
    "risk_assessment_tools",
-   "sex_specific",
    "sleep_stress",
    "summary_key_points",
    "tobacco_alcohol",
@@ -9837,7 +10961,6 @@
    "cost_access",
    "diet_nutrition",
    "emergency_warning_signs",
-   "global_guidance",
    "health_equity",
    "how_it_develops",
    "india_specific_evidence",
@@ -9943,9 +11066,7 @@
    "diet_nutrition",
    "emergency_warning_signs",
    "global_guidance",
-   "india_specific_evidence",
    "monitoring_follow_up",
-   "older_adults",
    "pregnancy",
    "prognosis_outlook",
    "related_conditions",
@@ -9962,15 +11083,12 @@
   "aortic_disease": [
    "causes",
    "children_adolescents",
-   "complications",
    "cost_access",
    "diet_nutrition",
    "epidemiology",
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
-   "older_adults",
    "physical_activity",
    "prognosis_outlook",
    "public_health_programmes",
@@ -9984,7 +11102,6 @@
    "sleep_stress",
    "summary_key_points",
    "tobacco_alcohol",
-   "types_classification",
    "weight",
    "when_to_see_provider"
   ],
@@ -10068,23 +11185,18 @@
   "dyslipidemia": [
    "cost_access",
    "emergency_warning_signs",
-   "epidemiology",
-   "global_guidance",
    "monitoring_follow_up",
    "physical_activity",
    "pregnancy",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
-   "related_conditions",
    "research_clinical_trials",
    "self_management",
    "sex_specific",
    "sleep_stress",
    "summary_key_points",
    "tobacco_alcohol",
-   "types_classification",
    "weight",
    "when_to_see_provider"
   ],
@@ -10098,7 +11210,6 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",
@@ -10117,7 +11228,6 @@
    "sex_specific",
    "sleep_stress",
    "summary_key_points",
-   "tests_investigations",
    "tobacco_alcohol",
    "weight",
    "when_to_see_provider"
@@ -10129,7 +11239,6 @@
    "diet_nutrition",
    "emergency_warning_signs",
    "epidemiology",
-   "global_guidance",
    "health_equity",
    "how_it_develops",
    "medicines_information",
@@ -10259,7 +11368,6 @@
    "complications",
    "cost_access",
    "definition",
-   "diagnosis",
    "diet_nutrition",
    "emergency_warning_signs",
    "epidemiology",
@@ -10289,7 +11397,6 @@
    "symptoms",
    "tests_investigations",
    "tobacco_alcohol",
-   "treatment_overview",
    "types_classification",
    "weight",
    "when_to_see_provider"
@@ -10301,6 +11408,7 @@
   "Automatic conflict notes are shown at answer time when cited sources give different figures for a similar statement (answer.evidence_notes); they are not resolved automatically."
  ],
  "questions_for_reviewer": [
+  "Phase 18: sources marked audience 'clinician' (ICMR Standard Treatment Workflows) are withheld from patient-facing retrieval. Confirm they should stay clinician-only, or name sections safe for patients.",
   "Is each passage accurate and current for general (non-personalised) health education in India?",
   "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice and needs a visible note?",
   "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",

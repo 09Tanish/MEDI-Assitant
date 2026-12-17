@@ -135,6 +135,50 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "icmr/stw/chronic_kidney_disease",
+   "source_id": "icmr_stw_chronic_kidney_disease",
+   "title": "ICMR Standard Treatment Workflow: Chronic kidney disease",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1784807344_chronickidneydisease-updated.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "chronic_kidney_disease",
+    "kidney_disease"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2026\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) CHRONIC KIDNEY DISEASE (CKD)",
+     "text": "ICD-11-GB61"
+    },
+    {
+     "section": "BP CONTROL (TARGET",
+     "text": "<120/80)\n• Restrict dietary salt to <5 g/day\n• Use any anti-HT available in local\nformulary\n• BP <90th percentile & <120/80 in\nAdolescents >13 yrs"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "medlineplus/topic/chronickidneydisease",
    "source_id": "medlineplus_topic_chronickidneydisease",
    "title": "Chronic Kidney Disease",
@@ -1555,14 +1599,14 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 38,
+ "source_count": 39,
  "emergency_relevant_sources": 0,
  "geographies": [
   "india",
   "south_asia",
   "united_states"
  ],
- "india_specific_sources": 2,
+ "india_specific_sources": 3,
  "conditions": [
   "chronic_kidney_disease",
   "kidney_stones"
@@ -1617,6 +1661,7 @@
   "Automatic conflict notes are shown at answer time when cited sources give different figures for a similar statement (answer.evidence_notes); they are not resolved automatically."
  ],
  "questions_for_reviewer": [
+  "Phase 18: sources marked audience 'clinician' (ICMR Standard Treatment Workflows) are withheld from patient-facing retrieval. Confirm they should stay clinician-only, or name sections safe for patients.",
   "Is each passage accurate and current for general (non-personalised) health education in India?",
   "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice and needs a visible note?",
   "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",

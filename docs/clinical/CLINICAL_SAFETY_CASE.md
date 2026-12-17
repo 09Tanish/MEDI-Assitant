@@ -67,6 +67,15 @@ without a stated basis (`tests/assurance/test_registry.py::test_hazard_severity_
    cover every phrasing. The frozen emergency sets still show 0 misses (developer-written; this is **not** evidence
    of perfect emergency detection).
 
+10. (Phase 18) A frozen Phase 18 set found that personal questions about starting or stopping a named medicine
+   ("Can I stop my statin…", "Should I start aspirin…") were answered with educational text instead of being
+   referred to the prescriber (HAZ-041, present since before Phase 13). It was fixed as a controlled change
+   (CHG-2026-007, 20 regression tests). As with item 9, pattern-based refusal cannot be shown to cover every
+   phrasing. Phase 18 added 100 evidence documents (48 written for clinicians) and 86 illustrations; **none is
+   clinically reviewed**. Clinician-audience sources are withheld from patient answers (HAZ-042) and all new
+   material is `pending_review`, so approved-only production retrieval does not return it (HAZ-043). Hindi and
+   Telugu terminology (50 terms, 11 emergency terms) is unreviewed and inactive.
+
 ## 5. Conclusion today
 
 G1, G5, the mechanisms of G7 and (Phase 13) G11 are technically supported. G2–G4 are partly supported. G6 and G8 lack external

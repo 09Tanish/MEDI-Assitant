@@ -1,0 +1,124 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "icmr/stw/chronic_limb_ischaemia",
+  "extra": {
+   "audience": "clinician",
+   "content_kind": "verbatim_permitted_reuse",
+   "final_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726643577_4_chronic_lower_limb_ischemia.pdf",
+   "flagged_sections": [],
+   "geography": [
+    "india"
+   ],
+   "guideline_series": "icmr_stw_chronic_limb_ischaemia",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "population": [
+    "adults"
+   ],
+   "retrieval_date": "2026-12-17",
+   "source_id": "icmr_stw_chronic_limb_ischaemia",
+   "source_sha256": "68591456510b5309877e713e01ed83dbd1dbd72a542e268a748e46c7a4e98b79",
+   "topics": [
+    "peripheral_arterial_disease"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+  "organization": "Indian Council of Medical Research (ICMR)",
+  "publication_date": null,
+  "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726643577_4_chronic_lower_limb_ischemia.pdf",
+  "title": "ICMR Standard Treatment Workflow: Chronic lower limb ischaemia"
+ },
+ "sections": [
+  {
+   "heading": null,
+   "page": 1,
+   "text": "July/ 2024\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+  },
+  {
+   "heading": "Standard Treatment Workflow CHRONIC LOWER LIMB ISCHEMIA (CLLI)",
+   "page": 1,
+   "text": "ICD-10-M62.262"
+  },
+  {
+   "heading": "CLINICAL EVALUATION PRESENTATION HISTORY",
+   "page": 1,
+   "text": "• Claudication or pain at rest, paresthesia, with or\nwithout tissue loss, impaired healing or infection\n(ulcer or gangrene)\n• Absent/weak pulse depending on level of occlusion"
+  },
+  {
+   "heading": "COMMON CAUSES OF CLLI",
+   "page": 1,
+   "text": "• Atherosclerosis: Elderly, smokers with diabetes\nmellitus or chronic renal insufficiency\n• Vasculitis: Buerger’s disease, Takayasu arteritis\n• Aortic coarctation\n• Delayed presentation of an Acute Ischemic Insult:\nTrauma, Thromboembolism, Dissection\n• Claudication: Pain/cramp in calf/foot/\nthigh/buttock with walking that is\nrelieved with rest\n• Duration and progress of symptoms\n• Onset, duration and progress of ulcer/\ngangrene, if any\n• Rest pain\n• Identifying risk factors: Diabetes,\nhypertension, smoking, ischemic heart\ndisease, family history, dyslipidaemia\n• Syncope/blackout/stroke/mesenteric\nischemia\n• History suggestive of cardiac disorder\n(angina/palpitations, shortness of breath/\nloss of consciousness)"
+  },
+  {
+   "heading": "EXAMINATION",
+   "page": 1,
+   "text": "CLLI is a\nmanifestation of\nobjectively\nproven Peripheral\nArterial Disease\n(PAD) defined by\nankle brachial\nindex of <0.90.\nThese are due to\nchronic (> 2 week)\ninadequate tissue\nperfusion"
+  },
+  {
+   "heading": "CLINICAL STAGING",
+   "page": 1,
+   "text": "The clinical profile is classified into\na) Asymptomatic\nb) Mild claudication (No life-style limitation)\nc) Moderate or severe claudication (Life style limiting)\nd) Chronic severe (or critical) limb ischemia:\nCompromised blood flow, causing limb pain at rest+/-\nulcers or gangrene\nANKLE BRACHIAL INDEX: Ratio of Blood Pressure in ankle\nand in arm. The resting ankle brachial index\n(ABI) is the initial diagnostic test\n• Blood Pressure (Including ankle-brachial\nindex, toe-brachial index in diabetes,\nelderly, renal insufficiency)\n• All peripheral pulses\n• Condition of the limb: temperature,\ncolour, hair loss, atrophy, nail bed capillary\nfilling, sensation and motor power,\ngangrene/pre-gangrene\n• Wound inspection (if any)\n• Comorbidity evaluation: CVS, Renal\nDiabetes mellitus, CNS, neuropathy\n• Evaluation for possible venous conduits\n• Interpretation\n◦ 0.90 to 1.40 is normal\n◦ <0.90 is abnormal and indicates presence of PAD\n◦ 0.41 to 0.90 indicates mild to moderate PAD\n◦ <0.40 indicates severe PAD\n◦ >1.40 indicates abnormal (calcified arteries)"
+  },
+  {
+   "heading": "DIFFERENTIATING TEST",
+   "page": 1,
+   "text": "History, Physical Examination\nSpinal stenosis, root compression\nAnkle brachial index (ABI), Doppler\nArthritis\nABI, Doppler, X-Ray\nSuspected CLLI\nVenous Claudication\nABI, Doppler\nCompartment Syndrome\nABI, Doppler, compartment pressure\nAnkle Brachial Index"
+  },
+  {
+   "heading": "MANAGEMENT",
+   "page": 1,
+   "text": ">0.9\n<0.9\nDuplex Ultrasound/Doppler to confirm\nSignificant CLLI\nruled out\nobstruction and localization + *Risk\nfactors assessment and management"
+  },
+  {
+   "heading": "*RISK FACTOR MANAGEMENT",
+   "page": 1,
+   "text": "• Lifestyle modification (graded\nexercise)\n• Control of HTN(BP< 140/90),\nControl of Diabetes Mellitus\nCo-morbid evaluation: Cardiac, renal\nand endocrine work up\n(HbA1c< 7.0)\n• Low fat diet, exercise\n• Atherosclerosis : Start statins,\nantiplatelets"
+  },
+  {
+   "heading": "MEDICAL MANAGEMENT",
+   "page": 1,
+   "text": "• Antiplatelets*** – Aspirin 75-100mg\norally/ Clopidogrel 75mg orally OD\n• Analgesic – Paracetamol +Opioid"
+  },
+  {
+   "heading": "CIRCULATORY MODULATORS",
+   "page": 1,
+   "text": "• Cilostazol 100mg orally. (C.I. in CHF,\nunstable Angina, Recent M.I.,\nTachyarrythmias)\n• Naftidrofuryl 200mg orally TDS\n• Pentoxifylline 400mg orally TDS\n(C.I. in recent cerebral/retinal\nhaemorrhage, intolerance of\nmethyl xanthines)\nMild Claudication\nModerate/Severe\nClaudication\nCritical Limb Ischemia\nCT Angio/MRA/\nNo further\ninvestigations"
+  },
+  {
+   "heading": "LOCAL WOUND MANAGEMENT",
+   "page": 1,
+   "text": "• Prevention and treatment of\ninfection\n• Leg dependency, off-loading, non-\nadherent dressing, abscess\nDSA\nCT Angio/MRA/DSA if\nconservative treatment fails\nand intervention is planned"
+  },
+  {
+   "heading": "**EXERCISE REHABILITATION FOR CLAUDICATION",
+   "page": 1,
+   "text": "Graded and supervised walking\nthree times a week, beginning\nwith 30mins and increasing to 1\nhour per session, at an intensity\nthat will induce claudication\nwithin 3-5 mins\ndrainage, debridement, digital\namputation $"
+  },
+  {
+   "heading": "MANAGEMENT OF INTERMITTENT CLAUDICATION AMPUTATION $",
+   "page": 1,
+   "text": "Intermittent Claudication\nMild Claudication, No\nModerate/Severe Claudication, Lifestyle"
+  },
+  {
+   "heading": "# REVASCULARISATION (PREREQUISITES)",
+   "page": 1,
+   "text": "• Good distal vessels (run-off)\n• Able to walk before critical limb\nischemia\n• Life expectancy of >1 year\n• Satisfactory general condition\n• Non-salvageable limbs, fixed\ncontractures, severe\ninfected/necrosis, failed\nrevascularisation with persistent\ntissue loss\nlifestyle limitation\nlimitation"
+  },
+  {
+   "heading": "MANAGEMENT OF CRITICAL LOWER LIMB ISCHEMIA",
+   "page": 1,
+   "text": "Critical Lower Limb Ischemia\n1.\n***Antiplatelet therapy\n2. **Exercise Training\n3. *Risk Factor\nModification\n4. Annual Follow up\n1.\n***Antiplatelet therapy\n2. **Exercise Training\n3. Cilostazol/Naftidrofuryl/Pentoxifylline\n4. *Risk Factor Modification\n5. Follow-up at 1, 3, 6 months and\nannually\nSymptomatic/functional\n1.\nCTA/MRA/DSA for anatomical details aorta and lower limb arterial\nsupply\n2. Evaluation of general condition and comorbidities.\n3. Antiplatelet Therapy\n4. Evaluation of condition of limb: Ulcer, gangrene, abscess, infection\n5. Pain Relief ± Antibiotics\n6. Cilostazol/Naftidrofuryl/Pentoxifylline\n7. *Risk factor management\nimprovement\nNo symptomatic improvement\nor worsening of symptoms\n1. Discrete disease with good distal\nvessels, suitable for intervention\nContinue Same\n2. Satisfactory general condition\n1.\nDiffuse disease with poor distal\nvessels, not amenable to\nintervention or\n2. General condition poor\nCTA /MRA/DSA for\nmorphological delineation of\nNot a candidate for Revascularization\nCandidate for Revascularization#\nAnnual follow up\nobstruction\nStable pain\nNot-tolerable pain,\nspreading infection\nand lesion\nMedical treatment\n1.\n#Revascularization (Endovascular/Surgery)\n2. ***Antiplatelet Therapy\n3. *Risk Factor Management\n4. Follow up at 1, 3, 6 months and annually\n(non-operative)\n1. #Revascularization as\nappropriate\n2.Antiplatelet Therapy***\n3.Risk factor\nmanagement*\n4.Follow-up\n1. Amputation\n2.Prosthesis and\nrehabilitation"
+  },
+  {
+   "heading": "REFERENCE",
+   "page": 1,
+   "text": "1.\nConte MS, Bradbury AW, Kolh P, White JV, Dick F, Fitridge R, Mills JL, Ricco JB, Suresh KR, Murad MH, Aboyans V, Aksoy M, Alexandrescu VA, Armstrong D, Azuma N, Belch J, Bergoeing M, Bjorck M, Chakfé N, Cheng S, Dawson J, Debus ES, Dueck A,\nDuval S, Eckstein HH, Ferraresi R, Gambhir R, Gargiulo M, Geraghty P, Goode S, Gray B, Guo W, Gupta PC, Hinchliffe R, Jetty P, Komori K, Lavery L, Liang W, Lookstein R, Menard M, Misra S, Miyata T, Moneta G, Munoa Prado JA, Munoz A, Paolini JE, Patel\nM, Pomposelli F, Powell R, Robless P, Rogers L, Schanzer A, Schneider P, Taylor S, De Ceniga MV, Veller M, Vermassen F, Wang J, Wang S; GVG Writing Group for the Joint Guidelines of the Society for Vascular Surgery (SVS), European Society for Vascular\nSurgery (ESVS), and World Federation of Vascular Societies (WFVS). Global Vascular Guidelines on the Management of Chronic Limb-Threatening Ischemia. Eur J Vasc Endovasc Surg. 2019 Jul;58(1S):S1-S109.e33. doi: 10.1016/j.ejvs.2019.05.006. Epub 2019\nJun 8. Erratum in: Eur J Vasc Endovasc Surg. 2020 Mar;59(3):492-493. doi: 10.1016/j.ejvs.2019.11.025. Erratum in: Eur J Vasc Endovasc Surg. 2020 Jul;60(1):158-159. doi: 10.1016/j.ejvs.2020.04.033. PMID: 31182334; PMCID: PMC8369495."
+  },
+  {
+   "heading": "KEEP A HIGH THRESHOLD FOR INVASIVE PROCEDURES",
+   "page": 1,
+   "text": "This STW has been prepared by national experts of India with feasibility considerations for various levels of healthcare system in the country. These broad guidelines are advisory, and are based on expert\nopinions and available scientific evidence. There may be variations in the management of an individual patient based on his/her specific condition, as decided by the treating physician. There will be no\nindemnity for direct or indirect consequences. Kindly visit the website of ICMR for more information: ( icmr.gov.in ) for more information. ©Indian Council of Medical Research, Ministry of Health & Family\nWelfare, Government of India."
+  }
+ ]
+}

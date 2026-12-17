@@ -1,4 +1,4 @@
-# Indian medical evidence (PR 8B)
+# Indian medical evidence (PR 8B; Phase 18 update)
 
 Status: acquired research evidence, **pending clinical review**. No statement here is a recommendation for an
 individual. Population figures describe the people who were studied, not anyone's personal risk, and answers
@@ -74,3 +74,27 @@ All are full-text CC BY articles from PubMed Central (licence checked at acquisi
 * Several studies are 10 or more years old (e.g. SEEK 2013, the AP rural SCD cohort 2011). Answers citing a
   source published in 2015 or earlier carry an "older source" note.
 * No Lp(a) data for South Asians under a reusable licence was found.
+
+
+## Phase 18 update (2026-12-17, §9)
+
+The blockers recorded above for ICMR and MoHFW were resolved for Phase 18:
+* `www.icmr.gov.in` and `nhm.gov.in` are reachable.
+* Their published terms permit reproduction free of charge, accurately and with prominent acknowledgement
+  (`reuse_permitted`, with the permission basis recorded per source).
+* [LEGAL] Confirm that the terms cover PDFs marked "© ICMR/DHR, MoHFW".
+
+| Wanted | Phase 18 result |
+|---|---|
+| ICMR guidelines | **Acquired 47 documents:** 37 Standard Treatment Workflows (cardiology, diabetes and endocrine, renal, neurology, respiratory, mental health, musculoskeletal, oncology, haematology, hepatology), ICMR T2DM 2018 and T1DM guidelines, INOSA 2014, and 7 cancer consensus documents. Gastric cancer consensus blocked (over 16 MB) |
+| MoHFW / NHM NP-NCD | **Acquired** NP-NCD training modules for medical officers and programme managers (section-scoped). RBSK diabetes-in-children module blocked (over 16 MB) |
+| NCDC | `ncdc.mohfw.gov.in` returns 403 to automated access; not bypassed |
+| CSI, RSSDI, IAP | csi.org.in 406; rssdi.in and iapindia.org reachable, but no guideline full text with a reuse permission was found. Not acquired |
+| Indian / South Asian research (PMC CC BY) | Acquired: national dyslipidaemia prevalence and control, uncontrolled hypertension, stroke burden trends 1990–2021, cardiac rehabilitation in India, Lp(a) and CAD in South Asians, lipids and apoB in Asian Indians, PCE performance in South Asians, South Asian AF phenotypes, smokeless tobacco and chronic disease, South Asian fat distribution |
+
+**Applicability.** International guidance is not applied automatically to Indian patients:
+* Indian and international thresholds that differ are queued for clinician review, never resolved automatically
+  (`EVIDENCE_LIFECYCLE.md` §5).
+* ICMR STWs are clinician documents and are withheld from patient-facing answers.
+
+`india_specific_evidence` coverage rose from 14 to **43** of 88 conditions.

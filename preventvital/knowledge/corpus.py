@@ -17,6 +17,8 @@ Acquisition methods
   who_summary        an ORIGINAL summary written for this project from a WHO page (WHO text is not stored);
                      every number in the summary must occur in the page fetched at acquisition time
   pubmed_metadata    bibliographic record only (title, journal, date, identifiers); no abstract or text is stored
+  pdf_document       (Phase 18) one allowlisted PDF whose publisher's terms permit reproduction (Indian government
+                     ICMR/NHM documents) or that is public domain; text is split at the document's printed headings
 
 Licensing policy (docs/research/EVIDENCE_REGISTER.md):
   full text is stored only for US federal public-domain works (NLM/MedlinePlus, CDC, NCI) and CC BY articles;
@@ -36,7 +38,15 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
-from .acquisition import AcquisitionError, canonical_json, corpus_document, extract_html, fetch
+from .acquisition import (
+    PDF_MAX_BYTES,
+    AcquisitionError,
+    canonical_json,
+    corpus_document,
+    extract_html,
+    fetch,
+    pdf_heading_sections,
+)
 from .documents import INSTRUCTION_PATTERNS, normalize_text
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -69,8 +79,17 @@ CATEGORIES = (
     "population_health",
 )
 POPULATIONS = ("general", "adults", "children", "older_adults", "pregnancy", "women", "men")
-METHODS = ("medlineplus_topic", "html_page", "pmc_oa", "who_summary", "pubmed_metadata", "blocked")
-LICENSING = ("public_domain", "cc_by", "summary_only", "metadata_only", "blocked_licence", "blocked_access")
+METHODS = ("medlineplus_topic", "html_page", "pmc_oa", "who_summary", "pubmed_metadata", "blocked", "pdf_document")
+LICENSING = (
+    "public_domain",
+    "cc_by",
+    "summary_only",
+    "metadata_only",
+    "blocked_licence",
+    "blocked_access",
+    "reuse_permitted",  # Phase 18: publisher terms permit reproduction with acknowledgement (permission_basis)
+)
+AUDIENCES = ("patient", "clinician", "public_health", "research")
 REUSABLE_PMC_LICENCES = {"CC BY", "CC0"}
 # Imported files may never carry review or approval identity: only the clinician review endpoint sets it.
 FORBIDDEN_MANIFEST_KEYS = {
@@ -108,7 +127,9 @@ class SourceRecord(BaseModel):
 
     source_id: str = Field(min_length=3, max_length=80)
     doc_key: str | None = Field(default=None, max_length=120)
-    method: Literal["medlineplus_topic", "html_page", "pmc_oa", "who_summary", "pubmed_metadata", "blocked"]
+    method: Literal[
+        "medlineplus_topic", "html_page", "pmc_oa", "who_summary", "pubmed_metadata", "blocked", "pdf_document"
+    ]
     title: str = Field(min_length=3, max_length=300)
     organization: str = Field(min_length=2, max_length=120)
     authors: list[str] = Field(default_factory=list, max_length=12)
@@ -130,7 +151,8 @@ class SourceRecord(BaseModel):
     limitations: list[str] = Field(default_factory=list, max_length=10)
     copyright_status: str = Field(max_length=200)
     licensing_status: Literal[
-        "public_domain", "cc_by", "summary_only", "metadata_only", "blocked_licence", "blocked_access"
+        "public_domain", "cc_by", "summary_only", "metadata_only", "blocked_licence", "blocked_access",
+        "reuse_permitted",
     ]
     license: str = Field(max_length=120)  # the short licence string stored on the registry document
     root: list[str | None] | None = None  # html_page: [tag, id-or-class substring]
@@ -140,6 +162,14 @@ class SourceRecord(BaseModel):
     lead_heading: str | None = Field(default=None, max_length=120)
     summary_sections: list[SummarySection] = Field(default_factory=list, max_length=12)
     blocked_reason: str | None = Field(default=None, max_length=300)
+    # Phase 18 (optional; omitted from corpus files when unset)
+    audience: Literal["patient", "clinician", "public_health", "research"] | None = None
+    permission_basis: str | None = Field(default=None, max_length=400)  # terms page URL + the reuse wording relied on
+    guideline_series: str | None = Field(default=None, max_length=80)  # e.g. "icmr_stw_hypertension"
+    supersedes: list[str] = Field(default_factory=list, max_length=6)  # source_ids this record replaces
+    # "section": a multi-condition document (e.g. a national NCD manual); a section counts towards a condition's
+    # coverage only if it names that condition (profiles.py), so one manual cannot fill every condition's grid.
+    condition_scope: Literal["document", "section"] | None = None
 
     @model_validator(mode="before")
     @classmethod
@@ -195,7 +225,7 @@ class SourceRecord(BaseModel):
 
     @model_validator(mode="after")
     def _consistent(self):
-        stores_text = self.method in ("medlineplus_topic", "html_page", "pmc_oa", "who_summary")
+        stores_text = self.method in ("medlineplus_topic", "html_page", "pmc_oa", "who_summary", "pdf_document")
         if stores_text and not (self.doc_key and self.url):
             raise ValueError("acquired sources need doc_key and url")
         if self.method == "pmc_oa" and not self.pmcid:
@@ -213,13 +243,20 @@ class SourceRecord(BaseModel):
             "who_summary": {"summary_only"},
             "pubmed_metadata": {"metadata_only", "blocked_licence"},
             "blocked": {"blocked_access", "blocked_licence"},
+            "pdf_document": {"public_domain", "reuse_permitted"},
         }[self.method]
         if self.licensing_status not in expected:
             raise ValueError(f"{self.method} sources must have licensing_status in {sorted(expected)}")
+        if self.licensing_status == "reuse_permitted" and not self.permission_basis:
+            raise ValueError("reuse_permitted sources must record the permission_basis they rely on")
+        if self.source_id in self.supersedes:
+            raise ValueError("a source cannot supersede itself")
         return self
 
     @property
     def content_kind(self) -> str:
+        if self.licensing_status == "reuse_permitted":
+            return "verbatim_permitted_reuse"
         return {"who_summary": "original_summary", "pmc_oa": "open_access_full_text"}.get(
             self.method, "verbatim_public_domain"
         )
@@ -486,7 +523,17 @@ def _who_summary(rec: SourceRecord) -> tuple[list[dict], object, dict]:
     return sections, f, {"page_date": _page_date(source_text), "summary_numbers_verified": True}
 
 
+def _pdf_document(rec: SourceRecord) -> tuple[list[dict], object, dict]:
+    f = fetch(rec.url, expect="pdf", max_bytes=PDF_MAX_BYTES)
+    sections = pdf_heading_sections(f.data, drop_headings=tuple(rec.drop_headings))
+    pages = max((s["page"] or 0 for s in sections), default=0)
+    if rec.lead_heading and sections and sections[0]["heading"] is None:
+        sections = [{**sections[0], "heading": rec.lead_heading}] + sections[1:]
+    return sections, f, {"pdf_pages": pages}
+
+
 _METHODS = {
+    "pdf_document": _pdf_document,
     "medlineplus_topic": _medlineplus_topic,
     "html_page": _html_page,
     "pmc_oa": _pmc_oa,
@@ -543,6 +590,11 @@ def acquire(
                 "population": rec.population,
                 "geography": rec.geography,
                 "content_kind": rec.content_kind,
+                "audience": rec.audience,
+                "permission_basis": rec.permission_basis,
+                "guideline_series": rec.guideline_series,
+                "supersedes": rec.supersedes,
+                "condition_scope": rec.condition_scope,
             }
             prev = log.get(rec.source_id, {})
             doc = corpus_document(source, sections, fetched, retrieved=prev.get("retrieval_date", today))
@@ -580,6 +632,7 @@ def acquire(
                         "publisher",
                         "summary_numbers_verified",
                         "tables_removed",
+                        "pdf_pages",
                     )
                 },
             }

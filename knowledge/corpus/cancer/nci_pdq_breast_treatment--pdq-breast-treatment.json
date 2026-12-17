@@ -1,0 +1,84 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "nci/pdq-breast-treatment",
+  "extra": {
+   "audience": "patient",
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.cancer.gov/types/breast/treatment",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "women"
+   ],
+   "retrieval_date": "2026-12-17",
+   "source_id": "nci_pdq_breast_treatment",
+   "source_sha256": "044bbe5135691835a620c6bb4533f8b75b53e2d2b510be73074243f7871c2902",
+   "topics": [
+    "breast_cancer"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+  "organization": "National Cancer Institute (NIH)",
+  "publication_date": null,
+  "source_url": "https://www.cancer.gov/types/breast/treatment",
+  "title": "Treatment for Breast Cancer"
+ },
+ "sections": [
+  {
+   "heading": "Breast Cancer Treatment",
+   "text": "Different types of treatment are available for breast cancer. You and your cancer care team will work together to decide your treatment plan, which may include more than one type of treatment.\nYour treatment options may include both local and systemic treatments. Local treatments, such as surgery and radiation, are directed at the area with cancer and not the whole body. Systemic treatments, such as chemotherapy, are drugs that can reach cancer cells throughout the body.\nThere are different treatment approaches for each type and stage of breast cancer. To learn more about treatment for specific types and stages of breast cancer, review What kind of treatment will I receive? below.\nConsulte Tratamiento del cáncer de mama (seno) para obtener información sobre el tratamiento del cáncer de mama en español."
+  },
+  {
+   "heading": "Surgery for Breast Cancer",
+   "text": "Learn about surgery to treat breast cancer and access more information about lumpectomy and mastectomy, the two main types of surgery used."
+  },
+  {
+   "heading": "Radiation for Breast Cancer",
+   "text": "You may receive radiation therapy as part of your breast cancer treatment. Learn about the types of radiation therapy and possible side effects."
+  },
+  {
+   "heading": "Chemotherapy for Breast Cancer",
+   "text": "Not everyone with breast cancer will get chemotherapy. Learn about who gets chemo and why and find a list of drugs that may be prescribed."
+  },
+  {
+   "heading": "Hormone Therapy for Breast Cancer",
+   "text": "Hormone therapy helps lower the risk of recurrence of certain types of breast cancer. Learn about types of hormone therapy, common side effects, and more."
+  },
+  {
+   "heading": "Immunotherapy for Breast Cancer",
+   "text": "Immunotherapy may be used to treat triple-negative breast cancer. Learn about immunotherapy, when it is given, and common side effects."
+  },
+  {
+   "heading": "Targeted Therapy for Breast Cancer",
+   "text": "Targeted therapy is a treatment for certain types of breast cancer. Learn about types of targeted therapy, common side effects, and more."
+  },
+  {
+   "heading": "Breast Cancer Treatment by Stage",
+   "text": "The stage of breast cancer is an important factor in determining which type of treatment may work best for you. Learn more about treatment options for breast cancer by stage."
+  },
+  {
+   "heading": "Breast Cancer During Pregnancy",
+   "text": "Learn about breast cancer during pregnancy, including challenges in detection and options for treatment in women who are pregnant or breastfeeding."
+  },
+  {
+   "heading": "Ductal Carcinoma in Situ (DCIS)",
+   "text": "DCIS is diagnosed when abnormal cells are found in the milk ducts of the breast. Learn more about DCIS, including treatment options and prognosis."
+  },
+  {
+   "heading": "Inflammatory Breast Cancer Treatment",
+   "text": "Inflammatory breast cancer treatments may include surgery, radiation therapy, chemotherapy, and more. Learn about the different ways inflammatory breast cancer can be treated."
+  },
+  {
+   "heading": "Triple-Negative Breast Cancer Treatment",
+   "text": "Triple-negative breast cancer treatments may include surgery, chemotherapy, and more. Learn about the different ways triple-negative breast cancer can be treated."
+  },
+  {
+   "heading": "Paget Disease of the Breast",
+   "text": "Paget disease of the breast involves the nipple and areola. Learn about symptoms, diagnosis, and treatment of this rare type of breast cancer."
+  }
+ ]
+}

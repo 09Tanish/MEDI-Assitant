@@ -23,6 +23,7 @@ The laboratory catalogue (PR 2) and interpretation rules (PR 4) are unchanged. R
 <!-- sources: biomarkers -->
 | Source | Organisation | Date | Type | Geography | Population | Licence status | Acquisition |
 |---|---|---|---|---|---|---|---|
+| [ICMR Standard Treatment Workflow: Approach to hyponatraemia](https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567243_approach_to_hyponatremia.pdf) | Indian Council of Medical Research (ICMR) | — | standard_treatment_workflow | india | adults | reuse_permitted | acquired |
 | [Fourth Universal Definition of Myocardial Infarction (2018)](https://pubmed.ncbi.nlm.nih.gov/30153967/) | Journal of the American College of Cardiology | 2018-10-30 | consensus_statement | global | adults | metadata_only | metadata_only |
 | [ALT Blood Test](https://medlineplus.gov/lab-tests/alt-blood-test/) | MedlinePlus (US National Library of Medicine) | — | patient_education_test_information | united_states | general | public_domain | acquired |
 | [ANA (Antinuclear Antibody) Test](https://medlineplus.gov/lab-tests/ana-antinuclear-antibody-test/) | MedlinePlus (US National Library of Medicine) | — | patient_education_test_information | united_states | general | public_domain | acquired |

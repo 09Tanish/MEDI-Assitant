@@ -7,6 +7,7 @@ import { BookOpenText, ExternalLink, Phone, Search, Siren } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
 import { EmptyState, ErrorState, Page, PageHeader, Panel } from "@/components/page"
 import { MediBotBlocks } from "@/components/vita/MediBotBlocks"
+import { MedicalIllustration, illustrationFor } from "@/components/health/MedicalIllustration"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -127,6 +128,9 @@ function TopicDetail({ id }: { id: string }) {
   return (
     <div className="flex flex-col gap-3">
       <h3 className="text-lg font-semibold">{t.name}</h3>
+      {/* Phase 18 §19: educational topics map to governed illustrations by condition id. Unreviewed images follow the
+          release policy in MedicalIllustration (hidden in production, labelled in research builds). */}
+      {illustrationFor(id) && <MedicalIllustration id={illustrationFor(id)!} size="sm" className="sm:max-w-xs" />}
       {t.applicability_note && <p className="text-sm text-muted-foreground">{t.applicability_note}</p>}
       <p className="text-sm">What the sources cover: {c.complete ?? 0} of {total} aspects covered, {c.partial ?? 0} partly,
         {" "}{c.missing ?? 0} missing.</p>

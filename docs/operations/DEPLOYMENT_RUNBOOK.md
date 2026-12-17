@@ -52,8 +52,8 @@ by the operator in Render's dashboard; they were not checked against a live acco
    at final verification: this step previously listed `MEDIBOT_SECRET_KEY` as operator-entered.)
 2. Store copies of the data keys and the backup key **outside Render** (two people, separate places). Losing the
    data keys makes every stored report unreadable; there is no recovery.
-3. Deploy. The entrypoint runs migrations to revision `0012`, then starts gunicorn.
-4. Check: `curl https://<host>/api/ready` returns `{"status":"ready"}` with `database.revision` `0012`,
+3. Deploy. The entrypoint runs migrations to revision `0013` (Phase 18; `0012` at Phase 13), then starts gunicorn.
+4. Check: `curl https://<host>/api/ready` returns `{"status":"ready"}` with `database.revision` `0013`,
    `encryption` `ok`, `report_storage` `ok`.
 5. Check headers: `curl -I https://<host>/overview` shows `Strict-Transport-Security`, `Content-Security-Policy`
    (no `unsafe-inline` scripts), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`.

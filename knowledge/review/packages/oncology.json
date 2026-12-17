@@ -179,6 +179,431 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "icmr/guideline/consensus_breast_cancer",
+   "source_id": "icmr_consensus_breast_cancer",
+   "title": "ICMR consensus document for the management of breast cancer",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Breast_Cancer.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "breast_cancer"
+   ],
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Breast Cancer",
+     "text": "Indian Council of Medical Research,"
+    },
+    {
+     "section": "Ansari Nagar, New Delhi – 110029",
+     "text": "2016\nDisclaimer\nThis consensus document represents the current thinking of experts on the topic based on available\nevidence. This has been developed by national experts in the field and does not in any way bind a\nclinician to follow this guideline. One can use an alternate mode of therapy based on discussions with\nthe patient and institution, national or international guidelines. The mention of pharmaceutical drugs f…"
+    },
+    {
+     "section": "Foreword",
+     "text": "I am glad to write this foreword for consensus document for management\nof breast cancers. The ICMR had constituted sub-committees to prepare consensus\ndocument for management of various cancer sites. This document is the result of the\nhard work of various experts across the country working in the area of oncology.\nThis consensus document on management of breast cancers summarizes the\nmodalities of treatment including…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/guideline/consensus_buccal_mucosa_cancer",
+   "source_id": "icmr_consensus_buccal_mucosa_cancer",
+   "title": "ICMR consensus document for the management of buccal mucosa cancer",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Buccal%20Mucosa%20Cancer%20final%20pdf%209.6.14.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "oral_cancer"
+   ],
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Ansari Nagar, New Delhi – 110029",
+     "text": "2014\nDisclaimer\nThis consensus document represents the current thinking of experts on the topic based on available\nevidence. This has been developed by national experts in the field and does not in any way bind a\nclinician to follow this guideline. One can use an alternate mode of therapy based on discussions with\nthe patient and institution, national or international guidelines. The mention of pharmaceutical drugs f…"
+    },
+    {
+     "section": "Foreword",
+     "text": "I am glad to write this foreword for Consensus document for Management of\nBuccal Mucosa Cancer. The ICMR had constituted sub-committee to prepare this\ndocument for management of various cancer sites. This document is the result\nof the hard work of various experts across the country working in the area of\noncology.\nThis consensus document on management of Buccal Mucosa cancers\nsummarizes the modalities of treatment in…"
+    },
+    {
+     "section": "Message",
+     "text": "I take this opportunity to thank Indian Council of Medical Research and all\nthe expert members of the subcommittees for having faith in me and considering\nme as Chairperson of ICMR Task Force project on Guidelines for Management of\nCancer.\nThe Task Force on Management of Cancers has been constituted to plan\nvarious research projects. Two sub-committees were constituted initially to review\nthe literature on management…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/guideline/consensus_cervical_cancer",
+   "source_id": "icmr_consensus_cervical_cancer",
+   "title": "ICMR consensus document for the management of cancer cervix",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Consensus%20Document%20for%20The%20Management%20of%20Cancer%20Cervix_0.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "cervical_cancer"
+   ],
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "emergency_relevant": false,
+   "flagged_sections": [
+    "BIOMARKERS AND CERVICAL CANCER"
+   ],
+   "passages": [
+    {
+     "section": "Cancer Cervix",
+     "text": "Indian Council of Medical Research,"
+    },
+    {
+     "section": "Ansari Nagar, New Delhi – 110029",
+     "text": "2016\nDisclaimer\nThis consensus document represents the current thinking of experts on the topic based on available\nevidence. This has been developed by national experts in the field and does not in any way bind\na clinician to follow this guideline. One can use an alternate mode of therapy based on discussions\nwith the patient and institution, national or international guidelines. The mention of pharmaceutical\ndrugs f…"
+    },
+    {
+     "section": "Foreword",
+     "text": "I am glad to write this foreword for consensus document for management of\ncancer cervix. The ICMR had constituted sub-committees to prepare consensus\ndocument for management of various cancer sites. This document is the result\nof the hard work of various experts across the country working in the area of\noncology.\nThis consensus document on management of cervix cancer summarizes\nthe modalities of treatment including t…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/guideline/consensus_colorectal_cancer",
+   "source_id": "icmr_consensus_colorectal_cancer",
+   "title": "ICMR consensus document for the management of colorectal cancer",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Colorectal%20Cancer_0.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "colorectal_cancer"
+   ],
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Coordinated by Division of Non Communicable Diseases",
+     "text": "Indian Council of Medical Research,"
+    },
+    {
+     "section": "Ansari Nagar, New Delhi – 110029",
+     "text": "2014\nDisclaimer\nThis consensus document represents the current thinking of experts on the topic based on available\nevidence. This has been developed by national experts in the field and does not in any way bind a\nclinician to follow this guideline. One can use an alternate mode of therapy based on discussions with\nthe patient and institution, national or international guidelines. The mention of pharmaceutical drugs f…"
+    },
+    {
+     "section": "Foreword",
+     "text": "I am glad to write this foreword for Consensus document for Management of\nColorectal Cancer. The ICMR had constituted sub-committee to prepare this\ndocument for management of various cancer sites. This document is the result\nof the hard work of various experts across the country working in the area of\noncology.\nThis Consensus Document on Management of Colorectal Cancer summarizes\nthe modalities of treatment including…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/guideline/consensus_multiple_myeloma",
+   "source_id": "icmr_consensus_multiple_myeloma",
+   "title": "ICMR consensus document for the management of multiple myeloma",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Multiple%20Myeloma_0.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "multiple_myeloma"
+   ],
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Multiple Myeloma",
+     "text": "Indian Council of Medical Research,"
+    },
+    {
+     "section": "Ansari Nagar, New Delhi – 110029",
+     "text": "2017\nDisclaimer\nThis consensus statement represents the ICMR’s current thinking on the topic based on available\nevidence. This has been developed by national experts in the field and does not in any way bind\na clinician to follow this guideline verbatim. The physician can use an alternate mode of therapy\nbased on the discussions with the patient and with reference to institution, national or international\nguidelines.…"
+    },
+    {
+     "section": "Foreword",
+     "text": "I am glad to write this foreword for Consensus Document for Management of\nMultiple Myeloma. The ICMR had constituted sub-committees to prepare consensus\ndocument for management of various cancer sites. This document is the result of the\nhard work of various experts across the country working in the area of oncology.\nThis consensus document on management of multiple myeloma summarizes\nthe modalities of treatment inclu…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/guideline/consensus_oesophageal_cancer",
+   "source_id": "icmr_consensus_oesophageal_cancer",
+   "title": "ICMR consensus document for the management of oesophageal cancer (2014)",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Esophagus%20final%20ICMR2014_0.pdf",
+   "publication_date": "2014",
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "esophageal_cancer"
+   ],
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Esophageal Cancer",
+     "text": "Indian Council of Medical Research,"
+    },
+    {
+     "section": "Ansari Nagar, New Delhi – 110029",
+     "text": "2017\nDisclaimer\nThis consensus document represents the current thinking of experts on the topic based on available\nevidence. This has been developed by national experts in the field and does not in any way bind\na clinician to follow this guideline. One can use an alternate mode of therapy based on discussions\nwith the patient and institution, national or international guidelines. The mention of pharmaceutical\ndrugs f…"
+    },
+    {
+     "section": "Foreword",
+     "text": "I am glad to write this foreword for Consensus Document for Management\nof Esophageal Cancer. The ICMR had constituted sub-committees to prepare\nconsensus document for management of various cancer sites. This document is the\nresult of the hard work of various experts across the country working in the area of\noncology.\nThis consensus document on management of esophageal cancers summarizes\nthe modalities of treatment in…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/guideline/consensus_prostate_cancer",
+   "source_id": "icmr_consensus_prostate_cancer",
+   "title": "ICMR consensus document for the management of prostate cancer",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Prostate_Cancer_Consensus_Doc.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "men"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "prostate_cancer"
+   ],
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "of Prostate Cancer",
+     "text": "Prepared as an outcome of ICMR’s Subcommittee on Prostate Cancer"
+    },
+    {
+     "section": "Division of Non Communicable Diseases",
+     "text": "Indian Council of Medical Research,\nNew Delhi – 110029\n2023\nDisclaimer\nThis consensus document represents the current thinking of experts on the topic based on available evidence.\nThis document has been developed by national experts in the field and does not in any way bind a clinician\nto follow this guideline verbatim. One can use an alternative mode of therapy on the basis of discussions with\nthe patient and instit…"
+    },
+    {
+     "section": "Foreword",
+     "text": "I am glad to write this foreword for Consensus Document for Management of\nProstate Cancer. The ICMR had constituted sub-committees to prepare consensus\ndocument for management of various cancer sites with a focus on patient\nmanagement specifically in Indian context. This document is the result of inputs\ngiven by various experts across the country working in the area of oncology.\nProstate cancer features amongst the t…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/breast_cancer",
+   "source_id": "icmr_stw_breast_cancer",
+   "title": "ICMR Standard Treatment Workflow: Breast cancer",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568905_breast_cancer.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "breast_cancer"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2020\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) for BREAST CANCER",
+     "text": "ICD-10-C 50"
+    },
+    {
+     "section": "SIGNS",
+     "text": "A Breast changes"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/lung_cancer",
+   "source_id": "icmr_stw_lung_cancer",
+   "title": "ICMR Standard Treatment Workflow: Lung cancer",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568902_lung_cancer.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "lung_cancer"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2020\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) LUNG CANCER",
+     "text": "ICD-10-C34.90"
+    },
+    {
+     "section": "IMPORTANT ASSESSMENT PARAMETERS PRESENTATION INITIAL EVALUATION",
+     "text": "Pulmonary\nClinical examination:\n• Cough\n• Chest pain\nfunction\nCXR\n• Palpable lymph nodes\n• Chest wall tenderness\n• Hemoptysis\n• Hoarseness\nSputum cytology\n• Skeletal tenderness\nAge and\ncomorbidities\n• Pleural effusion\n• Breathlessness\n• Non resolving pneumonia"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/oral_cancer",
+   "source_id": "icmr_stw_oral_cancer",
+   "title": "ICMR Standard Treatment Workflow: Lip and oral cavity cancer",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568903_lip_and_oral_cancer.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "oral_cancer"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2020\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) LIP AND ORAL CANCER",
+     "text": "ICD-10-C 06.9\nNon healing ulcer/ sore in\nthe mouth especially in a\ntobacco chewer or smoker\nScreening can detect OPMD and invasive\ncancer early and improve outcome.\nTreatment of oral cancer is ideally delivered\nby a multidisciplinary team(MDT)\nNeck mass"
+    },
+    {
+     "section": "EVALUATION",
+     "text": "Difficulty in opening\nmouth"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "medlineplus/topic/bladdercancer",
    "source_id": "medlineplus_topic_bladdercancer",
    "title": "Bladder Cancer",
@@ -1372,6 +1797,1016 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "nci/pdq-bladder-treatment",
+   "source_id": "nci_pdq_bladder_treatment",
+   "title": "Bladder Cancer Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/bladder/treatment",
+   "publication_date": "2024-09-12",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "bladder_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Bladder Cancer Treatment",
+     "text": "Different types of treatment are available for bladder cancer. You and your cancer care team will work together to decide your treatment plan, which may include more than one type of treatment. Many factors will be considered, such as the stage and grade of the cancer, your overall health, and your preferences. Your plan will include information about your cancer, the goals of treatment, your treatment options and th…"
+    },
+    {
+     "section": "Surgery",
+     "text": "Surgery is the main treatment for bladder cancer. The type of surgery depends on where the cancer is located. Other treatments may be given in addition to surgery:\nTreatment given before surgery is called preoperative therapy or neoadjuvant therapy. Chemotherapy may be given before surgery to shrink the tumor and reduce the amount of tissue that needs to be removed during surgery.\nTreatment given after surgery, to lo…"
+    },
+    {
+     "section": "Radiation therapy",
+     "text": "Radiation therapy uses high-energy x-rays or other types of radiation to kill cancer cells or keep them from growing. Bladder cancer is sometimes treated with external beam radiation therapy. This type of radiation therapy uses a machine outside the body to send radiation toward the area of the body with cancer. Radiation therapy may be given alone or with other types of treatment, such as chemotherapy.\nLearn more ab…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-breast-causes-risk-factors-prevention",
+   "source_id": "nci_pdq_breast_causes_risk_factors_prevention",
+   "title": "Breast Cancer Prevention",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/breast/causes-risk-factors/prevention",
+   "publication_date": "2025-12-02",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "breast_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Breast Cancer Prevention",
+     "text": "Anything that lowers your chance of getting a disease is called a protective factor. Nothing can guarantee you won’t get breast cancer, but there are several protective factors that can reduce your risk."
+    },
+    {
+     "section": "Protective factors that lower the risk of breast cancer",
+     "text": "Some protective factors involve avoiding factors that are known to increase your risk of breast cancer. Examples of these protective factors include reducing or eliminating alcohol consumption and maintaining a healthy weight. Other protective factors that have been shown to lower the risk of breast cancer include:\nBeing physically active.\nHaving an early pregnancy. Women who have a full-term pregnancy before age 20 …"
+    },
+    {
+     "section": "Risk reduction strategies for people at high risk of breast cancer",
+     "text": "Several risk reduction strategies are available for people who have an increased risk of breast cancer. Talk with your doctor to learn more about your personal risk and whether any of these strategies might be appropriate for you. Learn about how doctors assess breast cancer risk in the section Understanding your risk of breast cancer in Breast Cancer Causes and Risk Factors.\nRisk-reducing medications are drugs or ot…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-breast-treatment",
+   "source_id": "nci_pdq_breast_treatment",
+   "title": "Treatment for Breast Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/breast/treatment",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "breast_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Breast Cancer Treatment",
+     "text": "Different types of treatment are available for breast cancer. You and your cancer care team will work together to decide your treatment plan, which may include more than one type of treatment.\nYour treatment options may include both local and systemic treatments. Local treatments, such as surgery and radiation, are directed at the area with cancer and not the whole body. Systemic treatments, such as chemotherapy, are…"
+    },
+    {
+     "section": "Surgery for Breast Cancer",
+     "text": "Learn about surgery to treat breast cancer and access more information about lumpectomy and mastectomy, the two main types of surgery used."
+    },
+    {
+     "section": "Radiation for Breast Cancer",
+     "text": "You may receive radiation therapy as part of your breast cancer treatment. Learn about the types of radiation therapy and possible side effects."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-cervical-causes-risk-prevention",
+   "source_id": "nci_pdq_cervical_causes_risk_prevention",
+   "title": "Cervical Cancer Causes, Risk Factors, and Prevention",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/cervical/causes-risk-prevention",
+   "publication_date": "2024-08-02",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cervical_cancer",
+    "hpv"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "HPV infection causes cervical cancer",
+     "text": "Long-lasting (persistent) infection with high-risk types of human papillomavirus (HPV) causes virtually all cervical cancers. Two high-risk types, HPV 16 and HPV 18, cause 70% of cervical cancers worldwide.\nNearly all people who are sexually active will become infected with HPV at some point in their lives. Most HPV infections go away on their own within a year or two as the immune system controls the infection. Thes…"
+    },
+    {
+     "section": "DES exposure is a rare cause of cervical cancer",
+     "text": "Being exposed to a drug called diethylstilbestrol (DES) in the womb is an independent risk factor for a type of cervical cancer called clear cell adenocarcinoma. Between 1940 and 1971, DES was given to some pregnant women in the United States to prevent miscarriage (premature birth of a fetus that cannot survive) and early labor. Women whose mothers took DES while pregnant have an increased risk of cervical cell abno…"
+    },
+    {
+     "section": "Cervical cancer is preventable",
+     "text": "Cervical cancer is highly preventable and highly curable if caught early. Nearly all cervical cancers could be prevented by HPV vaccination, routine cervical cancer screening, and appropriate follow-up treatment when needed.\nHPV vaccination is a safe and effective way to help prevent cervical cancer. Gardasil 9 is the FDA-approved vaccine for females and males aged 9 to 45 in the United States. Gardasil 9 is approved…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-cervical-treatment",
+   "source_id": "nci_pdq_cervical_treatment",
+   "title": "Cervical Cancer Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/cervical/treatment",
+   "publication_date": "2025-04-03",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cervical_cancer",
+    "hpv"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Cervical Cancer Treatment",
+     "text": "Different types of treatment are available for cervical cancer. You and your cancer care team will work together to decide your treatment plan, which may include more than one type of treatment. Many factors will be considered, such as the stage of the cancer, your overall health, and your preferences. Your treatment plan will include information about your cancer, the goals of treatment, the treatment options and po…"
+    },
+    {
+     "section": "Surgery",
+     "text": "Surgery (also called an operation) is sometimes used to treat cervical cancer. The type of surgery depends on where the cancer is located. Learn more about Surgery to Treat Cancer.\nThe following surgical procedures may be used:\nCold knife conization uses a scalpel to remove a cone-shaped piece of tissue from the cervix and cervical canal. Sometimes all the cancer can be removed during this procedure. Cold knife coniz…"
+    },
+    {
+     "section": "Radiation therapy",
+     "text": "Radiation therapy uses high-energy x-rays or other types of radiation to kill cancer cells or keep them from growing by damaging their DNA. The two main types of radiation therapy are external radiation therapy and internal radiation therapy (also called brachytherapy).\nBoth external and internal radiation therapy are used to treat cervical cancer and may also be used as palliative therapy to relieve symptoms and imp…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-colorectal-patient-colon-treatment-pdq",
+   "source_id": "nci_pdq_colorectal_patient_colon_treatment_pdq",
+   "title": "Colon Cancer Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/colorectal/patient/colon-treatment-pdq",
+   "publication_date": "2025-05-16",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "colorectal_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "General Information About Colon Cancer",
+     "text": "Go to Health Professional Version"
+    },
+    {
+     "section": "Key Points",
+     "text": "Colon cancer is a type of cancer that forms in the tissues of the colon.\nHealth history affects the risk of developing colon cancer.\nSigns of colon cancer include blood in the stool or a change in bowel habits.\nTests that examine the colon and rectum are used to diagnose colon cancer.\nAfter colon cancer has been diagnosed, imaging tests are done to find out if cancer cells have spread within the colon or to other par…"
+    },
+    {
+     "section": "Colon cancer is a type of cancer that forms in the tissues of the colon.",
+     "text": "The colon is part of the body's digestive system. The digestive system takes in nutrients (vitamins, minerals, carbohydrates, fats, proteins, and water) from foods and helps pass waste material out of the body. The digestive system is made up of the esophagus, stomach, and the small and large intestines. The colon (large bowel) is the main part of the large intestine and is about 5 feet long. Together, the rectum and…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-colorectal-patient-colorectal-prevention-pdq",
+   "source_id": "nci_pdq_colorectal_patient_colorectal_prevention_pdq",
+   "title": "Colorectal Cancer Prevention",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/colorectal/patient/colorectal-prevention-pdq",
+   "publication_date": "2025-05-02",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "colorectal_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is Prevention?",
+     "text": "Go to Health Professional Version\nCancer prevention is action taken to lower the chance of getting cancer. By preventing cancer, the number of new cases of cancer in a group or population is lowered. Hopefully, this will lower the number of deaths caused by cancer.\nTo prevent new cancers from starting, scientists look at risk factors and protective factors. Anything that increases your chance of developing cancer is …"
+    },
+    {
+     "section": "Key Points",
+     "text": "Colorectal cancer is a disease in which malignant (cancer) cells form in the tissues of the colon or the rectum.\nColorectal cancer is the second leading cause of death from cancer in the United States."
+    },
+    {
+     "section": "Colorectal cancer is a disease in which malignant (cancer) cells form in the tissues of the colon or the rectum.",
+     "text": "The colon is part of the body's digestive system. The digestive system removes and processes nutrients (vitamins, minerals, carbohydrates, fats, proteins, and water) from foods and helps pass waste material out of the body. The digestive system is made up of the mouth, throat, esophagus, stomach, and the small and large intestines. The colon (large bowel) is the first part of the large intestine and is about 5 feet l…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-esophageal-treatment",
+   "source_id": "nci_pdq_esophageal_treatment",
+   "title": "Treatment: Esophageal Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/esophageal/treatment",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "esophageal_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Esophageal Cancer Treatment",
+     "text": "Different types of treatment are available for patients with esophageal cancer. Some treatments are standard (the currently used treatment), and some are being tested in clinical trials. A treatment clinical trial is a research study meant to help improve current treatments or obtain information on new treatments for patients with cancer. When clinical trials show that a new treatment is better than the standard trea…"
+    },
+    {
+     "section": "Surgery",
+     "text": "Surgery is the most common treatment for cancer of the esophagus. Part of the esophagus may be removed in an operation called an esophagectomy.\nThe doctor will connect the remaining healthy part of the esophagus to the stomach so the patient can still swallow. A plastic tube or part of the intestine may be used to make the connection. Lymph nodes near the esophagus may also be removed and viewed under a microscope to…"
+    },
+    {
+     "section": "Radiation therapy",
+     "text": "Radiation therapy is a cancer treatment that uses high-energy x-rays or other types of radiation to kill cancer cells or keep them from growing. There are two types of radiation therapy:\nExternal radiation therapy uses a machine outside the body to send radiation toward the area of the body with cancer.\nInternal radiation therapy uses a radioactive substance sealed in needles, seeds, wires, or catheters that are plac…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-head-and-neck-patient-adult-lip-mouth-treatment-pdq",
+   "source_id": "nci_pdq_head_and_neck_patient_adult_lip_mouth_treatment_pdq",
+   "title": "Lip and Oral Cavity Cancer Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/head-and-neck/patient/adult/lip-mouth-treatment-pdq",
+   "publication_date": "2025-05-16",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "oral_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "General Information About Lip and Oral Cavity Cancer",
+     "text": "Go to Health Professional Version"
+    },
+    {
+     "section": "Key Points",
+     "text": "Lip and oral cavity cancer is a disease that starts in lips or mouth.\nTobacco and alcohol use can affect the risk of lip and oral cavity cancer.\nSigns of lip and oral cavity cancer include a sore or lump on the lips or in the mouth.\nTests that examine the mouth and throat are used to diagnose and stage lip and oral cavity cancer.\nSome people decide to get a second opinion.\nCertain factors affect prognosis (chance of …"
+    },
+    {
+     "section": "Lip and oral cavity cancer is a disease that starts in lips or mouth.",
+     "text": "The oral cavity refers to the mouth. It includes:\nthe front two thirds of the tongue\nthe gingiva (gums)\nthe buccal mucosa (the lining of the inside of the cheeks)\nthe floor (bottom) of the mouth under the tongue\nthe hard palate (the roof of the mouth)\nthe retromolar trigone (the small area behind the wisdom teeth)\nMost lip and oral cavity cancers start in squamous cells, the thin, flat cells lining the inside of the …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-head-and-neck-patient-oral-prevention-pdq",
+   "source_id": "nci_pdq_head_and_neck_patient_oral_prevention_pdq",
+   "title": "Oral Cavity, Oropharynx, Hypopharynx, & Larynx Cancer Prevention",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/head-and-neck/patient/oral-prevention-pdq",
+   "publication_date": "2024-11-08",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "oral_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is prevention?",
+     "text": "Go to Health Professional Version\nCancer prevention is action taken to lower the chance of getting cancer. By preventing cancer, the number of new cases of cancer in a group or population is lowered. Hopefully, this will lower the number of deaths caused by cancer.\nTo prevent new cancers from starting, scientists look at risk factors and protective factors. Anything that increases your chance of developing cancer is …"
+    },
+    {
+     "section": "General Information About Oral Cavity, Oropharyngeal, Hypopharyngeal, and Laryngeal Cancers",
+     "text": "Oral cavity, pharyngeal, and laryngeal cancers usually form in the squamous cells (thin, flat cells lining the inside of the oral cavity, pharynx, and larynx).\nOral cavity cancer forms in any of these tissues of the oral cavity:\nThe lips.\nThe front two thirds of the tongue.\nThe gingiva (gums).\nThe buccal mucosa (the lining of the inside of the cheeks).\nThe floor (bottom) of the mouth under the tongue.\nThe hard palate…"
+    },
+    {
+     "section": "Key Points",
+     "text": "Avoiding risk factors and increasing protective factors may help prevent cancer.\nThe following are risk factors for oral cavity, oropharyngeal, hypopharyngeal, and laryngeal cancers:\nTobacco use\nAlcohol use\nTobacco and alcohol use\nBetel quid chewing\nPersonal history of head and neck cancer\nThe following is a risk factor for oral cavity cancer and oropharyngeal cancer:\nHuman papillomavirus (HPV) infection\nThe followin…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-kidney-patient-kidney-treatment-pdq",
+   "source_id": "nci_pdq_kidney_patient_kidney_treatment_pdq",
+   "title": "Renal Cell Cancer Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/kidney/patient/kidney-treatment-pdq",
+   "publication_date": "2025-05-12",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "kidney_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "General Information About Renal Cell Cancer",
+     "text": "Go to Health Professional Version"
+    },
+    {
+     "section": "Key Points",
+     "text": "Renal cell cancer is a type of cancer that forms in tubules of the kidney.\nSmoking and misuse of certain pain medicines can affect the risk of renal cell cancer.\nSigns of renal cell cancer include blood in the urine and a lump in the abdomen.\nTests that examine the abdomen and kidneys are used to diagnose renal cell cancer.\nAfter renal cell cancer has been diagnosed, tests are done to find out if cancer cells have sp…"
+    },
+    {
+     "section": "Renal cell cancer is a type of cancer that forms in tubules of the kidney.",
+     "text": "Renal cell cancer (also called renal cell adenocarcinoma) is a disease in which cancer cells are found in the lining of tubules (very small tubes) in the kidney. It is the most common type of kidney cancer in adults. There are two kidneys, one on each side of the backbone, above the waist. Tiny tubules in the kidneys filter and clean the blood. They take out waste products and make urine. The urine passes from each k…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-leukemia-patient-adult-aml-treatment-pdq",
+   "source_id": "nci_pdq_leukemia_patient_adult_aml_treatment_pdq",
+   "title": "Acute Myeloid Leukemia Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/leukemia/patient/adult-aml-treatment-pdq",
+   "publication_date": "2025-05-16",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "leukemia"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "General Information About Acute Myeloid Leukemia",
+     "text": "Go to Health Professional Version"
+    },
+    {
+     "section": "Key Points",
+     "text": "Adult acute myeloid leukemia (AML) is a type of cancer in which the bone marrow makes a large number of abnormal blood cells.\nLeukemia may affect red blood cells, white blood cells, and platelets.\nThere are different subtypes of AML.\nSmoking, previous chemotherapy treatment, and exposure to radiation may increase the risk of AML.\nSigns and symptoms of AML include fever, feeling tired, and easy bruising or bleeding.\nT…"
+    },
+    {
+     "section": "Adult acute myeloid leukemia (AML) is a type of cancer in which the bone marrow makes a large number of abnormal blood cells.",
+     "text": "AML is a cancer of the blood and bone marrow. It is the most common type of acute leukemia in adults. This type of cancer usually gets worse quickly if it is not treated. AML is also called acute myelogenous leukemia and acute nonlymphocytic leukemia."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-liver-what-is-liver-cancer-treatment",
+   "source_id": "nci_pdq_liver_what_is_liver_cancer_treatment",
+   "title": "Liver Cancer Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/liver/what-is-liver-cancer/treatment",
+   "publication_date": "2025-05-08",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "liver_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Liver Cancer Treatment",
+     "text": "There are different types of treatment for people with liver cancer. Some treatments are standard (the currently used treatment), and some are being tested in clinical trials."
+    },
+    {
+     "section": "Types of treatment",
+     "text": "Surveillance is used for lesions smaller than 1 centimeter found during screening. Follow-up every 3 months is common. Surveillance is closely watching a person's condition but not giving any treatment unless there are changes in test results that show the condition is getting worse. During active surveillance, certain exams and tests are done on a regular schedule.\nA partial hepatectomy (surgery to remove the part o…"
+    },
+    {
+     "section": "Treatment of localized liver cancer",
+     "text": "Treatment of localized liver cancer may include:\nsurveillance for lesions smaller than 1 centimeter\npartial hepatectomy (surgery to remove the part of the liver where cancer is found)\nliver transplant\nablation of the tumor using:\nradiofrequency ablation\nmicrowave therapy\npercutaneous ethanol injection\ncryoablation\nradiation therapy"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-lung-patient-lung-prevention-pdq",
+   "source_id": "nci_pdq_lung_patient_lung_prevention_pdq",
+   "title": "Lung Cancer Prevention",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/lung/patient/lung-prevention-pdq",
+   "publication_date": "2025-03-11",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "lung_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What Is Prevention?",
+     "text": "Go to Health Professional Version\nCancer prevention is action taken to lower the chance of getting cancer. By preventing cancer, the number of new cases of cancer in a group or population is lowered. Hopefully, this will lower the number of deaths caused by cancer.\nTo prevent new cancers from starting, scientists look at risk factors and protective factors. Anything that increases your chance of developing cancer is …"
+    },
+    {
+     "section": "Key Points",
+     "text": "Lung cancer is a disease in which malignant (cancer) cells form in the tissues of the lung.\nLung cancer is the leading cause of cancer death in both men and women."
+    },
+    {
+     "section": "Lung cancer is a disease in which malignant (cancer) cells form in the tissues of the lung.",
+     "text": "The lungs are a pair of cone-shaped breathing organs in the chest. The lungs bring oxygen into the body as you breathe in. They release carbon dioxide, a waste product of the body's cells, as you breathe out. Each lung has sections called lobes. The left lung has two lobes. The right lung is slightly larger, and has three lobes. A thin membrane called the pleura surrounds the lungs. Two tubes called bronchi lead from…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-lung-patient-non-small-cell-lung-treatment-pdq",
+   "source_id": "nci_pdq_lung_patient_non_small_cell_lung_treatment_pdq",
+   "title": "Non-Small Cell Lung Cancer Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/lung/patient/non-small-cell-lung-treatment-pdq",
+   "publication_date": "2026-10-15",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "lung_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "General Information About Non-Small Cell Lung Cancer",
+     "text": "Go to Health Professional Version"
+    },
+    {
+     "section": "Key Points",
+     "text": "Non-small cell lung cancer is a type of cancer that forms in the tissues of the lung.\nThere are several types of non-small cell lung cancer.\nSmoking is the major risk factor for non-small cell lung cancer.\nSigns and symptoms of non-small cell lung cancer include coughing and shortness of breath.\nTests that examine the lungs are used to diagnose and stage non-small cell lung cancer.\nIf lung cancer is suspected, you wi…"
+    },
+    {
+     "section": "Non-small cell lung cancer is a type of cancer that forms in the tissues of the lung.",
+     "text": "The lungs are a pair of cone-shaped breathing organs in the chest. The lungs bring oxygen into the body as you breathe in. They release carbon dioxide, a waste product of the body's cells, as you breathe out. Each lung has sections called lobes. The left lung has two lobes. The right lung is slightly larger and has three lobes. Two tubes called bronchi lead from the trachea (windpipe) to the right and left lungs. Lun…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-lymphoma-patient-adult-hodgkin-treatment-pdq",
+   "source_id": "nci_pdq_lymphoma_patient_adult_hodgkin_treatment_pdq",
+   "title": "Hodgkin Lymphoma Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/lymphoma/patient/adult-hodgkin-treatment-pdq",
+   "publication_date": "2026-10-15",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "lymphoma"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "General Information About Hodgkin Lymphoma",
+     "text": "Go to Health Professional Version"
+    },
+    {
+     "section": "Key Points",
+     "text": "Hodgkin lymphoma is a disease in which malignant (cancer) cells form in the lymph system.\nThe two main types of Hodgkin lymphoma are classic and nodular lymphocyte-predominant.\nBeing in early or late adulthood, being male, past Epstein-Barr infection, and a family history of Hodgkin lymphoma can increase the risk of Hodgkin lymphoma.\nSigns and symptoms of Hodgkin lymphoma include swollen lymph nodes, fever, drenching…"
+    },
+    {
+     "section": "Hodgkin lymphoma is a disease in which malignant (cancer) cells form in the lymph system.",
+     "text": "Hodgkin lymphoma is a type of cancer that develops in the lymph system. The lymph system is part of the immune system. It helps protect the body from infection and disease.\nThe lymph system is made up of:\nLymph: Colorless, watery fluid that travels through the lymph vessels and carries T and B lymphocytes. Lymphocytes are a type of white blood cell.\nLymph vessels: A network of thin tubes that collect lymph from diffe…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-myeloma-patient-myeloma-treatment-pdq",
+   "source_id": "nci_pdq_myeloma_patient_myeloma_treatment_pdq",
+   "title": "Plasma Cell Neoplasms (Including Multiple Myeloma) Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/myeloma/patient/myeloma-treatment-pdq",
+   "publication_date": "2023-11-17",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "multiple_myeloma"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "General Information About Plasma Cell Neoplasms",
+     "text": "Go to Health Professional Version"
+    },
+    {
+     "section": "Key Points",
+     "text": "Plasma cell neoplasms are diseases in which the body makes too many plasma cells.\nPlasma cell neoplasms can be benign (not cancer) or malignant (cancer).\nThere are several types of plasma cell neoplasms.\nMonoclonal gammopathy of undetermined significance (MGUS)\nPlasmacytoma\nMultiple myeloma\nMultiple myeloma and other plasma cell neoplasms may cause a condition called amyloidosis.\nAge can affect the risk of plasma cel…"
+    },
+    {
+     "section": "Plasma cell neoplasms are diseases in which the body makes too many plasma cells.",
+     "text": "Plasma cells develop from B lymphocytes (B cells), a type of white blood cell that is made in the bone marrow. Normally, when bacteria or viruses enter the body, some of the B cells will change into plasma cells. The plasma cells make antibodies to fight bacteria and viruses, to stop infection and disease.\nPlasma cell neoplasms are diseases in which abnormal plasma cells form tumors in the bones or soft tissues of th…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-ovarian-treatment",
+   "source_id": "nci_pdq_ovarian_treatment",
+   "title": "Treatment for Ovarian Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/ovarian/treatment",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "ovarian_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Ovarian Cancer Treatment",
+     "text": "Different types of treatments are available for the different types of ovarian cancer. You and your cancer care team will work together to decide your treatment plan, which may include more than one type of treatment. Many factors will be considered, such as the stage of the cancer, your overall health, and your preferences. Your plan will include information about your cancer, the goals of treatment, your treatment …"
+    },
+    {
+     "section": "Surgery",
+     "text": "Surgery is a common treatment for ovarian cancer. Surgery to remove all visible ovarian cancer from the abdomen is sometimes called debulking or cytoreductive surgery. Surgery is often the first step in treating any ovarian cancer because collecting cancer cells during surgery is also used to diagnose and stage the cancer. Learn more at Ovarian Cancer Diagnosis.\nDifferent types of surgery for ovarian cancer may inclu…"
+    },
+    {
+     "section": "Chemotherapy",
+     "text": "Chemotherapy (also called chemo) uses drugs to stop the growth of cancer cells, either by killing the cells or by stopping them from dividing. Chemo may be combined with other treatments, such as targeted therapy.\nChemotherapy for ovarian cancer is usually systemic, meaning it circulates in the body, either injected into a vein or given by mouth and absorbed into the circulation. When given this way, the drugs enter …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-pancreatic-treatment",
+   "source_id": "nci_pdq_pancreatic_treatment",
+   "title": "Treatment: Pancreatic Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/pancreatic/treatment",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "pancreatic_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Pancreatic Cancer Treatment",
+     "text": "Different types of treatment are available for pancreatic cancer. You and your cancer care team will work together to decide your treatment plan, which commonly includes more than one type of treatment. Many factors will be considered, such as the stage of the cancer, your overall health, and your preferences. Your plan will include information about the cancer, the goals of treatment, your treatment options and poss…"
+    },
+    {
+     "section": "Chemotherapy",
+     "text": "Chemotherapy (also called chemo) uses drugs to stop the growth of cancer cells. Chemo either kills the cells or stops them from dividing. It may be combined with other treatments, such as radiation therapy or targeted therapy. If chemo and radiation are given at the same time, it’s called chemoradiation.\nChemotherapy for pancreatic cancer is usually systemic, meaning it is injected into a vein or given by mouth. When…"
+    },
+    {
+     "section": "Surgery",
+     "text": "When surgery can completely remove the tumor, you have the best chance of long-term survival. But pancreatic cancer is often diagnosed at an advanced stage when complete removal is not possible and surgery is not an option. Sometimes, imaging shows the tumor can be removed, but once the operation begins, the surgeon sees that removal is not possible and stops the procedure. Even if the tumor is completely removed, th…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-prostate-patient-prostate-treatment-pdq",
+   "source_id": "nci_pdq_prostate_patient_prostate_treatment_pdq",
+   "title": "Prostate Cancer Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/prostate/patient/prostate-treatment-pdq",
+   "publication_date": "2024-12-20",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "men"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "prostate_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "General Information About Prostate Cancer",
+     "text": "Go to Health Professional Version"
+    },
+    {
+     "section": "Key Points",
+     "text": "Prostate cancer is a type of cancer that forms in the tissues of the prostate.\nSigns of prostate cancer include a weak flow of urine or frequent urination.\nTests that examine the prostate and blood are used to diagnose prostate cancer.\nA biopsy is done to diagnose prostate cancer and find out the grade of the cancer (Gleason score).\nCertain factors affect prognosis (chance of recovery) and treatment options."
+    },
+    {
+     "section": "Prostate cancer is a type of cancer that forms in the tissues of the prostate.",
+     "text": "The prostate is a gland in the male reproductive system. It lies just below the bladder (the organ that collects and empties urine) and in front of the rectum (the lower part of the intestine). It is about the size of a walnut and surrounds part of the urethra (the tube that empties urine from the bladder). The prostate gland makes fluid that is part of the semen.\nProstate cancer is most common in older men. In the U…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-skin-patient-melanoma-treatment-pdq",
+   "source_id": "nci_pdq_skin_patient_melanoma_treatment_pdq",
+   "title": "Melanoma Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/skin/patient/melanoma-treatment-pdq",
+   "publication_date": "2025-05-16",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "skin_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "General Information About Melanoma",
+     "text": "Go to Health Professional Version"
+    },
+    {
+     "section": "Key Points",
+     "text": "Melanoma is a disease in which malignant (cancer) cells form in melanocytes (cells that color the skin).\nThere are different types of cancer that start in the skin.\nMelanoma can occur anywhere on the skin.\nUnusual moles, exposure to sunlight, and health history can affect the risk of melanoma.\nSigns of melanoma include a change in the way a mole or pigmented area looks.\nTests that examine the skin are used to diagnos…"
+    },
+    {
+     "section": "Melanoma is a disease in which malignant (cancer) cells form in melanocytes (cells that color the skin).",
+     "text": "The skin is the body's largest organ. It protects against heat, sunlight, injury, and infection. Skin also helps control body temperature and stores water, fat, and vitamin D. The skin has several layers, but the two main layers are the epidermis (upper or outer layer) and the dermis (lower or inner layer). Skin cancer begins in the epidermis, which is made up of three kinds of cells:\nSquamous cells: Thin, flat cells…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-stomach-treatment",
+   "source_id": "nci_pdq_stomach_treatment",
+   "title": "Treatment of Stomach Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/stomach/treatment",
+   "publication_date": "2025-04-10",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "stomach_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Stomach Cancer Treatment",
+     "text": "Different types of treatments are available for stomach cancer. You and your cancer care team will work together to decide your treatment plan, which may include more than one type of treatment. Many factors will be considered, such as the stage of the cancer, your overall health, and your preferences. Your plan will include information about your cancer, the goals of treatment, your treatment options and the possibl…"
+    },
+    {
+     "section": "Endoscopic mucosal resection",
+     "text": "Endoscopic mucosal resection is a procedure that uses an endoscope to remove carcinoma in situ and early-stage cancer from the lining of the digestive tract. An endoscope is a thin, tube-like instrument with a light and a lens and tools to remove tissue."
+    },
+    {
+     "section": "Surgery",
+     "text": "Surgery is a common treatment for stomach cancer. The type of surgery depends on where the cancer is located.\nOther treatments may be given in addition to surgery:\nTreatment given before surgery is called preoperative therapy or neoadjuvant therapy. Chemotherapy may be given before surgery to shrink the tumor and reduce the amount of tissue that needs to be removed during surgery. Chemoradiation given before surgery,…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-thyroid-treatment",
+   "source_id": "nci_pdq_thyroid_treatment",
+   "title": "Treatment: Thyroid Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/thyroid/treatment",
+   "publication_date": "2025-02-12",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "thyroid_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Thyroid Cancer Treatment",
+     "text": "Different types of treatment are available for patients with thyroid cancer. Some treatments are standard (the currently used treatment), and some are being tested in clinical trials. A treatment clinical trial is a research study meant to help improve current treatments or obtain information on new treatments for patients with cancer. When clinical trials show that a new treatment is better than the standard treatme…"
+    },
+    {
+     "section": "Treatment options for thyroid cancer",
+     "text": "The following types of treatment are used:"
+    },
+    {
+     "section": "Surgery",
+     "text": "Surgery is the most common treatment for thyroid cancer. One of the following procedures may be used:\nLobectomy: Removal of the lobe in which thyroid cancer is found. Lymph nodes near the cancer may also be removed and checked under a microscope for signs of cancer.\nNear-total thyroidectomy: Removal of all but a very small part of the thyroid. Lymph nodes near the cancer may also be removed and checked under a micros…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nci/pdq-uterine-endometrial-treatment",
+   "source_id": "nci_pdq_uterine_endometrial_treatment",
+   "title": "Treatment Endometrial Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/uterine/endometrial/treatment",
+   "publication_date": "2020-11-13",
+   "retrieval_date": "2026-12-17",
+   "licence": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "uterine_cancer"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Endometrial Cancer Treatment",
+     "text": "Different types of treatments are available for endometrial cancer You and your cancer care team will work together to decide your treatment plan, which may include more than one type of treatment. Many factors will be considered, such as the stage of the cancer, your overall health, and your preferences. Your plan will include information about your cancer, the goals of treatment, your treatment options and the poss…"
+    },
+    {
+     "section": "Treatment options for endometrial cancer",
+     "text": "The following types of treatment are used:"
+    },
+    {
+     "section": "Surgery",
+     "text": "Surgery (removing the cancer in an operation) is the most common treatment for endometrial cancer. The following surgical procedures may be used:\nTotal hysterectomy: Surgery to remove the uterus, including the cervix. If the uterus and cervix are taken out through the vagina, the operation is called a vaginal hysterectomy. If the uterus and cervix are taken out through a large incision (cut) in the abdomen, the opera…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "nci/types-breast-screening",
    "source_id": "nci_types_breast_screening",
    "title": "Screening for Breast Cancer",
@@ -1999,14 +3434,14 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 49,
+ "source_count": 83,
  "emergency_relevant_sources": 0,
  "geographies": [
   "global",
   "india",
   "united_states"
  ],
- "india_specific_sources": 3,
+ "india_specific_sources": 13,
  "conditions": [
   "breast_cancer",
   "cervical_cancer",
@@ -2034,16 +3469,13 @@
    "diet_nutrition",
    "emergency_warning_signs",
    "health_equity",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "physical_activity",
    "pregnancy",
-   "procedures_devices",
    "prognosis_outlook",
    "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "self_management",
    "sex_specific",
@@ -2061,13 +3493,9 @@
    "emergency_warning_signs",
    "genetics_family_history",
    "health_equity",
-   "india_specific_evidence",
    "medicines_information",
-   "monitoring_follow_up",
-   "older_adults",
    "physical_activity",
    "pregnancy",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
@@ -2077,7 +3505,6 @@
    "sex_specific",
    "sleep_stress",
    "tobacco_alcohol",
-   "types_classification",
    "weight",
    "when_to_see_provider"
   ],
@@ -2087,30 +3514,19 @@
    "complications",
    "cost_access",
    "diet_nutrition",
-   "emergency_warning_signs",
    "epidemiology",
    "genetics_family_history",
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
-   "monitoring_follow_up",
-   "older_adults",
    "physical_activity",
    "pregnancy",
-   "prevention",
-   "procedures_devices",
-   "prognosis_outlook",
-   "public_health_programmes",
-   "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "self_management",
    "sex_specific",
    "sleep_stress",
-   "tobacco_alcohol",
    "weight",
    "when_to_see_provider"
   ],
@@ -2118,25 +3534,17 @@
    "causes",
    "children_adolescents",
    "complications",
-   "diet_nutrition",
    "emergency_warning_signs",
    "epidemiology",
-   "genetics_family_history",
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
-   "monitoring_follow_up",
    "older_adults",
    "physical_activity",
    "pregnancy",
-   "procedures_devices",
-   "prognosis_outlook",
    "public_health_programmes",
-   "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "self_management",
    "sex_specific",
@@ -2149,26 +3557,16 @@
    "diet_nutrition",
    "emergency_warning_signs",
    "epidemiology",
-   "genetics_family_history",
    "global_guidance",
    "health_equity",
-   "india_specific_evidence",
-   "medicines_information",
-   "monitoring_follow_up",
-   "older_adults",
    "physical_activity",
    "pregnancy",
-   "procedures_devices",
-   "prognosis_outlook",
    "public_health_programmes",
-   "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "self_management",
    "sex_specific",
    "sleep_stress",
-   "tobacco_alcohol",
    "weight",
    "when_to_see_provider"
   ],
@@ -2182,18 +3580,11 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
-   "older_adults",
-   "physical_activity",
    "pregnancy",
    "prevention",
-   "procedures_devices",
-   "prognosis_outlook",
    "public_health_programmes",
-   "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "self_management",
    "sleep_stress",
@@ -2215,17 +3606,14 @@
    "how_it_develops",
    "india_specific_evidence",
    "medicines_information",
-   "monitoring_follow_up",
    "older_adults",
    "physical_activity",
    "pregnancy",
    "prevention",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "screening",
    "self_management",
@@ -2233,9 +3621,7 @@
    "sleep_stress",
    "summary_key_points",
    "symptoms",
-   "tests_investigations",
    "tobacco_alcohol",
-   "treatment_overview",
    "types_classification",
    "weight",
    "when_to_see_provider"
@@ -2274,8 +3660,6 @@
    "symptoms",
    "tests_investigations",
    "tobacco_alcohol",
-   "treatment_overview",
-   "types_classification",
    "weight",
    "when_to_see_provider"
   ],
@@ -2285,7 +3669,6 @@
    "complications",
    "cost_access",
    "definition",
-   "diagnosis",
    "diet_nutrition",
    "emergency_warning_signs",
    "epidemiology",
@@ -2293,19 +3676,14 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
-   "monitoring_follow_up",
-   "older_adults",
    "physical_activity",
    "pregnancy",
    "prevention",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "risk_factors",
    "screening",
@@ -2316,7 +3694,6 @@
    "symptoms",
    "tests_investigations",
    "tobacco_alcohol",
-   "treatment_overview",
    "types_classification",
    "weight",
    "when_to_see_provider"
@@ -2326,7 +3703,6 @@
    "children_adolescents",
    "complications",
    "cost_access",
-   "diagnosis",
    "diet_nutrition",
    "emergency_warning_signs",
    "epidemiology",
@@ -2335,22 +3711,16 @@
    "health_equity",
    "india_specific_evidence",
    "medicines_information",
-   "monitoring_follow_up",
    "older_adults",
    "physical_activity",
    "pregnancy",
-   "procedures_devices",
-   "prognosis_outlook",
    "public_health_programmes",
-   "recovery_rehabilitation",
    "related_conditions",
    "risk_assessment_tools",
    "self_management",
    "sex_specific",
    "sleep_stress",
-   "symptoms",
    "tobacco_alcohol",
-   "treatment_overview",
    "weight",
    "when_to_see_provider"
   ],
@@ -2365,17 +3735,14 @@
    "health_equity",
    "india_specific_evidence",
    "medicines_information",
-   "monitoring_follow_up",
    "older_adults",
    "physical_activity",
    "pregnancy",
    "prevention",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "screening",
    "self_management",
@@ -2407,12 +3774,10 @@
    "physical_activity",
    "pregnancy",
    "prevention",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "risk_factors",
    "screening",
@@ -2423,7 +3788,6 @@
    "symptoms",
    "tests_investigations",
    "tobacco_alcohol",
-   "treatment_overview",
    "types_classification",
    "weight",
    "when_to_see_provider"
@@ -2443,17 +3807,14 @@
    "how_it_develops",
    "india_specific_evidence",
    "medicines_information",
-   "monitoring_follow_up",
    "older_adults",
    "physical_activity",
    "pregnancy",
    "prevention",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "screening",
    "self_management",
@@ -2467,40 +3828,26 @@
    "when_to_see_provider"
   ],
   "blood_cancers": [
-   "causes",
    "children_adolescents",
    "complications",
    "cost_access",
    "diet_nutrition",
    "emergency_warning_signs",
    "epidemiology",
-   "genetics_family_history",
    "global_guidance",
    "health_equity",
    "how_it_develops",
    "india_specific_evidence",
    "medicines_information",
-   "monitoring_follow_up",
-   "older_adults",
    "physical_activity",
-   "pregnancy",
    "prevention",
-   "procedures_devices",
-   "prognosis_outlook",
    "public_health_programmes",
-   "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "risk_factors",
    "screening",
    "self_management",
-   "sex_specific",
    "sleep_stress",
-   "summary_key_points",
-   "tests_investigations",
-   "tobacco_alcohol",
-   "weight",
    "when_to_see_provider"
   ],
   "bladder_cancer": [
@@ -2519,17 +3866,14 @@
    "how_it_develops",
    "india_specific_evidence",
    "medicines_information",
-   "monitoring_follow_up",
    "older_adults",
    "physical_activity",
    "pregnancy",
    "prevention",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "risk_factors",
    "screening",
@@ -2540,7 +3884,6 @@
    "symptoms",
    "tests_investigations",
    "tobacco_alcohol",
-   "treatment_overview",
    "types_classification",
    "weight",
    "when_to_see_provider"
@@ -2551,7 +3894,6 @@
    "complications",
    "cost_access",
    "definition",
-   "diagnosis",
    "diet_nutrition",
    "emergency_warning_signs",
    "epidemiology",
@@ -2560,30 +3902,19 @@
    "health_equity",
    "how_it_develops",
    "india_specific_evidence",
-   "medicines_information",
-   "monitoring_follow_up",
    "older_adults",
    "physical_activity",
    "pregnancy",
    "prevention",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
-   "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "risk_factors",
    "screening",
    "self_management",
    "sex_specific",
    "sleep_stress",
-   "summary_key_points",
-   "symptoms",
-   "tests_investigations",
-   "tobacco_alcohol",
-   "treatment_overview",
-   "types_classification",
    "weight",
    "when_to_see_provider"
   ],
@@ -2602,17 +3933,14 @@
    "how_it_develops",
    "india_specific_evidence",
    "medicines_information",
-   "monitoring_follow_up",
    "older_adults",
    "physical_activity",
    "pregnancy",
    "prevention",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "screening",
    "self_management",
@@ -2626,12 +3954,10 @@
    "when_to_see_provider"
   ],
   "multiple_myeloma": [
-   "causes",
    "children_adolescents",
    "complications",
    "cost_access",
    "definition",
-   "diagnosis",
    "diet_nutrition",
    "emergency_warning_signs",
    "epidemiology",
@@ -2639,31 +3965,18 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
-   "medicines_information",
-   "monitoring_follow_up",
-   "older_adults",
    "physical_activity",
    "pregnancy",
    "prevention",
-   "procedures_devices",
-   "prognosis_outlook",
    "public_health_programmes",
-   "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "risk_factors",
    "screening",
    "self_management",
    "sex_specific",
    "sleep_stress",
-   "summary_key_points",
-   "symptoms",
-   "tests_investigations",
    "tobacco_alcohol",
-   "treatment_overview",
-   "types_classification",
    "weight",
    "when_to_see_provider"
   ]
@@ -2674,6 +3987,7 @@
   "Automatic conflict notes are shown at answer time when cited sources give different figures for a similar statement (answer.evidence_notes); they are not resolved automatically."
  ],
  "questions_for_reviewer": [
+  "Phase 18: sources marked audience 'clinician' (ICMR Standard Treatment Workflows) are withheld from patient-facing retrieval. Confirm they should stay clinician-only, or name sections safe for patients.",
   "Is each passage accurate and current for general (non-personalised) health education in India?",
   "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice and needs a visible note?",
   "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",

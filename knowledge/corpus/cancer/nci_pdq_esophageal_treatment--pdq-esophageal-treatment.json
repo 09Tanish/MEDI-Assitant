@@ -1,0 +1,84 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "nci/pdq-esophageal-treatment",
+  "extra": {
+   "audience": "patient",
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.cancer.gov/types/esophageal/treatment",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "adults"
+   ],
+   "retrieval_date": "2026-12-17",
+   "source_id": "nci_pdq_esophageal_treatment",
+   "source_sha256": "fb68ba4ade50e194dfe45f6428570177a5ef32953b4ad2f1221b22943f89b07e",
+   "topics": [
+    "esophageal_cancer"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+  "organization": "National Cancer Institute (NIH)",
+  "publication_date": null,
+  "source_url": "https://www.cancer.gov/types/esophageal/treatment",
+  "title": "Treatment: Esophageal Cancer"
+ },
+ "sections": [
+  {
+   "heading": "Esophageal Cancer Treatment",
+   "text": "Different types of treatment are available for patients with esophageal cancer. Some treatments are standard (the currently used treatment), and some are being tested in clinical trials. A treatment clinical trial is a research study meant to help improve current treatments or obtain information on new treatments for patients with cancer. When clinical trials show that a new treatment is better than the standard treatment, the new treatment may become the standard treatment. Patients may want to think about taking part in a clinical trial. Some clinical trials are open only to patients who have not started treatment.\nPatients have special nutritional needs during treatment for esophageal cancer.\nMany people with esophageal cancer find it hard to eat because they have trouble swallowing. The esophagus may be narrowed by the tumor or as a side effect of treatment. Some patients may receive nutrients directly into a vein. Others may need a feeding tube (a flexible plastic tube that is passed through the nose or mouth into the stomach) until they are able to eat on their own.\nThe following types of treatment are used:"
+  },
+  {
+   "heading": "Surgery",
+   "text": "Surgery is the most common treatment for cancer of the esophagus. Part of the esophagus may be removed in an operation called an esophagectomy.\nThe doctor will connect the remaining healthy part of the esophagus to the stomach so the patient can still swallow. A plastic tube or part of the intestine may be used to make the connection. Lymph nodes near the esophagus may also be removed and viewed under a microscope to see if they contain cancer. If the esophagus is partly blocked by the tumor, an expandable metal stent (tube) may be placed inside the esophagus to help keep it open.\nSmall, early-stage cancer and high-grade dysplasia of the esophagus may be removed by endoscopic resection. An endoscope (a thin, tube-like instrument with a light and a lens for viewing) is inserted through a small incision (cut) in the skin or through an opening in the body, such as the mouth. A tool attached to the endoscope is used to remove tissue."
+  },
+  {
+   "heading": "Radiation therapy",
+   "text": "Radiation therapy is a cancer treatment that uses high-energy x-rays or other types of radiation to kill cancer cells or keep them from growing. There are two types of radiation therapy:\nExternal radiation therapy uses a machine outside the body to send radiation toward the area of the body with cancer.\nInternal radiation therapy uses a radioactive substance sealed in needles, seeds, wires, or catheters that are placed directly into or near the cancer.\nThe way the radiation therapy is given depends on the type and stage of the cancer being treated. External and internal radiation therapy are used to treat esophageal cancer.\nA plastic tube may be inserted into the esophagus to keep it open during radiation therapy. This is called intraluminal intubation and dilation."
+  },
+  {
+   "heading": "Chemotherapy",
+   "text": "Chemotherapy is a cancer treatment that uses drugs to stop the growth of cancer cells, either by killing the cells or by stopping them from dividing. When chemotherapy is taken by mouth or injected into a vein or muscle, the drugs enter the bloodstream and can reach cancer cells throughout the body (systemic chemotherapy). When chemotherapy is placed directly into the cerebrospinal fluid, an organ, or a body cavity such as the abdomen, the drugs mainly affect cancer cells in those areas (regional chemotherapy). The way the chemotherapy is given depends on the type and stage of the cancer being treated.\nLearn more at Drugs Approved for Esophageal Cancer."
+  },
+  {
+   "heading": "Chemoradiation therapy",
+   "text": "Chemoradiation therapy combines chemotherapy and radiation therapy to increase the effects of both."
+  },
+  {
+   "heading": "Laser therapy",
+   "text": "Laser therapy is a cancer treatment that uses a laser beam (a narrow beam of intense light) to kill cancer cells."
+  },
+  {
+   "heading": "Electrocoagulation",
+   "text": "Electrocoagulation is the use of an electric current to kill cancer cells."
+  },
+  {
+   "heading": "Immunotherapy",
+   "text": "Immunotherapy is a treatment that uses the patient's immune system to fight cancer. Substances made by the body or made in a laboratory are used to boost, direct, or restore the body's natural defenses against cancer.\nImmune checkpoint inhibitor therapy is a type of immunotherapy being studied to treat patients with advanced esophageal cancer that cannot be removed by surgery and recurrent esophageal cancer. Some types of immune cells, such as T cells, and some cancer cells have certain proteins, called checkpoint proteins, on their surface that keep immune responses in check. When cancer cells have large amounts of these proteins, they will not be attacked and killed by T cells. Immune checkpoint inhibitors block these proteins and the ability of T cells to kill cancer cells is increased.\nThere are two types of immune checkpoint inhibitor therapy:\nCTLA-4 inhibitor therapy: CTLA-4 is a protein on the surface of T cells that helps keep the body’s immune responses in check. When CTLA-4 attaches to another protein called B7 on a cancer cell, it stops the T cell from killing the cancer cell. CTLA-4 inhibitors attach to CTLA-4 and allow the T cells to kill cancer cells. Ipilimumab is a type of CTLA-4 inhibitor.\nPD-1 and PD-L1 inhibitor therapy: PD-1 is a protein on the surface of T cells that helps keep the body’s immune responses in check. PD-L1 is a protein found on some types of cancer cells. When PD-1 attaches to PD-L1, it stops the T cell from killing the cancer cell. PD-1 and PD-L1 inhibitors keep PD-1 and PD-L1 proteins from attaching to each other. This allows the T cells to kill cancer cells. Nivolumab is a type of PD-1 inhibitor."
+  },
+  {
+   "heading": "New treatments being tested in clinical trials",
+   "text": "New types of treatment are being tested in clinical trials.\nThis section describes treatments that are being studied in clinical trials. It may not mention every new treatment being studied. Information about clinical trials is available from the NCI website."
+  },
+  {
+   "heading": "Targeted therapy",
+   "text": "Targeted therapy is a type of treatment that uses drugs or other substances to identify and attack specific cancer cells. Monoclonal antibody therapy is a type of targeted therapy used in the treatment of esophageal cancer.\nMonoclonal antibodies are immune system proteins made in the laboratory to treat many diseases, including cancer. As a cancer treatment, these antibodies can attach to a specific target on cancer cells or other cells that may help cancer cells grow. The antibodies are able to then kill the cancer cells, block their growth, or keep them from spreading. Monoclonal antibodies are given by infusion. They may be used alone or to carry drugs, toxins, or radioactive material directly to cancer cells."
+  },
+  {
+   "heading": "Clinical trials",
+   "text": "Patients may want to think about taking part in a clinical trial.\nFor some patients, taking part in a clinical trial may be the best treatment choice. Clinical trials are part of the cancer research process. Clinical trials are done to find out if new cancer treatments are safe and effective or better than the standard treatment.\nMany of today's standard treatments for cancer are based on earlier clinical trials. Patients who take part in a clinical trial may receive the standard treatment or be among the first to receive a new treatment.\nPatients who take part in clinical trials also help improve the way cancer will be treated in the future. Even when clinical trials do not lead to effective new treatments, they often answer important questions and help move research forward.\nPatients can enter clinical trials before, during, or after starting their cancer treatment.\nSome clinical trials only include patients who have not yet received treatment. Other trials test treatments for patients whose cancer has not gotten better. There are also clinical trials that test new ways to stop cancer from recurring (coming back) or reduce the side effects of cancer treatment.\nClinical trials are taking place in many parts of the country. Find clinical trials for esophageal cancer at Treatment Clinical Trials for Esophageal Cancer. Clinical trials supported by other organizations can be found on the ClinicalTrials.gov website."
+  },
+  {
+   "heading": "Side effects of treatment",
+   "text": "Treatment for esophageal cancer may cause side effects. For information about side effects caused by treatment for cancer, visit our Side Effects page."
+  },
+  {
+   "heading": "Follow-up care",
+   "text": "As you go through treatment, you will have follow-up tests or check-ups. Some tests that were done to diagnose or stage the cancer may be repeated to see how well the treatment is working. Decisions about whether to continue, change, or stop treatment may be based on the results of these tests.\nSome of the tests will continue to be done from time to time after treatment has ended. The results of these tests can show if your condition has changed or if the cancer has recurred (come back)."
+  }
+ ]
+}

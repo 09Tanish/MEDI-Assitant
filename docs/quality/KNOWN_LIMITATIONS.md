@@ -17,6 +17,14 @@ names where it is recorded in more detail.
 5. The 9 medical illustrations (CC BY 3.0, CC BY-SA 3.0 and public domain) are **not clinically reviewed**. They are
    off in production and labelled "research material" elsewhere. Clinical review is Phase 18 work.
 6. Model-assisted VITA answers are research-only and are not available in production.
+7. (Phase 18) The knowledge registry now holds 987 documents / 16,473 chunks. The 100 Phase 18 documents and 86
+   new illustrations (95 in total) are `pending_review` / `not_reviewed`; the clinical review of illustrations
+   assigned to Phase 18 was **prepared** (review packages) but not performed, because no clinician is available.
+   Coverage of the condition × dimension matrix is 34.2% unweighted and 36.7% weighted; the 60% / 80% targets
+   are **not met** (`docs/research/MEDICAL_KNOWLEDGE_GAP_ANALYSIS.md`). Five evidence conflicts are unresolved
+   and queued for clinicians. Hindi and Telugu terminology is unreviewed and inactive. ApoB has no patient-education source.
+   Phase 18 retrieval gains are measured on a developer-written 79-item set with title-based relevance, not clinical accuracy
+   (`docs/evaluation/PHASE18_KNOWLEDGE_EVALUATION.md`).
 
 ## Product
 

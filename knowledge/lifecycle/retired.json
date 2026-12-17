@@ -1,0 +1,11 @@
+{
+ "retired": [
+  {
+   "source_id": "nhlbi_sleep_apnea_causes",
+   "reason": "duplicate",
+   "retired_on": "2026-12-17",
+   "note": "Exact duplicate text of nhlbi_sleep_apnea_causes_and_risk_factors (same NHLBI content served at two URLs); detected by the Phase 18 duplicate check.",
+   "superseded_by": "nhlbi_sleep_apnea_causes_and_risk_factors"
+  }
+ ]
+}

@@ -71,7 +71,7 @@ Only rules stated in the specifications are listed.
    complete them, because they need independent clinicians, ethics and regulatory bodies.
 9. Milestones R1–R4 are preserved as named. Only R1 has supplied content.
 
-## 4. Actual status (2026-12-17)
+## 4. Actual status (2026-12-17, updated for Phase 18)
 
 No pull request has been merged into `main`: every phase is delivered on its branch and is **awaiting the
 repository owner's review**. The stack is linear and every PR reports `mergeable: true` (see
@@ -95,7 +95,8 @@ repository owner's review**. The stack is linear and every PR reports `mergeable
 | 12 | [#14](https://github.com/09Tanish/MEDI-Assitant/pull/14) | Delivered, awaiting review |
 | 13 | #15 (this phase) | Delivered as a **conditional** R1 candidate (see `docs/quality/R1_RELEASE_ACCEPTANCE.md`) |
 | 14–17 | — | Not started (independent clinical research) |
-| 18–25 | — | Not started; Phase 18 waits for the R1 baseline to be reviewed and frozen |
+| 18 | #16 (stacked on #15) | **Phase 18A** (original Phase 18 specification) delivered, awaiting review. Phase 18B (Advanced Medical Evidence Intelligence Addendum) not started; it waits for review and its own instruction. Started at the repository owner's direction on the **unmerged** Phase 13 head `121300a` (research baseline). Ordering rule 4 (review and freeze of R1 first) is **not** met; see `docs/architecture/PHASE18_MEDICAL_KNOWLEDGE_COMPLETION.md` §1. No new content is clinically reviewed; coverage targets not met |
+| 19–25 | — | Not started |
 
 ### Milestone counts (engineering phases only)
 
@@ -104,8 +105,8 @@ These count delivered implementation phases. They say nothing about review, merg
 | Roadmap view | Phases | Delivered |
 |---|---|---|
 | Original engineering roadmap: 0–13 with 8B and 9B (phases 0 and 1 counted separately) | 16 | 16 / 16 |
-| Expanded roadmap: original + advanced improvement 18–25 | 24 | 16 / 24 |
-| Long-term roadmap: expanded + independent clinical research 14–17 | 28 | 16 / 28 |
+| Expanded roadmap: original + advanced improvement 18–25 | 24 | 17 / 24 (Phase 18 delivered, unreviewed) |
+| Long-term roadmap: expanded + independent clinical research 14–17 | 28 | 17 / 28 |
 
 ## 5. Outstanding blockers (summary)
 

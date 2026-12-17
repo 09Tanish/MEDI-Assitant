@@ -1,0 +1,2118 @@
+{
+ "_about": "Phase 18: Indian national evidence (ICMR standard treatment workflows and guidelines, NHM NP-NCD manuals). Reuse rests on each publisher's website terms (permission_basis); every document enters as pending_review and is clinician-facing (audience) unless stated.",
+ "sources": [
+  {
+   "source_id": "icmr_stw_hypertension_adults",
+   "doc_key": "icmr/stw/hypertension_adults",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Hypertension in adults",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1778941063_hypertensioninadults_final.pdf",
+   "publication_date": "2026-05",
+   "category": "hypertension",
+   "topics": [
+    "hypertension",
+    "blood_pressure"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_hypertension",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_atrial_fibrillation",
+   "doc_key": "icmr/stw/atrial_fibrillation",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Atrial fibrillation",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768823343_cardiology_1-1.pdf",
+   "publication_date": null,
+   "category": "cardiovascular",
+   "topics": [
+    "atrial_fibrillation",
+    "arrhythmia"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_atrial_fibrillation",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_heart_failure",
+   "doc_key": "icmr/stw/heart_failure",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Heart failure: a breathless patient",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768823345_cardiology_1-3.pdf",
+   "publication_date": null,
+   "category": "cardiovascular",
+   "topics": [
+    "heart_failure"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_heart_failure",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_ua_nstemi",
+   "doc_key": "icmr/stw/ua_nstemi",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Unstable angina / NSTEMI",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768823342_cardiology_1-4.pdf",
+   "publication_date": null,
+   "category": "cardiovascular",
+   "topics": [
+    "heart_attack",
+    "acute_coronary_syndrome"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_ua_nstemi",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_stemi",
+   "doc_key": "icmr/stw/stemi",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: ST elevation myocardial infarction (STEMI)",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768823342_cardiology_1-5.pdf",
+   "publication_date": null,
+   "category": "cardiovascular",
+   "topics": [
+    "heart_attack",
+    "acute_coronary_syndrome"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_stemi",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_stable_angina",
+   "doc_key": "icmr/stw/stable_angina",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Stable angina",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768823342_cardiology_1-6.pdf",
+   "publication_date": null,
+   "category": "cardiovascular",
+   "topics": [
+    "coronary_artery_disease",
+    "angina"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_stable_angina",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_bradyarrhythmia",
+   "doc_key": "icmr/stw/bradyarrhythmia",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Bradyarrhythmias in symptomatic patients",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1771492063_bradyarrthymia13_2_2.pdf",
+   "publication_date": null,
+   "category": "cardiovascular",
+   "topics": [
+    "conduction_disorders",
+    "arrhythmia"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_bradyarrhythmia",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_surgery_cad",
+   "doc_key": "icmr/stw/surgery_cad",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Surgery for coronary artery disease",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726643576_5_surgery_for_cad.pdf",
+   "publication_date": null,
+   "category": "cardiovascular",
+   "topics": [
+    "coronary_artery_disease"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_surgery_cad",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_chronic_limb_ischaemia",
+   "doc_key": "icmr/stw/chronic_limb_ischaemia",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Chronic lower limb ischaemia",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726643577_4_chronic_lower_limb_ischemia.pdf",
+   "publication_date": null,
+   "category": "cardiovascular",
+   "topics": [
+    "peripheral_arterial_disease"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_chronic_limb_ischaemia",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_acute_aortic_syndrome",
+   "doc_key": "icmr/stw/acute_aortic_syndrome",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Acute aortic syndrome",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726643579_1_acute_aortic_syndrome.pdf",
+   "publication_date": null,
+   "category": "cardiovascular",
+   "topics": [
+    "aortic_disease"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_acute_aortic_syndrome",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_acute_rheumatic_fever",
+   "doc_key": "icmr/stw/acute_rheumatic_fever",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Acute rheumatic fever (paediatric cardiology)",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726651147_1_acute_rheumatic_fever.pdf",
+   "publication_date": null,
+   "category": "cardiovascular",
+   "topics": [
+    "rheumatic_heart_disease"
+   ],
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_acute_rheumatic_fever",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_paediatric_heart_failure",
+   "doc_key": "icmr/stw/paediatric_heart_failure",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Paediatric heart failure",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726651147_3_pediatric_heart_failure.pdf",
+   "publication_date": null,
+   "category": "cardiovascular",
+   "topics": [
+    "heart_failure"
+   ],
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_paediatric_heart_failure",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_type_2_diabetes",
+   "doc_key": "icmr/stw/type_2_diabetes",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Diabetes mellitus type 2",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567245_diabetes_mellitus_type_2.pdf",
+   "publication_date": null,
+   "category": "diabetes",
+   "topics": [
+    "type_2_diabetes",
+    "diabetes"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_type_2_diabetes",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_type_1_diabetes",
+   "doc_key": "icmr/stw/type_1_diabetes",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Diabetes mellitus type 1",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567249_diabetes_mellitus_type_1.pdf",
+   "publication_date": null,
+   "category": "diabetes",
+   "topics": [
+    "type_1_diabetes"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_type_1_diabetes",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_diabetic_ketoacidosis",
+   "doc_key": "icmr/stw/diabetic_ketoacidosis",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Diabetic ketoacidosis",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567244_diabetic_ketoacidosis.pdf",
+   "publication_date": null,
+   "category": "diabetes",
+   "topics": [
+    "diabetes_complications"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_diabetic_ketoacidosis",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_diabetic_retinopathy",
+   "doc_key": "icmr/stw/diabetic_retinopathy",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Diabetic retinopathy",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726569102_diabetic_retinopathy.pdf",
+   "publication_date": null,
+   "category": "diabetes",
+   "topics": [
+    "diabetic_retinopathy",
+    "diabetes_complications"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_diabetic_retinopathy",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_diabetic_foot",
+   "doc_key": "icmr/stw/diabetic_foot",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Diabetic foot",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567742_diabetic_foot.pdf",
+   "publication_date": null,
+   "category": "diabetes",
+   "topics": [
+    "diabetes_complications"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_diabetic_foot",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_hypothyroidism",
+   "doc_key": "icmr/stw/hypothyroidism",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Hypothyroidism",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567243_hypothyroidism.pdf",
+   "publication_date": null,
+   "category": "endocrine",
+   "topics": [
+    "hypothyroidism"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_hypothyroidism",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_hyponatraemia",
+   "doc_key": "icmr/stw/hyponatraemia",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Approach to hyponatraemia",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567243_approach_to_hyponatremia.pdf",
+   "publication_date": null,
+   "category": "biomarkers",
+   "topics": [
+    "sodium",
+    "electrolytes"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_hyponatraemia",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_fragility_fractures",
+   "doc_key": "icmr/stw/fragility_fractures",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Fragility fractures",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567244_fragility_fractures.pdf",
+   "publication_date": null,
+   "category": "musculoskeletal",
+   "topics": [
+    "osteoporosis",
+    "bone_health"
+   ],
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_fragility_fractures",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_chronic_kidney_disease",
+   "doc_key": "icmr/stw/chronic_kidney_disease",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Chronic kidney disease",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1784807344_chronickidneydisease-updated.pdf",
+   "publication_date": null,
+   "category": "kidney_health",
+   "topics": [
+    "chronic_kidney_disease",
+    "kidney_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_chronic_kidney_disease",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_stroke",
+   "doc_key": "icmr/stw/stroke",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Stroke",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952342_neurology_stroke.pdf",
+   "publication_date": null,
+   "category": "neurological",
+   "topics": [
+    "stroke"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_stroke",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_dementia",
+   "doc_key": "icmr/stw/dementia",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Dementia",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952345_neurology_dementia.pdf",
+   "publication_date": null,
+   "category": "neurological",
+   "topics": [
+    "dementia"
+   ],
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_dementia",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_epilepsy",
+   "doc_key": "icmr/stw/epilepsy",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Epilepsy",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952345_neurology_epilepsy.pdf",
+   "publication_date": null,
+   "category": "neurological",
+   "topics": [
+    "epilepsy"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_epilepsy",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_headache",
+   "doc_key": "icmr/stw/headache",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Headache",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952344_neurology_headache.pdf",
+   "publication_date": null,
+   "category": "neurological",
+   "topics": [
+    "migraine"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_headache",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_asthma",
+   "doc_key": "icmr/stw/asthma",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Asthma",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952329_pulmonology_asthma.pdf",
+   "publication_date": null,
+   "category": "respiratory",
+   "topics": [
+    "asthma"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_asthma",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_copd",
+   "doc_key": "icmr/stw/copd",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Chronic obstructive pulmonary disease",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952329_pulmonology_chronic_obstructive_pulmonary_disease.pdf",
+   "publication_date": null,
+   "category": "respiratory",
+   "topics": [
+    "copd"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_copd",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_depression",
+   "doc_key": "icmr/stw/depression",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Depression",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952332_psychiatry_depression.pdf",
+   "publication_date": null,
+   "category": "mental_health",
+   "topics": [
+    "depression"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_depression",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_anxiety",
+   "doc_key": "icmr/stw/anxiety",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Anxiety disorder",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952333_psychiatry_anxiety_disorder.pdf",
+   "publication_date": null,
+   "category": "mental_health",
+   "topics": [
+    "anxiety"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_anxiety",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_alcohol_use_disorders",
+   "doc_key": "icmr/stw/alcohol_use_disorders",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Alcohol use disorders",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952335_psychiatry_alcohol_use_disorders.pdf",
+   "publication_date": null,
+   "category": "lifestyle",
+   "topics": [
+    "alcohol"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_alcohol_use_disorders",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_osteoarthritis",
+   "doc_key": "icmr/stw/osteoarthritis",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Osteoarthritis (knee)",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726645313_10_osteoarthritis.pdf",
+   "publication_date": null,
+   "category": "musculoskeletal",
+   "topics": [
+    "osteoarthritis"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_osteoarthritis",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_low_back_pain",
+   "doc_key": "icmr/stw/low_back_pain",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Low back pain",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726645314_7_low_back_pain.pdf",
+   "publication_date": null,
+   "category": "musculoskeletal",
+   "topics": [
+    "back_pain"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_low_back_pain",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_lung_cancer",
+   "doc_key": "icmr/stw/lung_cancer",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Lung cancer",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568902_lung_cancer.pdf",
+   "publication_date": null,
+   "category": "cancer",
+   "topics": [
+    "lung_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_lung_cancer",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_oral_cancer",
+   "doc_key": "icmr/stw/oral_cancer",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Lip and oral cavity cancer",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568903_lip_and_oral_cancer.pdf",
+   "publication_date": null,
+   "category": "cancer",
+   "topics": [
+    "oral_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_oral_cancer",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_breast_cancer",
+   "doc_key": "icmr/stw/breast_cancer",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Breast cancer",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568905_breast_cancer.pdf",
+   "publication_date": null,
+   "category": "cancer",
+   "topics": [
+    "breast_cancer"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_breast_cancer",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_sickle_cell_disease",
+   "doc_key": "icmr/stw/sickle_cell_disease",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Sickle cell disease",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568229_sickle_cell_disease.pdf",
+   "publication_date": null,
+   "category": "nutrition",
+   "topics": [
+    "sickle_cell_disease"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_sickle_cell_disease",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_stw_liver_failure",
+   "doc_key": "icmr/stw/liver_failure",
+   "method": "pdf_document",
+   "title": "ICMR Standard Treatment Workflow: Liver failure",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567562_liver_failure.pdf",
+   "publication_date": null,
+   "category": "liver_health",
+   "topics": [
+    "liver_disease"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "standard_treatment_workflow",
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "copyright_status": "(c) ICMR and Department of Health Research, MoHFW; website terms permit reproduction with acknowledgement [LEGAL: confirm terms cover STW PDFs]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_stw_liver_failure",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_t2dm_guidelines_2018",
+   "doc_key": "icmr/guideline/t2dm_guidelines_2018",
+   "method": "pdf_document",
+   "title": "ICMR Guidelines for Management of Type 2 Diabetes (2018)",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/ICMR_GuidelinesType2diabetes2018_0.pdf",
+   "publication_date": "2018",
+   "category": "diabetes",
+   "topics": [
+    "type_2_diabetes",
+    "diabetes"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "national_guideline",
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "copyright_status": "(c) ICMR; website terms permit reproduction with acknowledgement [LEGAL]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_t2dm_guidelines_2018",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_t1dm_guidelines",
+   "doc_key": "icmr/guideline/t1dm_guidelines",
+   "method": "pdf_document",
+   "title": "ICMR Guidelines for Management of Type 1 Diabetes",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/ICMR_Guidelines_for_Management_of_Type_1_Diabetes.pdf",
+   "publication_date": null,
+   "category": "diabetes",
+   "topics": [
+    "type_1_diabetes"
+   ],
+   "population": [
+    "children",
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "national_guideline",
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "copyright_status": "(c) ICMR; website terms permit reproduction with acknowledgement [LEGAL]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_t1dm_guidelines",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_inosa_2014",
+   "doc_key": "icmr/guideline/inosa_2014",
+   "method": "pdf_document",
+   "title": "Consensus and evidence-based INOSA guidelines (Indian initiative on obstructive sleep apnoea), first edition 2014",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/INOSA_english.pdf",
+   "publication_date": "2014",
+   "category": "respiratory",
+   "topics": [
+    "sleep_apnea"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "consensus_guideline",
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "copyright_status": "(c) ICMR; website terms permit reproduction with acknowledgement [LEGAL]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_inosa_2014",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_consensus_cervical_cancer",
+   "doc_key": "icmr/guideline/consensus_cervical_cancer",
+   "method": "pdf_document",
+   "title": "ICMR consensus document for the management of cancer cervix",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Consensus%20Document%20for%20The%20Management%20of%20Cancer%20Cervix_0.pdf",
+   "publication_date": null,
+   "category": "cancer",
+   "topics": [
+    "cervical_cancer"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "consensus_guideline",
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "copyright_status": "(c) ICMR; website terms permit reproduction with acknowledgement [LEGAL]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_consensus_cervical_cancer",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_consensus_breast_cancer",
+   "doc_key": "icmr/guideline/consensus_breast_cancer",
+   "method": "pdf_document",
+   "title": "ICMR consensus document for the management of breast cancer",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Breast_Cancer.pdf",
+   "publication_date": null,
+   "category": "cancer",
+   "topics": [
+    "breast_cancer"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "consensus_guideline",
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "copyright_status": "(c) ICMR; website terms permit reproduction with acknowledgement [LEGAL]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_consensus_breast_cancer",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_consensus_colorectal_cancer",
+   "doc_key": "icmr/guideline/consensus_colorectal_cancer",
+   "method": "pdf_document",
+   "title": "ICMR consensus document for the management of colorectal cancer",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Colorectal%20Cancer_0.pdf",
+   "publication_date": null,
+   "category": "cancer",
+   "topics": [
+    "colorectal_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "consensus_guideline",
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "copyright_status": "(c) ICMR; website terms permit reproduction with acknowledgement [LEGAL]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_consensus_colorectal_cancer",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_consensus_prostate_cancer",
+   "doc_key": "icmr/guideline/consensus_prostate_cancer",
+   "method": "pdf_document",
+   "title": "ICMR consensus document for the management of prostate cancer",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Prostate_Cancer_Consensus_Doc.pdf",
+   "publication_date": null,
+   "category": "cancer",
+   "topics": [
+    "prostate_cancer"
+   ],
+   "population": [
+    "men"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "consensus_guideline",
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "copyright_status": "(c) ICMR; website terms permit reproduction with acknowledgement [LEGAL]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_consensus_prostate_cancer",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_consensus_buccal_mucosa_cancer",
+   "doc_key": "icmr/guideline/consensus_buccal_mucosa_cancer",
+   "method": "pdf_document",
+   "title": "ICMR consensus document for the management of buccal mucosa cancer",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Buccal%20Mucosa%20Cancer%20final%20pdf%209.6.14.pdf",
+   "publication_date": null,
+   "category": "cancer",
+   "topics": [
+    "oral_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "consensus_guideline",
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "copyright_status": "(c) ICMR; website terms permit reproduction with acknowledgement [LEGAL]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_consensus_buccal_mucosa_cancer",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_consensus_multiple_myeloma",
+   "doc_key": "icmr/guideline/consensus_multiple_myeloma",
+   "method": "pdf_document",
+   "title": "ICMR consensus document for the management of multiple myeloma",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Multiple%20Myeloma_0.pdf",
+   "publication_date": null,
+   "category": "cancer",
+   "topics": [
+    "multiple_myeloma"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "consensus_guideline",
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "copyright_status": "(c) ICMR; website terms permit reproduction with acknowledgement [LEGAL]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_consensus_multiple_myeloma",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "icmr_consensus_gastric_cancer",
+   "method": "blocked",
+   "title": "ICMR consensus document for the management of gastric cancer",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Gastric%20Cancer%20Final%20pdf%20for%20farrow_0.pdf",
+   "publication_date": null,
+   "category": "cancer",
+   "topics": [
+    "stomach_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "consensus_guideline",
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "copyright_status": "(c) ICMR; website terms permit reproduction with acknowledgement [LEGAL]",
+   "licensing_status": "blocked_access",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_consensus_gastric_cancer",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ],
+   "blocked_reason": "Phase 18: the PDF is larger than the 16 MB acquisition cap (PDF_MAX_BYTES); not stored. Reuse terms permit reproduction; acquire after a reviewed cap change or a smaller official edition."
+  },
+  {
+   "source_id": "icmr_consensus_oesophageal_cancer",
+   "doc_key": "icmr/guideline/consensus_oesophageal_cancer",
+   "method": "pdf_document",
+   "title": "ICMR consensus document for the management of oesophageal cancer (2014)",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Esophagus%20final%20ICMR2014_0.pdf",
+   "publication_date": "2014",
+   "category": "cancer",
+   "topics": [
+    "esophageal_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "consensus_guideline",
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "copyright_status": "(c) ICMR; website terms permit reproduction with acknowledgement [LEGAL]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "icmr_consensus_oesophageal_cancer",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "nhm_npncd_mo_training",
+   "doc_key": "nhm/nhm_npncd_mo_training",
+   "method": "pdf_document",
+   "title": "National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD): Training Module for Medical Officers",
+   "organization": "National Health Mission (NHM), Ministry of Health and Family Welfare",
+   "url": "https://nhm.gov.in/New-Update-2025-26/Whats-new/NCD-Medical-Officers.pdf",
+   "publication_date": "2025-11",
+   "category": "ncd",
+   "topics": [
+    "hypertension",
+    "type_2_diabetes",
+    "breast_cancer",
+    "cervical_cancer",
+    "oral_cancer",
+    "stroke",
+    "heart_attack",
+    "masld",
+    "copd",
+    "asthma",
+    "chronic_kidney_disease",
+    "ncd"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "national_programme_training_manual",
+   "clinical_applicability": "Indian NP-NCD programme: population-based screening (30+ years), referral, follow-up, Ayushman Arogya Mandir service delivery.",
+   "limitations": [
+    "Programme manual; clinical content summarises national guidance and may lag specialty guidelines.",
+    "Publication month taken from the PDF's creation date (2025-11); the document prints no edition date [SPEC]."
+   ],
+   "copyright_status": "Government of India (MoHFW/NHM); website terms permit reproduction with acknowledgement [LEGAL]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (NHM website terms). Credit: NP-NCD, MoHFW, Government of India.",
+   "permission_basis": "nhm.gov.in Copyright Policy (read 2026-12-17): contents may be reproduced with the source duly and prominently acknowledged, not in a misleading or derogatory context; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "nhm_npncd_mo_training",
+   "condition_scope": "section",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "nhm_npncd_pm_training",
+   "doc_key": "nhm/nhm_npncd_pm_training",
+   "method": "pdf_document",
+   "title": "National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD): Training Module for Programme Managers",
+   "organization": "National Health Mission (NHM), Ministry of Health and Family Welfare",
+   "url": "https://nhm.gov.in/New-Update-2025-26/Whats-new/Training-Modules-NCDs.pdf",
+   "publication_date": "2025-11",
+   "category": "ncd",
+   "topics": [
+    "hypertension",
+    "type_2_diabetes",
+    "breast_cancer",
+    "cervical_cancer",
+    "oral_cancer",
+    "stroke",
+    "heart_attack",
+    "masld",
+    "copd",
+    "asthma",
+    "chronic_kidney_disease",
+    "ncd"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "national_programme_training_manual",
+   "clinical_applicability": "Indian NP-NCD programme: population-based screening (30+ years), referral, follow-up, Ayushman Arogya Mandir service delivery.",
+   "limitations": [
+    "Programme manual; clinical content summarises national guidance and may lag specialty guidelines.",
+    "Publication month taken from the PDF's creation date (2025-11); the document prints no edition date [SPEC]."
+   ],
+   "copyright_status": "Government of India (MoHFW/NHM); website terms permit reproduction with acknowledgement [LEGAL]",
+   "licensing_status": "reuse_permitted",
+   "license": "Reproduction permitted with acknowledgement (NHM website terms). Credit: NP-NCD, MoHFW, Government of India.",
+   "permission_basis": "nhm.gov.in Copyright Policy (read 2026-12-17): contents may be reproduced with the source duly and prominently acknowledged, not in a misleading or derogatory context; third-party copyright excluded.",
+   "audience": "public_health",
+   "guideline_series": "nhm_npncd_pm_training",
+   "condition_scope": "section",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ]
+  },
+  {
+   "source_id": "nhm_rbsk_diabetes_children_2026",
+   "method": "blocked",
+   "title": "RBSK Guidance Document on Diabetes Mellitus in Children (2026)",
+   "organization": "National Health Mission (NHM), Ministry of Health and Family Welfare",
+   "url": "https://nhm.gov.in/images/pdf/programmes/RBSK/Guidance-Document-on-Diabetes-Mellitus-in-Children-2026_English.pdf",
+   "publication_date": "2026",
+   "category": "diabetes",
+   "topics": [
+    "type_1_diabetes"
+   ],
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "india"
+   ],
+   "country": "India",
+   "study_type": "national_programme_guidance",
+   "clinical_applicability": "Rashtriya Bal Swasthya Karyakram (child health screening) in India.",
+   "limitations": [
+    "Paediatric programme guidance; not applicable to adults."
+   ],
+   "copyright_status": "Government of India (MoHFW/NHM); website terms permit reproduction with acknowledgement [LEGAL]",
+   "licensing_status": "blocked_access",
+   "license": "Reproduction permitted with acknowledgement (NHM website terms). Credit: NP-NCD, MoHFW, Government of India.",
+   "permission_basis": "nhm.gov.in Copyright Policy (read 2026-12-17): contents may be reproduced with the source duly and prominently acknowledged, not in a misleading or derogatory context; third-party copyright excluded.",
+   "audience": "clinician",
+   "guideline_series": "nhm_rbsk_diabetes_children",
+   "drop_headings": [
+    "ABBREVIATIONS",
+    "REFERENCES",
+    "Table of CONTENT",
+    "List of Contributors",
+    "Abbreviations",
+    "References"
+   ],
+   "blocked_reason": "Phase 18: the PDF is larger than the 16 MB acquisition cap (PDF_MAX_BYTES); not stored. Reuse terms permit reproduction; acquire after a reviewed cap change or a smaller official edition."
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "metadata": {
+  "category": "diabetes",
+  "doc_key": "icmr/stw/diabetic_ketoacidosis",
+  "extra": {
+   "audience": "clinician",
+   "content_kind": "verbatim_permitted_reuse",
+   "final_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567244_diabetic_ketoacidosis.pdf",
+   "flagged_sections": [],
+   "geography": [
+    "india"
+   ],
+   "guideline_series": "icmr_stw_diabetic_ketoacidosis",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-17",
+   "source_id": "icmr_stw_diabetic_ketoacidosis",
+   "source_sha256": "22d9d6cb470ee6a18cea80ca740aefde2926984be6c82d592a362a73b0ecec03",
+   "topics": [
+    "diabetes_complications"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+  "organization": "Indian Council of Medical Research (ICMR)",
+  "publication_date": null,
+  "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567244_diabetic_ketoacidosis.pdf",
+  "title": "ICMR Standard Treatment Workflow: Diabetic ketoacidosis"
+ },
+ "sections": [
+  {
+   "heading": null,
+   "page": 1,
+   "text": "July/ 2022\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+  },
+  {
+   "heading": "Standard Treatment Workflow (STW) DIABETIC KETOACIDOSIS",
+   "page": 1,
+   "text": "ICD-10- E11.10"
+  },
+  {
+   "heading": "ASSESS",
+   "page": 1,
+   "text": "May be the initial\npresentation in T1DM\nPain abdomen\n• Sensorium (GCS), pulse rate, blood\npressure, respiratory rate,\ntemperature\n• Signs of dehydration (dry tongue,\nsunken eyes, skin turgor, urine\noutput)"
+  },
+  {
+   "heading": "WHEN TO SUSPECT DKA",
+   "page": 1,
+   "text": "Recurrent vomiting"
+  },
+  {
+   "heading": "ASSESS SEVERITY OF DKA IF THERE IS HISTORY OF",
+   "page": 1,
+   "text": "Mild\nModerate\nSevere\n<7.0\npH\n7.25-7.3\n7.0-7.25\nRapid/labored breathing\n<10\n15-18\n10-15\nStupor/\nAlert\nHCO 3\nLevel of\nSensorium\nMild\nDrowsiness\nComa\nAltered sensorium\nSever case: ICU Admission"
+  },
+  {
+   "heading": "LOOK & ADDRESS FOR PRECIPITATING FACTORS INVESTIGATIONS",
+   "page": 1,
+   "text": "• Skipping/missing insulin doses\n• Fever/cough/loose stools/burning\nmicturition\n• Spot capillary blood glucose (venous\nblood preferable in case of shock)\n• Serum ketone/urine ketone by dipstick)\n• VBG (for pH, bicarbonate, anion gap)\n• Na + /K + /BUN/Creatinine/ECG"
+  },
+  {
+   "heading": "MANAGEMENT MONITORING TREATMENT",
+   "page": 1,
+   "text": "• Strict input/ output charting: every 1 hour\n▶ Report if urine output is <30ml/hour for 2\nconsecutive hours\n▶ One hour after starting the treatment: Till\nresolution of DKA\n▶ BP and vital signs: every 1 hour\n▶ Blood glucose every 1 hour\n• Replace fluids – 1 l of 0.9% saline over first hour\nfollowed by 250-500 ml/hour (10-20ml/kg/hour\ninitially for children)\n• Administer regular insulin – 0.1 IU/kg IV then 0.1\nIU/kg/hour IV infusion\n• Double infusion rate if less than 10% fall in blood\nglucose after 1 hour\n• When blood glucose < 250 mg/dl, add 5% dextrose\n@ 50 ml/hour\n• Supplement potassium before insulin if serum K +\n▶ Venous pH, Na, K, HCO 3 : 2-4 hourly\n▶ Blood ketones (if available)/Urine for ketones:\n12 hourly\n• After resolution of DKA: Blood glucose monitoring\nevery 4 hours\n< 3.3 mEq/L (or ECG changes)\n• Replace potassium @ 10-20 mEq/hour with insulin\ninfusion if serum K+ < 5.5 mEq/L\n• If pH < 7.0, add sodium bicarbonate; 50 mmol in\n200 ml sterile water over 2 hour\n• Bicarbonate should be given only: if pH is less\nthan 6.9 or if pH is less than 7.1 along with\nhypotension or if hyperkalemia is present"
+  },
+  {
+   "heading": "WHEN TO STOP INSULIN INFUSION?",
+   "page": 1,
+   "text": "• Patient accepting orally, blood glucose consistently < 250 mg/dl, normalization of anion gap and correction\nof metabolic acidosis\n• Administer SC dose of long/intermediate-acting & short acting insulin at least 30 mins before stopping\ninsulin infusion. Shift to basal-bolus/pre-mixed insulin regimen"
+  },
+  {
+   "heading": "COMMON ERRORS/PITFALLS IN DKA DIAGNOSIS AND MANAGEMENT",
+   "page": 1,
+   "text": "• Body temperature cannot be used as a guide to\npresence of infection\n• Hyperamylasemia: Cannot be used as a marker for\ndiagnosis of pancreatitis\n• Hypertriglycredemia: can cause\npseudohyponatremia and when marked\nprecipitates pancreatitis\n• Ketosis may worsen paradoxically with successful\ntreatment initially\n• Initiating Insulin therapy before I/V fluid therapy\n• Failure to review fluid replacement therapy\nparticularly in elderly patients\n• Failure to identify underlying cause\n• Search for another cause of obtundation: If the\nosmolality is <than 320 mOsm/kg H 2 O\n• Potassium: may be normal despite depletion of body\nstores due to metabolic acidosis\n• Elevated total leucocyte count does not suggest\npresence of infection until more than >15 X 109/l\n• Monitor for cerebral edema especially in childern\n• Stopping I/V insulin before S/C insulin given"
+  },
+  {
+   "heading": "KEEP A LOW THRESHOLD FOR TIMELY DIAGNOSIS AND MANAGEMENT OF DKA",
+   "page": 1,
+   "text": "This STW has been prepared by national experts of India with feasibility considerations for various levels of healthcare system in the country. These broad guidelines are advisory, and\nare based on expert opinions and available scientific evidence. There may be variations in the management of an individual patient based on his/her specific condition, as decided by\nthe treating physician. There will be no indemnity for direct or indirect consequences. Kindly visit the website of DHR for more information: ( stw.icmr.org.in ) for more information.\n© Department of Health Research, Ministry of Health & Family Welfare, Government of India."
+  }
+ ]
+}

@@ -282,8 +282,13 @@ class DimensionCoverage:
 
 
 def _load_corpus(paths: list[Path] | None = None) -> list[dict]:
+    from .lifecycle import load_retired
+
     docs = []
+    retired = load_retired() if paths is None else {}  # Phase 18: retired evidence does not count as coverage
     for p in paths if paths is not None else corpus_files():
+        if p.name.split("--", 1)[0] in retired:
+            continue
         d = json.loads(p.read_text())
         d["_source_id"] = p.name.split("--", 1)[0]
         docs.append(d)
@@ -296,14 +301,46 @@ def _status(matches: list[dict]) -> str:
     return "complete" if max(m["chars"] for m in matches) >= COMPLETE_CHARS else "partial"
 
 
-def _match(docs: list[dict], pattern: str, review: dict[str, str]) -> list[dict]:
+def condition_terms(cid: str) -> list[re.Pattern]:
+    """Words that name a condition (from its id, display name and topics), for section-scoped documents."""
+    name, _cat, topics = CONDITIONS[cid]
+    words = {cid.replace("_", " "), *(t.replace("_", " ") for t in topics)}
+    words |= {w.strip() for w in re.split(r"[(),/]| and ", name.lower()) if len(w.strip()) > 3}
+    words |= {a for a in CONDITION_ALIASES.get(cid, ())}
+    return [re.compile(r"\b" + re.escape(w), re.I) for w in sorted(words) if len(w) >= 3]
+
+
+# Phase 18: abbreviations used in section headings of multi-condition national manuals.
+CONDITION_ALIASES: dict[str, tuple[str, ...]] = {
+    "type_2_diabetes": ("diabetes", "T2DM"),
+    "hypertension": ("hypertension", "blood pressure"),
+    "heart_attack": ("STEMI", "myocardial infarction"),
+    "copd": ("COPD", "chronic obstructive"),
+    "chronic_kidney_disease": ("CKD", "chronic kidney"),
+    "fatty_liver_disease": ("NAFLD", "MASLD", "fatty liver"),
+    "oral_cancer": ("oral cancer",),
+    "cervical_cancer": ("cervical cancer", "cancer cervix"),
+    "breast_cancer": ("breast cancer",),
+}
+
+
+def _section_names(sec: dict, terms: list[re.Pattern] | None) -> bool:
+    if terms is None:
+        return True
+    probe = f"{sec.get('heading') or ''}\n{sec['text'][:300]}"
+    return any(t.search(probe) for t in terms)
+
+
+def _match(docs: list[dict], pattern: str, review: dict[str, str], cid: str | None = None) -> list[dict]:
     rx = re.compile(pattern, re.I)
     out = []
+    terms = condition_terms(cid) if cid else None
     for d in docs:
         meta = d["metadata"]
+        scoped = (meta.get("extra") or {}).get("condition_scope") == "section"
         for sec in d["sections"]:
             heading = sec.get("heading") or ""
-            if heading and rx.search(heading):
+            if heading and rx.search(heading) and (not scoped or _section_names(sec, terms)):
                 out.append(
                     {
                         "doc_key": meta["doc_key"],
@@ -323,9 +360,17 @@ def condition_profiles(docs: list[dict] | None = None, review: dict[str, str] | 
     profiles = {}
     for cid, (name, category, topics) in CONDITIONS.items():
         own = [d for d in docs if set(d["metadata"]["extra"].get("topics") or []) & set(topics)]
+        terms = condition_terms(cid)
+        # a section-scoped (multi-condition) document belongs to this condition only if a section names it
+        own = [
+            d
+            for d in own
+            if d["metadata"]["extra"].get("condition_scope") != "section"
+            or any(_section_names(sec, terms) for sec in d["sections"])
+        ]
         dims: dict[str, DimensionCoverage] = {}
         for dim, pattern in CONDITION_DIMENSIONS:
-            m = _match(own, pattern, review)
+            m = _match(own, pattern, review, cid)
             dims[dim] = DimensionCoverage(_status(m), m[:6])
         india = [d for d in own if "india" in (d["metadata"]["extra"].get("geography") or [])]
         glob_ = [d for d in own if "global" in (d["metadata"]["extra"].get("geography") or [])]

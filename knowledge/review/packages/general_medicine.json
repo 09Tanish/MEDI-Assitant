@@ -179,6 +179,265 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "icmr/stw/anxiety",
+   "source_id": "icmr_stw_anxiety",
+   "title": "ICMR Standard Treatment Workflow: Anxiety disorder",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952333_psychiatry_anxiety_disorder.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "anxiety"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "October/ 2019\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) for the Management of ANXIETY DISORDERS",
+     "text": "ICD-10-F40-F42\nTension, anxiety,\napprehension, fear,\nworrying\nSadness, lack of interest,\nuncontrolled negative\nthoughts\nUnexplained physical symptoms\nlike chest pain, abdominal pain,\nmuscular tension, headache,\nnausea\nEpisodes of palpitations, difficulty in\nbreathing, feelings of choking, light\nheadededness, dizziness, fainting,\ntrembling\nAttacks of fear, losing\ncontrol or going “crazy”, fear\nof dying\nRepetitive unwa…"
+    },
+    {
+     "section": "DIAGNOSIS ASSESSMENT",
+     "text": "Generalized Anxiety Disorder (GAD):\nPanic Disorder: Recurrent unexpected\nattacks of intense fear/ anxiety along with\nphysical symptoms (palpitations, feelings of\n“choking”, trembling, chest pain feeling\nChronic feeling of tension,\napprehension, anxiety or worrying\ndizzy/faint etc.)\nabout a number of events or\nactivities that involve every day\nroutine life circumstances (e.g.,\nSocial Phobia: Marked fear and avoidance …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/depression",
+   "source_id": "icmr_stw_depression",
+   "title": "ICMR Standard Treatment Workflow: Depression",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952332_psychiatry_depression.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "depression"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "October/ 2019\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) for the Management of DEPRESSION",
+     "text": "ICD10-F45"
+    },
+    {
+     "section": "CORE SYMPTOMS CLINICAL ASSESSMENT",
+     "text": "Assessment\n1\n2\n3\n1\n1\nCognition\n• Hopelessness (about\nof\nDepressive\nCognition\nEasy\nfatigability/\ndiminished\nactivity\nDepressed\nmood\n1\nLoss of\ninterest\nand\nenjoyment\nfuture)\n• Helplessness (about others)\n• Worthlessness (about self)\nAssess"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/fragility_fractures",
+   "source_id": "icmr_stw_fragility_fractures",
+   "title": "ICMR Standard Treatment Workflow: Fragility fractures",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567244_fragility_fractures.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "osteoporosis",
+    "bone_health"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2022\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) FRAGILITY FRACTURES",
+     "text": "ICD-10-Z87.310"
+    },
+    {
+     "section": "WHAT ARE FRAGILITY FRACTURES",
+     "text": "• To be suspected in fractures resulting from trivial trauma or fall from a standing height or less\n• For example fracture neck of femur, forearm fracture (Colle’s), vertebral fracture\nFamily history of\nPrevious history\nfemales\nfracture\nPostmenopausal\nof fracture\nRenal stone\nSteroid abuse or\nalternative medications\nPancreatitis\ndisease\nor clinical stigma\nof cushing’s\nPremature ovarian"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/liver_failure",
+   "source_id": "icmr_stw_liver_failure",
+   "title": "ICMR Standard Treatment Workflow: Liver failure",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567562_liver_failure.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "liver_disease"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2020\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) LIVER FAILURE",
+     "text": "ICD-10 K72.90"
+    },
+    {
+     "section": "ACUTE LIVER FAILURE OR ACUTE ON CHRONIC LIVER FAILURE ACUTE ON CHRONIC LIVER FAILURE (ACLF)",
+     "text": "• Underlying liver disease\n• Acute precipitating event"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/low_back_pain",
+   "source_id": "icmr_stw_low_back_pain",
+   "title": "ICMR Standard Treatment Workflow: Low back pain",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726645314_7_low_back_pain.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "back_pain"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2024\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) LOWER BACK PAIN",
+     "text": "ICD-10-M54. 2"
+    },
+    {
+     "section": "Severity of pain Site and onset of pain Radiation of pain",
+     "text": "• Associated features such as fever,"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/osteoarthritis",
+   "source_id": "icmr_stw_osteoarthritis",
+   "title": "ICMR Standard Treatment Workflow: Osteoarthritis (knee)",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726645313_10_osteoarthritis.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "osteoarthritis"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2024\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) OSTEOARTHRITIS OF KNEE JOINT",
+     "text": "ICD-10-M19. 9"
+    },
+    {
+     "section": "SIGNS SYMPTOMS",
+     "text": "∙ Joint line tenderness\n∙ Pain that increases with activity & relieves\nwith rest\n∙ Patello-femoral crepitus\n∙ Decreased ROM\n∙ Joint stiffness especially in the morning or\nafter a period of rest for short duration\n∙ Deformity (commonly flexion and varus)\n∙ Joint effusion and synovial thickening\nmay be present\n∙ Decrease in Range of Motion (ROM) of the\nknee, making it difficult to stand from\nsitting position, get in an…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "medlineplus/topic/alcoholusedisorderaud",
    "source_id": "medlineplus_topic_alcoholusedisorderaud",
    "title": "Alcohol Use Disorder (AUD)",
@@ -2708,13 +2967,14 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 66,
+ "source_count": 72,
  "emergency_relevant_sources": 0,
  "geographies": [
   "global",
+  "india",
   "united_states"
  ],
- "india_specific_sources": 0,
+ "india_specific_sources": 6,
  "conditions": [
   "fatty_liver_disease",
   "cirrhosis",
@@ -2744,7 +3004,6 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "monitoring_follow_up",
    "physical_activity",
    "pregnancy",
@@ -2753,9 +3012,7 @@
    "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
-   "screening",
    "self_management",
    "sex_specific",
    "sleep_stress",
@@ -2806,7 +3063,6 @@
    "genetics_family_history",
    "global_guidance",
    "health_equity",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",
@@ -2838,14 +3094,12 @@
    "genetics_family_history",
    "global_guidance",
    "health_equity",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",
    "physical_activity",
    "pregnancy",
    "prevention",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
@@ -2875,14 +3129,12 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",
    "physical_activity",
    "pregnancy",
    "prevention",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
@@ -2913,14 +3165,12 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",
    "physical_activity",
    "pregnancy",
    "prevention",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
@@ -3088,13 +3338,11 @@
    "epidemiology",
    "genetics_family_history",
    "health_equity",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",
    "physical_activity",
    "pregnancy",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
@@ -3123,14 +3371,12 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",
    "physical_activity",
    "pregnancy",
    "prevention",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
@@ -3315,6 +3561,7 @@
   "Automatic conflict notes are shown at answer time when cited sources give different figures for a similar statement (answer.evidence_notes); they are not resolved automatically."
  ],
  "questions_for_reviewer": [
+  "Phase 18: sources marked audience 'clinician' (ICMR Standard Treatment Workflows) are withheld from patient-facing retrieval. Confirm they should stay clinician-only, or name sections safe for patients.",
   "Is each passage accurate and current for general (non-personalised) health education in India?",
   "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice and needs a visible note?",
   "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",

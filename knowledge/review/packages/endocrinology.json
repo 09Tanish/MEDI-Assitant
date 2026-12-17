@@ -349,6 +349,355 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "icmr/guideline/t1dm_guidelines",
+   "source_id": "icmr_t1dm_guidelines",
+   "title": "ICMR Guidelines for Management of Type 1 Diabetes",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/ICMR_Guidelines_for_Management_of_Type_1_Diabetes.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "children",
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "type_1_diabetes"
+   ],
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "emergency_relevant": false,
+   "flagged_sections": [
+    "Overview of management, referral and follow-up plan",
+    "Summary"
+   ],
+   "passages": [
+    {
+     "section": "Guidelines for Management",
+     "text": "of"
+    },
+    {
+     "section": "Type 1 Diabetes",
+     "text": "Copyright©2022 ICMR, New Delhi\nAll rights reserved. No part of this document may\nbe reproduced or used in any other manner without\nprior written permission of the copyright owner."
+    },
+    {
+     "section": "Patron",
+     "text": "Dr. Mansukh Mandaviya\nUnion Minister of Health & Family Welfare\nDr. Bharati Pravin Pawar\nUnion Minister of State for Health & Family Welfare"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/guideline/t2dm_guidelines_2018",
+   "source_id": "icmr_t2dm_guidelines_2018",
+   "title": "ICMR Guidelines for Management of Type 2 Diabetes (2018)",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/ICMR_GuidelinesType2diabetes2018_0.pdf",
+   "publication_date": "2018",
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "type_2_diabetes",
+    "diabetes"
+   ],
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "ICMR GUIDELINES FOR MANAGEMENT OF TYPE 2 DIABETES",
+     "text": "2018\nIndian Council of Medical Research, Ansari Nagar,\nNew Delhi – 110 029"
+    },
+    {
+     "section": "PAGE NO. FOREWORD",
+     "text": "i"
+    },
+    {
+     "section": "PREFACE",
+     "text": "ii"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/diabetic_foot",
+   "source_id": "icmr_stw_diabetic_foot",
+   "title": "ICMR Standard Treatment Workflow: Diabetic foot",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567742_diabetic_foot.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "diabetes_complications"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2022\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) DIABETIC FOOT",
+     "text": "ICD-10-Z86.31"
+    },
+    {
+     "section": "RED FLAG SIGNS",
+     "text": "SYSTEMIC: Sick look, drowsy, abnormal breathing, abnormal pulse, fever\nLOCAL: Claudication/ rest pain, gangrene, osteomyelitis, acute charcot’s foot\nRefer to higher centre"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/diabetic_ketoacidosis",
+   "source_id": "icmr_stw_diabetic_ketoacidosis",
+   "title": "ICMR Standard Treatment Workflow: Diabetic ketoacidosis",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567244_diabetic_ketoacidosis.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "diabetes_complications"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2022\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) DIABETIC KETOACIDOSIS",
+     "text": "ICD-10- E11.10"
+    },
+    {
+     "section": "ASSESS",
+     "text": "May be the initial\npresentation in T1DM\nPain abdomen\n• Sensorium (GCS), pulse rate, blood\npressure, respiratory rate,\ntemperature\n• Signs of dehydration (dry tongue,\nsunken eyes, skin turgor, urine\noutput)"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/diabetic_retinopathy",
+   "source_id": "icmr_stw_diabetic_retinopathy",
+   "title": "ICMR Standard Treatment Workflow: Diabetic retinopathy",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726569102_diabetic_retinopathy.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "diabetic_retinopathy",
+    "diabetes_complications"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2020\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) DIABETIC RETINOPATHY (DR)",
+     "text": "ICD-10-E11.31"
+    },
+    {
+     "section": "KEY POINTS",
+     "text": "Diabetic retinopathy can be\nasymptomatic in early as well\nas advanced stages\nEvery newly diagnosed diabetic should be screened for\nretinopathy at the point of detection of diabetes and thereafter\nannually or more frequently as required by the retinopathy\ngrade"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/hypothyroidism",
+   "source_id": "icmr_stw_hypothyroidism",
+   "title": "ICMR Standard Treatment Workflow: Hypothyroidism",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567243_hypothyroidism.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "hypothyroidism"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2022\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) HYPOTHYROIDISM",
+     "text": "ICD-10-E03.9"
+    },
+    {
+     "section": "Congenital hypothyroidism Central (Secondary) hypothyroidism",
+     "text": "New born screening (usually\nMild-moderate symptoms of\nhypothyroidism / Signs and symptoms\nasymptomatic)Prolonged icterus\nof other pituitary deficits /\n/ Edema of the eyelids, hands,\nManifestations of concomitant\nand feet / Hypotonia / Inactivity /\nhypothalamic pituitary disease Clinical\nGestation > 42 wk / Birth weight\nmanifestation are less pronounced in\n> 4 kg / Poor feeding /\nsecondary hypothyroidism as\nHypothermi…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/type_1_diabetes",
+   "source_id": "icmr_stw_type_1_diabetes",
+   "title": "ICMR Standard Treatment Workflow: Diabetes mellitus type 1",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567249_diabetes_mellitus_type_1.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "type_1_diabetes"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2022\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) DIABETES MELLITUS TYPE 1",
+     "text": "ICD-10-E10\nPolydipsia"
+    },
+    {
+     "section": "DIAGNOSIS",
+     "text": "Polyuria / Nocturia\nPolyphagia"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/type_2_diabetes",
+   "source_id": "icmr_stw_type_2_diabetes",
+   "title": "ICMR Standard Treatment Workflow: Diabetes mellitus type 2",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567245_diabetes_mellitus_type_2.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "type_2_diabetes",
+    "diabetes"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2022\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) DIABETES MELLITUS TYPE 2",
+     "text": "ICD -10- E11\nMay be asymptomatic"
+    },
+    {
+     "section": "DIAGNOSIS",
+     "text": "Recurrent\ninfections\nFPG ≥126\nDiabetes\nsymptoms\n2-h plasma\nglucose ≥200\nHbA1C ≥\n+ random\nOR\nOR\nOR\nmg/dl\n(after 8hr\n6.5%\nOsmotic\nsymptoms\nie., polyuria,\npolydipsia and\nmg/dl\nduring OGTT\nfasting)"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "medlineplus/topic/adrenalglanddisorders",
    "source_id": "medlineplus_topic_adrenalglanddisorders",
    "title": "Adrenal Gland Disorders",
@@ -2533,6 +2882,51 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc9729139",
+   "source_id": "pubmed_36224274",
+   "title": "Liver, visceral and subcutaneous fat in men and women of South Asian and white European descent: a systematic review and meta-analysis of new and published data",
+   "organization": "Diabetologia",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9729139/",
+   "publication_date": "2023-01",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "south_asia"
+   ],
+   "topics": [
+    "metabolic_syndrome",
+    "obesity",
+    "south_asian",
+    "masld"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Liver, visceral and subcutaneous fat in South Asian vs white European adults.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Aims/hypothesis: South Asians have a two- to fivefold higher risk of developing type 2 diabetes than those of white European descent. Greater central adiposity and storage of fat in deeper or ectopic depots are potential contributing mechanisms. We collated existing and new data on the amount of subcutaneous (SAT), visceral (VAT) and liver fat in adults of South Asian and white European descent to provide a robust as…"
+    },
+    {
+     "section": "Introduction",
+     "text": "South Asians living in Europe and North America have a two- to fivefold higher risk of developing type 2 diabetes than their counterparts of white European descent living in the same countries and develop the disease at a younger age and lower BMI [ – ]. Furthermore, South Asians exhibit a 30–100% higher mortality risk for coronary heart disease and cardiovascular disease than their white European counterparts [ – ].…"
+    },
+    {
+     "section": "Methods",
+     "text": "The study, which was pre-registered with the OSF Registries (https://osf.io/w5bf9), was conducted according to the PRISMA guidelines [ ], and followed a structured protocol that was agreed among the authors in advance of the literature search. Data eligible for meta-analysis included both original research and existing publications identified by systematic review."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "who/fact-sheet/diabetes",
    "source_id": "who_factsheet_diabetes",
    "title": "Diabetes (summary of WHO fact sheet)",
@@ -2572,13 +2966,15 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 62,
+ "source_count": 71,
  "emergency_relevant_sources": 2,
  "geographies": [
   "global",
+  "india",
+  "south_asia",
   "united_states"
  ],
- "india_specific_sources": 0,
+ "india_specific_sources": 8,
  "conditions": [
   "type_2_diabetes",
   "type_1_diabetes",
@@ -2600,29 +2996,19 @@
    "emergency_warning_signs",
    "genetics_family_history",
    "health_equity",
-   "monitoring_follow_up",
    "prognosis_outlook",
-   "public_health_programmes",
    "recovery_rehabilitation",
    "risk_assessment_tools",
-   "screening",
    "sex_specific",
    "sleep_stress",
    "summary_key_points"
   ],
   "type_1_diabetes": [
-   "children_adolescents",
    "cost_access",
-   "diet_nutrition",
-   "emergency_warning_signs",
    "genetics_family_history",
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
-   "older_adults",
-   "physical_activity",
-   "pregnancy",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
@@ -2631,7 +3017,6 @@
    "sex_specific",
    "sleep_stress",
    "summary_key_points",
-   "tobacco_alcohol",
    "weight",
    "when_to_see_provider"
   ],
@@ -2732,8 +3117,6 @@
    "diet_nutrition",
    "global_guidance",
    "health_equity",
-   "india_specific_evidence",
-   "monitoring_follow_up",
    "physical_activity",
    "prognosis_outlook",
    "public_health_programmes",
@@ -2763,7 +3146,6 @@
    "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "screening",
    "self_management",
@@ -2783,12 +3165,10 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "monitoring_follow_up",
    "older_adults",
    "physical_activity",
    "prevention",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
@@ -2959,6 +3339,7 @@
   "Automatic conflict notes are shown at answer time when cited sources give different figures for a similar statement (answer.evidence_notes); they are not resolved automatically."
  ],
  "questions_for_reviewer": [
+  "Phase 18: sources marked audience 'clinician' (ICMR Standard Treatment Workflows) are withheld from patient-facing retrieval. Confirm they should stay clinician-only, or name sections safe for patients.",
   "Is each passage accurate and current for general (non-personalised) health education in India?",
   "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice and needs a visible note?",
   "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",

@@ -1,0 +1,145 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "icmr/stw/stemi",
+  "extra": {
+   "audience": "clinician",
+   "content_kind": "verbatim_permitted_reuse",
+   "final_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768823342_cardiology_1-5.pdf",
+   "flagged_sections": [],
+   "geography": [
+    "india"
+   ],
+   "guideline_series": "icmr_stw_stemi",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "population": [
+    "adults"
+   ],
+   "retrieval_date": "2026-12-17",
+   "source_id": "icmr_stw_stemi",
+   "source_sha256": "98c6bed931ac43c6721026d26517b608e33079ed817c36e6dfc6920462c5f17f",
+   "topics": [
+    "heart_attack",
+    "acute_coronary_syndrome"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+  "organization": "Indian Council of Medical Research (ICMR)",
+  "publication_date": null,
+  "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768823342_cardiology_1-5.pdf",
+  "title": "ICMR Standard Treatment Workflow: ST elevation myocardial infarction (STEMI)"
+ },
+ "sections": [
+  {
+   "heading": null,
+   "page": 1,
+   "text": "Department of Health Research\nMinistry of Health and Family Welfare, Government of India\nJanuary/ 2026"
+  },
+  {
+   "heading": "Standard Treatment Workflow (STW) ST ELEVATION MYOCARDIAL INFARCTION (STEMI)",
+   "page": 1,
+   "text": "ICD-11-BA41.0"
+  },
+  {
+   "heading": "CONSIDER ANGINA IF ACUTE CORONARY SYNDROME",
+   "page": 1,
+   "text": "1. Angina at rest or lasting more than 20 minutes\n2. Recent worsening of stable angina (crescendo) to CCS\nclass III\n3. New onset effort angina of less than 1 month in CCS class"
+  },
+  {
+   "heading": "II/ III",
+   "page": 1,
+   "text": "4. Post infarction angina\n• Diffuse retrosternal pain, heaviness or\nconstriction\n• Radiation to arms or neck or back\n• Associated with sweating\n• Easily reproduced with post-meal exertion\n• Consider atypical presentation: Exertional\nfatigue or breathlessness or profuse\nsweating or epigastric discomfort/\nsyncope\nECG: If ST Elevation: Follow ST Elevation MI (STEMI) protocol\nIf no ST Elavation: UA/NSTEMI\nMore likelihood if known patient of CAD/\nmultiple risk factors"
+  },
+  {
+   "heading": "ANGINA UNLIKELY IF",
+   "page": 1,
+   "text": "Long lasting (hours to\nRestricted to areas\nPricking or piercing\nLocalized\ndays) or short lasting\nPrecipitated by\nmovement of neck or\nor stabbing type of\nto a point\nVariable\nlocation or\ncharacteristic\n(less than a minute)\nabove jaw or\nbelow epigatrium\narms or respiration\npain\nUnequal or absent peripheral pulses\nDissection of Aorta"
+  },
+  {
+   "heading": "LOOK FOR OTHER CAUSES OF CHEST",
+   "page": 1,
+   "text": "Respiratory evaluation\nPleuritis/ Pneumonitis/ embolism/ pneumothorax"
+  },
+  {
+   "heading": "PAIN (ONGOING OR",
+   "page": 1,
+   "text": "Pericardial rub"
+  },
+  {
+   "heading": "WITHIN 12 HRS)",
+   "page": 1,
+   "text": "Neuralgia or herpes"
+  },
+  {
+   "heading": "PATIENT WITH STEMI WITHIN 12 HOURS ECG REVEALS ST ELEVATION MI",
+   "page": 1,
+   "text": "Refer to primary angioplasty/\nthrombolysis capable hospital"
+  },
+  {
+   "heading": "GENERAL MEASURES",
+   "page": 1,
+   "text": "1. Admit in ICU equipped with continuous ECG monitoring & defibrillation\n2. Routine bio-chemistry and serial cardiac enzymes (troponin)\n3. Pain relief by opioid\n4. O2 if saturation less than 90%\n5. Aspirin 325 mg, Clopidogrel 300 mg and Atorvastatin 80 mg/Rosuvastatin 20-40mg\n6. Echocardiography, particularly for mechanical complication"
+  },
+  {
+   "heading": "PCI INCAPABLE CENTRE",
+   "page": 1,
+   "text": "A. Tranfer to PCI capable hospital if PCI can be performed within 120 min\nB. If Transfer to PCI incapable hospital not feasible"
+  },
+  {
+   "heading": "PCI CAPABLE HOSPITAL",
+   "page": 1,
+   "text": "1. Proceed for PCI\n2. Radial route preferred\n3. Preferably within 90 minutes"
+  },
+  {
+   "heading": "THROMBOLYSE",
+   "page": 1,
+   "text": "1. Within 12 hours of symptom onset, if no contra-indication\n2. Preferably with fibrin specific agent Tenecteplase/ TPA/ Reteplase or Streptokinase,\nif fibrin-specific are unavailable\n3. Therapy to be started within 10 min preferably"
+  },
+  {
+   "heading": "DURING PROCEDURE",
+   "page": 1,
+   "text": "1. Use unfractionated heparin\n2. No routine thrombosuction\n3. Tackle culprit artery only unless shock\n4. DES to be preferred"
+  },
+  {
+   "heading": "POST PROCEDURE",
+   "page": 1,
+   "text": "1. Continue dual antiplatelets for at least 1 year"
+  },
+  {
+   "heading": "POST THROMBOLYSIS",
+   "page": 1,
+   "text": "1. ECG to be done at 60-90 min after starting thrombolysis to assess whether thrombolysis\nis successful ( >50% ST settlement with pain relief) or not\n2. If successful, transfer patient for PCI within 3-24 hours\n3. If thrombolysis failed, transfer patient immediately for PCI capable hospital\n4. Enoxaparin (preferred over unfractionated heparin) to be continued till PCI OR discharge"
+  },
+  {
+   "heading": "PATIENT WITH STEMI IN 12-24 HOURS",
+   "page": 1,
+   "text": "Transfer to PCI capable hospital immediately\nIf ongoing pain, thrombolysis and transfer immediately"
+  },
+  {
+   "heading": "PATIENT WITH STEMI AFTER 24 HOURS",
+   "page": 1,
+   "text": "Angiography with a view to PCI only if any of following/ Contra indications of angiography:\nLife threatening\nDynamic ST-T\nchanges\nCardiogenic shock\nAcute LVF\nMecahnical\ncomplication\nventricular\narrhythmias\nRecurrent anginal\npain not controlled\nby medical therapy"
+  },
+  {
+   "heading": "ABSOLUTE CONTRA-INDICATIONS TO THROMBOLYIC THERAPY",
+   "page": 1,
+   "text": "Previous intra-\nIschemic stroke\nRecent (within 1\nCNS neoplasm or\nAortic dissection\nRecent (within 1\nmonth) major GI\ncerebral\nhemorrhage or stroke of\nAV malformation\nSevere\nuncontrolled\nhypertension\nKnown bleeding\ntendency (except\nmenstrual bleed)\nbleed\nin last 6\nmonths\nmonth) major\ntrauma/ surgey/\nunknown\nhead injury\netiology"
+  },
+  {
+   "heading": "DRUGS & DOSAGE STEMI DIAGNOSIS*",
+   "page": 1,
+   "text": "Anti-platelets\nPrimary-PCI\ncapable centre\nEMS or non\nprimary-PCI\ncapable centre\nPreferably\n1. Aspirin: Loading dose 325 mg followed by 75 mg OD\n2. Clopidogrel: Loading dose 300 mg followed 75 mg OD\n3. Prasugrel: Loading dose 60 mg followed by 10 mg OD\n4. Ticagralor: Loading dose 180 mg followed by 90 mg BD\nAnti-ischemic:\nPCI possible\n<60 mins\nMetoprolol:\n<120 mins?\nAnti thrombotics:\n1. Unfractionated heparin: Bolus\nof 60 U/Kg (maximum 5000 U)\nfollowed by 12 U/Kg hourly\ninfusion to maintain APTT at\n50-70 sec\n2. Enoxaparin: 1 mg/Kg SC 12 hrly\nImmediate\ntransfer to\nPCI centre\nShort acting: 25-100 mg BD\nLong acting: 25 -100 mg OD\nNitrates:\nYes\nPrimary PCI\nThrombolyic Therapy:\nTenecteplase\nPreferably\n<90mins\n(<60 mins)\nin early\npresenters\nRescue PCI\n35 mg IV bolus if 60-70 Kg\n40 mg IV bolus if 70-80 Kg\n45 mg IV bolus if more than\nPreferabl\nIsosorbide mono-nitare 20 to 60 mg in 2 divided dose\nNitroglycerine sustained release 2.6 to 6.5 mg BD\nNitroglycerine IV 5-25 mcg/ min infusion\nLipid lowering agents:\nNo\ny within\n30 mins\n80 Kg\nReteplase\nImmediately\n10 mg IV bolus, repeat after 30\nHigh dose Atorvastatin 80 mg OD\nRosuvastatin 20-40mg OD\nNon-statin lipid modifying agents\nAce-inhibitor\nmin\nAlteplase\nNo\nImmediate\nSuccessful\nfibrinolysis\nfibrinolysis\n15 mg IV bolus followed by\nYes\nImmediate\nRamipril 2.5 -10 mg OD\nEnalapril 2.5 -10mg BD\nOxygen:\ntransfer to\nPCI centre\nIf oxygen saturation below 90%\nMorphine:\nPreferably\n3-24 hours\n0.75 mg/Kg over 30 min upto\n50 Kg weight, then 0.5 mg/Kg\nover 60 min up to 35 mg\nStreptokinase"
+  },
+  {
+   "heading": "* The time point the diagnosis is",
+   "page": 1,
+   "text": "confirmed with patient history &\nTitrated in a dose of 2-4 mg IV every 15 minutes\nBeta-blocker:\n1.5 million units IV over 60 min\nOral beta-blocker if LVEF is less than 40%\nCoronary\nangiography\nECG ideally within 10mins from\nthe First Medical Contract (FMC).\nAll delays are related to FMC."
+  },
+  {
+   "heading": "MISSION: LIFELINE",
+   "page": 1,
+   "text": "This STW has been prepared by national experts of India with feasibility considerations for various levels of healthcare system in the country. These broad guidelines are advisory, and\nare based on expert opinions and available scientific evidence. There may be variations in the management of an individual patient based on his/her specific condition, as decided by\nthe treating physician. There will be no indemnity for direct or indirect consequences. Kindly visit our web portal ( stw.icmr.org.in ) for more information.\n© Indian Council of Medical Research and Department of Health Research, Ministry of Health & Family Welfare, Government of India."
+  }
+ ]
+}

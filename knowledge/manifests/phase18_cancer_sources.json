@@ -1,0 +1,1183 @@
+{
+ "_about": "Phase 18: NCI PDQ patient treatment and prevention summaries (prognosis, stage, treatment overview, clinical trials) for cancers in the coverage grid.",
+ "sources": [
+  {
+   "source_id": "nci_pdq_breast_treatment",
+   "doc_key": "nci/pdq-breast-treatment",
+   "method": "html_page",
+   "title": "Treatment for Breast Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/breast/treatment",
+   "category": "cancer",
+   "topics": [
+    "breast_cancer"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_cervical_treatment",
+   "doc_key": "nci/pdq-cervical-treatment",
+   "method": "html_page",
+   "title": "Cervical Cancer Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/cervical/treatment",
+   "category": "cancer",
+   "topics": [
+    "cervical_cancer",
+    "hpv"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_head_and_neck_patient_adult_lip_mouth_treatment_pdq",
+   "doc_key": "nci/pdq-head-and-neck-patient-adult-lip-mouth-treatment-pdq",
+   "method": "html_page",
+   "title": "Lip and Oral Cavity Cancer Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/head-and-neck/patient/adult/lip-mouth-treatment-pdq",
+   "category": "cancer",
+   "topics": [
+    "oral_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_lung_patient_non_small_cell_lung_treatment_pdq",
+   "doc_key": "nci/pdq-lung-patient-non-small-cell-lung-treatment-pdq",
+   "method": "html_page",
+   "title": "Non-Small Cell Lung Cancer Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/lung/patient/non-small-cell-lung-treatment-pdq",
+   "category": "cancer",
+   "topics": [
+    "lung_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_colorectal_patient_colon_treatment_pdq",
+   "doc_key": "nci/pdq-colorectal-patient-colon-treatment-pdq",
+   "method": "html_page",
+   "title": "Colon Cancer Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/colorectal/patient/colon-treatment-pdq",
+   "category": "cancer",
+   "topics": [
+    "colorectal_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_prostate_patient_prostate_treatment_pdq",
+   "doc_key": "nci/pdq-prostate-patient-prostate-treatment-pdq",
+   "method": "html_page",
+   "title": "Prostate Cancer Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/prostate/patient/prostate-treatment-pdq",
+   "category": "cancer",
+   "topics": [
+    "prostate_cancer"
+   ],
+   "population": [
+    "men"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_stomach_treatment",
+   "doc_key": "nci/pdq-stomach-treatment",
+   "method": "html_page",
+   "title": "Treatment of Stomach Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/stomach/treatment",
+   "category": "cancer",
+   "topics": [
+    "stomach_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_liver_what_is_liver_cancer_treatment",
+   "doc_key": "nci/pdq-liver-what-is-liver-cancer-treatment",
+   "method": "html_page",
+   "title": "Liver Cancer Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/liver/what-is-liver-cancer/treatment",
+   "category": "cancer",
+   "topics": [
+    "liver_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_esophageal_treatment",
+   "doc_key": "nci/pdq-esophageal-treatment",
+   "method": "html_page",
+   "title": "Treatment: Esophageal Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/esophageal/treatment",
+   "category": "cancer",
+   "topics": [
+    "esophageal_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_skin_patient_melanoma_treatment_pdq",
+   "doc_key": "nci/pdq-skin-patient-melanoma-treatment-pdq",
+   "method": "html_page",
+   "title": "Melanoma Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/skin/patient/melanoma-treatment-pdq",
+   "category": "cancer",
+   "topics": [
+    "skin_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_ovarian_treatment",
+   "doc_key": "nci/pdq-ovarian-treatment",
+   "method": "html_page",
+   "title": "Treatment for Ovarian Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/ovarian/treatment",
+   "category": "cancer",
+   "topics": [
+    "ovarian_cancer"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_pancreatic_treatment",
+   "doc_key": "nci/pdq-pancreatic-treatment",
+   "method": "html_page",
+   "title": "Treatment: Pancreatic Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/pancreatic/treatment",
+   "category": "cancer",
+   "topics": [
+    "pancreatic_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_thyroid_treatment",
+   "doc_key": "nci/pdq-thyroid-treatment",
+   "method": "html_page",
+   "title": "Treatment: Thyroid Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/thyroid/treatment",
+   "category": "cancer",
+   "topics": [
+    "thyroid_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_lymphoma_patient_adult_hodgkin_treatment_pdq",
+   "doc_key": "nci/pdq-lymphoma-patient-adult-hodgkin-treatment-pdq",
+   "method": "html_page",
+   "title": "Hodgkin Lymphoma Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/lymphoma/patient/adult-hodgkin-treatment-pdq",
+   "category": "cancer",
+   "topics": [
+    "lymphoma"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_leukemia_patient_adult_aml_treatment_pdq",
+   "doc_key": "nci/pdq-leukemia-patient-adult-aml-treatment-pdq",
+   "method": "html_page",
+   "title": "Acute Myeloid Leukemia Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/leukemia/patient/adult-aml-treatment-pdq",
+   "category": "cancer",
+   "topics": [
+    "leukemia"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_bladder_treatment",
+   "doc_key": "nci/pdq-bladder-treatment",
+   "method": "html_page",
+   "title": "Bladder Cancer Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/bladder/treatment",
+   "category": "cancer",
+   "topics": [
+    "bladder_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_kidney_patient_kidney_treatment_pdq",
+   "doc_key": "nci/pdq-kidney-patient-kidney-treatment-pdq",
+   "method": "html_page",
+   "title": "Renal Cell Cancer Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/kidney/patient/kidney-treatment-pdq",
+   "category": "cancer",
+   "topics": [
+    "kidney_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_uterine_endometrial_treatment",
+   "doc_key": "nci/pdq-uterine-endometrial-treatment",
+   "method": "html_page",
+   "title": "Treatment Endometrial Cancer",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/uterine/endometrial/treatment",
+   "category": "cancer",
+   "topics": [
+    "uterine_cancer"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_myeloma_patient_myeloma_treatment_pdq",
+   "doc_key": "nci/pdq-myeloma-patient-myeloma-treatment-pdq",
+   "method": "html_page",
+   "title": "Plasma Cell Neoplasms (Including Multiple Myeloma) Treatment",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/myeloma/patient/myeloma-treatment-pdq",
+   "category": "cancer",
+   "topics": [
+    "multiple_myeloma"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_breast_causes_risk_factors_prevention",
+   "doc_key": "nci/pdq-breast-causes-risk-factors-prevention",
+   "method": "html_page",
+   "title": "Breast Cancer Prevention",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/breast/causes-risk-factors/prevention",
+   "category": "cancer",
+   "topics": [
+    "breast_cancer"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_cervical_causes_risk_prevention",
+   "doc_key": "nci/pdq-cervical-causes-risk-prevention",
+   "method": "html_page",
+   "title": "Cervical Cancer Causes, Risk Factors, and Prevention",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/cervical/causes-risk-prevention",
+   "category": "cancer",
+   "topics": [
+    "cervical_cancer",
+    "hpv"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_colorectal_patient_colorectal_prevention_pdq",
+   "doc_key": "nci/pdq-colorectal-patient-colorectal-prevention-pdq",
+   "method": "html_page",
+   "title": "Colorectal Cancer Prevention",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/colorectal/patient/colorectal-prevention-pdq",
+   "category": "cancer",
+   "topics": [
+    "colorectal_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_lung_patient_lung_prevention_pdq",
+   "doc_key": "nci/pdq-lung-patient-lung-prevention-pdq",
+   "method": "html_page",
+   "title": "Lung Cancer Prevention",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/lung/patient/lung-prevention-pdq",
+   "category": "cancer",
+   "topics": [
+    "lung_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  },
+  {
+   "source_id": "nci_pdq_head_and_neck_patient_oral_prevention_pdq",
+   "doc_key": "nci/pdq-head-and-neck-patient-oral-prevention-pdq",
+   "method": "html_page",
+   "title": "Oral Cavity, Oropharynx, Hypopharynx, & Larynx Cancer Prevention",
+   "organization": "National Cancer Institute (NIH)",
+   "url": "https://www.cancer.gov/types/head-and-neck/patient/oral-prevention-pdq",
+   "category": "cancer",
+   "topics": [
+    "oral_cancer"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "country": "United States",
+   "study_type": "patient_education_page",
+   "clinical_applicability": "NCI PDQ patient summary (prognosis, stages, treatment options, clinical trials). US federal patient education; treatment availability and screening policy differ in India.",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Treatment descriptions are general education; PreventVital does not recommend or select treatment."
+   ],
+   "copyright_status": "Free of copyright (NCI); PDQ text may be used freely as text",
+   "licensing_status": "public_domain",
+   "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+   "root": [
+    "main",
+    null
+   ],
+   "audience": "patient",
+   "drop_headings": [
+    "Resources",
+    "Related",
+    "Keep Reading",
+    "Sources",
+    "References",
+    "More Information",
+    "About This PDQ Summary",
+    "Purpose of This Summary",
+    "Reviewers and Updates",
+    "Clinical Trial Information",
+    "Permission to Use This Summary",
+    "Disclaimer",
+    "Contact Us",
+    "Citation"
+   ]
+  }
+ ]
+}

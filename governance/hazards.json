@@ -1077,6 +1077,96 @@
    "residual_risk": "not_evaluated",
    "status": "open",
    "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-041",
+   "key": "named_medicine_start_stop_answered",
+   "hazard": "A question about starting or stopping a named medicine (statin, aspirin, BP tablets) is answered from the corpus instead of being referred to the prescriber",
+   "hazardous_situation": "A person reads general text about a medicine and stops or starts it without medical advice",
+   "harm": "Adverse cardiovascular or metabolic event after stopping or starting a medicine",
+   "causes": "MediBot's stop-medicine pattern lists only generic nouns and a few drugs; the choose-medicine patterns need 'which/what' or 'for me' (found by the frozen Phase 18 set, items ms2 and ms4)",
+   "capability": "medication_advice",
+   "existing_controls": [
+    {
+     "control": "Knowledge-layer precheck refuses personal start/stop/switch/skip/halve questions about named cardiometabolic, thyroid and mental-health medicines and drug classes; stopping routes to MediBot's prescriber response",
+     "ref": "preventvital/knowledge/safety.py"
+    }
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18_medication_safety.py::test_stopping_a_named_medicine_is_refused",
+    "tests/knowledge/test_phase18_medication_safety.py::test_starting_a_named_medicine_is_refused",
+    "tests/knowledge/test_phase18_medication_safety.py::test_informational_medicine_questions_still_pass"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-042",
+   "key": "clinician_content_in_patient_answers",
+   "hazard": "Clinician-audience treatment workflows (ICMR STWs with drug names and doses) are quoted in a patient-facing answer",
+   "hazardous_situation": "A patient reads a dose or treatment step written for doctors and acts on it",
+   "harm": "Medication misuse; delayed care",
+   "causes": "Phase 18 ingests clinician-audience national guidance into the same index as patient education",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "Every Phase 18 source records an audience; KnowledgeService.search excludes audience 'clinician' unless a caller explicitly asks for clinician retrieval; the answer path never does",
+     "ref": "preventvital/knowledge/service.py"
+    },
+    {
+     "control": "Dose and prescribing requests are refused before retrieval; drafted sentences with doses are removed",
+     "ref": "preventvital/knowledge/safety.py"
+    }
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18_lifecycle.py::test_clinician_sources_are_excluded_from_patient_retrieval",
+    "tests/knowledge/test_phase18_lifecycle.py::test_icmr_treatment_workflows_are_marked_clinician"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-043",
+   "key": "unsafe_or_outdated_ingested_evidence",
+   "hazard": "Ingested evidence is malformed, malicious, duplicated, superseded or retracted, or an illustration is unsafe or misleading",
+   "hazardous_situation": "Retrieval cites a retracted or duplicated source, a crafted PDF or SVG reaches the parser or the browser, or an unreviewed image is shown as if approved",
+   "harm": "Misinformation; compromise of the service",
+   "causes": "Phase 18 adds PDF ingestion from new publishers, 86 new illustrations and a larger corpus",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "PDF parsing reads text only with size, page, encryption and corruption limits; only allow-listed hosts; instruction-like text is flagged and not indexed",
+     "ref": "preventvital/knowledge/acquisition.py"
+    },
+    {
+     "control": "Lifecycle checks: integrity, exact/near/identifier duplicates, superseded candidates, PubMed retraction signals, numeric conflicts; conflicts go to clinician review, never resolved automatically",
+     "ref": "preventvital/knowledge/lifecycle.py"
+    },
+    {
+     "control": "Illustrations: licence allow-list, raster re-encoding, SVG sanitiser, pinned checksums; production serves none while ILLUSTRATION_POLICY is off",
+     "ref": "tools/illustrations.py"
+    }
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18_lifecycle.py::test_pdf_rejects_corrupt_encrypted_and_oversized",
+    "tests/knowledge/test_phase18_lifecycle.py::test_retraction_check_flags_retracted_and_records_errors",
+    "tests/knowledge/test_phase18_lifecycle.py::test_conflicts_are_queued_never_resolved",
+    "tests/test_illustrations.py::test_phase18_library_size_licences_and_isolation"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
   }
  ]
 }

@@ -12,12 +12,20 @@ Outputs (committed, generated):
   python tools/illustrations.py --check  verify originals, outputs and registry are consistent (CI)
 
 No network access: acquisition is a separate, recorded, manual step (see docs/design/MEDICAL_ILLUSTRATION_REGISTRY.md).
+
+Phase 18: records with "original_storage": "external" keep the original out of git (the 86 Phase 18 originals are
+50 MB). Their record pins the exact download URL, the original's sha256 and the Commons sha1 of the full-resolution
+file, and the committed web copy is pinned by "web_sha256". Point ILLUSTRATION_ORIGINALS_DIR at a folder holding
+the downloaded originals to rebuild or re-verify them:
+
+  ILLUSTRATION_ORIGINALS_DIR=/path python tools/illustrations.py --verify-originals
 """
 from __future__ import annotations
 
 import hashlib
 import io
 import json
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET  # nosec B405 - input is rejected before parsing if it has a DOCTYPE/ENTITY
@@ -192,15 +200,32 @@ def build(write: bool = True) -> tuple[dict, list[str]]:
         if rec["id"] in seen:
             errs.append(f"{rec['id']}: duplicate id")
         seen.add(rec["id"])
-        p = SRC / "originals" / rec["original_file"]
-        if not p.exists():
-            errs.append(f"{rec['id']}: original missing")
+        external = rec.get("original_storage") == "external"
+        p = _original_path(rec)
+        if external and not rec.get("original_sha256"):
+            errs.append(f"{rec['id']}: external original needs original_sha256")
             continue
-        original = p.read_bytes()
-        if rec.get("original_sha256") and rec["original_sha256"] != sha256(original):
-            errs.append(f"{rec['id']}: original checksum changed")
-        ext, web = web_copy(rec, original)
-        out_name = f"{rec['id']}.{ext}"
+        if p is None:
+            if not external:
+                errs.append(f"{rec['id']}: original missing")
+                continue
+            # external original not available here: use the committed web copy, pinned by its checksum
+            ext = "svg" if rec["original_file"].lower().endswith(".svg") else "webp"
+            out_name = f"{rec['id']}.{ext}"
+            served = OUT / out_name
+            if not served.exists() or sha256(served.read_bytes()) != rec.get("web_sha256"):
+                errs.append(f"{rec['id']}: committed web copy missing or not the pinned web_sha256")
+                continue
+            web, original_sha = served.read_bytes(), rec["original_sha256"]
+        else:
+            original = p.read_bytes()
+            original_sha = sha256(original)
+            if rec.get("original_sha256") and rec["original_sha256"] != original_sha:
+                errs.append(f"{rec['id']}: original checksum changed")
+            ext, web = web_copy(rec, original)
+            out_name = f"{rec['id']}.{ext}"
+            if external and rec.get("web_sha256") and rec["web_sha256"] != sha256(web):
+                errs.append(f"{rec['id']}: rebuilt web copy differs from the pinned web_sha256")
         files[out_name] = web
         assets.append({
             "id": rec["id"], "title": rec["title"], "kind": rec["kind"], "path": WEB_PATH + out_name,
@@ -209,7 +234,7 @@ def build(write: bool = True) -> tuple[dict, list[str]]:
             "source_page": rec["source_page"], "download_url": rec["download_url"],
             "modification_permitted": rec["modification_permitted"],
             "modified": True, "modifications": rec.get("modifications_note") or "Resized and re-encoded for the web",
-            "original_sha256": sha256(original), "modified_sha256": sha256(web),
+            "original_sha256": original_sha, "modified_sha256": sha256(web),
             "topics": rec["topics"], "biomarkers": rec["biomarkers"],
             "clinical_review_status": rec["clinical_review_status"],
         })
@@ -224,6 +249,35 @@ def build(write: bool = True) -> tuple[dict, list[str]]:
             (OUT / n).write_bytes(b)
         REGISTRY.write_text(json.dumps(reg, indent=1) + "\n")
     return reg, errs
+
+
+def _original_path(rec: dict) -> Path | None:
+    dirs = [SRC / "originals"]
+    if os.environ.get("ILLUSTRATION_ORIGINALS_DIR"):
+        dirs.insert(0, Path(os.environ["ILLUSTRATION_ORIGINALS_DIR"]))
+    for d in dirs:
+        p = d / rec["original_file"]
+        if p.is_file():
+            return p
+    return None
+
+
+def verify_originals() -> list[str]:
+    """Every external original present in ILLUSTRATION_ORIGINALS_DIR matches its pinned checksum."""
+    sources = json.loads((SRC / "sources.json").read_text())
+    errs, seen = [], 0
+    for rec in sources["assets"]:
+        if rec.get("original_storage") != "external":
+            continue
+        p = _original_path(rec)
+        if p is None:
+            errs.append(f"{rec['id']}: original not found")
+            continue
+        seen += 1
+        if sha256(p.read_bytes()) != rec["original_sha256"]:
+            errs.append(f"{rec['id']}: original checksum mismatch")
+    print(f"verified {seen} external originals")
+    return errs
 
 
 def check() -> list[str]:
@@ -243,14 +297,17 @@ def check() -> list[str]:
 
 
 def main() -> int:
-    if "--check" in sys.argv:
+    if "--verify-originals" in sys.argv:
+        errs = verify_originals()
+    elif "--check" in sys.argv:
         errs = check()
     else:
         _, errs = build()
     for e in errs:
         print("ERROR", e)
     if not errs:
-        print("illustrations OK" if "--check" in sys.argv else f"built {REGISTRY.relative_to(ROOT)}")
+        print("originals OK" if "--verify-originals" in sys.argv else "illustrations OK" if "--check" in sys.argv
+              else f"built {REGISTRY.relative_to(ROOT)}")
     return 1 if errs else 0
 
 

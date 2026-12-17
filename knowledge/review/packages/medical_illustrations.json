@@ -1,0 +1,1695 @@
+{
+ "specialty": "medical_illustrations",
+ "categories": [],
+ "review_status": "pending_review",
+ "reviewer": null,
+ "sources": [
+  {
+   "id": "red-blood-cells",
+   "title": "Red blood cells",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0761_RedBloodCells.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Illustration of several red blood cells: smooth, round, red discs that are thinner in the middle.",
+   "alt_text_status": "written_by_project",
+   "topics": [
+    "blood",
+    "red_blood_cells",
+    "haemoglobin"
+   ],
+   "served_path": "/static/illustrations/red-blood-cells.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "pancreas",
+   "title": "Anatomy of the pancreas",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0698_PancreasAnatomy.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Labelled illustration of the pancreas beside the duodenum, showing the head and tail of the pancreas, the pancreatic duct, the accessory duct and the common bile duct.",
+   "alt_text_status": "written_by_project",
+   "topics": [
+    "pancreas",
+    "blood_glucose",
+    "diabetes"
+   ],
+   "served_path": "/static/illustrations/pancreas.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "artery-wall",
+   "title": "Structure of an artery wall",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0055_ArteryWallStructure.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Labelled cross-section of a healthy artery wall showing its three layers (tunica externa, tunica media and tunica intima), smooth muscle, endothelium and the elastic membranes.",
+   "alt_text_status": "written_by_project",
+   "topics": [
+    "arteries",
+    "blood_lipids",
+    "cholesterol"
+   ],
+   "served_path": "/static/illustrations/artery-wall.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "kidney",
+   "title": "Kidney anatomy",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0592_KidneyAnatomy_01.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Labelled cross-section of a kidney with its position in the body: renal cortex, medulla, pyramids, pelvis, calyces, renal artery and vein, and the ureter.",
+   "alt_text_status": "written_by_project",
+   "topics": [
+    "kidney",
+    "kidney_function"
+   ],
+   "served_path": "/static/illustrations/kidney.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "liver",
+   "title": "Position of the liver",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0616_Liver_Location.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Illustration of the upper body showing where the liver sits, below the lungs and heart on the right side, with the falciform ligament labelled.",
+   "alt_text_status": "written_by_project",
+   "topics": [
+    "liver",
+    "liver_function"
+   ],
+   "served_path": "/static/illustrations/liver.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "heart",
+   "title": "Anatomy of the heart",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0462_HeartAnatomy.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Labelled cut-away illustration of the heart showing the four chambers (left and right atria and ventricles), the four valves, the aorta and the pulmonary artery.",
+   "alt_text_status": "written_by_project",
+   "topics": [
+    "heart",
+    "blood_pressure",
+    "heart_rate",
+    "cardiovascular"
+   ],
+   "served_path": "/static/illustrations/heart.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "thyroid",
+   "title": "Thyroid and parathyroid glands",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Illu_thyroid_parathyroid.jpg",
+   "creator": "U.S. National Cancer Institute SEER Program (uploaded by CFCF)",
+   "licence": "Public domain",
+   "attribution": "U.S. National Cancer Institute, SEER Training Modules (public domain), via Wikimedia Commons.",
+   "alt": "Labelled illustration of the front of the neck showing the butterfly-shaped thyroid gland and the small parathyroid glands behind it.",
+   "alt_text_status": "written_by_project",
+   "topics": [
+    "thyroid"
+   ],
+   "served_path": "/static/illustrations/thyroid.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "bone",
+   "title": "Compact and spongy bone",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Illu_compact_spongy_bone.jpg",
+   "creator": "U.S. National Cancer Institute SEER Program",
+   "licence": "Public domain",
+   "attribution": "U.S. National Cancer Institute, SEER Training Modules (public domain), via Wikimedia Commons.",
+   "alt": "Labelled cut-away of bone tissue showing the dense outer compact bone with osteons and Haversian canals and the lighter, honeycomb-like spongy bone inside.",
+   "alt_text_status": "written_by_project",
+   "topics": [
+    "bone",
+    "vitamin_d"
+   ],
+   "served_path": "/static/illustrations/bone.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "blood-components",
+   "title": "Components of a blood sample",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Illu_blood_components.svg",
+   "creator": "MesserWoland, based on a U.S. National Cancer Institute SEER Training Module image",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "MesserWoland, \"Illu blood components.svg\", based on a U.S. National Cancer Institute SEER image. CC BY-SA 3.0, via Wikimedia Commons. Line and label colour changed to PreventVital navy; the modified file is shared under CC BY-SA 3.0.",
+   "alt": "Diagram of a blood sample in a tube separated into layers: plasma at the top, then a thin layer of white blood cells and platelets, and red blood cells at the bottom.",
+   "alt_text_status": "written_by_project",
+   "topics": [
+    "blood_sample",
+    "blood"
+   ],
+   "served_path": "/static/illustrations/blood-components.svg",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "abdominal-aortic-aneurysm",
+   "title": "Abdominal aortic aneurysm",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0001_AbdominalAorticAneurysm_01.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing abdominal aortic aneurysm.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "aortic_aneurysm",
+    "aortic_disease"
+   ],
+   "served_path": "/static/illustrations/abdominal-aortic-aneurysm.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "adipose-tissue",
+   "title": "Adipose tissue",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0012_AdiposeTissue.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing adipose tissue.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "obesity"
+   ],
+   "served_path": "/static/illustrations/adipose-tissue.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "alzheimers-disease",
+   "title": "Alzheimers disease",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0017_AlzheimersDisease.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing alzheimers disease.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "dementia"
+   ],
+   "served_path": "/static/illustrations/alzheimers-disease.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "angina",
+   "title": "Angina",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0022_Angina.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing angina.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "coronary_artery_disease",
+    "angina"
+   ],
+   "served_path": "/static/illustrations/angina.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "angioplasty-balloon",
+   "title": "Angioplasty balloon",
+   "kind": "procedural",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0028_Angioplasty_BalloonInflated_01.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing angioplasty - Balloon Inflating in Artery.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "coronary_artery_disease"
+   ],
+   "served_path": "/static/illustrations/angioplasty-balloon.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "angioplasty-stent",
+   "title": "Angioplasty stent",
+   "kind": "procedural",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0034_Angioplasty_Stent_01.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing stent in Coronary Artery.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "coronary_artery_disease"
+   ],
+   "served_path": "/static/illustrations/angioplasty-stent.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "aortic-stenosis",
+   "title": "Aortic stenosis",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0040_AorticStenosis.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing aortic stenosis.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "valvular_heart_disease"
+   ],
+   "served_path": "/static/illustrations/aortic-stenosis.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "aortic-valve-regurgitation-vs-stenosis",
+   "title": "Aortic valve regurgitation vs stenosis",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0041_AorticValve_RegurgitationvsStenosis.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing aortic Valve Regurgitation vs. Aortic Valve Stenosis.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "valvular_heart_disease"
+   ],
+   "served_path": "/static/illustrations/aortic-valve-regurgitation-vs-stenosis.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "arteriovenous-fistula",
+   "title": "Arteriovenous fistula",
+   "kind": "procedural",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0049_ArteriovenousFistula.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing arteriovenous Fistula. This image was donated by Blausen Medical. Please visit our website to see more medical illustrations and animations.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "chronic_kidney_disease",
+    "dialysis"
+   ],
+   "served_path": "/static/illustrations/arteriovenous-fistula.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "artery",
+   "title": "Artery",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0051_Artery.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing artery.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "cardiovascular_system"
+   ],
+   "served_path": "/static/illustrations/artery.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "artery-normal-vs-diseased",
+   "title": "Artery normal vs diseased",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0053_Artery_NormalvsDiseasedVessel.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing artery normal vs diseased.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "atherosclerosis"
+   ],
+   "served_path": "/static/illustrations/artery-normal-vs-diseased.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "basal-ganglia",
+   "title": "Basal ganglia",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0076_BasalGanglia.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing basal ganglia.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "parkinsons",
+    "parkinsons_disease"
+   ],
+   "served_path": "/static/illustrations/basal-ganglia.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "bladder-cancer",
+   "title": "Bladder cancer",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0082_BladderCancer.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing bladder cancer.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "bladder_cancer"
+   ],
+   "served_path": "/static/illustrations/bladder-cancer.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "blood-clot",
+   "title": "Blood clot",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0088_BloodClot.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing blood clot.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "thrombosis"
+   ],
+   "served_path": "/static/illustrations/blood-clot.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "blood-pressure-flow",
+   "title": "Blood pressure flow",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0092_BloodPressureFlow.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing blood pressure flow.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "hypertension",
+    "blood_pressure"
+   ],
+   "served_path": "/static/illustrations/blood-pressure-flow.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "bone-densitometry-scan",
+   "title": "Bone densitometry scan",
+   "kind": "procedural",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0095_BoneDensitometryScan.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing bone Densitometry Scan. This image was donated by Blausen Medical. Please visit our website to see more medical illustrations and animations.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "osteoporosis"
+   ],
+   "served_path": "/static/illustrations/bone-densitometry-scan.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "bradycardia",
+   "title": "Bradycardia",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0099_bradycardia.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing bradycardia.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "arrhythmia"
+   ],
+   "served_path": "/static/illustrations/bradycardia.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "brain-lobes",
+   "title": "Brain lobes",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0111_BrainLobes.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing brain lobes.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "brain",
+    "stroke"
+   ],
+   "served_path": "/static/illustrations/brain-lobes.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "brain-structures",
+   "title": "Brain structures",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0115_BrainStructures.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing introduction to Brain Structures.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "brain"
+   ],
+   "served_path": "/static/illustrations/brain-structures.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "breast-self-exam",
+   "title": "Breast self exam",
+   "kind": "procedural",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0142_BreastSelfExam.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing breast self exam.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "breast_cancer"
+   ],
+   "served_path": "/static/illustrations/breast-self-exam.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "cabg",
+   "title": "Coronary artery bypass graft (CABG)",
+   "kind": "procedural",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0152_CABG_All.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing coronary artery bypass graft (CABG).",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "coronary_artery_disease"
+   ],
+   "served_path": "/static/illustrations/cabg.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "peritoneal-dialysis",
+   "title": "Peritoneal dialysis",
+   "kind": "procedural",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0160_CAPD.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing continuous Ambulatory Peritoneal Dialysis (CAPD). This image was donated by Blausen Medical. Please visit our website to see more medical illustrations and animations.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "chronic_kidney_disease",
+    "dialysis"
+   ],
+   "served_path": "/static/illustrations/peritoneal-dialysis.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "cardiomyopathy-dilated",
+   "title": "Cardiomyopathy dilated",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0165_Cardiomyopathy_Dilated.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing dilated Cardiomyopathy. This image was donated by Blausen Medical. Please visit our website to see more medical illustrations and animations.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "cardiomyopathy",
+    "heart_failure"
+   ],
+   "served_path": "/static/illustrations/cardiomyopathy-dilated.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "cardiomyopathy-hypertrophic",
+   "title": "Cardiomyopathy hypertrophic",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0166_Cardiomyopathy_Hypertrophic.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing cardiomyopathy hypertrophic.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "cardiomyopathy",
+    "sudden_cardiac_arrest",
+    "cardiac_arrest"
+   ],
+   "served_path": "/static/illustrations/cardiomyopathy-hypertrophic.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "cardiovascular-system",
+   "title": "Cardiovascular system",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0168_CardiovascularSystem.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing cardiovascular system.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "cardiovascular_system"
+   ],
+   "served_path": "/static/illustrations/cardiovascular-system.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "cardioversion",
+   "title": "Cardioversion",
+   "kind": "procedural",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0169_Cardioversion.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing cardioversion. This image was donated by Blausen Medical. Please visit our website to see more medical illustrations and animations.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "atrial_fibrillation",
+    "arrhythmia"
+   ],
+   "served_path": "/static/illustrations/cardioversion.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "carotid-arteries",
+   "title": "Carotid arteries",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0170_CarotidArteries.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing carotid arteries.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "stroke"
+   ],
+   "served_path": "/static/illustrations/carotid-arteries.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "carotid-artery-disease",
+   "title": "Carotid artery disease",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0171_CarotidArteryDisease.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing carotid artery disease.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "stroke",
+    "atherosclerosis"
+   ],
+   "served_path": "/static/illustrations/carotid-artery-disease.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "cell-anatomy",
+   "title": "Cell anatomy",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0208_CellAnatomy.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing anatomy of a Cell.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "cell_biology"
+   ],
+   "served_path": "/static/illustrations/cell-anatomy.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "cell-life-cycle-cancer",
+   "title": "Cell life cycle cancer",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0209_CellLifeCycle_Cancer.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY-SA 4.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing an illustration depicting the life cycle of a cancer cell.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "cancer"
+   ],
+   "served_path": "/static/illustrations/cell-life-cycle-cancer.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "cervical-dysplasia",
+   "title": "Cervical dysplasia",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0221_CervicalDysplasia.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing cervical dysplasia.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "cervical_cancer"
+   ],
+   "served_path": "/static/illustrations/cervical-dysplasia.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "cholesterol",
+   "title": "Cholesterol",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0227_Cholesterol.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing plaque and Cholesterol.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "dyslipidaemia",
+    "dyslipidemia"
+   ],
+   "served_path": "/static/illustrations/cholesterol.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "colorectal-cancer",
+   "title": "Colorectal cancer",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0246_ColorectalCancer.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing colorectal cancer.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "colorectal_cancer"
+   ],
+   "served_path": "/static/illustrations/colorectal-cancer.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "coronary-arteries",
+   "title": "Coronary arteries",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0256_CoronaryArteries_02.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing coronary arteries.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "coronary_artery_disease"
+   ],
+   "served_path": "/static/illustrations/coronary-arteries.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "coronary-artery-plaque",
+   "title": "Coronary artery plaque",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0257_CoronaryArtery_Plaque.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing coronary artery plaque.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "coronary_artery_disease",
+    "atherosclerosis"
+   ],
+   "served_path": "/static/illustrations/coronary-artery-plaque.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "coronary-artery-disease",
+   "title": "Coronary artery disease",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0259_CoronaryArteryDisease_02.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing coronary artery disease.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "coronary_artery_disease"
+   ],
+   "served_path": "/static/illustrations/coronary-artery-disease.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "deep-vein-thrombosis",
+   "title": "Deep vein thrombosis",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0290_DeepVeinThrombosis.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing deep vein thrombosis.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "thrombosis",
+    "venous_thromboembolism"
+   ],
+   "served_path": "/static/illustrations/deep-vein-thrombosis.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "diabetes",
+   "title": "Diabetes",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0297_Diabetes.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing diabetes and High Blood Sugar.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "type_2_diabetes"
+   ],
+   "served_path": "/static/illustrations/diabetes.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "blood-glucose-meter",
+   "title": "Blood glucose meter",
+   "kind": "procedural",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0299_Diabetes_BloodGlucoseMeter.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing blood Glucose Meter and Test Strips.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "type_2_diabetes",
+    "glucose"
+   ],
+   "served_path": "/static/illustrations/blood-glucose-meter.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "diabetes-type-1",
+   "title": "Diabetes type 1",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0308_Diabetes_Type1.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing diabetes type 1.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "type_1_diabetes"
+   ],
+   "served_path": "/static/illustrations/diabetes-type-1.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "diabetes-type-2",
+   "title": "Diabetes type 2",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0309_Diabetes_Type2.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing diabetes type 2.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "type_2_diabetes"
+   ],
+   "served_path": "/static/illustrations/diabetes-type-2.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "diabetic-nephropathy",
+   "title": "Diabetic nephropathy",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0310_DiabeticNephropathy.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing diabetic nephropathy.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "chronic_kidney_disease",
+    "type_2_diabetes"
+   ],
+   "served_path": "/static/illustrations/diabetic-nephropathy.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "diabetic-neuropathy",
+   "title": "Diabetic neuropathy",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0311_DiabeticNeuropathy.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing diabetic neuropathy.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "type_2_diabetes"
+   ],
+   "served_path": "/static/illustrations/diabetic-neuropathy.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "diabetic-retinopathy",
+   "title": "Diabetic retinopathy",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0312_DiabeticRetinopathy.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing diabetic retinopathy.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "type_2_diabetes",
+    "diabetic_retinopathy",
+    "diabetes_complications"
+   ],
+   "served_path": "/static/illustrations/diabetic-retinopathy.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "haemodialysis",
+   "title": "Haemodialysis",
+   "kind": "procedural",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0313_Dialysis.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing haemodialysis.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "chronic_kidney_disease",
+    "dialysis"
+   ],
+   "served_path": "/static/illustrations/haemodialysis.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "digestive-system",
+   "title": "Digestive system",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0316_DigestiveSystem.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing digestive system.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "digestive_system"
+   ],
+   "served_path": "/static/illustrations/digestive-system.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "cardiac-conduction-system",
+   "title": "Cardiac conduction system",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0338_ElectricalConductionSystem.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing cardiac conduction system.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "arrhythmia",
+    "sudden_cardiac_arrest",
+    "cardiac_arrest"
+   ],
+   "served_path": "/static/illustrations/cardiac-conduction-system.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "electrocardiogram",
+   "title": "Electrocardiogram",
+   "kind": "procedural",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0339_Electrocardiogram.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing electrocardiogram.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "ecg",
+    "arrhythmia"
+   ],
+   "served_path": "/static/illustrations/electrocardiogram.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "emphysema",
+   "title": "Emphysema",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0343_Emphysema.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing emphysema.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "copd"
+   ],
+   "served_path": "/static/illustrations/emphysema.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "endocrine-system-female",
+   "title": "Endocrine system female",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0345_EndocrineSystem_Female2.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing endocrine system female.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "endocrine"
+   ],
+   "served_path": "/static/illustrations/endocrine-system-female.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "endocrine-system-male",
+   "title": "Endocrine system male",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0346_EndocrineSystem_Male2.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing endocrine system male.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "endocrine"
+   ],
+   "served_path": "/static/illustrations/endocrine-system-male.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "endometrial-cancer",
+   "title": "Endometrial cancer",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0348_EndometrialCancer.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing endometrial cancer.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "endometrial_cancer",
+    "uterine_cancer"
+   ],
+   "served_path": "/static/illustrations/endometrial-cancer.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "eye-anatomy",
+   "title": "Eye anatomy",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0388_EyeAnatomy_01.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing anatomy of the Eye.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "eye",
+    "diabetic_retinopathy",
+    "diabetes_complications"
+   ],
+   "served_path": "/static/illustrations/eye-anatomy.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "formed-elements-of-blood",
+   "title": "Formed elements of blood",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0425_Formed_Elements.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing formed elements of blood.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "blood",
+    "complete_blood_count"
+   ],
+   "served_path": "/static/illustrations/formed-elements-of-blood.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "glucose-molecule",
+   "title": "Glucose molecule",
+   "kind": "decorative",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0434_Glucose.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing structure of Glucose.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "glucose"
+   ],
+   "served_path": "/static/illustrations/glucose-molecule.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "heart-blood-flow",
+   "title": "Heart blood flow",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0452_Heart_BloodFlow.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing blood Flow Through the Heart.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "heart",
+    "heart_failure"
+   ],
+   "served_path": "/static/illustrations/heart-blood-flow.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "heart-sectional-anatomy",
+   "title": "Heart sectional anatomy",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0457_Heart_SectionalAnatomy.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing sectional Anatomy of the Heart with Path of Blood Flow.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "heart"
+   ],
+   "served_path": "/static/illustrations/heart-sectional-anatomy.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "heart-ventricles-contract",
+   "title": "Heart ventricles contract",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0459_Heart_VentriclesContract.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing valves of the Heart (Ventricles Contracting).",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "heart"
+   ],
+   "served_path": "/static/illustrations/heart-ventricles-contract.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "heart-attack",
+   "title": "Heart attack",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0463_HeartAttack.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing myocardial Infarction or Heart Attack.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "myocardial_infarction",
+    "coronary_artery_disease",
+    "heart_attack"
+   ],
+   "served_path": "/static/illustrations/heart-attack.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "heartbeat-ekg",
+   "title": "Heartbeat ECG",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0465_Heartbeat_EKG.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing electrocardiogram (EKG) depicting normal heartbeat.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "ecg",
+    "arrhythmia"
+   ],
+   "served_path": "/static/illustrations/heartbeat-ekg.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "heart-location",
+   "title": "Heart location",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0467_HeartLocation.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing heart Position Relative to Ribcage.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "heart"
+   ],
+   "served_path": "/static/illustrations/heart-location.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "heart-valves",
+   "title": "Heart valves",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0469_HeartValves.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing heart valves.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "valvular_heart_disease"
+   ],
+   "served_path": "/static/illustrations/heart-valves.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "heart-wall",
+   "title": "Heart wall",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0470_HeartWall.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing heart wall.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "heart"
+   ],
+   "served_path": "/static/illustrations/heart-wall.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "high-blood-pressure",
+   "title": "High blood pressure",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0486_HighBloodPressure_01.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing hypertension (High Blood Pressure).",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "hypertension"
+   ],
+   "served_path": "/static/illustrations/high-blood-pressure.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "goitre",
+   "title": "Goitre",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0534_Goiter.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing hyperthyroidism.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "thyroid"
+   ],
+   "served_path": "/static/illustrations/goitre.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "implantable-cardioverter-defibrillator",
+   "title": "Implantable cardioverter defibrillator",
+   "kind": "procedural",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0543_ImplantableCardioverterDefibrillator_InsideLeads.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing implantable cardioverter defibrillator.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "sudden_cardiac_arrest",
+    "arrhythmia",
+    "cardiac_arrest"
+   ],
+   "served_path": "/static/illustrations/implantable-cardioverter-defibrillator.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "kidney-anatomy-nephron",
+   "title": "Kidney anatomy nephron",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0593_KidneyAnatomy_02.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing kidney anatomy nephron.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "chronic_kidney_disease"
+   ],
+   "served_path": "/static/illustrations/kidney-anatomy-nephron.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "knee-anatomy",
+   "title": "Knee anatomy",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0596_KneeAnatomy_Front.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing knee anatomy.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "osteoarthritis"
+   ],
+   "served_path": "/static/illustrations/knee-anatomy.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "leg-arteries",
+   "title": "Leg arteries",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0607_LegArteries.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing arteries of the Leg.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "peripheral_artery_disease",
+    "peripheral_arterial_disease"
+   ],
+   "served_path": "/static/illustrations/leg-arteries.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "lung-cancer",
+   "title": "Lung cancer",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0619_LungCancer.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing lung cancer.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "lung_cancer"
+   ],
+   "served_path": "/static/illustrations/lung-cancer.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "asthma-airway",
+   "title": "Asthma airway",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0620_Lungs_NormalvsInflamedAirway.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing asthma airway.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "asthma"
+   ],
+   "served_path": "/static/illustrations/asthma-airway.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "left-ventricular-assist-device",
+   "title": "Left ventricular assist device",
+   "kind": "procedural",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0621_LVAD.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing left Ventricular Assist Device (LVAD).",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "heart_failure"
+   ],
+   "served_path": "/static/illustrations/left-ventricular-assist-device.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "multiple-myeloma",
+   "title": "Multiple myeloma",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0656_MultipleMyeloma.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing multiple myeloma.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "multiple_myeloma"
+   ],
+   "served_path": "/static/illustrations/multiple-myeloma.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "osteoporosis",
+   "title": "Osteoporosis",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0686_Osteoporosis_01.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing osteoporosis.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "osteoporosis"
+   ],
+   "served_path": "/static/illustrations/osteoporosis.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "pacemaker",
+   "title": "Pacemaker",
+   "kind": "procedural",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0696_PacemakerPlacement.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing implanted Pacemaker.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "arrhythmia",
+    "bradycardia"
+   ],
+   "served_path": "/static/illustrations/pacemaker.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "parkinsons-disease",
+   "title": "Parkinsons disease",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0704_ParkinsonsDisease.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing parkinsons disease.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "parkinsons",
+    "parkinsons_disease"
+   ],
+   "served_path": "/static/illustrations/parkinsons-disease.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "peripheral-artery-disease",
+   "title": "Peripheral artery disease",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0726_PeripheralArteryDisease.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing peripheral artery disease.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "peripheral_artery_disease",
+    "peripheral_arterial_disease"
+   ],
+   "served_path": "/static/illustrations/peripheral-artery-disease.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "plaque-stable-vs-unstable",
+   "title": "Plaque stable vs unstable",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0739_Plaque_StablevsUnstable.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing plaque stable vs unstable.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "atherosclerosis",
+    "myocardial_infarction",
+    "heart_attack"
+   ],
+   "served_path": "/static/illustrations/plaque-stable-vs-unstable.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "platelets",
+   "title": "Platelets",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0740_Platelets.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing platelets.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "blood"
+   ],
+   "served_path": "/static/illustrations/platelets.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "pregnancy",
+   "title": "Pregnancy",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0747_Pregnancy.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing pregnancy.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "pregnancy",
+    "gestational_diabetes"
+   ],
+   "served_path": "/static/illustrations/pregnancy.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "respiratory-system",
+   "title": "Respiratory system",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0770_RespiratorySystem_02.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing respiratory system.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "respiratory_system"
+   ],
+   "served_path": "/static/illustrations/respiratory-system.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "stroke",
+   "title": "Stroke",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0836_Stroke.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing stroke.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "stroke"
+   ],
+   "served_path": "/static/illustrations/stroke.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "varicose-vein",
+   "title": "Varicose vein",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0891_VaricoseVein.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing varicose vein.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "venous_disease"
+   ],
+   "served_path": "/static/illustrations/varicose-vein.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "white-blood-cells",
+   "title": "White blood cells",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0909_WhiteBloodCells.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing white blood cells.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "blood",
+    "complete_blood_count"
+   ],
+   "served_path": "/static/illustrations/white-blood-cells.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "pneumonia",
+   "title": "Pneumonia",
+   "kind": "anatomical",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0994_Pneumonia.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY-SA 4.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing pneumonia.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "pneumonia"
+   ],
+   "served_path": "/static/illustrations/pneumonia.webp",
+   "emergency_relevant": false,
+   "review_status": "pending_review"
+  },
+  {
+   "id": "gastric-banding",
+   "title": "Gastric banding",
+   "kind": "procedural",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Blausen_0601_LaparoscopicGastricBanding.png",
+   "creator": "BruceBlaus (Blausen Medical)",
+   "licence": "CC BY 3.0",
+   "attribution": "Blausen.com staff (2014). \"Medical gallery of Blausen Medical 2014\". WikiJournal of Medicine 1 (2). DOI:10.15347/wjm/2014.010. ISSN 2002-4436. CC BY 3.0, via Wikimedia Commons.",
+   "alt": "Medical illustration (Blausen Medical) showing adjustable Gastric Banding.",
+   "alt_text_status": "draft_from_source_description",
+   "topics": [
+    "obesity"
+   ],
+   "served_path": "/static/illustrations/gastric-banding.webp",
+   "emergency_relevant": true,
+   "review_status": "pending_review"
+  }
+ ],
+ "source_count": 95,
+ "emergency_relevant_sources": 24,
+ "geographies": [],
+ "india_specific_sources": 0,
+ "conditions": [],
+ "coverage_gaps": {},
+ "known_conflicts_and_limits": [
+  "Production serves no illustration while ILLUSTRATION_POLICY is off.",
+  "Alt text marked draft_from_source_description has not been checked."
+ ],
+ "questions_for_reviewer": [
+  "Is the image anatomically accurate and suitable for patient education in India?",
+  "Is the alt text (drafted from the source description) accurate and sufficient for a screen-reader user?",
+  "Procedural images: could a patient mistake the image for instructions? Approve only for education, or reject.",
+  "Are the topic mappings (which pages may show the image) appropriate?",
+  "Confirm the colours are unchanged (anatomical and procedural images must not be recoloured)."
+ ],
+ "how_to_record_a_decision": "Assurance review item (type illustration, two reviewers) through /api/v1/assurance/review-items; then set clinical_review_status with a clinical_review_record in assets/illustrations/sources.json. Nothing in this package is an approval."
+}

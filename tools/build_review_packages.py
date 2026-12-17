@@ -9,6 +9,12 @@ POST /api/v1/admin/knowledge/documents/<id>/review by a signed-in clinician, whi
 
 No reviewer names, sign-offs or approval dates are generated or implied.
 
+Phase 18 adds two non-document packages built the same way: medical_illustrations (every registered illustration,
+with its licence, attribution, alt text and the questions an anatomical or procedural image needs) and terminology
+(every term of knowledge/terminology/terminology_v1.json with its unreviewed Hindi and Telugu wording). Both are
+pending_review; illustrations are recorded through the assurance review queue (item type illustration) and
+terminology through item type terminology_mapping.
+
 Outputs: knowledge/review/packages/<specialty>.json and knowledge/review/packages/INDEX.json
 Usage:   PYTHONPATH=. python tools/build_review_packages.py [--check]
 """
@@ -45,6 +51,8 @@ SPECIALTIES: dict[str, dict] = {
 }
 # Questions a reviewer must answer before approval. Generic ones apply to every package.
 GENERIC_QUESTIONS = [
+    "Phase 18: sources marked audience 'clinician' (ICMR Standard Treatment Workflows) are withheld from "
+    "patient-facing retrieval. Confirm they should stay clinician-only, or name sections safe for patients.",
     "Is each passage accurate and current for general (non-personalised) health education in India?",
     "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice "
     "and needs a visible note?",
@@ -179,7 +187,57 @@ def build() -> dict[str, dict]:
             "{decision: approve|reject, notes} as a signed-in clinician; the reviewer and time are recorded by the "
             "server and audited. Nothing in this package is an approval.",
         }
+    packages["medical_illustrations"] = _illustration_package()
+    packages["terminology"] = _terminology_package()
     return packages
+
+
+ILLUSTRATION_QUESTIONS = [
+    "Is the image anatomically accurate and suitable for patient education in India?",
+    "Is the alt text (drafted from the source description) accurate and sufficient for a screen-reader user?",
+    "Procedural images: could a patient mistake the image for instructions? Approve only for education, or reject.",
+    "Are the topic mappings (which pages may show the image) appropriate?",
+    "Confirm the colours are unchanged (anatomical and procedural images must not be recoloured).",
+]
+
+
+def _illustration_package() -> dict:
+    src = json.loads((ROOT / "assets" / "illustrations" / "sources.json").read_text())
+    items = [{"id": a["id"], "title": a["title"], "kind": a["kind"], "source_page": a["source_page"],
+              "creator": a["creator"], "licence": a["license"], "attribution": a["attribution"], "alt": a["alt"],
+              "alt_text_status": a.get("alt_text_status", "written_by_project"), "topics": a["topics"],
+              "served_path": f"/static/illustrations/{a['id']}." + ("svg" if a["original_file"].endswith(".svg")
+                                                                    else "webp"),
+              "emergency_relevant": a["kind"] == "procedural" or bool(set(a["topics"]) & EMERGENCY_TOPICS),
+              "review_status": "pending_review"} for a in src["assets"]]
+    return {"specialty": "medical_illustrations", "categories": [], "review_status": "pending_review",
+            "reviewer": None, "sources": items, "source_count": len(items),
+            "emergency_relevant_sources": sum(1 for i in items if i["emergency_relevant"]),
+            "geographies": [], "india_specific_sources": 0, "conditions": [], "coverage_gaps": {},
+            "known_conflicts_and_limits": ["Production serves no illustration while ILLUSTRATION_POLICY is off.",
+                                           "Alt text marked draft_from_source_description has not been checked."],
+            "questions_for_reviewer": ILLUSTRATION_QUESTIONS,
+            "how_to_record_a_decision": "Assurance review item (type illustration, two reviewers) through "
+            "/api/v1/assurance/review-items; then set clinical_review_status with a clinical_review_record in "
+            "assets/illustrations/sources.json. Nothing in this package is an approval."}
+
+
+def _terminology_package() -> dict:
+    from preventvital.knowledge.terminology_map import load, review_items
+
+    items = [{"ref": i["ref"], "title": i["title"], **i["content"], "review_status": "pending_review"}
+             for i in review_items(load())]
+    return {"specialty": "terminology", "categories": [], "review_status": "pending_review", "reviewer": None,
+            "sources": items, "source_count": len(items),
+            "emergency_relevant_sources": sum(1 for i in items if i["emergency_term"]),
+            "geographies": ["india"], "india_specific_sources": len(items), "conditions": [], "coverage_gaps": {},
+            "known_conflicts_and_limits": ["Hindi and Telugu wording was drafted for the project and is unreviewed; "
+                                           "no translation is active and emergency detection does not use them."],
+            "questions_for_reviewer": ["Is each translation accurate, natural and unambiguous for patients?",
+                                       "Is each transliteration the common spoken form?",
+                                       "Emergency terms: would any wording delay or misdirect a call for help?"],
+            "how_to_record_a_decision": "Assurance review item (type terminology_mapping, two reviewers); an "
+            "emergency term also needs a controlled safety review before activation. Nothing here is an approval."}
 
 
 def main() -> int:
