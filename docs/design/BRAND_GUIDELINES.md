@@ -28,8 +28,8 @@ The crop rows, the round-trip error and the aspect ratios are recorded in `front
 
 **Inline arrangement.** In the 30 px sidebar and drawer headers, the stacked logo's wordmark would be about 5 px
 tall and illegible. There the interface places the supplied symbol and the supplied wordmark **side by side**.
-Both pieces are unchanged; only their arrangement differs from the stacked original. **[SPEC]** If an official
-horizontal lockup exists, supply it and it will replace this arrangement.
+Both pieces are unchanged; only their arrangement differs from the stacked original. **The project owner approved
+this side-by-side arrangement on 2026-12-17** in place of a separate horizontal lockup.
 
 **Dark theme.** The artwork was designed on white. On navy, a transparent version loses its light highlights, and
 the purple "Prevent" falls below a readable contrast. In the dark theme, every placement therefore shows the logo
@@ -48,8 +48,8 @@ cd frontend && node scripts/brand-assets.mjs /tmp/pv-brand && npm run build
 `brand-assets.mjs` still accepts separate files (`<full> [<symbol>]`) and copies them byte for byte. Prefer vector
 (SVG) masters when they exist.
 
-**[SPEC]** Obtain from the logo owner: SVG masters, an official horizontal lockup, minimum size, clear space, and
-approved backgrounds (especially dark). Then record them here.
+**[SPEC]** Still to obtain from the logo owner: SVG masters, minimum size, clear space, and approved backgrounds
+(especially dark). Then record them here.
 
 ## Colour
 
