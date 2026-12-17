@@ -181,7 +181,7 @@ changed behaviour:
 
 * New: `test_phase18_medication_safety.py` (20), `test_phase18_lifecycle.py` (18), `test_terminology_map.py`
   (5), two new tests in `test_illustrations.py`.
-* Updated: migration head 0012 → 0013 (`test_cli`, `test_migrations`, `test_operations`); the licence test in
+* Updated: migration head 0012 → 0013 (`test_cli`, `test_migrations`, `test_operations`, the CI container readiness check and the deployment runbook); the licence test in
   `test_pr8_corpus` accepts `reuse_permitted`; the host test in `test_pr8b` includes the two new hosts;
   `test_illustrations` checks externally stored originals by web checksum; `test_pr8b` expects the two new
   review packages.
