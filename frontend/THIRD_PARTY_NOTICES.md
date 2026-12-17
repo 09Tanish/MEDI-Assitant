@@ -9,7 +9,7 @@ should confirm these notices before a public release.
 
 | Component | Licence | Where | How it is used |
 |---|---|---|---|
-| shadcn/ui (new-york-v4 registry) | MIT, Copyright (c) 2023 shadcn | `src/components/ui/*.tsx` | 16 components copied from `apps/v4/registry/new-york-v4/ui/` at github.com/shadcn-ui/ui. Changes: import paths, React 19 ref handling, one dark-mode colour removed from `button.tsx`. Each file has a header naming its origin. |
+| shadcn/ui (new-york-v4 registry) | MIT, Copyright (c) 2023 shadcn | `src/components/ui/*.tsx` | 26 components copied from `apps/v4/registry/new-york-v4/ui/` at github.com/shadcn-ui/ui (16 in Phase 10; accordion, checkbox, popover, progress, radio-group, select, table, tabs, toggle and toggle-group added in Phase 12). Changes: import paths, React 19 ref handling, one dark-mode colour removed from `button.tsx`, and inactive tab text set to `muted-foreground` in `tabs.tsx` for WCAG contrast, and a focusable scroll container in `table.tsx` for keyboard scrolling. Each file has a header naming its origin. |
 
 MIT licence text (shadcn/ui):
 
@@ -64,3 +64,9 @@ The PreventVital heart-and-DNA logo (`public/brand/`) is the project's own artwo
 on 2026-12-17. It is not third-party material and is not covered by the licences above. The interface variants are
 crops of the supplied file with the background made transparent, scaled uniformly; nothing was redrawn. See
 `docs/design/BRAND_GUIDELINES.md`.
+
+## Medical illustrations (Phase 12)
+
+Illustrations are third-party works with their own licences, recorded per file in
+`frontend/src/illustrations/registry.json` and `docs/design/MEDICAL_ILLUSTRATION_REGISTRY.md`. They are shown with
+their attribution wherever they appear.

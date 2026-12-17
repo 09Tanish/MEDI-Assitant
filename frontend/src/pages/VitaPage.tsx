@@ -17,6 +17,10 @@ interface Msg { key: string; role: "user" | "assistant"; text?: string; response
   pending?: boolean; question?: string }
 
 let seq = 0
+// Phase 12 contextual actions link here as /vita?ask=<question>. The text is only placed in the composer.
+const askParam = () => {
+  try { return (new URLSearchParams(window.location.search).get("ask") ?? "").slice(0, 400) } catch { return "" }
+}
 const key = () => `m${++seq}`
 
 function UserBubble({ text }: { text: string }) {
@@ -222,7 +226,7 @@ export function VitaPage({ user }: { user: User }) {
           <div className="sticky bottom-16 border-t bg-background/95 px-3 pt-3 pb-3 backdrop-blur lg:bottom-0 sm:px-6">
             <div className="mx-auto max-w-3xl">
               <Composer onSend={ask} busy={busy} personal={personal} setPersonal={setPersonal}
-                personalAvailable={personalAvailable} />
+                personalAvailable={personalAvailable} initialText={askParam()} />
               <p className="mt-2 text-center text-[11px] text-muted-foreground">
                 {status.data?.generation.mode === "extractive"
                   ? "Answers quote approved sources; no generative model writes medical text. "

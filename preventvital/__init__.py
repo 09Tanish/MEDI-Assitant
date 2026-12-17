@@ -44,59 +44,42 @@ def _data_keys(cfg: dict) -> list[str]:
 def _register_pages(app: Flask) -> None:
     from flask import render_template
 
-    @app.get("/labs")
-    def labs_page():
-        # Static shell; all data is loaded by static/js/labs.js through the authenticated API.
-        photos = bool(app.extensions["preventvital"].cfg.get("LAB_PHOTO_UPLOADS"))
-        return render_template("labs.html", photo_uploads=photos)
+    def _photos() -> bool:
+        return bool(app.extensions["preventvital"].cfg.get("LAB_PHOTO_UPLOADS"))
 
-    @app.get("/knowledge")
-    def knowledge_page():
-        # Static shell; questions go to /api/v1/knowledge/ask from static/js/knowledge.js.
-        return render_template("knowledge.html")
+    # Phase 12: every page is now part of the React interface (below). The earlier server-rendered pages stay
+    # available, unchanged, at /classic/<page> until their replacements have passed regression tests; each is a
+    # static shell whose vanilla script loads data through the same authenticated API.
+    classic = {
+        "labs": lambda: render_template("labs.html", photo_uploads=_photos()),
+        "knowledge": lambda: render_template("knowledge.html"),
+        "knowledge/admin": lambda: render_template("knowledge_admin.html"),
+        "vital-score": lambda: render_template("vital_score.html"),
+        "risks": lambda: render_template("risks.html"),
+        "programs": lambda: render_template("programs.html"),
+        "health-profile": lambda: render_template("health_profile.html"),
+        "validation": lambda: render_template("validation.html"),
+        "review": lambda: render_template("review.html"),
+    }
+    for path, view in classic.items():
+        app.add_url_rule(f"/classic/{path}", "classic_" + path.replace("/", "_").replace("-", "_"), view,
+                         methods=["GET"])
 
-    @app.get("/knowledge/admin")
-    def knowledge_admin_page():
-        # Static shell only; every action goes through role-checked /api/v1/admin/knowledge endpoints.
-        return render_template("knowledge_admin.html")
-
-    @app.get("/vital-score")
-    def vital_score_page():
-        # Static shell; static/js/vital_score.js mounts the reusable score component from the authenticated API.
-        return render_template("vital_score.html")
-
-    @app.get("/risks")
-    def risks_page():
-        # Static shell; static/js/risk_insights.js mounts the reusable Health Risk Insights component.
-        return render_template("risks.html")
-
-    @app.get("/programs")
-    def programs_page():
-        # Static shell; static/js/programs.js mounts the reusable Preventive Programs component.
-        return render_template("programs.html")
-
-    @app.get("/health-profile")
-    def health_profile_page():
-        # Static shell; static/js/health_profile.js mounts the reusable health-profile components.
-        return render_template("health_profile.html")
-
-    @app.get("/validation")
-    def validation_page():
-        # Phase 9B: public research / validation dashboard (measured values only; no personal data).
-        return render_template("validation.html")
-
-    @app.get("/review")
-    def review_page():
-        # Phase 9B: clinician review portal shell; every action is enforced by role in the API.
-        return render_template("review.html")
-
-    # Phase 10: the React interface (frontend/, built into static/app). Same origin; every data call goes through
+    # Phase 10/12: the React interface (frontend/, built into static/app). Same origin; every data call goes through
     # the authenticated API with the existing session cookie and CSRF header. The bundle is loaded as external
     # module scripts and stylesheets only (script-src 'self'); style-src adds a per-response nonce, see _spa.
-    spa_pages = {"/vita": ("vita", "VITA AI"), "/overview": ("overview", "Overview"), "/settings": ("settings",
-                                                                                                    "Settings")}
+    spa_pages = {
+        "/vita": ("vita", "VITA AI"), "/overview": ("overview", "Home"), "/settings": ("settings", "Settings"),
+        "/labs": ("labs", "My Reports"), "/trends": ("trends", "My Trends"),
+        "/health-profile": ("health-profile", "Health Profile"), "/vital-score": ("vital-score", "Vital Score"),
+        "/risks": ("risks", "Risk Insights"), "/programs": ("programs", "Preventive Programs"),
+        "/knowledge": ("knowledge", "Medical Knowledge"), "/review": ("review", "Clinical Review"),
+        "/validation": ("validation", "Validation Status"), "/research": ("research", "Research Admin"),
+        "/knowledge/admin": ("knowledge-admin", "Knowledge Admin"),
+    }
+    classic_of = {f"/{k}": f"/classic/{k}" for k in classic}
 
-    def _spa(page: str, title: str):
+    def _spa(path: str, page: str, title: str):
         import secrets
 
         from flask import make_response
@@ -104,14 +87,16 @@ def _register_pages(app: Flask) -> None:
         from .core.security import CSP
         nonce = secrets.token_urlsafe(18)
         resp = make_response(render_template("spa.html", page=page, title=title, assets=spa_assets(app),
-                                             favicon=brand_favicon(app), style_nonce=nonce))
+                                             favicon=brand_favicon(app), style_nonce=nonce,
+                                             photo_uploads=_photos(), classic=classic_of.get(path)))
         # The only CSP difference from every other page: a per-response nonce for the scroll-lock <style> element
         # that the interface's dialogs and menus insert. Scripts stay 'self' only; no 'unsafe-inline' anywhere.
         resp.headers["Content-Security-Policy"] = CSP.replace("style-src 'self'", f"style-src 'self' 'nonce-{nonce}'")
         return resp
 
     for path, (page, title) in spa_pages.items():
-        app.add_url_rule(path, f"spa_{page}", (lambda p=page, t=title: _spa(p, t)), methods=["GET"])
+        app.add_url_rule(path, f"spa_{page.replace('-', '_')}", (lambda p=path, g=page, t=title: _spa(p, g, t)),
+                         methods=["GET"])
 
 
 def spa_assets(app: Flask) -> dict:

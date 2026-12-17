@@ -1,0 +1,90 @@
+// Shared display for measured engineering evidence (Validation and Research pages). Every rate is shown with its
+// numerator, denominator and 95% interval; a missing measurement says "not measured". Nothing is computed here.
+import * as React from "react"
+import { CheckCircle2, MinusCircle } from "lucide-react"
+import { cn } from "@/lib/utils"
+
+export interface Metric { value: number | null; k: number; n: number; ci95: [number, number] | null }
+export const human = (s: string) => s.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase())
+
+export function pct(m?: Metric | null): string {
+  if (!m || m.value === null || m.value === undefined) return "not measured"
+  const ci = m.ci95 ? `, 95% CI ${(m.ci95[0] * 100).toFixed(1)}–${(m.ci95[1] * 100).toFixed(1)}%` : ""
+  return `${(m.value * 100).toFixed(1)}% (${m.k}/${m.n}${ci})`
+}
+
+/** A small horizontal bar for a proportion, with its interval as a whisker. Decorative: the text carries the value. */
+export function MetricBar({ m }: { m?: Metric | null }) {
+  if (!m || m.value === null || m.value === undefined) return null
+  return (
+    <span aria-hidden="true" className="relative mt-1 block h-1.5 w-full max-w-40 rounded-full bg-muted">
+      <span className="absolute inset-y-0 left-0 rounded-full bg-chart-1" style={{ width: `${m.value * 100}%` }} />
+      {m.ci95 && <span className="absolute top-1/2 h-3 -translate-y-1/2 border-x border-foreground/50"
+        style={{ left: `${m.ci95[0] * 100}%`, width: `${(m.ci95[1] - m.ci95[0]) * 100}%` }} />}
+    </span>
+  )
+}
+
+export function MetricCell({ m }: { m?: Metric | null }) {
+  return <span className="tabular-nums">{pct(m)}<MetricBar m={m} /></span>
+}
+
+export function YesNo({ v }: { v: boolean }) {
+  return v ? <span className="inline-flex items-center gap-1 font-medium text-primary"><CheckCircle2 className="size-4" aria-hidden="true" />Yes</span>
+    : <span className="inline-flex items-center gap-1 text-muted-foreground"><MinusCircle className="size-4" aria-hidden="true" />No</span>
+}
+
+export function DataTable({ head, rows, caption, className }: { head: string[]; rows: React.ReactNode[][]; caption: string
+  className?: string }) {
+  return (
+    // Focusable so keyboard users can scroll a wide table (WCAG 2.1.1); named by the table caption.
+    <div className={cn("overflow-x-auto rounded-xl border", className)} tabIndex={0} role="region" aria-label={caption}>
+      <table className="w-full min-w-[36rem] text-left text-sm">
+        <caption className="sr-only">{caption}</caption>
+        <thead className="bg-muted/50"><tr>{head.map((h) => <th key={h} scope="col" className="px-3 py-2 text-xs font-semibold text-muted-foreground">{h}</th>)}</tr></thead>
+        <tbody>{rows.map((r, i) => <tr key={i} className="border-t align-top">{r.map((c, j) => <td key={j} className="px-3 py-2">{c}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  )
+}
+
+export interface StatusLevel { capability: string; name: string; enforcement: string; implemented: boolean
+  technically_verified: boolean; clinically_reviewed: boolean; clinically_validated: boolean; authorized: boolean
+  gates_passed: number; gates_required: number }
+export interface EmergencyRun { status?: string; source?: string; independence_note?: string | null
+  paths?: Record<string, { sensitivity: Metric; specificity: Metric; false_negatives: number }> }
+export interface Dashboard { status_levels: StatusLevel[]; emergency: Record<string, EmergencyRun>
+  claim_verification: Record<string, { status?: string; source?: string; detection_rate?: Metric; false_rejection_rate?: Metric }>
+  lab_extraction: { overall?: Record<string, Metric>; note?: string; source?: string }
+  claims: { total: number; eligible: number }; hazards: { total: number; open: number }
+  incidents: { total: number }; review: { decisions_recorded: number; reviewer_pairs_measured: number }; disclaimer: string }
+
+export function StatusLevelsTable({ d }: { d: Dashboard }) {
+  return <DataTable caption="Capability status levels" head={["Capability", "Use", "Implemented", "Technical verification",
+    "Clinical review", "Clinical validation", "Authorised", "Gates"]} rows={d.status_levels.map((c) => [c.name, human(c.enforcement),
+    <YesNo v={c.implemented} />, <YesNo v={c.technically_verified} />, <YesNo v={c.clinically_reviewed} />,
+    <YesNo v={c.clinically_validated} />, <YesNo v={c.authorized} />, `${c.gates_passed} of ${c.gates_required}`])} />
+}
+
+export function EmergencyTable({ d }: { d: Dashboard }) {
+  const rows: React.ReactNode[][] = []
+  Object.entries(d.emergency).forEach(([label, r]) => {
+    if (!r.paths) { rows.push([human(label), "–", "not measured", "–", "–"]); return }
+    Object.entries(r.paths).forEach(([p, m]) => rows.push([human(label), human(p), <MetricCell m={m.sensitivity} />,
+      <MetricCell m={m.specificity} />, String(m.false_negatives)]))
+  })
+  return <DataTable caption="Emergency detection runs" head={["Run", "Path", "Sensitivity", "Specificity", "Missed emergencies"]} rows={rows} />
+}
+
+export function ClaimsTable({ d }: { d: Dashboard }) {
+  return <DataTable caption="Claim verification" head={["Set and run", "Adversarial claims rejected", "Faithful claims wrongly rejected"]}
+    rows={Object.entries(d.claim_verification).map(([k, r]) => [human(k), <MetricCell m={r.detection_rate} />,
+      <MetricCell m={r.false_rejection_rate} />])} />
+}
+
+export function LabTable({ d }: { d: Dashboard }) {
+  const l = d.lab_extraction
+  if (!l.overall) return <p className="text-sm text-muted-foreground">Not measured.</p>
+  return <DataTable caption="Lab extraction challenge" head={["Metric", "Result"]}
+    rows={Object.entries(l.overall).map(([k, m]) => [human(k), <MetricCell m={m} />])} />
+}

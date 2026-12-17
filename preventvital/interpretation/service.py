@@ -428,3 +428,164 @@ def _erase_all(s: Session, user_id: str) -> dict:
 # Rows also cascade at the database level with their observation and report; this is explicit erasure.
 consent.on_withdraw("lab_report_processing")(_erase_all)
 on_account_erasure(_erase_all)
+
+
+# ------------------------------------------------------------------ report summary (Phase 12)
+SUMMARY_VERSION = "report-summary-1.0.0"
+SUMMARY_NOTICE = (
+    "These counts compare each confirmed value with the range printed by the laboratory on this report. "
+    "Inside the printed range is not proof of good health, and outside it is not a diagnosis. "
+    "Discuss your results with a doctor."
+)
+_SUMMARY_BUCKETS = {
+    engine.WITHIN: "within",
+    engine.BELOW: "below",
+    engine.ABOVE: "above",
+    engine.OUTSIDE: "outside_expected",
+}
+_BUCKET_LABELS = {
+    "within": "Within the printed range",
+    "below": "Below the printed range",
+    "above": "Above the printed range",
+    "outside_expected": "Differs from the printed expected result",
+    "unavailable": "Comparison unavailable",
+}
+_DISCUSS = {
+    "above": "Ask your doctor what the {name} result above the laboratory's printed range means for you.",
+    "below": "Ask your doctor what the {name} result below the laboratory's printed range means for you.",
+    "outside_expected": "Ask your doctor about the {name} result, which differs from the expected result "
+    "printed by the laboratory.",
+    "critical": "The laboratory marked {name} as critical. Contact your doctor or the laboratory promptly; "
+    "if you feel unwell, call 112.",
+    "unavailable": "Ask your doctor how to read the {name} result; the software could not compare it with "
+    "a printed range ({reason}).",
+}
+
+
+def _compatible_previous(s: Session, user_id: str, test_id: str | None, observation_id: str) -> dict | None:
+    """The most recent EARLIER confirmed value in the same plotted unit, via the existing trend builder.
+
+    No interpolation, no unit mixing (`trend` excludes incompatible units and censored values) and each
+    point keeps the range printed on its own report.
+    """
+    if not test_id or test_id not in get_catalogue().tests:
+        return None
+    series = trend(s, user_id, test_id)
+    pts = series["points"]
+    idx = next((i for i, p in enumerate(pts) if p["observation_id"] == observation_id), None)
+    if idx is None:
+        return None
+    me = pts[idx]
+    prev = next((p for p in reversed(pts[:idx]) if p["plotted"]), None)
+    if not me["plotted"]:
+        return {"status": "not_comparable", "reason": me["excluded_reason"], "previous": None, "change": None}
+    if prev is None:
+        return {"status": "no_previous", "reason": None, "previous": None, "change": None}
+    return {
+        "status": "available",
+        "reason": None,
+        "previous": {
+            "observation_id": prev["observation_id"],
+            "report_id": prev["report_id"],
+            "sample_date": prev["sample_date"],
+            "value": prev["plot_value"],
+            "unit": series["plot_unit"],
+            "value_as_reported": prev["value_as_reported"],
+            "unit_as_reported": prev["unit_as_reported"],
+            "reported_range": prev["reported_range"],
+        },
+        "current_plot_value": me["plot_value"],
+        "change": me["change_from_previous"],
+    }
+
+
+def report_summary(s: Session, cfg: dict, user_id: str, report: "labs.LabReport") -> dict:
+    """'Understand your report' summary: counts and lists built ONLY from the existing deterministic cards.
+
+    Every number is a count of this report's confirmed observations; each observation is counted once
+    (a user correction replaces the extracted value in the same row, it is never a second row).
+    No clinical calculation, threshold or severity is added here.
+    """
+    cards = report_cards(s, cfg, user_id, report.id)
+    meta = labs.effective_metadata(report)
+    counts = {k: 0 for k in _BUCKET_LABELS}
+    items, outside, unavailable, critical, flagged, discuss = [], [], [], [], [], []
+    names: dict[str, int] = {}
+    for c in cards:
+        name = c["test"]["catalogue_name"] or c["test"]["name_on_report"] or "Unnamed test"
+        names[name] = names.get(name, 0) + 1
+        ref = c["deterministic_comparison"]
+        bucket = _SUMMARY_BUCKETS.get(ref["state"], "unavailable")
+        counts[bucket] += 1
+        flag = c["printed_flag"] or {}
+        item = {
+            "observation_id": c["observation_id"],
+            "name": name,
+            "name_on_report": c["test"]["name_on_report"],
+            "test_id": c["test"]["test_id"],
+            "value": c["confirmed_value"],
+            "comparator": c["comparator"],
+            "unit": c["unit"],
+            "reported_range": c["reported_range"],
+            "range_used": ref.get("range_used"),
+            "comparison": bucket,
+            "comparison_reason": ref.get("reason"),
+            "printed_flag": flag.get("flag"),
+            "printed_flag_text": flag.get("text"),
+            "lab_critical": bool(flag.get("printed_critical")),
+            "sample_date": c["sample_date"],
+            "previous_compatible": _compatible_previous(s, user_id, c["test"]["test_id"], c["observation_id"]),
+            "limitations": c["limitations"],
+        }
+        items.append(item)
+        if item["lab_critical"]:
+            critical.append(item["observation_id"])
+            discuss.append({"observation_id": item["observation_id"], "kind": "critical",
+                            "text": _DISCUSS["critical"].format(name=name)})
+        if flag.get("flag") or flag.get("text"):
+            flagged.append(item["observation_id"])
+        if bucket in ("above", "below", "outside_expected"):
+            outside.append(item["observation_id"])
+            if not item["lab_critical"]:
+                discuss.append({"observation_id": item["observation_id"], "kind": bucket,
+                                "text": _DISCUSS[bucket].format(name=name)})
+        elif bucket == "unavailable":
+            reason = ref.get("reason") or "reference_range_missing"
+            unavailable.append({"observation_id": item["observation_id"], "name": name, "reason": reason,
+                                "text": engine.LIMITATIONS.get(reason, "No comparison was made.")})
+    missing = []
+    if not meta.get("sample_date"):
+        missing.append({"field": "sample_date", "text": "The sample date is not recorded, so this report "
+                        "cannot be placed in your history."})
+    if not meta.get("lab_name"):
+        missing.append({"field": "lab_name", "text": "The laboratory name is not recorded."})
+    for u in unavailable:
+        missing.append({"field": "reference_comparison", "observation_id": u["observation_id"],
+                        "text": f"{u['name']}: {u['text']}"})
+    total = len(cards)
+    return {
+        "summary_version": SUMMARY_VERSION,
+        "report": {
+            "id": report.id,
+            "status": report.status,
+            "lab_name": meta.get("lab_name"),
+            "sample_date": meta.get("sample_date"),
+            "confirmed_at": report.confirmed_at.isoformat() if report.confirmed_at else None,
+            "created_at": report.created_at.isoformat(),
+            "source": "uploaded_report_confirmed_by_user",
+        },
+        "totals": {"observations": total, "compared": total - counts["unavailable"], **counts},
+        "distribution": [{"key": k, "label": _BUCKET_LABELS[k], "count": counts[k]} for k in _BUCKET_LABELS],
+        "lab_flagged": flagged,
+        "lab_critical": critical,
+        "outside_range": outside,
+        "comparison_unavailable": unavailable,
+        "missing_information": missing,
+        "repeated_tests": sorted(n for n, k in names.items() if k > 1),
+        "discussion_points": discuss,
+        "observations": items,
+        "notice": SUMMARY_NOTICE,
+        "method": "Counts of confirmed observations by the deterministic comparison with each printed range "
+        f"({engine.ENGINE_VERSION}). Changes are arithmetic differences between compatible confirmed values "
+        "in the same unit; they are not assessments of improvement or worsening.",
+    }

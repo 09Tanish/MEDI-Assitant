@@ -106,6 +106,13 @@ def assurance_dashboard():
     return jsonify(out)
 
 
+@bp.get("/admin/assurance/research-overview")
+@roles_required(ROLE_ADMIN)
+def research_overview():
+    """Evidence dates and checksums plus the latest recorded security scan (administrators only)."""
+    return jsonify(dashboard.research_overview())
+
+
 # ------------------------------------------------------------------ incidents
 @bp.post("/assurance/incidents")
 @login_required

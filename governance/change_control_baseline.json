@@ -15,6 +15,9 @@
   "preventvital/labs/parser.py": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078",
   "preventvital/labs/normalize.py": "d7be74f0bf2c38825d4ee4c14cf02f8a951b7b3ea3c34131f776b7972ddcb09d",
   "preventvital/labs/catalogue.py": "406a05bd77bccc03a836778bd43dd2b7eb602c038dba72ad6251a21109018d57",
+  "preventvital/labs/service.py": "9fc2583d373c2b63b9e0d8dff98e71e7b7de0dfeaaf691324f430077d43b5666",
+  "preventvital/interpretation/service.py": "762f9927029a515c7593401a2b934dd5b68d900469d20ffd0918b5cfd28739e8",
+  "tools/illustrations.py": "c16d562303d502c30867ad373572d8af4480a979a5a9161af010bd8df1084d3b",
   "preventvital/clinical/governance.py": "a6e6beeb3942cff8953d00a96afe3f99b71fea28f3e4aba135a85f307db2d26d",
   "preventvital/clinical/service.py": "b6c71d5912a4173d814dcf5e21ffe17d468339a524d72268f062006e1fd45b08",
   "preventvital/assurance/gates.py": "c5baefef42a3b14b2f8ff4ae5e8e0971a1b9fbd1099598d7f1a5c05da849d3ae",
@@ -40,9 +43,9 @@
   "governance/gates.json": "9a5acf2dafca16ef8996d593dd19e407f8345e183ad0e7d37486f5d912f974d6",
   "governance/capabilities.json": "52c902d523487b65ba2f71425dcc66a5d91b454347405f125b68ceb8a4e18c9b",
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
-  "governance/hazards.json": "24889ea615a8dbec31eda23b47bdadb854924d8411d56fd3e17f4b536e89081e",
+  "governance/hazards.json": "d116de2a0d0034357cbea6c404f2112f9c48a57ee3bdf0ebe9553ab2548af24c",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "54f32a79f59416da060ec4328384062f2a421ed3384f08228fc126f5eabf82ef",
+  "governance/requirements.json": "837927b705210ba80767ba7aecfca8dd4394208bc2bac914a1f4cb03c67c2db1",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "26ad73dfcbc6ed85c25ae15b1694ee4113e708bfa494a5b77af0b8eac89a9dcb"
@@ -377,6 +380,48 @@
     "governance/requirements.json": {
      "previous": "c5344f21ff7857c62ea7fbf4e32133b03ce120a2d1586d141b85f17dc21bf736",
      "new": "54f32a79f59416da060ec4328384062f2a421ed3384f08228fc126f5eabf82ef"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-005",
+   "date": "2026-12-17",
+   "summary": "Phase 12: healthcare UI/UX redesign. Deterministic report summary (GET /labs/reports/<id>/summary) counting existing comparison results once; confirmation now stores the full printed reference range text (fix, HAZ-035); licensed medical illustration registry with SVG sanitizer and licence rules (HAZ-036); research admin overview endpoint; labs/service.py, interpretation/service.py and tools/illustrations.py placed under change control; REQ-041..043, HAZ-035..036. No new clinical calculation, threshold or rule.",
+   "rationale": "Phase 12 request sections 9, 12, 15, 19 and 20. The range fix restores the interpretation engine's unit-mismatch and context-specific guards, which were bypassed when only the parsed numeric span was stored.",
+   "regression_evidence": [
+    "tests/interpretation/test_report_summary.py",
+    "tests/test_illustrations.py",
+    "tests/assurance/test_research_overview.py",
+    "tests/labs",
+    "tests/interpretation",
+    "full suite, PostgreSQL and real-embedding evaluation before merge"
+   ],
+   "hazards": [
+    "HAZ-035",
+    "HAZ-036"
+   ],
+   "artifacts": {
+    "preventvital/labs/service.py": {
+     "previous": null,
+     "new": "9fc2583d373c2b63b9e0d8dff98e71e7b7de0dfeaaf691324f430077d43b5666"
+    },
+    "preventvital/interpretation/service.py": {
+     "previous": null,
+     "new": "762f9927029a515c7593401a2b934dd5b68d900469d20ffd0918b5cfd28739e8"
+    },
+    "tools/illustrations.py": {
+     "previous": null,
+     "new": "c16d562303d502c30867ad373572d8af4480a979a5a9161af010bd8df1084d3b"
+    },
+    "governance/hazards.json": {
+     "previous": "24889ea615a8dbec31eda23b47bdadb854924d8411d56fd3e17f4b536e89081e",
+     "new": "d116de2a0d0034357cbea6c404f2112f9c48a57ee3bdf0ebe9553ab2548af24c"
+    },
+    "governance/requirements.json": {
+     "previous": "54f32a79f59416da060ec4328384062f2a421ed3384f08228fc126f5eabf82ef",
+     "new": "837927b705210ba80767ba7aecfca8dd4394208bc2bac914a1f4cb03c67c2db1"
     }
    },
    "approval_status": "pending_review",

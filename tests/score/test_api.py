@@ -329,5 +329,5 @@ def test_score_content_not_logged_and_no_llm(patient, app, caplog, monkeypatch):
 
 
 def test_page_served(api):
-    resp = api.client.get("/vital-score")
+    resp = api.client.get("/classic/vital-score")
     assert resp.status_code == 200 and b"vital_score.js" in resp.data

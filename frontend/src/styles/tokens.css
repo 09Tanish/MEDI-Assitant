@@ -38,6 +38,33 @@
   --info: #EFF6FF;
   --info-foreground: #1849A9;
 
+  /* Phase 12: pale brand surfaces (illustration backgrounds, hero panels). Never carry status meaning. */
+  --brand-lavender: #F0E9FC;
+  --brand-pale-blue: #EAF6FF;
+
+  /* Phase 12: CLINICAL STATUS colours, separate from the brand palette. Each is always paired with an icon and
+     words: colour never carries meaning alone. "within" = inside the laboratory's printed interval (not proof of
+     good health); "outside" = outside the printed interval or an approved caution (no severity implied);
+     "critical" = the laboratory's own critical flag or approved urgent guidance; "info" = educational;
+     "missing" = information not recorded or comparison not possible. -fill colours are for chart marks (>= 3:1). */
+  --status-within: #067647;
+  --status-within-soft: #ECFDF3;
+  --status-within-fill: #079455;
+  --status-outside: #93370D;
+  --status-outside-soft: #FFFAEB;
+  --status-outside-fill: #B54708;
+  --status-critical: #B42318;
+  --status-critical-soft: #FEF3F2;
+  --status-info: #1849A9;
+  --status-info-soft: #EFF6FF;
+  --status-info-fill: #075BD5;
+  --status-missing: #475467;
+  --status-missing-soft: #F2F4F7;
+  --status-missing-fill: #667085;
+  --chart-1: #7025B5;
+  --chart-2: #075BD5;
+  --chart-grid: #E2E8F0;
+
   --sidebar: #FFFFFF;
   --sidebar-foreground: #101828;
   --radius: 0.75rem;
@@ -74,6 +101,27 @@
   --caution-foreground: #FEC84B;
   --info: #0F2347;
   --info-foreground: #7DB4FF;
+
+  --brand-lavender: #241A3A;
+  --brand-pale-blue: #0F2347;
+
+  --status-within: #75E0A7;
+  --status-within-soft: #0B2E1D;
+  --status-within-fill: #17B26A;
+  --status-outside: #FEC84B;
+  --status-outside-soft: #2A1E08;
+  --status-outside-fill: #F79009;
+  --status-critical: #FDA29B;
+  --status-critical-soft: #3A1210;
+  --status-info: #7DB4FF;
+  --status-info-soft: #0F2347;
+  --status-info-fill: #528BFF;
+  --status-missing: #98A2B3;
+  --status-missing-soft: #1E293B;
+  --status-missing-fill: #85888E;
+  --chart-1: #C4A1F0;
+  --chart-2: #7DB4FF;
+  --chart-grid: #263248;
 
   --sidebar: #0B1120;
   --sidebar-foreground: #F8F9FC;

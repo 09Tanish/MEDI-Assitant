@@ -1,7 +1,7 @@
 # Implementation status against the master roadmap
 
-The **Master Roadmap V3.0 is frozen and is not stored or edited in this repository.** This file only records the
-implementation status of each delivered phase so reviewers can trace it. It does not change the roadmap's scope,
+The **Master Roadmap V3.0 is frozen.** The phases supplied in the specifications are recorded, without additions or
+reordering, in `docs/MASTER_ROADMAP_RECORD.md`. This file only records the implementation status of each delivered phase so reviewers can trace it. It does not change the roadmap's scope,
 order or wording.
 
 | Phase | Pull request (stacked) | Status | Main record |
@@ -17,5 +17,6 @@ order or wording.
 | 9 Health intelligence | PR 9 | Delivered | `docs/architecture/PHASE9_HEALTH_INTELLIGENCE.md` |
 | 9B Clinical validation | PR 9B | Delivered (assurance package; no clinical approvals) | `docs/architecture/PHASE9B_CLINICAL_VALIDATION.md` |
 | 10 Personalised VITA and design system | #12 | Delivered | `docs/architecture/PHASE10_PERSONALIZED_VITA.md` |
-| 11 VITA backend tools and LLM integration | #13 (this phase) | Delivered, awaiting review. Tools active; model-assisted answers research-only and not approved | `docs/architecture/PHASE11_VITA_TOOLS.md`, `docs/evaluation/PHASE11_LLM_EVALUATION.md` |
-| 12 onwards | — | **Not started**. Phase 12 waits for review of Phase 11 | — |
+| 11 VITA backend tools and LLM integration | #13 | Delivered, awaiting review. Tools active; model-assisted answers research-only and not approved | `docs/architecture/PHASE11_VITA_TOOLS.md`, `docs/evaluation/PHASE11_LLM_EVALUATION.md` |
+| 12 Patient-friendly UI/UX redesign | #14 (this phase) | Delivered, awaiting review. No new clinical logic; illustrations not clinically reviewed; usability study defined, not run | `docs/architecture/PHASE12_UI_UX_REDESIGN.md`, `docs/design/` |
+| 13 onwards | — | **Not started**. Phase 13 waits for review of Phase 12 | — |

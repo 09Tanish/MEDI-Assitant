@@ -51,6 +51,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-032 | A provider outage or invalid response produces a fabricated or partial medical answer | vita_model_assisted_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-033 | Real personal health data is sent to an external AI provider without an approved framework | vita_model_assisted_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-034 | A model's own reasoning or remarks about its instructions and tools are shown to the user as part of an answer | vita_model_assisted_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-035 | The printed reference range is stored without its unit or context wording when a report is confirmed | lab_interpretation_rules | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-036 | A third-party anatomical illustration is shown as if it were reviewed medical education, or an unsafe or unlicensed image file is served | lab_interpretation_rules | not_estimated | not_estimated | not_evaluated | open | unassigned |
 
 ## Detail
 
@@ -440,6 +442,31 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * Reasoning blocks removed before verification; sentences about the user, the tools or the model's instructions dropped as model_reasoning; raw drafts never returned or stored (`preventvital/vita/verify.py`)
 * Verification: `tests/vita/test_orchestrator.py::test_model_reasoning_is_never_shown`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-035 — The printed reference range is stored without its unit or context wording when a report is confirmed
+
+* Hazardous situation: A range printed in a different unit ("2.0 - 3.0 mmol/L") or with context ("Desirable < 200") is compared as if it were a plain numeric range in the result's unit
+* Harm: Wrong within/outside comparison shown to the person; false reassurance or unnecessary worry
+* Causes: confirm_report stored only the parsed numeric span of the range (found during Phase 12 report-summary work)
+* Capability: `lab_interpretation_rules`
+* Existing controls:
+  * The full printed range text is stored at confirmation, so the interpretation engine's unit-mismatch and context-specific guards apply (`preventvital/labs/service.py`)
+  * The report summary and cards show the range exactly as printed (`preventvital/interpretation/service.py`)
+* Verification: `tests/interpretation/test_report_summary.py::test_censored_missing_and_mismatched_ranges_are_unavailable`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-036 — A third-party anatomical illustration is shown as if it were reviewed medical education, or an unsafe or unlicensed image file is served
+
+* Hazardous situation: A person relies on an unreviewed drawing as clinical guidance; a hostile SVG runs script in the app; an image is used outside its licence
+* Harm: Misunderstanding; security compromise; licence breach
+* Causes: Illustrations acquired from external sources without governance
+* Capability: `lab_interpretation_rules`
+* Existing controls:
+  * Registry with licence, attribution, checksums and review status; non-commercial or no-derivative licences refused; 'approved' needs a review record (`tools/illustrations.py`)
+  * Every unreviewed illustration is labelled 'Illustration only: not clinically reviewed' with its credit and licence (`frontend/src/components/health/MedicalIllustration.tsx`)
+  * SVG sanitizer (no DOCTYPE/ENTITY, scripts, handlers, external references, foreign content or animation); files served same-origin (`tools/illustrations.py`)
+* Verification: `tests/test_illustrations.py::test_sanitizer_removes_scripts_handlers_and_external_references`, `tests/test_illustrations.py::test_licence_and_review_rules`, `tests/test_illustrations.py::test_registry_is_complete_local_and_unreviewed_where_anatomical`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ## Pending decisions

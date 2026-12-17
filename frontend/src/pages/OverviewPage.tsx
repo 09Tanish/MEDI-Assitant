@@ -1,146 +1,172 @@
-import { useQuery } from "@tanstack/react-query"
-import { ArrowRight, BookOpenText, FlaskConical, Gauge, HeartPulse, Sparkles, UserRound } from "lucide-react"
-import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
+// Home (Phase 12, §11). Only real, recorded data: the latest confirmed report's counts and laboratory flags (from the
+// server's report summary), the latest recorded readings with the previous one beside them, goals, joined programs
+// and VITA. Nothing is calculated, scored or invented here; an area without data says so and links to where it is added.
+import { useQueries, useQuery } from "@tanstack/react-query"
+import {
+  Activity, AlertOctagon, ArrowRight, FlaskConical, Gauge, HeartPulse, ListChecks, Lock, Sparkles, Target, Upload,
+} from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
-import { Badge } from "@/components/ui/badge"
+import { Page, Panel, Section } from "@/components/page"
+import { HealthCategoryCard } from "@/components/health/HealthCategoryCard"
+import { ReportDistributionDonut } from "@/components/health/ReportDistributionDonut"
+import { StatusBadge, fmtDate } from "@/components/health/status"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { api } from "@/lib/api"
+import type { LabReport, ReportSummary } from "@/lib/health"
 import type { User, VitaStatus } from "@/lib/types"
 
-interface Completeness { items: { section: string; label: string; state: string }[]; recorded_count: number
-  item_count: number; consents: Record<string, boolean>; note: string }
-interface Readiness { status: string; mode: string | null; demonstration_label?: string | null }
-interface Trend { label: string; points: { measured_at: string; values: Record<string, string> }[]; missing: string | null
-  note: string }
+interface Vital { id: string; kind: string; label: string; measured_at: string; values: Record<string, { value: string; unit: string }> }
+interface Goal { id: string; title: string; status: string; progress?: { latest_value: string | null; target_value: string
+  unit: string; status: string } | null }
+interface Enrollment { id: string; status: string; program: { name: string } }
+interface Readiness { status: string; mode: string | null }
+interface Consents { status: Record<string, { granted: boolean }> }
 
 const opt = <T,>(path: string) => () => api<T>("GET", path).catch(() => null)
+const vitalText = (v: Vital) => {
+  const e = Object.entries(v.values)
+  if (v.kind === "blood_pressure" && v.values.systolic && v.values.diastolic)
+    return `${v.values.systolic.value}/${v.values.diastolic.value} ${v.values.systolic.unit}`
+  return e.map(([, x]) => `${x.value} ${x.unit}`).join(", ")
+}
 
-function StatusCard({ title, href, icon: Icon, q }: {
-  title: string; href: string; icon: typeof Gauge; q: { data?: Readiness | null; isLoading: boolean }
-}) {
-  const r = q.data
+function LatestReport({ report }: { report: LabReport }) {
+  const s = useQuery({ queryKey: ["report-summary", report.id], queryFn: () => api<ReportSummary>("GET", `/labs/reports/${report.id}/summary`) })
+  if (s.isLoading) return <Skeleton className="h-64" />
+  if (!s.data) return <p className="text-sm text-muted-foreground">The summary of this report could not be loaded.</p>
+  const d = s.data, t = d.totals
   return (
-    <Card className="gap-3">
-      <CardHeader className="flex flex-row items-center gap-3">
-        <span className="flex size-10 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
-          <Icon className="size-5" aria-hidden="true" /></span>
-        <div className="min-w-0">
-          <CardTitle className="text-base">{title}</CardTitle>
-          <CardDescription>{q.isLoading ? "Checking…" : !r ? "Status unavailable"
-            : r.status === "available" ? (r.mode === "demonstration" ? "Demonstration only (synthetic)" : "Available")
-            : "Not available: no approved configuration"}</CardDescription>
+    <div className="flex flex-col gap-4">
+      {d.lab_critical.length > 0 && (
+        <div role="alert" className="flex gap-3 rounded-xl border-2 border-status-critical/50 bg-status-critical-soft p-3 text-sm">
+          <AlertOctagon className="size-5 shrink-0 text-status-critical" aria-hidden="true" />
+          <p><strong>The laboratory marked {d.lab_critical.length} result{d.lab_critical.length > 1 ? "s" : ""} as critical.</strong>
+            {" "}Contact your doctor or the laboratory promptly. If you feel unwell now, call <a className="font-bold underline" href="tel:112">112</a>.</p>
+        </div>)}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <ReportDistributionDonut s={d} />
+        <div className="flex flex-col gap-3 text-sm">
+          <div className="rounded-xl border p-3">
+            <h3 className="font-semibold">Outside the printed range</h3>
+            {d.outside_range.length ? <ul className="mt-1 flex flex-wrap gap-1.5">{d.outside_range.map((n) => {
+              const o = d.observations.find((x) => x.name === n)
+              return <li key={n}><StatusBadge bucket={o?.comparison ?? "above"} short /> <span className="ml-1">{n}</span></li>
+            })}</ul> : <p className="text-muted-foreground">No result was outside the range printed on this report.</p>}
+          </div>
+          <div className="rounded-xl border p-3">
+            <h3 className="font-semibold">Flags printed by the laboratory</h3>
+            <p className="text-muted-foreground">{d.lab_flagged.length ? d.lab_flagged.join(", ") : "None printed."}</p>
+          </div>
+          <div className="rounded-xl border p-3">
+            <h3 className="font-semibold">Missing information</h3>
+            <p className="text-muted-foreground">{d.missing_information.length ? `${d.missing_information.length} item${
+              d.missing_information.length > 1 ? "s" : ""} — see the report page` : "Nothing missing for this report."}</p>
+          </div>
+          <p className="px-1 text-xs text-muted-foreground">{t.observations} results confirmed by you. Inside the printed range is
+            not proof of good health; outside it is not a diagnosis.</p>
         </div>
-      </CardHeader>
-      <CardContent>
-        <a href={href} className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary hover:underline">
-          Open <ArrowRight className="size-4" aria-hidden="true" /></a>
-      </CardContent>
-    </Card>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <Button asChild className="min-h-11"><a href={`/labs?report=${report.id}`}>Understand this report<ArrowRight aria-hidden="true" /></a></Button>
+        <Button asChild variant="outline" className="min-h-11"><a href="/trends"><Activity aria-hidden="true" />My trends</a></Button>
+      </div>
+    </div>
   )
 }
 
 export function OverviewPage({ user }: { user: User }) {
-  const status = useQuery({ queryKey: ["vita-status"], queryFn: () => api<VitaStatus>("GET", "/vita/status") })
-  const comp = useQuery({ queryKey: ["completeness"], queryFn: opt<Completeness>("/health/completeness") })
-  const score = useQuery({ queryKey: ["score-ready"], queryFn: opt<Readiness>("/vital-score/readiness") })
-  const risk = useQuery({ queryKey: ["risk-ready"], queryFn: opt<Readiness>("/risks/readiness") })
-  const prog = useQuery({ queryKey: ["prog-ready"], queryFn: opt<Readiness>("/programs/readiness") })
-  const tracking = comp.data?.consents?.health_tracking
-  const bp = useQuery({ queryKey: ["bp-trend"], enabled: !!tracking,
-    queryFn: opt<Trend>("/health/trends?kind=blood_pressure&days=365") })
-  const pts = (bp.data?.points ?? []).map((p) => ({ date: p.measured_at.slice(0, 10), sys: Number(p.values.systolic),
-    dia: Number(p.values.diastolic) }))
-  const missing = (comp.data?.items ?? []).filter((i) => i.state === "not_recorded" || i.state === "not_answered")
+  const consents = useQuery({ queryKey: ["consents"], queryFn: opt<Consents>("/me/consents") })
+  const g = (p: string) => !!consents.data?.status[p]?.granted
+  const labsOk = g("health_data_storage") && g("lab_report_processing")
+  const [reports, vitals, goals, enr, vita, score, risk, prog] = useQueries({ queries: [
+    { queryKey: ["lab-reports"], enabled: labsOk, queryFn: () => api<{ reports: LabReport[] }>("GET", "/labs/reports") },
+    { queryKey: ["vitals"], enabled: g("health_data_storage") && g("health_tracking"), queryFn: opt<{ observations: Vital[] }>("/health/vitals") },
+    { queryKey: ["goals"], enabled: g("health_data_storage"), queryFn: opt<{ goals: Goal[] }>("/health/goals") },
+    { queryKey: ["programs", "enrollments"], enabled: g("health_data_storage"), queryFn: opt<{ enrollments: Enrollment[] }>("/programs/enrollments") },
+    { queryKey: ["vita-status"], queryFn: () => api<VitaStatus>("GET", "/vita/status") },
+    { queryKey: ["score-ready"], queryFn: opt<Readiness>("/vital-score/readiness") },
+    { queryKey: ["risk-ready"], queryFn: opt<Readiness>("/risks/readiness") },
+    { queryKey: ["prog-ready"], queryFn: opt<Readiness>("/programs/readiness") },
+  ] })
+  const confirmed = (reports.data?.reports ?? []).filter((r) => r.status === "confirmed")
+    .sort((a, b) => (b.sample_date ?? "").localeCompare(a.sample_date ?? "") || (b.confirmed_at ?? "").localeCompare(a.confirmed_at ?? ""))
+  const waiting = (reports.data?.reports ?? []).filter((r) => r.status === "review_required").length
+  // Latest and previous reading per kind, exactly as recorded (no differences computed).
+  const byKind = new Map<string, Vital[]>()
+  for (const v of (vitals.data?.observations ?? []).slice().sort((a, b) => b.measured_at.localeCompare(a.measured_at)))
+    byKind.set(v.kind, [...(byKind.get(v.kind) ?? []), v])
+  const openGoals = (goals.data?.goals ?? []).filter((x) => x.status === "active")
+  const active = (enr.data?.enrollments ?? []).filter((e) => e.status !== "left")
+  const assess = (r?: Readiness | null) => !r ? "Status unavailable" : r.status === "available"
+    ? (r.mode === "demonstration" ? "Demonstration only (synthetic)" : "Available") : "Not available: no approved configuration"
   return (
-    <AppShell current="overview" title="Overview" user={user}>
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-3 py-6 sm:px-6">
-        <section className="relative overflow-hidden rounded-2xl border bg-card p-6 sm:p-8">
+    <AppShell current="overview" title="Home" user={user}>
+      <Page>
+        <section className="relative overflow-hidden rounded-2xl border bg-card p-5 sm:p-7">
           <div className="absolute inset-x-0 top-0 h-1.5 bg-brand-gradient" aria-hidden="true" />
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Welcome back</h1>
-          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">Signed in as {user.email}. Your records stay
-            private to you. PreventVital shows what is recorded; it does not diagnose.</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Button asChild className="min-h-11"><a href="/vita"><Sparkles aria-hidden="true" />Ask VITA</a></Button>
-            <Button asChild variant="outline" className="min-h-11"><a href="/labs"><FlaskConical aria-hidden="true" />
-              Lab reports</a></Button>
-            <Button asChild variant="outline" className="min-h-11"><a href="/health-profile"><UserRound aria-hidden="true" />
-              Health profile</a></Button>
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Your health records</h1>
+              <p className="mt-1 max-w-2xl text-sm text-muted-foreground">Everything here comes from what you uploaded, confirmed or
+                recorded. PreventVital explains your records; it does not diagnose. Signed in as {user.email}.</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild className="min-h-11"><a href="/labs"><Upload aria-hidden="true" />Upload a report</a></Button>
+              <Button asChild variant="outline" className="min-h-11"><a href="/vita"><Sparkles aria-hidden="true" />Ask VITA</a></Button>
+            </div>
           </div>
         </section>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-          <Card className="lg:col-span-2">
-            <CardHeader>
-              <CardTitle>Recorded blood pressure</CardTitle>
-              <CardDescription>Your confirmed readings from the last 12 months. Values only: no targets or ranges.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              {comp.isLoading || bp.isLoading ? <Skeleton className="h-56" /> : !tracking ? (
-                <p className="rounded-lg bg-muted p-4 text-sm text-muted-foreground">Health tracking consent is not given,
-                  so no readings are shown. <a className="font-medium text-primary underline" href="/health-profile">
-                  Health profile</a></p>
-              ) : pts.length < 1 ? (
-                <p className="rounded-lg bg-muted p-4 text-sm text-muted-foreground">{bp.data?.missing ??
-                  "No confirmed readings."}</p>
-              ) : (
-                <figure aria-label={`Chart of ${pts.length} recorded blood pressure readings`}>
-                  <div className="h-56">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <LineChart data={pts} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
-                        <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
-                        <XAxis dataKey="date" tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} />
-                        <YAxis tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} domain={["auto", "auto"]} />
-                        <Tooltip contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)",
-                          borderRadius: 8, color: "var(--popover-foreground)" }} />
-                        <Line dataKey="sys" name="Systolic (mmHg)" stroke="var(--primary)" strokeWidth={2}
-                          isAnimationActive={false} />
-                        <Line dataKey="dia" name="Diastolic (mmHg)" stroke="var(--brand-blue)" strokeWidth={2}
-                          strokeDasharray="5 3" isAnimationActive={false} />
-                      </LineChart>
-                    </ResponsiveContainer>
-                  </div>
-                  <figcaption className="mt-1 text-xs text-muted-foreground">Solid: systolic. Dashed: diastolic.
-                    {" "}{bp.data?.note}</figcaption>
-                </figure>
-              )}
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>Your profile</CardTitle>
-              <CardDescription>{comp.data ? `${comp.data.recorded_count} of ${comp.data.item_count} items recorded`
-                : "What has been recorded"}</CardDescription>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-3">
-              {comp.isLoading ? <Skeleton className="h-24" /> : (
-                <>
-                  <ul className="flex flex-wrap gap-1.5" aria-label="Not yet recorded">
-                    {missing.slice(0, 10).map((m, k) => <li key={k}><Badge variant="outline">{m.label}</Badge></li>)}
-                  </ul>
-                  <p className="text-xs text-muted-foreground">{comp.data?.note ?? "Sign in and give consent to record "
-                    + "health information."}</p>
-                </>
-              )}
-              <a href="/health-profile" className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary
-                hover:underline">Complete your profile <ArrowRight className="size-4" aria-hidden="true" /></a>
-            </CardContent>
-          </Card>
-        </div>
+        <Section title="Latest confirmed report" id="latest" description={confirmed[0] ? `${confirmed[0].lab_name ?? "Laboratory not recorded"} ·
+          sample date ${fmtDate(confirmed[0].sample_date)} · confirmed ${fmtDate(confirmed[0].confirmed_at)}` : undefined}>
+          <Panel>
+            {consents.isLoading || reports.isLoading ? <Skeleton className="h-48" /> : !labsOk ? (
+              <p className="flex items-center gap-2 text-sm"><Lock className="size-4 text-muted-foreground" aria-hidden="true" />Lab reports
+                need your permission to store and process them. <a className="font-medium text-primary underline" href="/labs">Set this up</a></p>
+            ) : !confirmed.length ? (
+              <p className="text-sm">No confirmed report yet.{waiting ? ` ${waiting} report${waiting > 1 ? "s are" : " is"} waiting for you to check and confirm.` : ""}
+                {" "}<a className="font-medium text-primary underline" href="/labs">{waiting ? "Review now" : "Upload a report"}</a></p>
+            ) : <LatestReport report={confirmed[0]} />}
+            {waiting > 0 && confirmed.length > 0 && <p className="mt-3 text-sm"><a className="font-medium text-primary underline" href="/labs">
+              {waiting} report{waiting > 1 ? "s" : ""} waiting for your confirmation</a></p>}
+          </Panel>
+        </Section>
 
-        <section aria-label="Assessments">
-          <h2 className="mb-3 text-lg font-semibold">Assessments</h2>
+        <Section title="Recorded readings and goals">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <StatusCard title="Vital Score" href="/vital-score" icon={Gauge} q={score} />
-            <StatusCard title="Risk insights" href="/risks" icon={HeartPulse} q={risk} />
-            <StatusCard title="Preventive programs" href="/programs" icon={BookOpenText} q={prog} />
+            {!g("health_tracking") ? <HealthCategoryCard title="Readings" icon={HeartPulse} href="/health-profile" state="locked"
+              detail="Recording readings needs your permission for health tracking." /> : byKind.size === 0
+              ? <HealthCategoryCard title="Readings" icon={HeartPulse} href="/health-profile" state="missing" detail="No readings recorded yet." />
+              : [...byKind.values()].slice(0, 4).map(([latest, prev]) => (
+                <HealthCategoryCard key={latest.kind} title={latest.label} icon={HeartPulse} href="/health-profile" value={vitalText(latest)}
+                  detail={`Recorded ${fmtDate(latest.measured_at)}`} footnote={prev ? `Previous: ${vitalText(prev)} on ${fmtDate(prev.measured_at)}`
+                    : "No previous reading"} />))}
+            <HealthCategoryCard title="Goals you set" icon={Target} href="/health-profile" state={openGoals.length ? "recorded" : "missing"}
+              value={openGoals.length || undefined} detail={openGoals.length ? openGoals.slice(0, 3).map((x) => x.title).join(" · ")
+                : "No active goals."} footnote="Progress is compared with the target you set, not a medical assessment." />
+            <HealthCategoryCard title="Programs you joined" icon={ListChecks} href="/programs" state={active.length ? "recorded" : "missing"}
+              value={active.length || undefined} detail={active.length ? active.map((e) => e.program.name).join(" · ") : "You have not joined a program."} />
           </div>
-          <p className="mt-3 text-xs text-muted-foreground">Assessments run only with clinician-approved configurations.
-            {status.data?.personal.available ? "" : " VITA personal answers: " + (status.data?.personal.message ?? "")}</p>
-        </section>
-      </div>
+        </Section>
+
+        <Section title="Prevention tools" description="Each runs only with a clinician-approved configuration.">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <HealthCategoryCard title="Vital Score" icon={Gauge} href="/vital-score" state={score.data?.status === "available" ? "recorded" : "unavailable"} detail={assess(score.data)} />
+            <HealthCategoryCard title="Risk insights" icon={HeartPulse} href="/risks" state={risk.data?.status === "available" ? "recorded" : "unavailable"} detail={assess(risk.data)} />
+            <HealthCategoryCard title="Programs" icon={ListChecks} href="/programs" state={prog.data?.status === "available" ? "recorded" : "unavailable"} detail={assess(prog.data)} />
+          </div>
+        </Section>
+
+        <Panel className="flex flex-col gap-3 bg-brand-pale-blue sm:flex-row sm:items-center">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-card text-primary"><Sparkles className="size-6" aria-hidden="true" /></span>
+          <div className="flex-1"><h2 className="font-semibold">VITA, your records assistant</h2><p className="text-sm text-muted-foreground">
+            {vita.data?.assistant?.note ?? "Ask about your confirmed results or general health topics."}</p></div>
+          <Button asChild className="min-h-11"><a href="/vita">Open VITA<ArrowRight aria-hidden="true" /></a></Button>
+        </Panel>
+        <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><FlaskConical className="size-3.5" aria-hidden="true" />
+          No appointments, diagnoses or assessments are shown unless they exist in your records.</p>
+      </Page>
     </AppShell>
   )
 }

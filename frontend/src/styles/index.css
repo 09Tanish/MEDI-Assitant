@@ -41,6 +41,25 @@
   --color-brand-magenta-text: var(--brand-magenta-text);
   --color-brand-cyan: var(--brand-cyan);
   --color-brand-navy: var(--brand-navy);
+  --color-brand-lavender: var(--brand-lavender);
+  --color-brand-pale-blue: var(--brand-pale-blue);
+  --color-status-within: var(--status-within);
+  --color-status-within-soft: var(--status-within-soft);
+  --color-status-within-fill: var(--status-within-fill);
+  --color-status-outside: var(--status-outside);
+  --color-status-outside-soft: var(--status-outside-soft);
+  --color-status-outside-fill: var(--status-outside-fill);
+  --color-status-critical: var(--status-critical);
+  --color-status-critical-soft: var(--status-critical-soft);
+  --color-status-info: var(--status-info);
+  --color-status-info-soft: var(--status-info-soft);
+  --color-status-info-fill: var(--status-info-fill);
+  --color-status-missing: var(--status-missing);
+  --color-status-missing-soft: var(--status-missing-soft);
+  --color-status-missing-fill: var(--status-missing-fill);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-grid: var(--chart-grid);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -50,6 +69,8 @@
 @layer base {
   * { @apply border-border outline-ring/50; }
   html { -webkit-text-size-adjust: 100%; }
+  /* Large-text mode (Settings > Display, or the header "Aa" control): every rem-based size scales. */
+  html.pv-large-text { font-size: 118.75%; }
   body { @apply bg-background text-foreground font-sans antialiased; }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {

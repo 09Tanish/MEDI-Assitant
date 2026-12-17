@@ -27,7 +27,17 @@ const PAIRS = [
   ["border-strong", "card", 3, "input borders (non-text)"],
   ["emergency-foreground", "emergency", 4.5, "emergency panel text"], ["primary-foreground-light", "destructive", 4.5, "destructive button label (white)"], ["emergency-strong", "card", 4.5, "emergency text on card"], ["emergency-strong", "emergency-soft", 4.5, "emergency heading on panel"], ["foreground", "emergency-soft", 4.5, "body text on emergency panel"],
   ["caution-foreground", "caution", 4.5, "caution panel text"], ["info-foreground", "info", 4.5, "information panel text"],
-  ["brand-blue", "card", 4.5, "royal blue text"], ["brand-magenta-text", "card", 4.5, "magenta used as text"],
+  ["brand-blue", "card", 4.5, "royal blue text"],
+  ["status-within", "status-within-soft", 4.5, "within-range badge text"], ["status-within", "card", 4.5, "within text on card"],
+  ["status-outside", "status-outside-soft", 4.5, "outside-range badge text"], ["status-outside", "card", 4.5, "outside text on card"],
+  ["status-critical", "status-critical-soft", 4.5, "critical badge text"], ["status-critical", "card", 4.5, "critical text on card"],
+  ["status-info", "status-info-soft", 4.5, "educational badge text"], ["status-info", "card", 4.5, "info text on card"],
+  ["status-missing", "status-missing-soft", 4.5, "missing badge text"], ["status-missing", "card", 4.5, "missing text on card"],
+  ["status-within-fill", "card", 3, "chart mark: within (non-text)"], ["status-outside-fill", "card", 3, "chart mark: outside (non-text)"],
+  ["status-missing-fill", "card", 3, "chart mark: unavailable (non-text)"], ["status-info-fill", "card", 3, "chart mark: info (non-text)"],
+  ["chart-1", "card", 3, "chart series 1 (non-text)"], ["chart-2", "card", 3, "chart series 2 (non-text)"],
+  ["foreground", "brand-lavender", 4.5, "text on lavender panel"], ["foreground", "brand-pale-blue", 4.5, "text on pale-blue panel"],
+  ["muted-foreground", "brand-lavender", 4.5, "secondary text on lavender"], ["muted-foreground", "brand-pale-blue", 4.5, "secondary text on pale blue"], ["brand-magenta-text", "card", 4.5, "magenta used as text"],
 ];
 let failed = 0;
 for (const theme of [":root", ".dark"]) {

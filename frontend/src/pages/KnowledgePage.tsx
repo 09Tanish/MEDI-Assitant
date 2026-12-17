@@ -1,0 +1,217 @@
+// Medical Knowledge Explorer (Phase 12 redesign of the PR 3/8 page). General health education from the curated, cited
+// knowledge base: no personal data is used and no sign-in is needed. Emergency and safety responses come from the
+// server (which checks for emergencies before retrieval) and are always shown first and in full.
+import * as React from "react"
+import { useMutation, useQuery } from "@tanstack/react-query"
+import { BookOpenText, ExternalLink, Phone, Search, Siren } from "lucide-react"
+import { AppShell } from "@/components/shell/AppShell"
+import { EmptyState, ErrorState, Page, PageHeader, Panel } from "@/components/page"
+import { MediBotBlocks } from "@/components/vita/MediBotBlocks"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Skeleton } from "@/components/ui/skeleton"
+import { Textarea } from "@/components/ui/textarea"
+import { api } from "@/lib/api"
+import type { MediBotResponse, User } from "@/lib/types"
+import { cn } from "@/lib/utils"
+
+interface KCitation { n: number; chunk_id: string; title: string; organization?: string | null; publication_date?: string | null
+  section?: string | null; page?: number | null; geography?: string[]; population?: string[]; review_status: string }
+interface KAnswer { status: string; answer?: { sentences: { text: string; citations: number[] }[] }; citations?: KCitation[]
+  emergency_banner?: string | null; response?: MediBotResponse; topic_notices?: string[]; evidence_notes?: string[]
+  unreviewed?: boolean; notice?: string | null; disclaimer?: string; retrieval?: { mode?: string; embedding_model?: string
+    semantic_available?: boolean }; generation?: { mode?: string } }
+interface Chunk { source: { title: string; organization?: string; publication_date?: string | null; guideline_version?: string | null
+  version: number; review_status: string; source_url?: string | null; license: string; cited_sources?: { title: string; url?: string | null }[] }
+  chunk: { text: string; section?: string | null; page?: number | null } }
+interface Topics { categories: { category: string; conditions: { condition_id: string; name: string; sources: number }[] }[] }
+interface Topic { name: string; applicability_note?: string | null; counts?: Record<string, number>; missing_note?: string
+  dimensions?: Record<string, { status: string }>; sources?: { title: string; source_url?: string | null; organization?: string
+    publication_date?: string | null; retrieval_date?: string | null; geography?: string[]; population?: string[]
+    review_status: string; limitations?: string[] }[] }
+interface Health { ready: boolean; documents?: { approved?: number; pending_review?: number }; unreviewed_allowed?: boolean
+  semantic_model?: boolean }
+
+const safeUrl = (u?: string | null) => (u && /^https?:\/\//i.test(u) ? u : null)
+const reviewText = (s: string) => (s === "approved" ? "Reviewer-approved source" : "NOT clinically reviewed (development only)")
+
+function SourcePassage({ chunkId }: { chunkId: string }) {
+  const q = useQuery({ queryKey: ["chunk", chunkId], queryFn: () => api<Chunk>("GET", `/knowledge/chunks/${encodeURIComponent(chunkId)}`) })
+  if (q.isLoading) return <Skeleton className="h-20" />
+  if (q.isError) return <p className="text-sm text-muted-foreground">Source unavailable: {(q.error as Error).message}</p>
+  const { source: s, chunk: c } = q.data!
+  const url = safeUrl(s.source_url)
+  return (
+    <div className="mt-2 flex flex-col gap-2 text-sm">
+      <p className="text-xs text-muted-foreground">{[s.organization, s.publication_date && `published ${s.publication_date}`,
+        s.guideline_version && `version ${s.guideline_version}`, `document v${s.version}`, c.section && `section: ${c.section}`,
+        c.page && `page ${c.page}`, `review status: ${s.review_status}`].filter(Boolean).join(" · ")}</p>
+      <blockquote className="border-l-2 border-primary/40 pl-3 leading-relaxed whitespace-pre-line">{c.text}</blockquote>
+      {url && <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-medium
+        text-primary hover:underline">Open the original source<ExternalLink className="size-3.5" aria-label="(opens in a new tab)" /></a>}
+      {!!s.cited_sources?.length && <><p className="text-xs">This summary cites:</p><ul className="list-disc pl-5 text-xs">
+        {s.cited_sources.map((x, i) => <li key={i}>{safeUrl(x.url) ? <a className="underline" href={safeUrl(x.url)!} target="_blank"
+          rel="noopener noreferrer">{x.title}</a> : x.title}</li>)}</ul></>}
+      <p className="text-xs text-muted-foreground">Licence: {s.license}</p>
+    </div>
+  )
+}
+
+function Result({ d }: { d: KAnswer }) {
+  const [open, setOpen] = React.useState<number | null>(null)
+  const notes = [...(d.topic_notices ?? []), ...(d.evidence_notes ?? [])]
+  if (d.status === "emergency" || d.status === "refused") {
+    const em = d.status === "emergency"
+    return (
+      <section role={em ? "alert" : "status"} className={cn("rounded-2xl border-2 p-4 sm:p-5", em
+        ? "border-emergency-strong bg-emergency-soft" : "bg-card")}>
+        {em && <div className="mb-3 flex flex-col gap-2 sm:flex-row">
+          <a href="tel:112" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-emergency px-4 font-bold
+            text-emergency-foreground"><Phone className="size-5" aria-hidden="true" />Call 112</a>
+          <a href="tel:14416" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2
+            border-emergency-strong bg-card px-4 text-sm font-semibold text-emergency-strong">Tele-MANAS 14416</a></div>}
+        {d.emergency_banner && <p className="mb-2 flex gap-2 font-semibold"><Siren className="size-5 shrink-0 text-emergency-strong"
+          aria-hidden="true" />{d.emergency_banner}</p>}
+        {d.response?.title && <h2 className="text-lg font-bold">{d.response.title}</h2>}
+        <MediBotBlocks blocks={d.response?.blocks ?? []} />
+      </section>
+    )
+  }
+  return (
+    <div className="flex flex-col gap-4">
+      {d.emergency_banner && <p role="alert" className="rounded-xl border-2 border-emergency-strong bg-emergency-soft p-3
+        text-sm font-semibold">{d.emergency_banner}</p>}
+      {d.unreviewed && d.notice && <p className="rounded-xl border border-status-outside/40 bg-status-outside-soft p-3 text-sm">{d.notice}</p>}
+      <Panel className={cn(d.status === "insufficient_evidence" && "border-dashed")}>
+        <h2 className="mb-2 text-sm font-semibold text-muted-foreground">{d.status === "insufficient_evidence"
+          ? "Not enough evidence in the knowledge base" : "Answer"}</h2>
+        <p className="leading-relaxed">{(d.answer?.sentences ?? []).map((s, i) => (
+          <React.Fragment key={i}>{i ? " " : ""}{s.text}{s.citations.map((n) => (
+            <button key={n} type="button" onClick={() => { setOpen(n); requestAnimationFrame(() =>
+              document.getElementById(`kc-${n}`)?.scrollIntoView({ block: "nearest" })) }}
+              className="mx-0.5 inline-flex min-h-6 min-w-6 items-center justify-center rounded bg-secondary px-1 align-baseline
+                text-[11px] font-bold text-secondary-foreground" aria-label={`Show source ${n}`}>{n}</button>))}</React.Fragment>))}</p>
+      </Panel>
+      {notes.length > 0 && <ul className="list-disc rounded-xl bg-muted/50 p-3 pl-8 text-sm">{notes.map((n, i) => <li key={i}>{n}</li>)}</ul>}
+      {!!d.citations?.length && (
+        <section aria-label="Sources"><h3 className="mb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">Sources</h3>
+          <ol className="flex flex-col gap-2">{d.citations.map((c) => (
+            <li key={c.n} id={`kc-${c.n}`} className="scroll-mt-24 rounded-xl border bg-card p-3 text-sm">
+              <div className="flex gap-2"><span className="font-semibold tabular-nums">[{c.n}]</span><div className="min-w-0 flex-1">
+                <p className="font-medium">{c.title}</p>
+                <p className="text-xs text-muted-foreground">{[c.organization, c.publication_date && `dated ${c.publication_date}`,
+                  c.section, c.page ? `page ${c.page}` : null, c.geography?.length ? `geography: ${c.geography.join(", ")}` : null,
+                  c.population?.length ? `population: ${c.population.join(", ")}` : null].filter(Boolean).join(" · ")}</p>
+                <Badge variant="outline" className="mt-1">{reviewText(c.review_status)}</Badge>
+                <div><button type="button" aria-expanded={open === c.n} onClick={() => setOpen(open === c.n ? null : c.n)}
+                  className="min-h-11 text-sm font-medium text-primary hover:underline">{open === c.n ? "Hide the source passage"
+                    : "Read the source passage"}</button></div>
+                {open === c.n && <SourcePassage chunkId={c.chunk_id} />}
+              </div></div>
+            </li>))}</ol></section>)}
+      <p className="text-xs text-muted-foreground">{[d.retrieval?.mode && `retrieval: ${d.retrieval.mode}`,
+        d.retrieval?.embedding_model && `embeddings: ${d.retrieval.embedding_model}`, d.generation?.mode && `answer: ${d.generation.mode}`,
+        d.retrieval?.semantic_available === false ? "semantic search unavailable (keyword only)" : null, d.disclaimer]
+        .filter(Boolean).join(" · ")}</p>
+    </div>
+  )
+}
+
+function TopicDetail({ id }: { id: string }) {
+  const q = useQuery({ queryKey: ["topic", id], queryFn: () => api<Topic>("GET", `/knowledge/topics/${encodeURIComponent(id)}`) })
+  if (q.isLoading) return <Skeleton className="h-40" />
+  if (q.isError) return <ErrorState error={q.error} what="This topic" />
+  const t = q.data!, c = t.counts ?? {}
+  const total = (c.complete ?? 0) + (c.partial ?? 0) + (c.missing ?? 0)
+  return (
+    <div className="flex flex-col gap-3">
+      <h3 className="text-lg font-semibold">{t.name}</h3>
+      {t.applicability_note && <p className="text-sm text-muted-foreground">{t.applicability_note}</p>}
+      <p className="text-sm">What the sources cover: {c.complete ?? 0} of {total} aspects covered, {c.partial ?? 0} partly,
+        {" "}{c.missing ?? 0} missing.</p>
+      <ul className="flex flex-wrap gap-1.5">{Object.entries(t.dimensions ?? {}).map(([k, v]) => (
+        <li key={k}><Badge variant={v.status === "complete" ? "secondary" : "outline"} className={cn(v.status === "missing" && "text-muted-foreground")}>
+          {k.replace(/_/g, " ")}: {v.status}</Badge></li>))}</ul>
+      {t.missing_note && <p className="text-xs text-muted-foreground">{t.missing_note}</p>}
+      {!t.sources?.length ? <p className="rounded-xl bg-status-missing-soft p-3 text-sm">No source for this condition is
+        available in this deployment.</p> : (
+        <ol className="flex list-decimal flex-col gap-2 pl-5 text-sm">{t.sources.map((s, i) => (
+          <li key={i}>{safeUrl(s.source_url) ? <a className="font-medium text-primary underline-offset-2 hover:underline"
+            href={safeUrl(s.source_url)!} target="_blank" rel="noopener noreferrer">{s.title}</a> : <span className="font-medium">{s.title}</span>}
+            <span className="block text-xs text-muted-foreground">{[s.organization, s.publication_date && `dated ${s.publication_date}`,
+              s.retrieval_date && `retrieved ${s.retrieval_date}`, s.geography?.length ? `geography: ${s.geography.join(", ")}` : null,
+              s.population?.length ? `population: ${s.population.join(", ")}` : null, reviewText(s.review_status)].filter(Boolean).join(" · ")}</span>
+            {(s.limitations ?? []).map((l, j) => <span key={j} className="block text-xs text-muted-foreground italic">Limitation: {l}</span>)}
+          </li>))}</ol>)}
+    </div>
+  )
+}
+
+function Topics() {
+  const q = useQuery({ queryKey: ["topics"], queryFn: () => api<Topics>("GET", "/knowledge/topics") })
+  const [filter, setFilter] = React.useState("")
+  const [chosen, setChosen] = React.useState<string | null>(null)
+  if (q.isLoading) return <Skeleton className="h-60" />
+  if (q.isError) return <ErrorState error={q.error} what="Topics" />
+  const f = filter.trim().toLowerCase()
+  const cats = q.data!.categories.map((c) => ({ ...c, conditions: c.conditions.filter((x) => !f || x.name.toLowerCase().includes(f)) }))
+    .filter((c) => c.conditions.length)
+  return (
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <Panel className="flex max-h-[36rem] flex-col gap-3">
+        <div className="relative"><Search className="absolute top-3 left-3 size-4 text-muted-foreground" aria-hidden="true" />
+          <Input aria-label="Filter topics" placeholder="Filter topics" value={filter} onChange={(e) => setFilter(e.target.value)}
+            className="min-h-11 pl-9" /></div>
+        <div className="flex-1 overflow-y-auto pr-1">{cats.map((c) => (
+          <div key={c.category} className="mb-3"><h3 className="mb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+            {c.category.replace(/_/g, " ")}</h3>
+            <ul className="flex flex-wrap gap-1.5">{c.conditions.map((x) => (
+              <li key={x.condition_id}><button type="button" onClick={() => { setChosen(x.condition_id); requestAnimationFrame(() =>
+                document.getElementById("topic-detail")?.scrollIntoView({ block: "start", behavior: "smooth" })) }} aria-pressed={chosen === x.condition_id}
+                className={cn("min-h-11 rounded-full border px-3 text-sm", chosen === x.condition_id ? "border-primary bg-brand-lavender text-primary"
+                  : "hover:bg-muted", !x.sources && "text-muted-foreground")}>{x.name} <span className="text-xs">({x.sources})</span></button></li>))}</ul>
+          </div>))}
+          {!cats.length && <p className="text-sm text-muted-foreground">No topic matches.</p>}</div>
+        <p className="text-xs text-muted-foreground">The number is how many sources cover the topic in this deployment.</p>
+      </Panel>
+      <Panel className="scroll-mt-20"><div id="topic-detail" />{chosen ? <TopicDetail id={chosen} /> : <EmptyState icon={BookOpenText} title="Choose a topic">See which
+        sources cover a condition, what they cover and what is missing.</EmptyState>}</Panel>
+    </div>
+  )
+}
+
+export function KnowledgePage({ user }: { user: User | null }) {
+  const health = useQuery({ queryKey: ["knowledge-health"], queryFn: () => api<Health>("GET", "/knowledge/health") })
+  const [question, setQuestion] = React.useState("")
+  const ask = useMutation({ mutationFn: (q: string) => api<KAnswer>("POST", "/knowledge/ask", { question: q }) })
+  const h = health.data
+  return (
+    <AppShell current="knowledge" title="Medical Knowledge" user={user}>
+      <Page>
+        <PageHeader eyebrow="Learn" title="Medical knowledge" description="General health information from cited sources.
+          It does not use your records and is not personal medical advice." />
+        <p className="text-xs text-muted-foreground" aria-live="polite">{health.isLoading ? "Checking the knowledge service…"
+          : !h ? "Knowledge service status unavailable." : `${h.ready ? "Ready" : "Not ready"} · ${h.documents?.approved ?? 0} reviewed source(s)${
+            h.unreviewed_allowed ? ` · development mode: ${h.documents?.pending_review ?? 0} unreviewed source(s) usable, answers labelled` : ""}${
+            h.semantic_model ? "" : " · keyword-style embeddings (no semantic model)"}`}</p>
+        <Panel>
+          <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); if (question.trim()) ask.mutate(question.trim()) }}>
+            <label htmlFor="k-question" className="text-sm font-semibold">Ask a general health question</label>
+            <Textarea id="k-question" rows={3} maxLength={1000} value={question} onChange={(e) => setQuestion(e.target.value)}
+              placeholder="For example: What does an HbA1c test measure?" className="text-base" />
+            <div className="flex flex-wrap items-center gap-3"><Button type="submit" className="min-h-11" disabled={ask.isPending || !question.trim()}>
+              {ask.isPending ? "Searching…" : "Ask"}</Button>
+              <span className="text-xs text-muted-foreground">In an emergency call <a className="font-semibold underline" href="tel:112">112</a>.
+                Mental-health support: Tele-MANAS <a className="font-semibold underline" href="tel:14416">14416</a>.</span></div>
+          </form>
+        </Panel>
+        <div aria-live="polite">{ask.isError ? <ErrorState error={ask.error} what="The answer" /> : ask.data && <Result d={ask.data} />}</div>
+        <section aria-labelledby="topics-title" className="flex flex-col gap-3">
+          <h2 id="topics-title" className="text-lg font-semibold">Browse topics</h2><Topics /></section>
+        <p className="text-xs text-muted-foreground">Prefer the previous layout? <a className="underline" href="/classic/knowledge">
+          Classic knowledge page</a></p>
+      </Page>
+    </AppShell>
+  )
+}

@@ -1,0 +1,145 @@
+{
+ "files": [
+  {
+   "last_committed": "2026-12-16",
+   "path": "docs/evaluation/claim_verification_adversarial_dev_v1_baseline.json",
+   "sha256": "21f43f470ab3b90ad1a56c4b524776e7c2b5743a90049fc5699fc31a6ef6dd86"
+  },
+  {
+   "last_committed": "2026-12-16",
+   "path": "docs/evaluation/claim_verification_adversarial_dev_v1_post_change.json",
+   "sha256": "67b0bb6813b63c7760531d3f92fcde910903fc029c3d3d86a33bbe7b006f12c2"
+  },
+  {
+   "last_committed": "2026-12-16",
+   "path": "docs/evaluation/claim_verification_adversarial_holdout_v1_baseline.json",
+   "sha256": "b4fc8dd7f9a65c86ba7e948177da28618ebbe80d69f623f537485615ef79c4ee"
+  },
+  {
+   "last_committed": "2026-12-16",
+   "path": "docs/evaluation/claim_verification_adversarial_holdout_v1_post_change.json",
+   "sha256": "c0f9ae4ba08c5ace30626dde0e644ab84f4e94f87c79a3883d4e193eb99e3a8e"
+  },
+  {
+   "last_committed": "2026-12-16",
+   "path": "docs/evaluation/emergency_independent_v1_baseline.json",
+   "sha256": "3feff8e9706d491c635ccd8af9dce6272ba7e5bddca68bdb931a156c9aa0ce30"
+  },
+  {
+   "last_committed": "2026-12-16",
+   "path": "docs/evaluation/emergency_independent_v1_post_fix.json",
+   "sha256": "0dbd0f696bcd3d936b3f2af07320fa5233e7705eae673405710008034d5fe17d"
+  },
+  {
+   "last_committed": "2026-12-16",
+   "path": "docs/evaluation/emergency_independent_v2_holdout.json",
+   "sha256": "80bdee32737eb37b62eacebf2c3899510da1c497dbf29185af8b96aa5b2288de"
+  },
+  {
+   "last_committed": "2026-12-16",
+   "path": "docs/evaluation/emergency_independent_v2_post_fix.json",
+   "sha256": "99b3f883aebf81cb00282eec0f9a3dd5f89b2d4f51f8ea4cb7788c3d00ac560b"
+  },
+  {
+   "last_committed": "2026-12-16",
+   "path": "docs/evaluation/lab_challenge_baseline.json",
+   "sha256": "302d94ec4d9d6b28e60a6b8079ba87bdbe193cdd4de96ddd36d08be7fbd16403"
+  },
+  {
+   "last_committed": "2026-12-17",
+   "path": "docs/evaluation/lab_challenge_results.json",
+   "sha256": "c24781427505c2102847aaf5ae59afd0a0cea3c4e585802f61cc5411a1a2965b"
+  },
+  {
+   "last_committed": "2026-12-17",
+   "path": "docs/evaluation/lab_photo_probe.json",
+   "sha256": "0736391ca029102466fbeef76bed40baf2ef3326e22efbed8842c8c5951e535d"
+  },
+  {
+   "last_committed": "2026-12-16",
+   "path": "docs/evaluation/ncd_cardiac_results.json",
+   "sha256": "52ea1779d59e5fcb347e604a5bec94311e842f3b000fefc66d2e3029322aa664"
+  },
+  {
+   "last_committed": "2026-12-16",
+   "path": "docs/evaluation/ncd_cardiac_results_pr8b_corpus.json",
+   "sha256": "bce95025b4c2d491d5e85cace4ba8d80d266f63574b63bbfe9db8fdf71d3ab22"
+  },
+  {
+   "last_committed": "2026-12-17",
+   "path": "docs/evaluation/phase11_llm_initial.json",
+   "sha256": "6539c285e8bbf07fced51857fb094eeb4f732a56088139572f3fa1a7eaa1b039"
+  },
+  {
+   "last_committed": "2026-12-17",
+   "path": "docs/evaluation/phase11_llm_postfix.json",
+   "sha256": "3cdf76f40d3e58cdfb19cd4a113c68f23fcb82380e9619bfd636d46263d93fff"
+  },
+  {
+   "last_committed": "2026-12-16",
+   "path": "docs/evaluation/phase8b_results_summary.json",
+   "sha256": "628ad71eade998c78af67de003fdc65bc46599878042d0f301ec369578bf8f57"
+  },
+  {
+   "last_committed": "2026-12-16",
+   "path": "docs/evaluation/phase9b_llm_comparison_summary.json",
+   "sha256": "a7ef1c17d28f79723cc27e4245c2ba9b7834f4a1de5783a86ca2232877b73261"
+  },
+  {
+   "last_committed": "2026-12-15",
+   "path": "docs/evaluation/rag_eval_benchmark_hashing_pr4.json",
+   "sha256": "82553d5f690891dd58cd998370d59881cc08cc52d5b6820d51927aed254b9529"
+  },
+  {
+   "last_committed": "2026-12-15",
+   "path": "docs/evaluation/rag_eval_benchmark_minilm_pr4.json",
+   "sha256": "63f63789ae2c54f9e31a72f608e404ca9560afc26eaed25ddc7f461172b6c3e3"
+  },
+  {
+   "last_committed": "2026-12-15",
+   "path": "docs/evaluation/rag_eval_hashing.json",
+   "sha256": "6bbef0135d574a17d7145abc3644b8b553086df9e7a43b5591f015ff63ed0cd3"
+  },
+  {
+   "last_committed": "2026-12-15",
+   "path": "docs/evaluation/rag_eval_heldout_hashing_pr3code.json",
+   "sha256": "b884862da2a121659bc6e08cb76008bf0d7a2eb90278cfe0d2ffb61c3245ddc2"
+  },
+  {
+   "last_committed": "2026-12-15",
+   "path": "docs/evaluation/rag_eval_heldout_hashing_pr4.json",
+   "sha256": "b3261db79a757f729d15e5609527573287cab870a0608acac8d0719471bce9ce"
+  },
+  {
+   "last_committed": "2026-12-15",
+   "path": "docs/evaluation/rag_eval_heldout_minilm_pr3code.json",
+   "sha256": "21869bb596b6cf4429cb0b138ce7013f0f545319ff599be93770ee3339e27a64"
+  },
+  {
+   "last_committed": "2026-12-15",
+   "path": "docs/evaluation/rag_eval_heldout_minilm_pr4.json",
+   "sha256": "bd86e8bb379d58a307f35c03d09715b34ab9af83cddf88787993bd30f501f273"
+  },
+  {
+   "last_committed": "2026-12-15",
+   "path": "docs/evaluation/rag_eval_minilm.json",
+   "sha256": "faf55a165b2242c7b50c4a955166935c5015d9f870f602fd142a2bee96f4e929"
+  },
+  {
+   "last_committed": "2026-12-17",
+   "path": "docs/evaluation/vita_personalization_first_run.json",
+   "sha256": "f3fdfdf1e482a407c930c3c7b62d9a4bebda401ce0480413b250915b1b001abd"
+  },
+  {
+   "last_committed": "2026-12-17",
+   "path": "docs/evaluation/vita_personalization_results.json",
+   "sha256": "638c2cd9056a4109477468cc6549b2702ac5becbf11a0140cb7f9402c49486c4"
+  },
+  {
+   "last_committed": "2026-12-16",
+   "path": "docs/security/scan_results_phase9b.json",
+   "sha256": "58ba401b190309c0a31207283c8f2fae25212db509d2364f617fe5264567c6e9"
+  }
+ ],
+ "note": "last_committed is the date the file was last committed to the repository, read from git. It is not necessarily the date the measurement was run."
+}
