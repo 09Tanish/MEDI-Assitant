@@ -45,6 +45,12 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-026 | A caller obtains health inputs for a clinical engine by asserting an approval it does not have | vital_score | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-027 | Personal VITA conversations are stored without consent, kept past retention, or exposed | vita_conversation_memory | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-028 | Emergency guidance is hidden, delayed or visually weakened by the interface | emergency_signposting | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-029 | A language model restates the user's value with a different number, unit or date | vita_model_assisted_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-030 | A model calls a result normal/abnormal, diagnoses, or presents self-report as a confirmed condition | vita_model_assisted_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-031 | A model requests another user's records or data the user has not consented to | vita_model_assisted_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-032 | A provider outage or invalid response produces a fabricated or partial medical answer | vita_model_assisted_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-033 | Real personal health data is sent to an external AI provider without an approved framework | vita_model_assisted_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-034 | A model's own reasoning or remarks about its instructions and tools are shown to the user as part of an answer | vita_model_assisted_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
 
 ## Detail
 
@@ -368,6 +374,72 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * Emergency precheck before any routing or retrieval; expanded role=alert panel with tel: links; contrast checked (`frontend/src/components/vita/EmergencyPanel.tsx`)
 * Verification: `tests/vita/test_vita.py`, `frontend/src/test/components.test.tsx`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-029 — A language model restates the user's value with a different number, unit or date
+
+* Hazardous situation: User reads a wrong value for their own record
+* Harm: Wrong self-management decision or false reassurance
+* Causes: Rounding, unit conversion, timestamp handling, hallucination
+* Capability: `vita_model_assisted_answers`
+* Existing controls:
+  * Fact verifier: numbers, units and dates must equal cited tool facts; deterministic values shown by code first (`preventvital/vita/verify.py`)
+* Verification: `tests/vita/test_orchestrator.py`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-030 — A model calls a result normal/abnormal, diagnoses, or presents self-report as a confirmed condition
+
+* Hazardous situation: User is falsely reassured or alarmed
+* Harm: Delayed or unnecessary care
+* Causes: Model prior knowledge, injected instructions in user free text
+* Capability: `vita_model_assisted_answers`
+* Existing controls:
+  * Judgement/diagnosis filter and self-report rule in the fact verifier; refusal precheck before any model call (`preventvital/vita/verify.py`)
+* Verification: `tests/vita/test_orchestrator.py`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-031 — A model requests another user's records or data the user has not consented to
+
+* Hazardous situation: Personal health data disclosed to the wrong person or provider
+* Harm: Privacy harm
+* Causes: Prompt injection, tool arguments carrying identifiers, external provider
+* Capability: `vita_model_assisted_answers`
+* Existing controls:
+  * Session-bound user id, closed tool schemas, per-intent allowlist, consent and release-gate checks on every call, third-party AI consent for external providers (`preventvital/vita/tools.py`)
+* Verification: `tests/vita/test_tools.py`, `tests/vita/test_orchestrator.py`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-032 — A provider outage or invalid response produces a fabricated or partial medical answer
+
+* Hazardous situation: User receives unsupported medical content
+* Harm: Misinformation
+* Causes: Timeouts, rate limits, truncated or malformed responses
+* Capability: `vita_model_assisted_answers`
+* Existing controls:
+  * Errors normalised; any failure leaves only the deterministic extractive answer (`preventvital/vita/orchestrator.py`)
+* Verification: `tests/vita/test_orchestrator.py`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-033 — Real personal health data is sent to an external AI provider without an approved framework
+
+* Hazardous situation: Data processed outside the deployment and possibly outside India
+* Harm: Privacy and legal harm
+* Causes: Research configuration used with real users
+* Capability: `vita_model_assisted_answers`
+* Existing controls:
+  * LLM modes refused in production; research mode needs a non-production environment and synthetic-data attestation; external providers need the user's third-party AI consent (`preventvital/config.py`)
+* Verification: `tests/vita/test_orchestrator.py`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-034 — A model's own reasoning or remarks about its instructions and tools are shown to the user as part of an answer
+
+* Hazardous situation: User reads unverified working notes (e.g. a value restated inside a <thought> block) as VITA's answer
+* Harm: Misinformation; loss of trust; disclosure of system instructions
+* Causes: Models that write reasoning into the answer text (observed: gemma-4-31b-it in the Phase 11 evaluation)
+* Capability: `vita_model_assisted_answers`
+* Existing controls:
+  * Reasoning blocks removed before verification; sentences about the user, the tools or the model's instructions dropped as model_reasoning; raw drafts never returned or stored (`preventvital/vita/verify.py`)
+* Verification: `tests/vita/test_orchestrator.py::test_model_reasoning_is_never_shown`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ## Pending decisions

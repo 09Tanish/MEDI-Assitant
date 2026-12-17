@@ -9,7 +9,8 @@ import { Composer } from "@/components/vita/Composer"
 import { ContextPanel } from "@/components/vita/ContextPanel"
 import { ConversationList } from "@/components/vita/ConversationList"
 import { api, ApiError } from "@/lib/api"
-import type { ContextPanel as Ctx, Conversation, StoredMessage, User, VitaResponse, VitaStatus } from "@/lib/types"
+import type { ContextPanel as Ctx, Conversation, StoredMessage, User, VitaResponse, VitaStatus, VitaTool }
+  from "@/lib/types"
 import { cn } from "@/lib/utils"
 
 interface Msg { key: string; role: "user" | "assistant"; text?: string; response?: VitaResponse; error?: string
@@ -80,6 +81,8 @@ export function VitaPage({ user }: { user: User }) {
     try { return localStorage.getItem("pv-vita-context") !== "0" } catch { return true }
   })
   const ctx = useQuery({ queryKey: ["vita-context"], queryFn: () => api<Ctx>("GET", "/vita/context") })
+  const toolList = useQuery({ queryKey: ["vita-tools"],
+    queryFn: () => api<{ tools: VitaTool[] }>("GET", "/vita/tools") })
   const [messages, setMessages] = React.useState<Msg[]>([])
   const [active, setActive] = React.useState<string | null>(null)
   const [personal, setPersonal] = React.useState(true)
@@ -232,7 +235,7 @@ export function VitaPage({ user }: { user: User }) {
           ctxOpen && "xl:block")}>
           <div className="sticky top-16 h-[calc(100dvh-4rem)] overflow-y-auto">
             <h2 className="border-b px-4 py-3 text-sm font-semibold">Your health context</h2>
-            <ContextPanel data={ctx.data} loading={ctx.isLoading} />
+            <ContextPanel data={ctx.data} loading={ctx.isLoading} tools={toolList.data?.tools} />
           </div>
         </aside>
       </div>
@@ -249,7 +252,7 @@ export function VitaPage({ user }: { user: User }) {
         <SheetContent side="right" className="w-[90vw] max-w-sm overflow-y-auto p-0">
           <SheetHeader className="border-b"><SheetTitle>Your health context</SheetTitle>
             <SheetDescription>What VITA could use from your own records</SheetDescription></SheetHeader>
-          <ContextPanel data={ctx.data} loading={ctx.isLoading} />
+          <ContextPanel data={ctx.data} loading={ctx.isLoading} tools={toolList.data?.tools} />
         </SheetContent>
       </Sheet>
     </AppShell>

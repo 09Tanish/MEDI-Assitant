@@ -130,6 +130,20 @@ class BaseConfig:
     # in governance/vita_generation.json (none is).
     VITA_CONVERSATION_RETENTION_DAYS = 90
     VITA_MAX_MESSAGE_CHARS = 1000
+    # VITA tools + LLM orchestration (Phase 11). OFF by default: VITA answers with deterministic tools and
+    # extractive evidence. "research" runs a model-driven tool loop for evaluation on SYNTHETIC data only, outside
+    # production, and still shows the verified, labelled draft next to the deterministic answer. "testing" is the
+    # test configuration's scripted provider. Production refuses both unless the model is approved in
+    # governance/vita_generation.json (none is).
+    VITA_LLM_MODE = "off"                    # off | research | testing
+    VITA_LLM_PROVIDER = "none"               # none | openai | gemini | anthropic | ollama | openai_compatible
+    VITA_LLM_MODEL: str | None = None
+    VITA_LLM_API_BASE: str | None = None
+    VITA_LLM_TIMEOUT_SECONDS = 30
+    VITA_LLM_MAX_TOOL_CALLS = 4
+    VITA_LLM_MAX_ROUNDS = 3
+    VITA_LLM_TURN_BUDGET_SECONDS = 60
+    VITA_RESEARCH_SYNTHETIC_DATA_ONLY = False  # operator attestation required for research mode [LEGAL]
 
     # Mail transport for password-reset messages: none | console | memory | smtp
     MAIL_TRANSPORT = "none"
@@ -258,6 +272,16 @@ def _knowledge_config(cfg: dict, db_path: str | None) -> None:
                      ("KNOWLEDGE_HOSTED_API_BASE", "PREVENTVITAL_LLM_API_BASE")):
         if env(var):
             cfg[key] = env(var)
+    for key, var in (("VITA_LLM_MODE", "PREVENTVITAL_VITA_LLM_MODE"),
+                     ("VITA_LLM_PROVIDER", "PREVENTVITAL_VITA_LLM_PROVIDER"),
+                     ("VITA_LLM_MODEL", "PREVENTVITAL_VITA_LLM_MODEL"),
+                     ("VITA_LLM_API_BASE", "PREVENTVITAL_VITA_LLM_API_BASE")):
+        if env(var):
+            cfg[key] = env(var)
+    if env("PREVENTVITAL_VITA_RESEARCH_SYNTHETIC_DATA_ONLY") in ("0", "1"):
+        cfg["VITA_RESEARCH_SYNTHETIC_DATA_ONLY"] = env("PREVENTVITAL_VITA_RESEARCH_SYNTHETIC_DATA_ONLY") == "1"
+    if cfg.get("VITA_LLM_MODE", "off") not in ("off", "research", "testing"):
+        raise ConfigError("PREVENTVITAL_VITA_LLM_MODE must be off, research or testing")
     cfg["KNOWLEDGE_CHROMA_PORT"] = _env_int("PREVENTVITAL_CHROMA_PORT", cfg["KNOWLEDGE_CHROMA_PORT"])
     cfg["KNOWLEDGE_TOP_K"] = _env_int("PREVENTVITAL_KNOWLEDGE_TOP_K", cfg["KNOWLEDGE_TOP_K"])
     cfg["KNOWLEDGE_LLM_MAX_NEW_TOKENS"] = _env_int(
@@ -286,6 +310,9 @@ def validate_config(cfg: dict) -> None:
         # PR 8B: measured on the frozen sets, small local models produced mostly unsupported drafts and at least one
         # wrong claim that passed lexical verification. Evaluation/development only until a model is reviewed.
         problems.append("PREVENTVITAL_LLM_PROVIDER=local is for evaluation only and is refused in production")
+    if cfg.get("VITA_LLM_MODE", "off") != "off":
+        # Phase 11: model-driven VITA answers are a research configuration (synthetic data, no approval).
+        problems.append("PREVENTVITAL_VITA_LLM_MODE must be off in production: no model is approved for VITA")
     if cfg.get("KNOWLEDGE_VECTOR_STORE", "chroma-persistent") != "chroma-persistent":
         # Phase 10 (docs/security/DEPENDENCY_ADVISORIES.md): CVE-2026-45829/-45833/-45830/-45831 affect the Chroma
         # SERVER API and have no fixed release. Only the embedded store is allowed in production.

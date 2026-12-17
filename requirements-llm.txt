@@ -1,0 +1,5 @@
+# Optional (Phase 11): the Anthropic adapter for VITA research evaluation. Not needed for production, which runs
+# VITA deterministically (PREVENTVITAL_VITA_LLM_MODE=off). The OpenAI-compatible adapter (OpenAI, Gemini, Ollama)
+# uses only the standard library.
+#   pip install -r requirements.txt -r requirements-llm.txt
+anthropic>=2.22,<3

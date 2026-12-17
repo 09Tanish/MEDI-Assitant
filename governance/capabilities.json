@@ -44,6 +44,9 @@
     {"id": "vita_conversation_memory", "name": "VITA conversation history (consent-gated, encrypted)", "category": "phi_organization", "enforcement": "release_checklist",
      "required_gates": ["safety_assessment", "privacy_review", "security_review", "human_factors", "monitoring_readiness"],
      "implemented_in": ["preventvital/vita/conversations.py"]},
+    {"id": "vita_model_assisted_answers", "name": "VITA answers drafted by a language model with tools (Phase 11)", "category": "education", "enforcement": "runtime_release_gate",
+     "required_gates": ["intended_use_approval", "evidence_review", "analytical_validation", "independent_clinical_validation", "safety_assessment", "privacy_review", "security_review", "human_factors", "regulatory_assessment", "authorization", "monitoring_readiness"],
+     "implemented_in": ["preventvital/vita/orchestrator.py", "preventvital/vita/providers.py", "preventvital/vita/verify.py", "preventvital/vita/tools.py"]},
     {"id": "diagnostic_output", "name": "Diagnosis of a disease or condition", "category": "diagnostic", "enforcement": "prohibited", "required_gates": [], "implemented_in": []},
     {"id": "medication_advice", "name": "Medication or treatment instructions (doses, starting, stopping)", "category": "cds", "enforcement": "prohibited", "required_gates": [], "implemented_in": []}
   ]

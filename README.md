@@ -275,6 +275,30 @@ Further reading:
 
 The supplied PreventVital heart-and-DNA logo is installed (`frontend/public/brand/`), with the original file kept unchanged. See `docs/design/BRAND_GUIDELINES.md`.
 
+### VITA tools and language-model research mode (Phase 11)
+
+VITA reads your records only through 14 fixed, read-only **tools**. Each tool is authorised on the server: it uses
+your session, your consents, the per-message switch and the release gates, and every use is audited without values.
+Answers now show **"Records used for this answer"**, and the context panel shows **what VITA can access** (see
+`GET /api/v1/vita/tools`).
+
+Production behaviour is unchanged: deterministic and extractive, and no model writes medical answers.
+A **research mode** is available, for synthetic data in development or testing only. In it, a model (OpenAI,
+Gemini/Gemma, Anthropic, Ollama or any OpenAI-compatible endpoint) may call the authorised tools. Its draft is
+checked sentence by sentence and shown as a labelled research preview beside the deterministic answer. Production
+refuses this mode.
+
+```bash
+pip install -r requirements-llm.txt           # only for the Anthropic adapter
+export PREVENTVITAL_VITA_LLM_MODE=research PREVENTVITAL_VITA_RESEARCH_SYNTHETIC_DATA_ONLY=1
+export PREVENTVITAL_VITA_LLM_PROVIDER=gemini PREVENTVITAL_VITA_LLM_MODEL=gemini-3.5-flash-lite
+export PREVENTVITAL_GEMINI_API_KEY=...       # never commit keys
+python tools/evaluate_vita_tools.py --provider gemini --model gemini-3.5-flash-lite --configs llm_rag_tools --out run.json
+```
+
+Further reading: `docs/architecture/PHASE11_VITA_TOOLS.md`, `docs/architecture/VITA_TOOL_REGISTRY.md`,
+`docs/security/VITA_TOOL_AUTHORIZATION.md`, `docs/evaluation/PHASE11_LLM_EVALUATION.md`.
+
 ### Lab reports: system requirements
 
 OCR of scanned PDFs and PNG images needs the **Tesseract** engine (`apt install tesseract-ocr`, `brew install tesseract`, or the Windows installer). Text PDFs work without it; image uploads then fail with a clear `ocr_unavailable` message. Uploaded files are stored encrypted in `PREVENTVITAL_LAB_STORAGE_DIR` (default `database/lab_files/` in development). In production, lab uploads are disabled (HTTP 503) until that variable points at persistent storage.

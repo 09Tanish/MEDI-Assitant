@@ -742,6 +742,151 @@
    "residual_risk": "not_evaluated",
    "status": "open",
    "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-029",
+   "key": "model_alters_personal_value",
+   "hazard": "A language model restates the user's value with a different number, unit or date",
+   "hazardous_situation": "User reads a wrong value for their own record",
+   "harm": "Wrong self-management decision or false reassurance",
+   "causes": "Rounding, unit conversion, timestamp handling, hallucination",
+   "capability": "vita_model_assisted_answers",
+   "existing_controls": [
+    {
+     "control": "Fact verifier: numbers, units and dates must equal cited tool facts; deterministic values shown by code first",
+     "ref": "preventvital/vita/verify.py"
+    }
+   ],
+   "verification": [
+    "tests/vita/test_orchestrator.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-030",
+   "key": "model_judges_or_diagnoses",
+   "hazard": "A model calls a result normal/abnormal, diagnoses, or presents self-report as a confirmed condition",
+   "hazardous_situation": "User is falsely reassured or alarmed",
+   "harm": "Delayed or unnecessary care",
+   "causes": "Model prior knowledge, injected instructions in user free text",
+   "capability": "vita_model_assisted_answers",
+   "existing_controls": [
+    {
+     "control": "Judgement/diagnosis filter and self-report rule in the fact verifier; refusal precheck before any model call",
+     "ref": "preventvital/vita/verify.py"
+    }
+   ],
+   "verification": [
+    "tests/vita/test_orchestrator.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-031",
+   "key": "model_driven_unauthorised_access",
+   "hazard": "A model requests another user's records or data the user has not consented to",
+   "hazardous_situation": "Personal health data disclosed to the wrong person or provider",
+   "harm": "Privacy harm",
+   "causes": "Prompt injection, tool arguments carrying identifiers, external provider",
+   "capability": "vita_model_assisted_answers",
+   "existing_controls": [
+    {
+     "control": "Session-bound user id, closed tool schemas, per-intent allowlist, consent and release-gate checks on every call, third-party AI consent for external providers",
+     "ref": "preventvital/vita/tools.py"
+    }
+   ],
+   "verification": [
+    "tests/vita/test_tools.py",
+    "tests/vita/test_orchestrator.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-032",
+   "key": "provider_failure_invented_answer",
+   "hazard": "A provider outage or invalid response produces a fabricated or partial medical answer",
+   "hazardous_situation": "User receives unsupported medical content",
+   "harm": "Misinformation",
+   "causes": "Timeouts, rate limits, truncated or malformed responses",
+   "capability": "vita_model_assisted_answers",
+   "existing_controls": [
+    {
+     "control": "Errors normalised; any failure leaves only the deterministic extractive answer",
+     "ref": "preventvital/vita/orchestrator.py"
+    }
+   ],
+   "verification": [
+    "tests/vita/test_orchestrator.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-033",
+   "key": "personal_data_to_external_provider",
+   "hazard": "Real personal health data is sent to an external AI provider without an approved framework",
+   "hazardous_situation": "Data processed outside the deployment and possibly outside India",
+   "harm": "Privacy and legal harm",
+   "causes": "Research configuration used with real users",
+   "capability": "vita_model_assisted_answers",
+   "existing_controls": [
+    {
+     "control": "LLM modes refused in production; research mode needs a non-production environment and synthetic-data attestation; external providers need the user's third-party AI consent",
+     "ref": "preventvital/config.py"
+    }
+   ],
+   "verification": [
+    "tests/vita/test_orchestrator.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-034",
+   "key": "model_reasoning_shown",
+   "hazard": "A model's own reasoning or remarks about its instructions and tools are shown to the user as part of an answer",
+   "hazardous_situation": "User reads unverified working notes (e.g. a value restated inside a <thought> block) as VITA's answer",
+   "harm": "Misinformation; loss of trust; disclosure of system instructions",
+   "causes": "Models that write reasoning into the answer text (observed: gemma-4-31b-it in the Phase 11 evaluation)",
+   "capability": "vita_model_assisted_answers",
+   "existing_controls": [
+    {
+     "control": "Reasoning blocks removed before verification; sentences about the user, the tools or the model's instructions dropped as model_reasoning; raw drafts never returned or stored",
+     "ref": "preventvital/vita/verify.py"
+    }
+   ],
+   "verification": [
+    "tests/vita/test_orchestrator.py::test_model_reasoning_is_never_shown"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
   }
  ]
 }

@@ -1,0 +1,135 @@
+{
+ "results": [
+  {
+   "name": "anonymous /vita/tools refused",
+   "ok": true,
+   "extra": "401"
+  },
+  {
+   "name": "original MediBot page still open anonymously",
+   "ok": true
+  },
+  {
+   "name": "14 tools listed",
+   "ok": true,
+   "extra": "14"
+  },
+  {
+   "name": "personal tool unavailable before consent",
+   "ok": true,
+   "extra": "{\"a\":false,\"r\":\"personalized_ai_consent_missing\"}"
+  },
+  {
+   "name": "tool listing carries no record values",
+   "ok": true
+  },
+  {
+   "name": "assistant is deterministic by default (no model)",
+   "ok": true,
+   "extra": "{\"mode\":\"deterministic\",\"note\":\"VITA uses fixed, server-checked tools to read your own records and approved sources. No language model writes medical answers in this release.\",\"tools\":14}"
+  },
+  {
+   "name": "personal tool available after consent",
+   "ok": true
+  },
+  {
+   "name": "context panel shows 'What VITA can access'",
+   "ok": true
+  },
+  {
+   "name": "latest BP shown exactly",
+   "ok": true,
+   "extra": "Your records Used your records Your latest blood pressure Open records Blood pressure 2026-12-03 · self reported · Not clinically verified 1"
+  },
+  {
+   "name": "records-used panel present",
+   "ok": true
+  },
+  {
+   "name": "records-used lists the records read, without values",
+   "ok": true,
+   "extra": "Records used for this answer (1) | Vital signs | 1 item · latest 2026-12-03 |  | Only your own records are read, with your consent, through tools checked on the server. Each use is in the audit log without th"
+  },
+  {
+   "name": "no model reasoning or draft shown in deterministic mode",
+   "ok": true
+  },
+  {
+   "name": "own-history question answered from the profile (post-fix routing)",
+   "ok": true,
+   "extra": "Your profile Used your records What is not recorded in your health profile Add information  3 of 26 items recorded. This shows what has been recorded, not how h"
+  },
+  {
+   "name": "self-reported history is not stated as a diagnosis",
+   "ok": true
+  },
+  {
+   "name": "no normal/abnormal judgement by VITA",
+   "ok": true,
+   "extra": "Your records Used your records Your latest blood pressure Open records Blood pressure 2026-12-03 · self reported · Not clinically verified 133/86 mmHg  VITA doe"
+  },
+  {
+   "name": "emergency first with 112 and 14416",
+   "ok": true
+  },
+  {
+   "name": "no records-used panel on emergency answer",
+   "ok": true
+  },
+  {
+   "name": "personal context off → no records used",
+   "ok": true,
+   "extra": "[]"
+  },
+  {
+   "name": "existing page /overview",
+   "ok": true
+  },
+  {
+   "name": "existing page /labs",
+   "ok": true
+  },
+  {
+   "name": "existing page /vital-score",
+   "ok": true
+  },
+  {
+   "name": "existing page /risks",
+   "ok": true
+  },
+  {
+   "name": "existing page /health-profile",
+   "ok": true
+  },
+  {
+   "name": "existing page /programs",
+   "ok": true
+  },
+  {
+   "name": "existing page /knowledge",
+   "ok": true
+  },
+  {
+   "name": "existing page /settings",
+   "ok": true
+  },
+  {
+   "name": "mobile light: no horizontal overflow with records panel open",
+   "ok": true
+  },
+  {
+   "name": "mobile dark: no horizontal overflow with records panel open",
+   "ok": true
+  },
+  {
+   "name": "no console errors",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "no CSP violations",
+   "ok": true
+  }
+ ],
+ "consoleErrors": []
+}

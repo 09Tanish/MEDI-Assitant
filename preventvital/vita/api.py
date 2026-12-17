@@ -4,6 +4,8 @@ chatbot (/api/chat) and the public knowledge Q&A (/api/v1/knowledge/ask) are unc
 
 GET    /api/v1/vita/status                       consents, generation policy, suggestions, personal availability
 GET    /api/v1/vita/context                      the context panel (own records VITA could use; what is missing)
+GET    /api/v1/vita/tools                        Phase 11: the tool registry and which tools are authorised for the
+                                                 caller right now (reads no health data)
 POST   /api/v1/vita/messages                     {"message", "conversation_id"?, "use_personal_context"?: bool}
 GET    /api/v1/vita/conversations                list (conversation_memory consent)
 POST   /api/v1/vita/conversations                new conversation {"title"?}
@@ -30,7 +32,7 @@ from ..core.errors import ApiError, json_body
 from ..knowledge.service import get_service
 from . import context as vctx
 from . import conversations as conv
-from . import generation
+from . import generation, orchestrator, tools
 from . import service as vita
 
 log = logging.getLogger(__name__)
@@ -59,6 +61,7 @@ def vita_status():
                        "retention_days": int(_cfg()["VITA_CONVERSATION_RETENTION_DAYS"])},
             "consents": {p: consent.has_consent(s, user.id, p) for p in vctx.CONSENTS},
             "generation": generation.public_status(_cfg()),
+            "assistant": orchestrator.public_status(_cfg()),
             "suggestions": vita.SUGGESTED, "emergency": vita.EMERGENCY, "disclaimer": vita.DISCLAIMER,
         })
     finally:
@@ -73,6 +76,20 @@ def vita_context():
     audit.record("vita.context.view", actor_user_id=user.id, target_type="vita_context",
                  details={"status": out["status"]})
     return jsonify(out)
+
+
+@bp.get("/vita/tools")
+def vita_tools():
+    user = _user()
+    s = get_session()
+    try:
+        ctx = tools.ToolContext(s=s, cfg=_cfg(), user_id=user.id)
+        return jsonify({"schema_version": tools.SCHEMA_VERSION, "tools": tools.catalogue_json(ctx),
+                        "note": "VITA reads only your own records, only with your consent, and only through these "
+                                "tools. Each use is checked on the server and recorded in the audit log without "
+                                "the values."})
+    finally:
+        s.rollback()
 
 
 @bp.post("/vita/messages")
@@ -94,8 +111,8 @@ def vita_message():
     try:
         with transaction() as s:
             c = conv.get(s, user.id, conv_id) if conv_id else None  # 404 before any work for another user's id
-            result = vita.respond(get_service(), s, _cfg(), current_app.extensions["medibot"], user.id, text,
-                                  use_personal=use_personal)
+            result = orchestrator.respond(get_service(), s, _cfg(), current_app.extensions["medibot"], user.id,
+                                          text, use_personal=use_personal)
             stored, conversation = False, None
             if conv.memory_allowed(s, user.id):
                 c = c or conv.create(s, _cfg(), user.id, text)
