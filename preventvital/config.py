@@ -72,6 +72,11 @@ class BaseConfig:
 
     # Laboratory reports (PR 2). Engineering limits, not clinical values.
     LAB_STORAGE_DIR: str | None = None          # encrypted report files; None = labs disabled (production)
+    LAB_STORAGE_MIN_FREE_BYTES = 256 * 1024 * 1024   # Phase 13: refuse uploads (503) and fail readiness below this
+    # Phase 13: unreviewed medical illustrations. "research_labelled" shows them with the "not clinically reviewed"
+    # label (research / demonstration builds); "off" hides them. Production defaults to off.
+    ILLUSTRATION_POLICY = "research_labelled"
+    ACCESS_LOG = False   # Phase 13: one non-sensitive line per request (method, route pattern, status, duration)
     LAB_MAX_UPLOAD_BYTES = 20 * 1024 * 1024
     LAB_MAX_PDF_PAGES = 20
     LAB_MAX_IMAGE_PIXELS = 40_000_000           # decompression-bomb guard for images and rendered pages
@@ -180,6 +185,8 @@ class ProductionConfig(BaseConfig):
     HSTS_SECONDS = 31536000
     TRUSTED_PROXY_COUNT = 1         # Render / most PaaS terminate TLS at one proxy
     MAIL_TRANSPORT = "none"
+    ILLUSTRATION_POLICY = "off"
+    ACCESS_LOG = True
 
 
 CONFIGS = {c.ENV_NAME: c for c in (DevelopmentConfig, TestingConfig, ProductionConfig)}
@@ -238,6 +245,12 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
         # Development/testing: next to the database file (git-ignored). Production must opt in explicitly.
         base = Path(db_path).parent if db_path else BASE_DIR / "database"
         cfg["LAB_STORAGE_DIR"] = str(base / "lab_files")
+    cfg["LAB_STORAGE_MIN_FREE_BYTES"] = _env_int("PREVENTVITAL_LAB_STORAGE_MIN_FREE_BYTES",
+                                                 cfg["LAB_STORAGE_MIN_FREE_BYTES"])
+    if os.environ.get("PREVENTVITAL_ILLUSTRATION_POLICY"):
+        cfg["ILLUSTRATION_POLICY"] = os.environ["PREVENTVITAL_ILLUSTRATION_POLICY"].strip()
+    if cfg["ILLUSTRATION_POLICY"] not in ("off", "research_labelled"):
+        raise ConfigError("PREVENTVITAL_ILLUSTRATION_POLICY must be off or research_labelled")
     if os.environ.get("PREVENTVITAL_LAB_PHOTO_UPLOADS") in ("0", "1"):
         cfg["LAB_PHOTO_UPLOADS"] = os.environ["PREVENTVITAL_LAB_PHOTO_UPLOADS"] == "1"
     _knowledge_config(cfg, db_path)
@@ -310,6 +323,13 @@ def validate_config(cfg: dict) -> None:
         # PR 8B: measured on the frozen sets, small local models produced mostly unsupported drafts and at least one
         # wrong claim that passed lexical verification. Evaluation/development only until a model is reviewed.
         problems.append("PREVENTVITAL_LLM_PROVIDER=local is for evaluation only and is refused in production")
+    elif cfg.get("KNOWLEDGE_LLM_PROVIDER", "none") != "none":
+        # Phase 13 release review: no generative model is approved for knowledge answers either (hosted, ollama and
+        # mock were still accepted). Production answers stay extractive until a model passes review.
+        problems.append("PREVENTVITAL_LLM_PROVIDER must be none in production: no model is approved")
+    if os.environ.get("MEDIBOT_USE_OLLAMA", "0") == "1":
+        # Phase 13: the original chatbot's optional rephrasing model is not reviewed either.
+        problems.append("MEDIBOT_USE_OLLAMA must be off in production: the rephrasing model is not approved")
     if cfg.get("VITA_LLM_MODE", "off") != "off":
         # Phase 11: model-driven VITA answers are a research configuration (synthetic data, no approval).
         problems.append("PREVENTVITAL_VITA_LLM_MODE must be off in production: no model is approved for VITA")
@@ -318,5 +338,8 @@ def validate_config(cfg: dict) -> None:
         # SERVER API and have no fixed release. Only the embedded store is allowed in production.
         problems.append("PREVENTVITAL_KNOWLEDGE_VECTOR_STORE must be chroma-persistent in production: the Chroma "
                         "server (chroma-http) has unfixed advisories")
+    if cfg.get("LAB_STORAGE_DIR") and not Path(cfg["LAB_STORAGE_DIR"]).is_absolute():
+        # Phase 13: report files must live on a mounted persistent volume, never a path relative to the code.
+        problems.append("PREVENTVITAL_LAB_STORAGE_DIR must be an absolute path on a persistent volume")
     if problems:
         raise ConfigError("Unsafe production configuration: " + "; ".join(problems))

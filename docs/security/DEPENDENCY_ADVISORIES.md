@@ -21,7 +21,7 @@ No fixed release of either package exists. Upgrading is not possible today.
 | CVE-2026-45833 / GHSA-36p7-vc44-83pf | chromadb | Same class of flaw for authenticated callers | Chroma **server** HTTP API |
 | CVE-2026-45831 / GHSA-xph7-9rjv-w5fr | chromadb | `SimpleRBACAuthorizationProvider` does not scope permissions to a tenant, database or collection | Chroma **server** authorisation |
 | CVE-2026-45830 / GHSA-2wm9-hf6c-p5cr | chromadb | Missing authorisation lets any authenticated user read or modify any tenant's collection | Chroma **server** authorisation |
-| CVE-2026-111186 / GHSA-gxwc-9pfr-x84p, CVE-2026-111189 / GHSA-xx49-6mph-j9xm and two further orjson advisories | orjson | Buffer-handling flaws in `orjson.dumps()` (attacker-controlled strings in lists or tuples) and `orjson.loads()` (non-contiguous `memoryview`) | Any caller of orjson that serialises attacker-controlled strings, or parses attacker-supplied buffers |
+| CVE-2026-111186 / GHSA-gxwc-9pfr-x84p, CVE-2026-111189 / GHSA-xx49-6mph-j9xm, CVE-2026-111182 / GHSA-8w9h-qcf8-jg86, CVE-2026-120506 / GHSA-x24x-6cph-g679 | orjson | Buffer-handling flaws in `orjson.dumps()` (attacker-controlled strings in lists or tuples) and `orjson.loads()` (non-contiguous `memoryview`) | Any caller of orjson that serialises attacker-controlled strings, or parses attacker-supplied buffers |
 
 ## Exposure in PreventVital
 
@@ -69,3 +69,22 @@ No user-controlled string reaches orjson through PreventVital code.
 * **Release implication:** a production release may proceed only with the embedded store (enforced in code), and
   with a security reviewer's sign-off on this analysis (`security_review` gate in `governance/release_gates.json`).
   **[SPEC]** If the reviewer does not accept the residual risk, an alternative vector store must be evaluated.
+
+## Phase 13 reassessment (2026-12-17)
+
+`pip-audit -r requirements.txt` on 2026-12-17: 9 entries, which are 8 distinct advisories (chromadb PYSEC-2026-311
+is listed twice). chromadb 1.5.9 and orjson 3.13.0 are still the latest releases; none of the 8 has a fixed version.
+All four orjson advisories are now named in the table above (PYSEC-2026-4403..4406).
+
+What changed in Phase 13:
+
+* The release-candidate container uses the embedded store only. No Chroma port is exposed and production still
+  refuses `chroma-http` (`tests/foundation/test_phase10_hardening.py::test_chroma_server_mode_is_refused_in_production`).
+* Production now also refuses every knowledge model provider other than `none` and the legacy Ollama switch, so
+  no model output, and no user text sent to a model, passes through chromadb or orjson in production.
+* The knowledge corpus in a deployment is loaded by an administrator from the repository (`import-corpus`), so the
+  metadata reaching orjson is repository content, not user input.
+
+Conclusion unchanged: exposure in the supported production configuration is limited to code paths that the
+advisories do not describe, plus administrator-controlled content. Residual risk is low, not zero. Release still
+requires the security reviewer's sign-off (`docs/security/RELEASE_SECURITY_REVIEW.md`, finding S13-10).

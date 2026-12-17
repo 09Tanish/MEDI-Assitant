@@ -64,6 +64,9 @@ TRACKED = [
     "preventvital/vita/conversations.py",
     "preventvital/labs/files.py",               # Phase 10: photo uploads disabled
     "preventvital/labs/textract.py",
+    "preventvital/ops.py",                      # Phase 13: readiness, outage replies, logs (HAZ-037, HAZ-040)
+    "tools/backup.py",                          # Phase 13: encrypted backup and validated restore (HAZ-039)
+    "preventvital/__init__.py",                 # Phase 13: production illustration policy (HAZ-036)
     "governance/vita_generation.json",
     "frontend/src/components/vita/EmergencyPanel.tsx",
     "preventvital/vita/tools.py",               # Phase 11: tool registry, authorisation and audit

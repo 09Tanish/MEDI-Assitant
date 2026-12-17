@@ -1,7 +1,7 @@
 # Implementation status against the master roadmap
 
 The **Master Roadmap V3.0 is frozen.** The phases supplied in the specifications are recorded, without additions or
-reordering, in `docs/MASTER_ROADMAP_RECORD.md`. This file only records the implementation status of each delivered phase so reviewers can trace it. It does not change the roadmap's scope,
+reordering, in `docs/architecture/MASTER_PROJECT_ROADMAP.md` (Phase 13; it supersedes `docs/MASTER_ROADMAP_RECORD.md`). This file only records the implementation status of each delivered phase so reviewers can trace it. It does not change the roadmap's scope,
 order or wording.
 
 | Phase | Pull request (stacked) | Status | Main record |
@@ -18,5 +18,6 @@ order or wording.
 | 9B Clinical validation | PR 9B | Delivered (assurance package; no clinical approvals) | `docs/architecture/PHASE9B_CLINICAL_VALIDATION.md` |
 | 10 Personalised VITA and design system | #12 | Delivered | `docs/architecture/PHASE10_PERSONALIZED_VITA.md` |
 | 11 VITA backend tools and LLM integration | #13 | Delivered, awaiting review. Tools active; model-assisted answers research-only and not approved | `docs/architecture/PHASE11_VITA_TOOLS.md`, `docs/evaluation/PHASE11_LLM_EVALUATION.md` |
-| 12 Patient-friendly UI/UX redesign | #14 (this phase) | Delivered, awaiting review. No new clinical logic; illustrations not clinically reviewed; usability study defined, not run | `docs/architecture/PHASE12_UI_UX_REDESIGN.md`, `docs/design/` |
-| 13 onwards | — | **Not started**. Phase 13 waits for review of Phase 12 | — |
+| 12 Patient-friendly UI/UX redesign | #14 | Delivered, awaiting review. No new clinical logic; illustrations not clinically reviewed; usability study defined, not run | `docs/architecture/PHASE12_UI_UX_REDESIGN.md`, `docs/design/` |
+| 13 Integration, security, deployment, R1 candidate | #15 (this phase) | Delivered as **conditional** R1 candidate 0.13.0 R1-rc.1. Not deployed live; no PR reviewed or merged; no clinical approvals | `docs/architecture/PHASE13_INTEGRATION_DEPLOYMENT.md`, `docs/quality/R1_RELEASE_ACCEPTANCE.md` |
+| 14–25 | — | **Not started.** Phase 18 must not start until the original MVP is reviewed and its baseline frozen | `docs/architecture/MASTER_PROJECT_ROADMAP.md` |

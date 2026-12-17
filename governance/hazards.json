@@ -936,12 +936,134 @@
     {
      "control": "SVG sanitizer (no DOCTYPE/ENTITY, scripts, handlers, external references, foreign content or animation); files served same-origin",
      "ref": "tools/illustrations.py"
+    },
+    {
+     "control": "Production deployments do not serve unreviewed illustrations (PREVENTVITAL_ILLUSTRATION_POLICY=off is forced; the files return 404 and the frontend hides them)",
+     "ref": "preventvital/__init__.py"
     }
    ],
    "verification": [
     "tests/test_illustrations.py::test_sanitizer_removes_scripts_handlers_and_external_references",
     "tests/test_illustrations.py::test_licence_and_review_rules",
-    "tests/test_illustrations.py::test_registry_is_complete_local_and_unreviewed_where_anatomical"
+    "tests/test_illustrations.py::test_registry_is_complete_local_and_unreviewed_where_anatomical",
+    "tests/integration/test_release_safety.py::test_unreviewed_illustrations_are_not_served_in_production"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-037",
+   "key": "report_storage_lost",
+   "hazard": "Stored laboratory report files are lost or replaced because the deployment keeps them on an ephemeral or wrong volume",
+   "hazardous_situation": "A person's original report is no longer available to check an extracted or corrected value; the database still lists reports whose files are gone",
+   "harm": "Loss of the source document behind a health record; values cannot be re-verified",
+   "causes": "Ephemeral container disks; a new empty volume attached to an existing database; a mis-set storage path",
+   "capability": "lab_report_extraction",
+   "existing_controls": [
+    {
+     "control": "Storage directory must be absolute in production; a persistence marker and stored-file checks make readiness fail when the volume is new, wiped or missing files",
+     "ref": "preventvital/ops.py"
+    },
+    {
+     "control": "Encrypted store writes with fsync, checks free space and refuses an upload cleanly (503, nothing saved) when storage is full or unwritable",
+     "ref": "preventvital/labs/files.py"
+    },
+    {
+     "control": "Render blueprint mounts a persistent disk at /data and uses /api/ready as the health check",
+     "ref": "render.yaml"
+    }
+   ],
+   "verification": [
+    "tests/integration/test_operations.py::test_readiness_fails_when_stored_files_disappear",
+    "tests/integration/test_operations.py::test_readiness_detects_a_replaced_or_wiped_storage_volume",
+    "tests/integration/test_operations.py::test_full_storage_refuses_upload_safely_and_saves_nothing",
+    "tests/integration/test_operations.py::test_unwritable_storage_refuses_upload_safely"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-038",
+   "key": "unapproved_model_in_production",
+   "hazard": "An unapproved language model or model-backed feature is enabled in a production deployment through configuration",
+   "hazardous_situation": "Generated health text reaches people without the evaluation, review and release gates the intended use requires",
+   "harm": "Inaccurate or unsafe health information",
+   "causes": "Operator sets a model provider, Ollama or research mode environment variable",
+   "capability": "vita_model_assisted_answers",
+   "existing_controls": [
+    {
+     "control": "Production configuration refuses VITA research mode, any knowledge model provider other than none, MEDIBOT_USE_OLLAMA and remote vector stores",
+     "ref": "preventvital/config.py"
+    }
+   ],
+   "verification": [
+    "tests/integration/test_release_safety.py::test_production_refuses_unapproved_or_unsafe_configuration",
+    "tests/integration/test_release_safety.py::test_production_forces_safe_settings"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-039",
+   "key": "backup_exposure_or_unrecoverable",
+   "hazard": "A backup exposes health data, or cannot be restored when needed",
+   "hazardous_situation": "Backup files are read by someone without access; a restore silently loses or mismatches records and report files; the key needed to read restored files is lost",
+   "harm": "Privacy breach; loss of health records",
+   "causes": "Unencrypted dumps; untested restores; backup and data keys stored together or lost",
+   "capability": "lab_report_extraction",
+   "existing_controls": [
+    {
+     "control": "Backups are encrypted with a separate backup key (refused if it equals a data key), carry SHA-256 checksums and are written owner-only",
+     "ref": "tools/backup.py"
+    },
+    {
+     "control": "Restore only into an empty database and storage directory, then check revision, row counts, referenced files and that data keys open stored files",
+     "ref": "tools/backup.py"
+    }
+   ],
+   "verification": [
+    "tests/integration/test_operations.py::test_backup_verify_and_isolated_restore_round_trip",
+    "tests/integration/test_operations.py::test_tampered_bundle_or_wrong_key_is_rejected",
+    "tests/integration/test_operations.py::test_restore_refuses_non_empty_targets",
+    "tests/integration/test_operations.py::test_backup_key_must_differ_from_data_keys",
+    "tests/integration/test_operations.py::test_postgresql_backup_rehearsal"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-040",
+   "key": "outage_without_safe_message",
+   "hazard": "During a database or storage outage a person sees a raw error or nothing, with no route to emergency help",
+   "hazardous_situation": "A person trying to use the service in a crisis gets a technical error page",
+   "harm": "Delayed emergency care",
+   "causes": "Unhandled database exceptions; health checks that report healthy while the database is down",
+   "capability": "emergency_signposting",
+   "existing_controls": [
+    {
+     "control": "Database errors return a plain JSON 503 with the 112 emergency number and no technical detail; readiness reports database_unreachable; the original MediBot chat keeps working",
+     "ref": "preventvital/ops.py"
+    }
+   ],
+   "verification": [
+    "tests/integration/test_operations.py::test_database_outage_gives_safe_json_503",
+    "tests/integration/test_release_safety.py::test_readiness_and_emergency_first_in_production"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",

@@ -614,6 +614,95 @@
     "frontend/scripts/contrast.mjs"
    ],
    "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-044",
+   "source_section": "P13-§11",
+   "requirement": "Deployed environments expose a readiness check that verifies database connectivity and migration revision, encryption keys and persistent report storage, without exposing sensitive details.",
+   "implementation": [
+    "preventvital/ops.py",
+    "deploy/gunicorn.conf.py",
+    "Dockerfile"
+   ],
+   "verification": [
+    "tests/integration/test_operations.py::test_readiness_reports_components_without_sensitive_details",
+    "tests/integration/test_operations.py::test_readiness_detects_data_key_that_cannot_open_stored_files",
+    "tests/integration/test_release_safety.py::test_readiness_and_emergency_first_in_production"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-045",
+   "source_section": "P13-§10",
+   "requirement": "Report files are stored encrypted on persistent, owner-only storage; storage failure refuses the upload without saving anything; a new or wiped volume is detected.",
+   "implementation": [
+    "preventvital/labs/files.py",
+    "preventvital/labs/service.py",
+    "render.yaml"
+   ],
+   "verification": [
+    "tests/integration/test_operations.py::test_storage_permissions_are_private",
+    "tests/integration/test_operations.py::test_full_storage_refuses_upload_safely_and_saves_nothing",
+    "tests/integration/test_operations.py::test_readiness_detects_a_replaced_or_wiped_storage_volume",
+    "tests/integration/test_operations.py::test_store_from_an_earlier_release_is_adopted_but_an_empty_volume_is_not",
+    "tests/integration/test_operations.py::test_key_rotation_reencrypts_files_atomically_and_old_key_can_be_retired"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-046",
+   "source_section": "P13-§12",
+   "requirement": "Backups are encrypted with a separate key, checksummed, restorable only into empty targets and validated after restore; a restore rehearsal runs on a disposable database.",
+   "implementation": [
+    "tools/backup.py"
+   ],
+   "verification": [
+    "tests/integration/test_operations.py::test_backup_verify_and_isolated_restore_round_trip",
+    "tests/integration/test_operations.py::test_postgresql_backup_rehearsal",
+    "tests/integration/test_operations.py::test_tampered_bundle_or_wrong_key_is_rejected"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-047",
+   "source_section": "P13-§7,§18",
+   "requirement": "Production refuses unapproved language-model configuration and does not serve unreviewed medical illustrations; elsewhere they are labelled research material.",
+   "implementation": [
+    "preventvital/config.py",
+    "preventvital/__init__.py",
+    "frontend/src/components/health/MedicalIllustration.tsx"
+   ],
+   "verification": [
+    "tests/integration/test_release_safety.py::test_production_refuses_unapproved_or_unsafe_configuration",
+    "tests/integration/test_release_safety.py::test_unreviewed_illustrations_are_not_served_in_production",
+    "tests/integration/test_release_safety.py::test_unreviewed_illustrations_are_labelled_research_material_elsewhere",
+    "frontend/src/test/phase13.test.tsx"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-048",
+   "source_section": "P13-§6",
+   "requirement": "The complete patient journey works end to end with synthetic data: anonymous chat, registration, consent, upload, review, confirmation, summary, trends, VITA, role separation, consent withdrawal and account deletion.",
+   "implementation": [
+    "tests/integration/test_patient_journey.py"
+   ],
+   "verification": [
+    "tests/integration/test_patient_journey.py::test_complete_patient_journey"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-049",
+   "source_section": "P13-§11,§14",
+   "requirement": "Operational logs record method, route pattern, status, duration and request id only; never report contents, personal details or query strings.",
+   "implementation": [
+    "preventvital/ops.py"
+   ],
+   "verification": [
+    "tests/integration/test_operations.py::test_access_log_and_json_format_hold_no_personal_data"
+   ],
+   "status": "implemented_technically_verified"
   }
  ]
 }

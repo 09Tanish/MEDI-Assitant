@@ -79,7 +79,55 @@ jobs:
       - name: Dependency audit (pip-audit)
         run: pip-audit -r requirements.txt --progress-spinner off --desc on || echo "::warning::pip-audit reported findings; see log"
       - name: Static analysis (bandit, high severity fails)
-        run: bandit -q -r preventvital chatbot app.py -lll
+        run: bandit -q -r preventvital chatbot app.py tools/backup.py -lll
+
+  container:
+    # Phase 13: build the release-candidate image and check it in production mode against PostgreSQL 16:
+    # migrations run, /api/ready reports ready, unreviewed illustrations are not served, and an encrypted backup
+    # restores into a throw-away database. Keys are generated for this run only and never stored.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: pvtest
+          POSTGRES_PASSWORD: pvtest-ci-only
+          POSTGRES_DB: pvtest
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U pvtest" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t preventvital:ci .
+      - name: Run in production mode
+        run: |
+          gen() { python3 -c "import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).decode())"; }
+          umask 077
+          {
+            echo "MEDIBOT_SECRET_KEY=$(python3 -c 'import secrets;print(secrets.token_urlsafe(64))')"
+            echo "PREVENTVITAL_DATA_KEYS=$(gen)"
+            echo "PREVENTVITAL_BACKUP_KEY=$(gen)"
+          } > "$RUNNER_TEMP/pv.env"
+          docker volume create pvdata
+          docker run -d --name pv --network host --env-file "$RUNNER_TEMP/pv.env" \
+            -e DATABASE_URL=postgresql://pvtest:pvtest-ci-only@127.0.0.1:5432/pvtest \
+            -e PREVENTVITAL_LAB_STORAGE_DIR=/data/lab_files -e PREVENTVITAL_KNOWLEDGE_DIR=/data/knowledge_index \
+            -e PREVENTVITAL_EMBEDDING_BACKEND=hashing -e PORT=8000 -v pvdata:/data preventvital:ci
+          for i in $(seq 1 60); do curl -sf -H 'X-Forwarded-Proto: https' localhost:8000/api/ready && break; sleep 2; done
+      - name: Check readiness, headers and production safety settings
+        run: |
+          curl -sf -H 'X-Forwarded-Proto: https' localhost:8000/api/ready | tee ready.json
+          python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0012', d"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-Proto: https' localhost:8000/static/illustrations/heart.webp)" = 404
+          curl -sI -H 'X-Forwarded-Proto: https' localhost:8000/overview | grep -i '^content-security-policy:'
+          curl -sI -H 'X-Forwarded-Proto: https' localhost:8000/overview | grep -i '^strict-transport-security:'
+          curl -sf -H 'X-Forwarded-Proto: https' -H 'Content-Type: application/json' -d '{"message":"I have crushing chest pain"}' localhost:8000/api/chat | grep -q 112
+      - name: Backup and restore rehearsal inside the container
+        run: docker exec pv python tools/backup.py rehearse --out /data/backups
+      - name: Container logs
+        if: always()
+        run: docker logs pv 2>&1 | tail -50
 
   rag-eval:
     # Measures retrieval with the real local embedding model. Reports numbers; asserts only safety expectations.
