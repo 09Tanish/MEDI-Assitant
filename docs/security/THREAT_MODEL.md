@@ -82,3 +82,22 @@ Managed PostgreSQL with encryption at rest; persistent, encrypted, backed-up sto
 | Disclosure of personal data | RAG has no access to profiles, labs or records. Questions are not stored or logged. External LLM use requires `third_party_ai_processing` consent. |
 | Index outage taking down the chatbot | `/api/chat` does not use the knowledge package. Knowledge failures degrade to lexical retrieval or a 503 on knowledge endpoints only. |
 | Malicious uploads | Size limit, magic-byte and extension match, encrypted-PDF rejection, page cap, UTF-8 only for text formats. |
+
+## 8. Phase 18 evidence and illustration ingestion (reassessed 2026-12-17)
+
+Phase 18 changed the ingestion pipeline (PDF guidance from ICMR and NHM, more PMC and NCI pages, 86 raster
+illustrations). The earlier controls were re-checked rather than assumed sufficient.
+
+| Threat | Control | Evidence |
+|---|---|---|
+| SSRF through acquisition | Exact host allow-list (two hosts added: `www.icmr.gov.in`, `nhm.gov.in`); HTTPS only; hosts resolving to private, loopback or link-local addresses refused; at most 3 redirects, each target re-validated | `preventvital/knowledge/acquisition.py`; `tests/knowledge/test_pr8b.py` |
+| Malicious or malformed PDF | PyMuPDF reads text spans only (no links, annotations, attachments, JavaScript or metadata); `%PDF-` magic check; encrypted and corrupt files refused; 16 MB and 400-page caps; parsing only in the administrator's acquisition step, never on user uploads | `tests/knowledge/test_phase18_lifecycle.py::test_pdf_*` |
+| Archives | No archive format is accepted by acquisition or illustration import | corpus methods (`preventvital/knowledge/corpus.py` `METHODS`): `medlineplus_topic`, `html_page`, `pmc_oa`, `who_summary`, `pubmed_metadata`, `pdf_document` |
+| Malicious SVG | SVGs are sanitized (no DTD/entities, scripts, event handlers, external references or foreign content). The 86 new assets are raster (WebP); only 1 SVG exists, unchanged from Phase 12 | `tools/illustrations.py`; `tests/test_illustrations.py` |
+| Image decompression bomb | Pillow's default pixel limit applies; downloads come from one fixed host at a fixed 960 px width; every web copy is pinned by SHA-256 | `tools/illustrations.py --check` |
+| Evidence poisoning (a source with wrong or manipulated content) | All 100 new documents are `pending_review` and excluded from approved-only production retrieval; licences and checksums recorded; duplicates, retractions and numeric conflicts detected, conflicts sent to clinicians and never resolved automatically; clinician-audience content withheld from patients | `docs/research/EVIDENCE_LIFECYCLE.md`; HAZ-042, HAZ-043 |
+| Instructions inside documents | Unchanged PR 3 controls (§7): instruction-like chunks are flagged and never retrieved; retrieved text is wrapped as untrusted data | `tests/knowledge/` |
+| Patient data leaving the system | Research sources are fetched only by administrators with fixed URLs; no patient record or question is sent to them; questions are not logged or stored in analytics | `docs/security/DATA_PRIVACY.md` |
+
+Residual risk: low, not zero. PyMuPDF and the chromadb/orjson advisories (`DEPENDENCY_ADVISORIES.md`) need
+security-reviewer sign-off; no independent security review has been done.

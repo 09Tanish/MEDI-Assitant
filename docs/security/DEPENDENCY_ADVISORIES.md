@@ -124,3 +124,24 @@ are the latest releases on PyPI, so **no safe upgrade exists** for any of the ei
 not to block R1 rests on the embedded configuration and on the evidence above. It is the project's own assessment
 and needs the security reviewer's sign-off (S13-10). An independent penetration test has **not** been carried out.
 Re-run `pip-audit` before any release and upgrade as soon as fixed releases appear.
+
+## Phase 18 reassessment (2026-12-17)
+
+Phase 18 changed the ingestion pipeline: PDF documents from ICMR and NHM, 27 more PMC articles and 24 NCI PDQ pages.
+The previous mitigations were therefore re-checked, not assumed.
+
+* **What reaches Chroma is unchanged.** It receives chunk ids, server-computed embeddings and metadata from the
+  administrator-run corpus import (`ChromaVectorStore.upsert`). Document text and PDF content are stored in the
+  database, not in Chroma. Questions are never sent to Chroma.
+* **orjson is not called.** Measured on 2026-12-17: an instrumented run of ingest + index + search in embedded
+  (`chroma-persistent`) mode made **0** calls to `orjson.dumps` or `orjson.loads`. In the installed chromadb 1.5.9,
+  orjson is referenced only by the HTTP client and server modules (`chromadb/api/fastapi.py`,
+  `async_fastapi.py`, `base_http_client.py`, `server/fastapi`). Production refuses `chroma-http`.
+* **The new attack surface is the PDF parser (PyMuPDF).**
+  * Only allow-listed publisher hosts are fetched (`ALLOWED_HOSTS`).
+  * Size is capped at 16 MB and length at 400 pages.
+  * Encrypted and corrupt files are refused.
+  * Only text spans are read: links, annotations, attachments, scripts and metadata are ignored.
+  * Parsing runs in the administrator's acquisition step, never on user uploads.
+  * Tests: `tests/knowledge/test_phase18_lifecycle.py::test_pdf_*`.
+* **Remaining risk is unchanged:** low, not zero. Security reviewer sign-off is still required.

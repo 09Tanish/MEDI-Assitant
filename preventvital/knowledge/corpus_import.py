@@ -146,8 +146,12 @@ def import_corpus(
     svc, s: Session, *, paths: list[Path] | None = None, category: str | None = None, actor_user_id: str | None = None
 ) -> ImportReport:
     """Ingest corpus JSON files through the existing pipeline. Unchanged files are skipped (checksum)."""
+    from .lifecycle import load_retired
+
     report = ImportReport()
+    retired = load_retired()  # Phase 18: retired evidence is never (re)imported
     files = paths if paths is not None else corpus_files()
+    files = [p for p in files if p.name.split("--", 1)[0] not in retired]
     if category:
         files = [p for p in files if p.parent.name == category]
     for path in files:

@@ -74,7 +74,7 @@ def _provenance(d: KnowledgeDocument) -> dict:
     as_tuple = lambda v: tuple(str(x) for x in v) if isinstance(v, list) else ()  # noqa: E731
     return {"topics": as_tuple(extra.get("topics")), "population": as_tuple(extra.get("population")),
             "geography": as_tuple(extra.get("geography")), "publication_date": d.publication_date,
-            "content_kind": extra.get("content_kind")}
+            "content_kind": extra.get("content_kind"), "audience": extra.get("audience")}
 
 
 class KnowledgeService:
@@ -308,6 +308,42 @@ class KnowledgeService:
                 "unreviewed_vectors": store.count("unreviewed_dev"),
             }
 
+    def rollback(self, s: Session, doc_key: str, to_version: int) -> KnowledgeDocument:
+        """Phase 18: make an earlier, superseded version active again (e.g. a new upstream version was wrong).
+
+        The restored version keeps its own chunks but returns to pending_review: a rollback is a content change for
+        the live index, so an earlier approval is not reinstated without a clinician re-reviewing it.
+        """
+        with self._lock:
+            target = s.scalars(
+                select(KnowledgeDocument).where(
+                    KnowledgeDocument.doc_key == doc_key, KnowledgeDocument.version == to_version
+                )
+            ).first()
+            if target is None:
+                raise KnowledgeError("not_found", "That version does not exist.", 404)
+            if target.status != "superseded" or not target.chunks:
+                raise KnowledgeError("not_restorable", "Only a superseded version with its text can be restored.", 409)
+            current = self.active(s, doc_key)
+            if current is not None:
+                current.status = "superseded"
+                current.indexed_at = None
+            target.status = "active"
+            target.review_status = "pending_review"
+            target.reviewer_user_id = target.reviewer_name = target.reviewed_at = target.review_note = None
+            s.flush()
+            self._index_document(target)
+            return target
+
+    def retire_sources(self, s: Session, source_ids: set[str]) -> list[str]:
+        """Phase 18: tombstone active registry documents whose corpus source was retired (lifecycle/retired.json)."""
+        done = []
+        for doc in self.documents(s):
+            if (doc.extra or {}).get("source_id") in source_ids:
+                self.delete(s, doc.doc_key)
+                done.append(doc.doc_key)
+        return done
+
     def import_medibot(self, s: Session, path: str | Path, *, actor_user_id: str | None = None) -> dict:
         from .importers import medibot_documents
 
@@ -395,8 +431,17 @@ class KnowledgeService:
         top_k: int | None = None,
         filters: dict | None = None,
         allow_unreviewed: bool | None = None,
+        audience: str = "patient",
     ) -> RetrievalResult:
-        """Approved collection first; the unreviewed development collection only if allowed and needed."""
+        """Approved collection first; the unreviewed development collection only if allowed and needed.
+
+        Phase 18: retrieval is patient-facing by default, so sources marked for a clinician audience (treatment
+        workflows that name medicines and doses) are excluded unless a caller asks for `audience="clinician"`.
+        """
+        if audience not in ("patient", "clinician"):
+            raise ValueError("audience must be patient or clinician")
+        if audience == "patient":
+            filters = {**(filters or {}), "exclude_audience": "clinician"}
         if allow_unreviewed is None:
             allow_unreviewed = self.cfg["KNOWLEDGE_ALLOW_UNREVIEWED"]
         if self.cfg["ENV_NAME"] == "production":

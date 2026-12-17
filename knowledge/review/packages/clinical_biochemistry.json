@@ -7,6 +7,50 @@
  "reviewer": null,
  "sources": [
   {
+   "doc_key": "icmr/stw/hyponatraemia",
+   "source_id": "icmr_stw_hyponatraemia",
+   "title": "ICMR Standard Treatment Workflow: Approach to hyponatraemia",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567243_approach_to_hyponatremia.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "sodium",
+    "electrolytes"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2022\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) APPROACH TO HYPONATREMIA",
+     "text": "ICD-10-E87.1\nAssessment of Volume status\n^\n^\n^\n—\n—\n—\n—\n^\n^\n^\n^\n—\n—\n—\nHypovolemia\n• Total body water\n• Total body sodium\nEuvolemia (No edema)\n• Total body water\n• Total body sodium\nHypervolemia\n• Total body water\n• Total body sodium\n—\n—\n^\n^\nU Na >20\nU Na >20\nU Na <20\nU Na >20\nU Na <20\n- Glucocorticoid\nRenal failure\n- Nephrotic syndrome\n- Cirrhosis\n- Cardiac failure\nExtrarenal Losses\n- Vomiting\n- Diarrhea\n- Third spaci…"
+    },
+    {
+     "section": "SIADH",
+     "text": "• Pancreatitis\n• Trauma\ntubal acidosis and\nmetabolic alkalosis\n- Ketonuria\n- Osmotic diuresis\n- Cerebral salt wasting\nsyndrome"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "medlineplus/test/albumin-blood-test",
    "source_id": "medlineplus_test_albumin_blood_test",
    "title": "Albumin Blood Test",
@@ -5216,12 +5260,13 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 119,
+ "source_count": 120,
  "emergency_relevant_sources": 3,
  "geographies": [
+  "india",
   "united_states"
  ],
- "india_specific_sources": 0,
+ "india_specific_sources": 1,
  "conditions": [],
  "coverage_gaps": {},
  "known_conflicts_and_limits": [
@@ -5230,6 +5275,7 @@
   "Automatic conflict notes are shown at answer time when cited sources give different figures for a similar statement (answer.evidence_notes); they are not resolved automatically."
  ],
  "questions_for_reviewer": [
+  "Phase 18: sources marked audience 'clinician' (ICMR Standard Treatment Workflows) are withheld from patient-facing retrieval. Confirm they should stay clinician-only, or name sections safe for patients.",
   "Is each passage accurate and current for general (non-personalised) health education in India?",
   "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice and needs a visible note?",
   "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",

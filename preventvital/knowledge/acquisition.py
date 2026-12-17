@@ -50,6 +50,11 @@ ALLOWED_HOSTS = frozenset(
         # PR 8B
         "www.nhlbi.nih.gov",  # NHLBI: US federal work (17 U.S.C. 105); text only, images never stored
         "www.niddk.nih.gov",  # NIDDK: "copyright free ... acknowledge NIDDK" (niddk.nih.gov/copyright, May 2024)
+        # Phase 18: Indian government publishers. Their website terms permit reproduction free of charge with
+        # prominent acknowledgement, accurately and not in a misleading context; third-party material is excluded
+        # (icmr.gov.in/terms-conditions and nhm.gov.in Copyright Policy, both read 2026-12-17). [LEGAL]
+        "www.icmr.gov.in",
+        "nhm.gov.in",
     }
 )
 CONTENT_TYPES = {
@@ -64,6 +69,8 @@ CONTENT_TYPES = {
 }
 MAX_REDIRECTS = 3
 MAX_BYTES = 5 * 1024 * 1024
+PDF_MAX_BYTES = 16 * 1024 * 1024  # Phase 18: national guidelines/manuals are 7-13 MB (mostly images, which are dropped)
+PDF_MAX_PAGES = 400
 TIMEOUT_SECONDS = 25
 USER_AGENT = "PreventVital-knowledge-acquisition/1.0 (manifest-listed sources only)"
 
@@ -199,6 +206,91 @@ def fetch(
             if expect == "pdf" and not data.startswith(b"%PDF-"):
                 raise AcquisitionError("content_type_mismatch", "The body is not a PDF.")
             return Fetched(current, resp.status, ctype, data, hashlib.sha256(data).hexdigest(), redirects, resolution)
+
+
+# ------------------------------------------------------------------ PDF extraction (Phase 18)
+def pdf_heading_sections(
+    data: bytes, *, max_pages: int = PDF_MAX_PAGES, max_heading: int = 90, drop_headings: tuple[str, ...] = ()
+) -> list[dict]:
+    """Split a PDF into sections at the headings the document itself prints.
+
+    A line is a heading when it is short and mostly letters and is set larger than the body text, or bold and in
+    capitals, or in capitals at body size. No heading is invented: a section without a printed heading keeps
+    heading None. Only text is read; images, annotations, attachments, scripts and links are ignored, and nothing
+    in the PDF is executed or fetched. Multi-column flowcharts can come out in reading order that mixes adjacent
+    boxes; that limitation is recorded in docs/research/EVIDENCE_LIFECYCLE.md.
+    """
+    import pymupdf
+
+    try:
+        doc = pymupdf.open(stream=data, filetype="pdf")
+    except Exception as exc:  # noqa: BLE001 - any parser failure is a refusal
+        raise AcquisitionError("corrupt_pdf", "The PDF could not be read.") from exc
+    with doc:
+        if doc.needs_pass:
+            raise AcquisitionError("encrypted_pdf", "Password-protected PDFs are not acquired.")
+        if doc.page_count > max_pages:
+            raise AcquisitionError("too_many_pages", f"PDFs may have at most {max_pages} pages.")
+        lines: list[tuple[int, str, float, bool]] = []
+        for pno, page in enumerate(doc, start=1):
+            for block in page.get_text("dict", sort=True)["blocks"]:
+                if block.get("type") != 0:
+                    continue
+                for line in block["lines"]:
+                    spans = [sp for sp in line["spans"] if sp["text"].strip()]
+                    if not spans:
+                        continue
+                    text = normalize_text(" ".join(sp["text"].strip() for sp in spans))
+                    if not text:
+                        continue
+                    bold = all("Bold" in sp["font"] or sp["flags"] & 16 for sp in spans)
+                    lines.append((pno, text, max(sp["size"] for sp in spans), bool(bold)))
+    if not lines:
+        return []
+    weight: dict[float, int] = {}
+    for _, text, size, _ in lines:
+        weight[round(size, 1)] = weight.get(round(size, 1), 0) + len(text)
+    body = max(weight, key=weight.get)
+    drop = {h.lower() for h in drop_headings}
+    sections: list[dict] = []
+    heading: str | None = None
+    page: int | None = None
+    buf: list[str] = []
+
+    def flush() -> None:
+        text = "\n".join(buf).strip()
+        if text and (heading or "").lower() not in drop:
+            sections.append({"heading": heading, "text": text, "page": page})
+
+    for pno, text, size, bold in lines:
+        compact = text.replace(" ", "")
+        letters = sum(c.isalpha() for c in compact)
+        is_heading = (
+            3 <= len(text) <= max_heading
+            and letters >= 0.6 * len(compact)
+            and not text.endswith((",", ";"))
+            and (
+                size >= body * 1.18
+                or (bold and (text.isupper() or size >= body * 1.05))
+                or (text.isupper() and len(text) >= 6 and size >= body)
+            )
+        )
+        if is_heading:
+            label = text.strip(" :•-")
+            if buf:
+                flush()
+                buf, heading = [], label
+            elif heading and page == pno and len(heading) < 60:
+                heading = f"{heading} {label}"  # a heading printed over two lines
+            else:
+                heading = label
+            page = pno
+            continue
+        if page is None:
+            page = pno
+        buf.append(text)
+    flush()
+    return sections
 
 
 # ------------------------------------------------------------------ HTML extraction
@@ -399,6 +491,10 @@ def corpus_document(source: dict, page_sections: list[dict], fetched: Fetched | 
             "final_url": fetched.url if fetched else None,
         },
     }
+    # Phase 18 fields are written only when set, so earlier corpus files stay byte-identical.
+    for key in ("audience", "permission_basis", "guideline_series", "supersedes", "condition_scope"):
+        if source.get(key):
+            meta["extra"][key] = source[key]
     return {"metadata": meta, "sections": page_sections}
 
 

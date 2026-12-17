@@ -1,0 +1,60 @@
+{
+ "metadata": {
+  "category": "biomarkers",
+  "doc_key": "icmr/stw/hyponatraemia",
+  "extra": {
+   "audience": "clinician",
+   "content_kind": "verbatim_permitted_reuse",
+   "final_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567243_approach_to_hyponatremia.pdf",
+   "flagged_sections": [],
+   "geography": [
+    "india"
+   ],
+   "guideline_series": "icmr_stw_hyponatraemia",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "population": [
+    "adults"
+   ],
+   "retrieval_date": "2026-12-17",
+   "source_id": "icmr_stw_hyponatraemia",
+   "source_sha256": "c301fb07e184ca35f8e89249389d94c2ec94a4114b822d2bad901fccb7cb2ab5",
+   "topics": [
+    "sodium",
+    "electrolytes"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+  "organization": "Indian Council of Medical Research (ICMR)",
+  "publication_date": null,
+  "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567243_approach_to_hyponatremia.pdf",
+  "title": "ICMR Standard Treatment Workflow: Approach to hyponatraemia"
+ },
+ "sections": [
+  {
+   "heading": null,
+   "page": 1,
+   "text": "July/ 2022\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+  },
+  {
+   "heading": "Standard Treatment Workflow (STW) APPROACH TO HYPONATREMIA",
+   "page": 1,
+   "text": "ICD-10-E87.1\nAssessment of Volume status\n^\n^\n^\n—\n—\n—\n—\n^\n^\n^\n^\n—\n—\n—\nHypovolemia\n• Total body water\n• Total body sodium\nEuvolemia (No edema)\n• Total body water\n• Total body sodium\nHypervolemia\n• Total body water\n• Total body sodium\n—\n—\n^\n^\nU Na >20\nU Na >20\nU Na <20\nU Na >20\nU Na <20\n- Glucocorticoid\nRenal failure\n- Nephrotic syndrome\n- Cirrhosis\n- Cardiac failure\nExtrarenal Losses\n- Vomiting\n- Diarrhea\n- Third spacing of\nfluids\nRenal Losses\n- Diuretic excess\n- Mineralocorticoid\ndeficiency\n- Salt losing deficiency\n- Bicarbonaturia with renal\n• Burns\ndeficiency\n- Hypothyroidism\n- Stress\n- Drugs"
+  },
+  {
+   "heading": "SIADH",
+   "page": 1,
+   "text": "• Pancreatitis\n• Trauma\ntubal acidosis and\nmetabolic alkalosis\n- Ketonuria\n- Osmotic diuresis\n- Cerebral salt wasting\nsyndrome"
+  },
+  {
+   "heading": "TREATMENT",
+   "page": 1,
+   "text": "Intravenous hydration with isotonic normal saline in\nTreatment of underlying disease in hypervolemic\nhypovolemic hyponatremia\nhyponatremia\nIs Hyponatremia severe? (<125 mmol/L)\nNo\nYes\nSignificant sequelae unlikely\nVomiting, seizures, obtundation, coma,\nrespiratory distress, unstable gait/ falls\nYes\nNo\nLikely Chronic\nHeadache, irritability, difficulty in\nconcentration, altered mood,\ndepression\nDuration?\nUrgent intervention unnecessary\nAssess ECF volume and restrict fluid\nintake to 500-1000 ml/ 24 hour\nAssess ECF Volume status\nChronic/Unknown ( > 48 hours )\nCorrection with 3% saline@\n0.5-1ml/kg/hour till resolution of\nsymptoms or until safe Na target\nCorrection* not > 8-10 mM within first\n24 hours\nOral Tolvaptan 15 mg on day one and\nthen 30-60 mg per day if serum Na\nremains below 135 or rise is less than 5\nmmol per 24 hours. 6 -8 hourly\nmonitoring of serum Na to be done\nSevere hyponatremia\ntreatment Acute < 48 hours\nEmergency correction with\nhypertonic 3% saline 1-2 ml/kg/hr\nuntil safe Na target to a total\n4-6m/M, this modest increase is\nsufficient to alleviate severe\nsymptoms. After that corrective\nguidelines chronic hyponatremia\nare appropriate\nNa deficit = .6x body weight (target Plasma Na-starting Na concentration)\n1 litre of 3% hypertonic saline=513mM Na (1ml/kg/ hr increases serum Na by 1mM/hr)\n1 litre of isotonic saline= 154 mM Na\n*Rapid correction of sodium is not\nadvisable as it may lead to central\npontine myelinosis"
+  },
+  {
+   "heading": "KEEP A HIGH THRESHOLD FOR INVASIVE PROCEDURES",
+   "page": 1,
+   "text": "This STW has been prepared by national experts of India with feasibility considerations for various levels of healthcare system in the country. These broad guidelines are advisory, and\nare based on expert opinions and available scientific evidence. There may be variations in the management of an individual patient based on his/her specific condition, as decided by\nthe treating physician. There will be no indemnity for direct or indirect consequences. Kindly visit the website of DHR for more information: ( stw.icmr.org.in ) for more information.\n© Department of Health Research, Ministry of Health & Family Welfare, Government of India."
+  }
+ ]
+}

@@ -92,6 +92,49 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "icmr/stw/sickle_cell_disease",
+   "source_id": "icmr_stw_sickle_cell_disease",
+   "title": "ICMR Standard Treatment Workflow: Sickle cell disease",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568229_sickle_cell_disease.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "sickle_cell_disease"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "July/ 2020\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) SICKLE CELL DISEASE",
+     "text": "ICD-10-D57"
+    },
+    {
+     "section": "GENERAL INTRODUCTION MANIFESTATIONS OF VOC SUBTYPES",
+     "text": "Other symptomatic\nCarriers/ heterozygous\nDisease/ sufferer/\nhomozygous (HbSS)\ngenetic variants\n(HbAS)\nHbS-β thalassemia,\nHave only one disease\nHave both defective\nalleles, usually\nHbSD-Punjab\ndisease, HbSE\nallele, usually\nasymptomatic\nsymptomatic\n• Hemolytic anemia, where RBCs\nsickle under hypoxia or stress.\nSickling and inflammation lead to\nvaso-occlusive crisis (VOC) and\norgan damage\n• Autosomal recessive - mutatio…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "medlineplus/topic/anemia",
    "source_id": "medlineplus_topic_anemia",
    "title": "Anemia",
@@ -2553,13 +2596,14 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 64,
+ "source_count": 65,
  "emergency_relevant_sources": 0,
  "geographies": [
   "global",
+  "india",
   "united_states"
  ],
- "india_specific_sources": 0,
+ "india_specific_sources": 1,
  "conditions": [
   "obesity",
   "anemia",
@@ -2641,7 +2685,6 @@
    "diet_nutrition",
    "epidemiology",
    "global_guidance",
-   "india_specific_evidence",
    "older_adults",
    "physical_activity",
    "prognosis_outlook",
@@ -2663,6 +2706,7 @@
   "Automatic conflict notes are shown at answer time when cited sources give different figures for a similar statement (answer.evidence_notes); they are not resolved automatically."
  ],
  "questions_for_reviewer": [
+  "Phase 18: sources marked audience 'clinician' (ICMR Standard Treatment Workflows) are withheld from patient-facing retrieval. Confirm they should stay clinician-only, or name sections safe for patients.",
   "Is each passage accurate and current for general (non-personalised) health education in India?",
   "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice and needs a visible note?",
   "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",

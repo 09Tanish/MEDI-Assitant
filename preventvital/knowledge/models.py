@@ -102,7 +102,7 @@ class KnowledgeSource(Base):
     __tablename__ = "knowledge_sources"
     __table_args__ = (
         CheckConstraint("licensing_status IN ('public_domain','cc_by','summary_only','metadata_only',"
-                        "'blocked_licence','blocked_access')", name="licensing_status"),
+                        "'blocked_licence','blocked_access','reuse_permitted')", name="licensing_status"),
         CheckConstraint("acquisition_status IN ('pending','acquired','metadata_only','blocked','failed')",
                         name="acquisition_status"),
         Index("ix_knowledge_sources_category_status", "category", "acquisition_status"),

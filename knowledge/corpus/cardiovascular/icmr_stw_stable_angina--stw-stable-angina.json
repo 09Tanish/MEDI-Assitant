@@ -1,0 +1,105 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "icmr/stw/stable_angina",
+  "extra": {
+   "audience": "clinician",
+   "content_kind": "verbatim_permitted_reuse",
+   "final_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768823342_cardiology_1-6.pdf",
+   "flagged_sections": [],
+   "geography": [
+    "india"
+   ],
+   "guideline_series": "icmr_stw_stable_angina",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "population": [
+    "adults"
+   ],
+   "retrieval_date": "2026-12-17",
+   "source_id": "icmr_stw_stable_angina",
+   "source_sha256": "c3b903e62bdc445cad8e95f6be229925a8404d85f0b2d04a1f8833dbd4ca875f",
+   "topics": [
+    "coronary_artery_disease",
+    "angina"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+  "organization": "Indian Council of Medical Research (ICMR)",
+  "publication_date": null,
+  "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768823342_cardiology_1-6.pdf",
+  "title": "ICMR Standard Treatment Workflow: Stable angina"
+ },
+ "sections": [
+  {
+   "heading": null,
+   "page": 1,
+   "text": "January/ 2026\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+  },
+  {
+   "heading": "Standard Treatment Workflow (STW) STABLE ANGINA",
+   "page": 1,
+   "text": "ICD-11-BA40.1"
+  },
+  {
+   "heading": "PATIENT PRESENTING CONSIDER ANGINA IF WITH CHEST PAIN ACUTE CORONARY SYNDROME",
+   "page": 1,
+   "text": "• Angina at rest or lasting more than 20 minutes\n• Recent worsening of stable angina (crescendo) to\nCCS class III\n• New onset effort angina of less than 1 month in\nCCS class II/ III\n• Post infarction angina\nFor management: refer to STEMI/ NSTEMI STW"
+  },
+  {
+   "heading": "CATEGORIZE ANGINA",
+   "page": 1,
+   "text": "• Diffuse retrosternal pain,\nheaviness or constriction,\nradiating to arms or neck\nor back\n• Associated with sweating\n• Easily reproduced with\npost-meal exertion\n• Consider atypical\npresentation: Exertional\nfatigue or breathlessness\nor profuse sweating or\nepigastric discomfort\nLikelihood more if known\npatient of CAD"
+  },
+  {
+   "heading": "STABLE ANGINA",
+   "page": 1,
+   "text": "Any effort related pain fitting in previous category,\nrelieved by rest or NTG in 1-2 min"
+  },
+  {
+   "heading": "ANGINA UNLIKELY IF STABLE ANGINA: GENERAL MANAGEMENT",
+   "page": 1,
+   "text": "1. Manage factors potentaiting angina\n- Anemia, Thyrotoxicosis, Pregnancy, febrille illness\n- Hypertension, Ventricular hypertrophy, CHF\n- Tachy or brady-arrhythmia\n- Drugs : bronchodilators, steroids\n2. Risk factor control\n3. Other atherosclerotic CV disease : PVD, stroke\n4. Secondary prevention : Statins, BB, ACE-I\n• Variable location or\ncharacteristic\n• Long lasting (hours to days)\nor short lasting (less than a\nminute)\n• Restricted to areas above jaw\nor below epigastrium\n• Localized to a point\n• Pricking or piercing or\nstabbing type of pain\n• Precipitated by movement\nof neck or arms or\nrespiration"
+  },
+  {
+   "heading": "INVESTIGATIONS ESSENTIAL INVESTIGATIONS",
+   "page": 1,
+   "text": "1. Hemogram\n2. Urea, Creatinine, Electrolytes\n3. Sugar\n4. Lipids"
+  },
+  {
+   "heading": "5. ECG OPTIONAL INVESTIGATIONS",
+   "page": 1,
+   "text": "1. Stress radionuclide/ echocardiographic imaging\n2. CT scan including multi-slice coronary angiography\n3. Coronary Angiography\n4. Coronary Fractional Flow Reserve\n5. Intra-vascular Ultrasound/ OCT"
+  },
+  {
+   "heading": "OTHER INVESTIGATIONS",
+   "page": 1,
+   "text": "1. Echocardiography\n2. Exercise Treadmill Test\n3. Thyroid Function Test\n4. Iron profile\n5. Uric acid\n6. HbA1C"
+  },
+  {
+   "heading": "MANAGEMENT MANAGEMENT AT PHC/CHC LEVEL MANAGEMENT AT TERTIARY LEVEL",
+   "page": 1,
+   "text": "1. Reassess and optimise drug\ntherapy: If uncontrolled\nchoose from trimetazidine,\nnicorandil and ranolazine\n2. Risk stratify with CT coronary\nangiogram or stress imaging\nor exercise treadmill test\n1. Control angina: Metoprolol\nwith/without DHP Ca channel\nblockers\nAdd nitrates if symptoms not\ncontrolled\n2. ECG for Q waves, ST - T changes,\nBBB or chamber enlargement\n3. Aspirin & high intensity statins\n4. Refer to higher centre electively"
+  },
+  {
+   "heading": "MANAGEMENT AT DISTRICT HOSPITAL LEVEL",
+   "page": 1,
+   "text": "1. Optimise anti-anginal treatment\n2. Echocardiography for LV function or structural heart disease\n3. Risk stratify by exercise treadmill test in low, intermediate or high risk\n(DUKE risk score) for cardio-vascular events , if patient is ambulatory and\nECG is interpretable\n4. Refer to tertiary centres if:\n• Angina uncontrolled on optimal medical therapy\n• Echo reveals abnormality\n• Non-ambulatory patient or un-interpretable ECG\n• High risk on exercise stress test for possible re-vascularization"
+  },
+  {
+   "heading": "RISK CATEGORY MANAGEMENT RISK CATEGORIZATION",
+   "page": 1,
+   "text": "Identify high risk patients on\nnon-invasive evaluation\nLow/ Intermediate Risk\n1.\nUncontrolled angina\n2.\nPoor LV function\nHigh Risk Group\n1. Discuss pros and cons of possible\nrevascularization and dual anti-platelet therapy\n2. Angiography, if any of following\n- Angina not controlled on optimal medical\n3.\nLeft main/proxi multivessel disease\non CT coronary angioplasty\ntherapy\n- High risk on non-invasive testing\n- Cardiac arrest survivor or documented VT\n4. Large defect on stress imaging\nGroup\n1. Optimal anti-anginal therapy\n2. Follow up 3-6 monthly at\nprimary/ secondary care\ncentre\n3. Refer to tertiary centre when\nchange in symptomatic status"
+  },
+  {
+   "heading": "DRUGS & DOSAGE REVASCULARIZATION",
+   "page": 1,
+   "text": "Anti-platelets\nAnti-ischemic:\n• Aspirin 75 mg OD\n• Clopidogrel 75 mg OD (if\nintolerant to aspirin)\n• Ticagralor 90 mg BD\nLipid lowering agents\n• Atorvastatin: 40-80 mg OD\n• Rosuvastatin: 20-40 mg OD\n• Non-statin lipid modifying agents\nAce-inhibitor\n1. Revascularize if anatomy is suitable\n2. Prefer CABG over PCI in DM with\nmultivessel disease or left main\ndisease\n3. Complete re-vascularization is\npreferable\n4. Use invasive functional and\nimaging modalities (FFR, IVUS,\nOCT) when indicated\n5. Stress on continuing dual\nanti-platelets at least for six\nmonths after PCI\n• Ramipril: 2.5-10 mg OD\n• Enalapril: 2.5-10 mg BD\n1. Metoprolol:\n• Short acting: 25-100 mg BD\n• Long acting: 25 -100 mg OD\n2. Nitrates:\n• Isosorbide mono-nitare: 20 to 60 mg in 2 devided dose\n• Nitroglycerine sustained release: 2.6 to 6.5 mg BD\n3. Calcium channel blockers:\n• Amlodipine 5-10mg OD\n• Verapamil 40-80 mg TDS\n• Diltiazem 30 to 90 mg TDS\n4. Nicorandil: 5-10 mg BD\n5. Ranolazine: 500 -1000 mg BD\n6. Trimetazidine: 20 mg mg TDS"
+  },
+  {
+   "heading": "LISTEN TO YOUR HEART: PREDICTABLE PAIN NEEDS PREDICTABLE CARE",
+   "page": 1,
+   "text": "This STW has been prepared by national experts of India with feasibility considerations for various levels of healthcare system in the country. These broad guidelines are advisory, and\nare based on expert opinions and available scientific evidence. There may be variations in the management of an individual patient based on his/her specific condition, as decided by\nthe treating physician. There will be no indemnity for direct or indirect consequences. Kindly visit our web portal ( stw.icmr.org.in ) for more information.\n© Indian Council of Medical Research and Department of Health Research, Ministry of Health & Family Welfare, Government of India."
+  }
+ ]
+}

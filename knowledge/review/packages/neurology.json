@@ -92,6 +92,178 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "icmr/stw/dementia",
+   "source_id": "icmr_stw_dementia",
+   "title": "ICMR Standard Treatment Workflow: Dementia",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952345_neurology_dementia.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "dementia"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "October/ 2019\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) for the Management of DEMENTIA",
+     "text": "ICD 10 - F02,F03,G30\nImpaired memory\nAnxiety\nHallucinations\nIncontinence\nApathy\nAgression\nMood fluctuations"
+    },
+    {
+     "section": "CLINICAL FEATURES OF",
+     "text": "Forgetting learned\nactivities"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/epilepsy",
+   "source_id": "icmr_stw_epilepsy",
+   "title": "ICMR Standard Treatment Workflow: Epilepsy",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952345_neurology_epilepsy.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "epilepsy"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "October/ 2019\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) for the Management of EPILEPSY",
+     "text": "ICD 10 - G40\nAbnormal jerky\nEpisodes could be single\nBlank\nEpisodic, few\nmovements\nLoss of\nconsciousness/\nstaring\nsecs-mins\nawareness"
+    },
+    {
+     "section": "CLINICAL FEATURES",
+     "text": "Any other episode\nWith or without urine/\nBizzare activity\nSudden\ndrops/ falls,\nlasting for few mins\nout of context\nwith high risk of\nrecurrence. Prolonged\nmotor convulsion of > 5\nmins with loss of\nconsciousness - STATUS"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/headache",
+   "source_id": "icmr_stw_headache",
+   "title": "ICMR Standard Treatment Workflow: Headache",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952344_neurology_headache.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "migraine"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "October/ 2019\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) for the Management of HEADACHE",
+     "text": "ICD-10-G43-44\nReferred\nto\nhigher\ncentre\n• CT with CT\nAngiogram/ MRI\nwith MR angiogram\n• Lumbar puncture\n• Refer to tertiary care\ncentre"
+    },
+    {
+     "section": "CONTINUOUS HEADACHES",
+     "text": "• Progressive headache of acute or subacute\nonset persisting more than 1 week\n• Possibilities: Cerebral Venous Thrombosis,\nIntra Cranial Space Occupying Lesion,\nMeningitis, Brain abscess\nStart Amitriptyline\nBrain imaging"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/stroke",
+   "source_id": "icmr_stw_stroke",
+   "title": "ICMR Standard Treatment Workflow: Stroke",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952342_neurology_stroke.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "stroke"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "October/ 2019\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) for the Management of STROKE",
+     "text": "ICD-10-I63, I64"
+    },
+    {
+     "section": "SYMPTOMS WARNING SIGNS (BEFAST)",
+     "text": "• Numbness or weakness, especially on one side of\n• B ALANCE : Loss of balance or\nthe body\ncoordination\n• Loss of consciousness or altered consciousness"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "medlineplus/topic/alzheimersdisease",
    "source_id": "medlineplus_topic_alzheimersdisease",
    "title": "Alzheimer's Disease",
@@ -814,6 +986,48 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc13714669",
+   "source_id": "pubmed_42953462",
+   "title": "Temporal Trends and Demographic Contributions to Stroke Burden in India, 1990-2023: An Analysis of Global Burden of Disease 2023 Estimates Using Shapley Decomposition and Joinpoint Regression",
+   "organization": "Cureus",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13714669/",
+   "publication_date": "2026-09",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "stroke"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Stroke burden trends in India 1990-2023 (Global Burden of Disease).",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Stroke is an important cause of death and disability in India, with demographic change potentially obscuring improvements in age-standardized outcomes. Objectives: The objectives of this study were to assess temporal trends in stroke incidence, prevalence, mortality, and disability-adjusted life years (DALYs) in India from 1990 to 2023; to describe age-, sex-, geographic-, and stroke subtype-specific patt…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Stroke is a major neurological and cardiovascular disease and also one of the leading causes of mortality and long-term disability globally. It is defined as a sudden neurological deficit caused by disrupted blood flow to the brain and is mainly divided into ischemic stroke and hemorrhagic stroke. Ischemic stroke occurs when a cerebral artery is blocked and accounts for the largest number of new stroke cases worldwid…"
+    },
+    {
+     "section": "Materials and methods",
+     "text": "Study design\nThis was a secondary data-based, descriptive ecological study to assess the burden of stroke at national and subnational (state) levels in India from 1990 to 2023, utilizing estimates from the GBD 2023 study. Temporal trends in stroke incidence, prevalence, death, and DALYs were analysed. The analysis included variations by age and sex, geographic heterogeneity among GBD-defined Indian locations, burden …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc8821978",
    "source_id": "pubmed_34114912",
    "title": "Stroke in India: A systematic review of the incidence, prevalence, and case fatality",
@@ -892,14 +1106,14 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 22,
- "emergency_relevant_sources": 13,
+ "source_count": 27,
+ "emergency_relevant_sources": 15,
  "geographies": [
   "global",
   "india",
   "united_states"
  ],
- "india_specific_sources": 1,
+ "india_specific_sources": 6,
  "conditions": [
   "stroke",
   "multiple_sclerosis",
@@ -979,13 +1193,11 @@
    "epidemiology",
    "genetics_family_history",
    "health_equity",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",
    "physical_activity",
    "pregnancy",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
@@ -1051,20 +1263,17 @@
    "definition",
    "diagnosis",
    "diet_nutrition",
-   "emergency_warning_signs",
    "epidemiology",
    "genetics_family_history",
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",
    "physical_activity",
    "pregnancy",
    "prevention",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
@@ -1077,7 +1286,6 @@
    "sex_specific",
    "sleep_stress",
    "summary_key_points",
-   "symptoms",
    "tests_investigations",
    "tobacco_alcohol",
    "treatment_overview",
@@ -1096,7 +1304,6 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",
@@ -1164,6 +1371,7 @@
   "Automatic conflict notes are shown at answer time when cited sources give different figures for a similar statement (answer.evidence_notes); they are not resolved automatically."
  ],
  "questions_for_reviewer": [
+  "Phase 18: sources marked audience 'clinician' (ICMR Standard Treatment Workflows) are withheld from patient-facing retrieval. Confirm they should stay clinician-only, or name sections safe for patients.",
   "Is each passage accurate and current for general (non-personalised) health education in India?",
   "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice and needs a visible note?",
   "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",

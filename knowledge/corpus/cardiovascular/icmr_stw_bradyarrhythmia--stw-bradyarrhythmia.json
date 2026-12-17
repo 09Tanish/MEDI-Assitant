@@ -1,0 +1,110 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "icmr/stw/bradyarrhythmia",
+  "extra": {
+   "audience": "clinician",
+   "content_kind": "verbatim_permitted_reuse",
+   "final_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1771492063_bradyarrthymia13_2_2.pdf",
+   "flagged_sections": [],
+   "geography": [
+    "india"
+   ],
+   "guideline_series": "icmr_stw_bradyarrhythmia",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "population": [
+    "adults"
+   ],
+   "retrieval_date": "2026-12-17",
+   "source_id": "icmr_stw_bradyarrhythmia",
+   "source_sha256": "02aa8512bb92c158e055152b6218b88dc9b935c61fad1eae6b93d0ab3ed1c6b2",
+   "topics": [
+    "conduction_disorders",
+    "arrhythmia"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+  "organization": "Indian Council of Medical Research (ICMR)",
+  "publication_date": null,
+  "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1771492063_bradyarrthymia13_2_2.pdf",
+  "title": "ICMR Standard Treatment Workflow: Bradyarrhythmias in symptomatic patients"
+ },
+ "sections": [
+  {
+   "heading": null,
+   "page": 1,
+   "text": "January/ 2025\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+  },
+  {
+   "heading": "Standard Treatment Workflow (STW) BRADYARRTHYMIAS IN SYMPTOMATIC PATIENTS",
+   "page": 1,
+   "text": "ICD-11-MC81.1"
+  },
+  {
+   "heading": "WHEN TO",
+   "page": 1,
+   "text": "Syncope/ presyncope/ dizziness"
+  },
+  {
+   "heading": "SUSPECT",
+   "page": 1,
+   "text": "Patient with any\nLethargy/ fatigue\nof the following\nsymptoms, AND\na pulse rate <\n50bpm: (persis-\ntent)\nBreathlessness/ chest pain on exertion"
+  },
+  {
+   "heading": "BASIC EVALUATION HISTORY EXAMINATION TESTS TO BE DONE",
+   "page": 1,
+   "text": "• Drowsiness/ impaired\nconsciousness\n• Pulse, BP\n• Syncope/presyncope: frequency, associated fall/ injury/incontinence\n• Exertional angina or known coronary artery diseas\n• Look for reversible cause like drugs ( Beta-blockers, Calcium Channel\nBlockers or digoxin)\n• Known hypothyroidism or kidney disease\n.. Sleep aponea\n• Patient with an implanted pacemaker or other device\nPatient presenting to PHC/CHC:\n• 12-lead ECG\n• Blood urea, serum creatinine\n• Electrolytes\n• Blood sugar\n• TSH"
+  },
+  {
+   "heading": "EVALUATION AND MANAGEMENT OF STABLE PATIENTS EVALUATION AND TREATMENT OF UNSTABLE PATIENTS",
+   "page": 1,
+   "text": "Findings on 12-lead ECG"
+  },
+  {
+   "heading": "1. TREATMENT OF ASSOCIATED CONDITIONS",
+   "page": 1,
+   "text": "- Suspected drug (BB or CCB) overdose:\n• Atrioventricular block\n• Sinus node dysfunction\n• Bundle branch blocks, tri-fascicular blocks\n• AF with CHB\n• Withhold the drug\n- Hyperkalemia(serum K+>6meq/l orwith ECG chages of hyperkalemia)\n1. Stop exogenous potassium, K sparing diuretics, NSAID, RAAS inhibitors\n2. 10 ml of 10% calcium gluconate over 10 mins\n3. IV insulin with glucose\n4. IV sodabicarb\n5. Salbutamol inhalation/ loop diuretics/ potassium binders"
+  },
+  {
+   "heading": "2. TEMPORARY PACEMAKER INSERTION",
+   "page": 1,
+   "text": "(iv dopamine or isopranaline may be given till the time TPI can be placed)"
+  },
+  {
+   "heading": "INDICATIONS FOR URGENT TREATMENT/REFERRAL GENERAL APPROACH TO PATIENTS WITH SYMPTOMATIC BRADYCARDIA",
+   "page": 1,
+   "text": "1. Rule out associated conditions\nDrug toxicity (BB, CCB, clonidine, Lithium)\nRenal dysfunction, hyperkalemia\nSleep apnea\n2. Transthoracic echocardiography\n• Hypotension (SBP <90 mmHg), impaired consciousness or ongoing chest\npain\n• Recurrent or ongoing syncope/presyncope\n• Associated headache with or without neurologic deficit (suspect\nintracranial event)\n• Patient with a pre-existing device\n• If ECG available, evidence of any of the following\n- Complete heart block\n- Sinus node disease with pauses >3 s long\n- Bradycardia (HR < 50 bpm)"
+  },
+  {
+   "heading": "AV CONDUCTION DISEASE",
+   "page": 1,
+   "text": "• Complete heart block, advanced AV\nblock, or Mobitz Type II block\n• Associated neuromuscular disease"
+  },
+  {
+   "heading": "SINUS NODE DYSFUNCTION",
+   "page": 1,
+   "text": "• Symptomatic patients with sinus pauses > 3s\nlong with symptom correlation or heart rate\n<40/min during awake hours"
+  },
+  {
+   "heading": "CONDUCTION",
+   "page": 1,
+   "text": "• Unexplained syncope in a patient with BBB or\ndocumented transient high grade AV block with no\nreversible cause identified\n• Others (alternating BBB, infiltrative/ neuromuscular\ndisease)"
+  },
+  {
+   "heading": "ADDITIONAL TESTING RECOMMENDED PACING MODES",
+   "page": 1,
+   "text": "1. SND with intact AV conduction\n- Atrial-based single or dual chamber pacing\n- VVI pacing is reasonable if symptoms are\ninfrequent\n2. AV Conduction disease\n- VVI/Dual chamber pacing in patients with\nLVEF >50%\n- CRT/LBBA pacing system pacing in patients\nwith LVEF <40%\n1. Advanced imaging (cMRI) may be needed if infiltrative disease\nis suspected\n2. Ambulatory ECG may be needed\n- In patients with first or second degree AV block for\nsymptom correlation\n- In patients with suspected sinus node disease for\ndetection of pauses and symptom correlation\n- In symptomatic patients with LBBB or bifascicular block\n3. Implantable Loop Recorder and EPS (consult published\nsociety guidelines)"
+  },
+  {
+   "heading": "ECG: SINUS BRADYCARDIA ECG: THIRD DEGREE HEART BLOCK ABBREVIATIONS",
+   "page": 1,
+   "text": "ECG: Electrocardiogram\nLVEF: Left Ventricular Ejection Fraction\nVVI: Velocity Vector Imaging\nLBBA: Left Bundle Branch Area\nBB: Beta Blocker\nCCB: Calcium Channel Blockers\nCMRI: Cardiac Magnetic Resonance Imaging\nCRT: Cardiac Resynchronization Therapy"
+  },
+  {
+   "heading": "BRADYARRHYTHMIA MANAGEMENT: RESTORING LIFE'S NATURAL RHYTHM",
+   "page": 1,
+   "text": "This STW has been prepared by national experts of India with feasibility considerations for various levels of healthcare system in the country. These broad guidelines are advisory, and\nare based on expert opinions and available scientific evidence. There may be variations in the management of an individual patient based on his/her specific condition, as decided by\nthe treating physician. There will be no indemnity for direct or indirect consequences. Kindly visit our web portal ( stw.icmr.org.in ) for more information.\n© Indian Council of Medical Research and Department of Health Research, Ministry of Health & Family Welfare, Government of India."
+  }
+ ]
+}

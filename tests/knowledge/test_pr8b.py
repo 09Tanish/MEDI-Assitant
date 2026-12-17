@@ -32,7 +32,8 @@ NEW_ORGS = ("NHLBI", "NIDDK")
 def test_new_hosts_are_allowlisted_and_others_are_not():
     for host in ("www.nhlbi.nih.gov", "www.niddk.nih.gov"):
         assert host in ALLOWED_HOSTS
-    for url in ("https://www.icmr.gov.in/x", "https://mohfw.gov.in/", "http://www.nhlbi.nih.gov/health"):
+    # Phase 18 allowlisted www.icmr.gov.in and nhm.gov.in (reuse terms verified); other hosts stay refused
+    for url in ("https://www.heart.org/x", "https://mohfw.gov.in/", "http://www.nhlbi.nih.gov/health"):
         with pytest.raises(AcquisitionError):
             validate_url(url, resolver=lambda h: ["93.184.216.34"])
 
@@ -267,7 +268,9 @@ def test_review_packages_cover_all_specialties_without_approvals():
     idx = json.loads(open("knowledge/review/packages/INDEX.json").read())
     assert set(idx) == {"cardiology", "emergency_medicine", "general_medicine", "preventive_medicine",
                         "endocrinology", "nephrology", "pulmonology", "oncology", "neurology",
-                        "clinical_biochemistry", "nutrition"}
+                        "clinical_biochemistry", "nutrition",
+                        # Phase 18: illustration and terminology review packages
+                        "medical_illustrations", "terminology"}
     for name in idx:
         pkg = json.loads(open(f"knowledge/review/packages/{name}.json").read())
         assert pkg["reviewer"] is None and pkg["review_status"] == "pending_review"

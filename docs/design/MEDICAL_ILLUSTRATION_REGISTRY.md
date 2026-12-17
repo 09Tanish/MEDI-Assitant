@@ -66,3 +66,60 @@ gallery of Blausen Medical 2014". WikiJournal of Medicine 1 (2). DOI:10.15347/wj
 | CDC PHIL | Mostly photographs and micrographs; nothing needed for the current biomarker set. Not used |
 | unDraw, Storyset, SVG Repo | Hosts were not reachable from the build environment. Decorative imagery uses Lucide icons (ISC, already a dependency) and brand tiles instead |
 | Wikimedia full-resolution files | Rate-limited from the build environment's shared IP (HTTP 429). Wikimedia's error page asks clients to use standard thumbnail sizes. The **standard thumbnail renditions** (250/500/960 px) were downloaded instead, and each record keeps the full-resolution URL and Commons SHA-1 for provenance |
+
+
+## Phase 18: library expansion and clinical review preparation (2026-12-17, §16–§17)
+
+### Audit of the 9 Phase 12 assets
+
+* All 9 have complete records: source page, download URL, creator, licence, attribution, original checksum, web
+  checksum, alt text and topics.
+* Licences are CC BY 3.0, CC BY-SA 3.0 or public domain.
+* The originals are in git.
+* None is clinically reviewed.
+* One (`blood-components`, decorative background only) is recoloured under the record's explicit element list.
+
+No defect was found.
+
+### Expansion: 9 → 95 assets
+
+86 illustrations from the **Blausen Medical gallery on Wikimedia Commons** were added:
+* **Licence:** 84 CC BY 3.0 and 2 CC BY-SA 4.0. Each was verified from the Commons API `extmetadata` on
+  2026-12-17, not assumed.
+* **Content:** 70 anatomical, 15 procedural (angioplasty, CABG, dialysis, ICD, pacemaker, ECG, cardioversion and
+  others) and 1 decorative (glucose molecule). They cover the Tier 1 cardiovascular and metabolic topics, CKD,
+  cancers, respiratory, neurological and musculoskeletal conditions.
+* **Attribution:** the citation format Blausen requires ("Medical gallery of Blausen Medical 2014", WikiJournal of
+  Medicine, DOI 10.15347/wjm/2014.010), recorded per asset.
+* **Colours unchanged.** No anatomical, procedural or emergency image was recoloured.
+* **Web copies:** WebP at 720 px maximum. Re-encoding drops embedded metadata. No new SVGs were added, so the SVG
+  sanitiser applies only to the existing asset.
+
+**Originals.** The 86 originals (50 MB) are kept outside git (`original_storage: "external"`). Each record pins the
+download URL, the original's sha256, the Commons sha1 of the full-resolution file and the committed web copy's
+`web_sha256`. To rebuild or re-verify, run
+`ILLUSTRATION_ORIGINALS_DIR=… python tools/illustrations.py --verify-originals`. [SPEC] The repository owner may
+prefer Git LFS for the originals.
+
+**Alt text** for the 86 was drafted from the source description. It is marked
+`alt_text_status: draft_from_source_description` and needs checking.
+
+### Sources assessed, not used in Phase 18
+
+| Source | Reason |
+|---|---|
+| Servier Medical Art (smart.servier.com, stated licence CC BY 4.0) | Host reachable. Not acquired in Phase 18: Commons gave a single, verifiable licence record per file, and the time went there. Candidate for the next acquisition step |
+| OpenStax (CC BY 4.0) | Not attempted in Phase 18. Candidate for a later step, with a per-figure licence check |
+| CDC PHIL (public domain) | Not attempted in Phase 18 |
+| unDraw, Storyset, SVGRepo | Decorative or icon sources, not needed for medical content. Their licence pages were reachable but not adopted; any use needs a per-asset licence check |
+
+### Isolation and review
+
+* **None of the 95 is clinically reviewed.** Production keeps `ILLUSTRATION_POLICY=off`: no illustration is served
+  in production until it is reviewed.
+* **Review package:** `knowledge/review/packages/medical_illustrations.json`. It contains 95 items, 22 flagged
+  emergency-relevant (all procedural images plus emergency topics), each with licence, attribution, alt text,
+  topics and five reviewer questions.
+* **Recording decisions:** through assurance review items (type `illustration`, two reviewers), then a
+  `clinical_review_record` in `sources.json`. An "approved" status without a record is rejected by
+  `tools/illustrations.py`.

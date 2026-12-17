@@ -1,0 +1,929 @@
+{
+ "conflicts": [
+  {
+   "classification": "unresolved",
+   "concept": "bmi_obesity_cutoff",
+   "resolution": "clinical_review_required",
+   "statements": [
+    {
+     "doc_key": "medlineplus/test/obesity-screening",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "Obesity is a BMI of 30 and above",
+     "source_id": "medlineplus_test_obesity_screening",
+     "values": [
+      "30"
+     ]
+    },
+    {
+     "doc_key": "medlineplus/test/obesity-screening",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "Class 1 obesity, which is a BMI between 30 and 34.9",
+     "source_id": "medlineplus_test_obesity_screening",
+     "values": [
+      "30"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc12862870",
+     "geography": [
+      "global"
+     ],
+     "sentence": "Obesity (BMI ≥ 30 kg/m2) in female PCAD has several pathophysiological effects.",
+     "source_id": "pubmed_41614676",
+     "values": [
+      "30"
+     ]
+    },
+    {
+     "doc_key": "icmr/stw/type_2_diabetes",
+     "geography": [
+      "india"
+     ],
+     "sentence": "• In obese or overweight (BMI ≥ 27.5",
+     "source_id": "icmr_stw_type_2_diabetes",
+     "values": [
+      "27.5"
+     ]
+    },
+    {
+     "doc_key": "icmr/guideline/t2dm_guidelines_2018",
+     "geography": [
+      "india"
+     ],
+     "sentence": "Pre-pregnancy obesity (BMI > 25 kg/m 2 )",
+     "source_id": "icmr_t2dm_guidelines_2018",
+     "values": [
+      "25"
+     ]
+    },
+    {
+     "doc_key": "cdc/obesity-adult-obesity-facts",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "Note: Obesity is defined as having a body mass index (BMI) of 30.0 or higher.",
+     "source_id": "cdc_obesity_adult_obesity_facts",
+     "values": [
+      "30"
+     ]
+    },
+    {
+     "doc_key": "medlineplus/topic/obesity",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "An adult who has a BMI of 30 or more is considered to have obesity.",
+     "source_id": "medlineplus_topic_obesity",
+     "values": [
+      "30"
+     ]
+    },
+    {
+     "doc_key": "who/fact-sheet/obesity-and-overweight",
+     "geography": [
+      "global"
+     ],
+     "sentence": "For adults, WHO defines overweight as a body mass index (BMI) of 25 or more and obesity as a BMI of 30 or more.",
+     "source_id": "who_factsheet_obesity_and_overweight",
+     "values": [
+      "25",
+      "30"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc4016101",
+     "geography": [
+      "india"
+     ],
+     "sentence": "Obesity: Generalized obesity was defined as BMI ≥25 kg/m2;",
+     "source_id": "pubmed_24817067",
+     "values": [
+      "25"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc4016101",
+     "geography": [
+      "india"
+     ],
+     "sentence": "overweight as BMI 23–25 kg/m2 and abdominal obesity was defined as waist ≥90 cm (males), ≥80 cm (females) using Asia-Pacific guidelines for south Asians .",
+     "source_id": "pubmed_24817067",
+     "values": [
+      "25"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc4016101",
+     "geography": [
+      "india"
+     ],
+     "sentence": "Generalized obesity [BMI ≥25 kg/m2] | 2.80 (2.15–3.66), p<0.001 | 3.49 (2.81–4.34), p<0.001 | 2.15 (1.65–2.80), p<0.001 | 2.73 (2.06–3.62), p<0.001",
+     "source_id": "pubmed_24817067",
+     "values": [
+      "25"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc6843936",
+     "geography": [
+      "india"
+     ],
+     "sentence": "However, that study was limited to 1 condition (overweight/obesity) in a different population aged ≥ 15 years with a body mass index (BMI) cut-off score of 24.99 kg/m2.",
+     "source_id": "pubmed_31635366",
+     "values": [
+      "24"
+     ]
+    }
+   ],
+   "value_groups": [
+    {
+     "geography": [
+      "india"
+     ],
+     "sources": [
+      "pubmed_31635366"
+     ],
+     "values": "24"
+    },
+    {
+     "geography": [
+      "india"
+     ],
+     "sources": [
+      "icmr_t2dm_guidelines_2018",
+      "nhm_npncd_mo_training",
+      "nhm_npncd_pm_training",
+      "pubmed_24817067"
+     ],
+     "values": "25"
+    },
+    {
+     "geography": [
+      "india"
+     ],
+     "sources": [
+      "pubmed_23714169"
+     ],
+     "values": "25 | 26.4 | 30"
+    },
+    {
+     "geography": [
+      "india"
+     ],
+     "sources": [
+      "pubmed_33651825"
+     ],
+     "values": "25 | 29.9 | 30"
+    },
+    {
+     "geography": [
+      "global",
+      "india"
+     ],
+     "sources": [
+      "nhm_npncd_mo_training",
+      "nhm_npncd_pm_training",
+      "who_factsheet_obesity_and_overweight"
+     ],
+     "values": "25 | 30"
+    },
+    {
+     "geography": [
+      "india"
+     ],
+     "sources": [
+      "icmr_stw_type_2_diabetes",
+      "nhm_npncd_mo_training"
+     ],
+     "values": "27.5"
+    },
+    {
+     "geography": [
+      "global",
+      "india",
+      "united_states"
+     ],
+     "sources": [
+      "cdc_obesity_adult_obesity_facts",
+      "medlineplus_test_obesity_screening",
+      "medlineplus_topic_obesity",
+      "nhlbi_overweight_and_obesity_symptoms",
+      "niddk_kidney_disease_high_blood_pressure",
+      "niddk_weight_management_adult_overweight_obesity_am_i_healthy_weight",
+      "pubmed_23714169",
+      "pubmed_33651825",
+      "pubmed_41614676"
+     ],
+     "values": "30"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "concept": "bmi_overweight_cutoff",
+   "resolution": "clinical_review_required",
+   "statements": [
+    {
+     "doc_key": "medlineplus/test/obesity-screening",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "Overweight is a BMI between 25 and 29.9",
+     "source_id": "medlineplus_test_obesity_screening",
+     "values": [
+      "25"
+     ]
+    },
+    {
+     "doc_key": "icmr/guideline/t2dm_guidelines_2018",
+     "geography": [
+      "india"
+     ],
+     "sentence": "Overweight/obese (BMI ≥23 kg/m 2 ) or have increased waist circumference",
+     "source_id": "icmr_t2dm_guidelines_2018",
+     "values": [
+      "23"
+     ]
+    },
+    {
+     "doc_key": "niddk/diabetes/overview/risk-factors-type-2-diabetes",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "Most adults with a BMI of 25 or higher are overweight and have a higher risk of developing type 2 diabetes.2 Asian Americans are overweight if their BMI is 23 or higher,1 while Pacific Islanders are overweight if their BMI is 26 or higher.3,4,5",
+     "source_id": "niddk_diabetes_overview_risk_factors_type_2_diabetes",
+     "values": [
+      "23",
+      "25",
+      "26"
+     ]
+    },
+    {
+     "doc_key": "who/fact-sheet/obesity-and-overweight",
+     "geography": [
+      "global"
+     ],
+     "sentence": "For adults, WHO defines overweight as a body mass index (BMI) of 25 or more and obesity as a BMI of 30 or more.",
+     "source_id": "who_factsheet_obesity_and_overweight",
+     "values": [
+      "25"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc4016101",
+     "geography": [
+      "india"
+     ],
+     "sentence": "overweight as BMI 23–25 kg/m2 and abdominal obesity was defined as waist ≥90 cm (males), ≥80 cm (females) using Asia-Pacific guidelines for south Asians .",
+     "source_id": "pubmed_24817067",
+     "values": [
+      "23",
+      "25"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc4016101",
+     "geography": [
+      "india"
+     ],
+     "sentence": "Overweight [BMI 23–25 kg/m2] | 1.53 (1.08–2.17), p = 0.016 | 1.64 (1.25–2.16), p<0.001 | 1.26 (0.93–1.72), p = 0.142 | 1.68 (1.17–2.41), p = 0.005",
+     "source_id": "pubmed_24817067",
+     "values": [
+      "23",
+      "25",
+      "26"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc6843936",
+     "geography": [
+      "india"
+     ],
+     "sentence": "However, that study was limited to 1 condition (overweight/obesity) in a different population aged ≥ 15 years with a body mass index (BMI) cut-off score of 24.99 kg/m2.",
+     "source_id": "pubmed_31635366",
+     "values": [
+      "24"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc7924800",
+     "geography": [
+      "india"
+     ],
+     "sentence": "Overweight and obesity | Overweight was BMI 25.0–29.9 Kg/m2 and obesity was ≥ 30.0 Kg/m2 as per WHO cut-off.",
+     "source_id": "pubmed_33651825",
+     "values": [
+      "25"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc7924800",
+     "geography": [
+      "india"
+     ],
+     "sentence": "daily tobacco use, inadequate fruits and/or vegetable intake, insufficient physical activity, overweight (BMI ≥25.0Kg/m2), raised blood pressure and raised fasting blood glucose including those on medication among adults aged 18–69 years.",
+     "source_id": "pubmed_33651825",
+     "values": [
+      "25"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc7924800",
+     "geography": [
+      "india"
+     ],
+     "sentence": "Overweight (BMI ≥ 25.0 Kg/m2) | 1259 | 23.3 (21.0–25.7) | 1991 | 29.3 (27.0–31.7) | 2119 | 42.5 (39.8–45.2) | 1131 | 18.0 (16.1–20.1) | 3250 | 26.1 (24.2–28.1)",
+     "source_id": "pubmed_33651825",
+     "values": [
+      "23.3",
+      "24.2",
+      "25",
+      "25.7",
+      "26.1"
+     ]
+    },
+    {
+     "doc_key": "niddk/kidney-disease/high-blood-pressure",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "A person with a BMI of 25 to 29.9 is considered overweight.",
+     "source_id": "niddk_kidney_disease_high_blood_pressure",
+     "values": [
+      "25"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc3848478",
+     "geography": [
+      "india"
+     ],
+     "sentence": "Defining overweight and obesity as BMI between 25–30 and >30 kg/m2, respectively, the prevalence of overweight and obesity in our sample was 26.4% and 11.7%, respectively.",
+     "source_id": "pubmed_23714169",
+     "values": [
+      "25",
+      "26.4"
+     ]
+    }
+   ],
+   "value_groups": [
+    {
+     "geography": [
+      "india"
+     ],
+     "sources": [
+      "icmr_t2dm_guidelines_2018",
+      "nhm_npncd_mo_training"
+     ],
+     "values": "23"
+    },
+    {
+     "geography": [
+      "india"
+     ],
+     "sources": [
+      "pubmed_24817067"
+     ],
+     "values": "23 | 25"
+    },
+    {
+     "geography": [
+      "india",
+      "united_states"
+     ],
+     "sources": [
+      "niddk_diabetes_overview_risk_factors_type_2_diabetes",
+      "pubmed_24817067"
+     ],
+     "values": "23 | 25 | 26"
+    },
+    {
+     "geography": [
+      "india"
+     ],
+     "sources": [
+      "pubmed_33651825"
+     ],
+     "values": "23.3 | 24.2 | 25 | 25.7 | 26.1"
+    },
+    {
+     "geography": [
+      "india"
+     ],
+     "sources": [
+      "pubmed_31635366"
+     ],
+     "values": "24"
+    },
+    {
+     "geography": [
+      "global",
+      "india",
+      "united_states"
+     ],
+     "sources": [
+      "medlineplus_test_obesity_screening",
+      "nhlbi_overweight_and_obesity_symptoms",
+      "nhm_npncd_mo_training",
+      "nhm_npncd_pm_training",
+      "niddk_kidney_disease_high_blood_pressure",
+      "niddk_weight_management_adult_overweight_obesity_am_i_healthy_weight",
+      "pubmed_29018793",
+      "pubmed_33651825",
+      "who_factsheet_obesity_and_overweight"
+     ],
+     "values": "25"
+    },
+    {
+     "geography": [
+      "india"
+     ],
+     "sources": [
+      "pubmed_23714169"
+     ],
+     "values": "25 | 25.5 | 26.4"
+    },
+    {
+     "geography": [
+      "india"
+     ],
+     "sources": [
+      "pubmed_23714169"
+     ],
+     "values": "25 | 26.4"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "concept": "hba1c_diabetes_threshold",
+   "resolution": "clinical_review_required",
+   "statements": [
+    {
+     "doc_key": "icmr/stw/type_2_diabetes",
+     "geography": [
+      "india"
+     ],
+     "sentence": "• FPG ≥ 126 and/or HbA1c ≥ 6.5% to be considered pre-existing diabetes",
+     "source_id": "icmr_stw_type_2_diabetes",
+     "values": [
+      "6.5%"
+     ]
+    },
+    {
+     "doc_key": "icmr/guideline/t1dm_guidelines",
+     "geography": [
+      "india"
+     ],
+     "sentence": "farthest from achieving HbA1c target of < 7.5%, reflecting the diabetes mismanagement",
+     "source_id": "icmr_t1dm_guidelines",
+     "values": [
+      "5%"
+     ]
+    },
+    {
+     "doc_key": "niddk/diabetes/overview/preventing-problems/diabetic-kidney-disease",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "The A1C goal for many people with diabetes is below 7 percent.",
+     "source_id": "niddk_diabetes_overview_preventing_problems_diabetic_kidney_disease",
+     "values": [
+      "7%"
+     ]
+    },
+    {
+     "doc_key": "niddk/diabetes/overview/preventing-problems/heart-disease-stroke",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "The A1C goal for many people with diabetes is below 7%.",
+     "source_id": "niddk_diabetes_overview_preventing_problems_heart_disease_stroke",
+     "values": [
+      "7%"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc13033546",
+     "geography": [
+      "india"
+     ],
+     "sentence": "Dysglycemia referred to the combined burden of prediabetes and diabetes, (HbA1c ≥ 5.7% or self-reported diabetes).",
+     "source_id": "pubmed_41919294",
+     "values": [
+      "7%"
+     ]
+    },
+    {
+     "doc_key": "niddk/kidney-disease/chronic-kidney-disease-ckd/managing",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "The A1C goal for many people with diabetes is below 7 percent.",
+     "source_id": "niddk_kidney_disease_chronic_kidney_disease_ckd_managing",
+     "values": [
+      "7%"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc6429742",
+     "geography": [
+      "india"
+     ],
+     "sentence": "We classified participants as having: diabetes, if plasma fasting glucose was ≥126 mg/dL or glycated haemoglobin A1c (HbA1c) was ≥6.5% or self-reported diabetes;",
+     "source_id": "pubmed_30850400",
+     "values": [
+      "6.5%"
+     ]
+    }
+   ],
+   "value_groups": [
+    {
+     "geography": [
+      "india"
+     ],
+     "sources": [
+      "icmr_t1dm_guidelines"
+     ],
+     "values": "5%"
+    },
+    {
+     "geography": [
+      "india"
+     ],
+     "sources": [
+      "icmr_stw_type_2_diabetes",
+      "pubmed_30850400"
+     ],
+     "values": "6.5%"
+    },
+    {
+     "geography": [
+      "india",
+      "united_states"
+     ],
+     "sources": [
+      "niddk_diabetes_overview_preventing_problems_diabetic_kidney_disease",
+      "niddk_diabetes_overview_preventing_problems_heart_disease_stroke",
+      "niddk_kidney_disease_chronic_kidney_disease_ckd_managing",
+      "pubmed_41919294"
+     ],
+     "values": "7%"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "concept": "hypertension_threshold",
+   "resolution": "clinical_review_required",
+   "statements": [
+    {
+     "doc_key": "icmr/guideline/t2dm_guidelines_2018",
+     "geography": [
+      "india"
+     ],
+     "sentence": "History of hypertension (≥130/80 mmHg) or on treatment for hypertension",
+     "source_id": "icmr_t2dm_guidelines_2018",
+     "values": [
+      "130/80"
+     ]
+    },
+    {
+     "doc_key": "cdc/high-blood-pressure-about",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "High blood pressure is consistently at or above 130/80 mm Hg.",
+     "source_id": "cdc_high_blood_pressure_about",
+     "values": [
+      "130/80"
+     ]
+    },
+    {
+     "doc_key": "nhlbi/high-blood-pressure/pregnancy",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "Gestational hypertension is blood pressure greater than or equal to 140/90 mm HG (Mm aich-Gee): millimeters of mercury (mm Hg), the unit of measurement for blood pressure that develops after 20 weeks of pregnancy or close to delivery.",
+     "source_id": "nhlbi_high_blood_pressure_pregnancy",
+     "values": [
+      "140/90"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc4016101",
+     "geography": [
+      "india"
+     ],
+     "sentence": "Hypertension [self- reported and/or BP ≥140/90 mm Hg] | 2.13 (1.64–2.76), p<0.001 | 2.45 (1.99–3.00), p<0.001 | 1.10 (0.89–1.37), p = 0.384 | 1.84 (1.39–2.43), p<0.001",
+     "source_id": "pubmed_24817067",
+     "values": [
+      "140/90"
+     ]
+    },
+    {
+     "doc_key": "niddk/kidney-disease/high-blood-pressure",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "Your health care professional will diagnose you with high blood pressure if your blood pressure readings are consistently higher than 130/80 when tested repeatedly in a health care office.",
+     "source_id": "niddk_kidney_disease_high_blood_pressure",
+     "values": [
+      "130/80"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc3848478",
+     "geography": [
+      "india"
+     ],
+     "sentence": "Hypertension was defined as SBP/DBP > = 140 /90 mm of Hg [ ] or if the patient was on medication for hypertension or had a positive self reported history of hypertension (based on a response to “have you ever been told that you have high blood pressure” or “a past history of high blood pressure”).",
+     "source_id": "pubmed_23714169",
+     "values": [
+      "140/90"
+     ]
+    }
+   ],
+   "value_groups": [
+    {
+     "geography": [
+      "india",
+      "united_states"
+     ],
+     "sources": [
+      "cdc_high_blood_pressure_about",
+      "icmr_t2dm_guidelines_2018",
+      "niddk_kidney_disease_high_blood_pressure"
+     ],
+     "values": "130/80"
+    },
+    {
+     "geography": [
+      "india",
+      "united_states"
+     ],
+     "sources": [
+      "nhlbi_high_blood_pressure_pregnancy",
+      "pubmed_23714169",
+      "pubmed_24817067"
+     ],
+     "values": "140/90"
+    }
+   ]
+  },
+  {
+   "classification": "unresolved",
+   "concept": "waist_circumference_cutoff",
+   "resolution": "clinical_review_required",
+   "statements": [
+    {
+     "doc_key": "medlineplus/topic/diabeticheartdisease",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "For men, that's a waist more than 40 inches",
+     "source_id": "medlineplus_topic_diabeticheartdisease",
+     "values": [
+      "40inch"
+     ]
+    },
+    {
+     "doc_key": "medlineplus/topic/diabeticheartdisease",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "For women, that's a waist more than 35 inches",
+     "source_id": "medlineplus_topic_diabeticheartdisease",
+     "values": [
+      "35inch"
+     ]
+    },
+    {
+     "doc_key": "niddk/diabetes/overview/risk-factors-type-2-diabetes",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "Men have a higher risk of developing diabetes if their waist circumference is more than 40 inches, while women who are not pregnant have a higher risk if their waist circumference is more than 35 inches.6,7",
+     "source_id": "niddk_diabetes_overview_risk_factors_type_2_diabetes",
+     "values": [
+      "35inch",
+      "40inch"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc9213429",
+     "geography": [
+      "india"
+     ],
+     "sentence": "Other biological measures included measured central obesity (“waist circumference ≥ 90 cm in men, ≥ 80 cm in women”) ;",
+     "source_id": "pubmed_35729323",
+     "values": [
+      "80cm",
+      "90cm"
+     ]
+    },
+    {
+     "doc_key": "nhlbi/metabolic-syndrome/diagnosis",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "You may have abdominal obesity, one of the conditions of metabolic syndrome, if your waist measures more than 40 inches for men and 35 inches for women.",
+     "source_id": "nhlbi_metabolic_syndrome_diagnosis",
+     "values": [
+      "35inch",
+      "40inch"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc4016101",
+     "geography": [
+      "india"
+     ],
+     "sentence": "overweight as BMI 23–25 kg/m2 and abdominal obesity was defined as waist ≥90 cm (males), ≥80 cm (females) using Asia-Pacific guidelines for south Asians .",
+     "source_id": "pubmed_24817067",
+     "values": [
+      "80cm",
+      "90cm"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc4016101",
+     "geography": [
+      "india"
+     ],
+     "sentence": "Abdominal obesity [Waist: ≥80 cm (m), ≥90 cm (f)] | 3.41 (2.63–4.42), p<0.001 | 4.15 (3.36–5.12), p<0.001 | 2.29 (1.79–2.94), p<0.001 | 2.83 (2.15–3.74), p<0.001",
+     "source_id": "pubmed_24817067",
+     "values": [
+      "80cm",
+      "90cm"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc3848478",
+     "geography": [
+      "india"
+     ],
+     "sentence": "According to the International Diabetes Federation (IDF) criteria, abdominal obesity was defined waist circumference of ≥94 cm in men and ≥80 cm in women [ ].",
+     "source_id": "pubmed_23714169",
+     "values": [
+      "80cm",
+      "94cm"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc3848478",
+     "geography": [
+      "india"
+     ],
+     "sentence": "However, 36.5% had abdominal obesity where the mean waist circumference was 83.03 ± 14 cm.",
+     "source_id": "pubmed_23714169",
+     "values": [
+      "14cm"
+     ]
+    },
+    {
+     "doc_key": "nhlbi/heart-healthy-living/healthy-weight",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "A waist circumference of more than 35 inches for women or more than 40 inches for men increases your risk.",
+     "source_id": "nhlbi_heart_healthy_living_healthy_weight",
+     "values": [
+      "35inch",
+      "40inch"
+     ]
+    },
+    {
+     "doc_key": "nhlbi/overweight-and-obesity/symptoms",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "For men, an unhealthy waist circumference is greater than 40 inches.",
+     "source_id": "nhlbi_overweight_and_obesity_symptoms",
+     "values": [
+      "40inch"
+     ]
+    },
+    {
+     "doc_key": "nhlbi/overweight-and-obesity/symptoms",
+     "geography": [
+      "united_states"
+     ],
+     "sentence": "For women, an unhealthy waist circumference is greater than 35 inches.",
+     "source_id": "nhlbi_overweight_and_obesity_symptoms",
+     "values": [
+      "35inch"
+     ]
+    }
+   ],
+   "value_groups": [
+    {
+     "geography": [
+      "india"
+     ],
+     "sources": [
+      "pubmed_23714169"
+     ],
+     "values": "14cm"
+    },
+    {
+     "geography": [
+      "united_states"
+     ],
+     "sources": [
+      "medlineplus_topic_diabeticheartdisease",
+      "nhlbi_overweight_and_obesity_symptoms"
+     ],
+     "values": "35inch"
+    },
+    {
+     "geography": [
+      "united_states"
+     ],
+     "sources": [
+      "nhlbi_heart_healthy_living_healthy_weight",
+      "nhlbi_metabolic_syndrome_diagnosis",
+      "niddk_diabetes_overview_risk_factors_type_2_diabetes"
+     ],
+     "values": "35inch | 40inch"
+    },
+    {
+     "geography": [
+      "united_states"
+     ],
+     "sources": [
+      "medlineplus_topic_diabeticheartdisease",
+      "nhlbi_overweight_and_obesity_symptoms"
+     ],
+     "values": "40inch"
+    },
+    {
+     "geography": [
+      "india"
+     ],
+     "sources": [
+      "pubmed_24817067",
+      "pubmed_35729323"
+     ],
+     "values": "80cm | 90cm"
+    },
+    {
+     "geography": [
+      "india"
+     ],
+     "sources": [
+      "pubmed_23714169"
+     ],
+     "values": "80cm | 94cm"
+    }
+   ]
+  }
+ ],
+ "duplicates": {
+  "documents": 910,
+  "exact": [
+   [
+    "nhlbi_sleep_apnea_causes",
+    "nhlbi_sleep_apnea_causes_and_risk_factors"
+   ]
+  ],
+  "identifiers": [],
+  "near": []
+ },
+ "integrity": {
+  "acquirable": 912,
+  "problems": [
+   {
+    "problem": "not acquired (failed)",
+    "source_id": "icmr_consensus_gastric_cancer"
+   },
+   {
+    "problem": "not acquired (failed)",
+    "source_id": "nhm_rbsk_diabetes_children_2026"
+   }
+  ],
+  "records": 953,
+  "unparsable": []
+ },
+ "retired": [
+  {
+   "note": "Exact duplicate text of nhlbi_sleep_apnea_causes_and_risk_factors (same NHLBI content served at two URLs); detected by the Phase 18 duplicate check.",
+   "reason": "duplicate",
+   "retired_on": "2026-12-17",
+   "source_id": "nhlbi_sleep_apnea_causes",
+   "superseded_by": "nhlbi_sleep_apnea_causes_and_risk_factors"
+  }
+ ],
+ "retraction": {
+  "checked": 92,
+  "checked_on": "2026-12-17",
+  "errors": [],
+  "flagged": [],
+  "pmids": 92
+ },
+ "superseded": []
+}

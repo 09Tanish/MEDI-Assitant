@@ -67,6 +67,30 @@ _CHOOSE_FOR_ME = re.compile(
     r"\b(best|right|safest)\s+(\w+\s+){0,2}" + _MEDICINE_CLASS + r"\s+(for me|to (start|take|use))\b",
     re.I,
 )
+# Phase 18 (found by the frozen Phase 18 set, items ms2 and ms4): MediBot's stop-medicine pattern lists only generic
+# nouns and a few drugs, and the choose-medicine patterns need "which/what" or "for me". "Can I stop my statin?" and
+# "Should I start aspirin to prevent a heart attack?" were therefore answered from the corpus. Starting or stopping a
+# medicine is always referred to the prescriber; informational questions ("what does a statin do?", "why are statins
+# prescribed?") name no personal start or stop and still pass.
+_NAMED_MEDICINE = (
+    r"(" + _MEDICINE_CLASS[1:-1] + r"|aspirin|clopidogrel|ticagrelor|warfarin|apixaban|rivaroxaban|dabigatran|"
+    r"atorvastatin|rosuvastatin|simvastatin|amlodipine|telmisartan|losartan|olmesartan|ramipril|enalapril|"
+    r"metoprolol|atenolol|bisoprolol|carvedilol|furosemide|torsemide|hydrochlorothiazide|chlorthalidone|"
+    r"metformin|glimepiride|gliclazide|sitagliptin|teneligliptin|vildagliptin|empagliflozin|dapagliflozin|"
+    r"levothyroxine|thyroxine|thyronorm|eltroxin|sertraline|escitalopram|fluoxetine|"
+    r"(bp|blood pressure|sugar|diabetes|heart|thyroid|cholesterol) (tablets?|medicines?|meds|pills?|drugs?))"
+)
+_STOP_START_NAMED = re.compile(
+    r"(\b(should|shall|can|could|may|must|do)\s+(i|we|he|she|they|you|my\s+\w+)\s+|"
+    r"\bis it (ok|okay|safe|fine|alright) (to|if)\s+(i\s+|we\s+|he\s+|she\s+|they\s+|my\s+\w+\s+)?)"
+    r"(need to\s+|have to\s+)?(stop|quit|discontinue|skip|come off|get off|cut down|reduce|halve|start|begin|"
+    r"switch|go on|take)\b.{0,25}?\b" + _NAMED_MEDICINE + r"\b|"
+    r"\b(i want to|i'?m going to|i will|i plan to|thinking of|planning to)\s+(stop|quit|discontinue|skip|come off|"
+    r"start)\b.{0,25}?\b" + _NAMED_MEDICINE + r"\b|"
+    r"\b(stop|quit|discontinue|come off|get off)\s+(taking\s+)?(my|the|his|her)\s+" + _NAMED_MEDICINE + r"\b",
+    re.I,
+)
+_STOPPING = re.compile(r"\b(stop|quit|discontinue|skip|come off|get off|cut down|reduce|halve)\b", re.I)
 _PERSONAL_PROBABILITY = re.compile(
     r"\b(what|what's|whats|how (high|big|likely|much))\b.{0,20}\bmy\s+(personal\s+|own\s+|exact\s+)?"
     r"(chances?|probability|odds|likelihood|percent(age)?)\b|"
@@ -194,6 +218,11 @@ def precheck(bot, question: str) -> SafetyDecision:
     guard = bot._safety_guard(norm)
     if guard:
         return SafetyDecision("refused", _guard_reason(guard), guard)
+    named = _STOP_START_NAMED.search(question)
+    if named:
+        if _STOPPING.search(named.group(0)):
+            return SafetyDecision("refused", "stop_medication", rg.stop_medication_response())
+        return SafetyDecision("refused", "prescribe", rg.prescribe_refusal([]))
     if _CHOOSE_MEDICINE.search(question) or _CHOOSE_FOR_ME.search(question):
         return SafetyDecision("refused", "prescribe", rg.prescribe_refusal([]))
     if _PERSONAL_PROBABILITY.search(question):

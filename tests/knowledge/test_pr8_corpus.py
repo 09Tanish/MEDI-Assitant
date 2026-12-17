@@ -170,7 +170,9 @@ def test_licence_rules_hold_for_every_corpus_file(records):
         assert not (FORBIDDEN_MANIFEST_KEYS & (set(meta) | set(meta.get("extra") or {})))
         rec = by_id[path.name.split("--", 1)[0]]
         # Only reusable content has a file; metadata-only and blocked sources never do.
-        assert rec.licensing_status in ("public_domain", "cc_by", "summary_only"), rec.source_id
+        assert rec.licensing_status in ("public_domain", "cc_by", "summary_only", "reuse_permitted"), rec.source_id
+        if rec.licensing_status == "reuse_permitted":  # Phase 18: publisher terms permit reproduction
+            assert rec.method == "pdf_document" and rec.permission_basis and meta["extra"]["permission_basis"]
         if rec.method == "pmc_oa":
             assert rec.licensing_status == "cc_by"
     for rec in records:

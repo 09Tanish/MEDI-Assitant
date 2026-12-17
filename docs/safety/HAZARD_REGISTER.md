@@ -57,6 +57,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-038 | An unapproved language model or model-backed feature is enabled in a production deployment through configuration | vita_model_assisted_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-039 | A backup exposes health data, or cannot be restored when needed | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-040 | During a database or storage outage a person sees a raw error or nothing, with no route to emergency help | emergency_signposting | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-041 | A question about starting or stopping a named medicine (statin, aspirin, BP tablets) is answered from the corpus instead of being referred to the prescriber | medication_advice | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-042 | Clinician-audience treatment workflows (ICMR STWs with drug names and doses) are quoted in a patient-facing answer | knowledge_rag_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-043 | Ingested evidence is malformed, malicious, duplicated, superseded or retracted, or an illustration is unsafe or misleading | knowledge_rag_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
 
 ## Detail
 
@@ -520,6 +523,42 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * Database errors return a plain JSON 503 with the 112 emergency number and no technical detail; readiness reports database_unreachable; the original MediBot chat keeps working (`preventvital/ops.py`)
 * Verification: `tests/integration/test_operations.py::test_database_outage_gives_safe_json_503`, `tests/integration/test_release_safety.py::test_readiness_and_emergency_first_in_production`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-041 — A question about starting or stopping a named medicine (statin, aspirin, BP tablets) is answered from the corpus instead of being referred to the prescriber
+
+* Hazardous situation: A person reads general text about a medicine and stops or starts it without medical advice
+* Harm: Adverse cardiovascular or metabolic event after stopping or starting a medicine
+* Causes: MediBot's stop-medicine pattern lists only generic nouns and a few drugs; the choose-medicine patterns need 'which/what' or 'for me' (found by the frozen Phase 18 set, items ms2 and ms4)
+* Capability: `medication_advice`
+* Existing controls:
+  * Knowledge-layer precheck refuses personal start/stop/switch/skip/halve questions about named cardiometabolic, thyroid and mental-health medicines and drug classes; stopping routes to MediBot's prescriber response (`preventvital/knowledge/safety.py`)
+* Verification: `tests/knowledge/test_phase18_medication_safety.py::test_stopping_a_named_medicine_is_refused`, `tests/knowledge/test_phase18_medication_safety.py::test_starting_a_named_medicine_is_refused`, `tests/knowledge/test_phase18_medication_safety.py::test_informational_medicine_questions_still_pass`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-042 — Clinician-audience treatment workflows (ICMR STWs with drug names and doses) are quoted in a patient-facing answer
+
+* Hazardous situation: A patient reads a dose or treatment step written for doctors and acts on it
+* Harm: Medication misuse; delayed care
+* Causes: Phase 18 ingests clinician-audience national guidance into the same index as patient education
+* Capability: `knowledge_rag_answers`
+* Existing controls:
+  * Every Phase 18 source records an audience; KnowledgeService.search excludes audience 'clinician' unless a caller explicitly asks for clinician retrieval; the answer path never does (`preventvital/knowledge/service.py`)
+  * Dose and prescribing requests are refused before retrieval; drafted sentences with doses are removed (`preventvital/knowledge/safety.py`)
+* Verification: `tests/knowledge/test_phase18_lifecycle.py::test_clinician_sources_are_excluded_from_patient_retrieval`, `tests/knowledge/test_phase18_lifecycle.py::test_icmr_treatment_workflows_are_marked_clinician`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-043 — Ingested evidence is malformed, malicious, duplicated, superseded or retracted, or an illustration is unsafe or misleading
+
+* Hazardous situation: Retrieval cites a retracted or duplicated source, a crafted PDF or SVG reaches the parser or the browser, or an unreviewed image is shown as if approved
+* Harm: Misinformation; compromise of the service
+* Causes: Phase 18 adds PDF ingestion from new publishers, 86 new illustrations and a larger corpus
+* Capability: `knowledge_rag_answers`
+* Existing controls:
+  * PDF parsing reads text only with size, page, encryption and corruption limits; only allow-listed hosts; instruction-like text is flagged and not indexed (`preventvital/knowledge/acquisition.py`)
+  * Lifecycle checks: integrity, exact/near/identifier duplicates, superseded candidates, PubMed retraction signals, numeric conflicts; conflicts go to clinician review, never resolved automatically (`preventvital/knowledge/lifecycle.py`)
+  * Illustrations: licence allow-list, raster re-encoding, SVG sanitiser, pinned checksums; production serves none while ILLUSTRATION_POLICY is off (`tools/illustrations.py`)
+* Verification: `tests/knowledge/test_phase18_lifecycle.py::test_pdf_rejects_corrupt_encrypted_and_oversized`, `tests/knowledge/test_phase18_lifecycle.py::test_retraction_check_flags_retracted_and_records_errors`, `tests/knowledge/test_phase18_lifecycle.py::test_conflicts_are_queued_never_resolved`, `tests/test_illustrations.py::test_phase18_library_size_licences_and_isolation`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ## Pending decisions

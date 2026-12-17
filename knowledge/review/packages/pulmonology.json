@@ -91,6 +91,134 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "icmr/guideline/inosa_2014",
+   "source_id": "icmr_inosa_2014",
+   "title": "Consensus and evidence-based INOSA guidelines (Indian initiative on obstructive sleep apnoea), first edition 2014",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/INOSA_english.pdf",
+   "publication_date": "2014",
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "sleep_apnea"
+   ],
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Stake Holders",
+     "text": "INOSA Guidelines\n© 2014, Editors\nAll rights reserved. No part of this publication should be reproduced, stored in a retrieval system, or transmitted\nin any form or by any means: electronic, mechanical, photocopying, recording, or otherwise, without the prior\npermission of the Department of Health Research, Ministry of Health & Family Welfare, Govt. of India.\nFirst Edition: 2014"
+    },
+    {
+     "section": "Atul Malhotra, MD University of California, San Diego, USA",
+     "text": "INOSA Guidelines 2014 Expert Group Members\nA Elavarasi, New Delhi\nKamath Sandhya, Mumbai\nRasalkarPavan, New Delhi\nA Muruganathan, Tirupur\nKhatiwadaSaurav, New Delhi\nReddy Harish, New Delhi\nA Shaheer Ahmed, New Delhi\nKohliMikashmi, New Delhi\nRoy DJ, Kolkata\nAbrol Raman, Mohali\nKoulParvaiz, Srinagar\nRoy Prasun, Kolkata\nAgarwal AK, New Delhi\nKumar Atin, New Delhi\nSagar Rajesh, New Delhi\nAgarwal Ashish, New Delhi\nKumar R…"
+    },
+    {
+     "section": "1 Executive Summary",
+     "text": "1.1"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/asthma",
+   "source_id": "icmr_stw_asthma",
+   "title": "ICMR Standard Treatment Workflow: Asthma",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952329_pulmonology_asthma.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "asthma"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "October/ 2019\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) for the Management of ASTHMA",
+     "text": "ICD-10-J45\nClassic symptoms\n• Recurrent/episodic wheezing\n• Breathlessness\n• Cough and/or chest tightness"
+    },
+    {
+     "section": "SYMPTOMS APPROACH TO DIAGNOSIS",
+     "text": "• Clinical assessment is the\nmainstay\n• Airway obstruction, and\nbronchodilator\nreversibility, on\nspirometry (if available)\nmay support diagnosis\n• Refer patients for further\nwork-up if diagnosis is in\ndoubt"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "icmr/stw/copd",
+   "source_id": "icmr_stw_copd",
+   "title": "ICMR Standard Treatment Workflow: Chronic obstructive pulmonary disease",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952329_pulmonology_chronic_obstructive_pulmonary_disease.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "copd"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "October/ 2019\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) for the Management of CHRONIC OBSTRUCTIVE PULMONARY DISEASE",
+     "text": "ICD-10-J44.9"
+    },
+    {
+     "section": "TRY AND RULE OUT",
+     "text": "Symptoms – chronic\ncough, progressively\nworsening breathlessness\nOther obstructive airway\ndisorders – Refer Asthma STW\n(Table 1) for features that favour\nCOPD over asthma\nRisk factors – tobacco\nsmoking, use of solid fuels for\ncooking, occupational\nexposures, Age - >35 years\nPulmonary tuberculosis – sputum\nAFB examination in case of"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "medlineplus/topic/airpollution",
    "source_id": "medlineplus_topic_airpollution",
    "title": "Air Pollution",
@@ -2427,14 +2555,14 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 60,
- "emergency_relevant_sources": 13,
+ "source_count": 63,
+ "emergency_relevant_sources": 14,
  "geographies": [
   "global",
   "india",
   "united_states"
  ],
- "india_specific_sources": 2,
+ "india_specific_sources": 5,
  "conditions": [
   "copd",
   "asthma",
@@ -2449,7 +2577,6 @@
    "diet_nutrition",
    "genetics_family_history",
    "health_equity",
-   "monitoring_follow_up",
    "older_adults",
    "physical_activity",
    "pregnancy",
@@ -2468,15 +2595,12 @@
    "diet_nutrition",
    "genetics_family_history",
    "health_equity",
-   "monitoring_follow_up",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
    "research_clinical_trials",
    "risk_assessment_tools",
-   "screening",
    "sex_specific",
    "sleep_stress",
    "summary_key_points",
@@ -2522,7 +2646,6 @@
    "genetics_family_history",
    "global_guidance",
    "health_equity",
-   "india_specific_evidence",
    "monitoring_follow_up",
    "older_adults",
    "physical_activity",
@@ -2581,6 +2704,7 @@
   "Automatic conflict notes are shown at answer time when cited sources give different figures for a similar statement (answer.evidence_notes); they are not resolved automatically."
  ],
  "questions_for_reviewer": [
+  "Phase 18: sources marked audience 'clinician' (ICMR Standard Treatment Workflows) are withheld from patient-facing retrieval. Confirm they should stay clinician-only, or name sections safe for patients.",
   "Is each passage accurate and current for general (non-personalised) health education in India?",
   "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice and needs a visible note?",
   "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",

@@ -27,6 +27,7 @@
 <!-- sources: risk_models -->
 | Source | Organisation | Date | Type | Geography | Population | Licence status | Acquisition |
 |---|---|---|---|---|---|---|---|
+| [Performance of the pooled cohort equation in South Asians: insights from a large integrated healthcare delivery system](https://pmc.ncbi.nlm.nih.gov/articles/PMC9789536/) | BMC cardiovascular disorders | 2022-12 | observational_study | south_asia, united_states | adults | cc_by | acquired |
 | [2013 ACC/AHA guideline on the assessment of cardiovascular risk: a report of the American College of Cardiology/American Heart Association Task Force on Practice Guidelines](https://pubmed.ncbi.nlm.nih.gov/24222018/) | Circulation | 2014-06-24 | clinical_practice_guideline | united_states | adults | metadata_only | metadata_only |
 | [Development and Validation of the American Heart Association's PREVENT Equations](https://pubmed.ncbi.nlm.nih.gov/37947085/) | Circulation | 2024-02-06 | risk_model_development_validation | united_states | adults | blocked_licence | metadata_only |
 | [General cardiovascular risk profile for use in primary care: the Framingham Heart Study](https://pubmed.ncbi.nlm.nih.gov/18212285/) | Circulation | 2008-02-12 | risk_model_development_validation | united_states | adults | metadata_only | metadata_only |

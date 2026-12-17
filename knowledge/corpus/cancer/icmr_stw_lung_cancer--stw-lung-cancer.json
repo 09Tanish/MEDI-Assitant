@@ -1,0 +1,99 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "icmr/stw/lung_cancer",
+  "extra": {
+   "audience": "clinician",
+   "content_kind": "verbatim_permitted_reuse",
+   "final_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568902_lung_cancer.pdf",
+   "flagged_sections": [],
+   "geography": [
+    "india"
+   ],
+   "guideline_series": "icmr_stw_lung_cancer",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "population": [
+    "adults"
+   ],
+   "retrieval_date": "2026-12-17",
+   "source_id": "icmr_stw_lung_cancer",
+   "source_sha256": "e4d1108a7c5aeef5e9bb2e07cedff1291f2597ae946fd325f377755201d312e0",
+   "topics": [
+    "lung_cancer"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+  "organization": "Indian Council of Medical Research (ICMR)",
+  "publication_date": null,
+  "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568902_lung_cancer.pdf",
+  "title": "ICMR Standard Treatment Workflow: Lung cancer"
+ },
+ "sections": [
+  {
+   "heading": null,
+   "page": 1,
+   "text": "July/ 2020\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+  },
+  {
+   "heading": "Standard Treatment Workflow (STW) LUNG CANCER",
+   "page": 1,
+   "text": "ICD-10-C34.90"
+  },
+  {
+   "heading": "IMPORTANT ASSESSMENT PARAMETERS PRESENTATION INITIAL EVALUATION",
+   "page": 1,
+   "text": "Pulmonary\nClinical examination:\n• Cough\n• Chest pain\nfunction\nCXR\n• Palpable lymph nodes\n• Chest wall tenderness\n• Hemoptysis\n• Hoarseness\nSputum cytology\n• Skeletal tenderness\nAge and\ncomorbidities\n• Pleural effusion\n• Breathlessness\n• Non resolving pneumonia"
+  },
+  {
+   "heading": "WHEN TO SUSPECT",
+   "page": 1,
+   "text": "Performance\nPulmonary reserve:\n• Effort tolerance\n• Walk test\n• Pulmonary\nfunction tests (PFT)\nstatus\n• Mass lesion\n• Symptoms persist even\nafter treating pneumonia"
+  },
+  {
+   "heading": "ADVANCED DISEASE DIAGNOSTIC CONFIRMATON",
+   "page": 1,
+   "text": "• Pleural fluid cytology\n• Pleural biopsy (image guidance if available)\n• Cervical lymph node aspiration cytology / biopsy"
+  },
+  {
+   "heading": "LIMITED DISEASE",
+   "page": 1,
+   "text": "• CECT thorax and upper abdomen\n• Obtain tissue for diagnosis\npercutaneously by image guidance or\nby bronchoscopy\nAll lung shadows are not tuberculosis ! Obtain diagnostic investigations before starting empirical ATT !"
+  },
+  {
+   "heading": "NON SMALL CELL LUNG CARCINOMA SMALL CELL LUNG CARCINOMA PATHOLOGY ASSESSMENT",
+   "page": 1,
+   "text": "Do CECT thorax and abdomen\n• Non metastatic disease T1-4, N 0 -3, M 0\nDo CECT thorax and abdomen\n• Non metastatic disease: T1-4, N 0 -3\n• Metastatic work up: PET CT and MRI brain\n• Metastatic disease: Any T, any N, M1\n• Metastatic work up: PET CT &\nMRI brain\n• Consider surgery for T1-2, N 0\n• Concurrent CT + RT\n• Metastatic disease Any T, any N, M1\n• Symptomatic & supportive care\n• Refer to oncology centre\n• Palliative chemotherapy (platinum doublet\nin fit patients, single agent chemotherapy\nfor PS 2)\n• Oral TKI if target mutation detected\n• Immunotherapy may be an option in\nsome patients\n• Prophylactic cranial irradiation\n• Symptomatic & supportive care\n• Palliative chemotherapy\ncarboplatin + etoposide\nBiopsy/ cell block/ smear\n• Histopathology\nadenocarcinoma, squamous\ncarcinoma, poorly differentiated\ncarcinoma, small cell carcinoma\n• Immunohistochemistry\nTTF 1, p4 0 , synaptophysin/\nchromogranin\n• Preserve tissue for molecular\nanalysis\nMolecular tests for\nadenocarcinoma: EGFR, ALK,\nROS-1"
+  },
+  {
+   "heading": "MANAGEMENT OF NSCLC METASTATIC WORKUP* PET-CT SCAN AND MRI BRAIN",
+   "page": 1,
+   "text": "Early localized : T1-3, N 0 -2\nLocoregionally advanced : T4, N3\nMetastatic disease. any T, any N, M1\nOther visceral\nConcurrent CT+ RT\nBrain/ symptomatic\nbone metastases\nmetastases\nEBUS/ EUS ± mediastinoscopy\nUnfit or patient\nrefuses surgery"
+  },
+  {
+   "heading": "SBRT/ RFA",
+   "page": 1,
+   "text": "Histology\nPallative radiation;\nBisphosphonates for bone\nT1-2, N 0 -2\n<N2\nN2\nN3\nmetastases\nNon- Squamous\nSquamous carcinoma\nLung resection- lobectomy\nNACT\nwith SMLND\nDriver mutation test\nEGFR/ ALK testing/ ROS-1/ NGS Platform\nMutation +ve\nMutation -ve"
+  },
+  {
+   "heading": "EGFR/ ALK",
+   "page": 1,
+   "text": "EGFR +ve\nALK +ve/\nROS-1\n-ve/ ROS-1\nPlatinum doublet\nOral TKI or\nplatinum doublet\nchemotherapy\nchemotherapy or\nchemoimmunotherapy\nIf operated without\nNACT Stage II and III A,\nT>4 cm:\n• Adjuvant RT for positive\ncut margins & pN 2\n• Adjuvant chemotherapy\n• Consider Osimertitinib if\nEGFR mutation+\nOral TKI\nPlatinum doublet\nOral TKI\nchemotherapy or\nchemoimmunotherapy"
+  },
+  {
+   "heading": "PALLIATIVE CARE",
+   "page": 1,
+   "text": "• Chemotherapy doublet:\n• Carboplatin or cisplatin with pemetrexed or paclitaxel or gemcitabine or\netoposide\n• EGFR mutation positive: gefitinib, afatinib, osimertinib, erlotinib, dacomitinib\n• Immune checkpoint inhibitors: nivolumab, atezolizumab,\npembrolizumab, ipilimumab"
+  },
+  {
+   "heading": "AVAILABLE TREATMENT OPTIONS",
+   "page": 1,
+   "text": "• Radiotherapy\n• Pain management\n• Opioids: morphine, tramadol, oxycodone\n• Paracetamol, nonsteroidal anti-inflammatory drugs\n• Cough suppressants\n• Treatment of chronic obstructive pulmonary disease\n• Treatment of anemia, anorexia, electrolyte abnormalities"
+  },
+  {
+   "heading": "KEEP A HIGH THRESHOLD FOR INVASIVE PROCEDURES.",
+   "page": 1,
+   "text": "This STW has been prepared by national experts of India with feasibility considerations for various levels of healthcare system in the country. These broad guidelines are advisory, and\nare based on expert opinions and available scientific evidence. There may be variations in the management of an individual patient based on his/her specific condition, as decided by\nthe treating physician. There will be no indemnity for direct or indirect consequences. Kindly visit the website of DHR for more information: ( stw.icmr.org.in ) for more information.\n© Department of Health Research, Ministry of Health & Family Welfare, Government of India."
+  }
+ ]
+}

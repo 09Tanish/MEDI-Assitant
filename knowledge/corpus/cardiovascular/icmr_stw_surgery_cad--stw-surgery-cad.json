@@ -1,0 +1,119 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "icmr/stw/surgery_cad",
+  "extra": {
+   "audience": "clinician",
+   "content_kind": "verbatim_permitted_reuse",
+   "final_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726643576_5_surgery_for_cad.pdf",
+   "flagged_sections": [],
+   "geography": [
+    "india"
+   ],
+   "guideline_series": "icmr_stw_surgery_cad",
+   "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
+   "population": [
+    "adults"
+   ],
+   "retrieval_date": "2026-12-17",
+   "source_id": "icmr_stw_surgery_cad",
+   "source_sha256": "f7998f201ceb0f3e344aafd42ce47b979919db1172e6bfec952d57a80fe6a94c",
+   "topics": [
+    "coronary_artery_disease"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+  "organization": "Indian Council of Medical Research (ICMR)",
+  "publication_date": null,
+  "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726643576_5_surgery_for_cad.pdf",
+  "title": "ICMR Standard Treatment Workflow: Surgery for coronary artery disease"
+ },
+ "sections": [
+  {
+   "heading": null,
+   "page": 1,
+   "text": "July/ 2024\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+  },
+  {
+   "heading": "Standard Treatment Workflow (STW) SURGICAL MANAGEMENT OF CORONARY ARTERY DISEASE",
+   "page": 1,
+   "text": "ICD-10-I25.10"
+  },
+  {
+   "heading": "HEART TEAM APPROACH PREOPERATIVE ASSESSMENT PRE OPERATIVE REQUISITES",
+   "page": 1,
+   "text": "• ECG\n• Echocardiography\nDecision to operate is a joint decision of the\nheart team consisting of a Cardiac Surgeon,\nInterventional Cardiologist, attending\nCardiologist or primary physician and the\npatient\n• + Stress testing"
+  },
+  {
+   "heading": "CONSIDER DEFINITIVE SURVIVAL BENEFITS OF",
+   "page": 1,
+   "text": "• Catheter coronary"
+  },
+  {
+   "heading": "CABG BEFORE MAKING A FINAL DECISION*",
+   "page": 1,
+   "text": "angiography\nThis approach is based on:\n• + Viability assessment\nFor the medical\nmanagement of\nAcute Coronary\nSyndrome,\nChronic Stable\nangina please\nrefer to\nrespective STWs\n• Evaluation for conduits"
+  },
+  {
+   "heading": "EVALUATION FOR CO-MORBIDITIES",
+   "page": 1,
+   "text": "• Medical conditions such as\ndiabetes, hypertension, obesity\n• Carotid Doppler if age > 60 yrs,\nh/o TIA/stroke\n• Neurological evaluation\n• USG for renal arteries, abdominal\naorta and ilio femoral arteries in\nclinically relevant cases\n• Pulmonary function tests\n• RFT/LFT, lipid profile, TSH\n• Screening for viral and bacterial\ninfections\n• Clinical presentation of the patient\n• Morphology and extent of coronary artery\nlesions\n• Condition of the left ventricle, its ejection\nfraction, associated mitral regurgitation,\nand left ventricular aneurysm\n• Associated comorbidities"
+  },
+  {
+   "heading": "PRE-OPERATIVE MEDICATION",
+   "page": 1,
+   "text": "Before elective surgery, discontinue Aspirin 48 hours and other\nAngiotensin-converting\nanti-platelet drugs at least 5 days before surgery. Add LMW\nheparin in high thrombogenic conditions like atrial fibrillation,\nenzyme inhibitors and\nsimilar drugs might be\ndiscontinued 1–2 days prior\nrecent coronary/renal stenting, prosthetic heart valve in-situ,\nBeta-blockers\nshould not be\ndiscontinued to\navoid acute ischemia\nStatins should be\ncontinued till day of\nsurgery or initiated if\nnot previously started\nto surgery\nlimb ischaemia, and left ventricular clot"
+  },
+  {
+   "heading": "CABG IN NSTE-ACS CABG IN STEMI (ACUTE) CABG IN EVOLVED STEMI (DELAYED)",
+   "page": 1,
+   "text": "Indications for CABG\nCABG is preferred over PCI in\nleft main disease, multivessel\nCAD and diabetics\nChoice of procedure depends\nupon Coronary artery anatomy,\nLeft ventricular function, and\nmyocardial viability\nTiming : After medical\nstabilization, and or IABP\nsupport followed by early CABG\nIndications for CABG\n∙ CABG is preferred over PCI in left main disease,\nmultivessel CAD, and diabetics\n• Mechanical complications (Emergency surgery)\n• Coronary anatomy unsuitable for PCI/failed PCI\nTiming : Preferably should wait for one week, until and\nunless there is hemodynamic instability refractory to\nmedical management/ IABP, or if patient develops\nmechanical complications of MI\nChronic stable angina\nElective\nPerformance of early CABG (< 48 hrs), even in higher-risk patients"
+  },
+  {
+   "heading": "TIMING OF CABG NSTE-ACS",
+   "page": 1,
+   "text": "STEMI\nIn the absence of persistent pain or haemodynamic instability, surgery should be\nperformed after 7 days"
+  },
+  {
+   "heading": "REVASCULARIZATION IN CAD PATIENTS WITH HEART FAILURE",
+   "page": 1,
+   "text": "∙ CABG is preferred over PCI in patients with congestive heart failure\n∙ Prior myocardial viability assessment is mandatory\n∙ Surgical ventricular restoration is the procedure of choice in patients with left ventricular aneurysm and concomitant CABG with\nor without mitral valve repair"
+  },
+  {
+   "heading": "CORONARY ARTERY BYPASS GRAFTING DEFINITIVE SURVIVAL BENEFIT OF CABG *",
+   "page": 1,
+   "text": "(in the following subsets)\nOn-pump CABG\n(With Cardiopulmonary bypass)\nOff-pump CABG\n(beating heart surgery without CPB)"
+  },
+  {
+   "heading": "CONDUITS USED",
+   "page": 1,
+   "text": "• LIMA to LAD is the standard of care and has proven survival benefit.\nIf LIMA is unsuitable, RIMA should be used\nAdditional conduits\n• Left main stenosis greater than 50%\n• Three vessel disease with diabetes/LV dysfunction\n• Two vessel disease with critical proximal LAD disease\n• Two vessel disease without proximal LAD disease\n(with severe ischemic burden)\n• Single vessel disease with critical proximal/ostial LAD\ndisease\n• Saphenous vein"
+  },
+  {
+   "heading": "RIMA",
+   "page": 1,
+   "text": "• Radial artery"
+  },
+  {
+   "heading": "LONG-TERM GOAL RISK REDUCTION/THERAPY POSTOPERATIVE COMPLICATIONS",
+   "page": 1,
+   "text": "Single-antiplatelet - Aspirin 75 to 325mg/day, indefinitely\n• Bleeding\nAntiplatelets (unless\ncontraindicated or not tolerated)\nDual Antiplatelets (unless\ncontraindiacated or not tolerated)\n• Peri-operative MI\n• Sternal\nwound\ninfection\nAspirin plus Clopidogrel/Ticagrelor (for one year for OPCAB\npatients, 6 months for on-pump CABG patients operated\nduring acute coronary syndrome). Thereafter, single\nantiplatelet agent indefinitely\n• Rhythm disorders\nBeta Blockers\nIndefinitely for all patients\n• Stroke\nACE inhibitors/ARB/ARNI\n• Conduit\nharvest site\ninfection\n• Acute kidney injury\nIndefinitely for post-MI and CHF, diabetes, hypertension,\nchronic kidney disease, left ventricular systolic dysfunction,\nand peripheral vascular disease\n• Urinary tract\ninfection\n• Post-pericardiotomy\nsyndrome\nLipid Level Reduction\nDiet, Exercise, lipid-lowering agents (statins). Target low\ndensity lipoprotein < 70 mg/dl\n• Pulmonary\ninfection\n• Pericardial collection\nDiabetes\nHemoglobin A1c <7%\n• Septicaemia\n• Pneumothorax\nControl of Hypertension\nBlood pressure (mm Hg) < 140/85 for most patients,\n< 130/85 for CHF or renal failure, < 130/80 for diabetes\nSmoking\nComplete cessation\nPhysical Activity\n30 min (5 times per week)\nWeight management\nBMI between 18.5 and 24.9"
+  },
+  {
+   "heading": "ABBREVATIONS",
+   "page": 1,
+   "text": "OPCAB: Off-Pump Coronary Artery Bypass\nSurgery\nPCI: Percutaneous coronary intervention\nRIMA: Right Internal Mammary Artery\nSTEMI: St Elevation Myocardial Infarction\nCHF: Congestive Heart Failure\nCPB: Cardiopulmonary Bypass\nECG: Electrocardiogram\nLAD: Left Anterior Descending Artery\nLIMA: Left Internal Mammary Artery"
+  },
+  {
+   "heading": "MI",
+   "page": 1,
+   "text": "Myocardial Infarction\nACS: Acute Coronary Syndrome\nARB: Angiotensin Receptor Blockers\nARNI: Angiotensin Receptor Neprilysin Inhibitor\nBMI: Body Mass Index\nCABG: Coronary Artery Bypass Graft\nCAD: Coronary Artery Disease"
+  },
+  {
+   "heading": "KEEP A HIGH THRESHOLD FOR INVASIVE PROCEDURES",
+   "page": 1,
+   "text": "This STW has been prepared by national experts of India with feasibility considerations for various levels of healthcare system in the country. These broad guidelines are advisory, and are based on expert\nopinions and available scientific evidence. There may be variations in the management of an individual patient based on his/her specific condition, as decided by the treating physician. There will be no\nindemnity for direct or indirect consequences. Kindly visit the website of ICMR for more information: ( icmr.gov.in ) for more information. ©Indian Council of Medical Research, Ministry of Health & Family\nWelfare, Government of India."
+  }
+ ]
+}

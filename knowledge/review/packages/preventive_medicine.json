@@ -267,6 +267,49 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "icmr/stw/alcohol_use_disorders",
+   "source_id": "icmr_stw_alcohol_use_disorders",
+   "title": "ICMR Standard Treatment Workflow: Alcohol use disorders",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952335_psychiatry_alcohol_use_disorders.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "alcohol"
+   ],
+   "limitations": [
+    "Clinician-facing one-page flowchart: advisory national expert workflow, not patient-education text.",
+    "Contains medicine names and doses; PreventVital never relays doses (safety layer).",
+    "Flowchart boxes can be extracted in an order that mixes adjacent boxes."
+   ],
+   "clinical_applicability": "Indian public-health-system levels (PHC/CHC, district hospital, tertiary); clinician-facing.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "October/ 2019\nDepartment of Health Research\nMinistry of Health and Family Welfare, Government of India"
+    },
+    {
+     "section": "Standard Treatment Workflow (STW) for the Management of ALCOHOL USE DISORDERS",
+     "text": "ICD10-F10"
+    },
+    {
+     "section": "for screening)",
+     "text": "H/ o head injury\nAppearing under\ninfluence of alcohol\nH/ o impaired\nsocial,\noccupational\nfunctioning"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "medlineplus/topic/alcohol",
    "source_id": "medlineplus_topic_alcohol",
    "title": "Alcohol",
@@ -1836,6 +1879,116 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "nhm/nhm_npncd_mo_training",
+   "source_id": "nhm_npncd_mo_training",
+   "title": "National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD): Training Module for Medical Officers",
+   "organization": "National Health Mission (NHM), Ministry of Health and Family Welfare",
+   "url": "https://nhm.gov.in/New-Update-2025-26/Whats-new/NCD-Medical-Officers.pdf",
+   "publication_date": "2025-11",
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (NHM website terms). Credit: NP-NCD, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "hypertension",
+    "type_2_diabetes",
+    "breast_cancer",
+    "cervical_cancer",
+    "oral_cancer",
+    "stroke",
+    "heart_attack",
+    "masld",
+    "copd",
+    "asthma",
+    "chronic_kidney_disease",
+    "ncd"
+   ],
+   "limitations": [
+    "Programme manual; clinical content summarises national guidance and may lag specialty guidelines.",
+    "Publication month taken from the PDF's creation date (2025-11); the document prints no edition date [SPEC]."
+   ],
+   "clinical_applicability": "Indian NP-NCD programme: population-based screening (30+ years), referral, follow-up, Ayushman Arogya Mandir service delivery.",
+   "emergency_relevant": true,
+   "flagged_sections": [
+    "5.5 Management of STEMI"
+   ],
+   "passages": [
+    {
+     "section": null,
+     "text": "၇वाშय एवं\nपᅀरवार क၁याण मंत्रालय\nMINISTRY OF"
+    },
+    {
+     "section": "ICMR-INDIAB",
+     "text": "Indian Council of Medical Research–INdia DIABetes\nIDDM\nInsulin-Dependent Diabetes Mellitus\nIEC\nInformation, Education & Communication\nIGT\nImpaired Glucose Tolerance\nIHCI\nIndia Hypertension Control Initiative\nIPC\nInterpersonal Communication\nKT\nKidney transplant\nLEEP\nLoop Electro Surgical Excision Procedure\nMC\nMedical College\nMI\nMyocardial Infarction\nMO\nMedical Officer\nMoHFW\nMinistry of Health & Family Welfare\nNAFL\nNon…"
+    },
+    {
+     "section": "NPCB&VI",
+     "text": "National Programme for Control of Blindness and Visual\nImpairment\nNPCC\nNational Programme Coordination Committee"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nhm/nhm_npncd_pm_training",
+   "source_id": "nhm_npncd_pm_training",
+   "title": "National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD): Training Module for Programme Managers",
+   "organization": "National Health Mission (NHM), Ministry of Health and Family Welfare",
+   "url": "https://nhm.gov.in/New-Update-2025-26/Whats-new/Training-Modules-NCDs.pdf",
+   "publication_date": "2025-11",
+   "retrieval_date": "2026-12-17",
+   "licence": "Reproduction permitted with acknowledgement (NHM website terms). Credit: NP-NCD, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "hypertension",
+    "type_2_diabetes",
+    "breast_cancer",
+    "cervical_cancer",
+    "oral_cancer",
+    "stroke",
+    "heart_attack",
+    "masld",
+    "copd",
+    "asthma",
+    "chronic_kidney_disease",
+    "ncd"
+   ],
+   "limitations": [
+    "Programme manual; clinical content summarises national guidance and may lag specialty guidelines.",
+    "Publication month taken from the PDF's creation date (2025-11); the document prints no edition date [SPEC]."
+   ],
+   "clinical_applicability": "Indian NP-NCD programme: population-based screening (30+ years), referral, follow-up, Ayushman Arogya Mandir service delivery.",
+   "emergency_relevant": true,
+   "flagged_sections": [
+    "2.6.3 Management for STEMI 16"
+   ],
+   "passages": [
+    {
+     "section": null,
+     "text": "၇वाშय एवं\nपᅀरवार क၁याण मंत्रालय\nMINISTRY OF\nHEALTH AND\nFAMILY WELFARE"
+    },
+    {
+     "section": "TABLE OF CONTENTS",
+     "text": "Abbreviations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n1\nModule 1: Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n7\nModule 2: Risk Factors for common NCDs with Screening & Diagnostic criteria . . 15\nModule 3: Health Promotion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41\nChapter 3.1 Health Communication . . . . . .…"
+    },
+    {
+     "section": "ABBREVIATIONS AAM",
+     "text": "Ayushman Arogya Mandir"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc10328822",
    "source_id": "pubmed_35945426",
    "title": "The India Hypertension Control Initiative-early outcomes in 26 districts across five states of India, 2018-2020",
@@ -2268,6 +2421,95 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc4538761",
+   "source_id": "pubmed_26278072",
+   "title": "Global burden of disease due to smokeless tobacco consumption in adults: analysis of data from 113 countries",
+   "organization": "BMC medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4538761/",
+   "publication_date": "2015-08",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global",
+    "india"
+   ],
+   "topics": [
+    "tobacco",
+    "smokeless_tobacco"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Global burden of disease attributable to smokeless tobacco.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Smokeless tobacco is consumed in most countries in the world. In view of its widespread use and increasing awareness of the associated risks, there is a need for a detailed assessment of its impact on health. We present the first global estimates of the burden of disease due to consumption of smokeless tobacco by adults.\nMethods: The burden attributable to smokeless tobacco use in adults was estimated as …"
+    },
+    {
+     "section": "Background",
+     "text": "Smokeless tobacco (SLT) consists of a number of products containing tobacco, which are consumed—without burning—through the mouth or nose [ ]. A diverse range of SLT products are available worldwide, varying in their composition, methods of preparation and consumption, and associated health risks (Table 1) [ ]. Its use is most prevalent in South and South-East Asia where one-third of tobacco is consumed in smokeless …"
+    },
+    {
+     "section": "Methods",
+     "text": "We used the comparative risk assessment method, which evaluates changes in population health (burden of disease) that result from modifying a population’s exposure to a risk factor [ , ]. For this, we used 2010 datasets, which provided the most recent global estimates of burden of disease [ ]. The estimates were calculated for individual countries and then grouped into 14 World Health Organization (WHO) sub-regions (…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc5614917",
+   "source_id": "pubmed_29018793",
+   "title": "The Risk of Hypertension and Other Chronic Diseases: Comparing Smokeless Tobacco with Smoking",
+   "organization": "Frontiers in public health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5614917/",
+   "publication_date": "2017",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "tobacco",
+    "smokeless_tobacco",
+    "hypertension"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Hypertension and chronic disease risk with smokeless tobacco vs smoking.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: In the past, studies have compared smokeless tobacco and non-tobacco users for the risk of various chronic diseases. The differences in the risk of chronic diseases between smokeless tobacco user and smokers have not been explored. The objective of this study is to estimate the risk of chronic diseases among smokeless tobacco users compared to smokers.\nMethods: The data were used from the Study on Global …"
+    },
+    {
+     "section": "Introduction",
+     "text": "The cardiovascular disease (CVD) is a leading cause of death in India ( , ). Hypertension is the major risk factor for CVDs and diabetes mellitus ( ). Smoking is known for influencing hypertension and chronic diseases, resulting in premature mortality ( , ). There are a lot of chemical in both types of tobacco. Nicotine is common in both, known to increased blood pressure levels ( ). The maximal level of nicotine is …"
+    },
+    {
+     "section": "Materials and Methods / Data Source",
+     "text": "The data were used from the Study on Global Ageing and Adult Health (SAGE) Wave1, conducted in 2007–2008 in India. A multistage, stratified, random cluster sampling design was used. The data were collected from six states—Assam, Karnataka, Maharashtra, Rajasthan, Uttar Pradesh, and West Bengal. The same primary sampling units (PSUs) and households covered in the World Health Survey (WHS-2003) comprised the baseline s…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc5720596",
    "source_id": "pubmed_29150201",
    "title": "Nations within a nation: variations in epidemiological transition across the states of India, 1990-2016 in the Global Burden of Disease Study",
@@ -2657,6 +2899,51 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc9789536",
+   "source_id": "pubmed_36564709",
+   "title": "Performance of the pooled cohort equation in South Asians: insights from a large integrated healthcare delivery system",
+   "organization": "BMC cardiovascular disorders",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9789536/",
+   "publication_date": "2022-12",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "south_asia",
+    "united_states"
+   ],
+   "topics": [
+    "risk_assessment",
+    "south_asian",
+    "coronary_artery_disease"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Performance of the pooled cohort equations in South Asians (research only; no calculator is activated).",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "South Asian ethnicity is associated with increased atherosclerotic cardiovascular disease (ASCVD) risk and has been identified as a “risk enhancer” in the 2018 American College of Cardiology/American Heart Association Guidelines. Risk estimation and statin eligibility in South Asians is not well understood; we studied the accuracy of 10-years ASCVD risk prediction by the pooled cohort equation (PCE), based on statin …"
+    },
+    {
+     "section": "Background",
+     "text": "South Asians (originating from India, Pakistan, Bangladesh, Nepal, Sri Lanka, Bhutan and the Maldives) make up one quarter of the world’s population and disproportionately account for more than half of the cardiovascular disease burden worldwide [ ]. South Asians are at a heightened risk for premature atherosclerosis, with increased hospitalizations and deaths due to atherosclerotic cardiovascular disease (ASCVD) [ ]…"
+    },
+    {
+     "section": "Methods / Study sample",
+     "text": "The source population was from KPNC, an integrated health care delivery system currently providing comprehensive care for > 4.5 million members throughout Northern and Central California. The KPNC membership is highly representative of the local surrounding and statewide population with regards to age, gender, race/ethnicity and socioeconomic status [ ].\nWe conducted a retrospective cohort study of KPNC members ident…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc9941485",
    "source_id": "pubmed_36805018",
    "title": "Socioeconomic inequality in awareness, treatment and control of diabetes among adults in India: Evidence from National Family Health Survey of India (NFHS), 2019-2021",
@@ -2857,8 +3144,8 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 70,
- "emergency_relevant_sources": 1,
+ "source_count": 76,
+ "emergency_relevant_sources": 3,
  "geographies": [
   "global",
   "india",
@@ -2866,7 +3153,7 @@
   "sri_lanka",
   "united_states"
  ],
- "india_specific_sources": 19,
+ "india_specific_sources": 23,
  "conditions": [
   "tuberculosis"
  ],
@@ -2911,6 +3198,7 @@
   "Automatic conflict notes are shown at answer time when cited sources give different figures for a similar statement (answer.evidence_notes); they are not resolved automatically."
  ],
  "questions_for_reviewer": [
+  "Phase 18: sources marked audience 'clinician' (ICMR Standard Treatment Workflows) are withheld from patient-facing retrieval. Confirm they should stay clinician-only, or name sections safe for patients.",
   "Is each passage accurate and current for general (non-personalised) health education in India?",
   "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice and needs a visible note?",
   "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",

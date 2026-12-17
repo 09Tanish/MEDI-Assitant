@@ -565,6 +565,94 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc11581478",
+   "source_id": "pubmed_39388184",
+   "title": "Public Awareness of Automated External Defibrillator Locations",
+   "organization": "JAMA network open",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581478/",
+   "publication_date": "2024-10",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "aed"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Public awareness of automated external defibrillator locations.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "This cross-sectional study examines survey data from a 4-day nationwide telephone survey in Taiwan about awareness of and willingness to use automated external defibrillators."
+    },
+    {
+     "section": "Introduction",
+     "text": "Timely defibrillation on patients with shockable rhythm during out-of-hospital cardiac arrest significantly increases chances of survival. Despite extensive implementation and educational promotion of automated external defibrillators (AEDs), various studies worldwide still indicate a low rate of public access defibrillation (PAD). A 2013 nationwide survey in Taiwan revealed that although 86.6% of respondents were wi…"
+    },
+    {
+     "section": "Methods",
+     "text": "This cross-sectional, nationwide survey study was conducted by a professional polling agency via telephone and cellphone surveys from April 21 to 24, 2021. Respondents were chosen through stratified random sampling and random-digit dialing. Respondents were asked for their consent. They were told, “We would like to explain and seek your consent: You are free to choose whether or not to participate in this interview.”…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc11651587",
+   "source_id": "pubmed_39689069",
+   "title": "The evidence supporting AHA guidelines on adult cardiopulmonary resuscitation (CPR)",
+   "organization": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11651587/",
+   "publication_date": "2024",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "cpr"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Level of evidence behind AHA adult CPR guideline recommendations.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Guidelines for the management of cardiac arrest play a crucial role in guiding clinical decisions and care. We examined the strength and quality of evidence underlying these recommendations in order to elucidate strengths and gaps in knowledge.\nMethods: Using the 2020 American Heart Association (AHA) Guidelines for Adult CPR, we subdivided all recommendations into advanced life support (ALS), basic life s…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Cardiac arrest impacts 400,000 Europeans and 350,000 Americans annually, of which 90% succumb [ ]. The International Liaison Committee on Resuscitation (ILCOR) issues evidence-based treatment recommendations for all aspects of cardiopulmonary resuscitation. Every five years, ILCOR releases updated summaries of science and treatment recommendations on cardiopulmonary resuscitation (CPR) and emergency cardiovascular ca…"
+    },
+    {
+     "section": "Methods",
+     "text": "Data were gathered from the American Heart Association’s (AHA) Guidelines for CPR and Emergency Cardiovascular Care 2020, Part 3 Adult CPR [ ]. All individual recommendations issued in 2020 were inclusively collected and assigned to specific categories corresponding to the topic area. The categories encompassed the following domains: Accidental hypothermia, Adjuncts to CPR, Airway management, Amiodoarone or lidocaine…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc12369094",
    "source_id": "pubmed_40836238",
    "title": "A retrospective cohort study on impact of Covid-19 outbreak on out-of-hospital cardiac arrest (OHCA) in Telangana, India: mortality trends, contributing factors, and research imperatives",
@@ -786,6 +874,54 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc5556354",
+   "source_id": "pubmed_28810874",
+   "title": "Sudden cardiac death: focus on the genetics of channelopathies and cardiomyopathies",
+   "organization": "Journal of biomedical science",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5556354/",
+   "publication_date": "2017-08",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "inherited_arrhythmia",
+    "cardiomyopathy",
+    "sudden_cardiac_death"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Genetics of channelopathies and cardiomyopathies that cause sudden cardiac death.",
+   "emergency_relevant": true,
+   "flagged_sections": [
+    "Cardiomyopathies / Dilated cardiomyopathy"
+   ],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Sudden cardiac death (SCD) describes a natural and unexpected death from cardiac causes occurring within a short period of time (generally within 1 h of symptom onset) in the absence of any other potentially lethal condition. Most SCD-related diseases have a genetic basis; in particular congenital cardiac channelopathies and cardiomyopathies have been described as leading causes of SCD. Congenital cardiac channelopat…"
+    },
+    {
+     "section": "Background",
+     "text": "Sudden death (SD) is defined by clinicians as a natural and unexpected death that occurs within a short period of time (generally less than 1 h from the onset of acute symptoms) in an apparently healthy person or in a subject whose disease is not sufficiently severe to predict a fatal outcome. The most challenging point is that post-mortem examination often fails to demonstrate an adequate cause of death [ ]. Indeed,…"
+    },
+    {
+     "section": "Congenital cardiac channelopathies",
+     "text": "At the cardiac level, the perfect interplay between sodium, calcium, and potassium ions results in a heartbeat. Specific ion channels allow these ions to cross the myocardial membrane. Mutations in genes encoding these specific channels or associated proteins may impair ionic conduction, leading to channelopathies and life-threatening arrhythmias. As mentioned above, the main cardiac SCD-linked channelopathies are LQ…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc6373936",
    "source_id": "pubmed_30759140",
    "title": "Interventions to improve the quality of bystander cardiopulmonary resuscitation: A systematic review",
@@ -825,6 +961,95 @@
     {
      "section": "Materials and methods / Population, intervention, comparator and outcome question",
      "text": "We conducted a systematic review by using a predetermined protocol and reported it according to the PRISMA (Preferred Reporting Items for Systematic Reviews and Meta-analyses) guidelines [ ]. The Population, Intervention, Comparator, Outcome (PICO) question of our study was: for laypersons who perform bystander CPR either in a real resuscitation situation or in a simulation setting (P), what interventions or methods …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc6517904",
+   "source_id": "pubmed_31022955",
+   "title": "Prevention of Sudden Death Related to Sport: The Science of Basic Life Support-from Theory to Practice",
+   "organization": "Journal of clinical medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6517904/",
+   "publication_date": "2019-04",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "cpr",
+    "aed"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Prevention of sport-related sudden death and basic life support.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "The sudden cardiac arrest (CA) and death of athletes are dramatic and emotionally impacting events for health professionals, family, and society. Although the practice of sport participation improves general health, physical fitness, and quality of life, intense physical exercise can be a trigger for CA and sudden death occasionally in the presence of known or unknown cardiac disorders (mainly hypertrophic cardiomyop…"
+    },
+    {
+     "section": "1. Introduction",
+     "text": "The beneficial role of sports for health has been widely acknowledged; however, sports participation is not without risks, and consequently, the development of safe conditions for athletes should be a major task for practitioners (e.g., coaches, physicians) working with them [ , ]. Sudden death associated with cardiac arrest (CA) represents one of the major challenges for emergency and rehabilitation medicine due to …"
+    },
+    {
+     "section": "2. Methodology",
+     "text": "This review was performed between 1 September 2018 and 31 November 2018 and was conducted in the following databases and according to specific purposes:\nGoogle’s database—search for emblematic cases of sudden death associated with the practice of sport and countries and localities that promote access to strategies of management and prevention of sudden CA in the context of the school. In our view, school settings are…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc7751746",
+   "source_id": "pubmed_33349905",
+   "title": "Sudden cardiac death-update",
+   "organization": "International journal of legal medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7751746/",
+   "publication_date": "2021-03",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "sudden_cardiac_death"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Update on causes and post-mortem investigation of sudden cardiac death.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Sudden cardiac death (SCD) is one of the most common causes of death worldwide with a higher frequency especially in the young. Therefore, SCD is represented frequently in forensic autopsy practice, whereupon pathological findings in the heart can explain acute death. These pathological changes may not only include myocardial infarction, coronary thrombosis, or all forms of myocarditis/endocarditis but also rare dise…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Sudden and unexpected deaths are the most important and common differential diagnosis of death from non-natural causes in forensic medicine. Therefore, these deaths are a considerable part of the sectional material of forensic medicine in developed countries [ ]. Every year, about 350,000 people die suddenly and unexpectedly in Europe and between 300,000 and 400,000 in the USA. Thus, these deaths are as frequent as d…"
+    },
+    {
+     "section": "Definition",
+     "text": "The concept of sudden and unexpected death is not without problems, since the term ‘unexpected’ implies a death occurring out of apparent health or after banal, short-term symptoms of illness. Therefore, knowledge about the state of health of the person concerned is essential for the assessment, but often neither relatives nor treating physicians have such comprehensive knowledge about the person who died. Thus, doct…"
     }
    ],
    "review_status": "pending_review"
@@ -918,6 +1143,50 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc8380367",
+   "source_id": "pubmed_34419126",
+   "title": "A comprehensive description of self-reported health and life satisfaction in cardiac arrest survivors",
+   "organization": "Scandinavian journal of trauma, resuscitation and emergency medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8380367/",
+   "publication_date": "2021-08",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "cardiac_arrest_survivorship"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Self-reported health and life satisfaction in cardiac arrest survivors.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Self-reported health and life satisfaction are considered important outcomes in people surviving cardiac arrest. However, most previous studies have reported limited aspects on health, often based on composite scores, and few studies have focused on life satisfaction. Investigating health aspects with a broad and detailed perspective is important to increase the knowledge of life after cardiac arrest from…"
+    },
+    {
+     "section": "Background",
+     "text": "Cardiac arrest (CA) is a significant health problem worldwide, associated with high risk of mortality [ ]. During the last decades improvements in survival rates are reported [ ], while less is known about the living conditions among the survivors, consequently resulting in poorly developed post-cardiac arrest care [ , ].\nAccording to the WHO, health is a multidimensional concept, defined as a state of complete, phys…"
+    },
+    {
+     "section": "Methods / Study design",
+     "text": "This study had an observational and cross-sectional design. Data for the study was collected from the first patient follow-up after CA in a larger longitudinal study conducted between 2013 and 2018. The study conformed to the principles in the Declaration of Helsinki [ ], and was approved by the regional ethical review board in Linköping, Sweden (No. 2013/235 − 31)."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc8812740",
    "source_id": "pubmed_35107406",
    "title": "Outcomes of audio-instructed and video-instructed dispatcher-assisted cardiopulmonary resuscitation: a systematic review and meta-analysis",
@@ -957,6 +1226,95 @@
     {
      "section": "Methods / Search strategy",
      "text": "In this review, we followed the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) statement guidelines [ ]. The study protocol was not registered. Five online databases (PubMed, Embase, Web of Science, Cochrane Collaboration databases, and Scopus) were searched for papers comparing C-DACPR and V-DACPR. The search was performed with the following terms: “cardiopulmonary resuscitation” OR “CPR…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc8850341",
+   "source_id": "pubmed_35198919",
+   "title": "Gender disparities among adult recipients of layperson bystander cardiopulmonary resuscitation by location of cardiac arrest in Pan-Asian communities: A registry-based study",
+   "organization": "EClinicalMedicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8850341/",
+   "publication_date": "2022-02",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "cpr",
+    "health_equity"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Sex differences in receipt of layperson bystander CPR by location of cardiac arrest.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Bystander cardiopulmonary resuscitation (BCPR) is a critical component of the 'chain of survival' in reducing mortality among out-of-hospital cardiac arrest (OHCA) victims. Inconsistent findings on gender disparities among adult recipients of layperson BCPR have been reported in the literature. We aimed to fill this knowledge gap by investigating the extent of gender disparities in a cross-national settin…"
+    },
+    {
+     "section": null,
+     "text": "Research in contextEvidence before this studyWe searched PubMed without language restrictions for articles published between January 1, 2010, and January 18, 2021, which reported gender disparity and bystander cardiopulmonary resuscitation (CPR) in out-of-hospital cardiac arrest (OHCA). We used terms (\"gender disparit*\") AND (\"bystander CPR\" OR \"bystander cardiopulmonary resuscitation\") AND (\"out-of-hospital cardiac …"
+    },
+    {
+     "section": "Introduction",
+     "text": "Out-of-hospital cardiac arrest (OHCA) is a serious public health problem across the globe. Its mortality remains high, despite efforts in refining treatment strategy, raising community awareness, and developing healthcare policy. Evidence has shown that quick responses and early interventions are vital in caring for OHCA patients. As a key element in the 'chain of survival', bystander cardiopulmonary resuscitation (B…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc9274516",
+   "source_id": "pubmed_35820755",
+   "title": "Differences in self-reported health between cardiac arrest survivors with good cerebral performance and survivors with moderate cerebral disability: a nationwide register study",
+   "organization": "BMJ open",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9274516/",
+   "publication_date": "2022-07",
+   "retrieval_date": "2026-12-17",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "cardiac_arrest",
+    "cardiac_arrest_survivorship"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Self-reported health of cardiac arrest survivors.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Objective: The aim was to compare self-reported health between cardiac arrest survivors with good cerebral performance (CPC 1) and survivors with moderate cerebral disability (CPC 2).\nMethods: This comparative register study was based on nationwide data from the Swedish Register of Cardiopulmonary Resuscitation. The study included 2058 in-hospital and out-of-hospital cardiac arrest survivors with good cerebral perfor…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Cardiac arrest (CA) is a global health problem with poor survival. The survival rate varies across studies and countries but is, according to recent studies, around 20% for in-hospital CA (IHCA) and 10% for out-of-hospital CA (OHCA). CA results rapidly in hypoxic-ischaemic brain damage and the neurological outcome is therefore an important outcome, commonly assessed with the Cerebral Performance Category (CPC) scale.…"
+    },
+    {
+     "section": "Methods / Design",
+     "text": "This comparative registry study was based on data from the Swedish Register of Cardiopulmonary Resuscitation. Overall, the data are the same as was used in a study by Djärv et al that focused on the differences in HRQoL between IHCA and OHCA survivors. However, this study does not include survivors with CPC>2."
     }
    ],
    "review_status": "pending_review"
@@ -1006,8 +1364,8 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 23,
- "emergency_relevant_sources": 23,
+ "source_count": 31,
+ "emergency_relevant_sources": 31,
  "geographies": [
   "global",
   "india",
@@ -1024,7 +1382,6 @@
    "cost_access",
    "diet_nutrition",
    "how_it_develops",
-   "medicines_information",
    "risk_assessment_tools",
    "screening",
    "sex_specific",
@@ -1040,6 +1397,7 @@
   "Automatic conflict notes are shown at answer time when cited sources give different figures for a similar statement (answer.evidence_notes); they are not resolved automatically."
  ],
  "questions_for_reviewer": [
+  "Phase 18: sources marked audience 'clinician' (ICMR Standard Treatment Workflows) are withheld from patient-facing retrieval. Confirm they should stay clinician-only, or name sections safe for patients.",
   "Is each passage accurate and current for general (non-personalised) health education in India?",
   "Does any source give advice (emergency numbers, screening ages, programmes) that differs from Indian practice and needs a visible note?",
   "Should any document be rejected, or approved only with a population restriction (adults, pregnancy, children)?",

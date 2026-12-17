@@ -1,0 +1,1140 @@
+{
+ "_about": "Phase 18: open-access (CC BY/CC0, verified per article at acquisition) research on cardiac arrest, South Asian cardiometabolic risk, Lp(a)/apoB, smokeless tobacco and cardiac rehabilitation.",
+ "sources": [
+  {
+   "source_id": "pubmed_35198919",
+   "doc_key": "pmc/pmc8850341",
+   "method": "pmc_oa",
+   "title": "Gender disparities among adult recipients of layperson bystander cardiopulmonary resuscitation by location of cardiac arrest in Pan-Asian communities: A registry-based study",
+   "organization": "EClinicalMedicine",
+   "authors": [
+    "Liu N",
+    "Ning Y",
+    "Ong MEH",
+    "Saffari SE",
+    "Ryu HH",
+    "Kajino K"
+   ],
+   "journal": "EClinicalMedicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8850341/",
+   "doi": "10.1016/j.eclinm.2022.101293",
+   "pmid": "35198919",
+   "pmcid": "PMC8850341",
+   "publication_date": "2022-02",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "cpr",
+    "health_equity"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "observational_study",
+   "clinical_applicability": "Sex differences in receipt of layperson bystander CPR by location of cardiac arrest.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_33349905",
+   "doc_key": "pmc/pmc7751746",
+   "method": "pmc_oa",
+   "title": "Sudden cardiac death-update",
+   "organization": "International journal of legal medicine",
+   "authors": [
+    "Markwerth P",
+    "Bajanowski T",
+    "Tzimas I",
+    "Dettmeyer R"
+   ],
+   "journal": "International journal of legal medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7751746/",
+   "doi": "10.1007/s00414-020-02481-z",
+   "pmid": "33349905",
+   "pmcid": "PMC7751746",
+   "publication_date": "2021-03",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "sudden_cardiac_death"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "narrative_review",
+   "clinical_applicability": "Update on causes and post-mortem investigation of sudden cardiac death.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_28810874",
+   "doc_key": "pmc/pmc5556354",
+   "method": "pmc_oa",
+   "title": "Sudden cardiac death: focus on the genetics of channelopathies and cardiomyopathies",
+   "organization": "Journal of biomedical science",
+   "authors": [
+    "Magi S",
+    "Lariccia V",
+    "Maiolino M",
+    "Amoroso S",
+    "Gratteri S"
+   ],
+   "journal": "Journal of biomedical science",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5556354/",
+   "doi": "10.1186/s12929-017-0364-6",
+   "pmid": "28810874",
+   "pmcid": "PMC5556354",
+   "publication_date": "2017-08",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "inherited_arrhythmia",
+    "cardiomyopathy",
+    "sudden_cardiac_death"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "narrative_review",
+   "clinical_applicability": "Genetics of channelopathies and cardiomyopathies that cause sudden cardiac death.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_39388184",
+   "doc_key": "pmc/pmc11581478",
+   "method": "pmc_oa",
+   "title": "Public Awareness of Automated External Defibrillator Locations",
+   "organization": "JAMA network open",
+   "authors": [
+    "Huang CT",
+    "Chen CH",
+    "Huang CH",
+    "Fan CY",
+    "Chen JW",
+    "Ma MH"
+   ],
+   "journal": "JAMA network open",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581478/",
+   "doi": "10.1001/jamanetworkopen.2024.38319",
+   "pmid": "39388184",
+   "pmcid": "PMC11581478",
+   "publication_date": "2024-10",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "aed"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "study_type": "cross_sectional_survey",
+   "clinical_applicability": "Public awareness of automated external defibrillator locations.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_31022955",
+   "doc_key": "pmc/pmc6517904",
+   "method": "pmc_oa",
+   "title": "Prevention of Sudden Death Related to Sport: The Science of Basic Life Support-from Theory to Practice",
+   "organization": "Journal of clinical medicine",
+   "authors": [
+    "Vancini RL",
+    "Nikolaidis PT",
+    "Lira CAB",
+    "Vancini-Campanharo CR",
+    "Viana RB",
+    "Dos Santos Andrade M"
+   ],
+   "journal": "Journal of clinical medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6517904/",
+   "doi": "10.3390/jcm8040556",
+   "pmid": "31022955",
+   "pmcid": "PMC6517904",
+   "publication_date": "2019-04",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "cpr",
+    "aed"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "narrative_review",
+   "clinical_applicability": "Prevention of sport-related sudden death and basic life support.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_35820755",
+   "doc_key": "pmc/pmc9274516",
+   "method": "pmc_oa",
+   "title": "Differences in self-reported health between cardiac arrest survivors with good cerebral performance and survivors with moderate cerebral disability: a nationwide register study",
+   "organization": "BMJ open",
+   "authors": [
+    "Larsson K",
+    "Hjelm C",
+    "Lilja G",
+    "Strömberg A",
+    "Årestedt K"
+   ],
+   "journal": "BMJ open",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9274516/",
+   "doi": "10.1136/bmjopen-2021-058945",
+   "pmid": "35820755",
+   "pmcid": "PMC9274516",
+   "publication_date": "2022-07",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "cardiac_arrest_survivorship"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "observational_study",
+   "clinical_applicability": "Self-reported health of cardiac arrest survivors.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_34419126",
+   "doc_key": "pmc/pmc8380367",
+   "method": "pmc_oa",
+   "title": "A comprehensive description of self-reported health and life satisfaction in cardiac arrest survivors",
+   "organization": "Scandinavian journal of trauma, resuscitation and emergency medicine",
+   "authors": [
+    "Hellström P",
+    "Årestedt K",
+    "Israelsson J"
+   ],
+   "journal": "Scandinavian journal of trauma, resuscitation and emergency medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8380367/",
+   "doi": "10.1186/s13049-021-00928-9",
+   "pmid": "34419126",
+   "pmcid": "PMC8380367",
+   "publication_date": "2021-08",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "cardiac_arrest_survivorship"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "observational_study",
+   "clinical_applicability": "Self-reported health and life satisfaction in cardiac arrest survivors.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_39689069",
+   "doc_key": "pmc/pmc11651587",
+   "method": "pmc_oa",
+   "title": "The evidence supporting AHA guidelines on adult cardiopulmonary resuscitation (CPR)",
+   "organization": "PloS one",
+   "authors": [
+    "Junedahl E",
+    "Lundgren P",
+    "Andersson E",
+    "Gupta V",
+    "Råmunddal T",
+    "Rawshani A"
+   ],
+   "journal": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11651587/",
+   "doi": "10.1371/journal.pone.0309241",
+   "pmid": "39689069",
+   "pmcid": "PMC11651587",
+   "publication_date": "2024",
+   "category": "cardiac_arrest",
+   "topics": [
+    "cardiac_arrest",
+    "cpr"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "evidence_review",
+   "clinical_applicability": "Level of evidence behind AHA adult CPR guideline recommendations.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_42857687",
+   "doc_key": "pmc/pmc13651774",
+   "method": "pmc_oa",
+   "title": "Are Current Lipid Guidelines Adequate for South Asian Patients? A Narrative Review",
+   "organization": "Global heart",
+   "authors": [
+    "Fernando K",
+    "De Silva S"
+   ],
+   "journal": "Global heart",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13651774/",
+   "doi": "10.5334/gh.1590",
+   "pmid": "42857687",
+   "pmcid": "PMC13651774",
+   "publication_date": "2026",
+   "category": "dyslipidemia",
+   "topics": [
+    "dyslipidemia",
+    "lipoprotein_a",
+    "apolipoprotein_b",
+    "south_asian"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "south_asia"
+   ],
+   "study_type": "narrative_review",
+   "clinical_applicability": "Applicability of lipid guidelines to South Asian patients.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_41956250",
+   "doc_key": "pmc/pmc13156729",
+   "method": "pmc_oa",
+   "title": "Dyslipidaemia and cardiovascular risk - Key considerations in South Asians",
+   "organization": "Clinical medicine (London, England)",
+   "authors": [
+    "Chauhan A",
+    "Sahota S",
+    "Jegatheeswaran L",
+    "Johal HK",
+    "Minhas R",
+    "Patel P"
+   ],
+   "journal": "Clinical medicine (London, England)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13156729/",
+   "doi": "10.1016/j.clinme.2026.100571",
+   "pmid": "41956250",
+   "pmcid": "PMC13156729",
+   "publication_date": "2026-07",
+   "category": "dyslipidemia",
+   "topics": [
+    "dyslipidemia",
+    "lipoprotein_a",
+    "south_asian"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "south_asia"
+   ],
+   "study_type": "narrative_review",
+   "clinical_applicability": "Dyslipidaemia and cardiovascular risk in South Asians.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_42856082",
+   "doc_key": "pmc/pmc13656649",
+   "method": "pmc_oa",
+   "title": "Lipoprotein(a)-dependent cardiovascular risk in different populations: are thresholds the same?",
+   "organization": "Annals of medicine",
+   "authors": [
+    "Mansfield BS",
+    "Raal FJ",
+    "Kovanen PT",
+    "Vuorio A"
+   ],
+   "journal": "Annals of medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13656649/",
+   "doi": "10.1080/07853890.2026.2727235",
+   "pmid": "42856082",
+   "pmcid": "PMC13656649",
+   "publication_date": "2026-12",
+   "category": "dyslipidemia",
+   "topics": [
+    "dyslipidemia",
+    "lipoprotein_a"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "narrative_review",
+   "clinical_applicability": "Whether Lp(a) risk thresholds differ between populations.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_35503788",
+   "doc_key": "pmc/pmc9064091",
+   "method": "pmc_oa",
+   "title": "Association of lipoprotein (a) with coronary artery disease in a South Asian population: A case-control study",
+   "organization": "PloS one",
+   "authors": [
+    "Joseph J",
+    "Menon JC",
+    "Sebastien PK",
+    "Sudhakar A",
+    "John D",
+    "Menon GR"
+   ],
+   "journal": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9064091/",
+   "doi": "10.1371/journal.pone.0267807",
+   "pmid": "35503788",
+   "pmcid": "PMC9064091",
+   "publication_date": "2022",
+   "category": "dyslipidemia",
+   "topics": [
+    "dyslipidemia",
+    "lipoprotein_a",
+    "coronary_artery_disease"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "south_asia"
+   ],
+   "study_type": "case_control_study",
+   "clinical_applicability": "Lp(a) and coronary artery disease in a South Asian population.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_33598387",
+   "doc_key": "pmc/pmc7824978",
+   "method": "pmc_oa",
+   "title": "A Comparison of Lipids and apoB in Asian Indians and Americans",
+   "organization": "Global heart",
+   "authors": [
+    "Singh K",
+    "Thanassoulis G",
+    "Dufresne L",
+    "Nguyen A",
+    "Gupta R",
+    "Narayan KV"
+   ],
+   "journal": "Global heart",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7824978/",
+   "doi": "10.5334/gh.882",
+   "pmid": "33598387",
+   "pmcid": "PMC7824978",
+   "publication_date": "2021-01",
+   "category": "dyslipidemia",
+   "topics": [
+    "dyslipidemia",
+    "apolipoprotein_b"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india",
+    "united_states"
+   ],
+   "study_type": "observational_study",
+   "clinical_applicability": "Lipids and apoB in Asian Indians compared with Americans.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_27184891",
+   "doc_key": "pmc/pmc4869344",
+   "method": "pmc_oa",
+   "title": "The relationship between Lp(a) and CVD outcomes: a systematic review",
+   "organization": "Lipids in health and disease",
+   "authors": [
+    "Forbes CA",
+    "Quek RG",
+    "Deshpande S",
+    "Worthy G",
+    "Wolff R",
+    "Stirk L"
+   ],
+   "journal": "Lipids in health and disease",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4869344/",
+   "doi": "10.1186/s12944-016-0258-8",
+   "pmid": "27184891",
+   "pmcid": "PMC4869344",
+   "publication_date": "2016-05",
+   "category": "dyslipidemia",
+   "topics": [
+    "dyslipidemia",
+    "lipoprotein_a"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "systematic_review",
+   "clinical_applicability": "Lp(a) and cardiovascular outcomes.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_36564709",
+   "doc_key": "pmc/pmc9789536",
+   "method": "pmc_oa",
+   "title": "Performance of the pooled cohort equation in South Asians: insights from a large integrated healthcare delivery system",
+   "organization": "BMC cardiovascular disorders",
+   "authors": [
+    "Mantri NM",
+    "Merchant M",
+    "Rana JS",
+    "Go AS",
+    "Pursnani SK"
+   ],
+   "journal": "BMC cardiovascular disorders",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9789536/",
+   "doi": "10.1186/s12872-022-02993-z",
+   "pmid": "36564709",
+   "pmcid": "PMC9789536",
+   "publication_date": "2022-12",
+   "category": "risk_models",
+   "topics": [
+    "risk_assessment",
+    "south_asian",
+    "coronary_artery_disease"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "south_asia",
+    "united_states"
+   ],
+   "study_type": "observational_study",
+   "clinical_applicability": "Performance of the pooled cohort equations in South Asians (research only; no calculator is activated).",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_36224274",
+   "doc_key": "pmc/pmc9729139",
+   "method": "pmc_oa",
+   "title": "Liver, visceral and subcutaneous fat in men and women of South Asian and white European descent: a systematic review and meta-analysis of new and published data",
+   "organization": "Diabetologia",
+   "authors": [
+    "Iliodromiti S",
+    "McLaren J",
+    "Ghouri N",
+    "Miller MR",
+    "Dahlqvist Leinhard O",
+    "Linge J"
+   ],
+   "journal": "Diabetologia",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9729139/",
+   "doi": "10.1007/s00125-022-05803-5",
+   "pmid": "36224274",
+   "pmcid": "PMC9729139",
+   "publication_date": "2023-01",
+   "category": "endocrine",
+   "topics": [
+    "metabolic_syndrome",
+    "obesity",
+    "south_asian",
+    "masld"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "south_asia"
+   ],
+   "study_type": "systematic_review",
+   "clinical_applicability": "Liver, visceral and subcutaneous fat in South Asian vs white European adults.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_39823460",
+   "doc_key": "pmc/pmc11741589",
+   "method": "pmc_oa",
+   "title": "Unhealthy behaviours associated with uncontrolled hypertension among adults in India- Insights from a national survey",
+   "organization": "PloS one",
+   "authors": [
+    "Sai Sushma K",
+    "Kumar S",
+    "Gujjarlapudi C",
+    "Bodhi Srividya V",
+    "Verma M",
+    "Nagamani NG"
+   ],
+   "journal": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11741589/",
+   "doi": "10.1371/journal.pone.0310099",
+   "pmid": "39823460",
+   "pmcid": "PMC11741589",
+   "publication_date": "2025",
+   "category": "hypertension",
+   "topics": [
+    "hypertension"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "cross_sectional_survey",
+   "clinical_applicability": "Behaviours associated with uncontrolled hypertension among Indian adults.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_26278072",
+   "doc_key": "pmc/pmc4538761",
+   "method": "pmc_oa",
+   "title": "Global burden of disease due to smokeless tobacco consumption in adults: analysis of data from 113 countries",
+   "organization": "BMC medicine",
+   "authors": [
+    "Siddiqi K",
+    "Shah S",
+    "Abbas SM",
+    "Vidyasagaran A",
+    "Jawad M",
+    "Dogar O"
+   ],
+   "journal": "BMC medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4538761/",
+   "doi": "10.1186/s12916-015-0424-2",
+   "pmid": "26278072",
+   "pmcid": "PMC4538761",
+   "publication_date": "2015-08",
+   "category": "lifestyle",
+   "topics": [
+    "tobacco",
+    "smokeless_tobacco"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global",
+    "india"
+   ],
+   "study_type": "modelling_study",
+   "clinical_applicability": "Global burden of disease attributable to smokeless tobacco.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_29018793",
+   "doc_key": "pmc/pmc5614917",
+   "method": "pmc_oa",
+   "title": "The Risk of Hypertension and Other Chronic Diseases: Comparing Smokeless Tobacco with Smoking",
+   "organization": "Frontiers in public health",
+   "authors": [
+    "Anand A",
+    "Sk MIK"
+   ],
+   "journal": "Frontiers in public health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5614917/",
+   "doi": "10.3389/fpubh.2017.00255",
+   "pmid": "29018793",
+   "pmcid": "PMC5614917",
+   "publication_date": "2017",
+   "category": "lifestyle",
+   "topics": [
+    "tobacco",
+    "smokeless_tobacco",
+    "hypertension"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "observational_study",
+   "clinical_applicability": "Hypertension and chronic disease risk with smokeless tobacco vs smoking.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_39804647",
+   "doc_key": "pmc/pmc11731180",
+   "method": "pmc_oa",
+   "title": "Cigar, Pipe, and Smokeless Tobacco Use and Cardiovascular Outcomes From Cross Cohort Collaboration",
+   "organization": "JAMA network open",
+   "authors": [
+    "Tasdighi E",
+    "Yao Z",
+    "Jha KK",
+    "Dardari ZA",
+    "Osuji N",
+    "Rajan T"
+   ],
+   "journal": "JAMA network open",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11731180/",
+   "doi": "10.1001/jamanetworkopen.2024.53987",
+   "pmid": "39804647",
+   "pmcid": "PMC11731180",
+   "publication_date": "2025-01",
+   "category": "cardiovascular",
+   "topics": [
+    "tobacco",
+    "smokeless_tobacco",
+    "heart_disease"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "study_type": "cohort_study",
+   "clinical_applicability": "Cigar, pipe and smokeless tobacco use and cardiovascular outcomes.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_32489801",
+   "doc_key": "pmc/pmc7218762",
+   "method": "pmc_oa",
+   "title": "Cardiac Rehabilitation in India: Results from the International Council of Cardiovascular Prevention and Rehabilitation's Global Audit of Cardiac Rehabilitation",
+   "organization": "Global heart",
+   "authors": [
+    "Babu AS",
+    "Turk-Adawi K",
+    "Supervia M",
+    "Jimenez FL",
+    "Contractor A",
+    "Grace SL"
+   ],
+   "journal": "Global heart",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7218762/",
+   "doi": "10.5334/gh.783",
+   "pmid": "32489801",
+   "pmcid": "PMC7218762",
+   "publication_date": "2020-04",
+   "category": "cardiovascular",
+   "topics": [
+    "cardiac_rehabilitation",
+    "heart_disease",
+    "coronary_artery_disease"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "registry_study",
+   "clinical_applicability": "Cardiac rehabilitation availability and delivery in India.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_42491777",
+   "doc_key": "pmc/pmc13378420",
+   "method": "pmc_oa",
+   "title": "Implementation and Strategies to Support Adoption of the World Heart Federation Roadmap on Cardiac Rehabilitation: A Pathway to Improve Lifelong Cardiovascular Health",
+   "organization": "Global heart",
+   "authors": [
+    "Candelaria D",
+    "Gibson I",
+    "Babu AS",
+    "Briffa T",
+    "Mbau L",
+    "Gallagher R"
+   ],
+   "journal": "Global heart",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13378420/",
+   "doi": "10.5334/gh.1563",
+   "pmid": "42491777",
+   "pmcid": "PMC13378420",
+   "publication_date": "2026",
+   "category": "cardiovascular",
+   "topics": [
+    "cardiac_rehabilitation",
+    "heart_disease"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "implementation_review",
+   "clinical_applicability": "World Heart Federation roadmap on cardiac rehabilitation.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_35729323",
+   "doc_key": "pmc/pmc9213429",
+   "method": "pmc_oa",
+   "title": "National high prevalence, and low awareness, treatment and control of dyslipidaemia among people aged 15-69 years in Mongolia in 2019",
+   "organization": "Scientific reports",
+   "authors": [
+    "Pengpid S",
+    "Peltzer K"
+   ],
+   "journal": "Scientific reports",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9213429/",
+   "doi": "10.1038/s41598-022-14729-2",
+   "pmid": "35729323",
+   "pmcid": "PMC9213429",
+   "publication_date": "2022-06",
+   "category": "dyslipidemia",
+   "topics": [
+    "dyslipidemia",
+    "cholesterol"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "cross_sectional_survey",
+   "clinical_applicability": "National prevalence, awareness, treatment and control of dyslipidaemia in India.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_39624353",
+   "doc_key": "pmc/pmc11609390",
+   "method": "pmc_oa",
+   "title": "Phenotypes of South Asian patients with atrial fibrillation and holistic integrated care management: cluster analysis of data from KERALA-AF Registry",
+   "organization": "The Lancet regional health. Southeast Asia",
+   "authors": [
+    "Chen Y",
+    "Huang B",
+    "Calvert P",
+    "Liu Y",
+    "Gue Y",
+    "Gupta D"
+   ],
+   "journal": "The Lancet regional health. Southeast Asia",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11609390/",
+   "doi": "10.1016/j.lansea.2024.100507",
+   "pmid": "39624353",
+   "pmcid": "PMC11609390",
+   "publication_date": "2024-12",
+   "category": "cardiovascular",
+   "topics": [
+    "atrial_fibrillation"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "south_asia"
+   ],
+   "study_type": "registry_study",
+   "clinical_applicability": "Phenotypes of South Asian patients with atrial fibrillation.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_42953462",
+   "doc_key": "pmc/pmc13714669",
+   "method": "pmc_oa",
+   "title": "Temporal Trends and Demographic Contributions to Stroke Burden in India, 1990-2023: An Analysis of Global Burden of Disease 2023 Estimates Using Shapley Decomposition and Joinpoint Regression",
+   "organization": "Cureus",
+   "authors": [
+    "Kaushik R",
+    "Singh Gurjar S",
+    "K R A"
+   ],
+   "journal": "Cureus",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13714669/",
+   "doi": "10.7759/cureus.117056",
+   "pmid": "42953462",
+   "pmcid": "PMC13714669",
+   "publication_date": "2026-09",
+   "category": "neurological",
+   "topics": [
+    "stroke"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "modelling_study",
+   "clinical_applicability": "Stroke burden trends in India 1990-2023 (Global Burden of Disease).",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_34299342",
+   "doc_key": "pmc/pmc8303989",
+   "method": "pmc_oa",
+   "title": "Cardiomyopathies: An Overview",
+   "organization": "International journal of molecular sciences",
+   "authors": [
+    "Ciarambino T",
+    "Menna G",
+    "Sansone G",
+    "Giordano M"
+   ],
+   "journal": "International journal of molecular sciences",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8303989/",
+   "doi": "10.3390/ijms22147722",
+   "pmid": "34299342",
+   "pmcid": "PMC8303989",
+   "publication_date": "2021-07",
+   "category": "cardiovascular",
+   "topics": [
+    "cardiomyopathy"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "narrative_review",
+   "clinical_applicability": "Overview of cardiomyopathies.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_41614676",
+   "doc_key": "pmc/pmc12862870",
+   "method": "pmc_oa",
+   "title": "Premature coronary artery disease in women: sex-specific risk factors, pathogenetic mechanisms and clinical implications",
+   "organization": "Annals of medicine",
+   "authors": [
+    "Li F",
+    "Hong D",
+    "Yang M",
+    "Pang Z",
+    "Xi H",
+    "Zhang Q"
+   ],
+   "journal": "Annals of medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12862870/",
+   "doi": "10.1080/07853890.2026.2613563",
+   "pmid": "41614676",
+   "pmcid": "PMC12862870",
+   "publication_date": "2026-12",
+   "category": "cardiovascular",
+   "topics": [
+    "coronary_artery_disease",
+    "women_heart_health"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "narrative_review",
+   "clinical_applicability": "Premature coronary artery disease in women: sex-specific risk factors.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  }
+ ]
+}

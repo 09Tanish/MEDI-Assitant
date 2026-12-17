@@ -80,6 +80,7 @@ def test_licence_and_review_rules():
     assert ill.validate(_rec(alt=""))
 
 
+SOURCES = {a["id"]: a for a in json.loads((ROOT / "assets/illustrations/sources.json").read_text())["assets"]}
 REG = json.loads((ROOT / "frontend/src/illustrations/registry.json").read_text())
 
 
@@ -96,7 +97,37 @@ def test_registry_is_complete_local_and_unreviewed_where_anatomical():
         if a["kind"] in ("anatomical", "procedural"):
             assert a["clinical_review_status"] == "not_reviewed"  # Phase 18 owns clinical review
         orig = ROOT / "assets/illustrations/originals"
+        if SOURCES[a["id"]].get("original_storage") == "external":
+            # Phase 18: original kept outside git, pinned by checksum; the committed web copy is pinned too
+            assert len(a["original_sha256"]) == 64 and SOURCES[a["id"]]["web_sha256"] == a["modified_sha256"]
+            continue
         assert any(ill.sha256(p.read_bytes()) == a["original_sha256"] for p in orig.iterdir()), a["id"]
+
+
+def test_phase18_library_size_licences_and_isolation():
+    assert len(REG["assets"]) >= 95
+    assert {a["license"] for a in REG["assets"]} <= set(ill.LICENCES)  # no NC or ND licence
+    for a in REG["assets"]:
+        assert a["clinical_review_status"] == "not_reviewed", a["id"]  # nothing is approved by this project
+        rec = SOURCES[a["id"]]
+        if rec.get("original_storage") == "external":
+            assert not rec.get("recolour"), a["id"]  # Phase 18 images keep their original colours
+            assert rec["download_url"].startswith("https://thumb.wikimedia.org/") and rec["commons_original_sha1"]
+
+
+def test_external_original_without_pinned_web_copy_is_rejected(monkeypatch, tmp_path):
+    import json as _json
+
+    src = _json.loads((ROOT / "assets/illustrations/sources.json").read_text())
+    ext = next(a for a in src["assets"] if a.get("original_storage") == "external")
+    ext["web_sha256"] = "0" * 64
+    fake = tmp_path / "illustrations"
+    fake.mkdir()
+    (fake / "sources.json").write_text(_json.dumps({"version": 1, "note": "t", "assets": [ext]}))
+    monkeypatch.setattr(ill, "SRC", fake)
+    monkeypatch.delenv("ILLUSTRATION_ORIGINALS_DIR", raising=False)
+    _, errs = ill.build(write=False)
+    assert any("web_sha256" in e for e in errs)
 
 
 def test_served_svgs_are_sanitized():

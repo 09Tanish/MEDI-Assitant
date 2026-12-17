@@ -96,6 +96,8 @@ class ChunkRecord:
     geography: tuple[str, ...] = ()
     publication_date: str | None = None
     content_kind: str | None = None
+    # Phase 18: intended audience of the source (patient | clinician | public_health | research; None = not stated)
+    audience: str | None = None
 
     @property
     def index_text(self) -> str:
@@ -201,6 +203,10 @@ def _matches(r: ChunkRecord, filters: dict | None) -> bool:
         return True
     for k, v in filters.items():
         if v is None:
+            continue
+        if k == "exclude_audience":  # Phase 18: keep clinician-only sources out of patient-facing retrieval
+            if r.audience in ({v} if isinstance(v, str) else set(v)):
+                return False
             continue
         if k in _LIST_FILTERS:
             wanted = {v} if isinstance(v, str) else set(v)
