@@ -16,11 +16,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     DEBIAN_FRONTEND=noninteractive \
     PATH=/opt/venv/bin:$PATH
 
-# Packages come over HTTPS. A build-time CA (for builds behind an inspecting proxy) can be passed as the BuildKit
-# secret "build_ca"; it is used for this step only and is never written into the image.
+# apt verifies every package against Ubuntu's signing keys, so the default mirrors are used as they are. Builds
+# behind an inspecting HTTPS-only proxy pass the proxy's CA as the BuildKit secret "build_ca": apt then switches to
+# HTTPS and trusts that CA for this step only; the CA is never written into the image.
 RUN --mount=type=secret,id=build_ca,required=false \
-    sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources \
- && if [ -f /run/secrets/build_ca ]; then install -m 0644 /run/secrets/build_ca /tmp/build_ca.pem \
+    if [ -f /run/secrets/build_ca ]; then sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources \
+      && install -m 0644 /run/secrets/build_ca /tmp/build_ca.pem \
       && echo 'Acquire::https::CAInfo "/tmp/build_ca.pem";' > /etc/apt/apt.conf.d/99build-ca; fi \
  && apt-get update \
  && apt-get install -y --no-install-recommends python3.12 python3.12-venv ca-certificates \
