@@ -2,8 +2,8 @@
 
 Implementation: `frontend/src/styles/tokens.css` (tokens), `frontend/src/styles/index.css` (Tailwind v4 theme
 mapping and utilities) and `frontend/src/components/ui/` (shadcn/ui components). References: shadcn/ui is the
-primary implementation. AstryX (`astryx.atmeta.com/components`) is a pattern reference only. Its licence could not
-be verified because the site was unreachable from the build environment, and no code or assets were taken from it
+primary implementation. AstryX (`astryx.atmeta.com/components`) is a pattern reference only. Its source
+(github.com/meta/astryx) is MIT-licensed (checked 2026-12-17); no code or assets were taken from it
 (`frontend/THIRD_PARTY_NOTICES.md`).
 
 ## Tokens

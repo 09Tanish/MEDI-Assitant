@@ -55,8 +55,8 @@ Their licence is shipped next to them as `static/app/licenses/Inter-OFL-1.1.txt`
 
 | Reference | Use | Licence status |
 |---|---|---|
-| shadcn/ui documentation, https://ui.shadcn.com/docs | Primary implementation reference | The component source is MIT (above). The documentation site could not be opened from the build environment because the network proxy blocked it. The component source was read from the MIT repository on GitHub instead. |
-| AstryX components, https://astryx.atmeta.com/components | Pattern reference only, as the Phase 10 request specifies | **Not verified.** The site was blocked in the build environment, so its licence and terms could not be read. No AstryX code, styles, icons or assets are included. Only general interaction patterns (layout, citation cards, composer) informed the design, and those patterns are common across chat interfaces. [LEGAL] Confirm the terms before referring to AstryX in public material. |
+| shadcn/ui documentation, https://ui.shadcn.com/docs | Primary implementation reference | The component source is MIT (above); re-checked on 2026-12-17 against `LICENSE.md` in github.com/shadcn-ui/ui. The documentation site was blocked during the build and was opened afterwards for this check; the component source was read from the MIT repository on GitHub. |
+| AstryX components, https://astryx.atmeta.com/components | Pattern reference only, as the Phase 10 request specifies | **MIT** (Copyright (c) 2026 Meta Platforms, Inc.). Checked on 2026-12-17: the site links to github.com/meta/astryx, whose `LICENSE` file is the MIT licence; the site itself links Meta's open-source terms of use (opensource.fb.com/legal/terms). No AstryX code, styles, icons or assets are included, so no AstryX notice is required. Only general interaction patterns (layout, citation cards, composer) informed the design. If AstryX code is copied later, keep its MIT notice. |
 
 ## Brand assets
 
