@@ -204,8 +204,9 @@ POSTGRES_URL = os.environ.get("PREVENTVITAL_TEST_POSTGRES_URL")
 
 
 @pytest.mark.skipif(not POSTGRES_URL, reason="set PREVENTVITAL_TEST_POSTGRES_URL to run the PostgreSQL rehearsal")
-def test_postgresql_backup_rehearsal(tmp_path, backup_key):
+def test_postgresql_backup_rehearsal(tmp_path, backup_key, monkeypatch):
     """pg_dump -> encrypted bundle -> pg_restore into a NEW throw-away database -> validate -> drop."""
+    monkeypatch.setenv("PREVENTVITAL_DATA_KEYS", Fernet.generate_key().decode())   # synthetic; empty database
     from sqlalchemy import text
 
     from preventvital import migrate
@@ -305,3 +306,56 @@ def test_key_rotation_reencrypts_files_atomically_and_old_key_can_be_retired(app
         assert _ready(api.client)[0] == 200
     finally:
         crypto.set_keyring(original)
+
+
+# ------------------------------------------------- readiness: remaining failure modes (Phase 13 final verification)
+def test_readiness_detects_a_database_at_the_wrong_revision(app, api):
+    from sqlalchemy import text
+    engine = app.extensions["preventvital"].db.engine
+    with engine.begin() as conn:
+        head = conn.scalar(text("SELECT version_num FROM alembic_version"))
+        conn.execute(text("UPDATE alembic_version SET version_num = '0001'"))   # e.g. code deployed, migrate not run
+    try:
+        code, body = _ready(api.client)
+        assert code == 503 and body["checks"]["database"] == {"status": "error", "code": "migrations_pending"}
+    finally:
+        with engine.begin() as conn:
+            conn.execute(text("UPDATE alembic_version SET version_num = :h"), {"h": head})
+    assert _ready(api.client)[0] == 200
+
+
+def test_readiness_detects_missing_or_unusable_encryption_keys(monkeypatch):
+    from types import SimpleNamespace
+
+    from preventvital import ops
+    from preventvital.core import crypto
+    missing = SimpleNamespace(cfg={"ENV_NAME": "production", "DATA_KEYS": ""})
+    assert ops._keys_check(missing) == {"status": "error", "code": "data_keys_missing"}
+
+    class Broken:
+        def encrypt(self, value):
+            raise ValueError("synthetic failure")
+    monkeypatch.setattr(crypto, "get_keyring", lambda: Broken())
+    present = SimpleNamespace(cfg={"ENV_NAME": "production", "DATA_KEYS": "synthetic"})
+    out = ops._keys_check(present)
+    assert out == {"status": "error", "code": "encryption_unavailable"} and "synthetic" not in json.dumps(out)
+
+
+def test_readiness_detects_a_stored_file_that_cannot_be_decrypted(app, api):
+    consented(api)
+    rid, _ = confirm_report(api)
+    with app.extensions["preventvital"].db.session_factory() as s:
+        key = s.scalar(select(LabReport.storage_key).where(LabReport.id == rid))
+    (_store_dir(app) / key).write_bytes(b"not a valid encrypted file")          # damaged or foreign file
+    code, body = _ready(api.client)
+    assert code == 503 and body["checks"]["report_storage"]["code"] == "data_key_mismatch"
+
+
+def test_readiness_reports_unreadable_storage_by_code_only(app, api, monkeypatch):
+    def denied(self, *a, **k):
+        raise PermissionError(13, "Permission denied", "/secret/path/of/the/volume")
+    monkeypatch.setattr(EncryptedFileStore, "health", denied)
+    r = api.client.get("/api/ready")
+    assert r.status_code == 503 and r.get_json()["checks"]["report_storage"] == {
+        "status": "error", "code": "storage_unreadable"}
+    assert "/secret/path" not in r.get_data(as_text=True)

@@ -627,7 +627,11 @@
    "verification": [
     "tests/integration/test_operations.py::test_readiness_reports_components_without_sensitive_details",
     "tests/integration/test_operations.py::test_readiness_detects_data_key_that_cannot_open_stored_files",
-    "tests/integration/test_release_safety.py::test_readiness_and_emergency_first_in_production"
+    "tests/integration/test_release_safety.py::test_readiness_and_emergency_first_in_production",
+    "tests/integration/test_operations.py::test_readiness_detects_a_database_at_the_wrong_revision",
+    "tests/integration/test_operations.py::test_readiness_detects_missing_or_unusable_encryption_keys",
+    "tests/integration/test_operations.py::test_readiness_detects_a_stored_file_that_cannot_be_decrypted",
+    "tests/integration/test_operations.py::test_readiness_reports_unreadable_storage_by_code_only"
    ],
    "status": "implemented_technically_verified"
   },
@@ -638,14 +642,19 @@
    "implementation": [
     "preventvital/labs/files.py",
     "preventvital/labs/service.py",
-    "render.yaml"
+    "render.yaml",
+    "preventvital/cli.py"
    ],
    "verification": [
     "tests/integration/test_operations.py::test_storage_permissions_are_private",
     "tests/integration/test_operations.py::test_full_storage_refuses_upload_safely_and_saves_nothing",
     "tests/integration/test_operations.py::test_readiness_detects_a_replaced_or_wiped_storage_volume",
     "tests/integration/test_operations.py::test_store_from_an_earlier_release_is_adopted_but_an_empty_volume_is_not",
-    "tests/integration/test_operations.py::test_key_rotation_reencrypts_files_atomically_and_old_key_can_be_retired"
+    "tests/integration/test_operations.py::test_key_rotation_reencrypts_files_atomically_and_old_key_can_be_retired",
+    "tests/integration/test_key_rotation.py::test_rotation_targets_cover_every_encrypted_column",
+    "tests/integration/test_key_rotation.py::test_rotation_reencrypts_every_value_and_file_so_the_old_key_can_be_retired",
+    "tests/integration/test_key_rotation.py::test_interrupted_database_rotation_leaves_every_value_readable_with_both_keys",
+    "tests/integration/test_key_rotation.py::test_rotation_refuses_invalid_or_missing_keys"
    ],
    "status": "implemented_technically_verified"
   },
@@ -659,7 +668,13 @@
    "verification": [
     "tests/integration/test_operations.py::test_backup_verify_and_isolated_restore_round_trip",
     "tests/integration/test_operations.py::test_postgresql_backup_rehearsal",
-    "tests/integration/test_operations.py::test_tampered_bundle_or_wrong_key_is_rejected"
+    "tests/integration/test_operations.py::test_tampered_bundle_or_wrong_key_is_rejected",
+    "tests/integration/test_backup_postgres.py::test_client_matching_the_server_major_version_is_chosen",
+    "tests/integration/test_backup_postgres.py::test_missing_or_mismatched_client_is_refused_clearly",
+    "tests/integration/test_backup_postgres.py::test_connection_failure_reports_no_credentials",
+    "tests/integration/test_backup_postgres.py::test_rehearsal_requires_data_keys",
+    "tests/integration/test_backup_postgres.py::test_postgresql_round_trip_preserves_every_kind_of_record",
+    "tests/integration/test_backup_postgres.py::test_corrupted_postgresql_bundle_is_rejected_without_data"
    ],
    "status": "implemented_technically_verified"
   },

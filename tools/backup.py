@@ -32,6 +32,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import shutil
 import sqlite3
 import struct
@@ -93,32 +94,43 @@ def _pg_args(url: str) -> tuple[list[str], dict]:
     return args, env
 
 
-def _server_major(url: str) -> int | None:
+PG_LIB = Path("/usr/lib/postgresql")   # Debian/Ubuntu layout: one directory per client major version
+
+
+def _server_major(url: str) -> int:
     engine = create_engine(_normalize(url))
     try:
         with engine.connect() as conn:
             return int(conn.execute(text("SHOW server_version_num")).scalar_one()) // 10000
-    except Exception:  # nosec B110 - only used to pick a matching client; the dump itself reports real errors
-        return None
+    except Exception as exc:  # noqa: BLE001 - reported without the URL, user name or password
+        raise BackupError("cannot connect to the PostgreSQL database (check the URL, network and credentials)") \
+            from exc
     finally:
         engine.dispose()
 
 
-def _pg_tool(name: str, url: str | None = None) -> str:
-    """The client tool matching the server's major version when installed (Debian/Ubuntu keep each version under
-    /usr/lib/postgresql/<major>/bin). A newer pg_dump writes settings an older server rejects on restore
-    (for example `transaction_timeout` from version 17 on a version 16 server), so a matching client is preferred."""
-    major = _server_major(url) if url else None
-    if major:
-        matching = Path(f"/usr/lib/postgresql/{major}/bin/{name}")
-        if matching.is_file():
-            return str(matching)
+def _client_major(tool: str) -> int | None:
+    out = subprocess.run([tool, "--version"], capture_output=True, timeout=30)  # nosec B603 - fixed arguments
+    m = re.search(rb"(\d+)(?:\.\d+)?", out.stdout)
+    return int(m.group(1)) if m else None
+
+
+def _pg_tool(name: str, url: str) -> str:
+    """pg_dump/pg_restore whose major version equals the server's. A newer pg_dump writes settings an older server
+    rejects on restore (version 17's `transaction_timeout` on a version 16 server, found in CI); an older one
+    refuses to dump a newer server. Anything but an exact major-version match is refused with a clear message."""
+    major = _server_major(url)
+    matching = PG_LIB / str(major) / "bin" / name
+    if matching.is_file():
+        return str(matching)
     found = shutil.which(name)
-    if found:
-        return found
-    for cand in sorted(Path("/usr/lib/postgresql").glob(f"*/bin/{name}"), reverse=True):
-        return str(cand)
-    raise BackupError(f"{name} is not installed (install the PostgreSQL client matching the server version)")
+    if not found:
+        raise BackupError(f"{name} is not installed: install postgresql-client-{major} (the server is version {major})")
+    client = _client_major(found)
+    if client != major:
+        raise BackupError(f"{name} is version {client} but the server is version {major}: "
+                          f"install postgresql-client-{major}")
+    return found
 
 
 def _run_pg(cmd: list[str], env: dict, what: str) -> None:
@@ -345,16 +357,21 @@ def _check_data_keys(database_url: str, storage_dir: str, keys: list[str]) -> di
             ok += 1
         except Exception:  # noqa: BLE001 - counted, never printed
             failed += 1
+    from preventvital.cli import rotation_targets  # every encrypted column, the same list key rotation uses
+    columns = sorted({(m.__table__.name, a) for m, attrs in rotation_targets().items() for a in attrs})
     engine = create_engine(_normalize(database_url))
     try:
         with engine.connect() as conn:
-            if "lab_observations" in inspect(conn).get_table_names():
-                for (blob,) in conn.execute(text("SELECT raw FROM lab_observations LIMIT 50")):
+            present = set(inspect(conn).get_table_names())
+            for table, col in columns:
+                if table not in present:
+                    continue
+                sql = text(f'SELECT "{col}" FROM "{table}" WHERE "{col}" IS NOT NULL LIMIT 50')  # nosec B608
+                for (blob,) in conn.execute(sql):
                     try:
-                        if blob is not None:
-                            ring.decrypt(blob)
+                        ring.decrypt(blob)
                         ok += 1
-                    except Exception:  # noqa: BLE001
+                    except Exception:  # noqa: BLE001 - counted, never printed
                         failed += 1
     finally:
         engine.dispose()
@@ -363,7 +380,11 @@ def _check_data_keys(database_url: str, storage_dir: str, keys: list[str]) -> di
 
 # ----------------------------------------------------------------- rehearsal
 def rehearse(database_url: str, storage_dir: str | None, out_dir: str, backup_key: str | None = None) -> dict:
-    """Create a bundle, restore it into a throw-away SQLite file or a new PostgreSQL database, validate, clean up."""
+    """Create a bundle, restore it into a throw-away SQLite file or a new PostgreSQL database, validate, clean up.
+
+    A rehearsal must prove the restored data is readable, so the data keys are required."""
+    if not os.environ.get("PREVENTVITAL_DATA_KEYS"):
+        raise BackupError("PREVENTVITAL_DATA_KEYS must be set for a rehearsal: it proves restored data can be read")
     bundle = create_backup(database_url, storage_dir, out_dir, backup_key)
     verified = verify_backup(str(bundle), backup_key)
     url = _normalize(database_url)
