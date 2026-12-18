@@ -98,6 +98,9 @@ class ChunkRecord:
     content_kind: str | None = None
     # Phase 18: intended audience of the source (patient | clinician | public_health | research; None = not stated)
     audience: str | None = None
+    # Phase 18B: register identity and evidence classification (None for documents outside the acquired corpus)
+    source_id: str | None = None
+    evidence_type: str | None = None
 
     @property
     def index_text(self) -> str:
@@ -203,6 +206,12 @@ def _matches(r: ChunkRecord, filters: dict | None) -> bool:
         return True
     for k, v in filters.items():
         if v is None:
+            continue
+        if k == "permitted_use":  # Phase 18B: quality-aware eligibility (evidence classification permits this use)
+            from .evidence_quality import use_permitted
+
+            if r.evidence_type is not None and not use_permitted(r.evidence_type, v):
+                return False
             continue
         if k == "exclude_audience":  # Phase 18: keep clinician-only sources out of patient-facing retrieval
             if r.audience in ({v} if isinstance(v, str) else set(v)):

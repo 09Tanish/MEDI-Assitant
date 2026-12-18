@@ -349,6 +349,48 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "icmr/guideline/consensus_gastric_cancer",
+   "source_id": "icmr_consensus_gastric_cancer",
+   "title": "ICMR consensus document for the management of gastric cancer",
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Gastric%20Cancer%20Final%20pdf%20for%20farrow_0.pdf",
+   "publication_date": null,
+   "retrieval_date": "2026-12-18",
+   "licence": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "stomach_cancer"
+   ],
+   "limitations": [
+    "Clinician-facing; publication year is as printed and may be superseded by later national guidance.",
+    "Tables and figures are not reproduced faithfully by text extraction."
+   ],
+   "clinical_applicability": "Indian clinical practice; clinician-facing consensus or guideline document.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Gastric Cancer Coordinated by Division of Non Communicable Diseases",
+     "text": "Indian Council of Medical Research,"
+    },
+    {
+     "section": "Ansari Nagar, New Delhi – 110029",
+     "text": "2014\nDisclaimer\nThis consensus document represents the current thinking of experts on the topic based on available\nevidence. This has been developed by national experts in the field and does not in any way bind\na clinician to follow this guideline. One can use an alternate mode of therapy based on discussions\nwith the patient and institution, national or international guidelines. The mention of pharmaceutical\ndrugs f…"
+    },
+    {
+     "section": "Foreword",
+     "text": "I am glad to write this foreword for Consensus Document for Management\nof Gastric Cancer. The ICMR had constituted sub-committees to prepare this\ndocument for management of various cancer sites. This document is the result\nof the hard work of various experts across the country working in the area of\noncology.\nThis Consensus Document on Management of Gastric Cancers summarizes\nthe modalities of treatment including the…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "icmr/guideline/consensus_multiple_myeloma",
    "source_id": "icmr_consensus_multiple_myeloma",
    "title": "ICMR consensus document for the management of multiple myeloma",
@@ -3434,14 +3476,14 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 83,
+ "source_count": 84,
  "emergency_relevant_sources": 0,
  "geographies": [
   "global",
   "india",
   "united_states"
  ],
- "india_specific_sources": 13,
+ "india_specific_sources": 14,
  "conditions": [
   "breast_cancer",
   "cervical_cancer",
@@ -3597,20 +3639,16 @@
    "complications",
    "cost_access",
    "definition",
-   "diagnosis",
    "diet_nutrition",
    "emergency_warning_signs",
    "epidemiology",
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
-   "older_adults",
    "physical_activity",
    "pregnancy",
    "prevention",
-   "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",

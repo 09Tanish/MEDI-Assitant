@@ -28,7 +28,7 @@ from ..core.authz import current_user, require_user, roles_required
 from ..core.db import get_session, transaction
 from ..core.errors import ApiError, json_body
 from ..models import ROLE_ADMIN, ROLE_CLINICIAN
-from . import answer
+from . import answer, unanswered
 from .documents import DocumentError, load_document
 from .models import KnowledgeChunk, KnowledgeDocument
 from .retrieval import MODES
@@ -135,6 +135,7 @@ def knowledge_ask():
         )
     except Exception as exc:  # noqa: BLE001 - the knowledge index must never take the app down
         log.error("Knowledge answer failed: %s", type(exc).__name__)  # never the question text
+        unanswered.COUNTERS.record(unanswered.classify(None, error=True))
         raise ApiError(
             503,
             "knowledge_unavailable",
@@ -142,6 +143,7 @@ def knowledge_ask():
         ) from exc
     finally:
         s.rollback()  # read-only; release any lock before the response
+    unanswered.COUNTERS.record(unanswered.classify(result, question))  # Phase 18B: aggregate counts only
     return jsonify(result)
 
 
@@ -809,3 +811,17 @@ def admin_expansion():
             "evaluation": results,
         }
     )
+
+
+@bp.get("/admin/knowledge/evidence-intelligence")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_evidence_intelligence():
+    """Phase 18B evidence-intelligence dashboard (aggregate figures only; no question text or personal data)."""
+    from ..assurance import workflow
+    from . import evidence_dashboard
+
+    s = get_session()
+    queue = workflow.queue_stats(s)
+    s.rollback()
+    return jsonify(evidence_dashboard.build(request.args, review_queue=queue,
+                                            unanswered=unanswered.COUNTERS.snapshot()))

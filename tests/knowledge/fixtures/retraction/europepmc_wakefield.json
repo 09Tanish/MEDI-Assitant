@@ -1,0 +1,43 @@
+{
+ "_about": "Trimmed real Europe PMC core search result (PMID 9500320, retrieved 2026-12-18).",
+ "resultList": {
+  "result": [
+   {
+    "pmid": "9500320",
+    "doi": "10.1016/s0140-6736(97)11096-0",
+    "pubTypeList": {
+     "pubType": [
+      "Retracted Publication",
+      "Research Support, Non-U.S. Gov't",
+      "Journal Article"
+     ]
+    },
+    "commentCorrectionList": {
+     "commentCorrection": [
+      {
+       "source": "MED",
+       "id": "15016483",
+       "reference": "Lancet. 2004 Mar 6;363(9411):750. doi: 10.1016/S0140-6736(04)15715-2",
+       "type": "Retraction in",
+       "orderIn": 23
+      },
+      {
+       "source": "MED",
+       "id": "20137807",
+       "reference": "Lancet. 2010 Feb 6;375(9713):445. doi: 10.1016/S0140-6736(10)60175-4",
+       "type": "Retraction in",
+       "orderIn": 28
+      },
+      {
+       "source": "MED",
+       "id": "21971344",
+       "reference": "Eur J Gastroenterol Hepatol. 2011 Nov;23(11):1082. doi: 10.1097/MEG.0b013e328349d184",
+       "type": "Expression of concern in",
+       "orderIn": 29
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

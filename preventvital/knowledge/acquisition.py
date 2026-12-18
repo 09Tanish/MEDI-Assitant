@@ -71,6 +71,10 @@ MAX_REDIRECTS = 3
 MAX_BYTES = 5 * 1024 * 1024
 PDF_MAX_BYTES = 16 * 1024 * 1024  # Phase 18: national guidelines/manuals are 7-13 MB (mostly images, which are dropped)
 PDF_MAX_PAGES = 400
+# Phase 18B (bounded exception): a named record may raise its own byte cap up to this ceiling, and only together with
+# an explicit page range, so a large official PDF can be read section by section. The global PDF_MAX_BYTES is
+# unchanged; see docs/security/MEDICAL_SOURCE_INTEGRITY.md and change record CHG-2026-009.
+PDF_RECORD_MAX_BYTES_CEILING = 32 * 1024 * 1024
 TIMEOUT_SECONDS = 25
 USER_AGENT = "PreventVital-knowledge-acquisition/1.0 (manifest-listed sources only)"
 
@@ -210,7 +214,8 @@ def fetch(
 
 # ------------------------------------------------------------------ PDF extraction (Phase 18)
 def pdf_heading_sections(
-    data: bytes, *, max_pages: int = PDF_MAX_PAGES, max_heading: int = 90, drop_headings: tuple[str, ...] = ()
+    data: bytes, *, max_pages: int = PDF_MAX_PAGES, max_heading: int = 90, drop_headings: tuple[str, ...] = (),
+    page_range: tuple[int, int] | None = None,
 ) -> list[dict]:
     """Split a PDF into sections at the headings the document itself prints.
 
@@ -232,7 +237,12 @@ def pdf_heading_sections(
         if doc.page_count > max_pages:
             raise AcquisitionError("too_many_pages", f"PDFs may have at most {max_pages} pages.")
         lines: list[tuple[int, str, float, bool]] = []
+        first, last = page_range or (1, doc.page_count)
+        if not 1 <= first <= last <= doc.page_count:
+            raise AcquisitionError("bad_page_range", "The requested page range is outside the document.")
         for pno, page in enumerate(doc, start=1):
+            if not first <= pno <= last:
+                continue
             for block in page.get_text("dict", sort=True)["blocks"]:
                 if block.get("type") != 0:
                     continue

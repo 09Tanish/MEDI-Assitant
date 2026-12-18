@@ -1,0 +1,550 @@
+{
+ "_about": "Phase 18B retraction monitor state; one entry per run. See docs/research/RETRACTION_MONITORING.md",
+ "availability": {
+  "crossref": {
+   "attempted": 110,
+   "failures": [
+    {
+     "error": "AcquisitionError",
+     "target": "pubmed_36575302"
+    },
+    {
+     "error": "AcquisitionError",
+     "target": "pubmed_40833697"
+    }
+   ],
+   "succeeded": 108
+  },
+  "europepmc": {
+   "attempted": 111,
+   "failures": [],
+   "succeeded": 111
+  },
+  "pubmed": {
+   "attempted": 2,
+   "failures": [],
+   "succeeded": 2
+  }
+ },
+ "findings": [
+  {
+   "action": "review_signal",
+   "doi": "10.1161/CIRCULATIONAHA.107.699579",
+   "kinds": [
+    "correction"
+   ],
+   "note": null,
+   "pmid": "18212285",
+   "services": [
+    "crossref"
+   ],
+   "signals": [
+    {
+     "detail": "Correction notice 10.1161/circulationaha.108.190154 (source: publisher)",
+     "kind": "correction",
+     "notice_date": "2008-07-22",
+     "service": "crossref"
+    }
+   ],
+   "source_id": "pubmed_18212285"
+  },
+  {
+   "action": "review_signal",
+   "doi": "10.1161/01.cir.0000437741.48606.98",
+   "kinds": [
+    "correction"
+   ],
+   "note": null,
+   "pmid": "24222018",
+   "services": [
+    "crossref",
+    "europepmc",
+    "pubmed"
+   ],
+   "signals": [
+    {
+     "detail": "ErratumIn: Circulation. 2014 Jun 24;129(25 Suppl 2):S74-5",
+     "kind": "correction",
+     "notice_date": "2014",
+     "service": "pubmed"
+    },
+    {
+     "detail": "Correction notice 10.1161/cir.0000000000000067 (source: publisher)",
+     "kind": "correction",
+     "notice_date": "2014-06-24",
+     "service": "crossref"
+    },
+    {
+     "detail": "Erratum in: Circulation. 2014 Jun 24;129(25 Suppl 2):S74-5",
+     "kind": "correction",
+     "notice_date": "2014",
+     "service": "europepmc"
+    }
+   ],
+   "source_id": "pubmed_24222018"
+  },
+  {
+   "action": "review_signal",
+   "doi": "10.1016/S0140-6736(17)32804-0",
+   "kinds": [
+    "correction"
+   ],
+   "note": "correction predates acquisition",
+   "pmid": "29150201",
+   "services": [
+    "europepmc",
+    "pubmed"
+   ],
+   "signals": [
+    {
+     "detail": "ErratumIn: Lancet. 2017 Dec 2;390(10111):e49. doi: 10.1016/S0140-6736(17)33053-2.",
+     "kind": "correction",
+     "notice_date": "2017",
+     "service": "pubmed"
+    },
+    {
+     "detail": "Erratum in: Lancet. 2017 Dec 2;390(10111):e49. doi: 10.1016/S0140-6736(17)33053-2.",
+     "kind": "correction",
+     "notice_date": "2017",
+     "service": "europepmc"
+    }
+   ],
+   "source_id": "pubmed_29150201"
+  },
+  {
+   "action": "review_signal",
+   "doi": "10.1016/S1470-2045(18)30447-9",
+   "kinds": [
+    "correction"
+   ],
+   "note": "correction predates acquisition",
+   "pmid": "30219626",
+   "services": [
+    "crossref",
+    "europepmc",
+    "pubmed"
+   ],
+   "signals": [
+    {
+     "detail": "ErratumIn: Lancet Oncol. 2018 Nov;19(11):e581. doi: 10.1016/S1470-2045(18)30748-4.",
+     "kind": "correction",
+     "notice_date": "2018",
+     "service": "pubmed"
+    },
+    {
+     "detail": "Erratum notice 10.1016/s1470-2045(18)30748-4 (source: publisher)",
+     "kind": "correction",
+     "notice_date": "2018-11-01",
+     "service": "crossref"
+    },
+    {
+     "detail": "Erratum in: Lancet Oncol. 2018 Nov;19(11):e581. doi: 10.1016/S1470-2045(18)30748-4",
+     "kind": "correction",
+     "notice_date": "2018",
+     "service": "europepmc"
+    }
+   ],
+   "source_id": "pubmed_30219626"
+  },
+  {
+   "action": "review_signal",
+   "doi": "10.1136/bmjopen-2018-023353",
+   "kinds": [
+    "correction"
+   ],
+   "note": "correction predates acquisition",
+   "pmid": "30850400",
+   "services": [
+    "crossref",
+    "europepmc",
+    "pubmed"
+   ],
+   "signals": [
+    {
+     "detail": "ErratumIn: BMJ Open. 2019 Mar 18;9(3):e023353corr1. doi: 10.1136/bmjopen-2018-023353corr1.",
+     "kind": "correction",
+     "notice_date": "2019",
+     "service": "pubmed"
+    },
+    {
+     "detail": "Correction notice 10.1136/bmjopen-2018-023353corr1 (source: publisher)",
+     "kind": "correction",
+     "notice_date": "2019-03-18",
+     "service": "crossref"
+    },
+    {
+     "detail": "Erratum in: BMJ Open. 2019 Mar 18;9(3):e023353corr1. doi: 10.1136/bmjopen-2018-023353corr1",
+     "kind": "correction",
+     "notice_date": "2019",
+     "service": "europepmc"
+    }
+   ],
+   "source_id": "pubmed_30850400"
+  },
+  {
+   "action": "review_signal",
+   "doi": "10.1161/CIR.0000000000000678",
+   "kinds": [
+    "correction"
+   ],
+   "note": null,
+   "pmid": "30879355",
+   "services": [
+    "crossref",
+    "europepmc",
+    "pubmed"
+   ],
+   "signals": [
+    {
+     "detail": "ErratumIn: Circulation. 2019 Sep 10;140(11):e649-e650. doi: 10.1161/CIR.0000000000000725.",
+     "kind": "correction",
+     "notice_date": "2019",
+     "service": "pubmed"
+    },
+    {
+     "detail": "ErratumIn: Circulation. 2020 Jan 28;141(4):e60. doi: 10.1161/CIR.0000000000000755.",
+     "kind": "correction",
+     "notice_date": "2020",
+     "service": "pubmed"
+    },
+    {
+     "detail": "ErratumIn: Circulation. 2020 Apr 21;141(16):e774. doi: 10.1161/CIR.0000000000000771.",
+     "kind": "correction",
+     "notice_date": "2020",
+     "service": "pubmed"
+    },
+    {
+     "detail": "Correction notice 10.1161/cir.0000000000000725 (source: publisher)",
+     "kind": "correction",
+     "notice_date": "2019-09-09",
+     "service": "crossref"
+    },
+    {
+     "detail": "Correction notice 10.1161/cir.0000000000000755 (source: publisher)",
+     "kind": "correction",
+     "notice_date": "2020-01-27",
+     "service": "crossref"
+    },
+    {
+     "detail": "Correction notice 10.1161/cir.0000000000000771 (source: publisher)",
+     "kind": "correction",
+     "notice_date": "2020-04-20",
+     "service": "crossref"
+    },
+    {
+     "detail": "Erratum in: Circulation. 2019 Sep 10;140(11):e649-e650. doi: 10.1161/CIR.0000000000000725.",
+     "kind": "correction",
+     "notice_date": "2019",
+     "service": "europepmc"
+    },
+    {
+     "detail": "Erratum in: Circulation. 2020 Jan 28;141(4):e60. doi: 10.1161/CIR.0000000000000755.",
+     "kind": "correction",
+     "notice_date": "2020",
+     "service": "europepmc"
+    },
+    {
+     "detail": "Erratum in: Circulation. 2020 Apr 21;141(16):e774. doi: 10.1161/CIR.0000000000000771.",
+     "kind": "correction",
+     "notice_date": "2020",
+     "service": "europepmc"
+    }
+   ],
+   "source_id": "pubmed_30879355"
+  },
+  {
+   "action": "review_signal",
+   "doi": "10.1016/S2214-109X(19)30318-3",
+   "kinds": [
+    "correction"
+   ],
+   "note": "correction predates acquisition",
+   "pmid": "31488387",
+   "services": [
+    "crossref",
+    "europepmc",
+    "pubmed"
+   ],
+   "signals": [
+    {
+     "detail": "ErratumIn: Lancet Glob Health. 2023 Feb;11(2):e196. doi: 10.1016/S2214-109X(22)00522-8.",
+     "kind": "correction",
+     "notice_date": "2023",
+     "service": "pubmed"
+    },
+    {
+     "detail": "Erratum notice 10.1016/s2214-109x(22)00522-8 (source: publisher)",
+     "kind": "correction",
+     "notice_date": "2023-02-01",
+     "service": "crossref"
+    },
+    {
+     "detail": "Erratum in: Lancet Glob Health. 2023 Feb;11(2):e196. doi: 10.1016/S2214-109X(22)00522-8.",
+     "kind": "correction",
+     "notice_date": "2023",
+     "service": "europepmc"
+    }
+   ],
+   "source_id": "pubmed_31488387"
+  },
+  {
+   "action": "review_signal",
+   "doi": "10.4103/ijem.IJEM_225_20",
+   "kinds": [
+    "correction"
+   ],
+   "note": null,
+   "pmid": "32699774",
+   "services": [
+    "crossref",
+    "europepmc",
+    "pubmed"
+   ],
+   "signals": [
+    {
+     "detail": "ErratumIn: Indian J Endocrinol Metab. 2020 Jul-Aug;24(4):376. doi: 10.4103/2230-8210.293612.",
+     "kind": "correction",
+     "notice_date": "2020",
+     "service": "pubmed"
+    },
+    {
+     "detail": "Correction notice 10.4103/2230-8210.293612 (source: publisher)",
+     "kind": "correction",
+     "notice_date": "2020-07-01",
+     "service": "crossref"
+    },
+    {
+     "detail": "Erratum in: Indian J Endocrinol Metab. 2020 Jul-Aug;24(4):376. doi: 10.4103/2230-8210.293612",
+     "kind": "correction",
+     "notice_date": "2020",
+     "service": "europepmc"
+    }
+   ],
+   "source_id": "pubmed_32699774"
+  },
+  {
+   "action": "review_signal",
+   "doi": "10.1093/eurheartj/ehab484",
+   "kinds": [
+    "correction"
+   ],
+   "note": null,
+   "pmid": "34458905",
+   "services": [
+    "europepmc",
+    "pubmed"
+   ],
+   "signals": [
+    {
+     "detail": "ErratumIn: Eur Heart J. 2022 Nov 7;43(42):4468. doi: 10.1093/eurheartj/ehac458.",
+     "kind": "correction",
+     "notice_date": "2022",
+     "service": "pubmed"
+    },
+    {
+     "detail": "Erratum in: Eur Heart J. 2022 Nov 7;43(42):4468. doi: 10.1093/eurheartj/ehac458.",
+     "kind": "correction",
+     "notice_date": "2022",
+     "service": "europepmc"
+    }
+   ],
+   "source_id": "pubmed_34458905"
+  },
+  {
+   "action": "review_signal",
+   "doi": "10.1161/CIR.0000000000001063",
+   "kinds": [
+    "correction"
+   ],
+   "note": null,
+   "pmid": "35363499",
+   "services": [
+    "crossref",
+    "europepmc",
+    "pubmed"
+   ],
+   "signals": [
+    {
+     "detail": "ErratumIn: Circulation. 2022 May 3;145(18):e1033. doi: 10.1161/CIR.0000000000001073.",
+     "kind": "correction",
+     "notice_date": "2022",
+     "service": "pubmed"
+    },
+    {
+     "detail": "ErratumIn: Circulation. 2022 Sep 27;146(13):e185. doi: 10.1161/CIR.0000000000001097.",
+     "kind": "correction",
+     "notice_date": "2022",
+     "service": "pubmed"
+    },
+    {
+     "detail": "ErratumIn: Circulation. 2023 Apr 4;147(14):e674. doi: 10.1161/CIR.0000000000001142.",
+     "kind": "correction",
+     "notice_date": "2023",
+     "service": "pubmed"
+    },
+    {
+     "detail": "Correction notice 10.1161/cir.0000000000001073 (source: publisher)",
+     "kind": "correction",
+     "notice_date": "2022-05-02",
+     "service": "crossref"
+    },
+    {
+     "detail": "Correction notice 10.1161/cir.0000000000001097 (source: publisher)",
+     "kind": "correction",
+     "notice_date": "2022-09-26",
+     "service": "crossref"
+    },
+    {
+     "detail": "Correction notice 10.1161/cir.0000000000001142 (source: publisher)",
+     "kind": "correction",
+     "notice_date": "2023-04-03",
+     "service": "crossref"
+    },
+    {
+     "detail": "Erratum in: Circulation. 2022 May 3;145(18):e1033. doi: 10.1161/CIR.0000000000001073.",
+     "kind": "correction",
+     "notice_date": "2022",
+     "service": "europepmc"
+    },
+    {
+     "detail": "Erratum in: Circulation. 2022 Sep 27;146(13):e185. doi: 10.1161/CIR.0000000000001097.",
+     "kind": "correction",
+     "notice_date": "2022",
+     "service": "europepmc"
+    },
+    {
+     "detail": "Erratum in: Circulation. 2023 Apr 4;147(14):e674. doi: 10.1161/CIR.0000000000001142.",
+     "kind": "correction",
+     "notice_date": "2023",
+     "service": "europepmc"
+    }
+   ],
+   "source_id": "pubmed_35363499"
+  },
+  {
+   "action": "review_signal",
+   "doi": "10.1161/CIRCULATIONAHA.123.067626",
+   "kinds": [
+    "correction"
+   ],
+   "note": null,
+   "pmid": "37947085",
+   "services": [
+    "crossref",
+    "europepmc",
+    "pubmed"
+   ],
+   "signals": [
+    {
+     "detail": "ErratumIn: Circulation. 2024 Mar 12;149(11):e956. doi: 10.1161/CIR.0000000000001230.",
+     "kind": "correction",
+     "notice_date": "2024",
+     "service": "pubmed"
+    },
+    {
+     "detail": "ErratumIn: Circulation. 2026 Oct 27;154(17):e665. doi: 10.1161/CIR.0000000000001491.",
+     "kind": "correction",
+     "notice_date": "2026",
+     "service": "pubmed"
+    },
+    {
+     "detail": "Correction notice 10.1161/cir.0000000000001230 (source: publisher)",
+     "kind": "correction",
+     "notice_date": "2024-03-11",
+     "service": "crossref"
+    },
+    {
+     "detail": "Correction notice 10.1161/cir.0000000000001491 (source: publisher)",
+     "kind": "correction",
+     "notice_date": "2026-10-14",
+     "service": "crossref"
+    },
+    {
+     "detail": "Erratum in: Circulation. 2024 Mar 12;149(11):e956. doi: 10.1161/CIR.0000000000001230.",
+     "kind": "correction",
+     "notice_date": "2024",
+     "service": "europepmc"
+    },
+    {
+     "detail": "Erratum in: Circulation. 2026 Oct 27;154(17):e665. doi: 10.1161/CIR.0000000000001491.",
+     "kind": "correction",
+     "notice_date": "2026",
+     "service": "europepmc"
+    }
+   ],
+   "source_id": "pubmed_37947085"
+  },
+  {
+   "action": "review_signal",
+   "doi": "10.1371/journal.pone.0309241",
+   "kinds": [
+    "correction"
+   ],
+   "note": "correction predates acquisition",
+   "pmid": "39689069",
+   "services": [
+    "crossref",
+    "europepmc",
+    "pubmed"
+   ],
+   "signals": [
+    {
+     "detail": "ErratumIn: PLoS One. 2025 Jun 10;20(6):e0326211. doi: 10.1371/journal.pone.0326211.",
+     "kind": "correction",
+     "notice_date": "2025",
+     "service": "pubmed"
+    },
+    {
+     "detail": "Correction notice 10.1371/journal.pone.0326211 (source: publisher)",
+     "kind": "correction",
+     "notice_date": "2025-06-10",
+     "service": "crossref"
+    },
+    {
+     "detail": "Erratum in: PLoS One. 2025 Jun 10;20(6):e0326211. doi: 10.1371/journal.pone.0326211.",
+     "kind": "correction",
+     "notice_date": "2025",
+     "service": "europepmc"
+    }
+   ],
+   "source_id": "pubmed_39689069"
+  }
+ ],
+ "history": [
+  {
+   "findings": 12,
+   "run": "2026-12-18",
+   "services_failed": [
+    "crossref"
+   ],
+   "services_ok": [
+    "pubmed",
+    "europepmc"
+   ],
+   "targets": 111
+  },
+  {
+   "findings": 12,
+   "run": "2026-12-18",
+   "services_failed": [
+    "crossref"
+   ],
+   "services_ok": [
+    "pubmed",
+    "europepmc"
+   ],
+   "targets": 111
+  }
+ ],
+ "last_run": "2026-12-18T05:34:14+00:00",
+ "last_run_date": "2026-12-18",
+ "quarantined_entries": [],
+ "scheduler": {
+  "configured": false,
+  "note": "No scheduler is configured by the repository. Run `tools/evidence_intelligence.py retraction-monitor` from an operator schedule and record it here once verified.",
+  "verified": false
+ },
+ "targets": 111,
+ "with_doi": 110,
+ "with_pmid": 111
+}

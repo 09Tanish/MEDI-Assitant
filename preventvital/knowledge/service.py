@@ -41,6 +41,7 @@ from ..core.db import utcnow
 from .documents import LoadedDocument, chunk_id, chunk_sections
 from .embeddings import Embedder, EmbeddingUnavailable, build_embedder
 from .models import KnowledgeChunk, KnowledgeDocument
+from .eligibility import load_state as load_eligibility
 from .retrieval import ChunkRecord, HybridRetriever, LexicalIndex, RetrievalResult
 from .vectorstore import COLLECTIONS, ChromaVectorStore, VectorStoreUnavailable
 
@@ -74,7 +75,8 @@ def _provenance(d: KnowledgeDocument) -> dict:
     as_tuple = lambda v: tuple(str(x) for x in v) if isinstance(v, list) else ()  # noqa: E731
     return {"topics": as_tuple(extra.get("topics")), "population": as_tuple(extra.get("population")),
             "geography": as_tuple(extra.get("geography")), "publication_date": d.publication_date,
-            "content_kind": extra.get("content_kind"), "audience": extra.get("audience")}
+            "content_kind": extra.get("content_kind"), "audience": extra.get("audience"),
+            "source_id": extra.get("source_id")}
 
 
 class KnowledgeService:
@@ -365,7 +367,8 @@ class KnowledgeService:
                 func.sum(KnowledgeDocument.chunk_count),
             ).where(KnowledgeDocument.status == "active", KnowledgeDocument.review_status == review_status)
         ).one()
-        return tuple(str(v) for v in row)
+        # Phase 18B: a change to retirement, quarantine, guideline status or classification invalidates the cache
+        return tuple(str(v) for v in row) + (load_eligibility().signature,)
 
     def _records(self, s: Session, review_status: str) -> list[ChunkRecord]:
         rows = s.execute(
@@ -375,9 +378,12 @@ class KnowledgeService:
             .order_by(KnowledgeDocument.doc_key, KnowledgeChunk.seq)
         ).all()
         out = []
+        state = load_eligibility()
         for c, d in rows:
             if FLAG_INSTRUCTION in (c.flags or []):
                 continue
+            if not state.eligible((d.extra or {}).get("source_id")):
+                continue  # Phase 18B: retired, quarantined, withdrawn/superseded guideline, or no permitted use
             out.append(
                 ChunkRecord(
                     c.id,
@@ -395,6 +401,7 @@ class KnowledgeService:
                     c.text_sha,
                     list(c.flags or []),
                     **_provenance(d),
+                    evidence_type=state.evidence_types.get((d.extra or {}).get("source_id") or ""),
                 )
             )
         return out

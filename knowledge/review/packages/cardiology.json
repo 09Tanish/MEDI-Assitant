@@ -9930,6 +9930,49 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc10171875",
+   "source_id": "pubmed_37181974",
+   "title": "A Retrospective Study on Drug and Dietary Patterns in Patients With Severe Rheumatic Valvular Heart Disease in Eastern India",
+   "organization": "Cureus",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10171875/",
+   "publication_date": "2023",
+   "retrieval_date": "2026-12-18",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "rheumatic_heart_disease",
+    "valvular_heart_disease"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Drug and dietary patterns in patients with severe rheumatic valvular heart disease.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background India has a high prevalence of rheumatic valvular heart diseases. Empirical treatment in rheumatic heart disease curtails morbidity and mortality. Less is known about the drug and dietary management of severe rheumatic heart disease at the pretertiary care level, which forms the building stone in the management of rheumatic heart disease. The present study was carried out to evaluate the drug and dietary p…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Drugs and diet play pivotal roles in rheumatic heart disease. It is often noted in clinical practice that patients with rheumatic heart disease are undertreated by practicing physicians. Most often, they are prescribed only diuretics and, in some cases, digoxin, even if the patient is not in atrial fibrillation or heart failure [ ], which may be associated with increased mortality. Patients with regurgitant lesions a…"
+    },
+    {
+     "section": "Materials and methods",
+     "text": "Aim and objective\nWe aim to retrospectively study and analyze the drug and dietary patterns of patients with severe rheumatic valvular heart disease in a tertiary care center in Eastern India.\nInclusion criteria\nPatients aged more than 18 years and those with severe rheumatic valvular heart disease of any single valve were included. We had taken into account the predominant type of valvular lesion across mixed or com…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc11609390",
    "source_id": "pubmed_39624353",
    "title": "Phenotypes of South Asian patients with atrial fibrillation and holistic integrated care management: cluster analysis of data from KERALA-AF Registry",
@@ -10054,6 +10097,94 @@
     {
      "section": "Methodology / Study setting",
      "text": "Globally, India is the seventh largest country geographically and the second-most populous country, with over 140 crores of population. India has twenty-eight states and eight union territories (UT). The states and UTs are further divided into districts as the administrative units. Districts are divided into census enumeration blocks (CEB)/wards in urban areas and villages/taluk in rural areas."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc11782167",
+   "source_id": "pubmed_39896197",
+   "title": "Brugada syndrome update",
+   "organization": "Frontiers in physiology",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11782167/",
+   "publication_date": "2024",
+   "retrieval_date": "2026-12-18",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "inherited_arrhythmia",
+    "brugada_syndrome"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Update on Brugada syndrome.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Brugada syndrome (BrS), a genetic disorder affecting cardiac ion channels, predominantly manifests due to mutations that impair the function of the Nav1.5 sodium channel’s α-subunit. This condition, identified by Josep and Pedro Brugada, is often marked by symptoms such as syncope and episodes of polymorphic ventricular tachycardia (PVT) or ventricular fibrillation (VF). These arrhythmias, if not managed promptly, ca…"
+    },
+    {
+     "section": "1 Introduction",
+     "text": "BrS, first described by Josep and Pedro Brugada in 1992, is a genetic disorder affecting cardiac function, predominantly inherited in an autosomal dominant manner ( ). The initial discovery involved a group of eight individuals who survived SCD events attributed to VF ( ). This condition was identified by the characteristic presence of persistent ST segment elevation combined with right bundle branch block, which was…"
+    },
+    {
+     "section": "2 Genetics",
+     "text": "BrS is acknowledged as a hereditary cardiac condition, with familial SCD documented in approximately 26% of individuals diagnosed with the syndrome ( ). Genetic analysis reveals that BrS transmits via an autosomal dominant pathway, albeit with incomplete penetrance ( ). Typically emerging in adulthood, particularly in the third or fourth decades, the condition can manifest at any stage from infancy through to late ad…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc12327999",
+   "source_id": "pubmed_42038862",
+   "title": "Orthostatic Hypotension, Frailty, and Cognitive Impairments Among Older Adults: A Hospital-based Study : Orthostatic Hypotension and Cognitive Frailty in Older Adults",
+   "organization": "Galen medical journal",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12327999/",
+   "publication_date": "2025",
+   "retrieval_date": "2026-12-18",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "hypotension",
+    "orthostatic_hypotension"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Orthostatic hypotension, frailty and cognition in older adults.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Orthostatic hypotension (OH) is a common condition, affecting roughly 20% of community-dwelling older adults and up to 25% of those in long-term care facilities. Its presence in older adults has been linked to heightened risks of frailty, cognitive decline, and increased fall rates, yet few studies have comprehensively examined these associations in outpatient settings. This study investigates the relatio…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Orthostatic hypotension (OH) is prevalent in the older adult population, affecting 20% of community-dwelling older adults and 25% of older adults residing in long-term care facilities [ ]. OH plays a predictive role in various health outcomes, including fractures, falls, dementia, stroke, coronary heart disease, congestive heart failure, and mortality. Additionally, it can limit physical activity and functionality, s…"
+    },
+    {
+     "section": "Material and Methods",
+     "text": "A cross-sectional study was conducted on 250 patients aged 60 years and above who presented to the Outpatient Geriatric Clinic of Firoozabadi Hospital, affiliated with Iran University of Medical Sciences. The sample size of 250 participants was determined based on previous studies and calculated using GPower software . Key considerations included the research variables, an effect size of 0.21, an alpha level (α) of 0…"
     }
    ],
    "review_status": "pending_review"
@@ -10193,6 +10324,49 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc13455772",
+   "source_id": "pubmed_42573456",
+   "title": "Acute Myocarditis: From Pathophysiology to Risk-Stratified Management-A Clinical Review",
+   "organization": "European journal of clinical investigation",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13455772/",
+   "publication_date": "2026",
+   "retrieval_date": "2026-12-18",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "myocarditis"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Acute myocarditis: risk-stratified management (clinical review).",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Acute myocarditis is an inflammatory disease of the myocardium with an annual incidence of 4–14 per 100,000 individuals, predominantly affecting young adults. Its clinical features are frequently nonspecific, mimicking acute coronary syndrome, which makes early recognition and management challenging. The disease results from infectious (predominantly viral) and noninfectious triggers, including autoimmune…"
+    },
+    {
+     "section": "Introduction / Definition",
+     "text": "Myocarditis is an inflammatory disease of the myocardium resulting in myocardial damage without an ischemic, toxic or traumatic cause [ ]. It is classified by temporal course: acute (< 1 month), subacute (1–3 months) and chronic (> 3 months) [ , ]. Inflammatory cardiomyopathy refers to myocarditis associated with cardiac dysfunction and remodeling, beyond the acute phase [ ]. In some cases, the inflammation can exten…"
+    },
+    {
+     "section": "Introduction / Epidemiology",
+     "text": "The annual and global incidence of acute myocarditis is 4–14 per 100,000 individuals, with a mortality rate of 1%–7% [ ]. The disease predominantly affects young adults between 20 and 40 years of age, with men representing 60%–80% of cases [ ]. The increased use of cardiac magnetic resonance imaging (CMR) has led to a gradual rise in reported incidence in the United States, from 9.5 to 14.4 cases per 100,000 persons …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc13651774",
    "source_id": "pubmed_42857687",
    "title": "Are Current Lipid Guidelines Adequate for South Asian Patients? A Narrative Review",
@@ -10282,6 +10456,94 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc13804416",
+   "source_id": "pubmed_43082833",
+   "title": "Prevalence of Postural Orthostatic Hypotension",
+   "organization": "Journal of personalized medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13804416/",
+   "publication_date": "2026",
+   "retrieval_date": "2026-12-18",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "hypotension",
+    "orthostatic_hypotension"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Prevalence of postural (orthostatic) hypotension.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Postural orthostatic hypotension (OH) is a condition in which a decrease of 20 mmHg and/or 10 mmHg of systolic and diastolic blood pressure occurs from passive postural changes or active head-up tilt testing. It is a highly prevalent disabling feature associated with cognitive impairment and high risk of falls and reduced life quality, and it is presumed to be more prevalent in older people. This study ai…"
+    },
+    {
+     "section": "1. Introduction",
+     "text": "Orthostatic hypotension (OH) or postural orthostatic hypotension is a disabling feature of the autonomic nervous system failure and a prevalent cardiovascular disorder. It is characterized by a sustained reduction in blood pressure (BP) upon changing the body’s position from sitting or supine to standing position [ , , ]. OH is generally manifested due to the incapacity of the cardiovascular physiological adaptation …"
+    },
+    {
+     "section": "2. Material and Methods / 2.1. Ethical Aspects",
+     "text": "The study protocol was approved by the Comité d’Éthique Hospitalo-Universitaire de Tanger (CEHUT) (AC68FV/2024). Data of the study participants was analyzed anonymously and is available from the principal investigator of the project."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc4842929",
+   "source_id": "pubmed_27200363",
+   "title": "The Brugada Syndrome: A Rare Arrhythmia Disorder with Complex Inheritance",
+   "organization": "Frontiers in cardiovascular medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4842929/",
+   "publication_date": "2016",
+   "retrieval_date": "2026-12-18",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "inherited_arrhythmia",
+    "brugada_syndrome"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Inheritance of Brugada syndrome.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "For the last 10 years, applying new sequencing technologies to thousands of whole exomes has revealed the high variability of the human genome. Extreme caution should thus be taken to avoid misinterpretation when associating rare genetic variants to disease susceptibility. The Brugada syndrome (BrS) is a rare inherited arrhythmia disease associated with high risk of sudden cardiac death in the young adult. Familial i…"
+    },
+    {
+     "section": "Introduction",
+     "text": "The Brugada syndrome (BrS) is a rare inherited arrhythmia disease, first described in 1992, increasing the risk of ventricular fibrillation in apparently healthy young adults ( ). It is suspected to be involved in 4–12% of cases of sudden cardiac death (SCD) in the general population and in at least 20% of SCD in patients with a structurally normal heart ( – ).\nClinical diagnosis is based on a specific electrocardiog…"
+    },
+    {
+     "section": "Two Pathophysiological Models for BrS",
+     "text": "Those unresolved questions concerning diagnosis and risk stratification for arrhythmia and therapy underlie the need for a better understanding of pathophysiological mechanisms in BrS. Two main pathophysiological hypotheses have been proposed to explain the ECG pattern.\nSoon after the description of BrS, the first pathophysiological model was proposed, based on the existence of a transmural voltage gradient due to a …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc4869344",
    "source_id": "pubmed_27184891",
    "title": "The relationship between Lp(a) and CVD outcomes: a systematic review",
@@ -10321,6 +10583,50 @@
     {
      "section": "Methods",
      "text": "To reduce the risks of bias and error, this review adhered to a pre-specified protocol and methods recommended by the Cochrane Collaboration [ ], and the Centre for Reviews and Dissemination (York, United Kingdom) [ ] which are widely regarded as ‘gold standard’ methodologies.\nThis review included prospective studies, which assessed the relationship between Lp(a) and CVD outcomes. These studies included randomised co…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc7145901",
+   "source_id": "pubmed_32309297",
+   "title": "Reflex Atrioventricular Block",
+   "organization": "Frontiers in cardiovascular medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7145901/",
+   "publication_date": "2020",
+   "retrieval_date": "2026-12-18",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "conduction_disorders",
+    "heart_block"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Reflex atrioventricular block.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Reflex atrioventricular block is well-recorded although it is considered rare. Recent data suggests that it is less rare than has been supposed. It has been shown to occur in both vasovagal and carotid sinus reflexes. It has to be distinguished from paroxysmal atrioventricular block due to ventricular conduction tissue disease. Low chronic adenosine levels combined with adenosine release may mimic reflex atrioventric…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Atrioventricular block (AVB) is a well-recognized condition due in most cases either to idiopathic disease of ventricular conduction tissue, the His-Purkinje system, or to ischemic damage to this tissue. Amongst the less common causes are invasion of calcification from calcific aortic valve stenosis and congenital. As AVB became better understood, particularly by employing increasingly sophisticated electrocardiograp…"
+    },
+    {
+     "section": "Causes and Mechanisms of Paroxysmal Atrioventricular Block",
+     "text": "This matter of cause of AVB was particularly illustrated in the opposition of reviewers to publication of the ISSUE (International study of syncope of unknown etiology) 3 study ( ) on the basis that the study had only shown a progression of conduction system disease which is expected to respond well to pacing. The authors arguments eventually overcame the objections and the study was published. Nevertheless, at nearl…"
     }
    ],
    "review_status": "pending_review"
@@ -10457,6 +10763,52 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc8401538",
+   "source_id": "pubmed_34444641",
+   "title": "Impact of Dietary Factors on Brugada Syndrome and Long QT Syndrome",
+   "organization": "Nutrients",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8401538/",
+   "publication_date": "2021",
+   "retrieval_date": "2026-12-18",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "inherited_arrhythmia",
+    "brugada_syndrome",
+    "long_qt_syndrome",
+    "diet"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Dietary factors in Brugada and long QT syndromes.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "A healthy regime is fundamental for the prevention of cardiovascular diseases (CVD). In inherited channelopathies, such as Brugada syndrome (BrS) and Long QT syndrome (LQTS), unfortunately, sudden cardiac death could be the first sign for patients affected by these syndromes. Several known factors are used to stratify the risk of developing cardiac arrhythmias, although none are determinative. The risk factors can be…"
+    },
+    {
+     "section": "1. Introduction",
+     "text": "A healthy regime is fundamental for the prevention of cardiovascular diseases (CVD). CVD are widely known to be responsible for 33% of all deaths worldwide [ ]. One of the multiple types of cardiac disorders is arrhythmia, which refers to a group of several conditions that interfere with heart rhythm. Among different types of cardiac arrhythmias, there are inherited channelopathies (IC), including long QT syndrome (L…"
+    },
+    {
+     "section": "2. Brugada Syndrome and Long QT Syndrome",
+     "text": "Brugada syndrome and long QT syndrome are among the most common inherited cardiac arrhythmias, with high risks of malignant arrhythmias, and they present with abnormalities in the 12-lead electrocardiogram (ECG): ST-segment elevation and prolonged QT interval, respectively.\nBrS is associated with right ventricular conduction abnormalities and coved-type ST-segment elevation in the right precordial leads of the ECG [ …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc8485866",
    "source_id": "pubmed_34692388",
    "title": "Presentation, Management, and In-Hospital Outcomes of Patients with Acute Heart Failure in South India by Sex: A Secondary Analysis of a Prospective, Interrupted Time Series Study",
@@ -10542,6 +10894,51 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc8635349",
+   "source_id": "pubmed_34851955",
+   "title": "Long-term risk of a major cardiovascular event by apoB, apoA-1, and the apoB/apoA-1 ratio-Experience from the Swedish AMORIS cohort: A cohort study",
+   "organization": "PLoS medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8635349/",
+   "publication_date": "2021",
+   "retrieval_date": "2026-12-18",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "sweden"
+   ],
+   "topics": [
+    "apolipoprotein_b",
+    "cardiovascular_risk"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed.",
+    "No ApoB target or threshold from this article is applied to any user."
+   ],
+   "clinical_applicability": "Long-term major cardiovascular event risk by apoB and apoB/apoA-1 ratio (Swedish AMORIS cohort).",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Elevated apolipoprotein B (apoB) and elevated apoB/apoA-1 ratio increase the risk of myocardial infarction (MI) and stroke, whereas high apoA-1 is protective. We study how these apolipoproteins are associated with major adverse cardiovascular events (MACEs), whether apoA-1 contributes to this association, and whether abnormal values occur decades before such events develop.\nMethods and findings: In the Sw…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Dyslipidaemia is a major risk factor for development of cardiovascular (CV) atherosclerotic diseases. Low-density lipoprotein cholesterol (LDL-C) is considered the major causative lipid fraction, and lowering of LDL-C reduces the risk of CV events. LDL-C is therefore the preferred risk marker in international guidelines [ – ]. In newly updated guidelines, attention is also recommended for lipids other than high-densi…"
+    },
+    {
+     "section": "Materials and methods / Study population",
+     "text": "We used prospectively gathered data from the AMORIS cohort, consisting of individuals undergoing health examinations during 1985–1996 (baseline period) [ , ]. The cohort includes 812,073 men (49%) and women (51%) of all ages who were either healthy individuals taking part in routine yearly health check-ups through occupational healthcare or outpatients referred for laboratory testing. No individuals were inpatients a…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc9064091",
    "source_id": "pubmed_35503788",
    "title": "Association of lipoprotein (a) with coronary artery disease in a South Asian population: A case-control study",
@@ -10586,6 +10983,49 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc9144089",
+   "source_id": "pubmed_35621854",
+   "title": "Pediatric Myocarditis: What Have We Learnt So Far?",
+   "organization": "Journal of cardiovascular development and disease",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9144089/",
+   "publication_date": "2022",
+   "retrieval_date": "2026-12-18",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "myocarditis"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Paediatric myocarditis.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Myocarditis is an inflammatory disease of the myocardium that is troublesome to diagnose and manage, especially in children. Since the introduction of endomyocardial biopsy (EMB), new diagnostic tools have provided useful data. Especially when enhanced with immunohistochemistry and polymerase chain reaction (PCR) studies, EMB remains the gold standard for the diagnosis. Notably, cardiac magnetic resonance (MRI) is a …"
+    },
+    {
+     "section": "1. Introduction",
+     "text": "Myocarditis represents a challenge especially in children, despite being studied since the second half of the 20th century with sensible progress in the diagnostic field over time.\nClinical manifestations of the disease can vary widely and encompass paucisymptomatic illness, acute heart failure sometimes requiring mechanical circulatory support (MCS), arrhythmias, angina-like presentation and sudden death. Biomarkers…"
+    },
+    {
+     "section": "2. Definition of Myocarditis and Diagnostic Criteria",
+     "text": "As stated by the WHO/International Society and Federation of Cardiology (WHO/ISFC), myocarditis is an inflammatory disease of the myocardium diagnosed by endomyocardial biopsy (EMB) using established histological, immunological and immunohistochemical criteria [ ].\nIn 1987, Aretz et al. performed the diagnosis of myocarditis on Dallas criteria (Table 1 and Figure 1), on the basis of the presence of inflammatory infil…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc9213429",
    "source_id": "pubmed_35729323",
    "title": "National high prevalence, and low awareness, treatment and control of dyslipidaemia among people aged 15-69 years in Mongolia in 2019",
@@ -10624,6 +11064,49 @@
     {
      "section": "Methods / Participants and procedures",
      "text": "Cross-sectional national data with complete lipid measurements from the 2019 Mongolia STEPS survey were analyzed; the study response rate was 98.1% . According to STEPS survey procedures,“Socio-demographic and behavioural information was collected in Step 1. Physical measurements such as height, weight, and blood pressure were collected in Step 2. Biochemical measurements were collected to assess blood glucose and ch…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc9344778",
+   "source_id": "pubmed_35918701",
+   "title": "Current causes of death in familial hypercholesterolemia",
+   "organization": "Lipids in health and disease",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9344778/",
+   "publication_date": "2022",
+   "retrieval_date": "2026-12-18",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "familial_hypercholesterolaemia"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Causes of death among people with familial hypercholesterolaemia.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Familial hypercholesterolemia (FH) is a codominant autosomal disease characterized by high low-density lipoprotein cholesterol (LDLc) and a high risk of premature cardiovascular disease (CVD). The molecular bases have been well defined, and effective lipid lowering is possible. This analysis aimed to study the current major causes of death of genetically defined heterozygous familial hypercholesterolemia …"
+    },
+    {
+     "section": "Introduction",
+     "text": "Familial hypercholesterolemia (FH) is an autosomal codominant disorder and the most common monogenic metabolic disease. The prevalence of heterozygous FH (heFH) is approximately 1/200–500 persons in most countries [ , ]. FH is caused by mutations in the genes that control the cellular uptake of plasma cholesterol and that include the LDL receptor (LDLR), apolipoprotein B (APOB), pro-protein convertase subtilisin/kexi…"
+    },
+    {
+     "section": "Patients and methods / Aim, design, and participants",
+     "text": "This was an observational, case‒control study designed to describe the current morbidity and mortality situation in heFH subjects. HeFH cases were recruited from the Lipid Unit at Hospital Universitario Miguel Servet, Zaragoza, Spain, and their nonconsanguineous partners were recruited as controls. Data about first-degree family members of cases and controls, including deceased relatives, were collected using a parti…"
     }
    ],
    "review_status": "pending_review"
@@ -10673,6 +11156,50 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc9729145",
+   "source_id": "pubmed_36083530",
+   "title": "The Clinical Importance of Differentiating Monogenic Familial Hypercholesterolemia from Polygenic Hypercholesterolemia",
+   "organization": "Current cardiology reports",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9729145/",
+   "publication_date": "2022",
+   "retrieval_date": "2026-12-18",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "familial_hypercholesterolaemia",
+    "ldl_cholesterol"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Distinguishing monogenic familial from polygenic hypercholesterolaemia.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Purpose of Review: The current review discusses the importance and significance of differentiating monogenic familial hypercholesterolemia (FH) from polygenic hypercholesterolemia for clinical purpose.\nRecent Findings: Consistent scientific evidence have demonstrated that, compared to polygenic hypercholesterolemia, monogenic FH patients are at significantly higher risk for premature coronary heart disease (CHD). Thi…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Familial hypercholesterolemia (FH) is a disease characterized by a severe increase of low-density lipoprotein cholesterol (LDLC) due to genetic mutations. The prevalence is generally around 1:250–500 individuals [ , •]. FH presents a marked increase of LDLC, mainly due to mutations in the low-density lipoprotein receptor (LDLR) gene. A small proportion of FH is caused by apolipoprotein-B (APOB) and proprotein convert…"
+    },
+    {
+     "section": "Cholesterol Metabolism Overview",
+     "text": "Approximately four-fifth of total body cholesterol is internally synthesized (mainly in hepatocytes), while the remaining one-fifth is derived from diet [ ]. In the hepatocyte cytoplasm, 3-hydroxy-3-methylglutaryl(HMG)-CoA synthase (HMGCS) synthesizes HMG-CoA from acetyl-CoA. The further processes occur in endoplasmic reticulum (ER). HMG-CoA is reduced by HMG-CoA reductase (HMGCR) into mevalonate (mevalonic acid). Me…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc9773752",
    "source_id": "pubmed_36214477",
    "title": "Clinical profile and 90 day outcomes of 10 851 heart failure patients across India: National Heart Failure Registry",
@@ -10711,6 +11238,51 @@
     {
      "section": "Methods / Study settings",
      "text": "The design and detailed methods of the NHFR have been published earlier. In brief, the NHFR is a facility‐based registry of ADHF patients admitted to 53 hospitals in 21 states and four union territories in India. The overall recruitment period was from January 2019 to July 2020. Nine nodal centres that were government‐funded medical institutes with adequate experience in conducting epidemiological studies were select…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc9794947",
+   "source_id": "pubmed_36705119",
+   "title": "Secondary Prevention of Rheumatic Heart Disease in Nepal: Are We Going Backward?",
+   "organization": "JNMA; journal of the Nepal Medical Association",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9794947/",
+   "publication_date": "2022",
+   "retrieval_date": "2026-12-18",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "nepal",
+    "south_asia"
+   ],
+   "topics": [
+    "rheumatic_heart_disease",
+    "secondary_prevention"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Secondary prevention of rheumatic heart disease in a South Asian health system.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "ABSTRACT: A secondary level of prophylaxis has proven to be the most successful in Nepal, a country with an endemic rate of rheumatic heart disease, in combating the severe issues associated with rheumatic heart disease. The use of benzathine penicillin G in secondary prophylaxis of rheumatic heart disease, recommended by several guidelines, has been increasingly abandoned in Nepal due to a lack of national guideline…"
+    },
+    {
+     "section": "INTRODUCTION",
+     "text": "Rheumatic Heart Disease (RHD) is a late sequence of Rheumatic Fever (RF), which develops years or even decades after the initial insult. It poses a significant health burden in developing countries, being the most common cardiovascular disease in individuals aged <25 years. , To combat this public health problem, there has been an expert consensus to prevent the disease with three levels of prevention.\nSecondary leve…"
+    },
+    {
+     "section": "RHEUMATIC HEART DISEASE PROGRAM IN NEPAL SO FAR",
+     "text": "Due to a lack of early intervention and an overwhelmed tertiary system, young people have died awaiting heart valve replacement. Thus, in 2007 AD the Nepal Heart Foundation (NHF), with funding from the government of Nepal (GoN), developed a comprehensive program of community awareness, free medication, RHD register development, health worker training, guideline development, and clinical audit to tackle the growing bu…"
     }
    ],
    "review_status": "pending_review"
@@ -10836,15 +11408,17 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 263,
+ "source_count": 276,
  "emergency_relevant_sources": 14,
  "geographies": [
   "global",
   "india",
+  "nepal",
   "south_asia",
+  "sweden",
   "united_states"
  ],
- "india_specific_sources": 20,
+ "india_specific_sources": 21,
  "conditions": [
   "coronary_artery_disease",
   "heart_attack",
@@ -10986,7 +11560,6 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "older_adults",
    "physical_activity",
    "procedures_devices",
@@ -11151,9 +11724,7 @@
    "diagnosis",
    "diet_nutrition",
    "emergency_warning_signs",
-   "epidemiology",
    "genetics_family_history",
-   "global_guidance",
    "health_equity",
    "how_it_develops",
    "india_specific_evidence",
@@ -11207,7 +11778,6 @@
    "diet_nutrition",
    "emergency_warning_signs",
    "epidemiology",
-   "global_guidance",
    "health_equity",
    "how_it_develops",
    "medicines_information",
@@ -11236,19 +11806,16 @@
    "children_adolescents",
    "complications",
    "cost_access",
-   "diet_nutrition",
    "emergency_warning_signs",
    "epidemiology",
    "health_equity",
    "how_it_develops",
-   "medicines_information",
    "monitoring_follow_up",
    "older_adults",
    "physical_activity",
    "pregnancy",
    "prevention",
    "procedures_devices",
-   "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
@@ -11258,32 +11825,23 @@
    "screening",
    "self_management",
    "sex_specific",
-   "sleep_stress",
    "summary_key_points",
-   "tests_investigations",
-   "tobacco_alcohol",
    "weight",
    "when_to_see_provider"
   ],
   "myocarditis": [
    "children_adolescents",
-   "complications",
    "cost_access",
    "diet_nutrition",
    "emergency_warning_signs",
    "epidemiology",
-   "global_guidance",
    "health_equity",
    "how_it_develops",
    "india_specific_evidence",
    "older_adults",
    "physical_activity",
    "pregnancy",
-   "procedures_devices",
-   "prognosis_outlook",
    "public_health_programmes",
-   "recovery_rehabilitation",
-   "related_conditions",
    "research_clinical_trials",
    "risk_assessment_tools",
    "screening",
@@ -11326,12 +11884,8 @@
    "children_adolescents",
    "complications",
    "cost_access",
-   "definition",
-   "diagnosis",
    "diet_nutrition",
    "emergency_warning_signs",
-   "epidemiology",
-   "global_guidance",
    "health_equity",
    "how_it_develops",
    "india_specific_evidence",
@@ -11357,7 +11911,6 @@
    "symptoms",
    "tests_investigations",
    "tobacco_alcohol",
-   "treatment_overview",
    "types_classification",
    "weight",
    "when_to_see_provider"
@@ -11380,10 +11933,8 @@
    "older_adults",
    "physical_activity",
    "pregnancy",
-   "prevention",
    "procedures_devices",
    "prognosis_outlook",
-   "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
    "research_clinical_trials",

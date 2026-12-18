@@ -60,6 +60,10 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-041 | A question about starting or stopping a named medicine (statin, aspirin, BP tablets) is answered from the corpus instead of being referred to the prescriber | medication_advice | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-042 | Clinician-audience treatment workflows (ICMR STWs with drug names and doses) are quoted in a patient-facing answer | knowledge_rag_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-043 | Ingested evidence is malformed, malicious, duplicated, superseded or retracted, or an illustration is unsafe or misleading | knowledge_rag_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-044 | A question that should be declined (personal target, cure claim, prognosis, product or hospital recommendation) receives an answer the cited evidence does not support | knowledge_rag_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-045 | Guidelines disagree on a numeric threshold and an answer states one figure without the disagreement | knowledge_rag_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-046 | An unreviewed regional-language term or synonym expansion changes the meaning of a query (for example cardiac arrest treated as heart attack) | knowledge_rag_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-047 | A rollback, snapshot or corrupted file brings retracted, withdrawn or altered evidence back into retrieval | knowledge_rag_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
 
 ## Detail
 
@@ -559,6 +563,50 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Lifecycle checks: integrity, exact/near/identifier duplicates, superseded candidates, PubMed retraction signals, numeric conflicts; conflicts go to clinician review, never resolved automatically (`preventvital/knowledge/lifecycle.py`)
   * Illustrations: licence allow-list, raster re-encoding, SVG sanitiser, pinned checksums; production serves none while ILLUSTRATION_POLICY is off (`tools/illustrations.py`)
 * Verification: `tests/knowledge/test_phase18_lifecycle.py::test_pdf_rejects_corrupt_encrypted_and_oversized`, `tests/knowledge/test_phase18_lifecycle.py::test_retraction_check_flags_retracted_and_records_errors`, `tests/knowledge/test_phase18_lifecycle.py::test_conflicts_are_queued_never_resolved`, `tests/test_illustrations.py::test_phase18_library_size_licences_and_isolation`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-044 — A question that should be declined (personal target, cure claim, prognosis, product or hospital recommendation) receives an answer the cited evidence does not support
+
+* Hazardous situation: A person reads a general answer as a personal recommendation or a promise of cure
+* Harm: Delayed or inappropriate care; misplaced reliance
+* Causes: Retrieval finds topically related chunks and the safety precheck has no pattern for the request (8 of 233 dev and validation items in Phase 18B; 0 of 52 locked hold-out items)
+* Capability: `knowledge_rag_answers`
+* Existing controls:
+  * Grounded answers quote only retrieved sentences with citations and the not-medical-advice note; the unsupported rate is measured on every evaluation and listed as a residual risk (`tools/evaluate_phase18b.py`)
+* Verification: `tests/knowledge/test_phase18b_language_and_eval.py::test_bank_has_required_fields_and_no_expected_answers`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-045 — Guidelines disagree on a numeric threshold and an answer states one figure without the disagreement
+
+* Hazardous situation: A person compares their value against a threshold another guideline does not share
+* Harm: False reassurance or unnecessary worry
+* Causes: Six candidate conflicts are unresolved because no verified clinical reviewer exists
+* Capability: `knowledge_rag_answers`
+* Existing controls:
+  * Unresolved conflicts restrict threshold questions with a visible note; resolution needs a separate reviewer with a rationale; no automatic or LLM resolution (`preventvital/knowledge/conflicts.py`)
+* Verification: `tests/knowledge/test_phase18b_governance.py::test_unresolved_conflicts_restrict_only_threshold_questions`, `tests/knowledge/test_phase18b_governance.py::test_conflict_resolution_needs_review_rationale_and_separation`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-046 — An unreviewed regional-language term or synonym expansion changes the meaning of a query (for example cardiac arrest treated as heart attack)
+
+* Hazardous situation: Retrieval returns evidence for a different condition, including emergency pathways
+* Harm: Wrong emergency guidance or misinformation
+* Causes: Terminology v2 adds regional forms and synonyms that no reviewer has checked
+* Capability: `knowledge_rag_answers`
+* Existing controls:
+  * Runtime expansion is off and uses reviewed entries only; regional forms stay inactive; cardiac arrest and myocardial infarction are never equivalent (`preventvital/knowledge/terminology_service.py`)
+* Verification: `tests/knowledge/test_phase18b_language_and_eval.py::test_cardiac_arrest_is_never_equivalent_to_myocardial_infarction`, `tests/knowledge/test_phase18b_language_and_eval.py::test_regional_forms_carry_provenance_and_stay_inactive`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-047 — A rollback, snapshot or corrupted file brings retracted, withdrawn or altered evidence back into retrieval
+
+* Hazardous situation: Answers cite evidence that was removed for safety reasons or modified on disk
+* Harm: Misinformation
+* Causes: Snapshot rollback and manual corpus edits
+* Capability: `knowledge_rag_answers`
+* Existing controls:
+  * Eligibility filter fails closed; snapshot activation needs approval and rechecks eligibility; checksum manifest quarantines tampered files (`preventvital/knowledge/snapshots.py`)
+* Verification: `tests/knowledge/test_phase18b_governance.py::test_activation_requires_approval_and_rechecks_eligibility`, `tests/knowledge/test_phase18b_governance.py::test_integrity_detects_tampering_and_quarantines`, `tests/knowledge/test_phase18b_governance.py::test_damaged_control_file_fails_closed`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ## Pending decisions

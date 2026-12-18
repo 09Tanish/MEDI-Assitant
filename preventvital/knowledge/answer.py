@@ -491,6 +491,13 @@ def evidence_notes(question: str, cited: list[Evidence]) -> list[str]:
     if old:
         notes.append("Some cited sources were published in " + ", ".join(old) + "; newer evidence or guidance may "
                      "exist and has not been checked here.")
+    # Phase 18B (I03): thresholds with an unresolved recorded conflict between sources are never personalised
+    from .conflicts import restriction_for_query
+
+    for r in restriction_for_query(question):
+        notes.append(f"Sources state different thresholds for this ({r['concept'].replace('_', ' ')}); the "
+                     f"difference is awaiting clinical review ({r['conflict_id']}), so no threshold is applied to "
+                     "any individual here.")
     flags = sorted({a for e in cited for a in e.applicability})
     if flags:
         groups = sorted({f.split(":", 1)[1] for f in flags})

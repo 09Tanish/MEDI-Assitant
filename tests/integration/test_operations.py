@@ -148,7 +148,7 @@ def test_backup_verify_and_isolated_restore_round_trip(app, api, tmp_path, backu
     assert b"Sunrise" not in raw and b"%PDF" not in raw and b"example.test" not in raw   # encrypted bundle
     v = backup.verify_backup(str(bundle))
     assert v["status"] == "ok" and v["files"] == 3   # two report files and the store marker
-    assert v["revision"] == "0013"
+    assert v["revision"] == "0014"
 
     # restore into a NEW database and directory, proving the data keys still decrypt everything
     from preventvital import _data_keys
@@ -222,7 +222,7 @@ def test_postgresql_backup_rehearsal(tmp_path, backup_key, monkeypatch):
         migrate.upgrade(src)
         out = backup.rehearse(src, None, str(tmp_path / "b"))
         assert out["verify"]["status"] == "ok" and out["restore"]["status"] == "ok", out
-        assert out["restore"]["revision"] == "0013"
+        assert out["restore"]["revision"] == "0014"
     finally:
         with admin.connect() as conn:
             conn.execute(text(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)'))
@@ -246,8 +246,16 @@ def test_access_log_and_json_format_hold_no_personal_data(make_app, caplog, monk
     access = [json.loads(x) for x in lines if '"logger":"preventvital.access"' in x]
     assert access and all({"method", "route", "status", "duration_ms", "request_id"} <= set(a) for a in access)
     assert any(a["route"] == "/api/v1/labs/reports/<report_id>" for a in access)
-    for leak in ("log.check@example.test", rid, "secret-query", "Sunrise Diagnostics", "138", "synthetic.pdf"):
+    for leak in ("log.check@example.test", rid, "secret-query", "Sunrise Diagnostics", "synthetic.pdf"):
         assert leak not in text, leak
+    # Phase 18B (controlled fix of an intermittent failure): the report value "138" can occur by chance inside a
+    # random request id, timestamp or duration, so numeric leaks are checked in every field except those three.
+    random_fields = {"request_id", "ts", "duration_ms", "time", "created"}
+    for line in lines:
+        rec = json.loads(line)
+        for key, value in rec.items():
+            if key not in random_fields:
+                assert "138" not in json.dumps(value), (key, value)
 
 
 def test_readiness_detects_data_key_that_cannot_open_stored_files(app, api, monkeypatch):

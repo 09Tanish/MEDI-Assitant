@@ -1,0 +1,995 @@
+{
+ "acute_coronary_syndrome": {
+  "checked_on": "2026-12-18",
+  "heading": "Acute Coronary Syndrome",
+  "match": "preferred_term",
+  "query": "Acute coronary syndrome",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D054058",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "aed": {
+  "checked_on": "2026-12-18",
+  "heading": "Defibrillators",
+  "match": "preferred_term",
+  "query": "Automated external defibrillator",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D047548",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "air_pollution": {
+  "checked_on": "2026-12-18",
+  "heading": "Air Pollution",
+  "match": "curated_heading",
+  "query": "Air Pollution",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D000397",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "alcohol_use": {
+  "checked_on": "2026-12-18",
+  "heading": "Alcohol Drinking",
+  "match": "curated_heading",
+  "query": "Alcohol Drinking",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D000428",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "alt": {
+  "checked_on": "2026-12-18",
+  "heading": "Alanine Transaminase",
+  "match": "preferred_term",
+  "query": "Alanine aminotransferase",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D000410",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "anaemia": {
+  "checked_on": "2026-12-18",
+  "heading": "Anemia",
+  "match": "curated_heading",
+  "query": "Anemia",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D000740",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "angina": {
+  "checked_on": "2026-12-18",
+  "heading": "Angina Pectoris",
+  "match": "curated_heading",
+  "query": "Angina Pectoris",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D000787",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "angioplasty": {
+  "checked_on": "2026-12-18",
+  "heading": "Percutaneous Coronary Intervention",
+  "match": "preferred_term",
+  "query": "Percutaneous coronary intervention",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D062645",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "aortic_aneurysm": {
+  "checked_on": "2026-12-18",
+  "heading": "Aortic Aneurysm",
+  "match": "preferred_term",
+  "query": "Aortic aneurysm",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D001014",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "apolipoprotein_b": {
+  "checked_on": "2026-12-18",
+  "heading": "Apolipoproteins B",
+  "match": "curated_heading",
+  "query": "Apolipoproteins B",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D001055",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "ast": {
+  "checked_on": "2026-12-18",
+  "heading": "Aspartate Aminotransferases",
+  "match": "preferred_term",
+  "query": "Aspartate aminotransferase",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D001219",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "asthma": {
+  "checked_on": "2026-12-18",
+  "heading": "Asthma",
+  "match": "preferred_term",
+  "query": "Asthma",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D001249",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "atrial_fibrillation": {
+  "checked_on": "2026-12-18",
+  "heading": "Atrial Fibrillation",
+  "match": "preferred_term",
+  "query": "Atrial fibrillation",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D001281",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "blood_pressure_reading": {
+  "checked_on": "2026-12-18",
+  "heading": "Blood Pressure Determination",
+  "match": "curated_heading",
+  "query": "Blood Pressure Determination",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D001795",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "bnp": {
+  "checked_on": "2026-12-18",
+  "heading": "Natriuretic Peptide, Brain",
+  "match": "preferred_term",
+  "query": "B-type natriuretic peptide",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D020097",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "bradycardia": {
+  "checked_on": "2026-12-18",
+  "heading": "Bradycardia",
+  "match": "preferred_term",
+  "query": "Bradycardia",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D001919",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "breathlessness": {
+  "checked_on": "2026-12-18",
+  "heading": "Dyspnea",
+  "match": "curated_heading",
+  "query": "Dyspnea",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D004417",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "bypass_surgery": {
+  "checked_on": "2026-12-18",
+  "heading": "Coronary Artery Bypass",
+  "match": "preferred_term",
+  "query": "Coronary artery bypass grafting",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D001026",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "cancer": {
+  "checked_on": "2026-12-18",
+  "heading": "Neoplasms",
+  "match": "preferred_term",
+  "query": "Cancer",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D009369",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "cardiac_arrest": {
+  "checked_on": "2026-12-18",
+  "heading": "Death, Sudden, Cardiac",
+  "match": "preferred_term",
+  "query": "Sudden cardiac arrest",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D016757",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "cardiac_rehabilitation": {
+  "checked_on": "2026-12-18",
+  "heading": "Cardiac Rehabilitation",
+  "match": "curated_heading",
+  "query": "Cardiac Rehabilitation",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D000072038",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "cardiomyopathy": {
+  "checked_on": "2026-12-18",
+  "heading": "Cardiomyopathies",
+  "match": "preferred_term",
+  "query": "Cardiomyopathy",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D009202",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "chest_pain": {
+  "checked_on": "2026-12-18",
+  "heading": "Chest Pain",
+  "match": "preferred_term",
+  "query": "Chest pain",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D002637",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "chronic_kidney_disease": {
+  "checked_on": "2026-12-18",
+  "heading": "Renal Insufficiency, Chronic",
+  "match": "preferred_term",
+  "query": "Chronic kidney disease",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D051436",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "congenital_heart_disease": {
+  "checked_on": "2026-12-18",
+  "heading": "Heart Defects, Congenital",
+  "match": "preferred_term",
+  "query": "Congenital heart disease",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D006330",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "copd": {
+  "checked_on": "2026-12-18",
+  "heading": "Pulmonary Disease, Chronic Obstructive",
+  "match": "preferred_term",
+  "query": "Chronic obstructive pulmonary disease",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D029424",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "coronary_angiography": {
+  "checked_on": "2026-12-18",
+  "heading": "Coronary Angiography",
+  "match": "preferred_term",
+  "query": "Coronary angiography",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D017023",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "coronary_artery_disease": {
+  "checked_on": "2026-12-18",
+  "heading": "Coronary Artery Disease",
+  "match": "preferred_term",
+  "query": "Coronary artery disease",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D003324",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "cpr": {
+  "checked_on": "2026-12-18",
+  "heading": "Cardiopulmonary Resuscitation",
+  "match": "preferred_term",
+  "query": "Cardiopulmonary resuscitation",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D016887",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "creatinine": {
+  "checked_on": "2026-12-18",
+  "heading": "Creatinine",
+  "match": "curated_heading",
+  "query": "Creatinine",
+  "relation": "broader_heading",
+  "status": "verified",
+  "ui": "D003404",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "deep_vein_thrombosis": {
+  "checked_on": "2026-12-18",
+  "error": "AcquisitionError",
+  "status": "lookup_failed"
+ },
+ "depression": {
+  "checked_on": "2026-12-18",
+  "heading": "Depression",
+  "match": "preferred_term",
+  "query": "Depression",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D003863",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "diabetic_ketoacidosis": {
+  "checked_on": "2026-12-18",
+  "heading": "Diabetic Ketoacidosis",
+  "match": "preferred_term",
+  "query": "Diabetic ketoacidosis",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D016883",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "diabetic_neuropathy": {
+  "checked_on": "2026-12-18",
+  "heading": "Diabetic Neuropathies",
+  "match": "preferred_term",
+  "query": "Diabetic neuropathy",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D003929",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "diabetic_retinopathy": {
+  "checked_on": "2026-12-18",
+  "heading": "Diabetic Retinopathy",
+  "match": "preferred_term",
+  "query": "Diabetic retinopathy",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D003930",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "dyslipidaemia": {
+  "checked_on": "2026-12-18",
+  "heading": "Dyslipidemias",
+  "match": "curated_heading",
+  "query": "Dyslipidemias",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D050171",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "ecg": {
+  "checked_on": "2026-12-18",
+  "heading": "Electrocardiography",
+  "match": "preferred_term",
+  "query": "Electrocardiogram",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D004562",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "echocardiogram": {
+  "checked_on": "2026-12-18",
+  "heading": "Echocardiography",
+  "match": "curated_heading",
+  "query": "Echocardiography",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D004452",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "egfr": {
+  "checked_on": "2026-12-18",
+  "heading": "Glomerular Filtration Rate",
+  "match": "curated_heading",
+  "query": "Glomerular Filtration Rate",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D005919",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "fainting": {
+  "checked_on": "2026-12-18",
+  "heading": "Syncope",
+  "match": "curated_heading",
+  "query": "Syncope",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D013575",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "familial_hypercholesterolaemia": {
+  "checked_on": "2026-12-18",
+  "heading": "Hyperlipoproteinemia Type II",
+  "match": "curated_heading",
+  "query": "Hyperlipoproteinemia Type II",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D006938",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "fasting_glucose": {
+  "checked_on": "2026-12-18",
+  "heading": "Blood Glucose",
+  "match": "curated_heading",
+  "query": "Blood Glucose",
+  "relation": "broader_heading",
+  "status": "verified",
+  "ui": "D001786",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "fatty_liver": {
+  "checked_on": "2026-12-18",
+  "matches": 0,
+  "query": "Metabolic dysfunction-associated steatotic liver disease",
+  "status": "no_unique_match"
+ },
+ "ferritin": {
+  "checked_on": "2026-12-18",
+  "heading": "Ferritins",
+  "match": "curated_heading",
+  "query": "Ferritins",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D005293",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "gestational_diabetes": {
+  "checked_on": "2026-12-18",
+  "heading": "Diabetes, Gestational",
+  "match": "preferred_term",
+  "query": "Gestational diabetes",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D016640",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "haemoglobin": {
+  "checked_on": "2026-12-18",
+  "heading": "Hemoglobins",
+  "match": "curated_heading",
+  "query": "Hemoglobins",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D006454",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "hba1c": {
+  "checked_on": "2026-12-18",
+  "heading": "Glycated Hemoglobin",
+  "match": "curated_heading",
+  "query": "Glycated Hemoglobin",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D006442",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "hdl_cholesterol": {
+  "checked_on": "2026-12-18",
+  "heading": "Cholesterol, HDL",
+  "match": "curated_heading",
+  "query": "Cholesterol, HDL",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D008076",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "heart_attack": {
+  "checked_on": "2026-12-18",
+  "heading": "Myocardial Infarction",
+  "match": "preferred_term",
+  "query": "Myocardial infarction",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D009203",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "heart_block": {
+  "checked_on": "2026-12-18",
+  "heading": "Atrioventricular Block",
+  "match": "curated_heading",
+  "query": "Atrioventricular Block",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D054537",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "heart_failure": {
+  "checked_on": "2026-12-18",
+  "heading": "Heart Failure",
+  "match": "preferred_term",
+  "query": "Heart failure",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D006333",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "heart_valve_disease": {
+  "checked_on": "2026-12-18",
+  "heading": "Heart Valve Diseases",
+  "match": "preferred_term",
+  "query": "Heart valve disease",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D006349",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "hs_crp": {
+  "checked_on": "2026-12-18",
+  "heading": "C-Reactive Protein",
+  "match": "preferred_term",
+  "query": "High-sensitivity C-reactive protein",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D002097",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "hypertension": {
+  "checked_on": "2026-12-18",
+  "heading": "Hypertension",
+  "match": "preferred_term",
+  "query": "Hypertension",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D006973",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "hypoglycaemia": {
+  "checked_on": "2026-12-18",
+  "heading": "Hypoglycemia",
+  "match": "curated_heading",
+  "query": "Hypoglycemia",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D007003",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "hypotension": {
+  "checked_on": "2026-12-18",
+  "heading": "Hypotension",
+  "match": "preferred_term",
+  "query": "Hypotension",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D007022",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "hypothyroidism": {
+  "checked_on": "2026-12-18",
+  "heading": "Hypothyroidism",
+  "match": "preferred_term",
+  "query": "Hypothyroidism",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D007037",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "ldl_cholesterol": {
+  "checked_on": "2026-12-18",
+  "heading": "Cholesterol, LDL",
+  "match": "preferred_term",
+  "query": "LDL cholesterol",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D008078",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "ldl_cholesterol_target": {
+  "checked_on": "2026-12-18",
+  "matches": 0,
+  "query": "LDL cholesterol goal",
+  "status": "no_unique_match"
+ },
+ "lipid_profile": {
+  "checked_on": "2026-12-18",
+  "matches": 0,
+  "query": "Lipid profile",
+  "status": "no_unique_match"
+ },
+ "lipoprotein_a": {
+  "checked_on": "2026-12-18",
+  "heading": "Lipoprotein(a)",
+  "match": "preferred_term",
+  "query": "Lipoprotein(a)",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D017270",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "metabolic_syndrome": {
+  "checked_on": "2026-12-18",
+  "heading": "Metabolic Syndrome",
+  "match": "preferred_term",
+  "query": "Metabolic syndrome",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D024821",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "myocarditis": {
+  "checked_on": "2026-12-18",
+  "heading": "Myocarditis",
+  "match": "preferred_term",
+  "query": "Myocarditis",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D009205",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "non_hdl_cholesterol": {
+  "checked_on": "2026-12-18",
+  "matches": 0,
+  "query": "Non-HDL cholesterol",
+  "status": "no_unique_match"
+ },
+ "obesity": {
+  "checked_on": "2026-12-18",
+  "heading": "Obesity",
+  "match": "preferred_term",
+  "query": "Obesity",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D009765",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "ogtt": {
+  "checked_on": "2026-12-18",
+  "heading": "Glucose Tolerance Test",
+  "match": "preferred_term",
+  "query": "Oral glucose tolerance test",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D005951",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "palpitations": {
+  "checked_on": "2026-12-18",
+  "matches": 0,
+  "query": "Palpitation",
+  "status": "no_unique_match"
+ },
+ "pericarditis": {
+  "checked_on": "2026-12-18",
+  "heading": "Pericarditis",
+  "match": "preferred_term",
+  "query": "Pericarditis",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D010493",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "peripheral_arterial_disease": {
+  "checked_on": "2026-12-18",
+  "heading": "Peripheral Arterial Disease",
+  "match": "preferred_term",
+  "query": "Peripheral arterial disease",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D058729",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "physical_activity": {
+  "checked_on": "2026-12-18",
+  "heading": "Exercise",
+  "match": "preferred_term",
+  "query": "Physical activity",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D015444",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "postprandial_glucose": {
+  "checked_on": "2026-12-18",
+  "heading": "Postprandial Period",
+  "match": "curated_heading",
+  "query": "Postprandial Period",
+  "relation": "broader_heading",
+  "status": "verified",
+  "ui": "D019518",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "potassium": {
+  "checked_on": "2026-12-18",
+  "heading": "Potassium",
+  "match": "curated_heading",
+  "query": "Potassium",
+  "relation": "broader_heading",
+  "status": "verified",
+  "ui": "D011188",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "prediabetes": {
+  "checked_on": "2026-12-18",
+  "heading": "Prediabetic State",
+  "match": "preferred_term",
+  "query": "Prediabetes",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D011236",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "pulmonary_embolism": {
+  "checked_on": "2026-12-18",
+  "heading": "Pulmonary Embolism",
+  "match": "preferred_term",
+  "query": "Pulmonary embolism",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D011655",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "pulmonary_hypertension": {
+  "checked_on": "2026-12-18",
+  "heading": "Hypertension, Pulmonary",
+  "match": "preferred_term",
+  "query": "Pulmonary hypertension",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D006976",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "random_glucose": {
+  "checked_on": "2026-12-18",
+  "matches": 0,
+  "query": "Random plasma glucose",
+  "status": "no_unique_match"
+ },
+ "rheumatic_heart_disease": {
+  "checked_on": "2026-12-18",
+  "heading": "Rheumatic Heart Disease",
+  "match": "preferred_term",
+  "query": "Rheumatic heart disease",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D012214",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "salt_intake": {
+  "checked_on": "2026-12-18",
+  "heading": "Sodium Chloride, Dietary",
+  "match": "curated_heading",
+  "query": "Sodium Chloride, Dietary",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D017673",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "seizure": {
+  "checked_on": "2026-12-18",
+  "heading": "Seizures",
+  "match": "preferred_term",
+  "query": "Seizure",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D012640",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "slurred_speech": {
+  "checked_on": "2026-12-18",
+  "heading": "Dysarthria",
+  "match": "curated_heading",
+  "query": "Dysarthria",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D004401",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "smokeless_tobacco": {
+  "checked_on": "2026-12-18",
+  "heading": "Tobacco, Smokeless",
+  "match": "curated_heading",
+  "query": "Tobacco, Smokeless",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D014030",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "smoking": {
+  "checked_on": "2026-12-18",
+  "heading": "Tobacco Smoking",
+  "match": "preferred_term",
+  "query": "Tobacco smoking",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D000073869",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "sodium": {
+  "checked_on": "2026-12-18",
+  "heading": "Sodium",
+  "match": "curated_heading",
+  "query": "Sodium",
+  "relation": "broader_heading",
+  "status": "verified",
+  "ui": "D012964",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "stress_test": {
+  "checked_on": "2026-12-18",
+  "heading": "Exercise Test",
+  "match": "curated_heading",
+  "query": "Exercise Test",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D005080",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "stroke": {
+  "checked_on": "2026-12-18",
+  "heading": "Stroke",
+  "match": "preferred_term",
+  "query": "Stroke",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D020521",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "sudden_weakness": {
+  "checked_on": "2026-12-18",
+  "matches": 0,
+  "query": "Sudden weakness or numbness of face, arm or leg",
+  "status": "no_unique_match"
+ },
+ "tachycardia": {
+  "checked_on": "2026-12-18",
+  "heading": "Tachycardia",
+  "match": "preferred_term",
+  "query": "Tachycardia",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D013610",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "total_cholesterol": {
+  "checked_on": "2026-12-18",
+  "heading": "Cholesterol",
+  "match": "curated_heading",
+  "query": "Cholesterol",
+  "relation": "broader_heading",
+  "status": "verified",
+  "ui": "D002784",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "triglycerides": {
+  "checked_on": "2026-12-18",
+  "heading": "Triglycerides",
+  "match": "preferred_term",
+  "query": "Triglycerides",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D014280",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "troponin": {
+  "checked_on": "2026-12-18",
+  "heading": "Troponin",
+  "match": "curated_heading",
+  "query": "Troponin",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D014336",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "tsh": {
+  "checked_on": "2026-12-18",
+  "heading": "Thyrotropin",
+  "match": "curated_heading",
+  "query": "Thyrotropin",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D013972",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "tuberculosis": {
+  "checked_on": "2026-12-18",
+  "heading": "Tuberculosis",
+  "match": "preferred_term",
+  "query": "Tuberculosis",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D014376",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "type_1_diabetes": {
+  "checked_on": "2026-12-18",
+  "heading": "Diabetes Mellitus, Type 1",
+  "match": "preferred_term",
+  "query": "Type 1 diabetes mellitus",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D003922",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "type_2_diabetes": {
+  "checked_on": "2026-12-18",
+  "heading": "Diabetes Mellitus, Type 2",
+  "match": "preferred_term",
+  "query": "Type 2 diabetes mellitus",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D003924",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "unconsciousness": {
+  "checked_on": "2026-12-18",
+  "heading": "Unconsciousness",
+  "match": "preferred_term",
+  "query": "Loss of consciousness",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D014474",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "uric_acid": {
+  "checked_on": "2026-12-18",
+  "heading": "Uric Acid",
+  "match": "curated_heading",
+  "query": "Uric Acid",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D014527",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "urine_albumin": {
+  "checked_on": "2026-12-18",
+  "matches": 0,
+  "query": "Urine albumin-to-creatinine ratio",
+  "status": "no_unique_match"
+ },
+ "venous_thromboembolism": {
+  "checked_on": "2026-12-18",
+  "heading": "Venous Thromboembolism",
+  "match": "preferred_term",
+  "query": "Venous thromboembolism",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D054556",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "ventricular_fibrillation": {
+  "checked_on": "2026-12-18",
+  "heading": "Ventricular Fibrillation",
+  "match": "preferred_term",
+  "query": "Ventricular fibrillation",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D014693",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "ventricular_tachycardia": {
+  "checked_on": "2026-12-18",
+  "heading": "Tachycardia, Ventricular",
+  "match": "preferred_term",
+  "query": "Ventricular tachycardia",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D017180",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "vitamin_b12": {
+  "checked_on": "2026-12-18",
+  "heading": "Vitamin B 12",
+  "match": "preferred_term",
+  "query": "Vitamin B12",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D014805",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "vitamin_d": {
+  "checked_on": "2026-12-18",
+  "heading": "Vitamin D",
+  "match": "curated_heading",
+  "query": "Vitamin D",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D014807",
+  "via": "NCBI E-utilities db=mesh"
+ },
+ "waist_circumference": {
+  "checked_on": "2026-12-18",
+  "heading": "Waist Circumference",
+  "match": "curated_heading",
+  "query": "Waist Circumference",
+  "relation": "equivalent_heading",
+  "status": "verified",
+  "ui": "D055105",
+  "via": "NCBI E-utilities db=mesh"
+ }
+}

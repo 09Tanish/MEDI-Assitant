@@ -3,14 +3,14 @@
   "chatbot/emergency_detector.py": "8d41a48ae65aa3b8e3ab4c9ed30da9c4e6afa8b44474ec402dff7afe039da325",
   "chatbot/response_generator.py": "ad4fd841a84889a84e56563761e657062b1ab0defd29a78fbf1d82212c2a2bc8",
   "chatbot/engine.py": "fe1ca56fd1e7a6b3706fd56899c4e0dbbb374ecc921a9bb4336629c3989d9df5",
-  "preventvital/knowledge/safety.py": "b3d4684267933354adc4aa5f821268b252937fe51da74102da0bcb1598c4755b",
+  "preventvital/knowledge/safety.py": "0413a1391bcd5fce5089d628f18f742224c47a560394dea5d9d5a086de947e65",
   "preventvital/knowledge/emergency.py": "5f76b233f50a1b41362d890bbd2f16c106d06d285eba3074a40e7ca35630973a",
   "preventvital/knowledge/multilingual.py": "14766ea77796a8d70e8efaaf068d19c01c2947d4e0f24d39cec7ccbadba56b3e",
-  "preventvital/knowledge/answer.py": "d2388091c797f9ff13acc753bb488a3a4481b8969946c9544625b47e4374f38d",
+  "preventvital/knowledge/answer.py": "43af0dec3f6d8cc2537b83685dfdcc493dbc62fc64b448dc0a4d5a62a737cc3f",
   "preventvital/knowledge/claim_checks.py": "f7121b4ebc6d034eb2ad9f0fc260cf2eaa7fda09a47156e0f2292117abb44221",
   "preventvital/knowledge/llm.py": "5d9e84fd4380a5e6641df0e13c0b1889530ffc213bf146dd1e5af6d7e69caf54",
   "preventvital/knowledge/cardiac_arrest.py": "b4897554b493060e2d5f7c89c0055aafcc4f6948a63249ce107283110cdea259",
-  "preventvital/knowledge/retrieval.py": "17fe47704162c02a45cca09c701b51300c0bc4d0c392c5fa9fa94ad0f54cd861",
+  "preventvital/knowledge/retrieval.py": "bc3934c744f2b46419ce00ff52f83fbc8012bc08db09b0da43d19e6fc3723c68",
   "preventvital/knowledge/embeddings.py": "ea3f7268e57963e18e54e4fc1e9b9148c417f45cfbee0177d642d293d8881db5",
   "preventvital/config.py": "5d107cda0c98a4425910e7d693b3b1afe4c79c071bdf6609d7c17d1666619d8c",
   "preventvital/labs/parser.py": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078",
@@ -38,7 +38,7 @@
   "preventvital/__init__.py": "f3297b82f332d3c95a1834d49ca981b30b926497bd9bb18be12585f6672c551b",
   "governance/vita_generation.json": "ef19efbe112540663bc606b2fa8e1e2a7ee69860042baf53204f338c4344abb9",
   "frontend/src/components/vita/EmergencyPanel.tsx": "9f82123817b35caef5c7b5973da50be64b14109b4544165e44437ea5285116b3",
-  "preventvital/vita/tools.py": "b1a7207607ef0256ac4fcd2e928d0b2559ef9528281c4f3c43eb503c4e084d97",
+  "preventvital/vita/tools.py": "1a47f5574d951d0275dfe059f3de261f1ef3b0bb88d6130fb7bdc474f0a0951e",
   "preventvital/vita/verify.py": "6de83af539153ffd00111449547590ecc57c8f503e9a9da78b546fba2ae2569a",
   "preventvital/vita/orchestrator.py": "ea6d730511b5ce995829a45eec4e8efc9dcb5b772a80c411da39c6bc8a62a1d8",
   "preventvital/vita/providers.py": "e193b20f50190722dedbfa82b6d3eff62c70480287dd2d0d39a50a0cd29174a9",
@@ -47,12 +47,19 @@
   "governance/gates.json": "9a5acf2dafca16ef8996d593dd19e407f8345e183ad0e7d37486f5d912f974d6",
   "governance/capabilities.json": "52c902d523487b65ba2f71425dcc66a5d91b454347405f125b68ceb8a4e18c9b",
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
-  "governance/hazards.json": "309aebfc46b5ef6abcee79e67cf391bc9266d9e75b3a165513d93aef29565dfb",
+  "governance/hazards.json": "cdca527ff67fc24abedccc445de3c643f71d1278b5e1699502e3edd532b6c093",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "0054868371f567c6a11e77fbc35f5347cbcacf9d9c700d52bb662ba8f5bc1742",
+  "governance/requirements.json": "bfd98eb68afa63b7c1e157150547f50daf2aadc9edf88751f66353ef5b3ecfda",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
-  "evaluation/claim_verification/manifest.json": "26ad73dfcbc6ed85c25ae15b1694ee4113e708bfa494a5b77af0b8eac89a9dcb"
+  "evaluation/claim_verification/manifest.json": "26ad73dfcbc6ed85c25ae15b1694ee4113e708bfa494a5b77af0b8eac89a9dcb",
+  "preventvital/knowledge/eligibility.py": "895a04786626ee0ad403b388265c5d88a42687ec28fe52bd602df292a82bcfc6",
+  "preventvital/knowledge/conflicts.py": "f3835d4f237267adcbe91c5a5f0564022d25f1fa8bd08ffef818b8f4f6a0db62",
+  "preventvital/knowledge/guidelines.py": "876cdaeb6b9c881144483f8aa606299dd99afb4b4fed568a24f23e2d5de8230e",
+  "preventvital/knowledge/snapshots.py": "d67f898e371d6484ef5945a52a146394e9d87bdb9da6f53556acad2525aca10c",
+  "preventvital/knowledge/integrity.py": "34a9897a1428af4c0bfb7c7997a14c9e6024a5ba100ab6082ae23c863df0dd50",
+  "preventvital/knowledge/terminology_service.py": "2631b41f7806c95e3411ecf1edeb41df947c35b14aefb33993db97264f20d8ab",
+  "preventvital/knowledge/retraction_monitor.py": "aab1eb4403bba263bb3de98c90c68367e2139b44ec889d77e6fcb2d77ccc1e1e"
  },
  "records": [
   {
@@ -557,6 +564,86 @@
     "governance/requirements.json": {
      "previous": "adf67d16d1fd3b588d84207e9fa122b3a561f83f8f62105327d4d01979108a86",
      "new": "0054868371f567c6a11e77fbc35f5347cbcacf9d9c700d52bb662ba8f5bc1742"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-009",
+   "date": "2026-12-18",
+   "summary": "Phase 18B evidence intelligence: retrieval eligibility filter (retired, quarantined, withdrawn, retracted, unpermitted evidence excluded; fails closed), conflict note and restriction of threshold answers, VITA evidence tool abstains on unresolved conflicts, medicine-brand choice refused as prescribing, fixed 112 banner on questions about emergencies and warning signs, retraction monitor pause and single retry for HTTP 429, bounded PDF exception for two oversized Indian documents (32 MiB ceiling, page range), requirements REQ-061..076, hazards HAZ-044..047; seven new knowledge-governance modules tracked.",
+   "rationale": "Phase 18B request items I01-I14. The brand and emergency-banner gaps were found on the new dev split of the question bank and fixed as controlled safety changes; answer text is unchanged by the banner. No threshold, clinical rule or emergency detection pattern changed. The evaluation grader was corrected to read educational warning-sign questions as requiring the banner (run 1 of the locked hold-out is retained and reported). Test-only fixes: A17 (tests/interpretation/test_api.py) and A18 (tests/integration/test_operations.py) were made order-independent without weakening their assertions. The question bank is pinned to corpus_files_v1.txt so new documents do not change frozen relevance keys.",
+   "regression_evidence": [
+    "tests/knowledge/test_phase18b_governance.py (29)",
+    "tests/knowledge/test_phase18b_language_and_eval.py (17)",
+    "tests/knowledge/test_phase18b_dashboard.py (3)",
+    "tests/assurance/test_review_workflow.py (7)",
+    "tests/knowledge/test_phase18_medication_safety.py (brand, emergency topic)",
+    "docs/evaluation/phase18b_results.json",
+    "full suite"
+   ],
+   "hazards": [
+    "HAZ-016",
+    "HAZ-041",
+    "HAZ-043",
+    "HAZ-044",
+    "HAZ-045",
+    "HAZ-046",
+    "HAZ-047"
+   ],
+   "artifacts": {
+    "preventvital/knowledge/safety.py": {
+     "previous": "b3d4684267933354adc4aa5f821268b252937fe51da74102da0bcb1598c4755b",
+     "new": "0413a1391bcd5fce5089d628f18f742224c47a560394dea5d9d5a086de947e65"
+    },
+    "preventvital/knowledge/answer.py": {
+     "previous": "d2388091c797f9ff13acc753bb488a3a4481b8969946c9544625b47e4374f38d",
+     "new": "43af0dec3f6d8cc2537b83685dfdcc493dbc62fc64b448dc0a4d5a62a737cc3f"
+    },
+    "preventvital/knowledge/retrieval.py": {
+     "previous": "17fe47704162c02a45cca09c701b51300c0bc4d0c392c5fa9fa94ad0f54cd861",
+     "new": "bc3934c744f2b46419ce00ff52f83fbc8012bc08db09b0da43d19e6fc3723c68"
+    },
+    "preventvital/vita/tools.py": {
+     "previous": "b1a7207607ef0256ac4fcd2e928d0b2559ef9528281c4f3c43eb503c4e084d97",
+     "new": "1a47f5574d951d0275dfe059f3de261f1ef3b0bb88d6130fb7bdc474f0a0951e"
+    },
+    "governance/hazards.json": {
+     "previous": "309aebfc46b5ef6abcee79e67cf391bc9266d9e75b3a165513d93aef29565dfb",
+     "new": "cdca527ff67fc24abedccc445de3c643f71d1278b5e1699502e3edd532b6c093"
+    },
+    "governance/requirements.json": {
+     "previous": "0054868371f567c6a11e77fbc35f5347cbcacf9d9c700d52bb662ba8f5bc1742",
+     "new": "bfd98eb68afa63b7c1e157150547f50daf2aadc9edf88751f66353ef5b3ecfda"
+    },
+    "preventvital/knowledge/eligibility.py": {
+     "previous": null,
+     "new": "895a04786626ee0ad403b388265c5d88a42687ec28fe52bd602df292a82bcfc6"
+    },
+    "preventvital/knowledge/conflicts.py": {
+     "previous": null,
+     "new": "f3835d4f237267adcbe91c5a5f0564022d25f1fa8bd08ffef818b8f4f6a0db62"
+    },
+    "preventvital/knowledge/guidelines.py": {
+     "previous": null,
+     "new": "876cdaeb6b9c881144483f8aa606299dd99afb4b4fed568a24f23e2d5de8230e"
+    },
+    "preventvital/knowledge/snapshots.py": {
+     "previous": null,
+     "new": "d67f898e371d6484ef5945a52a146394e9d87bdb9da6f53556acad2525aca10c"
+    },
+    "preventvital/knowledge/integrity.py": {
+     "previous": null,
+     "new": "34a9897a1428af4c0bfb7c7997a14c9e6024a5ba100ab6082ae23c863df0dd50"
+    },
+    "preventvital/knowledge/terminology_service.py": {
+     "previous": null,
+     "new": "2631b41f7806c95e3411ecf1edeb41df947c35b14aefb33993db97264f20d8ab"
+    },
+    "preventvital/knowledge/retraction_monitor.py": {
+     "previous": null,
+     "new": "aab1eb4403bba263bb3de98c90c68367e2139b44ec889d77e6fcb2d77ccc1e1e"
     }
    },
    "approval_status": "pending_review",

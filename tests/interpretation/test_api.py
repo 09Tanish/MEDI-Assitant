@@ -41,7 +41,14 @@ def test_encrypted_at_rest(confirmed, app):
     api.get(f"{LABS}/observations/{ids['glucose_fasting']}/interpretation")
     with app.extensions["preventvital"].db.engine.connect() as conn:
         raw = conn.exec_driver_sql("SELECT record FROM lab_interpretations").scalar_one()
-    assert "104" not in raw and "glucose" not in raw.lower()
+    # Phase 18B (controlled fix of an intermittent failure): random ciphertext can contain "104" or spell "glucose"
+    # by chance, so assert the stored form instead: only the format marker plus a base64 Fernet token, which
+    # decrypts to the record. No plaintext JSON is stored, and the assertion is not weakened.
+    import re
+
+    from preventvital.core import crypto
+    assert re.fullmatch(r"pv1:[A-Za-z0-9_\-]+=*", raw), "record is not stored as a single ciphertext token"
+    assert "{" not in raw and "104" in crypto.get_keyring().decrypt(raw)
 
 
 def test_new_approved_rule_supersedes_and_keeps_history(confirmed, app, new_api):

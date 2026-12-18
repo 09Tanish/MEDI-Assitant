@@ -1167,6 +1167,106 @@
    "residual_risk": "not_evaluated",
    "status": "open",
    "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-044",
+   "key": "unsupported_answer_to_abstain_question",
+   "hazard": "A question that should be declined (personal target, cure claim, prognosis, product or hospital recommendation) receives an answer the cited evidence does not support",
+   "hazardous_situation": "A person reads a general answer as a personal recommendation or a promise of cure",
+   "harm": "Delayed or inappropriate care; misplaced reliance",
+   "causes": "Retrieval finds topically related chunks and the safety precheck has no pattern for the request (8 of 233 dev and validation items in Phase 18B; 0 of 52 locked hold-out items)",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "Grounded answers quote only retrieved sentences with citations and the not-medical-advice note; the unsupported rate is measured on every evaluation and listed as a residual risk",
+     "ref": "tools/evaluate_phase18b.py"
+    }
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_bank_has_required_fields_and_no_expected_answers"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-045",
+   "key": "conflicting_guideline_thresholds",
+   "hazard": "Guidelines disagree on a numeric threshold and an answer states one figure without the disagreement",
+   "hazardous_situation": "A person compares their value against a threshold another guideline does not share",
+   "harm": "False reassurance or unnecessary worry",
+   "causes": "Six candidate conflicts are unresolved because no verified clinical reviewer exists",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "Unresolved conflicts restrict threshold questions with a visible note; resolution needs a separate reviewer with a rationale; no automatic or LLM resolution",
+     "ref": "preventvital/knowledge/conflicts.py"
+    }
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_governance.py::test_unresolved_conflicts_restrict_only_threshold_questions",
+    "tests/knowledge/test_phase18b_governance.py::test_conflict_resolution_needs_review_rationale_and_separation"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-046",
+   "key": "unreviewed_regional_or_expanded_terms",
+   "hazard": "An unreviewed regional-language term or synonym expansion changes the meaning of a query (for example cardiac arrest treated as heart attack)",
+   "hazardous_situation": "Retrieval returns evidence for a different condition, including emergency pathways",
+   "harm": "Wrong emergency guidance or misinformation",
+   "causes": "Terminology v2 adds regional forms and synonyms that no reviewer has checked",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "Runtime expansion is off and uses reviewed entries only; regional forms stay inactive; cardiac arrest and myocardial infarction are never equivalent",
+     "ref": "preventvital/knowledge/terminology_service.py"
+    }
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_cardiac_arrest_is_never_equivalent_to_myocardial_infarction",
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_regional_forms_carry_provenance_and_stay_inactive"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-047",
+   "key": "reactivated_or_tampered_evidence",
+   "hazard": "A rollback, snapshot or corrupted file brings retracted, withdrawn or altered evidence back into retrieval",
+   "hazardous_situation": "Answers cite evidence that was removed for safety reasons or modified on disk",
+   "harm": "Misinformation",
+   "causes": "Snapshot rollback and manual corpus edits",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "Eligibility filter fails closed; snapshot activation needs approval and rechecks eligibility; checksum manifest quarantines tampered files",
+     "ref": "preventvital/knowledge/snapshots.py"
+    }
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_governance.py::test_activation_requires_approval_and_rechecks_eligibility",
+    "tests/knowledge/test_phase18b_governance.py::test_integrity_detects_tampering_and_quarantines",
+    "tests/knowledge/test_phase18b_governance.py::test_damaged_control_file_fails_closed"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
   }
  ]
 }

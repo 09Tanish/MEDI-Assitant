@@ -1,0 +1,1535 @@
+{
+ "_about": "Phase 18B guideline version registry; see docs/research/GUIDELINE_VERSIONING.md",
+ "families": [
+  {
+   "family_id": "icmr_consensus_breast_cancer",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_consensus_breast_cancer",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR consensus document for the management of breast cancer",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_consensus_breast_cancer",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_consensus_buccal_mucosa_cancer",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_consensus_buccal_mucosa_cancer",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR consensus document for the management of buccal mucosa cancer",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_consensus_buccal_mucosa_cancer",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_consensus_cervical_cancer",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_consensus_cervical_cancer",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR consensus document for the management of cancer cervix",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_consensus_cervical_cancer",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_consensus_colorectal_cancer",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_consensus_colorectal_cancer",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR consensus document for the management of colorectal cancer",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_consensus_colorectal_cancer",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_consensus_multiple_myeloma",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_consensus_multiple_myeloma",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR consensus document for the management of multiple myeloma",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_consensus_multiple_myeloma",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_consensus_oesophageal_cancer",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_consensus_oesophageal_cancer",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR consensus document for the management of oesophageal cancer (2014)",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": "2014",
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_consensus_oesophageal_cancer",
+     "status": "current_unreviewed",
+     "version": "2014"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_consensus_prostate_cancer",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_consensus_prostate_cancer",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR consensus document for the management of prostate cancer",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_consensus_prostate_cancer",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_inosa_2014",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_inosa_2014",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "Consensus and evidence-based INOSA guidelines (Indian initiative on obstructive sleep apnoea), first edition 2014",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": "2014",
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_inosa_2014",
+     "status": "current_unreviewed",
+     "version": "2014"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_acute_aortic_syndrome",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_acute_aortic_syndrome",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Acute aortic syndrome",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_acute_aortic_syndrome",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_acute_rheumatic_fever",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_acute_rheumatic_fever",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Acute rheumatic fever (paediatric cardiology)",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_acute_rheumatic_fever",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_alcohol_use_disorders",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_alcohol_use_disorders",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Alcohol use disorders",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_alcohol_use_disorders",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_anxiety",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_anxiety",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Anxiety disorder",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_anxiety",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_asthma",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_asthma",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Asthma",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_asthma",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_atrial_fibrillation",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_atrial_fibrillation",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Atrial fibrillation",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_atrial_fibrillation",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_bradyarrhythmia",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_bradyarrhythmia",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Bradyarrhythmias in symptomatic patients",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_bradyarrhythmia",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_breast_cancer",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_breast_cancer",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Breast cancer",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_breast_cancer",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_chronic_kidney_disease",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_chronic_kidney_disease",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Chronic kidney disease",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_chronic_kidney_disease",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_chronic_limb_ischaemia",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_chronic_limb_ischaemia",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Chronic lower limb ischaemia",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_chronic_limb_ischaemia",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_copd",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_copd",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Chronic obstructive pulmonary disease",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_copd",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_dementia",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_dementia",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Dementia",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_dementia",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_depression",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_depression",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Depression",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_depression",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_diabetic_foot",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_diabetic_foot",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Diabetic foot",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_diabetic_foot",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_diabetic_ketoacidosis",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_diabetic_ketoacidosis",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Diabetic ketoacidosis",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_diabetic_ketoacidosis",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_diabetic_retinopathy",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_diabetic_retinopathy",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Diabetic retinopathy",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_diabetic_retinopathy",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_epilepsy",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_epilepsy",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Epilepsy",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_epilepsy",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_fragility_fractures",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_fragility_fractures",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Fragility fractures",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_fragility_fractures",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_headache",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_headache",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Headache",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_headache",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_heart_failure",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_heart_failure",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Heart failure: a breathless patient",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_heart_failure",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_hypertension",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_hypertension_adults",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Hypertension in adults",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": "2026-05",
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_hypertension_adults",
+     "status": "current_unreviewed",
+     "version": "2026"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_hyponatraemia",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_hyponatraemia",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Approach to hyponatraemia",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_hyponatraemia",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_hypothyroidism",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_hypothyroidism",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Hypothyroidism",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_hypothyroidism",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_liver_failure",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_liver_failure",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Liver failure",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_liver_failure",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_low_back_pain",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_low_back_pain",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Low back pain",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_low_back_pain",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_lung_cancer",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_lung_cancer",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Lung cancer",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_lung_cancer",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_oral_cancer",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_oral_cancer",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Lip and oral cavity cancer",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_oral_cancer",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_osteoarthritis",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_osteoarthritis",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Osteoarthritis (knee)",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_osteoarthritis",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_paediatric_heart_failure",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_paediatric_heart_failure",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Paediatric heart failure",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_paediatric_heart_failure",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_sickle_cell_disease",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_sickle_cell_disease",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Sickle cell disease",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_sickle_cell_disease",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_stable_angina",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_stable_angina",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Stable angina",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_stable_angina",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_stemi",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_stemi",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: ST elevation myocardial infarction (STEMI)",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_stemi",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_stroke",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_stroke",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Stroke",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_stroke",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_surgery_cad",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_surgery_cad",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Surgery for coronary artery disease",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_surgery_cad",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_type_1_diabetes",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_type_1_diabetes",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Diabetes mellitus type 1",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_type_1_diabetes",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_type_2_diabetes",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_type_2_diabetes",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Diabetes mellitus type 2",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_type_2_diabetes",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_stw_ua_nstemi",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_stw_ua_nstemi",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Standard Treatment Workflow: Unstable angina / NSTEMI",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_stw_ua_nstemi",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_t1dm_guidelines",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_t1dm_guidelines",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Guidelines for Management of Type 1 Diabetes",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_t1dm_guidelines",
+     "status": "current_unreviewed",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_t2dm_guidelines_2018",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_t2dm_guidelines_2018",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR Guidelines for Management of Type 2 Diabetes (2018)",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": "2018",
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_t2dm_guidelines_2018",
+     "status": "current_unreviewed",
+     "version": "2018"
+    }
+   ]
+  },
+  {
+   "family_id": "nhm_npncd_mo_training",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "nhm_npncd_mo_training",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "National Health Mission (NHM), Ministry of Health and Family Welfare",
+   "title": "National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD): Training Module for Medical Officers",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": "2025-11",
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "nhm_npncd_mo_training",
+     "status": "current_unreviewed",
+     "version": "2025"
+    }
+   ]
+  },
+  {
+   "family_id": "nhm_npncd_pm_training",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "nhm_npncd_pm_training",
+     "to": "current_unreviewed"
+    }
+   ],
+   "organization": "National Health Mission (NHM), Ministry of Health and Family Welfare",
+   "title": "National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD): Training Module for Programme Managers",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": "2025-11",
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "nhm_npncd_pm_training",
+     "status": "current_unreviewed",
+     "version": "2025"
+    }
+   ]
+  },
+  {
+   "family_id": "icmr_consensus_gastric_cancer",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "icmr_consensus_gastric_cancer",
+     "to": "candidate"
+    }
+   ],
+   "organization": "Indian Council of Medical Research (ICMR)",
+   "title": "ICMR consensus document for the management of gastric cancer",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": null,
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "icmr_consensus_gastric_cancer",
+     "status": "candidate",
+     "version": "unda"
+    }
+   ]
+  },
+  {
+   "family_id": "nhm_rbsk_diabetes_children",
+   "history": [
+    {
+     "actor": "system:detect",
+     "from": null,
+     "on": "2026-12-18",
+     "reason": "detected in the source register",
+     "review_ref": null,
+     "source_id": "nhm_rbsk_diabetes_children_2026",
+     "to": "candidate"
+    }
+   ],
+   "organization": "National Health Mission (NHM), Ministry of Health and Family Welfare",
+   "title": "RBSK Guidance Document on Diabetes Mellitus in Children (2026)",
+   "versions": [
+    {
+     "detected_on": "2026-12-18",
+     "effective_date": null,
+     "previous": null,
+     "publication_date": "2026",
+     "replacement": null,
+     "retirement_reason": null,
+     "review_ref": null,
+     "source_id": "nhm_rbsk_diabetes_children_2026",
+     "status": "candidate",
+     "version": "2026"
+    }
+   ]
+  }
+ ]
+}

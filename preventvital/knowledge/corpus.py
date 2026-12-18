@@ -40,6 +40,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 
 from .acquisition import (
     PDF_MAX_BYTES,
+    PDF_RECORD_MAX_BYTES_CEILING,
     AcquisitionError,
     canonical_json,
     corpus_document,
@@ -170,6 +171,11 @@ class SourceRecord(BaseModel):
     # "section": a multi-condition document (e.g. a national NCD manual); a section counts towards a condition's
     # coverage only if it names that condition (profiles.py), so one manual cannot fill every condition's grid.
     condition_scope: Literal["document", "section"] | None = None
+    # Phase 18B bounded exception for one large official PDF: a byte cap above PDF_MAX_BYTES (never above
+    # PDF_RECORD_MAX_BYTES_CEILING) that is only accepted together with the page range to read.
+    pdf_max_bytes: int | None = Field(default=None, gt=0)
+    pdf_pages: list[int] | None = Field(default=None, min_length=2, max_length=2)
+    pdf_exception_reason: str | None = Field(default=None, max_length=300)
 
     @model_validator(mode="before")
     @classmethod
@@ -249,6 +255,15 @@ class SourceRecord(BaseModel):
             raise ValueError(f"{self.method} sources must have licensing_status in {sorted(expected)}")
         if self.licensing_status == "reuse_permitted" and not self.permission_basis:
             raise ValueError("reuse_permitted sources must record the permission_basis they rely on")
+        if self.pdf_max_bytes is not None or self.pdf_pages is not None:
+            if self.method != "pdf_document":
+                raise ValueError("pdf_max_bytes / pdf_pages apply only to pdf_document sources")
+            if self.pdf_max_bytes is not None and (self.pdf_max_bytes > PDF_RECORD_MAX_BYTES_CEILING
+                                                   or not self.pdf_pages or not self.pdf_exception_reason):
+                raise ValueError("a per-record PDF byte cap needs a page range and a reason, and may not exceed "
+                                 "PDF_RECORD_MAX_BYTES_CEILING")
+            if self.pdf_pages and not 1 <= self.pdf_pages[0] <= self.pdf_pages[1]:
+                raise ValueError("pdf_pages must be [first, last] with 1 <= first <= last")
         if self.source_id in self.supersedes:
             raise ValueError("a source cannot supersede itself")
         return self
@@ -524,12 +539,17 @@ def _who_summary(rec: SourceRecord) -> tuple[list[dict], object, dict]:
 
 
 def _pdf_document(rec: SourceRecord) -> tuple[list[dict], object, dict]:
-    f = fetch(rec.url, expect="pdf", max_bytes=PDF_MAX_BYTES)
-    sections = pdf_heading_sections(f.data, drop_headings=tuple(rec.drop_headings))
+    f = fetch(rec.url, expect="pdf", max_bytes=rec.pdf_max_bytes or PDF_MAX_BYTES)
+    rng = tuple(rec.pdf_pages) if rec.pdf_pages else None
+    sections = pdf_heading_sections(f.data, drop_headings=tuple(rec.drop_headings), page_range=rng)
     pages = max((s["page"] or 0 for s in sections), default=0)
     if rec.lead_heading and sections and sections[0]["heading"] is None:
         sections = [{**sections[0], "heading": rec.lead_heading}] + sections[1:]
-    return sections, f, {"pdf_pages": pages}
+    info = {"pdf_pages": pages}
+    if rec.pdf_max_bytes:
+        info["bounded_exception"] = {"max_bytes": rec.pdf_max_bytes, "pages": list(rec.pdf_pages or []),
+                                     "bytes": len(f.data)}
+    return sections, f, info
 
 
 _METHODS = {

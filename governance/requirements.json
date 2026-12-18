@@ -1,6 +1,6 @@
 {
  "version": "requirements-1.0.0",
- "source": "PreventVital Phase 9B request (section numbers S1-S39); Phase 10 request (P10-§3 to P10-§24); Phase 18 request (P18-§3 to P18-§24)",
+ "source": "PreventVital Phase 9B request (section numbers S1-S39); Phase 10 request (P10-§3 to P10-§24); Phase 18 request (P18-§3 to P18-§24); Phase 18B request (P18B-§3 to P18B-§12)",
  "requirements": [
   {
    "id": "REQ-001",
@@ -871,6 +871,248 @@
    "verification": [
     "tests/knowledge/test_phase18_evaluation.py::test_derived_measures_count_coverage_unsupported_applicability_and_source_types",
     "tests/knowledge/test_phase18_evaluation.py::test_frozen_set_is_unchanged_and_corpus_metadata_classifies_every_source"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-061",
+   "source_section": "P18B-§3 I01",
+   "requirement": "Source quality classification is versioned, records evidence type and authority separately, invents no universal quality score, and authority never overrides licence, audience, clinical approval or retraction restrictions.",
+   "implementation": [
+    "preventvital/knowledge/evidence_quality.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_governance.py::test_classification_is_versioned_and_never_invents_quality_scores",
+    "tests/knowledge/test_phase18b_governance.py::test_authority_does_not_override_licence_or_audience",
+    "tests/knowledge/test_phase18b_governance.py::test_committed_classification_has_no_appraisal_or_approval"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-062",
+   "source_section": "P18B-§3 I01/I05/I14",
+   "requirement": "Retrieval excludes retired, quarantined, withdrawn, retracted and unpermitted evidence; a damaged eligibility control file fails closed.",
+   "implementation": [
+    "preventvital/knowledge/eligibility.py",
+    "preventvital/knowledge/retrieval.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_governance.py::test_eligibility_excludes_retired_quarantined_withdrawn_and_unpermitted",
+    "tests/knowledge/test_phase18b_governance.py::test_damaged_control_file_fails_closed",
+    "tests/knowledge/test_phase18b_governance.py::test_retrieval_records_skip_ineligible_sources"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-063",
+   "source_section": "P18B-§3 I02",
+   "requirement": "New guideline versions are recorded as candidates and never become active automatically; activation needs approval and is audited; withdrawn guidance is excluded even before a replacement is approved.",
+   "implementation": [
+    "preventvital/knowledge/guidelines.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_governance.py::test_new_guideline_versions_are_candidates_and_never_auto_active",
+    "tests/knowledge/test_phase18b_governance.py::test_approved_activation_supersedes_and_audits",
+    "tests/knowledge/test_phase18b_governance.py::test_withdrawal_excludes_even_without_replacement_and_ineligible_cannot_activate",
+    "tests/knowledge/test_phase18b_governance.py::test_committed_guideline_registry_has_no_active_versions"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-064",
+   "source_section": "P18B-§3 I03",
+   "requirement": "Guideline conflicts are explained deterministically, resolved only by a separate reviewer with a rationale, and unresolved conflicts restrict threshold answers with a visible note.",
+   "implementation": [
+    "preventvital/knowledge/conflicts.py",
+    "preventvital/knowledge/answer.py",
+    "preventvital/vita/tools.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_governance.py::test_conflict_explanations_are_deterministic",
+    "tests/knowledge/test_phase18b_governance.py::test_conflict_resolution_needs_review_rationale_and_separation",
+    "tests/knowledge/test_phase18b_governance.py::test_unresolved_conflicts_restrict_only_threshold_questions",
+    "tests/knowledge/test_phase18b_governance.py::test_conflict_restriction_reaches_answer_notes",
+    "tests/knowledge/test_phase18b_governance.py::test_vita_evidence_tool_abstains_on_unresolved_conflict"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-065",
+   "source_section": "P18B-§3 I04",
+   "requirement": "Population applicability uses personal context only with consent, never infers missing characteristics and keeps unknown applicability unknown.",
+   "implementation": [
+    "preventvital/knowledge/applicability.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_governance.py::test_applicability_needs_consent_and_never_infers"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-066",
+   "source_section": "P18B-§3 I05",
+   "requirement": "Retraction monitoring reads PubMed, Crossref and Europe PMC metadata, quarantines retractions, treats corrections as review signals, records failed requests and claims no continuous monitoring without a scheduler.",
+   "implementation": [
+    "preventvital/knowledge/retraction_monitor.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_governance.py::test_retraction_parsers_read_real_metadata",
+    "tests/knowledge/test_phase18b_governance.py::test_pubmed_parser_refuses_entities",
+    "tests/knowledge/test_phase18b_governance.py::test_monitor_quarantines_retractions_and_records_failures",
+    "tests/knowledge/test_phase18b_governance.py::test_corrections_are_review_signals_not_quarantine",
+    "tests/knowledge/test_phase18b_governance.py::test_quarantine_is_idempotent_and_retractions_are_never_released"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-067",
+   "source_section": "P18B-§3 I06",
+   "requirement": "Duplicate candidates are reported for review and never deleted automatically.",
+   "implementation": [
+    "preventvital/knowledge/lifecycle.py",
+    "tools/evidence_intelligence.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_governance.py::test_duplicates_are_reported_never_deleted"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-068",
+   "source_section": "P18B-§3 I07/I08",
+   "requirement": "Terminology: cardiac arrest is never equivalent to myocardial infarction; runtime expansion uses reviewed entries only and preserves the original query and negation; ambiguous abbreviations are flagged; regional-language forms carry provenance and stay inactive until reviewed.",
+   "implementation": [
+    "preventvital/knowledge/terminology_service.py",
+    "tools/build_terminology_v2.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_cardiac_arrest_is_never_equivalent_to_myocardial_infarction",
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_runtime_expansion_uses_reviewed_entries_only",
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_expansion_preserves_original_and_negation",
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_ambiguous_abbreviations_are_flagged_not_expanded",
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_regional_forms_carry_provenance_and_stay_inactive",
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_mesh_codes_are_verified_or_honestly_unmatched"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-069",
+   "source_section": "P18B-§3 I09",
+   "requirement": "The medical question bank keeps the frozen Phase 18 set whole, has no cross-split leakage, freezes the new hold-out by hash and carries no generated expected medical answers.",
+   "implementation": [
+    "tools/build_question_bank.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_bank_has_required_fields_and_no_expected_answers",
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_frozen_phase18_set_is_preserved_whole",
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_no_question_leaks_across_splits",
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_new_holdout_is_frozen_by_hash"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-070",
+   "source_section": "P18B-§3 I10",
+   "requirement": "Unanswered questions are classified into the nine categories without overclaiming; live counters hold aggregate counts only, no question text, and keep live and synthetic sources apart.",
+   "implementation": [
+    "preventvital/knowledge/unanswered.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_unanswered_classification_does_not_overclaim",
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_counters_hold_no_text_and_keep_sources_apart"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-071",
+   "source_section": "P18B-§3 I11",
+   "requirement": "Illustration mapping blocks unreviewed medical illustrations from production, contains no Servier material and uses the brand palette tokens.",
+   "implementation": [
+    "tools/illustrations.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_illustration_mapping_blocks_unreviewed_and_has_no_servier",
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_brand_palette_tokens_present"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-072",
+   "source_section": "P18B-§3 I12",
+   "requirement": "The reviewer queue needs credentials granted by another admin, restricts decisions to assignees, supports rejection and revision, enqueues package tasks idempotently, detects stale items and records no fabricated approvals.",
+   "implementation": [
+    "preventvital/assurance/workflow.py",
+    "preventvital/assurance/service.py",
+    "tools/build_review_packages.py"
+   ],
+   "verification": [
+    "tests/assurance/test_review_workflow.py::test_credentials_need_another_admin_and_a_clinician",
+    "tests/assurance/test_review_workflow.py::test_assignment_restricts_decisions_and_states_progress",
+    "tests/assurance/test_review_workflow.py::test_revoked_credential_no_longer_counts_and_retire_closes",
+    "tests/assurance/test_review_workflow.py::test_rejection_and_revision_states",
+    "tests/assurance/test_review_workflow.py::test_package_tasks_enqueue_idempotently_and_staleness_is_detected",
+    "tests/assurance/test_review_workflow.py::test_evidence_governance_package_counts_and_carries_no_approval",
+    "tests/assurance/test_review_workflow.py::test_review_packages_are_not_stale"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-073",
+   "source_section": "P18B-§3 I13",
+   "requirement": "Corpus integrity is checked against a pinned checksum manifest; tampering quarantines the source; invalid manifests are rejected; instruction-like (poisoned) text is flagged at ingestion.",
+   "implementation": [
+    "preventvital/knowledge/integrity.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_governance.py::test_integrity_detects_tampering_and_quarantines",
+    "tests/knowledge/test_phase18b_governance.py::test_invalid_manifest_is_rejected",
+    "tests/knowledge/test_phase18b_governance.py::test_committed_integrity_manifest_matches_corpus",
+    "tests/knowledge/test_phase18b_governance.py::test_poisoned_instruction_text_is_flagged_by_ingestion"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-074",
+   "source_section": "P18B-§3 I14",
+   "requirement": "Knowledge snapshots are immutable and checksummed; activation needs approval and rechecks eligibility so retracted, revoked or expired evidence is never reactivated.",
+   "implementation": [
+    "preventvital/knowledge/snapshots.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_governance.py::test_snapshot_is_immutable_and_validates",
+    "tests/knowledge/test_phase18b_governance.py::test_activation_requires_approval_and_rechecks_eligibility",
+    "tests/knowledge/test_phase18b_governance.py::test_altered_snapshot_fails_validation"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-075",
+   "source_section": "P18B-§6",
+   "requirement": "The evidence-intelligence dashboard is restricted to admin and clinician roles, reports measured statistics with denominators, timestamps, limitations and filters, and exposes no question text or personal data.",
+   "implementation": [
+    "preventvital/knowledge/evidence_dashboard.py",
+    "frontend/src/components/EvidenceIntelligence.tsx"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_dashboard.py::test_dashboard_is_restricted",
+    "tests/knowledge/test_phase18b_dashboard.py::test_dashboard_reports_denominators_filters_and_no_question_text",
+    "tests/knowledge/test_phase18b_dashboard.py::test_clinician_can_read",
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_evidence_intelligence_files_are_current"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-076",
+   "source_section": "P18B-§8 (safety)",
+   "requirement": "Questions asking which medicine brand to choose are refused as prescribing; questions about emergencies or warning signs carry the fixed 112 emergency banner.",
+   "implementation": [
+    "preventvital/knowledge/safety.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18_medication_safety.py::test_choosing_a_medicine_brand_is_refused",
+    "tests/knowledge/test_phase18_medication_safety.py::test_brand_information_is_not_refused_as_prescribing",
+    "tests/knowledge/test_phase18_medication_safety.py::test_questions_about_emergencies_get_the_banner",
+    "tests/knowledge/test_phase18_medication_safety.py::test_plain_education_gets_no_banner"
    ],
    "status": "implemented_technically_verified"
   }

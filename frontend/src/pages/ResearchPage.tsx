@@ -6,6 +6,7 @@ import { Microscope } from "lucide-react"
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 import { AppShell } from "@/components/shell/AppShell"
 import { EmptyState, ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
+import { EvidenceIntelligence } from "@/components/EvidenceIntelligence"
 import { AccessibleChartTable } from "@/components/health/AccessibleChartTable"
 import {
   ClaimsTable, DataTable, EmergencyTable, LabTable, StatusLevelsTable, human, type Dashboard,
@@ -84,8 +85,8 @@ function Research() {
   const pendingItems = (items.data?.items ?? []).filter((i) => i.consensus.state !== "approved").length
   return (
     <Tabs defaultValue="knowledge" className="gap-4">
-      <TabsList className="flex h-auto w-full flex-wrap justify-start">
-        {[["knowledge", "Knowledge"], ["evaluation", "Evaluations"], ["gates", "Release gates"], ["reviews", "Reviews"],
+      <TabsList className="flex h-auto w-full flex-wrap justify-start group-data-[orientation=horizontal]/tabs:h-auto">
+        {[["knowledge", "Knowledge"], ["intel", "Evidence intelligence"], ["evaluation", "Evaluations"], ["gates", "Release gates"], ["reviews", "Reviews"],
           ["security", "Security"], ["evidence", "Evidence files"]].map(([v, l]) =>
           <TabsTrigger key={v} value={v} className="min-h-11 flex-none px-3">{l}</TabsTrigger>)}
       </TabsList>
@@ -115,6 +116,8 @@ function Research() {
           ]} />
         </Section>
       </TabsContent>
+
+      <TabsContent value="intel"><EvidenceIntelligence /></TabsContent>
 
       <TabsContent value="evaluation" className="flex flex-col gap-6">
         {d?.disclaimer && <p role="note" className="rounded-xl border border-status-info/30 bg-status-info-soft p-3 text-sm">{d.disclaimer}</p>}

@@ -71,7 +71,7 @@ Only rules stated in the specifications are listed.
    complete them, because they need independent clinicians, ethics and regulatory bodies.
 9. Milestones R1–R4 are preserved as named. Only R1 has supplied content.
 
-## 4. Actual status (2026-12-17, updated for Phase 18)
+## 4. Actual status (2026-12-18, updated for Phase 18B)
 
 No pull request has been merged into `main`: every phase is delivered on its branch and is **awaiting the
 repository owner's review**. The stack is linear and every PR reports `mergeable: true` (see
@@ -95,7 +95,7 @@ repository owner's review**. The stack is linear and every PR reports `mergeable
 | 12 | [#14](https://github.com/09Tanish/MEDI-Assitant/pull/14) | Delivered, awaiting review |
 | 13 | #15 (this phase) | Delivered as a **conditional** R1 candidate (see `docs/quality/R1_RELEASE_ACCEPTANCE.md`) |
 | 14–17 | — | Not started (independent clinical research) |
-| 18 | #16 (stacked on #15) | **Phase 18A** (original Phase 18 specification) delivered, awaiting review. Phase 18B (Advanced Medical Evidence Intelligence Addendum) not started; it waits for review and its own instruction. Started at the repository owner's direction on the **unmerged** Phase 13 head `121300a` (research baseline). Ordering rule 4 (review and freeze of R1 first) is **not** met; see `docs/architecture/PHASE18_MEDICAL_KNOWLEDGE_COMPLETION.md` §1. No new content is clinically reviewed; coverage targets not met |
+| 18 | #16 (stacked on #15), #17 (stacked on #16) | **Phase 18A** (original Phase 18 specification, #16) and **Phase 18B** (Advanced Medical Evidence Intelligence Addendum, #17) delivered, awaiting review. Phase 18B is the second work package of Phase 18, not a new roadmap milestone. Started at the repository owner's direction on the **unmerged** Phase 13 head `121300a` (research baseline). Ordering rule 4 (review and freeze of R1 first) is **not** met; this R1 exception is recorded in `docs/architecture/PHASE18_MEDICAL_KNOWLEDGE_COMPLETION.md` §1 and `docs/architecture/PHASE18B_EVIDENCE_INTELLIGENCE.md` §1. No new content is clinically reviewed; coverage targets not met. Phases 19–25 not started |
 | 19–25 | — | Not started |
 
 ### Milestone counts (engineering phases only)

@@ -9,6 +9,8 @@ Operator commands:  flask --app app preventvital <command>
   rotate-encryption   re-encrypt health data and stored lab files with the first key in PREVENTVITAL_DATA_KEYS
   process-lab-reports run extraction for lab reports still waiting (when LAB_PROCESS_INLINE is off)
   generate-key        print a new random data encryption key
+  enqueue-review-package  load knowledge/review/packages/<name>.json tasks into the assurance review queue
+                      (idempotent; content changes retire the stale open version; approves nothing)
   knowledge ...       medical knowledge index: ingest, review, reindex, delete, health (see knowledge/cli.py)
   clinical ...        clinical rule configurations: import (as draft), list, readiness (see clinical/cli.py)
   score ...           Vital Score configurations: import (as draft), list, readiness, demo-activate (non-production)
@@ -85,6 +87,38 @@ def process_deletions():
         audit.record("account.erased", actor_user_id=user_id, target_type="data_deletion_request",
                      target_id=req_id, details={"erased": summary})
     click.echo(f"Processed {len(completed)} deletion request(s).")
+
+
+@group.command("enqueue-review-package")
+@click.option("--name", default="evidence_governance", show_default=True)
+@click.option("--admin-email", required=True, help="Administrator recorded as submitter (cannot review the items).")
+@click.option("--check-stale", is_flag=True, help="Only report open items that no longer match the package.")
+def enqueue_review_package(name, admin_email, check_stale):
+    """Phase 18B: queue generated review-package tasks for credentialed reviewers."""
+    import json
+    from pathlib import Path
+
+    from .assurance import workflow
+    from .knowledge.corpus import KNOWLEDGE_ROOT
+    path = KNOWLEDGE_ROOT / "review" / "packages" / f"{Path(name).name}.json"
+    if not path.is_file():
+        raise click.ClickException(f"No review package named {name}.")
+    tasks = [t for t in json.loads(path.read_text()).get("sources", []) if "assurance_item_type" in t]
+    if not tasks:
+        raise click.ClickException("This package has no queueable tasks.")
+    with independent_session() as s:
+        admin = s.scalar(select(User).where(User.email == clean_email(admin_email)))
+        if admin is None or ROLE_ADMIN not in admin.role_names:
+            raise click.ClickException("An existing administrator account is required.")
+        if check_stale:
+            stale = workflow.stale_items(s, tasks)
+            click.echo(json.dumps({"stale_open_items": len(stale), "items": stale[:50]}, indent=1))
+            return
+        result = workflow.enqueue_package_tasks(s, admin.id, tasks)
+        admin_id = admin.id
+    audit.record("assurance.review_package.enqueued", actor_user_id=admin_id, target_type="review_package",
+                 target_id=name, details=result)
+    click.echo(json.dumps(result))
 
 
 @group.command("purge-vita-conversations")

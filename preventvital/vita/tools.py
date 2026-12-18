@@ -493,8 +493,14 @@ def _h_programs(ctx: ToolContext, a: dict) -> dict:
 def _h_evidence(ctx: ToolContext, a: dict) -> dict:
     from ..knowledge import answer as kanswer
     from ..knowledge.llm import NoLLM
+    from ..knowledge.conflicts import restriction_for_query
     if ctx.svc is None:
         return {"status": "unavailable", "reason": "knowledge_service_unavailable"}
+    restricted = restriction_for_query(a["query"])
+    if restricted:  # Phase 18B (I03): abstain from threshold evidence while sources conflict (clinical review pending)
+        return {"status": "refused", "reason": "unresolved_evidence_conflict",
+                "conflicts": [r["conflict_id"] for r in restricted],
+                "missing": [_missing("Clinically reviewed threshold for this question", "pending_clinical_review")]}
     res = kanswer.ask(ctx.svc, ctx.s, ctx.bot, a["query"], provider=NoLLM(), third_party_consent=False)
     if res["status"] != "answered":
         return {"status": "no_data" if res["status"] == "insufficient_evidence" else "refused",

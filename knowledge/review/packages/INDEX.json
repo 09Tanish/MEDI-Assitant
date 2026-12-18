@@ -1,8 +1,8 @@
 {
  "cardiology": {
-  "sources": 263,
+  "sources": 276,
   "emergency_relevant": 14,
-  "india_specific": 20,
+  "india_specific": 21,
   "conditions": 21,
   "review_status": "pending_review"
  },
@@ -28,9 +28,9 @@
   "review_status": "pending_review"
  },
  "endocrinology": {
-  "sources": 71,
-  "emergency_relevant": 2,
-  "india_specific": 8,
+  "sources": 78,
+  "emergency_relevant": 3,
+  "india_specific": 14,
   "conditions": 12,
   "review_status": "pending_review"
  },
@@ -49,9 +49,9 @@
   "review_status": "pending_review"
  },
  "oncology": {
-  "sources": 83,
+  "sources": 84,
   "emergency_relevant": 0,
-  "india_specific": 13,
+  "india_specific": 14,
   "conditions": 18,
   "review_status": "pending_review"
  },
@@ -87,6 +87,13 @@
   "sources": 50,
   "emergency_relevant": 11,
   "india_specific": 50,
+  "conditions": 0,
+  "review_status": "pending_review"
+ },
+ "evidence_governance": {
+  "sources": 353,
+  "emergency_relevant": 45,
+  "india_specific": 91,
   "conditions": 0,
   "review_status": "pending_review"
  }
