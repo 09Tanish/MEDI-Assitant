@@ -17,8 +17,8 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 
 ## Progress
 
-* `open`: 12 of 12
-* `in_progress`: 0 of 12
+* `open`: 11 of 12
+* `in_progress`: 1 of 12
 * `remediated_pending_verification`: 0 of 12
 * `closed`: 0 of 12
 
@@ -37,7 +37,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 | W09 | No clinically approved medical illustrations | medium | Phase 14; Phase 22 | Qualified clinical reviewers (verified credentials; Phase 14); Engineering lead (developer) | open |
 | W10 | No verified clinical reviewers | critical | Phase 14 | Repository owner; Qualified clinical reviewers (verified credentials; Phase 14) | open |
 | W11 | R1 baseline not formally accepted | high | Gate: before Phase 20 | Repository owner | open |
-| W12 | All 17 pull requests remain unmerged | high | Gate: before Phase 20; Phase 25 | Repository owner; Engineering lead (developer) | open |
+| W12 | All 17 pull requests remain unmerged | high | Gate: before Phase 20; Phase 25 | Repository owner; Engineering lead (developer) | in_progress |
 
 ## Detail
 
@@ -279,7 +279,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Each merge authorized by the owner
   * Phase 25 integration verification passes on the merged main branch
 * **Verification method:** Recorded plan and authorization; CI on the integrated branch; Phase 25 verification report.
-* **Current status:** `open`. Open. Integration plan required before Phase 20.
+* **Current status:** `in_progress`. Integration plan drafted 2026-12-18 (docs/quality/INTEGRATION_PLAN.md) and awaiting the repository owner's authorization; no pull request merged. Not closable until the plan is authorized, merges are authorized, and Phase 25 integration verification passes.
 * **Residual risk:** Long unmerged stacks increase integration and review effort.
 * **Related hazards:** HAZ-049
 * **Closure evidence:** none recorded

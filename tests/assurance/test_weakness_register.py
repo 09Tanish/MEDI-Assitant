@@ -43,8 +43,10 @@ def test_assignments_follow_the_v31_instruction():
 
 def test_nothing_is_closed_and_no_closure_evidence_is_invented():
     for w in REGISTER["weaknesses"]:
-        assert w["status"] == "open"
+        assert w["status"] in ("open", "in_progress")
         assert w["closure_evidence"] == []
+    assert _by_id()["W12"]["status"] == "in_progress"  # plan drafted, not authorized
+    assert _by_id()["W11"]["status"] == "open"
 
 
 def test_closing_needs_evidence_not_phase_completion():

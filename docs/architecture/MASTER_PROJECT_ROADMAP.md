@@ -153,7 +153,7 @@ Each row is a different kind of progress; none implies another.
 
 The full list, with owners, is in `docs/quality/R1_RELEASE_ACCEPTANCE.md` and `docs/quality/KNOWN_LIMITATIONS.md`.
 
-* Repository-owner review and recorded R1 baseline decision (W11) and an authorized integration plan for PRs #1–#17 (W12); only the owner may merge.
+* Repository-owner review and recorded R1 baseline decision (W11) and an authorized integration plan for PRs #1–#17 (W12; draft in `docs/quality/INTEGRATION_PLAN.md`, awaiting authorization); only the owner may merge.
 * No live deployment: hosting account, paid plan and credentials are not available to this work.
 * No clinical approvals exist for interpretation rules, Vital Score, risk rules, programs, illustrations or models.
 * Security reviewer sign-off on the unfixed chromadb/orjson advisories, and an independent security review.

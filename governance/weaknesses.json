@@ -488,8 +488,8 @@
    "related_hazards": [
     "HAZ-049"
    ],
-   "status": "open",
-   "status_note": "Open. Integration plan required before Phase 20.",
+   "status": "in_progress",
+   "status_note": "Integration plan drafted 2026-12-18 (docs/quality/INTEGRATION_PLAN.md) and awaiting the repository owner's authorization; no pull request merged. Not closable until the plan is authorized, merges are authorized, and Phase 25 integration verification passes.",
    "closure_evidence": []
   }
  ]
