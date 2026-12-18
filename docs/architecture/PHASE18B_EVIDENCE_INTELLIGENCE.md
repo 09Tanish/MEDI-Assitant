@@ -215,3 +215,7 @@ Phase 18 (18A + 18B) is **technically complete for review, not clinically accept
 **accept for engineering review only**. Production use of the new evidence, illustrations and terminology
 requires the clinical review queue to be worked by verified reviewers. Phase 20 should not start until the whole
 of Phase 18 has been reviewed.
+
+**Decision recorded (Master Roadmap V3.1, 2026-12-18):** on the repository owner's instruction, Phase 18A and
+18B are **conditionally accepted for engineering progression**, with unresolved requirements tracked as W01–W10 in
+`docs/quality/WEAKNESS_REMEDIATION_REGISTER.md`. Phase 18 is not clinically complete.

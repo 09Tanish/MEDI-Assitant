@@ -53,6 +53,60 @@ def problems() -> list[str]:
             path = e.split(" ")[0]
             if "/" in path and not (ROOT / path).exists():
                 out.append(f"{c['id']}: evidence path missing: {path}")
+    out += weakness_problems()
+    return out
+
+
+WEAKNESS_FIELDS = ("id", "original_finding", "source_evidence", "severity", "assigned", "responsible_roles",
+                   "dependencies", "required_implementation", "acceptance_criteria", "verification_method", "status",
+                   "residual_risk", "closure_evidence")
+ROADMAP_PHASES = {str(n) for n in range(14, 26)}
+GATES = {"before Phase 20"}
+
+
+def weakness_problems(doc: dict | None = None) -> list[str]:
+    """Rules for governance/weaknesses.json (Master Roadmap V3.1). A weakness closes only on evidence, never because
+    its assigned phase finished; it is assigned only to existing phases 14-25 or the pre-Phase 20 gate."""
+    d = doc if doc is not None else json.loads((GOV / "weaknesses.json").read_text(encoding="utf-8"))
+    out, seen = [], set()
+    hazard_ids = {h["id"] for h in json.loads((GOV / "hazards.json").read_text())["hazards"]}
+    for w in d["weaknesses"]:
+        wid = w.get("id", "?")
+        if wid in seen:
+            out.append(f"{wid}: duplicate id")
+        seen.add(wid)
+        for f in WEAKNESS_FIELDS:
+            if f not in w:
+                out.append(f"{wid}: missing field {f}")
+        if w.get("severity") not in ("critical", "high", "medium", "low"):
+            out.append(f"{wid}: invalid severity")
+        if w.get("status") not in d["status_values"]:
+            out.append(f"{wid}: invalid status")
+        for a in w.get("assigned", []):
+            if a.get("phase") not in ROADMAP_PHASES and a.get("gate") not in GATES:
+                out.append(f"{wid}: assigned to an unknown phase or gate: {a}")
+        if not w.get("assigned"):
+            out.append(f"{wid}: not assigned")
+        for f in ("source_evidence", "responsible_roles", "acceptance_criteria"):
+            if not w.get(f):
+                out.append(f"{wid}: empty {f}")
+        for p in w.get("source_evidence", []):
+            if not (ROOT / p).exists():
+                out.append(f"{wid}: source evidence missing: {p}")
+        for h in w.get("related_hazards", []):
+            if h not in hazard_ids:
+                out.append(f"{wid}: unknown hazard {h}")
+        ev = w.get("closure_evidence", [])
+        if w.get("status") in ("closed", "remediated_pending_verification"):
+            if not ev:
+                out.append(f"{wid}: {w['status']} without closure evidence")
+            for e in ev:
+                if not (ROOT / e.get("path", "")).is_file():
+                    out.append(f"{wid}: closure evidence missing: {e.get('path')}")
+                if w["status"] == "closed" and not (e.get("verified_by") and e.get("date")):
+                    out.append(f"{wid}: closed without a named verifier and date")
+        elif ev:
+            out.append(f"{wid}: closure evidence recorded but status is {w.get('status')}")
     return out
 
 

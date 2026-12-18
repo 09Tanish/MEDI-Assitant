@@ -92,6 +92,7 @@ TRACKED = [
     "preventvital/knowledge/integrity.py",       # Phase 18B: checksum manifest and quarantine
     "preventvital/knowledge/terminology_service.py",  # Phase 18B: reviewed-only expansion (HAZ-046)
     "preventvital/knowledge/retraction_monitor.py",   # Phase 18B: retraction quarantine
+    "governance/weaknesses.json",                # Roadmap V3.1: weakness remediation register
 ]
 _RECORD_ID = re.compile(r"^CHG-\d{4}-\d{3}$")
 

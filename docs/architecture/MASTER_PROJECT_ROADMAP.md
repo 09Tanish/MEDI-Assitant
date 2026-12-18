@@ -1,4 +1,4 @@
-# Master Project Roadmap (V3.0, as supplied) and its implementation status
+# Master Project Roadmap (revision V3.1) and its implementation status
 
 **What this is.** The Master Roadmap V3.0 document itself has never been supplied to this repository. This file
 records only what the phase specifications supplied so far state about it: phase names, groups, release
@@ -6,7 +6,9 @@ milestones and ordering rules. Where a specification did not state something, th
 Nothing here adds requirements, renames phases or changes their order. It supersedes the shorter
 `docs/MASTER_ROADMAP_RECORD.md` (kept for history) and is the reference for `docs/ROADMAP_STATUS.md`.
 
-Last updated: 2026-12-17 (Phase 13 final verification). The Phase 13 final-completion specification (§17) supplied the
+**Revision V3.1 (2026-12-18)** is a controlled improvement update of V3.0, made on the repository owner's instruction. It preserves every phase, the implementation history, the clinical release gates and the agreed execution sequence; it adds the complete execution sequence including Phases 14–17, records Phase 18A and 18B as conditionally accepted for engineering progression, and adds the weakness remediation register (`docs/quality/WEAKNESS_REMEDIATION_REGISTER.md`, generated from `governance/weaknesses.json`). No new numbered phase was created. See §7 for the revision history.
+
+Previously updated: 2026-12-17 (Phase 13 final verification). The Phase 13 final-completion specification (§17) supplied the
 names of Phases 14–25 and the execution order of the advanced improvement phases; they are recorded below as
 supplied. Earlier wording from the Phase 12 and Phase 13 specifications is kept in the "Earlier wording" column.
 
@@ -71,7 +73,25 @@ Only rules stated in the specifications are listed.
    complete them, because they need independent clinicians, ethics and regulatory bodies.
 9. Milestones R1–R4 are preserved as named. Only R1 has supplied content.
 
-## 4. Actual status (2026-12-18, updated for Phase 18B)
+Added in V3.1 (rules 1–9 above are unchanged; rule 8's "not supplied" timing is now supplied by rule 10):
+
+10. **Execution sequence after Phase 18 (V3.1):**
+    **Phase 20 → Phase 21 → Phase 23 → Phase 19 → Phase 22 → Phase 24 → Phase 25 → Phase 14 → Phase 15 → Phase 16 → Phase 17.**
+    This continues rule 7 (18 → 20 → 21 → 23 → 19 → 22 → 24 → 25) and places the independent clinical research
+    phases after Phase 25.
+11. **Parallel activities.** Clinical collaboration (recruiting and verifying reviewers, W10), licensing (W07),
+    security assessment (W08) and repository-owner review (W11, W12) may proceed in parallel with the sequence where
+    appropriate. Parallel preparation does not complete a phase and does not grant any clinical approval.
+12. **Gate before Phase 20.** Phase 20 does not start until (a) the repository owner has reviewed the R1 baseline and
+    an explicit baseline decision is recorded in the repository (W11), and (b) an integration plan for the unmerged
+    pull requests has been prepared for the owner's authorization (W12). Final integration verification happens in
+    Phase 25.
+13. **Weakness closure.** A weakness in the register is closed only on recorded evidence that meets its acceptance
+    criteria; completing the assigned phase does not close it (enforced by `tools/check_traceability.py`).
+14. **Clinical release gates are unchanged.** Conditional engineering acceptance does not satisfy any clinical
+    release gate; production gating of unapproved clinical capabilities stays in place.
+
+## 4. Actual status (2026-12-18, Master Roadmap V3.1)
 
 No pull request has been merged into `main`: every phase is delivered on its branch and is **awaiting the
 repository owner's review**. The stack is linear and every PR reports `mergeable: true` (see
@@ -95,25 +115,72 @@ repository owner's review**. The stack is linear and every PR reports `mergeable
 | 12 | [#14](https://github.com/09Tanish/MEDI-Assitant/pull/14) | Delivered, awaiting review |
 | 13 | #15 (this phase) | Delivered as a **conditional** R1 candidate (see `docs/quality/R1_RELEASE_ACCEPTANCE.md`) |
 | 14–17 | — | Not started (independent clinical research) |
-| 18 | #16 (stacked on #15), #17 (stacked on #16) | **Phase 18A** (original Phase 18 specification, #16) and **Phase 18B** (Advanced Medical Evidence Intelligence Addendum, #17) delivered, awaiting review. Phase 18B is the second work package of Phase 18, not a new roadmap milestone. Started at the repository owner's direction on the **unmerged** Phase 13 head `121300a` (research baseline). Ordering rule 4 (review and freeze of R1 first) is **not** met; this R1 exception is recorded in `docs/architecture/PHASE18_MEDICAL_KNOWLEDGE_COMPLETION.md` §1 and `docs/architecture/PHASE18B_EVIDENCE_INTELLIGENCE.md` §1. No new content is clinically reviewed; coverage targets not met. Phases 19–25 not started |
-| 19–25 | — | Not started |
+| 18 | #16 (stacked on #15), #17 (stacked on #16) | **Phase 18A** (#16) and **Phase 18B** (#17) delivered. **Conditionally accepted for engineering progression** by the repository owner's V3.1 instruction (2026-12-18), with unresolved requirements (§4.1). **Not clinically complete**: no new content is clinically reviewed, the coverage targets are not met, and the PRs are not reviewed or merged. Phase 18B is the second work package of Phase 18, not a new milestone. Started on the unmerged Phase 13 head `121300a` under the recorded R1 exception (ordering rule 4 not met; W11) |
+| 19–25 | — | Not started. Next in sequence: Phase 20, after the gate in rule 12 |
 
-### Milestone counts (engineering phases only)
+### 4.1 Phase 18 unresolved requirements (conditional acceptance)
 
-These count delivered implementation phases. They say nothing about review, merge, deployment or clinical readiness.
+| Unresolved requirement | Weakness |
+|---|---|
+| Coverage 35.3% unweighted / 38.1% weighted against 60% / 80% objectives | W01 |
+| 8 unsupported frozen answers; 8 inappropriate dev/validation answers | W02 |
+| 6 unresolved guideline conflicts | W03 |
+| Terminology expansion harms retrieval; kept off | W04 |
+| Hindi and Telugu terminology inactive | W05 |
+| No automatic retraction scheduler | W06 |
+| SNOMED CT licence unverified | W07 |
+| ChromaDB / orjson advisories without fixes | W08 |
+| No clinically approved illustrations | W09 |
+| No verified clinical reviewers (353 review tasks pending) | W10 |
 
-| Roadmap view | Phases | Delivered |
+### 4.2 Milestone counts (the 28-milestone denominator is preserved)
+
+Each row is a different kind of progress; none implies another.
+
+| Measure | Count | Notes |
 |---|---|---|
-| Original engineering roadmap: 0–13 with 8B and 9B (phases 0 and 1 counted separately) | 16 | 16 / 16 |
-| Expanded roadmap: original + advanced improvement 18–25 | 24 | 17 / 24 (Phase 18 delivered, unreviewed) |
-| Long-term roadmap: expanded + independent clinical research 14–17 | 28 | 17 / 28 |
+| Original engineering roadmap delivered (0–13 with 8B and 9B; 0 and 1 counted separately) | 16 / 16 | Unchanged |
+| Expanded roadmap delivered (original + 18–25) | 17 / 24 | Phase 18 delivered |
+| **Long-term roadmap delivered (expanded + 14–17)** | **17 / 28** | Engineering delivery only |
+| Conditionally accepted for engineering progression | 1 / 28 (Phase 18) | V3.1 instruction; with unresolved requirements |
+| Reviewed and merged into `main` | 0 / 28 | 17 pull requests open (W12) |
+| R1 baseline formally accepted | No | Conditional candidate only (W11) |
+| Clinical approvals (rules, scores, risk rules, programs, evidence, illustrations, models) | 0 | No verified reviewer (W10) |
+| Deployment | Not deployed | No hosting account or credentials |
+| Weakness remediation | 0 / 12 closed (12 open) | `docs/quality/WEAKNESS_REMEDIATION_REGISTER.md` |
 
 ## 5. Outstanding blockers (summary)
 
 The full list, with owners, is in `docs/quality/R1_RELEASE_ACCEPTANCE.md` and `docs/quality/KNOWN_LIMITATIONS.md`.
 
-* Repository-owner review and merge of PRs #1–#15 (only the owner may merge).
+* Repository-owner review and recorded R1 baseline decision (W11) and an authorized integration plan for PRs #1–#17 (W12); only the owner may merge.
 * No live deployment: hosting account, paid plan and credentials are not available to this work.
 * No clinical approvals exist for interpretation rules, Vital Score, risk rules, programs, illustrations or models.
 * Security reviewer sign-off on the unfixed chromadb/orjson advisories, and an independent security review.
 * No usability study and no assistive-technology (screen reader) testing.
+* No verified clinical reviewers (W10); this blocks every clinical approval, conflict adjudication (W03) and
+  illustration approval (W09).
+
+## 6. Weakness assignments by phase (V3.1)
+
+| Phase / gate (in execution order) | Weakness work assigned |
+|---|---|
+| Gate before Phase 20 | W11 R1 baseline decision (owner); W12 authorized integration plan |
+| 20 Health Data Quality Engine | W07 SNOMED CT licensing verification and terminology interoperability |
+| 21 Advanced lab document intelligence | — |
+| 23 Clinical research and cardiovascular methodology | W01 targeted evidence acquisition; W03 evidence investigation of conflicts |
+| 19 Advanced medical AI reliability | W01 coverage-driven retrieval work; W02 semantic verification, query classification, abstention; W04 controlled expansion with comparative evaluation; W05 regional retrieval evaluation |
+| 22 Patient experience and visual analytics | W05 reviewed regional-language integration; W09 governed illustration integration |
+| 24 Advanced medical safety and security | W06 retraction scheduler; W08 comprehensive security assessment |
+| 25 Final integration and release qualification | W06 operational verification; W12 final integration verification |
+| 14 Independent clinical validation | W03 clinical adjudication; W09 qualified illustration review; W10 reviewer recruitment, credential verification, independent assessment |
+| 15–17 | — |
+| Parallel, as appropriate | W10 arranging clinical collaborators early; W07 licensing; W08 pre-exposure investigation of unacceptable risk; W11/W12 owner review |
+
+## 7. Revision history
+
+| Revision | Date | Change |
+|---|---|---|
+| V3.0 | as supplied | Phases, groups, milestones and ordering rules 1–9 recorded from the specifications (Phases 12, 13 and final completion) |
+| V3.0 (status updates) | 2026-12-17 / 2026-12-18 | Phase 13 final verification; Phase 18A and 18B delivery recorded |
+| **V3.1** | 2026-12-18 | Controlled improvement update: execution sequence including 14–17 (rule 10), parallel activities (11), gate before Phase 20 (12), weakness closure rule (13), unchanged clinical gates (14); Phase 18 conditionally accepted for engineering progression; weakness register W01–W12; milestone measures separated (§4.2). No phase added, removed, renamed or reordered |

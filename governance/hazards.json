@@ -1267,6 +1267,55 @@
    "residual_risk": "not_evaluated",
    "status": "open",
    "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-048",
+   "key": "vulnerable_dependency_exposed",
+   "hazard": "A ChromaDB or orjson advisory without a fixed release is exploited once the service is exposed externally",
+   "hazardous_situation": "An attacker reaches vulnerable library code through an exposed Chroma server or attacker-controlled input",
+   "harm": "Disclosure or alteration of health data or of the knowledge index; misinformation",
+   "causes": "Four ChromaDB and four orjson advisories with no fixed release (weakness W08)",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "Embedded Chroma client only; Chroma server mode refused in production; no user text or health records sent to Chroma; investigation required before any external exposure",
+     "ref": "docs/security/DEPENDENCY_ADVISORIES.md"
+    }
+   ],
+   "verification": [
+    "tests/foundation/test_phase10_hardening.py::test_chroma_server_mode_is_refused_in_production"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-049",
+   "key": "progression_on_unaccepted_baseline",
+   "hazard": "Later phases are built and integrated on an unreviewed, unaccepted baseline, and a safety control regresses unnoticed during integration",
+   "hazardous_situation": "A merged or rebased stack silently changes emergency, refusal or gating behaviour",
+   "harm": "Missed emergency signposting or unsafe advice reaching users",
+   "causes": "R1 baseline not formally accepted and 17 stacked pull requests unmerged (weaknesses W11, W12)",
+   "capability": "medibot_general_chat",
+   "existing_controls": [
+    {
+     "control": "Change control fingerprints safety-critical artifacts; traceability and frozen evaluations run in CI; Phase 20 gated on a recorded baseline decision and an authorized integration plan",
+     "ref": "tools/change_control.py"
+    }
+   ],
+   "verification": [
+    "tests/assurance/test_weakness_register.py::test_phase20_is_gated_on_baseline_decision",
+    "tests/assurance/test_traceability.py::test_traceability_references_resolve"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
   }
  ]
 }

@@ -1,6 +1,6 @@
 # Implementation status against the master roadmap
 
-The **Master Roadmap V3.0 is frozen.** The phases supplied in the specifications are recorded, without additions or
+The **Master Roadmap is at revision V3.1** (2026-12-18), a controlled improvement update of the frozen V3.0 that preserves every phase, the implementation history, the clinical release gates and the execution sequence. The phases supplied in the specifications are recorded, without additions or
 reordering, in `docs/architecture/MASTER_PROJECT_ROADMAP.md` (Phase 13; it supersedes `docs/MASTER_ROADMAP_RECORD.md`). This file only records the implementation status of each delivered phase so reviewers can trace it. It does not change the roadmap's scope,
 order or wording.
 
@@ -21,9 +21,18 @@ order or wording.
 | 12 Patient-friendly UI/UX redesign | #14 | Delivered, awaiting review. No new clinical logic; illustrations not clinically reviewed; usability study defined, not run | `docs/architecture/PHASE12_UI_UX_REDESIGN.md`, `docs/design/` |
 | 13 Integration, security, deployment, R1 candidate | #15 (this phase) | Delivered as **conditional** R1 candidate 0.13.0 R1-rc.1; final verification complete (2026-12-17). Not deployed live; no PR reviewed or merged; no clinical approvals | `docs/architecture/PHASE13_INTEGRATION_DEPLOYMENT.md`, `docs/quality/R1_RELEASE_ACCEPTANCE.md` |
 | 14–17 Independent clinical research (validation, governed pilot, regulatory assessment, controlled deployment) | — | **Not started.** Needs independent clinicians, ethics and regulatory bodies | `docs/architecture/MASTER_PROJECT_ROADMAP.md` |
-| 18 Comprehensive medical knowledge and illustration library | #16, #17 | **Phase 18A** (#16) and **Phase 18B** (#17, advanced evidence intelligence; second work package of Phase 18, not a new milestone) delivered, awaiting review. Started at the owner's direction on the unmerged Phase 13 head (ordering rule 4 not met; R1 exception). 121 new documents and 86 new illustrations, all pending clinical review; 0 verified reviewers, 353 review tasks pending; coverage 35.3% unweighted, 38.1% weighted (targets 60% / 80% not met) | `docs/architecture/PHASE18_MEDICAL_KNOWLEDGE_COMPLETION.md`, `docs/architecture/PHASE18B_EVIDENCE_INTELLIGENCE.md`, `docs/evaluation/PHASE18_KNOWLEDGE_EVALUATION.md` |
-| 19–25 Advanced improvement, remaining order 20, 21, 23, 19, 22, 24, 25 | — | **Not started** | `docs/architecture/MASTER_PROJECT_ROADMAP.md` |
+| 18 Comprehensive medical knowledge and illustration library | #16, #17 | **Phase 18A** (#16) and **Phase 18B** (#17) delivered and **conditionally accepted for engineering progression** (V3.1 owner instruction), with unresolved requirements W01–W10. **Not clinically complete.** 121 new documents and 86 new illustrations, all pending clinical review; 0 verified reviewers, 353 review tasks pending; coverage 35.3% unweighted, 38.1% weighted (targets 60% / 80% not met). Started under the recorded R1 exception | `docs/architecture/PHASE18_MEDICAL_KNOWLEDGE_COMPLETION.md`, `docs/architecture/PHASE18B_EVIDENCE_INTELLIGENCE.md`, `docs/quality/WEAKNESS_REMEDIATION_REGISTER.md` |
+| 19–25 Advanced improvement | — | **Not started.** V3.1 sequence: 20 → 21 → 23 → 19 → 22 → 24 → 25, then 14 → 15 → 16 → 17. Phase 20 waits for the recorded R1 baseline decision (W11) and an integration plan (W12) | `docs/architecture/MASTER_PROJECT_ROADMAP.md` |
 
-Milestone counts (engineering phases delivered; not review, merge, deployment or clinical readiness): original
-engineering roadmap **16 / 16**, expanded roadmap **17 / 24**, long-term roadmap **17 / 28** (Phase 18 delivered, unreviewed).
+Milestone counts (denominator of 28 preserved; each measure is separate):
+
+| Measure | Status |
+|---|---|
+| Engineering phases delivered | original **16 / 16**, expanded **17 / 24**, long-term **17 / 28** |
+| Conditionally accepted for engineering progression | **1 / 28** (Phase 18, with unresolved requirements) |
+| Reviewed and merged | **0 / 28** (17 pull requests open) |
+| R1 baseline formally accepted | **No** (W11) |
+| Clinical approvals | **0** |
+| Deployment | **Not deployed** |
+| Weakness remediation | **0 / 12 closed** (`docs/quality/WEAKNESS_REMEDIATION_REGISTER.md`) |
 

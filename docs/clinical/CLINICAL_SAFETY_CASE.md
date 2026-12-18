@@ -85,6 +85,11 @@ without a stated basis (`tests/assurance/test_registry.py::test_hazard_severity_
    not improve retrieval (HAZ-046). Snapshot rollback rechecks eligibility so withdrawn or retracted evidence is
    not reactivated (HAZ-047). There are still **0 verified clinical reviewers and 0 approvals**; 353 review tasks
    are pending.
+12. (Master Roadmap V3.1, 2026-12-18) Phase 18A and 18B are recorded as **conditionally accepted for engineering
+   progression only**. This is not clinical acceptance and changes no argument or gate in this safety case. Open
+   weaknesses W01–W12 (`docs/quality/WEAKNESS_REMEDIATION_REGISTER.md`) are linked to hazards; two hazards were
+   added: HAZ-048 (a dependency advisory exploited after external exposure; W08) and HAZ-049 (progression and
+   integration on an unaccepted baseline; W11, W12). Phase 20 waits for a recorded R1 baseline decision.
 
 ## 5. Conclusion today
 
