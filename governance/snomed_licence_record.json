@@ -1,0 +1,33 @@
+{
+ "record_id": "SNOMED-LIC-001",
+ "weakness": "W07",
+ "recorded": "2026-12-18",
+ "recorded_by": "Engineering (Claude Code session); not a legal review",
+ "decision": "blocked",
+ "decision_text": "SNOMED CT is NOT used, ingested, distributed or activated by PreventVital. No permission evidence exists. W07 stays open.",
+ "licensing_basis_researched": {
+  "summary": "SNOMED International does not charge for use in Member countries; deployers there should register their use with the country's National Release Centre (NRC), or through MLDS where that country uses it. Use in non-Member territories requires an annual affiliate licence and Statement of Usage via MLDS. SNOMED International states that other modes of deployment, e.g. web applications and browsers, require special permission and fees.",
+  "india": "NRCeS (National Resource Centre for EHR Standards) publishes national SNOMED CT releases and refsets, consistent with India being a Member with NRCeS as NRC. India's Member status was NOT confirmed from SNOMED International's member list (page returned 404) [LEGAL].",
+  "sources": "governance/phase20_standards_research.json (snomed.org/get-snomed, snomed.org/licensing, nrces.in)"
+ },
+ "permitted_use": "Unknown for this project until registration with NRCeS (or an MLDS affiliate licence) is completed and its terms read [LEGAL].",
+ "registration_requirements": "Register intended use with NRCeS as India's NRC (if India's Member status is confirmed); otherwise MLDS affiliate licence. Not started: requires the repository owner as the registering party.",
+ "distribution_restrictions": "Open question: whether distributing an open-source repository or a public web application containing SNOMED CT content is permitted under Member-country registration, given the stated special permission for web applications [LEGAL].",
+ "attribution_requirements": "Unknown until the licence terms are obtained [LEGAL].",
+ "version_requirements": "A specific edition (International or Indian extension) and release date must be recorded with any future use. None chosen.",
+ "open_legal_questions": [
+  "Is India currently a SNOMED International Member, and does NRCeS registration cover a research web application hosted by an individual developer?",
+  "Does the 'web applications and browsers' special-permission clause apply to PreventVital's planned deployment?",
+  "May SNOMED CT concept identifiers appear in an open-source repository (tests, fixtures, configuration)?",
+  "What attribution and end-user notice are required?",
+  "Does use for patients outside India (if ever) require separate licensing?"
+ ],
+ "permission_evidence": [],
+ "umls_note": "UMLS (nlm.nih.gov) was not reachable from the build environment and was not reviewed; UMLS licensing would not by itself establish rights for deployment in India [LEGAL].",
+ "safe_fallback": "Free-text clinical descriptions (FHIR code.text) and the existing governed local identifiers. No SNOMED CT codes, descriptions, refsets or derived maps in the repository or at runtime; enforced by tests/dataquality/test_snomed_guard.py.",
+ "closure_requires": [
+  "Written registration confirmation or licence from NRCeS / SNOMED International naming the permitted use",
+  "Named legal / licensing reviewer and date",
+  "Recorded edition and version"
+ ]
+}

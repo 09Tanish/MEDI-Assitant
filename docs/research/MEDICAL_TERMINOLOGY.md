@@ -45,8 +45,8 @@ question-bank development split (heading-match labels, unadjudicated). Results a
 |---|---|---|
 | MeSH | descriptor UI verified for 94 of 103 terms via NCBI E-utilities (db=mesh); 8 no unique match, 1 lookup failed | MeSH is free to use under NLM terms; lookups cached with date |
 | UMLS | not mapped | requires a UMLS licence (UTS account) |
-| SNOMED CT | not mapped | requires a SNOMED licence (India is a member country; the national release centre licence was not obtained) [LEGAL] |
-| LOINC | not mapped here | free licence with terms of use; mappings must not be fabricated, and none were verified from this environment |
+| SNOMED CT | not mapped; blocked (Phase 20, W07) | requires a SNOMED licence; India's membership and the NRCeS terms were not verified from this environment; see `docs/standards/SNOMED_LICENSING.md` [LEGAL] |
+| LOINC | unverified candidates only (Phase 20) | free licence with terms of use; candidate mappings in `preventvital/dataquality/loinc_mappings.json` are not verified against a release and are not used in exchange or decisions |
 | ICD-10 / ICD-11 | not mapped | WHO licence terms; icd.who.int is not reachable from this environment |
 | MedlinePlus Connect | not used | connect.medlineplus.gov is not reachable from this environment |
 

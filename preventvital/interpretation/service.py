@@ -30,7 +30,6 @@ from ..models import UserProfile
 from ..privacy.erasure import on_account_erasure
 from . import engine
 from .models import LabInterpretation
-from .ranges import numeric_value
 
 log = logging.getLogger(__name__)
 
@@ -334,47 +333,28 @@ def report_cards(s: Session, cfg: dict, user_id: str, report_id: str) -> list[di
 
 # ------------------------------------------------------------------ trends
 def trend(s: Session, user_id: str, test_id: str, *, limit: int | None = None) -> dict:
+    """Confirmed results of one test, oldest first. Phase 20 (DQ-09): points are plotted in one unit only, a point
+    in another unit only after an exact UCUM-derived conversion (never the catalogue's unverified analyte factors),
+    duplicate records count once and unresolved conflicting records are not plotted. Each point keeps the range
+    printed on its own report; no change is labelled as improvement or deterioration."""
+    from ..dataquality import compatibility, service as dq
     cat = get_catalogue()
     test = cat.tests.get(test_id)
     if test is None:
         raise ApiError(404, "unknown_test", "Unknown test.")
-    rows = sorted(
-        labs.confirmed_history(s, user_id, test_id),
-        key=lambda r: (r.get("sample_date") or "", r.get("confirmed_at") or ""),
-    )
-    units = {}
-    for r in rows:
-        u = _plot_unit(r, test)
-        if u:
-            units[u] = units.get(u, 0) + 1
-    plot_unit = test.canonical_unit if test.canonical_unit in units else (max(units, key=units.get) if units else None)
+    views, hmacs = dq.lab_views(s, user_id, confirmed_only=True)
+    _groups, exclusions = dq.groups_and_exclusions(s, user_id, views, hmacs)
+    ser = compatibility.series([v for v in views if v["identity"]["test_id"] == test_id], exclusions=exclusions,
+                               preferred_unit=test.canonical_unit)
+    plot_unit = ser["plot_unit"]
     points, prev = [], None
-    for r in rows:
-        unit = _plot_unit(r, test)
-        val = _value_in(r, unit) if unit == plot_unit else None
-        p = {
-            "observation_id": r["observation_id"],
-            "report_id": r["report_id"],
-            "sample_date": r.get("sample_date"),
-            "value_as_reported": r.get("value"),
-            "comparator": r.get("comparator"),
-            "unit_as_reported": r.get("unit"),
-            "reported_range": r.get("reference_range_text"),
-            "plotted": False,
-            "plot_value": None,
-            "change_from_previous": None,
-            "excluded_reason": None,
-        }
-        if not r.get("sample_date"):
-            p["excluded_reason"] = "missing_sample_date"
-        elif r.get("comparator"):
-            p["excluded_reason"] = "censored_value"  # e.g. "<0.5" is a limit, not a point
-        elif unit is None:
-            p["excluded_reason"] = "unit_unknown"
-        elif unit != plot_unit or val is None:
-            p["excluded_reason"] = "unit_not_comparable"
-        else:
-            p.update(plotted=True, plot_value=str(val))
+    for q in ser["points"]:
+        p = {k: q[k] for k in ("observation_id", "report_id", "sample_date", "value_as_reported", "comparator",
+                               "unit_as_reported", "reported_range", "plotted", "plot_value", "excluded_reason",
+                               "compatibility", "transformation")}
+        p["change_from_previous"] = None
+        if p["plotted"]:
+            val = Decimal(p["plot_value"])
             if prev is not None:
                 p["change_from_previous"] = {"delta": str(val - prev), "unit": plot_unit, "assessment": None}
             prev = val
@@ -392,22 +372,8 @@ def trend(s: Session, user_id: str, test_id: str, *, limit: int | None = None) -
         "notice": TREND_NOTICE,
         "trend_assessment": None,
         "trend_assessment_status": engine.CONFIG_UNAVAILABLE,
+        "compatibility_version": ser["compatibility_version"],
     }
-
-
-def _plot_unit(r: dict, test) -> str | None:
-    if r.get("canonical_unit") and numeric_value(r.get("canonical_value")):
-        return r["canonical_unit"]
-    u = get_catalogue().resolve_unit(r.get("unit") or "") if r.get("unit") else None
-    return u if u in test.units or u == test.canonical_unit else None
-
-
-def _value_in(r: dict, unit: str) -> Decimal | None:
-    if r.get("canonical_unit") == unit and numeric_value(r.get("canonical_value")):
-        return Decimal(str(r["canonical_value"]))
-    if numeric_value(r.get("value")):
-        return Decimal(str(r["value"]))
-    return None
 
 
 def trends_overview(s: Session, user_id: str) -> list[dict]:
@@ -563,8 +529,19 @@ def report_summary(s: Session, cfg: dict, user_id: str, report: "labs.LabReport"
         missing.append({"field": "reference_comparison", "observation_id": u["observation_id"],
                         "text": f"{u['name']}: {u['text']}"})
     total = len(cards)
+    # Phase 20 (DQ-13 patient_analytics, DQ-06): annotate, never recount. Each item says whether the same result
+    # also exists in another upload (counted once across your history) or conflicts with another record.
+    from ..dataquality import readiness
+    notes = readiness.annotate(s, user_id, [{"observation_id": i["observation_id"], "test_id": i["test_id"],
+                                             "unit": i["unit"]} for i in items])
+    for i in items:
+        i["data_quality"] = notes.get(i["observation_id"], {"status": "no_issue_detected", "reasons": []})
+    dq_flagged = [i["observation_id"] for i in items if i["data_quality"]["reasons"]]
     return {
         "summary_version": SUMMARY_VERSION,
+        "data_quality": {"needs_review": dq_flagged, "readiness_version": readiness.READINESS_VERSION,
+                         "note": "Possible duplicates or conflicting records are listed on the Data quality page. "
+                                 "This report's counts are unchanged; nothing was removed."},
         "report": {
             "id": report.id,
             "status": report.status,

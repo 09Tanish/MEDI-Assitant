@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import pytest
 from cryptography.fernet import Fernet
-from sqlalchemy import select, text
+from sqlalchemy import func, select, text
 
 import preventvital
 from preventvital.core import crypto
@@ -43,6 +43,13 @@ def _seed_every_kind_of_record(api):
     assert api.post("/api/v1/health/vitals", bp()).status_code == 201
     assert api.post("/api/v1/vita/messages", {"message": "Explain my latest lab report"}).status_code == 200
     assert api.post("/api/v1/assurance/incidents", INCIDENT).status_code == 201
+    # Phase 20: a second upload of the same file (review item + decision) and a post-confirmation correction
+    confirm_report(api)
+    group = api.get("/api/v1/data-quality/review").get_json()["groups"][0]
+    assert api.post(f"/api/v1/data-quality/review/{group['group_id']}/decision",
+                    {"decision": "distinct_measurements", "reason": "synthetic"}).status_code == 201
+    assert api.post(f"/api/v1/data-quality/observations/{ids['hba1c']}/amendments",
+                    {"value": "6.2", "reason": "synthetic typo", "expected_version": 0}).status_code == 201
     return rid
 
 
@@ -72,7 +79,9 @@ def test_rotation_reencrypts_every_value_and_file_so_the_old_key_can_be_retired(
         with app.app_context():
             rotate_encryption()
             counts = rotate_lab_encryption()
-        assert counts["files"] == 1 and counts["rows"] > 10
+        with ext.db.session_factory() as s:
+            n_reports = s.scalar(select(func.count()).select_from(LabReport))   # the seed uploads one file twice
+        assert counts["files"] == n_reports == 2 and counts["rows"] > 10
         crypto.set_keyring(crypto.KeyRing([new_key]))              # old keys retired
         assert _decrypt_everything(ext.db) > 20                     # every encrypted value opens with the new key
         assert store.get(key) == original_file                     # the report file too, unchanged in content

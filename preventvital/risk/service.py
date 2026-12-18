@@ -168,6 +168,12 @@ def _inputs(s: Session, cfg: dict, user_id: str, rules: list[ActiveRule], pop: d
     return observation_inputs(s, cfg, user_id, {o["test_id"] for r in rules for o in r.config["observations"]}, pop)
 
 
+def ready_inputs(s: Session, user_id: str, inputs: list[dict], operation: str) -> tuple[list[dict], dict]:
+    """Phase 20 readiness filter applied AFTER critical notices were taken from the unfiltered inputs."""
+    from ..dataquality import readiness
+    return readiness.filter_rows(s, user_id, inputs, operation)
+
+
 def observation_inputs(s: Session, cfg: dict, user_id: str, wanted: set[str] | None, pop: dict) -> list[dict]:
     """Confirmed observations (all tests when `wanted` is None), each with its PR 4 deterministic interpretation
     computed from approved clinical rules only. Shared with the program engine (PR 7)."""
@@ -255,7 +261,7 @@ def _view(row: RiskEvaluation) -> dict:
         "critical_notice_text": CRITICAL_FIRST_NOTE if rec["critical_notices"] else None,
         # Clients must show critical notices before any risk insight; a risk flag never overrides them.
         "priority": "critical_notices_first" if rec["critical_notices"] else "risk_insights",
-        "categories": cats, "counts": counts, "note": GENERAL_NOTE,
+        "categories": cats, "counts": counts, "note": GENERAL_NOTE, "data_quality": rec.get("data_quality"),
         "review_status": {"status": "synthetic_demonstration" if demo else "clinician_approved_rules",
                           "rules": [{"rule_id": r["rule_id"], "version": r["version"],
                                      "approved_by": r["approver_name"], "approval_date": r["approval_date"]}
@@ -269,7 +275,9 @@ def evaluate(s: Session, cfg: dict, user_id: str) -> dict:
     if not rules:
         return unavailable(cfg, refused)
     profile = profile_population(s, user_id)
-    inputs = _inputs(s, cfg, user_id, rules, profile)   # PR 4 interpretation sees the profile only via its own rules
+    all_inputs = _inputs(s, cfg, user_id, rules, profile)  # PR 4 interpretation sees the profile only via its rules
+    # Critical notices use EVERY confirmed input; data-quality readiness only narrows what the rules may rely on.
+    inputs, data_quality = ready_inputs(s, user_id, all_inputs, "health_risk")
     # Profile facts are kept in the record (and used by the risk engine) only when a rule's population needs them.
     needs = any(r.config["population"].get("sex", "any") != "any" or r.config["population"].get("age_min_years")
                 is not None or r.config["population"].get("age_max_years") is not None
@@ -283,6 +291,7 @@ def evaluate(s: Session, cfg: dict, user_id: str) -> dict:
         "engine": engine.ENGINE_VERSION, "mode": mode, "population": pop, "terminology_verified": tv,
         "rules": [(r["rule_id"], r["version"], r["checksum"]) for r in snaps],
         "inputs": inputs,
+        "critical_notice_inputs": sorted(n["observation_id"] for n in _critical_notices(all_inputs)),
         "results": [(r["rule_id"], r["state"], r["state_reason"], [m["reason"] for m in r["missing_information"]])
                     for r in results],
     })
@@ -298,7 +307,8 @@ def evaluate(s: Session, cfg: dict, user_id: str) -> dict:
         rule_count=len(snaps), input_fingerprint=fp, evaluated_at=utcnow(),
         record={"as_of": as_of.isoformat(), "mode": mode, "inputs": inputs, "population_used": pop,
                 "terminology_verified": tv, "rule_snapshots": snaps, "results": results,
-                "critical_notices": _critical_notices(inputs), "refused_configuration_codes": refused},
+                "critical_notices": _critical_notices(all_inputs), "refused_configuration_codes": refused,
+                "data_quality": data_quality},
     )
     s.add(row)
     s.flush()

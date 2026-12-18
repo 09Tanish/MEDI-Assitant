@@ -89,6 +89,8 @@ LIMITATIONS = {
     "lab": "Copied from your laboratory report and confirmed by you; the laboratory's printed reference range "
            "applies to that laboratory and method only.",
 }
+DATA_QUALITY_LIMITATION = ("Data quality: this result may duplicate or conflict with another record, or its unit "
+                           "cannot be compared with your other results yet. Review it on the Data quality page.")
 
 
 # ------------------------------------------------------------------------- clinical consumers (server side)
@@ -196,7 +198,7 @@ def _obs_view(o, comp: str) -> dict:
             "context": o.record.get("context"), "confirmation_status": o.confirmation,
             "independently_verified": src == "clinician_recorded",
             "verification_status": "clinician_recorded" if src == "clinician_recorded" else "not_verified",
-            "limitations": [LIMITATIONS["device_import" if src == "device_import" else "self_reported"]]}
+            "limitations": [LIMITATIONS["device_import" if src == "device_imported" else "self_reported"]]}
 
 
 def _vital(s, user_id, kind, comp, unit, as_of) -> dict:
@@ -376,6 +378,15 @@ def own_lab_results(s: Session, user_id: str, *, test_id: str | None = None, lim
                 "source_kind": "laboratory_report", "confirmation_status": "user_confirmed",
                 "verification_status": "copied_from_report_confirmed_by_user", "limitations": [LIMITATIONS["lab"]]}
                for r in rows]
+    # Phase 20 (DQ-13, vita_context): annotate, never hide. A possible duplicate, a conflicting record or a unit
+    # whose conversion is unverified is shown with a limitation, so VITA cannot present it as settled.
+    from ..dataquality import readiness
+    notes = readiness.annotate(s, user_id, rows)
+    for res in results:
+        dq = notes.get(res["observation_id"]) or {"status": "no_issue_detected", "reasons": []}
+        res["data_quality_status"] = dq["status"]
+        if dq["reasons"]:
+            res["limitations"] = res["limitations"] + [DATA_QUALITY_LIMITATION]
     audit.record("health.own_records.read", actor_user_id=user_id, target_type="lab_results",
                  details={"scope": "vita", "count": len(results)})
     return {"status": "ok", "results": results}

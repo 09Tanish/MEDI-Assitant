@@ -273,7 +273,8 @@
    "title": "SNOMED CT licensing unverified",
    "original_finding": "SNOMED CT is not used because the licence position for this project has not been verified.",
    "source_evidence": [
-    "docs/research/MEDICAL_TERMINOLOGY.md"
+    "docs/research/MEDICAL_TERMINOLOGY.md",
+    "governance/snomed_licence_record.json"
    ],
    "severity": "medium",
    "assigned": [
@@ -297,8 +298,8 @@
    "verification_method": "Licence record review; repository search for SNOMED CT content.",
    "residual_risk": "Interoperability limited to MeSH and LOINC-style mappings already governed.",
    "related_hazards": [],
-   "status": "open",
-   "status_note": "Assigned in Master Roadmap V3.1; remediation not started.",
+   "status": "in_progress",
+   "status_note": "Phase 20 (2026-12-18): licensing research recorded in governance/snomed_licence_record.json with sources in governance/phase20_standards_research.json. Decision: BLOCKED - no NRCeS registration or licence evidence exists; India's Member status not confirmed from SNOMED International's member list. Safe fallback in force (FHIR code.text and governed local identifiers; no SNOMED CT content), enforced by tests/dataquality/test_snomed_guard.py. Not closed: requires written registration or licence, a named licensing reviewer and a date.",
    "closure_evidence": []
   },
   {

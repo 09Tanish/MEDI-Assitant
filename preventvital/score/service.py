@@ -143,10 +143,14 @@ INPUT_FIELDS = ("observation_id", "report_id", "test_id", "value", "comparator",
                 "canonical_unit", "sample_date", "confirmed_at")
 
 
-def _inputs(s: Session, user_id: str, conf: dict) -> list[dict]:
+def _inputs(s: Session, user_id: str, conf: dict) -> tuple[list[dict], dict]:
+    """Confirmed results the configuration asks for, after the Phase 20 readiness filter (duplicates counted once,
+    unresolved conflicts and unverified unit conversions excluded and reported). The formula is unchanged."""
+    from ..dataquality import readiness
     wanted = {p["test_id"] for p in conf["parameters"]}
-    rows = labs.confirmed_history(s, user_id)
-    return [{k: r.get(k) for k in INPUT_FIELDS} for r in rows if r.get("test_id") in wanted]
+    rows = [r for r in labs.confirmed_history(s, user_id) if r.get("test_id") in wanted]
+    rows, dq = readiness.filter_rows(s, user_id, rows, "vital_score")
+    return [{k: r.get(k) for k in INPUT_FIELDS} for r in rows], dq
 
 
 def unavailable(refused: list[str], cfg: dict) -> dict:
@@ -200,6 +204,7 @@ def _snapshot_json(row: VitalScoreSnapshot, *, full: bool = True) -> dict:
             status_reason=res.get("status_reason"),
             references=active["config"]["clinical_references"],
             population=active["config"]["population"]["description"],
+            data_quality=rec.get("data_quality"),
         )
     return out
 
@@ -210,7 +215,7 @@ def current_score(s: Session, cfg: dict, user_id: str) -> dict:
     if active is None:
         return unavailable(refused, cfg)
     snap = active.snapshot()
-    inputs = _inputs(s, user_id, active.config)
+    inputs, data_quality = _inputs(s, user_id, active.config)
     pop = profile_population(s, user_id)
     result = engine.compute(active.config, inputs, pop, utcnow().date())
     fp = _fingerprint({
@@ -230,7 +235,8 @@ def current_score(s: Session, cfg: dict, user_id: str) -> dict:
         user_id=user_id, status="current", score_status=result["status"], formula_id=active.formula_id,
         formula_version=active.version, config_checksum=active.checksum, synthetic=active.demonstration,
         engine_version=engine.ENGINE_VERSION, input_fingerprint=fp, calculated_at=utcnow(),
-        record={"inputs": inputs, "population_used": pop, "configuration": snap, "result": result},
+        record={"inputs": inputs, "population_used": pop, "configuration": snap, "result": result,
+                "data_quality": data_quality},
     )
     s.add(row)
     s.flush()

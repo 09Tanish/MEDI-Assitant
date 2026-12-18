@@ -75,6 +75,12 @@ export const EXCLUDED_REASON: Record<string, string> = {
   unit_not_comparable: "Different unit; never mixed with the other values",
   unit_unknown: "Unit not recognised",
   missing_sample_date: "No sample date",
+  // Phase 20 data quality
+  unit_conversion_not_verified: "Different unit whose conversion has not been verified; never mixed with the other values",
+  duplicate_record: "Same result as another record; counted once",
+  conflicting_records: "Conflicts with another record for the same day; review it on the Data quality page",
+  excluded_by_user_review: "You chose another record for this day",
+  not_a_quantitative_value: "Not a number (for example \"Positive\")",
 }
 
 export const COMPARISON_REASON: Record<string, string> = {

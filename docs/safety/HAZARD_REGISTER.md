@@ -66,6 +66,11 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-047 | A rollback, snapshot or corrupted file brings retracted, withdrawn or altered evidence back into retrieval | knowledge_rag_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-048 | A ChromaDB or orjson advisory without a fixed release is exploited once the service is exposed externally | knowledge_rag_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-049 | Later phases are built and integrated on an unreviewed, unaccepted baseline, and a safety control regresses unnoticed during integration | medibot_general_chat | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-050 | Results in units that cannot be converted with a verified method are drawn as one trend line | lab_interpretation_rules | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-051 | An engine consumes a value whose unit relation to the configured unit is unverified | vital_score | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-052 | Derived outputs keep using a value after the patient corrected it | vital_score | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-053 | A report uploaded twice is counted twice in history, trends or engine inputs | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-054 | Conflicting values for the same event are averaged or one is picked without the patient | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
 
 ## Detail
 
@@ -631,6 +636,61 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * Change control fingerprints safety-critical artifacts; traceability and frozen evaluations run in CI; Phase 20 gated on a recorded baseline decision and an authorized integration plan (`tools/change_control.py`)
 * Verification: `tests/assurance/test_weakness_register.py::test_phase20_is_gated_on_baseline_decision`, `tests/assurance/test_traceability.py::test_traceability_references_resolve`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-050 — Results in units that cannot be converted with a verified method are drawn as one trend line
+
+* Hazardous situation: A mmol/L glucose value plotted on a mg/dL axis using an unverified factor
+* Harm: Patient misreads a change in their results
+* Causes: Catalogue conversion factors pending clinical biochemist review were applied to trends before Phase 20
+* Capability: `lab_interpretation_rules`
+* Existing controls:
+  * Trend series converts only exact UCUM relations; other points are listed, not plotted (`preventvital/dataquality/compatibility.py`)
+* Verification: `tests/dataquality/test_detection.py::test_series_never_joins_incompatible_points`, `tests/interpretation/test_api.py::test_trends_chronological_units_and_censoring`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-051 — An engine consumes a value whose unit relation to the configured unit is unverified
+
+* Hazardous situation: Vital Score, Risk or program input converted with an unverified analyte factor
+* Harm: Incorrect score or eligibility shown
+* Causes: Analyte-specific conversions without clinical approval
+* Capability: `vital_score`
+* Existing controls:
+  * Readiness filter excludes unverified unit relations for scoring operations and reports the reason (`preventvital/dataquality/readiness.py`)
+* Verification: `tests/dataquality/test_api.py::test_unverified_analyte_conversion_is_not_relied_on`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-052 — Derived outputs keep using a value after the patient corrected it
+
+* Hazardous situation: Score, risk, program, interpretation or VITA answer based on the pre-correction value
+* Harm: Misleading information
+* Causes: Corrections after confirmation were not supported before Phase 20
+* Capability: `vital_score`
+* Existing controls:
+  * Amendment supersedes every current derived output linked to the observation; VITA reads current values (`preventvital/dataquality/service.py`)
+* Verification: `tests/dataquality/test_api.py::test_amending_a_confirmed_result_keeps_every_version_and_supersedes_derived_outputs`, `tests/vita/test_vita.py::test_vita_context_is_not_stale_after_a_correction_and_flags_duplicates`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-053 — A report uploaded twice is counted twice in history, trends or engine inputs
+
+* Hazardous situation: A repeated value appears as two measurements
+* Harm: Overstated consistency or change; misleading statistics
+* Causes: No cross-report duplicate detection before Phase 20
+* Capability: `lab_report_extraction`
+* Existing controls:
+  * Cross-report duplicate detection; duplicates counted once until the patient reviews them; nothing deleted (`preventvital/dataquality/detection.py`)
+* Verification: `tests/dataquality/test_api.py::test_same_file_uploaded_twice_is_a_duplicate_upload_counted_once`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-054 — Conflicting values for the same event are averaged or one is picked without the patient
+
+* Hazardous situation: An engine uses one of two contradictory values
+* Harm: Incorrect result presented as settled
+* Causes: Automatic resolution of conflicts
+* Capability: `lab_report_extraction`
+* Existing controls:
+  * Conflicts excluded from reliable-input operations until reviewed; no averaging; review path with appended decisions (`preventvital/dataquality/detection.py`)
+* Verification: `tests/dataquality/test_api.py::test_conflicting_values_for_the_same_event_are_excluded_until_reviewed`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ## Links to the weakness remediation register (Master Roadmap V3.1)

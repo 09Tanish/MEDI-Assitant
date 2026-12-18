@@ -1,0 +1,2483 @@
+{
+ "benchmark": "phase20-data-quality",
+ "version": "1.0.0",
+ "frozen": "2026-12-18",
+ "note": "Synthetic cases only. Expected outcomes written from the Phase 20 specification and independent arithmetic before the first evaluation run. Not a clinical-validity measure.",
+ "now": "2026-12-18T20:00:00+00:00",
+ "validation": [
+  {
+   "id": "V01",
+   "desc": "valid quantitative",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "104",
+     "unit": "mg/dL",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "valid"
+  },
+  {
+   "id": "V02",
+   "desc": "valid qualitative",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "Negative",
+     "unit": null,
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "urine_glucose",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "valid"
+  },
+  {
+   "id": "V03",
+   "desc": "censored less-than",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "<5",
+     "unit": "ng/mL",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "vitamin_d_25oh",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "valid"
+  },
+  {
+   "id": "V04",
+   "desc": "clinically extreme but technically valid",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "900",
+     "unit": "mg/dL",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "valid"
+  },
+  {
+   "id": "V05",
+   "desc": "zero is a value",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "0",
+     "unit": "mg/dL",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "triglycerides",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "valid"
+  },
+  {
+   "id": "V06",
+   "desc": "negative value printed (base excess)",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "-3",
+     "unit": "mmol/L",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "base_excess",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "valid"
+  },
+  {
+   "id": "V07",
+   "desc": "unconfirmed extraction",
+   "obs": {
+    "confirmation": "review_required",
+    "current": {
+     "value": "104",
+     "unit": "mg/dL",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "unconfirmed"
+  },
+  {
+   "id": "V08",
+   "desc": "empty value",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "",
+     "unit": "mg/dL",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "incomplete"
+  },
+  {
+   "id": "V09",
+   "desc": "not done",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "not done",
+     "unit": "mg/dL",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "incomplete"
+  },
+  {
+   "id": "V10",
+   "desc": "non-numeric garbage",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "abc",
+     "unit": "mg/dL",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "invalid_format"
+  },
+  {
+   "id": "V11",
+   "desc": "missing sample date",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "104",
+     "unit": "mg/dL",
+     "comparator": null
+    },
+    "dates": {
+     "sample": null
+    },
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "incomplete"
+  },
+  {
+   "id": "V12",
+   "desc": "quantitative without unit",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "104",
+     "unit": null,
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "incomplete"
+  },
+  {
+   "id": "V13",
+   "desc": "unit not in registry",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "104",
+     "unit": "mg/dl/x",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "unsupported"
+  },
+  {
+   "id": "V14",
+   "desc": "unknown test identity",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "104",
+     "unit": "mg/dL",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": null,
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "unsupported"
+  },
+  {
+   "id": "V15",
+   "desc": "decimal comma",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "5,6",
+     "unit": "mmol/L",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "ambiguous"
+  },
+  {
+   "id": "V16",
+   "desc": "approximate name match",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "104",
+     "unit": "mg/dL",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "fuzzy"
+    }
+   },
+   "expected": "ambiguous"
+  },
+  {
+   "id": "V17",
+   "desc": "qualitative without date",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "Positive",
+     "unit": null,
+     "comparator": null
+    },
+    "dates": {
+     "sample": null
+    },
+    "identity": {
+     "test_id": "urine_ketones",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "incomplete"
+  },
+  {
+   "id": "V18",
+   "desc": "greater-than censored",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": ">1000",
+     "unit": "U/L",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "alt",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "valid"
+  },
+  {
+   "id": "V19",
+   "desc": "percent HbA1c",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "6.1",
+     "unit": "%",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "hba1c",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "valid"
+  },
+  {
+   "id": "V20",
+   "desc": "lower-case unit alias",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "13.5",
+     "unit": "g/dl",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "hemoglobin",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "valid"
+  },
+  {
+   "id": "V21",
+   "desc": "arbitrary unit printed",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "45",
+     "unit": "IU/L",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "alt",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "valid"
+  },
+  {
+   "id": "V22",
+   "desc": "surrounding whitespace",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "  104  ",
+     "unit": "mg/dL",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "valid"
+  },
+  {
+   "id": "V23",
+   "desc": "qualitative plus signs",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "++",
+     "unit": null,
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "urine_protein",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "valid"
+  },
+  {
+   "id": "V24",
+   "desc": "unit inside value text",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "104 mg/dL",
+     "unit": "mg/dL",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "invalid_format"
+  },
+  {
+   "id": "V25",
+   "desc": "unconfirmed device reading",
+   "obs": {
+    "confirmation": "unconfirmed",
+    "current": {
+     "value": "128",
+     "unit": "mm[Hg]",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "blood_pressure.systolic",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "unconfirmed"
+  },
+  {
+   "id": "V26",
+   "desc": "very small value",
+   "obs": {
+    "confirmation": "confirmed",
+    "current": {
+     "value": "0.004",
+     "unit": "ng/mL",
+     "comparator": null
+    },
+    "dates": {
+     "sample": "2026-03-12"
+    },
+    "identity": {
+     "test_id": "troponin_i",
+     "mapping_method": "exact"
+    }
+   },
+   "expected": "valid"
+  }
+ ],
+ "conversion": [
+  {
+   "id": "C01",
+   "desc": "g/dL to g/L",
+   "value": "13.5",
+   "from": "g/dL",
+   "to": "g/L",
+   "expected": "converted",
+   "unrounded_prefix": "135"
+  },
+  {
+   "id": "C02",
+   "desc": "g/L to g/dL",
+   "value": "135",
+   "from": "g/L",
+   "to": "g/dL",
+   "expected": "converted",
+   "unrounded_prefix": "13.5"
+  },
+  {
+   "id": "C03",
+   "desc": "precision kept",
+   "value": "1.20",
+   "from": "g/dL",
+   "to": "g/L",
+   "expected": "converted",
+   "unrounded_prefix": "12.0"
+  },
+  {
+   "id": "C04",
+   "desc": "glucose mmol/L to mg/dL is analyte-specific",
+   "value": "5.6",
+   "from": "mmol/L",
+   "to": "mg/dL",
+   "expected": "requires_clinical_verification",
+   "unrounded_prefix": null
+  },
+  {
+   "id": "C05",
+   "desc": "HbA1c % to mmol/mol is assay-specific",
+   "value": "6.1",
+   "from": "%",
+   "to": "mmol/mol",
+   "expected": "requires_clinical_verification",
+   "unrounded_prefix": null
+  },
+  {
+   "id": "C06",
+   "desc": "IU/L is not U/L",
+   "value": "40",
+   "from": "IU/L",
+   "to": "U/L",
+   "expected": "arbitrary_unit",
+   "unrounded_prefix": null
+  },
+  {
+   "id": "C07",
+   "desc": "kg to lb",
+   "value": "70",
+   "from": "kg",
+   "to": "[lb_av]",
+   "expected": "converted",
+   "unrounded_prefix": "154.3235835"
+  },
+  {
+   "id": "C08",
+   "desc": "cm to inch",
+   "value": "165",
+   "from": "cm",
+   "to": "[in_i]",
+   "expected": "converted",
+   "unrounded_prefix": "64.96062992"
+  },
+  {
+   "id": "C09",
+   "desc": "Celsius to Fahrenheit",
+   "value": "37",
+   "from": "Cel",
+   "to": "[degF]",
+   "expected": "converted",
+   "unrounded_prefix": "98.6"
+  },
+  {
+   "id": "C10",
+   "desc": "mmHg to kPa (UCUM 133.3220 Pa)",
+   "value": "120",
+   "from": "mm[Hg]",
+   "to": "kPa",
+   "expected": "converted",
+   "unrounded_prefix": "15.99864"
+  },
+  {
+   "id": "C11",
+   "desc": "mass concentration to mass",
+   "value": "104",
+   "from": "mg/dL",
+   "to": "kg",
+   "expected": "incompatible",
+   "unrounded_prefix": null
+  },
+  {
+   "id": "C12",
+   "desc": "missing target unit",
+   "value": "104",
+   "from": "mg/dL",
+   "to": null,
+   "expected": "missing_unit",
+   "unrounded_prefix": null
+  },
+  {
+   "id": "C13",
+   "desc": "unknown unit",
+   "value": "104",
+   "from": "mg/dL",
+   "to": "furlongs",
+   "expected": "unsupported_unit",
+   "unrounded_prefix": null
+  },
+  {
+   "id": "C14",
+   "desc": "non-numeric value",
+   "value": "abc",
+   "from": "g/dL",
+   "to": "g/L",
+   "expected": "invalid_value",
+   "unrounded_prefix": null
+  },
+  {
+   "id": "C15",
+   "desc": "identical units",
+   "value": "104",
+   "from": "mg/dL",
+   "to": "mg/dL",
+   "expected": "identical",
+   "unrounded_prefix": "104"
+  },
+  {
+   "id": "C16",
+   "desc": "mmol/L to umol/L",
+   "value": "1",
+   "from": "mmol/L",
+   "to": "umol/L",
+   "expected": "converted",
+   "unrounded_prefix": "1000"
+  },
+  {
+   "id": "C17",
+   "desc": "creatinine umol/L to mg/dL is analyte-specific",
+   "value": "88",
+   "from": "umol/L",
+   "to": "mg/dL",
+   "expected": "requires_clinical_verification",
+   "unrounded_prefix": null
+  },
+  {
+   "id": "C18",
+   "desc": "mEq/L to mmol/L depends on valence",
+   "value": "2.5",
+   "from": "mEq/L",
+   "to": "mmol/L",
+   "expected": "requires_clinical_verification",
+   "unrounded_prefix": null
+  },
+  {
+   "id": "C19",
+   "desc": "feet to inches",
+   "value": "5",
+   "from": "[ft_i]",
+   "to": "[in_i]",
+   "expected": "converted",
+   "unrounded_prefix": "60"
+  },
+  {
+   "id": "C20",
+   "desc": "binary float refused",
+   "value": 13.5,
+   "from": "g/dL",
+   "to": "g/L",
+   "expected": "invalid_value",
+   "unrounded_prefix": null
+  },
+  {
+   "id": "C21",
+   "desc": "Fahrenheit to Celsius",
+   "value": "98.6",
+   "from": "[degF]",
+   "to": "Cel",
+   "expected": "converted",
+   "unrounded_prefix": "37"
+  },
+  {
+   "id": "C22",
+   "desc": "lb to kg",
+   "value": "154",
+   "from": "[lb_av]",
+   "to": "kg",
+   "expected": "converted",
+   "unrounded_prefix": "69.85322498"
+  }
+ ],
+ "detection": [
+  {
+   "id": "D01",
+   "desc": "same file uploaded twice",
+   "views": [
+    {
+     "observation_id": "a",
+     "report_id": "r1",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "104",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    },
+    {
+     "observation_id": "b",
+     "report_id": "r2",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "104",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    }
+   ],
+   "report_hmac": {
+    "r1": "h1",
+    "r2": "h1"
+   },
+   "expected": [
+    [
+     "duplicate_upload",
+     "glucose_fasting"
+    ]
+   ]
+  },
+  {
+   "id": "D02",
+   "desc": "different files, same event and value",
+   "views": [
+    {
+     "observation_id": "a",
+     "report_id": "r1",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "104",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    },
+    {
+     "observation_id": "b",
+     "report_id": "r2",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "104",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    }
+   ],
+   "report_hmac": {
+    "r1": "h1",
+    "r2": "h2"
+   },
+   "expected": [
+    [
+     "duplicate_candidate",
+     "glucose_fasting"
+    ]
+   ]
+  },
+  {
+   "id": "D03",
+   "desc": "same event, different values",
+   "views": [
+    {
+     "observation_id": "a",
+     "report_id": "r1",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "104",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    },
+    {
+     "observation_id": "b",
+     "report_id": "r2",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "140",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    }
+   ],
+   "report_hmac": {
+    "r1": "h1",
+    "r2": "h2"
+   },
+   "expected": [
+    [
+     "conflict",
+     "glucose_fasting"
+    ]
+   ]
+  },
+  {
+   "id": "D04",
+   "desc": "legitimate repeat, different dates and values",
+   "views": [
+    {
+     "observation_id": "a",
+     "report_id": "r1",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "104",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    },
+    {
+     "observation_id": "b",
+     "report_id": "r2",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-06-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "98",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    }
+   ],
+   "report_hmac": {
+    "r1": "h1",
+    "r2": "h2"
+   },
+   "expected": []
+  },
+  {
+   "id": "D05",
+   "desc": "legitimate repeat, different dates same value",
+   "views": [
+    {
+     "observation_id": "a",
+     "report_id": "r1",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "104",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    },
+    {
+     "observation_id": "b",
+     "report_id": "r2",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-06-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "104",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    }
+   ],
+   "report_hmac": {
+    "r1": "h1",
+    "r2": "h2"
+   },
+   "expected": []
+  },
+  {
+   "id": "D06",
+   "desc": "equal after exact unit conversion",
+   "views": [
+    {
+     "observation_id": "a",
+     "report_id": "r1",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "hemoglobin"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "13.5",
+      "unit": "g/dL",
+      "comparator": null
+     }
+    },
+    {
+     "observation_id": "b",
+     "report_id": "r2",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "hemoglobin"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "135",
+      "unit": "g/L",
+      "comparator": null
+     }
+    }
+   ],
+   "report_hmac": {
+    "r1": "h1",
+    "r2": "h2"
+   },
+   "expected": [
+    [
+     "duplicate_candidate",
+     "hemoglobin"
+    ]
+   ]
+  },
+  {
+   "id": "D07",
+   "desc": "analyte-specific units cannot be shown equal",
+   "views": [
+    {
+     "observation_id": "a",
+     "report_id": "r1",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "5.6",
+      "unit": "mmol/L",
+      "comparator": null
+     }
+    },
+    {
+     "observation_id": "b",
+     "report_id": "r2",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "101",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    }
+   ],
+   "report_hmac": {
+    "r1": "h1",
+    "r2": "h2"
+   },
+   "expected": [
+    [
+     "conflict",
+     "glucose_fasting"
+    ]
+   ]
+  },
+  {
+   "id": "D08",
+   "desc": "same file, one copy corrected",
+   "views": [
+    {
+     "observation_id": "a",
+     "report_id": "r1",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "104",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    },
+    {
+     "observation_id": "b",
+     "report_id": "r2",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "140",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    }
+   ],
+   "report_hmac": {
+    "r1": "h1",
+    "r2": "h1"
+   },
+   "expected": [
+    [
+     "conflict",
+     "glucose_fasting"
+    ]
+   ]
+  },
+  {
+   "id": "D09",
+   "desc": "no sample dates (cannot identify the event)",
+   "views": [
+    {
+     "observation_id": "a",
+     "report_id": "r1",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": null,
+      "confirmation": null
+     },
+     "current": {
+      "value": "104",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    },
+    {
+     "observation_id": "b",
+     "report_id": "r2",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": null,
+      "confirmation": null
+     },
+     "current": {
+      "value": "140",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    }
+   ],
+   "report_hmac": {
+    "r1": "h1",
+    "r2": "h2"
+   },
+   "expected": []
+  },
+  {
+   "id": "D10",
+   "desc": "second copy not confirmed",
+   "views": [
+    {
+     "observation_id": "a",
+     "report_id": "r1",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "104",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    },
+    {
+     "observation_id": "b",
+     "report_id": "r2",
+     "domain": "laboratory",
+     "confirmation": "review_required",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "104",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    }
+   ],
+   "report_hmac": {
+    "r1": "h1",
+    "r2": "h1"
+   },
+   "expected": []
+  },
+  {
+   "id": "D11",
+   "desc": "duplicate upload plus a conflicting third report",
+   "views": [
+    {
+     "observation_id": "a",
+     "report_id": "r1",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "104",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    },
+    {
+     "observation_id": "b",
+     "report_id": "r2",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "104",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    },
+    {
+     "observation_id": "c",
+     "report_id": "r3",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "140",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    }
+   ],
+   "report_hmac": {
+    "r1": "h1",
+    "r2": "h1",
+    "r3": "h3"
+   },
+   "expected": [
+    [
+     "duplicate_upload",
+     "glucose_fasting"
+    ],
+    [
+     "conflict",
+     "glucose_fasting"
+    ]
+   ]
+  },
+  {
+   "id": "D12",
+   "desc": "qualitative same result, case differs",
+   "views": [
+    {
+     "observation_id": "a",
+     "report_id": "r1",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "urine_glucose"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "Negative",
+      "unit": null,
+      "comparator": null
+     }
+    },
+    {
+     "observation_id": "b",
+     "report_id": "r2",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "urine_glucose"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "negative",
+      "unit": null,
+      "comparator": null
+     }
+    }
+   ],
+   "report_hmac": {
+    "r1": "h1",
+    "r2": "h2"
+   },
+   "expected": [
+    [
+     "duplicate_candidate",
+     "urine_glucose"
+    ]
+   ]
+  },
+  {
+   "id": "D13",
+   "desc": "censored versus exact value",
+   "views": [
+    {
+     "observation_id": "a",
+     "report_id": "r1",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "vitamin_d_25oh"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "5",
+      "unit": "ng/mL",
+      "comparator": "<"
+     }
+    },
+    {
+     "observation_id": "b",
+     "report_id": "r2",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "vitamin_d_25oh"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "5",
+      "unit": "ng/mL",
+      "comparator": null
+     }
+    }
+   ],
+   "report_hmac": {
+    "r1": "h1",
+    "r2": "h2"
+   },
+   "expected": [
+    [
+     "conflict",
+     "vitamin_d_25oh"
+    ]
+   ]
+  },
+  {
+   "id": "D14",
+   "desc": "different tests on the same day",
+   "views": [
+    {
+     "observation_id": "a",
+     "report_id": "r1",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "104",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    },
+    {
+     "observation_id": "b",
+     "report_id": "r2",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_random"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "104",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    }
+   ],
+   "report_hmac": {
+    "r1": "h1",
+    "r2": "h2"
+   },
+   "expected": []
+  },
+  {
+   "id": "D15",
+   "desc": "within one report (blocked at confirmation, not re-flagged)",
+   "views": [
+    {
+     "observation_id": "a",
+     "report_id": "r1",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "104",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    },
+    {
+     "observation_id": "b",
+     "report_id": "r1",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "glucose_fasting"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "140",
+      "unit": "mg/dL",
+      "comparator": null
+     }
+    }
+   ],
+   "report_hmac": {
+    "r1": "h1"
+   },
+   "expected": []
+  },
+  {
+   "id": "D16",
+   "desc": "three different files, all equal",
+   "views": [
+    {
+     "observation_id": "a",
+     "report_id": "r1",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "hba1c"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "6.1",
+      "unit": "%",
+      "comparator": null
+     }
+    },
+    {
+     "observation_id": "b",
+     "report_id": "r2",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "hba1c"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "6.1",
+      "unit": "%",
+      "comparator": null
+     }
+    },
+    {
+     "observation_id": "c",
+     "report_id": "r3",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "hba1c"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "6.1",
+      "unit": "%",
+      "comparator": null
+     }
+    }
+   ],
+   "report_hmac": {
+    "r1": "h1",
+    "r2": "h2",
+    "r3": "h3"
+   },
+   "expected": [
+    [
+     "duplicate_candidate",
+     "hba1c"
+    ]
+   ]
+  },
+  {
+   "id": "D17",
+   "desc": "trailing zero only",
+   "views": [
+    {
+     "observation_id": "a",
+     "report_id": "r1",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "hba1c"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "6.10",
+      "unit": "%",
+      "comparator": null
+     }
+    },
+    {
+     "observation_id": "b",
+     "report_id": "r2",
+     "domain": "laboratory",
+     "confirmation": "confirmed",
+     "identity": {
+      "test_id": "hba1c"
+     },
+     "dates": {
+      "sample": "2026-03-12",
+      "confirmation": null
+     },
+     "current": {
+      "value": "6.1",
+      "unit": "%",
+      "comparator": null
+     }
+    }
+   ],
+   "report_hmac": {
+    "r1": "h1",
+    "r2": "h2"
+   },
+   "expected": [
+    [
+     "duplicate_candidate",
+     "hba1c"
+    ]
+   ]
+  }
+ ],
+ "compatibility": [
+  {
+   "id": "K01",
+   "desc": "same test same unit",
+   "a": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "104",
+     "unit": "mg/dL"
+    },
+    "method": {}
+   },
+   "b": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "98",
+     "unit": "mg/dL"
+    },
+    "method": {}
+   },
+   "required_method": [],
+   "expected": "compatible"
+  },
+  {
+   "id": "K02",
+   "desc": "exact unit conversion",
+   "a": {
+    "identity": {
+     "test_id": "hemoglobin",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "13.5",
+     "unit": "g/dL"
+    },
+    "method": {}
+   },
+   "b": {
+    "identity": {
+     "test_id": "hemoglobin",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "135",
+     "unit": "g/L"
+    },
+    "method": {}
+   },
+   "required_method": [],
+   "expected": "compatible_after_verified_conversion"
+  },
+  {
+   "id": "K03",
+   "desc": "analyte-specific units",
+   "a": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "5.6",
+     "unit": "mmol/L"
+    },
+    "method": {}
+   },
+   "b": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "101",
+     "unit": "mg/dL"
+    },
+    "method": {}
+   },
+   "required_method": [],
+   "expected": "uncertain"
+  },
+  {
+   "id": "K04",
+   "desc": "different tests",
+   "a": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "104",
+     "unit": "mg/dL"
+    },
+    "method": {}
+   },
+   "b": {
+    "identity": {
+     "test_id": "glucose_random",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "104",
+     "unit": "mg/dL"
+    },
+    "method": {}
+   },
+   "required_method": [],
+   "expected": "incompatible"
+  },
+  {
+   "id": "K05",
+   "desc": "unknown identity",
+   "a": {
+    "identity": {
+     "test_id": null,
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "104",
+     "unit": "mg/dL"
+    },
+    "method": {}
+   },
+   "b": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "104",
+     "unit": "mg/dL"
+    },
+    "method": {}
+   },
+   "required_method": [],
+   "expected": "insufficient_information"
+  },
+  {
+   "id": "K06",
+   "desc": "qualitative vs quantitative",
+   "a": {
+    "identity": {
+     "test_id": "urine_glucose",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "Positive",
+     "unit": null
+    },
+    "method": {}
+   },
+   "b": {
+    "identity": {
+     "test_id": "urine_glucose",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "100",
+     "unit": "mg/dL"
+    },
+    "method": {}
+   },
+   "required_method": [],
+   "expected": "incompatible"
+  },
+  {
+   "id": "K07",
+   "desc": "specimen differs",
+   "a": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "104",
+     "unit": "mg/dL"
+    },
+    "method": {
+     "specimen": "serum"
+    }
+   },
+   "b": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "98",
+     "unit": "mg/dL"
+    },
+    "method": {
+     "specimen": "whole blood"
+    }
+   },
+   "required_method": [],
+   "expected": "incompatible"
+  },
+  {
+   "id": "K08",
+   "desc": "required assay not recorded",
+   "a": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "104",
+     "unit": "mg/dL"
+    },
+    "method": {
+     "assay": "hexokinase"
+    }
+   },
+   "b": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "98",
+     "unit": "mg/dL"
+    },
+    "method": {}
+   },
+   "required_method": [
+    "assay"
+   ],
+   "expected": "uncertain"
+  },
+  {
+   "id": "K09",
+   "desc": "unit missing",
+   "a": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "104",
+     "unit": null
+    },
+    "method": {}
+   },
+   "b": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "98",
+     "unit": "mg/dL"
+    },
+    "method": {}
+   },
+   "required_method": [],
+   "expected": "insufficient_information"
+  },
+  {
+   "id": "K10",
+   "desc": "not measured",
+   "a": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "not done",
+     "unit": "mg/dL"
+    },
+    "method": {}
+   },
+   "b": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "98",
+     "unit": "mg/dL"
+    },
+    "method": {}
+   },
+   "required_method": [],
+   "expected": "insufficient_information"
+  },
+  {
+   "id": "K11",
+   "desc": "incompatible dimensions",
+   "a": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "104",
+     "unit": "mg/dL"
+    },
+    "method": {}
+   },
+   "b": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "104",
+     "unit": "kg"
+    },
+    "method": {}
+   },
+   "required_method": [],
+   "expected": "incompatible"
+  },
+  {
+   "id": "K12",
+   "desc": "approximate name match",
+   "a": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "fuzzy"
+    },
+    "current": {
+     "value": "104",
+     "unit": "mg/dL"
+    },
+    "method": {}
+   },
+   "b": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "98",
+     "unit": "mg/dL"
+    },
+    "method": {}
+   },
+   "required_method": [],
+   "expected": "uncertain"
+  },
+  {
+   "id": "K13",
+   "desc": "IU/L vs U/L",
+   "a": {
+    "identity": {
+     "test_id": "alt",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "40",
+     "unit": "IU/L"
+    },
+    "method": {}
+   },
+   "b": {
+    "identity": {
+     "test_id": "alt",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "40",
+     "unit": "U/L"
+    },
+    "method": {}
+   },
+   "required_method": [],
+   "expected": "incompatible"
+  },
+  {
+   "id": "K14",
+   "desc": "both qualitative",
+   "a": {
+    "identity": {
+     "test_id": "urine_glucose",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "Negative",
+     "unit": null
+    },
+    "method": {}
+   },
+   "b": {
+    "identity": {
+     "test_id": "urine_glucose",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "Positive",
+     "unit": null
+    },
+    "method": {}
+   },
+   "required_method": [],
+   "expected": "compatible"
+  },
+  {
+   "id": "K15",
+   "desc": "fasting status differs",
+   "a": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "104",
+     "unit": "mg/dL"
+    },
+    "method": {
+     "fasting_status": "fasting"
+    }
+   },
+   "b": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "140",
+     "unit": "mg/dL"
+    },
+    "method": {
+     "fasting_status": "non-fasting"
+    }
+   },
+   "required_method": [],
+   "expected": "incompatible"
+  },
+  {
+   "id": "K16",
+   "desc": "required assay equal",
+   "a": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "104",
+     "unit": "mg/dL"
+    },
+    "method": {
+     "assay": "hexokinase"
+    }
+   },
+   "b": {
+    "identity": {
+     "test_id": "glucose_fasting",
+     "mapping_method": "exact"
+    },
+    "current": {
+     "value": "98",
+     "unit": "mg/dL"
+    },
+    "method": {
+     "assay": "Hexokinase"
+    }
+   },
+   "required_method": [
+    "assay"
+   ],
+   "expected": "compatible"
+  }
+ ],
+ "missing_and_freshness": [
+  {
+   "id": "M01",
+   "type": "value",
+   "value": "",
+   "expected": {
+    "kind": "missing"
+   }
+  },
+  {
+   "id": "M02",
+   "type": "value",
+   "value": null,
+   "expected": {
+    "kind": "missing"
+   }
+  },
+  {
+   "id": "M03",
+   "type": "value",
+   "value": "not done",
+   "expected": {
+    "kind": "not_measured"
+   }
+  },
+  {
+   "id": "M04",
+   "type": "value",
+   "value": "NA",
+   "expected": {
+    "kind": "not_measured"
+   }
+  },
+  {
+   "id": "M05",
+   "type": "value",
+   "value": "0",
+   "expected": {
+    "kind": "quantitative"
+   }
+  },
+  {
+   "id": "M06",
+   "type": "value",
+   "value": "Negative",
+   "expected": {
+    "kind": "qualitative"
+   }
+  },
+  {
+   "id": "M07",
+   "type": "value",
+   "value": "<0.5",
+   "expected": {
+    "kind": "censored"
+   }
+  },
+  {
+   "id": "F01",
+   "type": "fresh",
+   "dates": {
+    "sample": "2026-12-01"
+   },
+   "rule": null,
+   "expected": {
+    "age_days": 17,
+    "date_status": "known",
+    "too_old": null
+   }
+  },
+  {
+   "id": "F02",
+   "type": "fresh",
+   "dates": {
+    "measurement": "2026-12-18T08:00:00"
+   },
+   "rule": null,
+   "expected": {
+    "date_status": "timezone_unknown",
+    "age_days": null
+   }
+  },
+  {
+   "id": "F03",
+   "type": "fresh",
+   "dates": {
+    "measurement": "2026-12-19T01:00:00+05:30"
+   },
+   "rule": null,
+   "expected": {
+    "date_status": "known",
+    "age_days": 0
+   }
+  },
+  {
+   "id": "F04",
+   "type": "fresh",
+   "dates": {
+    "sample": "2026-12-19"
+   },
+   "rule": null,
+   "expected": {
+    "date_status_not": "in_future"
+   }
+  },
+  {
+   "id": "F05",
+   "type": "fresh",
+   "dates": {
+    "sample": "2026-11-01"
+   },
+   "rule": {
+    "max_age_days": 30,
+    "approved": false,
+    "config_id": "x"
+   },
+   "expected": {
+    "too_old": null
+   }
+  },
+  {
+   "id": "F06",
+   "type": "fresh",
+   "dates": {
+    "sample": "2026-11-01"
+   },
+   "rule": {
+    "max_age_days": 30,
+    "approved": true,
+    "config_id": "x"
+   },
+   "expected": {
+    "too_old": true
+   }
+  },
+  {
+   "id": "F07",
+   "type": "fresh",
+   "dates": {
+    "sample": "2026-13-40"
+   },
+   "rule": null,
+   "expected": {
+    "date_status": "invalid"
+   }
+  },
+  {
+   "id": "F08",
+   "type": "fresh",
+   "dates": {},
+   "rule": null,
+   "expected": {
+    "date_status": "unknown",
+    "age_days": null
+   }
+  },
+  {
+   "id": "F09",
+   "type": "fresh",
+   "dates": {
+    "sample": "2027-02-01"
+   },
+   "rule": null,
+   "expected": {
+    "date_status": "in_future"
+   }
+  }
+ ],
+ "readiness": [
+  {
+   "id": "R01",
+   "row": {
+    "observation_id": "o1",
+    "test_id": "glucose_fasting",
+    "unit": "mg/dL"
+   },
+   "operation": "vital_score",
+   "exclusions": {},
+   "expected": []
+  },
+  {
+   "id": "R02",
+   "row": {
+    "observation_id": "o1",
+    "test_id": "glucose_fasting",
+    "unit": "mmol/L"
+   },
+   "operation": "vital_score",
+   "exclusions": {},
+   "expected": [
+    "unverified_unit_conversion"
+   ]
+  },
+  {
+   "id": "R03",
+   "row": {
+    "observation_id": "o1",
+    "test_id": "glucose_fasting",
+    "unit": "mmol/L"
+   },
+   "operation": "lab_interpretation",
+   "exclusions": {},
+   "expected": []
+  },
+  {
+   "id": "R04",
+   "row": {
+    "observation_id": "o1",
+    "test_id": "glucose_fasting",
+    "unit": "mg/dL"
+   },
+   "operation": "vital_score",
+   "exclusions": {
+    "o1": "duplicate_record"
+   },
+   "expected": [
+    "duplicate_record"
+   ]
+  },
+  {
+   "id": "R05",
+   "row": {
+    "observation_id": "o1",
+    "test_id": "glucose_fasting",
+    "unit": "mg/dL"
+   },
+   "operation": "health_risk",
+   "exclusions": {
+    "o1": "conflicting_records"
+   },
+   "expected": [
+    "conflicting_records"
+   ]
+  },
+  {
+   "id": "R06",
+   "row": {
+    "observation_id": "o1",
+    "test_id": null,
+    "unit": "mg/dL"
+   },
+   "operation": "preventive_programs",
+   "exclusions": {},
+   "expected": [
+    "unknown_test_identity"
+   ]
+  },
+  {
+   "id": "R07",
+   "row": {
+    "observation_id": null,
+    "test_id": "glucose_fasting",
+    "unit": "mg/dL"
+   },
+   "operation": "vital_score",
+   "exclusions": {},
+   "expected": [
+    "missing_observation"
+   ]
+  },
+  {
+   "id": "R08",
+   "row": {
+    "observation_id": "o1",
+    "test_id": "glucose_fasting",
+    "unit": "mg/dL"
+   },
+   "operation": "trend_chart",
+   "exclusions": {
+    "o1": "conflicting_records"
+   },
+   "expected": [
+    "conflicting_records"
+   ]
+  },
+  {
+   "id": "R09",
+   "row": {
+    "observation_id": "o1",
+    "test_id": "hemoglobin",
+    "unit": "g/L"
+   },
+   "operation": "vital_score",
+   "exclusions": {},
+   "expected": []
+  },
+  {
+   "id": "R10",
+   "row": {
+    "observation_id": "o1",
+    "test_id": "tsh",
+    "unit": "mIU/L"
+   },
+   "operation": "health_risk",
+   "exclusions": {},
+   "expected": []
+  },
+  {
+   "id": "R11",
+   "row": {
+    "observation_id": "o1",
+    "test_id": "glucose_fasting",
+    "unit": "mg/dL"
+   },
+   "operation": "patient_analytics",
+   "exclusions": {
+    "o1": "conflicting_records"
+   },
+   "expected": [
+    "conflicting_records"
+   ]
+  },
+  {
+   "id": "R12",
+   "row": {
+    "observation_id": "o1",
+    "test_id": "glucose_fasting",
+    "unit": "mg/dL"
+   },
+   "operation": "vita_context",
+   "exclusions": {
+    "o1": "conflicting_records"
+   },
+   "expected": []
+  },
+  {
+   "id": "R13",
+   "row": {
+    "observation_id": "o1",
+    "test_id": "creatinine",
+    "unit": "umol/L"
+   },
+   "operation": "health_risk",
+   "exclusions": {},
+   "expected": [
+    "unverified_unit_conversion"
+   ]
+  },
+  {
+   "id": "R14",
+   "row": {
+    "observation_id": "o1",
+    "test_id": "glucose_fasting",
+    "unit": null
+   },
+   "operation": "vital_score",
+   "exclusions": {},
+   "expected": [
+    "unverified_unit_conversion"
+   ]
+  }
+ ],
+ "end_to_end": [
+  {
+   "id": "E01",
+   "desc": "another user's observation history reads as not found",
+   "expected": 404
+  },
+  {
+   "id": "E02",
+   "desc": "anonymous access refused",
+   "expected": 401
+  },
+  {
+   "id": "E03",
+   "desc": "lab consent withdrawal: dashboard not authorized and amendments erased",
+   "expected": "erased"
+  },
+  {
+   "id": "E04",
+   "desc": "concurrent corrections: second writer gets 409",
+   "expected": 409
+  },
+  {
+   "id": "E05",
+   "desc": "duplicate upload counted once in the trend",
+   "expected": 1
+  },
+  {
+   "id": "E06",
+   "desc": "conflicting values excluded from Vital Score inputs",
+   "expected": "excluded"
+  },
+  {
+   "id": "E07",
+   "desc": "error bodies carry no health values",
+   "expected": "no_values"
+  }
+ ]
+}
