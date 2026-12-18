@@ -352,3 +352,23 @@ def test_grant_helper_is_explicit(api):
     api.register()
     grant(api, "health_data_storage")
     assert api.get(f"{V}/status").get_json()["consents"]["personalized_ai"] is False
+
+
+def test_vita_context_is_not_stale_after_a_correction_and_flags_duplicates(app, api):
+    """Phase 20 (DQ-11, DQ-13): VITA reads the CURRENT confirmed value after an amendment, never a cached one, and
+    a possible duplicate is shown with a data-quality limitation instead of being presented as settled."""
+    person(api, labs=True)
+    _rid, ids = confirm_report(api)
+    oid = ids["ldl_cholesterol"]
+    resp = api.post(f"/api/v1/data-quality/observations/{oid}/amendments",
+                    {"value": "139", "reason": "Synthetic transcription typo", "expected_version": 0})
+    assert resp.status_code == 201, resp.get_json()
+    r = ask(api, "Explain my latest lab report").get_json()
+    vals = next(b for b in r["blocks"] if b["type"] == "personal_values")
+    ldl = next(i for i in vals["items"] if i["test_id"] == "ldl_cholesterol")
+    assert ldl["value"] == "139"
+    confirm_report(api)                                  # the same synthetic file again: a duplicate upload
+    r = ask(api, "Explain my latest lab report").get_json()
+    vals = next(b for b in r["blocks"] if b["type"] == "personal_values")
+    ldl_items = [i for i in vals["items"] if i["test_id"] == "ldl_cholesterol"]
+    assert ldl_items and all(any("data quality" in lim.lower() for lim in i.get("limitations", [])) for i in ldl_items)

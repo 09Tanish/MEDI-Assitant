@@ -26,6 +26,7 @@ const PAGES: Record<string, React.LazyExoticComponent<PageC>> = {
   review: page("ReviewPage", () => import("@/pages/ReviewPage")),
   research: page("ResearchPage", () => import("@/pages/ResearchPage")),
   "knowledge-admin": page("KnowledgeAdminPage", () => import("@/pages/KnowledgeAdminPage")),
+  "data-quality": page("DataQualityPage", () => import("@/pages/DataQualityPage")),
 }
 // Pages that worked without an account before Phase 12 keep working without one (general education and published
 // validation results use no personal data).

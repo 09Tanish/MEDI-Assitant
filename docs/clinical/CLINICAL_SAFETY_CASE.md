@@ -1,4 +1,4 @@
-# Clinical safety case (Phase 9B, draft; updated in Phases 10, 11 and 13)
+# Clinical safety case (Phase 9B, draft; updated in Phases 10, 11, 13 and 20)
 
 Status key: **[VERIFIED]** checked here · **[PROPOSED]** argument not yet supported by evidence · **[PENDING]**
 decision owed · **[UNAVAILABLE]** evidence absent · **[CLINICAL]/[LEGAL]**.
@@ -90,6 +90,13 @@ without a stated basis (`tests/assurance/test_registry.py::test_hazard_severity_
    weaknesses W01–W12 (`docs/quality/WEAKNESS_REMEDIATION_REGISTER.md`) are linked to hazards; two hazards were
    added: HAZ-048 (a dependency advisory exploited after external exposure; W08) and HAZ-049 (progression and
    integration on an unaccepted baseline; W11, W12). Phase 20 waits for a recorded R1 baseline decision.
+13. (Phase 20, 2026-12-18) The Health Data Quality Engine adds controls, not clinical capability: originals are
+   never overwritten (corrections are amendments that invalidate derived results, HAZ-052); duplicates count once
+   and conflicts are never averaged or auto-resolved (HAZ-053, HAZ-054); trends join only compatible histories
+   (HAZ-050); the engine performs no analyte-specific conversion (HAZ-051). Readiness never overrides consent,
+   clinical approval or release gates and never filters emergency or critical notices. Evidence: synthetic
+   benchmark only (`docs/evaluation/PHASE20_DATA_QUALITY_EVALUATION.md`). SNOMED CT is blocked (W07). No argument
+   or gate in this case is changed.
 
 ## 5. Conclusion today
 

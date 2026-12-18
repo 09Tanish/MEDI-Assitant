@@ -102,3 +102,22 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 33. The ChromaDB and orjson advisories remain without fixes (W08, HAZ-048; see item 16).
 34. No medical illustration is clinically approved; production serves none (W09).
 35. There are no verified clinical reviewers; 0 approvals and 353 evidence-governance review tasks pending (W10).
+
+## Phase 20 Health Data Quality Engine
+
+36. Data quality is not medical health: the dashboard and readiness reports say whether a record can be relied on,
+    never whether a result is good or bad.
+37. LOINC: all 13 analyte mappings are unverified candidates (LOINC returned 403 to automated access; no release
+    was checked). LDL is method-specific. No code is used in an exchange or decision (REQ-091).
+38. SNOMED CT is blocked (DQ-15, W07 in progress): no SNOMED content, identifiers or display text are stored or
+    emitted until licence evidence is recorded (`governance/snomed_licence_record.json`).
+39. FHIR R4 output is a prototype on synthetic data only; the ABDM-shaped variant uses text-only codes and claims no
+    profile conformance; nothing is exchanged with ABDM, NRCeS or any external system.
+40. Analyte-specific conversions (glucose, cholesterol, creatinine, HbA1c, vitamin D, B12) are not performed by the
+    engine; values in such units are excluded from scoring and trends until a biochemist reviews the worksheet
+    (`docs/standards/LOINC_REVIEW_WORKSHEET.md`).
+41. No "too old" rule is approved; freshness is reported as age only.
+42. The benchmark is synthetic and authored by the implementing session; run 2 follows fixes informed by run 1;
+    two conversion cases still fail on frozen label vocabulary (`docs/evaluation/PHASE20_DATA_QUALITY_EVALUATION.md`).
+43. Duplicate and conflict detection compares confirmed values only; values differing only by report rounding are
+    classed as conflicts and left to the patient.

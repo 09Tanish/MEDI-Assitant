@@ -76,6 +76,7 @@ def _register_pages(app: Flask) -> None:
         "/knowledge": ("knowledge", "Medical Knowledge"), "/review": ("review", "Clinical Review"),
         "/validation": ("validation", "Validation Status"), "/research": ("research", "Research Admin"),
         "/knowledge/admin": ("knowledge-admin", "Knowledge Admin"),
+        "/data-quality": ("data-quality", "Data Quality"),
     }
     classic_of = {f"/{k}": f"/classic/{k}" for k in classic}
 
@@ -156,6 +157,7 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     from .health import api as _health_api  # noqa: F401  (vital signs, lifestyle, history, goals; erasure handlers)
     from .assurance import api as _assurance_api  # noqa: F401  (Phase 9B: gates, incidents, review; erasure handler)
     from .vita import api as _vita_api  # noqa: F401  (Phase 10: VITA messages, context, conversations; erasure)
+    from .dataquality import api as _dq_api  # noqa: F401  (Phase 20: data quality; deletion and erasure handlers)
     from .core.security import init_security
 
     db = Database(cfg["DATABASE_URL"])

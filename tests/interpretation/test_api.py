@@ -230,10 +230,9 @@ def test_trends_chronological_units_and_censoring(patient):
     assert p["2026-01-15"]["plot_value"] == "104" and p["2026-01-15"]["change_from_previous"] is None
     mmol = p["2026-03-10"]
     assert mmol["value_as_reported"] == "5.5" and mmol["unit_as_reported"] == "mmol/L"
-    if mmol["plotted"]:                                    # converted by the catalogue's documented factor
-        assert mmol["plot_value"] != "5.5"
-    else:
-        assert mmol["excluded_reason"] == "unit_not_comparable"
+    # Phase 20 (DQ-09): the catalogue's mg/dL <-> mmol/L factor is unverified, so this point is never plotted
+    # (before Phase 20 it could be plotted after that conversion).
+    assert mmol["plotted"] is False and mmol["excluded_reason"] == "unit_conversion_not_verified"
     assert p["2026-07-01"]["plotted"] is False and p["2026-07-01"]["excluded_reason"] == "censored_value"
     change = p["2026-05-01"]["change_from_previous"]
     assert change["assessment"] is None and change["unit"] == "mg/dL"

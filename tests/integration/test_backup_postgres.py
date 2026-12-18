@@ -28,7 +28,7 @@ needs_pg = pytest.mark.skipif(not POSTGRES_URL, reason="set PREVENTVITAL_TEST_PO
 # history, health profile, clinical governance records and safety incidents.
 MUST_SURVIVE = ("users", "consent_records", "audit_events", "lab_reports", "lab_observations", "lab_revisions",
                 "vita_conversations", "vita_messages", "health_observations", "clinical_rule_configs",
-                "incident_reports")
+                "incident_reports", "dq_review_items", "dq_review_decisions", "lab_amendments")
 
 
 @pytest.fixture()
@@ -141,7 +141,8 @@ def test_postgresql_round_trip_preserves_every_kind_of_record(make_app, tmp_path
     assert result["status"] == "ok", result
     assert result["data_key_check"]["failed"] == 0 and result["data_key_check"]["decrypted"] >= 20
     assert _counts(target, MUST_SURVIVE) == before
-    assert result["report_files"] == 1 and len([p for p in files.iterdir() if len(p.name) == 32]) == 1
+    n_reports = before["lab_reports"]                                # the seed uploads the same file twice
+    assert result["report_files"] == n_reports and len([p for p in files.iterdir() if len(p.name) == 32]) == n_reports
     restored = type(ext.db)(normalize_database_url(target))
     assert _decrypt_everything(restored) > 20                        # every encrypted value opens after restore
 

@@ -37,4 +37,5 @@ Status key: **[VERIFIED]** checked here · **[PROPOSED]** · **[PENDING]** · **
 | Digital Personal Data Protection Act 2023 (and Rules when in force) | Applies: PreventVital processes personal data, including health data | PIA draft (`docs/security/PRIVACY_IMPACT_ASSESSMENT.md`); no compliance claim **[LEGAL]** |
 | HL7 FHIR R4 | Future interoperability | Architecture only (`docs/architecture/PHASE9B_CLINICAL_VALIDATION.md` §6) |
 | ABDM (Ayushman Bharat Digital Mission) | Future linking of health records | Architecture only; no integration, no ABHA handling |
-| LOINC / SNOMED CT | Lab and condition coding | LOINC not mapped (no unreviewed codes); SNOMED CT needs an India national licence check **[LEGAL]** |
+| LOINC / SNOMED CT | Lab and condition coding | Phase 20: LOINC candidate mappings recorded as **unverified** and not used in exchange or decisions (`docs/standards/LOINC_MAPPING.md`); SNOMED CT **blocked** pending licence evidence (`docs/standards/SNOMED_LICENSING.md`) **[LEGAL]** |
+| UCUM / HL7 FHIR R4 | Units; data exchange | Phase 20: versioned UCUM-based unit registry checked against the UCUM essence file; FHIR R4 (4.0.1) prototype on synthetic data only, no conformance claimed (`docs/standards/FHIR_INTEROPERABILITY.md`) |

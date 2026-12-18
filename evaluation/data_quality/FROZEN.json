@@ -1,0 +1,6 @@
+{
+ "file": "cases_v1.json",
+ "sha256": "d7ba42f0df748400ada115f88627f31697de911d6137c64ab19f67ce78764672",
+ "frozen": "2026-12-18",
+ "rule": "Cases and expected outcomes were frozen before the first evaluator run. Any later change needs a new version (cases_v2) and both results reported."
+}

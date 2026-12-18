@@ -249,6 +249,7 @@ def evaluate(s: Session, cfg: dict, user_id: str) -> ProgramEvaluation | None:
               for o in p.config["eligibility"]["observations"]}
     profile = profile_population(s, user_id)
     inputs = risk_service.observation_inputs(s, cfg, user_id, wanted, profile) if wanted else []
+    inputs, data_quality = risk_service.ready_inputs(s, user_id, inputs, "preventive_programs")
     risk, risk_links = _risk_evidence(s, cfg, user_id) if needs_risk else ({"mode": None, "results": {}}, [])
     score, score_links = _score_evidence(s, cfg, user_id) if needs_score else (None, [])
     pop = profile if _needs_population(programs) else {"age_years": None, "sex": None, "pregnancy": None}
@@ -280,7 +281,8 @@ def evaluate(s: Session, cfg: dict, user_id: str) -> ProgramEvaluation | None:
         record={"as_of": as_of.isoformat(), "mode": mode, "inputs": inputs, "population_used": pop,
                 "terminology_verified": tv, "risk": risk, "vital_score": score, "program_snapshots": snaps,
                 "policy_snapshot": pol_snap, "results": results, "selection": selection,
-                "critical_notices": notices, "refused_configuration_codes": sorted(set(refused + policy_refused))},
+                "critical_notices": notices, "refused_configuration_codes": sorted(set(refused + policy_refused)),
+                "data_quality": data_quality},
     )
     s.add(row)
     s.flush()
@@ -327,6 +329,7 @@ def _view(s: Session, row: ProgramEvaluation, interests: list[str]) -> dict:
         "programs": programs, "selection": rec["selection"], "counts": counts, "note": GENERAL_NOTE,
         "stated_interests": sorted(set(interests)),
         "refused_configuration_codes": rec.get("refused_configuration_codes", []),
+        "data_quality": rec.get("data_quality"),
     }
 
 

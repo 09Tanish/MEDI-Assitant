@@ -17,8 +17,8 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 
 ## Progress
 
-* `open`: 10 of 12
-* `in_progress`: 1 of 12
+* `open`: 9 of 12
+* `in_progress`: 2 of 12
 * `remediated_pending_verification`: 1 of 12
 * `closed`: 0 of 12
 
@@ -32,7 +32,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 | W04 | Synonym expansion reduces retrieval performance | medium | Phase 19 | Engineering lead (developer); Qualified clinical reviewers (verified credentials; Phase 14) | open |
 | W05 | Hindi and Telugu terminology remains inactive | medium | Phase 19; Phase 22 | Engineering lead (developer); Native-speaker clinical reviewers (Hindi, Telugu) | open |
 | W06 | No automatic retraction scheduler | medium | Phase 24; Phase 25 | Engineering lead (developer); Operations owner | open |
-| W07 | SNOMED CT licensing unverified | medium | Phase 20 | Licensing / legal reviewer; Engineering lead (developer) | open |
+| W07 | SNOMED CT licensing unverified | medium | Phase 20 | Licensing / legal reviewer; Engineering lead (developer) | in_progress |
 | W08 | ChromaDB and orjson dependency advisories | high | Phase 24 | Independent security reviewer; Engineering lead (developer) | open |
 | W09 | No clinically approved medical illustrations | medium | Phase 14; Phase 22 | Qualified clinical reviewers (verified credentials; Phase 14); Engineering lead (developer) | open |
 | W10 | No verified clinical reviewers | critical | Phase 14 | Repository owner; Qualified clinical reviewers (verified credentials; Phase 14) | open |
@@ -168,7 +168,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 ### W07 — SNOMED CT licensing unverified
 
 * **Original finding:** SNOMED CT is not used because the licence position for this project has not been verified.
-* **Source evidence:** `docs/research/MEDICAL_TERMINOLOGY.md`
+* **Source evidence:** `docs/research/MEDICAL_TERMINOLOGY.md`, `governance/snomed_licence_record.json`
 * **Severity:** medium
 * **Assigned:**
   * Phase 20: Licensing verification and terminology interoperability
@@ -179,7 +179,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Licence decision recorded with source document
   * No SNOMED CT content in the repository or runtime before that record exists
 * **Verification method:** Licence record review; repository search for SNOMED CT content.
-* **Current status:** `open`. Assigned in Master Roadmap V3.1; remediation not started.
+* **Current status:** `in_progress`. Phase 20 (2026-12-18): licensing research recorded in governance/snomed_licence_record.json with sources in governance/phase20_standards_research.json. Decision: BLOCKED - no NRCeS registration or licence evidence exists; India's Member status not confirmed from SNOMED International's member list. Safe fallback in force (FHIR code.text and governed local identifiers; no SNOMED CT content), enforced by tests/dataquality/test_snomed_guard.py. Not closed: requires written registration or licence, a named licensing reviewer and a date.
 * **Residual risk:** Interoperability limited to MeSH and LOINC-style mappings already governed.
 * **Related hazards:** none
 * **Closure evidence:** none recorded

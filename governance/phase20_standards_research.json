@@ -1,0 +1,111 @@
+{
+ "retrieved": "2026-12-18",
+ "note": "Evidence of what was read during Phase 20. Downloaded pages are NOT committed (copyright); hashes identify the copies read. Facts are short paraphrases, not legal advice [LEGAL].",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/ucum-org/ucum/main/ucum-essence.xml",
+   "http_status": 200,
+   "sha256": "950c302aa4c2f5cc9409da6f94130874093b934f67af8bcd2a05f1e8c76d0784",
+   "bytes": 84949,
+   "finding": "UCUM essence version 2.3, revision-date 2026-12-08; prefixes and base/derived units used by preventvital/dataquality/unit_registry.json were checked against it. [IU] is flagged arbitrary; Cel and [degF] are special units."
+  },
+  {
+   "url": "https://ucum.org/trac",
+   "http_status": 200,
+   "sha256": "cddccc53327394685ed617916d8172710b8cb2410c726cc7e413f27b11697550",
+   "bytes": 18069,
+   "finding": "UCUM project site reachable; terms of use to be confirmed by legal review [LEGAL]."
+  },
+  {
+   "url": "https://loinc.org/kb/license/",
+   "http_status": 403,
+   "sha256": "af159f5ce4536fcf0e694040993eca3ac52c21fa2a4c8352d6806db27b08010c",
+   "bytes": 4982,
+   "finding": "Refused (HTTP 403) to automated access from the build environment. LOINC licence text and individual codes were NOT verified."
+  },
+  {
+   "url": "https://loinc.org/1558-6",
+   "http_status": 403,
+   "sha256": "55bfa6df10a55ca9e5ba259c4240b38d5c3fe4f86252dccfe9b97c776293e1d7",
+   "bytes": 4958,
+   "finding": "Refused (HTTP 403). Code not verified."
+  },
+  {
+   "url": "https://loinc.org/4548-4",
+   "http_status": 403,
+   "sha256": "dc7825f2f6ed9c60562f9127e4bf33391697116b9004828624c6615ff0df8604",
+   "bytes": 4955,
+   "finding": "Refused (HTTP 403). Code not verified."
+  },
+  {
+   "url": "https://hl7.org/fhir/R4/",
+   "http_status": 200,
+   "sha256": "ff21b12cbef4d68d356fc84a1b92c09b44576748ff895bcff5e723fafbb0cf26",
+   "bytes": 19825,
+   "finding": "FHIR v4.0.1 (R4, mixed normative and STU) is the permanent R4 home; the current version superseding it is 5.0.0."
+  },
+  {
+   "url": "https://hl7.org/fhir/R4/observation.html",
+   "http_status": 200,
+   "sha256": "f56b0c07ec9ebc1be28ec178e05ff15b509c4d4b5509b59cfb70708d4d1090ea",
+   "bytes": 575419,
+   "finding": "R4 Observation resource page; obs-6: dataAbsentReason only when value[x] absent."
+  },
+  {
+   "url": "https://www.nrces.in/ndhm/fhir/r4/index.html",
+   "http_status": 200,
+   "sha256": "6d69e64923d1b6e01ee1b680d378670b02cd1c8d4e68201d18c89c81dba9ab04",
+   "bytes": 43633,
+   "finding": "FHIR Implementation Guide for ABDM v6.5.0 (Release), based on FHIR R4; current published version at retrieval."
+  },
+  {
+   "url": "https://www.nrces.in/ndhm/fhir/r4/profiles.html",
+   "http_status": 200,
+   "sha256": "39460e9551abdbf3dfd4367cc3199c3cc3844adaa92f8fc3dbcaf57ccb50a71a",
+   "bytes": 26997,
+   "finding": "Profiles include Patient, Observation, ObservationVitalSigns, ObservationBodyMeasurement, DiagnosticReportLab, DocumentReference, Specimen, Condition, Practitioner, Organization and others."
+  },
+  {
+   "url": "https://www.nrces.in/ndhm/fhir/r4/StructureDefinition-Observation.html",
+   "http_status": 200,
+   "sha256": "fda6ec677f86a688cf6eed177a9360af3f1e9c4d59f3ad9da96dda8e4754f56e",
+   "bytes": 804401,
+   "finding": "Observation.code.coding slicing: unordered, CLOSED by value:system with slices LOINC (http://loinc.org) and SNOMEDCT (http://snomed.info/sct); code.text allowed. Local code systems therefore do not fit this profile."
+  },
+  {
+   "url": "https://www.nrces.in/ndhm/fhir/r4/StructureDefinition-DiagnosticReportLab.html",
+   "http_status": 200,
+   "sha256": "e6c332173aff7e29a5a2e5465afa2ebb3659d4180407d6276f5245de302e3b9a",
+   "bytes": 723580,
+   "finding": "Diagnostics-domain resources 'can use LOINC codes'."
+  },
+  {
+   "url": "https://www.nrces.in/",
+   "http_status": 200,
+   "sha256": "0779cb00bdf2860a192a476f6259cc17d46ece5cced89ac2565c8e6798992f7f",
+   "bytes": 129640,
+   "finding": "NRCeS lists National Releases and national SNOMED CT refsets and offers SNOMED CT services; consistent with NRCeS acting as India's SNOMED CT National Release Centre (membership itself not confirmed from SNOMED International's member list, which returned 404)."
+  },
+  {
+   "url": "https://www.snomed.org/get-snomed",
+   "http_status": 200,
+   "sha256": "8c2e7fb1c3465ad530df7b9950c082792a2b286ccc6f69dd72b8ee91f6a6e4d5",
+   "bytes": 1420282,
+   "finding": "No charge for use in Member countries; deployers in a Member country should register use with that country's National Release Center (or MLDS where the country uses it). Non-Member use needs an annual MLDS affiliate licence. 'Other modes of deployment e.g. web applications and browsers, will require special permission and fees applied.'"
+  },
+  {
+   "url": "https://www.snomed.org/licensing",
+   "http_status": 200,
+   "sha256": "bb152b89727972619bd5ea081284d639c689145e7e82f22afd3a49f935704759",
+   "bytes": 1381570,
+   "finding": "Non-Member territories: annual licence and Statement of Usage via MLDS; banded fees."
+  },
+  {
+   "url": "https://www.ohdsi.org/data-standardization/the-common-data-model/",
+   "http_status": 200,
+   "sha256": "7ecf63de3a58ad5f31d18f1fba5d194a5353718de6d0265fac96b75a6cbd4497",
+   "bytes": 43586,
+   "finding": "OMOP CDM versions listed up to v5.4; vocabulary and custom-concept conventions; reviewed for future analytics mapping only."
+  }
+ ]
+}

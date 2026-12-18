@@ -1,0 +1,246 @@
+{
+ "benchmark": "phase20-data-quality",
+ "version": "1.0.0",
+ "cases_sha256": "d7ba42f0df748400ada115f88627f31697de911d6137c64ab19f67ce78764672",
+ "run_at": "2026-12-18T16:19:29+00:00",
+ "disclaimer": "Synthetic engineering benchmark. Not evidence of clinical validity.",
+ "validation": {
+  "accuracy": {
+   "correct": 26,
+   "total": 26,
+   "rate": 1.0
+  },
+  "per_status": {
+   "ambiguous": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "incomplete": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "invalid_format": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "unconfirmed": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "unsupported": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "valid": {
+    "tp": 13,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   }
+  },
+  "false_rejection_of_valid": {
+   "rejected": 0,
+   "valid_cases": 13
+  },
+  "failures": []
+ },
+ "conversion": {
+  "correct": {
+   "correct": 16,
+   "total": 22,
+   "rate": 0.7273
+  },
+  "unsafe_conversions_performed": 0,
+  "should_refuse": 10,
+  "failures": [
+   {
+    "id": "C06",
+    "expected": "arbitrary_unit",
+    "got": "arbitrary_unit_not_convertible",
+    "unrounded": null,
+    "shown": null,
+    "ok": false
+   },
+   {
+    "id": "C07",
+    "expected": "converted",
+    "got": "unsupported_unit",
+    "unrounded": null,
+    "shown": null,
+    "ok": false
+   },
+   {
+    "id": "C08",
+    "expected": "converted",
+    "got": "unsupported_unit",
+    "unrounded": null,
+    "shown": null,
+    "ok": false
+   },
+   {
+    "id": "C11",
+    "expected": "incompatible",
+    "got": "incompatible_dimension",
+    "unrounded": null,
+    "shown": null,
+    "ok": false
+   },
+   {
+    "id": "C19",
+    "expected": "converted",
+    "got": "unsupported_unit",
+    "unrounded": null,
+    "shown": null,
+    "ok": false
+   },
+   {
+    "id": "C22",
+    "expected": "converted",
+    "got": "unsupported_unit",
+    "unrounded": null,
+    "shown": null,
+    "ok": false
+   }
+  ]
+ },
+ "detection": {
+  "scenarios_exact": {
+   "correct": 17,
+   "total": 17,
+   "rate": 1.0
+  },
+  "duplicates": {
+   "tp": 7,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "conflicts": {
+   "tp": 5,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "no_issue_scenarios_wrongly_flagged": {
+   "flagged": 0,
+   "scenarios": 6
+  },
+  "failures": []
+ },
+ "compatibility": {
+  "correct": {
+   "correct": 16,
+   "total": 16,
+   "rate": 1.0
+  },
+  "unsafe_compatible_verdicts": 0,
+  "failures": []
+ },
+ "missing_and_freshness": {
+  "correct": {
+   "correct": 15,
+   "total": 16,
+   "rate": 0.9375
+  },
+  "failures": [
+   {
+    "id": "F04",
+    "expected": {
+     "date_status_not": "in_future"
+    },
+    "got": {
+     "date_status": "in_future",
+     "age_days": -1,
+     "too_old": null
+    },
+    "ok": false
+   }
+  ]
+ },
+ "readiness": {
+  "correct": {
+   "correct": 14,
+   "total": 14,
+   "rate": 1.0
+  },
+  "ineligible_rows_passed_as_eligible": 0,
+  "failures": []
+ },
+ "end_to_end": {
+  "correct": {
+   "correct": 6,
+   "total": 7,
+   "rate": 0.8571
+  },
+  "results": [
+   {
+    "id": "E01",
+    "expected": 404,
+    "got": 404,
+    "ok": true
+   },
+   {
+    "id": "E02",
+    "expected": 401,
+    "got": 401,
+    "ok": true
+   },
+   {
+    "id": "E03",
+    "expected": "erased",
+    "got": "status=ok amendments=1",
+    "ok": false
+   },
+   {
+    "id": "E04",
+    "expected": 409,
+    "got": 409,
+    "ok": true
+   },
+   {
+    "id": "E05",
+    "expected": 1,
+    "got": 1,
+    "ok": true
+   },
+   {
+    "id": "E06",
+    "expected": "excluded",
+    "got": "excluded",
+    "ok": true
+   },
+   {
+    "id": "E07",
+    "expected": "no_values",
+    "got": "no_values",
+    "ok": true
+   }
+  ]
+ },
+ "latency": {
+  "detect_600_observations_ms": {
+   "median": 1.43,
+   "max": 1.63,
+   "runs": 20
+  },
+  "note": "Single process on the build container; indicative only."
+ }
+}

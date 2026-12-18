@@ -148,7 +148,7 @@ def _reading_item(kind: str, rd: dict) -> dict:
     return {"label": _kind_label(kind), "kind": kind, "value": value, "unit": unit, "date": rd["measured_at"],
             "method": rd.get("method"), "source": rd["source_kind"].replace("_", " "),
             "verification_status": rd["verification_status"],
-            "limitations": [hi.LIMITATIONS["device_import" if rd["source_kind"] == "device_import" else
+            "limitations": [hi.LIMITATIONS["device_import" if rd["source_kind"] == "device_imported" else
                                             "self_reported"]]}
 
 
@@ -281,7 +281,8 @@ def _health_history(s, uid: str, r: Route, out: dict) -> None:
         changes = []
         first, last = rows[-1], rows[0]
         if len(rows) >= 2 and first.get("unit") == last.get("unit") and not first.get("comparator") \
-                and not last.get("comparator"):
+                and not last.get("comparator") and first.get("data_quality_status") != "needs_review" \
+                and last.get("data_quality_status") != "needs_review":
             ch = _change(first.get("value"), last.get("value"), last.get("unit"))
             if ch:
                 changes.append({"component": "value", **ch, "from_date": first.get("sample_date"),

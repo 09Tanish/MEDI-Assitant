@@ -211,7 +211,7 @@ def _reading_item(kind: str, rd: dict) -> dict:
     return {"label": _kind_label(kind), "code": kind, "value": value, "components": components, "unit": unit,
             "date": rd["measured_at"], "date_kind": "measured_at", "method": rd.get("method"), "source": src,
             "confirmation_status": "user_confirmed", "verification_status": rd["verification_status"],
-            "limitations": [hi.LIMITATIONS["device_import" if src == "device_import" else "self_reported"]],
+            "limitations": [hi.LIMITATIONS["device_import" if src == "device_imported" else "self_reported"]],
             "record_ref": {"type": "health_observation", "id": rd.get("observation_id")}}
 
 

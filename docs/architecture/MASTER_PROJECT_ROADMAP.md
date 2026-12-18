@@ -116,7 +116,8 @@ repository owner's review**. The stack is linear and every PR reports `mergeable
 | 13 | #15 (this phase) | Delivered as a **conditional** R1 candidate (see `docs/quality/R1_RELEASE_ACCEPTANCE.md`) |
 | 14–17 | — | Not started (independent clinical research) |
 | 18 | #16 (stacked on #15), #17 (stacked on #16) | **Phase 18A** (#16) and **Phase 18B** (#17) delivered. **Conditionally accepted for engineering progression** by the repository owner's V3.1 instruction (2026-12-18), with unresolved requirements (§4.1). **Not clinically complete**: no new content is clinically reviewed, the coverage targets are not met, and the PRs are not reviewed or merged. Phase 18B is the second work package of Phase 18, not a new milestone. Started on the unmerged Phase 13 head `121300a` under the recorded R1 exception (ordering rule 4 not met; W11) |
-| 19–25 | — | Not started. Next in sequence: Phase 20. Gate in rule 12 satisfied on 2026-12-18 (decision recorded, plan authorized) |
+| 20 | #18 (stacked on #17) | **Engineering delivered, awaiting review** (2026-12-18). Health Data Quality Engine: 17 of 18 requirements technically verified on synthetic data; DQ-15 (SNOMED CT) **blocked** by an unverified licence (W07 in progress, not closed). Not clinically validated; LOINC mappings are unverified candidates; started on pinned commit `111ab61` under Decision 5 |
+| 19, 21–25 | — | Not started. Next in sequence: Phase 21, after Phase 20 review |
 
 ### 4.1 Phase 18 unresolved requirements (conditional acceptance)
 
@@ -140,14 +141,14 @@ Each row is a different kind of progress; none implies another.
 | Measure | Count | Notes |
 |---|---|---|
 | Original engineering roadmap delivered (0–13 with 8B and 9B; 0 and 1 counted separately) | 16 / 16 | Unchanged |
-| Expanded roadmap delivered (original + 18–25) | 17 / 24 | Phase 18 delivered |
-| **Long-term roadmap delivered (expanded + 14–17)** | **17 / 28** | Engineering delivery only |
+| Expanded roadmap delivered (original + 18–25) | 18 / 24 | Phases 18 and 20 delivered (engineering) |
+| **Long-term roadmap delivered (expanded + 14–17)** | **18 / 28** | Engineering delivery only |
 | Conditionally accepted for engineering progression | 1 / 28 (Phase 18) | V3.1 instruction; with unresolved requirements |
-| Reviewed and merged into `main` | 0 / 28 | 17 pull requests open (W12) |
+| Reviewed and merged into `main` | 0 / 28 | 18 pull requests open (W12) |
 | Baseline decision before Phase 20 (W11) | **Recorded 2026-12-18**: conditional engineering baseline `ac7b82e` for Phase 20 research engineering only | `docs/quality/R1_BASELINE_DECISION.md`. Not R1 release acceptance; W11 pending owner confirmation |
 | Clinical approvals (rules, scores, risk rules, programs, evidence, illustrations, models) | 0 | No verified reviewer (W10) |
 | Deployment | Not deployed | No hosting account or credentials |
-| Weakness remediation | 0 / 12 closed (10 open, W12 in progress, W11 remediated pending verification) | `docs/quality/WEAKNESS_REMEDIATION_REGISTER.md` |
+| Weakness remediation | 0 / 12 closed (9 open, W07 and W12 in progress, W11 remediated pending verification) | `docs/quality/WEAKNESS_REMEDIATION_REGISTER.md` |
 
 ## 5. Outstanding blockers (summary)
 

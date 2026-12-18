@@ -1,5 +1,5 @@
 import {
-  Activity, BookOpenText, ClipboardCheck, FileText, FlaskConical, Gauge, HeartPulse, House, LibraryBig, LineChart,
+  Activity, BookOpenText, ClipboardCheck, DatabaseZap, FileText, FlaskConical, Gauge, HeartPulse, House, LibraryBig, LineChart,
   Microscope, Settings, ShieldCheck, ShieldPlus, Sparkles, type LucideIcon, UserRound,
 } from "lucide-react"
 
@@ -19,6 +19,7 @@ export const GROUPS: NavGroup[] = [
     { key: "trends", label: "My Trends", href: "/trends", icon: LineChart, mobile: true, short: "Trends" },
     { key: "vita", label: "VITA AI", href: "/vita", icon: Sparkles, mobile: true, short: "VITA" },
     { key: "health-profile", label: "Health Profile", href: "/health-profile", icon: UserRound },
+    { key: "data-quality", label: "Data Quality", href: "/data-quality", icon: DatabaseZap },
   ] },
   { key: "prevention", label: "Prevention", items: [
     { key: "vital-score", label: "Vital Score", href: "/vital-score", icon: Gauge, parent: "Prevention" },

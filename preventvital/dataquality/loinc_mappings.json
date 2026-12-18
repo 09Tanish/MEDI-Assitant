@@ -1,0 +1,354 @@
+{
+ "registry_id": "preventvital-loinc-mapping-assessment",
+ "version": "1.0.0",
+ "status": "engineering_assessment_not_terminology_reviewed",
+ "loinc_release_checked": null,
+ "note": "Codes come from preventvital/labs/catalogue.json, entered from the author's knowledge (catalogue review status PENDING_REVIEW). No code here has been checked against an official LOINC release: loinc.org was not reachable from the build environment. A mapping becomes verified_exact only with a release version, a named verifier, a date and the evidence location [SPEC].",
+ "categories": {
+  "verified_exact": "Checked against a named LOINC release by a named reviewer; all six axes match what the report states.",
+  "candidate": "A plausible code whose axes match the catalogue's description, NOT checked against a release. Displayed for information only; no engine may rely on it.",
+  "ambiguous": "More than one code fits the information captured; a person must choose.",
+  "method_specific": "The correct code depends on a method the report does not state (or the app does not capture).",
+  "unmapped": "No code is assigned."
+ },
+ "mappings": [
+  {
+   "test_id": "hba1c",
+   "catalogue_name": "HbA1c (glycated haemoglobin)",
+   "category": "candidate",
+   "loinc": "4548-4",
+   "catalogue_display": "Hemoglobin A1c/Hemoglobin.total in Blood",
+   "axes_as_described_unverified": {
+    "component": "Hemoglobin A1c/Hemoglobin.total",
+    "property": "MFr",
+    "time": "Pt",
+    "system": "Bld",
+    "scale": "Qn",
+    "method": null
+   },
+   "open_questions": [
+    "Assay standardisation (NGSP %) vs IFCC mmol/mol is a separate code; method not captured.",
+    "Confirm the code, display name and status in the current LOINC release."
+   ],
+   "evidence": {
+    "source": "catalogue entry (author knowledge)",
+    "verified_against_release": null,
+    "verifier": null,
+    "date": null
+   },
+   "biochemist_review": "required"
+  },
+  {
+   "test_id": "glucose_fasting",
+   "catalogue_name": "Fasting plasma glucose",
+   "category": "candidate",
+   "loinc": "1558-6",
+   "catalogue_display": "Fasting glucose [Mass/volume] in Serum or Plasma",
+   "axes_as_described_unverified": {
+    "component": "Glucose (fasting, per catalogue display)",
+    "property": "MCnc",
+    "time": "Pt",
+    "system": "Ser/Plas",
+    "scale": "Qn",
+    "method": null
+   },
+   "open_questions": [
+    "Fasting status is part of the code; the report only says \"fasting\" in the printed name. Capillary/whole-blood results would need different codes.",
+    "Confirm the code, display name and status in the current LOINC release."
+   ],
+   "evidence": {
+    "source": "catalogue entry (author knowledge)",
+    "verified_against_release": null,
+    "verifier": null,
+    "date": null
+   },
+   "biochemist_review": "required"
+  },
+  {
+   "test_id": "cholesterol_total",
+   "catalogue_name": "Total cholesterol",
+   "category": "candidate",
+   "loinc": "2093-3",
+   "catalogue_display": "Cholesterol [Mass/volume] in Serum or Plasma",
+   "axes_as_described_unverified": {
+    "component": "Cholesterol",
+    "property": "MCnc",
+    "time": "Pt",
+    "system": "Ser/Plas",
+    "scale": "Qn",
+    "method": null
+   },
+   "open_questions": [
+    "Confirm the code, display name and status in the current LOINC release."
+   ],
+   "evidence": {
+    "source": "catalogue entry (author knowledge)",
+    "verified_against_release": null,
+    "verifier": null,
+    "date": null
+   },
+   "biochemist_review": "required"
+  },
+  {
+   "test_id": "ldl_cholesterol",
+   "catalogue_name": "LDL cholesterol",
+   "category": "method_specific",
+   "loinc": null,
+   "candidates": [
+    {
+     "loinc": "2089-1",
+     "method": "direct measurement",
+     "status": "candidate_unverified"
+    },
+    {
+     "loinc": "13457-7",
+     "method": "calculated",
+     "status": "candidate_unverified"
+    }
+   ],
+   "axes_as_described_unverified": null,
+   "open_questions": [
+    "Is LDL on the report measured directly or calculated (and by which equation)?"
+   ],
+   "evidence": {
+    "source": "catalogue loinc_note",
+    "verified_against_release": null,
+    "verifier": null,
+    "date": null
+   },
+   "biochemist_review": "required"
+  },
+  {
+   "test_id": "hdl_cholesterol",
+   "catalogue_name": "HDL cholesterol",
+   "category": "candidate",
+   "loinc": "2085-9",
+   "catalogue_display": "Cholesterol in HDL [Mass/volume] in Serum or Plasma",
+   "axes_as_described_unverified": {
+    "component": "Cholesterol.in HDL",
+    "property": "MCnc",
+    "time": "Pt",
+    "system": "Ser/Plas",
+    "scale": "Qn",
+    "method": null
+   },
+   "open_questions": [
+    "Direct vs precipitation method not captured.",
+    "Confirm the code, display name and status in the current LOINC release."
+   ],
+   "evidence": {
+    "source": "catalogue entry (author knowledge)",
+    "verified_against_release": null,
+    "verifier": null,
+    "date": null
+   },
+   "biochemist_review": "required"
+  },
+  {
+   "test_id": "triglycerides",
+   "catalogue_name": "Triglycerides",
+   "category": "candidate",
+   "loinc": "2571-8",
+   "catalogue_display": "Triglyceride [Mass/volume] in Serum or Plasma",
+   "axes_as_described_unverified": {
+    "component": "Triglyceride",
+    "property": "MCnc",
+    "time": "Pt",
+    "system": "Ser/Plas",
+    "scale": "Qn",
+    "method": null
+   },
+   "open_questions": [
+    "Fasting status not part of this code; not captured.",
+    "Confirm the code, display name and status in the current LOINC release."
+   ],
+   "evidence": {
+    "source": "catalogue entry (author knowledge)",
+    "verified_against_release": null,
+    "verifier": null,
+    "date": null
+   },
+   "biochemist_review": "required"
+  },
+  {
+   "test_id": "hemoglobin",
+   "catalogue_name": "Haemoglobin",
+   "category": "candidate",
+   "loinc": "718-7",
+   "catalogue_display": "Hemoglobin [Mass/volume] in Blood",
+   "axes_as_described_unverified": {
+    "component": "Hemoglobin",
+    "property": "MCnc",
+    "time": "Pt",
+    "system": "Bld",
+    "scale": "Qn",
+    "method": null
+   },
+   "open_questions": [
+    "Confirm the code, display name and status in the current LOINC release."
+   ],
+   "evidence": {
+    "source": "catalogue entry (author knowledge)",
+    "verified_against_release": null,
+    "verifier": null,
+    "date": null
+   },
+   "biochemist_review": "required"
+  },
+  {
+   "test_id": "creatinine",
+   "catalogue_name": "Creatinine (serum)",
+   "category": "candidate",
+   "loinc": "2160-0",
+   "catalogue_display": "Creatinine [Mass/volume] in Serum or Plasma",
+   "axes_as_described_unverified": {
+    "component": "Creatinine",
+    "property": "MCnc",
+    "time": "Pt",
+    "system": "Ser/Plas",
+    "scale": "Qn",
+    "method": null
+   },
+   "open_questions": [
+    "Enzymatic vs Jaffe method not captured; IDMS traceability unknown.",
+    "Confirm the code, display name and status in the current LOINC release."
+   ],
+   "evidence": {
+    "source": "catalogue entry (author knowledge)",
+    "verified_against_release": null,
+    "verifier": null,
+    "date": null
+   },
+   "biochemist_review": "required"
+  },
+  {
+   "test_id": "alt",
+   "catalogue_name": "ALT (SGPT)",
+   "category": "candidate",
+   "loinc": "1742-6",
+   "catalogue_display": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+   "axes_as_described_unverified": {
+    "component": "Alanine aminotransferase",
+    "property": "CCnc",
+    "time": "Pt",
+    "system": "Ser/Plas",
+    "scale": "Qn",
+    "method": null
+   },
+   "open_questions": [
+    "With/without P-5'-P method variants have separate codes; not captured.",
+    "Confirm the code, display name and status in the current LOINC release."
+   ],
+   "evidence": {
+    "source": "catalogue entry (author knowledge)",
+    "verified_against_release": null,
+    "verifier": null,
+    "date": null
+   },
+   "biochemist_review": "required"
+  },
+  {
+   "test_id": "ast",
+   "catalogue_name": "AST (SGOT)",
+   "category": "candidate",
+   "loinc": "1920-8",
+   "catalogue_display": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+   "axes_as_described_unverified": {
+    "component": "Aspartate aminotransferase",
+    "property": "CCnc",
+    "time": "Pt",
+    "system": "Ser/Plas",
+    "scale": "Qn",
+    "method": null
+   },
+   "open_questions": [
+    "With/without P-5'-P method variants have separate codes; not captured.",
+    "Confirm the code, display name and status in the current LOINC release."
+   ],
+   "evidence": {
+    "source": "catalogue entry (author knowledge)",
+    "verified_against_release": null,
+    "verifier": null,
+    "date": null
+   },
+   "biochemist_review": "required"
+  },
+  {
+   "test_id": "tsh",
+   "catalogue_name": "TSH (thyroid stimulating hormone)",
+   "category": "candidate",
+   "loinc": "3016-3",
+   "catalogue_display": "Thyrotropin [Units/volume] in Serum or Plasma",
+   "axes_as_described_unverified": {
+    "component": "Thyrotropin",
+    "property": "ACnc",
+    "time": "Pt",
+    "system": "Ser/Plas",
+    "scale": "Qn",
+    "method": null
+   },
+   "open_questions": [
+    "Arbitrary-unit immunoassay; results are not interchangeable between assay generations.",
+    "Confirm the code, display name and status in the current LOINC release."
+   ],
+   "evidence": {
+    "source": "catalogue entry (author knowledge)",
+    "verified_against_release": null,
+    "verifier": null,
+    "date": null
+   },
+   "biochemist_review": "required"
+  },
+  {
+   "test_id": "vitamin_d_25oh",
+   "catalogue_name": "Vitamin D (25-hydroxy, total)",
+   "category": "candidate",
+   "loinc": "62292-8",
+   "catalogue_display": "25-Hydroxyvitamin D2+D3 [Mass/volume] in Serum or Plasma",
+   "axes_as_described_unverified": {
+    "component": "25-Hydroxyvitamin D2+D3",
+    "property": "MCnc",
+    "time": "Pt",
+    "system": "Ser/Plas",
+    "scale": "Qn",
+    "method": null
+   },
+   "open_questions": [
+    "Immunoassay vs LC-MS/MS not captured.",
+    "Confirm the code, display name and status in the current LOINC release."
+   ],
+   "evidence": {
+    "source": "catalogue entry (author knowledge)",
+    "verified_against_release": null,
+    "verifier": null,
+    "date": null
+   },
+   "biochemist_review": "required"
+  },
+  {
+   "test_id": "vitamin_b12",
+   "catalogue_name": "Vitamin B12 (cobalamin)",
+   "category": "candidate",
+   "loinc": "2132-9",
+   "catalogue_display": "Cobalamin (Vitamin B12) [Mass/volume] in Serum or Plasma",
+   "axes_as_described_unverified": {
+    "component": "Cobalamin",
+    "property": "MCnc",
+    "time": "Pt",
+    "system": "Ser/Plas",
+    "scale": "Qn",
+    "method": null
+   },
+   "open_questions": [
+    "Confirm the code, display name and status in the current LOINC release."
+   ],
+   "evidence": {
+    "source": "catalogue entry (author knowledge)",
+    "verified_against_release": null,
+    "verifier": null,
+    "date": null
+   },
+   "biochemist_review": "required"
+  }
+ ]
+}

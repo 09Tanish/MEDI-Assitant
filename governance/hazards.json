@@ -1316,6 +1316,128 @@
    "residual_risk": "not_evaluated",
    "status": "open",
    "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-050",
+   "key": "incompatible_trend_join",
+   "hazard": "Results in units that cannot be converted with a verified method are drawn as one trend line",
+   "hazardous_situation": "A mmol/L glucose value plotted on a mg/dL axis using an unverified factor",
+   "harm": "Patient misreads a change in their results",
+   "causes": "Catalogue conversion factors pending clinical biochemist review were applied to trends before Phase 20",
+   "capability": "lab_interpretation_rules",
+   "existing_controls": [
+    {
+     "control": "Trend series converts only exact UCUM relations; other points are listed, not plotted",
+     "ref": "preventvital/dataquality/compatibility.py"
+    }
+   ],
+   "verification": [
+    "tests/dataquality/test_detection.py::test_series_never_joins_incompatible_points",
+    "tests/interpretation/test_api.py::test_trends_chronological_units_and_censoring"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-051",
+   "key": "unverified_conversion_in_engine",
+   "hazard": "An engine consumes a value whose unit relation to the configured unit is unverified",
+   "hazardous_situation": "Vital Score, Risk or program input converted with an unverified analyte factor",
+   "harm": "Incorrect score or eligibility shown",
+   "causes": "Analyte-specific conversions without clinical approval",
+   "capability": "vital_score",
+   "existing_controls": [
+    {
+     "control": "Readiness filter excludes unverified unit relations for scoring operations and reports the reason",
+     "ref": "preventvital/dataquality/readiness.py"
+    }
+   ],
+   "verification": [
+    "tests/dataquality/test_api.py::test_unverified_analyte_conversion_is_not_relied_on"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-052",
+   "key": "stale_derived_after_correction",
+   "hazard": "Derived outputs keep using a value after the patient corrected it",
+   "hazardous_situation": "Score, risk, program, interpretation or VITA answer based on the pre-correction value",
+   "harm": "Misleading information",
+   "causes": "Corrections after confirmation were not supported before Phase 20",
+   "capability": "vital_score",
+   "existing_controls": [
+    {
+     "control": "Amendment supersedes every current derived output linked to the observation; VITA reads current values",
+     "ref": "preventvital/dataquality/service.py"
+    }
+   ],
+   "verification": [
+    "tests/dataquality/test_api.py::test_amending_a_confirmed_result_keeps_every_version_and_supersedes_derived_outputs",
+    "tests/vita/test_vita.py::test_vita_context_is_not_stale_after_a_correction_and_flags_duplicates"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-053",
+   "key": "duplicate_inflation",
+   "hazard": "A report uploaded twice is counted twice in history, trends or engine inputs",
+   "hazardous_situation": "A repeated value appears as two measurements",
+   "harm": "Overstated consistency or change; misleading statistics",
+   "causes": "No cross-report duplicate detection before Phase 20",
+   "capability": "lab_report_extraction",
+   "existing_controls": [
+    {
+     "control": "Cross-report duplicate detection; duplicates counted once until the patient reviews them; nothing deleted",
+     "ref": "preventvital/dataquality/detection.py"
+    }
+   ],
+   "verification": [
+    "tests/dataquality/test_api.py::test_same_file_uploaded_twice_is_a_duplicate_upload_counted_once"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-054",
+   "key": "conflict_silently_resolved",
+   "hazard": "Conflicting values for the same event are averaged or one is picked without the patient",
+   "hazardous_situation": "An engine uses one of two contradictory values",
+   "harm": "Incorrect result presented as settled",
+   "causes": "Automatic resolution of conflicts",
+   "capability": "lab_report_extraction",
+   "existing_controls": [
+    {
+     "control": "Conflicts excluded from reliable-input operations until reviewed; no averaging; review path with appended decisions",
+     "ref": "preventvital/dataquality/detection.py"
+    }
+   ],
+   "verification": [
+    "tests/dataquality/test_api.py::test_conflicting_values_for_the_same_event_are_excluded_until_reviewed"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
   }
  ]
 }
