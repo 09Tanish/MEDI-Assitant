@@ -116,7 +116,7 @@ repository owner's review**. The stack is linear and every PR reports `mergeable
 | 13 | #15 (this phase) | Delivered as a **conditional** R1 candidate (see `docs/quality/R1_RELEASE_ACCEPTANCE.md`) |
 | 14–17 | — | Not started (independent clinical research) |
 | 18 | #16 (stacked on #15), #17 (stacked on #16) | **Phase 18A** (#16) and **Phase 18B** (#17) delivered. **Conditionally accepted for engineering progression** by the repository owner's V3.1 instruction (2026-12-18), with unresolved requirements (§4.1). **Not clinically complete**: no new content is clinically reviewed, the coverage targets are not met, and the PRs are not reviewed or merged. Phase 18B is the second work package of Phase 18, not a new milestone. Started on the unmerged Phase 13 head `121300a` under the recorded R1 exception (ordering rule 4 not met; W11) |
-| 19–25 | — | Not started. Next in sequence: Phase 20, after the gate in rule 12 |
+| 19–25 | — | Not started. Next in sequence: Phase 20. Gate in rule 12 satisfied on 2026-12-18 (decision recorded, plan authorized) |
 
 ### 4.1 Phase 18 unresolved requirements (conditional acceptance)
 
@@ -144,16 +144,16 @@ Each row is a different kind of progress; none implies another.
 | **Long-term roadmap delivered (expanded + 14–17)** | **17 / 28** | Engineering delivery only |
 | Conditionally accepted for engineering progression | 1 / 28 (Phase 18) | V3.1 instruction; with unresolved requirements |
 | Reviewed and merged into `main` | 0 / 28 | 17 pull requests open (W12) |
-| R1 baseline formally accepted | No | Conditional candidate only (W11) |
+| Baseline decision before Phase 20 (W11) | **Recorded 2026-12-18**: conditional engineering baseline `ac7b82e` for Phase 20 research engineering only | `docs/quality/R1_BASELINE_DECISION.md`. Not R1 release acceptance; W11 pending owner confirmation |
 | Clinical approvals (rules, scores, risk rules, programs, evidence, illustrations, models) | 0 | No verified reviewer (W10) |
 | Deployment | Not deployed | No hosting account or credentials |
-| Weakness remediation | 0 / 12 closed (12 open) | `docs/quality/WEAKNESS_REMEDIATION_REGISTER.md` |
+| Weakness remediation | 0 / 12 closed (10 open, W12 in progress, W11 remediated pending verification) | `docs/quality/WEAKNESS_REMEDIATION_REGISTER.md` |
 
 ## 5. Outstanding blockers (summary)
 
 The full list, with owners, is in `docs/quality/R1_RELEASE_ACCEPTANCE.md` and `docs/quality/KNOWN_LIMITATIONS.md`.
 
-* Repository-owner review and recorded R1 baseline decision (W11) and an authorized integration plan for PRs #1–#17 (W12; draft in `docs/quality/INTEGRATION_PLAN.md`, awaiting authorization); only the owner may merge.
+* Phase 20 gate (rule 12): baseline decision recorded 2026-12-18 (W11, `docs/quality/R1_BASELINE_DECISION.md`) and integration plan authorized with conditions (W12, `docs/quality/INTEGRATION_PLAN.md`). No merge is authorized yet: each stage needs separate authorization, branch protection must be in place before stage A, and PR #12's CI condition must be met before stage E.
 * No live deployment: hosting account, paid plan and credentials are not available to this work.
 * No clinical approvals exist for interpretation rules, Vital Score, risk rules, programs, illustrations or models.
 * Security reviewer sign-off on the unfixed chromadb/orjson advisories, and an independent security review.

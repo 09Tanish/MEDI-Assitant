@@ -446,9 +446,16 @@
    "related_hazards": [
     "HAZ-049"
    ],
-   "status": "open",
-   "status_note": "Open. Blocks the start of Phase 20.",
-   "closure_evidence": []
+   "status": "remediated_pending_verification",
+   "status_note": "Owner decision recorded 2026-12-18 in docs/quality/R1_BASELINE_DECISION.md: conditional engineering baseline ac7b82e29e3843bc0977bb8a731a07b2fd61ba9f for Phase 20 research engineering only; not R1 release acceptance, deployment, clinical release or merge authorization. Pending verification: owner confirmation of the recorded text.",
+   "closure_evidence": [
+    {
+     "path": "docs/quality/R1_BASELINE_DECISION.md",
+     "description": "Recorded owner decision (written by the engineering assistant on the owner's instruction)",
+     "verified_by": null,
+     "date": null
+    }
+   ]
   },
   {
    "id": "W12",
@@ -489,7 +496,7 @@
     "HAZ-049"
    ],
    "status": "in_progress",
-   "status_note": "Integration plan drafted 2026-12-18 (docs/quality/INTEGRATION_PLAN.md) and awaiting the repository owner's authorization; no pull request merged. Not closable until the plan is authorized, merges are authorized, and Phase 25 integration verification passes.",
+   "status_note": "Integration plan authorized with conditions by the repository owner on 2026-12-18 (docs/quality/INTEGRATION_PLAN.md §9). No merge authorized or performed; stages A-G need separate authorization; branch protection before stage A and the PR #12 CI condition before stage E. Not closable until merges complete and Phase 25 verification passes.",
    "closure_evidence": []
   }
  ]

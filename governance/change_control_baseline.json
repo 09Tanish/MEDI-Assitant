@@ -60,7 +60,7 @@
   "preventvital/knowledge/integrity.py": "34a9897a1428af4c0bfb7c7997a14c9e6024a5ba100ab6082ae23c863df0dd50",
   "preventvital/knowledge/terminology_service.py": "2631b41f7806c95e3411ecf1edeb41df947c35b14aefb33993db97264f20d8ab",
   "preventvital/knowledge/retraction_monitor.py": "aab1eb4403bba263bb3de98c90c68367e2139b44ec889d77e6fcb2d77ccc1e1e",
-  "governance/weaknesses.json": "4df42f73af986778594badda7c0f4020a8949b929465a623df2d53240ef7d527"
+  "governance/weaknesses.json": "a472ff1f32204f6c6dde6ab690b93eb01d278117093baddb46a6c6cbe54cbe22"
  },
  "records": [
   {
@@ -696,6 +696,28 @@
     "governance/weaknesses.json": {
      "previous": "b50ee26f7cdc373727aa6b6e7d83a4411cce4f5a5b9d9e3bb23d61bd7e78bdc8",
      "new": "4df42f73af986778594badda7c0f4020a8949b929465a623df2d53240ef7d527"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-012",
+   "date": "2026-12-18",
+   "summary": "Owner decisions of 2026-12-18 recorded: integration plan authorized with conditions (no merges authorized; branch protection before stage A; PR #12 CI rerun or documented regression verification before stage E); conditional engineering baseline ac7b82e29e3843bc0977bb8a731a07b2fd61ba9f for Phase 20 research engineering only (docs/quality/R1_BASELINE_DECISION.md). W11 set to remediated_pending_verification, W12 stays in_progress.",
+   "rationale": "Repository owner (GitHub 09Tanish) instruction. Documentation and governance only; no merge, no application change, no clinical, deployment or production authorization; no weakness closed.",
+   "regression_evidence": [
+    "tests/assurance/test_weakness_register.py",
+    "tools/check_traceability.py",
+    "tools/build_assurance_docs.py --check"
+   ],
+   "hazards": [
+    "HAZ-049"
+   ],
+   "artifacts": {
+    "governance/weaknesses.json": {
+     "previous": "4df42f73af986778594badda7c0f4020a8949b929465a623df2d53240ef7d527",
+     "new": "a472ff1f32204f6c6dde6ab690b93eb01d278117093baddb46a6c6cbe54cbe22"
     }
    },
    "approval_status": "pending_review",

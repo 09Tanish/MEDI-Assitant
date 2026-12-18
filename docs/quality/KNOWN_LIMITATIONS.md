@@ -77,8 +77,9 @@ names where it is recorded in more detail.
 
 ## Process
 
-24. None of PRs #1–#17 has been reviewed or merged. The candidate is a stack of unreviewed changes (W12). The R1
-    baseline has not been formally accepted (W11); Phase 20 waits for that decision.
+24. None of PRs #1–#17 has been reviewed or merged. The candidate is a stack of unreviewed changes (W12). On 2026-12-18
+    the owner recorded a conditional engineering baseline (`ac7b82e`) for Phase 20 research engineering only. This is not
+    R1 release acceptance, deployment, clinical release or merge authorization (`docs/quality/R1_BASELINE_DECISION.md`).
 25. Phases 14–25 are named and, since Master Roadmap V3.1, sequenced (20 → 21 → 23 → 19 → 22 → 24 → 25 → 14 → 15 →
     16 → 17), but their detailed scope, and the content of releases R2–R4, are not supplied
     (`docs/architecture/MASTER_PROJECT_ROADMAP.md`).

@@ -43,10 +43,14 @@ def test_assignments_follow_the_v31_instruction():
 
 def test_nothing_is_closed_and_no_closure_evidence_is_invented():
     for w in REGISTER["weaknesses"]:
-        assert w["status"] in ("open", "in_progress")
-        assert w["closure_evidence"] == []
-    assert _by_id()["W12"]["status"] == "in_progress"  # plan drafted, not authorized
-    assert _by_id()["W11"]["status"] == "open"
+        assert w["status"] != "closed"
+        if w["status"] != "remediated_pending_verification":
+            assert w["closure_evidence"] == []
+        for e in w["closure_evidence"]:
+            assert e["verified_by"] is None  # nobody has verified closure yet; never invented
+    assert _by_id()["W12"]["status"] == "in_progress"  # plan authorized; merges and Phase 25 outstanding
+    assert _by_id()["W11"]["status"] == "remediated_pending_verification"  # decision recorded, owner confirmation pending
+    assert "ac7b82e29e3843bc0977bb8a731a07b2fd61ba9f" in (ROOT / "docs/quality/R1_BASELINE_DECISION.md").read_text()
 
 
 def test_closing_needs_evidence_not_phase_completion():

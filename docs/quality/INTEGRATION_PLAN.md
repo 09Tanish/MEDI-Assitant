@@ -1,7 +1,7 @@
 # Integration plan for pull requests #1–#17 (W12)
 
-**Status: DRAFT. Awaiting the repository owner's authorization.** This document authorizes nothing by itself and
-merges nothing. Only the repository owner may merge pull requests. The plan satisfies the first part of weakness
+**Status: AUTHORIZED WITH CONDITIONS (2026-12-18). No merge is authorized yet.** The repository owner approved this
+plan with conditions (§9). Each integration stage needs its own separate authorization; this document merges nothing. Only the repository owner may merge pull requests. The plan satisfies the first part of weakness
 W12 ("prepare an authorized integration plan before Phase 20") **only once the owner records an authorization**
 (§9). The second part, final integration verification, belongs to Phase 25. The plan is part of Master Roadmap V3.1
 (rule 12).
@@ -148,12 +148,17 @@ The result of each checkpoint is recorded in §8.
 
 | Decision | By | Date | Scope |
 |---|---|---|---|
-| Plan authorized (W12, pre-Phase 20) | — | — | — |
+| Plan authorized (W12, pre-Phase 20) | Repository owner, GitHub `09Tanish` (instruction in the Claude Code session recorded in `docs/quality/R1_BASELINE_DECISION.md`) | 2026-12-18 | The plan only: bottom-up order #1–#17 with GitHub merge commits, history and change-control evidence preserved, and PR diffs and CI revalidated after each merge |
+| Merge timing | Same | 2026-12-18 | **No merges now.** Each stage (A–G) is authorized separately after review |
+| PR #12 CI | Same | 2026-12-18 | The failed `test` job must not be ignored. Before stage E: a successful rerun, or documented regression verification using the fix in #13 |
+| Branch protection | Same | 2026-12-18 | Protect `main` before stage A, subject to owner permissions: pull-request-only changes, relevant CI checks required, no force-push or deletion |
+| Baseline (W11) | Same | 2026-12-18 | Conditional engineering baseline `ac7b82e29e3843bc0977bb8a731a07b2fd61ba9f` for Phase 20 research engineering only (`docs/quality/R1_BASELINE_DECISION.md`) |
 
-Until this row is filled in by or on behalf of the repository owner, W12 remains open and Phase 20 does not start
-(Master Roadmap V3.1, rule 12).
+The plan is authorized. W12 remains `in_progress` until the merges are authorized and completed and the Phase 25
+integration verification passes. Preconditions before stage A: branch protection on `main`. Before stage E: the
+PR #12 CI condition.
 
-## 10. Open questions for the owner
+## 10. Questions put to the owner (answered 2026-12-18; see §9)
 
 1. Approve the merge-commit method and the bottom-up order?
 2. Integrate the R1 stages (A–F) before Phase 20, or only authorize the plan now and merge later? Rule 12 requires

@@ -22,7 +22,7 @@ order or wording.
 | 13 Integration, security, deployment, R1 candidate | #15 (this phase) | Delivered as **conditional** R1 candidate 0.13.0 R1-rc.1; final verification complete (2026-12-17). Not deployed live; no PR reviewed or merged; no clinical approvals | `docs/architecture/PHASE13_INTEGRATION_DEPLOYMENT.md`, `docs/quality/R1_RELEASE_ACCEPTANCE.md` |
 | 14–17 Independent clinical research (validation, governed pilot, regulatory assessment, controlled deployment) | — | **Not started.** Needs independent clinicians, ethics and regulatory bodies | `docs/architecture/MASTER_PROJECT_ROADMAP.md` |
 | 18 Comprehensive medical knowledge and illustration library | #16, #17 | **Phase 18A** (#16) and **Phase 18B** (#17) delivered and **conditionally accepted for engineering progression** (V3.1 owner instruction), with unresolved requirements W01–W10. **Not clinically complete.** 121 new documents and 86 new illustrations, all pending clinical review; 0 verified reviewers, 353 review tasks pending; coverage 35.3% unweighted, 38.1% weighted (targets 60% / 80% not met). Started under the recorded R1 exception | `docs/architecture/PHASE18_MEDICAL_KNOWLEDGE_COMPLETION.md`, `docs/architecture/PHASE18B_EVIDENCE_INTELLIGENCE.md`, `docs/quality/WEAKNESS_REMEDIATION_REGISTER.md` |
-| 19–25 Advanced improvement | — | **Not started.** V3.1 sequence: 20 → 21 → 23 → 19 → 22 → 24 → 25, then 14 → 15 → 16 → 17. Phase 20 waits for the recorded R1 baseline decision (W11) and an integration plan (W12) | `docs/architecture/MASTER_PROJECT_ROADMAP.md` |
+| 19–25 Advanced improvement | — | **Not started.** V3.1 sequence: 20 → 21 → 23 → 19 → 22 → 24 → 25, then 14 → 15 → 16 → 17. Phase 20 gate satisfied 2026-12-18 (baseline decision recorded; integration plan authorized with conditions; no merges authorized) | `docs/architecture/MASTER_PROJECT_ROADMAP.md` |
 
 Milestone counts (denominator of 28 preserved; each measure is separate):
 
@@ -31,8 +31,8 @@ Milestone counts (denominator of 28 preserved; each measure is separate):
 | Engineering phases delivered | original **16 / 16**, expanded **17 / 24**, long-term **17 / 28** |
 | Conditionally accepted for engineering progression | **1 / 28** (Phase 18, with unresolved requirements) |
 | Reviewed and merged | **0 / 28** (17 pull requests open) |
-| R1 baseline formally accepted | **No** (W11) |
+| Baseline decision before Phase 20 | **Recorded 2026-12-18**: conditional engineering baseline `ac7b82e` for Phase 20 research engineering only (W11 pending owner confirmation; not R1 release acceptance) |
 | Clinical approvals | **0** |
 | Deployment | **Not deployed** |
-| Weakness remediation | **0 / 12 closed** (`docs/quality/WEAKNESS_REMEDIATION_REGISTER.md`) |
+| Weakness remediation | **0 / 12 closed** (W11 remediated pending verification, W12 in progress; `docs/quality/WEAKNESS_REMEDIATION_REGISTER.md`) |
 

@@ -17,9 +17,9 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 
 ## Progress
 
-* `open`: 11 of 12
+* `open`: 10 of 12
 * `in_progress`: 1 of 12
-* `remediated_pending_verification`: 0 of 12
+* `remediated_pending_verification`: 1 of 12
 * `closed`: 0 of 12
 
 ## Summary
@@ -36,7 +36,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 | W08 | ChromaDB and orjson dependency advisories | high | Phase 24 | Independent security reviewer; Engineering lead (developer) | open |
 | W09 | No clinically approved medical illustrations | medium | Phase 14; Phase 22 | Qualified clinical reviewers (verified credentials; Phase 14); Engineering lead (developer) | open |
 | W10 | No verified clinical reviewers | critical | Phase 14 | Repository owner; Qualified clinical reviewers (verified credentials; Phase 14) | open |
-| W11 | R1 baseline not formally accepted | high | Gate: before Phase 20 | Repository owner | open |
+| W11 | R1 baseline not formally accepted | high | Gate: before Phase 20 | Repository owner | remediated_pending_verification |
 | W12 | All 17 pull requests remain unmerged | high | Gate: before Phase 20; Phase 25 | Repository owner; Engineering lead (developer) | in_progress |
 
 ## Detail
@@ -258,10 +258,10 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * A dated baseline decision naming the commit is recorded in the repository by or on behalf of the repository owner
   * Phase 20 does not start before that record exists
 * **Verification method:** Presence and content of the recorded decision; roadmap ordering rule checked by tests/assurance/test_weakness_register.py.
-* **Current status:** `open`. Open. Blocks the start of Phase 20.
+* **Current status:** `remediated_pending_verification`. Owner decision recorded 2026-12-18 in docs/quality/R1_BASELINE_DECISION.md: conditional engineering baseline ac7b82e29e3843bc0977bb8a731a07b2fd61ba9f for Phase 20 research engineering only; not R1 release acceptance, deployment, clinical release or merge authorization. Pending verification: owner confirmation of the recorded text.
 * **Residual risk:** Later phases build on an unreviewed baseline.
 * **Related hazards:** HAZ-049
-* **Closure evidence:** none recorded
+* **Closure evidence:** `docs/quality/R1_BASELINE_DECISION.md`
 
 ### W12 — All 17 pull requests remain unmerged
 
@@ -279,7 +279,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Each merge authorized by the owner
   * Phase 25 integration verification passes on the merged main branch
 * **Verification method:** Recorded plan and authorization; CI on the integrated branch; Phase 25 verification report.
-* **Current status:** `in_progress`. Integration plan drafted 2026-12-18 (docs/quality/INTEGRATION_PLAN.md) and awaiting the repository owner's authorization; no pull request merged. Not closable until the plan is authorized, merges are authorized, and Phase 25 integration verification passes.
+* **Current status:** `in_progress`. Integration plan authorized with conditions by the repository owner on 2026-12-18 (docs/quality/INTEGRATION_PLAN.md §9). No merge authorized or performed; stages A-G need separate authorization; branch protection before stage A and the PR #12 CI condition before stage E. Not closable until merges complete and Phase 25 verification passes.
 * **Residual risk:** Long unmerged stacks increase integration and review effort.
 * **Related hazards:** HAZ-049
 * **Closure evidence:** none recorded
