@@ -29,7 +29,7 @@ TECHNICAL_EVIDENCE = {
     "emergency_signposting": ["emergency_independent_v1_baseline.json", "emergency_independent_v2_holdout.json"],
     "knowledge_rag_answers": ["claim_verification_adversarial_holdout_v1_post_change.json",
                               "phase8b_results_summary.json"],
-    "lab_report_extraction": ["lab_challenge_results.json", "lab_photo_probe.json"],
+    "lab_report_extraction": ["lab_challenge_results.json", "lab_photo_probe.json", "phase21_ocr_results.json"],
     "vita_personalization": ["vita_personalization_first_run.json"],
     "vita_conversation_memory": ["vita_personalization_first_run.json"],
     "health_tracking": [],
@@ -108,6 +108,67 @@ def status_levels(s: Session) -> list[dict]:
             "gates_passed": len(passed), "gates_required": len(cap["required_gates"]),
         })
     return out
+
+
+SMALL_COUNT = 5   # operational counts from 1 to 4 are shown as "fewer than 5", never exactly
+
+
+def _cell(n: int) -> dict:
+    return {"count": None, "suppressed": True} if 0 < n < SMALL_COUNT else {"count": n, "suppressed": False}
+
+
+def document_intelligence(s: Session) -> dict:
+    """Phase 21 research view. Two separate blocks that are never combined:
+
+    synthetic    frozen benchmark results from docs/evaluation/phase21_ocr_results.json (generated reports; not
+                 representative of real clinical practice), or not_measured
+    operational  aggregate counts from this deployment's own database: no names, values, file names or ids; counts
+                 below SMALL_COUNT are suppressed. They describe how the pipeline is used, not its accuracy (the
+                 correct answer for a real upload is never known to the system)."""
+    from collections import Counter
+
+    from sqlalchemy import select
+
+    from ..labs.models import LabObservation, LabReport
+
+    bench = _load("phase21_ocr_results.json")
+    synthetic = {"status": "not_measured"} if bench is None else {
+        "status": "measured", "source": "docs/evaluation/phase21_ocr_results.json", "dataset": bench.get("dataset"),
+        "splits": bench.get("splits"), "pipelines": bench.get("summary"), "note": bench.get("note")}
+    classes, routes, failures, statuses = Counter(), Counter(), Counter(), Counter()
+    required = verified = with_evidence = observations = 0
+    for r in s.scalars(select(LabReport)):
+        statuses[r.status] += 1
+        if r.error_code:
+            failures[r.error_code] += 1
+        doc = (r.analysis or {}).get("document") or {}
+        if doc.get("class"):
+            classes[doc["class"]] += 1
+    for o in s.scalars(select(LabObservation)):
+        observations += 1
+        ev = o.evidence or {}
+        if ev:
+            with_evidence += 1
+            routes[ev.get("route") or "unknown"] += 1
+            if ev.get("required_fields"):
+                required += 1
+        if (o.user_values or {}).get("verified_fields"):
+            verified += 1
+    return {
+        "synthetic": synthetic,
+        "operational": {
+            "note": "Aggregate counts from this deployment. They are not accuracy figures, and they are kept apart "
+                    "from the synthetic benchmark.",
+            "small_count_threshold": SMALL_COUNT,
+            "reports_by_status": {k: _cell(v) for k, v in sorted(statuses.items())},
+            "reports_by_document_class": {k: _cell(v) for k, v in sorted(classes.items())},
+            "failures_by_code": {k: _cell(v) for k, v in sorted(failures.items())},
+            "observations": _cell(observations), "observations_with_provenance": _cell(with_evidence),
+            "observations_by_route": {k: _cell(v) for k, v in sorted(routes.items())},
+            "observations_with_mandatory_checks": _cell(required),
+            "observations_with_user_verified_fields": _cell(verified),
+        },
+    }
 
 
 def research_overview() -> dict:

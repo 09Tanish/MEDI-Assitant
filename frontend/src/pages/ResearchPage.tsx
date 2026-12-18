@@ -7,6 +7,7 @@ import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAx
 import { AppShell } from "@/components/shell/AppShell"
 import { EmptyState, ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
 import { EvidenceIntelligence } from "@/components/EvidenceIntelligence"
+import { DocumentIntelligenceResearch } from "@/components/labs/DocumentIntelligenceResearch"
 import { AccessibleChartTable } from "@/components/health/AccessibleChartTable"
 import {
   ClaimsTable, DataTable, EmergencyTable, LabTable, StatusLevelsTable, human, type Dashboard,
@@ -86,7 +87,7 @@ function Research() {
   return (
     <Tabs defaultValue="knowledge" className="gap-4">
       <TabsList className="flex h-auto w-full flex-wrap justify-start group-data-[orientation=horizontal]/tabs:h-auto">
-        {[["knowledge", "Knowledge"], ["intel", "Evidence intelligence"], ["evaluation", "Evaluations"], ["gates", "Release gates"], ["reviews", "Reviews"],
+        {[["knowledge", "Knowledge"], ["intel", "Evidence intelligence"], ["evaluation", "Evaluations"], ["docintel", "Lab documents"], ["gates", "Release gates"], ["reviews", "Reviews"],
           ["security", "Security"], ["evidence", "Evidence files"]].map(([v, l]) =>
           <TabsTrigger key={v} value={v} className="min-h-11 flex-none px-3">{l}</TabsTrigger>)}
       </TabsList>
@@ -139,6 +140,8 @@ function Research() {
           <Section title="Lab extraction" description={`${d.lab_extraction.note ?? ""} ${when(d.lab_extraction.source)}`}><LabTable d={d} /></Section>
         </>}
       </TabsContent>
+
+      <TabsContent value="docintel"><DocumentIntelligenceResearch /></TabsContent>
 
       <TabsContent value="gates" className="flex flex-col gap-6">
         <Section title="Engineering and clinical status" description="Technical verification is engineering evidence. Clinical

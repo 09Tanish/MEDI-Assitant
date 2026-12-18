@@ -1,0 +1,131 @@
+{
+ "machine": {
+  "cpus": 4,
+  "platform": "Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39",
+  "python": "3.13.18"
+ },
+ "config": {
+  "LAB_MAX_IMAGE_PIXELS": 40000000,
+  "LAB_OCR_DPI": 300,
+  "LAB_OCR_TIMEOUT_SECONDS": 60,
+  "LAB_LOW_CONFIDENCE": 0.8,
+  "LAB_MIN_IMAGE_SIDE": 200,
+  "LAB_MAX_PDF_PAGES": 20,
+  "LAB_MAX_UPLOAD_BYTES": 20971520,
+  "LAB_PHOTO_UPLOADS": true,
+  "LAB_PROCESS_DEADLINE_SECONDS": 240,
+  "LAB_OCR_ENGINE": "tesseract_psm4",
+  "LAB_PREPROCESS_SCAN": "scan_otsu",
+  "LAB_PREPROCESS_PHOTO": "photo_otsu"
+ },
+ "sequential": {
+  "native_pdf": {
+   "wall_s": {
+    "n": 12,
+    "median": 0.008,
+    "p95": 0.013,
+    "max": 0.018
+   },
+   "cpu_s": {
+    "n": 12,
+    "median": 0.008,
+    "p95": 0.013,
+    "max": 0.018
+   },
+   "peak_rss_mb": 122.3,
+   "statuses": {
+    "ok": 12
+   }
+  },
+  "scanned_pdf": {
+   "wall_s": {
+    "n": 12,
+    "median": 1.988,
+    "p95": 2.166,
+    "max": 2.244
+   },
+   "cpu_s": {
+    "n": 12,
+    "median": 2.246,
+    "p95": 2.504,
+    "max": 2.52
+   },
+   "peak_rss_mb": 282.7,
+   "statuses": {
+    "ok": 12
+   }
+  },
+  "photo": {
+   "wall_s": {
+    "n": 12,
+    "median": 1.894,
+    "p95": 2.158,
+    "max": 2.201
+   },
+   "cpu_s": {
+    "n": 12,
+    "median": 2.178,
+    "p95": 2.421,
+    "max": 2.492
+   },
+   "peak_rss_mb": 222.7,
+   "statuses": {
+    "image_too_blurry": 1,
+    "ok": 11
+   }
+  },
+  "screenshot_png": {
+   "wall_s": {
+    "n": 9,
+    "median": 1.358,
+    "p95": 1.769,
+    "max": 1.769
+   },
+   "cpu_s": {
+    "n": 9,
+    "median": 1.63,
+    "p95": 1.923,
+    "max": 1.923
+   },
+   "peak_rss_mb": 202.3,
+   "statuses": {
+    "ok": 9
+   }
+  }
+ },
+ "concurrent": {
+  "1": {
+   "documents": 12,
+   "total_s": 23.56,
+   "documents_per_minute": 30.6,
+   "wall_s": {
+    "n": 12,
+    "median": 1.927,
+    "p95": 2.063,
+    "max": 2.092
+   }
+  },
+  "2": {
+   "documents": 12,
+   "total_s": 12.8,
+   "documents_per_minute": 56.2,
+   "wall_s": {
+    "n": 12,
+    "median": 2.013,
+    "p95": 2.309,
+    "max": 2.521
+   }
+  },
+  "4": {
+   "documents": 12,
+   "total_s": 7.31,
+   "documents_per_minute": 98.5,
+   "wall_s": {
+    "n": 12,
+    "median": 2.156,
+    "p95": 2.304,
+    "max": 2.307
+   }
+  }
+ }
+}

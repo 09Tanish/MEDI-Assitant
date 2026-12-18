@@ -120,6 +120,18 @@ def research_overview():
     return jsonify(dashboard.research_overview())
 
 
+@bp.get("/admin/assurance/document-intelligence")
+@roles_required(ROLE_ADMIN)
+def document_intelligence_overview():
+    """Phase 21: synthetic benchmark results and (separately) aggregate operational counts. Administrators only."""
+    user = require_user()
+    s = get_session()
+    out = dashboard.document_intelligence(s)
+    s.rollback()
+    audit.record("assurance.document_intelligence.view", actor_user_id=user.id)
+    return jsonify(out)
+
+
 # ------------------------------------------------------------------ incidents
 @bp.post("/assurance/incidents")
 @login_required

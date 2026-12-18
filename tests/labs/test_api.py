@@ -168,7 +168,7 @@ def test_unreadable_report_is_marked_failed(lab_api):
     resp = upload(lab_api, doc.tobytes(), "letter.pdf")
     assert resp.status_code == 201
     report = resp.get_json()["report"]
-    assert report["status"] == "failed" and report["error_code"] == "no_results_found"
+    assert report["status"] == "failed" and report["error_code"] == "not_a_lab_report"   # Phase 21: more specific
     assert report["error_message"]
     rid = report["id"]
     assert lab_api.post(f"{BASE}/reports/{rid}/confirm", {}).status_code == 409

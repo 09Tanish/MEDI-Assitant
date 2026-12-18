@@ -193,6 +193,25 @@ def method_of(raw_method: dict | None) -> dict:
     return m
 
 
+def lab_method(obs, report) -> dict:
+    """Phase 21 (OCR-11, W15): method, specimen, fasting status and collection time as printed on the report and read
+    by the extractor. Only text that was actually printed is used; anything not printed stays not_recorded. The
+    values are what the report says, not verified clinical facts: `source` records that."""
+    ev = getattr(obs, "evidence", None) or {}
+    an = getattr(report, "analysis", None) or {}
+
+    def printed(d) -> str | None:
+        if isinstance(d, dict) and d.get("text") and str(d.get("source", "")).startswith("extracted"):
+            return str(d["text"])[:120]
+        return None
+    fasting, coll = an.get("fasting"), an.get("collection_time")
+    m = method_of({"assay": printed(ev.get("method")), "specimen": printed(ev.get("specimen")),
+                   "fasting_status": printed(fasting),   # printed once per report, applies to the whole sample
+                   "collection_time": printed(coll)})
+    m["source"] = "extracted_from_report_unverified" if m["recorded_fields"] else None
+    return m
+
+
 def method_compatible(a: dict, b: dict, *, required: tuple[str, ...] = ()) -> dict:
     """For rules that need a verified method: unknown -> `method_unknown`, different -> `method_incompatible`."""
     for k in required:
@@ -272,7 +291,7 @@ def lab_view(obs, report, *, amendments: list[dict] | None = None, revisions: li
         "dates": {"sample": sample, "measurement": None, "report": None,
                   "entry": _iso(obs.created_at), "confirmation": _iso(obs.confirmed_at),
                   "correction": last_correction},
-        "method": method_of(None),
+        "method": lab_method(obs, report),
         "correction_history": [{"sequence": r.get("sequence"), "kind": r.get("kind"), "fields": sorted(
             (r.get("changes") or {}).keys()), "at": r.get("created_at")} for r in corrections
             if r.get("observation_id") in (None, obs.id)] + [

@@ -46,3 +46,12 @@ The data-quality engine never applies these. A converted value is shown or used 
 - IU/L vs U/L: [IU] is an arbitrary WHO unit; U is the enzyme unit (umol/min). Laboratories sometimes print 'IU/L' for enzyme activity, but the registry does not equate them; the catalogue's existing alias is reported as a mapping limitation (docs/data/UNIT_CONVERSION_REGISTRY.md).
 - % vs mmol/mol: UCUM treats both as dimensionless, so a purely dimensional conversion would give 1 % = 10 mmol/mol, which is wrong for HbA1c (NGSP % and IFCC mmol/mol are related by an assay-standardisation equation). Dimensional commensurability is necessary but not sufficient.
 - mEq/L vs mmol/L: Depends on the ion's valence (analyte-specific).
+
+## 4. Method linkage for method-dependent candidates (Phase 21 preparation)
+
+Phase 21 records the assay method, specimen and fasting status only when they are printed on the report (`lab_observations.evidence.method` / `.specimen`, `lab_reports.analysis.fasting`), with the source marked `extracted*` and unverified. No code reads a printed method to choose a LOINC candidate: that link is what this section asks a reviewer to define. Leave the printed-wording column blank rather than guess which wording a laboratory uses.
+
+| Test | Candidate | Method axis as described (unverified) | Printed method wording that means this candidate | Wording that must NOT map | Reviewer | Date |
+|---|---|---|---|---|---|---|
+| LDL cholesterol | 2089-1 | direct measurement |  |  |  |  |
+| LDL cholesterol | 13457-7 | calculated |  |  |  |  |

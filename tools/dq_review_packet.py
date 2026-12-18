@@ -61,6 +61,21 @@ def build() -> str:
     lines += ["", "## 3. Never equivalent (registry rule, not for review)", ""]
     for pair in units.never_equivalent:
         lines.append(f"- {' vs '.join(pair['units'])}: {pair['reason']}")
+    lines += ["", "## 4. Method linkage for method-dependent candidates (Phase 21 preparation)", "",
+              "Phase 21 records the assay method, specimen and fasting status only when they are printed on the "
+              "report (`lab_observations.evidence.method` / `.specimen`, `lab_reports.analysis.fasting`), with the "
+              "source marked `extracted*` and unverified. No code reads a printed method to choose a LOINC candidate: "
+              "that link is what this section asks a reviewer to define. Leave the printed-wording column blank "
+              "rather than guess which wording a laboratory uses.", "",
+              "| Test | Candidate | Method axis as described (unverified) | Printed method wording that means this "
+              "candidate | Wording that must NOT map | Reviewer | Date |", "|---|---|---|---|---|---|---|"]
+    for m in reg["mappings"]:
+        cands = m.get("candidates", [])
+        if len(cands) < 2 and not any(c.get("method") for c in cands):
+            continue
+        for c in cands:
+            lines.append(f"| {m['catalogue_name']} | {c['loinc']} | {(c.get('method') or '-').replace('|', '/')} "
+                         "|  |  |  |  |")
     return "\n".join(lines) + "\n"
 
 

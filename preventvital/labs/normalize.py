@@ -40,6 +40,31 @@ WARNINGS = {
     "conflicting_values": ("The same test appears with different values.", False),
     "duplicate_candidate": ("This result appears more than once.", False),
     "low_confidence": ("The extraction confidence is low; compare with the report.", False),
+    # Phase 21 (docs/architecture/PHASE21_LAB_DOCUMENT_INTELLIGENCE.md)
+    "identity_qualifier_blocked": ("The test name has a word (for example VLDL, non-HDL, urine, random, free or "
+                                   "ratio) that makes it a different test from the closest catalogue test, so it was "
+                                   "not matched.", False),
+    "method_dependent_identity": ("This test depends on the method used (for example direct or calculated LDL). "
+                                  "Check the method printed on the report.", False),
+    "identity_candidate": ("The test name was matched approximately; check it.", False),
+    "ocr_confusable_characters": ("The value contains characters that look like numbers (for example O and 0, "
+                                  "l and 1). It was not changed: type the value exactly as printed.", True),
+    "unreadable_number": ("The value could not be read as a number. Type it exactly as printed.", True),
+    "negative_value": ("The value has a minus sign. Check it against the report.", False),
+    "possible_magnitude_error": ("This value is far outside the laboratory's own printed interval and may be "
+                                 "missing a decimal point. Check it against the report; it was not changed.", False),
+    "qualitative_result": ("This is a text result (for example Nil or Positive). It is kept as printed and is not "
+                           "used for scoring.", False),
+    "engine_disagreement": ("Two text recognition engines read this value differently. Check it against the "
+                            "report.", False),
+    "table_association_uncertain": ("It was not certain which test this value belongs to. Check the row against the "
+                                    "report.", False),
+    "page_patient_mismatch": ("This result is on a page with a different patient name or report number from the "
+                              "first page. Check that it belongs to you; it was set aside until you do.", True),
+    "range_confusable_characters": ("The printed reference interval contains characters that may have been misread "
+                                    "(for example S for 5 or a stray bracket). It was not changed.", False),
+    "needs_verification": ("Part of this result could not be read reliably. Compare the highlighted area with the "
+                           "report, then verify or correct each marked field before confirming.", True),
 }
 REPORT_WARNINGS = {
     "missing_sample_date": ("The sample collection date was not found. Enter it before confirming.", True),
@@ -48,6 +73,23 @@ REPORT_WARNINGS = {
     # Phase 9B. Non-blocking for now; whether it should block confirmation is a pending [CLINICAL] decision.
     "multiple_patient_names": ("Different patient names appear in this file. Check that every page and result "
                                "belongs to you before confirming.", False),
+    # Phase 21 multi-page and image-quality findings (non-blocking; affected results carry their own warnings)
+    "page_patient_mismatch": ("Some pages have a different patient name or report number. Results on those pages "
+                              "were set aside for your review.", False),
+    "multiple_report_ids": ("This file seems to contain more than one report.", False),
+    "multiple_sample_dates": ("Pages in this file show different sample collection dates.", False),
+    "duplicate_pages": ("A page appears more than once in this file.", False),
+    "pages_missing": ("Page numbers suggest that some pages are missing from this file.", False),
+    "pages_out_of_order": ("The pages are not in their printed order.", False),
+    "image_blur": ("The photo looks blurred; values may be misread.", False),
+    "image_low_resolution": ("The text in the image is very small; values may be misread.", False),
+    "image_poor_lighting": ("The photo is dark; values may be misread.", False),
+    "image_shadow": ("Part of the page is in shadow; values may be misread.", False),
+    "image_glare": ("There is a reflection on the page; values may be misread.", False),
+    "image_rotation": ("The page was turned automatically.", False),
+    "image_perspective": ("The page was straightened automatically.", False),
+    "image_cropped": ("Part of the page may be cut off.", False),
+    "image_page_not_found": ("The edges of the page could not be found.", False),
 }
 
 
@@ -87,6 +129,17 @@ def normalize(raw: RawObservation, catalogue: Catalogue | None = None, *, test_o
         mapping = Mapping(test, 1.0, "user") if test else Mapping(None, 0.0, "none")
     else:
         mapping = cat.lookup(raw.printed_name)
+    ident = None
+    if mapping.test is not None and mapping.method != "user":
+        # Phase 21 (OCR-08): a qualifier printed in the name that the catalogue alias lacks (VLDL, non-HDL, urine,
+        # random, free, D3, ratio ...) means a DIFFERENT test: refuse the mapping, keep the printed name.
+        from .docintel.identity import classify as _classify_identity
+        ident = _classify_identity(raw.printed_name, mapping)
+        if ident["class"] == "unsupported":
+            mapping = Mapping(None, 0.0, "none")
+            warnings.append("identity_qualifier_blocked")
+        elif ident["class"] == "method_dependent":
+            warnings.append("method_dependent_identity")
     test = mapping.test
     if not raw.printed_name.strip():
         warnings.append("missing_test_name")
@@ -106,7 +159,13 @@ def normalize(raw: RawObservation, catalogue: Catalogue | None = None, *, test_o
             if ambiguous:
                 warnings.append("ambiguous_decimal")
         except NumberError:
-            warnings.append("invalid_number")
+            from .docintel.values import QUALITATIVE   # lazy: docintel imports this module
+            # Phase 21: a printed text result (Nil, Negative, Trace, 2-4...) of a test outside the catalogue is kept
+            # exactly as printed, never converted to a number and never scored. Every catalogue test is numeric, so
+            # text where a catalogue test's number should be stays a blocking invalid_number (it may be a misread
+            # or a value from the wrong column).
+            qualitative = test is None and QUALITATIVE.match(" ".join(raw.value_text.split()))
+            warnings.append("qualitative_result" if qualitative else "invalid_number")
 
     unit = cat.resolve_unit(raw.unit_text)
     if not raw.unit_text:

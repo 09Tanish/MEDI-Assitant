@@ -117,7 +117,8 @@ repository owner's review**. The stack is linear and every PR reports `mergeable
 | 14–17 | — | Not started (independent clinical research) |
 | 18 | #16 (stacked on #15), #17 (stacked on #16) | **Phase 18A** (#16) and **Phase 18B** (#17) delivered. **Conditionally accepted for engineering progression** by the repository owner's V3.1 instruction (2026-12-18), with unresolved requirements (§4.1). **Not clinically complete**: no new content is clinically reviewed, the coverage targets are not met, and the PRs are not reviewed or merged. Phase 18B is the second work package of Phase 18, not a new milestone. Started on the unmerged Phase 13 head `121300a` under the recorded R1 exception (ordering rule 4 not met; W11) |
 | 20 | #18 (stacked on #17) | **Engineering delivered, awaiting review** (2026-12-18). Health Data Quality Engine: 17 of 18 requirements technically verified on synthetic data; DQ-15 (SNOMED CT) **blocked** by an unverified licence (W07 in progress, not closed). Not clinically validated; LOINC mappings are unverified candidates; started on pinned commit `111ab61` under Decision 5 |
-| 19, 21–25 | — | Not started. Next in sequence: Phase 21, after Phase 20 review |
+| 21 | #19 (stacked on #18) | **Engineering delivered, awaiting review** (2026-12-18). Advanced lab document intelligence: OCR-01..20 traced as REQ-097..116; OCR-04 partially blocked by unreachable engines, OCR-02 restricted (photos refused in production), OCR-16 preparation only; synthetic benchmark only. Started on the unreviewed Phase 20 head under the owner's recorded authorization |
+| 19, 22–25 | — | Not started. Next in sequence: Phase 23, after Phase 21 review |
 
 ### 4.1 Phase 18 unresolved requirements (conditional acceptance)
 
@@ -168,7 +169,7 @@ The full list, with owners, is in `docs/quality/R1_RELEASE_ACCEPTANCE.md` and `d
 |---|---|
 | Gate before Phase 20 | W11 R1 baseline decision (owner); W12 authorized integration plan |
 | 20 Health Data Quality Engine | W07 SNOMED CT licensing verification and terminology interoperability |
-| 21 Advanced lab document intelligence | — |
+| 21 Advanced lab document intelligence | W13 LOINC verification preparation; W15 printed methods (both remain open); new: W21 real photographs, W22 background queue, W23 synthetic-only OCR evidence |
 | 23 Clinical research and cardiovascular methodology | W01 targeted evidence acquisition; W03 evidence investigation of conflicts |
 | 19 Advanced medical AI reliability | W01 coverage-driven retrieval work; W02 semantic verification, query classification, abstention; W04 controlled expansion with comparative evaluation; W05 regional retrieval evaluation |
 | 22 Patient experience and visual analytics | W05 reviewed regional-language integration; W09 governed illustration integration |

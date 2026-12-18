@@ -71,6 +71,14 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-052 | Derived outputs keep using a value after the patient corrected it | vital_score | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-053 | A report uploaded twice is counted twice in history, trends or engine inputs | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-054 | Conflicting values for the same event are averaged or one is picked without the patient | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-055 | An OCR misread (dropped decimal, confusable digit, truncated interval) is shown without a mandatory check | lab_report_extraction | not_estimated | not_estimated | Synthetic benchmark only: holdout rate of wrong values shown without a check is reported with its interval in docs/evaluation/PHASE21_OCR_BENCHMARK.md; real-world rate unknown | open | unassigned |
+| HAZ-056 | A phone photograph is read with many errors | lab_report_extraction | not_estimated | not_estimated | Photos unavailable in production until real-photo acceptance criteria are met (W21) | open | unassigned |
+| HAZ-057 | A value or interval is attached to the wrong row or test | lab_report_extraction | not_estimated | not_estimated | Synthetic layouts only | open | unassigned |
+| HAZ-058 | Pages belonging to another patient are extracted into this patient's record | lab_report_extraction | not_estimated | not_estimated | Name comparison cannot detect a report without a printed name | open | unassigned |
+| HAZ-059 | A unit, reference interval or assay method is inferred rather than read | lab_report_extraction | not_estimated | not_estimated | Printed methods are free text; linking them to LOINC needs reviewer input (W13) | open | unassigned |
+| HAZ-060 | A rendered page or source region is visible to someone other than the owner | lab_report_extraction | not_estimated | not_estimated | Screenshots taken by the user are outside system control | open | unassigned |
+| HAZ-061 | A malformed or oversized document crashes or stalls processing | lab_report_extraction | not_estimated | not_estimated | Inline processing; a background queue is still needed for high volumes (W22) | open | unassigned |
+| HAZ-062 | Lines from a non-laboratory document (invoice, prescription) are offered as laboratory results | lab_report_extraction | not_estimated | not_estimated | Fix verified by tests and dev/validation only; not re-measured on holdout. A non-laboratory line that happens to carry a recognised unit can still be offered for confirmation | open | unassigned |
 
 ## Detail
 
@@ -693,6 +701,95 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Verification: `tests/dataquality/test_api.py::test_conflicting_values_for_the_same_event_are_excluded_until_reviewed`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
+### HAZ-055 — An OCR misread (dropped decimal, confusable digit, truncated interval) is shown without a mandatory check
+
+* Hazardous situation: The patient confirms a wrong value that was not highlighted
+* Harm: Wrong value stored, trended and discussed as if correct
+* Causes: Image noise, low resolution, engine error with high word confidence
+* Capability: `lab_report_extraction`
+* Existing controls:
+  * Required-field rules: low word confidence on value/interval/unit, confusables, magnitude check, OCR-only normalisation findings; confirmation blocked until each is corrected or verified (`preventvital/labs/docintel/confidence.py`)
+  * Every observation still needs patient confirmation; nothing is confirmed automatically (`preventvital/labs/service.py`)
+* Verification: `tests/labs/test_docintel.py::test_confidence_components_and_required_fields`, `tests/labs/test_docintel.py::test_ocr_range_and_unit_confidence_make_fields_mandatory`, `tests/labs/test_phase21_api.py::test_required_field_blocks_confirmation_until_verified`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-056 — A phone photograph is read with many errors
+
+* Hazardous situation: Many values need correction; tired users may verify without comparing
+* Harm: Wrong values confirmed
+* Causes: Blur, glare, perspective, low light
+* Capability: `lab_report_extraction`
+* Existing controls:
+  * Camera photographs refused in production; blur refused before OCR in other environments; quality warnings and retake guidance (`preventvital/config.py`)
+* Verification: `tests/labs/test_docintel.py::test_blurred_photo_is_refused_on_quality`, `docs/design/MOBILE_REPORT_SCANNING.md`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-057 — A value or interval is attached to the wrong row or test
+
+* Hazardous situation: Correct number recorded under the wrong analyte
+* Harm: Misleading trend or readiness
+* Causes: Unruled tables, wrapped names, glued headers
+* Capability: `lab_report_extraction`
+* Existing controls:
+  * Header-column association; any other association or row issue is a mandatory row check; source row highlighted on the page (`preventvital/labs/docintel/layout.py`)
+* Verification: `tests/labs/test_docintel.py::test_header_segmentation_splits_glued_labels`, `tests/labs/test_docintel.py::test_join_words_is_line_aware`, `tests/labs/test_docintel.py::test_colon_line_parser`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-058 — Pages belonging to another patient are extracted into this patient's record
+
+* Hazardous situation: Another person's results stored and trended as the user's
+* Harm: Wrong health record; privacy breach
+* Causes: Combined scans, family reports
+* Capability: `lab_report_extraction`
+* Existing controls:
+  * Pages with a different patient name are quarantined: their rows are mandatory row checks and the user is told; names are compared, not stored (`preventvital/labs/docintel/pages.py`)
+* Verification: `tests/labs/test_docintel.py::test_mixed_patient_page_is_quarantined_without_storing_names`, `tests/labs/test_docintel.py::test_same_patient_pages_are_not_quarantined`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-059 — A unit, reference interval or assay method is inferred rather than read
+
+* Hazardous situation: Values compared across incompatible methods or against an interval the laboratory did not print
+* Harm: Misleading interpretation
+* Causes: Gap filling from catalogue or other reports
+* Capability: `lab_report_extraction`
+* Existing controls:
+  * Only printed text is recorded; absent stays unknown with source not_printed; methods are unverified extractions (`preventvital/labs/docintel/pipeline.py`)
+* Verification: `tests/labs/test_docintel.py::test_range_structure_never_invents_an_interval`, `tests/dataquality/test_phase21_methods.py::test_nothing_printed_stays_not_recorded`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-060 — A rendered page or source region is visible to someone other than the owner
+
+* Hazardous situation: Report image cached or fetched by another user
+* Harm: Privacy breach
+* Causes: Public URLs, caching, missing ownership check
+* Capability: `lab_report_extraction`
+* Existing controls:
+  * Images served only through owner-scoped API, no-store, sandbox CSP, audited; no files written for rendering (`preventvital/labs/api.py`)
+* Verification: `tests/labs/test_phase21_api.py::test_page_and_source_images_are_private_and_audited`, `tests/labs/test_phase21_api.py::test_source_images_are_owner_only`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-061 — A malformed or oversized document crashes or stalls processing
+
+* Hazardous situation: Service unavailable to other users
+* Harm: Loss of availability
+* Causes: Decompression bombs, malformed PDFs, huge pages
+* Capability: `lab_report_extraction`
+* Existing controls:
+  * Size, page and pixel limits; malformed files fail closed; per-call timeouts and a whole-document deadline (`preventvital/labs/docintel/render.py`)
+* Verification: `tests/labs/test_docintel_security.py::test_malformed_pdf_fails_closed`, `tests/labs/test_docintel_security.py::test_truncated_image_fails_closed`, `tests/labs/test_docintel_security.py::test_rendered_preview_size_is_bounded`, `tests/labs/test_docintel.py::test_deadline_is_enforced`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-062 — Lines from a non-laboratory document (invoice, prescription) are offered as laboratory results
+
+* Hazardous situation: A medicine dose or price appears in the review list as a candidate result
+* Harm: A non-laboratory number confirmed and stored as a health measurement
+* Causes: Line-pattern fallback accepting unmapped names without unit or interval (found on the Phase 21 holdout)
+* Capability: `lab_report_extraction`
+* Existing controls:
+  * Unmapped line-pattern rows need a recognised unit or a structurally valid interval; documents with no results are refused as not_a_lab_report; every row still needs patient confirmation (`preventvital/labs/docintel/pipeline.py`)
+* Verification: `tests/labs/test_docintel.py::test_invoice_and_prescription_lines_are_not_results`, `tests/labs/test_docintel.py::test_unmapped_line_with_interval_is_still_kept`, `tests/labs/test_docintel.py::test_letter_is_not_a_lab_report`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
 ## Links to the weakness remediation register (Master Roadmap V3.1)
 
 | Hazard | Weaknesses |
@@ -712,6 +809,12 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-046 | W04, W05 |
 | HAZ-048 | W08 |
 | HAZ-049 | W11, W12 |
+| HAZ-050 | W15 |
+| HAZ-051 | W13, W14 |
+| HAZ-055 | W21, W23 |
+| HAZ-056 | W21 |
+| HAZ-057 | W23 |
+| HAZ-061 | W22 |
 
 See docs/quality/WEAKNESS_REMEDIATION_REGISTER.md.
 

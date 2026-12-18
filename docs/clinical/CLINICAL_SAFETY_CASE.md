@@ -1,4 +1,4 @@
-# Clinical safety case (Phase 9B, draft; updated in Phases 10, 11, 13 and 20)
+# Clinical safety case (Phase 9B, draft; updated in Phases 10, 11, 13, 20 and 21)
 
 Status key: **[VERIFIED]** checked here · **[PROPOSED]** argument not yet supported by evidence · **[PENDING]**
 decision owed · **[UNAVAILABLE]** evidence absent · **[CLINICAL]/[LEGAL]**.
@@ -97,6 +97,14 @@ without a stated basis (`tests/assurance/test_registry.py::test_hazard_severity_
    clinical approval or release gates and never filters emergency or critical notices. Evidence: synthetic
    benchmark only (`docs/evaluation/PHASE20_DATA_QUALITY_EVALUATION.md`). SNOMED CT is blocked (W07). No argument
    or gate in this case is changed.
+14. (Phase 21, 2026-12-18) Laboratory document intelligence adds extraction capability, bounded by controls: every
+   extracted value still requires patient confirmation; OCR findings become mandatory field checks that block
+   confirmation until corrected or explicitly verified (HAZ-055); values, units, intervals and methods are taken
+   only as printed and never corrected or inferred (HAZ-059); pages naming another patient are quarantined
+   (HAZ-058); source images are owner-only and audited (HAZ-060); camera photographs stay refused in production
+   (HAZ-056, W21); non-laboratory lines found offered as results on the holdout were fixed afterwards (HAZ-062).
+   Evidence is a synthetic benchmark only (`docs/evaluation/PHASE21_OCR_BENCHMARK.md`, W23); the
+   real-world misread rate is unknown. No argument or gate in this case is changed.
 
 ## 5. Conclusion today
 

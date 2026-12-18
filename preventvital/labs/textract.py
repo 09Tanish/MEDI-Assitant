@@ -12,6 +12,7 @@ horizontal gaps become two spaces so columns stay distinguishable.
 from __future__ import annotations
 
 import io
+import os
 import shutil
 from dataclasses import dataclass, field
 
@@ -19,6 +20,8 @@ import pymupdf
 from PIL import Image, ImageOps
 
 from .files import open_image
+
+os.environ.setdefault("OMP_THREAD_LIMIT", "1")   # see docintel/engines.py: one OCR thread per process
 
 NATIVE_CONFIDENCE = 0.97
 MIN_TEXT_CHARS = 25          # fewer non-space characters than this on a page = treat as scanned

@@ -53,6 +53,12 @@ FAILURE_MESSAGES = {
     "text_unrecoverable": "No readable text could be recovered. Try a clearer scan or the original PDF.",
     "no_results_found": "Text was read, but no test results could be identified. You can delete this report.",
     "extraction_error": "The report could not be processed.",
+    # Phase 21
+    "image_too_blurry": "The photo is too blurred to read reliably. Hold the phone still, tap to focus and take it "
+                        "again, or upload the original PDF.",
+    "not_a_document_image": "This image does not look like a photo or scan of a report page.",
+    "not_a_lab_report": "This document does not look like a laboratory report. You can delete it.",
+    "processing_timeout": "Reading the report took too long. Try a clearer or smaller file.",
 }
 CORRECTABLE = ("test_id", "printed_name", "value", "unit", "reference_range")
 _RAW_FIELD = {"printed_name": "printed_name", "value": "value_text", "unit": "unit_text",
@@ -141,32 +147,78 @@ def _report_warning_codes(report: LabReport) -> list[str]:
         "lab_name": meta.get("lab_name"), "patient_name": meta.get("patient_name"),
         "sample_date": date.fromisoformat(meta["sample_date"]) if meta.get("sample_date") else None,
         "sample_date_assumed_day_first": bool(meta.get("sample_date_assumed_day_first"))})
-    return report_warnings(parsed)
+    codes = report_warnings(parsed)
+    # Phase 21: document-level findings (pages, image quality) come from the extraction and are kept on every refresh
+    for code in (report.analysis or {}).get("report_warnings") or []:
+        if code in REPORT_WARNINGS and code not in codes:
+            codes.append(code)
+    return codes
+
+
+# Phase 21: which correction field settles which uncertain field of the extraction evidence
+_FIELD_OF_CORRECTION = {"value": "value", "unit": "unit", "reference_range": "reference_range",
+                        "printed_name": "test", "test_id": "test"}
+
+
+def settled_fields(obs: LabObservation) -> set[str]:
+    """Fields the user has corrected or explicitly verified against the source region."""
+    user = obs.user_values or {}
+    done = {_FIELD_OF_CORRECTION[f] for f in user if f in _FIELD_OF_CORRECTION}
+    return done | set(user.get("verified_fields") or [])
+
+
+def open_uncertain_fields(obs: LabObservation) -> list[str]:
+    """Highlighted fields not yet corrected or verified (display only)."""
+    ev = obs.evidence or {}
+    return sorted(set(ev.get("uncertain_fields") or []) - settled_fields(obs))
+
+
+def open_required_fields(obs: LabObservation) -> list[str]:
+    """Fields that must still be corrected or verified before the report can be confirmed."""
+    ev = obs.evidence or {}
+    return sorted(set(ev.get("required_fields") or []) - settled_fields(obs))
 
 
 def _effective_result(obs: LabObservation, cfg: dict) -> ObservationResult:
-    """Normalise the raw observation with the user's corrections applied on top (raw itself is untouched)."""
+    """Normalise the raw observation with the user's corrections applied on top (raw itself is untouched).
+
+    Extraction-time findings that normalisation cannot recompute from the raw text (OCR confusables, engine
+    disagreement, table association, page quarantine) are kept in `evidence.field_warnings` and re-applied here
+    until the user corrects or explicitly verifies the field they concern. Any uncertain field that is still open
+    adds the blocking `needs_verification` warning (OCR-12: confidence never bypasses confirmation)."""
     raw = dict(obs.raw)
     user = obs.user_values or {}
     for field, raw_field in _RAW_FIELD.items():
         if field in user:
             raw[raw_field] = user[field]
-    if user:
+    if any(f in user for f in _RAW_FIELD) or "test_id" in user or user.get("verified_fields"):
         raw["line_confidence"] = 1.0  # the user has checked this row against the report
     override = None
     if "test_id" in user:  # a user choice; None means "not a catalogue test" (kept, never scored)
         override = user["test_id"] or "__unmapped__"
-    return normalize(RawObservation.model_validate(raw), test_override=override,
-                     low_confidence=cfg["LAB_LOW_CONFIDENCE"])
+    result = normalize(RawObservation.model_validate(raw), test_override=override,
+                       low_confidence=cfg["LAB_LOW_CONFIDENCE"])
+    ev = obs.evidence or {}
+    if ev:
+        settled = settled_fields(obs)
+        extra = [code for code, field in (ev.get("field_warnings") or {}).items()
+                 if field not in settled and code not in result.warnings]
+        if open_required_fields(obs):
+            extra.append("needs_verification")
+        if extra:
+            result = ObservationResult(raw=result.raw, normalized=result.normalized,
+                                       warnings=list(result.warnings) + extra, confidence=result.confidence)
+    return result
 
 
 def refresh_report(report: LabReport, cfg: dict) -> None:
     """Recompute warnings for every observation (with corrections) and for the report."""
     active = [o for o in report.observations if o.status != "rejected"]
-    results = {o.id: _effective_result(o, cfg) for o in active}
-    cross_check(list(results.values()))
-    for o in active:
-        r = results[o.id]
+    # Paired by position, not keyed by id: observations created during processing have no id until the session
+    # flushes, and keying by id made every new row share one result (Phase 21 finding).
+    results = [_effective_result(o, cfg) for o in active]
+    cross_check(results)
+    for o, r in zip(active, results, strict=True):
         o.warnings, o.confidence = r.warnings, r.confidence
     report.warnings = _report_warning_codes(report)
 
@@ -183,6 +235,28 @@ def observation_json(obs: LabObservation, cfg: dict) -> dict:
         "warnings": _warnings_json(obs.warnings or []),
         "blocking_warnings": blocking(obs.warnings or []),
         "confidence": obs.confidence, "scorable": obs.scorable,
+        "provenance": provenance_json(obs),
+    }
+
+
+def provenance_json(obs: LabObservation) -> dict | None:
+    """Where the observation came from, for highlighting the source region. No image data, no URLs."""
+    ev = obs.evidence
+    if not ev:
+        return None
+    cells = {k: {"text": v.get("text"), "bbox": v.get("bbox")} for k, v in (ev.get("cells") or {}).items()}
+    return {
+        "page": ev.get("page"), "bbox": ev.get("bbox"), "coordinate_space": ev.get("coordinate_space"),
+        "page_size": ev.get("page_size"), "cells": cells, "route": ev.get("route"), "engine": ev.get("engine"),
+        "association": ev.get("association"), "identity": ev.get("identity"),
+        "range_structure": ev.get("range_structure"), "method": ev.get("method"), "specimen": ev.get("specimen"),
+        "confidence": {"components": ev.get("components") or {}, "calibrated": bool(ev.get("calibrated"))},
+        "uncertain_fields": ev.get("uncertain_fields") or [],
+        "open_uncertain_fields": open_uncertain_fields(obs),
+        "required_fields": ev.get("required_fields") or [],
+        "open_required_fields": open_required_fields(obs),
+        "verified_fields": sorted((obs.user_values or {}).get("verified_fields") or []),
+        "quarantined": bool(ev.get("quarantined")),
     }
 
 
@@ -216,7 +290,29 @@ def report_json(report: LabReport, *, detail: bool = False) -> dict:
         out["warnings"] = _warnings_json(report.warnings or [])
         out["blocking_warnings"] = blocking(report.warnings or [])
         out["stats"] = report.stats
+        out["document"] = document_json(report.analysis)
     return out
+
+
+def document_json(analysis: dict | None) -> dict | None:
+    """Phase 21: what the extraction found out about the document, for the review screen. Fingerprints (keyed
+    hashes of names and report numbers) stay server-side."""
+    if not analysis:
+        return None
+    pages_out = []
+    for num, pg in sorted((analysis.get("pages") or {}).items(), key=lambda kv: int(kv[0])):
+        q = pg.get("quality") or {}
+        pages_out.append({"page": int(num), "route": pg.get("route"), "size": pg.get("size"),
+                          "quality_issues": q.get("issues") or [], "quality_messages": q.get("messages") or [],
+                          "retake_recommended": bool(q.get("retake_recommended")),
+                          "preprocessing": [st.get("step") for st in (pg.get("preprocess") or {}).get("steps", [])
+                                            if st.get("step") != "profile"]})
+    pa = analysis.get("page_analysis") or {}
+    return {"class": (analysis.get("document") or {}).get("class"),
+            "coordinate_space": analysis.get("coordinate_space"), "pages": pages_out,
+            "page_findings": [f for f in pa.get("findings") or [] if isinstance(f, str)],
+            "quarantined_pages": pa.get("quarantined_pages") or [], "fasting": analysis.get("fasting"),
+            "collection_time": analysis.get("collection_time"), "version": analysis.get("version")}
 
 
 # ------------------------------------------------------------------ upload
@@ -294,13 +390,19 @@ def process_report(s: Session, report: LabReport, cfg: dict | None = None) -> La
         return report
     report.metadata_raw = result.metadata.model_dump(mode="json", exclude_none=True)
     report.stats = result.stats
+    report.analysis = getattr(result, "analysis", None)
+    evidence = getattr(result, "evidence", None) or [None] * len(result.observations)
     report.page_count = result.stats.get("pages", report.page_count)
-    for pos, r in enumerate(result.observations):
+    for pos, (r, ev) in enumerate(zip(result.observations, evidence)):
         report.observations.append(LabObservation(
             user_id=report.user_id, position=pos, status="pending", raw=r.raw.model_dump(mode="json"),
             normalized=r.normalized.model_dump(mode="json"), warnings=list(r.warnings), confidence=r.confidence,
-            source_page=r.raw.page, scorable=False))
+            source_page=r.raw.page, scorable=False, evidence=ev))
     report.warnings = list(result.report_warnings)
+    if any(o.evidence for o in report.observations):
+        # Phase 21: derive the stored warnings the same way every later refresh does, so that open uncertain
+        # fields (needs_verification) block confirmation from the start
+        refresh_report(report, cfg)
     report.status, report.error_code = "review_required", None
     job.status, job.stats = "succeeded", result.stats
     s.flush()
@@ -327,7 +429,20 @@ def _next_sequence(s: Session, report_id: str) -> int:
     return (s.scalar(select(func.max(LabRevision.sequence)).where(LabRevision.report_id == report_id)) or 0) + 1
 
 
+def _lock_for_edit(s: Session, report: LabReport, *rows) -> None:
+    """Serialise edits of one report: lock its row, then re-read it and the rows being changed.
+
+    Without this, two requests for the same report (e.g. two quick "Matches report" clicks) could both read the
+    same stored corrections and the later write would silently drop the earlier one, and both could take the same
+    revision sequence (found while testing concurrent corrections on PostgreSQL in Phase 21). SQLite already
+    serialises writers; FOR UPDATE is ignored there."""
+    s.refresh(report, with_for_update=True)
+    for row in rows:
+        s.refresh(row)
+
+
 def correct_observation(s: Session, report: LabReport, obs: LabObservation, data: dict) -> LabObservation:
+    _lock_for_edit(s, report, obs)
     _require_editable(report)
     if obs.status == "rejected":
         raise ApiError(409, "invalid_state", "This result was excluded.")
@@ -342,6 +457,13 @@ def correct_observation(s: Session, report: LabReport, obs: LabObservation, data
     changes = {}
     for f in fields:
         new = getattr(corr, f)
+        if f == "verified_fields":         # additive: a verification is never silently withdrawn
+            old_v = sorted(before.get("verified_fields") or [])
+            new_v = sorted(set(old_v) | set(new or []))
+            if new_v != old_v:
+                after[f] = new_v
+                changes[f] = {"from": old_v, "to": new_v}
+            continue
         if isinstance(new, str):
             new = new.strip() or None
         old = before.get(f, obs.raw.get(_RAW_FIELD.get(f, ""), None) if f != "test_id"
@@ -364,6 +486,7 @@ def correct_observation(s: Session, report: LabReport, obs: LabObservation, data
 
 
 def correct_metadata(s: Session, report: LabReport, data: dict) -> LabReport:
+    _lock_for_edit(s, report)
     _require_editable(report)
     corr = MetadataCorrection.model_validate(data)
     fields = corr.model_fields_set
@@ -408,6 +531,7 @@ def revisions(s: Session, report: LabReport) -> list[dict]:
 
 # ------------------------------------------------------------- confirmation
 def confirm_report(s: Session, report: LabReport, exclude: list[str]) -> LabReport:
+    _lock_for_edit(s, report, *report.observations)   # a correction cannot slip in between check and confirm
     _require_editable(report)
     cfg = _cfg()
     ids = {o.id for o in report.observations}
@@ -501,6 +625,7 @@ def delete_report(s: Session, report: LabReport) -> None:
     s.execute(delete(LabRevision).where(LabRevision.report_id == report.id))
     report.observations.clear()
     report.original_filename = report.metadata_raw = report.metadata_user = report.metadata_confirmed = None
+    report.analysis = None
     report.storage_key = report.content_hmac = None
     report.warnings = report.stats = None
     report.status, report.deleted_at = "deleted", utcnow()

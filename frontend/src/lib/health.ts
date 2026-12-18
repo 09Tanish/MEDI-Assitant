@@ -68,7 +68,30 @@ export interface LabReport {
   page_count?: number | null; content_type?: string
   metadata?: { effective: Record<string, string | number | null>; extracted: unknown; corrections: unknown }
   warnings?: { code: string; message: string; blocking: boolean }[]; blocking_warnings?: string[]
+  document?: DocumentAnalysis | null
 }
+// Phase 21: where a result was read from, and what the patient still has to check
+export type VerifiableField = "value" | "unit" | "reference_range" | "test" | "row"
+export interface Provenance {
+  page: number | null; bbox: number[] | null; coordinate_space: string | null; page_size: number[] | null
+  cells: Record<string, { text: string | null; bbox: number[] | null }>
+  route: string | null; engine: string | null; association: string | null
+  identity: { class: string; reason?: string | null } | null
+  range_structure: { structure: string; usable_for_comparison: boolean } | null
+  method: { text: string | null; source: string } | null; specimen: { text: string | null; source: string } | null
+  confidence: { components: Record<string, number>; calibrated: boolean } | null
+  uncertain_fields: VerifiableField[]; open_uncertain_fields: VerifiableField[]; verified_fields: VerifiableField[]
+  required_fields: VerifiableField[]; open_required_fields: VerifiableField[]
+  quarantined: boolean
+}
+export interface DocumentAnalysis {
+  class: string | null; coordinate_space: string | null
+  pages: { page: number; route: string | null; size: number[] | null; quality_issues: string[]; quality_messages: string[]
+    retake_recommended: boolean; preprocessing: string[] }[]
+  page_findings: string[]; quarantined_pages: number[]
+  fasting: { text: string | null; source: string } | null; collection_time: { text: string | null; source: string } | null
+}
+
 export interface ReviewObservation {
   id: string; status: string; source_page: number; confidence: number
   raw: { printed_name: string; value_text: string | null; unit_text: string | null; reference_range_text: string | null
@@ -77,6 +100,7 @@ export interface ReviewObservation {
   effective: { test_id: string | null; test_name: string | null; value: string | null; unit: string | null
     comparator: string | null; printed_flag: string | null; reference_range: { text: string } | null }
   warnings: { code: string; message: string; blocking: boolean }[]; blocking_warnings: string[]
+  provenance?: Provenance | null
 }
 export interface ConfirmedObservation {
   observation_id: string; report_id: string; test_id: string | null; test_name: string; value: string | null

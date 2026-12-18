@@ -16,8 +16,11 @@ def _by_id():
 
 
 def test_register_has_all_twelve_weaknesses_with_every_field():
+    """The twelve V3.1 weaknesses stay registered; later phases append (Phase 21 added W13-W23) without gaps."""
     ws = _by_id()
-    assert sorted(ws) == [f"W{n:02d}" for n in range(1, 13)]
+    assert {f"W{n:02d}" for n in range(1, 13)} <= set(ws)
+    assert sorted(ws) == [f"W{n:02d}" for n in range(1, len(ws) + 1)]
+    assert len(ws) >= 23
     assert check_traceability.weakness_problems() == []
     for w in ws.values():
         for f in check_traceability.WEAKNESS_FIELDS:

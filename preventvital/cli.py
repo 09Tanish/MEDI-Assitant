@@ -145,8 +145,8 @@ def rotate_encryption() -> int:
 
 
 _LAB_ENCRYPTED = {
-    "LabReport": ("original_filename", "metadata_raw", "metadata_user", "metadata_confirmed"),
-    "LabObservation": ("raw", "normalized", "user_values", "confirmed"),
+    "LabReport": ("original_filename", "metadata_raw", "metadata_user", "metadata_confirmed", "analysis"),
+    "LabObservation": ("raw", "normalized", "user_values", "confirmed", "evidence"),
     "LabRevision": ("changes", "reason"),
 }
 

@@ -1,0 +1,10 @@
+{
+ "benchmark": "evaluation/ocr/manifest_v1.json",
+ "sha256": "9e00bbf5a5918778c932bcda6c0c1c1367eabe7ea43d0ab0a2a5009b0b615328",
+ "generator": "tools/ocr_benchmark.py",
+ "generator_sha256": "17ecbd2abd21b6d7ca247ceb7c53609f7d513caad24ab131a486c68ef060020a",
+ "frozen_at": "2026-12-18",
+ "frozen_before": "any Phase 21 extraction code was written; only the Phase 13-20 pipeline existed",
+ "tuning_policy": "Development and threshold calibration use the dev split only. The validation split is used to check choices. The holdout split is run once, after development is complete, and its results are reported without further changes.",
+ "rule": "tools/evaluate_phase21.py refuses to run if either hash differs."
+}
