@@ -63,3 +63,20 @@ PRs. All 12 weaknesses remain subject to their documented acceptance and verific
 
 Phase 20 work starts from a newly pinned, verified commit: the commit that adds this record, once its CI has
 passed. It must not change the restrictions in §2.
+
+## 6. Extension to Phase 21 (recorded 2026-12-18)
+
+The authorization in §2 was strictly for Phase 20. Before Phase 21 started, the developer asked the repository owner
+whether to extend it. The owner chose **"Extend to Phase 21"** in answer to this question: extend the authorization so
+that Phase 21 research engineering can start from the Phase 20 head `ab00afcb43a4a0ea43663cfe149fa11ecc604b3d` on a new
+branch stacked on PR #18, still with no merges, no deployment and no clinical use.
+
+| Item | Value |
+|---|---|
+| Baseline | `ab00afc` (PR #18 head; 12/12 CI checks passed; open, not merged) |
+| Branch | `feature/preventvital-phase21-document-intelligence` |
+| Purpose | Phase 21 research engineering only |
+| Not authorized | Merges, changes to `main`, deployment, public exposure, clinical use, clinical approvals |
+
+All other restrictions in §2 and decisions in §4 are unchanged. Phase 23 needs a separate decision after Phase 21 is
+reviewed.

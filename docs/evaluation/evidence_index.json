@@ -96,14 +96,24 @@
    "sha256": "874e256ef031867ba14a5d8b08ab0b83df23450d47ec77ab75f95665ca0ad032"
   },
   {
-   "last_committed": null,
+   "last_committed": "2026-12-18",
    "path": "docs/evaluation/phase20_results.json",
    "sha256": "ed029b6cb1bda670b11847f92dd1e3e9f3e18a97ec86b2b2bffa83a20be746ba"
   },
   {
-   "last_committed": null,
+   "last_committed": "2026-12-18",
    "path": "docs/evaluation/phase20_results_run1_prefix.json",
    "sha256": "f839058701ff371576ae24699af47e1ca59cf918b1d6cf57b342ef32cd4d77ff"
+  },
+  {
+   "last_committed": null,
+   "path": "docs/evaluation/phase21_ocr_results.json",
+   "sha256": "383ad599711f1460f78bb205c3465976ec1dad9b396c4b56c69bfb2a3cdec021"
+  },
+  {
+   "last_committed": null,
+   "path": "docs/evaluation/phase21_performance.json",
+   "sha256": "bfc8893ff842bc71e348f7774dd92602f2502980f675ecf69ad54080800e9edc"
   },
   {
    "last_committed": "2026-12-16",

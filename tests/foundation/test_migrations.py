@@ -40,9 +40,17 @@ def _tables(url):
         engine.dispose()
 
 
+def _columns(url, table):
+    engine = create_engine(url)
+    try:
+        return {c["name"] for c in inspect(engine).get_columns(table)}
+    finally:
+        engine.dispose()
+
+
 def _check_upgrade_downgrade_cycle(url):
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0015"
+    assert migrate.current_revision(url) == "0016"
     expected = (FOUNDATION_TABLES | LAB_TABLES | KNOWLEDGE_TABLES | INTERP_TABLES | SCORE_TABLES | RISK_TABLES
                 | PROGRAM_TABLES | EVIDENCE_TABLES | HEALTH_TABLES | ASSURANCE_TABLES | VITA_TABLES
                 | REVIEW_WORKFLOW_TABLES | DATA_QUALITY_TABLES)
@@ -58,6 +66,11 @@ def _check_upgrade_downgrade_cycle(url):
         assert diff == [], f"models and migrations differ: {diff}"
     engine.dispose()
     # Phase 13: every later migration is reversed one step at a time as well
+    migrate.downgrade(url, "0015")
+    assert not ({"analysis"} & _columns(url, "lab_reports")) and not ({"evidence"} & _columns(url, "lab_observations"))
+    assert DATA_QUALITY_TABLES <= _tables(url)
+    migrate.upgrade(url)
+    assert {"analysis"} <= _columns(url, "lab_reports") and {"evidence"} <= _columns(url, "lab_observations")
     migrate.downgrade(url, "0014")
     assert not (DATA_QUALITY_TABLES & _tables(url)) and REVIEW_WORKFLOW_TABLES <= _tables(url) and LAB_TABLES <= \
         _tables(url)
@@ -88,7 +101,7 @@ def _check_upgrade_downgrade_cycle(url):
     assert not (FOUNDATION_TABLES & _tables(url))
     assert {"conversations", "messages"} <= _tables(url)
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0015"
+    assert migrate.current_revision(url) == "0016"
 
 
 def test_fresh_sqlite_upgrade_downgrade(tmp_path):
@@ -105,7 +118,7 @@ def test_legacy_medibot_database_is_preserved(tmp_path):
 
     url = f"sqlite:///{path}"
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0015"
+    assert migrate.current_revision(url) == "0016"
     con = sqlite3.connect(path)
     assert con.execute("SELECT title FROM conversations").fetchall() == [("Saved chat",)]
     assert con.execute("SELECT COUNT(*) FROM messages").fetchone() == (2,)
@@ -127,7 +140,7 @@ def test_migration_is_idempotent(tmp_path):
     url = f"sqlite:///{tmp_path / 'twice.db'}"
     migrate.upgrade(url)
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0015"
+    assert migrate.current_revision(url) == "0016"
 
 
 POSTGRES_URL = os.environ.get("PREVENTVITAL_TEST_POSTGRES_URL")
@@ -174,16 +187,33 @@ def test_upgrade_preserves_existing_records_across_the_latest_migrations(tmp_pat
     app.extensions["preventvital"].db.dispose()
     tables = ("users", "consent_records", "lab_reports", "lab_observations", "audit_events", "auth_sessions")
 
+    # Phase 21 (0016) added lab_reports.analysis and lab_observations.evidence. A downgrade below 0016 removes them
+    # (provenance is lost; every report, value and account is kept); after the upgrade back they are empty.
+    added = {"lab_reports": ("analysis",), "lab_observations": ("evidence",)}
+
     def snapshot():
         engine = create_engine(url)
         with engine.connect() as conn:
-            out = {t: conn.execute(text(f"SELECT * FROM {t} ORDER BY 1")).all() for t in tables}  # nosec B608
+            out = {}
+            for t in tables:
+                rows = conn.execute(text(f"SELECT * FROM {t} ORDER BY 1")).mappings().all()  # nosec B608
+                out[t] = [{k: v for k, v in r.items() if k not in added.get(t, ())} for r in rows]
+        engine.dispose()
+        return out
+
+    def added_values():
+        engine = create_engine(url)
+        with engine.connect() as conn:
+            out = {t: [r[0] for r in conn.execute(text(f"SELECT {c} FROM {t}"))]  # nosec B608
+                   for t, (c,) in added.items()}
         engine.dispose()
         return out
 
     before = snapshot()
     assert before["lab_observations"] and before["users"]
+    assert any(v is not None for v in added_values()["lab_observations"])   # provenance was recorded
     migrate.downgrade(url, "0009")       # the state of a Phase 8B-era installation
     assert snapshot() == before
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0015" and snapshot() == before
+    assert migrate.current_revision(url) == "0016" and snapshot() == before
+    assert all(v is None for vs in added_values().values() for v in vs)

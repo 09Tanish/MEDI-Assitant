@@ -1438,6 +1438,215 @@
    "residual_risk": "not_evaluated",
    "status": "open",
    "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-055",
+   "key": "ocr_misread_value_shown_without_check",
+   "hazard": "An OCR misread (dropped decimal, confusable digit, truncated interval) is shown without a mandatory check",
+   "hazardous_situation": "The patient confirms a wrong value that was not highlighted",
+   "harm": "Wrong value stored, trended and discussed as if correct",
+   "causes": "Image noise, low resolution, engine error with high word confidence",
+   "capability": "lab_report_extraction",
+   "existing_controls": [
+    {
+     "control": "Required-field rules: low word confidence on value/interval/unit, confusables, magnitude check, OCR-only normalisation findings; confirmation blocked until each is corrected or verified",
+     "ref": "preventvital/labs/docintel/confidence.py"
+    },
+    {
+     "control": "Every observation still needs patient confirmation; nothing is confirmed automatically",
+     "ref": "preventvital/labs/service.py"
+    }
+   ],
+   "verification": [
+    "tests/labs/test_docintel.py::test_confidence_components_and_required_fields",
+    "tests/labs/test_docintel.py::test_ocr_range_and_unit_confidence_make_fields_mandatory",
+    "tests/labs/test_phase21_api.py::test_required_field_blocks_confirmation_until_verified"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Synthetic benchmark only: holdout rate of wrong values shown without a check is reported with its interval in docs/evaluation/PHASE21_OCR_BENCHMARK.md; real-world rate unknown",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-056",
+   "key": "photo_extraction_degraded",
+   "hazard": "A phone photograph is read with many errors",
+   "hazardous_situation": "Many values need correction; tired users may verify without comparing",
+   "harm": "Wrong values confirmed",
+   "causes": "Blur, glare, perspective, low light",
+   "capability": "lab_report_extraction",
+   "existing_controls": [
+    {
+     "control": "Camera photographs refused in production; blur refused before OCR in other environments; quality warnings and retake guidance",
+     "ref": "preventvital/config.py"
+    }
+   ],
+   "verification": [
+    "tests/labs/test_docintel.py::test_blurred_photo_is_refused_on_quality",
+    "docs/design/MOBILE_REPORT_SCANNING.md"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Photos unavailable in production until real-photo acceptance criteria are met (W21)",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-057",
+   "key": "value_attached_to_wrong_test",
+   "hazard": "A value or interval is attached to the wrong row or test",
+   "hazardous_situation": "Correct number recorded under the wrong analyte",
+   "harm": "Misleading trend or readiness",
+   "causes": "Unruled tables, wrapped names, glued headers",
+   "capability": "lab_report_extraction",
+   "existing_controls": [
+    {
+     "control": "Header-column association; any other association or row issue is a mandatory row check; source row highlighted on the page",
+     "ref": "preventvital/labs/docintel/layout.py"
+    }
+   ],
+   "verification": [
+    "tests/labs/test_docintel.py::test_header_segmentation_splits_glued_labels",
+    "tests/labs/test_docintel.py::test_join_words_is_line_aware",
+    "tests/labs/test_docintel.py::test_colon_line_parser"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Synthetic layouts only",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-058",
+   "key": "other_patient_pages_included",
+   "hazard": "Pages belonging to another patient are extracted into this patient's record",
+   "hazardous_situation": "Another person's results stored and trended as the user's",
+   "harm": "Wrong health record; privacy breach",
+   "causes": "Combined scans, family reports",
+   "capability": "lab_report_extraction",
+   "existing_controls": [
+    {
+     "control": "Pages with a different patient name are quarantined: their rows are mandatory row checks and the user is told; names are compared, not stored",
+     "ref": "preventvital/labs/docintel/pages.py"
+    }
+   ],
+   "verification": [
+    "tests/labs/test_docintel.py::test_mixed_patient_page_is_quarantined_without_storing_names",
+    "tests/labs/test_docintel.py::test_same_patient_pages_are_not_quarantined"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Name comparison cannot detect a report without a printed name",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-059",
+   "key": "method_unit_or_interval_invented",
+   "hazard": "A unit, reference interval or assay method is inferred rather than read",
+   "hazardous_situation": "Values compared across incompatible methods or against an interval the laboratory did not print",
+   "harm": "Misleading interpretation",
+   "causes": "Gap filling from catalogue or other reports",
+   "capability": "lab_report_extraction",
+   "existing_controls": [
+    {
+     "control": "Only printed text is recorded; absent stays unknown with source not_printed; methods are unverified extractions",
+     "ref": "preventvital/labs/docintel/pipeline.py"
+    }
+   ],
+   "verification": [
+    "tests/labs/test_docintel.py::test_range_structure_never_invents_an_interval",
+    "tests/dataquality/test_phase21_methods.py::test_nothing_printed_stays_not_recorded"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Printed methods are free text; linking them to LOINC needs reviewer input (W13)",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-060",
+   "key": "source_image_exposed",
+   "hazard": "A rendered page or source region is visible to someone other than the owner",
+   "hazardous_situation": "Report image cached or fetched by another user",
+   "harm": "Privacy breach",
+   "causes": "Public URLs, caching, missing ownership check",
+   "capability": "lab_report_extraction",
+   "existing_controls": [
+    {
+     "control": "Images served only through owner-scoped API, no-store, sandbox CSP, audited; no files written for rendering",
+     "ref": "preventvital/labs/api.py"
+    }
+   ],
+   "verification": [
+    "tests/labs/test_phase21_api.py::test_page_and_source_images_are_private_and_audited",
+    "tests/labs/test_phase21_api.py::test_source_images_are_owner_only"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Screenshots taken by the user are outside system control",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-061",
+   "key": "hostile_document_exhausts_resources",
+   "hazard": "A malformed or oversized document crashes or stalls processing",
+   "hazardous_situation": "Service unavailable to other users",
+   "harm": "Loss of availability",
+   "causes": "Decompression bombs, malformed PDFs, huge pages",
+   "capability": "lab_report_extraction",
+   "existing_controls": [
+    {
+     "control": "Size, page and pixel limits; malformed files fail closed; per-call timeouts and a whole-document deadline",
+     "ref": "preventvital/labs/docintel/render.py"
+    }
+   ],
+   "verification": [
+    "tests/labs/test_docintel_security.py::test_malformed_pdf_fails_closed",
+    "tests/labs/test_docintel_security.py::test_truncated_image_fails_closed",
+    "tests/labs/test_docintel_security.py::test_rendered_preview_size_is_bounded",
+    "tests/labs/test_docintel.py::test_deadline_is_enforced"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Inline processing; a background queue is still needed for high volumes (W22)",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-062",
+   "key": "non_laboratory_lines_offered_as_results",
+   "hazard": "Lines from a non-laboratory document (invoice, prescription) are offered as laboratory results",
+   "hazardous_situation": "A medicine dose or price appears in the review list as a candidate result",
+   "harm": "A non-laboratory number confirmed and stored as a health measurement",
+   "causes": "Line-pattern fallback accepting unmapped names without unit or interval (found on the Phase 21 holdout)",
+   "capability": "lab_report_extraction",
+   "existing_controls": [
+    {
+     "control": "Unmapped line-pattern rows need a recognised unit or a structurally valid interval; documents with no results are refused as not_a_lab_report; every row still needs patient confirmation",
+     "ref": "preventvital/labs/docintel/pipeline.py"
+    }
+   ],
+   "verification": [
+    "tests/labs/test_docintel.py::test_invoice_and_prescription_lines_are_not_results",
+    "tests/labs/test_docintel.py::test_unmapped_line_with_interval_is_still_kept",
+    "tests/labs/test_docintel.py::test_letter_is_not_a_lab_report"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Fix verified by tests and dev/validation only; not re-measured on holdout. A non-laboratory line that happens to carry a recognised unit can still be offered for confirmation",
+   "status": "open",
+   "owner": "unassigned"
   }
  ]
 }

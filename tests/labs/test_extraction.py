@@ -135,13 +135,16 @@ def test_blank_pdf_is_an_explicit_failure():
     assert exc.value.code == "text_unrecoverable"
 
 
-def test_text_without_results_is_an_explicit_failure():
+@pytest.mark.parametrize("extractor,code", [("docintel", "not_a_lab_report"), ("legacy", "no_results_found")])
+def test_text_without_results_is_an_explicit_failure(extractor, code):
+    # Phase 21: the document-intelligence extractor tells a letter (no result table at all) apart from a lab report
+    # whose results could not be read ("no_results_found"); the legacy extractor keeps its single code.
     doc = pymupdf.open()
     page = doc.new_page()
     page.insert_text((50, 80), "This synthetic page contains a letter and no laboratory results at all.")
     with pytest.raises(ExtractionFailed) as exc:
-        run_extraction(doc.tobytes(), "pdf", CFG)
-    assert exc.value.code == "no_results_found"
+        run_extraction(doc.tobytes(), "pdf", {**CFG, "LAB_EXTRACTOR": extractor})
+    assert exc.value.code == code
 
 
 # --------------------------------------------------------- edge cases & rules

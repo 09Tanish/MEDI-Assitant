@@ -1,0 +1,148 @@
+"""
+Local OCR engine adapters (OCR-04). No engine sends data anywhere: both run on this machine.
+
+Every engine returns `Word`s with boxes in the coordinate space of the image it was given; the caller maps them back
+to the original document (preprocess.Transform). Raw engine confidences are kept as reported (0..1) and are NOT
+treated as probabilities of medical correctness (see confidence.py).
+
+  tesseract   Tesseract 5 via pytesseract (Apache-2.0). Runs as a separate process with a timeout.
+  rapidocr    RapidOCR 1.2.x (Apache-2.0) running PaddleOCR PP-OCRv3 detection/recognition models (Apache-2.0)
+              exported to ONNX and bundled in the wheel; runs in-process with onnxruntime (MIT). Optional.
+"""
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from functools import lru_cache
+
+import numpy as np
+
+# Tesseract starts one OpenMP thread per core. Concurrent extractions then oversubscribe the CPU: measured on 4 cores,
+# two parallel scanned documents took 37 s median instead of 2 s (docs/evaluation/PHASE21_OCR_BENCHMARK.md §7).
+# One thread per OCR process gives identical output; an operator's own OMP_THREAD_LIMIT is respected.
+os.environ.setdefault("OMP_THREAD_LIMIT", "1")
+
+
+class OCRTimeout(RuntimeError):
+    pass
+
+
+@dataclass(frozen=True)
+class Word:
+    text: str
+    x0: float
+    y0: float
+    x1: float
+    y1: float
+    conf: float                 # engine-reported 0..1 (not calibrated)
+    line_key: tuple = ()        # engine's own line grouping, when it has one
+    # Box in ORIGINAL document coordinates when x0..y1 are layout coordinates of a preprocessed (deskewed,
+    # flattened) image. Layout runs in the corrected space; provenance is always reported in the original.
+    orig: tuple | None = None
+
+
+def tesseract_available() -> bool:
+    # one source of truth with the legacy extractor (and the tests that simulate a missing binary)
+    from .. import textract
+    return textract.tesseract_available()
+
+
+@lru_cache(maxsize=1)
+def tesseract_version() -> str:
+    try:
+        import pytesseract
+        return f"tesseract-{pytesseract.get_tesseract_version()}"
+    except Exception:  # noqa: BLE001
+        return "tesseract-unknown"
+
+
+def tesseract_words(gray: np.ndarray, timeout: int, psm: int = 6) -> list[Word]:
+    import pytesseract
+    from PIL import Image
+    try:
+        d = pytesseract.image_to_data(Image.fromarray(gray), lang="eng", config=f"--psm {psm}",
+                                      output_type=pytesseract.Output.DICT, timeout=timeout)
+    except RuntimeError as exc:  # pytesseract raises RuntimeError on timeout
+        raise OCRTimeout("ocr_timeout") from exc
+    out = []
+    for i, t in enumerate(d["text"]):
+        c = float(d["conf"][i])
+        if not t.strip() or c < 0:
+            continue
+        x, y, w, h = d["left"][i], d["top"][i], d["width"][i], d["height"][i]
+        out.append(Word(t, x, y, x + w, y + h, round(c / 100, 3), (d["block_num"][i], d["par_num"][i],
+                                                                   d["line_num"][i])))
+    return out
+
+
+def tesseract_orientation(gray: np.ndarray, timeout: int) -> tuple[int, float] | None:
+    """Tesseract OSD: (degrees the image must be rotated clockwise to be upright, confidence), or None."""
+    import pytesseract
+    from PIL import Image
+    try:
+        osd = pytesseract.image_to_osd(Image.fromarray(gray), output_type=pytesseract.Output.DICT, timeout=timeout)
+        return int(osd.get("rotate", 0)), float(osd.get("orientation_conf", 0.0))
+    except Exception:  # noqa: BLE001 - OSD fails on pages with little text; orientation then stays unknown
+        return None
+
+
+@lru_cache(maxsize=1)
+def _rapid():
+    from rapidocr_onnxruntime import RapidOCR
+    return RapidOCR()
+
+
+def rapidocr_available() -> bool:
+    try:
+        import rapidocr_onnxruntime  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
+@lru_cache(maxsize=1)
+def rapidocr_version() -> str:
+    try:
+        from importlib.metadata import version
+        return f"rapidocr_onnxruntime-{version('rapidocr_onnxruntime')}+PP-OCRv3"
+    except Exception:  # noqa: BLE001
+        return "rapidocr-unknown"
+
+
+def rapidocr_words(gray: np.ndarray) -> list[Word]:
+    """RapidOCR returns text LINES with a quadrilateral; words are apportioned by character position."""
+    import cv2
+    img = cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR) if gray.ndim == 2 else gray
+    result, _ = _rapid()(img)
+    out = []
+    for k, (quad, text, score) in enumerate(result or []):
+        q = np.array(quad, dtype=float)
+        x0, y0, x1, y1 = q[:, 0].min(), q[:, 1].min(), q[:, 0].max(), q[:, 1].max()
+        text = str(text)
+        n = max(len(text), 1)
+        pos = 0
+        for tok in text.split(" "):
+            if tok:
+                a = x0 + (x1 - x0) * pos / n
+                b = x0 + (x1 - x0) * (pos + len(tok)) / n
+                out.append(Word(tok, a, y0, b, y1, round(float(score), 3), (k,)))
+            pos += len(tok) + 1
+    return out
+
+
+ENGINES = {"tesseract": (tesseract_available, tesseract_version),
+           "rapidocr": (rapidocr_available, rapidocr_version)}
+
+
+def run(engine: str, gray: np.ndarray, timeout: int) -> list[Word]:
+    if engine == "tesseract":
+        return tesseract_words(gray, timeout)
+    if engine == "tesseract_psm4":
+        return tesseract_words(gray, timeout, psm=4)
+    if engine == "rapidocr":
+        return rapidocr_words(gray)
+    raise ValueError(f"unknown OCR engine {engine}")
+
+
+def version_of(engine: str) -> str:
+    return rapidocr_version() if engine == "rapidocr" else tesseract_version()

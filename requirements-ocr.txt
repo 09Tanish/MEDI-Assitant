@@ -1,0 +1,11 @@
+# Phase 21 optional OCR engine (LAB_OCR_ENGINE=rapidocr or LAB_OCR_CROSSCHECK=rapidocr). Local ONNX inference; the
+# PP-OCRv3 detection/recognition/classification models ship inside the wheel (Apache-2.0). Nothing is downloaded at
+# run time. Peak memory with this engine was about 2 GB on the benchmark machine
+# (docs/research/OCR_TECHNOLOGY_COMPARISON.md).
+# Installed with --no-deps in development to avoid pulling a second OpenCV build; list its runtime deps explicitly:
+rapidocr_onnxruntime==1.2.3
+onnxruntime>=1.17
+pyclipper>=1.3
+shapely>=2.0
+PyYAML>=6.0
+six>=1.16

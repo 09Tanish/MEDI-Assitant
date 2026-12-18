@@ -16,6 +16,10 @@ pytesseract>=0.3.10        # OCR wrapper; needs the tesseract-ocr system package
 Pillow>=10.3               # image decoding with decompression-bomb limits
 pillow-heif>=0.18          # HEIC/HEIF photos (iPhone)
 pydantic>=2.6              # strict schemas for raw / normalised / confirmed lab results
+# Phase 21: document intelligence (local only). Apache-2.0; the wheel bundles third-party libraries (incl. FFmpeg,
+# LGPL) listed in its LICENSE-3RD-PARTY.txt [LEGAL]. Optional second engine: requirements-ocr.txt
+opencv-python-headless>=4.9
+numpy>=1.26
 
 # PR 3: medical knowledge retrieval (RAG). Local vector store; no external services.
 chromadb>=1.0,<2           # persistent (or client/server) vector index. Apache-2.0

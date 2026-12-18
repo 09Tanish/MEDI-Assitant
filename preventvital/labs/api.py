@@ -152,6 +152,61 @@ def report_file(report_id):
     return resp
 
 
+def _image_response(png: bytes, extra: dict | None = None):
+    resp = send_file(io.BytesIO(png), mimetype="image/png")
+    resp.headers["Cache-Control"] = "no-store"
+    resp.headers["Content-Security-Policy"] = "default-src 'none'; sandbox"
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    resp.headers["Content-Disposition"] = "inline"
+    for k, v in (extra or {}).items():
+        resp.headers[k] = v
+    return resp
+
+
+def _stored_original(report: LabReport) -> bytes:
+    if not report.storage_key:
+        raise ApiError(404, "not_found", "The original file is no longer stored.")
+    return service.file_store().get(report.storage_key)
+
+
+@bp.get("/labs/reports/<report_id>/pages/<int:page>/image")
+@login_required
+def report_page_image(report_id, page):
+    """Phase 21 (OCR-13): the owner's own page, rendered from the encrypted original for side-by-side review."""
+    from .docintel.render import RenderError, page_png
+    user = _consented_user()
+    rate_limit("lab_source_view", user.id)
+    report = _report(report_id)
+    try:
+        png, info = page_png(_stored_original(report), report.file_kind, page, _cfg())
+    except RenderError as exc:
+        raise ApiError(404, "not_found", "That page is not available.") from exc
+    audit.record("lab.report.page_view", actor_user_id=user.id, target_type="lab_report", target_id=report.id,
+                 details={"page": page})
+    return _image_response(png, {"X-Render-Scale": str(info["scale"])})
+
+
+@bp.get("/labs/reports/<report_id>/observations/<obs_id>/source")
+@login_required
+def observation_source_region(report_id, obs_id):
+    """Phase 21 (OCR-13): a crop of the original around the region this observation was read from."""
+    from .docintel.render import RenderError, region_png
+    user = _consented_user()
+    rate_limit("lab_source_view", user.id)
+    report = _report(report_id)
+    obs = _observation(report, obs_id)
+    ev = obs.evidence or {}
+    if not ev.get("bbox") or not ev.get("page"):
+        raise ApiError(404, "not_found", "No source region was recorded for this result.")
+    try:
+        png = region_png(_stored_original(report), report.file_kind, int(ev["page"]), ev["bbox"], _cfg())
+    except RenderError as exc:
+        raise ApiError(404, "not_found", "No source region is available for this result.") from exc
+    audit.record("lab.observation.source_view", actor_user_id=user.id, target_type="lab_observation",
+                 target_id=obs.id)
+    return _image_response(png)
+
+
 @bp.get("/labs/reports/<report_id>/observations")
 @login_required
 def report_observations(report_id):
@@ -176,7 +231,7 @@ def report_revisions(report_id):
 @login_required
 def correct_observation(report_id, obs_id):
     _consented_user()
-    data = json_body({"test_id", "printed_name", "value", "unit", "reference_range", "reason"})
+    data = json_body({"test_id", "printed_name", "value", "unit", "reference_range", "reason", "verified_fields"})
     with transaction() as s:
         report = _report(report_id)
         obs = _observation(report, obs_id)

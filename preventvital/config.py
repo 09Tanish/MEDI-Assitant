@@ -49,6 +49,7 @@ class BaseConfig:
         "reset_confirm_ip": (20, 60 * 60),
         "reauth_account": (10, 15 * 60),
         "lab_upload": (20, 60 * 60),
+        "lab_source_view": (600, 60 * 60),       # per user: page previews and source-region crops (Phase 21)
         "knowledge_ask": (30, 60),               # per client IP (anonymous access allowed)
         "knowledge_admin": (60, 60 * 60),        # per administrator
         "clinical_admin": (60, 60 * 60),         # per administrator or clinician
@@ -91,6 +92,14 @@ class BaseConfig:
     # photo uploads are refused unless explicitly enabled for evaluation outside production. PDF and PNG remain.
     LAB_PHOTO_UPLOADS = False
     LAB_PROCESS_INLINE = True                   # extract during the upload request
+    # Phase 21 document intelligence (docs/architecture/PHASE21_LAB_DOCUMENT_INTELLIGENCE.md). Engine and
+    # preprocessing profiles were selected by measurement on the dev split (docs/research/OCR_TECHNOLOGY_COMPARISON.md)
+    LAB_EXTRACTOR = "docintel"                  # docintel | legacy (the pre-Phase-21 extractor, kept for rollback)
+    LAB_OCR_ENGINE = "tesseract_psm4"           # tesseract | tesseract_psm4 | rapidocr  (all local, no network)
+    LAB_OCR_CROSSCHECK: str | None = None       # optional second local engine compared on value cells
+    LAB_PREPROCESS_SCAN = "scan_otsu"
+    LAB_PREPROCESS_PHOTO = "photo_otsu"
+    LAB_PROCESS_DEADLINE_SECONDS = 240          # whole-document wall-clock limit for one extraction
 
     # Medical knowledge retrieval (PR 3). Retrieval/engineering settings only, not clinical values.
     KNOWLEDGE_DIR: str | None = None            # Chroma persistent store; None = knowledge disabled
@@ -252,6 +261,12 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
         cfg["ILLUSTRATION_POLICY"] = os.environ["PREVENTVITAL_ILLUSTRATION_POLICY"].strip()
     if cfg["ILLUSTRATION_POLICY"] not in ("off", "research_labelled"):
         raise ConfigError("PREVENTVITAL_ILLUSTRATION_POLICY must be off or research_labelled")
+    for key in ("LAB_EXTRACTOR", "LAB_OCR_ENGINE", "LAB_OCR_CROSSCHECK", "LAB_PREPROCESS_SCAN",
+                "LAB_PREPROCESS_PHOTO"):
+        if os.environ.get("PREVENTVITAL_" + key):
+            cfg[key] = os.environ["PREVENTVITAL_" + key].strip() or None
+    if os.environ.get("PREVENTVITAL_LAB_OCR_CROSSCHECK") == "none":
+        cfg["LAB_OCR_CROSSCHECK"] = None
     if os.environ.get("PREVENTVITAL_LAB_PHOTO_UPLOADS") in ("0", "1"):
         cfg["LAB_PHOTO_UPLOADS"] = os.environ["PREVENTVITAL_LAB_PHOTO_UPLOADS"] == "1"
     _knowledge_config(cfg, db_path)
@@ -263,8 +278,26 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
     if cfg["ENV_NAME"] == "production":
         cfg["KNOWLEDGE_ALLOW_UNREVIEWED"] = False   # unreviewed content never reaches production answers
         cfg["LAB_PHOTO_UPLOADS"] = False            # photo extraction is a documented release limitation
+    _validate_lab_extraction(cfg)
     validate_config(cfg)
     return cfg
+
+
+LAB_ENGINES = ("tesseract", "tesseract_psm4", "rapidocr")
+
+
+def _validate_lab_extraction(cfg: dict) -> None:
+    """Every environment: an unknown extractor, engine or profile is a configuration error, never a silent fallback."""
+    from .labs.docintel.preprocess import PROFILES
+    if cfg.get("LAB_EXTRACTOR", "docintel") not in ("docintel", "legacy"):
+        raise ConfigError("PREVENTVITAL_LAB_EXTRACTOR must be docintel or legacy")
+    if cfg.get("LAB_OCR_ENGINE", "tesseract") not in LAB_ENGINES:
+        raise ConfigError("PREVENTVITAL_LAB_OCR_ENGINE must be one of " + ", ".join(LAB_ENGINES))
+    if cfg.get("LAB_OCR_CROSSCHECK") not in (None, *LAB_ENGINES):
+        raise ConfigError("PREVENTVITAL_LAB_OCR_CROSSCHECK must be none or one of " + ", ".join(LAB_ENGINES))
+    for key in ("LAB_PREPROCESS_SCAN", "LAB_PREPROCESS_PHOTO"):
+        if cfg.get(key, "none") not in PROFILES:
+            raise ConfigError(f"PREVENTVITAL_{key} must be one of " + ", ".join(PROFILES))
 
 
 def _knowledge_config(cfg: dict, db_path: str | None) -> None:

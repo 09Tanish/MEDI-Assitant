@@ -73,7 +73,7 @@ class ConfirmedObservation(BaseModel):
     canonical_value: str | None = None
     canonical_unit: str | None = None
     sample_date: date
-    scorable: bool                                    # mapped + numeric + canonical unit; still needs an approved engine
+    scorable: bool                    # mapped + numeric + canonical unit; still needs an approved engine
 
 
 class ReportMetadata(BaseModel):
@@ -98,6 +98,9 @@ class ObservationCorrection(BaseModel):
     unit: str | None = Field(default=None, max_length=40)
     reference_range: str | None = Field(default=None, max_length=120)
     reason: str | None = Field(default=None, max_length=200)
+    # Phase 21: fields the user explicitly checked against the source region and found correct as extracted
+    verified_fields: list[Literal["value", "unit", "reference_range", "test", "row"]] | None = Field(
+        default=None, max_length=5)
 
     @field_validator("printed_name", "value", "unit", "reference_range", "reason")
     @classmethod

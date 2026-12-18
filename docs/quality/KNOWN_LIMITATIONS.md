@@ -121,3 +121,18 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
     two conversion cases still fail on frozen label vocabulary (`docs/evaluation/PHASE20_DATA_QUALITY_EVALUATION.md`).
 43. Duplicate and conflict detection compares confirmed values only; values differing only by report rounding are
     classed as conflicts and left to the patient.
+
+## Phase 21 Laboratory document intelligence
+
+44. OCR accuracy is measured on generated, synthetic reports only (8 layout families); ground truth comes from the
+    generator. Real Indian laboratory reports were not available; no laboratory, layout or device is claimed as
+    supported (W23, `docs/research/INDIAN_LAB_REPORT_FORMATS.md`).
+45. Camera photographs (JPEG, HEIC) remain refused in production; on simulated photos accuracy ranged widely by
+    condition (`docs/design/MOBILE_REPORT_SCANNING.md`, W21).
+46. On OCR pages nearly every value is a mandatory check; verification effort is not reduced, only guided.
+47. Confidence components are engine scores, not calibrated probabilities. Two mandatory-check rules were added
+    after inspecting validation errors, so validation is not independent for them; holdout was run once.
+48. Only Tesseract (default) and RapidOCR (optional) were evaluated; docTR, Surya, the PaddleOCR runtime and OpenCV
+    text models were blocked by network or licence (`docs/research/OCR_TECHNOLOGY_COMPARISON.md`).
+49. Extraction runs inside the upload request; scanned documents take seconds each (W22).
+50. Printed methods are free text and unverified; they are not linked to LOINC codes (W13, W15).

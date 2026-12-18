@@ -17,10 +17,10 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 
 ## Progress
 
-* `open`: 9 of 12
-* `in_progress`: 2 of 12
-* `remediated_pending_verification`: 1 of 12
-* `closed`: 0 of 12
+* `open`: 20 of 23
+* `in_progress`: 2 of 23
+* `remediated_pending_verification`: 1 of 23
+* `closed`: 0 of 23
 
 ## Summary
 
@@ -38,6 +38,17 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 | W10 | No verified clinical reviewers | critical | Phase 14 | Repository owner; Qualified clinical reviewers (verified credentials; Phase 14) | open |
 | W11 | R1 baseline not formally accepted | high | Gate: before Phase 20 | Repository owner | remediated_pending_verification |
 | W12 | All 17 pull requests remain unmerged | high | Gate: before Phase 20; Phase 25 | Repository owner; Engineering lead (developer) | in_progress |
+| W13 | Unverified LOINC candidate mappings | medium | Phase 21; Phase 14 | Clinical biochemist (qualified, named); Engineering lead (developer) | open |
+| W14 | Analyte-specific unit conversions unavailable | medium | Phase 23; Phase 14 | Clinical biochemist (qualified, named); Engineering lead (developer) | open |
+| W15 | Laboratory measurement methods not recorded | medium | Phase 21 | Engineering lead (developer); Clinical laboratory informatics reviewer | open |
+| W16 | No approved clinical freshness requirements | low | Phase 23 | Clinical reviewer (qualified, named) | open |
+| W17 | No independent data-quality benchmark | medium | Phase 25; Phase 14 | Independent evaluator; Engineering lead (developer) | open |
+| W18 | FHIR and ABDM conformance not established | low | Phase 25; Phase 16 | Interoperability engineer; Regulatory reviewer | open |
+| W19 | Two frozen benchmark label mismatches | low | Phase 25 | Independent evaluator | open |
+| W20 | Incomplete authenticated manual accessibility testing | medium | Phase 22; Phase 25 | Accessibility tester; Healthcare UI/UX designer | open |
+| W21 | Photo extraction not validated on real phone photographs | high | Phase 25; Phase 14 | Engineering lead (developer); Clinical research lead; Privacy officer | open |
+| W22 | Document extraction runs inside the upload request | medium | Phase 24; Phase 25 | Engineering lead (developer); Operations engineer | open |
+| W23 | OCR accuracy evidence is synthetic only | high | Phase 14; Phase 25 | Clinical research lead; Engineering lead (developer) | open |
 
 ## Detail
 
@@ -198,7 +209,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Each advisory fixed by upgrade, or accepted in writing by an independent security reviewer with a documented exposure analysis
   * Pre-exposure investigation recorded before any deployment
 * **Verification method:** pip-audit output; tests/foundation/test_phase10_hardening.py::test_chroma_server_mode_is_refused_in_production; security reviewer record.
-* **Current status:** `open`. Assigned in V3.1. Interim control in place: Chroma server mode refused in production, embedded client only. Not deployed, so no external exposure yet.
+* **Current status:** `open`. Assigned in V3.1. Interim control in place: Chroma server mode refused in production, embedded client only. Not deployed, so no external exposure yet. Phase 21 (2026-12-18): no new advisories from added packages (opencv-python-headless, numpy; optional rapidocr/onnxruntime) by pip-audit; PyMuPDF AGPL-3.0 obligation restated in docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md [LEGAL]. Status unchanged.
 * **Residual risk:** Unpatched library code remains in the process; orjson is reachable only through ChromaDB.
 * **Related hazards:** HAZ-048, HAZ-012
 * **Closure evidence:** none recorded
@@ -282,4 +293,222 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 * **Current status:** `in_progress`. Integration plan authorized with conditions by the repository owner on 2026-12-18 (docs/quality/INTEGRATION_PLAN.md §9). No merge authorized or performed; stages A-G need separate authorization; branch protection before stage A and the PR #12 CI condition before stage E. Not closable until merges complete and Phase 25 verification passes.
 * **Residual risk:** Long unmerged stacks increase integration and review effort.
 * **Related hazards:** HAZ-049
+* **Closure evidence:** none recorded
+
+### W13 — Unverified LOINC candidate mappings
+
+* **Original finding:** All 13 analyte mappings in preventvital/dataquality/loinc_mappings.json are candidates; no LOINC release was checked (loinc.org returned 403 to automated access) and no biochemist review exists.
+* **Source evidence:** `preventvital/dataquality/loinc_mappings.json`, `docs/standards/LOINC_REVIEW_WORKSHEET.md`, `tests/dataquality/test_loinc.py`
+* **Severity:** medium
+* **Assigned:**
+  * Phase 21: Verification preparation: per-axis evidence and method linkage
+  * Phase 14: Qualified clinical biochemist review
+* **Responsible roles:** Clinical biochemist (qualified, named); Engineering lead (developer)
+* **Dependencies:** W10
+* **Required implementation:** Check each candidate against a named LOINC release on all six axes; record verifier, date, release and source; keep candidates unverified until then.
+* **Acceptance criteria:**
+  * Every mapping verified_exact has release, verifier, date and source evidence
+  * No code used in exchange or decisions while unverified (test enforced)
+* **Verification method:** Review of loinc_mappings.json evidence fields; tests/dataquality/test_loinc.py.
+* **Current status:** `open`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 21 (2026-12-18): verification preparation done: worksheet section 4 lists method-dependent candidates for reviewer linkage to printed method wording; printed methods are now recorded (unverified). No mapping verified; status unchanged.
+* **Residual risk:** Codes cannot be used for interoperability; local identifiers only.
+* **Related hazards:** HAZ-051
+* **Closure evidence:** none recorded
+
+### W14 — Analyte-specific unit conversions unavailable
+
+* **Original finding:** Conversions that depend on the analyte (glucose, cholesterol, triglycerides, creatinine, HbA1c, vitamin D, B12) are refused by the Phase 20 engine; values in those units are excluded from scoring and trends.
+* **Source evidence:** `preventvital/dataquality/units.py`, `docs/data/UNIT_CONVERSION_REGISTRY.md`, `docs/standards/LOINC_REVIEW_WORKSHEET.md`
+* **Severity:** medium
+* **Assigned:**
+  * Phase 23: Approved conversion set after review
+  * Phase 14: Clinical biochemist verification
+* **Responsible roles:** Clinical biochemist (qualified, named); Engineering lead (developer)
+* **Dependencies:** W10
+* **Required implementation:** Approve each conversion factor with a cited source and reviewer before enabling it in the engine.
+* **Acceptance criteria:**
+  * Each enabled conversion has source, reviewer and date
+  * Unapproved conversions stay refused (test enforced)
+* **Verification method:** Registry review; tests/dataquality/test_units.py.
+* **Current status:** `open`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc.
+* **Residual risk:** Mixed-unit histories stay split; some results not usable for scoring.
+* **Related hazards:** HAZ-051
+* **Closure evidence:** none recorded
+
+### W15 — Laboratory measurement methods not recorded
+
+* **Original finding:** Lab observations enter the Phase 20 model with an empty method (model.py observation builder uses method_of(None)); printed assay methods, specimens and fasting status are not extracted.
+* **Source evidence:** `preventvital/dataquality/model.py`, `preventvital/labs/parser.py`
+* **Severity:** medium
+* **Assigned:**
+  * Phase 21: Extract printed method, specimen and fasting status with provenance
+* **Responsible roles:** Engineering lead (developer); Clinical laboratory informatics reviewer
+* **Dependencies:** none
+* **Required implementation:** Extract explicitly printed method/specimen/fasting/collection time; mark source (extracted, patient-reported, verified); feed Phase 20 method compatibility; keep unknown when absent.
+* **Acceptance criteria:**
+  * Printed methods extracted on the benchmark with measured accuracy
+  * Absent method stays unknown (no inference)
+  * Phase 20 method compatibility receives extracted methods
+* **Verification method:** Phase 21 benchmark method-extraction metric; unit tests.
+* **Current status:** `open`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 21 (2026-12-18): printed method, specimen, fasting and collection time are extracted with source and passed to Phase 20 method compatibility (tests/dataquality/test_phase21_methods.py); method extraction accuracy measured on the synthetic benchmark only (docs/evaluation/PHASE21_OCR_BENCHMARK.md). Closure needs review of that evidence; remains open.
+* **Residual risk:** Method-dependent analytes (e.g. LDL direct vs calculated) remain unknown when not printed.
+* **Related hazards:** HAZ-050
+* **Closure evidence:** none recorded
+
+### W16 — No approved clinical freshness requirements
+
+* **Original finding:** No approved 'too old' rule exists; freshness is reported as age only.
+* **Source evidence:** `preventvital/dataquality/model.py`, `docs/data/HEALTH_DATA_QUALITY_MODEL.md`
+* **Severity:** low
+* **Assigned:**
+  * Phase 23: Clinically approved freshness rules per operation
+* **Responsible roles:** Clinical reviewer (qualified, named)
+* **Dependencies:** none
+* **Required implementation:** Define per-analyte, per-operation freshness rules through the clinical rule governance workflow.
+* **Acceptance criteria:**
+  * Approved rule records with reviewer and date
+  * Engine applies only approved rules
+* **Verification method:** Clinical rule register review; tests.
+* **Current status:** `open`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc.
+* **Residual risk:** Old results may feed analytics with an age label only.
+* **Related hazards:** none
+* **Closure evidence:** none recorded
+
+### W17 — No independent data-quality benchmark
+
+* **Original finding:** The Phase 20 benchmark (118 synthetic cases) was written by the implementing session; run 2 followed fixes informed by run 1.
+* **Source evidence:** `evaluation/data_quality/cases_v1.json`, `docs/evaluation/PHASE20_DATA_QUALITY_EVALUATION.md`
+* **Severity:** medium
+* **Assigned:**
+  * Phase 25: Independent held-out benchmark
+  * Phase 14: Clinical validation data
+* **Responsible roles:** Independent evaluator; Engineering lead (developer)
+* **Dependencies:** none
+* **Required implementation:** Commission an independently authored, frozen held-out set; report results without tuning.
+* **Acceptance criteria:**
+  * Held-out set authored by a different person, frozen before running
+  * Results reported with denominators
+* **Verification method:** Benchmark provenance review.
+* **Current status:** `open`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc.
+* **Residual risk:** Engineering correctness only; no clinical validity.
+* **Related hazards:** none
+* **Closure evidence:** none recorded
+
+### W18 — FHIR and ABDM conformance not established
+
+* **Original finding:** The FHIR R4 output is a prototype on synthetic data; the ABDM-shaped variant uses text-only codes and claims no profile conformance.
+* **Source evidence:** `preventvital/dataquality/fhir.py`, `docs/standards/FHIR_INTEROPERABILITY.md`
+* **Severity:** low
+* **Assigned:**
+  * Phase 25: Conformance testing with official validators
+  * Phase 16: Regulatory and ABDM integration assessment
+* **Responsible roles:** Interoperability engineer; Regulatory reviewer
+* **Dependencies:** W07; W13
+* **Required implementation:** Validate against the official FHIR validator and ABDM profiles once terminology (W07, W13) is resolved.
+* **Acceptance criteria:**
+  * Official validator report with zero errors on the target profiles
+  * Recorded ABDM integration decision
+* **Verification method:** Validator output review.
+* **Current status:** `open`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc.
+* **Residual risk:** No external exchange.
+* **Related hazards:** none
+* **Closure evidence:** none recorded
+
+### W19 — Two frozen benchmark label mismatches
+
+* **Original finding:** Phase 20 benchmark cases C06 and C11 fail because the frozen labels (arbitrary_unit, incompatible) differ from the engine's codes (arbitrary_unit_not_convertible, incompatible_dimension); the conversions were correctly refused.
+* **Source evidence:** `docs/evaluation/phase20_results.json`, `docs/evaluation/PHASE20_DATA_QUALITY_EVALUATION.md`
+* **Severity:** low
+* **Assigned:**
+  * Phase 25: Versioned benchmark revision
+* **Responsible roles:** Independent evaluator
+* **Dependencies:** none
+* **Required implementation:** Issue a new benchmark version with reviewed label vocabulary; keep v1 and its results unchanged.
+* **Acceptance criteria:**
+  * cases_v2 with a change log; v1 frozen hash unchanged
+* **Verification method:** Benchmark change log review.
+* **Current status:** `open`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc.
+* **Residual risk:** Two cases reported as failures in v1.
+* **Related hazards:** none
+* **Closure evidence:** none recorded
+
+### W20 — Incomplete authenticated manual accessibility testing
+
+* **Original finding:** Automated axe checks passed, but keyboard-only and screen-reader testing of signed-in pages was not done (the keyboard script only covered the sign-in page).
+* **Source evidence:** `docs/design/DATA_QUALITY_DASHBOARD.md`, `tools/browser`
+* **Severity:** medium
+* **Assigned:**
+  * Phase 22: Manual accessibility testing of signed-in flows
+  * Phase 25: Usability and accessibility verification
+* **Responsible roles:** Accessibility tester; Healthcare UI/UX designer
+* **Dependencies:** none
+* **Required implementation:** Run keyboard-only and screen-reader (NVDA/VoiceOver/TalkBack) testing of signed-in flows; record findings.
+* **Acceptance criteria:**
+  * Recorded manual test sessions with named tester and date
+  * Blocking findings fixed
+* **Verification method:** Manual test record review.
+* **Current status:** `open`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc.
+* **Residual risk:** Some interaction barriers may remain undetected.
+* **Related hazards:** none
+* **Closure evidence:** none recorded
+
+### W21 — Photo extraction not validated on real phone photographs
+
+* **Original finding:** Phase 21 photo handling (quality gate, perspective correction, retake guidance) was developed and measured only on simulated photographs of synthetic reports; complete-observation recall on simulated photos ranged from about 0.4 (low resolution) to 0.9 (rotated). Camera photographs therefore remain refused in production.
+* **Source evidence:** `docs/design/MOBILE_REPORT_SCANNING.md`, `docs/evaluation/PHASE21_OCR_BENCHMARK.md`, `preventvital/config.py`
+* **Severity:** high
+* **Assigned:**
+  * Phase 25: Real-photograph evaluation before any production enablement
+  * Phase 14: Consented real-photograph collection and independent annotation under an approved protocol
+* **Responsible roles:** Engineering lead (developer); Clinical research lead; Privacy officer
+* **Dependencies:** W10
+* **Required implementation:** Collect consented, de-identified real phone photographs under an approved protocol; annotate independently; evaluate on a frozen split against the acceptance criteria in MOBILE_REPORT_SCANNING.md.
+* **Acceptance criteria:**
+  * Upper 95% bound of wrong values shown without a mandatory check <= 0.5% on real photographs
+  * Zero tenfold errors shown without a check
+  * Clinical safety sign-off of HAZ-055 and HAZ-056
+* **Verification method:** Frozen real-photograph benchmark report and review record.
+* **Current status:** `open`. Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results.
+* **Residual risk:** Users must upload PDFs or PNG scans/screenshots; photographs are refused in production.
+* **Related hazards:** HAZ-055, HAZ-056
+* **Closure evidence:** none recorded
+
+### W22 — Document extraction runs inside the upload request
+
+* **Original finding:** OCR of scanned and photographed documents runs synchronously (LAB_PROCESS_INLINE) with a 240-second whole-document deadline; under concurrent load single documents were measured taking over a minute, which ties up a web worker.
+* **Source evidence:** `preventvital/config.py`, `docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md`, `docs/evaluation/PHASE21_OCR_BENCHMARK.md`
+* **Severity:** medium
+* **Assigned:**
+  * Phase 24: Background processing queue with bounded workers
+  * Phase 25: Load test at release volumes
+* **Responsible roles:** Engineering lead (developer); Operations engineer
+* **Dependencies:** none
+* **Required implementation:** Move extraction to a bounded background queue with status polling; keep the deadline and limits; load-test.
+* **Acceptance criteria:**
+  * Upload requests return without waiting for OCR
+  * Measured p95 latency at target concurrency recorded
+* **Verification method:** Load-test report and integration tests.
+* **Current status:** `open`. Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results.
+* **Residual risk:** Slow uploads under load; a worker per concurrent extraction must be provisioned.
+* **Related hazards:** HAZ-061
+* **Closure evidence:** none recorded
+
+### W23 — OCR accuracy evidence is synthetic only
+
+* **Original finding:** The frozen Phase 21 benchmark (120 base reports, 486 documents) is generated by the project's own renderer; ground truth comes from the generator, not independent annotation, and the layouts are not representative of real Indian laboratory reports.
+* **Source evidence:** `evaluation/ocr/manifest_v1.json`, `tools/ocr_benchmark.py`, `docs/evaluation/PHASE21_OCR_BENCHMARK.md`
+* **Severity:** high
+* **Assigned:**
+  * Phase 14: Independent validation on consented real reports
+  * Phase 25: Release qualification with real-document evidence
+* **Responsible roles:** Clinical research lead; Engineering lead (developer)
+* **Dependencies:** W10
+* **Required implementation:** Evaluate on consented, de-identified real reports from multiple laboratories with independent double annotation, frozen before running.
+* **Acceptance criteria:**
+  * Real-report benchmark frozen before running, annotated by people other than the developer
+  * Results reported with denominators and confidence intervals
+* **Verification method:** Benchmark record review.
+* **Current status:** `open`. Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results.
+* **Residual risk:** Real-world extraction accuracy is unknown; every value requires patient verification.
+* **Related hazards:** HAZ-055, HAZ-057
 * **Closure evidence:** none recorded

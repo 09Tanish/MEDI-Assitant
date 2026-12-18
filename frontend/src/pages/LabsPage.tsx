@@ -5,7 +5,7 @@
 import * as React from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import {
-  AlertTriangle, CheckCircle2, ClipboardList, Clock, FileText, FileUp, Loader2, ListChecks, MessageSquareText,
+  AlertTriangle, CheckCircle2, ClipboardList, Clock, Eye, FileText, FileUp, Loader2, ListChecks, MessageSquareText,
   Pencil, Trash2, XCircle,
 } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
@@ -23,6 +23,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Skeleton } from "@/components/ui/skeleton"
+import { DocumentFindings, SourcePage, VerifyFields, verificationProgress } from "@/components/labs/SourceVerification"
 import { api, ApiError } from "@/lib/api"
 import type { LabReport, ReportSummary, ResultCard, ReviewObservation } from "@/lib/health"
 import type { User } from "@/lib/types"
@@ -197,7 +198,12 @@ function ReviewReport({ report, onChanged }: { report: LabReport; onChanged: () 
   const [labName, setLabName] = React.useState(String(meta.lab_name ?? ""))
   const [excluded, setExcluded] = React.useState<Set<string>>(new Set())
   const [editing, setEditing] = React.useState<ReviewObservation | null>(null)
+  const [viewing, setViewing] = React.useState<string | null>(null)
   const [note, setNote] = React.useState<string | null>(null)
+  const list = obs.data?.observations ?? []
+  const shown = list.find((o) => o.id === viewing) ?? list.find((o) => o.provenance?.bbox) ?? null
+  const hasSource = list.some((o) => o.provenance?.bbox)
+  const progress = verificationProgress(list, excluded)
   const saveMeta = useMutation({
     mutationFn: () => api("PATCH", `/labs/reports/${report.id}/metadata`, { ...(sampleDate ? { sample_date: sampleDate } : {}),
       lab_name: labName }),
@@ -208,7 +214,7 @@ function ReviewReport({ report, onChanged }: { report: LabReport; onChanged: () 
     mutationFn: () => api("POST", `/labs/reports/${report.id}/confirm`, { exclude: [...excluded] }),
     onSuccess: () => { setNote(null); onChanged() },
     onError: (e) => setNote(e instanceof ApiError && e.code === "unresolved_warnings"
-      ? "Some results still need a fix (marked “Required”). Correct or untick them, and enter the sample date."
+      ? "Some results still need a fix or a check (marked “Required” or “Must check”). Correct, verify or untick them, and enter the sample date."
       : (e as Error).message),
   })
   return (
@@ -231,16 +237,23 @@ function ReviewReport({ report, onChanged }: { report: LabReport; onChanged: () 
             <li key={w.code} className="flex items-center gap-2"><AlertTriangle className="size-4 text-status-outside" aria-hidden="true" />
               {w.message}{w.blocking && <Badge variant="outline">Required</Badge>}</li>))}</ul>
         )}
+        {report.document && <div className="mt-3 border-t pt-3"><DocumentFindings doc={report.document} /></div>}
       </Panel>
       {obs.isLoading ? <Skeleton className="h-48" /> : obs.isError ? <ErrorState error={obs.error} what="The results" /> : (
+        <div className={cn("grid gap-4", hasSource && "lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-start")}>
+        <div className="flex flex-col gap-2">
+        <p className="text-sm" role="status" aria-live="polite" data-testid="verify-progress">
+          {progress.open === 0 ? `All ${progress.total} included results are ready to confirm.`
+            : `${progress.done} of ${progress.total} included results ready; ${progress.open} still need a fix or a check.`}</p>
         <ul className="flex flex-col gap-2" aria-label="Results read from the report">
           {obs.data!.observations.map((o) => {
             const on = !excluded.has(o.id) && o.status !== "rejected"
             const blocking = o.blocking_warnings.length > 0
             return (
-              <li key={o.id} className={cn("flex flex-col gap-2 rounded-xl border bg-card p-3 sm:flex-row sm:items-center",
-                blocking && on && "border-status-outside", !on && "opacity-60")}>
-                <div className="flex items-center gap-3 sm:w-64">
+              <li key={o.id} className={cn("@container flex flex-col gap-2 rounded-xl border bg-card p-3",
+                blocking && on && "border-status-outside", !on && "opacity-60", shown?.id === o.id && hasSource && "ring-2 ring-primary/40")}>
+                <div className="flex flex-col gap-2 @2xl:flex-row @2xl:items-center">
+                <div className="flex min-w-0 items-center gap-3 @2xl:w-56 @2xl:shrink-0">
                   <Checkbox id={`inc-${o.id}`} checked={on} disabled={!editable} className="size-5"
                     aria-label={`Include ${o.effective.test_name ?? o.raw.printed_name}`}
                     onCheckedChange={(v) => setExcluded((s) => { const n = new Set(s); if (v) n.delete(o.id); else n.add(o.id); return n })} />
@@ -257,16 +270,24 @@ function ReviewReport({ report, onChanged }: { report: LabReport; onChanged: () 
                     {o.effective.reference_range?.text ?? o.raw.reference_range_text ?? "—"}</div>
                   <div><span className="block text-xs text-muted-foreground">Lab flag</span>{o.raw.flag_text || "—"}</div>
                 </div>
-                <div className="flex items-center gap-2">
-                  {o.warnings.length > 0 && <span className="text-xs text-status-outside">{o.warnings.map((w) => w.message).join(" ")}
-                    {blocking && " (Required)"}</span>}
+                <div className="flex flex-wrap items-center gap-2 @2xl:shrink-0">
+                  {o.provenance?.bbox && <Button variant="ghost" size="sm" className="min-h-11" aria-pressed={shown?.id === o.id}
+                    onClick={() => setViewing(o.id)} aria-label={`Source: where ${o.raw.printed_name} was read`}>
+                    <Eye aria-hidden="true" />Source</Button>}
                   <Button variant="outline" size="sm" className="min-h-11" disabled={!editable} onClick={() => setEditing(o)}>
                     <Pencil aria-hidden="true" />Correct</Button>
                 </div>
+                </div>
+                {o.warnings.length > 0 && <p className="text-xs text-status-outside">{o.warnings.map((w) => w.message).join(" ")}
+                  {blocking && " (Required)"}</p>}
+                {on && <VerifyFields reportId={report.id} o={o} editable={editable} onCorrect={() => setEditing(o)} />}
               </li>
             )
           })}
         </ul>
+        </div>
+        {hasSource && <aside aria-label="Original report" className="lg:sticky lg:top-4"><Panel><SourcePage reportId={report.id} o={shown} /></Panel></aside>}
+        </div>
       )}
       {note && <p role="status" className="text-sm">{note}</p>}
       {editable && <div className="flex flex-wrap gap-2">

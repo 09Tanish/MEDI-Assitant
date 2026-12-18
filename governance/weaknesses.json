@@ -336,7 +336,7 @@
     "HAZ-012"
    ],
    "status": "open",
-   "status_note": "Assigned in V3.1. Interim control in place: Chroma server mode refused in production, embedded client only. Not deployed, so no external exposure yet.",
+   "status_note": "Assigned in V3.1. Interim control in place: Chroma server mode refused in production, embedded client only. Not deployed, so no external exposure yet. Phase 21 (2026-12-18): no new advisories from added packages (opencv-python-headless, numpy; optional rapidocr/onnxruntime) by pip-audit; PyMuPDF AGPL-3.0 obligation restated in docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md [LEGAL]. Status unchanged.",
    "closure_evidence": []
   },
   {
@@ -498,6 +498,420 @@
    ],
    "status": "in_progress",
    "status_note": "Integration plan authorized with conditions by the repository owner on 2026-12-18 (docs/quality/INTEGRATION_PLAN.md §9). No merge authorized or performed; stages A-G need separate authorization; branch protection before stage A and the PR #12 CI condition before stage E. Not closable until merges complete and Phase 25 verification passes.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W13",
+   "title": "Unverified LOINC candidate mappings",
+   "original_finding": "All 13 analyte mappings in preventvital/dataquality/loinc_mappings.json are candidates; no LOINC release was checked (loinc.org returned 403 to automated access) and no biochemist review exists.",
+   "source_evidence": [
+    "preventvital/dataquality/loinc_mappings.json",
+    "docs/standards/LOINC_REVIEW_WORKSHEET.md",
+    "tests/dataquality/test_loinc.py"
+   ],
+   "severity": "medium",
+   "assigned": [
+    {
+     "phase": "21",
+     "scope": "Verification preparation: per-axis evidence and method linkage"
+    },
+    {
+     "phase": "14",
+     "scope": "Qualified clinical biochemist review"
+    }
+   ],
+   "responsible_roles": [
+    "Clinical biochemist (qualified, named)",
+    "Engineering lead (developer)"
+   ],
+   "dependencies": [
+    "W10"
+   ],
+   "required_implementation": "Check each candidate against a named LOINC release on all six axes; record verifier, date, release and source; keep candidates unverified until then.",
+   "acceptance_criteria": [
+    "Every mapping verified_exact has release, verifier, date and source evidence",
+    "No code used in exchange or decisions while unverified (test enforced)"
+   ],
+   "verification_method": "Review of loinc_mappings.json evidence fields; tests/dataquality/test_loinc.py.",
+   "residual_risk": "Codes cannot be used for interoperability; local identifiers only.",
+   "related_hazards": [
+    "HAZ-051"
+   ],
+   "status": "open",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 21 (2026-12-18): verification preparation done: worksheet section 4 lists method-dependent candidates for reviewer linkage to printed method wording; printed methods are now recorded (unverified). No mapping verified; status unchanged.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W14",
+   "title": "Analyte-specific unit conversions unavailable",
+   "original_finding": "Conversions that depend on the analyte (glucose, cholesterol, triglycerides, creatinine, HbA1c, vitamin D, B12) are refused by the Phase 20 engine; values in those units are excluded from scoring and trends.",
+   "source_evidence": [
+    "preventvital/dataquality/units.py",
+    "docs/data/UNIT_CONVERSION_REGISTRY.md",
+    "docs/standards/LOINC_REVIEW_WORKSHEET.md"
+   ],
+   "severity": "medium",
+   "assigned": [
+    {
+     "phase": "23",
+     "scope": "Approved conversion set after review"
+    },
+    {
+     "phase": "14",
+     "scope": "Clinical biochemist verification"
+    }
+   ],
+   "responsible_roles": [
+    "Clinical biochemist (qualified, named)",
+    "Engineering lead (developer)"
+   ],
+   "dependencies": [
+    "W10"
+   ],
+   "required_implementation": "Approve each conversion factor with a cited source and reviewer before enabling it in the engine.",
+   "acceptance_criteria": [
+    "Each enabled conversion has source, reviewer and date",
+    "Unapproved conversions stay refused (test enforced)"
+   ],
+   "verification_method": "Registry review; tests/dataquality/test_units.py.",
+   "residual_risk": "Mixed-unit histories stay split; some results not usable for scoring.",
+   "related_hazards": [
+    "HAZ-051"
+   ],
+   "status": "open",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W15",
+   "title": "Laboratory measurement methods not recorded",
+   "original_finding": "Lab observations enter the Phase 20 model with an empty method (model.py observation builder uses method_of(None)); printed assay methods, specimens and fasting status are not extracted.",
+   "source_evidence": [
+    "preventvital/dataquality/model.py",
+    "preventvital/labs/parser.py"
+   ],
+   "severity": "medium",
+   "assigned": [
+    {
+     "phase": "21",
+     "scope": "Extract printed method, specimen and fasting status with provenance"
+    }
+   ],
+   "responsible_roles": [
+    "Engineering lead (developer)",
+    "Clinical laboratory informatics reviewer"
+   ],
+   "dependencies": [],
+   "required_implementation": "Extract explicitly printed method/specimen/fasting/collection time; mark source (extracted, patient-reported, verified); feed Phase 20 method compatibility; keep unknown when absent.",
+   "acceptance_criteria": [
+    "Printed methods extracted on the benchmark with measured accuracy",
+    "Absent method stays unknown (no inference)",
+    "Phase 20 method compatibility receives extracted methods"
+   ],
+   "verification_method": "Phase 21 benchmark method-extraction metric; unit tests.",
+   "residual_risk": "Method-dependent analytes (e.g. LDL direct vs calculated) remain unknown when not printed.",
+   "related_hazards": [
+    "HAZ-050"
+   ],
+   "status": "open",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 21 (2026-12-18): printed method, specimen, fasting and collection time are extracted with source and passed to Phase 20 method compatibility (tests/dataquality/test_phase21_methods.py); method extraction accuracy measured on the synthetic benchmark only (docs/evaluation/PHASE21_OCR_BENCHMARK.md). Closure needs review of that evidence; remains open.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W16",
+   "title": "No approved clinical freshness requirements",
+   "original_finding": "No approved 'too old' rule exists; freshness is reported as age only.",
+   "source_evidence": [
+    "preventvital/dataquality/model.py",
+    "docs/data/HEALTH_DATA_QUALITY_MODEL.md"
+   ],
+   "severity": "low",
+   "assigned": [
+    {
+     "phase": "23",
+     "scope": "Clinically approved freshness rules per operation"
+    }
+   ],
+   "responsible_roles": [
+    "Clinical reviewer (qualified, named)"
+   ],
+   "dependencies": [],
+   "required_implementation": "Define per-analyte, per-operation freshness rules through the clinical rule governance workflow.",
+   "acceptance_criteria": [
+    "Approved rule records with reviewer and date",
+    "Engine applies only approved rules"
+   ],
+   "verification_method": "Clinical rule register review; tests.",
+   "residual_risk": "Old results may feed analytics with an age label only.",
+   "related_hazards": [],
+   "status": "open",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W17",
+   "title": "No independent data-quality benchmark",
+   "original_finding": "The Phase 20 benchmark (118 synthetic cases) was written by the implementing session; run 2 followed fixes informed by run 1.",
+   "source_evidence": [
+    "evaluation/data_quality/cases_v1.json",
+    "docs/evaluation/PHASE20_DATA_QUALITY_EVALUATION.md"
+   ],
+   "severity": "medium",
+   "assigned": [
+    {
+     "phase": "25",
+     "scope": "Independent held-out benchmark"
+    },
+    {
+     "phase": "14",
+     "scope": "Clinical validation data"
+    }
+   ],
+   "responsible_roles": [
+    "Independent evaluator",
+    "Engineering lead (developer)"
+   ],
+   "dependencies": [],
+   "required_implementation": "Commission an independently authored, frozen held-out set; report results without tuning.",
+   "acceptance_criteria": [
+    "Held-out set authored by a different person, frozen before running",
+    "Results reported with denominators"
+   ],
+   "verification_method": "Benchmark provenance review.",
+   "residual_risk": "Engineering correctness only; no clinical validity.",
+   "related_hazards": [],
+   "status": "open",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W18",
+   "title": "FHIR and ABDM conformance not established",
+   "original_finding": "The FHIR R4 output is a prototype on synthetic data; the ABDM-shaped variant uses text-only codes and claims no profile conformance.",
+   "source_evidence": [
+    "preventvital/dataquality/fhir.py",
+    "docs/standards/FHIR_INTEROPERABILITY.md"
+   ],
+   "severity": "low",
+   "assigned": [
+    {
+     "phase": "25",
+     "scope": "Conformance testing with official validators"
+    },
+    {
+     "phase": "16",
+     "scope": "Regulatory and ABDM integration assessment"
+    }
+   ],
+   "responsible_roles": [
+    "Interoperability engineer",
+    "Regulatory reviewer"
+   ],
+   "dependencies": [
+    "W07",
+    "W13"
+   ],
+   "required_implementation": "Validate against the official FHIR validator and ABDM profiles once terminology (W07, W13) is resolved.",
+   "acceptance_criteria": [
+    "Official validator report with zero errors on the target profiles",
+    "Recorded ABDM integration decision"
+   ],
+   "verification_method": "Validator output review.",
+   "residual_risk": "No external exchange.",
+   "related_hazards": [],
+   "status": "open",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W19",
+   "title": "Two frozen benchmark label mismatches",
+   "original_finding": "Phase 20 benchmark cases C06 and C11 fail because the frozen labels (arbitrary_unit, incompatible) differ from the engine's codes (arbitrary_unit_not_convertible, incompatible_dimension); the conversions were correctly refused.",
+   "source_evidence": [
+    "docs/evaluation/phase20_results.json",
+    "docs/evaluation/PHASE20_DATA_QUALITY_EVALUATION.md"
+   ],
+   "severity": "low",
+   "assigned": [
+    {
+     "phase": "25",
+     "scope": "Versioned benchmark revision"
+    }
+   ],
+   "responsible_roles": [
+    "Independent evaluator"
+   ],
+   "dependencies": [],
+   "required_implementation": "Issue a new benchmark version with reviewed label vocabulary; keep v1 and its results unchanged.",
+   "acceptance_criteria": [
+    "cases_v2 with a change log; v1 frozen hash unchanged"
+   ],
+   "verification_method": "Benchmark change log review.",
+   "residual_risk": "Two cases reported as failures in v1.",
+   "related_hazards": [],
+   "status": "open",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W20",
+   "title": "Incomplete authenticated manual accessibility testing",
+   "original_finding": "Automated axe checks passed, but keyboard-only and screen-reader testing of signed-in pages was not done (the keyboard script only covered the sign-in page).",
+   "source_evidence": [
+    "docs/design/DATA_QUALITY_DASHBOARD.md",
+    "tools/browser"
+   ],
+   "severity": "medium",
+   "assigned": [
+    {
+     "phase": "22",
+     "scope": "Manual accessibility testing of signed-in flows"
+    },
+    {
+     "phase": "25",
+     "scope": "Usability and accessibility verification"
+    }
+   ],
+   "responsible_roles": [
+    "Accessibility tester",
+    "Healthcare UI/UX designer"
+   ],
+   "dependencies": [],
+   "required_implementation": "Run keyboard-only and screen-reader (NVDA/VoiceOver/TalkBack) testing of signed-in flows; record findings.",
+   "acceptance_criteria": [
+    "Recorded manual test sessions with named tester and date",
+    "Blocking findings fixed"
+   ],
+   "verification_method": "Manual test record review.",
+   "residual_risk": "Some interaction barriers may remain undetected.",
+   "related_hazards": [],
+   "status": "open",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W21",
+   "title": "Photo extraction not validated on real phone photographs",
+   "original_finding": "Phase 21 photo handling (quality gate, perspective correction, retake guidance) was developed and measured only on simulated photographs of synthetic reports; complete-observation recall on simulated photos ranged from about 0.4 (low resolution) to 0.9 (rotated). Camera photographs therefore remain refused in production.",
+   "source_evidence": [
+    "docs/design/MOBILE_REPORT_SCANNING.md",
+    "docs/evaluation/PHASE21_OCR_BENCHMARK.md",
+    "preventvital/config.py"
+   ],
+   "severity": "high",
+   "assigned": [
+    {
+     "phase": "25",
+     "scope": "Real-photograph evaluation before any production enablement"
+    },
+    {
+     "phase": "14",
+     "scope": "Consented real-photograph collection and independent annotation under an approved protocol"
+    }
+   ],
+   "responsible_roles": [
+    "Engineering lead (developer)",
+    "Clinical research lead",
+    "Privacy officer"
+   ],
+   "dependencies": [
+    "W10"
+   ],
+   "required_implementation": "Collect consented, de-identified real phone photographs under an approved protocol; annotate independently; evaluate on a frozen split against the acceptance criteria in MOBILE_REPORT_SCANNING.md.",
+   "acceptance_criteria": [
+    "Upper 95% bound of wrong values shown without a mandatory check <= 0.5% on real photographs",
+    "Zero tenfold errors shown without a check",
+    "Clinical safety sign-off of HAZ-055 and HAZ-056"
+   ],
+   "verification_method": "Frozen real-photograph benchmark report and review record.",
+   "residual_risk": "Users must upload PDFs or PNG scans/screenshots; photographs are refused in production.",
+   "related_hazards": [
+    "HAZ-055",
+    "HAZ-056"
+   ],
+   "status": "open",
+   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W22",
+   "title": "Document extraction runs inside the upload request",
+   "original_finding": "OCR of scanned and photographed documents runs synchronously (LAB_PROCESS_INLINE) with a 240-second whole-document deadline; under concurrent load single documents were measured taking over a minute, which ties up a web worker.",
+   "source_evidence": [
+    "preventvital/config.py",
+    "docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md",
+    "docs/evaluation/PHASE21_OCR_BENCHMARK.md"
+   ],
+   "severity": "medium",
+   "assigned": [
+    {
+     "phase": "24",
+     "scope": "Background processing queue with bounded workers"
+    },
+    {
+     "phase": "25",
+     "scope": "Load test at release volumes"
+    }
+   ],
+   "responsible_roles": [
+    "Engineering lead (developer)",
+    "Operations engineer"
+   ],
+   "dependencies": [],
+   "required_implementation": "Move extraction to a bounded background queue with status polling; keep the deadline and limits; load-test.",
+   "acceptance_criteria": [
+    "Upload requests return without waiting for OCR",
+    "Measured p95 latency at target concurrency recorded"
+   ],
+   "verification_method": "Load-test report and integration tests.",
+   "residual_risk": "Slow uploads under load; a worker per concurrent extraction must be provisioned.",
+   "related_hazards": [
+    "HAZ-061"
+   ],
+   "status": "open",
+   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W23",
+   "title": "OCR accuracy evidence is synthetic only",
+   "original_finding": "The frozen Phase 21 benchmark (120 base reports, 486 documents) is generated by the project's own renderer; ground truth comes from the generator, not independent annotation, and the layouts are not representative of real Indian laboratory reports.",
+   "source_evidence": [
+    "evaluation/ocr/manifest_v1.json",
+    "tools/ocr_benchmark.py",
+    "docs/evaluation/PHASE21_OCR_BENCHMARK.md"
+   ],
+   "severity": "high",
+   "assigned": [
+    {
+     "phase": "14",
+     "scope": "Independent validation on consented real reports"
+    },
+    {
+     "phase": "25",
+     "scope": "Release qualification with real-document evidence"
+    }
+   ],
+   "responsible_roles": [
+    "Clinical research lead",
+    "Engineering lead (developer)"
+   ],
+   "dependencies": [
+    "W10"
+   ],
+   "required_implementation": "Evaluate on consented, de-identified real reports from multiple laboratories with independent double annotation, frozen before running.",
+   "acceptance_criteria": [
+    "Real-report benchmark frozen before running, annotated by people other than the developer",
+    "Results reported with denominators and confidence intervals"
+   ],
+   "verification_method": "Benchmark record review.",
+   "residual_risk": "Real-world extraction accuracy is unknown; every value requires patient verification.",
+   "related_hazards": [
+    "HAZ-055",
+    "HAZ-057"
+   ],
+   "status": "open",
+   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results.",
    "closure_evidence": []
   }
  ]

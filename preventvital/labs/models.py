@@ -59,6 +59,8 @@ class LabReport(OwnedMixin, Base):
     warnings: Mapped[list | None] = mapped_column(JSON)                       # report-level warning codes only
     error_code: Mapped[str | None] = mapped_column(String(48))
     stats: Mapped[dict | None] = mapped_column(JSON)                          # counts only, no content
+    # Phase 21: document class, image quality, recorded preprocessing transforms, page analysis (no names)
+    analysis: Mapped[dict | None] = mapped_column(EncryptedJSON())
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, onupdate=utcnow, nullable=False)
     processed_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
@@ -107,6 +109,9 @@ class LabObservation(OwnedMixin, Base):
     confidence: Mapped[float | None] = mapped_column(Float)
     source_page: Mapped[int | None] = mapped_column(Integer)
     scorable: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    # Phase 21: provenance (page, box in original coordinates, cells, engine, transforms), field confidence,
+    # uncertain fields and the fields the user explicitly verified against the source
+    evidence: Mapped[dict | None] = mapped_column(EncryptedJSON())
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, onupdate=utcnow, nullable=False)
     confirmed_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
