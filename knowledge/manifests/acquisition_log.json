@@ -679,12 +679,17 @@
   "pdf_pages": 88
  },
  "icmr_consensus_gastric_cancer": {
-  "status": "blocked",
-  "error_code": "too_large",
-  "error": "The response is larger than the allowed size.",
-  "attempted": "2026-12-17",
-  "licensing_status": "blocked_access",
-  "reason": "Phase 18: the PDF is larger than the 16 MB acquisition cap (PDF_MAX_BYTES); not stored. Reuse terms permit reproduction; acquire after a reviewed cap change or a smaller official edition."
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "8dfa77d9dce5e04134c7fcb96be332b80b010a0d62fa492a45c39002d5a4ae89",
+  "corpus_sha256": "48adbdd61705bc612619dafafc4e97cffdf790b65feb6fb2fbc79093679a4a53",
+  "corpus_path": "knowledge/corpus/cancer/icmr_consensus_gastric_cancer--guideline-consensus-gastric-cancer.json",
+  "final_url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Gastric%20Cancer%20Final%20pdf%20for%20farrow_0.pdf",
+  "sections": 29,
+  "chars": 157879,
+  "flagged_sections": [],
+  "licensing_status": "reuse_permitted",
+  "pdf_pages": 75
  },
  "icmr_consensus_multiple_myeloma": {
   "status": "acquired",
@@ -9925,12 +9930,17 @@
   "pdf_pages": 153
  },
  "nhm_rbsk_diabetes_children_2026": {
-  "status": "blocked",
-  "error_code": "too_large",
-  "error": "The response is larger than the allowed size.",
-  "attempted": "2026-12-17",
-  "licensing_status": "blocked_access",
-  "reason": "Phase 18: the PDF is larger than the 16 MB acquisition cap (PDF_MAX_BYTES); not stored. Reuse terms permit reproduction; acquire after a reviewed cap change or a smaller official edition."
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "77f60ccb1f8176317e61ea916e9425844af99958d021be09398e4be0561d96d4",
+  "corpus_sha256": "4a7697dd3a77bbc24101400b42d6289de1d86f28827d7e16a5163f94ae8b986f",
+  "corpus_path": "knowledge/corpus/diabetes/nhm_rbsk_diabetes_children_2026--rbsk-diabetes-children-2026.json",
+  "final_url": "https://nhm.gov.in/images/pdf/programmes/RBSK/Guidance-Document-on-Diabetes-Mellitus-in-Children-2026_English.pdf",
+  "sections": 365,
+  "chars": 242651,
+  "flagged_sections": [],
+  "licensing_status": "reuse_permitted",
+  "pdf_pages": 168
  },
  "nhs_conditions": {
   "status": "blocked",
@@ -11168,6 +11178,20 @@
   "pmc_license": "CC BY",
   "pmc_version": 1
  },
+ "pubmed_27200363": {
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "5572ae43f4872281480e4569840f929a0440521a87233fb6b49377fd701432ce",
+  "corpus_sha256": "829e3af3b35ae3cb90328d9cfce7415743dacd8cd7f5d9da95619e7f967a8a28",
+  "corpus_path": "knowledge/corpus/cardiovascular/pubmed_27200363--pmc4842929.json",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4842929.1/PMC4842929.1.xml",
+  "sections": 9,
+  "chars": 27047,
+  "flagged_sections": [],
+  "licensing_status": "cc_by",
+  "pmc_license": "CC BY",
+  "pmc_version": 1
+ },
  "pubmed_27924759": {
   "status": "metadata_only",
   "licensing_status": "blocked_licence",
@@ -11386,6 +11410,20 @@
   "pmc_license": "CC BY",
   "pmc_version": 1
  },
+ "pubmed_32309297": {
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "ba8e04e7ce80a673b594064c3e923de4ae55d0505c644b1c9d0fc33b2185af59",
+  "corpus_sha256": "c5c7fa632953bb031ef88eaa4cccd6780fffa1b8c907c0ffb38464f580248eac",
+  "corpus_path": "knowledge/corpus/cardiovascular/pubmed_32309297--pmc7145901.json",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7145901.1/PMC7145901.1.xml",
+  "sections": 8,
+  "chars": 9857,
+  "flagged_sections": [],
+  "licensing_status": "cc_by",
+  "pmc_license": "CC BY",
+  "pmc_version": 1
+ },
  "pubmed_32489801": {
   "status": "acquired",
   "retrieval_date": "2026-12-17",
@@ -11565,6 +11603,20 @@
   "pmc_license": "CC BY",
   "pmc_version": 1
  },
+ "pubmed_34444641": {
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "bfa364df697ac6e2c701f5c24d20745ef0772070587e411488aa16dbb0304009",
+  "corpus_sha256": "e264eb3e670fbecee5d69c2cf8560268bea030fde1a11dd88ad8c7e8d41513eb",
+  "corpus_path": "knowledge/corpus/cardiovascular/pubmed_34444641--pmc8401538.json",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8401538.1/PMC8401538.1.xml",
+  "sections": 16,
+  "chars": 39326,
+  "flagged_sections": [],
+  "licensing_status": "cc_by",
+  "pmc_license": "CC BY",
+  "pmc_version": 1
+ },
  "pubmed_34458905": {
   "status": "metadata_only",
   "licensing_status": "metadata_only",
@@ -11580,6 +11632,22 @@
   "sections": 26,
   "chars": 33834,
   "flagged_sections": [],
+  "licensing_status": "cc_by",
+  "pmc_license": "CC BY",
+  "pmc_version": 1
+ },
+ "pubmed_34577865": {
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "390cbae076a3b270d384ca2f594ac7d27743f6c37140fc1bea973df08e046ade",
+  "corpus_sha256": "bdcc4374f23c5ddb7573dc9c66018d260cd755a9352be8d12edfd622fb019dad",
+  "corpus_path": "knowledge/corpus/diabetes/pubmed_34577865--pmc8467131.json",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8467131.1/PMC8467131.1.xml",
+  "sections": 25,
+  "chars": 37333,
+  "flagged_sections": [
+   "8. The Indian Healthcare System / 8.1. Public Healthcare System"
+  ],
   "licensing_status": "cc_by",
   "pmc_license": "CC BY",
   "pmc_version": 1
@@ -11607,6 +11675,20 @@
   "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8555809.1/PMC8555809.1.xml",
   "sections": 14,
   "chars": 32112,
+  "flagged_sections": [],
+  "licensing_status": "cc_by",
+  "pmc_license": "CC BY",
+  "pmc_version": 1
+ },
+ "pubmed_34851955": {
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "efc99b60f118f3e2d2a6a79b3c027691abf4684e5a0f9eb2941c99bdbf65a59d",
+  "corpus_sha256": "a4d979d385b046b63c7ab5bba74e410727b1d14b619bf71bae7414cea1cc7449",
+  "corpus_path": "knowledge/corpus/dyslipidemia/pubmed_34851955--pmc8635349.json",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8635349.1/PMC8635349.1.xml",
+  "sections": 17,
+  "chars": 33926,
   "flagged_sections": [],
   "licensing_status": "cc_by",
   "pmc_license": "CC BY",
@@ -11659,6 +11741,20 @@
   "pmc_license": "CC BY",
   "pmc_version": 1
  },
+ "pubmed_35512304": {
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "6b715c17ca33473ef4ca72c1935cacc49fff61d1f85844a1236c9a5dd370b49b",
+  "corpus_sha256": "a61632988b09432c1af7eeb7a10161f3929e78f4e5d77a7ae83ee273e1fd3aac",
+  "corpus_path": "knowledge/corpus/endocrine/pubmed_35512304--pmc9109643.json",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9109643.1/PMC9109643.1.xml",
+  "sections": 13,
+  "chars": 33701,
+  "flagged_sections": [],
+  "licensing_status": "cc_by",
+  "pmc_license": "CC BY",
+  "pmc_version": 1
+ },
  "pubmed_35546232": {
   "status": "acquired",
   "retrieval_date": "2026-12-16",
@@ -11668,6 +11764,20 @@
   "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9092762.1/PMC9092762.1.xml",
   "sections": 14,
   "chars": 32427,
+  "flagged_sections": [],
+  "licensing_status": "cc_by",
+  "pmc_license": "CC BY",
+  "pmc_version": 1
+ },
+ "pubmed_35621854": {
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "4532aebc97700506a813b1bde0aa7a8510ba60ba978786260eb12d9bccd431a5",
+  "corpus_sha256": "4391bf4f28855eb903b370172d3713e4da3175778c83bcc50ea47f1499305926",
+  "corpus_path": "knowledge/corpus/cardiovascular/pubmed_35621854--pmc9144089.json",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9144089.1/PMC9144089.1.xml",
+  "sections": 31,
+  "chars": 29963,
   "flagged_sections": [],
   "licensing_status": "cc_by",
   "pmc_license": "CC BY",
@@ -11706,6 +11816,34 @@
   "pmc_license": "CC BY",
   "pmc_version": 1
  },
+ "pubmed_35918701": {
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "30f8a26dcd8acf412315303fcc627281ec7f8e95f63b51b5e5dff38597749f34",
+  "corpus_sha256": "c573dbedec512719e8c4666f3dfcffd2162abcba676fcf68751337d9cd2ba5a1",
+  "corpus_path": "knowledge/corpus/dyslipidemia/pubmed_35918701--pmc9344778.json",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9344778.1/PMC9344778.1.xml",
+  "sections": 14,
+  "chars": 25411,
+  "flagged_sections": [],
+  "licensing_status": "cc_by",
+  "pmc_license": "CC BY",
+  "pmc_version": 1
+ },
+ "pubmed_35923278": {
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "40285a8be06422b97698cb74dae69b0f63fdc87e12b1b93896cadc06545d001b",
+  "corpus_sha256": "5610293c519bc1a4d9df614e1086530e5c515792753d6126b6657392e23a8251",
+  "corpus_path": "knowledge/corpus/diabetes/pubmed_35923278--pmc9306388.json",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9306388.1/PMC9306388.1.xml",
+  "sections": 11,
+  "chars": 24013,
+  "flagged_sections": [],
+  "licensing_status": "cc_by",
+  "pmc_license": "CC BY",
+  "pmc_version": 1
+ },
  "pubmed_35932045": {
   "status": "acquired",
   "retrieval_date": "2026-12-16",
@@ -11738,6 +11876,20 @@
   "status": "metadata_only",
   "licensing_status": "metadata_only",
   "reason": null
+ },
+ "pubmed_36083530": {
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "52a739f741c7e4a4bf9ebf0e1fa3c3c676e287a9abffc7024d6c2453e12b5d76",
+  "corpus_sha256": "7d7cf94fc71a987dec94ed9197e042c80028378f9d43276f61ef7b22c7f59f68",
+  "corpus_path": "knowledge/corpus/dyslipidemia/pubmed_36083530--pmc9729145.json",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9729145.1/PMC9729145.1.xml",
+  "sections": 11,
+  "chars": 28214,
+  "flagged_sections": [],
+  "licensing_status": "cc_by",
+  "pmc_license": "CC BY",
+  "pmc_version": 1
  },
  "pubmed_36214477": {
   "status": "acquired",
@@ -11795,6 +11947,20 @@
   "pmc_license": "CC BY",
   "pmc_version": 2
  },
+ "pubmed_36705119": {
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "b5bf3882826b4c0227d12b9ec0750717bc5f72d78f078f638b377affd5a7613a",
+  "corpus_sha256": "98931c0ff6b9aafeccd2bca0f561240cff8c939896dc3902be8f93e5d4040f2a",
+  "corpus_path": "knowledge/corpus/cardiovascular/pubmed_36705119--pmc9794947.json",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9794947.1/PMC9794947.1.xml",
+  "sections": 12,
+  "chars": 10844,
+  "flagged_sections": [],
+  "licensing_status": "cc_by",
+  "pmc_license": "CC BY",
+  "pmc_version": 1
+ },
  "pubmed_36805018": {
   "status": "acquired",
   "retrieval_date": "2026-12-16",
@@ -11809,10 +11975,38 @@
   "pmc_license": "CC BY",
   "pmc_version": 1
  },
+ "pubmed_37181974": {
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "8e37600a444243f992c6991b7f411cb4995f177926d4dd6c1bea15e73992acfa",
+  "corpus_sha256": "b03a9f07796e60378fdb885ed71af16a7fd60060bfddf800559d89abc54cc6f0",
+  "corpus_path": "knowledge/corpus/cardiovascular/pubmed_37181974--pmc10171875.json",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10171875.1/PMC10171875.1.xml",
+  "sections": 6,
+  "chars": 21476,
+  "flagged_sections": [],
+  "licensing_status": "cc_by",
+  "pmc_license": "CC BY",
+  "pmc_version": 1
+ },
  "pubmed_37301218": {
   "status": "metadata_only",
   "licensing_status": "metadata_only",
   "reason": null
+ },
+ "pubmed_37418350": {
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "36351d4c4f3148b3b88aa87f5009a09658914a20df8c5c600330e3ee74651197",
+  "corpus_sha256": "867a744068224bcc44cae0b1d85501098d039f60f1559366eed690d7ef61a064",
+  "corpus_path": "knowledge/corpus/endocrine/pubmed_37418350--pmc10328303.json",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10328303.1/PMC10328303.1.xml",
+  "sections": 18,
+  "chars": 31785,
+  "flagged_sections": [],
+  "licensing_status": "cc_by",
+  "pmc_license": "CC BY",
+  "pmc_version": 1
  },
  "pubmed_37624838": {
   "status": "acquired",
@@ -11837,6 +12031,20 @@
   "status": "metadata_only",
   "licensing_status": "metadata_only",
   "reason": null
+ },
+ "pubmed_39208059": {
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "8e4442d20ec0ce9ecdfb10aa3f8d74493b9e6e6a21d3b1394314209f86dbc1f8",
+  "corpus_sha256": "6f3cbbd9c3d5038dc87c574361c27485b1da1f5cb257be73c52ef58b0a01fc3e",
+  "corpus_path": "knowledge/corpus/diabetes/pubmed_39208059--pmc11361436.json",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11361436.1/PMC11361436.1.xml",
+  "sections": 11,
+  "chars": 25777,
+  "flagged_sections": [],
+  "licensing_status": "cc_by",
+  "pmc_license": "CC BY",
+  "pmc_version": 1
  },
  "pubmed_39301516": {
   "status": "acquired",
@@ -11941,6 +12149,20 @@
   "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11741589.1/PMC11741589.1.xml",
   "sections": 12,
   "chars": 36451,
+  "flagged_sections": [],
+  "licensing_status": "cc_by",
+  "pmc_license": "CC BY",
+  "pmc_version": 1
+ },
+ "pubmed_39896197": {
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "cad9a0bee70d4cefeba8ed0c17dfdfadcc63c4557030a590406d2c0b7f86c7f2",
+  "corpus_sha256": "6cb7ac7248bb94aaf3f19a048b3dedfbe24242c785a83ab6091af1021249b3ef",
+  "corpus_path": "knowledge/corpus/cardiovascular/pubmed_39896197--pmc11782167.json",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11782167.1/PMC11782167.1.xml",
+  "sections": 17,
+  "chars": 38991,
   "flagged_sections": [],
   "licensing_status": "cc_by",
   "pmc_license": "CC BY",
@@ -12051,6 +12273,20 @@
   "pmc_license": "CC BY",
   "pmc_version": 1
  },
+ "pubmed_41907979": {
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "db896b52736cb6c1504a65fb39d40b4c736da6b5414f7ebb12fd6b2ebb2819ee",
+  "corpus_sha256": "c06b229c95d170ad704226b269ddc8464a4c4d978dce31ff2b8df95d555783e3",
+  "corpus_path": "knowledge/corpus/diabetes/pubmed_41907979--pmc13018444.json",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13018444.1/PMC13018444.1.xml",
+  "sections": 6,
+  "chars": 8415,
+  "flagged_sections": [],
+  "licensing_status": "cc_by",
+  "pmc_license": "CC BY",
+  "pmc_version": 1
+ },
  "pubmed_41919294": {
   "status": "acquired",
   "retrieval_date": "2026-12-16",
@@ -12074,6 +12310,20 @@
   "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13156729.1/PMC13156729.1.xml",
   "sections": 26,
   "chars": 27160,
+  "flagged_sections": [],
+  "licensing_status": "cc_by",
+  "pmc_license": "CC BY",
+  "pmc_version": 1
+ },
+ "pubmed_42038862": {
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "e5742b12a6f005faf078b078ab9fb33b821fa2cbb3fe55b7841db7086b09375b",
+  "corpus_sha256": "b4305e737cf4dedbd1da3f6cce2cc8b3fda8f80696d84655e632b823522670f2",
+  "corpus_path": "knowledge/corpus/hypertension/pubmed_42038862--pmc12327999.json",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12327999.1/PMC12327999.1.xml",
+  "sections": 10,
+  "chars": 19519,
   "flagged_sections": [],
   "licensing_status": "cc_by",
   "pmc_license": "CC BY",
@@ -12104,6 +12354,20 @@
   "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13378420.1/PMC13378420.1.xml",
   "sections": 15,
   "chars": 35850,
+  "flagged_sections": [],
+  "licensing_status": "cc_by",
+  "pmc_license": "CC BY",
+  "pmc_version": 1
+ },
+ "pubmed_42573456": {
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "56e93f16076f071db610e24bd5357a3f77574e872417cb71147a691dfe031bde",
+  "corpus_sha256": "1234278b519afc259f3d88f5ad21f43f31620ba508d8b69cfdad30b679541744",
+  "corpus_path": "knowledge/corpus/cardiovascular/pubmed_42573456--pmc13455772.json",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13455772.1/PMC13455772.1.xml",
+  "sections": 21,
+  "chars": 39163,
   "flagged_sections": [],
   "licensing_status": "cc_by",
   "pmc_license": "CC BY",
@@ -12160,6 +12424,20 @@
   "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13714669.1/PMC13714669.1.xml",
   "sections": 6,
   "chars": 51948,
+  "flagged_sections": [],
+  "licensing_status": "cc_by",
+  "pmc_license": "CC BY",
+  "pmc_version": 1
+ },
+ "pubmed_43082833": {
+  "status": "acquired",
+  "retrieval_date": "2026-12-18",
+  "source_sha256": "59e86b4a886fa7a9ab604c73949444bd46dbafd79739c3fb30815083f9acb656",
+  "corpus_sha256": "d9eb9cdad7908dbd25d46dcd2da993bf0b265199d2229c0e9a11eefc9b6603fa",
+  "corpus_path": "knowledge/corpus/hypertension/pubmed_43082833--pmc13804416.json",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13804416.1/PMC13804416.1.xml",
+  "sections": 10,
+  "chars": 16683,
   "flagged_sections": [],
   "licensing_status": "cc_by",
   "pmc_license": "CC BY",

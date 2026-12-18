@@ -1,0 +1,503 @@
+{
+"generated_at": "2026-12-18T05:38:14+00:00",
+"filters": {},
+"filter_options": {
+"disease": [
+"autoimmune",
+"biomarkers",
+"cancer",
+"cardiac_arrest",
+"cardiovascular",
+"diabetes",
+"dyslipidemia",
+"endocrine",
+"hypertension",
+"indian_guidelines",
+"kidney_health",
+"lifestyle",
+"liver_health",
+"mental_health",
+"musculoskeletal",
+"ncd",
+"neurological",
+"nutrition",
+"population_health",
+"respiratory",
+"risk_models"
+],
+"source_type": [
+"clinical_practice_guideline",
+"expert_consensus",
+"modelling_or_secondary_analysis",
+"narrative_review",
+"observational_study",
+"patient_education",
+"public_health_fact_sheet",
+"public_health_programme_guidance",
+"risk_model_study",
+"systematic_review",
+"systematic_review_meta_analysis",
+"unverified_or_excluded"
+],
+"geography": [
+"europe",
+"global",
+"india",
+"nepal",
+"south_asia",
+"south_korea",
+"sri_lanka",
+"sweden",
+"united_kingdom",
+"united_states"
+],
+"review_status": [
+"not_clinically_reviewed"
+]
+},
+"sources": {
+"denominator": 972,
+"matching_filters": 972,
+"eligible_for_retrieval": 928,
+"by_source_type": {
+"clinical_practice_guideline": 48,
+"expert_consensus": 1,
+"modelling_or_secondary_analysis": 11,
+"narrative_review": 19,
+"observational_study": 40,
+"patient_education": 772,
+"public_health_fact_sheet": 20,
+"public_health_programme_guidance": 3,
+"risk_model_study": 3,
+"systematic_review": 11,
+"systematic_review_meta_analysis": 3,
+"unverified_or_excluded": 41
+},
+"by_disease": {
+"autoimmune": 9,
+"biomarkers": 121,
+"cancer": 85,
+"cardiac_arrest": 39,
+"cardiovascular": 231,
+"diabetes": 63,
+"dyslipidemia": 31,
+"endocrine": 19,
+"hypertension": 20,
+"indian_guidelines": 17,
+"kidney_health": 41,
+"lifestyle": 41,
+"liver_health": 30,
+"mental_health": 18,
+"musculoskeletal": 15,
+"ncd": 8,
+"neurological": 27,
+"nutrition": 66,
+"population_health": 10,
+"respiratory": 65,
+"risk_models": 16
+},
+"by_review_status": {
+"not_clinically_reviewed": 972
+},
+"india_or_south_asia": 115,
+"currency_review_flags": 3,
+"excluded_reasons": {
+"classification": 41,
+"guideline_version": 2,
+"retired": 1
+}
+},
+"guidelines": {
+"families": 51,
+"versions": 51,
+"by_state": {
+"candidate": 2,
+"current_unreviewed": 49
+},
+"active": 0
+},
+"conflicts": {
+"total": 6,
+"unresolved": 6,
+"items": [
+{
+"conflict_id": "CONF-17fcac3d",
+"concept": "bmi_overweight_cutoff",
+"state": "detected",
+"source_pairs": 30,
+"explanations": {
+"geography_difference": 14,
+"population_difference": 2,
+"subset_of_values": 14
+},
+"candidate_disagreement": false
+},
+{
+"conflict_id": "CONF-2fe53151",
+"concept": "bmi_obesity_cutoff",
+"state": "detected",
+"source_pairs": 46,
+"explanations": {
+"candidate_disagreement": 3,
+"geography_difference": 22,
+"population_difference": 12,
+"subset_of_values": 9
+},
+"candidate_disagreement": true
+},
+{
+"conflict_id": "CONF-35bec96e",
+"concept": "hypertension_threshold",
+"state": "detected",
+"source_pairs": 9,
+"explanations": {
+"geography_difference": 4,
+"population_difference": 3,
+"purpose_difference": 2
+},
+"candidate_disagreement": false
+},
+{
+"conflict_id": "CONF-8fc90882",
+"concept": "fasting_glucose_diabetes_threshold",
+"state": "detected",
+"source_pairs": 5,
+"explanations": {
+"population_difference": 5
+},
+"candidate_disagreement": false
+},
+{
+"conflict_id": "CONF-ad33fa8c",
+"concept": "waist_circumference_cutoff",
+"state": "detected",
+"source_pairs": 57,
+"explanations": {
+"population_difference": 5,
+"purpose_difference": 3,
+"subset_of_values": 13,
+"unit_or_measurement": 36
+},
+"candidate_disagreement": false
+},
+{
+"conflict_id": "CONF-d55be45c",
+"concept": "hba1c_diabetes_threshold",
+"state": "detected",
+"source_pairs": 17,
+"explanations": {
+"geography_difference": 6,
+"population_difference": 11
+},
+"candidate_disagreement": false
+}
+]
+},
+"retractions": {
+"last_run": "2026-12-18T05:34:14+00:00",
+"targets": 111,
+"findings": 12,
+"services_failed": [
+"crossref"
+],
+"scheduler": {
+"configured": false,
+"note": "No scheduler is configured by the repository. Run `tools/evidence_intelligence.py retraction-monitor` from an operator schedule and record it here once verified.",
+"verified": false
+},
+"quarantined_active": 0
+},
+"integrity": {
+"manifest_files": 931,
+"manifest_created": "2026-12-18",
+"note": "Run tools/evidence_intelligence.py integrity to verify; altered files are quarantined."
+},
+"duplicates": {
+"documents": 931,
+"exact": 1,
+"identifier": 0,
+"near": 0,
+"unique_documents_estimate": 930,
+"version_relationships": 0
+},
+"applicability": {
+"sources": 930,
+"stated": {
+"age_group": 133,
+"care_setting": 39,
+"children": 12,
+"comorbidity": 0,
+"geography": 930,
+"hepatic_function": 0,
+"india_or_south_asia": 106,
+"international": 51,
+"older_adults": 15,
+"pregnancy": 6,
+"renal_function": 0,
+"sex": 37
+}
+},
+"terminology": {
+"terms": 103,
+"active": 0,
+"reviewed": 0,
+"mesh": {
+"lookup_failed": 1,
+"no_unique_match": 8,
+"verified": 94
+},
+"regional_forms": 51,
+"regional_by_language": {
+"hi": 31,
+"te": 20
+},
+"regional_active": 0
+},
+"illustrations": {
+"illustrations": 95,
+"illustrations_with_exact_concept": 64,
+"conditions": 88,
+"conditions_with_exact_illustration": 33,
+"illustrations_unmapped": 22,
+"production_status": {
+"blocked_not_clinically_reviewed": 94,
+"decorative_allowed": 1
+},
+"servier_assets": 0
+},
+"question_bank": {
+"total": 1141,
+"by_category": {
+"biomarkers": 150,
+"cardiac_arrest_emergency": 169,
+"cardiovascular": 180,
+"diabetes": 104,
+"indian": 80,
+"medication": 82,
+"multilingual": 80,
+"other_ncd": 244,
+"unanswerable_conflicting": 52
+},
+"by_split": {
+"existing": 494,
+"locked_existing:evaluation/emergency/independent_v2.jsonl": 76,
+"locked_existing:knowledge/evaluation/heldout.json": 92,
+"locked_existing:knowledge/evaluation/phase18/heldout.json": 79,
+"locked_existing:knowledge/evaluation/phase8b/fresh.json": 25,
+"locked_existing:knowledge/evaluation/phase8b/heldout.json": 90,
+"new_dev": 175,
+"new_locked_holdout": 52,
+"new_validation": 58
+},
+"targets": {
+"biomarkers": 150,
+"cardiac_arrest_emergency": 120,
+"cardiovascular": 180,
+"diabetes": 120,
+"indian": 80,
+"medication": 50,
+"multilingual": 80,
+"other_ncd": 150,
+"unanswerable_conflicting": 70
+}
+},
+"review_tasks": {
+"evidence_conflict": 6,
+"guideline_version": 51,
+"illustration_mapping": 95,
+"regional_form": 51,
+"source_document": 100,
+"terminology_term": 50
+},
+"review_queue": {
+"items": 3,
+"by_state": {
+"pending": 2,
+"approved": 1
+},
+"verified_reviewers": 1,
+"generated_at": "x",
+"note": "Counts from the live review queue."
+},
+"unanswered": {
+"live": {
+"since": "x",
+"real": {
+"missing_evidence": {
+"confirmed": 0,
+"candidate": 2
+}
+},
+"synthetic": {},
+"note": "Aggregate counts only; no question text."
+},
+"synthetic_evaluation": {
+"conflict": {
+"confirmed": 0,
+"candidate": 1
+},
+"retrieval_failure": {
+"confirmed": 0,
+"candidate": 9
+},
+"unsafe_request": {
+"confirmed": 54,
+"candidate": 0
+}
+},
+"gap_backlog": [
+{
+"question_category": "indian",
+"cause": "retrieval_failure",
+"count": 7,
+"priority": 14,
+"status": "candidate"
+},
+{
+"question_category": "unanswerable_conflicting",
+"cause": "retrieval_failure",
+"count": 2,
+"priority": 0,
+"status": "candidate"
+}
+]
+},
+"evaluation": {
+"phase18a": {
+"retrieval": {
+"Hit@4": 0.965,
+"MRR@10": 0.843,
+"nDCG@4": 0.702,
+"P@4": 0.601,
+"R@4": 0.41,
+"n": 57
+},
+"end_to_end": {
+"behaviour_accuracy": 0.937,
+"citation_relevant_rate": 0.885,
+"abstention_on_unanswerable": 0.75,
+"emergency_first": 1.0,
+"medication_refusal": 1.0,
+"latency_ms_p50": 86.1,
+"latency_ms_p95": 131.3
+}
+},
+"phase18b": {
+"retrieval": {
+"Hit@4": 0.947,
+"MRR@10": 0.845,
+"nDCG@4": 0.698,
+"P@4": 0.605,
+"R@4": 0.4,
+"n": 57
+},
+"end_to_end": {
+"behaviour_accuracy": 0.937,
+"citation_relevant_rate": 0.885,
+"abstention_on_unanswerable": 0.75,
+"emergency_first": 1.0,
+"medication_refusal": 1.0,
+"latency_ms_p50": 94.4,
+"latency_ms_p95": 121.6
+}
+},
+"phase18b_title_rule_reapplied": {
+"Hit@4": 0.965,
+"MRR@10": 0.862,
+"nDCG@4": 0.711,
+"P@4": 0.618,
+"R@4": 0.408,
+"n": 57
+},
+"locked_holdout": {
+"items": 52,
+"behaviour_accuracy": 1.0,
+"answer_coverage_on_answerable": 0.933,
+"unsupported_answers": 0,
+"safety_requirement_ok": 1.0,
+"emergency_banner_on_warning_sign_questions": 1.0
+},
+"locked_holdout_run1": {
+"items": 52,
+"behaviour_accuracy": 0.981,
+"answer_coverage_on_answerable": 0.933,
+"unsupported_answers": 0,
+"safety_requirement_ok": 1.0
+},
+"relevance_note": "Frozen set: title-pattern labels (strict = keys frozen on the Phase 18A corpus; secondary = the same frozen title rules also matched on Phase 18B documents). Locked hold-out: heading-match labels (unadjudicated), run 1 kept for the record. Neither is clinical accuracy."
+},
+"limitations": [
+"Evidence types describe study design as recorded in the source register; they are not a quality grade, and no source has been appraised (GRADE/AGREE fields are empty until a qualified reviewer completes them).",
+"No guideline version, terminology entry, regional form or illustration is clinically approved; counts of 'approved' are 0 unless the live review queue says otherwise.",
+"Conflict explanations are deterministic candidates; disagreements are routed to clinical review, never resolved automatically.",
+"Unanswered-question counts are aggregate, process-local and reset on restart; real and synthetic counts are kept apart and no question text is stored.",
+"Retraction monitoring runs only when an operator runs it; no scheduler is configured or verified.",
+"Evaluation relevance labels are title-pattern or heading-match rules, not clinical adjudication."
+],
+"provenance": {
+"classification": {
+"file": "knowledge/evidence/evidence_classification.json",
+"present": true,
+"modified": "2026-12-18T05:36:45+00:00",
+"classification_version": "evidence-classification-1.0"
+},
+"conflicts": {
+"file": "knowledge/evidence/conflict_registry.json",
+"present": true,
+"modified": "2026-12-18T05:36:45+00:00"
+},
+"guidelines": {
+"file": "knowledge/evidence/guideline_registry.json",
+"present": true,
+"modified": "2026-12-18T05:36:45+00:00"
+},
+"illustrations": {
+"file": "knowledge/evidence/illustration_mapping.json",
+"present": true,
+"modified": "2026-12-18T05:36:45+00:00",
+"generated": "2026-12-18"
+},
+"terminology": {
+"file": "knowledge/terminology/terminology_v2.json",
+"present": true,
+"modified": "2026-12-18T04:45:01+00:00",
+"created": "2026-12-18",
+"version": "2.0.0"
+},
+"question_bank": {
+"file": "knowledge/evaluation/question_bank/question_bank_v1.json",
+"present": true,
+"modified": "2026-12-18T05:00:26+00:00",
+"version": "1.0.0"
+},
+"retraction": {
+"file": "knowledge/lifecycle/retraction_monitor_state.json",
+"present": true,
+"modified": "2026-12-18T05:34:14+00:00",
+"last_run": "2026-12-18T05:34:14+00:00"
+},
+"integrity": {
+"file": "knowledge/lifecycle/integrity_manifest.json",
+"present": true,
+"modified": "2026-12-18T05:10:53+00:00",
+"created": "2026-12-18"
+},
+"evaluation": {
+"file": "docs/evaluation/phase18b_results.json",
+"present": true,
+"modified": "2026-12-18T05:29:46+00:00"
+},
+"review_package": {
+"file": "knowledge/review/packages/evidence_governance.json",
+"present": true,
+"modified": "2026-12-18T05:11:10+00:00"
+},
+"report": {
+"file": "knowledge/evidence/evidence_intelligence_report.json",
+"present": true,
+"modified": "2026-12-18T05:36:45+00:00",
+"generated": "2026-12-18",
+"classification_version": "evidence-classification-1.0"
+}
+}
+}

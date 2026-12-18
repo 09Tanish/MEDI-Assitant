@@ -270,7 +270,9 @@ def test_review_packages_cover_all_specialties_without_approvals():
                         "endocrinology", "nephrology", "pulmonology", "oncology", "neurology",
                         "clinical_biochemistry", "nutrition",
                         # Phase 18: illustration and terminology review packages
-                        "medical_illustrations", "terminology"}
+                        "medical_illustrations", "terminology",
+                        # Phase 18B: evidence-governance review tasks (I12)
+                        "evidence_governance"}
     for name in idx:
         pkg = json.loads(open(f"knowledge/review/packages/{name}.json").read())
         assert pkg["reviewer"] is None and pkg["review_status"] == "pending_review"

@@ -189,6 +189,7 @@ def build() -> dict[str, dict]:
         }
     packages["medical_illustrations"] = _illustration_package()
     packages["terminology"] = _terminology_package()
+    packages["evidence_governance"] = _evidence_governance_package()
     return packages
 
 
@@ -238,6 +239,91 @@ def _terminology_package() -> dict:
                                        "Emergency terms: would any wording delay or misdirect a call for help?"],
             "how_to_record_a_decision": "Assurance review item (type terminology_mapping, two reviewers); an "
             "emergency term also needs a controlled safety review before activation. Nothing here is an approval."}
+
+
+# Phase 18B tasks reuse the existing assurance item types; no parallel approval mechanism is introduced.
+ASSURANCE_ITEM_TYPE = {"evidence_conflict": "claim", "source_document": "document", "guideline_version": "document",
+                       "terminology_term": "terminology_mapping", "regional_form": "terminology_mapping",
+                       "illustration_mapping": "illustration"}
+DOC_TASKS = 100
+TERM_TASKS = 50
+_DOC_TYPE_PRIORITY = {"clinical_practice_guideline": 4, "consensus_statement": 4,
+                      "systematic_review_meta_analysis": 3,
+                      "systematic_review": 3, "programme_manual": 3, "risk_prediction_model": 3}
+
+
+def _evidence_governance_package() -> dict:
+    """Phase 18B review tasks drawn from the generated evidence-intelligence files (I12).
+
+    Tasks are proposals for a qualified reviewer; they are queued through the assurance review queue and nothing here
+    is an approval. Priority is a deterministic ordering for reviewer time, not a measure of evidence quality."""
+    ev = ROOT / "knowledge" / "evidence"
+    cls = json.loads((ev / "evidence_classification.json").read_text())["records"]
+    conflicts = json.loads((ev / "conflict_registry.json").read_text())["conflicts"]
+    families = json.loads((ev / "guideline_registry.json").read_text())["families"]
+    mapping = json.loads((ev / "illustration_mapping.json").read_text())["rows"]
+    terms = json.loads((ROOT / "knowledge" / "terminology" / "terminology_v2.json").read_text())["terms"]
+
+    def task(kind, ref, title, priority, reason, scope, **extra):
+        return {"task_id": f"{kind}:{ref}", "task_type": kind, "assurance_item_type": ASSURANCE_ITEM_TYPE[kind],
+                "ref": ref, "title": title, "priority": priority,
+                "reason": reason, "required_reviewer_scope": scope, **extra, "review_status": "pending_review"}
+
+    tasks = []
+    # Conflicts: unresolved conflicts restrict personalised answers, so they come first.
+    for c in sorted(conflicts, key=lambda c: c["conflict_id"]):
+        tasks.append(task("evidence_conflict", c["conflict_id"], c["concept"], 1,
+                          f"{c['pair_count']} source pairs give different values; state {c['state']}",
+                          "clinician", explanation_candidates=c["explanation_counts"]))
+    docs = [r for r in cls if r["permitted_use"]]
+
+    def doc_score(r):
+        return (_DOC_TYPE_PRIORITY.get(r["evidence_type"], 1) + (2 if "india" in (r["geography"] or []) else 0))
+
+    for r in sorted(docs, key=lambda r: (-doc_score(r), r["source_id"]))[:DOC_TASKS]:
+        tasks.append(task("source_document", r["source_id"], r["authority"], 2 if doc_score(r) >= 4 else 3,
+                          f"{r['evidence_type']}; {r['currency_flag'] or 'current'}; appraisal not done", "clinician",
+                          evidence_type=r["evidence_type"], geography=r["geography"]))
+    for f in sorted(families, key=lambda f: f["family_id"]):
+        tasks.append(task("guideline_version", f["family_id"], f["title"], 3,
+                          f"version state {f['versions'][-1]['status']}; activation needs approval", "clinician"))
+    ordered_terms = sorted(terms, key=lambda t: (not t["emergency_term"], t["id"]))[:TERM_TASKS]
+    for t in ordered_terms:
+        tasks.append(task("terminology_term", t["id"], t["preferred_term"], 2 if t["emergency_term"] else 3,
+                          "unreviewed synonyms/abbreviations; expansion inactive until approved", "clinician",
+                          emergency_term=t["emergency_term"]))
+    for t in sorted(terms, key=lambda t: t["id"]):
+        for f in t["regional"]:
+            tasks.append(task("regional_form", f"{t['id']}:{f['language']}:{f['script']}:{f['text']}",
+                              f"{t['preferred_term']} ({f['language']})", 2 if t["emergency_term"] else 3,
+                              "drafted translation; inactive until a fluent clinical reviewer approves",
+                              "clinician_fluent_in_language", emergency_term=t["emergency_term"]))
+    for row in sorted(mapping, key=lambda r: r["id"]):
+        tasks.append(task("illustration_mapping", row["id"], row["kind"], 3,
+                          f"{len(row['concept_ids_exact'])} exact / {len(row['concept_ids_broader'])} broader "
+                          "mappings; production blocked until clinically reviewed", "clinician"))
+    tasks.sort(key=lambda t: (t["priority"], t["task_type"], t["ref"]))
+    counts: dict[str, int] = {}
+    for t in tasks:
+        counts[t["task_type"]] = counts.get(t["task_type"], 0) + 1
+    return {"specialty": "evidence_governance", "categories": [], "review_status": "pending_review", "reviewer": None,
+            "sources": tasks, "source_count": len(tasks), "task_counts": dict(sorted(counts.items())),
+            "emergency_relevant_sources": sum(1 for t in tasks if t.get("emergency_term")),
+            "geographies": [], "conditions": [], "coverage_gaps": {},
+            "india_specific_sources": sum(1 for t in tasks if "india" in (t.get("geography") or [])),
+            "known_conflicts_and_limits": [
+                "Priority orders reviewer time; it is not an evidence-quality score.",
+                "Document tasks cover the highest-priority 100 eligible sources, not the whole corpus.",
+                "Conflict explanations are deterministic candidates; the clinical disagreement is not resolved."],
+            "questions_for_reviewer": [
+                "Conflicts: which value applies to which population and purpose? Record a rationale.",
+                "Documents: confirm evidence type, currency and permitted use; complete the appraisal fields.",
+                "Guidelines: is the detected version the current one? Approve activation or record supersession.",
+                "Terms and regional forms: is each synonym equivalent, and is each translation safe for patients?"],
+            "how_to_record_a_decision": "Create an assurance review item per task (POST "
+            "/api/v1/assurance/review-items),"
+            " assign a credential-verified reviewer (POST /api/v1/admin/assurance/review-items/<id>/assignments) and "
+            "record the decision; the submitter and assigner cannot approve. Nothing in this package is an approval."}
 
 
 def main() -> int:

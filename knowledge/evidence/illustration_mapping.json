@@ -1,0 +1,3581 @@
+{
+ "conditions": 88,
+ "conditions_with_exact_illustration": 33,
+ "conditions_with_only_broader_association": 0,
+ "generated": "2026-12-18",
+ "illustrations": 95,
+ "illustrations_unmapped": 22,
+ "illustrations_with_biomarker": 8,
+ "illustrations_with_exact_concept": 64,
+ "licences": {
+  "CC BY 3.0": 90,
+  "CC BY-SA 3.0": 1,
+  "CC BY-SA 4.0": 2,
+  "Public domain": 2
+ },
+ "production_status": {
+  "blocked_not_clinically_reviewed": 94,
+  "decorative_allowed": 1
+ },
+ "rows": [
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "aortic_disease"
+   ],
+   "evidence_doc_count": 14,
+   "evidence_doc_keys_sample": [
+    "icmr/stw/acute_aortic_syndrome",
+    "medlineplus/topic/aorticaneurysm",
+    "nhlbi/aortic-aneurysm",
+    "nhlbi/aortic-aneurysm/causes",
+    "nhlbi/aortic-aneurysm/diagnosis"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "abdominal-aortic-aneurysm",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "aortic_aneurysm"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "obesity"
+   ],
+   "evidence_doc_count": 26,
+   "evidence_doc_keys_sample": [
+    "cdc/healthy-weight-growth-about",
+    "cdc/obesity-adult-obesity-facts",
+    "medlineplus/test/obesity-screening",
+    "medlineplus/topic/obesity",
+    "medlineplus/topic/obesityinchildren"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "adipose-tissue",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "obesity"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "dementia"
+   ],
+   "evidence_doc_count": 5,
+   "evidence_doc_keys_sample": [
+    "icmr/stw/dementia",
+    "medlineplus/test/cognitive-testing",
+    "medlineplus/topic/alzheimersdisease",
+    "medlineplus/topic/dementia",
+    "who/fact-sheet/dementia"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "alzheimers-disease",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "coronary_artery_disease"
+   ],
+   "evidence_doc_count": 45,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-coronary-artery-disease",
+    "icmr/stw/stable_angina",
+    "icmr/stw/surgery_cad",
+    "medlineplus/topic/angina",
+    "medlineplus/topic/chestpain"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "angina",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "angina",
+    "coronary_artery_disease"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "coronary_artery_disease"
+   ],
+   "evidence_doc_count": 44,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-coronary-artery-disease",
+    "icmr/stw/stable_angina",
+    "icmr/stw/surgery_cad",
+    "medlineplus/topic/angina",
+    "medlineplus/topic/coronaryarterybypasssurgery"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "angioplasty-balloon",
+   "kind": "procedural",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "coronary_artery_disease"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "coronary_artery_disease"
+   ],
+   "evidence_doc_count": 44,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-coronary-artery-disease",
+    "icmr/stw/stable_angina",
+    "icmr/stw/surgery_cad",
+    "medlineplus/topic/angina",
+    "medlineplus/topic/coronaryarterybypasssurgery"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "angioplasty-stent",
+   "kind": "procedural",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "coronary_artery_disease"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "valvular_heart_disease"
+   ],
+   "evidence_doc_count": 10,
+   "evidence_doc_keys_sample": [
+    "medlineplus/topic/heartvalvediseases",
+    "medlineplus/topic/mitralvalveprolapse",
+    "nhlbi/heart-valve-diseases",
+    "nhlbi/heart-valve-diseases/causes",
+    "nhlbi/heart-valve-diseases/diagnosis"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "aortic-stenosis",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "valvular_heart_disease"
+   ],
+   "evidence_doc_count": 10,
+   "evidence_doc_keys_sample": [
+    "medlineplus/topic/heartvalvediseases",
+    "medlineplus/topic/mitralvalveprolapse",
+    "nhlbi/heart-valve-diseases",
+    "nhlbi/heart-valve-diseases/causes",
+    "nhlbi/heart-valve-diseases/diagnosis"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "aortic-valve-regurgitation-vs-stenosis",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "chronic_kidney_disease"
+   ],
+   "evidence_doc_count": 27,
+   "evidence_doc_keys_sample": [
+    "cdc/kidney-disease-about",
+    "cdc/kidney-disease-risk-factors",
+    "cdc/kidney-disease-testing",
+    "icmr/stw/chronic_kidney_disease",
+    "medlineplus/test/estimated-glomerular-filtration-rate-egfr-and-gfr-tests"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "arteriovenous-fistula",
+   "kind": "procedural",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "chronic_kidney_disease"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 0,
+   "evidence_doc_keys_sample": [],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "artery",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 1,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [
+    "coronary_artery_disease"
+   ],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 10,
+   "evidence_doc_keys_sample": [
+    "medlineplus/topic/atherosclerosis",
+    "medlineplus/topic/coronaryarterydisease",
+    "medlineplus/topic/peripheralarterialdisease",
+    "nhlbi/atherosclerosis",
+    "nhlbi/atherosclerosis/causes"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "artery-normal-vs-diseased",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [
+    "cholesterol_total",
+    "ldl_cholesterol",
+    "hdl_cholesterol",
+    "triglycerides"
+   ],
+   "broader_count": 1,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [
+    "dyslipidemia"
+   ],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 22,
+   "evidence_doc_keys_sample": [
+    "cdc/cholesterol-about",
+    "cdc/cholesterol-about-ldl-and-hdl-cholesterol-and-triglycerides",
+    "medlineplus/genetics/familial-hypercholesterolemia",
+    "medlineplus/test/cholesterol-levels",
+    "medlineplus/test/heart-disease-risk-assessment"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "artery-wall",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "asthma"
+   ],
+   "evidence_doc_count": 17,
+   "evidence_doc_keys_sample": [
+    "cdc/asthma-about",
+    "icmr/stw/asthma",
+    "medlineplus/test/lung-function-tests",
+    "medlineplus/topic/asthma",
+    "medlineplus/topic/asthmainchildren"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "asthma-airway",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "asthma"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "parkinsons_disease"
+   ],
+   "evidence_doc_count": 1,
+   "evidence_doc_keys_sample": [
+    "medlineplus/topic/parkinsonsdisease"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "basal-ganglia",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "bladder_cancer"
+   ],
+   "evidence_doc_count": 2,
+   "evidence_doc_keys_sample": [
+    "medlineplus/topic/bladdercancer",
+    "nci/pdq-bladder-treatment"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "bladder-cancer",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 0,
+   "evidence_doc_keys_sample": [],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "blood-clot",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [
+    "vitamin_b12"
+   ],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 4,
+   "evidence_doc_keys_sample": [
+    "medlineplus/test/homocysteine-test",
+    "medlineplus/test/methylmalonic-acid-mma-test",
+    "medlineplus/test/vitamin-b-test",
+    "medlineplus/topic/bvitamins"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "blood-components",
+   "kind": "anatomical",
+   "licence": "CC BY-SA 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": true,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "type_2_diabetes"
+   ],
+   "evidence_doc_count": 10,
+   "evidence_doc_keys_sample": [
+    "cdc/diabetes-about-about-type-2-diabetes",
+    "cdc/diabetes-prevention-type-2-prediabetes-prevent-type-2",
+    "icmr/guideline/t2dm_guidelines_2018",
+    "icmr/stw/type_2_diabetes",
+    "medlineplus/test/blood-glucose-test"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "blood-glucose-meter",
+   "kind": "procedural",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "type_2_diabetes"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "hypertension"
+   ],
+   "evidence_doc_count": 31,
+   "evidence_doc_keys_sample": [
+    "cdc/high-blood-pressure-about",
+    "cdc/high-blood-pressure-prevention",
+    "cdc/high-blood-pressure-risk-factors",
+    "icmr/stw/hypertension_adults",
+    "medlineplus/test/catecholamine-tests"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "blood-pressure-flow",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "hypertension"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [
+    "vitamin_d_25oh"
+   ],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 2,
+   "evidence_doc_keys_sample": [
+    "medlineplus/test/vitamin-d-test",
+    "medlineplus/topic/vitamind"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "bone",
+   "kind": "anatomical",
+   "licence": "Public domain",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "vitamin_d"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "osteoporosis"
+   ],
+   "evidence_doc_count": 3,
+   "evidence_doc_keys_sample": [
+    "icmr/stw/fragility_fractures",
+    "medlineplus/test/bone-density-scan",
+    "medlineplus/topic/osteoporosis"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "bone-densitometry-scan",
+   "kind": "procedural",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "arrhythmia"
+   ],
+   "evidence_doc_count": 35,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-atrial-fibrillation",
+    "icmr/stw/atrial_fibrillation",
+    "icmr/stw/bradyarrhythmia",
+    "medlineplus/genetics/brugada-syndrome",
+    "medlineplus/genetics/catecholaminergic-polymorphic-ventricular-tachycardia"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "bradycardia",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "stroke"
+   ],
+   "evidence_doc_count": 19,
+   "evidence_doc_keys_sample": [
+    "cdc/stroke-about",
+    "cdc/stroke-signs-symptoms",
+    "icmr/stw/stroke",
+    "medlineplus/topic/hemorrhagicstroke",
+    "medlineplus/topic/stroke"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "brain-lobes",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "stroke"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 0,
+   "evidence_doc_keys_sample": [],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "brain-structures",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "breast_cancer"
+   ],
+   "evidence_doc_count": 12,
+   "evidence_doc_keys_sample": [
+    "cdc/breast-cancer-screening",
+    "icmr/guideline/consensus_breast_cancer",
+    "icmr/stw/breast_cancer",
+    "medlineplus/test/brca-test",
+    "medlineplus/topic/breastcancer"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "breast-self-exam",
+   "kind": "procedural",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "coronary_artery_disease"
+   ],
+   "evidence_doc_count": 44,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-coronary-artery-disease",
+    "icmr/stw/stable_angina",
+    "icmr/stw/surgery_cad",
+    "medlineplus/topic/angina",
+    "medlineplus/topic/coronaryarterybypasssurgery"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "cabg",
+   "kind": "procedural",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "coronary_artery_disease"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "arrhythmia",
+    "cardiac_arrest"
+   ],
+   "evidence_doc_count": 66,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-atrial-fibrillation",
+    "icmr/stw/atrial_fibrillation",
+    "icmr/stw/bradyarrhythmia",
+    "medlineplus/genetics/brugada-syndrome",
+    "medlineplus/genetics/catecholaminergic-polymorphic-ventricular-tachycardia"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "cardiac-conduction-system",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "cardiac_arrest"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "cardiomyopathy",
+    "heart_failure"
+   ],
+   "evidence_doc_count": 26,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-cardiomyopathy",
+    "cdc/heart-disease-about-heart-failure",
+    "icmr/stw/heart_failure",
+    "icmr/stw/paediatric_heart_failure",
+    "medlineplus/genetics/arrhythmogenic-right-ventricular-cardiomyopathy"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "cardiomyopathy-dilated",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "cardiomyopathy",
+    "heart_failure"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "cardiac_arrest",
+    "cardiomyopathy"
+   ],
+   "evidence_doc_count": 43,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-cardiomyopathy",
+    "medlineplus/genetics/arrhythmogenic-right-ventricular-cardiomyopathy",
+    "medlineplus/topic/cardiomyopathy",
+    "medlineplus/topic/cpr",
+    "medlineplus/topic/suddencardiacarrest"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "cardiomyopathy-hypertrophic",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "cardiac_arrest",
+    "cardiomyopathy"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 0,
+   "evidence_doc_keys_sample": [],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "cardiovascular-system",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "arrhythmia",
+    "atrial_fibrillation"
+   ],
+   "evidence_doc_count": 38,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-atrial-fibrillation",
+    "icmr/stw/atrial_fibrillation",
+    "icmr/stw/bradyarrhythmia",
+    "medlineplus/genetics/brugada-syndrome",
+    "medlineplus/genetics/catecholaminergic-polymorphic-ventricular-tachycardia"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "cardioversion",
+   "kind": "procedural",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "atrial_fibrillation"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "stroke"
+   ],
+   "evidence_doc_count": 19,
+   "evidence_doc_keys_sample": [
+    "cdc/stroke-about",
+    "cdc/stroke-signs-symptoms",
+    "icmr/stw/stroke",
+    "medlineplus/topic/hemorrhagicstroke",
+    "medlineplus/topic/stroke"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "carotid-arteries",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "stroke"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 1,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [
+    "coronary_artery_disease"
+   ],
+   "concept_ids_exact": [
+    "stroke"
+   ],
+   "evidence_doc_count": 29,
+   "evidence_doc_keys_sample": [
+    "cdc/stroke-about",
+    "cdc/stroke-signs-symptoms",
+    "icmr/stw/stroke",
+    "medlineplus/topic/atherosclerosis",
+    "medlineplus/topic/coronaryarterydisease"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "carotid-artery-disease",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "stroke"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 0,
+   "evidence_doc_keys_sample": [],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "cell-anatomy",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 24,
+   "evidence_doc_keys_sample": [
+    "medlineplus/topic/breastcancer",
+    "medlineplus/topic/cancer",
+    "medlineplus/topic/cervicalcancer",
+    "medlineplus/topic/colorectalcancer",
+    "medlineplus/topic/esophagealcancer"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "cell-life-cycle-cancer",
+   "kind": "anatomical",
+   "licence": "CC BY-SA 4.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": true,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "cancer"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "cervical_cancer"
+   ],
+   "evidence_doc_count": 12,
+   "evidence_doc_keys_sample": [
+    "cdc/cervical-cancer-screening",
+    "icmr/guideline/consensus_cervical_cancer",
+    "medlineplus/test/human-papillomavirus-hpv-test",
+    "medlineplus/test/pap-smear",
+    "medlineplus/topic/cervicalcancer"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "cervical-dysplasia",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "dyslipidemia"
+   ],
+   "evidence_doc_count": 18,
+   "evidence_doc_keys_sample": [
+    "medlineplus/topic/cholesterol",
+    "medlineplus/topic/highcholesterolinchildrenandteens",
+    "medlineplus/topic/howtolowercholesterolwithdiet",
+    "medlineplus/topic/triglycerides",
+    "nhlbi/blood-cholesterol"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "cholesterol",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "dyslipidaemia"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "colorectal_cancer"
+   ],
+   "evidence_doc_count": 9,
+   "evidence_doc_keys_sample": [
+    "cdc/colorectal-cancer-screening",
+    "icmr/guideline/consensus_colorectal_cancer",
+    "medlineplus/test/cea-test",
+    "medlineplus/test/colorectal-cancer-screening-tests",
+    "medlineplus/test/fecal-occult-blood-test-fobt"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "colorectal-cancer",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "coronary_artery_disease"
+   ],
+   "evidence_doc_count": 44,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-coronary-artery-disease",
+    "icmr/stw/stable_angina",
+    "icmr/stw/surgery_cad",
+    "medlineplus/topic/angina",
+    "medlineplus/topic/coronaryarterybypasssurgery"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "coronary-arteries",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "coronary_artery_disease"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "coronary_artery_disease"
+   ],
+   "evidence_doc_count": 44,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-coronary-artery-disease",
+    "icmr/stw/stable_angina",
+    "icmr/stw/surgery_cad",
+    "medlineplus/topic/angina",
+    "medlineplus/topic/coronaryarterybypasssurgery"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "coronary-artery-disease",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "coronary_artery_disease"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "coronary_artery_disease"
+   ],
+   "evidence_doc_count": 46,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-coronary-artery-disease",
+    "icmr/stw/stable_angina",
+    "icmr/stw/surgery_cad",
+    "medlineplus/topic/angina",
+    "medlineplus/topic/atherosclerosis"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "coronary-artery-plaque",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "coronary_artery_disease"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "venous_thromboembolism"
+   ],
+   "evidence_doc_count": 15,
+   "evidence_doc_keys_sample": [
+    "medlineplus/test/doppler-ultrasound",
+    "medlineplus/test/vq-scan",
+    "medlineplus/topic/bloodclots",
+    "medlineplus/topic/bloodthinners",
+    "medlineplus/topic/deepveinthrombosis"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "deep-vein-thrombosis",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "venous_thromboembolism"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "type_2_diabetes"
+   ],
+   "evidence_doc_count": 9,
+   "evidence_doc_keys_sample": [
+    "cdc/diabetes-about-about-type-2-diabetes",
+    "cdc/diabetes-prevention-type-2-prediabetes-prevent-type-2",
+    "icmr/guideline/t2dm_guidelines_2018",
+    "icmr/stw/type_2_diabetes",
+    "medlineplus/topic/diabetestype2"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "diabetes",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "type_2_diabetes"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "type_1_diabetes"
+   ],
+   "evidence_doc_count": 6,
+   "evidence_doc_keys_sample": [
+    "cdc/diabetes-about-about-type-1-diabetes",
+    "icmr/guideline/t1dm_guidelines",
+    "icmr/stw/type_1_diabetes",
+    "medlineplus/topic/diabetestype1",
+    "nhm/rbsk/diabetes_children_2026"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "diabetes-type-1",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "type_1_diabetes"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "type_2_diabetes"
+   ],
+   "evidence_doc_count": 9,
+   "evidence_doc_keys_sample": [
+    "cdc/diabetes-about-about-type-2-diabetes",
+    "cdc/diabetes-prevention-type-2-prediabetes-prevent-type-2",
+    "icmr/guideline/t2dm_guidelines_2018",
+    "icmr/stw/type_2_diabetes",
+    "medlineplus/topic/diabetestype2"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "diabetes-type-2",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "type_2_diabetes"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "chronic_kidney_disease",
+    "type_2_diabetes"
+   ],
+   "evidence_doc_count": 32,
+   "evidence_doc_keys_sample": [
+    "cdc/diabetes-about-about-type-2-diabetes",
+    "cdc/diabetes-prevention-type-2-prediabetes-prevent-type-2",
+    "cdc/kidney-disease-about",
+    "cdc/kidney-disease-risk-factors",
+    "cdc/kidney-disease-testing"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "diabetic-nephropathy",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "chronic_kidney_disease",
+    "type_2_diabetes"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "type_2_diabetes"
+   ],
+   "evidence_doc_count": 9,
+   "evidence_doc_keys_sample": [
+    "cdc/diabetes-about-about-type-2-diabetes",
+    "cdc/diabetes-prevention-type-2-prediabetes-prevent-type-2",
+    "icmr/guideline/t2dm_guidelines_2018",
+    "icmr/stw/type_2_diabetes",
+    "medlineplus/topic/diabetestype2"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "diabetic-neuropathy",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "type_2_diabetes"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "diabetes_complications",
+    "type_2_diabetes"
+   ],
+   "evidence_doc_count": 22,
+   "evidence_doc_keys_sample": [
+    "cdc/diabetes-about-about-type-2-diabetes",
+    "cdc/diabetes-prevention-type-2-prediabetes-prevent-type-2",
+    "icmr/guideline/t2dm_guidelines_2018",
+    "icmr/stw/diabetic_foot",
+    "icmr/stw/diabetic_ketoacidosis"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "diabetic-retinopathy",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "diabetic_retinopathy",
+    "type_2_diabetes"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 0,
+   "evidence_doc_keys_sample": [],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "digestive-system",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "arrhythmia"
+   ],
+   "evidence_doc_count": 35,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-atrial-fibrillation",
+    "icmr/stw/atrial_fibrillation",
+    "icmr/stw/bradyarrhythmia",
+    "medlineplus/genetics/brugada-syndrome",
+    "medlineplus/genetics/catecholaminergic-polymorphic-ventricular-tachycardia"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "electrocardiogram",
+   "kind": "procedural",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "ecg"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "copd"
+   ],
+   "evidence_doc_count": 20,
+   "evidence_doc_keys_sample": [
+    "cdc/copd-about",
+    "icmr/stw/copd",
+    "medlineplus/test/arterial-blood-gas-abg-test",
+    "medlineplus/test/lung-function-tests",
+    "medlineplus/topic/chronicbronchitis"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "emphysema",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "copd"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 0,
+   "evidence_doc_keys_sample": [],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "endocrine-system-female",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 0,
+   "evidence_doc_keys_sample": [],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "endocrine-system-male",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "uterine_cancer"
+   ],
+   "evidence_doc_count": 2,
+   "evidence_doc_keys_sample": [
+    "medlineplus/topic/uterinecancer",
+    "nci/pdq-uterine-endometrial-treatment"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "endometrial-cancer",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "diabetes_complications"
+   ],
+   "evidence_doc_count": 13,
+   "evidence_doc_keys_sample": [
+    "icmr/stw/diabetic_foot",
+    "icmr/stw/diabetic_ketoacidosis",
+    "icmr/stw/diabetic_retinopathy",
+    "medlineplus/test/diabetic-foot-exam",
+    "medlineplus/topic/diabetescomplications"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "eye-anatomy",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "diabetic_retinopathy"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 0,
+   "evidence_doc_keys_sample": [],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "formed-elements-of-blood",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "obesity"
+   ],
+   "evidence_doc_count": 26,
+   "evidence_doc_keys_sample": [
+    "cdc/healthy-weight-growth-about",
+    "cdc/obesity-adult-obesity-facts",
+    "medlineplus/test/obesity-screening",
+    "medlineplus/topic/obesity",
+    "medlineplus/topic/obesityinchildren"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "gastric-banding",
+   "kind": "procedural",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "obesity"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 1,
+   "evidence_doc_keys_sample": [
+    "medlineplus/test/blood-glucose-test"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "glucose-molecule",
+   "kind": "decorative",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": null,
+   "production_status": "decorative_allowed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 6,
+   "evidence_doc_keys_sample": [
+    "medlineplus/test/thyroxine-t4-test",
+    "medlineplus/test/triiodothyronine-t3-tests",
+    "medlineplus/test/tsh-thyroid-stimulating-hormone-test",
+    "medlineplus/topic/hyperthyroidism",
+    "medlineplus/topic/hypothyroidism"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "goitre",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "chronic_kidney_disease"
+   ],
+   "evidence_doc_count": 27,
+   "evidence_doc_keys_sample": [
+    "cdc/kidney-disease-about",
+    "cdc/kidney-disease-risk-factors",
+    "cdc/kidney-disease-testing",
+    "icmr/stw/chronic_kidney_disease",
+    "medlineplus/test/estimated-glomerular-filtration-rate-egfr-and-gfr-tests"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "haemodialysis",
+   "kind": "procedural",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "chronic_kidney_disease"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 1,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [
+    "hypertension"
+   ],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 11,
+   "evidence_doc_keys_sample": [
+    "icmr/stw/hypertension_adults",
+    "medlineplus/test/measuring-blood-pressure",
+    "medlineplus/topic/highbloodpressure",
+    "medlineplus/topic/lowbloodpressure",
+    "nhlbi/high-blood-pressure"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "heart",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "coronary_artery_disease",
+    "heart_attack"
+   ],
+   "evidence_doc_count": 59,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-coronary-artery-disease",
+    "cdc/heart-disease-about-heart-attack",
+    "icmr/stw/stable_angina",
+    "icmr/stw/stemi",
+    "icmr/stw/surgery_cad"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "heart-attack",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "coronary_artery_disease",
+    "heart_attack"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "heart_failure"
+   ],
+   "evidence_doc_count": 13,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-heart-failure",
+    "icmr/stw/heart_failure",
+    "icmr/stw/paediatric_heart_failure",
+    "medlineplus/test/natriuretic-peptide-tests-bnp-nt-probnp",
+    "medlineplus/topic/heartfailure"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "heart-blood-flow",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "heart_failure"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 0,
+   "evidence_doc_keys_sample": [],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "heart-location",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 0,
+   "evidence_doc_keys_sample": [],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "heart-sectional-anatomy",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "valvular_heart_disease"
+   ],
+   "evidence_doc_count": 10,
+   "evidence_doc_keys_sample": [
+    "medlineplus/topic/heartvalvediseases",
+    "medlineplus/topic/mitralvalveprolapse",
+    "nhlbi/heart-valve-diseases",
+    "nhlbi/heart-valve-diseases/causes",
+    "nhlbi/heart-valve-diseases/diagnosis"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "heart-valves",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 0,
+   "evidence_doc_keys_sample": [],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "heart-ventricles-contract",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 0,
+   "evidence_doc_keys_sample": [],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "heart-wall",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "arrhythmia"
+   ],
+   "evidence_doc_count": 35,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-atrial-fibrillation",
+    "icmr/stw/atrial_fibrillation",
+    "icmr/stw/bradyarrhythmia",
+    "medlineplus/genetics/brugada-syndrome",
+    "medlineplus/genetics/catecholaminergic-polymorphic-ventricular-tachycardia"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "heartbeat-ekg",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "ecg"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "hypertension"
+   ],
+   "evidence_doc_count": 30,
+   "evidence_doc_keys_sample": [
+    "cdc/high-blood-pressure-about",
+    "cdc/high-blood-pressure-prevention",
+    "cdc/high-blood-pressure-risk-factors",
+    "icmr/stw/hypertension_adults",
+    "medlineplus/test/catecholamine-tests"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "high-blood-pressure",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "hypertension"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "arrhythmia",
+    "cardiac_arrest"
+   ],
+   "evidence_doc_count": 66,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-atrial-fibrillation",
+    "icmr/stw/atrial_fibrillation",
+    "icmr/stw/bradyarrhythmia",
+    "medlineplus/genetics/brugada-syndrome",
+    "medlineplus/genetics/catecholaminergic-polymorphic-ventricular-tachycardia"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "implantable-cardioverter-defibrillator",
+   "kind": "procedural",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "cardiac_arrest"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [
+    "creatinine"
+   ],
+   "broader_count": 1,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [
+    "chronic_kidney_disease"
+   ],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 6,
+   "evidence_doc_keys_sample": [
+    "medlineplus/test/basic-metabolic-panel-bmp",
+    "medlineplus/test/bun-blood-urea-nitrogen",
+    "medlineplus/test/comprehensive-metabolic-panel-cmp",
+    "medlineplus/test/creatinine-test",
+    "medlineplus/test/estimated-glomerular-filtration-rate-egfr-and-gfr-tests"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "kidney",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "chronic_kidney_disease"
+   ],
+   "evidence_doc_count": 25,
+   "evidence_doc_keys_sample": [
+    "cdc/kidney-disease-about",
+    "cdc/kidney-disease-risk-factors",
+    "cdc/kidney-disease-testing",
+    "icmr/stw/chronic_kidney_disease",
+    "medlineplus/test/estimated-glomerular-filtration-rate-egfr-and-gfr-tests"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "kidney-anatomy-nephron",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "chronic_kidney_disease"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "osteoarthritis"
+   ],
+   "evidence_doc_count": 4,
+   "evidence_doc_keys_sample": [
+    "cdc/arthritis-osteoarthritis",
+    "icmr/stw/osteoarthritis",
+    "medlineplus/topic/arthritis",
+    "medlineplus/topic/osteoarthritis"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "knee-anatomy",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "heart_failure"
+   ],
+   "evidence_doc_count": 13,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-heart-failure",
+    "icmr/stw/heart_failure",
+    "icmr/stw/paediatric_heart_failure",
+    "medlineplus/test/natriuretic-peptide-tests-bnp-nt-probnp",
+    "medlineplus/topic/heartfailure"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "left-ventricular-assist-device",
+   "kind": "procedural",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "heart_failure"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "peripheral_arterial_disease"
+   ],
+   "evidence_doc_count": 10,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-peripheral-arterial-disease",
+    "icmr/stw/chronic_limb_ischaemia",
+    "medlineplus/test/doppler-ultrasound",
+    "medlineplus/topic/peripheralarterialdisease",
+    "nhlbi/peripheral-artery-disease"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "leg-arteries",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "peripheral_arterial_disease"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [
+    "alt",
+    "ast"
+   ],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 9,
+   "evidence_doc_keys_sample": [
+    "medlineplus/test/albumin-blood-test",
+    "medlineplus/test/alkaline-phosphatase",
+    "medlineplus/test/alt-blood-test",
+    "medlineplus/test/ast-test",
+    "medlineplus/test/bilirubin-blood-test"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "liver",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "lung_cancer"
+   ],
+   "evidence_doc_count": 6,
+   "evidence_doc_keys_sample": [
+    "cdc/lung-cancer-screening",
+    "icmr/stw/lung_cancer",
+    "medlineplus/topic/lungcancer",
+    "nci/pdq-lung-patient-lung-prevention-pdq",
+    "nci/pdq-lung-patient-non-small-cell-lung-treatment-pdq"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "lung-cancer",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "multiple_myeloma"
+   ],
+   "evidence_doc_count": 3,
+   "evidence_doc_keys_sample": [
+    "icmr/guideline/consensus_multiple_myeloma",
+    "medlineplus/topic/multiplemyeloma",
+    "nci/pdq-myeloma-patient-myeloma-treatment-pdq"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "multiple-myeloma",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "osteoporosis"
+   ],
+   "evidence_doc_count": 3,
+   "evidence_doc_keys_sample": [
+    "icmr/stw/fragility_fractures",
+    "medlineplus/test/bone-density-scan",
+    "medlineplus/topic/osteoporosis"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "osteoporosis",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "arrhythmia"
+   ],
+   "evidence_doc_count": 35,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-atrial-fibrillation",
+    "icmr/stw/atrial_fibrillation",
+    "icmr/stw/bradyarrhythmia",
+    "medlineplus/genetics/brugada-syndrome",
+    "medlineplus/genetics/catecholaminergic-polymorphic-ventricular-tachycardia"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "pacemaker",
+   "kind": "procedural",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "bradycardia"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [
+    "hba1c",
+    "glucose_fasting"
+   ],
+   "broader_count": 1,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [
+    "type_2_diabetes"
+   ],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 37,
+   "evidence_doc_keys_sample": [
+    "cdc/diabetes-about",
+    "cdc/diabetes-diabetes-testing-prediabetes-a1c-test",
+    "icmr/guideline/t2dm_guidelines_2018",
+    "icmr/stw/type_2_diabetes",
+    "medlineplus/test/basic-metabolic-panel-bmp"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "pancreas",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "parkinsons_disease"
+   ],
+   "evidence_doc_count": 1,
+   "evidence_doc_keys_sample": [
+    "medlineplus/topic/parkinsonsdisease"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "parkinsons-disease",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "peripheral_arterial_disease"
+   ],
+   "evidence_doc_count": 10,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-peripheral-arterial-disease",
+    "icmr/stw/chronic_limb_ischaemia",
+    "medlineplus/test/doppler-ultrasound",
+    "medlineplus/topic/peripheralarterialdisease",
+    "nhlbi/peripheral-artery-disease"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "peripheral-artery-disease",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "peripheral_arterial_disease"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "chronic_kidney_disease"
+   ],
+   "evidence_doc_count": 27,
+   "evidence_doc_keys_sample": [
+    "cdc/kidney-disease-about",
+    "cdc/kidney-disease-risk-factors",
+    "cdc/kidney-disease-testing",
+    "icmr/stw/chronic_kidney_disease",
+    "medlineplus/test/estimated-glomerular-filtration-rate-egfr-and-gfr-tests"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "peritoneal-dialysis",
+   "kind": "procedural",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "chronic_kidney_disease"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 1,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [
+    "coronary_artery_disease"
+   ],
+   "concept_ids_exact": [
+    "heart_attack"
+   ],
+   "evidence_doc_count": 25,
+   "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-heart-attack",
+    "icmr/stw/stemi",
+    "icmr/stw/ua_nstemi",
+    "medlineplus/test/troponin-test",
+    "medlineplus/topic/atherosclerosis"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "plaque-stable-vs-unstable",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "heart_attack"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 0,
+   "evidence_doc_keys_sample": [],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "platelets",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 0,
+   "evidence_doc_keys_sample": [],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "pneumonia",
+   "kind": "anatomical",
+   "licence": "CC BY-SA 4.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": true,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "gestational_diabetes"
+   ],
+   "evidence_doc_count": 12,
+   "evidence_doc_keys_sample": [
+    "cdc/diabetes-about-gestational-diabetes",
+    "medlineplus/topic/diabetesandpregnancy",
+    "medlineplus/topic/highbloodpressureinpregnancy",
+    "niddk/diabetes/overview/what-is-diabetes/gestational/after-your-baby-is-born",
+    "niddk/diabetes/overview/what-is-diabetes/gestational/definition-facts"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "pregnancy",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "gestational_diabetes"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [
+    "hemoglobin"
+   ],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 2,
+   "evidence_doc_keys_sample": [
+    "medlineplus/test/complete-blood-count-cbc",
+    "medlineplus/test/hemoglobin-test"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "red-blood-cells",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "haemoglobin"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 0,
+   "evidence_doc_keys_sample": [],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "respiratory-system",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [
+    "stroke"
+   ],
+   "evidence_doc_count": 19,
+   "evidence_doc_keys_sample": [
+    "cdc/stroke-about",
+    "cdc/stroke-signs-symptoms",
+    "icmr/stw/stroke",
+    "medlineplus/topic/hemorrhagicstroke",
+    "medlineplus/topic/stroke"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "stroke",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": [
+    "stroke"
+   ]
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [
+    "tsh"
+   ],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 6,
+   "evidence_doc_keys_sample": [
+    "medlineplus/test/thyroxine-t4-test",
+    "medlineplus/test/triiodothyronine-t3-tests",
+    "medlineplus/test/tsh-thyroid-stimulating-hormone-test",
+    "medlineplus/topic/hyperthyroidism",
+    "medlineplus/topic/hypothyroidism"
+   ],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "thyroid",
+   "kind": "anatomical",
+   "licence": "Public domain",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 0,
+   "evidence_doc_keys_sample": [],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "varicose-vein",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  },
+  {
+   "allowed_contexts": [
+    "condition_education_topic",
+    "biomarker_education"
+   ],
+   "alt_text_present": true,
+   "biomarker_ids": [],
+   "broader_count": 0,
+   "clinical_review_status": "not_reviewed",
+   "concept_ids_broader": [],
+   "concept_ids_exact": [],
+   "evidence_doc_count": 0,
+   "evidence_doc_keys_sample": [],
+   "forbidden_contexts": [
+    "personal_result_flag",
+    "risk_or_score",
+    "diagnosis_suggestion"
+   ],
+   "id": "white-blood-cells",
+   "kind": "anatomical",
+   "licence": "CC BY 3.0",
+   "licence_allowed": true,
+   "modification_permitted": true,
+   "population": "not population-specific (anatomical illustration)",
+   "production_status": "blocked_not_clinically_reviewed",
+   "servier": false,
+   "share_alike": false,
+   "source_host": "commons.wikimedia.org",
+   "terminology_ids": []
+  }
+ ],
+ "rule": "Exact = an illustration topic tag equals the condition id. Broader = the illustration shares a topic with the condition profile (e.g. 'heart') and is NOT used for automatic display. Mappings are not forced: conditions without an exact illustration stay unmapped. Unreviewed anatomical illustrations stay blocked from production (research_labelled builds only).",
+ "servier_assets": 0
+}

@@ -1893,7 +1893,7 @@
   },
   {
    "source_id": "icmr_consensus_gastric_cancer",
-   "method": "blocked",
+   "method": "pdf_document",
    "title": "ICMR consensus document for the management of gastric cancer",
    "organization": "Indian Council of Medical Research (ICMR)",
    "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Gastric%20Cancer%20Final%20pdf%20for%20farrow_0.pdf",
@@ -1916,7 +1916,7 @@
     "Tables and figures are not reproduced faithfully by text extraction."
    ],
    "copyright_status": "(c) ICMR; website terms permit reproduction with acknowledgement [LEGAL]",
-   "licensing_status": "blocked_access",
+   "licensing_status": "reuse_permitted",
    "license": "Reproduction permitted with acknowledgement (ICMR website terms). Credit: ICMR / DHR, MoHFW, Government of India.",
    "permission_basis": "https://www.icmr.gov.in/terms-conditions (read 2026-12-17): 'Material featured on this website may be reproduced free of charge ... reproduced accurately and not used in a derogatory manner or in a misleading context ... the source must be prominently acknowledged'; third-party copyright excluded.",
    "audience": "clinician",
@@ -1929,7 +1929,13 @@
     "Abbreviations",
     "References"
    ],
-   "blocked_reason": "Phase 18: the PDF is larger than the 16 MB acquisition cap (PDF_MAX_BYTES); not stored. Reuse terms permit reproduction; acquire after a reviewed cap change or a smaller official edition."
+   "doc_key": "icmr/guideline/consensus_gastric_cancer",
+   "pdf_max_bytes": 27000000,
+   "pdf_pages": [
+    2,
+    76
+   ],
+   "pdf_exception_reason": "Phase 18B bounded exception (CHG-2026-009): Official ICMR edition is 26.1 MB (76 text pages); no smaller edition exists. Pages 2-76 (all text pages) read; images dropped."
   },
   {
    "source_id": "icmr_consensus_oesophageal_cancer",
@@ -2077,7 +2083,7 @@
   },
   {
    "source_id": "nhm_rbsk_diabetes_children_2026",
-   "method": "blocked",
+   "method": "pdf_document",
    "title": "RBSK Guidance Document on Diabetes Mellitus in Children (2026)",
    "organization": "National Health Mission (NHM), Ministry of Health and Family Welfare",
    "url": "https://nhm.gov.in/images/pdf/programmes/RBSK/Guidance-Document-on-Diabetes-Mellitus-in-Children-2026_English.pdf",
@@ -2099,7 +2105,7 @@
     "Paediatric programme guidance; not applicable to adults."
    ],
    "copyright_status": "Government of India (MoHFW/NHM); website terms permit reproduction with acknowledgement [LEGAL]",
-   "licensing_status": "blocked_access",
+   "licensing_status": "reuse_permitted",
    "license": "Reproduction permitted with acknowledgement (NHM website terms). Credit: NP-NCD, MoHFW, Government of India.",
    "permission_basis": "nhm.gov.in Copyright Policy (read 2026-12-17): contents may be reproduced with the source duly and prominently acknowledged, not in a misleading or derogatory context; third-party copyright excluded.",
    "audience": "clinician",
@@ -2112,7 +2118,13 @@
     "Abbreviations",
     "References"
    ],
-   "blocked_reason": "Phase 18: the PDF is larger than the 16 MB acquisition cap (PDF_MAX_BYTES); not stored. Reuse terms permit reproduction; acquire after a reviewed cap change or a smaller official edition."
+   "doc_key": "nhm/rbsk/diabetes_children_2026",
+   "pdf_max_bytes": 31000000,
+   "pdf_pages": [
+    3,
+    172
+   ],
+   "pdf_exception_reason": "Phase 18B bounded exception (CHG-2026-009): Official NHM edition is 30.3 MB (172 pages); no smaller edition exists. Pages 3-172 read (cover and blank page skipped); images dropped."
   }
  ]
 }

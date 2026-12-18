@@ -85,6 +85,14 @@ def hazards_doc() -> str:
                    "* Verification: " + ", ".join(f"`{v}`" for v in h["verification"]) + "\n"
                    f"* Severity / probability / acceptability: {h['severity']} / {h['probability']} / "
                    f"{h['risk_acceptability']} [CLINICAL]\n")
+    links = {}
+    for w in _j("weaknesses.json")["weaknesses"]:
+        for hid in w.get("related_hazards", []):
+            links.setdefault(hid, []).append(w["id"])
+    if links:
+        out.append("\n## Links to the weakness remediation register (Master Roadmap V3.1)\n\n| Hazard | Weaknesses |\n"
+                   "|---|---|\n" + "".join(f"| {k} | {', '.join(v)} |\n" for k, v in sorted(links.items())) +
+                   "\nSee docs/quality/WEAKNESS_REMEDIATION_REGISTER.md.\n")
     out.append("\n## Pending decisions\n\n* Severity and probability scales, risk-acceptability criteria and residual-"
                "risk evaluation for every hazard [CLINICAL].\n* Hazard owners [CLINICAL].\n\n## Unavailable evidence\n\n"
                "* Field data on harm frequency; usability evidence on how users act on outputs.\n")
@@ -134,7 +142,49 @@ def traceability_doc() -> str:
     return "".join(out)
 
 
+def _assigned(a: dict) -> str:
+    return f"Phase {a['phase']}" if "phase" in a else f"Gate: {a['gate']}"
+
+
+def weaknesses_doc() -> str:
+    d = _j("weaknesses.json")
+    ws = d["weaknesses"]
+    out = [HEAD.format(src="governance/weaknesses.json"), "# Weakness remediation register (Master Roadmap "
+           f"{d['roadmap_revision']})\n\n", LEGEND, "\n",
+           f"Register version `{d['version']}`, created {d['created']}. Checked by `tools/check_traceability.py` (CI) "
+           "and `tests/assurance/test_weakness_register.py`.\n\n**Severity.** " + d["severity_scale"] + "\n\n"
+           "## Rules\n\n" + "".join(f"* {x}\n" for x in d["policy"]),
+           "\n## Progress\n\n" + "".join(f"* `{s}`: {sum(w['status'] == s for w in ws)} of {len(ws)}\n"
+                                           for s in d["status_values"]),
+           "\n## Summary\n\n| ID | Weakness | Severity | Assigned | Responsible | Status |\n"
+           "|---|---|---|---|---|---|\n"]
+    for w in ws:
+        out.append("| " + " | ".join(_cell(v) for v in (
+            w["id"], w["title"], w["severity"], [_assigned(a) for a in w["assigned"]], w["responsible_roles"],
+            w["status"])) + " |\n")
+    out.append("\n## Detail\n")
+    for w in ws:
+        out.append(
+            f"\n### {w['id']} — {w['title']}\n\n"
+            f"* **Original finding:** {w['original_finding']}\n"
+            "* **Source evidence:** " + ", ".join(f"`{x}`" for x in w["source_evidence"]) + "\n"
+            f"* **Severity:** {w['severity']}\n"
+            "* **Assigned:**\n" + "".join(f"  * {_assigned(a)}: {a['scope']}\n" for a in w["assigned"]) +
+            "* **Responsible roles:** " + "; ".join(w["responsible_roles"]) + "\n"
+            "* **Dependencies:** " + ("; ".join(w["dependencies"]) or "none") + "\n"
+            f"* **Required implementation:** {w['required_implementation']}\n"
+            "* **Acceptance criteria:**\n" + "".join(f"  * {c}\n" for c in w["acceptance_criteria"]) +
+            f"* **Verification method:** {w['verification_method']}\n"
+            f"* **Current status:** `{w['status']}`. {w['status_note']}\n"
+            f"* **Residual risk:** {w['residual_risk']}\n"
+            "* **Related hazards:** " + (", ".join(w["related_hazards"]) or "none") + "\n"
+            "* **Closure evidence:** " + ("; ".join(f"`{e['path']}`" for e in w["closure_evidence"]) or
+                                          "none recorded") + "\n")
+    return "".join(out)
+
+
 DOCS = {
+    "docs/quality/WEAKNESS_REMEDIATION_REGISTER.md": weaknesses_doc,
     "docs/clinical/CLINICAL_CLAIMS_REGISTER.md": claims_doc,
     "docs/safety/HAZARD_REGISTER.md": hazards_doc,
     "docs/research/MEDICAL_DATASET_REGISTRY.md": datasets_doc,

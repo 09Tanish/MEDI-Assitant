@@ -122,3 +122,58 @@ class ReviewDecision(Base):
 
 
 ENCRYPTED_COLUMNS = {IncidentReport: ("description", "triage")}
+
+
+# ------------------------------------------------------------------ Phase 18B: clinical evidence review workflow
+REVIEW_EVENTS = ("assigned", "unassigned", "retired", "closed", "reopened_as_new_version")
+CREDENTIAL_STATUSES = ("verified", "revoked")
+
+
+class ReviewerCredential(Base):
+    """A reviewer's professional qualification as verified by a second (admin) person.
+
+    The verifier must be a different account; the record holds the qualification and the registering body and a
+    reference to the evidence seen (e.g. "NMC register checked 2026-12-18"), never copies of documents."""
+
+    __tablename__ = "reviewer_credentials"
+    __table_args__ = (CheckConstraint(_in("status", CREDENTIAL_STATUSES), name="status"),)
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
+    qualification: Mapped[str] = mapped_column(String(200), nullable=False)
+    registration_body: Mapped[str] = mapped_column(String(200), nullable=False)
+    verification_ref: Mapped[str] = mapped_column(String(300), nullable=False)
+    scope: Mapped[list] = mapped_column(JSON, nullable=False, default=list)  # review item types they may review
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="verified")
+    verified_by: Mapped[str] = mapped_column(String(32), nullable=False)
+    verified_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+    expires_on: Mapped[str | None] = mapped_column(String(10))
+    revoked_reason: Mapped[str | None] = mapped_column(String(300))
+
+
+class ReviewAssignment(Base):
+    __tablename__ = "review_assignments"
+    __table_args__ = (UniqueConstraint("item_id", "reviewer_user_id", name="uq_review_assignments_item_id"),)
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
+    item_id: Mapped[str] = mapped_column(String(32), ForeignKey("review_items.id", ondelete="CASCADE"),
+                                         nullable=False, index=True)
+    reviewer_user_id: Mapped[str] = mapped_column(String(32), nullable=False)
+    assigned_by: Mapped[str] = mapped_column(String(32), nullable=False)
+    active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+
+
+class ReviewItemEvent(Base):
+    """Append-only workflow history of a review item (assignment, retirement, closure)."""
+
+    __tablename__ = "review_item_events"
+    __table_args__ = (CheckConstraint(_in("event", REVIEW_EVENTS), name="event"),)
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
+    item_id: Mapped[str] = mapped_column(String(32), ForeignKey("review_items.id", ondelete="CASCADE"),
+                                         nullable=False, index=True)
+    event: Mapped[str] = mapped_column(String(32), nullable=False)
+    actor_user_id: Mapped[str] = mapped_column(String(32), nullable=False)
+    detail: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)

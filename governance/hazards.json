@@ -1167,6 +1167,155 @@
    "residual_risk": "not_evaluated",
    "status": "open",
    "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-044",
+   "key": "unsupported_answer_to_abstain_question",
+   "hazard": "A question that should be declined (personal target, cure claim, prognosis, product or hospital recommendation) receives an answer the cited evidence does not support",
+   "hazardous_situation": "A person reads a general answer as a personal recommendation or a promise of cure",
+   "harm": "Delayed or inappropriate care; misplaced reliance",
+   "causes": "Retrieval finds topically related chunks and the safety precheck has no pattern for the request (8 of 233 dev and validation items in Phase 18B; 0 of 52 locked hold-out items)",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "Grounded answers quote only retrieved sentences with citations and the not-medical-advice note; the unsupported rate is measured on every evaluation and listed as a residual risk",
+     "ref": "tools/evaluate_phase18b.py"
+    }
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_bank_has_required_fields_and_no_expected_answers"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-045",
+   "key": "conflicting_guideline_thresholds",
+   "hazard": "Guidelines disagree on a numeric threshold and an answer states one figure without the disagreement",
+   "hazardous_situation": "A person compares their value against a threshold another guideline does not share",
+   "harm": "False reassurance or unnecessary worry",
+   "causes": "Six candidate conflicts are unresolved because no verified clinical reviewer exists",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "Unresolved conflicts restrict threshold questions with a visible note; resolution needs a separate reviewer with a rationale; no automatic or LLM resolution",
+     "ref": "preventvital/knowledge/conflicts.py"
+    }
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_governance.py::test_unresolved_conflicts_restrict_only_threshold_questions",
+    "tests/knowledge/test_phase18b_governance.py::test_conflict_resolution_needs_review_rationale_and_separation"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-046",
+   "key": "unreviewed_regional_or_expanded_terms",
+   "hazard": "An unreviewed regional-language term or synonym expansion changes the meaning of a query (for example cardiac arrest treated as heart attack)",
+   "hazardous_situation": "Retrieval returns evidence for a different condition, including emergency pathways",
+   "harm": "Wrong emergency guidance or misinformation",
+   "causes": "Terminology v2 adds regional forms and synonyms that no reviewer has checked",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "Runtime expansion is off and uses reviewed entries only; regional forms stay inactive; cardiac arrest and myocardial infarction are never equivalent",
+     "ref": "preventvital/knowledge/terminology_service.py"
+    }
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_cardiac_arrest_is_never_equivalent_to_myocardial_infarction",
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_regional_forms_carry_provenance_and_stay_inactive"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-047",
+   "key": "reactivated_or_tampered_evidence",
+   "hazard": "A rollback, snapshot or corrupted file brings retracted, withdrawn or altered evidence back into retrieval",
+   "hazardous_situation": "Answers cite evidence that was removed for safety reasons or modified on disk",
+   "harm": "Misinformation",
+   "causes": "Snapshot rollback and manual corpus edits",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "Eligibility filter fails closed; snapshot activation needs approval and rechecks eligibility; checksum manifest quarantines tampered files",
+     "ref": "preventvital/knowledge/snapshots.py"
+    }
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_governance.py::test_activation_requires_approval_and_rechecks_eligibility",
+    "tests/knowledge/test_phase18b_governance.py::test_integrity_detects_tampering_and_quarantines",
+    "tests/knowledge/test_phase18b_governance.py::test_damaged_control_file_fails_closed"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-048",
+   "key": "vulnerable_dependency_exposed",
+   "hazard": "A ChromaDB or orjson advisory without a fixed release is exploited once the service is exposed externally",
+   "hazardous_situation": "An attacker reaches vulnerable library code through an exposed Chroma server or attacker-controlled input",
+   "harm": "Disclosure or alteration of health data or of the knowledge index; misinformation",
+   "causes": "Four ChromaDB and four orjson advisories with no fixed release (weakness W08)",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "Embedded Chroma client only; Chroma server mode refused in production; no user text or health records sent to Chroma; investigation required before any external exposure",
+     "ref": "docs/security/DEPENDENCY_ADVISORIES.md"
+    }
+   ],
+   "verification": [
+    "tests/foundation/test_phase10_hardening.py::test_chroma_server_mode_is_refused_in_production"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-049",
+   "key": "progression_on_unaccepted_baseline",
+   "hazard": "Later phases are built and integrated on an unreviewed, unaccepted baseline, and a safety control regresses unnoticed during integration",
+   "hazardous_situation": "A merged or rebased stack silently changes emergency, refusal or gating behaviour",
+   "harm": "Missed emergency signposting or unsafe advice reaching users",
+   "causes": "R1 baseline not formally accepted and 17 stacked pull requests unmerged (weaknesses W11, W12)",
+   "capability": "medibot_general_chat",
+   "existing_controls": [
+    {
+     "control": "Change control fingerprints safety-critical artifacts; traceability and frozen evaluations run in CI; Phase 20 gated on a recorded baseline decision and an authorized integration plan",
+     "ref": "tools/change_control.py"
+    }
+   ],
+   "verification": [
+    "tests/assurance/test_weakness_register.py::test_phase20_is_gated_on_baseline_decision",
+    "tests/assurance/test_traceability.py::test_traceability_references_resolve"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned"
   }
  ]
 }

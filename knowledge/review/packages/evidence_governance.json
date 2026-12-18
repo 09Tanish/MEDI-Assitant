@@ -1,0 +1,4451 @@
+{
+ "specialty": "evidence_governance",
+ "categories": [],
+ "review_status": "pending_review",
+ "reviewer": null,
+ "sources": [
+  {
+   "task_id": "evidence_conflict:CONF-17fcac3d",
+   "task_type": "evidence_conflict",
+   "assurance_item_type": "claim",
+   "ref": "CONF-17fcac3d",
+   "title": "bmi_overweight_cutoff",
+   "priority": 1,
+   "reason": "30 source pairs give different values; state detected",
+   "required_reviewer_scope": "clinician",
+   "explanation_candidates": {
+    "geography_difference": 14,
+    "population_difference": 2,
+    "subset_of_values": 14
+   },
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "evidence_conflict:CONF-2fe53151",
+   "task_type": "evidence_conflict",
+   "assurance_item_type": "claim",
+   "ref": "CONF-2fe53151",
+   "title": "bmi_obesity_cutoff",
+   "priority": 1,
+   "reason": "46 source pairs give different values; state detected",
+   "required_reviewer_scope": "clinician",
+   "explanation_candidates": {
+    "candidate_disagreement": 3,
+    "geography_difference": 22,
+    "population_difference": 12,
+    "subset_of_values": 9
+   },
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "evidence_conflict:CONF-35bec96e",
+   "task_type": "evidence_conflict",
+   "assurance_item_type": "claim",
+   "ref": "CONF-35bec96e",
+   "title": "hypertension_threshold",
+   "priority": 1,
+   "reason": "9 source pairs give different values; state detected",
+   "required_reviewer_scope": "clinician",
+   "explanation_candidates": {
+    "geography_difference": 4,
+    "population_difference": 3,
+    "purpose_difference": 2
+   },
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "evidence_conflict:CONF-8fc90882",
+   "task_type": "evidence_conflict",
+   "assurance_item_type": "claim",
+   "ref": "CONF-8fc90882",
+   "title": "fasting_glucose_diabetes_threshold",
+   "priority": 1,
+   "reason": "5 source pairs give different values; state detected",
+   "required_reviewer_scope": "clinician",
+   "explanation_candidates": {
+    "population_difference": 5
+   },
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "evidence_conflict:CONF-ad33fa8c",
+   "task_type": "evidence_conflict",
+   "assurance_item_type": "claim",
+   "ref": "CONF-ad33fa8c",
+   "title": "waist_circumference_cutoff",
+   "priority": 1,
+   "reason": "57 source pairs give different values; state detected",
+   "required_reviewer_scope": "clinician",
+   "explanation_candidates": {
+    "population_difference": 5,
+    "purpose_difference": 3,
+    "subset_of_values": 13,
+    "unit_or_measurement": 36
+   },
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "evidence_conflict:CONF-d55be45c",
+   "task_type": "evidence_conflict",
+   "assurance_item_type": "claim",
+   "ref": "CONF-d55be45c",
+   "title": "hba1c_diabetes_threshold",
+   "priority": 1,
+   "reason": "17 source pairs give different values; state detected",
+   "required_reviewer_scope": "clinician",
+   "explanation_candidates": {
+    "geography_difference": 6,
+    "population_difference": 11
+   },
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:breathlessness:hi:latin:saans phoolna",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "breathlessness:hi:latin:saans phoolna",
+   "title": "Dyspnoea (hi)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:breathlessness:te:latin:aayasam",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "breathlessness:te:latin:aayasam",
+   "title": "Dyspnoea (te)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:cardiac_arrest:hi:latin:dil ruk gaya",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "cardiac_arrest:hi:latin:dil ruk gaya",
+   "title": "Sudden cardiac arrest (hi)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:cardiac_arrest:te:latin:gunde aagipoyindi",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "cardiac_arrest:te:latin:gunde aagipoyindi",
+   "title": "Sudden cardiac arrest (te)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:chest_pain:hi:latin:chhati mein dard",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "chest_pain:hi:latin:chhati mein dard",
+   "title": "Chest pain (hi)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:chest_pain:hi:latin:seene mein dard",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "chest_pain:hi:latin:seene mein dard",
+   "title": "Chest pain (hi)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:chest_pain:hi:native:सीने में दर्द",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "chest_pain:hi:native:सीने में दर्द",
+   "title": "Chest pain (hi)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:chest_pain:te:latin:chaati noppi",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "chest_pain:te:latin:chaati noppi",
+   "title": "Chest pain (te)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:chest_pain:te:native:ఛాతీ నొప్పి",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "chest_pain:te:native:ఛాతీ నొప్పి",
+   "title": "Chest pain (te)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:fainting:hi:latin:chakkar aakar girna",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "fainting:hi:latin:chakkar aakar girna",
+   "title": "Syncope (hi)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:heart_attack:hi:latin:dil ka daura",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "heart_attack:hi:latin:dil ka daura",
+   "title": "Myocardial infarction (hi)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:heart_attack:hi:latin:heart attack aaya",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "heart_attack:hi:latin:heart attack aaya",
+   "title": "Myocardial infarction (hi)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:heart_attack:hi:native:दिल का दौरा",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "heart_attack:hi:native:दिल का दौरा",
+   "title": "Myocardial infarction (hi)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:heart_attack:te:latin:gunde potu",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "heart_attack:te:latin:gunde potu",
+   "title": "Myocardial infarction (te)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:heart_attack:te:native:గుండెపోటు",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "heart_attack:te:native:గుండెపోటు",
+   "title": "Myocardial infarction (te)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:hypoglycaemia:hi:latin:sugar kam ho gayi",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "hypoglycaemia:hi:latin:sugar kam ho gayi",
+   "title": "Hypoglycaemia (hi)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:hypoglycaemia:te:latin:sugar taggipoyindi",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "hypoglycaemia:te:latin:sugar taggipoyindi",
+   "title": "Hypoglycaemia (te)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:stroke:hi:latin:lakwa",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "stroke:hi:latin:lakwa",
+   "title": "Stroke (cerebrovascular accident) (hi)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:stroke:hi:latin:paralysis ka attack",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "stroke:hi:latin:paralysis ka attack",
+   "title": "Stroke (cerebrovascular accident) (hi)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:stroke:te:latin:pakshavatham",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "stroke:te:latin:pakshavatham",
+   "title": "Stroke (cerebrovascular accident) (te)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:unconsciousness:hi:latin:behosh",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "unconsciousness:hi:latin:behosh",
+   "title": "Loss of consciousness (hi)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:unconsciousness:te:latin:spruha ledu",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "unconsciousness:te:latin:spruha ledu",
+   "title": "Loss of consciousness (te)",
+   "priority": 2,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_consensus_breast_cancer",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_consensus_breast_cancer",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_consensus_buccal_mucosa_cancer",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_consensus_buccal_mucosa_cancer",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_consensus_cervical_cancer",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_consensus_cervical_cancer",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_consensus_colorectal_cancer",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_consensus_colorectal_cancer",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_consensus_gastric_cancer",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_consensus_gastric_cancer",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_consensus_multiple_myeloma",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_consensus_multiple_myeloma",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_consensus_oesophageal_cancer",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_consensus_oesophageal_cancer",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; guidance older than 5 years: currency review required; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_consensus_prostate_cancer",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_consensus_prostate_cancer",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_inosa_2014",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_inosa_2014",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; guidance older than 5 years: currency review required; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_acute_aortic_syndrome",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_acute_aortic_syndrome",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_acute_rheumatic_fever",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_acute_rheumatic_fever",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_alcohol_use_disorders",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_alcohol_use_disorders",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_anxiety",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_anxiety",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_asthma",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_asthma",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_atrial_fibrillation",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_atrial_fibrillation",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_bradyarrhythmia",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_bradyarrhythmia",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_breast_cancer",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_breast_cancer",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_chronic_kidney_disease",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_chronic_kidney_disease",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_chronic_limb_ischaemia",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_chronic_limb_ischaemia",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_copd",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_copd",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_dementia",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_dementia",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_depression",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_depression",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_diabetic_foot",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_diabetic_foot",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_diabetic_ketoacidosis",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_diabetic_ketoacidosis",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_diabetic_retinopathy",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_diabetic_retinopathy",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_epilepsy",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_epilepsy",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_fragility_fractures",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_fragility_fractures",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_headache",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_headache",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_heart_failure",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_heart_failure",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_hypertension_adults",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_hypertension_adults",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_hyponatraemia",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_hyponatraemia",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_hypothyroidism",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_hypothyroidism",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_liver_failure",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_liver_failure",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_low_back_pain",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_low_back_pain",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_lung_cancer",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_lung_cancer",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_oral_cancer",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_oral_cancer",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_osteoarthritis",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_osteoarthritis",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_paediatric_heart_failure",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_paediatric_heart_failure",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_sickle_cell_disease",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_sickle_cell_disease",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_stable_angina",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_stable_angina",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_stemi",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_stemi",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_stroke",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_stroke",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_surgery_cad",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_surgery_cad",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_type_1_diabetes",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_type_1_diabetes",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_type_2_diabetes",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_type_2_diabetes",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_stw_ua_nstemi",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_ua_nstemi",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_t1dm_guidelines",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_t1dm_guidelines",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; publication date not stated; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:icmr_t2dm_guidelines_2018",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "icmr_t2dm_guidelines_2018",
+   "title": "Indian Council of Medical Research (ICMR)",
+   "priority": 2,
+   "reason": "clinical_practice_guideline; guidance older than 5 years: currency review required; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "clinical_practice_guideline",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_34114912",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_34114912",
+   "title": "International journal of stroke : official journal of the International Stroke Society",
+   "priority": 2,
+   "reason": "systematic_review; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "systematic_review",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_34484706",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_34484706",
+   "title": "Journal of global health",
+   "priority": 2,
+   "reason": "systematic_review_meta_analysis; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "systematic_review_meta_analysis",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_35512304",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_35512304",
+   "title": "Preventing chronic disease",
+   "priority": 2,
+   "reason": "systematic_review; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "systematic_review",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:acute_coronary_syndrome",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "acute_coronary_syndrome",
+   "title": "Acute coronary syndrome",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:aed",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "aed",
+   "title": "Automated external defibrillator",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:angina",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "angina",
+   "title": "Angina pectoris",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:aortic_aneurysm",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "aortic_aneurysm",
+   "title": "Aortic aneurysm",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:breathlessness",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "breathlessness",
+   "title": "Dyspnoea",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:cardiac_arrest",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "cardiac_arrest",
+   "title": "Sudden cardiac arrest",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:chest_pain",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "chest_pain",
+   "title": "Chest pain",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:cpr",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "cpr",
+   "title": "Cardiopulmonary resuscitation",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:deep_vein_thrombosis",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "deep_vein_thrombosis",
+   "title": "Deep vein thrombosis",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:diabetic_ketoacidosis",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "diabetic_ketoacidosis",
+   "title": "Diabetic ketoacidosis",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:fainting",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "fainting",
+   "title": "Syncope",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:heart_attack",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "heart_attack",
+   "title": "Myocardial infarction",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:hypoglycaemia",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "hypoglycaemia",
+   "title": "Hypoglycaemia",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:pulmonary_embolism",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "pulmonary_embolism",
+   "title": "Pulmonary embolism",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:seizure",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "seizure",
+   "title": "Seizure",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:slurred_speech",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "slurred_speech",
+   "title": "Slurred speech",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:stroke",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "stroke",
+   "title": "Stroke (cerebrovascular accident)",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:sudden_weakness",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "sudden_weakness",
+   "title": "Sudden weakness or numbness of face, arm or leg",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:troponin",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "troponin",
+   "title": "Cardiac troponin",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:unconsciousness",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "unconsciousness",
+   "title": "Loss of consciousness",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:venous_thromboembolism",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "venous_thromboembolism",
+   "title": "Venous thromboembolism",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:ventricular_fibrillation",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "ventricular_fibrillation",
+   "title": "Ventricular fibrillation",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:ventricular_tachycardia",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "ventricular_tachycardia",
+   "title": "Ventricular tachycardia",
+   "priority": 2,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": true,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_consensus_breast_cancer",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_consensus_breast_cancer",
+   "title": "ICMR consensus document for the management of breast cancer",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_consensus_buccal_mucosa_cancer",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_consensus_buccal_mucosa_cancer",
+   "title": "ICMR consensus document for the management of buccal mucosa cancer",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_consensus_cervical_cancer",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_consensus_cervical_cancer",
+   "title": "ICMR consensus document for the management of cancer cervix",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_consensus_colorectal_cancer",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_consensus_colorectal_cancer",
+   "title": "ICMR consensus document for the management of colorectal cancer",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_consensus_gastric_cancer",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_consensus_gastric_cancer",
+   "title": "ICMR consensus document for the management of gastric cancer",
+   "priority": 3,
+   "reason": "version state candidate; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_consensus_multiple_myeloma",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_consensus_multiple_myeloma",
+   "title": "ICMR consensus document for the management of multiple myeloma",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_consensus_oesophageal_cancer",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_consensus_oesophageal_cancer",
+   "title": "ICMR consensus document for the management of oesophageal cancer (2014)",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_consensus_prostate_cancer",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_consensus_prostate_cancer",
+   "title": "ICMR consensus document for the management of prostate cancer",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_inosa_2014",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_inosa_2014",
+   "title": "Consensus and evidence-based INOSA guidelines (Indian initiative on obstructive sleep apnoea), first edition 2014",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_acute_aortic_syndrome",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_acute_aortic_syndrome",
+   "title": "ICMR Standard Treatment Workflow: Acute aortic syndrome",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_acute_rheumatic_fever",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_acute_rheumatic_fever",
+   "title": "ICMR Standard Treatment Workflow: Acute rheumatic fever (paediatric cardiology)",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_alcohol_use_disorders",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_alcohol_use_disorders",
+   "title": "ICMR Standard Treatment Workflow: Alcohol use disorders",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_anxiety",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_anxiety",
+   "title": "ICMR Standard Treatment Workflow: Anxiety disorder",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_asthma",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_asthma",
+   "title": "ICMR Standard Treatment Workflow: Asthma",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_atrial_fibrillation",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_atrial_fibrillation",
+   "title": "ICMR Standard Treatment Workflow: Atrial fibrillation",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_bradyarrhythmia",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_bradyarrhythmia",
+   "title": "ICMR Standard Treatment Workflow: Bradyarrhythmias in symptomatic patients",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_breast_cancer",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_breast_cancer",
+   "title": "ICMR Standard Treatment Workflow: Breast cancer",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_chronic_kidney_disease",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_chronic_kidney_disease",
+   "title": "ICMR Standard Treatment Workflow: Chronic kidney disease",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_chronic_limb_ischaemia",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_chronic_limb_ischaemia",
+   "title": "ICMR Standard Treatment Workflow: Chronic lower limb ischaemia",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_copd",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_copd",
+   "title": "ICMR Standard Treatment Workflow: Chronic obstructive pulmonary disease",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_dementia",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_dementia",
+   "title": "ICMR Standard Treatment Workflow: Dementia",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_depression",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_depression",
+   "title": "ICMR Standard Treatment Workflow: Depression",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_diabetic_foot",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_diabetic_foot",
+   "title": "ICMR Standard Treatment Workflow: Diabetic foot",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_diabetic_ketoacidosis",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_diabetic_ketoacidosis",
+   "title": "ICMR Standard Treatment Workflow: Diabetic ketoacidosis",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_diabetic_retinopathy",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_diabetic_retinopathy",
+   "title": "ICMR Standard Treatment Workflow: Diabetic retinopathy",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_epilepsy",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_epilepsy",
+   "title": "ICMR Standard Treatment Workflow: Epilepsy",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_fragility_fractures",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_fragility_fractures",
+   "title": "ICMR Standard Treatment Workflow: Fragility fractures",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_headache",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_headache",
+   "title": "ICMR Standard Treatment Workflow: Headache",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_heart_failure",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_heart_failure",
+   "title": "ICMR Standard Treatment Workflow: Heart failure: a breathless patient",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_hypertension",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_hypertension",
+   "title": "ICMR Standard Treatment Workflow: Hypertension in adults",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_hyponatraemia",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_hyponatraemia",
+   "title": "ICMR Standard Treatment Workflow: Approach to hyponatraemia",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_hypothyroidism",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_hypothyroidism",
+   "title": "ICMR Standard Treatment Workflow: Hypothyroidism",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_liver_failure",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_liver_failure",
+   "title": "ICMR Standard Treatment Workflow: Liver failure",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_low_back_pain",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_low_back_pain",
+   "title": "ICMR Standard Treatment Workflow: Low back pain",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_lung_cancer",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_lung_cancer",
+   "title": "ICMR Standard Treatment Workflow: Lung cancer",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_oral_cancer",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_oral_cancer",
+   "title": "ICMR Standard Treatment Workflow: Lip and oral cavity cancer",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_osteoarthritis",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_osteoarthritis",
+   "title": "ICMR Standard Treatment Workflow: Osteoarthritis (knee)",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_paediatric_heart_failure",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_paediatric_heart_failure",
+   "title": "ICMR Standard Treatment Workflow: Paediatric heart failure",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_sickle_cell_disease",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_sickle_cell_disease",
+   "title": "ICMR Standard Treatment Workflow: Sickle cell disease",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_stable_angina",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_stable_angina",
+   "title": "ICMR Standard Treatment Workflow: Stable angina",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_stemi",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_stemi",
+   "title": "ICMR Standard Treatment Workflow: ST elevation myocardial infarction (STEMI)",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_stroke",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_stroke",
+   "title": "ICMR Standard Treatment Workflow: Stroke",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_surgery_cad",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_surgery_cad",
+   "title": "ICMR Standard Treatment Workflow: Surgery for coronary artery disease",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_type_1_diabetes",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_type_1_diabetes",
+   "title": "ICMR Standard Treatment Workflow: Diabetes mellitus type 1",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_type_2_diabetes",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_type_2_diabetes",
+   "title": "ICMR Standard Treatment Workflow: Diabetes mellitus type 2",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_stw_ua_nstemi",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_stw_ua_nstemi",
+   "title": "ICMR Standard Treatment Workflow: Unstable angina / NSTEMI",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_t1dm_guidelines",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_t1dm_guidelines",
+   "title": "ICMR Guidelines for Management of Type 1 Diabetes",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:icmr_t2dm_guidelines_2018",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "icmr_t2dm_guidelines_2018",
+   "title": "ICMR Guidelines for Management of Type 2 Diabetes (2018)",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:nhm_npncd_mo_training",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "nhm_npncd_mo_training",
+   "title": "National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD): Training Module for Medical Officers",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:nhm_npncd_pm_training",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "nhm_npncd_pm_training",
+   "title": "National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD): Training Module for Programme Managers",
+   "priority": 3,
+   "reason": "version state current_unreviewed; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "guideline_version:nhm_rbsk_diabetes_children",
+   "task_type": "guideline_version",
+   "assurance_item_type": "document",
+   "ref": "nhm_rbsk_diabetes_children",
+   "title": "RBSK Guidance Document on Diabetes Mellitus in Children (2026)",
+   "priority": 3,
+   "reason": "version state candidate; activation needs approval",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:abdominal-aortic-aneurysm",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "abdominal-aortic-aneurysm",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:adipose-tissue",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "adipose-tissue",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:alzheimers-disease",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "alzheimers-disease",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:angina",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "angina",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:angioplasty-balloon",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "angioplasty-balloon",
+   "title": "procedural",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:angioplasty-stent",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "angioplasty-stent",
+   "title": "procedural",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:aortic-stenosis",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "aortic-stenosis",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:aortic-valve-regurgitation-vs-stenosis",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "aortic-valve-regurgitation-vs-stenosis",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:arteriovenous-fistula",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "arteriovenous-fistula",
+   "title": "procedural",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:artery",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "artery",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:artery-normal-vs-diseased",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "artery-normal-vs-diseased",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 1 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:artery-wall",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "artery-wall",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 1 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:asthma-airway",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "asthma-airway",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:basal-ganglia",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "basal-ganglia",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:bladder-cancer",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "bladder-cancer",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:blood-clot",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "blood-clot",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:blood-components",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "blood-components",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:blood-glucose-meter",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "blood-glucose-meter",
+   "title": "procedural",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:blood-pressure-flow",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "blood-pressure-flow",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:bone",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "bone",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:bone-densitometry-scan",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "bone-densitometry-scan",
+   "title": "procedural",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:bradycardia",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "bradycardia",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:brain-lobes",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "brain-lobes",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:brain-structures",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "brain-structures",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:breast-self-exam",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "breast-self-exam",
+   "title": "procedural",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:cabg",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "cabg",
+   "title": "procedural",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:cardiac-conduction-system",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "cardiac-conduction-system",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "2 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:cardiomyopathy-dilated",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "cardiomyopathy-dilated",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "2 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:cardiomyopathy-hypertrophic",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "cardiomyopathy-hypertrophic",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "2 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:cardiovascular-system",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "cardiovascular-system",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:cardioversion",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "cardioversion",
+   "title": "procedural",
+   "priority": 3,
+   "reason": "2 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:carotid-arteries",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "carotid-arteries",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:carotid-artery-disease",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "carotid-artery-disease",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 1 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:cell-anatomy",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "cell-anatomy",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:cell-life-cycle-cancer",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "cell-life-cycle-cancer",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:cervical-dysplasia",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "cervical-dysplasia",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:cholesterol",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "cholesterol",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:colorectal-cancer",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "colorectal-cancer",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:coronary-arteries",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "coronary-arteries",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:coronary-artery-disease",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "coronary-artery-disease",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:coronary-artery-plaque",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "coronary-artery-plaque",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:deep-vein-thrombosis",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "deep-vein-thrombosis",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:diabetes",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "diabetes",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:diabetes-type-1",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "diabetes-type-1",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:diabetes-type-2",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "diabetes-type-2",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:diabetic-nephropathy",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "diabetic-nephropathy",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "2 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:diabetic-neuropathy",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "diabetic-neuropathy",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:diabetic-retinopathy",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "diabetic-retinopathy",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "2 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:digestive-system",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "digestive-system",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:electrocardiogram",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "electrocardiogram",
+   "title": "procedural",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:emphysema",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "emphysema",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:endocrine-system-female",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "endocrine-system-female",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:endocrine-system-male",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "endocrine-system-male",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:endometrial-cancer",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "endometrial-cancer",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:eye-anatomy",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "eye-anatomy",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:formed-elements-of-blood",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "formed-elements-of-blood",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:gastric-banding",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "gastric-banding",
+   "title": "procedural",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:glucose-molecule",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "glucose-molecule",
+   "title": "decorative",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:goitre",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "goitre",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:haemodialysis",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "haemodialysis",
+   "title": "procedural",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:heart",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "heart",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 1 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:heart-attack",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "heart-attack",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "2 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:heart-blood-flow",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "heart-blood-flow",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:heart-location",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "heart-location",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:heart-sectional-anatomy",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "heart-sectional-anatomy",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:heart-valves",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "heart-valves",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:heart-ventricles-contract",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "heart-ventricles-contract",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:heart-wall",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "heart-wall",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:heartbeat-ekg",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "heartbeat-ekg",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:high-blood-pressure",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "high-blood-pressure",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:implantable-cardioverter-defibrillator",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "implantable-cardioverter-defibrillator",
+   "title": "procedural",
+   "priority": 3,
+   "reason": "2 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:kidney",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "kidney",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 1 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:kidney-anatomy-nephron",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "kidney-anatomy-nephron",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:knee-anatomy",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "knee-anatomy",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:left-ventricular-assist-device",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "left-ventricular-assist-device",
+   "title": "procedural",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:leg-arteries",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "leg-arteries",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:liver",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "liver",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:lung-cancer",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "lung-cancer",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:multiple-myeloma",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "multiple-myeloma",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:osteoporosis",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "osteoporosis",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:pacemaker",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "pacemaker",
+   "title": "procedural",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:pancreas",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "pancreas",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 1 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:parkinsons-disease",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "parkinsons-disease",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:peripheral-artery-disease",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "peripheral-artery-disease",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:peritoneal-dialysis",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "peritoneal-dialysis",
+   "title": "procedural",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:plaque-stable-vs-unstable",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "plaque-stable-vs-unstable",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 1 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:platelets",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "platelets",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:pneumonia",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "pneumonia",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:pregnancy",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "pregnancy",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:red-blood-cells",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "red-blood-cells",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:respiratory-system",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "respiratory-system",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:stroke",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "stroke",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:thyroid",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "thyroid",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:varicose-vein",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "varicose-vein",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "illustration_mapping:white-blood-cells",
+   "task_type": "illustration_mapping",
+   "assurance_item_type": "illustration",
+   "ref": "white-blood-cells",
+   "title": "anatomical",
+   "priority": 3,
+   "reason": "0 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "required_reviewer_scope": "clinician",
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:anaemia:hi:latin:khoon ki kami",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "anaemia:hi:latin:khoon ki kami",
+   "title": "Anaemia (hi)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:anaemia:te:latin:raktaheenatha",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "anaemia:te:latin:raktaheenatha",
+   "title": "Anaemia (te)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:asthma:hi:latin:dama",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "asthma:hi:latin:dama",
+   "title": "Asthma (hi)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:asthma:te:latin:ubbasam",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "asthma:te:latin:ubbasam",
+   "title": "Asthma (te)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:chronic_kidney_disease:hi:latin:kidney kharab",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "chronic_kidney_disease:hi:latin:kidney kharab",
+   "title": "Chronic kidney disease (hi)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:chronic_kidney_disease:te:latin:kidney samasya",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "chronic_kidney_disease:te:latin:kidney samasya",
+   "title": "Chronic kidney disease (te)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:dyslipidaemia:hi:latin:cholesterol badha hua",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "dyslipidaemia:hi:latin:cholesterol badha hua",
+   "title": "Dyslipidaemia (hi)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:fasting_glucose:hi:latin:khali pet sugar",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "fasting_glucose:hi:latin:khali pet sugar",
+   "title": "Fasting plasma glucose (hi)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:fasting_glucose:te:latin:parigadupuna sugar",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "fasting_glucose:te:latin:parigadupuna sugar",
+   "title": "Fasting plasma glucose (te)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:hba1c:hi:latin:teen mahine wala sugar test",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "hba1c:hi:latin:teen mahine wala sugar test",
+   "title": "Glycated haemoglobin (HbA1c) (hi)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:hypertension:hi:latin:BP high hai",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "hypertension:hi:latin:BP high hai",
+   "title": "Hypertension (hi)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:hypertension:hi:latin:uchch raktchaap",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "hypertension:hi:latin:uchch raktchaap",
+   "title": "Hypertension (hi)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:hypertension:hi:native:उच्च रक्तचाप",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "hypertension:hi:native:उच्च रक्तचाप",
+   "title": "Hypertension (hi)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:hypertension:te:latin:BP ekkuva",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "hypertension:te:latin:BP ekkuva",
+   "title": "Hypertension (te)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:hypertension:te:latin:adhika raktapotu",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "hypertension:te:latin:adhika raktapotu",
+   "title": "Hypertension (te)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:ldl_cholesterol:hi:latin:kharab cholesterol",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "ldl_cholesterol:hi:latin:kharab cholesterol",
+   "title": "LDL cholesterol (hi)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:obesity:hi:latin:motapa",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "obesity:hi:latin:motapa",
+   "title": "Obesity (hi)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:obesity:te:latin:athi baruvu",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "obesity:te:latin:athi baruvu",
+   "title": "Obesity (te)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:palpitations:hi:latin:dil ki dhadkan tez",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "palpitations:hi:latin:dil ki dhadkan tez",
+   "title": "Palpitations (hi)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:palpitations:te:latin:gunde dadaga",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "palpitations:te:latin:gunde dadaga",
+   "title": "Palpitations (te)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:smokeless_tobacco:hi:latin:gutka khana",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "smokeless_tobacco:hi:latin:gutka khana",
+   "title": "Smokeless tobacco use (hi)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:smoking:hi:latin:bidi peena",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "smoking:hi:latin:bidi peena",
+   "title": "Tobacco smoking (hi)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:tuberculosis:hi:latin:tibi",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "tuberculosis:hi:latin:tibi",
+   "title": "Tuberculosis (hi)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:type_2_diabetes:hi:latin:madhumeh",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "type_2_diabetes:hi:latin:madhumeh",
+   "title": "Type 2 diabetes mellitus (hi)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:type_2_diabetes:hi:latin:sugar ki bimari",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "type_2_diabetes:hi:latin:sugar ki bimari",
+   "title": "Type 2 diabetes mellitus (hi)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:type_2_diabetes:hi:native:मधुमेह",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "type_2_diabetes:hi:native:मधुमेह",
+   "title": "Type 2 diabetes mellitus (hi)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:type_2_diabetes:te:latin:madhumeham",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "type_2_diabetes:te:latin:madhumeham",
+   "title": "Type 2 diabetes mellitus (te)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:type_2_diabetes:te:latin:sugar vyadhi",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "type_2_diabetes:te:latin:sugar vyadhi",
+   "title": "Type 2 diabetes mellitus (te)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "regional_form:type_2_diabetes:te:native:షుగర్ వ్యాధి",
+   "task_type": "regional_form",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "type_2_diabetes:te:native:షుగర్ వ్యాధి",
+   "title": "Type 2 diabetes mellitus (te)",
+   "priority": 3,
+   "reason": "drafted translation; inactive until a fluent clinical reviewer approves",
+   "required_reviewer_scope": "clinician_fluent_in_language",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:nhm_npncd_mo_training",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "nhm_npncd_mo_training",
+   "title": "National Health Mission (NHM), Ministry of Health and Family Welfare",
+   "priority": 3,
+   "reason": "public_health_programme_guidance; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "public_health_programme_guidance",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:nhm_npncd_pm_training",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "nhm_npncd_pm_training",
+   "title": "National Health Mission (NHM), Ministry of Health and Family Welfare",
+   "priority": 3,
+   "reason": "public_health_programme_guidance; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "public_health_programme_guidance",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:nhm_rbsk_diabetes_children_2026",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "nhm_rbsk_diabetes_children_2026",
+   "title": "National Health Mission (NHM), Ministry of Health and Family Welfare",
+   "priority": 3,
+   "reason": "public_health_programme_guidance; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "public_health_programme_guidance",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_21760680",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_21760680",
+   "title": "Indian pacing and electrophysiology journal",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_23714169",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_23714169",
+   "title": "BMC nephrology",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_24571915",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_24571915",
+   "title": "The international journal of behavioral nutrition and physical activity",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_24817067",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_24817067",
+   "title": "PloS one",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_26278072",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_26278072",
+   "title": "BMC medicine",
+   "priority": 3,
+   "reason": "modelling_or_secondary_analysis; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "modelling_or_secondary_analysis",
+   "geography": [
+    "global",
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_27184891",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_27184891",
+   "title": "Lipids in health and disease",
+   "priority": 3,
+   "reason": "systematic_review; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "systematic_review",
+   "geography": [
+    "global"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_29150201",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_29150201",
+   "title": "Lancet (London, England)",
+   "priority": 3,
+   "reason": "modelling_or_secondary_analysis; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "modelling_or_secondary_analysis",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_29920517",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_29920517",
+   "title": "PLoS medicine",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_30012272",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_30012272",
+   "title": "The Lancet. Global health",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_30219316",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_30219316",
+   "title": "The Lancet. Global health",
+   "priority": 3,
+   "reason": "modelling_or_secondary_analysis; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "modelling_or_secondary_analysis",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_30219317",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_30219317",
+   "title": "The Lancet. Global health",
+   "priority": 3,
+   "reason": "modelling_or_secondary_analysis; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "modelling_or_secondary_analysis",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_30219626",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_30219626",
+   "title": "The Lancet. Oncology",
+   "priority": 3,
+   "reason": "modelling_or_secondary_analysis; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "modelling_or_secondary_analysis",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_30352554",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_30352554",
+   "title": "BMC nephrology",
+   "priority": 3,
+   "reason": "systematic_review; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "systematic_review",
+   "geography": [
+    "south_asia"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_30759140",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_30759140",
+   "title": "PloS one",
+   "priority": 3,
+   "reason": "systematic_review; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "systematic_review",
+   "geography": [
+    "global"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_30850400",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_30850400",
+   "title": "BMJ open",
+   "priority": 3,
+   "reason": "modelling_or_secondary_analysis; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "modelling_or_secondary_analysis",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_31488387",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_31488387",
+   "title": "The Lancet. Global health",
+   "priority": 3,
+   "reason": "risk_model_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "risk_model_study",
+   "geography": [
+    "global",
+    "south_asia",
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_31635366",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_31635366",
+   "title": "International journal of environmental research and public health",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_32489801",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_32489801",
+   "title": "Global heart",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_32518840",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_32518840",
+   "title": "Wellcome Open Research",
+   "priority": 3,
+   "reason": "risk_model_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "risk_model_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_33598387",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_33598387",
+   "title": "Global heart",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india",
+    "united_states"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_33651825",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_33651825",
+   "title": "PloS one",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_34030706",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_34030706",
+   "title": "Scandinavian journal of trauma, resuscitation and emergency medicine",
+   "priority": 3,
+   "reason": "systematic_review; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "systematic_review",
+   "geography": [
+    "global"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_34330969",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_34330969",
+   "title": "Scientific reports",
+   "priority": 3,
+   "reason": "systematic_review_meta_analysis; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "systematic_review_meta_analysis",
+   "geography": [
+    "global"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_34577865",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_34577865",
+   "title": "Medicina (Kaunas, Lithuania)",
+   "priority": 3,
+   "reason": "narrative_review; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "narrative_review",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_34692388",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_34692388",
+   "title": "Global heart",
+   "priority": 3,
+   "reason": "modelling_or_secondary_analysis; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "modelling_or_secondary_analysis",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_34714892",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_34714892",
+   "title": "PloS one",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_35107406",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_35107406",
+   "title": "Annals of medicine",
+   "priority": 3,
+   "reason": "systematic_review_meta_analysis; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "systematic_review_meta_analysis",
+   "geography": [
+    "global"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_35546232",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_35546232",
+   "title": "BMC cancer",
+   "priority": 3,
+   "reason": "modelling_or_secondary_analysis; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "modelling_or_secondary_analysis",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_35729323",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_35729323",
+   "title": "Scientific reports",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_35923278",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_35923278",
+   "title": "Bulletin of the World Health Organization",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_35932045",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_35932045",
+   "title": "Human genomics",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_35945426",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_35945426",
+   "title": "Journal of human hypertension",
+   "priority": 3,
+   "reason": "modelling_or_secondary_analysis; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "modelling_or_secondary_analysis",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_36214477",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_36214477",
+   "title": "ESC heart failure",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_36224274",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_36224274",
+   "title": "Diabetologia",
+   "priority": 3,
+   "reason": "systematic_review; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "systematic_review",
+   "geography": [
+    "south_asia"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_36805018",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_36805018",
+   "title": "Scientific reports",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_37181974",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_37181974",
+   "title": "Cureus",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_37418350",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_37418350",
+   "title": "PLOS global public health",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_37624838",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_37624838",
+   "title": "PloS one",
+   "priority": 3,
+   "reason": "modelling_or_secondary_analysis; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "modelling_or_secondary_analysis",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_39301516",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_39301516",
+   "title": "Frontiers in public health",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_39689069",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_39689069",
+   "title": "PloS one",
+   "priority": 3,
+   "reason": "systematic_review; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "systematic_review",
+   "geography": [
+    "global"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_39742010",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_39742010",
+   "title": "Cardiovascular therapeutics",
+   "priority": 3,
+   "reason": "narrative_review; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "narrative_review",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_39823460",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_39823460",
+   "title": "PloS one",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_40048318",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_40048318",
+   "title": "Journal of global health",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_40121324",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_40121324",
+   "title": "Journal of human hypertension",
+   "priority": 3,
+   "reason": "public_health_fact_sheet; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "public_health_fact_sheet",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_40346866",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_40346866",
+   "title": "Journal of clinical hypertension (Greenwich, Conn.)",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_40789972",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_40789972",
+   "title": "Internal and emergency medicine",
+   "priority": 3,
+   "reason": "systematic_review; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "systematic_review",
+   "geography": [
+    "global"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:air_pollution",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "air_pollution",
+   "title": "Air pollution exposure",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:alcohol_use",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "alcohol_use",
+   "title": "Alcohol use",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:alt",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "alt",
+   "title": "Alanine aminotransferase",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:anaemia",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "anaemia",
+   "title": "Anaemia",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:angioplasty",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "angioplasty",
+   "title": "Percutaneous coronary intervention",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:apolipoprotein_b",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "apolipoprotein_b",
+   "title": "Apolipoprotein B",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:ast",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "ast",
+   "title": "Aspartate aminotransferase",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:asthma",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "asthma",
+   "title": "Asthma",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:atrial_fibrillation",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "atrial_fibrillation",
+   "title": "Atrial fibrillation",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:blood_pressure_reading",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "blood_pressure_reading",
+   "title": "Blood pressure measurement",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:bnp",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "bnp",
+   "title": "B-type natriuretic peptide",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:bradycardia",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "bradycardia",
+   "title": "Bradycardia",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:bypass_surgery",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "bypass_surgery",
+   "title": "Coronary artery bypass grafting",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:cancer",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "cancer",
+   "title": "Cancer",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:cardiac_rehabilitation",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "cardiac_rehabilitation",
+   "title": "Cardiac rehabilitation",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:cardiomyopathy",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "cardiomyopathy",
+   "title": "Cardiomyopathy",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:chronic_kidney_disease",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "chronic_kidney_disease",
+   "title": "Chronic kidney disease",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:congenital_heart_disease",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "congenital_heart_disease",
+   "title": "Congenital heart disease",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:copd",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "copd",
+   "title": "Chronic obstructive pulmonary disease",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:coronary_angiography",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "coronary_angiography",
+   "title": "Coronary angiography",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:coronary_artery_disease",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "coronary_artery_disease",
+   "title": "Coronary artery disease",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:creatinine",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "creatinine",
+   "title": "Serum creatinine",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:depression",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "depression",
+   "title": "Depression",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:diabetic_neuropathy",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "diabetic_neuropathy",
+   "title": "Diabetic neuropathy",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:diabetic_retinopathy",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "diabetic_retinopathy",
+   "title": "Diabetic retinopathy",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:dyslipidaemia",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "dyslipidaemia",
+   "title": "Dyslipidaemia",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "terminology_term:ecg",
+   "task_type": "terminology_term",
+   "assurance_item_type": "terminology_mapping",
+   "ref": "ecg",
+   "title": "Electrocardiogram",
+   "priority": 3,
+   "reason": "unreviewed synonyms/abbreviations; expansion inactive until approved",
+   "required_reviewer_scope": "clinician",
+   "emergency_term": false,
+   "review_status": "pending_review"
+  }
+ ],
+ "source_count": 353,
+ "task_counts": {
+  "evidence_conflict": 6,
+  "guideline_version": 51,
+  "illustration_mapping": 95,
+  "regional_form": 51,
+  "source_document": 100,
+  "terminology_term": 50
+ },
+ "emergency_relevant_sources": 45,
+ "geographies": [],
+ "conditions": [],
+ "coverage_gaps": {},
+ "india_specific_sources": 91,
+ "known_conflicts_and_limits": [
+  "Priority orders reviewer time; it is not an evidence-quality score.",
+  "Document tasks cover the highest-priority 100 eligible sources, not the whole corpus.",
+  "Conflict explanations are deterministic candidates; the clinical disagreement is not resolved."
+ ],
+ "questions_for_reviewer": [
+  "Conflicts: which value applies to which population and purpose? Record a rationale.",
+  "Documents: confirm evidence type, currency and permitted use; complete the appraisal fields.",
+  "Guidelines: is the detected version the current one? Approve activation or record supersession.",
+  "Terms and regional forms: is each synonym equivalent, and is each translation safe for patients?"
+ ],
+ "how_to_record_a_decision": "Create an assurance review item per task (POST /api/v1/assurance/review-items), assign a credential-verified reviewer (POST /api/v1/admin/assurance/review-items/<id>/assignments) and record the decision; the submitter and assigner cannot approve. Nothing in this package is an approval."
+}

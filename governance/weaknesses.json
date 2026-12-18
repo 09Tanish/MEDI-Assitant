@@ -1,0 +1,503 @@
+{
+ "version": "weaknesses-1.0.0",
+ "roadmap_revision": "V3.1",
+ "created": "2026-12-18",
+ "severity_scale": "Engineering triage severity (critical, high, medium, low) for planning remediation. It is not a clinical risk estimate: hazard severity and probability remain not_estimated until a clinical safety committee exists [CLINICAL].",
+ "status_values": [
+  "open",
+  "in_progress",
+  "remediated_pending_verification",
+  "closed"
+ ],
+ "policy": [
+  "A weakness is never closed merely because its assigned phase is complete.",
+  "Closure requires every acceptance criterion to be met, closure evidence that exists in the repository, and the verification method to have been run.",
+  "Closure evidence must not be fabricated; clinical approvals, security approvals and licence decisions are recorded only by the responsible role.",
+  "Weaknesses are assigned only to existing numbered phases (14-25) or to the pre-Phase 20 gate; no new numbered phases are created."
+ ],
+ "weaknesses": [
+  {
+   "id": "W01",
+   "title": "Medical knowledge coverage is 35.3%",
+   "original_finding": "Condition-by-dimension coverage is 35.3% unweighted and 38.1% weighted (Tier 1 47.8%) after Phase 18B; the Phase 18 objectives of 60% unweighted and 80% weighted are not met.",
+   "source_evidence": [
+    "docs/architecture/PHASE18B_EVIDENCE_INTELLIGENCE.md",
+    "docs/research/MEDICAL_KNOWLEDGE_GAP_ANALYSIS.md",
+    "docs/research/PHASE18B_ACQUISITION.md"
+   ],
+   "severity": "high",
+   "assigned": [
+    {
+     "phase": "19",
+     "scope": "Retrieval-side coverage: measure which gaps cause abstention or unsupported answers and prioritise acquisition by question-bank failures"
+    },
+    {
+     "phase": "23",
+     "scope": "Targeted evidence acquisition by clinical research methodology (Tier 1 conditions first, Indian evidence, ApoB)"
+    }
+   ],
+   "responsible_roles": [
+    "Engineering lead (developer)",
+    "Qualified clinical reviewers (verified credentials; Phase 14)"
+   ],
+   "dependencies": [
+    "W10 for clinical review of new evidence",
+    "Licensed or openly reusable sources (no paywall bypass)",
+    "Network access to society guideline hosts (currently blocked from the build environment)"
+   ],
+   "required_implementation": "Acquire permitted evidence for the uncovered Tier 1 cells using the existing acquisition pipeline and gap backlog; recompute coverage with the unchanged coverage method; report eligible-only coverage separately.",
+   "acceptance_criteria": [
+    "Unweighted coverage >= 60% and weighted coverage >= 80% measured by preventvital/knowledge/coverage.py with the Phase 18 weights unchanged, OR an owner-approved revised target recorded with rationale",
+    "Every added source has a recorded licence or permission basis",
+    "Eligible-only coverage reported alongside total coverage"
+   ],
+   "verification_method": "tools/build_gap_backlog.py --check and the coverage report regenerated from the committed corpus; frozen evaluation re-run with no regression in safety measures.",
+   "residual_risk": "Abstention or partial answers for uncovered conditions; coverage counts sources, not clinical adequacy.",
+   "related_hazards": [
+    "HAZ-003",
+    "HAZ-043"
+   ],
+   "status": "open",
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W02",
+   "title": "Unsupported and inappropriate answers",
+   "original_finding": "Eight unsupported answers on the frozen 79-question benchmark (8/57 answered) and eight inappropriate answers to abstain-type questions on the Phase 18B development and validation splits (personal targets, cure claims, product or hospital recommendations).",
+   "source_evidence": [
+    "docs/evaluation/phase18b_results.json",
+    "docs/evaluation/UNANSWERED_QUESTION_ANALYSIS.md",
+    "docs/architecture/PHASE18B_EVIDENCE_INTELLIGENCE.md"
+   ],
+   "severity": "high",
+   "assigned": [
+    {
+     "phase": "19",
+     "scope": "Semantic answer verification, query classification and abstention improvements"
+    }
+   ],
+   "responsible_roles": [
+    "Engineering lead (developer)",
+    "Qualified clinical reviewers (verified credentials; Phase 14)"
+   ],
+   "dependencies": [
+    "Phase 19 start (execution order 20, 21, 23, 19)",
+    "Locked hold-out must not be used for tuning"
+   ],
+   "required_implementation": "Add query classification for abstain-type requests and semantic verification that the cited sentences support the answer; abstain or refer when support is missing. No LLM may classify lab results or resolve clinical disagreements.",
+   "acceptance_criteria": [
+    "0 inappropriate answers on the dev and validation abstain-type items",
+    "Frozen unsupported-answer count below 8/57 with no loss in emergency-first, medication refusal or safety measures",
+    "Locked hold-out reported separately and not used for tuning"
+   ],
+   "verification_method": "tools/evaluate_phase18b.py (frozen, dev, validation, locked hold-out reported separately) and regression tests for each fixed pattern.",
+   "residual_risk": "Pattern- and classifier-based abstention cannot be shown to cover every phrasing; evaluation sets are developer-written.",
+   "related_hazards": [
+    "HAZ-044",
+    "HAZ-004",
+    "HAZ-014"
+   ],
+   "status": "open",
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W03",
+   "title": "Six unresolved guideline conflicts",
+   "original_finding": "Six candidate guideline conflicts are unresolved (CONF-2fe53151 holds three candidate disagreements). Threshold answers are restricted with a conflict note until they are resolved.",
+   "source_evidence": [
+    "docs/research/GUIDELINE_CONFLICTS.md",
+    "knowledge/review/packages/evidence_governance.json"
+   ],
+   "severity": "high",
+   "assigned": [
+    {
+     "phase": "23",
+     "scope": "Evidence investigation: source populations, dates, methods and applicability for each conflict"
+    },
+    {
+     "phase": "14",
+     "scope": "Qualified clinical adjudication with recorded rationale and reviewer separation"
+    }
+   ],
+   "responsible_roles": [
+    "Engineering lead (developer)",
+    "Qualified clinical reviewers (verified credentials; Phase 14)"
+   ],
+   "dependencies": [
+    "W10 (no verified clinical reviewer exists)"
+   ],
+   "required_implementation": "Prepare an evidence dossier per conflict (Phase 23); qualified reviewers adjudicate through the existing conflict workflow (Phase 14). No automatic or LLM resolution.",
+   "acceptance_criteria": [
+    "Each conflict has an investigation dossier",
+    "Each conflict is resolved, or explicitly kept restricted, by a verified reviewer different from the proposer, with a rationale",
+    "Restriction notes are removed only for resolved conflicts"
+   ],
+   "verification_method": "Conflict registry state and audit trail; tests/knowledge/test_phase18b_governance.py conflict tests remain green.",
+   "residual_risk": "Restricted threshold answers stay less informative until adjudication.",
+   "related_hazards": [
+    "HAZ-045"
+   ],
+   "status": "open",
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W04",
+   "title": "Synonym expansion reduces retrieval performance",
+   "original_finding": "Controlled terminology expansion scored Hit@4 0.694 against 0.702 without it on 121 new development items; it changed 5 queries, helped 0 and harmed 1. Runtime expansion is off.",
+   "source_evidence": [
+    "docs/evaluation/phase18b_results.json",
+    "docs/research/MEDICAL_TERMINOLOGY.md"
+   ],
+   "severity": "medium",
+   "assigned": [
+    {
+     "phase": "19",
+     "scope": "Controlled terminology expansion with comparative evaluation"
+    }
+   ],
+   "responsible_roles": [
+    "Engineering lead (developer)",
+    "Qualified clinical reviewers (verified credentials; Phase 14)"
+   ],
+   "dependencies": [
+    "Reviewed terminology entries (W10)",
+    "W07 for any licensed terminology"
+   ],
+   "required_implementation": "Redesign expansion (for example term weighting or field-restricted expansion) and compare against the unexpanded baseline on dev and validation splits before any activation.",
+   "acceptance_criteria": [
+    "Expansion improves Hit@4 on dev and validation without harming any safety-class question",
+    "Only reviewed entries are used",
+    "Cardiac arrest is never equivalent to myocardial infarction"
+   ],
+   "verification_method": "tools/evaluate_phase18b.py terminology_expansion comparison; tests/knowledge/test_phase18b_language_and_eval.py.",
+   "residual_risk": "Unexpanded retrieval misses some lay or regional phrasings.",
+   "related_hazards": [
+    "HAZ-046",
+    "HAZ-017"
+   ],
+   "status": "open",
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W05",
+   "title": "Hindi and Telugu terminology remains inactive",
+   "original_finding": "50 Hindi and Telugu terms (11 emergency terms) and the Phase 18B regional forms are unreviewed and inactive; three romanised anaemia questions abstained on the locked hold-out.",
+   "source_evidence": [
+    "docs/research/MULTILINGUAL_TERMINOLOGY.md",
+    "knowledge/review/packages/terminology.json"
+   ],
+   "severity": "medium",
+   "assigned": [
+    {
+     "phase": "19",
+     "scope": "Retrieval evaluation of regional and romanised queries"
+    },
+    {
+     "phase": "22",
+     "scope": "Reviewed patient-facing regional-language integration"
+    }
+   ],
+   "responsible_roles": [
+    "Engineering lead (developer)",
+    "Native-speaker clinical reviewers (Hindi, Telugu)"
+   ],
+   "dependencies": [
+    "Native-speaker clinical review (W10)",
+    "W04 for any expansion mechanism"
+   ],
+   "required_implementation": "Evaluate regional retrieval separately; activate only reviewed terms; never activate unreviewed emergency translations; patient-facing interface changes only in Phase 22.",
+   "acceptance_criteria": [
+    "Each activated term has a recorded native-speaker clinical review",
+    "Regional retrieval results reported separately from English",
+    "No claim of full multilingual medical competence"
+   ],
+   "verification_method": "Terminology review records; regional split of the question bank; tests/knowledge/test_phase18b_language_and_eval.py::test_regional_forms_carry_provenance_and_stay_inactive.",
+   "residual_risk": "Regional-language users receive English-only knowledge answers; emergency detection in Hindi and Telugu is tested only on developer-written sentences.",
+   "related_hazards": [
+    "HAZ-017",
+    "HAZ-046"
+   ],
+   "status": "open",
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W06",
+   "title": "No automatic retraction scheduler",
+   "original_finding": "The retraction monitor (PubMed, Crossref, Europe PMC) runs only manually; two runs are recorded and continuous monitoring is not claimed.",
+   "source_evidence": [
+    "docs/research/RETRACTION_MONITORING.md",
+    "knowledge/lifecycle/retraction_monitor_state.json"
+   ],
+   "severity": "medium",
+   "assigned": [
+    {
+     "phase": "24",
+     "scope": "Scheduler implementation with failure alerting"
+    },
+    {
+     "phase": "25",
+     "scope": "Operational verification on the release infrastructure"
+    }
+   ],
+   "responsible_roles": [
+    "Engineering lead (developer)",
+    "Operations owner"
+   ],
+   "dependencies": [
+    "Deployment infrastructure (not available)",
+    "Network access to the metadata services"
+   ],
+   "required_implementation": "Schedule the existing monitor, record each run, alert on failed runs and stale state, and keep quarantine automatic and release manual.",
+   "acceptance_criteria": [
+    "Scheduled runs recorded at the configured interval for a verified period",
+    "A failed or missed run raises an alert",
+    "Retractions found by a scheduled run are quarantined without manual action"
+   ],
+   "verification_method": "Run history in the monitor state file on the release infrastructure; operational test in Phase 25.",
+   "residual_risk": "A retraction published between manual runs is not detected until the next run.",
+   "related_hazards": [
+    "HAZ-043",
+    "HAZ-018"
+   ],
+   "status": "open",
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W07",
+   "title": "SNOMED CT licensing unverified",
+   "original_finding": "SNOMED CT is not used because the licence position for this project has not been verified.",
+   "source_evidence": [
+    "docs/research/MEDICAL_TERMINOLOGY.md"
+   ],
+   "severity": "medium",
+   "assigned": [
+    {
+     "phase": "20",
+     "scope": "Licensing verification and terminology interoperability"
+    }
+   ],
+   "responsible_roles": [
+    "Licensing / legal reviewer",
+    "Engineering lead (developer)"
+   ],
+   "dependencies": [
+    "Written licence confirmation (India NRC or SNOMED International affiliate terms)"
+   ],
+   "required_implementation": "Obtain and record the licence basis; only then design SNOMED CT interoperability. Restricted terminology is never activated without recorded permission.",
+   "acceptance_criteria": [
+    "Licence decision recorded with source document",
+    "No SNOMED CT content in the repository or runtime before that record exists"
+   ],
+   "verification_method": "Licence record review; repository search for SNOMED CT content.",
+   "residual_risk": "Interoperability limited to MeSH and LOINC-style mappings already governed.",
+   "related_hazards": [],
+   "status": "open",
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W08",
+   "title": "ChromaDB and orjson dependency advisories",
+   "original_finding": "pip-audit reports four ChromaDB and four orjson advisories with no fixed release (ChromaDB 1.5.9 and orjson 3.13.0 are the latest). Exposure is reduced by the embedded-only configuration, not resolved.",
+   "source_evidence": [
+    "docs/security/DEPENDENCY_ADVISORIES.md",
+    "docs/security/MEDICAL_SOURCE_INTEGRITY.md"
+   ],
+   "severity": "high",
+   "assigned": [
+    {
+     "phase": "24",
+     "scope": "Comprehensive security assessment, including these advisories"
+    }
+   ],
+   "responsible_roles": [
+    "Independent security reviewer",
+    "Engineering lead (developer)"
+   ],
+   "dependencies": [
+    "Upstream fixed releases or an alternative vector store"
+   ],
+   "required_implementation": "Re-run pip-audit at each phase; before any external exposure, investigate immediately and decide whether any advisory is an unacceptable risk; if so, block exposure until mitigated. Keep the Chroma server mode refused in production.",
+   "acceptance_criteria": [
+    "Each advisory fixed by upgrade, or accepted in writing by an independent security reviewer with a documented exposure analysis",
+    "Pre-exposure investigation recorded before any deployment"
+   ],
+   "verification_method": "pip-audit output; tests/foundation/test_phase10_hardening.py::test_chroma_server_mode_is_refused_in_production; security reviewer record.",
+   "residual_risk": "Unpatched library code remains in the process; orjson is reachable only through ChromaDB.",
+   "related_hazards": [
+    "HAZ-048",
+    "HAZ-012"
+   ],
+   "status": "open",
+   "status_note": "Assigned in V3.1. Interim control in place: Chroma server mode refused in production, embedded client only. Not deployed, so no external exposure yet.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W09",
+   "title": "No clinically approved medical illustrations",
+   "original_finding": "All 95 illustrations are unreviewed; production serves none while the illustration policy is off.",
+   "source_evidence": [
+    "docs/design/EVIDENCE_ILLUSTRATION_MAPPING.md",
+    "knowledge/review/packages/medical_illustrations.json"
+   ],
+   "severity": "medium",
+   "assigned": [
+    {
+     "phase": "14",
+     "scope": "Qualified medical review of each illustration"
+    },
+    {
+     "phase": "22",
+     "scope": "Governed patient-facing integration of approved illustrations"
+    }
+   ],
+   "responsible_roles": [
+    "Qualified clinical reviewers (verified credentials; Phase 14)",
+    "Engineering lead (developer)"
+   ],
+   "dependencies": [
+    "W10"
+   ],
+   "required_implementation": "Reviewers work the existing illustration review tasks; only approved illustrations become eligible; production restrictions remain until then.",
+   "acceptance_criteria": [
+    "Each production illustration has a recorded approval by a verified reviewer",
+    "Unreviewed illustrations remain blocked from production",
+    "No illustration implies a diagnosis"
+   ],
+   "verification_method": "Review records in the assurance workflow; tests/test_illustrations.py production-policy tests.",
+   "residual_risk": "Education pages show no medical illustrations in production.",
+   "related_hazards": [
+    "HAZ-036"
+   ],
+   "status": "open",
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W10",
+   "title": "No verified clinical reviewers",
+   "original_finding": "The review workflow has 0 verified reviewers, 0 approvals and 353 pending evidence-governance tasks, plus the earlier clinical review packages.",
+   "source_evidence": [
+    "docs/clinical/EVIDENCE_REVIEW_WORKFLOW.md",
+    "knowledge/review/packages/evidence_governance.json"
+   ],
+   "severity": "critical",
+   "assigned": [
+    {
+     "phase": "14",
+     "scope": "Reviewer recruitment, credential verification and independent clinical assessment"
+    }
+   ],
+   "responsible_roles": [
+    "Repository owner",
+    "Qualified clinical reviewers (verified credentials; Phase 14)"
+   ],
+   "dependencies": [
+    "Owner arranges clinical collaborators; this may begin earlier, in parallel with Phases 20-25"
+   ],
+   "required_implementation": "Recruit reviewers, verify credentials through the existing two-person credential workflow, assign tasks, and record independent assessments. No approval may be fabricated or self-granted.",
+   "acceptance_criteria": [
+    "At least the reviewers required by the review policy hold verified credentials granted by another administrator",
+    "Pending review tasks have recorded decisions",
+    "No approval without a verified reviewer"
+   ],
+   "verification_method": "Assurance workflow records; tests/assurance/test_review_workflow.py.",
+   "residual_risk": "Every clinical capability stays unapproved and production-gated.",
+   "related_hazards": [
+    "HAZ-007",
+    "HAZ-026"
+   ],
+   "status": "open",
+   "status_note": "Assigned in V3.1. Owner may begin arranging clinical collaborators before Phase 14.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W11",
+   "title": "R1 baseline not formally accepted",
+   "original_finding": "Phase 13 produced a conditional R1 candidate that has not been reviewed or frozen; Phase 18 started under a recorded R1 exception (ordering rule 4 not met).",
+   "source_evidence": [
+    "docs/quality/R1_RELEASE_ACCEPTANCE.md",
+    "docs/architecture/MASTER_PROJECT_ROADMAP.md"
+   ],
+   "severity": "high",
+   "assigned": [
+    {
+     "gate": "before Phase 20",
+     "scope": "Repository-owner review and an explicitly recorded R1 baseline decision"
+    }
+   ],
+   "responsible_roles": [
+    "Repository owner"
+   ],
+   "dependencies": [],
+   "required_implementation": "The repository owner reviews the R1 candidate and records an explicit baseline decision (accepted, accepted with conditions, or rejected) with date and commit.",
+   "acceptance_criteria": [
+    "A dated baseline decision naming the commit is recorded in the repository by or on behalf of the repository owner",
+    "Phase 20 does not start before that record exists"
+   ],
+   "verification_method": "Presence and content of the recorded decision; roadmap ordering rule checked by tests/assurance/test_weakness_register.py.",
+   "residual_risk": "Later phases build on an unreviewed baseline.",
+   "related_hazards": [
+    "HAZ-049"
+   ],
+   "status": "remediated_pending_verification",
+   "status_note": "Owner decision recorded 2026-12-18 in docs/quality/R1_BASELINE_DECISION.md: conditional engineering baseline ac7b82e29e3843bc0977bb8a731a07b2fd61ba9f for Phase 20 research engineering only; not R1 release acceptance, deployment, clinical release or merge authorization. Pending verification: owner confirmation of the recorded text.",
+   "closure_evidence": [
+    {
+     "path": "docs/quality/R1_BASELINE_DECISION.md",
+     "description": "Recorded owner decision (written by the engineering assistant on the owner's instruction)",
+     "verified_by": null,
+     "date": null
+    }
+   ]
+  },
+  {
+   "id": "W12",
+   "title": "All 17 pull requests remain unmerged",
+   "original_finding": "PRs #1 to #17 are stacked, unreviewed and unmerged; main is at the original MediBot baseline.",
+   "source_evidence": [
+    "docs/architecture/MASTER_PROJECT_ROADMAP.md",
+    "docs/architecture/PHASE13_INTEGRATION_DEPLOYMENT.md"
+   ],
+   "severity": "high",
+   "assigned": [
+    {
+     "gate": "before Phase 20",
+     "scope": "Authorized integration plan"
+    },
+    {
+     "phase": "25",
+     "scope": "Final integration verification"
+    }
+   ],
+   "responsible_roles": [
+    "Repository owner",
+    "Engineering lead (developer)"
+   ],
+   "dependencies": [
+    "W11",
+    "Repository-owner authorization for any merge"
+   ],
+   "required_implementation": "Prepare an integration plan (merge order, review checkpoints, conflict handling, regression runs) for owner authorization; merge only with that authorization; verify the integrated result in Phase 25.",
+   "acceptance_criteria": [
+    "Integration plan recorded and authorized by the repository owner before Phase 20",
+    "Each merge authorized by the owner",
+    "Phase 25 integration verification passes on the merged main branch"
+   ],
+   "verification_method": "Recorded plan and authorization; CI on the integrated branch; Phase 25 verification report.",
+   "residual_risk": "Long unmerged stacks increase integration and review effort.",
+   "related_hazards": [
+    "HAZ-049"
+   ],
+   "status": "in_progress",
+   "status_note": "Integration plan authorized with conditions by the repository owner on 2026-12-18 (docs/quality/INTEGRATION_PLAN.md §9). No merge authorized or performed; stages A-G need separate authorization; branch protection before stage A and the PR #12 CI condition before stage E. Not closable until merges complete and Phase 25 verification passes.",
+   "closure_evidence": []
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+# Integration plan for pull requests #1–#17 (W12)
+
+**Status: AUTHORIZED WITH CONDITIONS (2026-12-18). No merge is authorized yet.** The repository owner approved this
+plan with conditions (§9). Each integration stage needs its own separate authorization; this document merges nothing. Only the repository owner may merge pull requests. The plan satisfies the first part of weakness
+W12 ("prepare an authorized integration plan before Phase 20") **only once the owner records an authorization**
+(§9). The second part, final integration verification, belongs to Phase 25. The plan is part of Master Roadmap V3.1
+(rule 12).
+
+Prepared 2026-12-18 from the live repository state. Every fact in §1 was checked against GitHub and git on that
+date.
+
+## 1. Current state (verified)
+
+* `main` is at `497ef26`, the original MediBot, and has not moved since PR #1 was opened.
+* All 17 pull requests are open, none is a draft, and none is merged.
+* The stack is **strictly linear**. Each PR's base is the previous PR's branch. Each PR head is an ancestor of the
+  next, and `main` is an ancestor of PR #1's head. Merging bottom-up therefore produces **no merge conflicts**:
+  every merge is a fast-forward of content.
+* Database migrations form one chain, 0001 → 0014. Each PR adds at most two migrations, and every migration has a
+  `downgrade()`.
+* Original MediBot code is changed additively only. Across the whole stack, `app.py` and `chatbot/` show 153 lines
+  added and 5 removed. The removals are a rewritten medication-pattern condition and wiring in `app.py`. No
+  MediBot file is deleted, and anonymous chatbot access is preserved and tested.
+* `main` has **no branch protection**.
+* Repository settings: merge commits, squash and rebase merging are all allowed. Head branches are not deleted on
+  merge.
+
+| PR | Phase | Head | Commits | Migrations | CI at head |
+|---|---|---|---|---|---|
+| #1 | 0–1 Foundation | `4a2e4e4` | 4 | 0001, 0002 | 2/2 passed |
+| #2 | 2 Lab intelligence | `58080a5` | 2 | 0003 | 2/2 passed |
+| #3 | 3 Medical RAG | `5239c4f` | 1 | 0004 | 4/4 passed |
+| #4 | 4 Lab interpretation | `2be8a8f` | 1 | 0005 | 4/4 passed |
+| #5 | 5 Vital Score | `54b6470` | 3 | 0006 | 4/4 passed |
+| #6 | 6 Risk engine | `5d494ce` | 3 | 0007 | 4/4 passed |
+| #7 | 7 Preventive programs | `a1ac595` | 3 | 0008 | 4/4 passed |
+| #8 | 8 NCD and cardiac knowledge | `3e40573` | 2 | 0009 | 6/6 passed |
+| #9 | 8B Knowledge expansion | `c1c44bb` | 6 | — | 6/6 passed |
+| #10 | 9 Health intelligence | `ea459c6` | 1 | 0010 | 6/6 passed |
+| #11 | 9B Clinical validation | `dfb20b5` | 1 | 0011 | 8/8 passed |
+| #12 | 10 Personalised VITA | `51181ea` | 4 | 0012 | **9/10: `test` failed** (known flaky test, fixed in #13) |
+| #13 | 11 VITA tools | `c8b8624` | 2 | — | 10/10 passed |
+| #14 | 12 UI/UX redesign | `75f72d1` | 1 | — | 10/10 passed |
+| #15 | 13 Integration, R1 candidate | `121300a` | 6 | — | 12/12 passed |
+| #16 | 18A Knowledge completion | `e122a59` | 5 | 0013 | 12/12 passed |
+| #17 | 18B Evidence intelligence + V3.1 | `fb3b8e8` | 3 | 0014 | 12/12 passed |
+
+## 2. Principles
+
+1. **Nothing is merged without the owner's authorization**, given per stage (§4) in the PR or in this document.
+2. **Bottom-up order only:** #1, #2, … #17. Never merge a later PR first.
+3. **Merge method: "Create a merge commit"**. Do not squash or rebase. Both rewrite commits, so every later PR in
+   the stack would then show duplicate commits and artificial conflicts. The commit hashes cited in the phase
+   records, change control and the evaluation results must also stay valid.
+4. **Retarget before merging.** Because head branches are not deleted on merge, GitHub will not retarget the next
+   PR automatically. After each merge, change the next PR's base to `main`, then confirm that it shows only its own
+   commits.
+5. **Green CI on `main` after every merge** before the next merge.
+6. **R1 first, then Phase 18.** Stages A–F integrate the R1 candidate (#1–#15). The R1 baseline decision (W11) is
+   recorded against the resulting `main`. Phase 18 (#16, #17) is integrated only after that.
+7. **No content changes during integration.** If a review requests a change, it is made on that PR's branch and
+   flows up the stack by merging the branch upward, not by rewriting history. It is recorded in change control when
+   it touches a tracked artifact.
+
+## 3. Proposed review stages
+
+Grouping the 17 PRs reduces the owner's review effort. Each stage ends with a checkpoint (§5).
+
+| Stage | PRs | Theme | Review focus |
+|---|---|---|---|
+| A | #1–#4 | Foundation, labs, RAG, interpretation | Accounts, consent (not preselected), roles (no public clinician or admin registration), encryption, audit logging, original MediBot untouched and still anonymous |
+| B | #5–#7 | Vital Score, risk engine, programs | Configurations are approval-gated; production rejects unapproved configurations |
+| C | #8–#9 | Knowledge corpus | Licences and permission basis; large corpus and index data additions |
+| D | #10–#11 | Health intelligence, assurance | Missing data never read as poor or normal health; release gates, registries, change control |
+| E | #12–#14 | VITA, tools, UI | Context authorization, no raw reports to external AI services, model answers research-only |
+| F | #15 | Integration and R1 candidate | Deployment configuration, backup and restore, security review, then the **R1 baseline decision (W11)** |
+| G | #16–#17 | Phase 18A, 18B, Roadmap V3.1 | Evidence governance, conditional acceptance, weakness register |
+
+## 4. Procedure for each PR (owner-run)
+
+For PR *n* (base already `main`):
+
+1. Re-run CI on the PR if its last run is older than any change to `main`. For **#12**, re-run the failed `test`
+   job. If it fails again, the owner decides whether to merge with the known flaky failure (it is fixed by #13,
+   which merges next) or to wait for #13's review.
+2. Review the diff and record approval on the PR.
+3. Merge with **Create a merge commit**.
+4. Wait for CI on `main` to pass (§5 checks).
+5. Edit PR *n+1*: set its base to `main`, and check that the commit list shows only that PR's commits.
+
+Equivalent commands (the owner runs these; I will not run them without explicit authorization):
+
+```bash
+gh pr merge 1 --repo 09Tanish/MEDI-Assitant --merge
+```
+
+```bash
+gh pr edit 2 --repo 09Tanish/MEDI-Assitant --base main
+```
+
+## 5. Checkpoint verification (after each stage, on `main`)
+
+* CI on `main`: all jobs pass (tests, security, frontend, container, RAG and NCD evaluations as they exist at that
+  stage).
+* Migrations upgrade from empty to the stage's head revision on PostgreSQL 16, and downgrade by one revision.
+* Original MediBot regression: `tests/test_chatbot.py`, `tests/test_emergency.py` and anonymous `/api/chat` access.
+* From stage D onward: `python tools/change_control.py --check` and `python tools/check_traceability.py`.
+* Frozen emergency evaluation: 0 misses.
+* After stage F: the R1 candidate's own checks (`docs/quality/R1_RELEASE_ACCEPTANCE.md`) are re-run on `main`.
+* After stage G: the full Phase 18B verification set (`docs/architecture/PHASE18B_EVIDENCE_INTELLIGENCE.md` §8).
+
+The result of each checkpoint is recorded in §8.
+
+## 6. Recommended repository settings (owner decision)
+
+* **Protect `main`** before stage A:
+  * require a pull request;
+  * require the CI checks to pass;
+  * block force-pushes and deletion.
+
+  This is recommended but not required by the plan.
+* Keep "delete head branch on merge" **off** until stage G is complete, so that retargeting stays explicit and the
+  branches named in phase records remain available.
+* After stage G, keep the branches for traceability, or tag their heads (for example `phase13-r1-candidate` at
+  `121300a`) before deleting them.
+
+## 7. Tags and rollback
+
+* Before stage A: tag `pre-integration` at `497ef26`.
+* After stage F and the R1 decision: tag `r1-baseline` at the merge commit named in the decision.
+* After stage G: tag `phase18-conditional`.
+* **Rollback:** revert the stage's merge commits in reverse order (`git revert -m 1 <merge>`), and run the migration
+  downgrades on any database that was upgraded. No deployment exists, so integration affects no users.
+
+## 8. Checkpoint record
+
+| Stage | Authorized by / date | Merge commits | CI on `main` | Checks (§5) | Notes |
+|---|---|---|---|---|---|
+| A | — | — | — | — | not started |
+| B | — | — | — | — | not started |
+| C | — | — | — | — | not started |
+| D | — | — | — | — | not started |
+| E | — | — | — | — | not started |
+| F | — | — | — | — | not started; R1 decision (W11) pending |
+| G | — | — | — | — | not started |
+
+## 9. Authorization
+
+| Decision | By | Date | Scope |
+|---|---|---|---|
+| Plan authorized (W12, pre-Phase 20) | Repository owner, GitHub `09Tanish` (instruction in the Claude Code session recorded in `docs/quality/R1_BASELINE_DECISION.md`) | 2026-12-18 | The plan only: bottom-up order #1–#17 with GitHub merge commits, history and change-control evidence preserved, and PR diffs and CI revalidated after each merge |
+| Merge timing | Same | 2026-12-18 | **No merges now.** Each stage (A–G) is authorized separately after review |
+| PR #12 CI | Same | 2026-12-18 | The failed `test` job must not be ignored. Before stage E: a successful rerun, or documented regression verification using the fix in #13 |
+| Branch protection | Same | 2026-12-18 | Protect `main` before stage A, subject to owner permissions: pull-request-only changes, relevant CI checks required, no force-push or deletion |
+| Baseline (W11) | Same | 2026-12-18 | Conditional engineering baseline `ac7b82e29e3843bc0977bb8a731a07b2fd61ba9f` for Phase 20 research engineering only (`docs/quality/R1_BASELINE_DECISION.md`) |
+
+The plan is authorized. W12 remains `in_progress` until the merges are authorized and completed and the Phase 25
+integration verification passes. Preconditions before stage A: branch protection on `main`. Before stage E: the
+PR #12 CI condition.
+
+## 10. Questions put to the owner (answered 2026-12-18; see §9)
+
+1. Approve the merge-commit method and the bottom-up order?
+2. Integrate the R1 stages (A–F) before Phase 20, or only authorize the plan now and merge later? Rule 12 requires
+   the plan, not the merges, before Phase 20.
+3. Accept #12's known flaky failure at merge time, or require a green re-run?
+4. Enable branch protection on `main` before stage A?
+5. Who records the R1 baseline decision (W11), and where? Proposed: `docs/quality/R1_BASELINE_DECISION.md`, at stage F.

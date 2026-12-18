@@ -1,0 +1,12 @@
+{
+ "_about": "Phase 18B snapshot audit history (append-only)",
+ "active": null,
+ "events": [
+  {
+   "at": "2026-12-18T05:37:07+00:00",
+   "event": "created",
+   "label": "phase18b-2026-12-18",
+   "snapshot_sha256": "5df3acbdff11931bba28b5fd18b3443d6f2fe15f6b6601ff83fe828ebdb62721"
+  }
+ ]
+}

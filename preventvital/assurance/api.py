@@ -21,6 +21,13 @@ GET  /api/v1/admin/assurance/review-items       list with consensus
 POST /api/v1/admin/assurance/review-items       {"item_type", "ref", "title", "content", "required_reviewers"?}
 GET  /api/v1/admin/assurance/review-items/<id>  item, content, decisions
 GET  /api/v1/admin/assurance/reviewer-agreement pairwise agreement / Cohen's kappa
+Phase 18B review workflow (administrator unless stated):
+GET  /api/v1/admin/assurance/review-queue        workflow-state counts (clinician or administrator)
+POST /api/v1/admin/assurance/reviewer-credentials {"user_id","qualification","registration_body","verification_ref",
+                                                  "scope"?,"expires_on"?}  (verifier must be another admin)
+POST /api/v1/admin/assurance/reviewer-credentials/<id>/revoke {"reason"}
+POST /api/v1/admin/assurance/review-items/<id>/assignments {"reviewer_user_id"}
+POST /api/v1/admin/assurance/review-items/<id>/retire {"reason"}
 Clinician:
 POST /api/v1/admin/assurance/review-items/<id>/decisions
      {"decision", "reviewer_name", "qualification", "comments"?, "coi_declared", "coi_details"?, "content_checksum"}
@@ -276,3 +283,73 @@ def admin_reviewer_agreement():
     s.rollback()
     return jsonify(out)
 
+
+
+# ------------------------------------------------------------------ Phase 18B review workflow
+@bp.get("/admin/assurance/review-queue")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_review_queue():
+    from . import workflow
+
+    s = get_session()
+    out = workflow.queue_stats(s)
+    s.rollback()
+    return jsonify(out)
+
+
+@bp.post("/admin/assurance/reviewer-credentials")
+@roles_required(ROLE_ADMIN)
+def admin_verify_credential():
+    from . import workflow
+
+    user = require_user()
+    rate_limit("clinical_admin", user.id)
+    data = json_body({"user_id", "qualification", "registration_body", "verification_ref", "scope", "expires_on"},
+                     {"user_id", "qualification", "registration_body", "verification_ref"})
+    with transaction() as s:
+        row = workflow.verify_credential(s, user.id, data)
+        out = {"id": row.id, "user_id": row.user_id, "status": row.status, "scope": row.scope}
+    audit.record("assurance.reviewer.credential", actor_user_id=user.id, target_type="user", target_id=out["user_id"],
+                 details={"credential": out["id"]})
+    return jsonify({"credential": out}), 201
+
+
+@bp.post("/admin/assurance/reviewer-credentials/<credential_id>/revoke")
+@roles_required(ROLE_ADMIN)
+def admin_revoke_credential(credential_id: str):
+    from . import workflow
+
+    user = require_user()
+    data = json_body({"reason"}, {"reason"})
+    with transaction() as s:
+        row = workflow.revoke_credential(s, user.id, credential_id, data["reason"])
+        out = {"id": row.id, "status": row.status}
+    audit.record("assurance.reviewer.revoke", actor_user_id=user.id, target_type="credential", target_id=out["id"])
+    return jsonify({"credential": out})
+
+
+@bp.post("/admin/assurance/review-items/<item_id>/assignments")
+@roles_required(ROLE_ADMIN)
+def admin_assign_review(item_id: str):
+    from . import workflow
+
+    user = require_user()
+    rate_limit("clinical_admin", user.id)
+    data = json_body({"reviewer_user_id"}, {"reviewer_user_id"})
+    with transaction() as s:
+        workflow.assign(s, user.id, item_id, data["reviewer_user_id"])
+    audit.record("assurance.review.assign", actor_user_id=user.id, target_type="review_item", target_id=item_id)
+    return jsonify({"assigned": True}), 201
+
+
+@bp.post("/admin/assurance/review-items/<item_id>/retire")
+@roles_required(ROLE_ADMIN)
+def admin_retire_review(item_id: str):
+    from . import workflow
+
+    user = require_user()
+    data = json_body({"reason"}, {"reason"})
+    with transaction() as s:
+        workflow.retire(s, user.id, item_id, data["reason"])
+    audit.record("assurance.review.retire", actor_user_id=user.id, target_type="review_item", target_id=item_id)
+    return jsonify({"retired": True})

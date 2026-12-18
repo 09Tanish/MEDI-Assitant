@@ -1797,6 +1797,47 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "nhm/rbsk/diabetes_children_2026",
+   "source_id": "nhm_rbsk_diabetes_children_2026",
+   "title": "RBSK Guidance Document on Diabetes Mellitus in Children (2026)",
+   "organization": "National Health Mission (NHM), Ministry of Health and Family Welfare",
+   "url": "https://nhm.gov.in/images/pdf/programmes/RBSK/Guidance-Document-on-Diabetes-Mellitus-in-Children-2026_English.pdf",
+   "publication_date": "2026",
+   "retrieval_date": "2026-12-18",
+   "licence": "Reproduction permitted with acknowledgement (NHM website terms). Credit: NP-NCD, MoHFW, Government of India.",
+   "content_kind": "verbatim_permitted_reuse",
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "type_1_diabetes"
+   ],
+   "limitations": [
+    "Paediatric programme guidance; not applicable to adults."
+   ],
+   "clinical_applicability": "Rashtriya Bal Swasthya Karyakram (child health screening) in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Contents",
+     "text": "Introduction ................................................................................................................xxv\nChapter 1: Overview of Diabetes Mellitus in Children ............................................1\nRole of insulin in the body ......................................................................................................................... 1\nType 1 Diabetes Mellitus (T1DM) ........…"
+    },
+    {
+     "section": "Chapter 2: Integrated RBSK – NP-NCD Framework for Early Detection and",
+     "text": "Management of Diabetes in Children ........................................................................8\nKey implementation strategies ..............................................................................................................10"
+    },
+    {
+     "section": "Chapter 3: Screening Protocol for Diabetes in Children under RBSK .................13",
+     "text": "Checklist-based Screening.......................................................................................................................14\nOn-the-spot RBG testing by MHTs ........................................................................................................18"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "niddk/diabetes/overview/healthy-living-with-diabetes",
    "source_id": "niddk_diabetes_overview_healthy_living_with_diabetes",
    "title": "Healthy Living with Diabetes",
@@ -2882,6 +2923,264 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc10328303",
+   "source_id": "pubmed_37418350",
+   "title": "Prevalence and correlates of metabolic syndrome among women living in urban slums, Mysore, India",
+   "organization": "PLOS global public health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10328303/",
+   "publication_date": "2023",
+   "retrieval_date": "2026-12-18",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "metabolic_syndrome"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Metabolic syndrome among women in urban slums of Mysore, India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Metabolic Syndrome (MetSyn) is a predictor of cardiovascular disease (CVD). About a third of urban Indians suffer from MetSyn. This study examined the prevalence of MetSyn among women living in urban slums. A cross-sectional survey was carried out between October 2017 and May 2018 among a non-probability sample of slum-dwelling women, 40–64 years of age, in six government-designated slums in Mysore, India. Data were …"
+    },
+    {
+     "section": "Introduction",
+     "text": "Metabolic Syndrome (MetSyn), a cluster of metabolic abnormalities elevating risk for Diabetes Type 2 (T2DM) and Cardiovascular disease (CVD), affects about one-in-four adults globally [ ]. Individuals with MetSyn have a two to three-fold increased risk of developing CVD, and about a fivefold increased risk for incident T2DM [ ]. While MetSyn prevalence is highest in developed nations, it is rapidly increasing in low-…"
+    },
+    {
+     "section": "Materials & methods",
+     "text": "Between October 2017 and May 2018, a cross-sectional study was conducted to examine the prevalence of MetSyn and its components in a convenience sample of 607 women living in six government-designated slums in Mysore, India. We selected nonprobability sample because of the difficulty of using population-based sampling in slums with few or no official addresses, high mobility, and poorly defined community borders. Acc…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc11361436",
+   "source_id": "pubmed_39208059",
+   "title": "Prevalence and predictors of hypoglycemia in older outpatients with type 2 diabetes mellitus",
+   "organization": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11361436/",
+   "publication_date": "2024",
+   "retrieval_date": "2026-12-18",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "topics": [
+    "hypoglycemia",
+    "type_2_diabetes"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "clinical_applicability": "Prevalence and predictors of hypoglycaemia in older outpatients with type 2 diabetes.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: The prevalence of type 2 diabetes (DM) has been increasing globally, particularly among older adults who are more susceptible to DM-related complications. Elderly individuals with diabetes are at higher risk of developing hypoglycemia compared with younger diabetes patients. Hypoglycemia in elderly patients can result in serious consequences such as cognitive changes, increased risk of falls, heart and ot…"
+    },
+    {
+     "section": "Introduction",
+     "text": "The primary goal of type 2 diabetes management is to maintain normal level of blood glucose (normoglycemia), thus reducing type 2 diabetes-associated health complications including both microvascular and macrovascular problems as well as to improve patients’ health related quality of life (HRQoL) [ , ]. However, maintaining tight control of blood glucose level is commonly associated with elevated risk of hypoglycemic…"
+    },
+    {
+     "section": "Methodology / Study design and settings",
+     "text": "To examine the primary objective of identifying the prevalence and factors associated with hypoglycemia occurrence, a cross-sectional study was conducted at the outpatient diabetes clinic of King Abdullah University Hospital (KAUH) over a ten-month period spanning from October 1st, 2022, to August 1st, 2023. Inclusion criteria included individuals aged 60 years and above with a confirmed diagnosis of type 2 diabetes …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc13018444",
+   "source_id": "pubmed_41907979",
+   "title": "Prevalence of gestational diabetes using IADPSG criteria in North India: A cross-sectional study",
+   "organization": "Bioinformation",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13018444/",
+   "publication_date": "2025",
+   "retrieval_date": "2026-12-18",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "pregnancy"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "gestational_diabetes"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Prevalence of gestational diabetes using IADPSG criteria in North India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Gestational diabetes mellitus (GDM) represents a growing challenge in India and is under-studied in many North Indian populations. In this cross-sectional research of 800 pregnant women at 24-28 weeks gestation in a tertiary hospital in North India, we found a GDM prevalence of 19.0% when applying IADPSG criteria. Key risk factors for GDM included maternal age over 30 years, pre-pregnancy BMI ≥25 kg/m2, family histor…"
+    },
+    {
+     "section": "Background:",
+     "text": "Gestational diabetes mellitus (GDM) is defined as glucose intolerance first recognized during pregnancy and is associated with increased risk of hypertensive disorders, cesarean delivery, macrosomia, neonatal hypoglycaemia and long-term metabolic disease in both mother and child. India shows variable prevalence estimates because of differing diagnostic criteria, including DIPSI, WHO 1999, WHO 2013 and IADPSG. A recen…"
+    },
+    {
+     "section": "Materials and Methods:",
+     "text": "This cross-sectional hospital-based research was carried out in a tertiary care centre in North India, between February and December 2024. Inclusion criteria were pregnant women aged 18-45 years, singleton pregnancy, at 24-28 weeks gestation, who had no pre-existing diabetes and who consented to participate. Women with multiple gestations or chronic conditions (e.g., steroid therapy, renal disease) were excluded. Bas…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc8467131",
+   "source_id": "pubmed_34577865",
+   "title": "Negotiating Gestational Diabetes Mellitus in India: A National Approach",
+   "organization": "Medicina (Kaunas, Lithuania)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8467131/",
+   "publication_date": "2021",
+   "retrieval_date": "2026-12-18",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "pregnancy"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "gestational_diabetes"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "A national approach to gestational diabetes in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [
+    "8. The Indian Healthcare System / 8.1. Public Healthcare System"
+   ],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "The worldwide epidemic of diabetes mellitus and hyperglycemia in pregnancy (HIP) presents many challenges, some of which are country-specific. To address these specific problems, parochial resolutions are essential. In India, the government, by working in tandem with (a) national groups such as the Diabetes in Pregnancy Study Group of India, and (b) global organizations such as the International Diabetes Federation, …"
+    },
+    {
+     "section": "1. Introduction",
+     "text": "Although diabetes mellitus during pregnancy (DIP) causes hyperglycemia in pregnancy (HIP), it is gestational diabetes mellitus (GDM) that remains the major cause of HIP [ ]. DIP, either antedating or detected during pregnancy, is the more hazardous form of HIP, producing severe hyperglycemia early in pregnancy, which persists postpartum; on the other hand, GDM causes mild hyperglycemia late in pregnancy, which usuall…"
+    },
+    {
+     "section": "2. Materials and Methods",
+     "text": "Since the aim of this paper was to provide a bird’s-eye-view of the latest situation regarding GDM in India, we used the PubMed interface of Medline to search for ‘GDM and India’ during the last 5 years, 2016–2021. This study was not a comprehensive metanalysis of all the publications during this period. Two authors (UT, MMA) examined the search results. The other two authors (HD, RJ) also agreed with the studies sel…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc9109643",
+   "source_id": "pubmed_35512304",
+   "title": "Association Between Anthropometric Risk Factors and Metabolic Syndrome Among Adults in India: A Systematic Review and Meta-Analysis of Observational Studies",
+   "organization": "Preventing chronic disease",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9109643/",
+   "publication_date": "2022",
+   "retrieval_date": "2026-12-18",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "metabolic_syndrome",
+    "obesity"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Anthropometric risk factors and metabolic syndrome among adults in India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Introduction: Several studies have explored the effect of anthropometric risk factors on metabolic syndrome. However, no systematic effort has explored the effect of overweight and obesity on the prevalence of metabolic syndrome in India. Thus, we undertook a meta-analysis to estimate the effect of anthropometric risk factors on the prevalence of metabolic syndrome.\nMethods: We searched databases PubMed Central, EMBA…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Metabolic syndrome encompasses a spectrum of disorders, including central obesity, atherogenic dyslipidemia (ie, low high-density lipoprotein cholesterol [HDL-C], elevated triglycerides, and apolipoprotein B–containing lipoproteins), elevated blood pressure, elevated blood glucose, and prothrombotic and proinflammatory states ( ). Metabolic syndrome recently emerged as a significant and growing public health challeng…"
+    },
+    {
+     "section": "Methods / Design and registration",
+     "text": "We conducted a systematic review and meta-analysis of observational studies. The protocol was registered in PROSPERO under the registration number CRD42019147277. The “Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) statement 2020” was used to report this systematic review incorporating the meta-analyses ( ). The institutional review board of Jawaharlal Institute of Postgraduate Medical Ed…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc9306388",
+   "source_id": "pubmed_35923278",
+   "title": "Screening for gestational diabetes, Ahmedabad, India",
+   "organization": "Bulletin of the World Health Organization",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9306388/",
+   "publication_date": "2022",
+   "retrieval_date": "2026-12-18",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "pregnancy"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "gestational_diabetes",
+    "screening"
+   ],
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "clinical_applicability": "Screening for gestational diabetes in Ahmedabad, India.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Objective: To implement a community-based screening and awareness-raising project for gestational diabetes in Ahmedabad, India.\nMethods: The project took place between April 2016 and August 2019 in Ahmedabad. Medical college faculty members and medical officers trained 3582 paramedical staff on screening for gestational diabetes. These paramedical staff tested all pregnant women 24–28 weeks gestation, who were attend…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Gestational diabetes mellitus is defined by the American Diabetes Association as, “Any degree of glucose intolerance with its onset or first recognition during pregnancy.” If not diagnosed and managed adequately, gestational diabetes may have severe life-threatening consequences for the mother, such as pre-eclampsia and obstructed labour, and for the unborn baby, such as preterm birth, macrosomia and shoulder dystoci…"
+    },
+    {
+     "section": "Methods / Study design and setting",
+     "text": "This was a cross-sectional study with follow-up. Pregnant women between 24 and 28 weeks gestation (the best time to screen for gestational diabetes) attending antenatal care were eligible for inclusion in the project. This project took place in Ahmedabad city (urban) and Ahmedabad district (rural) – population 7.2 million – from December 2016 to April 2019. The project included 72 urban primary health-care centres, 4…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc9729139",
    "source_id": "pubmed_36224274",
    "title": "Liver, visceral and subcutaneous fat in men and women of South Asian and white European descent: a systematic review and meta-analysis of new and published data",
@@ -2966,15 +3265,15 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 71,
- "emergency_relevant_sources": 2,
+ "source_count": 78,
+ "emergency_relevant_sources": 3,
  "geographies": [
   "global",
   "india",
   "south_asia",
   "united_states"
  ],
- "india_specific_sources": 8,
+ "india_specific_sources": 14,
  "conditions": [
   "type_2_diabetes",
   "type_1_diabetes",
@@ -3013,11 +3312,9 @@
    "public_health_programmes",
    "recovery_rehabilitation",
    "risk_assessment_tools",
-   "self_management",
    "sex_specific",
    "sleep_stress",
    "summary_key_points",
-   "weight",
    "when_to_see_provider"
   ],
   "prediabetes": [
@@ -3050,22 +3347,16 @@
    "complications",
    "cost_access",
    "emergency_warning_signs",
-   "epidemiology",
    "genetics_family_history",
    "global_guidance",
    "health_equity",
-   "india_specific_evidence",
    "medicines_information",
-   "monitoring_follow_up",
-   "older_adults",
    "procedures_devices",
    "prognosis_outlook",
-   "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
    "research_clinical_trials",
    "risk_assessment_tools",
-   "screening",
    "sex_specific",
    "sleep_stress",
    "summary_key_points",
@@ -3082,7 +3373,6 @@
    "emergency_warning_signs",
    "epidemiology",
    "genetics_family_history",
-   "global_guidance",
    "health_equity",
    "how_it_develops",
    "india_specific_evidence",
@@ -3132,12 +3422,10 @@
    "cost_access",
    "diet_nutrition",
    "emergency_warning_signs",
-   "epidemiology",
    "genetics_family_history",
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "monitoring_follow_up",
    "older_adults",
    "physical_activity",
@@ -3149,7 +3437,6 @@
    "risk_assessment_tools",
    "screening",
    "self_management",
-   "sex_specific",
    "sleep_stress",
    "summary_key_points",
    "tobacco_alcohol",

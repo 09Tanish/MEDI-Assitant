@@ -1,0 +1,22 @@
+{
+ "documents": 931,
+ "exact_normalised_text": [
+  [
+   "nhlbi_sleep_apnea_causes",
+   "nhlbi_sleep_apnea_causes_and_risk_factors"
+  ]
+ ],
+ "identifier": [],
+ "near_duplicates": [],
+ "policy": "Nothing is deleted automatically. Exact duplicates are retired with reason 'duplicate' after review; near and semantic candidates go to the review queue; version relationships are kept.",
+ "processed_file_sha256": [
+  [
+   "nhlbi_sleep_apnea_causes",
+   "nhlbi_sleep_apnea_causes_and_risk_factors"
+  ]
+ ],
+ "semantic_candidates": [],
+ "semantic_checked": false,
+ "unique_documents_estimate": 930,
+ "version_relationships": []
+}

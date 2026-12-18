@@ -244,6 +244,10 @@ Phase 18 commit. They were completed without new clinical logic:
 
 ### 13.3 The 14 advanced improvements (Phase 18B)
 
+> **Update (Phase 18B, 2026-12-18).** The addendum was supplied afterwards and implemented as the second work
+> package of Phase 18. Its 14 items (I01–I14), their mapping to the table below and their statuses are recorded in
+> `docs/architecture/PHASE18B_EVIDENCE_INTELLIGENCE.md`. The text that follows is kept as written for Phase 18A.
+
 The owner's Phase 18A instruction asks which of "the 14 advanced improvements" are already supported. **The
 Advanced Medical Evidence Intelligence Addendum that lists them has not been supplied to this work**, so the 14
 items cannot be named or mapped here without inventing them. Nothing from that addendum was implemented.

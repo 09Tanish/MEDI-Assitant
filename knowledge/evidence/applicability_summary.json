@@ -1,0 +1,33 @@
+{
+ "generated": "2026-12-18",
+ "note": "Counts of sources whose register metadata states something about each dimension. Everything else is unknown applicability and is reported as unknown, never assumed.",
+ "sources": 930,
+ "stated": {
+  "age_group": 133,
+  "care_setting": 39,
+  "children": 12,
+  "comorbidity": 0,
+  "geography": 930,
+  "hepatic_function": 0,
+  "india_or_south_asia": 106,
+  "international": 51,
+  "older_adults": 15,
+  "pregnancy": 6,
+  "renal_function": 0,
+  "sex": 37
+ },
+ "unknown": {
+  "age_group": 797,
+  "care_setting": 891,
+  "children": 918,
+  "comorbidity": 930,
+  "geography": 0,
+  "hepatic_function": 930,
+  "india_or_south_asia": 824,
+  "international": 879,
+  "older_adults": 915,
+  "pregnancy": 924,
+  "renal_function": 930,
+  "sex": 893
+ }
+}

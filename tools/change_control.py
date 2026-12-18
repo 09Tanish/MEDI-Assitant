@@ -85,6 +85,14 @@ TRACKED = [
     "evaluation/emergency/independent_v1.manifest.json",
     "evaluation/emergency/independent_v2.manifest.json",
     "evaluation/claim_verification/manifest.json",
+    "preventvital/knowledge/eligibility.py",     # Phase 18B: retrieval eligibility filter, fails closed (HAZ-047)
+    "preventvital/knowledge/conflicts.py",       # Phase 18B: conflict restriction of threshold answers (HAZ-045)
+    "preventvital/knowledge/guidelines.py",      # Phase 18B: guideline versions never auto-activate
+    "preventvital/knowledge/snapshots.py",       # Phase 18B: snapshot activation rechecks eligibility (HAZ-047)
+    "preventvital/knowledge/integrity.py",       # Phase 18B: checksum manifest and quarantine
+    "preventvital/knowledge/terminology_service.py",  # Phase 18B: reviewed-only expansion (HAZ-046)
+    "preventvital/knowledge/retraction_monitor.py",   # Phase 18B: retraction quarantine
+    "governance/weaknesses.json",                # Roadmap V3.1: weakness remediation register
 ]
 _RECORD_ID = re.compile(r"^CHG-\d{4}-\d{3}$")
 

@@ -1,0 +1,65 @@
+# Baseline decision before Phase 20 (W11)
+
+**Recorded decision of the repository owner.** This file was written by the engineering assistant on the owner's
+instruction and repeats that instruction without adding to it. Weakness W11 stays open (as
+`remediated_pending_verification`) until the owner confirms this record (§5).
+
+## 1. Decision
+
+| Item | Value |
+|---|---|
+| Decision | **Conditional engineering baseline authorization** |
+| Authorized by | Repository owner: GitHub account `09Tanish`, owner of `09Tanish/MEDI-Assitant` with admin permission. It is the account authenticated for the session in which the instruction was given. |
+| Channel | Written instruction in the Claude Code session `https://claude.ai/code/session_01WGRqY3AWFujd3m6u6BtKgD` |
+| Date | 2026-12-18 |
+| Pinned baseline commit | `ac7b82e29e3843bc0977bb8a731a07b2fd61ba9f` (head of `feature/preventvital-phase18b-evidence-intelligence`, PR #17) |
+| Purpose | **Strictly** the pinned baseline for **Phase 20 research engineering** |
+| Recorded by | Engineering assistant (Claude), on the owner's instruction |
+
+Owner's wording: "I authorize this commit strictly as the pinned baseline for Phase 20 research engineering. This
+does not authorize public deployment, clinical release, production use, clinical approvals or merging the existing
+PRs. All 12 weaknesses remain subject to their documented acceptance and verification requirements."
+
+## 2. What this decision does **not** authorize
+
+* Public deployment or production use.
+* Clinical release, or any clinical approval. No clinical release gate changes, and production gating of
+  unapproved clinical capabilities stays in place.
+* Merging any of PRs #1–#17. Each integration stage will be authorized separately (`docs/quality/INTEGRATION_PLAN.md`).
+* Closing any weakness. All of W01–W12 keep their acceptance criteria and verification methods.
+* R1 release acceptance. `docs/quality/R1_RELEASE_ACCEPTANCE.md` remains **conditional**. Conditions 1, 9 and 12
+  there are still not, or only partly, met.
+
+## 3. Verification of the pinned commit (2026-12-18)
+
+* The commit exists on `origin`, and its full hash matches the instruction.
+* Its message is "Draft integration plan for PRs #1-#17 (W12), awaiting owner authorization".
+* GitHub Actions on that exact commit: **12 of 12 check runs succeeded**.
+* It contains the Phase 13 R1 candidate `121300a`, which is an ancestor. On top of that candidate it adds 8 commits:
+  Phase 18A, Phase 18B, Master Roadmap V3.1 and the integration plan.
+* Local verification of the Phase 18B code at `620cc16` is in
+  `docs/architecture/PHASE18B_EVIDENCE_INTELLIGENCE.md` §8: full suite, PostgreSQL, real embeddings and the
+  frontend. The two later commits change documentation, governance data and tests only. Governance tests pass and
+  CI covers them.
+
+## 4. Integration plan decisions recorded at the same time
+
+1. **Merge strategy.** Approved: bottom-up, #1 to #17, using GitHub merge commits. The original commit history and
+   change-control evidence are preserved. PR diffs and CI are revalidated after each merge.
+2. **Merge timing.** No merge now. Integration stages are authorized separately after review.
+3. **PR #12 CI.** The failed `test` job is not ignored. Before the affected changes are integrated, either a rerun
+   must pass, or regression verification using the fix in PR #13 must be documented.
+4. **Branch protection.** Before the first integration stage, `main` is protected, subject to the owner's
+   permissions: changes only through pull requests, relevant CI checks required, and destructive branch operations
+   blocked.
+5. **Baseline.** This record.
+
+## 5. Status of the Phase 20 gate (Master Roadmap V3.1, rule 12)
+
+| Gate condition | Status |
+|---|---|
+| (a) Owner review and an explicit baseline decision recorded in the repository (W11) | **Recorded** by this file. W11 becomes `remediated_pending_verification`. It closes when the owner confirms this record, for example by approving the commit that adds it. |
+| (b) Integration plan prepared for the owner's authorization (W12) | **Authorized** 2026-12-18, with the conditions in §4. W12 stays `in_progress`: the merges and the Phase 25 verification are outstanding. |
+
+Phase 20 work starts from a newly pinned, verified commit: the commit that adds this record, once its CI has
+passed. It must not change the restrictions in §2.

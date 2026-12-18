@@ -1,0 +1,788 @@
+{
+ "_about": "Phase 18B targeted acquisition: open-access (CC BY, verified per article at acquisition) research for the weakest Phase 18A Tier 1 conditions (rheumatic heart disease, familial hypercholesterolaemia, hypotension, hypoglycaemia, inherited arrhythmias, conduction disorders, myocarditis, metabolic syndrome, gestational diabetes) and apolipoprotein B (no public-domain ApoB test page exists; the AHA, ACC, NLA and Cleveland Clinic sites are unreachable here and their terms were not verified). Selected by title relevance from NCBI E-utilities searches recorded in docs/research/PHASE18B_ACQUISITION.md; not clinically reviewed.",
+ "sources": [
+  {
+   "source_id": "pubmed_36705119",
+   "doc_key": "pmc/pmc9794947",
+   "method": "pmc_oa",
+   "title": "Secondary Prevention of Rheumatic Heart Disease in Nepal: Are We Going Backward?",
+   "organization": "JNMA; journal of the Nepal Medical Association",
+   "authors": [
+    "Regmi PR",
+    "Dhungel M",
+    "Kafle R"
+   ],
+   "journal": "JNMA; journal of the Nepal Medical Association",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9794947/",
+   "doi": "10.31729/jnma.7861",
+   "pmid": "36705119",
+   "pmcid": "PMC9794947",
+   "publication_date": "2022",
+   "category": "cardiovascular",
+   "topics": [
+    "rheumatic_heart_disease",
+    "secondary_prevention"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "nepal",
+    "south_asia"
+   ],
+   "study_type": "narrative_review",
+   "clinical_applicability": "Secondary prevention of rheumatic heart disease in a South Asian health system.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_37181974",
+   "doc_key": "pmc/pmc10171875",
+   "method": "pmc_oa",
+   "title": "A Retrospective Study on Drug and Dietary Patterns in Patients With Severe Rheumatic Valvular Heart Disease in Eastern India",
+   "organization": "Cureus",
+   "authors": [
+    "Das D",
+    "Mohanty S",
+    "Guru S",
+    "Banerjee A",
+    "Kumar A",
+    "Deb P"
+   ],
+   "journal": "Cureus",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10171875/",
+   "doi": "10.7759/cureus.37358",
+   "pmid": "37181974",
+   "pmcid": "PMC10171875",
+   "publication_date": "2023",
+   "category": "cardiovascular",
+   "topics": [
+    "rheumatic_heart_disease",
+    "valvular_heart_disease"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "observational_study",
+   "clinical_applicability": "Drug and dietary patterns in patients with severe rheumatic valvular heart disease.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_36083530",
+   "doc_key": "pmc/pmc9729145",
+   "method": "pmc_oa",
+   "title": "The Clinical Importance of Differentiating Monogenic Familial Hypercholesterolemia from Polygenic Hypercholesterolemia",
+   "organization": "Current cardiology reports",
+   "authors": [
+    "Tandirerung FJ"
+   ],
+   "journal": "Current cardiology reports",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9729145/",
+   "doi": "10.1007/s11886-022-01783-5",
+   "pmid": "36083530",
+   "pmcid": "PMC9729145",
+   "publication_date": "2022",
+   "category": "dyslipidemia",
+   "topics": [
+    "familial_hypercholesterolaemia",
+    "ldl_cholesterol"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "narrative_review",
+   "clinical_applicability": "Distinguishing monogenic familial from polygenic hypercholesterolaemia.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_35918701",
+   "doc_key": "pmc/pmc9344778",
+   "method": "pmc_oa",
+   "title": "Current causes of death in familial hypercholesterolemia",
+   "organization": "Lipids in health and disease",
+   "authors": [
+    "Marco-Benedí V",
+    "Bea AM",
+    "Cenarro A",
+    "Jarauta E",
+    "Laclaustra M",
+    "Civeira F"
+   ],
+   "journal": "Lipids in health and disease",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9344778/",
+   "doi": "10.1186/s12944-022-01671-5",
+   "pmid": "35918701",
+   "pmcid": "PMC9344778",
+   "publication_date": "2022",
+   "category": "dyslipidemia",
+   "topics": [
+    "familial_hypercholesterolaemia"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "observational_study",
+   "clinical_applicability": "Causes of death among people with familial hypercholesterolaemia.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_43082833",
+   "doc_key": "pmc/pmc13804416",
+   "method": "pmc_oa",
+   "title": "Prevalence of Postural Orthostatic Hypotension",
+   "organization": "Journal of personalized medicine",
+   "authors": [
+    "El Hangouche AJ",
+    "Taiek N"
+   ],
+   "journal": "Journal of personalized medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13804416/",
+   "doi": "10.3390/jpm16110585",
+   "pmid": "43082833",
+   "pmcid": "PMC13804416",
+   "publication_date": "2026",
+   "category": "hypertension",
+   "topics": [
+    "hypotension",
+    "orthostatic_hypotension"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "systematic_review",
+   "clinical_applicability": "Prevalence of postural (orthostatic) hypotension.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_42038862",
+   "doc_key": "pmc/pmc12327999",
+   "method": "pmc_oa",
+   "title": "Orthostatic Hypotension, Frailty, and Cognitive Impairments Among Older Adults: A Hospital-based Study : Orthostatic Hypotension and Cognitive Frailty in Older Adults",
+   "organization": "Galen medical journal",
+   "authors": [
+    "Niksolat M",
+    "Labaf M",
+    "Rashedi V",
+    "Zandieh Z",
+    "Mirfakhraee H"
+   ],
+   "journal": "Galen medical journal",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12327999/",
+   "doi": "10.31661/gmj.v14i.3735",
+   "pmid": "42038862",
+   "pmcid": "PMC12327999",
+   "publication_date": "2025",
+   "category": "hypertension",
+   "topics": [
+    "hypotension",
+    "orthostatic_hypotension"
+   ],
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "observational_study",
+   "clinical_applicability": "Orthostatic hypotension, frailty and cognition in older adults.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_39208059",
+   "doc_key": "pmc/pmc11361436",
+   "method": "pmc_oa",
+   "title": "Prevalence and predictors of hypoglycemia in older outpatients with type 2 diabetes mellitus",
+   "organization": "PloS one",
+   "authors": [
+    "Al-Azayzih A",
+    "Kanaan RJ",
+    "Altawalbeh SM",
+    "Alzoubi KH",
+    "Kharaba Z",
+    "Jarab A"
+   ],
+   "journal": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11361436/",
+   "doi": "10.1371/journal.pone.0309618",
+   "pmid": "39208059",
+   "pmcid": "PMC11361436",
+   "publication_date": "2024",
+   "category": "diabetes",
+   "topics": [
+    "hypoglycemia",
+    "type_2_diabetes"
+   ],
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "observational_study",
+   "clinical_applicability": "Prevalence and predictors of hypoglycaemia in older outpatients with type 2 diabetes.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_39896197",
+   "doc_key": "pmc/pmc11782167",
+   "method": "pmc_oa",
+   "title": "Brugada syndrome update",
+   "organization": "Frontiers in physiology",
+   "authors": [
+    "Xu T",
+    "Wang S",
+    "Wang J",
+    "Xing J"
+   ],
+   "journal": "Frontiers in physiology",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11782167/",
+   "doi": "10.3389/fphys.2024.1520008",
+   "pmid": "39896197",
+   "pmcid": "PMC11782167",
+   "publication_date": "2024",
+   "category": "cardiovascular",
+   "topics": [
+    "inherited_arrhythmia",
+    "brugada_syndrome"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "narrative_review",
+   "clinical_applicability": "Update on Brugada syndrome.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_34444641",
+   "doc_key": "pmc/pmc8401538",
+   "method": "pmc_oa",
+   "title": "Impact of Dietary Factors on Brugada Syndrome and Long QT Syndrome",
+   "organization": "Nutrients",
+   "authors": [
+    "D'Imperio S",
+    "Monasky MM",
+    "Micaglio E",
+    "Negro G",
+    "Pappone C"
+   ],
+   "journal": "Nutrients",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8401538/",
+   "doi": "10.3390/nu13082482",
+   "pmid": "34444641",
+   "pmcid": "PMC8401538",
+   "publication_date": "2021",
+   "category": "cardiovascular",
+   "topics": [
+    "inherited_arrhythmia",
+    "brugada_syndrome",
+    "long_qt_syndrome",
+    "diet"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "narrative_review",
+   "clinical_applicability": "Dietary factors in Brugada and long QT syndromes.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_27200363",
+   "doc_key": "pmc/pmc4842929",
+   "method": "pmc_oa",
+   "title": "The Brugada Syndrome: A Rare Arrhythmia Disorder with Complex Inheritance",
+   "organization": "Frontiers in cardiovascular medicine",
+   "authors": [
+    "Gourraud JB",
+    "Barc J",
+    "Thollet A",
+    "Le Scouarnec S",
+    "Le Marec H",
+    "Schott JJ"
+   ],
+   "journal": "Frontiers in cardiovascular medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4842929/",
+   "doi": "10.3389/fcvm.2016.00009",
+   "pmid": "27200363",
+   "pmcid": "PMC4842929",
+   "publication_date": "2016",
+   "category": "cardiovascular",
+   "topics": [
+    "inherited_arrhythmia",
+    "brugada_syndrome"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "narrative_review",
+   "clinical_applicability": "Inheritance of Brugada syndrome.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_32309297",
+   "doc_key": "pmc/pmc7145901",
+   "method": "pmc_oa",
+   "title": "Reflex Atrioventricular Block",
+   "organization": "Frontiers in cardiovascular medicine",
+   "authors": [
+    "Sutton R"
+   ],
+   "journal": "Frontiers in cardiovascular medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7145901/",
+   "doi": "10.3389/fcvm.2020.00048",
+   "pmid": "32309297",
+   "pmcid": "PMC7145901",
+   "publication_date": "2020",
+   "category": "cardiovascular",
+   "topics": [
+    "conduction_disorders",
+    "heart_block"
+   ],
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "narrative_review",
+   "clinical_applicability": "Reflex atrioventricular block.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_42573456",
+   "doc_key": "pmc/pmc13455772",
+   "method": "pmc_oa",
+   "title": "Acute Myocarditis: From Pathophysiology to Risk-Stratified Management-A Clinical Review",
+   "organization": "European journal of clinical investigation",
+   "authors": [
+    "Golino M",
+    "Del Buono MG",
+    "Marchetta M",
+    "Potere N",
+    "Bonaventura A",
+    "Vecchiè A"
+   ],
+   "journal": "European journal of clinical investigation",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13455772/",
+   "doi": "10.1111/eci.70247",
+   "pmid": "42573456",
+   "pmcid": "PMC13455772",
+   "publication_date": "2026",
+   "category": "cardiovascular",
+   "topics": [
+    "myocarditis"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "narrative_review",
+   "clinical_applicability": "Acute myocarditis: risk-stratified management (clinical review).",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_35621854",
+   "doc_key": "pmc/pmc9144089",
+   "method": "pmc_oa",
+   "title": "Pediatric Myocarditis: What Have We Learnt So Far?",
+   "organization": "Journal of cardiovascular development and disease",
+   "authors": [
+    "Pomiato E",
+    "Perrone MA",
+    "Palmieri R",
+    "Gagliardi MG"
+   ],
+   "journal": "Journal of cardiovascular development and disease",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9144089/",
+   "doi": "10.3390/jcdd9050143",
+   "pmid": "35621854",
+   "pmcid": "PMC9144089",
+   "publication_date": "2022",
+   "category": "cardiovascular",
+   "topics": [
+    "myocarditis"
+   ],
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "global"
+   ],
+   "study_type": "narrative_review",
+   "clinical_applicability": "Paediatric myocarditis.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_35512304",
+   "doc_key": "pmc/pmc9109643",
+   "method": "pmc_oa",
+   "title": "Association Between Anthropometric Risk Factors and Metabolic Syndrome Among Adults in India: A Systematic Review and Meta-Analysis of Observational Studies",
+   "organization": "Preventing chronic disease",
+   "authors": [
+    "Krishnamoorthy Y",
+    "Rajaa S",
+    "Murali S",
+    "Sahoo J",
+    "Kar SS"
+   ],
+   "journal": "Preventing chronic disease",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9109643/",
+   "doi": "10.5888/pcd19.210231",
+   "pmid": "35512304",
+   "pmcid": "PMC9109643",
+   "publication_date": "2022",
+   "category": "endocrine",
+   "topics": [
+    "metabolic_syndrome",
+    "obesity"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "systematic_review",
+   "clinical_applicability": "Anthropometric risk factors and metabolic syndrome among adults in India.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_37418350",
+   "doc_key": "pmc/pmc10328303",
+   "method": "pmc_oa",
+   "title": "Prevalence and correlates of metabolic syndrome among women living in urban slums, Mysore, India",
+   "organization": "PLOS global public health",
+   "authors": [
+    "Krupp K",
+    "Rao AP",
+    "Pope B",
+    "Ravi K",
+    "Khan A",
+    "Srinivas V"
+   ],
+   "journal": "PLOS global public health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10328303/",
+   "doi": "10.1371/journal.pgph.0000846",
+   "pmid": "37418350",
+   "pmcid": "PMC10328303",
+   "publication_date": "2023",
+   "category": "endocrine",
+   "topics": [
+    "metabolic_syndrome"
+   ],
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "observational_study",
+   "clinical_applicability": "Metabolic syndrome among women in urban slums of Mysore, India.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_34577865",
+   "doc_key": "pmc/pmc8467131",
+   "method": "pmc_oa",
+   "title": "Negotiating Gestational Diabetes Mellitus in India: A National Approach",
+   "organization": "Medicina (Kaunas, Lithuania)",
+   "authors": [
+    "Thanawala U",
+    "Divakar H",
+    "Jain R",
+    "Agarwal MM"
+   ],
+   "journal": "Medicina (Kaunas, Lithuania)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8467131/",
+   "doi": "10.3390/medicina57090942",
+   "pmid": "34577865",
+   "pmcid": "PMC8467131",
+   "publication_date": "2021",
+   "category": "diabetes",
+   "topics": [
+    "gestational_diabetes"
+   ],
+   "population": [
+    "pregnancy"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "narrative_review",
+   "clinical_applicability": "A national approach to gestational diabetes in India.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_35923278",
+   "doc_key": "pmc/pmc9306388",
+   "method": "pmc_oa",
+   "title": "Screening for gestational diabetes, Ahmedabad, India",
+   "organization": "Bulletin of the World Health Organization",
+   "authors": [
+    "Nayak H",
+    "Gadhavi R",
+    "Solanki B",
+    "Aroor B",
+    "Gameti H",
+    "Shringarpure KS"
+   ],
+   "journal": "Bulletin of the World Health Organization",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9306388/",
+   "doi": "10.2471/BLT.22.288045",
+   "pmid": "35923278",
+   "pmcid": "PMC9306388",
+   "publication_date": "2022",
+   "category": "diabetes",
+   "topics": [
+    "gestational_diabetes",
+    "screening"
+   ],
+   "population": [
+    "pregnancy"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "observational_study",
+   "clinical_applicability": "Screening for gestational diabetes in Ahmedabad, India.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_41907979",
+   "doc_key": "pmc/pmc13018444",
+   "method": "pmc_oa",
+   "title": "Prevalence of gestational diabetes using IADPSG criteria in North India: A cross-sectional study",
+   "organization": "Bioinformation",
+   "authors": [
+    "Asati P",
+    "Asati S",
+    "Tiwari R",
+    "Dixit H",
+    "Managutti A",
+    "Mahajan A"
+   ],
+   "journal": "Bioinformation",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13018444/",
+   "doi": "10.6026/973206300214876",
+   "pmid": "41907979",
+   "pmcid": "PMC13018444",
+   "publication_date": "2025",
+   "category": "diabetes",
+   "topics": [
+    "gestational_diabetes"
+   ],
+   "population": [
+    "pregnancy"
+   ],
+   "geography": [
+    "india"
+   ],
+   "study_type": "observational_study",
+   "clinical_applicability": "Prevalence of gestational diabetes using IADPSG criteria in North India.",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  },
+  {
+   "source_id": "pubmed_34851955",
+   "doc_key": "pmc/pmc8635349",
+   "method": "pmc_oa",
+   "title": "Long-term risk of a major cardiovascular event by apoB, apoA-1, and the apoB/apoA-1 ratio-Experience from the Swedish AMORIS cohort: A cohort study",
+   "organization": "PLoS medicine",
+   "authors": [
+    "Walldius G",
+    "de Faire U",
+    "Alfredsson L",
+    "Leander K",
+    "Westerholm P",
+    "Malmström H"
+   ],
+   "journal": "PLoS medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8635349/",
+   "doi": "10.1371/journal.pmed.1003853",
+   "pmid": "34851955",
+   "pmcid": "PMC8635349",
+   "publication_date": "2021",
+   "category": "dyslipidemia",
+   "topics": [
+    "apolipoprotein_b",
+    "cardiovascular_risk"
+   ],
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "sweden"
+   ],
+   "study_type": "observational_study",
+   "clinical_applicability": "Long-term major cardiovascular event risk by apoB and apoB/apoA-1 ratio (Swedish AMORIS cohort).",
+   "limitations": [
+    "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
+    "Population-level findings describe the studied population and are not an individual's risk.",
+    "Geography of the studied population differs from India; applicability to Indian patients is not assumed.",
+    "No ApoB target or threshold from this article is applied to any user."
+   ],
+   "copyright_status": "PMC licence checked at acquisition; stored only if CC BY or CC0.",
+   "licensing_status": "cc_by",
+   "license": "CC BY (PMC Open Access)",
+   "audience": "research"
+  }
+ ]
+}

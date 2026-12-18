@@ -185,7 +185,7 @@ export function KnowledgeAdminPage({ user }: { user: User }) {
         {!admin && !clinician ? <EmptyState icon={LibraryBig} title="Administrator or clinician role needed">This page is for
           administrators and clinicians.</EmptyState> : (
           <Tabs defaultValue="status" className="gap-4">
-            <TabsList className="flex h-auto w-full flex-wrap justify-start">{[["status", "Status"], ["register", "Register"],
+            <TabsList className="flex h-auto w-full flex-wrap justify-start group-data-[orientation=horizontal]/tabs:h-auto">{[["status", "Status"], ["register", "Register"],
               ["coverage", "Coverage"], ["review", "Review"], ["issues", "Issues"], ["expansion", "Expansion"], ["submit", "Submit"]]
               .map(([v, l]) => <TabsTrigger key={v} value={v} className="min-h-11 flex-none px-3">{l}</TabsTrigger>)}</TabsList>
             <TabsContent value="status"><StatusTab admin={admin} /></TabsContent>

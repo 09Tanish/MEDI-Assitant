@@ -77,7 +77,28 @@ names where it is recorded in more detail.
 
 ## Process
 
-24. None of PRs #1–#15 has been reviewed or merged. The candidate is a stack of unreviewed changes.
-25. Phases 14–25 are named (14–17 independent clinical research; 18–25 advanced improvement, order 18, 20, 21, 23,
-    19, 22, 24, 25) but their detailed scope, and the content of releases R2–R4, are not supplied
+24. None of PRs #1–#17 has been reviewed or merged. The candidate is a stack of unreviewed changes (W12). On 2026-12-18
+    the owner recorded a conditional engineering baseline (`ac7b82e`) for Phase 20 research engineering only. This is not
+    R1 release acceptance, deployment, clinical release or merge authorization (`docs/quality/R1_BASELINE_DECISION.md`).
+25. Phases 14–25 are named and, since Master Roadmap V3.1, sequenced (20 → 21 → 23 → 19 → 22 → 24 → 25 → 14 → 15 →
+    16 → 17), but their detailed scope, and the content of releases R2–R4, are not supplied
     (`docs/architecture/MASTER_PROJECT_ROADMAP.md`).
+
+## Phase 18A and 18B (Master Roadmap V3.1)
+
+Phase 18 is **conditionally accepted for engineering progression** only; it is **not clinically complete**. Each open
+item below is tracked, with its assigned phase, acceptance criteria and closure rule, in
+`docs/quality/WEAKNESS_REMEDIATION_REGISTER.md`. Item 7 above records the Phase 18A figures; these are the current ones.
+
+26. Coverage is 35.3% unweighted and 38.1% weighted (Tier 1 47.8%) against 60% / 80% objectives (W01).
+27. Eight unsupported answers on the frozen benchmark (8/57) and eight inappropriate answers to abstain-type
+    development and validation questions remain (W02, HAZ-044).
+28. Six guideline conflicts are unresolved; threshold answers carry a conflict note until a qualified reviewer
+    adjudicates them (W03, HAZ-045).
+29. Terminology expansion reduced retrieval (Hit@4 0.694 against 0.702) and stays off (W04).
+30. Hindi and Telugu terminology remains inactive and unreviewed (W05).
+31. Retraction monitoring is manual; no scheduler is configured and continuous monitoring is not claimed (W06).
+32. SNOMED CT is not used: its licence is unverified (W07).
+33. The ChromaDB and orjson advisories remain without fixes (W08, HAZ-048; see item 16).
+34. No medical illustration is clinically approved; production serves none (W09).
+35. There are no verified clinical reviewers; 0 approvals and 353 evidence-governance review tasks pending (W10).

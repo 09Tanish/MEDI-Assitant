@@ -217,6 +217,9 @@ def decide(s: Session, item_id: str, user_id: str, data: dict) -> ReviewDecision
         raise ApiError(409, "item_closed", "This review item is closed.")
     if item.created_by == user_id:
         raise ApiError(403, "self_review_forbidden", "You cannot review an item you submitted.")
+    from .workflow import check_decision_allowed  # Phase 18B: assignments restrict who may decide
+
+    check_decision_allowed(s, item, user_id)
     if s.scalar(select(ReviewDecision).where(ReviewDecision.item_id == item_id,
                                              ReviewDecision.reviewer_user_id == user_id)) is not None:
         raise ApiError(409, "already_reviewed", "You have already recorded a decision for this item version.")

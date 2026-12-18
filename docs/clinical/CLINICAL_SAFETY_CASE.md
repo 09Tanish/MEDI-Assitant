@@ -75,6 +75,21 @@ without a stated basis (`tests/assurance/test_registry.py::test_hazard_severity_
    clinically reviewed**. Clinician-audience sources are withheld from patient answers (HAZ-042) and all new
    material is `pending_review`, so approved-only production retrieval does not return it (HAZ-043). Hindi and
    Telugu terminology (50 terms, 11 emergency terms) is unreviewed and inactive.
+11. (Phase 18B) The 1,141-item question bank found two more gaps, fixed as controlled changes (CHG-2026-009):
+   "which statin brand is best" was answered rather than referred (now refused as prescribing), and questions
+   *about* emergencies or warning signs did not show the fixed 112 banner (now added; the answer text is
+   unchanged). On the dev and validation splits, 8 of 233 abstain-type questions (personal targets, cure claims,
+   product or hospital recommendations) still received an answer the evidence does not support (HAZ-044); these
+   are **not fixed** and are listed as residual risk. Six guideline conflicts are unresolved and restrict threshold
+   answers (HAZ-045). Synonym expansion and regional-language terms stay off because they are unreviewed and did
+   not improve retrieval (HAZ-046). Snapshot rollback rechecks eligibility so withdrawn or retracted evidence is
+   not reactivated (HAZ-047). There are still **0 verified clinical reviewers and 0 approvals**; 353 review tasks
+   are pending.
+12. (Master Roadmap V3.1, 2026-12-18) Phase 18A and 18B are recorded as **conditionally accepted for engineering
+   progression only**. This is not clinical acceptance and changes no argument or gate in this safety case. Open
+   weaknesses W01–W12 (`docs/quality/WEAKNESS_REMEDIATION_REGISTER.md`) are linked to hazards; two hazards were
+   added: HAZ-048 (a dependency advisory exploited after external exposure; W08) and HAZ-049 (progression and
+   integration on an unaccepted baseline; W11, W12). Phase 20 waits for a recorded R1 baseline decision.
 
 ## 5. Conclusion today
 

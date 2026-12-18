@@ -1,0 +1,7 @@
+{
+ "file": "knowledge/evaluation/question_bank/question_bank_v1.json",
+ "holdout_items": 52,
+ "holdout_sha256": "f15133602b2799e965d2b5eefd62e32ce194d72ece08bbde869036ffe4c7b60c",
+ "frozen_on": "2026-12-18",
+ "rule": "Built and frozen before any Phase 18B retrieval change was measured on it. Do not tune on these items."
+}
