@@ -87,6 +87,19 @@ compatibility checks, marked `extracted_from_report_unverified`. Anything not pr
 unknown is never assumed equal to, or different from, a known method. Views are computed from the current
 record, so a correction is reflected immediately; there is no cached data-quality result to go stale.
 
+## 8a. Concurrency and interruption
+
+* Every edit of one report (field correction, "Matches report" verification, metadata edit, confirmation) first
+  locks the report row and re-reads the rows it changes (`labs/service.py::_lock_for_edit`), so simultaneous
+  requests run one after another: none is silently dropped and each revision gets its own sequence number.
+  Without the lock, PostgreSQL lost one of two simultaneous verifications
+  (`tests/labs/test_phase21_postgres.py::test_concurrent_edits_of_one_observation_both_survive_on_postgres`, which
+  fails with the lock removed). Change record CHG-2026-015.
+* A crash during extraction leaves the report `failed` with no observations and no analysis; the stored original
+  is untouched and the report can be processed again (SQLite and PostgreSQL tests).
+* Warnings derived during processing are paired with rows by position, because new rows have no ids until the
+  session flushes (see `docs/evaluation/PHASE21_OCR_BENCHMARK.md` §5a).
+
 ## 9. Related documents
 
 Research: `docs/research/OCR_TECHNOLOGY_COMPARISON.md`, `INDIAN_LAB_REPORT_FORMATS.md`.

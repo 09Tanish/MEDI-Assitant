@@ -429,7 +429,20 @@ def _next_sequence(s: Session, report_id: str) -> int:
     return (s.scalar(select(func.max(LabRevision.sequence)).where(LabRevision.report_id == report_id)) or 0) + 1
 
 
+def _lock_for_edit(s: Session, report: LabReport, *rows) -> None:
+    """Serialise edits of one report: lock its row, then re-read it and the rows being changed.
+
+    Without this, two requests for the same report (e.g. two quick "Matches report" clicks) could both read the
+    same stored corrections and the later write would silently drop the earlier one, and both could take the same
+    revision sequence (found while testing concurrent corrections on PostgreSQL in Phase 21). SQLite already
+    serialises writers; FOR UPDATE is ignored there."""
+    s.refresh(report, with_for_update=True)
+    for row in rows:
+        s.refresh(row)
+
+
 def correct_observation(s: Session, report: LabReport, obs: LabObservation, data: dict) -> LabObservation:
+    _lock_for_edit(s, report, obs)
     _require_editable(report)
     if obs.status == "rejected":
         raise ApiError(409, "invalid_state", "This result was excluded.")
@@ -473,6 +486,7 @@ def correct_observation(s: Session, report: LabReport, obs: LabObservation, data
 
 
 def correct_metadata(s: Session, report: LabReport, data: dict) -> LabReport:
+    _lock_for_edit(s, report)
     _require_editable(report)
     corr = MetadataCorrection.model_validate(data)
     fields = corr.model_fields_set
@@ -517,6 +531,7 @@ def revisions(s: Session, report: LabReport) -> list[dict]:
 
 # ------------------------------------------------------------- confirmation
 def confirm_report(s: Session, report: LabReport, exclude: list[str]) -> LabReport:
+    _lock_for_edit(s, report, *report.observations)   # a correction cannot slip in between check and confirm
     _require_editable(report)
     cfg = _cfg()
     ids = {o.id for o in report.observations}

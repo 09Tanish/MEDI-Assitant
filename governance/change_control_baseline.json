@@ -16,7 +16,7 @@
   "preventvital/labs/parser.py": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078",
   "preventvital/labs/normalize.py": "8b342030b539d8f5e6ee5270aed1529b29e2709c22e65c14af52ef81dce8a2d0",
   "preventvital/labs/catalogue.py": "406a05bd77bccc03a836778bd43dd2b7eb602c038dba72ad6251a21109018d57",
-  "preventvital/labs/service.py": "b59e90567d78f3cc922a19867ae1a4bed46dd52ed4900a71dd14062bfad17910",
+  "preventvital/labs/service.py": "6da64669f96c51f15d605f8ac91ef5ea7f56950a05c591e10eac656a9eadbb94",
   "preventvital/interpretation/service.py": "51965239f286a02e192d9c8285878bacf04f7c8fc5def3b34ff8c06f1ccf36cf",
   "tools/illustrations.py": "5be28c7b0eb9de7b5132cd0cf36209797e43eedf2f0b135cd4051c9b7d5067bc",
   "preventvital/clinical/governance.py": "a6e6beeb3942cff8953d00a96afe3f99b71fea28f3e4aba135a85f307db2d26d",
@@ -835,6 +835,28 @@
     "governance/weaknesses.json": {
      "previous": "e305952b9f62911dc7a8e8fbee9174b85ad105b9f69749c7ed546a2eef003b86",
      "new": "48659a742330918938f382b5cc3d999f38f86797f41b59067591d48fa49d732c"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-015",
+   "date": "2026-12-18",
+   "summary": "Serialise edits of one laboratory report: corrections, verifications, metadata edits and confirmation lock the report row and re-read the rows they change",
+   "rationale": "Found while testing concurrent correction on PostgreSQL (Phase 21): two simultaneous edits of the same observation could both read the stored corrections, so the later write silently dropped the earlier verification or correction and both took the same revision sequence. Never silently overwrite a user's correction.",
+   "regression_evidence": [
+    "tests/labs/test_phase21_postgres.py",
+    "tests/labs/test_phase21_api.py",
+    "tests/dataquality/test_postgres.py"
+   ],
+   "hazards": [
+    "HAZ-055"
+   ],
+   "artifacts": {
+    "preventvital/labs/service.py": {
+     "previous": "b59e90567d78f3cc922a19867ae1a4bed46dd52ed4900a71dd14062bfad17910",
+     "new": "6da64669f96c51f15d605f8ac91ef5ea7f56950a05c591e10eac656a9eadbb94"
     }
    },
    "approval_status": "pending_review",
