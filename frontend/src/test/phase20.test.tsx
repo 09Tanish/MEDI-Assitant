@@ -97,6 +97,19 @@ describe("DataQualityDashboard", () => {
     expect(JSON.parse(String(post.init!.body))).toEqual({ value: "105", reason: "Typo", expected_version: 2 })
   })
 
+  it("returns keyboard focus to the Correct button when the form is cancelled (Phase 20B, WCAG 2.4.3)", async () => {
+    server()
+    wrap()
+    const open = await screen.findByRole("button", { name: /Correct Fasting glucose/ })
+    fireEvent.click(open)
+    expect(open).toHaveAttribute("aria-expanded", "true")
+    expect(open).toHaveAttribute("aria-controls", "dq-form-o1")
+    expect(screen.getByRole("form", { name: "Correct Fasting glucose" })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }))
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("button", { name: /Correct Fasting glucose/ })))
+    expect(screen.queryByRole("form", { name: "Correct Fasting glucose" })).toBeNull()
+  })
+
   it("explains when laboratory consent is missing instead of showing empty counts", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ ...summary, laboratory: { status: "not_authorized",
       missing: "Not available: the required consent or permission is missing." } }), { status: 200 })))
