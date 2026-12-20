@@ -11,12 +11,13 @@
    "ref": "CONF-17fcac3d",
    "title": "bmi_overweight_cutoff",
    "priority": 1,
-   "reason": "30 source pairs give different values; state detected",
+   "reason": "38 source pairs give different values; state detected",
    "required_reviewer_scope": "clinician",
    "explanation_candidates": {
-    "geography_difference": 14,
-    "population_difference": 2,
-    "subset_of_values": 14
+    "candidate_disagreement": 2,
+    "geography_difference": 20,
+    "population_difference": 3,
+    "subset_of_values": 13
    },
    "review_status": "pending_review"
   },
@@ -27,12 +28,12 @@
    "ref": "CONF-2fe53151",
    "title": "bmi_obesity_cutoff",
    "priority": 1,
-   "reason": "46 source pairs give different values; state detected",
+   "reason": "45 source pairs give different values; state detected",
    "required_reviewer_scope": "clinician",
    "explanation_candidates": {
-    "candidate_disagreement": 3,
-    "geography_difference": 22,
-    "population_difference": 12,
+    "candidate_disagreement": 2,
+    "geography_difference": 18,
+    "population_difference": 16,
     "subset_of_values": 9
    },
    "review_status": "pending_review"
@@ -60,10 +61,10 @@
    "ref": "CONF-8fc90882",
    "title": "fasting_glucose_diabetes_threshold",
    "priority": 1,
-   "reason": "5 source pairs give different values; state detected",
+   "reason": "6 source pairs give different values; state detected",
    "required_reviewer_scope": "clinician",
    "explanation_candidates": {
-    "population_difference": 5
+    "population_difference": 6
    },
    "review_status": "pending_review"
   },
@@ -77,9 +78,9 @@
    "reason": "57 source pairs give different values; state detected",
    "required_reviewer_scope": "clinician",
    "explanation_candidates": {
-    "population_difference": 5,
+    "population_difference": 6,
     "purpose_difference": 3,
-    "subset_of_values": 13,
+    "subset_of_values": 12,
     "unit_or_measurement": 36
    },
    "review_status": "pending_review"
@@ -1119,6 +1120,21 @@
    "assurance_item_type": "document",
    "ref": "pubmed_35512304",
    "title": "Preventing chronic disease",
+   "priority": 2,
+   "reason": "systematic_review; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "systematic_review",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_40430499",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_40430499",
+   "title": "Pharmaceuticals (Basel, Switzerland)",
    "priority": 2,
    "reason": "systematic_review; current; appraisal not done",
    "required_reviewer_scope": "clinician",
@@ -3419,6 +3435,36 @@
    "review_status": "pending_review"
   },
   {
+   "task_id": "source_document:pubmed_22111029",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_22111029",
+   "title": "Cardiology research and practice",
+   "priority": 3,
+   "reason": "narrative_review; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "narrative_review",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_22848473",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_22848473",
+   "title": "PloS one",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "task_id": "source_document:pubmed_23714169",
    "task_type": "source_document",
    "assurance_item_type": "document",
@@ -3428,6 +3474,36 @@
    "reason": "observational_study; current; appraisal not done",
    "required_reviewer_scope": "clinician",
    "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_23936670",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_23936670",
+   "title": "ISRN neurology",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_24288026",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_24288026",
+   "title": "Nutrients",
+   "priority": 3,
+   "reason": "narrative_review; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "narrative_review",
    "geography": [
     "india"
    ],
@@ -3453,6 +3529,21 @@
    "task_type": "source_document",
    "assurance_item_type": "document",
    "ref": "pubmed_24817067",
+   "title": "PloS one",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_25902359",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_25902359",
    "title": "PloS one",
    "priority": 3,
    "reason": "observational_study; current; appraisal not done",
@@ -3495,6 +3586,21 @@
    "review_status": "pending_review"
   },
   {
+   "task_id": "source_document:pubmed_28717743",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_28717743",
+   "title": "Journal of global oncology",
+   "priority": 3,
+   "reason": "narrative_review; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "narrative_review",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "task_id": "source_document:pubmed_29150201",
    "task_type": "source_document",
    "assurance_item_type": "document",
@@ -3504,6 +3610,21 @@
    "reason": "modelling_or_secondary_analysis; current; appraisal not done",
    "required_reviewer_scope": "clinician",
    "evidence_type": "modelling_or_secondary_analysis",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_29868209",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_29868209",
+   "title": "Global health, epidemiology and genomics",
+   "priority": 3,
+   "reason": "narrative_review; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "narrative_review",
    "geography": [
     "india"
    ],
@@ -3585,6 +3706,21 @@
    "review_status": "pending_review"
   },
   {
+   "task_id": "source_document:pubmed_30241272",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_30241272",
+   "title": "Journal of global oncology",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "task_id": "source_document:pubmed_30352554",
    "task_type": "source_document",
    "assurance_item_type": "document",
@@ -3596,6 +3732,21 @@
    "evidence_type": "systematic_review",
    "geography": [
     "south_asia"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_30669549",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_30669549",
+   "title": "Foods (Basel, Switzerland)",
+   "priority": 3,
+   "reason": "narrative_review; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "narrative_review",
+   "geography": [
+    "india"
    ],
    "review_status": "pending_review"
   },
@@ -3624,6 +3775,21 @@
    "reason": "modelling_or_secondary_analysis; current; appraisal not done",
    "required_reviewer_scope": "clinician",
    "evidence_type": "modelling_or_secondary_analysis",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_31333077",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_31333077",
+   "title": "Global health action",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
    "geography": [
     "india"
    ],
@@ -3738,6 +3904,36 @@
    "review_status": "pending_review"
   },
   {
+   "task_id": "source_document:pubmed_34248694",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_34248694",
+   "title": "Frontiers in psychiatry",
+   "priority": 3,
+   "reason": "narrative_review; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "narrative_review",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_34268025",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_34268025",
+   "title": "Cureus",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "task_id": "source_document:pubmed_34330969",
    "task_type": "source_document",
    "assurance_item_type": "document",
@@ -3798,6 +3994,21 @@
    "review_status": "pending_review"
   },
   {
+   "task_id": "source_document:pubmed_34900562",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_34900562",
+   "title": "Global heart",
+   "priority": 3,
+   "reason": "modelling_or_secondary_analysis; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "modelling_or_secondary_analysis",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "task_id": "source_document:pubmed_35107406",
    "task_type": "source_document",
    "assurance_item_type": "document",
@@ -3809,6 +4020,21 @@
    "evidence_type": "systematic_review_meta_analysis",
    "geography": [
     "global"
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "task_id": "source_document:pubmed_35226292",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_35226292",
+   "title": "Indian journal of gastroenterology : official journal of the Indian Society of Gastroenterology",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
    ],
    "review_status": "pending_review"
   },
@@ -3843,100 +4069,10 @@
    "review_status": "pending_review"
   },
   {
-   "task_id": "source_document:pubmed_35923278",
+   "task_id": "source_document:pubmed_35755496",
    "task_type": "source_document",
    "assurance_item_type": "document",
-   "ref": "pubmed_35923278",
-   "title": "Bulletin of the World Health Organization",
-   "priority": 3,
-   "reason": "observational_study; current; appraisal not done",
-   "required_reviewer_scope": "clinician",
-   "evidence_type": "observational_study",
-   "geography": [
-    "india"
-   ],
-   "review_status": "pending_review"
-  },
-  {
-   "task_id": "source_document:pubmed_35932045",
-   "task_type": "source_document",
-   "assurance_item_type": "document",
-   "ref": "pubmed_35932045",
-   "title": "Human genomics",
-   "priority": 3,
-   "reason": "observational_study; current; appraisal not done",
-   "required_reviewer_scope": "clinician",
-   "evidence_type": "observational_study",
-   "geography": [
-    "india"
-   ],
-   "review_status": "pending_review"
-  },
-  {
-   "task_id": "source_document:pubmed_35945426",
-   "task_type": "source_document",
-   "assurance_item_type": "document",
-   "ref": "pubmed_35945426",
-   "title": "Journal of human hypertension",
-   "priority": 3,
-   "reason": "modelling_or_secondary_analysis; current; appraisal not done",
-   "required_reviewer_scope": "clinician",
-   "evidence_type": "modelling_or_secondary_analysis",
-   "geography": [
-    "india"
-   ],
-   "review_status": "pending_review"
-  },
-  {
-   "task_id": "source_document:pubmed_36214477",
-   "task_type": "source_document",
-   "assurance_item_type": "document",
-   "ref": "pubmed_36214477",
-   "title": "ESC heart failure",
-   "priority": 3,
-   "reason": "observational_study; current; appraisal not done",
-   "required_reviewer_scope": "clinician",
-   "evidence_type": "observational_study",
-   "geography": [
-    "india"
-   ],
-   "review_status": "pending_review"
-  },
-  {
-   "task_id": "source_document:pubmed_36224274",
-   "task_type": "source_document",
-   "assurance_item_type": "document",
-   "ref": "pubmed_36224274",
-   "title": "Diabetologia",
-   "priority": 3,
-   "reason": "systematic_review; current; appraisal not done",
-   "required_reviewer_scope": "clinician",
-   "evidence_type": "systematic_review",
-   "geography": [
-    "south_asia"
-   ],
-   "review_status": "pending_review"
-  },
-  {
-   "task_id": "source_document:pubmed_36805018",
-   "task_type": "source_document",
-   "assurance_item_type": "document",
-   "ref": "pubmed_36805018",
-   "title": "Scientific reports",
-   "priority": 3,
-   "reason": "observational_study; current; appraisal not done",
-   "required_reviewer_scope": "clinician",
-   "evidence_type": "observational_study",
-   "geography": [
-    "india"
-   ],
-   "review_status": "pending_review"
-  },
-  {
-   "task_id": "source_document:pubmed_37181974",
-   "task_type": "source_document",
-   "assurance_item_type": "document",
-   "ref": "pubmed_37181974",
+   "ref": "pubmed_35755496",
    "title": "Cureus",
    "priority": 3,
    "reason": "observational_study; current; appraisal not done",
@@ -3948,152 +4084,17 @@
    "review_status": "pending_review"
   },
   {
-   "task_id": "source_document:pubmed_37418350",
+   "task_id": "source_document:pubmed_35812543",
    "task_type": "source_document",
    "assurance_item_type": "document",
-   "ref": "pubmed_37418350",
-   "title": "PLOS global public health",
+   "ref": "pubmed_35812543",
+   "title": "Cureus",
    "priority": 3,
    "reason": "observational_study; current; appraisal not done",
    "required_reviewer_scope": "clinician",
    "evidence_type": "observational_study",
    "geography": [
     "india"
-   ],
-   "review_status": "pending_review"
-  },
-  {
-   "task_id": "source_document:pubmed_37624838",
-   "task_type": "source_document",
-   "assurance_item_type": "document",
-   "ref": "pubmed_37624838",
-   "title": "PloS one",
-   "priority": 3,
-   "reason": "modelling_or_secondary_analysis; current; appraisal not done",
-   "required_reviewer_scope": "clinician",
-   "evidence_type": "modelling_or_secondary_analysis",
-   "geography": [
-    "india"
-   ],
-   "review_status": "pending_review"
-  },
-  {
-   "task_id": "source_document:pubmed_39301516",
-   "task_type": "source_document",
-   "assurance_item_type": "document",
-   "ref": "pubmed_39301516",
-   "title": "Frontiers in public health",
-   "priority": 3,
-   "reason": "observational_study; current; appraisal not done",
-   "required_reviewer_scope": "clinician",
-   "evidence_type": "observational_study",
-   "geography": [
-    "india"
-   ],
-   "review_status": "pending_review"
-  },
-  {
-   "task_id": "source_document:pubmed_39689069",
-   "task_type": "source_document",
-   "assurance_item_type": "document",
-   "ref": "pubmed_39689069",
-   "title": "PloS one",
-   "priority": 3,
-   "reason": "systematic_review; current; appraisal not done",
-   "required_reviewer_scope": "clinician",
-   "evidence_type": "systematic_review",
-   "geography": [
-    "global"
-   ],
-   "review_status": "pending_review"
-  },
-  {
-   "task_id": "source_document:pubmed_39742010",
-   "task_type": "source_document",
-   "assurance_item_type": "document",
-   "ref": "pubmed_39742010",
-   "title": "Cardiovascular therapeutics",
-   "priority": 3,
-   "reason": "narrative_review; current; appraisal not done",
-   "required_reviewer_scope": "clinician",
-   "evidence_type": "narrative_review",
-   "geography": [
-    "india"
-   ],
-   "review_status": "pending_review"
-  },
-  {
-   "task_id": "source_document:pubmed_39823460",
-   "task_type": "source_document",
-   "assurance_item_type": "document",
-   "ref": "pubmed_39823460",
-   "title": "PloS one",
-   "priority": 3,
-   "reason": "observational_study; current; appraisal not done",
-   "required_reviewer_scope": "clinician",
-   "evidence_type": "observational_study",
-   "geography": [
-    "india"
-   ],
-   "review_status": "pending_review"
-  },
-  {
-   "task_id": "source_document:pubmed_40048318",
-   "task_type": "source_document",
-   "assurance_item_type": "document",
-   "ref": "pubmed_40048318",
-   "title": "Journal of global health",
-   "priority": 3,
-   "reason": "observational_study; current; appraisal not done",
-   "required_reviewer_scope": "clinician",
-   "evidence_type": "observational_study",
-   "geography": [
-    "india"
-   ],
-   "review_status": "pending_review"
-  },
-  {
-   "task_id": "source_document:pubmed_40121324",
-   "task_type": "source_document",
-   "assurance_item_type": "document",
-   "ref": "pubmed_40121324",
-   "title": "Journal of human hypertension",
-   "priority": 3,
-   "reason": "public_health_fact_sheet; current; appraisal not done",
-   "required_reviewer_scope": "clinician",
-   "evidence_type": "public_health_fact_sheet",
-   "geography": [
-    "india"
-   ],
-   "review_status": "pending_review"
-  },
-  {
-   "task_id": "source_document:pubmed_40346866",
-   "task_type": "source_document",
-   "assurance_item_type": "document",
-   "ref": "pubmed_40346866",
-   "title": "Journal of clinical hypertension (Greenwich, Conn.)",
-   "priority": 3,
-   "reason": "observational_study; current; appraisal not done",
-   "required_reviewer_scope": "clinician",
-   "evidence_type": "observational_study",
-   "geography": [
-    "india"
-   ],
-   "review_status": "pending_review"
-  },
-  {
-   "task_id": "source_document:pubmed_40789972",
-   "task_type": "source_document",
-   "assurance_item_type": "document",
-   "ref": "pubmed_40789972",
-   "title": "Internal and emergency medicine",
-   "priority": 3,
-   "reason": "systematic_review; current; appraisal not done",
-   "required_reviewer_scope": "clinician",
-   "evidence_type": "systematic_review",
-   "geography": [
-    "global"
    ],
    "review_status": "pending_review"
   },
@@ -4435,7 +4436,7 @@
  "geographies": [],
  "conditions": [],
  "coverage_gaps": {},
- "india_specific_sources": 91,
+ "india_specific_sources": 94,
  "known_conflicts_and_limits": [
   "Priority orders reviewer time; it is not an evidence-quality score.",
   "Document tasks cover the highest-priority 100 eligible sources, not the whole corpus.",

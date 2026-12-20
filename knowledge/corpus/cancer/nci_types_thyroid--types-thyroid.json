@@ -1,0 +1,43 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "nci/types-thyroid",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.cancer.gov/types/thyroid",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-20",
+   "source_id": "nci_types_thyroid",
+   "source_sha256": "4b8a736290a4512eb9476f0effd78c6c442ef56cbed2c228b2c05379733de14e",
+   "topics": [
+    "thyroid_cancer"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+  "organization": "National Cancer Institute (NIH)",
+  "publication_date": null,
+  "source_url": "https://www.cancer.gov/types/thyroid",
+  "title": "Thyroid Cancer - NCI"
+ },
+ "sections": [
+  {
+   "heading": "Thyroid Cancer",
+   "text": "There are four main types of thyroid cancer. These are papillary, follicular, medullary, and anaplastic. Papillary is the most common type. The four types differ in how aggressive they are. Thyroid cancer that is found at an early stage can often be treated successfully. Explore the links on this page to learn more about thyroid cancer treatment, screening, statistics, research, and clinical trials.\nFind clinical trials to treat thyroid cancer."
+  },
+  {
+   "heading": "Patient Information Related to Thyroid Cancer",
+   "text": "What Is Thyroid Cancer?\nLearn about the thyroid gland and the different types of thyroid cancer.\nCauses & Risk Factors\nLearn about factors that increase your risk for thyroid cancer.\nScreening\nLearn why there is no routine screening test for thyroid cancer.\nSymptoms\nLearn about signs and symptoms of thyroid cancer.\nDiagnosis & Prognosis\nLearn how thyroid cancer is diagnosed and what can affect your prognosis.\nStages\nLearn about tests used to stage thyroid cancer and what each stage means.\nTreatment\nLearn about treatment options for thyroid cancer, including treatment clinical trials.\nChildhood Thyroid Cancer\nLearn about childhood thyroid cancer."
+  },
+  {
+   "heading": "Additional Thyroid Cancer Information and Resources",
+   "text": "Drugs Approved for Thyroid Cancer\nThis page lists cancer drugs approved by the Food and Drug Administration (FDA) for thyroid cancer. The list includes generic names and brand names.\nThyroid Cancer Statistics\nFind thyroid cancer statistics and trends over time and demographic data.\nAdvances in Thyroid Cancer Research\nClinical advances, research findings, and NCI programs that are leading to progress in treating thyroid cancer."
+  }
+ ]
+}

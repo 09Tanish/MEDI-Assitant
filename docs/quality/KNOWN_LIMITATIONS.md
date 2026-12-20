@@ -97,7 +97,8 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
     adjudicates them (W03, HAZ-045).
 29. Terminology expansion reduced retrieval (Hit@4 0.694 against 0.702) and stays off (W04).
 30. Hindi and Telugu terminology remains inactive and unreviewed (W05).
-31. Retraction monitoring is manual; no scheduler is configured and continuous monitoring is not claimed (W06).
+31. Retraction monitoring is scheduler-ready (due check, lock, failure alerts, quarantine verification; Phase 18C) but
+    no deployed schedule has been recorded as seen running, so continuous monitoring is not claimed (W06).
 32. SNOMED CT is not used: its licence is unverified (W07).
 33. The ChromaDB and orjson advisories remain without fixes (W08, HAZ-048; see item 16).
 34. No medical illustration is clinically approved; production serves none (W09).

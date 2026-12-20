@@ -41,7 +41,8 @@ LIMITATIONS = [
     "automatically.",
     "Unanswered-question counts are aggregate, process-local and reset on restart; real and synthetic counts are "
     "kept apart and no question text is stored.",
-    "Retraction monitoring runs only when an operator runs it; no scheduler is configured or verified.",
+    "Retraction monitoring is scheduler-ready (Phase 18C: due check, lock, alerts, quarantine verification), but no "
+    "deployed schedule has been recorded as seen running; until it is, checks happen only when an operator runs them.",
     "Evaluation relevance labels are title-pattern or heading-match rules, not clinical adjudication.",
 ]
 

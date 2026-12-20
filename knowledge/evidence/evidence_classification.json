@@ -2,17 +2,17 @@
  "classification_version": "evidence-classification-1.0",
  "counts": {
   "clinical_practice_guideline": 48,
-  "expert_consensus": 1,
-  "modelling_or_secondary_analysis": 11,
-  "narrative_review": 19,
-  "observational_study": 40,
-  "patient_education": 772,
+  "expert_consensus": 3,
+  "modelling_or_secondary_analysis": 12,
+  "narrative_review": 26,
+  "observational_study": 60,
+  "patient_education": 889,
   "public_health_fact_sheet": 20,
   "public_health_programme_guidance": 3,
   "risk_model_study": 3,
-  "systematic_review": 11,
+  "systematic_review": 12,
   "systematic_review_meta_analysis": 3,
-  "unverified_or_excluded": 41
+  "unverified_or_excluded": 48
  },
  "evidence_types": {
   "clinical_practice_guideline": [
@@ -272,6 +272,186 @@
    "currency_flag": "publication date not stated",
    "design_basis": "study_type=patient_education_page",
    "design_family": "education",
+   "doc_key": "cdc/alzheimers-dementia-about-alzheimers",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_alzheimers_dementia_about_alzheimers",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/alzheimers-dementia-prevention",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_alzheimers_dementia_prevention",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/alzheimers-dementia-signs-symptoms",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_alzheimers_dementia_signs_symptoms",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/alzheimers-dementia-signs-symptoms-alzheimers",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_alzheimers_dementia_signs_symptoms_alzheimers",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/arthritis-gout",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_arthritis_gout",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
    "doc_key": "cdc/arthritis-osteoarthritis",
    "evidence_type": "patient_education",
    "geography": [
@@ -291,6 +471,42 @@
    ],
    "publication_date": null,
    "source_id": "cdc_arthritis_osteoarthritis",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/arthritis-rheumatoid-arthritis",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_arthritis_rheumatoid_arthritis",
    "source_reported_grade": null
   },
   {
@@ -344,6 +560,42 @@
    "currency_flag": "publication date not stated",
    "design_basis": "study_type=patient_education_page",
    "design_family": "education",
+   "doc_key": "cdc/blood-clots-data-research-facts-stats",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_blood_clots_data_research_facts_stats",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
    "doc_key": "cdc/breast-cancer-screening",
    "evidence_type": "patient_education",
    "geography": [
@@ -380,6 +632,114 @@
    "currency_flag": "publication date not stated",
    "design_basis": "study_type=patient_education_page",
    "design_family": "education",
+   "doc_key": "cdc/breast-cancer-treatment",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_breast_cancer_treatment",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/breast-cancer-what-cdc-is-doing",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_breast_cancer_what_cdc_is_doing",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/cervical-cancer-face-your-health",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_cervical_cancer_face_your_health",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
    "doc_key": "cdc/cervical-cancer-screening",
    "evidence_type": "patient_education",
    "geography": [
@@ -399,6 +759,42 @@
    ],
    "publication_date": null,
    "source_id": "cdc_cervical_cancer_screening",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/cervical-cancer-treatment",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_cervical_cancer_treatment",
    "source_reported_grade": null
   },
   {
@@ -488,6 +884,42 @@
    "currency_flag": "publication date not stated",
    "design_basis": "study_type=patient_education_page",
    "design_family": "education",
+   "doc_key": "cdc/cholesterol-prevention",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_cholesterol_prevention",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
    "doc_key": "cdc/chronic-disease-about",
    "evidence_type": "patient_education",
    "geography": [
@@ -543,6 +975,78 @@
    ],
    "publication_date": null,
    "source_id": "cdc_colorectal_cancer_screening",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/colorectal-cancer-what-cdc-is-doing",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_colorectal_cancer_what_cdc_is_doing",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/copd",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_copd",
    "source_reported_grade": null
   },
   {
@@ -776,6 +1280,42 @@
    "currency_flag": "publication date not stated",
    "design_basis": "study_type=patient_education_page",
    "design_family": "education",
+   "doc_key": "cdc/diabetes-caring",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_diabetes_caring",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
    "doc_key": "cdc/diabetes-diabetes-complications-diabetes-and-your-heart",
    "evidence_type": "patient_education",
    "geography": [
@@ -848,6 +1388,42 @@
    "currency_flag": "publication date not stated",
    "design_basis": "study_type=patient_education_page",
    "design_family": "education",
+   "doc_key": "cdc/diabetes-living-with-healthy-weight",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_diabetes_living_with_healthy_weight",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
    "doc_key": "cdc/diabetes-prevention-type-2-prediabetes-prevent-type-2",
    "evidence_type": "patient_education",
    "geography": [
@@ -867,6 +1443,222 @@
    ],
    "publication_date": null,
    "source_id": "cdc_diabetes_prevention_type_2_prediabetes_prevent_type_2",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/epilepsy-first-aid-for-seizures",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_epilepsy_first_aid_for_seizures",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/epilepsy-health-safety-concerns",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_epilepsy_health_safety_concerns",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/epilepsy-mew-network",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_epilepsy_mew_network",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/epilepsy-prevention",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_epilepsy_prevention",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/epilepsy-sudep",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_epilepsy_sudep",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/epilepsy-treatment",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_epilepsy_treatment",
    "source_reported_grade": null
   },
   {
@@ -939,6 +1731,150 @@
    ],
    "publication_date": null,
    "source_id": "cdc_healthy_weight_growth_about",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/heart-defects-about",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_heart_defects_about",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/heart-defects-data",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_heart_defects_data",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/heart-defects-living-with",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_heart_defects_living_with",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/heart-disease-about-aortic-aneurysm",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_heart_disease_about_aortic_aneurysm",
    "source_reported_grade": null
   },
   {
@@ -1244,6 +2180,114 @@
    "currency_flag": "publication date not stated",
    "design_basis": "study_type=patient_education_page",
    "design_family": "education",
+   "doc_key": "cdc/hepatitis-b-public-resources",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_hepatitis_b_public_resources",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/hepatitis-c-about",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_hepatitis_c_about",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/hepatitis-c-signs-symptoms",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_hepatitis_c_signs_symptoms",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
    "doc_key": "cdc/high-blood-pressure-about",
    "evidence_type": "patient_education",
    "geography": [
@@ -1352,6 +2396,42 @@
    "currency_flag": "publication date not stated",
    "design_basis": "study_type=patient_education_page",
    "design_family": "education",
+   "doc_key": "cdc/hpv-vaccines",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_hpv_vaccines",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
    "doc_key": "cdc/kidney-disease-about",
    "evidence_type": "patient_education",
    "geography": [
@@ -1371,6 +2451,42 @@
    ],
    "publication_date": null,
    "source_id": "cdc_kidney_disease_about",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/kidney-disease-prevention-chronic-kidney-disease-and-flu",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_kidney_disease_prevention_chronic_kidney_disease_and_flu",
    "source_reported_grade": null
   },
   {
@@ -1496,6 +2612,78 @@
    "currency_flag": "publication date not stated",
    "design_basis": "study_type=patient_education_page",
    "design_family": "education",
+   "doc_key": "cdc/lung-cancer-treatment",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_lung_cancer_treatment",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/lupus-about",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_lupus_about",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
    "doc_key": "cdc/mental-health-about",
    "evidence_type": "patient_education",
    "geography": [
@@ -1604,6 +2792,42 @@
    "currency_flag": "publication date not stated",
    "design_basis": "study_type=patient_education_page",
    "design_family": "education",
+   "doc_key": "cdc/ovarian-cancer-treatment",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_ovarian_cancer_treatment",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
    "doc_key": "cdc/physical-activity-basics-benefits",
    "evidence_type": "patient_education",
    "geography": [
@@ -1676,6 +2900,114 @@
    "currency_flag": "publication date not stated",
    "design_basis": "study_type=patient_education_page",
    "design_family": "education",
+   "doc_key": "cdc/prostate-cancer-risk-factors",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_prostate_cancer_risk_factors",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/prostate-cancer-screening-get-screened",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_prostate_cancer_screening_get_screened",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/prostate-cancer-treatment",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_prostate_cancer_treatment",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
    "doc_key": "cdc/salt-about",
    "evidence_type": "patient_education",
    "geography": [
@@ -1695,6 +3027,114 @@
    ],
    "publication_date": null,
    "source_id": "cdc_salt_about",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/sickle-cell-data",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_sickle_cell_data",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/sickle-cell-scdc",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_sickle_cell_scdc",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/skin-cancer-about",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_skin_cancer_about",
    "source_reported_grade": null
   },
   {
@@ -1784,6 +3224,78 @@
    "currency_flag": "publication date not stated",
    "design_basis": "study_type=patient_education_page",
    "design_family": "education",
+   "doc_key": "cdc/stroke-prevention",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_stroke_prevention",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/stroke-risk-factors",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_stroke_risk_factors",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
    "doc_key": "cdc/stroke-signs-symptoms",
    "evidence_type": "patient_education",
    "geography": [
@@ -1820,6 +3332,78 @@
    "currency_flag": "publication date not stated",
    "design_basis": "study_type=patient_education_page",
    "design_family": "education",
+   "doc_key": "cdc/thalassemia-about",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_thalassemia_about",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/thalassemia-living-with",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_thalassemia_living_with",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
    "doc_key": "cdc/tobacco-about",
    "evidence_type": "patient_education",
    "geography": [
@@ -1839,6 +3423,114 @@
    ],
    "publication_date": null,
    "source_id": "cdc_tobacco_about",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/uterine-cancer-about",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_uterine_cancer_about",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/uterine-cancer-statistics",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_uterine_cancer_statistics",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "US Centers for Disease Control and Prevention",
+   "authority_kind": "national_public_health_agency_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "cdc/uterine-cancer-treatment",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "cdc_uterine_cancer_treatment",
    "source_reported_grade": null
   },
   {
@@ -16718,6 +18410,330 @@
    "currency_flag": "publication date not stated",
    "design_basis": "study_type=patient_education_page",
    "design_family": "education",
+   "doc_key": "nci/types-bladder",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_bladder",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-bladder-causes-risk-factors",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_bladder_causes_risk_factors",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-bladder-coping",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_bladder_coping",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-bladder-diagnosis",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_bladder_diagnosis",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-bladder-screening",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_bladder_screening",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-bladder-survival",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_bladder_survival",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-bladder-symptoms",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_bladder_symptoms",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-breast-breast-cancer-during-pregnancy",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_breast_breast_cancer_during_pregnancy",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-breast-breast-cancer-survivorship",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_breast_breast_cancer_survivorship",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
    "doc_key": "nci/types-breast-screening",
    "evidence_type": "patient_education",
    "geography": [
@@ -16737,6 +18753,42 @@
    ],
    "publication_date": null,
    "source_id": "nci_types_breast_screening",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-cervical-coping",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_cervical_coping",
    "source_reported_grade": null
   },
   {
@@ -16788,6 +18840,42 @@
    "classification_version": "evidence-classification-1.0",
    "clinical_review_status": "not_clinically_reviewed",
    "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-cervical-survival",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_cervical_survival",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
    "design_basis": "study_type=pdq_patient_summary",
    "design_family": "education",
    "doc_key": "nci/types-colorectal-patient-colorectal-screening-pdq",
@@ -16809,6 +18897,330 @@
    ],
    "publication_date": null,
    "source_id": "nci_types_colorectal_patient_colorectal_screening_pdq",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-colorectal-patient-rectal-treatment-pdq",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_colorectal_patient_rectal_treatment_pdq",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-esophageal-causes-risks-prevention",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_esophageal_causes_risks_prevention",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-esophageal-diagnosis-prognosis",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_esophageal_diagnosis_prognosis",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-esophageal-screening",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_esophageal_screening",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-esophageal-symptoms",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_esophageal_symptoms",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-esophageal-what-is-esophageal-cancer",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_esophageal_what_is_esophageal_cancer",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-head-and-neck",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_head_and_neck",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-head-and-neck-head-neck-fact-sheet",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_head_and_neck_head_neck_fact_sheet",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-head-and-neck-patient-adult-salivary-gland-treatment-pdq",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_head_and_neck_patient_adult_salivary_gland_treatment_pdq",
    "source_reported_grade": null
   },
   {
@@ -16862,6 +19274,150 @@
    "currency_flag": "publication date not stated",
    "design_basis": "study_type=patient_education_page",
    "design_family": "education",
+   "doc_key": "nci/types-kidney-patient-kidney-genetics-pdq",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_kidney_patient_kidney_genetics_pdq",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-kidney-patient-transitional-cell-treatment-pdq",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_kidney_patient_transitional_cell_treatment_pdq",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-leukemia-patient-child-aml-treatment-pdq",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_leukemia_patient_child_aml_treatment_pdq",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-liver-what-is-liver-cancer",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_liver_what_is_liver_cancer",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
    "doc_key": "nci/types-liver-what-is-liver-cancer-causes-risk-factors",
    "evidence_type": "patient_education",
    "geography": [
@@ -16881,6 +19437,78 @@
    ],
    "publication_date": null,
    "source_id": "nci_types_liver_what_is_liver_cancer_causes_risk_factors",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-liver-what-is-liver-cancer-diagnosis",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_liver_what_is_liver_cancer_diagnosis",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-liver-what-is-liver-cancer-screening",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_liver_what_is_liver_cancer_screening",
    "source_reported_grade": null
   },
   {
@@ -16932,6 +19560,618 @@
    "classification_version": "evidence-classification-1.0",
    "clinical_review_status": "not_clinically_reviewed",
    "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-lymphoma-patient-child-hodgkin-treatment-pdq",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_lymphoma_patient_child_hodgkin_treatment_pdq",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-lymphoma-patient-mycosis-fungoides-treatment-pdq",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_lymphoma_patient_mycosis_fungoides_treatment_pdq",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-myeloma",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_myeloma",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-ovarian",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_ovarian",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-ovarian-causes-risk-prevention",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_ovarian_causes_risk_prevention",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-ovarian-diagnosis",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_ovarian_diagnosis",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-ovarian-screening",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_ovarian_screening",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-ovarian-survival",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_ovarian_survival",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-ovarian-symptoms",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_ovarian_symptoms",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-pancreatic-causes-risk-factors",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_pancreatic_causes_risk_factors",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-pancreatic-coping",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_pancreatic_coping",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-pancreatic-diagnosis",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_pancreatic_diagnosis",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-pancreatic-screening",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_pancreatic_screening",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-pancreatic-survival",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_pancreatic_survival",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-pancreatic-symptoms",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_pancreatic_symptoms",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-pancreatic-what-is-pancreatic-cancer",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_pancreatic_what_is_pancreatic_cancer",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-prostate-patient-prostate-prevention-pdq",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_prostate_patient_prostate_prevention_pdq",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
    "design_basis": "study_type=pdq_patient_summary",
    "design_family": "education",
    "doc_key": "nci/types-prostate-patient-prostate-screening-pdq",
@@ -16953,6 +20193,78 @@
    ],
    "publication_date": null,
    "source_id": "nci_types_prostate_patient_prostate_screening_pdq",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-skin",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_skin",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-skin-patient-child-skin-treatment-pdq",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_skin_patient_child_skin_treatment_pdq",
    "source_reported_grade": null
   },
   {
@@ -17006,6 +20318,78 @@
    "currency_flag": "publication date not stated",
    "design_basis": "study_type=patient_education_page",
    "design_family": "education",
+   "doc_key": "nci/types-skin-patient-skin-treatment-pdq",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_skin_patient_skin_treatment_pdq",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-stomach",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_stomach",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
    "doc_key": "nci/types-stomach-causes-risk-factors",
    "evidence_type": "patient_education",
    "geography": [
@@ -17025,6 +20409,366 @@
    ],
    "publication_date": null,
    "source_id": "nci_types_stomach_causes_risk_factors",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-stomach-coping",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_stomach_coping",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-stomach-screening",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_stomach_screening",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-stomach-survival",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_stomach_survival",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-stomach-symptoms",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_stomach_symptoms",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-thyroid",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_thyroid",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-thyroid-childhood",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_thyroid_childhood",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-thyroid-screening",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_thyroid_screening",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-uterine-endometrial-causes-risks-prevention",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_uterine_endometrial_causes_risks_prevention",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-uterine-endometrial-diagnosis-prognosis",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_uterine_endometrial_diagnosis_prognosis",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Cancer Institute (NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nci/types-uterine-endometrial-screening",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nci_types_uterine_endometrial_screening",
    "source_reported_grade": null
   },
   {
@@ -28738,6 +32482,114 @@
    "classification_version": "evidence-classification-1.0",
    "clinical_review_status": "not_clinically_reviewed",
    "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "niddk/health-information-endocrine-diseases-acromegaly",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "niddk_health_information_endocrine_diseases_acromegaly",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "niddk/health-information-endocrine-diseases-cushings-syndrome",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "niddk_health_information_endocrine_diseases_cushings_syndrome",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "niddk/health-information-endocrine-diseases-prolactinoma",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "niddk_health_information_endocrine_diseases_prolactinoma",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "authority_kind": "national_research_institute_us",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
    "design_basis": "study_type=patient_education_summary",
    "design_family": "education",
    "doc_key": "niddk/kidney-disease/anemia",
@@ -30454,6 +34306,366 @@
    "source_reported_grade": null
   },
   {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Institute of Mental Health (NIMH, NIH)",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nimh/health-publications-bipolar-disorder",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nimh_health_publications_bipolar_disorder",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Institute of Mental Health (NIMH, NIH)",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nimh/health-publications-depression-in-women",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nimh_health_publications_depression_in_women",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Institute of Mental Health (NIMH, NIH)",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nimh/health-publications-perinatal-depression",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nimh_health_publications_perinatal_depression",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Institute of Mental Health (NIMH, NIH)",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nimh/health-publications-phobias-and-phobia-related-disorders",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nimh_health_publications_phobias_and_phobia_related_disorders",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Institute of Mental Health (NIMH, NIH)",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nimh/health-publications-so-stressed-out-fact-sheet",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nimh_health_publications_so_stressed_out_fact_sheet",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Institute of Mental Health (NIMH, NIH)",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nimh/health-publications-social-anxiety-disorder-more-than-just-shyness",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nimh_health_publications_social_anxiety_disorder_more_than_just_shyness",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Institute of Mental Health (NIMH, NIH)",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nimh/health-publications-understanding-psychosis",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nimh_health_publications_understanding_psychosis",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Institute of Mental Health (NIMH, NIH)",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nimh/health-statistics-any-anxiety-disorder",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nimh_health_statistics_any_anxiety_disorder",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Institute of Mental Health (NIMH, NIH)",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nimh/health-statistics-bipolar-disorder",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nimh_health_statistics_bipolar_disorder",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": null,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "National Institute of Mental Health (NIMH, NIH)",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": "publication date not stated",
+   "design_basis": "study_type=patient_education_page",
+   "design_family": "education",
+   "doc_key": "nimh/health-statistics-major-depression",
+   "evidence_type": "patient_education",
+   "geography": [
+    "united_states"
+   ],
+   "licensing_status": "public_domain",
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": null,
+   "source_id": "nimh_health_statistics_major_depression",
+   "source_reported_grade": null
+  },
+  {
    "age_years": 18,
    "appraisal": {
     "agree_ii": null,
@@ -30486,6 +34698,40 @@
    ],
    "publication_date": "2008-02-12",
    "source_id": "pubmed_18212285",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 17,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Indian journal of dermatology",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=retrospective_case_series (not recognised; needs manual classification)",
+   "design_family": "excluded",
+   "doc_key": "pmc/pmc2807710",
+   "evidence_type": "unverified_or_excluded",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2009",
+   "source_id": "pubmed_20101335",
    "source_reported_grade": null
   },
   {
@@ -30525,6 +34771,79 @@
    "source_reported_grade": null
   },
   {
+   "age_years": 14,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Cardiology research and practice",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=narrative_review",
+   "design_family": "consensus",
+   "doc_key": "pmc/pmc3205657",
+   "evidence_type": "narrative_review",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context",
+    "clinician_reference"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": "2012",
+   "source_id": "pubmed_22111029",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 14,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "PloS one",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=cross_sectional_study (observational design keyword)",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc3406054",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2012",
+   "source_id": "pubmed_22848473",
+   "source_reported_grade": null
+  },
+  {
    "age_years": 13,
    "appraisal": {
     "agree_ii": null,
@@ -30558,6 +34877,42 @@
    ],
    "publication_date": "2013-05",
    "source_id": "pubmed_23714169",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 13,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "ISRN neurology",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=case_control_study (observational design keyword)",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc3725711",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "older_adults"
+   ],
+   "publication_date": "2013",
+   "source_id": "pubmed_23936670",
    "source_reported_grade": null
   },
   {
@@ -30631,6 +34986,43 @@
    "source_reported_grade": null
   },
   {
+   "age_years": 13,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Nutrients",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=narrative_review",
+   "design_family": "consensus",
+   "doc_key": "pmc/pmc3875923",
+   "evidence_type": "narrative_review",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context",
+    "clinician_reference"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": "2013-11",
+   "source_id": "pubmed_24288026",
+   "source_reported_grade": null
+  },
+  {
    "age_years": 12,
    "appraisal": {
     "agree_ii": null,
@@ -30700,6 +35092,42 @@
    ],
    "publication_date": "2014-05",
    "source_id": "pubmed_24817067",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 11,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "PloS one",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=case_control_study (observational design keyword)",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc4406747",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2015",
+   "source_id": "pubmed_25902359",
    "source_reported_grade": null
   },
   {
@@ -30860,6 +35288,43 @@
     "note": "not appraised; requires a qualified reviewer",
     "risk_of_bias": null
    },
+   "authority": "Journal of global oncology",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=narrative_review",
+   "design_family": "consensus",
+   "doc_key": "pmc/pmc5493229",
+   "evidence_type": "narrative_review",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context",
+    "clinician_reference"
+   ],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2017-02",
+   "source_id": "pubmed_28717743",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 9,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
    "authority": "Journal of biomedical science",
    "authority_kind": "peer_reviewed_journal_or_other",
    "classification_version": "evidence-classification-1.0",
@@ -30960,6 +35425,43 @@
    ],
    "publication_date": "2017-12-02",
    "source_id": "pubmed_29150201",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 10,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Global health, epidemiology and genomics",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=narrative_review",
+   "design_family": "consensus",
+   "doc_key": "pmc/pmc5870434",
+   "evidence_type": "narrative_review",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context",
+    "clinician_reference"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": "2016",
+   "source_id": "pubmed_29868209",
    "source_reported_grade": null
   },
   {
@@ -31184,6 +35686,42 @@
     "note": "not appraised; requires a qualified reviewer",
     "risk_of_bias": null
    },
+   "authority": "Journal of global oncology",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=cohort_study (observational design keyword)",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc6223534",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2018-09",
+   "source_id": "pubmed_30241272",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 8,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
    "authority": "Lancet (London, England)",
    "authority_kind": "peer_reviewed_journal_or_other",
    "classification_version": "evidence-classification-1.0",
@@ -31247,6 +35785,43 @@
    ],
    "publication_date": "2018-10",
    "source_id": "pubmed_30352554",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 7,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Foods (Basel, Switzerland)",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=narrative_review",
+   "design_family": "consensus",
+   "doc_key": "pmc/pmc6352122",
+   "evidence_type": "narrative_review",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context",
+    "clinician_reference"
+   ],
+   "population": [
+    "general"
+   ],
+   "publication_date": "2019-01",
+   "source_id": "pubmed_30669549",
    "source_reported_grade": null
   },
   {
@@ -31394,6 +35969,42 @@
    ],
    "publication_date": "2019-04",
    "source_id": "pubmed_31022955",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 7,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Global health action",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=national_cross_sectional_survey (observational design keyword)",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc7011976",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "children"
+   ],
+   "publication_date": "2019",
+   "source_id": "pubmed_31333077",
    "source_reported_grade": null
   },
   {
@@ -31984,6 +36595,79 @@
     "note": "not appraised; requires a qualified reviewer",
     "risk_of_bias": null
    },
+   "authority": "Frontiers in psychiatry",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=narrative_review",
+   "design_family": "consensus",
+   "doc_key": "pmc/pmc8264419",
+   "evidence_type": "narrative_review",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context",
+    "clinician_reference"
+   ],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2021",
+   "source_id": "pubmed_34248694",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 5,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Cureus",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=cross_sectional_study (observational design keyword)",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc8261778",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2021-06",
+   "source_id": "pubmed_34268025",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 5,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
    "authority": "International journal of molecular sciences",
    "authority_kind": "peer_reviewed_journal_or_other",
    "classification_version": "evidence-classification-1.0",
@@ -32348,6 +37032,42 @@
    "source_reported_grade": null
   },
   {
+   "age_years": 5,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Global heart",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=programme_evaluation",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc8533661",
+   "evidence_type": "modelling_or_secondary_analysis",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "children"
+   ],
+   "publication_date": "2021",
+   "source_id": "pubmed_34900562",
+   "source_reported_grade": null
+  },
+  {
    "age_years": 4,
    "appraisal": {
     "agree_ii": null,
@@ -32420,6 +37140,42 @@
    ],
    "publication_date": "2022-02",
    "source_id": "pubmed_35198919",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 4,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Indian journal of gastroenterology : official journal of the Indian Society of Gastroenterology",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=observational_study (observational design keyword)",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc9108108",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2022-04",
+   "source_id": "pubmed_35226292",
    "source_reported_grade": null
   },
   {
@@ -32649,6 +37405,42 @@
     "note": "not appraised; requires a qualified reviewer",
     "risk_of_bias": null
    },
+   "authority": "Cureus",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=cross_sectional_study (observational design keyword)",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc9217679",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2022-05",
+   "source_id": "pubmed_35755496",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 4,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
    "authority": "Circulation",
    "authority_kind": "peer_reviewed_journal_or_other",
    "classification_version": "evidence-classification-1.0",
@@ -32675,6 +37467,42 @@
    ],
    "publication_date": "2022-08-02",
    "source_id": "pubmed_35766027",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 4,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Cureus",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=observational_study (observational design keyword)",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc9270079",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2022-06",
+   "source_id": "pubmed_35812543",
    "source_reported_grade": null
   },
   {
@@ -33168,6 +37996,42 @@
    "currency_flag": null,
    "design_basis": "study_type=observational_study (observational design keyword)",
    "design_family": "observational",
+   "doc_key": "pmc/pmc9998134",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2023-02",
+   "source_id": "pubmed_36909094",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 3,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Cureus",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=observational_study (observational design keyword)",
+   "design_family": "observational",
    "doc_key": "pmc/pmc10171875",
    "evidence_type": "observational_study",
    "geography": [
@@ -33232,6 +38096,42 @@
     "note": "not appraised; requires a qualified reviewer",
     "risk_of_bias": null
    },
+   "authority": "Ecancermedicalscience",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=retrospective_cohort_study (observational design keyword)",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc10292854",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2023",
+   "source_id": "pubmed_37377678",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 3,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
    "authority": "PLOS global public health",
    "authority_kind": "peer_reviewed_journal_or_other",
    "classification_version": "evidence-classification-1.0",
@@ -33258,6 +38158,77 @@
    ],
    "publication_date": "2023",
    "source_id": "pubmed_37418350",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 3,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "BMC cancer",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=consensus_statement",
+   "design_family": "consensus",
+   "doc_key": "pmc/pmc10413514",
+   "evidence_type": "expert_consensus",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context",
+    "clinician_reference"
+   ],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2023-08",
+   "source_id": "pubmed_37558975",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 3,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Cureus",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=retrospective_case_series (not recognised; needs manual classification)",
+   "design_family": "excluded",
+   "doc_key": "pmc/pmc10412895",
+   "evidence_type": "unverified_or_excluded",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2023-07",
+   "source_id": "pubmed_37575861",
    "source_reported_grade": null
   },
   {
@@ -33297,6 +38268,43 @@
    "source_reported_grade": null
   },
   {
+   "age_years": 3,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "PLOS global public health",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=national_cross_sectional_survey (observational design keyword)",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc10482272",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "women",
+    "children"
+   ],
+   "publication_date": "2023",
+   "source_id": "pubmed_37672528",
+   "source_reported_grade": null
+  },
+  {
    "age_years": 2,
    "appraisal": {
     "agree_ii": null,
@@ -33333,6 +38341,76 @@
    "source_reported_grade": null
   },
   {
+   "age_years": 3,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Cureus",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=cohort_study (observational design keyword)",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc10780949",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2023-12",
+   "source_id": "pubmed_38205444",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 3,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Bioinformation",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=retrospective_case_series (not recognised; needs manual classification)",
+   "design_family": "excluded",
+   "doc_key": "pmc/pmc10794748",
+   "evidence_type": "unverified_or_excluded",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [],
+   "population": [
+    "older_adults"
+   ],
+   "publication_date": "2023",
+   "source_id": "pubmed_38250535",
+   "source_reported_grade": null
+  },
+  {
    "age_years": 2,
    "appraisal": {
     "agree_ii": null,
@@ -33366,6 +38444,43 @@
    ],
    "publication_date": "2024-04",
    "source_id": "pubmed_38490803",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 2,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Cureus",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=narrative_review",
+   "design_family": "consensus",
+   "doc_key": "pmc/pmc11310498",
+   "evidence_type": "narrative_review",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context",
+    "clinician_reference"
+   ],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2024-07",
+   "source_id": "pubmed_39130902",
    "source_reported_grade": null
   },
   {
@@ -33486,6 +38601,77 @@
     "note": "not appraised; requires a qualified reviewer",
     "risk_of_bias": null
    },
+   "authority": "Ecancermedicalscience",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=retrospective_study (not recognised; needs manual classification)",
+   "design_family": "excluded",
+   "doc_key": "pmc/pmc11489114",
+   "evidence_type": "unverified_or_excluded",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2024",
+   "source_id": "pubmed_39430076",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 2,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "BJUI compass",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=consensus_statement",
+   "design_family": "consensus",
+   "doc_key": "pmc/pmc11557259",
+   "evidence_type": "expert_consensus",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context",
+    "clinician_reference"
+   ],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2024-11",
+   "source_id": "pubmed_39539560",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 2,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
    "authority": "The Lancet regional health. Southeast Asia",
    "authority_kind": "peer_reviewed_journal_or_other",
    "classification_version": "evidence-classification-1.0",
@@ -33512,6 +38698,40 @@
    ],
    "publication_date": "2024-12",
    "source_id": "pubmed_39624353",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 2,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Cureus",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=retrospective_case_series (not recognised; needs manual classification)",
+   "design_family": "excluded",
+   "doc_key": "pmc/pmc11617122",
+   "evidence_type": "unverified_or_excluded",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2024-11",
+   "source_id": "pubmed_39640132",
    "source_reported_grade": null
   },
   {
@@ -33621,6 +38841,40 @@
    ],
    "publication_date": "2024",
    "source_id": "pubmed_39689069",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 2,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Cureus",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=prospective_audit (not recognised; needs manual classification)",
+   "design_family": "excluded",
+   "doc_key": "pmc/pmc11680953",
+   "evidence_type": "unverified_or_excluded",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2024-11",
+   "source_id": "pubmed_39735099",
    "source_reported_grade": null
   },
   {
@@ -33844,6 +39098,42 @@
    "source_reported_grade": null
   },
   {
+   "age_years": 2,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Journal of activity, sedentary and sleep behaviors",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=national_cross_sectional_survey (observational design keyword)",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc11960366",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "older_adults"
+   ],
+   "publication_date": "2024-02",
+   "source_id": "pubmed_40217394",
+   "source_reported_grade": null
+  },
+  {
    "age_years": 1,
    "appraisal": {
     "agree_ii": null,
@@ -33877,6 +39167,80 @@
    ],
    "publication_date": "2025-05",
    "source_id": "pubmed_40346866",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 1,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Scientific reports",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=observational_study (observational design keyword)",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc12081888",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2025-05",
+   "source_id": "pubmed_40374826",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 1,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Pharmaceuticals (Basel, Switzerland)",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=systematic_review",
+   "design_family": "synthesis",
+   "doc_key": "pmc/pmc12114445",
+   "evidence_type": "systematic_review",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "patient_education_context",
+    "clinician_reference",
+    "research_context"
+   ],
+   "population": [
+    "women"
+   ],
+   "publication_date": "2025-05",
+   "source_id": "pubmed_40430499",
    "source_reported_grade": null
   },
   {
@@ -34022,6 +39386,79 @@
    ],
    "publication_date": "2025-10-21",
    "source_id": "pubmed_41122888",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 1,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Cureus",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=observational_study (observational design keyword)",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc12581146",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "women",
+    "older_adults"
+   ],
+   "publication_date": "2025-10",
+   "source_id": "pubmed_41189829",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 1,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Cureus",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=cohort_study (observational design keyword)",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc12712443",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2025-11",
+   "source_id": "pubmed_41426748",
    "source_reported_grade": null
   },
   {
@@ -34172,6 +39609,41 @@
    "source_reported_grade": null
   },
   {
+   "age_years": 0,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Cureus",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=retrospective_case_series (not recognised; needs manual classification)",
+   "design_family": "excluded",
+   "doc_key": "pmc/pmc13109968",
+   "evidence_type": "unverified_or_excluded",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [],
+   "population": [
+    "pregnancy",
+    "women"
+   ],
+   "publication_date": "2026-03",
+   "source_id": "pubmed_42037820",
+   "source_reported_grade": null
+  },
+  {
    "age_years": 1,
    "appraisal": {
     "agree_ii": null,
@@ -34243,6 +39715,78 @@
    ],
    "publication_date": "2026-09",
    "source_id": "pubmed_42269917",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 0,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Cureus",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=cross_sectional_study (observational design keyword)",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc13282634",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2026-05",
+   "source_id": "pubmed_42326307",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 0,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Cureus",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=cross_sectional_study (observational design keyword)",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc13347897",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "adults"
+   ],
+   "publication_date": "2026-06",
+   "source_id": "pubmed_42428223",
    "source_reported_grade": null
   },
   {
@@ -34507,6 +40051,42 @@
    ],
    "publication_date": "2026",
    "source_id": "pubmed_43082833",
+   "source_reported_grade": null
+  },
+  {
+   "age_years": 0,
+   "appraisal": {
+    "agree_ii": null,
+    "grade_certainty": null,
+    "note": "not appraised; requires a qualified reviewer",
+    "risk_of_bias": null
+   },
+   "authority": "Hereditary cancer in clinical practice",
+   "authority_kind": "peer_reviewed_journal_or_other",
+   "classification_version": "evidence-classification-1.0",
+   "clinical_review_status": "not_clinically_reviewed",
+   "currency_flag": null,
+   "design_basis": "study_type=observational_study (observational design keyword)",
+   "design_family": "observational",
+   "doc_key": "pmc/pmc13875827",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "licensing_status": "cc_by",
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "notes": [],
+   "permitted_use": [
+    "research_context"
+   ],
+   "population": [
+    "women"
+   ],
+   "publication_date": "2026-09",
+   "source_id": "pubmed_43200096",
    "source_reported_grade": null
   },
   {
@@ -35260,5 +40840,5 @@
    "source_reported_grade": null
   }
  ],
- "sha256": "47adb3e7f6d8d39fc0d3b05164d1ab1cae089d09813920a4868d207ccb935c9e"
+ "sha256": "37586eddb5030fd32adcf9988cc009cff02ae89b387dc43ac7298c6e1ee15feb"
 }

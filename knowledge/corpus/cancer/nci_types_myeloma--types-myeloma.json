@@ -1,0 +1,39 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "nci/types-myeloma",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.cancer.gov/types/myeloma",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-20",
+   "source_id": "nci_types_myeloma",
+   "source_sha256": "79570125cce3a9a6627b2e73c95a87095428761120682eea61cb58e95f5d3a0e",
+   "topics": [
+    "multiple_myeloma"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+  "organization": "National Cancer Institute (NIH)",
+  "publication_date": null,
+  "source_url": "https://www.cancer.gov/types/myeloma",
+  "title": "Plasma Cell Neoplasms (Including Multiple Myeloma)—Patient Version - NCI"
+ },
+ "sections": [
+  {
+   "heading": "Plasma Cell Neoplasms (Including Multiple Myeloma)—Patient Version",
+   "text": "Plasma cell neoplasms occur when abnormal plasma cells form cancerous tumors in bone or soft tissue. When there is only one tumor, the disease is called a plasmacytoma. When there are multiple tumors, it is called multiple myeloma. Explore the links on this page to learn more about multiple myeloma treatment, statistics, research, and clinical trials.\nFind clinical trials to treat multiple myeloma/plasma cell myeloma."
+  },
+  {
+   "heading": "Patient Information Related to Plasma Cell Neoplasm",
+   "text": "Plasma Cell Neoplasms (Including Multiple Myeloma) Treatment\nLearn more about how plasma cell neoplasms are diagnosed and treated in this expert-reviewed summary.\nDrugs Approved for Multiple Myeloma\nThis page lists cancer drugs approved by the Food and Drug Administration (FDA) for multiple myeloma and other plasma cell neoplasms. The list includes generic names, brand names, and common drug combinations, which are shown in capital letters.\nMultiple Myeloma/Plasma Cell Myeloma Cancer Statistics\nPlasma cell neoplasms (including multiple myeloma) statistics based on data from large groups of patients to be used as a general guide."
+  }
+ ]
+}

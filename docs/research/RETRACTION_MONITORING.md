@@ -58,8 +58,43 @@ Both runs are in the state history.
 that service outages are recorded as failures (not as "clean"), that the scheduler is reported as not configured,
 and that corrections become review signals.
 
+## Scheduler (Phase 18C)
+
+`preventvital/knowledge/retraction_schedule.py` turns the manual check into something a scheduler can run safely:
+
+- **Due check.** `tools/evidence_intelligence.py retraction-schedule` can be invoked often (for example hourly). It runs
+  the check only when the last run is older than `--interval-days` (default 7), unless `--force` is given.
+- **Lock.** A lock file (`knowledge/lifecycle/.retraction_monitor.lock`, created atomically) stops two ticks from
+  running at once. A lock older than 6 hours is treated as abandoned and taken over.
+- **Failure alerts.** Alerts are appended to `knowledge/lifecycle/retraction_alerts.json` and logged under the event
+  `knowledge.retraction_monitor.alert`. Errors are `run_failed`, `service_unavailable` (every service failed),
+  `quarantine_verification_failed` and `monitoring_overdue` (no run for more than twice the interval). Warnings are
+  `service_partial_failure` and `quarantine_applied`. Alerts stay open until acknowledged with an actor and a note.
+- **Quarantine verification.** After every run, each active quarantine entry is checked to be ineligible for
+  retrieval in the current eligibility state, each retraction finding is checked to have an active quarantine entry,
+  and no retraction may have been released.
+- **Exit status.** The command exits 1 when there is an open error alert or monitoring is overdue, so a cron wrapper
+  or monitoring system can page someone.
+
+Example crontab entry (operator-owned; not installed by this repository):
+
+```
+# m h dom mon dow  command
+17 * * * *  cd /srv/preventvital && FLASK_APP=app.py venv/bin/python tools/evidence_intelligence.py retraction-schedule \
+              --interval-days 7 || /usr/local/bin/notify-oncall "PreventVital retraction monitor alert"
+```
+
+`retraction-schedule --status` prints the scheduler block, open alerts and whether the check is due or overdue.
+
 ## To make monitoring continuous
 
-An operator must schedule the command (for example a daily job), set `scheduler.configured` and `verified` in the
-state file once the schedule has been observed to run, and route new findings to the review queue. Until then the
-dashboard says "operator-run only".
+The scheduler code does not make monitoring continuous by itself. An operator must:
+
+1. install a schedule like the one above in the deployment;
+2. observe it run;
+3. record that with `retraction_schedule.record_schedule(description=..., seen_running_on=..., actor=...)`. This is the
+   only code path that sets `scheduler.configured` and `verified` to true; a tick never sets them;
+4. route open alerts and new findings to the review queue.
+
+Until then the dashboard says that no deployed schedule has been recorded as seen running, and KNOWN_LIMITATIONS item
+31 stays open. **As of Phase 18C no schedule has been deployed or recorded.**

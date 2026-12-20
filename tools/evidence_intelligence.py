@@ -14,6 +14,7 @@ Phase 18B: evidence-intelligence command line (governance only; nothing here app
                       --quarantine puts altered sources in quarantine; --rebuild writes a new manifest (only after
                       a reviewed corpus change)
   retraction-monitor  one live check of PubMed, Crossref (incl. Retraction Watch) and Europe PMC (I05)
+  retraction-schedule scheduler tick (Phase 18C): runs the check only when due; alerts; verifies quarantines
   snapshot create|validate <label>
 
 Usage: PYTHONPATH=. python tools/evidence_intelligence.py build [--check]
@@ -204,6 +205,10 @@ def main(argv=None) -> int:
     ig.add_argument("--quarantine", action="store_true")
     ig.add_argument("--rebuild", action="store_true")
     sub.add_parser("retraction-monitor")
+    rs = sub.add_parser("retraction-schedule", help="scheduler tick: run the check only when due (Phase 18C)")
+    rs.add_argument("--interval-days", type=int, default=7)
+    rs.add_argument("--force", action="store_true")
+    rs.add_argument("--status", action="store_true", help="print due/overdue/alert status and exit")
     sn = sub.add_parser("snapshot")
     sn.add_argument("action", choices=("create", "validate"))
     sn.add_argument("label")
@@ -244,6 +249,18 @@ def main(argv=None) -> int:
         print(json.dumps({k: st[k] for k in ("last_run", "targets", "availability", "quarantined_entries")}
                          | {"findings": len(st["findings"])}, indent=1, default=str))
         return 0
+    if a.cmd == "retraction-schedule":
+        from preventvital.knowledge import retraction_schedule as RS
+
+        if a.status:
+            st = RS.status(interval_days=a.interval_days)
+            print(json.dumps(st, indent=1, default=str))
+            return 1 if st["overdue"] else 0
+        acquired = {d["_source_id"]: d["metadata"]["extra"].get("retrieval_date") or "" for d in load_docs()}
+        res = RS.scheduled_run(load_manifests(), interval_days=a.interval_days, force=a.force, acquired_on=acquired)
+        print(json.dumps({k: v for k, v in res.items() if k != "alerts"}
+                         | {"alerts": [f"{x['severity']}:{x['kind']}" for x in res["alerts"]]}, indent=1, default=str))
+        return 1 if any(x["severity"] == "error" for x in res["alerts"]) else 0
     if a.cmd == "snapshot":
         from preventvital.knowledge import snapshots as S
 

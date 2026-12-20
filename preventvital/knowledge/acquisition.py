@@ -50,6 +50,9 @@ ALLOWED_HOSTS = frozenset(
         # PR 8B
         "www.nhlbi.nih.gov",  # NHLBI: US federal work (17 U.S.C. 105); text only, images never stored
         "www.niddk.nih.gov",  # NIDDK: "copyright free ... acknowledge NIDDK" (niddk.nih.gov/copyright, May 2024)
+        # NIMH: "The information on our website ... is in the public domain. You may copy and reuse it without
+        # permission" (nimh.nih.gov/site-info/policies, checked 2026-12-20)
+        "www.nimh.nih.gov",
         # Phase 18: Indian government publishers. Their website terms permit reproduction free of charge with
         # prominent acknowledgement, accurately and not in a misleading context; third-party material is excluded
         # (icmr.gov.in/terms-conditions and nhm.gov.in Copyright Policy, both read 2026-12-17). [LEGAL]

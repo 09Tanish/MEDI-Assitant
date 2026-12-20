@@ -1,19 +1,19 @@
 {
  "applicability": {
-  "sources": 930,
+  "sources": 1085,
   "stated": {
-   "age_group": 133,
+   "age_group": 164,
    "care_setting": 39,
-   "children": 12,
+   "children": 15,
    "comorbidity": 0,
-   "geography": 930,
+   "geography": 1085,
    "hepatic_function": 0,
-   "india_or_south_asia": 106,
+   "india_or_south_asia": 144,
    "international": 51,
-   "older_adults": 15,
-   "pregnancy": 6,
+   "older_adults": 19,
+   "pregnancy": 7,
    "renal_function": 0,
-   "sex": 37
+   "sex": 42
   }
  },
  "classification_version": "evidence-classification-1.0",
@@ -22,37 +22,37 @@
    "detected": 6
   },
   "explanations": {
-   "candidate_disagreement": 3,
-   "geography_difference": 46,
-   "population_difference": 38,
+   "candidate_disagreement": 4,
+   "geography_difference": 48,
+   "population_difference": 45,
    "purpose_difference": 5,
-   "subset_of_values": 36,
+   "subset_of_values": 34,
    "unit_or_measurement": 36
   },
   "total": 6,
-  "with_candidate_disagreement": 1
+  "with_candidate_disagreement": 2
  },
  "duplicates": {
-  "documents": 931,
+  "documents": 1086,
   "exact": 1,
   "identifier": 0,
   "near": 0,
-  "unique_documents_estimate": 930,
+  "unique_documents_estimate": 1085,
   "version_relationships": 0
  },
  "evidence_types": {
   "clinical_practice_guideline": 48,
-  "expert_consensus": 1,
-  "modelling_or_secondary_analysis": 11,
-  "narrative_review": 19,
-  "observational_study": 40,
-  "patient_education": 772,
+  "expert_consensus": 3,
+  "modelling_or_secondary_analysis": 12,
+  "narrative_review": 26,
+  "observational_study": 60,
+  "patient_education": 889,
   "public_health_fact_sheet": 20,
   "public_health_programme_guidance": 3,
   "risk_model_study": 3,
-  "systematic_review": 11,
+  "systematic_review": 12,
   "systematic_review_meta_analysis": 3,
-  "unverified_or_excluded": 41
+  "unverified_or_excluded": 48
  },
  "generated": "2026-12-18",
  "guidelines": {
@@ -120,9 +120,9 @@
   "targets": 111
  },
  "sources": {
-  "acquired": 931,
-  "corpus_files": 931,
-  "indian": 105,
-  "register_records": 972
+  "acquired": 1086,
+  "corpus_files": 1086,
+  "indian": 143,
+  "register_records": 1127
  }
 }

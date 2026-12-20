@@ -47,6 +47,7 @@ Describe what the PR 8 corpus holds about NCDs as a group, how it is organised, 
 | [Older Adult Health](https://medlineplus.gov/olderadulthealth.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | older_adults | public_domain | acquired |
 | [Tuberculosis](https://medlineplus.gov/tuberculosis.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | general | public_domain | acquired |
 | [Women's Health](https://medlineplus.gov/womenshealth.html) | MedlinePlus (US National Library of Medicine) | — | patient_education_summary | united_states | women | public_domain | acquired |
+| [Prevalence of diabetes and pre-diabetes and associated risk factors among tuberculosis patients in India](https://pmc.ncbi.nlm.nih.gov/articles/PMC3406054/) | PloS one | 2012 | cross_sectional_study | india | adults | cc_by | acquired |
 <!-- /sources -->
 
 ## Limitations (apply to the whole document)

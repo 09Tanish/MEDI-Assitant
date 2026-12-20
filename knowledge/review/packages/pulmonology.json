@@ -49,6 +49,44 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "cdc/copd",
+   "source_id": "cdc_copd",
+   "title": "COPD",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/copd/index.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "copd"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "COPD",
+     "text": "About COPD\nSymptoms of COPD include frequent coughing or wheezing, excess phlegm, and shortness of breath.\nMay 14, 2024\nCOPD Resources for Patients and Their Families\nVarious COPD resources including general information and more.\nMay 14, 2024"
+    },
+    {
+     "section": "Public Health Professionals",
+     "text": "COPD Resources for Health Professionals\nTo provide resources for healthcare professionals\nMay 14, 2024\nNational Trends in COPD\nDescribe national trends on COPD prevalence and mortality\nMay 14, 2024\nState Estimates of COPD\nTo provide state-level estimates for COPD prevalence and mortality\nMay 14, 2024\nAdults Diagnosed with COPD by County\nTo provide county-level estimates for COPD\nMay 14, 2024"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "cdc/copd-about",
    "source_id": "cdc_copd_about",
    "title": "About COPD",
@@ -2389,6 +2427,49 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc12081888",
+   "source_id": "pubmed_40374826",
+   "title": "Relationships between disease severity and measures of health status in people with interstitial lung disease in India: an observational study",
+   "organization": "Scientific reports",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12081888/",
+   "publication_date": "2025-05",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "interstitial_lung_disease",
+    "pulmonary_fibrosis"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Disease severity, exercise capacity and quality of life in interstitial lung disease in India. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "The severity and progression of Interstitial Lung Disease (ILD) can vary due to environmental, cultural and genetic factors. The relationship between disease severity and factors that determine the health status of people with ILD living in lower middle-income countries like India has not been evaluated. This study aimed to determine whether there were relationships between disease severity with functional exercise c…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Interstitial lung disease (ILD) is an umbrella term for a large group of diseases that cause interstitial fibrosis of the lungs ILDs are characterized by symptoms such as dyspnea, fatigue, and reduced exercise tolerance, which can greatly impact patients’ quality of life – The progression of ILDs can vary, from being stable, to slowly or rapidly progressive, with the overall prognosis being poor , Despite recent impr…"
+    },
+    {
+     "section": "Methods / Participants",
+     "text": "People diagnosed with ILD who attended Kasturba Hospital, Manipal were recruited between September 2020 and December 2022. To be included in the study participants had to have an ILD diagnosed by HRCT, , be able to perform a 6MWT, not had an acute exacerbation of ILD or any infection within the last 4 weeks and not have heart failure. The study was approved by the Kasturba Medical College and Kasturba Hospital Instit…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc6227385",
    "source_id": "pubmed_30219316",
    "title": "The burden of chronic respiratory diseases and their heterogeneity across the states of India: the Global Burden of Disease Study 1990-2016",
@@ -2476,6 +2557,48 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc9998134",
+   "source_id": "pubmed_36909094",
+   "title": "Clinical, Radiological, and Lung Function Characteristics of Post-tuberculosis Bronchiectasis: An Experience From a Tertiary Care Center in India",
+   "organization": "Cureus",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9998134/",
+   "publication_date": "2023-02",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "bronchiectasis"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Post-tuberculosis bronchiectasis profile at an Indian tertiary centre. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Introduction Among chronic respiratory diseases, bronchiectasis is one of the important causes of mortality and morbidity in developing countries. Objective This study aimed to assess the clinical, radiological, microbiological, and pulmonary function profiles of adult patients with post-tubercular bronchiectasis. Methods We enrolled 138 patients with bronchiectasis confirmed by high-resolution CT scans from July 201…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Bronchiectasis is a chronic respiratory disease and an emerging global health problem. It is an umbrella term defined by abnormal, permanent dilatation of bronchi seen on the CT thorax characterized by respiratory symptoms, cough, sputum production resulting from chronic infection, and inflammation [ ]. The trinity of bronchiectasis is an infection, airway inflammation, and destruction. It is a heterogeneous disease …"
+    },
+    {
+     "section": "Materials and methods",
+     "text": "This prospective, observational, non-interventional study enrolled 138 adult patients aged 18 years with bronchiectasis. Diagnosis of bronchiectasis was made on the clinical symptoms, cough, sputum production or recurrent respiratory infections, and CT thorax. Informed consent was taken from all enrolled patients. The patients with cystic fibrosis, bronchiectasis due to interstitial lung disease, hemodynamic instabil…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "who/fact-sheet/asthma",
    "source_id": "who_factsheet_asthma",
    "title": "Asthma (summary of WHO fact sheet)",
@@ -2555,14 +2678,14 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 63,
+ "source_count": 66,
  "emergency_relevant_sources": 14,
  "geographies": [
   "global",
   "india",
   "united_states"
  ],
- "india_specific_sources": 5,
+ "india_specific_sources": 7,
  "conditions": [
   "copd",
   "asthma",
@@ -2581,7 +2704,6 @@
    "physical_activity",
    "pregnancy",
    "prognosis_outlook",
-   "public_health_programmes",
    "related_conditions",
    "research_clinical_trials",
    "risk_assessment_tools",
@@ -2619,7 +2741,6 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "older_adults",
    "physical_activity",
    "pregnancy",
@@ -2675,7 +2796,6 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "monitoring_follow_up",
    "older_adults",
    "physical_activity",

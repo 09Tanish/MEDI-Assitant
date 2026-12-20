@@ -31,13 +31,13 @@
    "concept_ids_exact": [
     "aortic_disease"
    ],
-   "evidence_doc_count": 14,
+   "evidence_doc_count": 15,
    "evidence_doc_keys_sample": [
+    "cdc/heart-disease-about-aortic-aneurysm",
     "icmr/stw/acute_aortic_syndrome",
     "medlineplus/topic/aorticaneurysm",
     "nhlbi/aortic-aneurysm",
-    "nhlbi/aortic-aneurysm/causes",
-    "nhlbi/aortic-aneurysm/diagnosis"
+    "nhlbi/aortic-aneurysm/causes"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -111,13 +111,13 @@
    "concept_ids_exact": [
     "dementia"
    ],
-   "evidence_doc_count": 5,
+   "evidence_doc_count": 9,
    "evidence_doc_keys_sample": [
-    "icmr/stw/dementia",
-    "medlineplus/test/cognitive-testing",
-    "medlineplus/topic/alzheimersdisease",
-    "medlineplus/topic/dementia",
-    "who/fact-sheet/dementia"
+    "cdc/alzheimers-dementia-about-alzheimers",
+    "cdc/alzheimers-dementia-prevention",
+    "cdc/alzheimers-dementia-signs-symptoms",
+    "cdc/alzheimers-dementia-signs-symptoms-alzheimers",
+    "icmr/stw/dementia"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -346,13 +346,13 @@
    "concept_ids_exact": [
     "chronic_kidney_disease"
    ],
-   "evidence_doc_count": 27,
+   "evidence_doc_count": 28,
    "evidence_doc_keys_sample": [
     "cdc/kidney-disease-about",
+    "cdc/kidney-disease-prevention-chronic-kidney-disease-and-flu",
     "cdc/kidney-disease-risk-factors",
     "cdc/kidney-disease-testing",
-    "icmr/stw/chronic_kidney_disease",
-    "medlineplus/test/estimated-glomerular-filtration-rate-egfr-and-gfr-tests"
+    "icmr/stw/chronic_kidney_disease"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -459,13 +459,13 @@
     "dyslipidemia"
    ],
    "concept_ids_exact": [],
-   "evidence_doc_count": 22,
+   "evidence_doc_count": 23,
    "evidence_doc_keys_sample": [
     "cdc/cholesterol-about",
     "cdc/cholesterol-about-ldl-and-hdl-cholesterol-and-triglycerides",
+    "cdc/cholesterol-prevention",
     "medlineplus/genetics/familial-hypercholesterolemia",
-    "medlineplus/test/cholesterol-levels",
-    "medlineplus/test/heart-disease-risk-assessment"
+    "medlineplus/test/cholesterol-levels"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -537,9 +537,10 @@
    "concept_ids_exact": [
     "parkinsons_disease"
    ],
-   "evidence_doc_count": 1,
+   "evidence_doc_count": 2,
    "evidence_doc_keys_sample": [
-    "medlineplus/topic/parkinsonsdisease"
+    "medlineplus/topic/parkinsonsdisease",
+    "pmc/pmc3725711"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -571,10 +572,13 @@
    "concept_ids_exact": [
     "bladder_cancer"
    ],
-   "evidence_doc_count": 2,
+   "evidence_doc_count": 10,
    "evidence_doc_keys_sample": [
     "medlineplus/topic/bladdercancer",
-    "nci/pdq-bladder-treatment"
+    "nci/pdq-bladder-treatment",
+    "nci/types-bladder",
+    "nci/types-bladder-causes-risk-factors",
+    "nci/types-bladder-coping"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -864,13 +868,13 @@
    "concept_ids_exact": [
     "stroke"
    ],
-   "evidence_doc_count": 19,
+   "evidence_doc_count": 21,
    "evidence_doc_keys_sample": [
     "cdc/stroke-about",
+    "cdc/stroke-prevention",
+    "cdc/stroke-risk-factors",
     "cdc/stroke-signs-symptoms",
-    "icmr/stw/stroke",
-    "medlineplus/topic/hemorrhagicstroke",
-    "medlineplus/topic/stroke"
+    "icmr/stw/stroke"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -934,13 +938,13 @@
    "concept_ids_exact": [
     "breast_cancer"
    ],
-   "evidence_doc_count": 12,
+   "evidence_doc_count": 16,
    "evidence_doc_keys_sample": [
     "cdc/breast-cancer-screening",
+    "cdc/breast-cancer-treatment",
+    "cdc/breast-cancer-what-cdc-is-doing",
     "icmr/guideline/consensus_breast_cancer",
-    "icmr/stw/breast_cancer",
-    "medlineplus/test/brca-test",
-    "medlineplus/topic/breastcancer"
+    "icmr/stw/breast_cancer"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -1054,7 +1058,7 @@
     "cardiomyopathy",
     "heart_failure"
    ],
-   "evidence_doc_count": 26,
+   "evidence_doc_count": 27,
    "evidence_doc_keys_sample": [
     "cdc/heart-disease-about-cardiomyopathy",
     "cdc/heart-disease-about-heart-failure",
@@ -1096,7 +1100,7 @@
     "cardiac_arrest",
     "cardiomyopathy"
    ],
-   "evidence_doc_count": 43,
+   "evidence_doc_count": 44,
    "evidence_doc_keys_sample": [
     "cdc/heart-disease-about-cardiomyopathy",
     "medlineplus/genetics/arrhythmogenic-right-ventricular-cardiomyopathy",
@@ -1208,13 +1212,13 @@
    "concept_ids_exact": [
     "stroke"
    ],
-   "evidence_doc_count": 19,
+   "evidence_doc_count": 21,
    "evidence_doc_keys_sample": [
     "cdc/stroke-about",
+    "cdc/stroke-prevention",
+    "cdc/stroke-risk-factors",
     "cdc/stroke-signs-symptoms",
-    "icmr/stw/stroke",
-    "medlineplus/topic/hemorrhagicstroke",
-    "medlineplus/topic/stroke"
+    "icmr/stw/stroke"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -1250,13 +1254,13 @@
    "concept_ids_exact": [
     "stroke"
    ],
-   "evidence_doc_count": 29,
+   "evidence_doc_count": 31,
    "evidence_doc_keys_sample": [
     "cdc/stroke-about",
+    "cdc/stroke-prevention",
+    "cdc/stroke-risk-factors",
     "cdc/stroke-signs-symptoms",
-    "icmr/stw/stroke",
-    "medlineplus/topic/atherosclerosis",
-    "medlineplus/topic/coronaryarterydisease"
+    "icmr/stw/stroke"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -1358,13 +1362,13 @@
    "concept_ids_exact": [
     "cervical_cancer"
    ],
-   "evidence_doc_count": 12,
+   "evidence_doc_count": 16,
    "evidence_doc_keys_sample": [
+    "cdc/cervical-cancer-face-your-health",
     "cdc/cervical-cancer-screening",
+    "cdc/cervical-cancer-treatment",
     "icmr/guideline/consensus_cervical_cancer",
-    "medlineplus/test/human-papillomavirus-hpv-test",
-    "medlineplus/test/pap-smear",
-    "medlineplus/topic/cervicalcancer"
+    "medlineplus/test/human-papillomavirus-hpv-test"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -1436,13 +1440,13 @@
    "concept_ids_exact": [
     "colorectal_cancer"
    ],
-   "evidence_doc_count": 9,
+   "evidence_doc_count": 11,
    "evidence_doc_keys_sample": [
     "cdc/colorectal-cancer-screening",
+    "cdc/colorectal-cancer-what-cdc-is-doing",
     "icmr/guideline/consensus_colorectal_cancer",
     "medlineplus/test/cea-test",
-    "medlineplus/test/colorectal-cancer-screening-tests",
-    "medlineplus/test/fecal-occult-blood-test-fobt"
+    "medlineplus/test/colorectal-cancer-screening-tests"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -1594,13 +1598,13 @@
    "concept_ids_exact": [
     "venous_thromboembolism"
    ],
-   "evidence_doc_count": 15,
+   "evidence_doc_count": 17,
    "evidence_doc_keys_sample": [
+    "cdc/blood-clots-data-research-facts-stats",
     "medlineplus/test/doppler-ultrasound",
     "medlineplus/test/vq-scan",
     "medlineplus/topic/bloodclots",
-    "medlineplus/topic/bloodthinners",
-    "medlineplus/topic/deepveinthrombosis"
+    "medlineplus/topic/bloodthinners"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -1755,13 +1759,13 @@
     "chronic_kidney_disease",
     "type_2_diabetes"
    ],
-   "evidence_doc_count": 32,
+   "evidence_doc_count": 33,
    "evidence_doc_keys_sample": [
     "cdc/diabetes-about-about-type-2-diabetes",
     "cdc/diabetes-prevention-type-2-prediabetes-prevent-type-2",
     "cdc/kidney-disease-about",
-    "cdc/kidney-disease-risk-factors",
-    "cdc/kidney-disease-testing"
+    "cdc/kidney-disease-prevention-chronic-kidney-disease-and-flu",
+    "cdc/kidney-disease-risk-factors"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -1948,13 +1952,13 @@
    "concept_ids_exact": [
     "copd"
    ],
-   "evidence_doc_count": 20,
+   "evidence_doc_count": 21,
    "evidence_doc_keys_sample": [
+    "cdc/copd",
     "cdc/copd-about",
     "icmr/stw/copd",
     "medlineplus/test/arterial-blood-gas-abg-test",
-    "medlineplus/test/lung-function-tests",
-    "medlineplus/topic/chronicbronchitis"
+    "medlineplus/test/lung-function-tests"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -2048,8 +2052,11 @@
    "concept_ids_exact": [
     "uterine_cancer"
    ],
-   "evidence_doc_count": 2,
+   "evidence_doc_count": 9,
    "evidence_doc_keys_sample": [
+    "cdc/uterine-cancer-about",
+    "cdc/uterine-cancer-statistics",
+    "cdc/uterine-cancer-treatment",
     "medlineplus/topic/uterinecancer",
     "nci/pdq-uterine-endometrial-treatment"
    ],
@@ -2261,13 +2268,13 @@
    "concept_ids_exact": [
     "chronic_kidney_disease"
    ],
-   "evidence_doc_count": 27,
+   "evidence_doc_count": 28,
    "evidence_doc_keys_sample": [
     "cdc/kidney-disease-about",
+    "cdc/kidney-disease-prevention-chronic-kidney-disease-and-flu",
     "cdc/kidney-disease-risk-factors",
     "cdc/kidney-disease-testing",
-    "icmr/stw/chronic_kidney_disease",
-    "medlineplus/test/estimated-glomerular-filtration-rate-egfr-and-gfr-tests"
+    "icmr/stw/chronic_kidney_disease"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -2740,13 +2747,13 @@
    "concept_ids_exact": [
     "chronic_kidney_disease"
    ],
-   "evidence_doc_count": 25,
+   "evidence_doc_count": 26,
    "evidence_doc_keys_sample": [
     "cdc/kidney-disease-about",
+    "cdc/kidney-disease-prevention-chronic-kidney-disease-and-flu",
     "cdc/kidney-disease-risk-factors",
     "cdc/kidney-disease-testing",
-    "icmr/stw/chronic_kidney_disease",
-    "medlineplus/test/estimated-glomerular-filtration-rate-egfr-and-gfr-tests"
+    "icmr/stw/chronic_kidney_disease"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -2936,13 +2943,13 @@
    "concept_ids_exact": [
     "lung_cancer"
    ],
-   "evidence_doc_count": 6,
+   "evidence_doc_count": 7,
    "evidence_doc_keys_sample": [
     "cdc/lung-cancer-screening",
+    "cdc/lung-cancer-treatment",
     "icmr/stw/lung_cancer",
     "medlineplus/topic/lungcancer",
-    "nci/pdq-lung-patient-lung-prevention-pdq",
-    "nci/pdq-lung-patient-non-small-cell-lung-treatment-pdq"
+    "nci/pdq-lung-patient-lung-prevention-pdq"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -2974,11 +2981,12 @@
    "concept_ids_exact": [
     "multiple_myeloma"
    ],
-   "evidence_doc_count": 3,
+   "evidence_doc_count": 4,
    "evidence_doc_keys_sample": [
     "icmr/guideline/consensus_multiple_myeloma",
     "medlineplus/topic/multiplemyeloma",
-    "nci/pdq-myeloma-patient-myeloma-treatment-pdq"
+    "nci/pdq-myeloma-patient-myeloma-treatment-pdq",
+    "nci/types-myeloma"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -3089,13 +3097,13 @@
     "type_2_diabetes"
    ],
    "concept_ids_exact": [],
-   "evidence_doc_count": 37,
+   "evidence_doc_count": 39,
    "evidence_doc_keys_sample": [
     "cdc/diabetes-about",
+    "cdc/diabetes-caring",
     "cdc/diabetes-diabetes-testing-prediabetes-a1c-test",
-    "icmr/guideline/t2dm_guidelines_2018",
-    "icmr/stw/type_2_diabetes",
-    "medlineplus/test/basic-metabolic-panel-bmp"
+    "cdc/diabetes-living-with-healthy-weight",
+    "icmr/guideline/t2dm_guidelines_2018"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -3127,9 +3135,10 @@
    "concept_ids_exact": [
     "parkinsons_disease"
    ],
-   "evidence_doc_count": 1,
+   "evidence_doc_count": 2,
    "evidence_doc_keys_sample": [
-    "medlineplus/topic/parkinsonsdisease"
+    "medlineplus/topic/parkinsonsdisease",
+    "pmc/pmc3725711"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -3201,13 +3210,13 @@
    "concept_ids_exact": [
     "chronic_kidney_disease"
    ],
-   "evidence_doc_count": 27,
+   "evidence_doc_count": 28,
    "evidence_doc_keys_sample": [
     "cdc/kidney-disease-about",
+    "cdc/kidney-disease-prevention-chronic-kidney-disease-and-flu",
     "cdc/kidney-disease-risk-factors",
     "cdc/kidney-disease-testing",
-    "icmr/stw/chronic_kidney_disease",
-    "medlineplus/test/estimated-glomerular-filtration-rate-egfr-and-gfr-tests"
+    "icmr/stw/chronic_kidney_disease"
    ],
    "forbidden_contexts": [
     "personal_result_flag",
@@ -3450,13 +3459,13 @@
    "concept_ids_exact": [
     "stroke"
    ],
-   "evidence_doc_count": 19,
+   "evidence_doc_count": 21,
    "evidence_doc_keys_sample": [
     "cdc/stroke-about",
+    "cdc/stroke-prevention",
+    "cdc/stroke-risk-factors",
     "cdc/stroke-signs-symptoms",
-    "icmr/stw/stroke",
-    "medlineplus/topic/hemorrhagicstroke",
-    "medlineplus/topic/stroke"
+    "icmr/stw/stroke"
    ],
    "forbidden_contexts": [
     "personal_result_flag",

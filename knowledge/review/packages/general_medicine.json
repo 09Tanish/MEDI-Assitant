@@ -10,6 +10,48 @@
  "reviewer": null,
  "sources": [
   {
+   "doc_key": "cdc/arthritis-gout",
+   "source_id": "cdc_arthritis_gout",
+   "title": "Gout",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/arthritis/gout/index.html",
+   "publication_date": "2023-12-21",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "gout"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Gout",
+     "text": "Gout is a painful type of arthritis that usually affects one joint at a time, often the big toe.\nIt causes periods of severe pain and swelling in the affected joint, called flares.\nThere are treatments to reduce gout symptoms during a flare.\nPeople can also prevent or reduce flares by changing their diet and other lifestyle behaviors or taking medicines."
+    },
+    {
+     "section": "Gout basics",
+     "text": "Gout is a painful type of arthritis that usually affects one joint at a time.\nWhen your body has extra uric acid (a normal body waste product), crystals can form in a joint and cause severe pain and swelling.\nSymptoms of gout may come and go."
+    },
+    {
+     "section": "Gout flares",
+     "text": "When gout symptoms get bad, this is called a flare.\nA person may experience sudden symptoms that last for days or weeks.\nThen, there may be periods without any symptoms (called remissions), before the next flare.\nOver time, if left untreated:\nFlares may happen more often and last longer.\nLumps called tophi stones may form. Tophi stones are caused by uncontrolled uric acid levels. They can become painful and damage jo…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "cdc/arthritis-osteoarthritis",
    "source_id": "cdc_arthritis_osteoarthritis",
    "title": "Osteoarthritis",
@@ -47,6 +89,48 @@
     {
      "section": "U.S. adults with osteoarthritis",
      "text": "About 33 million U.S. adults have OA."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/arthritis-rheumatoid-arthritis",
+   "source_id": "cdc_arthritis_rheumatoid_arthritis",
+   "title": "Rheumatoid Arthritis",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/arthritis/rheumatoid-arthritis/index.html",
+   "publication_date": "2023-12-20",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "rheumatoid_arthritis"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Rheumatoid Arthritis",
+     "text": "Rheumatoid arthritis (RA) causes pain, swelling, and stiffness in the joints.\nThere’s no cure for RA, but you can manage and treat it with medicines and lifestyle changes.\nIt’s best to diagnose and treat RA early to avoid joint damage and worsening symptoms and complications.\nDoctors diagnose RA through a physical exam, X-rays, lab tests, and a review of a patient’s health history."
+    },
+    {
+     "section": "RA is an autoimmune disease",
+     "text": "RA is a disease in which the immune system attacks the body's own tissues.\nThis causes damage to the joints in the hands, wrists, and knees.\nThe damage from RA can result in:\nLong-lasting (chronic) pain.\nSwelling.\nBalance issues.\nDeformed joints.\nRA can also affect the lungs, heart, and eyes."
+    },
+    {
+     "section": "RA limits physical activities and social connections",
+     "text": "RA can limit enjoyment of some life activities.\nPeople with RA may experience social isolation.\nRA can make it hard to do physically demanding or fast-paced work."
     }
    ],
    "review_status": "pending_review"
@@ -90,6 +174,174 @@
     {
      "section": "Falls Free Checkup",
      "text": "Take the Falls Free Checkup questionnaire."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/hepatitis-b-public-resources",
+   "source_id": "cdc_hepatitis_b_public_resources",
+   "title": "Hepatitis B Public Resources",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/hepatitis-b/public-resources/index.html",
+   "publication_date": "2025-01-31",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hepatitis_b_c"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Hepatitis B Public Resources",
+     "text": "CDC has compiled these resources to educate people, their families, and their caregivers about hepatitis B. Topics include information on prevention, symptoms, and vaccination. Read and download these fact sheets, posters, and educational materials and share them with your family and community."
+    },
+    {
+     "section": "About these resources",
+     "text": "Learn more about hepatitis B, who's at risk, and how to prevent infection. These resources include information from CDC and other public health partners.\nFor Health Care Providers Hepatitis B Resources for Health Care Professionals"
+    },
+    {
+     "section": "Order free prints",
+     "text": "The posters and flyers below are also available to order for free from CDC Publications On Demand.\nOrder free prints\nThese posters, flyers, and fact sheets provide basic information on hepatitis B and highlight the importance of testing, vaccination, and treatment."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/hepatitis-c-about",
+   "source_id": "cdc_hepatitis_c_about",
+   "title": "Hepatitis C Basics",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/hepatitis-c/about/index.html",
+   "publication_date": "2025-09-02",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hepatitis_b_c"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Hepatitis C Basics",
+     "text": "Hepatitis C is a liver disease caused by the hepatitis C virus (HCV).\nMany people with hepatitis C don't look or feel sick so might not know they have the virus.\nLeft untreated, hepatitis C can lead to serious liver problems, like scarring and cancer."
+    },
+    {
+     "section": "About Hepatitis C",
+     "text": "Hepatitis C is a liver disease caused by HCV. Hepatitis C can range from a mild illness lasting a few weeks to a serious, long-term illness."
+    },
+    {
+     "section": "Fast facts",
+     "text": "Hepatitis C is one of the most common types of viral hepatitis in the United States.\nIt is estimated that more than 2.4 million people - and as many as 4 million people - had hepatitis C from 2017-2020.\nAfter over a decade of consecutive annual increases in acute hepatitis C, the number of acute hepatitis C cases has remained relatively stable since 2021."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/hepatitis-c-signs-symptoms",
+   "source_id": "cdc_hepatitis_c_signs_symptoms",
+   "title": "Symptoms of Hepatitis C",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/hepatitis-c/signs-symptoms/index.html",
+   "publication_date": "2023-12-18",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "hepatitis_b_c"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Symptoms of Hepatitis C",
+     "text": "Many people with hepatitis C don't look or feel sick.\nIf people do have symptoms, they are usually mild.\nSerious signs of liver damage might not show up for 20 years or more.\nTesting is the best way for your doctor to diagnose hepatitis C."
+    },
+    {
+     "section": "Signs and symptoms",
+     "text": "Hepatitis C can affect people differently.\nMany people with hepatitis C do not have symptoms and do not know they are infected. If symptoms occur with an acute infection, they can appear any time from 2 weeks to 6 months after exposure.\nFor Health Care Providers Clinical Signs and Symptoms of Hepatitis C\nSymptoms of acute hepatitis C can include:\nDark urine or clay-colored stools\nFeeling tired\nFever\nJoint pain\nLoss o…"
+    },
+    {
+     "section": "Keep in mind",
+     "text": "Even if you don't have any symptoms, you may still have hepatitis C and can pass the virus to someone else"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/lupus-about",
+   "source_id": "cdc_lupus_about",
+   "title": "Lupus Basics",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/lupus/about/index.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "lupus"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Lupus Basics",
+     "text": "Lupus is a long-term, autoimmune disease that affects many parts of the body.\nThere can be many different signs and symptoms of lupus, which makes it hard to diagnose.\nLupus has no cure, but medicines and lifestyle changes can help treat and manage it."
+    },
+    {
+     "section": "What it is",
+     "text": "Systemic lupus erythematosus (SLE), often just called lupus, is:\nAn autoimmune disease. This means the body's immune system mistakenly attacks its own healthy cells and tissues, leading to inflammation and damage in organs or systems.\nA long-term (chronic) disease that affects many different parts of the body.\nThere are many signs and symptoms of lupus.\nThis can make it hard for doctors to diagnose.\nSymptoms can rang…"
+    },
+    {
+     "section": "Fact",
+     "text": "Systemic lupus erythematosus (SLE) is the most common type of lupus."
     }
    ],
    "review_status": "pending_review"
@@ -2931,6 +3183,808 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "nimh/health-publications-bipolar-disorder",
+   "source_id": "nimh_health_publications_bipolar_disorder",
+   "title": "Bipolar Disorder - National Institute of Mental Health (NIMH)",
+   "organization": "National Institute of Mental Health (NIMH, NIH)",
+   "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder",
+   "publication_date": null,
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (NIMH/NIH); cite NIMH as the source. Text only.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "bipolar_disorder"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Bipolar Disorder",
+     "text": "Download PDF\nEn español"
+    },
+    {
+     "section": "What is bipolar disorder?",
+     "text": "Bipolar disorder is a mental illness that can be chronic (persistent or constantly recurring) or episodic (occurring occasionally and at irregular intervals). People sometimes refer to bipolar disorder with the older terms manic-depressive disorder or manic depression.\nEveryone experiences ups and downs, but with bipolar disorder, the range of mood changes can be extreme. People with the disorder have manic episodes …"
+    },
+    {
+     "section": "What are the symptoms of bipolar disorder?",
+     "text": "Symptoms of bipolar disorder can vary. An individual with the disorder may have manic episodes, depressive episodes, or “mixed” episodes. A mixed episode has both manic and depressive symptoms.\nThese mood episodes cause symptoms that last a week or two, or sometimes longer. During an episode, the symptoms last every day for most of the day. Feelings are intense and happen with changes in behavior, energy levels, or a…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nimh/health-publications-depression-in-women",
+   "source_id": "nimh_health_publications_depression_in_women",
+   "title": "Depression in Women: 4 Things to Know - National Institute of Mental Health (NIMH)",
+   "organization": "National Institute of Mental Health (NIMH, NIH)",
+   "url": "https://www.nimh.nih.gov/health/publications/depression-in-women",
+   "publication_date": null,
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (NIMH/NIH); cite NIMH as the source. Text only.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "depression"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Depression in Women: 4 Things to Know",
+     "text": "Download PDF\nEn español\nFeeling sad is a normal reaction to difficult times in life. Depression is different—it is a mood disorder that can affect how a person feels, thinks, and acts. Read this fact sheet to learn about depression in women and ways to get help."
+    },
+    {
+     "section": "1. Depression is a medical condition.",
+     "text": "Depression is a common but serious mood disorder. Research suggests that depression is caused by a combination of genetic, biological, environmental, and psychological factors.\nAll people can feel depressed, but the disorder is especially common among women due to unique biological, hormonal, and social experiences.\nDepression is not brought on by anything a woman has or has not done, and it is not something she can …"
+    },
+    {
+     "section": "2. Depression has signs and symptoms to look out for.",
+     "text": "Sadness is only one part of depression. Other common symptoms include:\nAnxiety or irritability\nFeelings of hopelessness, worthlessness, or helplessness\nLoss of interest or pleasure in hobbies and activities\nFatigue, lack of energy, or feeling slowed down\nDifficulty concentrating, remembering, or making decisions\nChanges in sleep or appetite\nPhysical aches or pains that do not have a clear physical cause\nThoughts of d…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nimh/health-publications-perinatal-depression",
+   "source_id": "nimh_health_publications_perinatal_depression",
+   "title": "Perinatal Depression - National Institute of Mental Health (NIMH)",
+   "organization": "National Institute of Mental Health (NIMH, NIH)",
+   "url": "https://www.nimh.nih.gov/health/publications/perinatal-depression",
+   "publication_date": null,
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (NIMH/NIH); cite NIMH as the source. Text only.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "depression"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Perinatal Depression",
+     "text": "Download PDF\nEn español\nPerinatal depression is a mood disorder that occurs during pregnancy and after childbirth. The symptoms can range from mild to severe. In rare cases, the symptoms are severe enough that a mother and her baby’s health and well-being may be at risk.\nPerinatal depression can be treated. Learn about the signs and symptoms, risk factors, treatments, and ways you or a loved one can get help."
+    },
+    {
+     "section": "What is perinatal depression?",
+     "text": "Perinatal depression includes depression that occurs during pregnancy (prenatal depression) and in the weeks and months after childbirth (postpartum depression). Most episodes of perinatal depression begin within 4−8 weeks after the baby is born. Pregnant and postpartum women with perinatal depression experience extreme sadness, anxiety, and fatigue that may make it difficult to carry out daily tasks, including carin…"
+    },
+    {
+     "section": "How is postpartum depression different from “baby blues”?",
+     "text": "“Baby blues” is a term used to describe mild and short-lasting mood changes and feelings of worry, unhappiness, and exhaustion that many women experience in the first 2 weeks after giving birth. Babies require around-the-clock care, so it’s normal for new mothers to feel tired or overwhelmed sometimes.\nMood changes and feelings of anxiety or unhappiness that are severe or last longer than 2 weeks after childbirth may…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nimh/health-publications-phobias-and-phobia-related-disorders",
+   "source_id": "nimh_health_publications_phobias_and_phobia_related_disorders",
+   "title": "Phobias and Phobia-Related Disorders - National Institute of Mental Health (NIMH)",
+   "organization": "National Institute of Mental Health (NIMH, NIH)",
+   "url": "https://www.nimh.nih.gov/health/publications/phobias-and-phobia-related-disorders",
+   "publication_date": null,
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (NIMH/NIH); cite NIMH as the source. Text only.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "anxiety"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "What is a phobia?",
+     "text": "A phobia is an intense fear of—or aversion to—a specific object or situation. While anxiety is natural under some circumstances, people with phobias feel fear that is out of proportion to the actual danger presented by the situation or object.\nPeople with a phobia may:\nHave an irrational or excessive worry about encountering the feared object or situation\nTake active steps to avoid the feared object or situation\nExpe…"
+    },
+    {
+     "section": "What causes phobia-related disorders?",
+     "text": "Research shows that genetic and environmental factors play a role in developing a specific phobia. Some risk factors include:\nExposure to a traumatic event involving a specific object or situation\nFeeling distressed or nervous in new situations in childhood\nA history of anxiety or other mental disorders in biological relatives"
+    },
+    {
+     "section": "How are phobia-related disorders treated?",
+     "text": "Psychotherapy is the primary treatment approach for phobias. Medications may help treat phobia symptoms in specific circumstances."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nimh/health-publications-so-stressed-out-fact-sheet",
+   "source_id": "nimh_health_publications_so_stressed_out_fact_sheet",
+   "title": "I’m So Stressed Out! Fact Sheet - National Institute of Mental Health (NIMH)",
+   "organization": "National Institute of Mental Health (NIMH, NIH)",
+   "url": "https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet",
+   "publication_date": null,
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (NIMH/NIH); cite NIMH as the source. Text only.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "anxiety"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "I’m So Stressed Out! Fact Sheet",
+     "text": "Download PDF\nEn español\nView the related infographic to share this information on social media.\nFeeling overwhelmed? Read this fact sheet to learn whether it’s stress or anxiety, and what you can do to cope."
+    },
+    {
+     "section": "Is it stress or anxiety?",
+     "text": "Life can be stressful—you may feel stressed about performance at school, traumatic events (such as a pandemic, a natural disaster, or an act of violence), or a life change. Everyone feels stress from time to time.\nWhat is stress? Stress is the physical or mental response to an external cause, such as having a lot of homework or having an illness. A stressor may be a one-time or short-term occurrence, or it can happen…"
+    },
+    {
+     "section": "Stress vs. Anxiety",
+     "text": "| Stress\n| Both Stress and Anxiety\n| Anxiety\n|\nGenerally is a response to an external cause, such as taking a big test or arguing with a friend.\nGoes away once the situation is resolved.\nCan be positive or negative. For example, it may inspire you to meet a deadline, or it may cause you to lose sleep.\n| Both stress and anxiety can affect your mind and body. You may experience symptoms such as:\nExcessive worry\nUneasin…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nimh/health-publications-social-anxiety-disorder-more-than-just-shyness",
+   "source_id": "nimh_health_publications_social_anxiety_disorder_more_than_just_shyness",
+   "title": "Social Anxiety Disorder: What You Need to Know - National Institute of Mental Health (NIMH)",
+   "organization": "National Institute of Mental Health (NIMH, NIH)",
+   "url": "https://www.nimh.nih.gov/health/publications/social-anxiety-disorder-more-than-just-shyness",
+   "publication_date": null,
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (NIMH/NIH); cite NIMH as the source. Text only.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "anxiety"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Social Anxiety Disorder: What You Need to Know",
+     "text": "En español"
+    },
+    {
+     "section": "What is social anxiety disorder?",
+     "text": "Social anxiety disorder is a common type of anxiety disorder. A person with social anxiety disorder feels symptoms of anxiety or fear in situations where they may be scrutinized, evaluated, or judged by others, such as speaking in public, meeting new people, dating, being on a job interview, answering a question in class, asking for help, or having to talk to a cashier in a store. Doing everyday things, such as eatin…"
+    },
+    {
+     "section": "What are the signs and symptoms of social anxiety disorder?",
+     "text": "When having to perform in front of or be around others, people with social anxiety disorder may:\nBlush, sweat, or tremble\nHave a rapid heart rate\nFeel their “mind going blank,” or feel sick to their stomach\nHave a rigid body posture or speak with an overly soft voice\nFind it difficult to make eye contact, be around people they don’t know, or talk to people in social situations, even when they want to\nFeel self-consci…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nimh/health-publications-understanding-psychosis",
+   "source_id": "nimh_health_publications_understanding_psychosis",
+   "title": "Understanding Psychosis - National Institute of Mental Health (NIMH)",
+   "organization": "National Institute of Mental Health (NIMH, NIH)",
+   "url": "https://www.nimh.nih.gov/health/publications/understanding-psychosis",
+   "publication_date": null,
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (NIMH/NIH); cite NIMH as the source. Text only.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "schizophrenia"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Understanding Psychosis",
+     "text": "Download PDF\nEn español"
+    },
+    {
+     "section": "What is psychosis?",
+     "text": "Psychosis refers to a collection of symptoms that affect the mind, where there has been some loss of contact with reality. During an episode of psychosis, a person’s thoughts and perceptions are disrupted and they may have difficulty recognizing what is real and what is not."
+    },
+    {
+     "section": "Who develops psychosis?",
+     "text": "It is difficult to know the number of people who experience psychosis. Studies estimate that between 15 and 100 people out of 100,000 develop psychosis each year.\nPsychosis often begins in young adulthood when a person is in their late teens to mid-20s. However, people can experience a psychotic episode at younger and older ages and as a part of many disorders and illnesses. For instance, older adults with neurologic…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nimh/health-statistics-any-anxiety-disorder",
+   "source_id": "nimh_health_statistics_any_anxiety_disorder",
+   "title": "Any Anxiety Disorder - National Institute of Mental Health (NIMH)",
+   "organization": "National Institute of Mental Health (NIMH, NIH)",
+   "url": "https://www.nimh.nih.gov/health/statistics/any-anxiety-disorder",
+   "publication_date": null,
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (NIMH/NIH); cite NIMH as the source. Text only.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "anxiety"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Definitions",
+     "text": "The wide variety of anxiety disorders differ by the objects or situations that induce them, but share features of excessive anxiety and related behavioral disturbances. Anxiety disorders can interfere with daily activities such as job performance, school work, and relationships.\nFor the data presented on this page, any anxiety disorders included panic disorder, generalized anxiety disorder, agoraphobia, specific phob…"
+    },
+    {
+     "section": "Prevalence of Any Anxiety Disorder Among Adults",
+     "text": "Based on diagnostic interview data from the National Comorbidity Study Replication (NCS-R), Figure 1 shows past year prevalence of any anxiety disorder among U.S. adults aged 18 or older.1\nAn estimated 19.1% of U.S. adults had any anxiety disorder in the past year.\nPast year prevalence of any anxiety disorder was higher for females (23.4%) than for males (14.3%).\nAn estimated 31.1% of U.S. adults experience any anxie…"
+    },
+    {
+     "section": "Figure 1",
+     "text": "Past Year Prevalence of Any Anxiety Disorder Among U.S Adults (2001-2003)\n| Demographic\n| Percent\n| Overall\n| 19.1\n| Sex\n| Female\n| 23.4\n| Male\n| 14.3\n| Age\n| 18-29\n| 22.3\n| 30-44\n| 22.7\n| 45-59\n| 20.6\n| 60+\n| 9.0"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nimh/health-statistics-bipolar-disorder",
+   "source_id": "nimh_health_statistics_bipolar_disorder",
+   "title": "Bipolar Disorder - National Institute of Mental Health (NIMH)",
+   "organization": "National Institute of Mental Health (NIMH, NIH)",
+   "url": "https://www.nimh.nih.gov/health/statistics/bipolar-disorder",
+   "publication_date": null,
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (NIMH/NIH); cite NIMH as the source. Text only.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "bipolar_disorder"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Definition",
+     "text": "Bipolar disorder, sometimes referred to as manic-depressive disorder, is characterized by dramatic shifts in mood, energy, and activity levels that affect a person’s ability to carry out day-to-day tasks. These shifts in mood and energy levels are more severe than the normal ups and downs that are experienced by everyone.\nAdditional information about bipolar disorder can be found on the NIMH Health Topics page on Bip…"
+    },
+    {
+     "section": "Prevalence of Bipolar Disorder Among Adults",
+     "text": "Based on diagnostic interview data from National Comorbidity Survey Replication (NCS-R), Figure 1 shows past year prevalence of bipolar disorder among U.S. adults aged 18 or older.1\nAn estimated 2.8% of U.S. adults had bipolar disorder in the past year.\nPast year prevalence of bipolar disorder among adults was similar for males (2.9%) and females (2.8%).\nAn estimated 4.4% of U.S. adults experience bipolar disorder at…"
+    },
+    {
+     "section": "Figure 1",
+     "text": "Past Year Prevalence of Bipolar Disorder Among U.S Adults (2001-2003)\n| Demographic\n| Percent\n| Overall\n| 2.8\n| Sex\n| Female\n| 2.8\n| Male\n| 2.9\n| Age\n| 18-29\n| 4.7\n| 30-44\n| 3.5\n| 45-59\n| 2.2\n| 60+\n| 0.7"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "nimh/health-statistics-major-depression",
+   "source_id": "nimh_health_statistics_major_depression",
+   "title": "Major Depression - National Institute of Mental Health (NIMH)",
+   "organization": "National Institute of Mental Health (NIMH, NIH)",
+   "url": "https://www.nimh.nih.gov/health/statistics/major-depression",
+   "publication_date": null,
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (NIMH/NIH); cite NIMH as the source. Text only.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "depression"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Definitions",
+     "text": "Major depression is one of the most common mental disorders in the United States. For some individuals, major depression can result in severe impairments that interfere with or limit one’s ability to carry out major life activities.\nAdditional information can be found on the NIMH Health Topics page on Depression.\nThe past year prevalence data presented here for major depressive episode are from the 2021 National Surv…"
+    },
+    {
+     "section": "Prevalence of Major Depressive Episode Among Adults",
+     "text": "Figure 1 shows the past year prevalence of major depressive episode among U.S. adults aged 18 or older in 2021.\nAn estimated 21.0 million adults in the United States had at least one major depressive episode. This number represented 8.3% of all U.S. adults.\nThe prevalence of major depressive episode was higher among adult females (10.3%) compared to males (6.2%).\nThe prevalence of adults with a major depressive episo…"
+    },
+    {
+     "section": "Figure 1",
+     "text": "Past Year Prevalence of Major Depressive Episode Among U.S. Adults (2021)\n| Demographic\n| Percent\n| Overall\n| 8.3\n| Sex\n| Female\n| 10.3\n| Male\n| 6.2\n| Age\n| 18-25\n| 18.6\n| 26-49\n| 9.3\n| 50+\n| 4.5\n| Race/Ethnicity\n| Hispanic or Latino*\n| 7.9\n| White\n| 8.9\n| Black or African American\n| 6.7\n| Asian\n| 4.8\n| AI/AN\n| 11.2\n| NH/OPI\n| 5.1\n| 2 or More\n| 13.9\n*Persons of Hispanic origin may be of any race; all other racial/eth…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc11489114",
+   "source_id": "pubmed_39430076",
+   "title": "Spectrum of hepatitis B and hepatitis C-related cancers in India",
+   "organization": "Ecancermedicalscience",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11489114/",
+   "publication_date": "2024",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "hepatitis_b_c"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Cancers among hepatitis B and C patients at Tata Memorial Hospital. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Introduction: Hepatitis-B virus infection contributes to 40%–50% of the Hepato-cellular carcinomas (HCC) in India, while hepatitis-C virus infection accounts for 12%–32% of cases. This study aimed at determining the patterns of cancers among patients with hepatitis B and C.\nMaterials and methods: This was a retrospective study of cancer patients with histologically proven diagnoses of cancer registered at Tata Memori…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Cancer is responsible for one out of every six fatalities worldwide, or about 10 million deaths. Cancer-causing infections such as human papillomavirus and hepatitis cause one-third of all cancer cases in low and lower-middle-income nations [ ].\nInfection with the hepatitis B Virus (HBV) predominantly damages the liver, posing a significant risk of mortality from cirrhosis and hepatocellular cancer. Around 296 millio…"
+    },
+    {
+     "section": "Methodology",
+     "text": "The current study was a retrospective study of cancer patients with histologically proven diagnosis of cancer registered at TMH in Mumbai from 2017 to 2018. After pre-test counseling, all cancer patients, both existing and new, presenting to TMH for diagnosis/treatment underwent screening for viral markers including hepatitis B surface antigen (HBsAg) and HCV. We specifically calculated the proportional incidence rat…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc11960366",
+   "source_id": "pubmed_40217394",
+   "title": "Prevalence and predictors of insomnia and its treatment-seeking among older adults in India",
+   "organization": "Journal of activity, sedentary and sleep behaviors",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11960366/",
+   "publication_date": "2024-02",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "insomnia",
+    "sleep_disorders"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Insomnia prevalence and treatment-seeking among older adults (LASI wave 1, n=31,464). Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Insomnia is a serious health problem among older adults and, if untreated, is linked to a high morbidity rate and decreased quality of life. There is limited empirical evidence on Insomnia and its treatment-seeking exclusively among older adults (60 plus years) using representative data in India. This study assesses the prevalence and predictors of Insomnia and its treatment-seeking among older adults.\nMe…"
+    },
+    {
+     "section": "Background",
+     "text": "Sleep disorders affect a considerable population worldwide [ , ]. One significant component of sleep disorders is insomnia [ , ], which makes it difficult for people to fall and stay asleep. The International Classification of Sleep Disorders defines chronic insomnia as trouble falling asleep or staying asleep at least three times per week for three months despite having access to appropriate sleep opportunities [ ].…"
+    },
+    {
+     "section": "Methods / Data",
+     "text": "The present study used data from Wave 1 of the nationally-representative Longitudinal Ageing Study in India (LASI) study conducted from 2017 to 18. A total of 72,250 older adults aged 45 + years and their spouses (irrespective of age) across India’s states and Union Territories (UTs) were surveyed. The LASI provides in-depth information on aging, economic aspects, social relationships, social support, family and life…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc12712443",
+   "source_id": "pubmed_41426748",
+   "title": "Clinical Spectrum, Etiology, and Complications of Liver Cirrhosis at a Tertiary Care Center in Western India: An Observational Clinic-Based Cohort Study",
+   "organization": "Cureus",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12712443/",
+   "publication_date": "2025-11",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "cirrhosis"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Clinical spectrum, causes and complications of cirrhosis at a tertiary centre in western India. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Liver cirrhosis, a major global health burden, often presents at a decompensated stage. This study aimed to describe the clinical profile, etiology, and complications of liver cirrhosis at a tertiary care center in Western India, with a focus on identifying treatable causes. Methods: This observational cohort study was conducted at the Department of Medicine, Gujarat Medical Education and Research Society…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Chronic liver disease represents a formidable and escalating challenge to global public health, transcending boundaries of age, gender, and geography to impose a substantial burden on healthcare systems worldwide. Cirrhosis, the irreversible end-stage sequel of progressive liver injury, is defined by the pathological triad of hepatic fibrosis, widespread architectural distortion, and the formation of regenerative nod…"
+    },
+    {
+     "section": "Materials and methods",
+     "text": "Study design and reporting\nThis observational cohort study was conducted at the Department of Medicine, Gujarat Medical Education and Research Society (GMERS) Medical College and Hospital, Sola, Ahmedabad, from June 1, 2022, to May 31, 2024. The design incorporated a baseline cross-sectional analysis of patient profiles, followed by a prospective one-year follow-up to monitor complications. In accordance with the Str…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc13282634",
+   "source_id": "pubmed_42326307",
+   "title": "Assessment of Depression, Anxiety, and Quality of Life in Patients With Psoriasis Using the Dermatology Life Quality Index (DLQI) and Depression Anxiety Stress Scale-21 (DASS-21): A Cross-Sectional Study From Southern India",
+   "organization": "Cureus",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13282634/",
+   "publication_date": "2026-05",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "psoriasis"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Depression, anxiety and quality of life in psoriasis at a South Indian teaching hospital. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Introduction Psoriasis is a chronic inflammatory skin disorder associated with significant psychosocial morbidity. Despite its visible nature and impact on daily functioning, data from India on the prevalence of depression and anxiety in psoriasis patients remains limited. This study aimed to evaluate psychological morbidity and its relationship with disease severity and quality of life (QoL) in patients with psorias…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Psoriasis is a chronic inflammatory disease of the skin characterized by scaly plaques over the body. In some cases, it can also involve the small joints and lead to significant disability. The severity of psoriasis varies over time, and patients often require multiple treatment modalities or prolonged therapy before achieving acceptable control. For many patients, the dermatologist is the first - and sometimes the o…"
+    },
+    {
+     "section": "Materials and methods",
+     "text": "Study design and ethical considerations\nThis was a cross-sectional study conducted among adult patients with psoriasis attending the outpatient department of dermatology at Belagavi Institute of Medical Sciences, Belagavi, India. Patients were also included if they were referred from the outpatient department of psychiatry. The study was carried out over a period of 18 months, from February 2021 to August 2022. Ethic…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc13347897",
+   "source_id": "pubmed_42428223",
+   "title": "Unveiling the Clinical and Biochemical Impact of Vitamin D Deficiency in Indian Rheumatoid Arthritis Patients: A Cross-Sectional Analysis",
+   "organization": "Cureus",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13347897/",
+   "publication_date": "2026-06",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "rheumatoid_arthritis"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Vitamin D deficiency and disease activity in Indian rheumatoid arthritis patients. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background Rheumatoid arthritis (RA) is a chronic autoimmune disease characterized by persistent synovial inflammation, joint destruction, and systemic complications. Despite therapeutic advances, disease activity remains variable, and modifiable factors influencing severity are under investigation. Vitamin D, beyond its role in bone metabolism, exerts immunomodulatory effects and may influence RA pathogenesis. Howev…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Rheumatoid arthritis (RA) is a chronic autoimmune disorder characterized by symmetrical polyarthritis, leading to progressive joint damage, disability, and reduced quality of life. The global prevalence of RA ranges between 0.5% and 1.0%. Autoimmune targeting of self‐antigens within synovium, cartilage, and bone underlies the majority of joint injury and functional impairment. Despite advances in disease‐modifying th…"
+    },
+    {
+     "section": "Materials and methods",
+     "text": "This prospective, cross‐sectional observational study included 50 newly diagnosed RA patients who fulfilled the 2010 classification criteria of the European League Against Rheumatism (EULAR) and the American College of Rheumatology (ACR). The study was conducted between January 2020 and July 2021 at the Vydehi Institute of Medical Sciences and Research Centre, Bengaluru, India. The institutional ethics committee appr…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc3875923",
+   "source_id": "pubmed_24288026",
+   "title": "Problems and challenges to adaptation of gluten free diet by Indian patients with celiac disease",
+   "organization": "Nutrients",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3875923/",
+   "publication_date": "2013-11",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "celiac_disease"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Problems Indian patients face in adapting to a gluten-free diet. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [
+    "8. Measures to Break the Barriers to GFD / 8.3. Celiac Disease Support Groups"
+   ],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Celiac disease is emerging in India and has become a public health problem. Almost 6–8 million Indians are estimated to have celiac disease. While there is a large pool of patients with celiac disease in India, until now, only a fraction of them have been diagnosed. With increasing awareness about celiac disease amongst health care providers and the general population, a massive increase in the number of patients wit…"
+    },
+    {
+     "section": "1. Introduction",
+     "text": "Celiac disease (CeD) is an immune-mediated enteropathy caused by exposure to gluten in genetically susceptible individuals [ , ]. Once thought to be a rare disease and believed to occur only in Western Europe, CeD is now a global disease and affects almost 0.6%–1% of the world’s population [ , ]. After Europe, America (both North and South), and the Middle East, it is now emerging in the East, including many Asian co…"
+    },
+    {
+     "section": "2. Emergence of CeD in India",
+     "text": "An increase in number of patients with CeD has been observed from many centers in India including ours [ , ]. Furthermore, two community based prevalence studies have been reported, both from the Northern part of India. In the first report from Ludhiana (Punjab), a questionnaire based survey of 4347 school children (3–17 years), Sood et al. [ ] reported prevalence of CeD to be 1 in 310. In another community-based stu…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc5870434",
+   "source_id": "pubmed_29868209",
+   "title": "Changing phenotype and disease behaviour of chronic pancreatitis in India: evidence for gene-environment interactions",
+   "organization": "Global health, epidemiology and genomics",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5870434/",
+   "publication_date": "2016",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "chronic_pancreatitis"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Changing phenotype of chronic (tropical) pancreatitis in India. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: The idiopathic variety of chronic pancreatitis (CP) in India particularly in Kerala state was earlier called ‘tropical pancreatitis’ with peculiar features: early age of onset, severe malnutrition, diabetes and poor prognosis. A change in disease phenotype and behaviour has been observed recently.\nObjective: To review the changing profile of CP in India and examine its relationship with environmental infl…"
+    },
+    {
+     "section": null,
+     "text": "One infection-one disease (e.g. tuberculosis, HIV) or one gene-one disease (e.g. cystic fibrosis, haemophilia) hypothesis in disease pathogenesis applies aptly to many conditions but most metabolic diseases such as diabetes and hypertension have complex pathophysiological basis with close interaction between environmental and genetic factors. Chronic pancreatitis (CP) is a disease that occurs due to a variety of caus…"
+    },
+    {
+     "section": "What is chronic pancreatitis?",
+     "text": "Pancreas is unique in the sense that it comprises two diverse yet intertwined cell types i.e. exocrine and endocrine. Acute pancreatitis is acute inflammation of the pancreas presenting clinically as acute abdominal pain and causing significant local and systemic complications [ ]. The most common causes of acute pancreatitis are gallstones and alcohol abuse. If the cause of acute pancreatitis persists, it may lead t…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc8264419",
+   "source_id": "pubmed_34248694",
+   "title": "Cardiovascular Diseases and Schizophrenia in India: Evidence, Gaps, and Way Forward",
+   "organization": "Frontiers in psychiatry",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8264419/",
+   "publication_date": "2021",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "bipolar_disorder",
+    "schizophrenia"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Cardiovascular disease among people with schizophrenia in India: evidence and gaps. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: The importance of physical health among persons with schizophrenia is well-established. Studies from developed and developing countries indicated a strong association between cardiovascular diseases and schizophrenia, while evidence from India is scattered and in its infancy. Hence, the aims of the study were to collate available studies from India on cardiovascular diseases among persons with schizophren…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Cardiovascular diseases (CVD) are the leading cause of morbidity and mortality in India ( ). Serious mental disorders (SMD), comprising of schizophrenia spectrum disorders and bipolar disorders, also contribute as major causes of morbidity worldwide ( ) and in India ( ). Among the serious mental disorders, CVD morbidity and mortality is more pronounced among schizophrenia spectrum disorders. In the National Mental He…"
+    },
+    {
+     "section": "Materials and Methods / Search Strategy",
+     "text": "We conducted a scoping review for published articles, up to October 2020. The electronic databases used were PubMed and Google Scholar, using Medical Subject Headings (MESH) terms in combinations: schizophrenia OR psychosis AND “cardiovascular disease” OR “metabolic syndrome” OR diabetes OR hypertension AND India OR Indian, to identify the relevant research publications. Cross references from the articles were retrie…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc9270079",
+   "source_id": "pubmed_35812543",
+   "title": "Systemic Lupus Erythematosus in India: A Clinico-Serological Correlation",
+   "organization": "Cureus",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9270079/",
+   "publication_date": "2022-06",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "lupus"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Skin, systemic and serological features of systemic lupus erythematosus in 40 Indian patients. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background and objectives Systemic lupus erythematosus (SLE) is a chronic multisystem disorder exhibiting a wide spectrum of clinical and immunological abnormalities. Skin is the second most affected organ; lesions may precede systemic manifestations and foretell systemic involvement. Correlation between systemic manifestations and immunological profile is known but the interplay between antibodies and cutaneous find…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Systemic lupus erythematosus (SLE) is a chronic multisystem autoimmune disorder that exhibits a wide spectrum of clinical and immunological abnormalities ranging from localized cutaneous involvement to life-threatening systemic involvement [ , ].\nThe heterogeneity of SLE manifestations is due to an interplay of genetic, environmental, and hormonal influences [ ]. The role of environmental influence is indicated by di…"
+    },
+    {
+     "section": "Materials and methods",
+     "text": "Approval was taken from the Dr. D.Y. Patil Medical College, Hospital & Research Centre Institutional Ethics Sub-committee, Pune, India (Research Protocol No. I.E.S.C./FP/2018/40), and written informed consent was obtained from the patients. Male and female patients of SLE between 15-60 years of age, both treated and untreated cases, attending the Dermatology outpatient department of Dr. D.Y. Patil Medical College, Ho…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "who/fact-sheet/depression",
    "source_id": "who_factsheet_depression",
    "title": "Depressive disorder (depression) (summary of WHO fact sheet)",
@@ -2967,14 +4021,14 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 72,
+ "source_count": 97,
  "emergency_relevant_sources": 0,
  "geographies": [
   "global",
   "india",
   "united_states"
  ],
- "india_specific_sources": 6,
+ "india_specific_sources": 15,
  "conditions": [
   "fatty_liver_disease",
   "cirrhosis",
@@ -3031,7 +4085,6 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "physical_activity",
@@ -3201,7 +4254,6 @@
    "genetics_family_history",
    "global_guidance",
    "health_equity",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",
@@ -3216,7 +4268,6 @@
    "research_clinical_trials",
    "risk_assessment_tools",
    "screening",
-   "self_management",
    "sex_specific",
    "sleep_stress",
    "summary_key_points",
@@ -3235,8 +4286,6 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
-   "medicines_information",
    "monitoring_follow_up",
    "older_adults",
    "physical_activity",
@@ -3273,7 +4322,6 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",
@@ -3309,7 +4357,6 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "older_adults",
    "physical_activity",
    "pregnancy",
@@ -3335,10 +4382,8 @@
    "cost_access",
    "diet_nutrition",
    "emergency_warning_signs",
-   "epidemiology",
    "genetics_family_history",
    "health_equity",
-   "medicines_information",
    "monitoring_follow_up",
    "older_adults",
    "physical_activity",
@@ -3347,11 +4392,8 @@
    "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
-   "risk_factors",
    "self_management",
-   "sex_specific",
    "sleep_stress",
    "summary_key_points",
    "tests_investigations",
@@ -3360,18 +4402,14 @@
    "when_to_see_provider"
   ],
   "anxiety": [
-   "causes",
-   "children_adolescents",
    "complications",
    "cost_access",
    "diet_nutrition",
    "emergency_warning_signs",
-   "epidemiology",
    "genetics_family_history",
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "medicines_information",
    "monitoring_follow_up",
    "older_adults",
    "physical_activity",
@@ -3380,13 +4418,9 @@
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
-   "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "screening",
-   "self_management",
    "sex_specific",
-   "sleep_stress",
    "summary_key_points",
    "tests_investigations",
    "tobacco_alcohol",
@@ -3398,14 +4432,11 @@
    "cost_access",
    "diet_nutrition",
    "emergency_warning_signs",
-   "epidemiology",
    "genetics_family_history",
    "global_guidance",
    "health_equity",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
-   "older_adults",
    "physical_activity",
    "pregnancy",
    "prevention",
@@ -3427,39 +4458,31 @@
   "hepatitis_b_c": [
    "children_adolescents",
    "emergency_warning_signs",
-   "epidemiology",
    "genetics_family_history",
    "global_guidance",
    "health_equity",
-   "india_specific_evidence",
    "monitoring_follow_up",
    "older_adults",
    "physical_activity",
-   "pregnancy",
    "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
-   "recovery_rehabilitation",
    "related_conditions",
    "risk_assessment_tools",
    "self_management",
-   "sex_specific",
    "sleep_stress",
    "summary_key_points",
    "tobacco_alcohol",
    "types_classification",
-   "weight",
-   "when_to_see_provider"
+   "weight"
   ],
   "pancreatitis": [
    "children_adolescents",
    "complications",
    "cost_access",
    "emergency_warning_signs",
-   "genetics_family_history",
    "global_guidance",
    "health_equity",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "physical_activity",
@@ -3469,7 +4492,6 @@
    "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "screening",
    "self_management",
@@ -3507,7 +4529,6 @@
    "research_clinical_trials",
    "risk_assessment_tools",
    "screening",
-   "self_management",
    "sex_specific",
    "sleep_stress",
    "summary_key_points",
@@ -3518,19 +4539,13 @@
    "when_to_see_provider"
   ],
   "serious_mental_illness": [
-   "causes",
-   "children_adolescents",
    "complications",
    "cost_access",
    "diet_nutrition",
    "emergency_warning_signs",
-   "epidemiology",
-   "genetics_family_history",
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
-   "medicines_information",
    "monitoring_follow_up",
    "older_adults",
    "physical_activity",
@@ -3541,7 +4556,6 @@
    "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "risk_factors",
    "screening",

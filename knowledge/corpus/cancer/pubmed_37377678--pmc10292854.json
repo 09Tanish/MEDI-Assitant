@@ -1,0 +1,83 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "pmc/pmc10292854",
+  "extra": {
+   "content_kind": "open_access_full_text",
+   "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10292854.1/PMC10292854.1.xml",
+   "flagged_sections": [],
+   "geography": [
+    "india"
+   ],
+   "population": [
+    "adults"
+   ],
+   "retrieval_date": "2026-12-20",
+   "source_id": "pubmed_37377678",
+   "source_sha256": "5a5065fb71e755e9cf2aff372483c30407e8b3ab964fe2b5c9b61d6e5ea603a3",
+   "topics": [
+    "thyroid_cancer"
+   ]
+  },
+  "guideline_version": null,
+  "license": "CC BY (PMC Open Access)",
+  "organization": "Ecancermedicalscience",
+  "publication_date": "2023",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10292854/",
+  "title": "Proportion of papillary thyroid microcarcinoma in Kerala, India, over a decade: a retrospective cohort study"
+ },
+ "sections": [
+  {
+   "heading": "Abstract",
+   "text": "Background: Overdiagnosis is a phenomenon where an indolent cancer is diagnosed that otherwise would not have caused harm to the patient during their lifetime. The rising incidence of papillary thyroid cancer (PTC) in various regions of the world is attributed to overdiagnosis. In such regions, the rates of papillary thyroid microcarcinoma (PTMC) are also rising. We aimed to study whether a similar pattern of rising PTMC is found in Kerala, a state in India, where there has been a doubling of thyroid cancer incidence over a decade.\nMethods: We conducted a retrospective cohort study in two large government medical colleges, which are tertiary referral facilities in the state of Kerala. We collected data on the PTC diagnosis in Kozhikode and Thrissur Government Medical colleges from 2010 to 2020. We analysed our data by age, gender and tumor size.\nResults: The incidence of PTC at Kozhikode and Thrissur Government Medical colleges nearly doubled from 2010 to 2020. The overall proportion of PTMC in these specimens was 18.9%. The proportion of PTMC only marginally increased from 14.7 to 17.9 during the period. Of the total incidence of microcarcinomas, 64% were reported in individuals less than 45 years of age.\nConclusion: The rise in the number of PTCs diagnosed in the government-run public healthcare centres in Kerala state in India is unlikely to be due to overdiagnosis since there was no disproportionate rise in rates of PTMCs. The patients that these hospitals cater to may be less likely to show healthcare-seeking behavior or ease of healthcare access which is closely associated with the problem of overdiagnosis."
+  },
+  {
+   "heading": "Introduction",
+   "text": "Thyroid cancer (TC) is the most prevalent endocrine malignancy accounting for 3.3% of all the neoplasms reported worldwide in the year 2018 [ ]. Papillary thyroid cancers (PTC) account for >90% of TCs, followed by follicular thyroid carcinoma (4.5%) and Hurthle cell carcinomas (1.8%). In recent decades there has been a dramatic surge in the incidence of PTC all over the world. By 2030, it will be the fourth most prevalent cancer globally [ ].\nOverdiagnosis is defined as the detection of either non-progressive cancers or very slow-growing cancers such that individuals die from something else before the cancer ever causes symptoms. The rise in TC diagnosis limited to early-stage indolent variety coupled with a stable mortality rate suggests an overdiagnosis of this malignancy. The rising incidence of PTC in various regions of the world is attributed to overdiagnosis. In such regions, the rates of papillary thyroid microcarcinoma (PTMC) are also rising. PTMC is a subtype of papillary thyroid tumor defined as ≤10 mm in diameter. PTMC is classified as non-incidental or incidental. Incidental PTMC is commonly diagnosed on histopathological examination following thyroid surgery for benign thyroid disease. However, some nodules ≥10 mm may also be diagnosed incidentally as they may be unpalpable depending on their location, lack of symptoms or patient factors like size or girth of neck. Non-incidental PTMC is usually diagnosed based on fine-needle aspiration biopsy and local or distant metastasis. The cancer-specific survival rate of micropapillary TC is about 100% as observed from studies [ – ].\nIndia has one of the lowest average TC incidence rates in the world. However, the state of Kerala has an age-adjusted TC incidence rate of 13.3, ranking it eighth among the most affected regions of the world [ ]. The state of Kerala has an outstanding profile in educational and health care standards compared with the other states of India and is on par with some of the high-income countries [ – ]. We aimed to study whether a similar pattern of rising PTMC is found in Kerala, like in other affluent regions of the world where the rising TC incidence is due to overdiagnosis."
+  },
+  {
+   "heading": "Materials and methods",
+   "text": "We conducted a retrospective cohort study in two large government medical colleges in Kerala – Kozhikode and Thrissur. These institutions are considered tertiary referral facilities in the public sector. We included patients who were diagnosed with PTC between January 2010 and December 2020. All patients must have undergone a type of thyroid surgery. Institutional ethics approvals were obtained from both medical colleges.\nData on patient demographics and histopathological features of PTC were collected from medical records. Data were then analysed to determine the proportion of PTMC among the PTCs diagnosed during the study period. We analysed our results by categories of age at diagnosis, gender and size of the tumor."
+  },
+  {
+   "heading": "Materials and methods / Statistical analysis",
+   "text": "Descriptive analysis was used for summary statistical analyses. Data on patient demographics and clinicopathological features were reported as absolute numbers and as well as percentages."
+  },
+  {
+   "heading": "Results",
+   "text": "1,805 patients with PTCs were diagnosed during the study period (1,422 females and 383 males). The incidence of PTMC was 18.9%."
+  },
+  {
+   "heading": "Results / Proportion of PTMC in different age groups",
+   "text": "When analysed by 10-year age groups, most of the patients with PTC were in the age group of 36–45 (27.1%) (Figure 1). However, the highest proportion of PTMC (23.2%) was noted in the age group of 46–55. 63.9% were reported in individuals less than 45 years of age."
+  },
+  {
+   "heading": "Results / Proportion of PTMC in males compared to females",
+   "text": "The incidence of PTMC in men (16.9%) was slightly lower than in women (19.4%) (Figure 2). Also, while the peak incidence age group in men corresponded to that seen overall (46–55 years); among women, the peak incidence of PTMC was found to be in a younger age group of 26–35."
+  },
+  {
+   "heading": "Results / Size of the tumor",
+   "text": "The highest proportion of PTCs was in the category of 11–20 mm (24.13%) followed by 21–30 mm (22.76%) and ≤10 mm (20.37%) (Figure 3). Excluding those tumors where size was not mentioned, the incidence of PTMC was 18.9% in this study cohort. 45% of all PTC in the study was below palpable size (2 cm)."
+  },
+  {
+   "heading": "Results / Numbers of PTMCs and PTCs and their proportion throughout the study",
+   "text": "The number of PTCs decreased slightly from 116 in 2010 to 93 in 2012 but then rose sharply to 174 in 2012. The number of PTCs then gradually rose to 217 over the next 7 years (Figure 4). However, in 2020, far fewer PTCs were diagnosed, likely due to COVID19. The number of PTCs showed a moderate upward trend over the decade (Figure 4). On the other hand, the number of PTMCs saw wide fluctuations with minimal absolute change during the period of the study. Consequently, the proportion of PTMCs demonstrated a moderate downward trend during the study period (Figure 5)."
+  },
+  {
+   "heading": "Discussion",
+   "text": "Previous studies [ , ] suggested the following points as supporting TC overdiagnosis: (i) substantial increase in incidence but with a large variability among and within countries; (ii) the mortality trends remained stable; (iii) the increase involved mostly small papillary subtypes; (iv) young or middle-age adults mostly affected. The variability of incidence of TC in the different states combined with stable mortality rates has well been demonstrated in other similar studies done in the region [ , ]. In this study, we aimed to find out whether the increase in the diagnosis of PTC was closely associated with a rise in PTMCs.\nAlthough we found a significant rise in the incidence of PTCs, we did not find a proportionate rise in PTMCs in the centres. Mathai et al [ ] performed a study to assess the rising trend of papillary microcarcinomas in a single institution in the Thiruvananthapuram district of Kerala on a population very similar to ours, albeit in a private healthcare setting. They found the frequency of microcarcinomas in their studies to be 20.9% which was very similar to the 18.9% seen in our study. Other studies by Lam et al [ ], Kaliszewski et al [ ] and Girardi et al [ ] found higher frequencies of microcarcinomas at 27.8%, 39.7% and 42.1%, respectively. However, John et al [ ] and Gürleyik et al [ ] observed a lower incidence of 7.2% and 9.4% in their studies of thyroidectomy specimens.\nIn their study, Mathai et al [ ] observed an increase in PTC incidence accompanied by a significant increase in the frequency of microcarcinomas (they do not provide the data to support their assertion). Kaliszweski et al [ ] and Jung et al [ ] also reported a significant increase in the proportion of PTMC over the years. Abboud et al [ ] found that the frequency of microcarcinomas remained stable for 11 years and that the increase in PTC was independent of microcarcinomas. Vlassopoulou et al [ ] in a 30-year study also observed a stable frequency of microcarcinoma.\nInterestingly, while the absolute numbers of both PTC and PTMC decreased in 2020, presumably due to the effects of the COVID-19 pandemic, the proportion of PTMCs remained similar to that of the previous years. If overdiagnosis played a role in the rise in PTC numbers in our study, there would have been a disproportionate fall in the number of PTMCs diagnosed compared to the PTCs, especially during COVID19, where a lot of avoidable medical and surgical procedures were delayed.\nOur findings deviate from the generally accepted ideas of overdiagnosis as it related to PTMCs – in regions with overdiagnosis, an increasing incidence of PTMC could also be observed. But, on further thought, it does support the hypothesis that the increase in the incidence of PTCs in Kerala state in India is from the phenomenon of overdiagnosis. Our study revealed a higher proportion of patients in the 11–20 mm and 21–30 mm size categories compared to tumors less than 10 mm perhaps as a result of the introduction of ultrasonographic guidelines in the last decade and their implementation for the management of thyroid nodules. A study conducted among Japanese patients also recommends close observation for PTMCs unless it shows features of tumor progression [ ]. The rising incidence of TC has been strongly linked to increased access to a standard health care system with national screening programs for the public and in regions with higher literacy and socioeconomic levels [ , – ]. PTC overdiagnosis arises from greater health-seeking behavior and easier access to healthcare. Our study population does not fit such a group of individuals – our data arose from two large government-run hospitals in Kerala which serve the relatively lower socioeconomic strata of the population. These state-run institutions are bound by economic and manpower constraints, thereby maximum utilisation of limited resources is prioritised. This supports the notion that overdiagnosis is a phenomenon in affluent societies with greater access and utilisation of healthcare.\nTherefore, a similar study in large private centres may be needed to test our hypothesis. But it also brings up the issue of the significant increase in the incidence of PTCs over a decade. If there is no health-seeking behavior or ease of healthcare access, without a proportional rise in PTMCs, why did PTC rates increase substantially over time? Such contradictory findings just point to the fact that the high incidence of TC may not all be because of overdiagnosis, and further research into various risk factors is emergently needed. A large prospective multicentre cohort study is also an urgent area of unmet need in Kerala.\nOur study has a few limitations. First, we do not have data on patients being treated in non-governmental institutions in Kerala. Second, a detailed analysis of the histopathological samples was not available. This might have helped to rule out possible chances of misdiagnosis. Third, being a retrospective study, the lymph node status of our patients could not be analysed. And finally, we do not have the mortality data for our study population."
+  },
+  {
+   "heading": "Conclusion",
+   "text": "The rise in the number of PTCs diagnosed in the centers under study from 2010 to 2020 is unlikely to be due to overdiagnosis. Although the state of Kerala experiences an overdiagnosis of TCs, it may not be as prevalent in government-run hospitals like the ones in our study that are economically constrained. The patients that our hospitals cater to may be less likely to show healthcare-seeking behavior which is a prerequisite to the problem of overdiagnosis. This supports the notion that overdiagnosis is a phenomenon in affluent societies. A similar study, conducted on people of diverse backgrounds using both public and private healthcare services would be helpful to understand the plausibility of overdiagnosis causing the profound rise in the incidence of TC in Kerala."
+  },
+  {
+   "heading": "Conflicts of interest",
+   "text": "The authors declare no conflict of interest."
+  },
+  {
+   "heading": "Funding",
+   "text": "This research received no external funding."
+  }
+ ]
+}

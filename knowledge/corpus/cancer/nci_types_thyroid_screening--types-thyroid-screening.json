@@ -1,0 +1,43 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "nci/types-thyroid-screening",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.cancer.gov/types/thyroid/screening",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-20",
+   "source_id": "nci_types_thyroid_screening",
+   "source_sha256": "9ab4581ac34495487c00f42ee8450b1d6e2ca2cd85aacda7c4a0f861d9a8fe3a",
+   "topics": [
+    "thyroid_cancer"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+  "organization": "National Cancer Institute (NIH)",
+  "publication_date": "2025-05-13",
+  "source_url": "https://www.cancer.gov/types/thyroid/screening",
+  "title": "Screening"
+ },
+ "sections": [
+  {
+   "heading": "Thyroid Cancer Screening",
+   "text": "There is no standard or routine screening test used for early detection of thyroid cancer. Thyroid cancer that does not cause symptoms may be found during:\na routine physical exam when the doctor checks a person's neck for lumps (nodules) or swelling in the neck, voice box, and lymph nodes, or anything else that seems unusual\na surgery that is done for another condition\nan ultrasound that is done for another condition\nLearn more about screening for cancer at Cancer Screening Overview."
+  },
+  {
+   "heading": "Screening clinical trials",
+   "text": "Scientists study screening tests to find those with the fewest harms and most benefits. Cancer screening trials also are meant to show whether early detection (finding cancer before it causes symptoms) helps a person live longer or decreases a person's chance of dying from the disease. For some types of cancer, the chance of recovery is better if the disease is found and treated at an early stage.\nInformation about clinical trials supported by NCI can be found on NCI’s clinical trials search webpage. Clinical trials supported by other organizations can be found on the ClinicalTrials.gov website."
+  },
+  {
+   "heading": "Risks of Thyroid Cancer Screening",
+   "text": "Decisions about screening tests can be difficult. Not all screening tests are helpful, and most have risks. Before having any screening test, you may want to discuss the test with your doctor. It is important to know the risks of the test and whether it has been proven to reduce the risk of dying from cancer.\nThe risks of thyroid cancer screening include:\nFinding thyroid cancer that may never cause symptoms or become life threatening.\nWhen a screening test result leads to the diagnosis and treatment of a disease that may never have caused symptoms or become life-threatening, it is called overdiagnosis. Diagnostic tests (such as a fine-needle aspiration biopsy) and cancer treatments (such as surgery and radioactive iodine therapy) can have serious risks, including physical and emotional problems.\nFalse-negative test results can occur.\nScreening test results may appear to be normal even though thyroid cancer is present. A person who receives a false-negative test result (one that shows there is no cancer when there really is) may delay seeking medical care even if there are symptoms.\nFalse-positive test results can occur.\nScreening test results may appear to be abnormal even though no cancer is present. A false-positive test result (one that shows there is cancer when there really isn't) can cause anxiety and is usually followed by more tests and procedures (such as a fine-needle aspiration biopsy), which also have risks."
+  }
+ ]
+}

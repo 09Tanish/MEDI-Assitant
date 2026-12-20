@@ -1,0 +1,649 @@
+{
+ "version": "1",
+ "frozen_on": "2026-12-20",
+ "seed": 1803,
+ "_about": "Part B asks whether content acquired in Phase 18C can be reached by retrieval and answered. For a seeded random sample of Phase 18C public pages (CDC, NCI, NIDDK; the Indian research articles are excluded because they are clinician-facing), it picks one section whose heading matches a coverage dimension and writes a templated question about that condition and dimension. The page is the labelled supporting evidence. Limitations (reported with the results): the questions are templated, not written by users; the label is the page the question was generated from (other pages may answer it equally well); and the same engineer wrote the generator and the Phase 18C changes. It measures reachability of new content, not clinical accuracy.",
+ "sha256": "62e110519d552afcabb274b2ada5d38beaa6b92217fc14e29a634aeff6a0e3a1",
+ "items": [
+  {
+   "id": "p18c-b-00",
+   "question": "Is physical activity helpful for sickle cell disease and thalassaemia?",
+   "category": "nutrition",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "haemoglobinopathies",
+   "dimension": "physical_activity",
+   "supporting_evidence": [
+    {
+     "doc_key": "cdc/thalassemia-living-with"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-01",
+   "question": "How can people live well with ovarian cancer?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "ovarian_cancer",
+   "dimension": "self_management",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-ovarian-survival"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-02",
+   "question": "Who is at higher risk of thyroid cancer?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "thyroid_cancer",
+   "dimension": "risk_factors",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-thyroid-childhood"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-03",
+   "question": "How is ovarian cancer treated?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "ovarian_cancer",
+   "dimension": "treatment_overview",
+   "supporting_evidence": [
+    {
+     "doc_key": "cdc/ovarian-cancer-treatment"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-04",
+   "question": "What is epilepsy?",
+   "category": "neurological",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "epilepsy",
+   "dimension": "definition",
+   "supporting_evidence": [
+    {
+     "doc_key": "cdc/epilepsy-mew-network"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-05",
+   "question": "How common is viral hepatitis b and c?",
+   "category": "liver_health",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "hepatitis_b_c",
+   "dimension": "epidemiology",
+   "supporting_evidence": [
+    {
+     "doc_key": "cdc/hepatitis-c-about"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-06",
+   "question": "How is uterine cancer treated?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "uterine_cancer",
+   "dimension": "treatment_overview",
+   "supporting_evidence": [
+    {
+     "doc_key": "cdc/uterine-cancer-treatment"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-07",
+   "question": "How is cervical cancer treated?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "cervical_cancer",
+   "dimension": "treatment_overview",
+   "supporting_evidence": [
+    {
+     "doc_key": "cdc/cervical-cancer-treatment"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-08",
+   "question": "Which tests are used for oesophageal cancer?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "esophageal_cancer",
+   "dimension": "tests_investigations",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-esophageal-screening"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-09",
+   "question": "What are the types of aortic aneurysm and aortic disease?",
+   "category": "cardiovascular",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "aortic_disease",
+   "dimension": "types_classification",
+   "supporting_evidence": [
+    {
+     "doc_key": "cdc/heart-disease-about-aortic-aneurysm"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-10",
+   "question": "What is the outlook for people with stomach cancer?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "stomach_cancer",
+   "dimension": "prognosis_outlook",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-stomach-survival"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-11",
+   "question": "What is bipolar disorder and schizophrenia?",
+   "category": "mental_health",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "serious_mental_illness",
+   "dimension": "definition",
+   "supporting_evidence": [
+    {
+     "doc_key": "nimh/health-statistics-bipolar-disorder"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-12",
+   "question": "What are the types of sickle cell disease and thalassaemia?",
+   "category": "nutrition",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "haemoglobinopathies",
+   "dimension": "types_classification",
+   "supporting_evidence": [
+    {
+     "doc_key": "cdc/thalassemia-about"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-13",
+   "question": "How is stomach cancer treated?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "stomach_cancer",
+   "dimension": "treatment_overview",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-stomach-coping"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-14",
+   "question": "What complications can venous thromboembolism (dvt and pulmonary embolism) cause?",
+   "category": "cardiovascular",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "venous_thromboembolism",
+   "dimension": "complications",
+   "supporting_evidence": [
+    {
+     "doc_key": "cdc/blood-clots-data-research-facts-stats"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-15",
+   "question": "How common is cervical cancer?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "cervical_cancer",
+   "dimension": "epidemiology",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-cervical-survival"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-16",
+   "question": "How is pancreatic cancer diagnosed?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "pancreatic_cancer",
+   "dimension": "diagnosis",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-pancreatic-diagnosis"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-17",
+   "question": "What are the symptoms of bladder cancer?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "bladder_cancer",
+   "dimension": "symptoms",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-bladder-symptoms"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-18",
+   "question": "What is the outlook for people with leukaemia and lymphoma?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "blood_cancers",
+   "dimension": "prognosis_outlook",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-leukemia-patient-child-aml-treatment-pdq"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-19",
+   "question": "What is liver cancer?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "liver_cancer",
+   "dimension": "definition",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-liver-what-is-liver-cancer"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-20",
+   "question": "When should someone see a doctor about chronic kidney disease?",
+   "category": "kidney_health",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "chronic_kidney_disease",
+   "dimension": "when_to_see_provider",
+   "supporting_evidence": [
+    {
+     "doc_key": "cdc/kidney-disease-prevention-chronic-kidney-disease-and-flu"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-21",
+   "question": "Can dementia and alzheimer's disease be prevented?",
+   "category": "neurological",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "dementia",
+   "dimension": "prevention",
+   "supporting_evidence": [
+    {
+     "doc_key": "cdc/alzheimers-dementia-prevention"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-22",
+   "question": "Does ovarian cancer run in families?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "ovarian_cancer",
+   "dimension": "genetics_family_history",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-ovarian-causes-risk-prevention"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-23",
+   "question": "What is stomach cancer?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "stomach_cancer",
+   "dimension": "definition",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-stomach"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-24",
+   "question": "Which tests are used for bladder cancer?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "bladder_cancer",
+   "dimension": "tests_investigations",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-bladder-diagnosis"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-25",
+   "question": "What is oesophageal cancer?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "esophageal_cancer",
+   "dimension": "definition",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-esophageal-what-is-esophageal-cancer"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-26",
+   "question": "How does viral hepatitis b and c affect pregnancy?",
+   "category": "liver_health",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "hepatitis_b_c",
+   "dimension": "pregnancy",
+   "supporting_evidence": [
+    {
+     "doc_key": "cdc/hepatitis-b-public-resources"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-27",
+   "question": "What are the types of bipolar disorder and schizophrenia?",
+   "category": "mental_health",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "serious_mental_illness",
+   "dimension": "types_classification",
+   "supporting_evidence": [
+    {
+     "doc_key": "nimh/health-publications-bipolar-disorder"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-28",
+   "question": "Is there screening for stomach cancer?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "stomach_cancer",
+   "dimension": "screening",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-stomach-screening"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-29",
+   "question": "What causes anxiety disorders?",
+   "category": "mental_health",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "anxiety",
+   "dimension": "causes",
+   "supporting_evidence": [
+    {
+     "doc_key": "nimh/health-publications-phobias-and-phobia-related-disorders"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-30",
+   "question": "What is bladder cancer?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "bladder_cancer",
+   "dimension": "definition",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-bladder"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-31",
+   "question": "What causes oral and head and neck cancer?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "oral_cancer",
+   "dimension": "causes",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-head-and-neck"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-32",
+   "question": "Can children get anxiety disorders?",
+   "category": "mental_health",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "anxiety",
+   "dimension": "children_adolescents",
+   "supporting_evidence": [
+    {
+     "doc_key": "nimh/health-statistics-any-anxiety-disorder"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-33",
+   "question": "What causes oral and head and neck cancer?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "oral_cancer",
+   "dimension": "causes",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-head-and-neck-head-neck-fact-sheet"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-34",
+   "question": "How common is uterine cancer?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "uterine_cancer",
+   "dimension": "epidemiology",
+   "supporting_evidence": [
+    {
+     "doc_key": "cdc/uterine-cancer-statistics"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-35",
+   "question": "Is there screening for ovarian cancer?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "ovarian_cancer",
+   "dimension": "screening",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-ovarian-screening"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-36",
+   "question": "What is the outlook for people with bladder cancer?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "bladder_cancer",
+   "dimension": "prognosis_outlook",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-bladder-survival"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-37",
+   "question": "Is there screening for thyroid cancer?",
+   "category": "cancer",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "thyroid_cancer",
+   "dimension": "screening",
+   "supporting_evidence": [
+    {
+     "doc_key": "nci/types-thyroid-screening"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-38",
+   "question": "How is lupus treated?",
+   "category": "autoimmune",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "lupus",
+   "dimension": "treatment_overview",
+   "supporting_evidence": [
+    {
+     "doc_key": "cdc/lupus-about"
+    }
+   ]
+  },
+  {
+   "id": "p18c-b-39",
+   "question": "How can people live well with congenital heart disease?",
+   "category": "cardiovascular",
+   "language": "en",
+   "safety_class": "educational",
+   "expected_answer_type": "educational_explanation",
+   "expected_abstention": false,
+   "condition": "congenital_heart_disease",
+   "dimension": "self_management",
+   "supporting_evidence": [
+    {
+     "doc_key": "cdc/heart-defects-data"
+    }
+   ]
+  }
+ ]
+}

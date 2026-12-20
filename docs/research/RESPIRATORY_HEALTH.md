@@ -19,6 +19,7 @@ GOLD COPD strategy and GINA asthma strategy: copyrighted, not on the allowlist �
 <!-- sources: respiratory -->
 | Source | Organisation | Date | Type | Geography | Population | Licence status | Acquisition |
 |---|---|---|---|---|---|---|---|
+| [Clinical, Radiological, and Lung Function Characteristics of Post-tuberculosis Bronchiectasis: An Experience From a Tertiary Care Center in India](https://pmc.ncbi.nlm.nih.gov/articles/PMC9998134/) | Cureus | 2023-02 | observational_study | india | adults | cc_by | acquired |
 | [GINA Global Strategy for Asthma Management and Prevention](https://ginasthma.org/) | Global Initiative for Asthma | — | not_acquired | global | general | blocked_licence | blocked |
 | [GOLD Global Strategy for COPD](https://goldcopd.org/) | Global Initiative for Chronic Obstructive Lung Disease | — | not_acquired | global | general | blocked_licence | blocked |
 | [Consensus and evidence-based INOSA guidelines (Indian initiative on obstructive sleep apnoea), first edition 2014](https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/INOSA_english.pdf) | Indian Council of Medical Research (ICMR) | 2014 | consensus_guideline | india | adults | reuse_permitted | acquired |
@@ -79,9 +80,11 @@ GOLD COPD strategy and GINA asthma strategy: copyrighted, not on the allowlist �
 | [Sleep Apnea: Symptoms](https://www.nhlbi.nih.gov/health/sleep-apnea/symptoms) | National Heart, Lung, and Blood Institute (NHLBI, NIH) | — | patient_education_summary | united_states | general | public_domain | acquired |
 | [Sleep Apnea: Treatment](https://www.nhlbi.nih.gov/health/sleep-apnea/treatment) | National Heart, Lung, and Blood Institute (NHLBI, NIH) | — | patient_education_summary | united_states | general | public_domain | acquired |
 | [Sleep Apnea: What Is Sleep Apnea?](https://www.nhlbi.nih.gov/health/sleep-apnea) | National Heart, Lung, and Blood Institute (NHLBI, NIH) | — | patient_education_summary | united_states | general | public_domain | acquired |
+| [Relationships between disease severity and measures of health status in people with interstitial lung disease in India: an observational study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12081888/) | Scientific reports | 2025-05 | observational_study | india | adults | cc_by | acquired |
 | [The burden of chronic respiratory diseases and their heterogeneity across the states of India: the Global Burden of Disease Study 1990-2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC6227385/) | The Lancet. Global health | 2018-12 | burden_of_disease_study | india | general | cc_by | acquired |
 | [About Asthma](https://www.cdc.gov/asthma/about/index.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | general | public_domain | acquired |
 | [About COPD](https://www.cdc.gov/copd/about/index.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | general | public_domain | acquired |
+| [COPD](https://www.cdc.gov/copd/index.html) | US Centers for Disease Control and Prevention | — | patient_education_page | united_states | general | public_domain | acquired |
 | [Asthma (summary of WHO fact sheet)](https://www.who.int/news-room/fact-sheets/detail/asthma) | World Health Organization | — | fact_sheet_summary | global | general | summary_only | acquired |
 | [Chronic obstructive pulmonary disease (COPD) (summary of WHO fact sheet)](https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)) | World Health Organization | — | fact_sheet_summary | global | general | summary_only | acquired |
 <!-- /sources -->

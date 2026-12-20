@@ -219,6 +219,48 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "cdc/diabetes-caring",
+   "source_id": "cdc_diabetes_caring",
+   "title": "Helping Friends and Family With Diabetes",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/diabetes/caring/index.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Español"
+    },
+    {
+     "section": "Helping Friends and Family With Diabetes",
+     "text": "Your support can help a loved one manage their diabetes more effectively.\nAsk how you can help, and listen to what they say.\nLearn about diabetes and the steps needed to manage it every day."
+    },
+    {
+     "section": "Why your support matters",
+     "text": "One of the best ways to predict how well someone will manage their diabetes: how much support they get from family and friends.\nDaily diabetes care is a lot to handle, from checking blood sugar to eating healthy food and being active. Your support can help make the difference between your loved one feeling overwhelmed or empowered."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "cdc/diabetes-diabetes-complications-diabetes-and-your-heart",
    "source_id": "cdc_diabetes_diabetes_complications_diabetes_and_your_heart",
    "title": "Diabetes and Your Heart",
@@ -301,6 +343,48 @@
     {
      "section": "What does the A1C test measure?",
      "text": "When you check your blood sugar at home, it's a snapshot of a single point in time. But your blood sugar constantly changes, so this doesn't give you a complete picture. The A1C test measures your average blood sugar levels over the past 3 months.\nWhen sugar enters your bloodstream, it attaches to hemoglobin, a protein in your red blood cells. Everybody has some sugar attached to their hemoglobin, but people with hig…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/diabetes-living-with-healthy-weight",
+   "source_id": "cdc_diabetes_living_with_healthy_weight",
+   "title": "Healthy Weight",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/diabetes/living-with/healthy-weight.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "diabetes"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Español"
+    },
+    {
+     "section": "Healthy Weight",
+     "text": "Two ways to find out if you're at a healthy weight: body mass index (BMI) and waist circumference.\nLosing weight doesn't have to mean losing a lot of weight.\nWillpower isn't the long-term answer for weight loss—read on to find out what is."
+    },
+    {
+     "section": "What is a healthy weight?",
+     "text": "Is it the weight you think you should be? The same as you weighed 20 years ago? Ten pounds less than your sister-in-law? We can't provide an exact number for you. But we can give you some pointers on how to get to a healthy weight and stay there.\nTwo ways to get an idea if your weight is healthy or not: body mass index (BMI) and waist circumference."
     }
    ],
    "review_status": "pending_review"
@@ -2923,6 +3007,132 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "niddk/health-information-endocrine-diseases-acromegaly",
+   "source_id": "niddk_health_information_endocrine_diseases_acromegaly",
+   "title": "Acromegaly - NIDDK",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/acromegaly",
+   "publication_date": "2020-01",
+   "retrieval_date": "2026-12-20",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "pituitary_disorders"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Acromegaly - NIDDK",
+     "text": "On this page:\nWhat is acromegaly?\nHow common is acromegaly?\nWho is more likely to develop acromegaly?\nWhat are the complications of acromegaly?\nWhat are the symptoms of acromegaly?\nWhat causes acromegaly?\nHow do doctors diagnose acromegaly?\nHow do doctors treat acromegaly?\nClinical Trials for Acromegaly"
+    },
+    {
+     "section": "What is acromegaly?",
+     "text": "Acromegaly is a disorder that occurs when your body makes too much growth hormone (GH). Produced mainly in the pituitary gland, GH controls the physical growth of the body. In adults, too much of this hormone causes bones, cartilage, body organs, and other tissues to increase in size. Common changes in appearance include enlarged or swollen nose, ears, hands, and feet."
+    },
+    {
+     "section": "How common is acromegaly?",
+     "text": "Acromegaly is rare. Scientists estimate that about 3 to 14 of every 100,000 people have been diagnosed as having acromegaly.1"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/health-information-endocrine-diseases-cushings-syndrome",
+   "source_id": "niddk_health_information_endocrine_diseases_cushings_syndrome",
+   "title": "Cushing's Syndrome - NIDDK",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/cushings-syndrome",
+   "publication_date": "2017-01-11",
+   "retrieval_date": "2026-12-20",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "adrenal_disorders"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Cushing's Syndrome - NIDDK",
+     "text": "On this page:\nWhat is Cushing’s syndrome?\nHow common is Cushing’s syndrome?\nWho is more likely to have Cushing’s syndrome?\nWhat are the complications of Cushing’s syndrome?\nWhat are the symptoms of Cushing’s syndrome?\nWhat causes Cushing’s syndrome?\nHow do doctors diagnose Cushing’s syndrome?\nHow do doctors find the cause of Cushing’s syndrome?\nHow do doctors treat Cushing’s syndrome?\nClinical Trials"
+    },
+    {
+     "section": "What is Cushing’s syndrome?",
+     "text": "Cushing’s syndrome is a disorder that occurs when your body makes too much of the hormone cortisol over a long period of time. Cortisol is sometimes called the “stress hormone” because it helps your body respond to stress. Cortisol also helps\nmaintain blood pressure\nregulate blood glucose, also called blood sugar\nreduce inflammation\nturn the food you eat into energy\nThe adrenal glands, two small glands on top of your…"
+    },
+    {
+     "section": "How common is Cushing’s syndrome?",
+     "text": "Endogenous Cushing’s syndrome is rare. “Endogenous” means something inside your body is causing the disorder rather than something outside your body, such as medicine. Estimates vary, ranging from about 40 to 70 people out of every million.1"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "niddk/health-information-endocrine-diseases-prolactinoma",
+   "source_id": "niddk_health_information_endocrine_diseases_prolactinoma",
+   "title": "Prolactinoma - NIDDK",
+   "organization": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK, NIH)",
+   "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/prolactinoma",
+   "publication_date": "2019-09",
+   "retrieval_date": "2026-12-20",
+   "licence": "Copyright free (NIDDK/NIH); acknowledge NIDDK as the source.",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "pituitary_disorders"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Prolactinoma - NIDDK",
+     "text": "On this page:\nWhat is a prolactinoma?\nHow common are prolactinomas?\nWho is more likely to develop a prolactinoma?\nWhat are the complications of having a prolactinoma?\nWhat are the symptoms of having a prolactinoma?\nWhat causes prolactinomas?\nHow do doctors diagnose prolactinomas?\nHow do doctors treat prolactinomas?\nHow do doctors treat prolactinomas during pregnancy?\nClinical Trials for Prolactinoma"
+    },
+    {
+     "section": "What is a prolactinoma?",
+     "text": "A prolactinoma is a benign (noncancerous) tumor of the pituitary gland that produces a hormone called prolactin. Located at the base of the brain, the pituitary is a pea-sized gland that controls the production of many hormones.\nProlactin signals a woman’s breasts to produce milk during pregnancy and breastfeeding. Having too much prolactin in the blood, a condition called hyperprolactinemia, can cause infertility an…"
+    },
+    {
+     "section": "How common are prolactinomas?",
+     "text": "Small, benign pituitary tumors are fairly common in the general population. A prolactinoma is the most common type of pituitary tumor, making up about 40 percent of all pituitary tumors.1"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc10328303",
    "source_id": "pubmed_37418350",
    "title": "Prevalence and correlates of metabolic syndrome among women living in urban slums, Mysore, India",
@@ -2960,6 +3170,90 @@
     {
      "section": "Materials & methods",
      "text": "Between October 2017 and May 2018, a cross-sectional study was conducted to examine the prevalence of MetSyn and its components in a convenience sample of 607 women living in six government-designated slums in Mysore, India. We selected nonprobability sample because of the difficulty of using population-based sampling in slums with few or no official addresses, high mobility, and poorly defined community borders. Acc…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc10412895",
+   "source_id": "pubmed_37575861",
+   "title": "Pheochromocytoma: Clinical Experience From a Single Tertiary Care Center in India",
+   "organization": "Cureus",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10412895/",
+   "publication_date": "2023-07",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "adrenal_disorders"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Pheochromocytoma presentation and outcomes at an Indian tertiary centre. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Introduction: Pheochromocytoma is a catecholamine-secreting tumor arising from adrenomedullary chromaffin cells that has a varied clinical presentation. Identification of this tumor, which has episodic symptoms, is a diagnostic challenge for clinicians. Diagnosis at an appropriate time is important because it is associated with significant morbidity and mortality. This study aims to mitigate the limited availability …"
+    },
+    {
+     "section": "Introduction",
+     "text": "Pheochromocytoma is a rare neuroendocrine tumor that can occur sporadically or as part of hereditary syndromes [ ]. The symptoms due to the hypersecretion of catecholamines can mimic more than 30 medical disorders. This rare tumor can be lethal if left undiagnosed. Thus, rapid recognition is vital [ ]. Max Schottelius (1849-1919), a pathologist in Freiburg, Germany, was the first person to describe the histopathologi…"
+    },
+    {
+     "section": "Materials and methods",
+     "text": "A retrospective cross-sectional study was performed on patients with pheochromocytoma presenting to a tertiary care center between January 2015 and March 2023. The study protocol was approved by the Institutional Review Board.\nClinical information for all patients with histologically proven pheochromocytoma was retrieved from hospital records. For each patient, information at presentation, post-surgery, discharge, an…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc10794748",
+   "source_id": "pubmed_38250535",
+   "title": "Prevalence, clinical presentation, management of pituitary tumour and its complications among elderly population in Mumbai, India",
+   "organization": "Bioinformation",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10794748/",
+   "publication_date": "2023",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "pituitary_disorders"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Pituitary tumours in people over 70 at hospitals in Mumbai. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Pituitary tumour is not typically thought of as an elderly patient's condition. Hence, we examined all cases of confirmed or suspected pituitary tumour diagnosed in a tertiary hospitals at Mumbai, India during May 2015 and May 2023 among patients over the age of 70 to evaluate the prevalence, clinical presentation, management, complications in elderly patients with a pituitary tumour. After the age of 70 years, 16% p…"
+    },
+    {
+     "section": "Background:",
+     "text": "The clinical characteristics of pituitary tumour are complicated and varied, and they exhibit a wide spectrum of proliferating and invasive behaviours [ - ]. While some aggressive pituitary tumours (PAs) grow quickly and are resistant to standard therapies, other aggressive PAs are asymptomatic and maintain their size for a long time [ - ]. While some pituitary tumours are huge, invasive adenomas that do not exhibit …"
+    },
+    {
+     "section": "Materials and Methods:",
+     "text": "We examined all cases of confirmed or suspected pituitary tumours diagnosed in tertiary hospitals during May 2015 and May 2023 in patients over the age of 70. Our goals were to assess the safety and effectiveness of trans-sphenoidal surgery for older patients, especially those with chiasmal contraction, and to compare the different type of manifestation in the elderly versus those of a younger cohort of controls, mat…"
     }
    ],
    "review_status": "pending_review"
@@ -3004,6 +3298,92 @@
     {
      "section": "Methodology / Study design and settings",
      "text": "To examine the primary objective of identifying the prevalence and factors associated with hypoglycemia occurrence, a cross-sectional study was conducted at the outpatient diabetes clinic of King Abdullah University Hospital (KAUH) over a ten-month period spanning from October 1st, 2022, to August 1st, 2023. Inclusion criteria included individuals aged 60 years and above with a confirmed diagnosis of type 2 diabetes …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc11680953",
+   "source_id": "pubmed_39735099",
+   "title": "A Six-Month Prospective Audit of Hypoglycemia in Non-Critically Ill Inpatients at a Tertiary Care Hospital in North India: Prevalence, Presentation, and Prevention",
+   "organization": "Cureus",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11680953/",
+   "publication_date": "2024-11",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "hypoglycemia"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Hypoglycaemia frequency and risk factors among hospital inpatients in North India; inpatient, not community, setting. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Objective: This research aimed to assess the prevalence, presentation, and risk factors associated with hypoglycemia in non-critically ill vs. critically ill inpatients at a tertiary care hospital in North India, focusing on identifying differences in clinical parameters and outcomes between these two patient populations over six months. Methodology: This six-month prospective study, conducted at a tertiary care hosp…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Hypoglycemia, characterized by low blood glucose levels, is a significant clinical concern and a common complication among hospitalized patients, particularly those with diabetes [ , ]. While hyperglycemia management has historically received considerable attention in healthcare, hypoglycemia presents substantial risks and challenges that necessitate closer examination and proactive intervention [ , ]. Despite its se…"
+    },
+    {
+     "section": "Materials and methods",
+     "text": "Study design\nThis prospective study was conducted over six months (from January 2023 to June 2023) at a tertiary-care hospital in North India. The primary objective was to evaluate the frequency, presentation, and prevention of hypoglycemia in both non-critically ill and critically ill patients. The study included 200 participants admitted to various medical and surgical wards, including ICUs. Participants were categ…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc12114445",
+   "source_id": "pubmed_40430499",
+   "title": "Pharmacological and Non-Pharmacological Interventions for Polycystic Ovary Syndrome (PCOS) in Indian Women: A Systematic Review and Meta-Analysis",
+   "organization": "Pharmaceuticals (Basel, Switzerland)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12114445/",
+   "publication_date": "2025-05",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "women"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "pcos"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Systematic review and meta-analysis of PCOS interventions studied in Indian women. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [
+    "5. Discussion / 5.1. Pharmacological Treatment"
+   ],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Polycystic ovary syndrome (PCOS) is an endocrine disorder prevalent in women of reproductive age. Treatment or management of this syndrome includes several pharmacological and non-pharmacological treatment approaches for different manifestations of the disease that vary with the patient’s age, symptoms, requirements, and geographical location. Objective: This systematic review aims to conduct a comprehens…"
+    },
+    {
+     "section": "1. Introduction / 1.1. Polycystic Ovarian Syndrome (PCOS)",
+     "text": "PCOS, a complex reproductive endocrine disorder, poses a significant threat to the health of women in adolescence and reproductive age [ ]. Its prevalence varies from 4% to 20% worldwide [ ]. According to Bharali et al. (2022), approximately 10% of women, as per the Rotterdam criteria, and 5.8%, as per the National Institutes of Health (NIH) criteria, are affected by PCOS in India [ ]. Primary symptoms of this syndro…"
+    },
+    {
+     "section": "1. Introduction / 1.2. Current Treatment Options",
+     "text": "Currently, there is no complete cure for PCOS; treatment focuses on symptom relief and preventing long-term consequences such as endometrial cancer and cardiovascular problems and enhancing the quality of life [ ]. Management of PCOS is multidisciplinary. The first line of management of the condition is lifestyle modification strategies like calorie-restricted diet, exercise, and behavioral interventions targeted tow…"
     }
    ],
    "review_status": "pending_review"
@@ -3138,6 +3518,48 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc9217679",
+   "source_id": "pubmed_35755496",
+   "title": "Cardiovascular Manifestations in Hyperthyroidism: A Cross-Sectional Study in a Tertiary Care Hospital in South India",
+   "organization": "Cureus",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9217679/",
+   "publication_date": "2022-05",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "hyperthyroidism"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Cardiovascular manifestations of untreated hyperthyroidism at a South Indian hospital. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background The involvement of the heart in hyperthyroidism patients has a considerable prognostic value and causes significant morbidity and mortality. However, very little research, particularly among the Indian population, has addressed the most critical cardiovascular symptoms of hyperthyroidism, so this study aimed to assess the cardiovascular manifestations of hyperthyroidism. Method The current cross-sectional …"
+    },
+    {
+     "section": "Introduction",
+     "text": "After diabetes mellitus, thyroid diseases are the most frequent endocrinological illnesses seen in clinical practice. Hyperthyroidism is a condition in which the thyroid gland functions excessively. Thyrotoxicosis is a condition in which the thyroid hormone is produced in large quantities and causes symptoms and signs in the cardiovascular, neurological, ophthalmological, dermatological, GI, and endocrinological syst…"
+    },
+    {
+     "section": "Materials and methods",
+     "text": "Study setting and design\nAfter receiving ethical approval from the Institutional Ethics Committee (IEC/IRB No. AIHFEC/04/023; Ahalia International Foundation Ethics Committee, Kozhippara), the current clinical descriptive cross-sectional study was conducted for nine months (May 2021 to January 2022) in the Department of Internal Medicine of a tertiary care hospital in Kerala, India.\nStudy subjects and sample size\nPat…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc9306388",
    "source_id": "pubmed_35923278",
    "title": "Screening for gestational diabetes, Ahmedabad, India",
@@ -3265,15 +3687,15 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 78,
- "emergency_relevant_sources": 3,
+ "source_count": 88,
+ "emergency_relevant_sources": 4,
  "geographies": [
   "global",
   "india",
   "south_asia",
   "united_states"
  ],
- "india_specific_sources": 14,
+ "india_specific_sources": 19,
  "conditions": [
   "type_2_diabetes",
   "type_1_diabetes",
@@ -3290,7 +3712,6 @@
  ],
  "coverage_gaps": {
   "type_2_diabetes": [
-   "children_adolescents",
    "cost_access",
    "emergency_warning_signs",
    "genetics_family_history",
@@ -3299,7 +3720,6 @@
    "recovery_rehabilitation",
    "risk_assessment_tools",
    "sex_specific",
-   "sleep_stress",
    "summary_key_points"
   ],
   "type_1_diabetes": [
@@ -3375,7 +3795,6 @@
    "genetics_family_history",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",
@@ -3482,7 +3901,6 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "monitoring_follow_up",
    "older_adults",
    "physical_activity",
@@ -3515,7 +3933,6 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",
@@ -3527,10 +3944,8 @@
    "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
-   "research_clinical_trials",
    "risk_assessment_tools",
    "risk_factors",
-   "screening",
    "self_management",
    "sex_specific",
    "sleep_stress",
@@ -3543,7 +3958,6 @@
   ],
   "adrenal_disorders": [
    "children_adolescents",
-   "complications",
    "cost_access",
    "diet_nutrition",
    "emergency_warning_signs",
@@ -3551,7 +3965,6 @@
    "genetics_family_history",
    "global_guidance",
    "health_equity",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",
@@ -3565,56 +3978,40 @@
    "related_conditions",
    "research_clinical_trials",
    "risk_assessment_tools",
-   "risk_factors",
    "screening",
    "self_management",
    "sex_specific",
    "sleep_stress",
    "summary_key_points",
-   "symptoms",
    "tobacco_alcohol",
    "types_classification",
    "weight",
    "when_to_see_provider"
   ],
   "pituitary_disorders": [
-   "causes",
    "children_adolescents",
-   "complications",
    "cost_access",
-   "definition",
-   "diagnosis",
    "diet_nutrition",
    "emergency_warning_signs",
-   "epidemiology",
    "genetics_family_history",
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
-   "medicines_information",
    "monitoring_follow_up",
-   "older_adults",
    "physical_activity",
-   "pregnancy",
    "prevention",
-   "procedures_devices",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
    "research_clinical_trials",
    "risk_assessment_tools",
-   "risk_factors",
    "screening",
    "self_management",
    "sex_specific",
    "sleep_stress",
    "summary_key_points",
-   "symptoms",
-   "tests_investigations",
    "tobacco_alcohol",
-   "treatment_overview",
    "types_classification",
    "weight",
    "when_to_see_provider"

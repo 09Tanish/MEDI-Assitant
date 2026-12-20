@@ -9,6 +9,48 @@
  "reviewer": null,
  "sources": [
   {
+   "doc_key": "cdc/blood-clots-data-research-facts-stats",
+   "source_id": "cdc_blood_clots_data_research_facts_stats",
+   "title": "Data and Statistics on Venous Thromboembolism",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/blood-clots/data-research/facts-stats/index.html",
+   "publication_date": "2025-01-27",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "venous_thromboembolism"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Data and Statistics on Venous Thromboembolism",
+     "text": "Up to 900,000 people in the United States are affected by venous thromboembolism (VTE, a blood clot), each year.\nPeople are at particularly high risk for VTE during or just after a hospitalization (with or without surgery), during cancer treatment, and during or just after pregnancy.\nAn estimated 60,000–100,000 Americans die of VTE each year and many others have long-term complications from a VTE."
+    },
+    {
+     "section": "Incidence and prevalence",
+     "text": "Venous thromboembolism (VTE) refers to blood clots in the veins. It includes both deep vein thrombosis (DVT, blood clot in the deep veins, most commonly in the legs) and pulmonary embolism (PE, blood clot in the lungs).\nThe precise number of people affected by either a DVT or PE is unknown, although as many as 900,000 people could be affected each year in the United States.\nSudden death is the first symptom in about …"
+    },
+    {
+     "section": "Healthcare-associated VTE",
+     "text": "More than a third of VTE cases diagnosed each year are related to a recent hospitalization and most of these do not occur until after discharge.\nVTE is a leading cause of preventable hospital death in the United States.\nVTE is the fifth most frequent reason for unplanned hospital readmissions after surgery, overall, and the third most frequent among patients undergoing total hip or knee joint replacement.\nAs many as …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "cdc/cholesterol-about",
    "source_id": "cdc_cholesterol_about",
    "title": "About Cholesterol",
@@ -91,6 +133,216 @@
     {
      "section": "What are triglycerides?",
      "text": "Triglycerides are a type of fat in your blood that your body uses for energy.\nThe combination of high levels of triglycerides with low HDL and/or high LDL cholesterol levels can increase your risk for health problems, such as heart attack.\nLearn more about optimal blood cholesterol and triglyceride levels."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/cholesterol-prevention",
+   "source_id": "cdc_cholesterol_prevention",
+   "title": "Preventing High Cholesterol",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/cholesterol/prevention/index.html",
+   "publication_date": "2026-09-08",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "cholesterol"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Preventing High Cholesterol",
+     "text": "By living a healthy lifestyle, you can help keep your cholesterol in a healthy range.\nOverweight and obesity raise levels of low-density lipoprotein (LDL or “bad”) cholesterol."
+    },
+    {
+     "section": "Make healthy eating choices",
+     "text": "Your body makes all of the cholesterol it needs, so you do not need to obtain cholesterol through foods. Eating lots of foods high in saturated fat and trans fat may contribute to high cholesterol and related conditions, such as heart disease.\nWhat you can do to help prevent cholesterol:\nLimit foods high in saturated fat. Saturated fats come from animal products (such as cheese, fatty meats, and dairy desserts) and t…"
+    },
+    {
+     "section": "Maintain a healthy weight",
+     "text": "Overweight and obesity raise levels of LDL (\"bad\") cholesterol. Excess body fat affects how your body uses cholesterol and slows down your body's ability to remove LDL cholesterol from your blood. The combination raises your risk of heart disease and stroke.\nWhat you can do:\nTo determine whether your weight is in a healthy range, doctors often calculate your body mass index (BMI). If you know your weight and height, …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/heart-defects-about",
+   "source_id": "cdc_heart_defects_about",
+   "title": "About Congenital Heart Defects",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/heart-defects/about/index.html",
+   "publication_date": "2026-10-14",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "congenital_heart_disease"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "About Congenital Heart Defects",
+     "text": "Heart defects are the most common type of birth defect, affecting nearly 1% of births each year.\nAs medical care and treatment have advanced, people with heart defects are living longer and healthier lives.\nMany people with heart defects are not cured, even if their heart defect has been surgically repaired.\nRoutine checkups with a heart doctor can help people with heart defects stay as healthy as possible."
+    },
+    {
+     "section": "What it is",
+     "text": "Congenital heart defects affect how blood flows through the heart and out to the rest of the body. Congenital means they are present at birth. Heart defects can vary from mild (a small hole in the heart) to severe (missing parts of the heart).\nIn the United States, heart defects affect nearly 1% of births, or about 40,000 babies, each year. About 1 in 4 babies born with a heart defect has a critical heart defect. Bab…"
+    },
+    {
+     "section": "Types",
+     "text": "Listed below are examples of different types of heart defects. The types marked with a star (*) are considered critical.\nAtrial Septal Defect\nAtrioventricular Septal Defect\nCoarctation of the Aorta*\nDouble-outlet Right Ventricle*\nd-Transposition of the Great Arteries*\nEbstein Anomaly*\nHypoplastic Left Heart Syndrome*\nInterrupted Aortic Arch*\nPulmonary Atresia*\nSingle Ventricle*\nTetralogy of Fallot*\nTotal Anomalous Pu…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/heart-defects-data",
+   "source_id": "cdc_heart_defects_data",
+   "title": "Data and Statistics",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/heart-defects/data/index.html",
+   "publication_date": "2026-10-14",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "congenital_heart_disease"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Data and Statistics",
+     "text": "Heart defects are the most common types of birth defects.\nBabies born with these conditions are living longer and healthier lives. Data show improved survival over time.\nMedical care for heart defects can be costly."
+    },
+    {
+     "section": "Babies born with heart defects",
+     "text": "Heart defects affect nearly 1% of―or about 40,000―births per year in the United States.\nThe prevalence of some heart defects, especially mild types, is increasing. The prevalence of other types has remained stable. The most common type of heart defect is a ventricular septal defect.\nAbout 1 in 4 babies with a heart defect have a critical heart defect. Infants with critical heart defects generally need surgery or othe…"
+    },
+    {
+     "section": "Children and adults living with heart defects",
+     "text": "Several methods have been used to estimate the total number of children and adults with heart defects in the United States.\nTo date, CDC researchers have found that\nIn 2010, about 1 million children and 1.4 million adults were living with a heart defect.\nIn 2010, 1 in 250 to 1 in 59 children and teens were living with a heart defect.\nIn addition, between 2011 and 2013,\n1 in 157 children ages 1-10 years and\n1 in 680 a…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/heart-defects-living-with",
+   "source_id": "cdc_heart_defects_living_with",
+   "title": "Living with a Congenital Heart Defect",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/heart-defects/living-with/index.html",
+   "publication_date": "2026-10-14",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "congenital_heart_disease"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Living with a Congenital Heart Defect",
+     "text": "As medical care and treatment have advanced, people with heart defects are living longer and healthier lives.\nScientists estimate that more than 2 million people in the United States are living with a heart defect."
+    },
+    {
+     "section": "Lifelong care",
+     "text": "Though treatments have improved, many people with a heart defect are not cured, even if their heart defect has been repaired.\nPeople with a heart defect can develop other health problems over time, depending on\nTheir specific heart defect\nThe number of heart defects they have\nThe severity of their heart defect\nOngoing appropriate medical care for their heart defect will help children and adults live as healthy a life…"
+    },
+    {
+     "section": "Know your condition",
+     "text": "Children and adults with heart defects can help with their health care by knowing their medical history, including the\nType(s) of heart defect(s) they have\nProcedures or surgeries they have had performed\nMedicines and doses of current and past prescribed medicines\nType(s) of medical care they are receiving now\nAs children transition to adult health care, it is important to notify any new healthcare provider(s) about …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/heart-disease-about-aortic-aneurysm",
+   "source_id": "cdc_heart_disease_about_aortic_aneurysm",
+   "title": "About Aortic Aneurysm",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/heart-disease/about/aortic-aneurysm.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "aortic_disease"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "About Aortic Aneurysm",
+     "text": "An aortic aneurysm is a dangerous balloon-like bulge in the aorta, the large artery that carries blood from the heart through the chest and torso."
+    },
+    {
+     "section": "What it is",
+     "text": "Aortic aneurysms can dissect or rupture:\nThe force of blood pumping can split the layers of the artery wall, allowing blood to leak in between them. This process is called a dissection.\nThe aneurysm can burst completely, causing bleeding inside the body. This is called a rupture.\nDissections and ruptures are the cause of most deaths from aortic aneurysms."
+    },
+    {
+     "section": "Facts about aortic aneurysm in the United States",
+     "text": "Aortic aneurysms or aortic dissections were the cause of 9,904 deaths in 2019.1\nIn 2019, about 59% of deaths due to aortic aneurysm or aortic dissection happen among men.1\nA history of smoking accounts for about 75% of all abdominal aortic aneurysms.2\nThe US Preventive Services Task Force recommends that men aged 65 to 75 years old who have ever smoked should get an ultrasound screening for abdominal aortic aneurysms…"
     }
    ],
    "review_status": "pending_review"
@@ -9973,6 +10225,91 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc10780949",
+   "source_id": "pubmed_38205444",
+   "title": "PULMOEAST: A Comprehensive Analysis of Pulmonary Hypertension in Eastern India",
+   "organization": "Cureus",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10780949/",
+   "publication_date": "2023-12",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "pulmonary_hypertension"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Clinical characteristics and treatment of pulmonary hypertension in eastern India. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background Pulmonary hypertension (PH) is a debilitating cardiovascular disorder characterized by abnormally elevated blood pressure within the lungs. The diverse range of causes and varied clinical presentations contribute to the complexity of its diagnosis and management. In eastern India and surrounding areas, awareness of PH remains limited, and resources for its management are scarce. This study aims to address …"
+    },
+    {
+     "section": "Introduction",
+     "text": "Pulmonary hypertension (PH) is a rare but significant global health concern characterized by an abnormally elevated mean pulmonary arterial pressure exceeding 20 mmHg. Although its estimated prevalence ranges from approximately 15 to 60 individuals per million, its rarity does not diminish its far-reaching impact. Delayed diagnosis of PH is common due to its non-specific symptoms, negatively affecting patient prognos…"
+    },
+    {
+     "section": "Materials and methods",
+     "text": "Objectives\nThe core focus of this research was a meticulous examination of the clinical characteristics of patients grappling with pulmonary hypertension. Additionally, it assessed the prevalent treatment approaches and evaluated clinical outcomes at a tertiary healthcare facility in eastern India. Ultimately, this pursuit aimed to improve the quality of care administered to individuals afflicted by PH in the foresee…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc11310498",
+   "source_id": "pubmed_39130902",
+   "title": "Challenges, Recommendations, and Epidemiology of Pulmonary Embolism in India: A Narrative Review",
+   "organization": "Cureus",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11310498/",
+   "publication_date": "2024-07",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "venous_thromboembolism",
+    "pulmonary_embolism"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Epidemiology, diagnosis challenges and recommendations for pulmonary embolism in India. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "An embolized clot that travels to the lungs from the legs or, less commonly, other parts of the body (known as deep vein thrombosis or DVT) causes pulmonary embolism (PE), which is characterized by obstruction of blood flow to the pulmonary artery. As PE has the propensity to masquerade as various illnesses affecting both the cardiovascular (CV) and the respiratory system, it is crucial to identify PE at the earliest…"
+    },
+    {
+     "section": "Introduction and background",
+     "text": "The literature on the morbidity and mortality rates related to myocardial infarction (MI) and stroke is abundant, but there is a significant gap in the epidemiology of pulmonary embolism (PE). PE remains a significant global public health concern, ranking as the third most common cause of cardiovascular (CV) disease mortality worldwide, resulting in approximately 100,000 fatalities annually. In the context of India, …"
+    },
+    {
+     "section": "Review",
+     "text": "Methodology\nTo comprehensively understand the epidemiology and challenges of PE in India, we employed a systematic search strategy. This strategy was designed to capture a broad spectrum of relevant literature.\nThe databases searched included PubMed, Scopus, Web of Science, Google Scholar, and Cochrane Library for studies published up to May 2023. Keywords and phrases utilized in the search encompassed pulmonary embo…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc11609390",
    "source_id": "pubmed_39624353",
    "title": "Phenotypes of South Asian patients with atrial fibrillation and holistic integrated care management: cluster analysis of data from KERALA-AF Registry",
@@ -10010,6 +10347,48 @@
     {
      "section": "Introduction",
      "text": "Atrial fibrillation (AF) is the most common arrhythmia seen in clinical practice and is associated with high mortality and morbidity from stroke, heart failure and dementia. Nonetheless, there are regional and ethnic differences in the epidemiology of AF and risk outcomes such as stroke and bleeding. , Also, AF is not a homogeneous condition, and guidelines have suggested that AF is classified according to disease su…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc11617122",
+   "source_id": "pubmed_39640132",
+   "title": "Chronic Constrictive Pericarditis in Northeast India: A 10-Year Single-Center Study of Demographic and Clinical Profiles",
+   "organization": "Cureus",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11617122/",
+   "publication_date": "2024-11",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "pericarditis"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Constrictive pericarditis profile over 10 years at one centre in Northeast India. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Introduction Chronic constrictive pericarditis (CCP) is a progressive disease characterized by thickening and fibrosis of the pericardium, leading to restricted diastolic filling and impaired cardiac function. In Northeast India, limited healthcare infrastructure poses challenges in diagnosing and managing CCP, potentially worsening patient outcomes. Therefore, this study aims to assess the demographic and clinical p…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Chronic constrictive pericarditis (CCP) is a progressive disease characterized by thickening and fibrosis of the pericardium, which restricts diastolic filling and impairs cardiac function. CCP can result from various etiologies, including infections - particularly tuberculosis (TB) - previous cardiac surgery, radiation therapy, and idiopathic causes. The rigid pericardium limits the normal expansion of the heart dur…"
+    },
+    {
+     "section": "Materials and methods",
+     "text": "We retrospectively analyzed the medical records of patients with CCP referred to our department for further management from 2011 to 2020. A total of 42 patients met the criteria for CCP. Demographic variables were recorded, and clinical and paraclinical data during hospitalization and follow-up were collected. Informed consent was obtained from all the participants in the study. The North Eastern Indira Gandhi Region…"
     }
    ],
    "review_status": "pending_review"
@@ -10231,6 +10610,49 @@
     {
      "section": "Traditional risk elements",
      "text": "While established risk factors such as hypertension, dyslipidaemia, diabetes mellitus and smoking affect the general population, they frequently exert a disproportionately heavier burden on young women. It has been discovered that these factors all have a substantial impact on the pathogenesis of PCAD in women, often acting as more potent risk multipliers in females than in males. It has been demonstrated that severa…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc13109968",
+   "source_id": "pubmed_42037820",
+   "title": "Peripartum Cardiomyopathy in India",
+   "organization": "Cureus",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13109968/",
+   "publication_date": "2026-03",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "pregnancy",
+    "women"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "cardiomyopathy"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Peripartum cardiomyopathy at one Indian tertiary centre; very small series (11 women). Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background Peripartum cardiomyopathy (PPCM) is characterized by left ventricular systolic dysfunction occurring toward the end of pregnancy or in the months following delivery. In India, delayed recognition due to overlap with physiological pregnancy symptoms often leads to advanced disease at presentation. This study aimed to evaluate the clinical profile, echocardiographic findings, management, and maternal-neonata…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Peripartum cardiomyopathy (PPCM) is a form of systolic heart failure due to cardiomyopathy [ ]. PPCM was earlier described as the onset of symptomatic heart failure during the last month of pregnancy or within five months after childbirth [ , ]. Later observations suggested that women who developed similar clinical features earlier in gestation could not be differentiated from those meeting the classical criteria. In…"
+    },
+    {
+     "section": "Materials and methods",
+     "text": "This was a single-institution, retrospective, observational study conducted in the Department of Obstetrics and Gynaecology at Bharati Vidyapeeth (Deemed to Be University) Medical College and Hospital, Sangli, Maharashtra, India. The study included records of patients diagnosed with PPCM, including those with a history of PPCM, recurrence, late postpartum presentation, and outcomes following recovery, over a three-ye…"
     }
    ],
    "review_status": "pending_review"
@@ -10495,6 +10917,48 @@
     {
      "section": "2. Material and Methods / 2.1. Ethical Aspects",
      "text": "The study protocol was approved by the Comité d’Éthique Hospitalo-Universitaire de Tanger (CEHUT) (AC68FV/2024). Data of the study participants was analyzed anonymously and is available from the principal investigator of the project."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc3205657",
+   "source_id": "pubmed_22111029",
+   "title": "Premature coronary artery disease and familial hypercholesterolemia: need for early diagnosis and cascade screening in the Indian population",
+   "organization": "Cardiology research and practice",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3205657/",
+   "publication_date": "2012",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "familial_hypercholesterolaemia"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Premature coronary disease and the case for familial hypercholesterolaemia cascade screening in India. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Cardiovascular disease (CVD) is the leading cause of death in India, accounting for 28% of mortality. The average age of onset of CVD is younger (below 55 years) among Indians than in other populations. This may be due to bad lifestyle, genetic factors, or both. Hypertension, smoking, diabetes, and physical inactivity have been identified as modifiable risk factors for heart disease. Hypercholesterolemia is the most …"
+    },
+    {
+     "section": "1. Introduction",
+     "text": "Cardiovascular disease (CVD) is the leading cause of death in India, accounting for 28% of mortality [ ]. Deaths from CVD have increased from 2,266,000 in 1990 to 2,669,100 in 2004, which is a 17.8% increase in less than two decades [ ]. Prevalence of CVD in the urban Indian population is between 6.5 to 13.2% and in the rural population between 1.6 to 7.4%. The prevalence in the rural areas is growing rapidly possibl…"
+    },
+    {
+     "section": "2. The Genetic Equation in FH",
+     "text": "Familial Hypercholesterolemia results from defects in hepatic uptake and degradation of LDL via the LDL-receptor pathway. The high-density lipoprotein cholesterol levels are seen to be in the normal range or low in patients with FH. The defects are generally caused by loss of function mutations in the LDL receptor gene, by mutations in gene encoding apolipoprotein B, or by gain of function mutations in PCSK9 gene."
     }
    ],
    "review_status": "pending_review"
@@ -10847,6 +11311,48 @@
     {
      "section": "Methods / Study design, context, and participants",
      "text": "The HF QUIK study was a prospective, interrupted time series study that evaluated the effect of a quality improvement intervention on process of care measures and clinical outcomes in patients hospitalized with HF in eight hospitals in South India from February 2018 to August 2018 [ ]. Detailed methods and overall results have been published. In brief, we recruited eight hospitals in Kerala from a sampling frame of 6…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc8533661",
+   "source_id": "pubmed_34900562",
+   "title": "A Population Health Approach to Address the Burden of Congenital Heart Disease in Kerala, India",
+   "organization": "Global heart",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8533661/",
+   "publication_date": "2021",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "congenital_heart_disease"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Population programme for congenital heart disease care in Kerala. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background:: Congenital heart disease (CHD) has emerged as a leading contributor to infant mortality in many low-and middle-income countries (LMICs). We report early results of a population health program for CHD, implemented in the state of Kerala, India.\nObjective:: Report on early results of a population-based program implementation in a LMIC to reduce mortality from CHD.\nMethods:: We retrospectively analyzed the …"
+    },
+    {
+     "section": "Introduction",
+     "text": "With the adoption of the Sustainable Development Goals in 2015, the United Nations set ambitious targets for the worldwide reduction of childhood mortality [ ]. Many regions already had seen significant epidemiologic shifts in recent decades. From 1990 to 2018, the global infant mortality rate (IMR) had fallen from 65 to 29 deaths per 1,000 live births, largely through population-based approaches to communicable dise…"
+    },
+    {
+     "section": "Methods",
+     "text": "The Kerala government resolved to develop a comprehensive plan to address the problem of CHD in general and cCHD in particular. Consultations were held with various stakeholders representing the public and private health sectors; UNICEF Kerala; and Children’s HeartLink, a US-based nongovernmental organization (NGO). With input from stakeholders, Children’s HeartLink conducted an assessment and developed a continuum o…"
     }
    ],
    "review_status": "pending_review"
@@ -11408,8 +11914,8 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 276,
- "emergency_relevant_sources": 14,
+ "source_count": 288,
+ "emergency_relevant_sources": 15,
  "geographies": [
   "global",
   "india",
@@ -11418,7 +11924,7 @@
   "sweden",
   "united_states"
  ],
- "india_specific_sources": 21,
+ "india_specific_sources": 27,
  "conditions": [
   "coronary_artery_disease",
   "heart_attack",
@@ -11537,7 +12043,6 @@
    "emergency_warning_signs",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "monitoring_follow_up",
    "physical_activity",
    "prognosis_outlook",
@@ -11576,22 +12081,16 @@
    "when_to_see_provider"
   ],
   "congenital_heart_disease": [
-   "children_adolescents",
-   "cost_access",
-   "diet_nutrition",
    "emergency_warning_signs",
    "epidemiology",
    "genetics_family_history",
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "older_adults",
    "physical_activity",
    "prognosis_outlook",
    "public_health_programmes",
-   "recovery_rehabilitation",
-   "related_conditions",
    "research_clinical_trials",
    "risk_assessment_tools",
    "sex_specific",
@@ -11611,7 +12110,6 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "older_adults",
    "physical_activity",
    "pregnancy",
@@ -11658,7 +12156,6 @@
    "children_adolescents",
    "cost_access",
    "diet_nutrition",
-   "epidemiology",
    "global_guidance",
    "health_equity",
    "how_it_develops",
@@ -11669,7 +12166,6 @@
    "related_conditions",
    "research_clinical_trials",
    "risk_assessment_tools",
-   "risk_factors",
    "self_management",
    "sex_specific",
    "sleep_stress",
@@ -11688,7 +12184,6 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "older_adults",
    "physical_activity",
    "pregnancy",
@@ -11757,7 +12252,6 @@
    "cost_access",
    "emergency_warning_signs",
    "monitoring_follow_up",
-   "physical_activity",
    "pregnancy",
    "prognosis_outlook",
    "public_health_programmes",
@@ -11767,8 +12261,6 @@
    "sex_specific",
    "sleep_stress",
    "summary_key_points",
-   "tobacco_alcohol",
-   "weight",
    "when_to_see_provider"
   ],
   "conduction_disorders": [
@@ -11856,14 +12348,11 @@
   ],
   "venous_thromboembolism": [
    "children_adolescents",
-   "complications",
    "cost_access",
    "diet_nutrition",
    "emergency_warning_signs",
-   "epidemiology",
    "global_guidance",
    "health_equity",
-   "india_specific_evidence",
    "older_adults",
    "physical_activity",
    "prognosis_outlook",
@@ -11888,7 +12377,6 @@
    "emergency_warning_signs",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",

@@ -23,6 +23,13 @@
       ]
      },
      {
+      "sentence": "Obesity (BMI ≥30 kg/m2) and combined diabetes with hypertension showed a strong association with malignancy.",
+      "source_id": "pubmed_41189829",
+      "values": [
+       "30"
+      ]
+     },
+     {
       "sentence": "Obesity (BMI ≥ 30 kg/m2) in female PCAD has several pathophysiological effects.",
       "source_id": "pubmed_41614676",
       "values": [
@@ -66,31 +73,24 @@
       ]
      },
      {
-      "sentence": "Obesity: Generalized obesity was defined as BMI ≥25 kg/m2;",
-      "source_id": "pubmed_24817067",
+      "sentence": "Bhagat et al, 2017 ( ) | Chandigarh, North, urban | Community | 18–25 | 611 | IDF (overweight, BMI ≥23, obesity;",
+      "source_id": "pubmed_35512304",
       "values": [
        "25"
       ]
      },
      {
-      "sentence": "overweight as BMI 23–25 kg/m2 and abdominal obesity was defined as waist ≥90 cm (males), ≥80 cm (females) using Asia-Pacific guidelines for south Asians .",
-      "source_id": "pubmed_24817067",
+      "sentence": "obesity, BMI ≥27.5)",
+      "source_id": "pubmed_35512304",
       "values": [
-       "25"
+       "27.5"
       ]
      },
      {
-      "sentence": "Generalized obesity [BMI ≥25 kg/m2] | 2.80 (2.15–3.66), p<0.001 | 3.49 (2.81–4.34), p<0.001 | 2.15 (1.65–2.80), p<0.001 | 2.73 (2.06–3.62), p<0.001",
-      "source_id": "pubmed_24817067",
+      "sentence": "obesity, BMI ≥25)",
+      "source_id": "pubmed_35512304",
       "values": [
        "25"
-      ]
-     },
-     {
-      "sentence": "However, that study was limited to 1 condition (overweight/obesity) in a different population aged ≥ 15 years with a body mass index (BMI) cut-off score of 24.99 kg/m2.",
-      "source_id": "pubmed_31635366",
-      "values": [
-       "24"
       ]
      }
     ],
@@ -109,10 +109,20 @@
        "india"
       ],
       "sources": [
+       "pubmed_22848473"
+      ],
+      "values": "24.9 | 25 | 31.3"
+     },
+     {
+      "geography": [
+       "india"
+      ],
+      "sources": [
        "icmr_t2dm_guidelines_2018",
        "nhm_npncd_mo_training",
        "nhm_npncd_pm_training",
-       "pubmed_24817067"
+       "pubmed_24817067",
+       "pubmed_35512304"
       ],
       "values": "25"
      },
@@ -152,7 +162,8 @@
       ],
       "sources": [
        "icmr_stw_type_2_diabetes",
-       "nhm_npncd_mo_training"
+       "nhm_npncd_mo_training",
+       "pubmed_35512304"
       ],
       "values": "27.5"
      },
@@ -171,7 +182,9 @@
        "niddk_weight_management_adult_overweight_obesity_am_i_healthy_weight",
        "pubmed_23714169",
        "pubmed_33651825",
-       "pubmed_41614676"
+       "pubmed_41189829",
+       "pubmed_41614676",
+       "pubmed_43082833"
       ],
       "values": "30"
      }
@@ -193,6 +206,13 @@
       "source_id": "medlineplus_test_obesity_screening",
       "values": [
        "25"
+      ]
+     },
+     {
+      "sentence": "For example, a person who is 5'7\" and weighs 170 pounds has a BMI of 26.6, which is in the overweight range.",
+      "source_id": "cdc_diabetes_living_with_healthy_weight",
+      "values": [
+       "26.6"
       ]
      },
      {
@@ -219,67 +239,53 @@
       ]
      },
      {
-      "sentence": "overweight as BMI 23–25 kg/m2 and abdominal obesity was defined as waist ≥90 cm (males), ≥80 cm (females) using Asia-Pacific guidelines for south Asians .",
-      "source_id": "pubmed_24817067",
+      "sentence": "Barik et al, 2018 ( ) | West Bengal, East, rural | Community | ≥18 | 9,886 | NCEP ATP III (overweight, BMI ≥23)",
+      "source_id": "pubmed_35512304",
+      "values": [
+       "23"
+      ]
+     },
+     {
+      "sentence": "Bhagat et al, 2017 ( ) | Chandigarh, North, urban | Community | 18–25 | 611 | IDF (overweight, BMI ≥23, obesity;",
+      "source_id": "pubmed_35512304",
       "values": [
        "23",
        "25"
       ]
      },
      {
-      "sentence": "Overweight [BMI 23–25 kg/m2] | 1.53 (1.08–2.17), p = 0.016 | 1.64 (1.25–2.16), p<0.001 | 1.26 (0.93–1.72), p = 0.142 | 1.68 (1.17–2.41), p = 0.005",
-      "source_id": "pubmed_24817067",
+      "sentence": "Bhattacharya et al, 2016 ( ) | Telangana, South, NA | Facility | ≥60 | 114 | NCEP ATP -III (overweight, BMI ≥23;",
+      "source_id": "pubmed_35512304",
       "values": [
-       "23",
-       "25",
-       "26"
+       "23"
       ]
      },
      {
-      "sentence": "However, that study was limited to 1 condition (overweight/obesity) in a different population aged ≥ 15 years with a body mass index (BMI) cut-off score of 24.99 kg/m2.",
-      "source_id": "pubmed_31635366",
+      "sentence": "Deedwania et al, 2014 ( ) | 11 cities in India, urban | Community | ≥20 | 6,198 | Asia-Pacific criteria (overweight, BMI ≥23;",
+      "source_id": "pubmed_35512304",
       "values": [
-       "24"
+       "23"
       ]
      },
      {
-      "sentence": "Overweight and obesity | Overweight was BMI 25.0–29.9 Kg/m2 and obesity was ≥ 30.0 Kg/m2 as per WHO cut-off.",
-      "source_id": "pubmed_33651825",
+      "sentence": "Jamkhandi et al, 2019 ( ), prospective | Tamil Nadu, South, rural | Community, women only | 38–45 | 200 | NCEP ATP III (overweight, BMI ≥23)",
+      "source_id": "pubmed_35512304",
       "values": [
-       "25"
+       "23"
       ]
      },
      {
-      "sentence": "daily tobacco use, inadequate fruits and/or vegetable intake, insufficient physical activity, overweight (BMI ≥25.0Kg/m2), raised blood pressure and raised fasting blood glucose including those on medication among adults aged 18–69 years.",
-      "source_id": "pubmed_33651825",
+      "sentence": "Kunti et al, 2019 ( ) | West Bengal, East, NA | Facility | ≥18 | 330 | NCEP ATP III (overweight, BMI ≥23;",
+      "source_id": "pubmed_35512304",
       "values": [
-       "25"
+       "23"
       ]
      },
      {
-      "sentence": "Overweight (BMI ≥ 25.0 Kg/m2) | 1259 | 23.3 (21.0–25.7) | 1991 | 29.3 (27.0–31.7) | 2119 | 42.5 (39.8–45.2) | 1131 | 18.0 (16.1–20.1) | 3250 | 26.1 (24.2–28.1)",
-      "source_id": "pubmed_33651825",
+      "sentence": "Lakshmipriya et al, 2013 ( ) | Tamil Nadu, South, urban | Community | ≥20 | 1,875 | IDF (overweight, BMI ≥23;",
+      "source_id": "pubmed_35512304",
       "values": [
-       "23.3",
-       "24.2",
-       "25",
-       "25.7",
-       "26.1"
-      ]
-     },
-     {
-      "sentence": "A person with a BMI of 25 to 29.9 is considered overweight.",
-      "source_id": "niddk_kidney_disease_high_blood_pressure",
-      "values": [
-       "25"
-      ]
-     },
-     {
-      "sentence": "Defining overweight and obesity as BMI between 25–30 and >30 kg/m2, respectively, the prevalence of overweight and obesity in our sample was 26.4% and 11.7%, respectively.",
-      "source_id": "pubmed_23714169",
-      "values": [
-       "25",
-       "26.4"
+       "23"
       ]
      }
     ],
@@ -289,8 +295,27 @@
        "india"
       ],
       "sources": [
+       "pubmed_34248694"
+      ],
+      "values": "22.7"
+     },
+     {
+      "geography": [
+       "india"
+      ],
+      "sources": [
+       "pubmed_22848473"
+      ],
+      "values": "22.9 | 23 | 24.9 | 25"
+     },
+     {
+      "geography": [
+       "india"
+      ],
+      "sources": [
        "icmr_t2dm_guidelines_2018",
-       "nhm_npncd_mo_training"
+       "nhm_npncd_mo_training",
+       "pubmed_35512304"
       ],
       "values": "23"
      },
@@ -299,7 +324,8 @@
        "india"
       ],
       "sources": [
-       "pubmed_24817067"
+       "pubmed_24817067",
+       "pubmed_35512304"
       ],
       "values": "23 | 25"
      },
@@ -347,6 +373,7 @@
        "niddk_weight_management_adult_overweight_obesity_am_i_healthy_weight",
        "pubmed_29018793",
        "pubmed_33651825",
+       "pubmed_43082833",
        "who_factsheet_obesity_and_overweight"
       ],
       "values": "25"
@@ -368,12 +395,108 @@
        "pubmed_23714169"
       ],
       "values": "25 | 26.4"
+     },
+     {
+      "geography": [
+       "united_states"
+      ],
+      "sources": [
+       "cdc_diabetes_living_with_healthy_weight"
+      ],
+      "values": "26.6"
      }
     ]
    },
    "item_type": "claim",
    "ref": "conflict:bmi_overweight_cutoff",
    "title": "Evidence conflict to review: bmi overweight cutoff (unresolved)"
+  },
+  {
+   "content": {
+    "classification": "unresolved",
+    "concept": "fasting_glucose_diabetes_threshold",
+    "kind": "evidence_conflict",
+    "resolution": "clinical_review_required",
+    "statements": [
+     {
+      "sentence": "Data on maternal age, parity, pre-pregnancy BMI (self-reported weight and measured height), family history of diabetes, early pregnancy glycaemic status (prediabetes if fasting plasma glucose in first trimester 92-125 mg/dL) and obstetric history were collected.",
+      "source_id": "pubmed_41907979",
+      "values": [
+       "125mg/dl"
+      ]
+     },
+     {
+      "sentence": "If your fasting blood sugar level is 126 mg/dL or higher, you may have diabetes, a condition of metabolic syndrome.",
+      "source_id": "nhlbi_metabolic_syndrome_diagnosis",
+      "values": [
+       "126mg/dl"
+      ]
+     },
+     {
+      "sentence": "3 | Age standardised prevalence of raised blood glucose/diabetes among adults aged 18+ years (defined as fasting plasma glucose value 126 mg/dl or on medication for raised blood glucose.",
+      "source_id": "pubmed_33651825",
+      "values": [
+       "126mg/dl"
+      ]
+     },
+     {
+      "sentence": "Ten-year CVD risk of ≥30% | Defined as per WHO/ISH prediction charts for CVD risk for South-East Asia Region, according to the age (40–69 years), gender, systolic blood pressure, current smoked tobacco use and diabetes (previously diagnosed/fasting blood glucose concentration ≥126 mg/dl).",
+      "source_id": "pubmed_33651825",
+      "values": [
+       "126mg/dl"
+      ]
+     },
+     {
+      "sentence": "We classified participants as having: diabetes, if plasma fasting glucose was ≥126 mg/dL or glycated haemoglobin A1c (HbA1c) was ≥6.5% or self-reported diabetes;",
+      "source_id": "pubmed_30850400",
+      "values": [
+       "126mg/dl"
+      ]
+     },
+     {
+      "sentence": "A fasting blood sugar level greater than 126 mg/dl is considered diabetic.",
+      "source_id": "nhm_npncd_pm_training",
+      "values": [
+       "126mg/dl"
+      ]
+     },
+     {
+      "sentence": "Diabetes is diagnosed either when fasting blood sugar is more than or equal to 126mg/dl, post-prandial blood sugar is more than or equal to 200mg/dl, or random blood sugar is more than or equal to 200 mg/dl according to the American Diabetes Association guidelines.",
+      "source_id": "pubmed_34268025",
+      "values": [
+       "126mg/dl"
+      ]
+     }
+    ],
+    "value_groups": [
+     {
+      "geography": [
+       "india"
+      ],
+      "sources": [
+       "pubmed_41907979"
+      ],
+      "values": "125mg/dl"
+     },
+     {
+      "geography": [
+       "india",
+       "united_states"
+      ],
+      "sources": [
+       "nhlbi_metabolic_syndrome_diagnosis",
+       "nhm_npncd_pm_training",
+       "pubmed_30850400",
+       "pubmed_33651825",
+       "pubmed_34268025"
+      ],
+      "values": "126mg/dl"
+     }
+    ]
+   },
+   "item_type": "claim",
+   "ref": "conflict:fasting_glucose_diabetes_threshold",
+   "title": "Evidence conflict to review: fasting glucose diabetes threshold (unresolved)"
   },
   {
    "content": {
@@ -406,6 +529,13 @@
      {
       "sentence": "The A1C goal for many people with diabetes is below 7%.",
       "source_id": "niddk_diabetes_overview_preventing_problems_heart_disease_stroke",
+      "values": [
+       "7%"
+      ]
+     },
+     {
+      "sentence": "The primary outcome of this study was the presence of metabolic syndrome (MetSyn) as defined by the harmonized definition [ ] using HBA1c as a measure of average serum glucose and an HbA1c ≥5.7% cutoff suggested by the American Diabetes Association [ ].",
+      "source_id": "pubmed_37418350",
       "values": [
        "7%"
       ]
@@ -461,6 +591,7 @@
        "niddk_diabetes_overview_preventing_problems_diabetic_kidney_disease",
        "niddk_diabetes_overview_preventing_problems_heart_disease_stroke",
        "niddk_kidney_disease_chronic_kidney_disease_ckd_managing",
+       "pubmed_37418350",
        "pubmed_41919294"
       ],
       "values": "7%"
@@ -560,6 +691,20 @@
     "resolution": "clinical_review_required",
     "statements": [
      {
+      "sentence": "Women whose waist measures more than 35 inches are at higher risk.",
+      "source_id": "cdc_diabetes_living_with_healthy_weight",
+      "values": [
+       "35inch"
+      ]
+     },
+     {
+      "sentence": "So are men whose waist measures more than 40 inches.",
+      "source_id": "cdc_diabetes_living_with_healthy_weight",
+      "values": [
+       "40inch"
+      ]
+     },
+     {
       "sentence": "For men, that's a waist more than 40 inches",
       "source_id": "medlineplus_topic_diabeticheartdisease",
       "values": [
@@ -598,6 +743,13 @@
       ]
      },
      {
+      "sentence": "Over half of women had a waist circumference ≥80 cm, and a little less than half reported being sedentary.",
+      "source_id": "pubmed_37418350",
+      "values": [
+       "80cm"
+      ]
+     },
+     {
       "sentence": "overweight as BMI 23–25 kg/m2 and abdominal obesity was defined as waist ≥90 cm (males), ≥80 cm (females) using Asia-Pacific guidelines for south Asians .",
       "source_id": "pubmed_24817067",
       "values": [
@@ -627,28 +779,6 @@
       "values": [
        "14cm"
       ]
-     },
-     {
-      "sentence": "A waist circumference of more than 35 inches for women or more than 40 inches for men increases your risk.",
-      "source_id": "nhlbi_heart_healthy_living_healthy_weight",
-      "values": [
-       "35inch",
-       "40inch"
-      ]
-     },
-     {
-      "sentence": "For men, an unhealthy waist circumference is greater than 40 inches.",
-      "source_id": "nhlbi_overweight_and_obesity_symptoms",
-      "values": [
-       "40inch"
-      ]
-     },
-     {
-      "sentence": "For women, an unhealthy waist circumference is greater than 35 inches.",
-      "source_id": "nhlbi_overweight_and_obesity_symptoms",
-      "values": [
-       "35inch"
-      ]
      }
     ],
     "value_groups": [
@@ -666,6 +796,7 @@
        "united_states"
       ],
       "sources": [
+       "cdc_diabetes_living_with_healthy_weight",
        "medlineplus_topic_diabeticheartdisease",
        "nhlbi_overweight_and_obesity_symptoms"
       ],
@@ -687,6 +818,7 @@
        "united_states"
       ],
       "sources": [
+       "cdc_diabetes_living_with_healthy_weight",
        "medlineplus_topic_diabeticheartdisease",
        "nhlbi_overweight_and_obesity_symptoms"
       ],
@@ -697,6 +829,16 @@
        "india"
       ],
       "sources": [
+       "pubmed_37418350"
+      ],
+      "values": "80cm"
+     },
+     {
+      "geography": [
+       "india"
+      ],
+      "sources": [
+       "pubmed_22848473",
        "pubmed_24817067",
        "pubmed_35729323"
       ],
@@ -710,6 +852,15 @@
        "pubmed_23714169"
       ],
       "values": "80cm | 94cm"
+     },
+     {
+      "geography": [
+       "india"
+      ],
+      "sources": [
+       "pubmed_22848473"
+      ],
+      "values": "90cm"
      }
     ]
    },
