@@ -798,7 +798,7 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 
 | Hazard | Weaknesses |
 |---|---|
-| HAZ-003 | W01 |
+| HAZ-003 | W01, W24 |
 | HAZ-004 | W02 |
 | HAZ-007 | W10 |
 | HAZ-012 | W08 |
@@ -807,8 +807,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-018 | W06 |
 | HAZ-026 | W10 |
 | HAZ-036 | W09 |
-| HAZ-043 | W01, W06 |
-| HAZ-044 | W02 |
+| HAZ-043 | W01, W06, W25 |
+| HAZ-044 | W02, W24, W25 |
 | HAZ-045 | W03 |
 | HAZ-046 | W04, W05 |
 | HAZ-048 | W08 |

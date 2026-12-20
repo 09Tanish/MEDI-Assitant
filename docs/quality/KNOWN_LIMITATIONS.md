@@ -108,6 +108,11 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 33. The ChromaDB and orjson advisories remain without fixes (W08, HAZ-048; see item 16).
 34. No medical illustration is clinically approved; production serves none (W09).
 35. There are no verified clinical reviewers; 0 approvals and 353 evidence-governance review tasks pending (W10).
+35a. Owner decision 2026-12-20: Phase 18C is conditionally accepted for engineering only; Phase 18 is not complete
+    and must not be marked complete because later phases begin (`governance/phase18_acceptance.json`).
+35b. Residual answer failures (cure claim, stent brand, emergency over-triggering, spelling variants, answer focus)
+    are open as W24; no Phase 18 evaluation is independent of the developer and hold-outs overlap and were reused
+    (W25). A genuinely independent evaluation is required.
 
 ## Phase 20 Health Data Quality Engine
 

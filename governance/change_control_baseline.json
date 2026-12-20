@@ -60,7 +60,7 @@
   "preventvital/knowledge/integrity.py": "34a9897a1428af4c0bfb7c7997a14c9e6024a5ba100ab6082ae23c863df0dd50",
   "preventvital/knowledge/terminology_service.py": "2631b41f7806c95e3411ecf1edeb41df947c35b14aefb33993db97264f20d8ab",
   "preventvital/knowledge/retraction_monitor.py": "aab1eb4403bba263bb3de98c90c68367e2139b44ec889d77e6fcb2d77ccc1e1e",
-  "governance/weaknesses.json": "841052b276128a07a3480394340f8f9cf6e26373e2bd1e7a0782d007a29c2ab8"
+  "governance/weaknesses.json": "f5bddbe0f3b878e3e7b523bdac56e197a776db3039ed09c20d678cd0d0c67bcb"
  },
  "records": [
   {
@@ -895,6 +895,27 @@
     "governance/weaknesses.json": {
      "previous": "48659a742330918938f382b5cc3d999f38f86797f41b59067591d48fa49d732c",
      "new": "841052b276128a07a3480394340f8f9cf6e26373e2bd1e7a0782d007a29c2ab8"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-017",
+   "date": "2026-12-20",
+   "summary": "Record the owner's Phase 18C review: conditional engineering acceptance only; Phase 18 not complete; residual failures (W24) and lack of an independent evaluation (W25) recorded as open weaknesses",
+   "rationale": "Owner instruction of 2026-12-20 before Phase 20B: preserve unmet Phase 18 acceptance criteria, the original benchmark results and open requirements; no weakness closes without verification evidence.",
+   "regression_evidence": [
+    "tests/knowledge/test_phase18_acceptance_record.py,tools/check_traceability.py"
+   ],
+   "hazards": [
+    "HAZ-044",
+    "HAZ-043"
+   ],
+   "artifacts": {
+    "governance/weaknesses.json": {
+     "previous": "841052b276128a07a3480394340f8f9cf6e26373e2bd1e7a0782d007a29c2ab8",
+     "new": "f5bddbe0f3b878e3e7b523bdac56e197a776db3039ed09c20d678cd0d0c67bcb"
     }
    },
    "approval_status": "pending_review",
