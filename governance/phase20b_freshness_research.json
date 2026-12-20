@@ -1,0 +1,109 @@
+{
+ "policy_id": "preventvital-freshness-research",
+ "version": "1.0.0",
+ "recorded": "2026-12-20",
+ "status": "research_only_no_expiry_assigned",
+ "statement": "Monitoring intervals in guidelines are schedules for retesting particular people in particular treatment contexts. None of the sources read defines an age after which a result becomes invalid for a data-quality or risk calculation. Phase 20B therefore records them as research references only: no test has max_age_days, nothing is marked too old, and model.freshness() continues to decide too_old only from an approved consuming configuration [CLINICAL].",
+ "tests": {
+  "hba1c": {
+   "max_age_days": null,
+   "approved": false,
+   "references": [
+    {
+     "source": "ICMR Guidelines for Management of Type 2 Diabetes (2018)",
+     "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/ICMR_GuidelinesType2diabetes2018_0.pdf",
+     "source_sha256": "d2dfa8e147e9f047bf11ff7b956a20ed67a034bda36cdf8d22ff4ff113d49d57",
+     "read_from": "knowledge corpus (permitted reuse, retrieved 2026-12-17)",
+     "quote": "HbA1c at least every 6-12 months and more often (every 3 months) if values are not in the ideal target range, or tight control is being attempted",
+     "population": "adults with type 2 diabetes (India)"
+    },
+    {
+     "source": "MedlinePlus: Hemoglobin A1C (HbA1c) Test",
+     "url": "https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/",
+     "source_sha256": "2535aecb5bf4fd5399018baa3ff56a37da7fc31ced8198082d6f3f38d64a1aaa",
+     "read_from": "knowledge corpus (public domain, retrieved 2026-12-16)",
+     "quote": "If your results show you have diabetes, you should get an A1C test at least twice a year to monitor your condition and treatment.",
+     "population": "people with diabetes (US patient education)"
+    }
+   ],
+   "not_applicable_to": "people without diabetes: no source read gives a retest interval that would make an older result unusable"
+  },
+  "cholesterol_total": {
+   "max_age_days": null,
+   "approved": false,
+   "see": "lipid_profile"
+  },
+  "ldl_cholesterol": {
+   "max_age_days": null,
+   "approved": false,
+   "see": "lipid_profile"
+  },
+  "hdl_cholesterol": {
+   "max_age_days": null,
+   "approved": false,
+   "see": "lipid_profile"
+  },
+  "triglycerides": {
+   "max_age_days": null,
+   "approved": false,
+   "see": "lipid_profile"
+  },
+  "creatinine": {
+   "max_age_days": null,
+   "approved": false,
+   "references": [
+    {
+     "source": "NICE NG203 Chronic kidney disease: assessment and management, recommendation 1.3.1 [2021]",
+     "url": "https://www.nice.org.uk/guidance/ng203/chapter/Recommendations",
+     "page_sha256": "faec84a9f5111a6f350d619d2460d9869595e8180eca01433e6fffbf7f3b1865",
+     "read_from": "live page 2026-12-20 (not committed)",
+     "paraphrase": "For people with or at risk of CKD, agree the frequency of eGFR and ACR monitoring with them; CKD is not progressive in many people. The committee stated monitoring frequency should be individualised.",
+     "population": "people with or at risk of CKD (UK)"
+    },
+    {
+     "source": "NICE NG203 recommendation 1.1.20",
+     "url": "https://www.nice.org.uk/guidance/ng203/chapter/Recommendations",
+     "page_sha256": "faec84a9f5111a6f350d619d2460d9869595e8180eca01433e6fffbf7f3b1865",
+     "read_from": "live page 2026-12-20 (not committed)",
+     "paraphrase": "Monitor GFR at least annually in people taking medicines that can adversely affect kidney function.",
+     "population": "people on nephrotoxic medicines (UK)"
+    }
+   ]
+  }
+ },
+ "groups": {
+  "lipid_profile": {
+   "references": [
+    {
+     "source": "NICE NG238 Cardiovascular disease: risk assessment and reduction, recommendation 1.7.5",
+     "url": "https://www.nice.org.uk/guidance/ng238/chapter/Recommendations",
+     "page_sha256": "f3d2761270f7502c5e0388f9deb5eebccbd336250e6079f136754b14d6e7dd34",
+     "read_from": "live page 2026-12-20 (not committed)",
+     "paraphrase": "After acute coronary syndrome, measure a full lipid profile on admission and 2 to 3 months after starting statin treatment.",
+     "population": "acute coronary syndrome (UK)"
+    },
+    {
+     "source": "NICE NG238 recommendations 1.11.9 and 1.11.10",
+     "url": "https://www.nice.org.uk/guidance/ng238/chapter/Recommendations",
+     "page_sha256": "f3d2761270f7502c5e0388f9deb5eebccbd336250e6079f136754b14d6e7dd34",
+     "read_from": "live page 2026-12-20 (not committed)",
+     "paraphrase": "Offer an annual full lipid profile for secondary prevention; consider one for primary prevention, to inform discussion (people on lipid-lowering treatment).",
+     "population": "people on lipid-lowering treatment (UK)"
+    }
+   ]
+  }
+ },
+ "not_found": [
+  "ADA Standards of Care 2025 section 6 (A1C testing frequency): PMC full text is publisher-restricted (E-utilities returned front matter only) and the PMC web page served a browser check; not bypassed.",
+  "NICE NG28 HbA1c measurement interval: the chapter URL returned the 'Recommendations for research' page; not read.",
+  "No source read defines a validity window for TSH, vitamin D, vitamin B12, ALT, AST or haemoglobin in an unselected population."
+ ],
+ "approval": {
+  "approved": false,
+  "approver": null,
+  "date": null
+ },
+ "closure_requires": [
+  "A named clinician approves, per consuming module (risk, Vital Score, programmes), whether any age limit applies, its value, population and source; the approved limit is set in that module's own approved configuration (recency_rule), not here."
+ ]
+}

@@ -8,6 +8,8 @@ GET  /api/v1/data-quality/review                                possible duplica
 POST /api/v1/data-quality/review/<group_id>/decision            record a review decision
 GET  /api/v1/data-quality/trends/<test_id>                      compatibility-checked series for one test
 GET  /api/v1/data-quality/units                                 the unit registry (no personal data)
+GET  /api/v1/data-quality/terminology                           the LOINC mapping assessment (no personal data)
+GET  /api/v1/data-quality/references                            cited analyte conversions and freshness research
 
 Identifiers travel in paths only as opaque ids; no health value is ever placed in a URL, log line or audit event.
 """
@@ -107,3 +109,19 @@ def dq_terminology():
     _user()
     from . import loinc
     return jsonify(loinc.summary())
+
+
+@bp.get("/data-quality/references")
+def dq_references():
+    """Phase 20B reference data (no personal data): evidence-cited analyte conversions (not clinically approved) and
+    freshness research references (no expiry is assigned)."""
+    _user()
+    from . import analyte, freshness
+    reg = analyte.registry()
+    tests = sorted({t for e in reg["entries"] for t in e["test_ids"]} | set(freshness.policy()["tests"]))
+    return jsonify({
+        "analyte_conversions": {"version": reg["version"], "status": reg["status"], "clinical_use": reg["clinical_use"],
+                                "entries": [{"test_ids": e["test_ids"], "status": e["status"], "kind": e["kind"],
+                                             "evidence": e["evidence"], "note": e["note"]} for e in reg["entries"]]},
+        "freshness": {"status": freshness.policy()["status"], "statement": freshness.policy()["statement"],
+                      "tests": [freshness.reference(t) for t in tests]}})
