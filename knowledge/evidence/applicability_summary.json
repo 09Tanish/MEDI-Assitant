@@ -1,33 +1,33 @@
 {
  "generated": "2026-12-18",
  "note": "Counts of sources whose register metadata states something about each dimension. Everything else is unknown applicability and is reported as unknown, never assumed.",
- "sources": 930,
+ "sources": 1085,
  "stated": {
-  "age_group": 133,
+  "age_group": 164,
   "care_setting": 39,
-  "children": 12,
+  "children": 15,
   "comorbidity": 0,
-  "geography": 930,
+  "geography": 1085,
   "hepatic_function": 0,
-  "india_or_south_asia": 106,
+  "india_or_south_asia": 144,
   "international": 51,
-  "older_adults": 15,
-  "pregnancy": 6,
+  "older_adults": 19,
+  "pregnancy": 7,
   "renal_function": 0,
-  "sex": 37
+  "sex": 42
  },
  "unknown": {
-  "age_group": 797,
-  "care_setting": 891,
-  "children": 918,
-  "comorbidity": 930,
+  "age_group": 921,
+  "care_setting": 1046,
+  "children": 1070,
+  "comorbidity": 1085,
   "geography": 0,
-  "hepatic_function": 930,
-  "india_or_south_asia": 824,
-  "international": 879,
-  "older_adults": 915,
-  "pregnancy": 924,
-  "renal_function": 930,
-  "sex": 893
+  "hepatic_function": 1085,
+  "india_or_south_asia": 941,
+  "international": 1034,
+  "older_adults": 1066,
+  "pregnancy": 1078,
+  "renal_function": 1085,
+  "sex": 1043
  }
 }

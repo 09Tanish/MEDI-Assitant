@@ -1,0 +1,43 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "nci/types-bladder-survival",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.cancer.gov/types/bladder/survival",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-20",
+   "source_id": "nci_types_bladder_survival",
+   "source_sha256": "9f9f307671bf3fd382dab443749e6d60b4b4b4b3c22c1f90d105edeca61f7778",
+   "topics": [
+    "bladder_cancer"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+  "organization": "National Cancer Institute (NIH)",
+  "publication_date": "2023-04-27",
+  "source_url": "https://www.cancer.gov/types/bladder/survival",
+  "title": "Bladder Cancer Prognosis and Survival Rates - NCI"
+ },
+ "sections": [
+  {
+   "heading": "Bladder Cancer Prognosis and Survival Rates",
+   "text": "If you’ve been diagnosed with bladder cancer, you may have questions about how serious the cancer is and your chances of survival. The likely outcome or course of a disease is called prognosis.\nThe prognosis for bladder cancer depends on many factors:\nthe stage of the cancer, including whether the cancer\nhas not reached the muscle wall of the bladder (called non-muscle-invasive or superficial bladder cancer) or\nhas spread through the inner lining of the bladder and into the muscle wall of the bladder or beyond it (called muscle-invasive bladder cancer or invasive bladder cancer)\nthe type of bladder cancer\nwhether the cancer is low grade or high grade\nthe patient’s age and general health\nFor non-muscle-invasive bladder cancer, prognosis also depends on whether\nthere are many tumors or large tumors\nthe cancer has grown into the connective tissue next to the lining of the bladder\nthe cancer has come back after treatment\nNon-muscle-invasive bladder cancer can often be cured.\nFor muscle-invasive bladder cancer, prognosis also depends on whether carcinoma in situ is also present."
+  },
+  {
+   "heading": "Survival rates for bladder cancer",
+   "text": "Doctors estimate bladder cancer prognosis by using statistics collected over many years from people with bladder cancer. One statistic that is commonly used in making a prognosis is the 5-year relative survival rate. The 5-year relative survival rate tells you what percent of people with the same type and stage of bladder cancer are alive 5 years after their cancer was diagnosed, compared with people in the overall population. For example, the 5-year relative survival rate for localized bladder cancer is 73%. This means that people diagnosed with localized bladder cancer are 73% as likely as someone who does not have bladder cancer to be alive 5 years after diagnosis.\nThe 5-year relative survival rates for bladder cancer are as follows:\n98% for carcinoma in situ of the bladder alone (abnormal cells found in the tissue lining the inside of the bladder)\n73% for localized bladder cancer (cancer is in the bladder only)\n42% for regional bladder cancer (cancer has spread beyond the bladder to nearby lymph nodes or organs)\n10% for metastatic bladder cancer (cancer has spread beyond the bladder to a distant part of the body)\nLearn more about statistics for bladder cancer from our Cancer Stat Facts Collection."
+  },
+  {
+   "heading": "Understanding survival rate statistics",
+   "text": "Because survival statistics are based on large groups of people, they cannot be used to predict exactly what will happen to you. The doctor who knows the most about your situation is in the best position to discuss these statistics and talk with you about your prognosis. It is important to note the following when reviewing survival statistics:\nNo two people are entirely alike, and responses to treatment can vary greatly.\nSurvival statistics use information collected from large groups of people who may have received different types of treatment.\nIt takes several years to see the effect of newer and better treatments, so these effects may not be reflected in current survival statistics.\nTo learn more about survival statistics and to see videos of patients and their doctors exploring their feelings about prognosis, see Understanding Cancer Prognosis."
+  }
+ ]
+}

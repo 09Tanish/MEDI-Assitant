@@ -1,0 +1,35 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "nci/types-esophageal-symptoms",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.cancer.gov/types/esophageal/symptoms",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-20",
+   "source_id": "nci_types_esophageal_symptoms",
+   "source_sha256": "10f01a34cdebcac2fa674ee42c12fc79f1a0555b31a4aed83581efa59daa6592",
+   "topics": [
+    "esophageal_cancer"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+  "organization": "National Cancer Institute (NIH)",
+  "publication_date": "2025-05-12",
+  "source_url": "https://www.cancer.gov/types/esophageal/symptoms",
+  "title": "Symptoms of Esophageal Cancer - NCI"
+ },
+ "sections": [
+  {
+   "heading": "Esophageal Cancer Symptoms",
+   "text": "Signs and symptoms of esophageal cancer are weight loss and painful or difficult swallowing.\nThese and other signs and symptoms may be caused by esophageal cancer or by other conditions. Check with your doctor if you have:\nPainful or difficult swallowing.\nWeight loss.\nPain behind the breastbone.\nHoarseness and cough.\nIndigestion and heartburn.\nA lump under the skin."
+  }
+ ]
+}

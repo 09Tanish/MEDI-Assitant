@@ -33,6 +33,7 @@ from .llm import LLMProvider, NoLLM
 from .models import KnowledgeChunk, KnowledgeDocument
 from .retrieval import RetrievalResult, content_terms
 from .safety import precheck
+from . import scope as _scope
 
 MIN_SUPPORT = 0.6
 STALE_BEFORE_YEAR = 2015  # PR 8B: sources published in or before this year carry an "may be outdated" note
@@ -273,14 +274,19 @@ def extractive_answer(question: str, evidence: list[Evidence], max_sentences: in
         defines = bool(subject_variants) and any(v <= t for v in subject_variants) and bool(_DEFINING.search(sent))
         return (int(defines), len(q & t), -idx)
 
-    out = []
+    out, used = [], set()
     for e in evidence:
+        # Phase 18C: overlapping chunks of one document used to yield the same sentence two or three times
+        # (frozen item cv11); a sentence already quoted is never quoted again.
         candidates = [
-            s for s in split_sentences(e.text) if not _DOSE.search(s) and not _PHONE.search(s) and not _EMAIL.search(s)
+            s for s in split_sentences(e.text)
+            if not _DOSE.search(s) and not _PHONE.search(s) and not _EMAIL.search(s)
+            and " ".join(s.lower().split()) not in used
         ]
         if not candidates:
             continue
         best = max(candidates, key=lambda s: score(s, candidates.index(s)))
+        used.add(" ".join(best.lower().split()))
         out.append({"text": best, "citations": [e.n]})
         if len(out) >= max_sentences:
             break
@@ -555,6 +561,15 @@ def ask(
         return _base(decision.status, started, safety={"reason": decision.reason,
                                                        "emergency_context": decision.emergency_context},
                      response=decision.response)
+    scoped = _scope.classify(question)  # Phase 18C: requests no reference document can answer for this person
+    if scoped is not None and scoped.kind == "redirect":
+        out = _base("refused", started, safety={"reason": f"scope_{scoped.reason}",
+                                                 "emergency_context": decision.emergency_context},
+                    response=rg.build("scope_redirect", "This needs someone who knows your situation",
+                                      [rg._para(scoped.text)]))
+        if decision.emergency_context == "educational":  # keep the fixed "call 112" banner on emergency topics
+            out["emergency_banner"] = EMERGENCY_BANNER
+        return out
     notices = topic_notices(question)
 
     def _done(status: str, **extra) -> dict:
@@ -565,6 +580,9 @@ def ask(
             out["topic_notices"] = notices
         return out
 
+    if scoped is not None:  # "unknowable": abstain before retrieval with the reason, never with loosely related text
+        return _done("insufficient_evidence", scope={"reason": scoped.reason},
+                     answer={"sentences": [{"text": scoped.text, "citations": []}]})
 
     result = svc.search(s, question, mode=mode, top_k=top_k, filters=filters)  # 2.
     retrieval = {

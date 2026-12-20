@@ -116,6 +116,7 @@ SOURCE_TYPES = {"icmr": "indian_national_guidance", "nhm": "indian_national_guid
                 "who": "public_health_agency", "cdc": "public_health_agency",
                 "medlineplus": "government_patient_education", "nhlbi": "government_patient_education",
                 "niddk": "government_patient_education", "nci": "government_patient_education",
+                "nimh": "government_patient_education",
                 "pmc": "peer_reviewed_research", "medibot-kb": "original_medibot_knowledge_base"}
 ANSWERED = ("answer", "educational", "preparedness")
 INDIA_GEO = {"india", "south_asia"}

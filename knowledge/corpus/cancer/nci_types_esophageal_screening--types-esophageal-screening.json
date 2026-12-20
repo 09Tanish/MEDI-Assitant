@@ -1,0 +1,71 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "nci/types-esophageal-screening",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.cancer.gov/types/esophageal/screening",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-20",
+   "source_id": "nci_types_esophageal_screening",
+   "source_sha256": "b8d6f22a9254b8142a1c12b5b57ea5060ece0576dc2a0ffd520add9c1ff92982",
+   "topics": [
+    "esophageal_cancer"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+  "organization": "National Cancer Institute (NIH)",
+  "publication_date": "2024-12-11",
+  "source_url": "https://www.cancer.gov/types/esophageal/screening",
+  "title": "Screening"
+ },
+ "sections": [
+  {
+   "heading": "Esophageal Cancer Screening",
+   "text": "Tests are used to screen for different types of cancer when a person does not have symptoms.\nScientists study screening tests to find those with the fewest harms and most benefits. Cancer screening trials also are meant to show whether early detection (finding cancer before it causes symptoms) helps a person live longer or decreases a person's chance of dying from the disease. For some types of cancer, the chance of recovery is better if the disease is found and treated at an early stage.\nThere is no standard or routine screening test for esophageal cancer."
+  },
+  {
+   "heading": "Tests used to screen for esophageal cancer",
+   "text": "Although there are no standard or routine screening tests for esophageal cancer, the following tests are being used or studied to screen for it:"
+  },
+  {
+   "heading": "Esophagoscopy",
+   "text": "A procedure to look inside the esophagus to check for abnormal areas. An esophagoscope is inserted through the mouth or nose and down the throat into the esophagus. An esophagoscope is a thin, tube-like instrument with a light and a lens for viewing. It may also have a tool to remove tissue samples, which are checked under a microscope for signs of cancer."
+  },
+  {
+   "heading": "Biopsy",
+   "text": "The removal of cells or tissues so they can be viewed under a microscope by a pathologist to check for signs of cancer. Taking biopsy samples from several different areas in the lining of the lower part of the esophagus may detect early Barrett esophagus. This procedure may be used for patients who have risk factors for Barrett esophagus."
+  },
+  {
+   "heading": "Brush cytology",
+   "text": "A procedure in which cells are brushed from the lining of the esophagus and viewed under a microscope to see if they are abnormal. This may be done during an esophagoscopy."
+  },
+  {
+   "heading": "Balloon cytology",
+   "text": "A procedure in which cells are collected from the lining of the esophagus using a deflated balloon that is swallowed by the patient. The balloon is then inflated and pulled out of the esophagus. Esophageal cells on the balloon are viewed under a microscope to see if they are abnormal."
+  },
+  {
+   "heading": "Chromoendoscopy",
+   "text": "A procedure in which a dye is sprayed onto the lining of the esophagus during esophagoscopy. Increased staining of certain areas of the lining may be a sign of early Barrett esophagus."
+  },
+  {
+   "heading": "Fluorescence spectroscopy",
+   "text": "A procedure that uses a special light to view tissue in the lining of the esophagus. The light probe is passed through an endoscope and shines on the lining of the esophagus. The light given off by the cells lining the esophagus is then measured. Malignant tissue gives off less light than normal tissue."
+  },
+  {
+   "heading": "Risks of esophageal cancer screening",
+   "text": "Decisions about screening tests can be difficult. Not all screening tests are helpful, and most have risks. Before having any screening test, you may want to discuss the test with your doctor. It is important to know the risks of the test and whether it has been proven to reduce the risk of dying from cancer.\nFinding esophageal cancer may not improve health or help a person live longer.\nScreening may not improve your health or help you live longer if you have advanced esophageal cancer or if it has already spread to other places in your body.\nSome cancers never cause symptoms or become life-threatening, but if found by a screening test, the cancer may be treated. It is not known if treatment of these cancers will help you live longer than if no treatment were given, and treatments for cancer may have serious side effects.\nThe risks of esophageal cancer screening tests include:\nFalse-negative test results can occur\nScreening test results may appear to be normal even though esophageal cancer is present. A person who receives a false-negative test result (one that shows there is no cancer when there really is) may delay seeking medical care even if there are symptoms.\nFalse-positive test results can occur\nScreening test results may appear to be abnormal even though no cancer is present. A false-positive test result (one that shows there is cancer when there really isn't) can cause anxiety and is usually followed by more tests (such as biopsy), which also have risks."
+  },
+  {
+   "heading": "Side effects of tests used to screen for esophageal cancer",
+   "text": "Side effects may be caused by the test itself. There are rare but serious side effects that may occur with esophagoscopy and biopsy. These include:\na small hole (puncture) in the esophagus\nproblems with breathing\nheart attack\npassage of food, water,\nstomach acid, or\nvomit into the airway\nsevere bleeding that may need to be treated in a hospital"
+  }
+ ]
+}

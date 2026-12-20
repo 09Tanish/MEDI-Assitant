@@ -1,0 +1,51 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "nci/types-ovarian-screening",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.cancer.gov/types/ovarian/screening",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-20",
+   "source_id": "nci_types_ovarian_screening",
+   "source_sha256": "58c62e0e1cdaf18108c361a7c667622f754428eadf03d019932971463bc97ea0",
+   "topics": [
+    "ovarian_cancer"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+  "organization": "National Cancer Institute (NIH)",
+  "publication_date": "2026-10-01",
+  "source_url": "https://www.cancer.gov/types/ovarian/screening",
+  "title": "Screening for Ovarian Cancer - NCI"
+ },
+ "sections": [
+  {
+   "heading": "Ovarian Cancer Screening",
+   "text": "Screening is looking for cancer in people who do not have symptoms of the disease. This can help detect cancer at an earlier stage. When cancer is found early, it may be easier to treat.\nThere are no standard or routine screening tests to detect ovarian cancer. Some tests may be used in people at increased risk, but these tests may not help find cancer early or reduce a person’s chance of dying from the disease. Researchers are working to develop better screening tests for ovarian cancer. If a test reduces the number of deaths from ovarian cancer, it may become a standard screening test."
+  },
+  {
+   "heading": "Screening tests for ovarian cancer for people at increased risk",
+   "text": "Even though screening tests for ovarian cancer have not been proven to find cancer early or reduce a woman’s chance of dying from the disease, screening may be offered to women at increased risk.\nThis includes people with:\nhereditary breast and ovarian cancer syndrome, caused by mutations in the BRCA1 or BRCA2 genes\na strong family history of ovarian, breast, or colorectal cancer\nLynch syndrome, caused by mutations in the MLH1, MSH2, MSH6, PMS2, or EPCAM genes\nWomen at increased risk should discuss screening options with their doctor to determine the best approach based on individual risk factors. Learn more about risk factors for ovarian cancer.\nThere is no way to check for ovarian cancer at home, but some genetic screening tests for ovarian cancer–related genes may be done at home. Learn more about Genetic Testing for Inherited Cancer Risk.\nScreening tests for ovarian cancer include:\nEnlarge Image"
+  },
+  {
+   "heading": "Transvaginal ultrasound (TVUS)",
+   "text": "TVUS examines the ovaries, uterus, and fallopian tubes. An ultrasound transducer (probe) is inserted into the vagina and used to bounce high-energy sound waves (ultrasound) off internal tissues or organs and make echoes. The echoes form a picture of body tissues called a sonogram."
+  },
+  {
+   "heading": "CA-125 blood test",
+   "text": "CA-125 blood test measures the level of CA-125, a protein that can be elevated in people with ovarian cancer. However, elevated CA-125 levels can also be caused by other cancers, location of cancers, and many noncancerous conditions."
+  },
+  {
+   "heading": "What are the benefits and harms of ovarian cancer screening?",
+   "text": "All cancer screening can have both benefits and harms. A benefit of ovarian cancer screening is that finding ovarian cancer by screening before it causes symptoms may mean treatment can start earlier in the disease course and potentially be more effective.\nThe potential harms of ovarian cancer screening include:\nFalse-positive results. A false-positive is a screening test result that shows an abnormal finding when no cancer is present. False-positive results can lead to unnecessary anxiety and additional invasive procedures, such as surgery and organ removal, that can themselves cause harm.\nDelayed diagnosis due to false-negative results. A false negative is a screening test result that shows a normal finding when cancer is present. False-negative results may delay diagnosis and treatment."
+  }
+ ]
+}

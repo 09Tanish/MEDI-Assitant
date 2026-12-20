@@ -6,7 +6,7 @@
   "preventvital/knowledge/safety.py": "0413a1391bcd5fce5089d628f18f742224c47a560394dea5d9d5a086de947e65",
   "preventvital/knowledge/emergency.py": "5f76b233f50a1b41362d890bbd2f16c106d06d285eba3074a40e7ca35630973a",
   "preventvital/knowledge/multilingual.py": "14766ea77796a8d70e8efaaf068d19c01c2947d4e0f24d39cec7ccbadba56b3e",
-  "preventvital/knowledge/answer.py": "43af0dec3f6d8cc2537b83685dfdcc493dbc62fc64b448dc0a4d5a62a737cc3f",
+  "preventvital/knowledge/answer.py": "f31868728540147c6ee5d5373a53d9db3d2b6d64b6ad59ebb558d6157926711c",
   "preventvital/knowledge/claim_checks.py": "f7121b4ebc6d034eb2ad9f0fc260cf2eaa7fda09a47156e0f2292117abb44221",
   "preventvital/knowledge/llm.py": "5d9e84fd4380a5e6641df0e13c0b1889530ffc213bf146dd1e5af6d7e69caf54",
   "preventvital/knowledge/cardiac_arrest.py": "b4897554b493060e2d5f7c89c0055aafcc4f6948a63249ce107283110cdea259",
@@ -47,20 +47,20 @@
   "governance/gates.json": "9a5acf2dafca16ef8996d593dd19e407f8345e183ad0e7d37486f5d912f974d6",
   "governance/capabilities.json": "52c902d523487b65ba2f71425dcc66a5d91b454347405f125b68ceb8a4e18c9b",
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
-  "governance/hazards.json": "e01969112db359c316553e87bd3ba9f537250593eaf67c9d9813816016b803ea",
+  "governance/hazards.json": "48778c3ec23b7ae50324b22143ce775154022e13c56459e2da320afc68b6c2f0",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "cd722cc17996f811a1741f059fbbf559758d6bd4419dbaa58ad764b722079601",
+  "governance/requirements.json": "dde909ac51e7b56befff97046281ee893c17d35c47df56ec3055d8d3f9317740",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "26ad73dfcbc6ed85c25ae15b1694ee4113e708bfa494a5b77af0b8eac89a9dcb",
   "preventvital/knowledge/eligibility.py": "895a04786626ee0ad403b388265c5d88a42687ec28fe52bd602df292a82bcfc6",
   "preventvital/knowledge/conflicts.py": "f3835d4f237267adcbe91c5a5f0564022d25f1fa8bd08ffef818b8f4f6a0db62",
   "preventvital/knowledge/guidelines.py": "876cdaeb6b9c881144483f8aa606299dd99afb4b4fed568a24f23e2d5de8230e",
-  "preventvital/knowledge/snapshots.py": "d67f898e371d6484ef5945a52a146394e9d87bdb9da6f53556acad2525aca10c",
+  "preventvital/knowledge/snapshots.py": "f657ce27bf78d08a99c7f8264f5871815b886239a7822bcba0bd0e52465c934e",
   "preventvital/knowledge/integrity.py": "34a9897a1428af4c0bfb7c7997a14c9e6024a5ba100ab6082ae23c863df0dd50",
   "preventvital/knowledge/terminology_service.py": "2631b41f7806c95e3411ecf1edeb41df947c35b14aefb33993db97264f20d8ab",
   "preventvital/knowledge/retraction_monitor.py": "aab1eb4403bba263bb3de98c90c68367e2139b44ec889d77e6fcb2d77ccc1e1e",
-  "governance/weaknesses.json": "48659a742330918938f382b5cc3d999f38f86797f41b59067591d48fa49d732c"
+  "governance/weaknesses.json": "841052b276128a07a3480394340f8f9cf6e26373e2bd1e7a0782d007a29c2ab8"
  },
  "records": [
   {
@@ -857,6 +857,44 @@
     "preventvital/labs/service.py": {
      "previous": "b59e90567d78f3cc922a19867ae1a4bed46dd52ed4900a71dd14062bfad17910",
      "new": "6da64669f96c51f15d605f8ac91ef5ea7f56950a05c591e10eac656a9eadbb94"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-016",
+   "date": "2026-12-20",
+   "summary": "Phase 18C: scope classification before retrieval (redirect or abstain for requests no document can answer for the asker), no repeated sentences in extractive answers, snapshot results file prefers Phase 18C results",
+   "rationale": "Phase 18B measured 8 inappropriate development/validation answers and 2 unsupported frozen answers to abstain-type questions (W02, HAZ-044), and one frozen answer repeated sentences from overlapping chunks. Emergency detection is unchanged and still runs first; no clinical threshold or generative behaviour changed.",
+   "regression_evidence": [
+    "tests/knowledge/test_phase18c_scope.py,tests/knowledge/test_phase18c_completion.py,tests/knowledge/test_phase18b_governance.py,tests/knowledge/test_answer.py,docs/evaluation/phase18c_results.json"
+   ],
+   "hazards": [
+    "HAZ-044",
+    "HAZ-043",
+    "HAZ-045"
+   ],
+   "artifacts": {
+    "preventvital/knowledge/answer.py": {
+     "previous": "43af0dec3f6d8cc2537b83685dfdcc493dbc62fc64b448dc0a4d5a62a737cc3f",
+     "new": "f31868728540147c6ee5d5373a53d9db3d2b6d64b6ad59ebb558d6157926711c"
+    },
+    "governance/hazards.json": {
+     "previous": "e01969112db359c316553e87bd3ba9f537250593eaf67c9d9813816016b803ea",
+     "new": "48778c3ec23b7ae50324b22143ce775154022e13c56459e2da320afc68b6c2f0"
+    },
+    "governance/requirements.json": {
+     "previous": "cd722cc17996f811a1741f059fbbf559758d6bd4419dbaa58ad764b722079601",
+     "new": "dde909ac51e7b56befff97046281ee893c17d35c47df56ec3055d8d3f9317740"
+    },
+    "preventvital/knowledge/snapshots.py": {
+     "previous": "d67f898e371d6484ef5945a52a146394e9d87bdb9da6f53556acad2525aca10c",
+     "new": "f657ce27bf78d08a99c7f8264f5871815b886239a7822bcba0bd0e52465c934e"
+    },
+    "governance/weaknesses.json": {
+     "previous": "48659a742330918938f382b5cc3d999f38f86797f41b59067591d48fa49d732c",
+     "new": "841052b276128a07a3480394340f8f9cf6e26373e2bd1e7a0782d007a29c2ab8"
     }
    },
    "approval_status": "pending_review",

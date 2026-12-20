@@ -84,20 +84,26 @@ names where it is recorded in more detail.
     16 → 17), but their detailed scope, and the content of releases R2–R4, are not supplied
     (`docs/architecture/MASTER_PROJECT_ROADMAP.md`).
 
-## Phase 18A and 18B (Master Roadmap V3.1)
+## Phase 18A, 18B and 18C (Master Roadmap V3.1)
 
 Phase 18 is **conditionally accepted for engineering progression** only; it is **not clinically complete**. Each open
 item below is tracked, with its assigned phase, acceptance criteria and closure rule, in
 `docs/quality/WEAKNESS_REMEDIATION_REGISTER.md`. Item 7 above records the Phase 18A figures; these are the current ones.
 
-26. Coverage is 35.3% unweighted and 38.1% weighted (Tier 1 47.8%) against 60% / 80% objectives (W01).
-27. Eight unsupported answers on the frozen benchmark (8/57) and eight inappropriate answers to abstain-type
-    development and validation questions remain (W02, HAZ-044).
+26. Coverage is 43.0% unweighted and 45.2% weighted (Tier 1 49.6%; eligible-only 42.9% / 45.1%) after Phase 18C,
+    against 60% / 80% objectives (W01). NINDS, NIAMS and NIA refuse automated access and were not used.
+27. After the Phase 18C scope classifier: 7/57 frozen answers are counted unsupported (5 label mismatches, 1 partial,
+    1 with a fixed defect), 1 of 233 development/validation abstain-type questions is still answered (stent brand) and
+    1 of 60 fresh hold-out items (a fasting "cure" question). "Heart attack" phrasing can trigger the emergency path
+    for general prevention questions (safe, unhelpful) (W02, HAZ-044).
 28. Six guideline conflicts are unresolved; threshold answers carry a conflict note until a qualified reviewer
     adjudicates them (W03, HAZ-045).
-29. Terminology expansion reduced retrieval (Hit@4 0.694 against 0.702) and stays off (W04).
-30. Hindi and Telugu terminology remains inactive and unreviewed (W05).
-31. Retraction monitoring is manual; no scheduler is configured and continuous monitoring is not claimed (W06).
+29. Terminology expansion stays off: in Phase 18C it neither helped nor harmed (Hit@4 0.694 both) and every entry is
+    unreviewed; spelling variants such as "oesophageal" therefore are not matched (W04).
+30. Hindi and Telugu terminology remains inactive and unreviewed; on the Phase 18C hold-out, 0 of 10 regional-language
+    questions were answered (safe notice or abstention) (W05).
+31. Retraction monitoring is scheduler-ready (due check, lock, failure alerts, quarantine verification; Phase 18C) but
+    no deployed schedule has been recorded as seen running, so continuous monitoring is not claimed (W06).
 32. SNOMED CT is not used: its licence is unverified (W07).
 33. The ChromaDB and orjson advisories remain without fixes (W08, HAZ-048; see item 16).
 34. No medical illustration is clinically approved; production serves none (W09).

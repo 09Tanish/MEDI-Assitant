@@ -7,6 +7,426 @@
  "reviewer": null,
  "sources": [
   {
+   "doc_key": "cdc/alzheimers-dementia-about-alzheimers",
+   "source_id": "cdc_alzheimers_dementia_about_alzheimers",
+   "title": "About Alzheimer's",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/alzheimers-dementia/about/alzheimers.html",
+   "publication_date": "2024-08-15",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "dementia"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "About Alzheimer's",
+     "text": "Alzheimer’s disease is the most common type of dementia.\nEarly symptoms typically appear after age 60, and the risk increases with age.\nLearn more about Alzheimer's disease, including who it affects, warning signs, and what to do if you think you or a loved one might have it."
+    },
+    {
+     "section": "Alzheimer’s disease",
+     "text": "While some changes in memory and thinking are a normal part of aging, Alzheimer's is not.\nAlzheimer's disease is the most common type of dementia.\nDementia is a general term for the loss of memory, problem-solving and thinking abilities that interferes with daily life."
+    },
+    {
+     "section": "Alzheimer's disease is...",
+     "text": "A brain disorder caused by damage to nerve cells in the brain.\nProgressive, meaning that it develops gradually over time.\nIt begins with mild memory loss and can lead to the inability to carry on a conversation, carry out daily activities, or respond to the environment.\nIrreversible, meaning the damage it does to the brain cannot be undone."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/alzheimers-dementia-prevention",
+   "source_id": "cdc_alzheimers_dementia_prevention",
+   "title": "Reducing Risk for Dementia",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/alzheimers-dementia/prevention/index.html",
+   "publication_date": "2024-08-27",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "dementia"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Reducing Risk for Dementia",
+     "text": "There are common conditions and lifestyle behaviors that can increase your risk for dementia.\nLearn what they are and the healthy lifestyle habits that can lower your risk of developing dementia, including Alzheimer's disease."
+    },
+    {
+     "section": "Risk factors",
+     "text": "There are known factors that can increase your risk of dementia. These include:\nLack of physical activity.\nUncontrolled diabetes.\nHigh blood pressure.\nHearing loss.\nTobacco and alcohol use."
+    },
+    {
+     "section": "Racial/ethnic differences",
+     "text": "A recent study found that certain racial/ethnic groups, including African American, Hispanic, and American Indian and Alaska Native adults, were more likely to have these risk factors.\nThis is important, because those same racial/ethnic groups are also more likely to develop dementia than other groups."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/alzheimers-dementia-signs-symptoms",
+   "source_id": "cdc_alzheimers_dementia_signs_symptoms",
+   "title": "Signs and Symptoms of Dementia",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/alzheimers-dementia/signs-symptoms/index.html",
+   "publication_date": "2024-08-14",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "dementia"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Signs and Symptoms of Dementia",
+     "text": "It is common to experience changes in functioning as we get older, including some changes in memory.\nBut dementia—which blocks a person's ability to remember, think clearly, or make daily decisions—is NOT a normal part of aging.\nLearn the common signs and symptoms of dementia, and how they differ from normal aging."
+    },
+    {
+     "section": "Dementia vs. normal aging",
+     "text": "A recent survey revealed that nearly half of adults aged 40 and older think they will likely develop dementia.[1]\nAn estimated 6.9 million Americans aged 65 and older are living with dementia. That is about 1 in 9 people (10.9%) of the U.S. population.\nThe truth is, dementia is not a normal part of normal aging. Many older adults live their entire lives without developing dementia.\nNormal aging may include weakening …"
+    },
+    {
+     "section": "Normal age-related memory changes",
+     "text": "As we get older, normal memory changes may include:\nForgetting where you put your car keys sometimes.\nStruggling to find a word but remembering it later.\nForgetting the name of an acquaintance.\nForgetting the most recent events.\nThese subtle changes can be frustrating. But they should not affect your daily life.\nWith normal aging, your overall memory, thought, and brain functions stay intact. This includes:\nThe knowl…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/alzheimers-dementia-signs-symptoms-alzheimers",
+   "source_id": "cdc_alzheimers_dementia_signs_symptoms_alzheimers",
+   "title": "Signs and Symptoms of Alzheimer's",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/alzheimers-dementia/signs-symptoms/alzheimers.html",
+   "publication_date": "2024-08-15",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "dementia"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Signs and Symptoms of Alzheimer's",
+     "text": "Memory often changes as people get older. But Alzheimer's disease is not a normal part of aging.\nLearn the 10 warning signs of Alzheimer's disease to look out for, for yourself and loved ones.\nEarly diagnosis and treatment can help slow the disease and allow an individual and their loved ones to plan for the future."
+    },
+    {
+     "section": "What to look out for",
+     "text": "Memory often changes as people grow older. But memory loss that disrupts daily life is not a typical part of aging.\nSome people notice changes in themselves before anyone else does.\nFor other people, friends and family may see changes first.\nIf you notice changes in yourself or a loved one, it is important to see a doctor. Early diagnosis gives people a chance to identify the cause of these changes, which could be re…"
+    },
+    {
+     "section": "10 Warning Signs of Alzheimer’s",
+     "text": "People with one or more of these 10 warning signs should see a doctor to find the cause.\nMemory loss that disrupts daily life.\nChallenges in planning or solving problems.\nDifficulty completing familiar tasks at home, at work, or at leisure.\nConfusion with time or place.\nTrouble understanding visual images and spatial relations.\nNew problems with words in speaking or writing.\nMisplacing things and not being able to re…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/epilepsy-first-aid-for-seizures",
+   "source_id": "cdc_epilepsy_first_aid_for_seizures",
+   "title": "First Aid for Seizures",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "epilepsy"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "First Aid for Seizures",
+     "text": "Seizures are common, affecting 1 in 10 people.\nYou can learn to recognize a seizure, keep someone safe during a seizure, and when to call 911 for help."
+    },
+    {
+     "section": "Overview",
+     "text": "Seizures are common. About 1 in 10 people in the United States may have a seizure in their lifetime. This means that someday you may need to help someone.\nThere are easy steps to help someone during and after a seizure."
+    },
+    {
+     "section": "Seizures may not look like you'd expect.",
+     "text": "There are many different types of seizures.\nSome seizures cause someone to act confused or stare into space.\nOthers cause someone to lose awareness, fall down, and shake.\nMost seizures last just a few minutes."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/epilepsy-health-safety-concerns",
+   "source_id": "cdc_epilepsy_health_safety_concerns",
+   "title": "Health and Safety Concerns",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/epilepsy/health-safety-concerns/index.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "epilepsy"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Health and Safety Concerns",
+     "text": "Most people with epilepsy live a full life.\nTalk to your doctor about your epilepsy, health, or other concerns.\nEpilepsy can make you feel cut off from others, sad, or stressed.\nControlling seizures can reduce your risk of brain damage or death.\nUncontrolled seizures can limit some activities, like driving."
+    },
+    {
+     "section": "Mental health",
+     "text": "Epilepsy can lead to feelings of loneliness, sadness, depression, and isolation from others.\nFinding and getting support for your mental health is very important.\nYou can learn healthy ways to cope with stress and how to connect with others."
+    },
+    {
+     "section": "Epilepsy and Seizures Helpline",
+     "text": "Call the Epilepsy Foundation's 24/7 Helpline. Talk to specialists in epilepsy and mental health. They can help you if you are distressed or in crisis.\nEnglish: 1-800-332-1000\nSpanish: 1-866-748-8008"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/epilepsy-mew-network",
+   "source_id": "cdc_epilepsy_mew_network",
+   "title": "Managing Epilepsy Well Network",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/epilepsy/mew-network/index.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "epilepsy"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Managing Epilepsy Well Network",
+     "text": "The Managing Epilepsy Well (MEW) Network works to improve the health and well-being of people with epilepsy through self-management.\nIt develops, tests, and shares self-management programs and tools.\nSelf-management programs help people learn strategies and skills to make good decisions about their health and to feel better while living with epilepsy."
+    },
+    {
+     "section": "Overview",
+     "text": "The MEW Network is a group of U.S. academic research centers working to advance epilepsy self-management through research, evaluation, and programs.\nSelf-management programs help people with epilepsy overcome common challenges, such as:\nStaying on track with medications and appointments.\nTalking to their health care providers.\nHandling stress and mental health challenges.\nDealing with memory problems and stigma.\nMana…"
+    },
+    {
+     "section": "Self-management programs",
+     "text": "The MEW Network has created and tested 11 self-management programs since it started in 2007. The following programs have been proven effective and are available in some communities for adults with epilepsy:\nHOBSCOTCH (Home-Based Self-Management and Cognitive Training Changes Lives)\nMINDSET (Management Information and Decision Support Epilepsy Tool) — available in English and Spanish\nPACES (Program of Active Consumer …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/epilepsy-prevention",
+   "source_id": "cdc_epilepsy_prevention",
+   "title": "Preventing Epilepsy",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/epilepsy/prevention/index.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "epilepsy"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Preventing Epilepsy",
+     "text": "Certain injuries, infections, and conditions can cause epilepsy.\nYou can prevent some types of epilepsy by lowering your chances of getting those injuries, infections, and other conditions."
+    },
+    {
+     "section": "Prevent traumatic brain injury",
+     "text": "Traumatic brain injury (TBI) and concussion can cause epilepsy.\nTips for preventing TBI and concussion:\nWear seat belts when driving or riding in a vehicle.\nMake sure children sit in properly installed car or booster seats.\nNever drive while under the influence of alcohol or drugs.\nWear a helmet when riding a bike or doing certain sports.\nPrevent falls, especially in adults 65 or older and children 17 or younger."
+    },
+    {
+     "section": "Lower your risk of stroke",
+     "text": "Stroke can cause epilepsy. You can lower your chances of stroke by making healthy lifestyle choices:\nEat a healthy diet.\nKeep a healthy weight.\nBe physically active.\nDon’t smoke or use tobacco.\nAvoid drinking too much alcohol.\nLearn to manage your stress."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/epilepsy-sudep",
+   "source_id": "cdc_epilepsy_sudep",
+   "title": "Sudden unexpected death in epilepsy",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/epilepsy/sudep/index.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "epilepsy"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Sudden unexpected death in epilepsy",
+     "text": "Sudden unexpected death in epilepsy is referred to as SUDEP.\nSUDEP is rare.\nTake your seizure medicine as prescribed to lower your chance of SUDEP."
+    },
+    {
+     "section": "Overview",
+     "text": "For some people living with epilepsy, the risk of sudden unexpected death in epilepsy (SUDEP) is a major concern.\nSUDEP refers to deaths in people with epilepsy that are not caused by injury, drowning, status epilepticus, or other known causes."
+    },
+    {
+     "section": "SUDEP is rare",
+     "text": "Researchers are studying SUDEP, but it's hard to know exactly how many people with epilepsy die because of SUDEP each year.\nExperts estimate that for every 1,000 U.S. adults with epilepsy, one may die from SUDEP each year.\nSUDEP is even less common in U.S. children. For every 4,500 children 17 years or younger with epilepsy, one may die from SUDEP each year."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/epilepsy-treatment",
+   "source_id": "cdc_epilepsy_treatment",
+   "title": "Treatment of Epilepsy",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/epilepsy/treatment/index.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "epilepsy"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Treatment of Epilepsy",
+     "text": "Anti-seizure medicines are used to stop seizures.\nOther treatments may help some people with epilepsy.\nSee a neurologist or epileptologist (a neurologist who specializes in epilepsy) if your seizures don't stop."
+    },
+    {
+     "section": "Diagnosis",
+     "text": "It is important for doctors to understand the cause of your seizures so they can identify the type of epilepsy you have and the best treatment for you.\nBe sure to talk with your health care provider, who will:\nLook for the causes.\nPrescribe anti-seizure medicine or other treatment, if needed.\nAnswer your questions about epilepsy.\nRefer you to an epilepsy specialist, if needed."
+    },
+    {
+     "section": "Treatment",
+     "text": "The most common treatments for epilepsy are medicine, surgical procedures, seizure devices, and a special diet."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "cdc/stroke-about",
    "source_id": "cdc_stroke_about",
    "title": "About Stroke",
@@ -44,6 +464,90 @@
     {
      "section": "What happens in the brain during a stroke?",
      "text": "The brain controls our movements, stores our memories, and is the source of our thoughts, emotions, and language. The brain also controls many functions of the body, like breathing and digestion.\nTo work properly, your brain needs oxygen. Your arteries deliver oxygen-rich blood to all parts of your brain. If something happens to block the flow of blood, brain cells start to die within minutes, because they can't get …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/stroke-prevention",
+   "source_id": "cdc_stroke_prevention",
+   "title": "Preventing Stroke",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/stroke/prevention/index.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "stroke"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Español"
+    },
+    {
+     "section": "Preventing Stroke",
+     "text": "You can help prevent stroke by making healthy lifestyle choices.\nTalk with your doctor about steps you can take to lower your risk for stroke."
+    },
+    {
+     "section": "Overview",
+     "text": "Many strokes can be prevented through healthy lifestyle changes and working with your health care team to control health conditions that raise your risk for stroke.\nYou can help prevent stroke by making healthy lifestyle choices."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/stroke-risk-factors",
+   "source_id": "cdc_stroke_risk_factors",
+   "title": "Risk Factors for Stroke",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/stroke/risk-factors/index.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "stroke"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": true,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": null,
+     "text": "Español"
+    },
+    {
+     "section": "Risk Factors for Stroke",
+     "text": "Many common medical conditions can increase your chances of having a stroke.\nYour lifestyle choices can increase your risk for stroke."
+    },
+    {
+     "section": "Overview",
+     "text": "Anyone can have a stroke at any age. But certain things can increase your chances of having a stroke. The best way to protect yourself and your loved ones from a stroke is to understand your risk and how to control it.\nWhile you can't control your age or family history, you can take steps to lower your chances of having a stroke.\nLearn what steps you can take to prevent stroke."
     }
    ],
    "review_status": "pending_review"
@@ -1028,6 +1532,132 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc3725711",
+   "source_id": "pubmed_23936670",
+   "title": "Organochlorine pesticide levels and risk of Parkinson's disease in north Indian population",
+   "organization": "ISRN neurology",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3725711/",
+   "publication_date": "2013",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "older_adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "parkinsons_disease"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Organochlorine pesticide levels and Parkinson's disease risk in North India. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "The cause of Parkinson's disease (PD) remains elusive, but environmental chemical exposures have been postulated to be involved in the etiology of PD. We examined the association between the persistent organochlorine pesticides (OCPs) and PD in the North Indian population. This case control study included 70 PD and 75 control subjects in the age group of 50 to 85 years. Blood samples were collected and high-purity gr…"
+    },
+    {
+     "section": "1. Introduction",
+     "text": "Neurodegenerative diseases form a subset of pathologies that are characterized by a progressive loss of neurons paralleled by the emergence of misfolded proteins in various cell types, the significance of which is still being debated [ ]. Parkinson's disease (PD) is the second neurodegenerative disorder in importance after Alzheimer's disease, in which the movement-regulating cells of the brain get disabled, leading …"
+    },
+    {
+     "section": "2. Materials and Methods",
+     "text": "This case control study included 145 subjects in the age group of 50 to 85 years, during the period from February 2010 to January 2012, attending the outpatients department of neurology of a tertiary care hospital in New Delhi, India. Out of these, 70 subjects diagnosed with PD were enrolled in the study group. PD was defined by United Kingdom Parkinson's Disease Society Brain Bank Criteria [ ]. Additional inclusion …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc4406747",
+   "source_id": "pubmed_25902359",
+   "title": "Environmental factors related to multiple sclerosis in Indian population",
+   "organization": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4406747/",
+   "publication_date": "2015",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "multiple_sclerosis"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Environmental factors and multiple sclerosis in an Indian population. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Multiple sclerosis (MS) is less prevalent among Indians when compared to white populations. Genetic susceptibility remaining the same it is possible that environmental associations may have a role in determining disease prevalence.\nAims: To determine whether childhood infections, vaccination status, past infection with Helicobacter pylori (H.pylori), diet, socioeconomic and educational status were associa…"
+    },
+    {
+     "section": "Introduction",
+     "text": "The prevalence of Multiple sclerosis (MS) in India is likely to be around 8/100,000 [ ] and is much lower than prevalence in white patients of European and North American ancestry. Among Indians the genetic susceptibility for MS appears similar to whites [ – ]. The principal risk allele for MS may be HLA DRB1* 1501. The established single nucleotide polymorphisms (SNP) identified in association with MS in white popul…"
+    },
+    {
+     "section": "Methods / Patient and control selection",
+     "text": "One hundred and thirty nine (92 female and 47 males) consecutive patients who fulfilled McDonald criteria 2010 [ ] and had completed the environmental questionnaire were included. Patients were compared with 278 age and gender matched controls (Table 1). All patients were selected consecutively from the Mangalore demyelinating disease registry [ ] at the second author’s (P.L) center in southern India. Healthy control…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc8261778",
+   "source_id": "pubmed_34268025",
+   "title": "Prevalence and Determinants of Peripheral Neuropathy Among Adult Type II Diabetes Mellitus Patients Attending a Non-communicable Disease Clinic in Rural South India",
+   "organization": "Cureus",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8261778/",
+   "publication_date": "2021-06",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "peripheral_neuropathy"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Prevalence and risk factors of diabetic peripheral neuropathy in a rural NCD clinic in Puducherry. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background Diabetic peripheral neuropathy (DPN) is one of the most common microvascular complications of diabetes. Almost half of the diabetic patients develop foot ulcer as a complication of DPN during their lifetime. The aim was to estimate the prevalence and identify the risk factors of diabetic peripheral neuropathy among adult diabetes mellitus (DM) patients. Methods A cross-sectional study was conducted among 4…"
+    },
+    {
+     "section": "Introduction",
+     "text": "Diabetes is one of the non-communicable diseases, the prevalence of which is increasing world-wide. Type 1 diabetes is due to lack of insulin, whereas type 2 is due to insulin resistance. As per World Health Organization (WHO) global report, the number of adults living with diabetes is 422 million. The prevalence of diabetes in South-East Asian Region (SEAR) is 96 million [ ]. In India, men with high blood sugar leve…"
+    },
+    {
+     "section": "Materials and methods",
+     "text": "Study design, period and setting\nA facility-based descriptive cross-sectional study was done from February 1 to April 30, 2020, at the Non-Communicable Disease (NCD) clinic of Community Health Centre (CHC), Karikalampakkam Puducherry, India. Karikalampakkam is Indira Gandhi Medical College and Research Institute and is located 13km away from the college. The catchment area of this rural health centre roughly covers a…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc8821978",
    "source_id": "pubmed_34114912",
    "title": "Stroke in India: A systematic review of the incidence, prevalence, and case fatality",
@@ -1106,14 +1736,14 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 27,
- "emergency_relevant_sources": 15,
+ "source_count": 42,
+ "emergency_relevant_sources": 17,
  "geographies": [
   "global",
   "india",
   "united_states"
  ],
- "india_specific_sources": 6,
+ "india_specific_sources": 9,
  "conditions": [
   "stroke",
   "multiple_sclerosis",
@@ -1127,12 +1757,8 @@
   "stroke": [
    "children_adolescents",
    "cost_access",
-   "diet_nutrition",
-   "genetics_family_history",
-   "health_equity",
    "monitoring_follow_up",
    "older_adults",
-   "physical_activity",
    "pregnancy",
    "prognosis_outlook",
    "public_health_programmes",
@@ -1143,8 +1769,6 @@
    "self_management",
    "sleep_stress",
    "summary_key_points",
-   "tobacco_alcohol",
-   "weight",
    "when_to_see_provider"
   ],
   "multiple_sclerosis": [
@@ -1153,12 +1777,10 @@
    "cost_access",
    "diet_nutrition",
    "emergency_warning_signs",
-   "epidemiology",
    "genetics_family_history",
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",
@@ -1189,29 +1811,20 @@
    "complications",
    "cost_access",
    "diet_nutrition",
-   "emergency_warning_signs",
-   "epidemiology",
    "genetics_family_history",
-   "health_equity",
    "medicines_information",
    "monitoring_follow_up",
-   "older_adults",
-   "physical_activity",
    "pregnancy",
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
-   "related_conditions",
    "research_clinical_trials",
    "risk_assessment_tools",
    "screening",
-   "self_management",
    "sex_specific",
    "sleep_stress",
    "summary_key_points",
-   "tobacco_alcohol",
-   "weight",
-   "when_to_see_provider"
+   "weight"
   ],
   "parkinsons_disease": [
    "causes",
@@ -1222,12 +1835,10 @@
    "diagnosis",
    "diet_nutrition",
    "emergency_warning_signs",
-   "epidemiology",
    "genetics_family_history",
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",
@@ -1256,26 +1867,16 @@
    "when_to_see_provider"
   ],
   "epilepsy": [
-   "causes",
    "children_adolescents",
    "complications",
    "cost_access",
-   "definition",
-   "diagnosis",
-   "diet_nutrition",
    "epidemiology",
    "genetics_family_history",
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "medicines_information",
    "monitoring_follow_up",
-   "older_adults",
-   "physical_activity",
-   "pregnancy",
-   "prevention",
    "prognosis_outlook",
-   "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
    "research_clinical_trials",
@@ -1289,7 +1890,6 @@
    "tests_investigations",
    "tobacco_alcohol",
    "treatment_overview",
-   "types_classification",
    "weight",
    "when_to_see_provider"
   ],
@@ -1339,7 +1939,6 @@
    "global_guidance",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",

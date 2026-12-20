@@ -1,0 +1,56 @@
+{
+ "current_validation": {
+  "label": "phase18c-2026-12-20",
+  "valid": true,
+  "problems": [],
+  "problem_count": 0,
+  "now_ineligible": {},
+  "note": "Sources that are now ineligible stay excluded by the retrieval filter; a snapshot containing them cannot be activated until they are retired in a new snapshot."
+ },
+ "previous_restorable_from_git": {
+  "label": "phase18b-2026-12-18",
+  "ref": "620cc16",
+  "files_checked": 953,
+  "mismatched_or_missing": [],
+  "mismatch_count": 0,
+  "restorable": true
+ },
+ "activation_path": {
+  "steps": [
+   {
+    "label": "phase18c-2026-12-20",
+    "rollback": false,
+    "result": "activated"
+   },
+   {
+    "label": "phase18b-2026-12-18",
+    "rollback": true,
+    "result": "refused",
+    "reason": "snapshot failed validation; the previously active snapshot stays in force"
+   }
+  ],
+  "temporary_log_active": "phase18c-2026-12-20",
+  "real_activation_log_untouched": true
+ },
+ "rollback_after_git_restore": {
+  "steps": [
+   {
+    "label": "phase18c-2026-12-20",
+    "rollback": false,
+    "tree": "working tree",
+    "result": "activated"
+   },
+   {
+    "label": "phase18b-2026-12-18",
+    "rollback": true,
+    "tree": "restored from git 620cc16",
+    "result": "rolled_back"
+   }
+  ],
+  "temporary_log_active": "phase18b-2026-12-18",
+  "events": [
+   "activated",
+   "rolled_back"
+  ]
+ }
+}

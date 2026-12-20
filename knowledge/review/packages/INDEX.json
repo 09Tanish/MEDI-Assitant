@@ -1,8 +1,8 @@
 {
  "cardiology": {
-  "sources": 276,
-  "emergency_relevant": 14,
-  "india_specific": 21,
+  "sources": 288,
+  "emergency_relevant": 15,
+  "india_specific": 27,
   "conditions": 21,
   "review_status": "pending_review"
  },
@@ -14,51 +14,51 @@
   "review_status": "pending_review"
  },
  "general_medicine": {
-  "sources": 72,
+  "sources": 97,
   "emergency_relevant": 0,
-  "india_specific": 6,
+  "india_specific": 15,
   "conditions": 17,
   "review_status": "pending_review"
  },
  "preventive_medicine": {
-  "sources": 76,
+  "sources": 77,
   "emergency_relevant": 3,
-  "india_specific": 23,
+  "india_specific": 24,
   "conditions": 1,
   "review_status": "pending_review"
  },
  "endocrinology": {
-  "sources": 78,
-  "emergency_relevant": 3,
-  "india_specific": 14,
+  "sources": 88,
+  "emergency_relevant": 4,
+  "india_specific": 19,
   "conditions": 12,
   "review_status": "pending_review"
  },
  "nephrology": {
-  "sources": 39,
+  "sources": 41,
   "emergency_relevant": 0,
-  "india_specific": 3,
+  "india_specific": 4,
   "conditions": 2,
   "review_status": "pending_review"
  },
  "pulmonology": {
-  "sources": 63,
+  "sources": 66,
   "emergency_relevant": 14,
-  "india_specific": 5,
+  "india_specific": 7,
   "conditions": 5,
   "review_status": "pending_review"
  },
  "oncology": {
-  "sources": 84,
+  "sources": 165,
   "emergency_relevant": 0,
-  "india_specific": 14,
+  "india_specific": 23,
   "conditions": 18,
   "review_status": "pending_review"
  },
  "neurology": {
-  "sources": 27,
-  "emergency_relevant": 15,
-  "india_specific": 6,
+  "sources": 42,
+  "emergency_relevant": 17,
+  "india_specific": 9,
   "conditions": 7,
   "review_status": "pending_review"
  },
@@ -70,9 +70,9 @@
   "review_status": "pending_review"
  },
  "nutrition": {
-  "sources": 65,
+  "sources": 71,
   "emergency_relevant": 0,
-  "india_specific": 1,
+  "india_specific": 3,
   "conditions": 4,
   "review_status": "pending_review"
  },
@@ -93,7 +93,7 @@
  "evidence_governance": {
   "sources": 353,
   "emergency_relevant": 45,
-  "india_specific": 91,
+  "india_specific": 94,
   "conditions": 0,
   "review_status": "pending_review"
  }

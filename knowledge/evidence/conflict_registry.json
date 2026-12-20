@@ -5,12 +5,13 @@
    "concept": "bmi_overweight_cutoff",
    "conflict_id": "CONF-17fcac3d",
    "explanation_counts": {
-    "geography_difference": 14,
-    "population_difference": 2,
-    "subset_of_values": 14
+    "candidate_disagreement": 2,
+    "geography_difference": 20,
+    "population_difference": 3,
+    "subset_of_values": 13
    },
-   "fingerprint": "50ea6376e7e2125d",
-   "has_candidate_disagreement": false,
+   "fingerprint": "a600c3d2dd977797",
+   "has_candidate_disagreement": true,
    "history": [
     {
      "actor": "system:detect",
@@ -19,8 +20,19 @@
      "to": "detected"
     }
    ],
-   "pair_count": 30,
+   "pair_count": 38,
    "pairs": [
+    {
+     "a": "medlineplus_test_obesity_screening",
+     "a_values": [
+      "25"
+     ],
+     "b": "cdc_diabetes_living_with_healthy_weight",
+     "b_values": [
+      "26.6"
+     ],
+     "explanation_candidate": "candidate_disagreement"
+    },
     {
      "a": "medlineplus_test_obesity_screening",
      "a_values": [
@@ -124,9 +136,111 @@
      "explanation_candidate": "geography_difference"
     },
     {
-     "a": "medlineplus_test_obesity_screening",
+     "a": "cdc_diabetes_living_with_healthy_weight",
      "a_values": [
+      "26.6"
+     ],
+     "b": "icmr_t2dm_guidelines_2018",
+     "b_values": [
+      "23"
+     ],
+     "explanation_candidate": "geography_difference"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "26.6"
+     ],
+     "b": "niddk_diabetes_overview_risk_factors_type_2_diabetes",
+     "b_values": [
+      "23",
+      "25",
+      "26"
+     ],
+     "explanation_candidate": "candidate_disagreement"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "26.6"
+     ],
+     "b": "who_factsheet_obesity_and_overweight",
+     "b_values": [
       "25"
+     ],
+     "explanation_candidate": "geography_difference"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "26.6"
+     ],
+     "b": "pubmed_35512304",
+     "b_values": [
+      "23"
+     ],
+     "explanation_candidate": "geography_difference"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "26.6"
+     ],
+     "b": "pubmed_35512304",
+     "b_values": [
+      "23",
+      "25"
+     ],
+     "explanation_candidate": "geography_difference"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "26.6"
+     ],
+     "b": "pubmed_35512304",
+     "b_values": [
+      "23"
+     ],
+     "explanation_candidate": "geography_difference"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "26.6"
+     ],
+     "b": "pubmed_35512304",
+     "b_values": [
+      "23"
+     ],
+     "explanation_candidate": "geography_difference"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "26.6"
+     ],
+     "b": "pubmed_35512304",
+     "b_values": [
+      "23"
+     ],
+     "explanation_candidate": "population_difference"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "26.6"
+     ],
+     "b": "pubmed_35512304",
+     "b_values": [
+      "23"
+     ],
+     "explanation_candidate": "geography_difference"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "26.6"
      ],
      "b": "pubmed_35512304",
      "b_values": [
@@ -276,19 +390,6 @@
      "explanation_candidate": "subset_of_values"
     },
     {
-     "a": "niddk_diabetes_overview_risk_factors_type_2_diabetes",
-     "a_values": [
-      "23",
-      "25",
-      "26"
-     ],
-     "b": "pubmed_35512304",
-     "b_values": [
-      "23"
-     ],
-     "explanation_candidate": "subset_of_values"
-    },
-    {
      "a": "who_factsheet_obesity_and_overweight",
      "a_values": [
       "25"
@@ -365,17 +466,6 @@
       "23"
      ],
      "explanation_candidate": "geography_difference"
-    },
-    {
-     "a": "who_factsheet_obesity_and_overweight",
-     "a_values": [
-      "25"
-     ],
-     "b": "pubmed_35512304",
-     "b_values": [
-      "23"
-     ],
-     "explanation_candidate": "geography_difference"
     }
    ],
    "phase18_classification": "unresolved",
@@ -404,6 +494,30 @@
      "units": [],
      "values": [
       "25"
+     ]
+    },
+    {
+     "doc_key": "cdc/diabetes-living-with-healthy-weight",
+     "evidence_type": "patient_education",
+     "geography": [
+      "united_states"
+     ],
+     "limitations": [
+      "US-specific statistics and recommendations; not Indian guidance.",
+      "Web page content can change; the retrieval date and checksum identify the version used."
+     ],
+     "organization": null,
+     "population_in_statement": [],
+     "publication_date": null,
+     "purpose": "unstated",
+     "source_id": "cdc_diabetes_living_with_healthy_weight",
+     "source_population": [
+      "general"
+     ],
+     "statement": "For example, a person who is 5'7\" and weighs 170 pounds has a BMI of 26.6, which is in the overweight range.",
+     "units": [],
+     "values": [
+      "26.6"
      ]
     },
     {
@@ -652,30 +766,6 @@
      "values": [
       "23"
      ]
-    },
-    {
-     "doc_key": "pmc/pmc9109643",
-     "evidence_type": "systematic_review",
-     "geography": [
-      "india"
-     ],
-     "limitations": [
-      "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
-      "Population-level findings describe the studied population and are not an individual's risk."
-     ],
-     "organization": null,
-     "population_in_statement": [],
-     "publication_date": "2022",
-     "purpose": "unstated",
-     "source_id": "pubmed_35512304",
-     "source_population": [
-      "adults"
-     ],
-     "statement": "Majumdar et al, 2017 ( ) | Andhra Pradesh, South, urban | Community | ≥60 | 112 | IDF (overweight, BMI ≥23)",
-     "units": [],
-     "values": [
-      "23"
-     ]
     }
    ]
   },
@@ -683,12 +773,12 @@
    "concept": "bmi_obesity_cutoff",
    "conflict_id": "CONF-2fe53151",
    "explanation_counts": {
-    "candidate_disagreement": 3,
-    "geography_difference": 22,
-    "population_difference": 12,
+    "candidate_disagreement": 2,
+    "geography_difference": 18,
+    "population_difference": 16,
     "subset_of_values": 9
    },
-   "fingerprint": "2f65fce462881a7b",
+   "fingerprint": "bdb07341fc6fa869",
    "has_candidate_disagreement": true,
    "history": [
     {
@@ -698,7 +788,7 @@
      "to": "detected"
     }
    ],
-   "pair_count": 46,
+   "pair_count": 45,
    "pairs": [
     {
      "a": "medlineplus_test_obesity_screening",
@@ -772,17 +862,6 @@
      "a_values": [
       "30"
      ],
-     "b": "pubmed_35512304",
-     "b_values": [
-      "25"
-     ],
-     "explanation_candidate": "geography_difference"
-    },
-    {
-     "a": "medlineplus_test_obesity_screening",
-     "a_values": [
-      "30"
-     ],
      "b": "icmr_stw_type_2_diabetes",
      "b_values": [
       "27.5"
@@ -846,7 +925,41 @@
      "explanation_candidate": "geography_difference"
     },
     {
-     "a": "medlineplus_test_obesity_screening",
+     "a": "pubmed_41189829",
+     "a_values": [
+      "30"
+     ],
+     "b": "icmr_stw_type_2_diabetes",
+     "b_values": [
+      "27.5"
+     ],
+     "explanation_candidate": "population_difference"
+    },
+    {
+     "a": "pubmed_41189829",
+     "a_values": [
+      "30"
+     ],
+     "b": "icmr_t2dm_guidelines_2018",
+     "b_values": [
+      "25"
+     ],
+     "explanation_candidate": "population_difference"
+    },
+    {
+     "a": "pubmed_41189829",
+     "a_values": [
+      "30"
+     ],
+     "b": "who_factsheet_obesity_and_overweight",
+     "b_values": [
+      "25",
+      "30"
+     ],
+     "explanation_candidate": "subset_of_values"
+    },
+    {
+     "a": "pubmed_41189829",
      "a_values": [
       "30"
      ],
@@ -854,7 +967,29 @@
      "b_values": [
       "25"
      ],
-     "explanation_candidate": "geography_difference"
+     "explanation_candidate": "population_difference"
+    },
+    {
+     "a": "pubmed_41189829",
+     "a_values": [
+      "30"
+     ],
+     "b": "pubmed_35512304",
+     "b_values": [
+      "27.5"
+     ],
+     "explanation_candidate": "population_difference"
+    },
+    {
+     "a": "pubmed_41189829",
+     "a_values": [
+      "30"
+     ],
+     "b": "pubmed_35512304",
+     "b_values": [
+      "25"
+     ],
+     "explanation_candidate": "population_difference"
     },
     {
      "a": "pubmed_41614676",
@@ -909,17 +1044,6 @@
      "b": "pubmed_35512304",
      "b_values": [
       "27.5"
-     ],
-     "explanation_candidate": "population_difference"
-    },
-    {
-     "a": "pubmed_41614676",
-     "a_values": [
-      "30"
-     ],
-     "b": "pubmed_35512304",
-     "b_values": [
-      "25"
      ],
      "explanation_candidate": "population_difference"
     },
@@ -1002,17 +1126,6 @@
      "explanation_candidate": "candidate_disagreement"
     },
     {
-     "a": "icmr_stw_type_2_diabetes",
-     "a_values": [
-      "27.5"
-     ],
-     "b": "pubmed_35512304",
-     "b_values": [
-      "25"
-     ],
-     "explanation_candidate": "candidate_disagreement"
-    },
-    {
      "a": "icmr_t2dm_guidelines_2018",
      "a_values": [
       "25"
@@ -1103,17 +1216,6 @@
      "explanation_candidate": "geography_difference"
     },
     {
-     "a": "cdc_obesity_adult_obesity_facts",
-     "a_values": [
-      "30"
-     ],
-     "b": "pubmed_35512304",
-     "b_values": [
-      "25"
-     ],
-     "explanation_candidate": "geography_difference"
-    },
-    {
      "a": "medlineplus_topic_obesity",
      "a_values": [
       "30"
@@ -1159,17 +1261,6 @@
      "explanation_candidate": "geography_difference"
     },
     {
-     "a": "medlineplus_topic_obesity",
-     "a_values": [
-      "30"
-     ],
-     "b": "pubmed_35512304",
-     "b_values": [
-      "25"
-     ],
-     "explanation_candidate": "geography_difference"
-    },
-    {
      "a": "who_factsheet_obesity_and_overweight",
      "a_values": [
       "25",
@@ -1192,18 +1283,6 @@
       "27.5"
      ],
      "explanation_candidate": "geography_difference"
-    },
-    {
-     "a": "who_factsheet_obesity_and_overweight",
-     "a_values": [
-      "25",
-      "30"
-     ],
-     "b": "pubmed_35512304",
-     "b_values": [
-      "25"
-     ],
-     "explanation_candidate": "subset_of_values"
     },
     {
      "a": "who_factsheet_obesity_and_overweight",
@@ -1266,6 +1345,33 @@
      ],
      "statement": "Class 1 obesity, which is a BMI between 30 and 34.9",
      "units": [],
+     "values": [
+      "30"
+     ]
+    },
+    {
+     "doc_key": "pmc/pmc12581146",
+     "evidence_type": "observational_study",
+     "geography": [
+      "india"
+     ],
+     "limitations": [
+      "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+      "Research document for clinicians; PreventVital does not run any model or rule from it."
+     ],
+     "organization": null,
+     "population_in_statement": [],
+     "publication_date": "2025-10",
+     "purpose": "research_case_definition",
+     "source_id": "pubmed_41189829",
+     "source_population": [
+      "women",
+      "older_adults"
+     ],
+     "statement": "Obesity (BMI ≥30 kg/m2) and combined diabetes with hypertension showed a strong association with malignancy.",
+     "units": [
+      "kg/m2"
+     ],
      "values": [
       "30"
      ]
@@ -1492,30 +1598,6 @@
       "adults"
      ],
      "statement": "obesity, BMI ≥25)",
-     "units": [],
-     "values": [
-      "25"
-     ]
-    },
-    {
-     "doc_key": "pmc/pmc9109643",
-     "evidence_type": "systematic_review",
-     "geography": [
-      "india"
-     ],
-     "limitations": [
-      "Research publication for clinicians and researchers; PreventVital does not run any model or rule from it.",
-      "Population-level findings describe the studied population and are not an individual's risk."
-     ],
-     "organization": null,
-     "population_in_statement": [],
-     "publication_date": "2022",
-     "purpose": "unstated",
-     "source_id": "pubmed_35512304",
-     "source_population": [
-      "adults"
-     ],
-     "statement": "Goyal et al, 2014 ( ) | Uttarakhand, North, NA | Facility | ≥18 | 380 | IDF (obesity, BMI ≥25)",
      "units": [],
      "values": [
       "25"
@@ -1799,9 +1881,9 @@
    "concept": "fasting_glucose_diabetes_threshold",
    "conflict_id": "CONF-8fc90882",
    "explanation_counts": {
-    "population_difference": 5
+    "population_difference": 6
    },
-   "fingerprint": "058817f2ebb52925",
+   "fingerprint": "f14338343232cb9a",
    "has_candidate_disagreement": false,
    "history": [
     {
@@ -1811,7 +1893,7 @@
      "to": "detected"
     }
    ],
-   "pair_count": 5,
+   "pair_count": 6,
    "pairs": [
     {
      "a": "pubmed_41907979",
@@ -1863,6 +1945,17 @@
       "125mg/dl"
      ],
      "b": "nhm_npncd_pm_training",
+     "b_values": [
+      "126mg/dl"
+     ],
+     "explanation_candidate": "population_difference"
+    },
+    {
+     "a": "pubmed_41907979",
+     "a_values": [
+      "125mg/dl"
+     ],
+     "b": "pubmed_34268025",
      "b_values": [
       "126mg/dl"
      ],
@@ -2028,6 +2121,32 @@
      "values": [
       "126mg/dl"
      ]
+    },
+    {
+     "doc_key": "pmc/pmc8261778",
+     "evidence_type": "observational_study",
+     "geography": [
+      "india"
+     ],
+     "limitations": [
+      "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+      "Research document for clinicians; PreventVital does not run any model or rule from it."
+     ],
+     "organization": null,
+     "population_in_statement": [],
+     "publication_date": "2021-06",
+     "purpose": "diagnostic_definition",
+     "source_id": "pubmed_34268025",
+     "source_population": [
+      "adults"
+     ],
+     "statement": "Diabetes is diagnosed either when fasting blood sugar is more than or equal to 126mg/dl, post-prandial blood sugar is more than or equal to 200mg/dl, or random blood sugar is more than or equal to 200 mg/dl according to the American Diabetes Association guidelines.",
+     "units": [
+      "mg/dl"
+     ],
+     "values": [
+      "126mg/dl"
+     ]
     }
    ]
   },
@@ -2035,12 +2154,12 @@
    "concept": "waist_circumference_cutoff",
    "conflict_id": "CONF-ad33fa8c",
    "explanation_counts": {
-    "population_difference": 5,
+    "population_difference": 6,
     "purpose_difference": 3,
-    "subset_of_values": 13,
+    "subset_of_values": 12,
     "unit_or_measurement": 36
    },
-   "fingerprint": "ff00d84e5507bf21",
+   "fingerprint": "fe223f5385f1380a",
    "has_candidate_disagreement": false,
    "history": [
     {
@@ -2053,6 +2172,216 @@
    "pair_count": 57,
    "pairs": [
     {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "35inch"
+     ],
+     "b": "medlineplus_topic_diabeticheartdisease",
+     "b_values": [
+      "40inch"
+     ],
+     "explanation_candidate": "population_difference"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "35inch"
+     ],
+     "b": "niddk_diabetes_overview_risk_factors_type_2_diabetes",
+     "b_values": [
+      "35inch",
+      "40inch"
+     ],
+     "explanation_candidate": "subset_of_values"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "35inch"
+     ],
+     "b": "pubmed_35729323",
+     "b_values": [
+      "80cm",
+      "90cm"
+     ],
+     "explanation_candidate": "unit_or_measurement"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "35inch"
+     ],
+     "b": "nhlbi_metabolic_syndrome_diagnosis",
+     "b_values": [
+      "35inch",
+      "40inch"
+     ],
+     "explanation_candidate": "subset_of_values"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "35inch"
+     ],
+     "b": "pubmed_37418350",
+     "b_values": [
+      "80cm"
+     ],
+     "explanation_candidate": "unit_or_measurement"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "35inch"
+     ],
+     "b": "pubmed_24817067",
+     "b_values": [
+      "80cm",
+      "90cm"
+     ],
+     "explanation_candidate": "unit_or_measurement"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "35inch"
+     ],
+     "b": "pubmed_24817067",
+     "b_values": [
+      "80cm",
+      "90cm"
+     ],
+     "explanation_candidate": "unit_or_measurement"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "35inch"
+     ],
+     "b": "pubmed_23714169",
+     "b_values": [
+      "80cm",
+      "94cm"
+     ],
+     "explanation_candidate": "unit_or_measurement"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "35inch"
+     ],
+     "b": "pubmed_23714169",
+     "b_values": [
+      "14cm"
+     ],
+     "explanation_candidate": "unit_or_measurement"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "40inch"
+     ],
+     "b": "medlineplus_topic_diabeticheartdisease",
+     "b_values": [
+      "35inch"
+     ],
+     "explanation_candidate": "population_difference"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "40inch"
+     ],
+     "b": "niddk_diabetes_overview_risk_factors_type_2_diabetes",
+     "b_values": [
+      "35inch",
+      "40inch"
+     ],
+     "explanation_candidate": "subset_of_values"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "40inch"
+     ],
+     "b": "pubmed_35729323",
+     "b_values": [
+      "80cm",
+      "90cm"
+     ],
+     "explanation_candidate": "unit_or_measurement"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "40inch"
+     ],
+     "b": "nhlbi_metabolic_syndrome_diagnosis",
+     "b_values": [
+      "35inch",
+      "40inch"
+     ],
+     "explanation_candidate": "subset_of_values"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "40inch"
+     ],
+     "b": "pubmed_37418350",
+     "b_values": [
+      "80cm"
+     ],
+     "explanation_candidate": "unit_or_measurement"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "40inch"
+     ],
+     "b": "pubmed_24817067",
+     "b_values": [
+      "80cm",
+      "90cm"
+     ],
+     "explanation_candidate": "unit_or_measurement"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "40inch"
+     ],
+     "b": "pubmed_24817067",
+     "b_values": [
+      "80cm",
+      "90cm"
+     ],
+     "explanation_candidate": "unit_or_measurement"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "40inch"
+     ],
+     "b": "pubmed_23714169",
+     "b_values": [
+      "80cm",
+      "94cm"
+     ],
+     "explanation_candidate": "unit_or_measurement"
+    },
+    {
+     "a": "cdc_diabetes_living_with_healthy_weight",
+     "a_values": [
+      "40inch"
+     ],
+     "b": "pubmed_23714169",
+     "b_values": [
+      "14cm"
+     ],
+     "explanation_candidate": "unit_or_measurement"
+    },
+    {
      "a": "medlineplus_topic_diabeticheartdisease",
      "a_values": [
       "40inch"
@@ -2149,18 +2478,6 @@
     {
      "a": "medlineplus_topic_diabeticheartdisease",
      "a_values": [
-      "40inch"
-     ],
-     "b": "nhlbi_heart_healthy_living_healthy_weight",
-     "b_values": [
-      "35inch",
-      "40inch"
-     ],
-     "explanation_candidate": "subset_of_values"
-    },
-    {
-     "a": "medlineplus_topic_diabeticheartdisease",
-     "a_values": [
       "35inch"
      ],
      "b": "niddk_diabetes_overview_risk_factors_type_2_diabetes",
@@ -2253,29 +2570,6 @@
      "explanation_candidate": "unit_or_measurement"
     },
     {
-     "a": "medlineplus_topic_diabeticheartdisease",
-     "a_values": [
-      "35inch"
-     ],
-     "b": "nhlbi_heart_healthy_living_healthy_weight",
-     "b_values": [
-      "35inch",
-      "40inch"
-     ],
-     "explanation_candidate": "subset_of_values"
-    },
-    {
-     "a": "medlineplus_topic_diabeticheartdisease",
-     "a_values": [
-      "35inch"
-     ],
-     "b": "nhlbi_overweight_and_obesity_symptoms",
-     "b_values": [
-      "40inch"
-     ],
-     "explanation_candidate": "population_difference"
-    },
-    {
      "a": "niddk_diabetes_overview_risk_factors_type_2_diabetes",
      "a_values": [
       "35inch",
@@ -2352,18 +2646,6 @@
      "explanation_candidate": "unit_or_measurement"
     },
     {
-     "a": "niddk_diabetes_overview_risk_factors_type_2_diabetes",
-     "a_values": [
-      "35inch",
-      "40inch"
-     ],
-     "b": "nhlbi_overweight_and_obesity_symptoms",
-     "b_values": [
-      "40inch"
-     ],
-     "explanation_candidate": "subset_of_values"
-    },
-    {
      "a": "pubmed_35729323",
      "a_values": [
       "80cm",
@@ -2414,31 +2696,6 @@
      "explanation_candidate": "population_difference"
     },
     {
-     "a": "pubmed_35729323",
-     "a_values": [
-      "80cm",
-      "90cm"
-     ],
-     "b": "nhlbi_heart_healthy_living_healthy_weight",
-     "b_values": [
-      "35inch",
-      "40inch"
-     ],
-     "explanation_candidate": "unit_or_measurement"
-    },
-    {
-     "a": "pubmed_35729323",
-     "a_values": [
-      "80cm",
-      "90cm"
-     ],
-     "b": "nhlbi_overweight_and_obesity_symptoms",
-     "b_values": [
-      "40inch"
-     ],
-     "explanation_candidate": "unit_or_measurement"
-    },
-    {
      "a": "nhlbi_metabolic_syndrome_diagnosis",
      "a_values": [
       "35inch",
@@ -2502,18 +2759,6 @@
      "explanation_candidate": "unit_or_measurement"
     },
     {
-     "a": "nhlbi_metabolic_syndrome_diagnosis",
-     "a_values": [
-      "35inch",
-      "40inch"
-     ],
-     "b": "nhlbi_overweight_and_obesity_symptoms",
-     "b_values": [
-      "40inch"
-     ],
-     "explanation_candidate": "subset_of_values"
-    },
-    {
      "a": "pubmed_37418350",
      "a_values": [
       "80cm"
@@ -2561,29 +2806,6 @@
      "explanation_candidate": "population_difference"
     },
     {
-     "a": "pubmed_37418350",
-     "a_values": [
-      "80cm"
-     ],
-     "b": "nhlbi_heart_healthy_living_healthy_weight",
-     "b_values": [
-      "35inch",
-      "40inch"
-     ],
-     "explanation_candidate": "unit_or_measurement"
-    },
-    {
-     "a": "pubmed_37418350",
-     "a_values": [
-      "80cm"
-     ],
-     "b": "nhlbi_overweight_and_obesity_symptoms",
-     "b_values": [
-      "40inch"
-     ],
-     "explanation_candidate": "unit_or_measurement"
-    },
-    {
      "a": "pubmed_24817067",
      "a_values": [
       "80cm",
@@ -2614,31 +2836,6 @@
       "80cm",
       "90cm"
      ],
-     "b": "nhlbi_heart_healthy_living_healthy_weight",
-     "b_values": [
-      "35inch",
-      "40inch"
-     ],
-     "explanation_candidate": "unit_or_measurement"
-    },
-    {
-     "a": "pubmed_24817067",
-     "a_values": [
-      "80cm",
-      "90cm"
-     ],
-     "b": "nhlbi_overweight_and_obesity_symptoms",
-     "b_values": [
-      "40inch"
-     ],
-     "explanation_candidate": "unit_or_measurement"
-    },
-    {
-     "a": "pubmed_24817067",
-     "a_values": [
-      "80cm",
-      "90cm"
-     ],
      "b": "pubmed_23714169",
      "b_values": [
       "80cm",
@@ -2657,97 +2854,68 @@
       "14cm"
      ],
      "explanation_candidate": "purpose_difference"
-    },
-    {
-     "a": "pubmed_24817067",
-     "a_values": [
-      "80cm",
-      "90cm"
-     ],
-     "b": "nhlbi_heart_healthy_living_healthy_weight",
-     "b_values": [
-      "35inch",
-      "40inch"
-     ],
-     "explanation_candidate": "unit_or_measurement"
-    },
-    {
-     "a": "pubmed_24817067",
-     "a_values": [
-      "80cm",
-      "90cm"
-     ],
-     "b": "nhlbi_overweight_and_obesity_symptoms",
-     "b_values": [
-      "40inch"
-     ],
-     "explanation_candidate": "unit_or_measurement"
-    },
-    {
-     "a": "pubmed_23714169",
-     "a_values": [
-      "80cm",
-      "94cm"
-     ],
-     "b": "nhlbi_heart_healthy_living_healthy_weight",
-     "b_values": [
-      "35inch",
-      "40inch"
-     ],
-     "explanation_candidate": "unit_or_measurement"
-    },
-    {
-     "a": "pubmed_23714169",
-     "a_values": [
-      "80cm",
-      "94cm"
-     ],
-     "b": "nhlbi_overweight_and_obesity_symptoms",
-     "b_values": [
-      "40inch"
-     ],
-     "explanation_candidate": "unit_or_measurement"
-    },
-    {
-     "a": "pubmed_23714169",
-     "a_values": [
-      "14cm"
-     ],
-     "b": "nhlbi_heart_healthy_living_healthy_weight",
-     "b_values": [
-      "35inch",
-      "40inch"
-     ],
-     "explanation_candidate": "unit_or_measurement"
-    },
-    {
-     "a": "pubmed_23714169",
-     "a_values": [
-      "14cm"
-     ],
-     "b": "nhlbi_overweight_and_obesity_symptoms",
-     "b_values": [
-      "40inch"
-     ],
-     "explanation_candidate": "unit_or_measurement"
-    },
-    {
-     "a": "nhlbi_heart_healthy_living_healthy_weight",
-     "a_values": [
-      "35inch",
-      "40inch"
-     ],
-     "b": "nhlbi_overweight_and_obesity_symptoms",
-     "b_values": [
-      "40inch"
-     ],
-     "explanation_candidate": "subset_of_values"
     }
    ],
    "phase18_classification": "unresolved",
    "resolution": null,
    "state": "detected",
    "statements": [
+    {
+     "doc_key": "cdc/diabetes-living-with-healthy-weight",
+     "evidence_type": "patient_education",
+     "geography": [
+      "united_states"
+     ],
+     "limitations": [
+      "US-specific statistics and recommendations; not Indian guidance.",
+      "Web page content can change; the retrieval date and checksum identify the version used."
+     ],
+     "organization": null,
+     "population_in_statement": [
+      "women"
+     ],
+     "publication_date": null,
+     "purpose": "unstated",
+     "source_id": "cdc_diabetes_living_with_healthy_weight",
+     "source_population": [
+      "general"
+     ],
+     "statement": "Women whose waist measures more than 35 inches are at higher risk.",
+     "units": [
+      "inch"
+     ],
+     "values": [
+      "35inch"
+     ]
+    },
+    {
+     "doc_key": "cdc/diabetes-living-with-healthy-weight",
+     "evidence_type": "patient_education",
+     "geography": [
+      "united_states"
+     ],
+     "limitations": [
+      "US-specific statistics and recommendations; not Indian guidance.",
+      "Web page content can change; the retrieval date and checksum identify the version used."
+     ],
+     "organization": null,
+     "population_in_statement": [
+      "men"
+     ],
+     "publication_date": null,
+     "purpose": "unstated",
+     "source_id": "cdc_diabetes_living_with_healthy_weight",
+     "source_population": [
+      "general"
+     ],
+     "statement": "So are men whose waist measures more than 40 inches.",
+     "units": [
+      "inch"
+     ],
+     "values": [
+      "40inch"
+     ]
+    },
     {
      "doc_key": "medlineplus/topic/diabeticheartdisease",
      "evidence_type": "patient_education",
@@ -3034,64 +3202,6 @@
      ],
      "values": [
       "14cm"
-     ]
-    },
-    {
-     "doc_key": "nhlbi/heart-healthy-living/healthy-weight",
-     "evidence_type": "patient_education",
-     "geography": [
-      "united_states"
-     ],
-     "limitations": [
-      "Summary-level patient education from a US federal institute; not a clinical guideline.",
-      "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
-     ],
-     "organization": null,
-     "population_in_statement": [
-      "men",
-      "women"
-     ],
-     "publication_date": null,
-     "purpose": "unstated",
-     "source_id": "nhlbi_heart_healthy_living_healthy_weight",
-     "source_population": [
-      "general"
-     ],
-     "statement": "A waist circumference of more than 35 inches for women or more than 40 inches for men increases your risk.",
-     "units": [
-      "inch"
-     ],
-     "values": [
-      "35inch",
-      "40inch"
-     ]
-    },
-    {
-     "doc_key": "nhlbi/overweight-and-obesity/symptoms",
-     "evidence_type": "patient_education",
-     "geography": [
-      "united_states"
-     ],
-     "limitations": [
-      "Summary-level patient education from a US federal institute; not a clinical guideline.",
-      "Written for a US audience: emergency numbers, statistics, programmes and screening advice are US-specific and are not applied to Indian users."
-     ],
-     "organization": null,
-     "population_in_statement": [
-      "men"
-     ],
-     "publication_date": null,
-     "purpose": "unstated",
-     "source_id": "nhlbi_overweight_and_obesity_symptoms",
-     "source_population": [
-      "general"
-     ],
-     "statement": "For men, an unhealthy waist circumference is greater than 40 inches.",
-     "units": [
-      "inch"
-     ],
-     "values": [
-      "40inch"
      ]
     }
    ]

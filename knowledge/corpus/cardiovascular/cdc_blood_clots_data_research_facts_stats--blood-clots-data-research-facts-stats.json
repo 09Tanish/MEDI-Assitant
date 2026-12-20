@@ -1,0 +1,55 @@
+{
+ "metadata": {
+  "category": "cardiovascular",
+  "doc_key": "cdc/blood-clots-data-research-facts-stats",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.cdc.gov/blood-clots/data-research/facts-stats/index.html",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-20",
+   "source_id": "cdc_blood_clots_data_research_facts_stats",
+   "source_sha256": "bd9074f33ec7efd1552b2753ff9a3f6070dfd46044479c93f3aab7f693109a2a",
+   "topics": [
+    "venous_thromboembolism"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+  "organization": "US Centers for Disease Control and Prevention",
+  "publication_date": "2025-01-27",
+  "source_url": "https://www.cdc.gov/blood-clots/data-research/facts-stats/index.html",
+  "title": "Data and Statistics on Venous Thromboembolism"
+ },
+ "sections": [
+  {
+   "heading": "Data and Statistics on Venous Thromboembolism",
+   "text": "Up to 900,000 people in the United States are affected by venous thromboembolism (VTE, a blood clot), each year.\nPeople are at particularly high risk for VTE during or just after a hospitalization (with or without surgery), during cancer treatment, and during or just after pregnancy.\nAn estimated 60,000–100,000 Americans die of VTE each year and many others have long-term complications from a VTE."
+  },
+  {
+   "heading": "Incidence and prevalence",
+   "text": "Venous thromboembolism (VTE) refers to blood clots in the veins. It includes both deep vein thrombosis (DVT, blood clot in the deep veins, most commonly in the legs) and pulmonary embolism (PE, blood clot in the lungs).\nThe precise number of people affected by either a DVT or PE is unknown, although as many as 900,000 people could be affected each year in the United States.\nSudden death is the first symptom in about one quarter (25%) of people who have a PE.\nAn estimated 60,000–100,000 Americans die of VTE each year."
+  },
+  {
+   "heading": "Healthcare-associated VTE",
+   "text": "More than a third of VTE cases diagnosed each year are related to a recent hospitalization and most of these do not occur until after discharge.\nVTE is a leading cause of preventable hospital death in the United States.\nVTE is the fifth most frequent reason for unplanned hospital readmissions after surgery, overall, and the third most frequent among patients undergoing total hip or knee joint replacement.\nAs many as 70% of cases of healthcare-associated VTEs are preventable through measures such as use of anticoagulant medications or compression stockings. Yet fewer than half of hospital patients receive these measures."
+  },
+  {
+   "heading": "Cancer and VTE",
+   "text": "An estimated one in five cases of VTE are related to cancer and its treatment.\nThe risk is greatest in the first few months after a cancer diagnosis, the time when treatment generally occurs.\nAmong people with cancer, survival rates are lower for people who also have a VTE."
+  },
+  {
+   "heading": "Pregnancy and VTE",
+   "text": "Women are five times more likely to experience a VTE during pregnancy, childbirth, or the 3-month period after delivery.\nPE is one of the most common causes of pregnancy-related death in the United States."
+  },
+  {
+   "heading": "Complications",
+   "text": "One third (about 33%) of people with a VTE will have a recurrence within 10 years.\nAmong people who have had a DVT, one third to one half will have long-term complications (post-thrombotic syndrome) such as swelling, pain, discoloration, and scaling in the affected limb.\nChronic thromboembolic pulmonary hypertension is a complication that can happen after a PE with a large clot. It can stop blood from reaching the lungs and can be fatal.\nJanuary 27, 2025\nContent Source:\nNational Center on Birth Defects and Developmental Disabilities (NCBDDD)\nSources\nVenous Thromboembolism: A Public Health Concern\nThe Surgeon General's Call to Action to Prevent Deep Vein Thrombosis and Pulmonary Embolism\nSurveillance for Deep Vein Thrombosis and Pulmonary Embolism: Recommendations from a National Workshop\nRacial differences in venous thromboembolism: A surveillance program in Durham County, North Carolina\nIncidence of Venous Thromboembolism in a Racially Diverse Population of Oklahoma County, Oklahoma"
+  }
+ ]
+}

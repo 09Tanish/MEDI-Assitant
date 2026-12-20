@@ -1,0 +1,39 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "cdc/uterine-cancer-statistics",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.cdc.gov/uterine-cancer/statistics/index.html",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-20",
+   "source_id": "cdc_uterine_cancer_statistics",
+   "source_sha256": "6f6d51793d6698ca50cbe3b6c4ec87c67e7a3c05f89f4c0eb8d2781831460d19",
+   "topics": [
+    "uterine_cancer"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+  "organization": "US Centers for Disease Control and Prevention",
+  "publication_date": "2025-06-10",
+  "source_url": "https://www.cdc.gov/uterine-cancer/statistics/index.html",
+  "title": "Uterine Cancer Statistics"
+ },
+ "sections": [
+  {
+   "heading": "Uterine Cancer Statistics",
+   "text": "Español\nUterine cancer is the most common gynecologic cancer in the United States."
+  },
+  {
+   "heading": "US Cancer Statistics Data Visualizations Tool",
+   "text": "The Data Visualizations tool makes it easy for anyone to explore and use the latest official federal government cancer data from United States Cancer Statistics. It includes the latest cancer data covering the US population.\nJune 10, 2025\nContent Source:\nNational Center for Chronic Disease Prevention and Health Promotion; Division of Cancer Prevention and Control"
+  }
+ ]
+}

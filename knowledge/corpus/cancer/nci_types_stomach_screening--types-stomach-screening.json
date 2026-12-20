@@ -1,0 +1,47 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "nci/types-stomach-screening",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.cancer.gov/types/stomach/screening",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-20",
+   "source_id": "nci_types_stomach_screening",
+   "source_sha256": "b5ec24d82ddc0134595cbc4d3ef20b5dc9866c1844a586d96a8958e6fa91cb10",
+   "topics": [
+    "stomach_cancer"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+  "organization": "National Cancer Institute (NIH)",
+  "publication_date": "2023-05-31",
+  "source_url": "https://www.cancer.gov/types/stomach/screening",
+  "title": "Screening for Stomach Cancer - NCI"
+ },
+ "sections": [
+  {
+   "heading": "Stomach Cancer Screening",
+   "text": "Screening is looking for cancer before a person has any symptoms. This can help detect cancer at an early stage. When abnormal tissue or cancer is found early, it may be easier to treat.\nIn the United States, there are no standard or routine screening tests to detect stomach cancer in people at average risk. Researchers are working to develop such tests. If a test reduces the number of deaths from stomach cancer, it may become a standard screening test.\nEnlarge Image"
+  },
+  {
+   "heading": "Tests to screen for stomach cancer",
+   "text": "Some people who have a higher risk of stomach cancer may benefit from screening with upper endoscopy, including:\nolder people with chronic gastric atrophy or pernicious anemia\npeople who have had\npartial gastrectomy\na family history of stomach cancer\npeople who have certain genetic syndromes\npeople from countries where stomach cancer is more common\nLearn more about risk factors for stomach cancer."
+  },
+  {
+   "heading": "Upper endoscopy",
+   "text": "Upper endoscopy is a procedure to look inside the esophagus, stomach, and duodenum (first part of the small intestine) to check for abnormal areas. An endoscope is passed through the mouth and down the throat into the esophagus. An endoscope is a thin, tube-like instrument with a light and a lens for viewing. It may also have a tool to remove tissue, which is checked under a microscope for signs of disease."
+  },
+  {
+   "heading": "Risks of stomach cancer screening",
+   "text": "Talk with your doctor about whether stomach cancer screening is right for you.\nPotential risks of stomach cancer screening include:\nFalse-negative test results. Screening test results may appear to be normal even though stomach cancer is present. A person who receives a false-negative test result (one that shows there is no cancer when there really is) may delay seeking medical care even if there are symptoms.\nFalse-positive test results. Screening test results may appear to be abnormal even though no cancer is present. A false-positive test result (one that shows there is cancer when there really isn't) can cause anxiety and is usually followed by more tests and procedures which also have risks.\nRisks of the screening test itself. Upper endoscopy may cause the following rare, but serious, complications:\na small hole (puncture) in the esophagus or stomach\nheart problems\nbreathing problems\nlung infection from inhaling food, fluid, or stomach acid into the lung\nsevere bleeding that needs to be treated at a hospital\nreactions to medicine used during the procedure"
+  }
+ ]
+}

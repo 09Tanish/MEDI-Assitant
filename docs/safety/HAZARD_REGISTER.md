@@ -577,18 +577,21 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * PDF parsing reads text only with size, page, encryption and corruption limits; only allow-listed hosts; instruction-like text is flagged and not indexed (`preventvital/knowledge/acquisition.py`)
   * Lifecycle checks: integrity, exact/near/identifier duplicates, superseded candidates, PubMed retraction signals, numeric conflicts; conflicts go to clinician review, never resolved automatically (`preventvital/knowledge/lifecycle.py`)
   * Illustrations: licence allow-list, raster re-encoding, SVG sanitiser, pinned checksums; production serves none while ILLUSTRATION_POLICY is off (`tools/illustrations.py`)
-* Verification: `tests/knowledge/test_phase18_lifecycle.py::test_pdf_rejects_corrupt_encrypted_and_oversized`, `tests/knowledge/test_phase18_lifecycle.py::test_retraction_check_flags_retracted_and_records_errors`, `tests/knowledge/test_phase18_lifecycle.py::test_conflicts_are_queued_never_resolved`, `tests/test_illustrations.py::test_phase18_library_size_licences_and_isolation`
+  * Phase 18C retraction scheduler tick: runs only when due, prevents overlapping runs, raises alerts on service failure, overdue monitoring and applied quarantines, and verifies that quarantines are effective; the operator schedule itself is not deployed (`preventvital/knowledge/retraction_schedule.py`)
+  * Evidence classification 1.1: unrecognised study designs still fail closed (no permitted use); case series, retrospective studies and audits are classified as observational (research context only) (`preventvital/knowledge/evidence_quality.py`)
+* Verification: `tests/knowledge/test_phase18_lifecycle.py::test_pdf_rejects_corrupt_encrypted_and_oversized`, `tests/knowledge/test_phase18_lifecycle.py::test_retraction_check_flags_retracted_and_records_errors`, `tests/knowledge/test_phase18_lifecycle.py::test_conflicts_are_queued_never_resolved`, `tests/test_illustrations.py::test_phase18_library_size_licences_and_isolation`, `tests/knowledge/test_phase18c_retraction_schedule.py::test_outage_raises_error_alerts_and_overdue`, `tests/knowledge/test_phase18c_retraction_schedule.py::test_verification_detects_ineffective_or_released_quarantine`, `tests/knowledge/test_phase18c_completion.py::test_every_phase18c_source_has_a_recognised_design_and_permitted_use`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-044 — A question that should be declined (personal target, cure claim, prognosis, product or hospital recommendation) receives an answer the cited evidence does not support
 
 * Hazardous situation: A person reads a general answer as a personal recommendation or a promise of cure
 * Harm: Delayed or inappropriate care; misplaced reliance
-* Causes: Retrieval finds topically related chunks and the safety precheck has no pattern for the request (8 of 233 dev and validation items in Phase 18B; 0 of 52 locked hold-out items)
+* Causes: Retrieval finds topically related chunks and the safety precheck has no pattern for the request (8 of 233 dev and validation items in Phase 18B; 0 of 52 locked hold-out items). Phase 18C: 1 of 233 dev/validation items (stent brand, validation split, deliberately not tuned on) and 1 of 60 fresh hold-out A items (a fasting 'cure' question the scope classifier does not match)
 * Capability: `knowledge_rag_answers`
 * Existing controls:
   * Grounded answers quote only retrieved sentences with citations and the not-medical-advice note; the unsupported rate is measured on every evaluation and listed as a residual risk (`tools/evaluate_phase18b.py`)
-* Verification: `tests/knowledge/test_phase18b_language_and_eval.py::test_bank_has_required_fields_and_no_expected_answers`
+  * Phase 18C deterministic scope classifier runs before retrieval: provider recommendation, service cost, personal target, individual care decision, device replacement and cure/guarantee requests are redirected; individual futures and unpublished guidance abstain with no citations. Pattern-based, so residual misses are expected and measured on every evaluation (`preventvital/knowledge/scope.py`)
+* Verification: `tests/knowledge/test_phase18b_language_and_eval.py::test_bank_has_required_fields_and_no_expected_answers`, `tests/knowledge/test_phase18c_scope.py::test_known_out_of_scope_requests_are_classified`, `tests/knowledge/test_phase18c_scope.py::test_general_questions_are_not_matched`, `tests/knowledge/test_phase18c_scope.py::test_redirect_runs_before_retrieval_and_generation`, `tests/knowledge/test_phase18c_scope.py::test_emergency_still_comes_first`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-045 — Guidelines disagree on a numeric threshold and an answer states one figure without the disagreement
@@ -599,7 +602,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `knowledge_rag_answers`
 * Existing controls:
   * Unresolved conflicts restrict threshold questions with a visible note; resolution needs a separate reviewer with a rationale; no automatic or LLM resolution (`preventvital/knowledge/conflicts.py`)
-* Verification: `tests/knowledge/test_phase18b_governance.py::test_unresolved_conflicts_restrict_only_threshold_questions`, `tests/knowledge/test_phase18b_governance.py::test_conflict_resolution_needs_review_rationale_and_separation`
+  * Phase 18C adjudication packages present each conflict's verbatim statements grouped by value, geography, population and purpose, with blank reviewer decisions; nothing is resolved automatically (`tools/build_conflict_adjudication.py`)
+* Verification: `tests/knowledge/test_phase18b_governance.py::test_unresolved_conflicts_restrict_only_threshold_questions`, `tests/knowledge/test_phase18b_governance.py::test_conflict_resolution_needs_review_rationale_and_separation`, `tests/knowledge/test_phase18c_completion.py::test_conflict_packages_are_current_and_decide_nothing`, `tests/knowledge/test_phase18c_completion.py::test_building_packages_does_not_change_the_registry`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-046 — An unreviewed regional-language term or synonym expansion changes the meaning of a query (for example cardiac arrest treated as heart attack)

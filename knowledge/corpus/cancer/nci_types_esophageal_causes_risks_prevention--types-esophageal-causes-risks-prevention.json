@@ -1,0 +1,51 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "nci/types-esophageal-causes-risks-prevention",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.cancer.gov/types/esophageal/causes-risks-prevention",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-20",
+   "source_id": "nci_types_esophageal_causes_risks_prevention",
+   "source_sha256": "a8d303ac9352830cb0f728231ef351777889bf30a7dbea4bcfd1cd52d953c877",
+   "topics": [
+    "esophageal_cancer"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+  "organization": "National Cancer Institute (NIH)",
+  "publication_date": "2025-03-11",
+  "source_url": "https://www.cancer.gov/types/esophageal/causes-risks-prevention",
+  "title": "Causes, Risk Factors, Prevention"
+ },
+ "sections": [
+  {
+   "heading": "Esophageal Cancer Causes, Risk Factors, and Prevention",
+   "text": "Avoiding cancer risk factors may help prevent certain cancers. Risk factors include smoking, being overweight, and not getting enough exercise. Increasing protective factors such as quitting smoking and exercising may also help prevent some cancers. Talk to your doctor or other health care professional about how you might lower your risk of cancer.\nThe risk factors and protective factors for squamous cell carcinoma of the esophagus and adenocarcinoma of the esophagus are not the same."
+  },
+  {
+   "heading": "Risk factors for squamous cell carcinoma of the esophagus",
+   "text": "Smoking and alcohol use: Studies have shown that the risk of squamous cell carcinoma of the esophagus is increased in people who smoke or drink a lot."
+  },
+  {
+   "heading": "Prevention of squamous cell carcinoma of the esophagus",
+   "text": "The following protective factors may decrease the risk of squamous cell carcinoma of the esophagus:\nAvoiding tobacco and alcohol use: Studies have shown that the risk of squamous cell carcinoma of the esophagus is lower in people who do not use tobacco and alcohol.\nChemoprevention with nonsteroidal anti-inflammatory drugs: Chemoprevention is the use of drugs, vitamins, or other substances to help lower a person's risk of developing cancer. Nonsteroidal anti-inflammatory drugs (NSAIDs) include aspirin and other drugs that reduce swelling and pain.\nSome studies have shown that the use of NSAIDs may lower the risk of squamous cell carcinoma of the esophagus. However, the use of NSAIDs increases the risk of heart attack, heart failure, stroke, bleeding in the stomach and intestines, and kidney damage."
+  },
+  {
+   "heading": "Risk factors for adenocarcinoma of the esophagus",
+   "text": "Gastric reflux: Adenocarcinoma of the esophagus is strongly linked to gastroesophageal reflux disease (GERD), especially when the GERD lasts a long time and severe symptoms occur daily. GERD is a condition in which the contents of the stomach, including stomach acid, flow up into the lower part of the esophagus. This irritates the inside of the esophagus, and over time, may affect the cells lining the lower part of the esophagus. This condition is called Barrett esophagus. Over time, the affected cells are replaced with abnormal cells, which may later become adenocarcinoma of the esophagus. Obesity in combination with GERD may further increase the risk of adenocarcinoma of the esophagus.\nThe use of medicines that relax the lower sphincter muscle of the esophagus may increase the likelihood of developing GERD. When the lower sphincter muscle is relaxed, stomach acid may flow up into the lower part of the esophagus.\nIt is not known if surgery or other medical treatment to stop gastric reflux lowers the risk of adenocarcinoma of the esophagus. Clinical trials are being done to see if surgery or medical treatments can prevent Barrett esophagus."
+  },
+  {
+   "heading": "Prevention of adenocarcinoma of the esophagus",
+   "text": "The following protective factors may decrease the risk of adenocarcinoma of the esophagus:\nChemoprevention with nonsteroidal anti-inflammatory drugs: Chemoprevention is the use of drugs, vitamins, or other substances to help lower a person's risk of developing cancer. Nonsteroidal anti-inflammatory drugs (NSAIDs) include aspirin and other drugs that reduce swelling and pain.\nSome studies have shown that the use of NSAIDs may lower the risk of adenocarcinoma of the esophagus. However, the use of NSAIDs increases the risk of heart attack, heart failure, stroke, bleeding in the stomach and intestines, and kidney damage.\nRadiofrequency ablation of the esophagus: Patients with Barrett esophagus who have abnormal cells in the lower esophagus may be treated with radiofrequency ablation. This procedure uses radio waves to heat and destroy abnormal cells, which may become cancer. Risks of using radiofrequency ablation include narrowing of the esophagus and bleeding in the esophagus, stomach, or intestines.\nOne study of patients who have Barrett esophagus and abnormal cells in the esophagus compared patients who received radiofrequency ablation with patients who did not. Patients who received radiofrequency ablation were less likely to be diagnosed with esophageal cancer. More studies are needed to know whether radiofrequency ablation decreases the risk of adenocarcinoma of the esophagus in patients with these conditions."
+  }
+ ]
+}

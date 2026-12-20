@@ -92,6 +92,174 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "cdc/sickle-cell-data",
+   "source_id": "cdc_sickle_cell_data",
+   "title": "Data and Statistics on Sickle Cell Disease",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/sickle-cell/data/index.html",
+   "publication_date": "2024-05-14",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sickle_cell_disease"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Data and Statistics on Sickle Cell Disease",
+     "text": "Sickle cell disease (SCD) affects about 100,000 people in the United States; more than 90% are non-Hispanic Black or African American, and an estimated 3%–9% are Hispanic or Latino.\nThe estimated life expectancy of those with SCD in the United States is more than 20 years shorter than the average expected.\nMany people with SCD do not receive the recommended healthcare screenings and treatments."
+    },
+    {
+     "section": "Prevalence",
+     "text": "Sickle cell disease (SCD) affects millions of people throughout the world and is particularly common among those whose ancestors came from parts of the world where malaria is or was common:\nSub-Saharan Africa.\nSpanish-speaking regions in the Western Hemisphere (South America, the Caribbean, and Central America).\nSaudi Arabia.\nIndia.\nMediterranean countries such as Turkey, Greece, and Italy.\nThe exact number of people…"
+    },
+    {
+     "section": "Complications and Mortality",
+     "text": "In people with SCD, red blood cells become rigid and deform into a crescent or sickle shape. Sickled cells die early and often become lodged in small blood vessels, restricting blood flow, which can lead to serious health problems throughout the body.\nSCD-associated complications include anemia, acute and chronic pain, infections, pneumonia and acute chest syndrome, stroke, and kidney, liver, and heart disease.\nEstim…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/sickle-cell-scdc",
+   "source_id": "cdc_sickle_cell_scdc",
+   "title": "Sickle Cell Data Collection (SCDC) Program",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/sickle-cell/scdc/index.html",
+   "publication_date": "2024-08-28",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "sickle_cell_disease"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Sickle Cell Data Collection (SCDC) Program",
+     "text": "The Centers for Disease Control and Prevention (CDC) is working to improve the lives of people with sickle cell disease (SCD), an inherited blood disorder. Learn about CDC's Sickle Cell Data Collection (SCDC) program and find a suite of online resources that can help you or someone you know live healthy with SCD."
+    },
+    {
+     "section": "Sickle cell disease (SCD)",
+     "text": "Sickle cell disease (SCD) is a blood disorder present at birth. People with SCD have sickle-shaped red blood cells that stick together and block blood and oxygen from reaching all parts of the body, leading to health problems such as pain, anemia, infections, and stroke. Approximately 100,000 Americans are affected by SCD. CDC is committed to studying SCD to improve the health and care of people with this condition."
+    },
+    {
+     "section": "The Sickle Cell Data Collection (SCDC) program",
+     "text": "The SCDC program collects health information about people with SCD to assess the long-term trends in diagnosis, treatment, and healthcare access for people with SCD in the United States. The program, which has been ongoing since 2015, currently works with teams in the 16 shaded states on the map below to collect and link data from several sources.\nAs more resources become available, CDC plans to expand the program to…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/thalassemia-about",
+   "source_id": "cdc_thalassemia_about",
+   "title": "About Thalassemia",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/thalassemia/about/index.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "thalassemia"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "About Thalassemia",
+     "text": "Thalassemia is an inherited blood disorder in which the body does not make enough hemoglobin, a red blood cell protein that carries oxygen to the cells in the body.\nThere are different types of thalassemia characterized by the part of hemoglobin affected and the severity of the resulting anemia. Severe anemia can damage organs.\nThalassemia is more common in persons with certain family ancestries."
+    },
+    {
+     "section": "What it is",
+     "text": "Thalassemia is an inherited (i.e., passed from parents to children through genes) blood disorder caused when the body doesn't make enough of a protein called hemoglobin, an important part of red blood cells. When there isn't enough hemoglobin, the body's red blood cells don't function properly and they last shorter periods of time, so there are fewer healthy red blood cells traveling in the bloodstream.\nRed blood cel…"
+    },
+    {
+     "section": "Types",
+     "text": "When we talk about different \"types\" of thalassemia, we might be talking about one of two things: the specific part of hemoglobin that is affected (usually either \"alpha\" or \"beta\"), or the severity of thalassemia, which is noted by words like trait, carrier, intermedia, or major.\nHemoglobin, which carries oxygen to all cells in the body, is made of two different parts, called alpha and beta. When thalassemia is call…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "cdc/thalassemia-living-with",
+   "source_id": "cdc_thalassemia_living_with",
+   "title": "Living with Thalassemia",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/thalassemia/living-with/index.html",
+   "publication_date": "2024-05-15",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "thalassemia"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Living with Thalassemia",
+     "text": "For people with thalassemia, a healthy lifestyle means managing the disorder and making healthy choices.\nThe most important thing a person can do is stick to their transfusion and chelation schedules.\nOther healthy choices include keeping vaccinations up-to-date, eating nutritious meals, exercising, and developing positive relationships."
+    },
+    {
+     "section": "What can a person with thalassemia do to stay healthy?",
+     "text": "A healthy lifestyle is important for everyone. For people with thalassemia, it is especially important to know that a healthy lifestyle means “managing the disorder”. It is also important to make healthy choices."
+    },
+    {
+     "section": "Managing thalassemia",
+     "text": "Thalassemia is a treatable disorder that can be well-managed with blood transfusions and chelation therapy. A person with thalassemia will need to receive medical care on a regular basis from a hematologist (a medical specialist who treats diseases or disorders of the blood) or a doctor who specializes in treating patients with thalassemia. If a doctor has prescribed either blood transfusions or chelation therapy, th…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "icmr/stw/sickle_cell_disease",
    "source_id": "icmr_stw_sickle_cell_disease",
    "title": "ICMR Standard Treatment Workflow: Sickle cell disease",
@@ -2447,6 +2615,92 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc10482272",
+   "source_id": "pubmed_37672528",
+   "title": "Is the burden of anaemia among Indian adolescent women increasing? Evidence from Indian Demographic and Health Surveys (2015-21)",
+   "organization": "PLOS global public health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10482272/",
+   "publication_date": "2023",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "women",
+    "children"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "anemia",
+    "iron_deficiency"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Anaemia trends among adolescent women in India (NFHS-4 and NFHS-5). Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Anaemia is a significant public health issue, particularly affecting women in India. However, little is known about the burden of anaemia among adolescent women in India over time. This study aimed to analyse the change in the prevalence of anaemia among adolescent women in India from 2015 to 2021 and identify the factors associated with anaemia in this population. This study used information on 116,117 and 109,400 a…"
+    },
+    {
+     "section": "Introduction",
+     "text": "According to the World Health Organization (WHO), anaemia is a disorder in which the number of red blood cells or haemoglobin concentration within the red blood cells is below normal which subsequently results in the decreased oxygen-carrying capacity of blood [ ]. Haemoglobin is an iron-containing protein in the red blood cells (RBC) that transports oxygen from the lungs to the tissues and carries carbon dioxide fro…"
+    },
+    {
+     "section": "Data and methods / Data source",
+     "text": "The study utilizes the most recent rounds of NFHS, namely NFHS-4 and NFHS-5, conducted in 2015–16 and 2019–21, respectively. These are large-scale nationally representative surveys offering comprehensive data on a wide range of topics including demography, family planning, reproductive health, nutrition, and various other health-related issues [ , ]. The NFHS-4 (2015–16) was designed to provide the estimates of all t…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
+   "doc_key": "pmc/pmc7011976",
+   "source_id": "pubmed_31333077",
+   "title": "Stunting and severe stunting among infants in India: the role of delayed introduction of complementary foods and community and household factors",
+   "organization": "Global health action",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7011976/",
+   "publication_date": "2019",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "children"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "malnutrition"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Stunting and complementary feeding among infants (NFHS-4). Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "ABSTRACT: Background: Delayed introduction of solid, semi-solid or soft foods (complementary feeding) and associated factors are related to stunting and severe stunting among children in many low- and middle-income countries. In India, however, there is limited evidence on the relationship between delayed complementary feeding and associated factors with stunting and severe stunting to advocate for policy interventio…"
+    },
+    {
+     "section": "Background",
+     "text": "The introduction of solid, semi-solid or soft foods (complementary feeding) is essential for the infant’s optimal growth and development, particularly after the first six months of life as breast milk alone is no longer sufficient for maintaining the infant’s nutritional and developmental needs [1]. In India, a recent report has indicated that only about 55% of mothers introduced complementary foods to their infants …"
+    },
+    {
+     "section": "Methods / Data sources",
+     "text": "The study used data from the 2015–16 National Family Health Survey (NFHS–4) conducted by International Institute for Population Sciences, Mumbai, India. The Ministry of Health and Family Welfare (MoHFW), Government of India supervised the survey, and technical assistance was provided by the United States Inner City Fund (ICF) International, Maryland. Information on socio-demographic and household status, as well as I…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "who/fact-sheet/anaemia",
    "source_id": "who_factsheet_anaemia",
    "title": "Anaemia (summary of WHO fact sheet)",
@@ -2596,14 +2850,14 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 65,
+ "source_count": 71,
  "emergency_relevant_sources": 0,
  "geographies": [
   "global",
   "india",
   "united_states"
  ],
- "india_specific_sources": 1,
+ "india_specific_sources": 3,
  "conditions": [
   "obesity",
   "anemia",
@@ -2626,7 +2880,6 @@
    "emergency_warning_signs",
    "genetics_family_history",
    "health_equity",
-   "india_specific_evidence",
    "monitoring_follow_up",
    "older_adults",
    "physical_activity",
@@ -2637,7 +2890,6 @@
    "risk_assessment_tools",
    "screening",
    "self_management",
-   "sex_specific",
    "sleep_stress",
    "summary_key_points",
    "tobacco_alcohol",
@@ -2650,11 +2902,9 @@
    "complications",
    "cost_access",
    "emergency_warning_signs",
-   "epidemiology",
    "genetics_family_history",
    "health_equity",
    "how_it_develops",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",
@@ -2663,7 +2913,6 @@
    "prevention",
    "procedures_devices",
    "prognosis_outlook",
-   "public_health_programmes",
    "recovery_rehabilitation",
    "related_conditions",
    "research_clinical_trials",
@@ -2682,13 +2931,8 @@
   ],
   "haemoglobinopathies": [
    "cost_access",
-   "diet_nutrition",
-   "epidemiology",
    "global_guidance",
-   "older_adults",
-   "physical_activity",
    "prognosis_outlook",
-   "public_health_programmes",
    "recovery_rehabilitation",
    "research_clinical_trials",
    "risk_assessment_tools",
@@ -2696,7 +2940,6 @@
    "sleep_stress",
    "summary_key_points",
    "tobacco_alcohol",
-   "types_classification",
    "weight"
   ]
  },

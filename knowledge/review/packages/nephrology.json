@@ -49,6 +49,48 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "cdc/kidney-disease-prevention-chronic-kidney-disease-and-flu",
+   "source_id": "cdc_kidney_disease_prevention_chronic_kidney_disease_and_flu",
+   "title": "Chronic Kidney Disease and Flu",
+   "organization": "US Centers for Disease Control and Prevention",
+   "url": "https://www.cdc.gov/kidney-disease/prevention/chronic-kidney-disease-and-flu.html",
+   "publication_date": "2024-01-26",
+   "retrieval_date": "2026-12-20",
+   "licence": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+   "content_kind": "verbatim_public_domain",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "united_states"
+   ],
+   "topics": [
+    "chronic_kidney_disease"
+   ],
+   "limitations": [
+    "US-specific statistics and recommendations; not Indian guidance.",
+    "Web page content can change; the retrieval date and checksum identify the version used."
+   ],
+   "clinical_applicability": "Public health and patient education. US federal patient education. Screening ages, intervals and programmes described are US recommendations and may differ from Indian national guidance.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Chronic Kidney Disease and Flu",
+     "text": "People with chronic kidney disease (CKD) have a higher risk of developing serious flu complications, which can result in hospitalization and even death.\nCKD weakens the immune system, making it harder to fight off infections like flu.\nFind out how to protect yourself from the flu."
+    },
+    {
+     "section": "Flu vaccines",
+     "text": "A flu vaccine is the best protection against flu.\nFlu vaccination is especially important for people with CKD because they're at high risk of developing serious flu complications. Vaccination every year is recommended for the best possible protection against flu. Flu vaccines are updated each season to protect against the flu viruses that research indicates will be most common during the upcoming season.\nCDC recommen…"
+    },
+    {
+     "section": "Flu vaccines for people with CKD",
+     "text": "Injectable influenza vaccines (flu shots) are recommended for everyone, but especially for people with CKD and other health conditions. The flu shot has a long, established safety record in people with CKD.\nThe live attenuated influenza vaccine (LAIV), also known as the nasal spray vaccine, is not recommended for people with some kinds of chronic health conditions. The nasal spray vaccine is not recommended for peopl…"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "cdc/kidney-disease-risk-factors",
    "source_id": "cdc_kidney_disease_risk_factors",
    "title": "Risk Factors for Chronic Kidney Disease",
@@ -1556,6 +1598,50 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc6352122",
+   "source_id": "pubmed_30669549",
+   "title": "The Demographic Diversity of Food Intake and Prevalence of Kidney Stone Diseases in the Indian Continent",
+   "organization": "Foods (Basel, Switzerland)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6352122/",
+   "publication_date": "2019-01",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "general"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "kidney_stones"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Review of food intake and kidney stone prevalence across India. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [
+    "2. Diverse Food Habits in India / 2.2. Food Habits with Stone Formation"
+   ],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Food intake plays a pivotal role in human growth, constituting 45% of the global economy and wellbeing in general. The consumption of a balanced diet is essential for overall good health, and a lack of equilibrium can lead to malnutrition, prenatal death, obesity, osteoporosis and bone fractures, coronary heart diseases (CHD), idiopathic hypercalciuria, diabetes, and many other conditions. CHD, osteoporosis, malnutri…"
+    },
+    {
+     "section": "1. Introduction",
+     "text": "Kidney stone diseases (KSD) and associated research have become widespread, with the correlation between genetic predisposition and calcium-based kidney stones being an early observation. Furthermore, in the USA, there was a sharp rise in KSD, i.e., nearly 200%, in the years between 1964 to 1972 [ ]. In the same way, European countries, except Scotland (3.83% in 1977 to 3.5% in 1987), Germany, Spain, and Italy, have …"
+    },
+    {
+     "section": "2. Diverse Food Habits in India",
+     "text": "The era of rapid globalization and packaged market products has shifted the equilibrium of nutrition in India. Urban areas in India have embraced more packaged foods, which have led to increased body mass and premature obesity. In this realm, Indian cooking reflects thousands of years of history, leading to the diversity of flavors and the innumerable regional dishes found in the country [ ]. Diversified food habits …"
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc6429742",
    "source_id": "pubmed_30850400",
    "title": "Prevalence of and risk factors for chronic kidney disease of unknown aetiology in India: secondary data analysis of three population-based cross-sectional studies",
@@ -1599,21 +1685,20 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 39,
+ "source_count": 41,
  "emergency_relevant_sources": 0,
  "geographies": [
   "india",
   "south_asia",
   "united_states"
  ],
- "india_specific_sources": 3,
+ "india_specific_sources": 4,
  "conditions": [
   "chronic_kidney_disease",
   "kidney_stones"
  ],
  "coverage_gaps": {
   "chronic_kidney_disease": [
-   "emergency_warning_signs",
    "genetics_family_history",
    "global_guidance",
    "health_equity",
@@ -1635,7 +1720,6 @@
    "genetics_family_history",
    "global_guidance",
    "health_equity",
-   "india_specific_evidence",
    "monitoring_follow_up",
    "physical_activity",
    "pregnancy",

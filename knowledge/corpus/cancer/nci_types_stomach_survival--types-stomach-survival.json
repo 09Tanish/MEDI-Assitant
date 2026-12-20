@@ -1,0 +1,43 @@
+{
+ "metadata": {
+  "category": "cancer",
+  "doc_key": "nci/types-stomach-survival",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.cancer.gov/types/stomach/survival",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-20",
+   "source_id": "nci_types_stomach_survival",
+   "source_sha256": "6907df36d8beb86c3ca42db1a91bfbc3f806f79d08dd83fd173e6e96a6e69ae7",
+   "topics": [
+    "stomach_cancer"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Free of copyright (NCI); credit National Cancer Institute. Text only; graphics excluded.",
+  "organization": "National Cancer Institute (NIH)",
+  "publication_date": "2023-05-31",
+  "source_url": "https://www.cancer.gov/types/stomach/survival",
+  "title": "Stomach Cancer Survival Rates and Statistics - NCI"
+ },
+ "sections": [
+  {
+   "heading": "Stomach Cancer Survival Rates and Prognosis",
+   "text": "If you’ve been diagnosed with stomach cancer, you may have questions about how serious the cancer is and your chances of survival. The likely outcome or course of a disease is called prognosis.\nThe prognosis for stomach cancer depends on\nthe stage of the cancer, including whether the cancer is only in the stomach or has spread to lymph nodes or other places in the body\nyour overall health\nWhen stomach cancer is found early, there is a better chance of recovery. Stomach cancer is often advanced when it is diagnosed. At advanced stages, stomach cancer can be treated but is rarely cured. Learn more about Stomach Cancer Treatment."
+  },
+  {
+   "heading": "Survival rates for stomach cancer",
+   "text": "Doctors estimate stomach cancer prognosis by using statistics collected over many years from people with stomach cancer. One statistic that is commonly used in making a prognosis is the 5-year relative survival rate. The 5-year relative survival rate tells you what percent of people with the same type and stage of stomach cancer are alive 5 years after their cancer was diagnosed, compared with people in the overall population. For example, the 5-year relative survival rate for stomach cancer is 36%. This means that, overall, people diagnosed with stomach cancer are 36% as likely as similar people who do not have stomach cancer to be alive 5 years after diagnosis.\nStomach Cancer Statistics\nLearn more about statistics for stomach cancer from our Cancer Stat Facts Collection, including new cases, survival rates, and who is most affected.\nThe 5-year relative survival rates for different stages of stomach cancer are:\n75% for localized stomach cancer (cancer is in the stomach only)\n35% for regional stomach cancer (cancer has spread beyond the stomach to nearby lymph nodes or organs)\n7% for metastatic stomach cancer (cancer has spread beyond the stomach to a distant part of the body)"
+  },
+  {
+   "heading": "Understanding survival rate statistics",
+   "text": "Because survival statistics are based on large groups of people, they cannot be used to predict exactly what will happen to you. The doctor who knows the most about your situation is in the best position to discuss these statistics and talk with you about your prognosis. It is important to note the following when reviewing survival statistics:\nNo two people are alike, and responses to treatment can vary greatly.\nSurvival statistics use information collected from large groups of people who may have received different types of treatment.\nIt takes several years to see the effect of newer and better treatments, so current survival statistics may not reflect newer treatments.\nTo learn more about survival statistics and to see videos of patients and their doctors exploring their feelings about prognosis see Understanding Cancer Prognosis."
+  }
+ ]
+}

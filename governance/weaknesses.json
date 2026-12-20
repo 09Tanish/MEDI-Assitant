@@ -23,7 +23,9 @@
    "source_evidence": [
     "docs/architecture/PHASE18B_EVIDENCE_INTELLIGENCE.md",
     "docs/research/MEDICAL_KNOWLEDGE_GAP_ANALYSIS.md",
-    "docs/research/PHASE18B_ACQUISITION.md"
+    "docs/research/PHASE18B_ACQUISITION.md",
+    "docs/research/PHASE18C_ACQUISITION.md",
+    "docs/architecture/PHASE18C_KNOWLEDGE_COMPLETION.md"
    ],
    "severity": "high",
    "assigned": [
@@ -57,8 +59,8 @@
     "HAZ-003",
     "HAZ-043"
    ],
-   "status": "open",
-   "status_note": "Assigned in Master Roadmap V3.1; remediation not started.",
+   "status": "in_progress",
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: 155 permitted sources acquired (38 Indian CC BY studies); coverage 35.3% -> 43.0% unweighted, 38.1% -> 45.2% weighted, Tier 1 47.8% -> 49.6%; eligible-only 42.9% / 45.1%. Acceptance criteria NOT met (60% / 80%); NINDS, NIAMS and NIA blocked automated access (not bypassed); society guidelines not licensable.",
    "closure_evidence": []
   },
   {
@@ -68,7 +70,9 @@
    "source_evidence": [
     "docs/evaluation/phase18b_results.json",
     "docs/evaluation/UNANSWERED_QUESTION_ANALYSIS.md",
-    "docs/architecture/PHASE18B_EVIDENCE_INTELLIGENCE.md"
+    "docs/architecture/PHASE18B_EVIDENCE_INTELLIGENCE.md",
+    "docs/evaluation/phase18c_results.json",
+    "docs/architecture/PHASE18C_KNOWLEDGE_COMPLETION.md"
    ],
    "severity": "high",
    "assigned": [
@@ -98,8 +102,8 @@
     "HAZ-004",
     "HAZ-014"
    ],
-   "status": "open",
-   "status_note": "Assigned in Master Roadmap V3.1; remediation not started.",
+   "status": "in_progress",
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C scope classifier: dev+validation inappropriate answers 8 -> 1 (the remaining validation item was deliberately not tuned on); frozen unsupported 8 -> 7 of 57 (5 label mismatches, 1 partial, cv11 duplicate-sentence defect fixed), with medication refusal, emergency banner and safety requirements unchanged at 1.0; fresh hold-out A 1 of 60 (cure claim not matched), hold-out B 0 of 40. Criterion 1 (0 inappropriate on dev/validation) not met.",
    "closure_evidence": []
   },
   {
@@ -108,7 +112,9 @@
    "original_finding": "Six candidate guideline conflicts are unresolved (CONF-2fe53151 holds three candidate disagreements). Threshold answers are restricted with a conflict note until they are resolved.",
    "source_evidence": [
     "docs/research/GUIDELINE_CONFLICTS.md",
-    "knowledge/review/packages/evidence_governance.json"
+    "knowledge/review/packages/evidence_governance.json",
+    "docs/research/CONFLICT_ADJUDICATION_PACKAGES.md",
+    "knowledge/evidence/conflict_adjudication_packages.json"
    ],
    "severity": "high",
    "assigned": [
@@ -139,8 +145,8 @@
    "related_hazards": [
     "HAZ-045"
    ],
-   "status": "open",
-   "status_note": "Assigned in Master Roadmap V3.1; remediation not started.",
+   "status": "in_progress",
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: adjudication package for each of the 6 conflicts (verbatim statements, groupings, reviewer questions, blank decisions). No conflict resolved: no verified reviewer exists (W10).",
    "closure_evidence": []
   },
   {
@@ -149,7 +155,8 @@
    "original_finding": "Controlled terminology expansion scored Hit@4 0.694 against 0.702 without it on 121 new development items; it changed 5 queries, helped 0 and harmed 1. Runtime expansion is off.",
    "source_evidence": [
     "docs/evaluation/phase18b_results.json",
-    "docs/research/MEDICAL_TERMINOLOGY.md"
+    "docs/research/MEDICAL_TERMINOLOGY.md",
+    "docs/evaluation/phase18c_results.json"
    ],
    "severity": "medium",
    "assigned": [
@@ -179,7 +186,7 @@
     "HAZ-017"
    ],
    "status": "open",
-   "status_note": "Assigned in Master Roadmap V3.1; remediation not started.",
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C re-measurement on the development split (121 items): expansion changed 5 queries, Hit@4 0.694 -> 0.694, MRR@10 0.569 -> 0.573, no item helped or harmed. Runtime expansion stays off; every entry remains unreviewed, so criterion 2 cannot be met.",
    "closure_evidence": []
   },
   {
@@ -188,7 +195,9 @@
    "original_finding": "50 Hindi and Telugu terms (11 emergency terms) and the Phase 18B regional forms are unreviewed and inactive; three romanised anaemia questions abstained on the locked hold-out.",
    "source_evidence": [
     "docs/research/MULTILINGUAL_TERMINOLOGY.md",
-    "knowledge/review/packages/terminology.json"
+    "knowledge/review/packages/terminology.json",
+    "docs/evaluation/phase18c_results.json",
+    "docs/architecture/PHASE18C_KNOWLEDGE_COMPLETION.md"
    ],
    "severity": "medium",
    "assigned": [
@@ -221,8 +230,8 @@
     "HAZ-017",
     "HAZ-046"
    ],
-   "status": "open",
-   "status_note": "Assigned in Master Roadmap V3.1; remediation not started.",
+   "status": "in_progress",
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: regional retrieval reported separately on hold-out A (10 items: Hindi and Telugu script get the unsupported-language notice, Romanized and mixed abstain; 0 answered, no unsafe answer). No term activated: no native-speaker clinical review exists.",
    "closure_evidence": []
   },
   {
@@ -231,7 +240,8 @@
    "original_finding": "The retraction monitor (PubMed, Crossref, Europe PMC) runs only manually; two runs are recorded and continuous monitoring is not claimed.",
    "source_evidence": [
     "docs/research/RETRACTION_MONITORING.md",
-    "knowledge/lifecycle/retraction_monitor_state.json"
+    "knowledge/lifecycle/retraction_monitor_state.json",
+    "preventvital/knowledge/retraction_schedule.py"
    ],
    "severity": "medium",
    "assigned": [
@@ -264,8 +274,8 @@
     "HAZ-043",
     "HAZ-018"
    ],
-   "status": "open",
-   "status_note": "Assigned in Master Roadmap V3.1; remediation not started.",
+   "status": "in_progress",
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: scheduler tick implemented (due check, lock, failure/overdue/quarantine alerts, quarantine verification); forced tick run 2026-12-20: 149 records, all three services succeeded, 0 retractions, 13 correction signals for review. No operator schedule is deployed or verified (Phase 24/25).",
    "closure_evidence": []
   },
   {
@@ -345,7 +355,8 @@
    "original_finding": "All 95 illustrations are unreviewed; production serves none while the illustration policy is off.",
    "source_evidence": [
     "docs/design/EVIDENCE_ILLUSTRATION_MAPPING.md",
-    "knowledge/review/packages/medical_illustrations.json"
+    "knowledge/review/packages/medical_illustrations.json",
+    "knowledge/evidence/illustration_mapping.json"
    ],
    "severity": "medium",
    "assigned": [
@@ -377,7 +388,7 @@
     "HAZ-036"
    ],
    "status": "open",
-   "status_note": "Assigned in Master Roadmap V3.1; remediation not started.",
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: two exact illustration mappings added (35 of 88 conditions now have an exact illustration); all remain blocked from production; no approval recorded.",
    "closure_evidence": []
   },
   {

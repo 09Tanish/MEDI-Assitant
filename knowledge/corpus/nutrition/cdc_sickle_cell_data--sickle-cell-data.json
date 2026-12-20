@@ -1,0 +1,47 @@
+{
+ "metadata": {
+  "category": "nutrition",
+  "doc_key": "cdc/sickle-cell-data",
+  "extra": {
+   "content_kind": "verbatim_public_domain",
+   "final_url": "https://www.cdc.gov/sickle-cell/data/index.html",
+   "flagged_sections": [],
+   "geography": [
+    "united_states"
+   ],
+   "population": [
+    "general"
+   ],
+   "retrieval_date": "2026-12-20",
+   "source_id": "cdc_sickle_cell_data",
+   "source_sha256": "c7546f636889141373542ba03c5f54861ec64e217aca7dd0859c57d87664b982",
+   "topics": [
+    "sickle_cell_disease"
+   ]
+  },
+  "guideline_version": null,
+  "license": "Public domain (US federal work, CDC); third-party images excluded (text only).",
+  "organization": "US Centers for Disease Control and Prevention",
+  "publication_date": "2024-05-14",
+  "source_url": "https://www.cdc.gov/sickle-cell/data/index.html",
+  "title": "Data and Statistics on Sickle Cell Disease"
+ },
+ "sections": [
+  {
+   "heading": "Data and Statistics on Sickle Cell Disease",
+   "text": "Sickle cell disease (SCD) affects about 100,000 people in the United States; more than 90% are non-Hispanic Black or African American, and an estimated 3%–9% are Hispanic or Latino.\nThe estimated life expectancy of those with SCD in the United States is more than 20 years shorter than the average expected.\nMany people with SCD do not receive the recommended healthcare screenings and treatments."
+  },
+  {
+   "heading": "Prevalence",
+   "text": "Sickle cell disease (SCD) affects millions of people throughout the world and is particularly common among those whose ancestors came from parts of the world where malaria is or was common:\nSub-Saharan Africa.\nSpanish-speaking regions in the Western Hemisphere (South America, the Caribbean, and Central America).\nSaudi Arabia.\nIndia.\nMediterranean countries such as Turkey, Greece, and Italy.\nThe exact number of people living with SCD in the United States is unknown.\nTwo studies published in 2010 estimated that SCD affects approximately 100,000 people in the United States.\nMore than 90% of people in the United States with SCD are non-Hispanic Black or African American (Black), and an estimated 3%–9% are Hispanic or Latino.\nSCD occurs in about 1 out of every 365 Black or African American births and about 1 out of every 16,300 Hispanic American births.\nAbout 1 in 13 Black or African American babies is born with sickle cell trait (SCT, inheritance of a sickle cell gene from only one parent)."
+  },
+  {
+   "heading": "Complications and Mortality",
+   "text": "In people with SCD, red blood cells become rigid and deform into a crescent or sickle shape. Sickled cells die early and often become lodged in small blood vessels, restricting blood flow, which can lead to serious health problems throughout the body.\nSCD-associated complications include anemia, acute and chronic pain, infections, pneumonia and acute chest syndrome, stroke, and kidney, liver, and heart disease.\nEstimated life expectancy of those with SCD in the United States is more than 20 years shorter than the average expected. Quality-adjusted life expectancy is more than 30 years shorter."
+  },
+  {
+   "heading": "Healthcare access",
+   "text": "Despite their extensive healthcare needs, many persons with SCD have difficulty accessing appropriate care and report feeling stigmatized and having their symptoms dismissed when they do seek care.\nIn 2014, an expert panel convened by the National Institutes of Health's National Heart, Lung, and Blood Institute (NHLBI) developed recommendations to prevent or reduce complications of SCD. Two of the recommendations were specific to children and adolescents with sickle cell anemia (SCA, the type of SCD that is typically most severe):\nGiven that SCA is a common cause of childhood stroke, the panel recommended that children and adolescents aged 2–16 years with SCA be screened annually with transcranial Doppler (TCD) ultrasound to identify those at increased risk for stroke.\nThe panel also recommended that children and adolescents aged 9 months or older with SCA be offered treatment with hydroxyurea, a medication that has been shown to prevent or reduce severe pain episodes, acute chest syndrome, and other SCA-associated complications and to increase patient survival.\nA CDC study of children and adolescents enrolled in Medicaid found that in 2019 less than half of children and adolescents received the recommended stroke screening.\nAdditionally, less than half of children aged 2–9 years of age were using hydroxyurea and approximately one half of those aged 10–16 years used hydroxyurea.\nThese findings highlight the ongoing gaps in health care for people with SCD and speak to the urgent need to address barriers to care.\nAug. 7, 2026\nContent Source\nNational Center on Birth Defects and Developmental Disabilities (NCBDDD)\nAbout This Page\nPublished: May 15, 2024\nUpdated: May 14, 2024\nThis page was last updated on this date. Updates may include minor edits, image changes, or other modifications to page content.\nReviewed: August 7, 2026\nThe information on this page was last reviewed by subject matter experts to ensure accuracy.\nFootnotes\nStatistical estimate of the average life expectancy for a population of people that considers not only the expected length of life but also the likely quality of life as people age.\nSources\nNational Academies of Sciences, Engineering, and Medicine. 2020. Addressing sickle cell disease: A strategic plan and blueprint for action. Washington, DC: The National Academies Press.\nHassell KL. Population estimates of sickle cell disease in the U.S. Am J Prev Med. 2010;38(Suppl):S512-21.\nBrosseau DC, Panepinto JA, Nimmer M, Hoffmann RG. The number of people with sickle cell disease in the United States: national and state estimates. Am J Hematol. 2010 Jan;85(1):77-8.\nOjodu J, Hulihan MM, Pope SN, Grant AM; Centers for Disease Control and Prevention (CDC). Incidence of sickle cell trait—United States, 2010. MMWR Morb Mortal Wkly Rep. 2014 Dec 12;63(49):1155-8. PMID: 25503918; PMCID: PMC4584538.\nLubeck D, Agodoa I, Bhakta N, et al. Estimated life expectancy and income of patients with sickle cell disease compared with those without sickle cell disease. JAMA Netw Open. 2019;2(11):e1915374.\nNational Heart Lung and Blood Institute, National Institutes of Health. Evidence-Based Management of Sickle Cell Disease: Expert Panel Report, 2014.\nSchieve LA, Simmons GM, Payne AB, Abe K, Hsu LL, Hulihan M, Pope S, Rhie S, Dupervil B, Hooper WC. Vital Signs: Use of Recommended Health Care Measures to Prevent Selected Complications of Sickle Cell Anemia in Children and Adolescents — Selected U.S. States, 2019. MMWR 2022 Sep 30;71(39):1241-1246."
+  }
+ ]
+}

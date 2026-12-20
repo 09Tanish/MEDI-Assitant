@@ -2334,6 +2334,48 @@
    "review_status": "pending_review"
   },
   {
+   "doc_key": "pmc/pmc3406054",
+   "source_id": "pubmed_22848473",
+   "title": "Prevalence of diabetes and pre-diabetes and associated risk factors among tuberculosis patients in India",
+   "organization": "PloS one",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3406054/",
+   "publication_date": "2012",
+   "retrieval_date": "2026-12-20",
+   "licence": "CC BY (PMC Open Access)",
+   "content_kind": "open_access_full_text",
+   "population": [
+    "adults"
+   ],
+   "geography": [
+    "india"
+   ],
+   "topics": [
+    "tuberculosis_ncd_overlap"
+   ],
+   "limitations": [
+    "Single study or review: describes Indian patients or settings; it is not national guidance and does not set thresholds.",
+    "Research document for clinicians; PreventVital does not run any model or rule from it."
+   ],
+   "clinical_applicability": "Diabetes and pre-diabetes among tuberculosis patients in the national TB programme, Tamil Nadu. Selected in Phase 18C as India-specific evidence for this condition after reading the abstract.",
+   "emergency_relevant": false,
+   "flagged_sections": [],
+   "passages": [
+    {
+     "section": "Abstract",
+     "text": "Background: Diabetes mellitus (DM) is recognised as an important risk factor to tuberculosis (TB). India has high TB burden, along with rising DM prevalence. There are inadequate data on prevalence of DM and pre-diabetes among TB cases in India. Aim was to determine diabetes prevalence among a cohort of TB cases registered under Revised National Tuberculosis Control Program in selected TB units in Tamil Nadu, India, …"
+    },
+    {
+     "section": "Introduction",
+     "text": "The global burden of diabetes mellitus (DM) and tuberculosis (TB) is huge. Nearly one-third of world’s population is infected with Mycobacterium tuberculosis and about 10% of them are at risk of developing active form of the disease in their lifetime depending upon the interaction of the epidemiological triad , . Available reports suggest that 95% of patients with TB live in the low- and middle-income countries and m…"
+    },
+    {
+     "section": "Methods / Ethics Statement",
+     "text": "Ethics Committee of Prof. M. Viswanathan Diabetes Research Centre approved the study and written consent was obtained from all study subjects. Tamil Nadu state RNTCP also gave permission to conduct the study."
+    }
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "doc_key": "pmc/pmc3974063",
    "source_id": "pubmed_24571915",
    "title": "Physical activity and inactivity patterns in India - results from the ICMR-INDIAB study (Phase-1) [ICMR-INDIAB-5]",
@@ -3144,7 +3186,7 @@
    "review_status": "pending_review"
   }
  ],
- "source_count": 76,
+ "source_count": 77,
  "emergency_relevant_sources": 3,
  "geographies": [
   "global",
@@ -3153,22 +3195,19 @@
   "sri_lanka",
   "united_states"
  ],
- "india_specific_sources": 23,
+ "india_specific_sources": 24,
  "conditions": [
   "tuberculosis"
  ],
  "coverage_gaps": {
   "tuberculosis": [
    "children_adolescents",
-   "complications",
    "cost_access",
    "diet_nutrition",
    "emergency_warning_signs",
-   "epidemiology",
    "genetics_family_history",
    "global_guidance",
    "health_equity",
-   "india_specific_evidence",
    "medicines_information",
    "monitoring_follow_up",
    "older_adults",
@@ -3179,7 +3218,6 @@
    "prognosis_outlook",
    "public_health_programmes",
    "recovery_rehabilitation",
-   "related_conditions",
    "research_clinical_trials",
    "risk_assessment_tools",
    "self_management",

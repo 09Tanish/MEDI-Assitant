@@ -1,0 +1,173 @@
+"""Build reviewer adjudication packages for the detected evidence conflicts (Phase 18C).
+
+For each conflict in knowledge/evidence/conflict_registry.json this groups the verbatim source statements by the value
+they give and by the context the source states (geography, population, purpose, evidence type), lists the questions a
+clinical reviewer has to answer, and leaves every decision field blank.
+
+Nothing here resolves a conflict. The tool never calls a language model, never picks a "winning" value and never
+changes the registry: a resolution can only be recorded through preventvital.knowledge.conflicts.record_resolution,
+which requires named reviewers and separation of duties.
+
+    python tools/build_conflict_adjudication.py            # write the JSON package and the Markdown document
+    python tools/build_conflict_adjudication.py --check    # exit 1 if either file is out of date
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+REGISTRY = ROOT / "knowledge/evidence/conflict_registry.json"
+OUT_JSON = ROOT / "knowledge/evidence/conflict_adjudication_packages.json"
+OUT_MD = ROOT / "docs/research/CONFLICT_ADJUDICATION_PACKAGES.md"
+
+QUESTIONS = [
+    "Do the grouped statements describe the same quantity (same measure, same units, same cut-off direction)?",
+    "Are the differing values explained by a stated population (for example South Asian or Indian adults, children, "
+    "pregnancy) or by geography? If so, which population does each value apply to?",
+    "Are the differing values explained by purpose (screening threshold, diagnostic definition, treatment target, "
+    "risk-factor description)?",
+    "Is any statement mis-extracted, out of date or superseded by a later version of the same guidance?",
+    "Which outcome applies: applicability_difference_documented, genuine_disagreement_documented, not_a_conflict "
+    "or source_error_reported?",
+    "What, if anything, should PreventVital say to an Indian user about this concept, and with which citation(s)?",
+]
+
+DECISION_TEMPLATE = {
+    "resolution": None,
+    "applicability_notes": None,
+    "user_facing_guidance": None,
+    "superseded_or_erroneous_statements": [],
+    "primary_reviewer": None,
+    "second_reviewer": None,
+    "decided_on": None,
+}
+
+
+def _key(st: dict) -> tuple:
+    return (
+        tuple(sorted(st.get("values") or [])),
+        tuple(sorted(st.get("geography") or [])),
+        tuple(sorted(set((st.get("source_population") or []) + (st.get("population_in_statement") or [])))),
+        st.get("purpose") or "unstated",
+    )
+
+
+def build(registry: dict) -> dict:
+    packages = []
+    for c in sorted(registry.get("conflicts", []), key=lambda c: c["conflict_id"]):
+        groups: dict[tuple, dict] = {}
+        seen: set[tuple] = set()
+        for st in c.get("statements", []):
+            dedupe = (st.get("source_id"), " ".join((st.get("statement") or "").split()))
+            if dedupe in seen:
+                continue
+            seen.add(dedupe)
+            k = _key(st)
+            g = groups.setdefault(k, {
+                "values": list(k[0]), "geography": list(k[1]), "population": list(k[2]), "purpose": k[3],
+                "statements": [],
+            })
+            g["statements"].append({
+                "source_id": st.get("source_id"),
+                "doc_key": st.get("doc_key"),
+                "evidence_type": st.get("evidence_type"),
+                "publication_date": st.get("publication_date"),
+                "statement_verbatim": st.get("statement"),
+                "units": st.get("units") or [],
+                "source_limitations": st.get("limitations") or [],
+            })
+        by_value: dict[str, int] = defaultdict(int)
+        for g in groups.values():
+            by_value[", ".join(g["values"]) or "(none)"] += len(g["statements"])
+        packages.append({
+            "conflict_id": c["conflict_id"],
+            "concept": c.get("concept"),
+            "state": c.get("state"),
+            "fingerprint": c.get("fingerprint"),
+            "detector_explanation_candidates": c.get("explanation_counts", {}),
+            "has_candidate_disagreement": bool(c.get("has_candidate_disagreement")),
+            "distinct_statement_count": sum(len(g["statements"]) for g in groups.values()),
+            "statements_by_value": dict(sorted(by_value.items())),
+            "groups": sorted(groups.values(), key=lambda g: (g["values"], g["geography"], g["population"],
+                                                             g["purpose"])),
+            "reviewer_questions": QUESTIONS,
+            "required_reviewer_scope": "clinician",
+            "decision": dict(DECISION_TEMPLATE),
+            "review_status": "pending_review",
+        })
+    return {
+        "_about": ("Phase 18C conflict adjudication packages. Generated by tools/build_conflict_adjudication.py from "
+                   "knowledge/evidence/conflict_registry.json. Explanation candidates are the detector's heuristic "
+                   "guesses, not findings. Every decision field is blank: no conflict has been adjudicated."),
+        "source_registry_fingerprints": {c["conflict_id"]: c.get("fingerprint") for c in registry.get("conflicts", [])},
+        "packages": packages,
+    }
+
+
+def markdown(data: dict) -> str:
+    out = [
+        "# Conflict adjudication packages (Phase 18C)",
+        "",
+        "Generated by `tools/build_conflict_adjudication.py`; do not edit by hand. Machine-readable copy: "
+        "`knowledge/evidence/conflict_adjudication_packages.json`.",
+        "",
+        "**Status: prepared for clinical review. No conflict has been adjudicated.** The groupings below are "
+        "mechanical (by value and by the context each source states). The detector's explanation candidates are "
+        "heuristic guesses. Nothing here was decided by a language model, and the registry state is unchanged. "
+        "A resolution can only be recorded with named reviewers through `conflicts.record_resolution`.",
+        "",
+        "## Questions for each package",
+        "",
+    ]
+    out += [f"{i}. {q}" for i, q in enumerate(QUESTIONS, 1)]
+    for p in data["packages"]:
+        out += ["", f"## {p['conflict_id']}: `{p['concept']}`", "",
+                f"- State: `{p['state']}`; distinct statements: {p['distinct_statement_count']}",
+                "- Statements by value: " + "; ".join(f"{v}: {n}" for v, n in p["statements_by_value"].items()),
+                "- Detector explanation candidates (heuristic): " + (", ".join(
+                    f"{k} {v}" for k, v in sorted(p["detector_explanation_candidates"].items())) or "none"),
+                "- Decision: **blank** (resolution, applicability notes, user-facing guidance, reviewers, date)",
+                ""]
+        out += ["| Values | Geography | Population | Purpose | Source | Statement (verbatim) |",
+                "|---|---|---|---|---|---|"]
+        for g in p["groups"]:
+            for s in g["statements"]:
+                text = " ".join((s["statement_verbatim"] or "").split()).replace("|", "\\|")
+                if len(text) > 220:
+                    text = text[:217] + "..."
+                out.append(f"| {', '.join(g['values'])} | {', '.join(g['geography']) or '-'} | "
+                           f"{', '.join(g['population']) or '-'} | {g['purpose']} | `{s['source_id']}` | {text} |")
+    out.append("")
+    return "\n".join(out)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--check", action="store_true")
+    args = ap.parse_args(argv)
+    data = build(json.loads(REGISTRY.read_text(encoding="utf-8")))
+    js = json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
+    md = markdown(data)
+    if args.check:
+        stale = [str(p.relative_to(ROOT)) for p, t in ((OUT_JSON, js), (OUT_MD, md))
+                 if not p.exists() or p.read_text(encoding="utf-8") != t]
+        if stale:
+            print("out of date: " + ", ".join(stale))
+            return 1
+        print(f"conflict adjudication packages up to date ({len(data['packages'])} conflicts)")
+        return 0
+    OUT_JSON.write_text(js, encoding="utf-8")
+    OUT_MD.write_text(md, encoding="utf-8")
+    print(f"wrote {len(data['packages'])} packages")
+    for p in data["packages"]:
+        print(f"  {p['conflict_id']} {p['concept']}: {p['distinct_statement_count']} statements, "
+              f"{len(p['groups'])} groups, by value {p['statements_by_value']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
