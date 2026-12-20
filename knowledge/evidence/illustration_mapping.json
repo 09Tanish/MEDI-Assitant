@@ -1,6 +1,6 @@
 {
  "conditions": 88,
- "conditions_with_exact_illustration": 33,
+ "conditions_with_exact_illustration": 35,
  "conditions_with_only_broader_association": 0,
  "generated": "2026-12-18",
  "illustrations": 95,
@@ -1015,9 +1015,10 @@
    "concept_ids_broader": [],
    "concept_ids_exact": [
     "arrhythmia",
-    "cardiac_arrest"
+    "cardiac_arrest",
+    "conduction_disorders"
    ],
-   "evidence_doc_count": 66,
+   "evidence_doc_count": 68,
    "evidence_doc_keys_sample": [
     "cdc/heart-disease-about-atrial-fibrillation",
     "icmr/stw/atrial_fibrillation",
@@ -1798,9 +1799,10 @@
    "clinical_review_status": "not_reviewed",
    "concept_ids_broader": [],
    "concept_ids_exact": [
+    "peripheral_neuropathy",
     "type_2_diabetes"
    ],
-   "evidence_doc_count": 9,
+   "evidence_doc_count": 11,
    "evidence_doc_keys_sample": [
     "cdc/diabetes-about-about-type-2-diabetes",
     "cdc/diabetes-prevention-type-2-prediabetes-prevent-type-2",

@@ -51,6 +51,18 @@ admin dashboard shows the last run, services that failed, findings and the sched
 The first live run on the same day had 12 Crossref failures (HTTP 429); that led to the pause-and-retry change above.
 Both runs are in the state history.
 
+## Scheduler tick run (2026-12-20, forced)
+
+`tools/evidence_intelligence.py retraction-schedule --force` was run once by an engineer after the Phase 18C
+acquisition. It is a manual tick, not a deployed schedule.
+
+* 149 records checked (148 with DOI, 149 with PMID). Crossref 148/148, Europe PMC 149/149, PubMed 2/2; no service
+  failures and no alerts.
+* **0 retractions**, 0 quarantines; quarantine verification `ok`.
+* 13 correction signals (12 known before), all `review_signal`. The new one is the correction notice for the Indian
+  urological-cancer consensus (PMID 39539560, doi 10.1002/bco2.440, Phase 18C). It predates acquisition; a reviewer
+  should confirm the acquired PMC text includes the correction.
+
 ## Tests
 
 `tests/knowledge/test_phase18b_governance.py` parses **real** saved responses from all three services (fixtures in

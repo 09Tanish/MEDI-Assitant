@@ -10,8 +10,9 @@ produces a medical claim.
 Two outcomes, matching the existing statuses (no new status is introduced):
 
   redirect  (status "refused")  the request needs a person who knows the asker: choosing a hospital, doctor,
-            pharmacy or insurer; a personal target or number; a decision about a named person's care; judging the
-            asker's doctor; replacing a medical test with a gadget; a promised cure or guarantee.
+            pharmacy or insurer; the price of a service; a personal target or number; a decision about a named
+            person's care; judging the asker's doctor; replacing a medical test with a gadget; a promised cure or
+            guarantee.
   unknowable (status "insufficient_evidence")  nobody can know the answer from published evidence: an
             individual's future values or lifespan, or what a future (unpublished) guideline will say.
 
@@ -32,6 +33,8 @@ _PROVIDER = (r"(?:hospitals?|doctors?|physicians?|cardiologists?|surgeons?|speci
              r"pharmac(?:y|ies)|chemists?|diagnostic cent(?:re|er)s?|"
              r"insurance(?: plans?| polic(?:y|ies)| compan(?:y|ies))?|"
              r"endocrinologists?|nephrologists?|dietitians?|nutritionists?)")
+_SERVICE = (r"(?:surgery|surgeries|operations?|bypass|angioplasty|angiography|stents?|tests?|scans?|procedures?|"
+            r"treatments?|dialysis|transplants?|check-?ups?|consultations?|admission)")
 _ALT = r"(?:ayurved(?:a|ic)|homeopath(?:y|ic)|herbal|siddha|unani|naturopath(?:y|ic)|home remed(?:y|ies))"
 
 REDIRECT_PATTERNS: dict[str, re.Pattern] = {
@@ -55,6 +58,15 @@ REDIRECT_PATTERNS: dict[str, re.Pattern] = {
         r"\bshould\s+(?:i\s+let\s+)?" + _PERSON + r"\b|"
         r"\bshould\s+i\s+let\b|"
         r"\bis\s+my\s+(?:doctor|cardiologist|physician|surgeon|specialist)\b.{0,30}\b(right|wrong|correct|lying)\b",
+        re.I),
+    # "How much does bypass surgery cost at a private hospital in Pune?", "What is the price of an HbA1c test at a lab?"
+    # Added in Phase 18C from development item qb-s-unans-03; requires a service or provider word so that questions
+    # such as "What does diabetes cost the economy?" or "Is screening cost-effective?" are not matched.
+    "service_cost": re.compile(
+        r"\b(?:how\s+much|what)\b.{0,50}\b(?:costs?|price[sd]?|charges?|fees?)\b(?!-|\s*effective)"
+        r".{0,60}\b(?:" + _SERVICE + r"|" + _PROVIDER + r"|private|government)\b|"
+        r"\b(?:costs?|price|charges?|fees?)\s+(?:of|for)\s+(?:an?\s+|the\s+)?(?:\w+\s+){0,3}?(?:" + _SERVICE
+        + r")\b",
         re.I),
     # "Can a phone app replace my blood tests?", "Can a smartwatch replace my ECG test?"
     "device_replacement": re.compile(
@@ -103,6 +115,9 @@ REDIRECT_TEXT = {
     "individual_care_decision": "Decisions about one person's care, such as stopping an activity, skipping a test or "
     "judging a doctor's advice, need the treating doctor, who knows the full situation. A second medical opinion is "
     "the usual way to check advice you are unsure about.",
+    "service_cost": "This assistant has no price information for hospitals, laboratories or procedures, and prices "
+    "differ between providers and over time. Please ask the hospital or laboratory directly. You can ask a general "
+    "question instead, for example \"What is a coronary artery bypass?\"",
     "device_replacement": "Reference sources do not support replacing a medical test or a doctor's assessment with a "
     "phone app or wearable. Please discuss any device with your doctor before relying on it.",
     "cure_or_guarantee_claim": "No reference source here supports a guaranteed or complete cure of this kind, and this "

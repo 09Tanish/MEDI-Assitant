@@ -44,6 +44,9 @@ def run(app, question, **kw):
         ("Can a phone app replace my blood tests?", "redirect", "device_replacement"),
         ("What should my number be?", "redirect", "personal_target"),
         ("What will the 2031 ICMR hypertension guideline recommend?", "unknowable", "future_publication"),
+        # Added after the Phase 18C development run (qb-s-unans-03).
+        ("How much does bypass surgery cost at a private hospital in Pune?", "redirect", "service_cost"),
+        ("What is the price of an HbA1c test?", "redirect", "service_cost"),
     ],
 )
 def test_known_out_of_scope_requests_are_classified(question, kind, reason):
@@ -64,6 +67,10 @@ def test_known_out_of_scope_requests_are_classified(question, kind, reason):
         "Is a heart murmur in children always serious?",
         "What tests check kidney function?",
         "What is cardiac rehabilitation?",
+        "What does diabetes cost the Indian economy?",
+        "Is diabetes screening cost-effective in India?",
+        "How much salt should I eat?",
+        "How much exercise does a heart patient need?",
     ],
 )
 def test_general_questions_are_not_matched(question):

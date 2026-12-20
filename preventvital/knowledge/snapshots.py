@@ -42,7 +42,8 @@ ACTIVATION_LOG = SNAPSHOT_DIR / "activation_log.json"
 ROOT = CORPUS_DIR.parent.parent
 TERMINOLOGY_DIR = CORPUS_DIR.parent / "terminology"
 # The newest committed evaluation results file (Phase 18B; earlier phases fall back to Phase 18).
-RESULTS = next((p for p in (ROOT / "docs" / "evaluation" / "phase18b_results.json",
+RESULTS = next((p for p in (ROOT / "docs" / "evaluation" / "phase18c_results.json",
+                            ROOT / "docs" / "evaluation" / "phase18b_results.json",
                             ROOT / "docs" / "evaluation" / "phase18_results.json") if p.exists()),
                ROOT / "docs" / "evaluation" / "phase18_results.json")
 

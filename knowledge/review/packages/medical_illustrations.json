@@ -912,7 +912,8 @@
    "alt": "Medical illustration (Blausen Medical) showing diabetic neuropathy.",
    "alt_text_status": "draft_from_source_description",
    "topics": [
-    "type_2_diabetes"
+    "type_2_diabetes",
+    "peripheral_neuropathy"
    ],
    "served_path": "/static/illustrations/diabetic-neuropathy.webp",
    "emergency_relevant": false,
@@ -985,7 +986,8 @@
    "topics": [
     "arrhythmia",
     "sudden_cardiac_arrest",
-    "cardiac_arrest"
+    "cardiac_arrest",
+    "conduction_disorders"
    ],
    "served_path": "/static/illustrations/cardiac-conduction-system.webp",
    "emergency_relevant": true,

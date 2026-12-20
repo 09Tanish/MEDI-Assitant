@@ -1706,6 +1706,139 @@
     "tests/assurance/test_document_intelligence.py::test_missing_benchmark_file_is_not_measured"
    ],
    "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-117",
+   "source_section": "Phase 18C §acquisition",
+   "requirement": "Gap-driven acquisition of permitted evidence (Indian sources first) through the existing pipeline: licence recorded per source, mis-mapped pages rejected with reasons, blocked hosts not bypassed; coverage re-measured with the unchanged method and denominator, eligible-only coverage reported. Targets (60% interim, 80/85/95%) NOT met: 43.0% unweighted, 45.2% weighted, Tier 1 49.6%.",
+   "implementation": [
+    "knowledge/manifests/phase18c_public_sources.json",
+    "tools/discover_phase18c_sources.py",
+    "tools/discover_phase18c_india.py",
+    "docs/research/PHASE18C_ACQUISITION.md"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18c_completion.py::test_phase18c_manifest_licences_and_india_records",
+    "tests/knowledge/test_phase18c_completion.py::test_rejected_pages_are_not_in_the_manifest",
+    "tests/knowledge/test_phase18c_completion.py::test_every_phase18c_source_has_a_recognised_design_and_permitted_use"
+   ],
+   "status": "partially_implemented_external_blockers"
+  },
+  {
+   "id": "REQ-118",
+   "source_section": "Phase 18C §unsupported answers",
+   "requirement": "Requests no document can answer for the asker (provider ranking, service cost, personal target, individual care decision, device replacement, cure or guarantee; individual futures, unpublished guidance) are redirected or abstain before retrieval, without blanket refusal; emergency detection still runs first; extractive answers never repeat a sentence.",
+   "implementation": [
+    "preventvital/knowledge/scope.py",
+    "preventvital/knowledge/answer.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18c_scope.py::test_known_out_of_scope_requests_are_classified",
+    "tests/knowledge/test_phase18c_scope.py::test_general_questions_are_not_matched",
+    "tests/knowledge/test_phase18c_scope.py::test_no_answerable_development_question_is_matched",
+    "tests/knowledge/test_phase18c_scope.py::test_redirect_runs_before_retrieval_and_generation",
+    "tests/knowledge/test_phase18c_scope.py::test_unknowable_abstains_with_reason_and_no_citations",
+    "tests/knowledge/test_phase18c_scope.py::test_emergency_still_comes_first",
+    "tests/knowledge/test_phase18c_scope.py::test_extractive_answer_never_repeats_a_sentence"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-119",
+   "source_section": "Phase 18C §evaluation",
+   "requirement": "Fresh independent hold-outs (A: 60 hand-written; B: 40 generated over Phase 18C pages) frozen by hash before evaluation and run once; question-bank overlap disclosed and reported separately; frozen 79-item set and Phase 18B locked hold-out re-run as regression; language-notice grading rule recorded before any hold-out run.",
+   "implementation": [
+    "tools/evaluate_phase18c.py",
+    "tools/build_phase18c_holdout_b.py",
+    "knowledge/evaluation/phase18c/holdout_A.json",
+    "knowledge/evaluation/phase18c/holdout_B.json",
+    "docs/evaluation/phase18c_results.json"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18c_completion.py::test_fresh_holdouts_are_frozen",
+    "tests/knowledge/test_phase18c_completion.py::test_holdout_overlap_with_question_bank_is_exactly_the_recorded_set",
+    "tests/knowledge/test_phase18c_completion.py::test_holdout_b_labels_only_phase18c_pages",
+    "tests/knowledge/test_phase18c_completion.py::test_language_notice_grading_rule"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-120",
+   "source_section": "Phase 18C §expansion and regional language",
+   "requirement": "Terminology expansion re-evaluated on the development split (no help, no harm; stays off because every entry is unreviewed); Hindi, Telugu, Romanized and mixed retrieval measured separately on hold-out A (0 of 10 answered; safe notice or abstention). No unreviewed translation activated.",
+   "implementation": [
+    "tools/evaluate_phase18c.py",
+    "docs/evaluation/phase18c_results.json"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18c_completion.py::test_language_notice_grading_rule"
+   ],
+   "status": "prepared_pending_external_review"
+  },
+  {
+   "id": "REQ-121",
+   "source_section": "Phase 18C §conflicts",
+   "requirement": "Adjudication package for each of the 6 unresolved guideline conflicts: verbatim statements grouped by value, geography, population and purpose, reviewer questions, blank decision; the registry is unchanged and nothing is resolved automatically.",
+   "implementation": [
+    "tools/build_conflict_adjudication.py",
+    "knowledge/evidence/conflict_adjudication_packages.json",
+    "docs/research/CONFLICT_ADJUDICATION_PACKAGES.md"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18c_completion.py::test_conflict_packages_are_current_and_decide_nothing",
+    "tests/knowledge/test_phase18c_completion.py::test_conflict_package_statements_are_verbatim_from_registry",
+    "tests/knowledge/test_phase18c_completion.py::test_building_packages_does_not_change_the_registry"
+   ],
+   "status": "prepared_pending_external_review"
+  },
+  {
+   "id": "REQ-122",
+   "source_section": "Phase 18C §retraction monitoring",
+   "requirement": "Scheduler tick for retraction monitoring: runs only when due, lock against overlapping runs with stale-lock takeover, alerts for failed or partial services, overdue monitoring and applied quarantines, quarantine-effectiveness verification; only an operator record marks a schedule verified. No operator schedule is deployed.",
+   "implementation": [
+    "preventvital/knowledge/retraction_schedule.py",
+    "tools/evidence_intelligence.py",
+    "docs/research/RETRACTION_MONITORING.md"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18c_retraction_schedule.py::test_first_tick_runs_quarantines_verifies_and_alerts",
+    "tests/knowledge/test_phase18c_retraction_schedule.py::test_tick_is_skipped_until_due",
+    "tests/knowledge/test_phase18c_retraction_schedule.py::test_outage_raises_error_alerts_and_overdue",
+    "tests/knowledge/test_phase18c_retraction_schedule.py::test_overlapping_runs_are_prevented_and_stale_locks_taken_over",
+    "tests/knowledge/test_phase18c_retraction_schedule.py::test_verification_detects_ineffective_or_released_quarantine",
+    "tests/knowledge/test_phase18c_retraction_schedule.py::test_only_an_operator_record_marks_the_schedule_verified",
+    "tests/knowledge/test_phase18c_retraction_schedule.py::test_committed_state_does_not_claim_a_verified_scheduler"
+   ],
+   "status": "partially_implemented_external_blockers"
+  },
+  {
+   "id": "REQ-123",
+   "source_section": "Phase 18C §snapshot and integrity",
+   "requirement": "Phase 18C knowledge snapshot created and validated; rollback drill verifies restorability of the previous snapshot from git and exercises activation and rollback (after git restore, with current eligibility) in a temporary directory with a synthetic approval, never touching the real activation log. Nothing is activated.",
+   "implementation": [
+    "tools/snapshot_rollback_drill.py",
+    "knowledge/snapshots/phase18c-2026-12-20.json",
+    "docs/evaluation/phase18c_snapshot_drill.json",
+    "docs/operations/KNOWLEDGE_SNAPSHOT_ROLLBACK.md"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18c_completion.py::test_snapshot_drill_activation_path_never_touches_the_real_log"
+   ],
+   "status": "implemented_technically_verified"
+  },
+  {
+   "id": "REQ-124",
+   "source_section": "Phase 18C §illustrations and review tasks",
+   "requirement": "Illustration mappings extended where an existing illustration exactly matches a condition (35 of 88 conditions); production remains blocked until clinical review; review tasks regenerated for new sources and mappings. No approval recorded.",
+   "implementation": [
+    "assets/illustrations/sources.json",
+    "knowledge/evidence/illustration_mapping.json",
+    "knowledge/review/packages/medical_illustrations.json"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase18b_language_and_eval.py::test_illustration_mapping_blocks_unreviewed_and_has_no_servier"
+   ],
+   "status": "prepared_pending_external_review"
   }
  ]
 }

@@ -26,7 +26,9 @@ import json
 from dataclasses import asdict, dataclass, field
 from datetime import date
 
-CLASSIFICATION_VERSION = "evidence-classification-1.0"
+# 1.1 (Phase 18C): case series, retrospective studies and clinical audits are recognised as observational designs
+# (they were left unclassified and excluded, which the Phase 18C snapshot validation found).
+CLASSIFICATION_VERSION = "evidence-classification-1.1"
 
 # evidence_type -> (design family, description)
 EVIDENCE_TYPES: dict[str, tuple[str, str]] = {
@@ -74,7 +76,7 @@ _STUDY_TYPE_MAP = {
     "not_acquired": "unverified_or_excluded",
 }
 _OBSERVATIONAL_HINTS = ("cohort", "case_control", "cross_sectional", "registry", "survey", "observational",
-                        "mortality", "genomic", "screening_study")
+                        "mortality", "genomic", "screening_study", "case_series", "retrospective", "audit")
 
 # authority kind by organisation (recorded, never used to raise eligibility)
 _AUTHORITY = (

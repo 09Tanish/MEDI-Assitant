@@ -7,6 +7,12 @@
    "event": "created",
    "label": "phase18b-2026-12-18",
    "snapshot_sha256": "5df3acbdff11931bba28b5fd18b3443d6f2fe15f6b6601ff83fe828ebdb62721"
+  },
+  {
+   "at": "2026-12-20T10:09:19+00:00",
+   "event": "created",
+   "label": "phase18c-2026-12-20",
+   "snapshot_sha256": "11d744ba5f84dcd321505f0196c2626578156b2babadaafa62e1edc47f80b025"
   }
  ]
 }

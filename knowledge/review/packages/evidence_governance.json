@@ -2274,7 +2274,7 @@
    "ref": "cardiac-conduction-system",
    "title": "anatomical",
    "priority": 3,
-   "reason": "2 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "reason": "3 exact / 0 broader mappings; production blocked until clinically reviewed",
    "required_reviewer_scope": "clinician",
    "review_status": "pending_review"
   },
@@ -2494,7 +2494,7 @@
    "ref": "diabetic-neuropathy",
    "title": "anatomical",
    "priority": 3,
-   "reason": "1 exact / 0 broader mappings; production blocked until clinically reviewed",
+   "reason": "2 exact / 0 broader mappings; production blocked until clinically reviewed",
    "required_reviewer_scope": "clinician",
    "review_status": "pending_review"
   },
@@ -3420,6 +3420,21 @@
    "review_status": "pending_review"
   },
   {
+   "task_id": "source_document:pubmed_20101335",
+   "task_type": "source_document",
+   "assurance_item_type": "document",
+   "ref": "pubmed_20101335",
+   "title": "Indian journal of dermatology",
+   "priority": 3,
+   "reason": "observational_study; current; appraisal not done",
+   "required_reviewer_scope": "clinician",
+   "evidence_type": "observational_study",
+   "geography": [
+    "india"
+   ],
+   "review_status": "pending_review"
+  },
+  {
    "task_id": "source_document:pubmed_21760680",
    "task_type": "source_document",
    "assurance_item_type": "document",
@@ -4073,21 +4088,6 @@
    "task_type": "source_document",
    "assurance_item_type": "document",
    "ref": "pubmed_35755496",
-   "title": "Cureus",
-   "priority": 3,
-   "reason": "observational_study; current; appraisal not done",
-   "required_reviewer_scope": "clinician",
-   "evidence_type": "observational_study",
-   "geography": [
-    "india"
-   ],
-   "review_status": "pending_review"
-  },
-  {
-   "task_id": "source_document:pubmed_35812543",
-   "task_type": "source_document",
-   "assurance_item_type": "document",
-   "ref": "pubmed_35812543",
    "title": "Cureus",
    "priority": 3,
    "reason": "observational_study; current; appraisal not done",

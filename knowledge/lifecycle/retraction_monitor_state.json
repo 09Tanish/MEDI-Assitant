@@ -2,23 +2,14 @@
  "_about": "Phase 18B retraction monitor state; one entry per run. See docs/research/RETRACTION_MONITORING.md",
  "availability": {
   "crossref": {
-   "attempted": 110,
-   "failures": [
-    {
-     "error": "AcquisitionError",
-     "target": "pubmed_36575302"
-    },
-    {
-     "error": "AcquisitionError",
-     "target": "pubmed_40833697"
-    }
-   ],
-   "succeeded": 108
+   "attempted": 148,
+   "failures": [],
+   "succeeded": 148
   },
   "europepmc": {
-   "attempted": 111,
+   "attempted": 149,
    "failures": [],
-   "succeeded": 111
+   "succeeded": 149
   },
   "pubmed": {
    "attempted": 2,
@@ -476,6 +467,41 @@
   },
   {
    "action": "review_signal",
+   "doi": "10.1002/bco2.440",
+   "kinds": [
+    "correction"
+   ],
+   "note": "correction predates acquisition",
+   "pmid": "39539560",
+   "services": [
+    "crossref",
+    "europepmc",
+    "pubmed"
+   ],
+   "signals": [
+    {
+     "detail": "ErratumIn: BJUI Compass. 2024 Dec 30;5(12):1324-1329. doi: 10.1002/bco2.482.",
+     "kind": "correction",
+     "notice_date": "2024",
+     "service": "pubmed"
+    },
+    {
+     "detail": "Erratum notice 10.1002/bco2.482 (source: publisher)",
+     "kind": "correction",
+     "notice_date": "2024-12-30",
+     "service": "crossref"
+    },
+    {
+     "detail": "Erratum in: BJUI Compass. 2024 Dec 30;5(12):1324-1329. doi: 10.1002/bco2.482.",
+     "kind": "correction",
+     "notice_date": "2024",
+     "service": "europepmc"
+    }
+   ],
+   "source_id": "pubmed_39539560"
+  },
+  {
+   "action": "review_signal",
    "doi": "10.1371/journal.pone.0309241",
    "kinds": [
     "correction"
@@ -534,17 +560,37 @@
     "europepmc"
    ],
    "targets": 111
+  },
+  {
+   "findings": 13,
+   "run": "2026-12-20",
+   "services_failed": [],
+   "services_ok": [
+    "pubmed",
+    "crossref",
+    "europepmc"
+   ],
+   "targets": 149
   }
  ],
- "last_run": "2026-12-18T05:34:14+00:00",
- "last_run_date": "2026-12-18",
+ "last_run": "2026-12-20T08:53:35+00:00",
+ "last_run_date": "2026-12-20",
  "quarantined_entries": [],
  "scheduler": {
   "configured": false,
+  "interval_days": 7,
+  "last_scheduled_tick": "2026-12-20T08:53:35+00:00",
+  "last_verification": {
+   "active_entries": 0,
+   "checked": 0,
+   "ok": true,
+   "problems": []
+  },
+  "mechanism": "external scheduler calls `tools/evidence_intelligence.py retraction-schedule`; the command decides whether a run is due",
   "note": "No scheduler is configured by the repository. Run `tools/evidence_intelligence.py retraction-monitor` from an operator schedule and record it here once verified.",
   "verified": false
  },
- "targets": 111,
- "with_doi": 110,
- "with_pmid": 111
+ "targets": 149,
+ "with_doi": 148,
+ "with_pmid": 149
 }
