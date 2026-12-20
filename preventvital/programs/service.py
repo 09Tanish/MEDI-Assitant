@@ -612,8 +612,14 @@ def progress(s: Session, cfg: dict, user_id: str, enrollment_id: str) -> dict:
     lab_history = None
     tests = row.record["program"].get("lab_tests") or []
     if tests and not labs.missing_consents(s, user_id):
-        lab_history = [{k: o.get(k) for k in ("test_id", "test_name", "value", "unit", "comparator", "sample_date")}
-                       for o in labs.confirmed_history(s, user_id) if o.get("test_id") in tests]
+        rows = [o for o in labs.confirmed_history(s, user_id) if o.get("test_id") in tests]
+        # Phase 20B (DQ-13): display-only consumer, so annotate like VITA; never hide or recount.
+        from ..dataquality import readiness
+        notes = readiness.annotate(s, user_id, rows)
+        lab_history = [{**{k: o.get(k) for k in ("test_id", "test_name", "value", "unit", "comparator",
+                                                  "sample_date")},
+                        "data_quality_status": (notes.get(o.get("observation_id")) or {}).get(
+                            "status", "no_issue_detected")} for o in rows]
         lab_history.sort(key=lambda o: (o["test_id"], o.get("sample_date") or ""))
     return {
         "enrollment": enrollment_json(cfg, row),
