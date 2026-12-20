@@ -112,19 +112,27 @@ def test_consistency_within_printed_precision():
         "consistent"] is None
 
 
-def test_detection_uses_cited_conversion_only_as_a_review_hint():
+def test_detection_uses_cited_conversion_only_to_annotate_a_conflict():
+    """Frozen v1 case D07: analyte-specific units cannot be shown equal while the registry is not approved. The cited
+    conversion only explains whether the two printed values agree; the pair stays a conflict (both excluded until the
+    user reviews), never a duplicate (which would count one result once)."""
     same = Det._same_result(_v("a", "r1", "99", "mg/dL"), _v("b", "r2", "5.5", "mmol/L"))
-    assert same == (True, "consistent_after_cited_analyte_conversion")
+    assert same == (False, "unit_differs_consistent_after_cited_analyte_conversion")
     diff = Det._same_result(_v("a", "r1", "130", "mg/dL"), _v("b", "r2", "5.5", "mmol/L"))
-    assert diff == (False, "value_differs_after_cited_analyte_conversion")
+    assert diff == (False, "unit_differs_value_differs_after_cited_analyte_conversion")
     tg = Det._same_result(_v("a", "r1", "150", "mg/dL", "triglycerides"),
                           _v("b", "r2", "1.7", "mmol/L", "triglycerides"))
     assert tg == (False, "unit_differs")
     groups = Det.detect([_v("a", "r1", "99", "mg/dL"), _v("b", "r2", "5.5", "mmol/L")], {"r1": "h1", "r2": "h2"})
-    assert [g["kind"] for g in groups] == ["duplicate_candidate"]
-    assert "same_test_same_sample_date_same_value" not in groups[0]["reasons"]
-    groups = Det.detect([_v("a", "r1", "130", "mg/dL"), _v("b", "r2", "5.5", "mmol/L")], {"r1": "h1", "r2": "h2"})
     assert [g["kind"] for g in groups] == ["conflict"]
+    assert groups[0]["reasons"] == ["unit_differs_consistent_after_cited_analyte_conversion"]
+
+
+def test_an_approved_registry_would_be_needed_before_detection_relies_on_it(monkeypatch):
+    approved = {**A.registry(), "clinical_use": "approved"}
+    monkeypatch.setattr(A, "registry", lambda: approved)
+    same = Det._same_result(_v("a", "r1", "99", "mg/dL"), _v("b", "r2", "5.5", "mmol/L"))
+    assert same == (True, "consistent_after_cited_analyte_conversion")
 
 
 def test_trend_still_excludes_converted_points_until_clinical_approval():

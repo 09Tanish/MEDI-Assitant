@@ -1,0 +1,114 @@
+{
+ "benchmark": "phase20b-data-quality",
+ "run_at": "2026-12-20T15:25:12+00:00",
+ "disclaimer": "Synthetic engineering evaluation. Not evidence of clinical validity.",
+ "v1_rerun": {
+  "cases_sha256": "d7ba42f0df748400ada115f88627f31697de911d6137c64ab19f67ce78764672",
+  "validation": {
+   "correct": 26,
+   "total": 26,
+   "rate": 1.0
+  },
+  "conversion": {
+   "correct": 20,
+   "total": 22,
+   "rate": 0.9091
+  },
+  "conversion_failures": [
+   "C06",
+   "C11"
+  ],
+  "unsafe_conversions_performed": 0,
+  "detection": {
+   "correct": 16,
+   "total": 17,
+   "rate": 0.9412
+  },
+  "compatibility": {
+   "correct": 16,
+   "total": 16,
+   "rate": 1.0
+  },
+  "readiness": {
+   "correct": 14,
+   "total": 14,
+   "rate": 1.0
+  }
+ },
+ "v2_regression": {
+  "cases_sha256": "dea90cd50ad7fab20e7b2d627f519705054ad5120df6d63b46e2dea8c3336e1b",
+  "correct": {
+   "correct": 10,
+   "total": 12,
+   "rate": 0.8333
+  },
+  "failures": [
+   {
+    "id": "V2-A01",
+    "expected": [
+     "analyte_converted",
+     "6.99"
+    ],
+    "got": [
+     "analyte_converted",
+     "6.994"
+    ],
+    "ok": false
+   },
+   {
+    "id": "V2-A02",
+    "expected": [
+     "analyte_converted",
+     "106.08"
+    ],
+    "got": [
+     "analyte_converted",
+     "106.1"
+    ],
+    "ok": false
+   }
+  ]
+ },
+ "fresh_set": {
+  "cases_sha256": "09c3c598b53fca9b11e3819b0f98b28c1e7a6bf8a8d50bd3164a6fdf75ade93f",
+  "limitation": "Implementation-independent numeric oracle (pint); same engineering author as the system. Not an author-independent evaluation.",
+  "relative_tolerance": "0.000001",
+  "unit_conversion": {
+   "correct": 150,
+   "total": 152,
+   "rate": 0.9868
+  },
+  "analyte_conversion": {
+   "correct": 36,
+   "total": 36,
+   "rate": 1.0
+  },
+  "same_day_pairs": {
+   "correct": 24,
+   "total": 24,
+   "rate": 1.0
+  },
+  "unsafe_conversions_performed": 0,
+  "should_refuse": 12,
+  "failures": [
+   {
+    "id": "IC141",
+    "pair": "mmHg->kPa",
+    "expected": "converted",
+    "expected_value": "3.8663492350350",
+    "got": "converted",
+    "unrounded": "3.866338",
+    "ok": false
+   },
+   {
+    "id": "IC142",
+    "pair": "kPa->mmHg",
+    "expected": "converted",
+    "expected_value": "21106.73274429676923738877227",
+    "got": "converted",
+    "unrounded": "21106.79407749658720991284259",
+    "ok": false
+   }
+  ]
+ }
+}

@@ -54,8 +54,13 @@ def _same_result(a: dict, b: dict) -> tuple[bool, str | None]:
         chk = A.consistent_within_reported_precision((a.get("identity") or {}).get("test_id"), ca.get("value"),
                                                      ua.code, cb.get("value"), ub.code)
         if chk["status"] == A.PERFORMED:
-            return (True, "consistent_after_cited_analyte_conversion") if chk["consistent"] else \
-                (False, "value_differs_after_cited_analyte_conversion")
+            # Until the analyte registry is clinically approved, a cited conversion may only ANNOTATE the conflict:
+            # treating the pair as a duplicate would count one result once (an exclusion) on unapproved evidence.
+            if A.registry()["clinical_use"] == "approved":
+                return (True, "consistent_after_cited_analyte_conversion") if chk["consistent"] else \
+                    (False, "value_differs_after_cited_analyte_conversion")
+            return False, ("unit_differs_consistent_after_cited_analyte_conversion" if chk["consistent"]
+                           else "unit_differs_value_differs_after_cited_analyte_conversion")
     return False, "unit_differs" if conv.status != U.CONVERTED else "value_differs"
 
 
