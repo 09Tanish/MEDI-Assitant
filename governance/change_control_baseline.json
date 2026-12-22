@@ -60,7 +60,7 @@
   "preventvital/knowledge/integrity.py": "34a9897a1428af4c0bfb7c7997a14c9e6024a5ba100ab6082ae23c863df0dd50",
   "preventvital/knowledge/terminology_service.py": "2631b41f7806c95e3411ecf1edeb41df947c35b14aefb33993db97264f20d8ab",
   "preventvital/knowledge/retraction_monitor.py": "aab1eb4403bba263bb3de98c90c68367e2139b44ec889d77e6fcb2d77ccc1e1e",
-  "governance/weaknesses.json": "90d51d8bcd0ff6a07f6f4533dd65140f195ca350c98ab492a5c8875c69e5affd"
+  "governance/weaknesses.json": "69d03dd3c00ba89135332c5b37345682cffeb6bb1b127799040368d3c09af5f5"
  },
  "records": [
   {
@@ -1027,6 +1027,30 @@
     "governance/requirements.json": {
      "previous": "8f4e45a1c5cb402f57253f2a29d73a64a7fb2caf88102d2961082c72b3b2f0bd",
      "new": "f296fe812276b2416b53946103889d958d04f1fc9f1777c112ab3e486c95236e"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-022",
+   "date": "2026-12-22",
+   "summary": "Combined conditional engineering acceptance of Phase 18C, 20B and 21B; residual weaknesses W27 (stratified reference intervals) and W28 (evaluation environment) recorded",
+   "rationale": "Owner decision 2026-12-22: preserve every unmet requirement and research target before Phase 23",
+   "regression_evidence": [
+    "tests/assurance/test_remediation_acceptance_record.py",
+    "assurance suite",
+    "acceptance verified against existing CI runs 51079992663 and 51080006546"
+   ],
+   "hazards": [
+    "HAZ-005",
+    "HAZ-059",
+    "HAZ-065"
+   ],
+   "artifacts": {
+    "governance/weaknesses.json": {
+     "previous": "90d51d8bcd0ff6a07f6f4533dd65140f195ca350c98ab492a5c8875c69e5affd",
+     "new": "69d03dd3c00ba89135332c5b37345682cffeb6bb1b127799040368d3c09af5f5"
     }
    },
    "approval_status": "pending_review",

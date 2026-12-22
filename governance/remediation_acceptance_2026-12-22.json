@@ -1,0 +1,210 @@
+{
+ "_about": "Repository owner's combined decision on the three remediation packages (Phase 18C, Phase 20B, Phase 21B), recorded 2026-12-22 before Phase 23. A record of an owner decision, not a clinical approval and not release acceptance. tests/assurance/test_remediation_acceptance_record.py enforces it.",
+ "date": "2026-12-22",
+ "decided_by": "repository owner",
+ "decision": "conditional_engineering_acceptance",
+ "statement": "Phase 21B and the delivery of all three remediation packages are conditionally accepted for engineering progression. No phase is accepted as complete. Every unmet requirement and research target stays recorded, every outstanding weakness stays open, clinical release restrictions are unchanged, and Phases 18, 20 and 21 are not reopened for further noncritical optimisation (scope freeze). Phase 23 may be prepared but is not started until its implementation specification is provided.",
+ "packages": [
+  {
+   "phase": "18C",
+   "pr": 20,
+   "head": "fb8cd847251c7077a35777f80f59b2d81e6e8db1",
+   "phase_complete": false,
+   "detail_record": "governance/phase18_acceptance.json"
+  },
+  {
+   "phase": "20B",
+   "pr": 21,
+   "head": "8ef9dbabd88d6d2ce23980bb79b83373741020e7",
+   "phase_complete": false,
+   "detail_record": "docs/architecture/PHASE20B_DATA_QUALITY_COMPLETION.md"
+  },
+  {
+   "phase": "21B",
+   "pr": 22,
+   "head": "9a2350d1bbff1e11f32149034380c70b51911bc9",
+   "phase_complete": false,
+   "detail_record": "docs/architecture/PHASE21B_OCR_COMPLETION.md"
+  }
+ ],
+ "pr22_verification": {
+  "head": "9a2350d1bbff1e11f32149034380c70b51911bc9",
+  "base": "feature/preventvital-phase20b-data-quality-completion",
+  "state": "open, not merged",
+  "method": "existing GitHub Actions results; no tests re-run for this record",
+  "ci_runs": [
+   {
+    "id": 51079992663,
+    "event": "push",
+    "jobs": {
+     "test": "success",
+     "ncd-eval": "success",
+     "rag-eval": "success",
+     "frontend": "success",
+     "security": "success",
+     "container": "success"
+    }
+   },
+   {
+    "id": 51080006546,
+    "event": "pull_request",
+    "jobs": {
+     "test": "success",
+     "ncd-eval": "success",
+     "rag-eval": "success",
+     "frontend": "success",
+     "security": "success",
+     "container": "success"
+    }
+   }
+  ],
+  "local_gate": "Full pytest with PostgreSQL 16 at a3f8255: 1842 passed, 4 skipped; bandit -lll clean; vitest 38/38; tsc clean; static/app rebuild identical. 9a2350d changed only the CI expected migration revision (0016 -> 0017).",
+  "verified_on": "2026-12-22"
+ },
+ "unmet_requirements_and_targets": [
+  {
+   "phase": "18",
+   "item": "All Phase 18 unmet acceptance criteria, residual failures and research targets",
+   "measured": "unchanged; see governance/phase18_acceptance.json",
+   "weakness": "W01-W06, W09, W10, W24, W25"
+  },
+  {
+   "phase": "20B",
+   "item": "SNOMED CT licence, LOINC candidate verification, analyte-specific conversions, clinical freshness requirements, independent data-quality benchmark, FHIR/ABDM conformance, authenticated accessibility testing",
+   "measured": "ABDM profile 28 validator errors (not conformant); no weakness closed",
+   "weakness": "W07, W13, W14, W16, W17, W18, W20"
+  },
+  {
+   "phase": "20B",
+   "item": "Method recording and frozen label mismatches",
+   "measured": "remediated pending verification",
+   "weakness": "W15, W19"
+  },
+  {
+   "phase": "21B",
+   "item": "OCR complete-observation recall >= 0.98 (target)",
+   "measured": "v2 hold-out: default 0.799, optional PaddleOCR 0.905 (synthetic)",
+   "weakness": "W23"
+  },
+  {
+   "phase": "21B",
+   "item": "Whole-report exact >= 0.90 (target)",
+   "measured": "default 0.514, PaddleOCR 0.710 (synthetic)",
+   "weakness": "W23"
+  },
+  {
+   "phase": "21B",
+   "item": "Zero wrong observations without a mandatory check",
+   "measured": "12 per engine: 11 duplicated-page rows (fixed post-hold-out, not re-measured) + 1 trimester-stratified TSH interval (unchanged)",
+   "weakness": "W27"
+  },
+  {
+   "phase": "21B",
+   "item": "Real-report validation and independent annotation",
+   "measured": "no authorised source; nothing scraped",
+   "weakness": "W21, W23"
+  },
+  {
+   "phase": "21B",
+   "item": "Mobile photographs enabled",
+   "measured": "refused in production; synthetic evidence only",
+   "weakness": "W21"
+  },
+  {
+   "phase": "21B",
+   "item": "PaddleOCR weight licence [LEGAL] and calibration",
+   "measured": "unconfirmed; uncalibrated, so all its values are mandatory checks",
+   "weakness": "W26"
+  },
+  {
+   "phase": "21B",
+   "item": "Evaluation in the application's own library environment",
+   "measured": "hold-out ran with OpenCV 4.10 / NumPy 2.3.5 from the PaddleOCR environment; default figures uncertain by a few points",
+   "weakness": "W28"
+  },
+  {
+   "phase": "21B",
+   "item": "Worker load test at release volumes",
+   "measured": "not done",
+   "weakness": "W22"
+  }
+ ],
+ "critical_safety_assessment": {
+  "date": "2026-12-22",
+  "method": "review of existing hold-out artifacts and code paths; no new evaluation",
+  "result": "no critical safety defect identified",
+  "findings": [
+   {
+    "item": "Trimester-stratified reference interval (H014)",
+    "assessment": "non-critical. normalize.py stores no numeric interval when the printed range cannot be parsed (rng = None), so the wrong field cannot drive a high/low comparison; the row is highlighted and the original printed text is kept. It did not require confirmation on a text PDF.",
+    "weakness": "W27"
+   },
+   {
+    "item": "Duplicated-page rows",
+    "assessment": "fixed post-hold-out (CHG-2026-021); rows on a detected duplicate page are mandatory checks",
+    "weakness": null
+   },
+   {
+    "item": "OCR misreads",
+    "assessment": "every wrong OCR observation on the v2 hold-out had a mandatory check in both engines; 0 wrong observations without a highlight",
+    "weakness": "W23"
+   },
+   {
+    "item": "Background extraction after deletion or consent withdrawal",
+    "assessment": "results discarded under lock; tested on SQLite and PostgreSQL 16 (HAZ-064)",
+    "weakness": "W22"
+   },
+   {
+    "item": "Shared temporary-directory redirect between worker threads",
+    "assessment": "found and fixed at the 21B gate (a3f8255) with a regression test",
+    "weakness": null
+   }
+  ]
+ },
+ "release_restrictions_preserved": [
+  "Production refuses photo uploads (config forces LAB_PHOTO_UPLOADS off; tests/integration/test_release_safety.py::test_photo_upload_is_refused_in_production, tests/foundation/test_phase10_hardening.py::test_photo_uploads_are_refused_by_default_and_in_production)",
+  "Tesseract remains the default engine; PaddleOCR optional, all its values mandatory checks",
+  "No clinical approvals; no clinician verification of any rule, mapping, interval or illustration",
+  "No unreviewed illustrations active in production; no employer data sharing",
+  "No merge, no deployment, no activation of unapproved clinical capabilities"
+ ],
+ "kept_open": [
+  "W01",
+  "W02",
+  "W03",
+  "W04",
+  "W05",
+  "W06",
+  "W07",
+  "W08",
+  "W09",
+  "W10",
+  "W11",
+  "W12",
+  "W13",
+  "W14",
+  "W15",
+  "W16",
+  "W17",
+  "W18",
+  "W19",
+  "W20",
+  "W21",
+  "W22",
+  "W23",
+  "W24",
+  "W25",
+  "W26",
+  "W27",
+  "W28"
+ ],
+ "scope_freeze": "Phases 18, 20 and 21 are not reopened for noncritical optimisation. Their open items go to the final system-wide audit or to the phases already assigned in governance/weaknesses.json. A newly found critical safety defect is the only reason to change them.",
+ "next": {
+  "phase": "23",
+  "title": "Clinical research and cardiovascular methodology",
+  "status": "prepared, awaiting implementation specification",
+  "branch": "feature/preventvital-phase23-clinical-research-methodology",
+  "base_commit": "9a2350d1bbff1e11f32149034380c70b51911bc9"
+ },
+ "closure_rule": "No weakness is closed without verification evidence recorded under closure_evidence and, where clinical, a verified reviewer (Master Roadmap V3.1 rule 13)."
+}

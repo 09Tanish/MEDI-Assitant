@@ -17,10 +17,10 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 
 ## Progress
 
-* `open`: 9 of 26
-* `in_progress`: 13 of 26
-* `remediated_pending_verification`: 4 of 26
-* `closed`: 0 of 26
+* `open`: 11 of 28
+* `in_progress`: 13 of 28
+* `remediated_pending_verification`: 4 of 28
+* `closed`: 0 of 28
 
 ## Summary
 
@@ -52,6 +52,8 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 | W24 | Phase 18C residual answer failures | medium | Phase 19 | Engineering lead (developer); Qualified clinical reviewers (verified credentials; Phase 14) | open |
 | W25 | No genuinely independent Phase 18 evaluation | high | Phase 19; Phase 14 | Engineering lead (developer); Qualified clinical reviewers (verified credentials; Phase 14) | open |
 | W26 | Optional PaddleOCR engine not ready to be the default | medium | Phase 24; Phase 25 | Engineering lead (developer); Legal reviewer; Operations engineer | open |
+| W27 | Stratified reference intervals are not parsed and carry no mandatory check on text PDFs | medium | Phase 25 | Engineering lead (developer) | open |
+| W28 | Phase 21B OCR evaluation ran in a different library environment from the application | low | Phase 25 | Engineering lead (developer) | open |
 
 ## Detail
 
@@ -574,5 +576,42 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 * **Verification method:** Legal record, calibration report, load-test report.
 * **Current status:** `open`. Recorded 2026-12-22 during Phase 21B.
 * **Residual risk:** Default engine keeps lower recall on synthetic data until then.
+* **Related hazards:** HAZ-065
+* **Closure evidence:** none recorded
+
+### W27 — Stratified reference intervals are not parsed and carry no mandatory check on text PDFs
+
+* **Original finding:** v2 hold-out H014: a TSH interval printed as trimester strata was not parsed on a text PDF. It was flagged invalid_reference_range (soft on text pages). No numeric interval is stored, so it cannot drive a high/low comparison, but the wrong field did not require a confirmation. Same in both engines.
+* **Source evidence:** `docs/evaluation/PHASE21B_OCR_EVALUATION.md`, `governance/remediation_acceptance_2026-12-22.json`
+* **Severity:** medium
+* **Assigned:**
+  * Phase 25: Stratified/partitioned interval handling, decided with the final audit
+* **Responsible roles:** Engineering lead (developer)
+* **Dependencies:** W23
+* **Required implementation:** Represent stratified intervals (trimester, age, sex) explicitly, or make an unreadable interval a mandatory check on every page type. Never choose a stratum without evidence.
+* **Acceptance criteria:**
+  * Zero wrong intervals without a mandatory check on a fresh locked set
+  * No stratum selected automatically
+* **Verification method:** Fresh hold-out and targeted tests.
+* **Current status:** `open`. Recorded 2026-12-22 in the combined remediation acceptance; non-critical (assessment in that record).
+* **Residual risk:** A pregnant patient's printed interval is shown only as unreadable text; no interval is inferred.
+* **Related hazards:** HAZ-005, HAZ-035, HAZ-059
+* **Closure evidence:** none recorded
+
+### W28 — Phase 21B OCR evaluation ran in a different library environment from the application
+
+* **Original finding:** The v2 hold-out and the full v1 selection runs loaded OpenCV 4.10 / NumPy 2.3.5 from the PaddleOCR environment, not the application's OpenCV 5.1 / NumPy 2.5.5. On the v1 splits the default moved by up to 0.04 whole-report and 0.007 recall in both directions, with zero wrong observations lacking a mandatory check in both environments. The hold-out was not re-run.
+* **Source evidence:** `docs/evaluation/PHASE21B_OCR_EVALUATION.md`
+* **Severity:** low
+* **Assigned:**
+  * Phase 25: Final evaluation in the exact release image
+* **Responsible roles:** Engineering lead (developer)
+* **Dependencies:** W23
+* **Required implementation:** Run every release evaluation in the image that will be deployed, with library versions recorded in the result.
+* **Acceptance criteria:**
+  * Evaluation result records library versions matching the release image
+* **Verification method:** Result metadata compared with the image lock file.
+* **Current status:** `open`. Recorded 2026-12-22 in the combined remediation acceptance.
+* **Residual risk:** Default-engine figures uncertain by a few points.
 * **Related hazards:** HAZ-065
 * **Closure evidence:** none recorded

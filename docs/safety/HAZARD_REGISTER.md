@@ -836,12 +836,14 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 |---|---|
 | HAZ-003 | W01, W24 |
 | HAZ-004 | W02 |
+| HAZ-005 | W27 |
 | HAZ-007 | W10 |
 | HAZ-012 | W08 |
 | HAZ-014 | W02 |
 | HAZ-017 | W04, W05 |
 | HAZ-018 | W06 |
 | HAZ-026 | W10 |
+| HAZ-035 | W27 |
 | HAZ-036 | W09 |
 | HAZ-043 | W01, W06, W25 |
 | HAZ-044 | W02, W24, W25 |
@@ -854,8 +856,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-055 | W21, W23 |
 | HAZ-056 | W21 |
 | HAZ-057 | W23 |
+| HAZ-059 | W27 |
 | HAZ-061 | W22 |
-| HAZ-065 | W26 |
+| HAZ-065 | W26, W28 |
 
 See docs/quality/WEAKNESS_REMEDIATION_REGISTER.md.
 
