@@ -2030,6 +2030,255 @@
    ],
    "status": "implemented_not_independent",
    "status_note": "Synthetic, same author as the extractor; no consented real reports were available (W23)."
+  },
+  {
+   "id": "REQ-136",
+   "source_section": "Phase 23 CR-01",
+   "requirement": "A research protocol separating published evidence, engineering decisions and clinical approvals.",
+   "implementation": [
+    "docs/research/CR01_RESEARCH_PROTOCOL.md"
+   ],
+   "verification": [
+    "tests/cardio/test_registry.py"
+   ],
+   "status": "implemented_not_independent",
+   "status_note": "Abstract-only reading of key studies."
+  },
+  {
+   "id": "REQ-137",
+   "source_section": "Phase 23 CR-02",
+   "requirement": "A comparison of cardiovascular models covering outcome, horizon, populations, inputs, eligibility, performance, Indian applicability, licence and limits.",
+   "implementation": [
+    "governance/clinical_model_registry.json",
+    "docs/research/CARDIOVASCULAR_MODEL_COMPARISON.md"
+   ],
+   "verification": [
+    "tests/cardio/test_registry.py",
+    "tests/cardio/test_review_packages.py"
+   ],
+   "status": "implemented_not_independent",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-138",
+   "source_section": "Phase 23 CR-03",
+   "requirement": "Indian epidemiology and independent validation evidence without invented correction factors.",
+   "implementation": [
+    "docs/research/INDIAN_POPULATION_EVIDENCE.md"
+   ],
+   "verification": [
+    "tests/cardio/test_registry.py::test_indian_applicability_is_stated_and_never_claims_calibration"
+   ],
+   "status": "implemented_not_independent",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-139",
+   "source_section": "Phase 23 CR-04",
+   "requirement": "A scientific Vital Score decision with versioned, disabled candidate methodologies.",
+   "implementation": [
+    "governance/phase23_review_packages.json",
+    "preventvital/cardio/le8.py"
+   ],
+   "verification": [
+    "tests/cardio/test_review_packages.py::test_nothing_is_approved",
+    "tests/cardio/test_le8.py"
+   ],
+   "status": "prepared_pending_clinical_approval",
+   "status_note": "No methodology activated."
+  },
+  {
+   "id": "REQ-140",
+   "source_section": "Phase 23 CR-05",
+   "requirement": "A deterministic calculation engine for published models with exact equations and permission.",
+   "implementation": [
+    "preventvital/cardio/equations.py",
+    "preventvital/cardio/globorisk.py",
+    "preventvital/cardio/globorisk_india.json"
+   ],
+   "verification": [
+    "tests/cardio/test_equations.py"
+   ],
+   "status": "implemented_pending_clinical_approval",
+   "status_note": "Seven models blocked on parameters or licence."
+  },
+  {
+   "id": "REQ-141",
+   "source_section": "Phase 23 CR-06",
+   "requirement": "Cardiac arrest research without prediction, preserving emergency-first handling.",
+   "implementation": [
+    "docs/research/CARDIAC_ARREST_SCIENTIFIC_REVIEW.md",
+    "governance/capabilities.json"
+   ],
+   "verification": [
+    "tests/cardio/test_api_governance.py::test_production_refuses_an_approved_model_without_passed_gates"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-142",
+   "source_section": "Phase 23 CR-07",
+   "requirement": "Candidate prevention program criteria, separate from general education and not activated.",
+   "implementation": [
+    "governance/phase23_review_packages.json"
+   ],
+   "verification": [
+    "tests/cardio/test_review_packages.py::test_nothing_is_approved"
+   ],
+   "status": "prepared_pending_clinical_approval",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-143",
+   "source_section": "Phase 23 CR-08",
+   "requirement": "Biochemist review packages for unit conversions; unapproved conversions stay restricted.",
+   "implementation": [
+    "governance/phase23_review_packages.json"
+   ],
+   "verification": [
+    "tests/cardio/test_review_packages.py::test_conversion_package_matches_the_cited_registry_which_stays_unapproved"
+   ],
+   "status": "prepared_pending_clinical_approval",
+   "status_note": "W14 not closed."
+  },
+  {
+   "id": "REQ-144",
+   "source_section": "Phase 23 CR-09",
+   "requirement": "Operation-specific recency research that separates testing intervals from input validity.",
+   "implementation": [
+    "governance/phase23_review_packages.json"
+   ],
+   "verification": [
+    "tests/cardio/test_review_packages.py::test_no_model_input_gets_an_age_limit"
+   ],
+   "status": "prepared_pending_clinical_approval",
+   "status_note": "W16 not closed."
+  },
+  {
+   "id": "REQ-145",
+   "source_section": "Phase 23 CR-10",
+   "requirement": "Structured adjudication dossiers for the six guideline conflicts without automatic resolution.",
+   "implementation": [
+    "governance/phase23_review_packages.json"
+   ],
+   "verification": [
+    "tests/cardio/test_review_packages.py::test_all_six_conflicts_are_investigated_and_none_resolved"
+   ],
+   "status": "prepared_pending_clinical_approval",
+   "status_note": "W03 not closed."
+  },
+  {
+   "id": "REQ-146",
+   "source_section": "Phase 23 CR-11",
+   "requirement": "Model eligibility built on data readiness, without inferring missing characteristics.",
+   "implementation": [
+    "preventvital/cardio/assessment.py"
+   ],
+   "verification": [
+    "tests/cardio/test_api_governance.py::test_age_eligibility_in_the_personal_path",
+    "tests/cardio/test_api_governance.py::test_recorded_sex_without_a_published_equation_is_not_mapped"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-147",
+   "source_section": "Phase 23 CR-12",
+   "requirement": "Separate states for unavailable, incomplete, inapplicable and unapproved results, with no imputation.",
+   "implementation": [
+    "preventvital/cardio/assessment.py"
+   ],
+   "verification": [
+    "tests/cardio/test_api_governance.py::test_unanswered_heart_history_is_missing_not_absent",
+    "tests/cardio/test_api_governance.py::test_complete_inputs_alone_never_produce_an_estimate"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-148",
+   "source_section": "Phase 23 CR-13",
+   "requirement": "A clinical model registry using the existing approval workflow.",
+   "implementation": [
+    "governance/clinical_model_registry.json",
+    "preventvital/cardio/registry.py",
+    "preventvital/cardio/service.py"
+   ],
+   "verification": [
+    "tests/cardio/test_registry.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-149",
+   "source_section": "Phase 23 CR-14",
+   "requirement": "Reproducible reference calculations that separate arithmetic from clinical validity.",
+   "implementation": [
+    "preventvital/cardio/reference.py",
+    "tools/globorisk_reference_grid.R"
+   ],
+   "verification": [
+    "tests/cardio/test_equations.py::test_globorisk_equals_the_authors_r_code_for_india"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Mathematical correctness only."
+  },
+  {
+   "id": "REQ-150",
+   "source_section": "Phase 23 CR-15",
+   "requirement": "A clinical validation protocol aligned with TRIPOD+AI and PROBAST+AI.",
+   "implementation": [
+    "docs/clinical/CVD_CLINICAL_VALIDATION_PROTOCOL.md"
+   ],
+   "verification": [
+    "docs/clinical/CVD_CLINICAL_VALIDATION_PROTOCOL.md"
+   ],
+   "status": "prepared_pending_external_review",
+   "status_note": "No data collected."
+  },
+  {
+   "id": "REQ-151",
+   "source_section": "Phase 23 CR-16",
+   "requirement": "A heart-health panel that explains availability, inputs and limits without gauges or unapproved scores.",
+   "implementation": [
+    "frontend/src/components/health/CardioMethodology.tsx"
+   ],
+   "verification": [
+    "frontend/src/test/phase23.test.tsx"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "No usability study."
+  },
+  {
+   "id": "REQ-152",
+   "source_section": "Phase 23 CR-17",
+   "requirement": "Integration with data quality, VITA and governance; language models never produce a calculation.",
+   "implementation": [
+    "preventvital/vita/tools.py",
+    "preventvital/vita/service.py",
+    "preventvital/cardio/api.py"
+   ],
+   "verification": [
+    "tests/cardio/test_api_governance.py::test_vita_reports_availability_but_never_the_estimate"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-153",
+   "source_section": "Phase 23 CR-18",
+   "requirement": "Release gates preserved, with hazards, traceability, weaknesses and change control updated.",
+   "implementation": [
+    "governance/hazards.json",
+    "docs/clinical/CLINICAL_SAFETY_CASE.md"
+   ],
+   "verification": [
+    "tests/assurance/test_traceability.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
   }
  ]
 }

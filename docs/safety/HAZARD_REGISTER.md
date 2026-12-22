@@ -82,6 +82,10 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-063 | A result reported in another unit is converted with an unapproved analyte factor and treated as the same measurement | lab_report_extraction | not_estimated | not_estimated | Factors cited but not clinically reviewed; a future approval must be versioned and re-evaluated | open | unassigned |
 | HAZ-064 | A background extraction stores results for a report the user deleted, cancelled, or withdrew consent for, or two workers store the same report twice | lab_report_extraction | not_estimated | not_estimated | Verified on SQLite and PostgreSQL 16 in tests only; no load test at release volumes | open | unassigned |
 | HAZ-065 | An OCR value misread by a newly added engine is shown without a mandatory check because thresholds calibrated on another engine are applied to its scores | lab_report_extraction | not_estimated | not_estimated | Patients may still confirm a wrong pre-filled value; real-report calibration needed before any burden reduction | open | unassigned |
+| HAZ-066 | A cardiovascular model that is wrong for people in India is shown as a personal estimate | cardiovascular_model_estimate | not_estimated | not_estimated | One small rural cohort is the only outcome evidence for the leading candidate; the validation protocol has not started | open | unassigned |
+| HAZ-067 | A cardiovascular risk result or panel is taken as a prediction of cardiac arrest | cardiac_arrest_prediction | not_estimated | not_estimated | Understanding by real users not tested | open | unassigned |
+| HAZ-068 | A model runs with a missing answer read as no, or a characteristic guessed | cardiovascular_model_estimate | not_estimated | not_estimated | Self-reported answers can still be wrong | open | unassigned |
+| HAZ-069 | A chat answer states a cardiovascular risk number | cardiovascular_model_estimate | not_estimated | not_estimated | Model-assisted answers remain research-only | open | unassigned |
 
 ## Detail
 
@@ -828,6 +832,52 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * Thresholds apply only to calibrated engines; any other engine makes value, unit and interval mandatory checks on OCR pages (`preventvital/labs/docintel/confidence.py`)
 * Verification: `tests/labs/test_phase21b_ocr.py::test_uncalibrated_engine_makes_every_numeric_field_mandatory`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-066 — A cardiovascular model that is wrong for people in India is shown as a personal estimate
+
+* Hazardous situation: A model developed or recalibrated elsewhere is approved without local calibration evidence
+* Harm: False reassurance or needless alarm; delayed or unnecessary care
+* Causes: International derivation; modelled national rates; little Indian outcome evidence
+* Capability: `cardiovascular_model_estimate`
+* Existing controls:
+  * No estimate without clinician approval of the exact version and release gates (`preventvital/cardio/service.py`)
+  * Indian applicability stated for every model (`governance/clinical_model_registry.json`)
+* Verification: `tests/cardio/test_api_governance.py::test_complete_inputs_alone_never_produce_an_estimate`, `tests/cardio/test_api_governance.py::test_production_refuses_an_approved_model_without_passed_gates`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-067 — A cardiovascular risk result or panel is taken as a prediction of cardiac arrest
+
+* Hazardous situation: A user reads a heart-health page or asks when an arrest will happen
+* Harm: False reassurance; delayed emergency call
+* Causes: Confusion between heart attack, cardiovascular risk and cardiac arrest
+* Capability: `cardiac_arrest_prediction`
+* Existing controls:
+  * Capability prohibited; no model has this outcome (`governance/capabilities.json`)
+  * The panel states that no model predicts cardiac arrest and gives 112 (`frontend/src/components/health/CardioMethodology.tsx`)
+* Verification: `tests/cardio/test_registry.py`, `frontend/src/test/phase23.test.tsx`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-068 — A model runs with a missing answer read as no, or a characteristic guessed
+
+* Hazardous situation: Heart history unanswered; sex or race group not covered by the equations
+* Harm: A wrong estimate, or an estimate for a person the model excludes
+* Causes: Defaults, imputation or mapping
+* Capability: `cardiovascular_model_estimate`
+* Existing controls:
+  * Unanswered history is missing; nothing is imputed or mapped (`preventvital/cardio/assessment.py`)
+* Verification: `tests/cardio/test_api_governance.py::test_unanswered_heart_history_is_missing_not_absent`, `tests/cardio/test_api_governance.py::test_recorded_sex_without_a_published_equation_is_not_mapped`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-069 — A chat answer states a cardiovascular risk number
+
+* Hazardous situation: A user asks VITA for their risk
+* Harm: An invented or repeated number is trusted
+* Causes: Language model output; estimate passed into the prompt
+* Capability: `cardiovascular_model_estimate`
+* Existing controls:
+  * The availability function never returns a number to VITA (`preventvital/cardio/assessment.py`)
+* Verification: `tests/cardio/test_api_governance.py::test_vita_reports_availability_but_never_the_estimate`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ## Links to the weakness remediation register (Master Roadmap V3.1)

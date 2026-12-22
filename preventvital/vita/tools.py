@@ -520,7 +520,7 @@ def _h_evidence(ctx: ToolContext, a: dict) -> dict:
 
 
 ASSESSMENTS = {"vital_score": "vital_score", "health_risk": "health_risk_rules",
-               "preventive_programs": "preventive_program_matching", "who_cvd": "who_cvd_risk_estimate"}
+               "preventive_programs": "preventive_program_matching", "who_cvd": "cardiovascular_model_estimate"}
 
 
 def _h_assessment(ctx: ToolContext, a: dict) -> dict:
@@ -540,14 +540,16 @@ def _h_assessment(ctx: ToolContext, a: dict) -> dict:
         rd = m.readiness(ctx.s, ctx.cfg)
         status, mode = rd["status"], rd.get("mode")
     else:
-        status, mode = hi.WHO_STATUS[0], None
+        from ..cardio import assessment as cardio
+        rd = cardio.availability(ctx.s, ctx.cfg, None)
+        status, mode = rd["status"], None
     item = {"label": which.replace("_", " ").capitalize() + " availability", "code": f"assessment.{which}",
             "value": "available" if status == "available" and not gate else "not available", "unit": None,
             "date": None, "mode": mode, "release_gate": gate or "not_blocking",
             "source": "service_readiness", "confirmation_status": "system_status", "verification_status":
             "not_applicable", "limitations": ["Availability only. VITA does not calculate scores, risks, "
                                               "probabilities or eligibility."]}
-    notes = [hi.WHO_STATUS[1]] if which == "who_cvd" else []
+    notes = [rd["text"]] if which == "who_cvd" else []
     return {"status": "ok", "items": [item], "notices": notes}
 
 

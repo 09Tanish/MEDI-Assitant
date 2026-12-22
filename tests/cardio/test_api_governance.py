@@ -276,3 +276,16 @@ def test_production_refuses_an_approved_model_without_passed_gates(app, new_api,
     with ext.db.session_factory() as s:
         assert release_problem(s, ext.cfg, "cardiovascular_model_estimate") == "release_gate_not_passed"
         assert release_problem(s, ext.cfg, "cardiac_arrest_prediction") == "capability_prohibited_by_intended_use"
+
+
+def test_vita_reports_availability_but_never_the_estimate(app, new_api, api):
+    """CR-17: even with a TEST-approved model and complete inputs, VITA gives no number."""
+    _approve(app, new_api, "globorisk_office_india", "vita")
+    user = tracked(api, history=True)
+    _complete_office_inputs(user)
+    number = str(_office(user)["estimate"]["risk_percent_1dp"])
+    assert user.grant("personalized_ai").status_code in (200, 201)
+    r = user.post("/api/v1/vita/messages", {"message": "What is my cardiovascular risk?"})
+    assert r.status_code == 200, r.get_json()
+    body = r.get_data(as_text=True)
+    assert number not in body and "health profile" in body and "cardiac arrest" in body

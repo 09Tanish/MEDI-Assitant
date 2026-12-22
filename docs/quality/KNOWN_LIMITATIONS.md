@@ -198,3 +198,18 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 66. The v2 hold-out and the full v1 selection runs used OpenCV 4.10 / NumPy 2.3 from the PaddleOCR environment
     for every configuration, not the application's OpenCV 5.1 / NumPy 2.5. On the v1 splits this moved the default
     by up to 0.04 whole-report and 0.007 recall in either direction. The hold-out was not re-run.
+
+## Phase 23 clinical research and cardiovascular methodology (2026-12-22)
+
+67. No cardiovascular model is approved. No user sees an estimate, and no Vital Score methodology is active.
+68. The Indian evidence for Globorisk is one rural cohort (102 events, 5 years), read as an abstract. Urban, national
+    and 10-year accuracy are unknown.
+69. WHO, PREVENT, SCORE2, SCORE2-OP, SCORE2 Asia-Pacific, QRISK3 and AICVD are not implemented: exact parameters or
+    permissions were not available.
+70. Framingham BMI coefficients were checked against a secondary source only, so that model cannot be approved yet.
+71. The laboratory version of Globorisk accepts cholesterol only in mmol/L. Most Indian reports use mg/dL (W14).
+72. Implemented models do not count smokeless tobacco, waist size or family history. Most start at age 40, although heart
+    disease in India often starts earlier.
+73. No published limit was found for how old a model input may be, so age is shown and never enforced (W16).
+74. The research was done by one team without independent screening or a formal risk-of-bias rating.
+75. The heart-health panel has automated tests only. No usability study was run.

@@ -1749,6 +1749,113 @@
    "residual_risk": "Patients may still confirm a wrong pre-filled value; real-report calibration needed before any burden reduction",
    "status": "open",
    "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-066",
+   "key": "miscalibrated_model_for_indian_users",
+   "hazard": "A cardiovascular model that is wrong for people in India is shown as a personal estimate",
+   "hazardous_situation": "A model developed or recalibrated elsewhere is approved without local calibration evidence",
+   "harm": "False reassurance or needless alarm; delayed or unnecessary care",
+   "causes": "International derivation; modelled national rates; little Indian outcome evidence",
+   "capability": "cardiovascular_model_estimate",
+   "existing_controls": [
+    {
+     "control": "No estimate without clinician approval of the exact version and release gates",
+     "ref": "preventvital/cardio/service.py"
+    },
+    {
+     "control": "Indian applicability stated for every model",
+     "ref": "governance/clinical_model_registry.json"
+    }
+   ],
+   "verification": [
+    "tests/cardio/test_api_governance.py::test_complete_inputs_alone_never_produce_an_estimate",
+    "tests/cardio/test_api_governance.py::test_production_refuses_an_approved_model_without_passed_gates"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "One small rural cohort is the only outcome evidence for the leading candidate; the validation protocol has not started",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-067",
+   "key": "cardiac_arrest_misrepresentation",
+   "hazard": "A cardiovascular risk result or panel is taken as a prediction of cardiac arrest",
+   "hazardous_situation": "A user reads a heart-health page or asks when an arrest will happen",
+   "harm": "False reassurance; delayed emergency call",
+   "causes": "Confusion between heart attack, cardiovascular risk and cardiac arrest",
+   "capability": "cardiac_arrest_prediction",
+   "existing_controls": [
+    {
+     "control": "Capability prohibited; no model has this outcome",
+     "ref": "governance/capabilities.json"
+    },
+    {
+     "control": "The panel states that no model predicts cardiac arrest and gives 112",
+     "ref": "frontend/src/components/health/CardioMethodology.tsx"
+    }
+   ],
+   "verification": [
+    "tests/cardio/test_registry.py",
+    "frontend/src/test/phase23.test.tsx"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Understanding by real users not tested",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-068",
+   "key": "missing_or_mapped_model_input",
+   "hazard": "A model runs with a missing answer read as no, or a characteristic guessed",
+   "hazardous_situation": "Heart history unanswered; sex or race group not covered by the equations",
+   "harm": "A wrong estimate, or an estimate for a person the model excludes",
+   "causes": "Defaults, imputation or mapping",
+   "capability": "cardiovascular_model_estimate",
+   "existing_controls": [
+    {
+     "control": "Unanswered history is missing; nothing is imputed or mapped",
+     "ref": "preventvital/cardio/assessment.py"
+    }
+   ],
+   "verification": [
+    "tests/cardio/test_api_governance.py::test_unanswered_heart_history_is_missing_not_absent",
+    "tests/cardio/test_api_governance.py::test_recorded_sex_without_a_published_equation_is_not_mapped"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Self-reported answers can still be wrong",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-069",
+   "key": "language_model_generated_calculation",
+   "hazard": "A chat answer states a cardiovascular risk number",
+   "hazardous_situation": "A user asks VITA for their risk",
+   "harm": "An invented or repeated number is trusted",
+   "causes": "Language model output; estimate passed into the prompt",
+   "capability": "cardiovascular_model_estimate",
+   "existing_controls": [
+    {
+     "control": "The availability function never returns a number to VITA",
+     "ref": "preventvital/cardio/assessment.py"
+    }
+   ],
+   "verification": [
+    "tests/cardio/test_api_governance.py::test_vita_reports_availability_but_never_the_estimate"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Model-assisted answers remain research-only",
+   "status": "open",
+   "owner": "unassigned"
   }
  ]
 }

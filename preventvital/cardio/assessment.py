@@ -258,3 +258,23 @@ def assess_user(s: Session, cfg: dict, user_id: str) -> dict:
 def _public_input(v: dict) -> dict:
     keep = ("status", "source_kind", "measured_at", "recorded_for", "age_days", "unit", "reasons", "note")
     return {k: v[k] for k in keep if k in v}
+
+
+def availability(s: Session, cfg: dict, user_id: str | None) -> dict:
+    """Availability only, for VITA and dashboards: never returns a risk number, so no caller can repeat one."""
+    approved, _ = service.approved_models(s, cfg)
+    usable = [m for mid, m in registry.models().items() if mid in approved and m["category"] == "risk_prediction"]
+    out = {"status": "available" if usable else "not_available", "approved_models": [m["name"] for m in usable],
+           "models_compared": len(registry.models()), "reference_model": None, "inputs_missing": []}
+    if user_id:
+        # The model that needs the fewest measurements shows the user what is not recorded. Not a recommendation.
+        a = next(m for m in assess_user(s, cfg, user_id)["models"] if m["model_id"] == "globorisk_office_india")
+        out.update(reference_model=a["name"], inputs_missing=a["inputs_missing"],
+                   inputs_not_usable=sorted(a["inputs_not_usable"]))
+    out["text"] = (
+        f"PreventVital has compared {out['models_compared']} published heart-health methods. "
+        + ("At least one is approved; any estimate appears only on your health profile page, with its limits. "
+           if usable else "None has been approved by a clinician, so no heart-risk estimate is shown. ")
+        + "Most were developed outside India, and evidence of how well they work for people in India is limited. "
+          "None of them predicts cardiac arrest.")
+    return out

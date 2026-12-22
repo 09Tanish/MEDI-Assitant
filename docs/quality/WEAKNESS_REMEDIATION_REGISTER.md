@@ -73,7 +73,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Every added source has a recorded licence or permission basis
   * Eligible-only coverage reported alongside total coverage
 * **Verification method:** tools/build_gap_backlog.py --check and the coverage report regenerated from the committed corpus; frozen evaluation re-run with no regression in safety measures.
-* **Current status:** `in_progress`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: 155 permitted sources acquired (38 Indian CC BY studies); coverage 35.3% -> 43.0% unweighted, 38.1% -> 45.2% weighted, Tier 1 47.8% -> 49.6%; eligible-only 42.9% / 45.1%. Acceptance criteria NOT met (60% / 80%); NINDS, NIAMS and NIA blocked automated access (not bypassed); society guidelines not licensable.
+* **Current status:** `in_progress`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: 155 permitted sources acquired (38 Indian CC BY studies); coverage 35.3% -> 43.0% unweighted, 38.1% -> 45.2% weighted, Tier 1 47.8% -> 49.6%; eligible-only 42.9% / 45.1%. Acceptance criteria NOT met (60% / 80%); NINDS, NIAMS and NIA blocked automated access (not bypassed); society guidelines not licensable. 2026-12-22 Phase 23: targeted cardiovascular evidence added to the model registry (Indian outcome cohorts, cardiac arrest, model performance). Knowledge-base coverage was not re-measured and its targets are still not met.
 * **Residual risk:** Abstention or partial answers for uncovered conditions; coverage counts sources, not clinical adequacy.
 * **Related hazards:** HAZ-003, HAZ-043
 * **Closure evidence:** none recorded
@@ -114,7 +114,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Each conflict is resolved, or explicitly kept restricted, by a verified reviewer different from the proposer, with a rationale
   * Restriction notes are removed only for resolved conflicts
 * **Verification method:** Conflict registry state and audit trail; tests/knowledge/test_phase18b_governance.py conflict tests remain green.
-* **Current status:** `in_progress`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: adjudication package for each of the 6 conflicts (verbatim statements, groupings, reviewer questions, blank decisions). No conflict resolved: no verified reviewer exists (W10).
+* **Current status:** `in_progress`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: adjudication package for each of the 6 conflicts (verbatim statements, groupings, reviewer questions, blank decisions). No conflict resolved: no verified reviewer exists (W10). 2026-12-22 Phase 23: all six conflicts investigated; likely explanations, extraction artefacts and candidate wording prepared for two clinicians. None resolved. The value extractor drops digits before a decimal point in some percentages (over-restriction only).
 * **Residual risk:** Restricted threshold answers stay less informative until adjudication.
 * **Related hazards:** HAZ-045
 * **Closure evidence:** none recorded
@@ -335,7 +335,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Each enabled conversion has source, reviewer and date
   * Unapproved conversions stay refused (test enforced)
 * **Verification method:** Registry review; tests/dataquality/test_units.py.
-* **Current status:** `in_progress`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): analyte conversion registry with cited molar masses (ChEBI via EBI OLS4, IUPAC atomic weights; formula masses recomputed independently) for glucose, cholesterol fractions and creatinine; triglyceride, 25-OH vitamin D and B12 recorded as conventions not performed; HbA1c IFCC-NGSP equation cited (PMID 14709644), not performed. Registry clinical_use not_approved: conversions only annotate, never merge or plot. Not closed: no reviewer has approved any factor.
+* **Current status:** `in_progress`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): analyte conversion registry with cited molar masses (ChEBI via EBI OLS4, IUPAC atomic weights; formula masses recomputed independently) for glucose, cholesterol fractions and creatinine; triglyceride, 25-OH vitamin D and B12 recorded as conventions not performed; HbA1c IFCC-NGSP equation cited (PMID 14709644), not performed. Registry clinical_use not_approved: conversions only annotate, never merge or plot. Not closed: no reviewer has approved any factor. 2026-12-22 Phase 23: biochemist review package prepared for glucose, cholesterol and creatinine. Cholesterol matters most: it is the only unit barrier for the Globorisk laboratory model. No factor approved.
 * **Residual risk:** Mixed-unit histories stay split; some results not usable for scoring.
 * **Related hazards:** HAZ-051
 * **Closure evidence:** none recorded
@@ -374,7 +374,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Approved rule records with reviewer and date
   * Engine applies only approved rules
 * **Verification method:** Clinical rule register review; tests.
-* **Current status:** `in_progress`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): freshness research recorded with quoted sources (ICMR T2DM 2018, MedlinePlus, NICE NG203, NICE NG238); every max_age_days null and approved false; the engine applies no age limit without an approved configuration (tests/dataquality/test_phase20b_freshness.py). ADA 2025 not obtained (publisher restriction not bypassed). Not closed: no approved rule records.
+* **Current status:** `in_progress`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): freshness research recorded with quoted sources (ICMR T2DM 2018, MedlinePlus, NICE NG203, NICE NG238); every max_age_days null and approved false; the engine applies no age limit without an approved configuration (tests/dataquality/test_phase20b_freshness.py). ADA 2025 not obtained (publisher restriction not bypassed). Not closed: no approved rule records. 2026-12-22 Phase 23: no published input-validity window was found for any implemented model; testing intervals recorded separately. Age is shown and never enforced. No rule approved.
 * **Residual risk:** Old results may feed analytics with an age label only.
 * **Related hazards:** none
 * **Closure evidence:** none recorded
