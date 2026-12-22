@@ -1,0 +1,16 @@
+{
+  "hold_out": "evaluation/ocr/manifest_v2_holdout.json (frozen in evaluation/ocr/FROZEN_v2.json)",
+  "declared_at": "2026-12-22, before any run on the v2 documents",
+  "declared_before_commit_of_results": true,
+  "rule": "Each configuration below is run exactly once on the full v2 hold-out (282 documents) with tools/evaluate_phase21.py --manifest v2 --final-run --split holdout. Results are reported as measured. No code, threshold or configuration changes between or after the runs; defects found are recorded as post-holdout.",
+  "configurations": [
+    {"name": "default", "pipeline": "v2", "config": {"LAB_OCR_ENGINE": "tesseract_psm4", "LAB_PREPROCESS_SCAN": "scan_otsu", "LAB_PREPROCESS_PHOTO": "photo_otsu"},
+     "why": "application default after Phase 21B"},
+    {"name": "paddleocr", "pipeline": "v2", "config": {"LAB_OCR_ENGINE": "paddleocr", "LAB_PREPROCESS_SCAN": "scan", "LAB_PREPROCESS_PHOTO": "photo", "LAB_PADDLE_DET_MAX_SIDE": 1100},
+     "why": "optional engine; best on the v1 dev split (docs/research/OCR_TECHNOLOGY_COMPARISON.md section 5)"},
+    {"name": "legacy", "pipeline": "baseline", "config": {},
+     "why": "pre-Phase-21 extractor, for comparison"}
+  ],
+  "primary_targets_from_specification": {"complete_observation_recall": 0.98, "whole_report_exact": 0.90, "unflagged_material_numeric_errors": 0},
+  "targets_are_not_proof": "Synthetic data; the same engineer wrote generator and extractor. Meeting or missing a target here does not establish performance on real reports."
+}
