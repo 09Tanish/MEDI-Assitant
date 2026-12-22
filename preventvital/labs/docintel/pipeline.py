@@ -107,7 +107,7 @@ def _ocr_page(gray: np.ndarray, profile: str, engine: str, cfg: dict, *, is_phot
 
 
 def _engine_ok(engine: str) -> bool:
-    base = "tesseract" if engine.startswith("tesseract") else engine
+    base = "tesseract" if engine.startswith("tesseract") else ("paddleocr" if engine.startswith("paddleocr") else engine)
     return engines.ENGINES[base][0]()
 
 
@@ -318,7 +318,7 @@ def analyse_document(data: bytes, kind: str, cfg: dict, *, engine: str | None = 
                                  row_words_conf=[w.conf for w in all_words], identity=ident, warnings=res.warnings,
                                  association=association, row_issues=row_issues, unit_ok=unit_ok, range_info=rinfo,
                                  range_words_conf=[w.conf for w in cells.get("range", [])],
-                                 unit_words_conf=[w.conf for w in cells.get("unit", [])])
+                                 unit_words_conf=[w.conf for w in cells.get("unit", [])], engine=engine)
         sp = _SPECIMEN.search(raw.printed_name)
         method_text = layout.join_words(cells.get("method", [])) or None
         if method_words:

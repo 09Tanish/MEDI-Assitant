@@ -11,10 +11,15 @@ Whatever the confidence, every observation still requires the patient's confirma
 """
 from __future__ import annotations
 
-CONFIDENCE_VERSION = "labs-confidence-1.0.0"
+CONFIDENCE_VERSION = "labs-confidence-1.1.0"
 # Abstention threshold on the minimum OCR word confidence of the value cell (dev split; see module docstring).
 OCR_VALUE_MIN_CONF = 0.90
 OCR_ROW_MIN_CONF = 0.80
+# Phase 21B: the thresholds above were calibrated on Tesseract word confidences only. Another engine's scores have a
+# different distribution (dev subset, docs/research/OCR_TECHNOLOGY_COMPARISON.md section 5: PaddleOCR with the
+# binarised profile showed one wrong observation with no mandatory check). For any engine not listed here, every
+# numeric field read by OCR is a mandatory check, whatever the engine reports.
+CALIBRATED_ENGINES = ("tesseract", "tesseract_psm4")
 
 # Warnings from labs.normalize that make a field uncertain
 FIELD_OF_WARNING = {
@@ -37,7 +42,8 @@ REQUIRED_WARNINGS = ("ocr_confusable_characters", "possible_magnitude_error", "n
 
 def assess(*, native: bool, value_words_conf: list[float], row_words_conf: list[float], identity: dict,
            warnings: list[str], association: str, row_issues: list[str], unit_ok: bool, range_info: dict,
-           range_words_conf: list[float] = (), unit_words_conf: list[float] = ()) -> dict:
+           range_words_conf: list[float] = (), unit_words_conf: list[float] = (),
+           engine: str = "tesseract_psm4") -> dict:
     text_c = 1.0 if native else (sum(row_words_conf) / len(row_words_conf) if row_words_conf else 0.0)
     value_c = 1.0 if native else (min(value_words_conf) if value_words_conf else 0.0)
     comp = {
@@ -64,6 +70,8 @@ def assess(*, native: bool, value_words_conf: list[float], row_words_conf: list[
         # unit. Dev split (tesseract_psm4, otsu profiles): all 8 wrong OCR observations that had no mandatory check
         # carried one of these warnings; with this rule none remained (docs/data/EXTRACTION_CONFIDENCE.md).
         required |= {FIELD_OF_WARNING[w] for w in warnings if w in OCR_REQUIRED_WARNINGS}
+    if not native and engine not in CALIBRATED_ENGINES:
+        required |= {"value", "unit", "reference_range"}
     if not native and value_words_conf and min(value_words_conf) < OCR_VALUE_MIN_CONF:
         required.add("value")
     # The same word-confidence floor applies to the other numeric cells. Validation split (diagnosis recorded in
@@ -87,4 +95,5 @@ def assess(*, native: bool, value_words_conf: list[float], row_words_conf: list[
         required.add("test")
     uncertain = sorted(set(uncertain) | required)
     return {"version": CONFIDENCE_VERSION, "components": comp, "uncertain_fields": uncertain,
-            "required_fields": sorted(required), "needs_review": bool(uncertain), "calibrated": False}
+            "required_fields": sorted(required), "needs_review": bool(uncertain), "calibrated": False,
+            "thresholds_calibrated_for_engine": native or engine in CALIBRATED_ENGINES}

@@ -26,8 +26,8 @@
     "fL": ["fl"],
     "pg": ["pg"],
     "mm/hr": ["mm/hr", "mm/h", "mm/1sthr"],
-    "10^3/µL": ["10^3/ul", "x10^3/ul", "thou/ul", "10^3/cumm"],
-    "10^6/µL": ["10^6/ul", "x10^6/ul", "mill/ul", "million/ul", "10^6/cumm"],
+    "10^3/µL": ["10^3/ul", "x10^3/ul", "10*3/ul", "x10*3/ul", "thou/ul", "10^3/cumm"],
+    "10^6/µL": ["10^6/ul", "x10^6/ul", "10*6/ul", "x10*6/ul", "mill/ul", "million/ul", "10^6/cumm"],
     "/cumm": ["/cumm", "cells/cumm", "/ul", "cells/ul"]
   },
   "tests": [

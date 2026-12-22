@@ -154,7 +154,13 @@ def run_v2(data: bytes, name: str) -> dict:
     return out
 
 
-PIPELINES = {"baseline": run_baseline, "v2": run_v2}
+def run_docling(data: bytes, name: str) -> dict:
+    """Phase 21B comparison only (tools/eval_docling.py); needs the optional docling package."""
+    from eval_docling import run_docling as _run
+    return _run(data, name)
+
+
+PIPELINES = {"baseline": run_baseline, "v2": run_v2, "docling": run_docling}
 
 
 # ----------------------------------------------------------------------------------------- scoring
