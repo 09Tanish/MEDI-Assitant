@@ -27,6 +27,10 @@ class OCRTimeout(RuntimeError):
     pass
 
 
+class EngineUnavailable(RuntimeError):
+    """A configured engine cannot run here (for example its local model directory is incomplete)."""
+
+
 @dataclass(frozen=True)
 class Word:
     text: str
@@ -190,7 +194,7 @@ def _paddle(variant: str, model_dir: str | None, det_side: int):
               "text_recognition_model_dir": os.path.join(model_dir, rec)}
         for d in kw.values():
             if not os.path.isdir(d):
-                raise FileNotFoundError(f"PaddleOCR model directory missing: {os.path.basename(d)}")
+                raise EngineUnavailable(f"PaddleOCR model directory missing: {os.path.basename(d)}")
     if det_side:
         kw.update(text_det_limit_type="max", text_det_limit_side_len=det_side)
     # oneDNN is disabled: Paddle 3.3 on this CPU failed in the oneDNN executor (NotImplementedError)

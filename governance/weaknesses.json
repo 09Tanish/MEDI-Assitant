@@ -922,7 +922,7 @@
     "HAZ-056"
    ],
    "status": "open",
-   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results.",
+   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B: still no real photographs; photos stay refused in production. Synthetic photo recall improved with the optional PaddleOCR engine only.",
    "closure_evidence": []
   },
   {
@@ -960,9 +960,34 @@
    "related_hazards": [
     "HAZ-061"
    ],
-   "status": "open",
-   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results.",
-   "closure_evidence": []
+   "status": "remediated_pending_verification",
+   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B (2026-12-22): bounded queued worker implemented; uploads return 202 without reading the document (p95 about 13 ms in tests). Load test at release volumes still outstanding.",
+   "closure_evidence": [
+    {
+     "path": "preventvital/labs/jobs.py",
+     "description": "Bounded queued worker (claim, lease, recovery, cancellation, consent re-check)",
+     "verified_by": null,
+     "date": null
+    },
+    {
+     "path": "tests/labs/test_phase21b_jobs.py",
+     "description": "Async workflow tests incl. upload never runs OCR in the request",
+     "verified_by": null,
+     "date": null
+    },
+    {
+     "path": "tests/labs/test_phase21b_postgres.py",
+     "description": "PostgreSQL concurrency tests (SKIP LOCKED, cancel race)",
+     "verified_by": null,
+     "date": null
+    },
+    {
+     "path": "docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md",
+     "description": "Worker deployment and capacity (§5)",
+     "verified_by": null,
+     "date": null
+    }
+   ]
   },
   {
    "id": "W23",
@@ -1003,7 +1028,7 @@
     "HAZ-057"
    ],
    "status": "open",
-   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results.",
+   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B: fresh locked v2 hold-out (282 synthetic documents, unseen layouts) run once; still synthetic and not independently annotated; no authorised source of real reports was available.",
    "closure_evidence": []
   },
   {
@@ -1088,6 +1113,48 @@
     "Engineering lead (developer)",
     "Qualified clinical reviewers (verified credentials; Phase 14)"
    ],
+   "closure_evidence": []
+  },
+  {
+   "id": "W26",
+   "title": "Optional PaddleOCR engine not ready to be the default",
+   "original_finding": "PaddleOCR PP-OCRv5 measured clearly better than Tesseract on the synthetic dev and validation splits, but its confidences are uncalibrated (every OCR numeric field is a mandatory check), its weight licence is not legally confirmed, it needs about 2 GB per worker, and the default image does not carry it.",
+   "source_evidence": [
+    "docs/research/OCR_TECHNOLOGY_COMPARISON.md",
+    "requirements-ocr-paddle.txt"
+   ],
+   "severity": "medium",
+   "assigned": [
+    {
+     "phase": "24",
+     "scope": "Image with models, memory sizing, load test"
+    },
+    {
+     "phase": "25",
+     "scope": "Real-report calibration before any burden reduction"
+    }
+   ],
+   "responsible_roles": [
+    "Engineering lead (developer)",
+    "Legal reviewer",
+    "Operations engineer"
+   ],
+   "dependencies": [
+    "W21",
+    "W23"
+   ],
+   "required_implementation": "Confirm licence; package models with checksums; calibrate on consented real reports; load test.",
+   "acceptance_criteria": [
+    "Weight licence confirmed in writing",
+    "Calibration on real data with zero wrong values among unflagged observations at the upper 95% bound criterion"
+   ],
+   "verification_method": "Legal record, calibration report, load-test report.",
+   "residual_risk": "Default engine keeps lower recall on synthetic data until then.",
+   "related_hazards": [
+    "HAZ-065"
+   ],
+   "status": "open",
+   "status_note": "Recorded 2026-12-22 during Phase 21B.",
    "closure_evidence": []
   }
  ]

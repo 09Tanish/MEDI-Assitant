@@ -1699,6 +1699,56 @@
    "residual_risk": "Factors cited but not clinically reviewed; a future approval must be versioned and re-evaluated",
    "status": "open",
    "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-064",
+   "key": "async_result_after_withdrawal",
+   "hazard": "A background extraction stores results for a report the user deleted, cancelled, or withdrew consent for, or two workers store the same report twice",
+   "hazardous_situation": "Consent withdrawn or account erased while a worker is reading the document; a crashed worker's lease expires while it is still running",
+   "harm": "Health data processed or kept without consent; duplicate or stale observations shown to the patient",
+   "causes": "Race between the worker's result write and user actions; lost lease",
+   "capability": "lab_report_extraction",
+   "existing_controls": [
+    {
+     "control": "Result write re-locks job and report and checks lease, cancellation, report status and consent; otherwise the result is discarded and nothing is stored; SKIP LOCKED claims",
+     "ref": "preventvital/labs/jobs.py"
+    }
+   ],
+   "verification": [
+    "tests/labs/test_phase21b_jobs.py::test_consent_withdrawal_during_extraction_discards_everything",
+    "tests/labs/test_phase21b_jobs.py::test_a_late_result_from_a_worker_that_lost_its_lease_is_discarded",
+    "tests/labs/test_phase21b_postgres.py::test_cancel_racing_the_result_write_is_never_lost_on_postgres"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Verified on SQLite and PostgreSQL 16 in tests only; no load test at release volumes",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-065",
+   "key": "uncalibrated_engine_confidence",
+   "hazard": "An OCR value misread by a newly added engine is shown without a mandatory check because thresholds calibrated on another engine are applied to its scores",
+   "hazardous_situation": "Operator switches LAB_OCR_ENGINE to PaddleOCR or another engine",
+   "harm": "A wrong laboratory value confirmed by the patient and used in trends or engines",
+   "causes": "Engine confidence distributions differ; dev subset showed one such case",
+   "capability": "lab_report_extraction",
+   "existing_controls": [
+    {
+     "control": "Thresholds apply only to calibrated engines; any other engine makes value, unit and interval mandatory checks on OCR pages",
+     "ref": "preventvital/labs/docintel/confidence.py"
+    }
+   ],
+   "verification": [
+    "tests/labs/test_phase21b_ocr.py::test_uncalibrated_engine_makes_every_numeric_field_mandatory"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Patients may still confirm a wrong pre-filled value; real-report calibration needed before any burden reduction",
+   "status": "open",
+   "owner": "unassigned"
   }
  ]
 }

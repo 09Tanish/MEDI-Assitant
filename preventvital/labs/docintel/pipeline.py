@@ -89,6 +89,8 @@ def _ocr_page(gray: np.ndarray, profile: str, engine: str, cfg: dict, *, is_phot
         cross_words = engines.run(crosscheck, processed, timeout, cfg) if crosscheck else []
     except engines.OCRTimeout as exc:
         raise ExtractionFailed("ocr_timeout") from exc
+    except engines.EngineUnavailable as exc:   # never a download or a silent fallback to another engine
+        raise ExtractionFailed("ocr_unavailable") from exc
 
     lin = t.matrix[:2, :2]
     proc_per_orig = float(np.sqrt(abs(np.linalg.det(lin)))) or 1.0   # processed pixels per original pixel

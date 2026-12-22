@@ -77,8 +77,21 @@ def test_missing_paddle_model_directory_fails_closed(tmp_path, monkeypatch):
     if not engines.paddleocr_available():
         pytest.skip("PaddleOCR is not installed")
     engines._paddle.cache_clear()
-    with pytest.raises(FileNotFoundError):
+    with pytest.raises(engines.EngineUnavailable):
         engines._paddle("mobile", str(tmp_path), 1100)
+
+
+def test_incomplete_model_directory_is_reported_as_ocr_unavailable(tmp_path, monkeypatch):
+    from preventvital.labs.docintel import pipeline
+    from preventvital.labs.textract import ExtractionFailed
+
+    def unavailable(*a, **k):
+        raise engines.EngineUnavailable("missing")
+    monkeypatch.setattr(engines, "run", unavailable)
+    with pytest.raises(ExtractionFailed) as exc:
+        pipeline._ocr_page(np.full((400, 400), 255, np.uint8), "scan", "paddleocr", {}, is_photo=False,
+                           to_doc_scale=1.0, crosscheck=None)
+    assert exc.value.code == "ocr_unavailable"
 
 
 def test_unknown_engine_is_refused():
@@ -107,3 +120,19 @@ def test_doctr_adapter_reads_a_synthetic_line():   # pragma: no cover - optional
     img = np.full((80, 600), 255, np.uint8)
     cv2.putText(img, "Glucose 98 mg/dL", (10, 55), cv2.FONT_HERSHEY_SIMPLEX, 1.4, 0, 3)
     assert "98" in [w.text for w in engines.run("doctr", img, 60)]
+
+
+def test_v2_hold_out_is_frozen_and_locked(monkeypatch):
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+    import evaluate_phase21 as ev
+    ev.use_manifest("v2")
+    try:
+        frozen = ev.check_frozen()       # manifest, v2 generator and base generator hashes all match
+        assert frozen["documents"] == 282 and "run once" in frozen["tuning_policy"]
+        monkeypatch.setattr(sys, "argv", ["evaluate_phase21.py", "--docs", "/nonexistent", "--manifest", "v2"])
+        with pytest.raises(SystemExit, match="locked"):
+            ev.main()
+    finally:
+        ev.use_manifest("v1")

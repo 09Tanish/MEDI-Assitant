@@ -51,6 +51,19 @@ are in `docs/evaluation/PHASE21_OCR_BENCHMARK.md`.
 Photographs produce most of the remaining OCR errors; none of them reached a user without a mandatory check on
 the dev split (`no_mandatory_check` wrong = 0 after the OCR-required rule), but that is synthetic evidence only.
 
+## Phase 21B update
+
+The decision is unchanged: **photographs stay refused in production** (no real photographs were available; W21
+stays open). What changed:
+
+* With the optional PaddleOCR engine (greyscale profiles), simulated-photo recall on the dev split rose to 0.93–1.00
+  for clean, cropped, rotated, glare, shadow, low-light and perspective photos and 0.82 for low resolution (Tesseract:
+  0.35–0.91). Blurred photographs are still refused by the quality gate. Figures:
+  `docs/research/OCR_TECHNOLOGY_COMPARISON.md` §5, hold-out: `docs/evaluation/PHASE21B_OCR_EVALUATION.md`.
+* PaddleOCR's confidences are not calibrated, so every value, unit and interval it reads stays a mandatory check.
+* These are synthetic photographs rendered by the project's own generator. They are not evidence about camera
+  photographs of real reports and do not satisfy criterion 1 below.
+
 ## Acceptance criteria before photos may be enabled in production
 
 All of the following, recorded as evidence and reviewed (W21 stays open until then):

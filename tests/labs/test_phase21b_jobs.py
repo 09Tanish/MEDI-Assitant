@@ -384,3 +384,25 @@ def test_inline_mode_is_unchanged(lab_api):
     assert resp.status_code == 201 and resp.get_json()["report"]["status"] == "review_required"
     rid = resp.get_json()["report"]["id"]
     assert lab_api.get(f"{BASE}/{rid}/status").get_json()["processing"]["job_status"] == "succeeded"
+
+
+def test_queued_upload_never_runs_ocr_in_the_request(make_app, monkeypatch):
+    """W22 acceptance: the upload request returns without reading the document (a worker does that later)."""
+    import time
+
+    from tests.foundation.conftest import Api
+
+    def boom(*a, **k):
+        raise AssertionError("OCR ran inside the upload request")
+    monkeypatch.setattr("preventvital.labs.docintel.pipeline.analyse_document", boom)
+    app = make_app(LAB_PROCESS_INLINE=False, LAB_QUEUE_MAX_PER_USER=50)
+    api = Api(app)
+    consented(api)
+    times = []
+    for _ in range(20):
+        t = time.perf_counter()
+        resp = _upload(api, "report_scanned_vitamins")
+        times.append(time.perf_counter() - t)
+        assert resp.status_code == 202
+    times.sort()
+    print(f"queued upload latency p50={times[len(times) // 2] * 1000:.1f} ms p95={times[18] * 1000:.1f} ms")

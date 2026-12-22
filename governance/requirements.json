@@ -1460,9 +1460,11 @@
     "tools/evaluate_phase21.py"
    ],
    "verification": [
-    "docs/research/OCR_TECHNOLOGY_COMPARISON.md"
+    "docs/research/OCR_TECHNOLOGY_COMPARISON.md",
+    "tests/labs/test_phase21b_ocr.py::test_paddleocr_requires_a_local_model_directory"
    ],
-   "status": "partially_implemented_external_blockers"
+   "status": "implemented_technically_verified",
+   "status_note": "Phase 21B: PaddleOCR PP-OCRv5, docTR and Docling evaluated on the same data and hardware (weights via permitted hosts, no bypass); Surya excluded on its non-commercial weight licence; OpenCV DNN text models not re-attempted. Synthetic data only."
   },
   {
    "id": "REQ-101",
@@ -1943,6 +1945,89 @@
     "tests/dataquality/test_phase20b_recovery.py::test_backup_restore_keeps_corrections_and_review_decisions"
    ],
    "status": "implemented"
+  },
+  {
+   "id": "REQ-132",
+   "source_section": "Phase 21B §asynchronous workflow (W22)",
+   "requirement": "Scanned and photographed reports are extracted by a bounded background worker: uploads return without reading the document; job status, idempotent uploads, safe retries, cancellation, crash recovery, per-user and global queue bounds, private temporary files, and discarding of results after deletion, consent withdrawal or account erasure during processing.",
+   "implementation": [
+    "preventvital/labs/jobs.py",
+    "preventvital/labs/service.py",
+    "preventvital/labs/api.py",
+    "preventvital/cli.py",
+    "migrations/versions/0017_lab_async_processing.py"
+   ],
+   "verification": [
+    "tests/labs/test_phase21b_jobs.py::test_upload_is_queued_and_the_worker_produces_the_same_review",
+    "tests/labs/test_phase21b_jobs.py::test_queued_upload_never_runs_ocr_in_the_request",
+    "tests/labs/test_phase21b_jobs.py::test_cancel_during_extraction_discards_the_result",
+    "tests/labs/test_phase21b_jobs.py::test_consent_withdrawal_during_extraction_discards_everything",
+    "tests/labs/test_phase21b_jobs.py::test_account_erasure_during_extraction_discards_everything",
+    "tests/labs/test_phase21b_jobs.py::test_a_crashed_worker_is_recovered_and_retried_up_to_the_limit",
+    "tests/labs/test_phase21b_jobs.py::test_a_late_result_from_a_worker_that_lost_its_lease_is_discarded",
+    "tests/labs/test_phase21b_jobs.py::test_idempotency_keys_are_scoped_to_the_user",
+    "tests/labs/test_phase21b_jobs.py::test_queue_is_bounded_per_user_before_anything_is_stored",
+    "tests/labs/test_phase21b_jobs.py::test_worker_temp_files_are_private_and_removed",
+    "tests/labs/test_phase21b_postgres.py::test_concurrent_workers_claim_distinct_jobs_on_postgres",
+    "tests/labs/test_phase21b_postgres.py::test_cancel_racing_the_result_write_is_never_lost_on_postgres"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Load test at release volumes outstanding (W22, Phase 25)."
+  },
+  {
+   "id": "REQ-133",
+   "source_section": "Phase 21B §comparative OCR (OCR-04)",
+   "requirement": "Previously blocked OCR engines are compared on the same data and hardware with verified licences; an engine is adopted only for measured benefit, runs locally from pre-installed models only, and never downloads at run time.",
+   "implementation": [
+    "preventvital/labs/docintel/engines.py",
+    "preventvital/config.py",
+    "tools/eval_docling.py",
+    "requirements-ocr-paddle.txt",
+    "docs/research/OCR_TECHNOLOGY_COMPARISON.md"
+   ],
+   "verification": [
+    "tests/labs/test_phase21b_ocr.py::test_paddleocr_requires_a_local_model_directory",
+    "tests/labs/test_phase21b_ocr.py::test_missing_paddle_model_directory_fails_closed",
+    "tests/labs/test_phase21b_ocr.py::test_incomplete_model_directory_is_reported_as_ocr_unavailable",
+    "tests/labs/test_phase21b_ocr.py::test_evaluation_only_engines_cannot_be_selected_by_the_application",
+    "tests/labs/test_phase21b_ocr.py::test_line_results_are_split_into_words_with_boxes"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "PaddleOCR weight licence [LEGAL] to confirm before production; default engine unchanged (W26)."
+  },
+  {
+   "id": "REQ-134",
+   "source_section": "Phase 21B §confidence (OCR-12)",
+   "requirement": "Abstention thresholds apply only to the OCR engine they were calibrated on; for any other engine every OCR value, unit and reference interval is a mandatory check. Garbled multiplier units are never mapped to a magnitude.",
+   "implementation": [
+    "preventvital/labs/docintel/confidence.py",
+    "preventvital/labs/catalogue.json"
+   ],
+   "verification": [
+    "tests/labs/test_phase21b_ocr.py::test_uncalibrated_engine_makes_every_numeric_field_mandatory",
+    "tests/labs/test_phase21b_ocr.py::test_calibrated_engine_keeps_phase21_thresholds",
+    "tests/labs/test_phase21b_ocr.py::test_text_layer_is_unaffected_by_engine_rule",
+    "tests/labs/test_phase21b_ocr.py::test_garbled_multipliers_are_not_guessed",
+    "tests/labs/test_phase21b_ocr.py::test_ucum_multiplier_spellings_resolve"
+   ],
+   "status": "implemented_synthetic_evidence_only"
+  },
+  {
+   "id": "REQ-135",
+   "source_section": "Phase 21B §representative evaluation (OCR-17)",
+   "requirement": "A fresh locked hold-out covering the final implementation (including post-hold-out Phase 21 fixes), frozen by hash before any 21B extraction change, with declared configurations, run once and reported as measured; synthetic and real data kept separate.",
+   "implementation": [
+    "tools/ocr_benchmark_v2.py",
+    "evaluation/ocr/manifest_v2_holdout.json",
+    "evaluation/ocr/FROZEN_v2.json",
+    "evaluation/ocr/FINAL_RUN_PLAN_v2.json",
+    "tools/evaluate_phase21.py"
+   ],
+   "verification": [
+    "tests/labs/test_phase21b_ocr.py::test_v2_hold_out_is_frozen_and_locked"
+   ],
+   "status": "implemented_not_independent",
+   "status_note": "Synthetic, same author as the extractor; no consented real reports were available (W23)."
   }
  ]
 }
