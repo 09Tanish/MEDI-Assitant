@@ -406,3 +406,28 @@ def test_queued_upload_never_runs_ocr_in_the_request(make_app, monkeypatch):
         assert resp.status_code == 202
     times.sort()
     print(f"queued upload latency p50={times[len(times) // 2] * 1000:.1f} ms p95={times[18] * 1000:.1f} ms")
+
+
+def test_job_temp_dir_is_restored_when_workers_share_a_process(tmp_path):
+    """Regression (Phase 21B gate): worker threads in one process must not leave tempfile pointing at another
+    job's deleted directory."""
+    import threading
+
+    original = tempfile.tempdir
+    seen, errors = [], []
+
+    def job():
+        try:
+            with jobs._JobTempDir(tmp_path / "work") as d:
+                seen.append(tempfile.gettempdir() == str(d))
+                tempfile.mkstemp()            # the private directory is usable while the job runs
+        except Exception as exc:  # noqa: BLE001
+            errors.append(exc)
+    threads = [threading.Thread(target=job) for _ in range(8)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert not errors and seen == [True] * 8
+    assert tempfile.tempdir == original
+    assert not any((tmp_path / "work").iterdir())

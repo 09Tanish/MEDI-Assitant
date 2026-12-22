@@ -31,6 +31,7 @@ import os
 import shutil
 import socket
 import tempfile
+import threading
 import time
 from datetime import timedelta
 from pathlib import Path
@@ -202,24 +203,37 @@ def _still_wanted(s: Session, job_id: str, worker_id: str) -> bool:
     return bool(job and job.status == "running" and job.worker_id == worker_id and not job.cancel_requested_at)
 
 
+_TEMPDIR_LOCK = threading.Lock()
+
+
 class _JobTempDir:
     """Point `tempfile` (and therefore pytesseract's image and output files) at a private directory for one job,
-    and remove it afterwards whatever happens. The worker is single-threaded, so the global switch is safe; the
-    inline (web) path never uses this."""
+    and remove it afterwards whatever happens. `tempfile.tempdir` is process-global, so the switch is held under a
+    process-wide lock: jobs in one process (several worker threads, as in tests) extract one at a time and the
+    original value is always restored. A production worker runs one job at a time anyway. The inline (web) path
+    never uses this."""
 
     def __init__(self, root: Path):
         self.root = root
 
     def __enter__(self) -> Path:
-        self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
-        self.path = Path(tempfile.mkdtemp(prefix="job-", dir=self.root))
-        self._saved = tempfile.tempdir
-        tempfile.tempdir = str(self.path)
+        _TEMPDIR_LOCK.acquire()
+        try:
+            self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
+            self.path = Path(tempfile.mkdtemp(prefix="job-", dir=self.root))
+            self._saved = tempfile.tempdir
+            tempfile.tempdir = str(self.path)
+        except BaseException:
+            _TEMPDIR_LOCK.release()
+            raise
         return self.path
 
     def __exit__(self, *exc) -> None:
-        tempfile.tempdir = self._saved
-        shutil.rmtree(self.path, ignore_errors=True)
+        try:
+            tempfile.tempdir = self._saved
+            shutil.rmtree(self.path, ignore_errors=True)
+        finally:
+            _TEMPDIR_LOCK.release()
 
 
 def clean_work_dir(root: Path) -> int:
