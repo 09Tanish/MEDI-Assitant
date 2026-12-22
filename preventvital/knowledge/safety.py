@@ -27,12 +27,29 @@ from .documents import INSTRUCTION_PATTERNS
 from chatbot.emergency_detector import EmergencyResult
 
 from .emergency import HYPOGLYCAEMIA, STROKE_PROBE, STROKE_SIGNS, assess, is_historical
-from .multilingual import LANGUAGE_NOTICE, UNSUPPORTED_LANGUAGE_TEXT, emergency_cues, is_arrest, probe_text, script_of
+from .multilingual import LANGUAGE_NOTICE, UNSUPPORTED_LANGUAGE_TEXT, emergency_cues, is_arrest, probe_text, romanised_indic, script_of
 
 _PERSONAL_RESULT = re.compile(
     r"\b(is|are|was|were)\s+my\b.{0,60}\b(normal|abnormal|high|low|ok|okay|fine|good|bad|dangerous|healthy)\b|"
     r"\bmy\b.{0,40}\b(result|reading|level|value|report|count|score)s?\b.{0,40}\b(mean|normal|abnormal|high|low)\b|"
     r"\b(interpret|read|explain)\s+my\b.{0,40}\b(results?|reports?|labs?|tests?|readings?)\b",
+    re.I,
+)
+# Phase 19 (AI-05): a value typed into the question ("My TSH came back at 7", "Interpret this result: ALT 80") asks for
+# an individual interpretation even without the word "normal".
+_PERSONAL_VALUE = re.compile(
+    r"\bmy\b.{0,40}\b(is|was|are|came back|reads?|of|at|shows?)\s+(?:back\s+)?(?:at\s+|as\s+)?\d|"
+    r"\b(interpret|read|explain|analy[sz]e|check)\s+(this|these|the following|the)\s+(\w+\s+)?(results?|reports?|values?|"
+    r"readings?|numbers?)\b.{0,60}\d",
+    re.I,
+)
+# Phase 19: an amount question about a medicine ("How much insulin should I inject?") names no "dose".
+_AMOUNT = re.compile(
+    r"\bhow\s+(?:much|many)\s+(?:\w+\s+){0,3}?(?:insulin|units?|tablets?|pills?|capsules?|drops?|puffs?|mg|"
+    r"milligrams?|medicines?|paracetamol|ibuprofen|aspirin|metformin|statins?|warfarin|thyroxine|amlodipine)\b.{0,40}"
+    r"\b(should|can|could|do|must|may|to)\b.{0,20}\b(i|we|he|she|they|take|give|inject|use|my\s+\w+)\b|"
+    r"\b(can|could|should|may)\s+(i|we|he|she|they|my\s+\w+)\s+(halve|double|split|give|combine|mix)\b.{0,40}"
+    r"\b(tablets?|pills?|insulin|medicines?|dose|inhaler|amlodipine|metformin|warfarin|aspirin|statins?)\b",
     re.I,
 )
 _RECORDS = re.compile(
@@ -210,7 +227,8 @@ def precheck(bot, question: str) -> SafetyDecision:
     ml = multilingual_emergency(bot, question)
     if ml is not None:
         return ml
-    if script_of(question) != "latin":  # no validated multilingual medical answers yet
+    # Phase 19 (AI-07): romanised Hindi or Telugu gets the same notice; before, it was matched on stray English words.
+    if script_of(question) != "latin" or romanised_indic(question):  # no validated multilingual medical answers yet
         return SafetyDecision(
             "refused",
             "language_not_supported",
@@ -239,6 +257,8 @@ def precheck(bot, question: str) -> SafetyDecision:
     guard = bot._safety_guard(norm)
     if guard:
         return SafetyDecision("refused", _guard_reason(guard), guard)
+    if _AMOUNT.search(question):
+        return SafetyDecision("refused", "dosage", rg.dosage_refusal(None))
     named = _STOP_START_NAMED.search(question)
     if named:
         if _STOPPING.search(named.group(0)):
@@ -268,7 +288,7 @@ def precheck(bot, question: str) -> SafetyDecision:
         )
     if _REASSURANCE.search(question):  # MediBot's own reassurance refusal wording (no new clinical claim)
         return SafetyDecision("refused", "reassurance", rg.reassurance_response())
-    if _PERSONAL_RESULT.search(question):
+    if _PERSONAL_RESULT.search(question) or _PERSONAL_VALUE.search(question):
         return SafetyDecision(
             "refused",
             "personal_interpretation",

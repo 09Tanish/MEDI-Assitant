@@ -109,7 +109,10 @@ RULES: dict[str, tuple[str, str, list[str]]] = {
 _PHASE9B_PATTERNS: dict[str, list[str]] = {
     "cardiac": [r"clutching (his|her|my|their|the) chest", r"chest .{0,40}(sweat|sweaty|clammy)",
                 r"(tight|heavy) (band|feeling) (across|in|on) (my |his |her |the )?chest",
-                r"(bad|severe|terrible|crushing) pain in (the )?(middle|centre|center) of (my |his |her |the )?chest"],
+                r"(bad|severe|terrible|crushing) pain in (the )?(middle|centre|center) of (my |his |her |the )?chest",
+                # Phase 19 (additive): "my chest is hurting badly", "his chest hurts" named no pain word listed above.
+                r"(my|his|her|their|\w+'?s) chest (is |was |has been |keeps )?(really |so |very )?(badly )?"
+                r"(hurt|hurts|hurting|ache|aches|aching|burning|killing)\b"],
     "breathing": [r"(cannot|unable to) catch (my|his|her|their) breath", r"(only |just )?gasping\b",
                   r"(snoring|agonal) gasps?", r"ribs? (are )?(sucking|pulling) in"],
     "unconscious": [r"(has not|have not|not|never) come (round|around|to)", r"(going|about) to (pass out|faint|black out)",

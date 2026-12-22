@@ -143,6 +143,14 @@ class BaseConfig:
     KNOWLEDGE_MAX_DOCUMENT_BYTES = 10 * 1024 * 1024
     KNOWLEDGE_MAX_QUESTION_CHARS = 1000
     # Answer generation: none (extractive, retrieval-only) | mock | ollama | hosted
+    # Phase 19: name English sources for Hindi/Telugu/romanised questions, using the UNREVIEWED term list (W05).
+    # Never an answer or a translation; ignored in production whatever its value.
+    KNOWLEDGE_REGIONAL_SOURCES = False
+
+    # Phase 19 (AI-03): fusion settings chosen on development sets only (docs/architecture/PHASE19_AI_RELIABILITY.md)
+    KNOWLEDGE_SEMANTIC_WEIGHT = 2.0     # weight of the dense ranking in reciprocal rank fusion (keyword ranking = 1)
+    KNOWLEDGE_TITLE_WEIGHT = 0.5        # ordering bonus for a document title that matches the question's words
+
     KNOWLEDGE_LLM_PROVIDER = "none"
     KNOWLEDGE_LLM_MODEL = "llama3.2:3b"
     KNOWLEDGE_OLLAMA_URL = "http://localhost:11434"
@@ -180,6 +188,7 @@ class DevelopmentConfig(BaseConfig):
     AUTO_MIGRATE = True
     MAIL_TRANSPORT = "console"
     KNOWLEDGE_ALLOW_UNREVIEWED = True   # development-only collection, labelled UNREVIEWED in every answer
+    KNOWLEDGE_REGIONAL_SOURCES = True   # development only, like the unreviewed collection (Phase 19)
 
 
 class TestingConfig(BaseConfig):
@@ -297,6 +306,7 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
         cfg.update(overrides)
     if cfg["ENV_NAME"] == "production":
         cfg["KNOWLEDGE_ALLOW_UNREVIEWED"] = False   # unreviewed content never reaches production answers
+        cfg["KNOWLEDGE_REGIONAL_SOURCES"] = False   # reads the unreviewed term list (W05)
         cfg["LAB_PHOTO_UPLOADS"] = False            # photo extraction is a documented release limitation
     _validate_lab_extraction(cfg)
     validate_config(cfg)
