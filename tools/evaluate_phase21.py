@@ -40,9 +40,23 @@ REVIEW_WARNINGS = {"low_confidence", "invalid_number", "missing_value", "ambiguo
                    "unrecognized_unit", "invalid_reference_range", "conflicting_values"}
 
 
+MANIFESTS = {  # Phase 21B: the fresh locked hold-out (tools/ocr_benchmark_v2.py) has its own manifest and freeze file
+    "v1": (ROOT / "evaluation" / "ocr" / "manifest_v1.json", ROOT / "evaluation" / "ocr" / "FROZEN.json"),
+    "v2": (ROOT / "evaluation" / "ocr" / "manifest_v2_holdout.json", ROOT / "evaluation" / "ocr" / "FROZEN_v2.json"),
+}
+
+
+def use_manifest(name: str) -> None:
+    global MANIFEST, FROZEN
+    MANIFEST, FROZEN = MANIFESTS[name]
+
+
 def check_frozen() -> dict:
     f = json.loads(FROZEN.read_text(encoding="utf-8"))
-    for path, key in ((MANIFEST, "sha256"), (ROOT / f["generator"], "generator_sha256")):
+    checks = [(MANIFEST, "sha256"), (ROOT / f["generator"], "generator_sha256")]
+    if "base_generator" in f:
+        checks.append((ROOT / f["base_generator"], "base_generator_sha256"))
+    for path, key in checks:
         if hashlib.sha256(path.read_bytes()).hexdigest() != f[key]:
             raise SystemExit(f"{path.name} differs from the frozen hash: refusing to evaluate")
     return f
@@ -374,7 +388,13 @@ def main() -> int:
     ap.add_argument("--out")
     ap.add_argument("--config", help="JSON object of LAB_* overrides, e.g. engine or preprocessing profile")
     ap.add_argument("--cases", help="file with one case_id per line (a stratified dev subset)")
+    ap.add_argument("--manifest", default="v1", choices=sorted(MANIFESTS))
+    ap.add_argument("--final-run", action="store_true",
+                    help="required for the v2 hold-out, which is run once on the final implementation")
     a = ap.parse_args()
+    use_manifest(a.manifest)
+    if a.manifest == "v2" and not a.final_run:
+        raise SystemExit("the v2 hold-out is locked: it is run once, with --final-run, on the final implementation")
     if a.config:
         CFG.update(json.loads(a.config))
     frozen = check_frozen()
