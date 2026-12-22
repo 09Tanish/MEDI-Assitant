@@ -80,6 +80,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-061 | A malformed or oversized document crashes or stalls processing | lab_report_extraction | not_estimated | not_estimated | Inline processing; a background queue is still needed for high volumes (W22) | open | unassigned |
 | HAZ-062 | Lines from a non-laboratory document (invoice, prescription) are offered as laboratory results | lab_report_extraction | not_estimated | not_estimated | Fix verified by tests and dev/validation only; not re-measured on holdout. A non-laboratory line that happens to carry a recognised unit can still be offered for confirmation | open | unassigned |
 | HAZ-063 | A result reported in another unit is converted with an unapproved analyte factor and treated as the same measurement | lab_report_extraction | not_estimated | not_estimated | Factors cited but not clinically reviewed; a future approval must be versioned and re-evaluated | open | unassigned |
+| HAZ-064 | A background extraction stores results for a report the user deleted, cancelled, or withdrew consent for, or two workers store the same report twice | lab_report_extraction | not_estimated | not_estimated | Verified on SQLite and PostgreSQL 16 in tests only; no load test at release volumes | open | unassigned |
+| HAZ-065 | An OCR value misread by a newly added engine is shown without a mandatory check because thresholds calibrated on another engine are applied to its scores | lab_report_extraction | not_estimated | not_estimated | Patients may still confirm a wrong pre-filled value; real-report calibration needed before any burden reduction | open | unassigned |
 
 ## Detail
 
@@ -806,6 +808,28 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Verification: `tests/dataquality/test_phase20b_analyte.py::test_detection_uses_cited_conversion_only_to_annotate_a_conflict`, `tests/dataquality/test_phase20b_analyte.py::test_trend_still_excludes_converted_points_until_clinical_approval`, `tests/dataquality/test_phase20b_analyte.py::test_clinical_engines_do_not_import_the_analyte_module`, `tests/dataquality/test_phase20b_evaluation.py::test_no_unsafe_conversion_and_v1_detection_not_regressed`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
+### HAZ-064 — A background extraction stores results for a report the user deleted, cancelled, or withdrew consent for, or two workers store the same report twice
+
+* Hazardous situation: Consent withdrawn or account erased while a worker is reading the document; a crashed worker's lease expires while it is still running
+* Harm: Health data processed or kept without consent; duplicate or stale observations shown to the patient
+* Causes: Race between the worker's result write and user actions; lost lease
+* Capability: `lab_report_extraction`
+* Existing controls:
+  * Result write re-locks job and report and checks lease, cancellation, report status and consent; otherwise the result is discarded and nothing is stored; SKIP LOCKED claims (`preventvital/labs/jobs.py`)
+* Verification: `tests/labs/test_phase21b_jobs.py::test_consent_withdrawal_during_extraction_discards_everything`, `tests/labs/test_phase21b_jobs.py::test_a_late_result_from_a_worker_that_lost_its_lease_is_discarded`, `tests/labs/test_phase21b_postgres.py::test_cancel_racing_the_result_write_is_never_lost_on_postgres`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-065 — An OCR value misread by a newly added engine is shown without a mandatory check because thresholds calibrated on another engine are applied to its scores
+
+* Hazardous situation: Operator switches LAB_OCR_ENGINE to PaddleOCR or another engine
+* Harm: A wrong laboratory value confirmed by the patient and used in trends or engines
+* Causes: Engine confidence distributions differ; dev subset showed one such case
+* Capability: `lab_report_extraction`
+* Existing controls:
+  * Thresholds apply only to calibrated engines; any other engine makes value, unit and interval mandatory checks on OCR pages (`preventvital/labs/docintel/confidence.py`)
+* Verification: `tests/labs/test_phase21b_ocr.py::test_uncalibrated_engine_makes_every_numeric_field_mandatory`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
 ## Links to the weakness remediation register (Master Roadmap V3.1)
 
 | Hazard | Weaknesses |
@@ -831,6 +855,7 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-056 | W21 |
 | HAZ-057 | W23 |
 | HAZ-061 | W22 |
+| HAZ-065 | W26 |
 
 See docs/quality/WEAKNESS_REMEDIATION_REGISTER.md.
 

@@ -1,0 +1,13 @@
+# Phase 21B optional OCR engine (LAB_OCR_ENGINE=paddleocr). Local CPU inference with PP-OCRv5 mobile detection and
+# recognition models. Software and model weights: Apache-2.0 [LEGAL: confirm the weight licence for the deployed
+# copy before production use]. Not installed by requirements.txt and not in the default Docker image.
+#
+# Models are NOT downloaded at run time: the application loads them only from PREVENTVITAL_LAB_PADDLE_MODEL_DIR,
+# which must contain PP-OCRv5_mobile_det/ and PP-OCRv5_mobile_rec/ (obtained once, offline, from the official
+# PaddlePaddle model repositories and checksummed; see docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md).
+#
+# Measured on the dev split (docs/research/OCR_TECHNOLOGY_COMPARISON.md section 5): about 2 GB peak memory and about
+# 3.5x the Tesseract latency per page. Run it in the queued lab worker, not inline in the web process.
+paddleocr==3.8.0
+paddlepaddle==3.3.1
+paddlex==3.8.0

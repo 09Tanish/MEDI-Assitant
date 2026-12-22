@@ -9,6 +9,7 @@ returns 404 and is audited as `authz.cross_user_denied`.
 from __future__ import annotations
 
 import io
+import re
 
 from flask import current_app, jsonify, request, send_file
 from pydantic import ValidationError
@@ -19,7 +20,7 @@ from ..core import audit
 from ..core.authz import get_owned_or_404, login_required, owned_query, require_user
 from ..core.db import get_session, transaction
 from ..core.errors import ApiError, json_body
-from . import service
+from . import jobs, service
 from .catalogue import get_catalogue
 from .models import LabObservation, LabReport
 from .schemas import ConfirmRequest
@@ -91,15 +92,38 @@ def upload_report():
     data = upload.stream.read(limit + 1)
     if len(data) > limit:
         raise ApiError(413, "file_too_large", f"Files must be {limit // (1024 * 1024)} MB or smaller.")
+    key = _idempotency_key()
     with transaction() as s:
-        report, notices = service.create_report(s, user.id, data, upload.filename)
+        if key:
+            existing = service.report_for_upload_key(s, user.id, key)
+            if existing is not None:      # repeated request (network retry, double tap): same report, no new work
+                return jsonify({"report": service.report_json(existing, detail=True),
+                                "notices": ["idempotent_replay"]}), 200
+        if not cfg["LAB_PROCESS_INLINE"]:
+            jobs.check_capacity(s, user.id, cfg)
+        report, notices = service.create_report(s, user.id, data, upload.filename, upload_key=key)
+        if not cfg["LAB_PROCESS_INLINE"]:
+            jobs.enqueue(s, report)
     if cfg["LAB_PROCESS_INLINE"]:
         with transaction() as s:
             report = s.get(LabReport, report.id)
             service.process_report(s, report, cfg)
     s = get_session()
     report = s.get(LabReport, report.id)
-    return jsonify({"report": service.report_json(report, detail=True), "notices": notices}), 201
+    return jsonify({"report": service.report_json(report, detail=True), "notices": notices}), \
+        (201 if cfg["LAB_PROCESS_INLINE"] else 202)
+
+
+_IDEMPOTENCY_KEY = re.compile(r"^[A-Za-z0-9_-]{16,128}$")
+
+
+def _idempotency_key() -> str | None:
+    raw = request.headers.get("Idempotency-Key")
+    if raw is None:
+        return None
+    if not _IDEMPOTENCY_KEY.match(raw):
+        raise ApiError(400, "invalid_idempotency_key", "Idempotency-Key must be 16-128 letters, digits, - or _.")
+    return raw
 
 
 # ---------------------------------------------------------------- read paths
@@ -129,7 +153,44 @@ def report_status(report_id):
     _consented_user()
     report = _report(report_id)
     return jsonify({"id": report.id, "status": report.status, "error_code": report.error_code,
-                    "error_message": service.FAILURE_MESSAGES.get(report.error_code) if report.error_code else None})
+                    "error_message": service.FAILURE_MESSAGES.get(report.error_code) if report.error_code else None,
+                    "processing": service.processing_json(get_session(), report)})
+
+
+@bp.post("/labs/reports/<report_id>/cancel")
+@login_required
+def cancel_processing(report_id):
+    """Phase 21B: stop reading a report. Nothing extracted by the cancelled attempt is stored."""
+    _consented_user()
+    with transaction() as s:
+        report = get_owned_or_404(LabReport, report_id)
+        if report.status == "deleted":
+            raise ApiError(404, "not_found", "Not found.")
+        state = jobs.request_cancel(s, report)
+    s = get_session()
+    report = s.get(LabReport, report_id)
+    return jsonify({"state": state, "report": service.report_json(report),
+                    "processing": service.processing_json(s, report)}), 202 if state == "cancelling" else 200
+
+
+@bp.post("/labs/reports/<report_id>/retry")
+@login_required
+def retry_processing(report_id):
+    """Phase 21B: read a report again after a failure that can be transient (never after a refusal)."""
+    _consented_user()
+    cfg = _cfg()
+    with transaction() as s:
+        report = get_owned_or_404(LabReport, report_id)
+        if report.status == "deleted":
+            raise ApiError(404, "not_found", "Not found.")
+        jobs.request_retry(s, report, cfg)
+    if cfg["LAB_PROCESS_INLINE"]:
+        with transaction() as s:
+            service.process_report(s, s.get(LabReport, report_id), cfg)
+    s = get_session()
+    report = s.get(LabReport, report_id)
+    return jsonify({"report": service.report_json(report, detail=True),
+                    "processing": service.processing_json(s, report)}), 202
 
 
 @bp.get("/labs/reports/<report_id>/file")

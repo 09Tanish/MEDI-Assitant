@@ -12,11 +12,11 @@
   "preventvital/knowledge/cardiac_arrest.py": "b4897554b493060e2d5f7c89c0055aafcc4f6948a63249ce107283110cdea259",
   "preventvital/knowledge/retrieval.py": "bc3934c744f2b46419ce00ff52f83fbc8012bc08db09b0da43d19e6fc3723c68",
   "preventvital/knowledge/embeddings.py": "ea3f7268e57963e18e54e4fc1e9b9148c417f45cfbee0177d642d293d8881db5",
-  "preventvital/config.py": "6434de5ff4ee8694ae2d08d289c904ae3aa8a76503f92e4a6df7c0ec2347abde",
+  "preventvital/config.py": "13c3f6742f3f4724b75b0192516c27efd997d7b371fcd1dda0fc4b0df9d78968",
   "preventvital/labs/parser.py": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078",
   "preventvital/labs/normalize.py": "8b342030b539d8f5e6ee5270aed1529b29e2709c22e65c14af52ef81dce8a2d0",
   "preventvital/labs/catalogue.py": "406a05bd77bccc03a836778bd43dd2b7eb602c038dba72ad6251a21109018d57",
-  "preventvital/labs/service.py": "6da64669f96c51f15d605f8ac91ef5ea7f56950a05c591e10eac656a9eadbb94",
+  "preventvital/labs/service.py": "3040ba613436645324838fcdf5bc73d8f0227d7eeb6a7a7c78e37f727b09f1fa",
   "preventvital/interpretation/service.py": "51965239f286a02e192d9c8285878bacf04f7c8fc5def3b34ff8c06f1ccf36cf",
   "tools/illustrations.py": "5be28c7b0eb9de7b5132cd0cf36209797e43eedf2f0b135cd4051c9b7d5067bc",
   "preventvital/clinical/governance.py": "a6e6beeb3942cff8953d00a96afe3f99b71fea28f3e4aba135a85f307db2d26d",
@@ -47,9 +47,9 @@
   "governance/gates.json": "9a5acf2dafca16ef8996d593dd19e407f8345e183ad0e7d37486f5d912f974d6",
   "governance/capabilities.json": "52c902d523487b65ba2f71425dcc66a5d91b454347405f125b68ceb8a4e18c9b",
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
-  "governance/hazards.json": "6e523dc06e913441f815099aefda013cd753f29682961cff502a9ce4924b15a6",
+  "governance/hazards.json": "7a6bebb663c42c760197b4eacac0a34753481725981eb8b368a62ec2d610b9ea",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "e9b943815ce04ced1acacfaabc8e517c27ba615e411d1abd0e755e017e577492",
+  "governance/requirements.json": "f296fe812276b2416b53946103889d958d04f1fc9f1777c112ab3e486c95236e",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "26ad73dfcbc6ed85c25ae15b1694ee4113e708bfa494a5b77af0b8eac89a9dcb",
@@ -60,7 +60,7 @@
   "preventvital/knowledge/integrity.py": "34a9897a1428af4c0bfb7c7997a14c9e6024a5ba100ab6082ae23c863df0dd50",
   "preventvital/knowledge/terminology_service.py": "2631b41f7806c95e3411ecf1edeb41df947c35b14aefb33993db97264f20d8ab",
   "preventvital/knowledge/retraction_monitor.py": "aab1eb4403bba263bb3de98c90c68367e2139b44ec889d77e6fcb2d77ccc1e1e",
-  "governance/weaknesses.json": "8ab60e2b8b0975b7f454fce0080214b2fdc95bcaac3bee8bb509f4dd8e3e7c4f"
+  "governance/weaknesses.json": "90d51d8bcd0ff6a07f6f4533dd65140f195ca350c98ab492a5c8875c69e5affd"
  },
  "records": [
   {
@@ -964,6 +964,69 @@
     "governance/hazards.json": {
      "previous": "8a3b119774de6899461d137d37b69d761354905679ae22e2d7bb0212f2430640",
      "new": "6e523dc06e913441f815099aefda013cd753f29682961cff502a9ce4924b15a6"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-020",
+   "date": "2026-12-22",
+   "summary": "Phase 21B: bounded asynchronous lab extraction (queued worker, cancellation, retries, recovery, idempotency, queue bounds); optional local PaddleOCR engine; engine-aware abstention thresholds",
+   "rationale": "W22 synchronous extraction; OCR-04 previously blocked engine comparison; one unflagged wrong value with an uncalibrated engine on the dev subset",
+   "regression_evidence": [
+    "tests/labs/test_phase21b_jobs.py, tests/labs/test_phase21b_postgres.py, tests/labs/test_phase21b_ocr.py",
+    "full suite with PostgreSQL at the Phase 21B gate",
+    "v1 dev/validation and v2 hold-out runs"
+   ],
+   "hazards": [
+    "HAZ-061",
+    "HAZ-064",
+    "HAZ-065"
+   ],
+   "artifacts": {
+    "preventvital/config.py": {
+     "previous": "6434de5ff4ee8694ae2d08d289c904ae3aa8a76503f92e4a6df7c0ec2347abde",
+     "new": "13c3f6742f3f4724b75b0192516c27efd997d7b371fcd1dda0fc4b0df9d78968"
+    },
+    "preventvital/labs/service.py": {
+     "previous": "6da64669f96c51f15d605f8ac91ef5ea7f56950a05c591e10eac656a9eadbb94",
+     "new": "3040ba613436645324838fcdf5bc73d8f0227d7eeb6a7a7c78e37f727b09f1fa"
+    },
+    "governance/hazards.json": {
+     "previous": "6e523dc06e913441f815099aefda013cd753f29682961cff502a9ce4924b15a6",
+     "new": "7a6bebb663c42c760197b4eacac0a34753481725981eb8b368a62ec2d610b9ea"
+    },
+    "governance/requirements.json": {
+     "previous": "e9b943815ce04ced1acacfaabc8e517c27ba615e411d1abd0e755e017e577492",
+     "new": "8f4e45a1c5cb402f57253f2a29d73a64a7fb2caf88102d2961082c72b3b2f0bd"
+    },
+    "governance/weaknesses.json": {
+     "previous": "8ab60e2b8b0975b7f454fce0080214b2fdc95bcaac3bee8bb509f4dd8e3e7c4f",
+     "new": "90d51d8bcd0ff6a07f6f4533dd65140f195ca350c98ab492a5c8875c69e5affd"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-021",
+   "date": "2026-12-22",
+   "summary": "Phase 21B post-hold-out: rows on a page detected as a duplicate page become mandatory row checks on every page type",
+   "rationale": "v2 locked hold-out H040: 11 duplicated-page rows on a text PDF carried only soft warnings",
+   "regression_evidence": [
+    "tests/labs/test_phase21b_ocr.py::test_rows_on_a_duplicated_page_are_mandatory_checks",
+    "tests/labs and tests/dataquality",
+    "v1 dev/validation regression runs",
+    "hold-out not re-run"
+   ],
+   "hazards": [
+    "HAZ-065"
+   ],
+   "artifacts": {
+    "governance/requirements.json": {
+     "previous": "8f4e45a1c5cb402f57253f2a29d73a64a7fb2caf88102d2961082c72b3b2f0bd",
+     "new": "f296fe812276b2416b53946103889d958d04f1fc9f1777c112ab3e486c95236e"
     }
    },
    "approval_status": "pending_review",

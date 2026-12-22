@@ -36,8 +36,15 @@ from ..privacy.erasure import on_account_erasure
 from .catalogue import get_catalogue
 from .files import EncryptedFileStore, StorageUnavailable, UploadRejected, inspect_upload
 from .models import LabExtractionJob, LabObservation, LabReport, LabRevision
-from .normalize import (REPORT_WARNINGS, WARNINGS, ObservationResult, blocking, cross_check, normalize,
-                        report_warnings)
+from .normalize import (
+    REPORT_WARNINGS,
+    WARNINGS,
+    ObservationResult,
+    blocking,
+    cross_check,
+    normalize,
+    report_warnings,
+)
 from .pipeline import EXTRACTOR_VERSION, run_extraction
 from .schemas import (ConfirmedObservation, MetadataCorrection, ObservationCorrection, RawObservation,
                       ReportMetadata)
@@ -59,6 +66,9 @@ FAILURE_MESSAGES = {
     "not_a_document_image": "This image does not look like a photo or scan of a report page.",
     "not_a_lab_report": "This document does not look like a laboratory report. You can delete it.",
     "processing_timeout": "Reading the report took too long. Try a clearer or smaller file.",
+    # Phase 21B asynchronous processing
+    "cancelled": "Reading was cancelled. Nothing was extracted. You can try again or delete the report.",
+    "worker_lost": "Reading was interrupted. Nothing was extracted. You can try again.",
 }
 CORRECTABLE = ("test_id", "printed_name", "value", "unit", "reference_range")
 _RAW_FIELD = {"printed_name": "printed_name", "value": "value_text", "unit": "unit_text",
@@ -93,6 +103,36 @@ def require_consents(s: Session, user_id: str) -> None:
 def _content_hmac(data: bytes) -> str:
     key = hashlib.sha256(b"preventvital-lab-content:" + str(current_app.secret_key).encode()).digest()
     return hmac.new(key, data, hashlib.sha256).hexdigest()
+
+
+def _upload_key_hmac(user_id: str, key: str) -> str:
+    """Keyed hash of a client Idempotency-Key, scoped to the user; the key itself is never stored."""
+    k = hashlib.sha256(b"preventvital-lab-upload-key:" + str(current_app.secret_key).encode()).digest()
+    return hmac.new(k, f"{user_id}:{key}".encode(), hashlib.sha256).hexdigest()
+
+
+def report_for_upload_key(s: Session, user_id: str, key: str) -> LabReport | None:
+    return s.scalar(select(LabReport).where(LabReport.user_id == user_id,
+                                            LabReport.upload_key_hmac == _upload_key_hmac(user_id, key),
+                                            LabReport.status != "deleted"))
+
+
+def processing_json(s: Session, report: LabReport) -> dict | None:
+    """Phase 21B job status for the owner: state, attempt and whether trying again is possible. No content."""
+    from . import jobs
+    job = jobs.latest_job(s, report.id)
+    if job is None:
+        return None
+    cfg = _cfg()
+    used = jobs.attempts_used(s, report.id)
+    return {"job_status": job.status, "attempt": job.attempt, "max_attempts": int(cfg["LAB_MAX_ATTEMPTS"]),
+            "cancel_requested": job.cancel_requested_at is not None,
+            "can_cancel": job.status in jobs.ACTIVE and report.status in ("uploaded", "processing"),
+            "can_retry": report.status == "failed" and report.error_code in jobs.RETRYABLE
+            and used < int(cfg["LAB_MAX_ATTEMPTS"]) and bool(report.storage_key),
+            "queued_at": job.created_at.isoformat(),
+            "started_at": job.started_at.isoformat() if job.started_at else None,
+            "finished_at": job.finished_at.isoformat() if job.finished_at else None}
 
 
 def after_commit(s: Session, fn) -> None:
@@ -316,7 +356,8 @@ def document_json(analysis: dict | None) -> dict | None:
 
 
 # ------------------------------------------------------------------ upload
-def create_report(s: Session, user_id: str, data: bytes, filename: str | None) -> tuple[LabReport, list[str]]:
+def create_report(s: Session, user_id: str, data: bytes, filename: str | None,
+                  upload_key: str | None = None) -> tuple[LabReport, list[str]]:
     cfg = _cfg()
     store = file_store(cfg)
     require_consents(s, user_id)
@@ -343,7 +384,8 @@ def create_report(s: Session, user_id: str, data: bytes, filename: str | None) -
                        "Please try again later.") from exc
     report = LabReport(user_id=user_id, status="uploaded", original_filename=(filename or "")[:255] or None,
                        content_type=info.content_type, file_kind="pdf" if info.kind == "pdf" else "image",
-                       size_bytes=info.size_bytes, content_hmac=digest, storage_key=key, page_count=info.pages)
+                       size_bytes=info.size_bytes, content_hmac=digest, storage_key=key, page_count=info.pages,
+                       upload_key_hmac=_upload_key_hmac(user_id, upload_key) if upload_key else None)
     s.add(report)
     s.flush()
     s.add(LabExtractionJob(user_id=user_id, report_id=report.id, status="queued"))
@@ -354,7 +396,8 @@ def create_report(s: Session, user_id: str, data: bytes, filename: str | None) -
 
 # -------------------------------------------------------------- processing
 def process_report(s: Session, report: LabReport, cfg: dict | None = None) -> LabReport:
-    """Run extraction for an uploaded report. Failures are recorded, never raised to the user as stack traces."""
+    """Run extraction inline (LAB_PROCESS_MODE=inline, and the CLI). Failures are recorded, never raised to the
+    user as stack traces. The asynchronous worker (labs/jobs.py) stores results with the same apply_extraction."""
     cfg = cfg or _cfg()
     if report.status not in ("uploaded", "processing"):
         return report
@@ -379,15 +422,23 @@ def process_report(s: Session, report: LabReport, cfg: dict | None = None) -> La
     except Exception:  # noqa: BLE001 - never leak parser internals; record a generic failure
         log.exception("lab extraction failed for report %s", report.id)  # traceback has no report content
         error_code = "extraction_error"
+    apply_extraction(s, report, job, result, error_code, cfg)
+    return report
+
+
+def apply_extraction(s: Session, report: LabReport, job: LabExtractionJob, result, error_code: str | None,
+                     cfg: dict) -> None:
+    """Store one extraction attempt's outcome on the report and its job (the only writer of extraction results)."""
     now = utcnow()
     report.processed_at, report.extractor_version = now, EXTRACTOR_VERSION
-    job.finished_at = now
+    job.finished_at, job.extractor_version = now, EXTRACTOR_VERSION
+    job.lease_expires_at = None
     if error_code:
         report.status, report.error_code = "failed", error_code
         job.status, job.error_code = "failed", error_code
         _audit(s, "lab.report.process", "failure", actor_user_id=report.user_id, target_type="lab_report",
-                     target_id=report.id, details={"error_code": error_code})
-        return report
+                     target_id=report.id, details={"error_code": error_code, "attempt": job.attempt})
+        return
     report.metadata_raw = result.metadata.model_dump(mode="json", exclude_none=True)
     report.stats = result.stats
     report.analysis = getattr(result, "analysis", None)
@@ -408,9 +459,12 @@ def process_report(s: Session, report: LabReport, cfg: dict | None = None) -> La
     s.flush()
     _audit(s, "lab.report.process", actor_user_id=report.user_id, target_type="lab_report", target_id=report.id,
                  details={"pages": result.stats["pages"], "ocr_pages": result.stats["ocr_pages"],
-                          "observations": len(result.observations),
+                          "observations": len(result.observations), "attempt": job.attempt,
                           "warning_count": sum(len(r.warnings) for r in result.observations)})
-    return report
+
+
+def audit_event(s: Session, action: str, report: LabReport, details: dict) -> None:
+    _audit(s, action, actor_user_id=report.user_id, target_type="lab_report", target_id=report.id, details=details)
 
 
 def pending_reports(s: Session, limit: int = 50) -> list[LabReport]:
@@ -619,6 +673,8 @@ def delete_report(s: Session, report: LabReport) -> None:
     """User deletion: remove file, observations, history and derived results; keep a content-free tombstone."""
     if report.status == "deleted":
         return
+    from .jobs import cancel_for_report
+    cancel_for_report(s, report.id, "report_deleted")    # a running worker discards its result (Phase 21B)
     for hook in _REPORT_DELETION_HOOKS:
         hook(s, report)
     keys = [report.storage_key]

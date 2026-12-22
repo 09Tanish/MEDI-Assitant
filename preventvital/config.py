@@ -91,12 +91,22 @@ class BaseConfig:
     # for release. On synthetic simulated photos OCR lost decimal points and misread digits (tenfold errors), so
     # photo uploads are refused unless explicitly enabled for evaluation outside production. PDF and PNG remain.
     LAB_PHOTO_UPLOADS = False
-    LAB_PROCESS_INLINE = True                   # extract during the upload request
+    LAB_PROCESS_INLINE = True                   # extract during the upload request (False: queue for lab-worker)
+    # Phase 21B asynchronous extraction (preventvital/labs/jobs.py). Engineering limits, not clinical values.
+    LAB_QUEUE_MAX_PER_USER = 3                  # active (queued or running) jobs per user; more uploads get 429
+    LAB_QUEUE_MAX_TOTAL = 200                   # active jobs overall; more uploads get 503
+    LAB_MAX_ATTEMPTS = 3                        # attempts per report, including automatic recovery after a crash
+    LAB_WORK_DIR: str | None = None             # worker temporary files; default <LAB_STORAGE_DIR>/.work
+    LAB_WORKER_MEMORY_MB = 0                    # worker address-space cap (Linux RLIMIT_AS); 0 = no cap
     # Phase 21 document intelligence (docs/architecture/PHASE21_LAB_DOCUMENT_INTELLIGENCE.md). Engine and
     # preprocessing profiles were selected by measurement on the dev split (docs/research/OCR_TECHNOLOGY_COMPARISON.md)
     LAB_EXTRACTOR = "docintel"                  # docintel | legacy (the pre-Phase-21 extractor, kept for rollback)
-    LAB_OCR_ENGINE = "tesseract_psm4"           # tesseract | tesseract_psm4 | rapidocr  (all local, no network)
+    LAB_OCR_ENGINE = "tesseract_psm4"           # tesseract | tesseract_psm4 | rapidocr | paddleocr  (all local)
     LAB_OCR_CROSSCHECK: str | None = None       # optional second local engine compared on value cells
+    # Phase 21B optional engine (docs/research/OCR_TECHNOLOGY_COMPARISON.md section 5). Models are loaded only from
+    # this directory (PP-OCRv5_mobile_det/ and PP-OCRv5_mobile_rec/); nothing is downloaded at run time.
+    LAB_PADDLE_MODEL_DIR: str | None = None
+    LAB_PADDLE_DET_MAX_SIDE = 1100              # detection input size, chosen on the dev subset (speed and memory)
     LAB_PREPROCESS_SCAN = "scan_otsu"
     LAB_PREPROCESS_PHOTO = "photo_otsu"
     LAB_PROCESS_DEADLINE_SECONDS = 240          # whole-document wall-clock limit for one extraction
@@ -189,6 +199,7 @@ class TestingConfig(BaseConfig):
 
 class ProductionConfig(BaseConfig):
     ENV_NAME = "production"
+    LAB_PROCESS_INLINE = False      # Phase 21B: uploads are queued; run `deploy/entrypoint.sh worker` (W22)
     AUTO_MIGRATE = False            # run `flask --app app preventvital migrate` explicitly
     ALLOW_SQLITE = False
     FORCE_HTTPS = True
@@ -267,6 +278,15 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
             cfg[key] = os.environ["PREVENTVITAL_" + key].strip() or None
     if os.environ.get("PREVENTVITAL_LAB_OCR_CROSSCHECK") == "none":
         cfg["LAB_OCR_CROSSCHECK"] = None
+    if os.environ.get("PREVENTVITAL_LAB_PROCESS_INLINE") in ("0", "1"):
+        cfg["LAB_PROCESS_INLINE"] = os.environ["PREVENTVITAL_LAB_PROCESS_INLINE"] == "1"
+    for key in ("LAB_QUEUE_MAX_PER_USER", "LAB_QUEUE_MAX_TOTAL", "LAB_MAX_ATTEMPTS", "LAB_WORKER_MEMORY_MB"):
+        cfg[key] = _env_int("PREVENTVITAL_" + key, cfg[key])
+    if os.environ.get("PREVENTVITAL_LAB_WORK_DIR"):
+        cfg["LAB_WORK_DIR"] = os.environ["PREVENTVITAL_LAB_WORK_DIR"]
+    if os.environ.get("PREVENTVITAL_LAB_PADDLE_MODEL_DIR"):
+        cfg["LAB_PADDLE_MODEL_DIR"] = os.environ["PREVENTVITAL_LAB_PADDLE_MODEL_DIR"]
+    cfg["LAB_PADDLE_DET_MAX_SIDE"] = _env_int("PREVENTVITAL_LAB_PADDLE_DET_MAX_SIDE", cfg["LAB_PADDLE_DET_MAX_SIDE"])
     if os.environ.get("PREVENTVITAL_LAB_PHOTO_UPLOADS") in ("0", "1"):
         cfg["LAB_PHOTO_UPLOADS"] = os.environ["PREVENTVITAL_LAB_PHOTO_UPLOADS"] == "1"
     _knowledge_config(cfg, db_path)
@@ -283,7 +303,7 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
     return cfg
 
 
-LAB_ENGINES = ("tesseract", "tesseract_psm4", "rapidocr")
+LAB_ENGINES = ("tesseract", "tesseract_psm4", "rapidocr", "paddleocr")
 
 
 def _validate_lab_extraction(cfg: dict) -> None:
@@ -295,9 +315,18 @@ def _validate_lab_extraction(cfg: dict) -> None:
         raise ConfigError("PREVENTVITAL_LAB_OCR_ENGINE must be one of " + ", ".join(LAB_ENGINES))
     if cfg.get("LAB_OCR_CROSSCHECK") not in (None, *LAB_ENGINES):
         raise ConfigError("PREVENTVITAL_LAB_OCR_CROSSCHECK must be none or one of " + ", ".join(LAB_ENGINES))
+    if "paddleocr" in (cfg.get("LAB_OCR_ENGINE"), cfg.get("LAB_OCR_CROSSCHECK")) and not cfg.get("LAB_PADDLE_MODEL_DIR"):
+        # without an explicit local model directory PaddleOCR would try to download models at run time
+        raise ConfigError("PREVENTVITAL_LAB_PADDLE_MODEL_DIR is required when PaddleOCR is selected")
+    if not 320 <= int(cfg.get("LAB_PADDLE_DET_MAX_SIDE", 1100)) <= 4000:
+        raise ConfigError("PREVENTVITAL_LAB_PADDLE_DET_MAX_SIDE must be between 320 and 4000")
     for key in ("LAB_PREPROCESS_SCAN", "LAB_PREPROCESS_PHOTO"):
         if cfg.get(key, "none") not in PROFILES:
             raise ConfigError(f"PREVENTVITAL_{key} must be one of " + ", ".join(PROFILES))
+    for key, lo, hi in (("LAB_QUEUE_MAX_PER_USER", 1, 50), ("LAB_QUEUE_MAX_TOTAL", 1, 100_000),
+                        ("LAB_MAX_ATTEMPTS", 1, 10), ("LAB_WORKER_MEMORY_MB", 0, 1_000_000)):
+        if not lo <= int(cfg.get(key, lo)) <= hi:
+            raise ConfigError(f"PREVENTVITAL_{key} must be between {lo} and {hi}")
 
 
 def _knowledge_config(cfg: dict, db_path: str | None) -> None:

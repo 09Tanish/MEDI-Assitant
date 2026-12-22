@@ -27,6 +27,10 @@ class OCRTimeout(RuntimeError):
     pass
 
 
+class EngineUnavailable(RuntimeError):
+    """A configured engine cannot run here (for example its local model directory is incomplete)."""
+
+
 @dataclass(frozen=True)
 class Word:
     text: str
@@ -114,8 +118,13 @@ def rapidocr_words(gray: np.ndarray) -> list[Word]:
     import cv2
     img = cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR) if gray.ndim == 2 else gray
     result, _ = _rapid()(img)
+    return _lines_to_words(result or [])
+
+
+def _lines_to_words(lines) -> list[Word]:
+    """(quadrilateral, text, score) lines -> words, boxes apportioned by character position within the line."""
     out = []
-    for k, (quad, text, score) in enumerate(result or []):
+    for k, (quad, text, score) in enumerate(lines):
         q = np.array(quad, dtype=float)
         x0, y0, x1, y1 = q[:, 0].min(), q[:, 1].min(), q[:, 0].max(), q[:, 1].max()
         text = str(text)
@@ -130,19 +139,118 @@ def rapidocr_words(gray: np.ndarray) -> list[Word]:
     return out
 
 
+# ---------------------------------------------------------------- Phase 21B engines
+# Measured in docs/research/OCR_TECHNOLOGY_COMPARISON.md section 5. docTR and "paddleocr_server" are evaluation-only:
+# they are NOT in config.LAB_ENGINES, so the application cannot select them. "paddleocr" (PP-OCRv5 mobile) is an
+# optional application engine loaded from LAB_PADDLE_MODEL_DIR only. Nothing downloads weights at run time.
+
+@lru_cache(maxsize=1)
+def _doctr():
+    from doctr.models import ocr_predictor
+    return ocr_predictor(det_arch="db_resnet50", reco_arch="crnn_vgg16_bn", pretrained=True,
+                         assume_straight_pages=True)
+
+
+def doctr_available() -> bool:
+    try:
+        import doctr  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
+@lru_cache(maxsize=1)
+def doctr_version() -> str:
+    try:
+        from importlib.metadata import version
+        return f"python-doctr-{version('python-doctr')}+db_resnet50/crnn_vgg16_bn"
+    except Exception:  # noqa: BLE001
+        return "doctr-unknown"
+
+
+def doctr_words(gray: np.ndarray) -> list[Word]:
+    """docTR returns words with relative boxes and a recognition confidence, grouped into lines."""
+    rgb = np.stack([gray] * 3, axis=-1) if gray.ndim == 2 else gray
+    h, w = rgb.shape[:2]
+    out = []
+    page = _doctr()([rgb]).pages[0]
+    for b, block in enumerate(page.blocks):
+        for li, line in enumerate(block.lines):
+            for word in line.words:
+                (x0, y0), (x1, y1) = word.geometry
+                out.append(Word(word.value, x0 * w, y0 * h, x1 * w, y1 * h, round(float(word.confidence), 3),
+                                (b, li)))
+    return out
+
+
+@lru_cache(maxsize=2)
+def _paddle(variant: str, model_dir: str | None, det_side: int):
+    os.environ.setdefault("PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK", "True")   # no connectivity probe at start-up
+    from paddleocr import PaddleOCR
+    det, rec = f"PP-OCRv5_{variant}_det", f"PP-OCRv5_{variant}_rec"
+    kw = {}
+    if model_dir:   # application path: local directories only, so nothing is ever downloaded
+        kw = {"text_detection_model_dir": os.path.join(model_dir, det),
+              "text_recognition_model_dir": os.path.join(model_dir, rec)}
+        for d in kw.values():
+            if not os.path.isdir(d):
+                raise EngineUnavailable(f"PaddleOCR model directory missing: {os.path.basename(d)}")
+    if det_side:
+        kw.update(text_det_limit_type="max", text_det_limit_side_len=det_side)
+    # oneDNN is disabled: Paddle 3.3 on this CPU failed in the oneDNN executor (NotImplementedError)
+    return PaddleOCR(text_detection_model_name=det, text_recognition_model_name=rec,
+                     use_doc_orientation_classify=False, use_doc_unwarping=False, use_textline_orientation=False,
+                     device="cpu", enable_mkldnn=False, **kw)
+
+
+def paddleocr_available() -> bool:
+    try:
+        import paddleocr  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
+@lru_cache(maxsize=1)
+def paddleocr_version() -> str:
+    try:
+        from importlib.metadata import version
+        return f"paddleocr-{version('paddleocr')}+paddlepaddle-{version('paddlepaddle')}+PP-OCRv5"
+    except Exception:  # noqa: BLE001
+        return "paddleocr-unknown"
+
+
+def paddleocr_words(gray: np.ndarray, variant: str = "mobile", cfg: dict | None = None) -> list[Word]:
+    import cv2
+    cfg = cfg or {}
+    img = cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR) if gray.ndim == 2 else gray
+    r = _paddle(variant, cfg.get("LAB_PADDLE_MODEL_DIR"), int(cfg.get("LAB_PADDLE_DET_MAX_SIDE") or 0)).predict(img)[0]
+    return _lines_to_words(zip(r["rec_polys"], r["rec_texts"], r["rec_scores"]))
+
+
 ENGINES = {"tesseract": (tesseract_available, tesseract_version),
-           "rapidocr": (rapidocr_available, rapidocr_version)}
+           "rapidocr": (rapidocr_available, rapidocr_version),
+           "doctr": (doctr_available, doctr_version),
+           "paddleocr": (paddleocr_available, paddleocr_version)}
 
 
-def run(engine: str, gray: np.ndarray, timeout: int) -> list[Word]:
+def run(engine: str, gray: np.ndarray, timeout: int, cfg: dict | None = None) -> list[Word]:
     if engine == "tesseract":
         return tesseract_words(gray, timeout)
     if engine == "tesseract_psm4":
         return tesseract_words(gray, timeout, psm=4)
     if engine == "rapidocr":
         return rapidocr_words(gray)
+    if engine == "doctr":
+        return doctr_words(gray)
+    if engine in ("paddleocr", "paddleocr_server"):
+        return paddleocr_words(gray, "server" if engine == "paddleocr_server" else "mobile", cfg)
     raise ValueError(f"unknown OCR engine {engine}")
 
 
 def version_of(engine: str) -> str:
+    if engine == "doctr":
+        return doctr_version()
+    if engine.startswith("paddleocr"):
+        return paddleocr_version() + ("-server" if engine == "paddleocr_server" else "-mobile")
     return rapidocr_version() if engine == "rapidocr" else tesseract_version()

@@ -75,6 +75,25 @@ proxy. See `docs/research/OCR_TECHNOLOGY_COMPARISON.md`.
 `pip-audit` reports the same two pre-existing advisories as Phase 20 (chromadb, orjson; W08). No new advisory was
 introduced by the Phase 21 packages at the time of the scan. `bandit -lll` reports no high-severity finding.
 
+## 5a. Phase 21B: background worker and optional engine
+
+* **Queued extraction.** Production uploads are stored encrypted and queued. A separate `lab-worker` process
+  extracts them; the web request never reads the document.
+* **Queue bounds.** 3 active jobs per user (429) and 200 overall (503), checked before anything is stored.
+  Optional per-worker address-space cap.
+* **Temporary files.** Each job gets a private 0700 directory under `LAB_WORK_DIR`, removed in every outcome.
+  Leftovers from a crash are removed when the worker starts.
+* **Discarding results.** The result is written only after the worker re-checks, under lock, the lease, the
+  cancellation request, the report status and the patient's consent. A report deleted, cancelled, withdrawn from
+  consent or erased with its account during extraction stores nothing. Tested on SQLite and PostgreSQL 16.
+* **Idempotency keys.** Stored only as a per-user HMAC derived from the application secret, so a key cannot link
+  uploads across users.
+* **No report content in queue records.** Job rows and audit events hold codes, attempt counts and timings only.
+* **PaddleOCR (optional) runs offline.** It loads models only from `LAB_PADDLE_MODEL_DIR` and disables the model
+  source connectivity probe. An incomplete directory fails as `ocr_unavailable`, never as a download.
+* **Evaluation-only engines.** docTR and Docling ran only in isolated evaluation environments and cannot be
+  selected by the application. Surya was not downloaded (licence).
+
 ## 6. Open items
 
 * Parser isolation (separate low-privilege worker) — not implemented.

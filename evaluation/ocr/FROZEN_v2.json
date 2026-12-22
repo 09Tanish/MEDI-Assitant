@@ -1,0 +1,16 @@
+{
+ "benchmark": "evaluation/ocr/manifest_v2_holdout.json",
+ "sha256": "f82874b3d143c03c70233cbfc91f00d9d06c5ba072e548a9009ca3bec94a2f99",
+ "generator": "tools/ocr_benchmark_v2.py",
+ "generator_sha256": "542527b2d041b9fc4f658c60181fdf436c205f4da2c195ce4e7bd8a44a726a41",
+ "base_generator": "tools/ocr_benchmark.py",
+ "base_generator_sha256": "17ecbd2abd21b6d7ca247ceb7c53609f7d513caad24ab131a486c68ef060020a",
+ "frozen_at": "2026-12-22",
+ "frozen_before": "any Phase 21B extraction change. Extractor at freeze: commit 72386f0 (Phase 21 extraction plus the post-holdout Phase 21 fixes; the asynchronous job layer does not change extraction output).",
+ "documents": 282,
+ "base_reports": 66,
+ "negatives": 6,
+ "tuning_policy": "No Phase 21B development or threshold choice may use these documents. Development uses the v1 dev split only. The v2 hold-out is run once (tools/evaluate_phase21.py --manifest v2 --final-run) on the final implementation and reported without further changes. Any later defect found with it is recorded as post-holdout, and the hold-out is not re-run to claim a fixed figure.",
+ "independence": "Same engineer wrote the generator and the extractor; ground truth is generated, not independently annotated. This is a fresh draw with unseen layouts and unseen negative documents, not an independent evaluation.",
+ "rule": "tools/evaluate_phase21.py refuses to run if any of the three hashes differs, and refuses the v2 manifest without --final-run."
+}

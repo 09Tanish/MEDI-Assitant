@@ -17,10 +17,10 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 
 ## Progress
 
-* `open`: 9 of 25
-* `in_progress`: 13 of 25
-* `remediated_pending_verification`: 3 of 25
-* `closed`: 0 of 25
+* `open`: 9 of 26
+* `in_progress`: 13 of 26
+* `remediated_pending_verification`: 4 of 26
+* `closed`: 0 of 26
 
 ## Summary
 
@@ -47,10 +47,11 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 | W19 | Two frozen benchmark label mismatches | low | Phase 25 | Independent evaluator | remediated_pending_verification |
 | W20 | Incomplete authenticated manual accessibility testing | medium | Phase 22; Phase 25 | Accessibility tester; Healthcare UI/UX designer | in_progress |
 | W21 | Photo extraction not validated on real phone photographs | high | Phase 25; Phase 14 | Engineering lead (developer); Clinical research lead; Privacy officer | open |
-| W22 | Document extraction runs inside the upload request | medium | Phase 24; Phase 25 | Engineering lead (developer); Operations engineer | open |
+| W22 | Document extraction runs inside the upload request | medium | Phase 24; Phase 25 | Engineering lead (developer); Operations engineer | remediated_pending_verification |
 | W23 | OCR accuracy evidence is synthetic only | high | Phase 14; Phase 25 | Clinical research lead; Engineering lead (developer) | open |
 | W24 | Phase 18C residual answer failures | medium | Phase 19 | Engineering lead (developer); Qualified clinical reviewers (verified credentials; Phase 14) | open |
 | W25 | No genuinely independent Phase 18 evaluation | high | Phase 19; Phase 14 | Engineering lead (developer); Qualified clinical reviewers (verified credentials; Phase 14) | open |
+| W26 | Optional PaddleOCR engine not ready to be the default | medium | Phase 24; Phase 25 | Engineering lead (developer); Legal reviewer; Operations engineer | open |
 
 ## Detail
 
@@ -470,7 +471,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Zero tenfold errors shown without a check
   * Clinical safety sign-off of HAZ-055 and HAZ-056
 * **Verification method:** Frozen real-photograph benchmark report and review record.
-* **Current status:** `open`. Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results.
+* **Current status:** `open`. Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B: still no real photographs; photos stay refused in production. Synthetic photo recall improved with the optional PaddleOCR engine only.
 * **Residual risk:** Users must upload PDFs or PNG scans/screenshots; photographs are refused in production.
 * **Related hazards:** HAZ-055, HAZ-056
 * **Closure evidence:** none recorded
@@ -490,10 +491,10 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Upload requests return without waiting for OCR
   * Measured p95 latency at target concurrency recorded
 * **Verification method:** Load-test report and integration tests.
-* **Current status:** `open`. Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results.
+* **Current status:** `remediated_pending_verification`. Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B (2026-12-22): bounded queued worker implemented; uploads return 202 without reading the document (p95 about 13 ms in tests). Load test at release volumes still outstanding.
 * **Residual risk:** Slow uploads under load; a worker per concurrent extraction must be provisioned.
 * **Related hazards:** HAZ-061
-* **Closure evidence:** none recorded
+* **Closure evidence:** `preventvital/labs/jobs.py`; `tests/labs/test_phase21b_jobs.py`; `tests/labs/test_phase21b_postgres.py`; `docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md`
 
 ### W23 — OCR accuracy evidence is synthetic only
 
@@ -510,7 +511,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Real-report benchmark frozen before running, annotated by people other than the developer
   * Results reported with denominators and confidence intervals
 * **Verification method:** Benchmark record review.
-* **Current status:** `open`. Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results.
+* **Current status:** `open`. Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B: fresh locked v2 hold-out (282 synthetic documents, unseen layouts) run once; still synthetic and not independently annotated; no authorised source of real reports was available.
 * **Residual risk:** Real-world extraction accuracy is unknown; every value requires patient verification.
 * **Related hazards:** HAZ-055, HAZ-057
 * **Closure evidence:** none recorded
@@ -554,4 +555,24 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 * **Current status:** `open`. Recorded 2026-12-20 on the owner's Phase 18C review.
 * **Residual risk:** Reported Phase 18 accuracy may overstate real-world performance.
 * **Related hazards:** HAZ-044, HAZ-043
+* **Closure evidence:** none recorded
+
+### W26 — Optional PaddleOCR engine not ready to be the default
+
+* **Original finding:** PaddleOCR PP-OCRv5 measured clearly better than Tesseract on the synthetic dev and validation splits, but its confidences are uncalibrated (every OCR numeric field is a mandatory check), its weight licence is not legally confirmed, it needs about 2 GB per worker, and the default image does not carry it.
+* **Source evidence:** `docs/research/OCR_TECHNOLOGY_COMPARISON.md`, `requirements-ocr-paddle.txt`
+* **Severity:** medium
+* **Assigned:**
+  * Phase 24: Image with models, memory sizing, load test
+  * Phase 25: Real-report calibration before any burden reduction
+* **Responsible roles:** Engineering lead (developer); Legal reviewer; Operations engineer
+* **Dependencies:** W21; W23
+* **Required implementation:** Confirm licence; package models with checksums; calibrate on consented real reports; load test.
+* **Acceptance criteria:**
+  * Weight licence confirmed in writing
+  * Calibration on real data with zero wrong values among unflagged observations at the upper 95% bound criterion
+* **Verification method:** Legal record, calibration report, load-test report.
+* **Current status:** `open`. Recorded 2026-12-22 during Phase 21B.
+* **Residual risk:** Default engine keeps lower recall on synthetic data until then.
+* **Related hazards:** HAZ-065
 * **Closure evidence:** none recorded

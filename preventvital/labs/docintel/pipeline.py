@@ -48,12 +48,21 @@ class DocumentResult:
 
 
 class _Deadline:
-    def __init__(self, seconds: float):
+    """Wall-clock limit for one document. Phase 21B: an optional `stop` callable (the asynchronous worker's
+    cancellation probe, cfg["LAB_STOP_CHECK"]) is polled at most every `interval` seconds at the same points."""
+
+    def __init__(self, seconds: float, stop=None, interval: float = 1.0):
         self.end = time.monotonic() + seconds
+        self.stop, self.interval, self._next = stop, interval, 0.0
 
     def check(self) -> None:
-        if time.monotonic() > self.end:
+        now = time.monotonic()
+        if now > self.end:
             raise ExtractionFailed("processing_timeout")
+        if self.stop is not None and now >= self._next:
+            self._next = now + self.interval
+            if self.stop():
+                raise ExtractionFailed("cancelled")
 
 
 def _fail(code: str, doc_class: str | None) -> ExtractionFailed:
@@ -76,10 +85,12 @@ def _ocr_page(gray: np.ndarray, profile: str, engine: str, cfg: dict, *, is_phot
     processed, t = preprocess.run(gray, profile, cfg)
     timeout = int(cfg.get("LAB_OCR_TIMEOUT_SECONDS", 60))
     try:
-        raw_words = engines.run(engine, processed, timeout)
-        cross_words = engines.run(crosscheck, processed, timeout) if crosscheck else []
+        raw_words = engines.run(engine, processed, timeout, cfg)
+        cross_words = engines.run(crosscheck, processed, timeout, cfg) if crosscheck else []
     except engines.OCRTimeout as exc:
         raise ExtractionFailed("ocr_timeout") from exc
+    except engines.EngineUnavailable as exc:   # never a download or a silent fallback to another engine
+        raise ExtractionFailed("ocr_unavailable") from exc
 
     lin = t.matrix[:2, :2]
     proc_per_orig = float(np.sqrt(abs(np.linalg.det(lin)))) or 1.0   # processed pixels per original pixel
@@ -98,7 +109,7 @@ def _ocr_page(gray: np.ndarray, profile: str, engine: str, cfg: dict, *, is_phot
 
 
 def _engine_ok(engine: str) -> bool:
-    base = "tesseract" if engine.startswith("tesseract") else engine
+    base = "tesseract" if engine.startswith("tesseract") else ("paddleocr" if engine.startswith("paddleocr") else engine)
     return engines.ENGINES[base][0]()
 
 
@@ -157,7 +168,7 @@ def analyse_document(data: bytes, kind: str, cfg: dict, *, engine: str | None = 
     crosscheck = crosscheck if crosscheck is not None else cfg.get("LAB_OCR_CROSSCHECK")
     if crosscheck and not _engine_ok(crosscheck):
         crosscheck = None
-    deadline = _Deadline(float(cfg.get("LAB_PROCESS_DEADLINE_SECONDS", 240)))
+    deadline = _Deadline(float(cfg.get("LAB_PROCESS_DEADLINE_SECONDS", 240)), cfg.get("LAB_STOP_CHECK"))
     started = time.perf_counter()
     page_words: dict[int, list[Word]] = {}
     cross_words: dict[int, list[Word]] = {}
@@ -309,7 +320,7 @@ def analyse_document(data: bytes, kind: str, cfg: dict, *, engine: str | None = 
                                  row_words_conf=[w.conf for w in all_words], identity=ident, warnings=res.warnings,
                                  association=association, row_issues=row_issues, unit_ok=unit_ok, range_info=rinfo,
                                  range_words_conf=[w.conf for w in cells.get("range", [])],
-                                 unit_words_conf=[w.conf for w in cells.get("unit", [])])
+                                 unit_words_conf=[w.conf for w in cells.get("unit", [])], engine=engine)
         sp = _SPECIMEN.search(raw.printed_name)
         method_text = layout.join_words(cells.get("method", [])) or None
         if method_words:
@@ -416,6 +427,13 @@ def analyse_document(data: bytes, kind: str, cfg: dict, *, engine: str | None = 
         ev["uncertain_fields"] = sorted(set(ev["uncertain_fields"]) | extra)
         ev["required_fields"] = sorted(set(ev["required_fields"]) | {confidence.FIELD_OF_WARNING[w] for w in
                                                                     res.warnings if w in confidence.REQUIRED_WARNINGS})
+        # Phase 21B post-hold-out (v2 H040): rows on a page detected as a duplicate of another page were only
+        # highlighted on text pages. The user must keep or exclude each such row before confirming. (Repeats and
+        # conflicts within one report keep their Phase 20 handling: highlighted here, de-duplicated or excluded
+        # from engines by the data-quality layer.)
+        if ev.get("duplicate_page_of"):
+            ev["required_fields"] = sorted(set(ev["required_fields"]) | {"row"})
+            ev["uncertain_fields"] = sorted(set(ev["uncertain_fields"]) | {"row"})
         ev["needs_review"] = bool(ev["uncertain_fields"])
         # findings normalisation cannot recompute from the raw text; the service re-applies them until the user
         # corrects or verifies the field concerned
