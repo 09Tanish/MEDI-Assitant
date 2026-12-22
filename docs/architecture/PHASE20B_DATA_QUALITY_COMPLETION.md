@@ -106,7 +106,7 @@ See `docs/standards/ABDM_INTEROPERABILITY_PREPARATION.md`.
 
 ## Governance
 
-REQ-125–REQ-131, HAZ-063, CHG-2026-018. Weakness statuses (none closed):
+REQ-125–REQ-131, HAZ-063, CHG-2026-018 and CHG-2026-019 (correction of the HAZ-063 capability, found by the full regression run). Weakness statuses (none closed):
 * W15, W19: remediated_pending_verification.
 * W07, W13, W14, W16, W17, W18, W20: in_progress.
 
