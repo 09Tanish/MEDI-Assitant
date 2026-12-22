@@ -86,3 +86,56 @@ def test_abdm_shape_uses_only_text_codes_and_claims_no_profile():
     assert "loinc.org" not in text and "snomed.info" not in text and '"profile"' not in text
     with pytest.raises(ValueError):
         fhir.build_bundle(FIXTURE, shape="abdm")
+
+
+# --- Phase 20B: defects found by the official HL7 validator (docs/evaluation/phase20b_fhir_validation.json) ---
+
+def test_bundle_references_use_the_entry_fullurls():
+    b = fhir.build_bundle(FIXTURE)
+    full = {e["fullUrl"] for e in b["entry"]}
+    refs = [r for e in b["entry"] for r in fhir._references(e["resource"])]
+    assert refs and all(r.startswith("urn:uuid:") and r in full for r in refs)
+
+
+def test_exchange_json_writes_quantities_as_numbers_with_the_original_digits():
+    b = fhir.build_bundle({**FIXTURE, "observations": [
+        {"test_id": "x", "test_name": "X", "value": "5.10", "unit": "mmol/L"},
+        {"test_id": "y", "test_name": "Y", "value": "104", "unit": "mg/dL"}]})
+    text = fhir.exchange_json(b)
+    assert '"value": 5.10' in text and '"value": 104' in text      # trailing zero kept, not 5.1
+    parsed = json.loads(text)
+    vals = [e["resource"]["valueQuantity"]["value"] for e in parsed["entry"] if "valueQuantity" in e["resource"]]
+    assert vals == [5.1, 104]
+    assert _by_type(b)["Observation"][0]["valueQuantity"]["value"] == "5.10"    # in-memory text is untouched
+
+
+def test_exchange_json_refuses_a_value_that_is_not_a_plain_decimal():
+    b = fhir.build_bundle(FIXTURE)
+    obs = _by_type(b)["Observation"][0]
+    obs["valueQuantity"]["value"] = "1e3"
+    with pytest.raises(ValueError):
+        fhir.exchange_json(b)
+
+
+def test_required_bindings_use_fhir_core_codes_only_and_keep_text():
+    t = _by_type(fhir.build_bundle(FIXTURE))
+    vs = t["Condition"][0]["verificationStatus"]
+    assert vs["coding"][0]["code"] == "unconfirmed" and vs["text"] == "self-reported; unverified"
+    consent = t["Consent"][0]
+    assert consent["scope"]["coding"][0]["code"] == "patient-privacy"
+    assert "not legally reviewed" in consent["policyRule"]["text"] and "policy" not in consent
+    dar = t["Observation"][3]["dataAbsentReason"]
+    assert dar["coding"][0]["code"] == "unknown" and dar["text"] == "not recorded"
+
+
+def test_recorded_validator_run_has_no_core_errors_and_claims_no_abdm_conformance():
+    from pathlib import Path
+    rec = json.loads((Path(__file__).resolve().parents[2] / "docs/evaluation/phase20b_fhir_validation.json")
+                     .read_text(encoding="utf-8"))
+    assert rec["conformance_claim"] == "none" and rec["synthetic_data_only"] is True
+    assert rec["run_after_fixes_r4_core"]["errors"] == []
+    assert sum(v.get("error", 0) for v in rec["run_before_fixes"]["counts"].values()) == 62
+    cls = rec["run_abdm_ig_6_5_0"]["errors_by_classification"]
+    assert cls["blocked_by_policy_no_fabricated_clinician"] == 1
+    assert cls["blocked_by_policy_no_machine_interpretation"] == 1
+    assert "NOT conformant" in " ".join(rec["interpretation"])
