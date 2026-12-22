@@ -47,9 +47,9 @@
   "governance/gates.json": "9a5acf2dafca16ef8996d593dd19e407f8345e183ad0e7d37486f5d912f974d6",
   "governance/capabilities.json": "52c902d523487b65ba2f71425dcc66a5d91b454347405f125b68ceb8a4e18c9b",
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
-  "governance/hazards.json": "48778c3ec23b7ae50324b22143ce775154022e13c56459e2da320afc68b6c2f0",
+  "governance/hazards.json": "8a3b119774de6899461d137d37b69d761354905679ae22e2d7bb0212f2430640",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "dde909ac51e7b56befff97046281ee893c17d35c47df56ec3055d8d3f9317740",
+  "governance/requirements.json": "e9b943815ce04ced1acacfaabc8e517c27ba615e411d1abd0e755e017e577492",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "26ad73dfcbc6ed85c25ae15b1694ee4113e708bfa494a5b77af0b8eac89a9dcb",
@@ -60,7 +60,7 @@
   "preventvital/knowledge/integrity.py": "34a9897a1428af4c0bfb7c7997a14c9e6024a5ba100ab6082ae23c863df0dd50",
   "preventvital/knowledge/terminology_service.py": "2631b41f7806c95e3411ecf1edeb41df947c35b14aefb33993db97264f20d8ab",
   "preventvital/knowledge/retraction_monitor.py": "aab1eb4403bba263bb3de98c90c68367e2139b44ec889d77e6fcb2d77ccc1e1e",
-  "governance/weaknesses.json": "f5bddbe0f3b878e3e7b523bdac56e197a776db3039ed09c20d678cd0d0c67bcb"
+  "governance/weaknesses.json": "8ab60e2b8b0975b7f454fce0080214b2fdc95bcaac3bee8bb509f4dd8e3e7c4f"
  },
  "records": [
   {
@@ -916,6 +916,34 @@
     "governance/weaknesses.json": {
      "previous": "841052b276128a07a3480394340f8f9cf6e26373e2bd1e7a0782d007a29c2ab8",
      "new": "f5bddbe0f3b878e3e7b523bdac56e197a776db3039ed09c20d678cd0d0c67bcb"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-018",
+   "date": "2026-12-22",
+   "summary": "Phase 20B data-quality completion: LOINC 2.83 release check and LDL correction, cited analyte conversions (annotate-only), LOINC-driven method requirements, freshness research (no limits), v2 and fresh frozen evaluation, official HL7 FHIR validation and ABDM decision record, cross-module readiness, review-decision race fix, correction/concurrency/recovery verification, accessibility focus fix",
+   "rationale": "Owner authorization 2026-12-20 for Phase 20B; no weakness closed, no clinical capability activated, Phase 18 not complete",
+   "regression_evidence": [
+    "tests/dataquality,tests/integration/test_phase20b_cross_module.py,tests/knowledge/test_phase18_acceptance_record.py,tests/programs,frontend/src/test/phase20.test.tsx"
+   ],
+   "hazards": [
+    "HAZ-063"
+   ],
+   "artifacts": {
+    "governance/hazards.json": {
+     "previous": "48778c3ec23b7ae50324b22143ce775154022e13c56459e2da320afc68b6c2f0",
+     "new": "8a3b119774de6899461d137d37b69d761354905679ae22e2d7bb0212f2430640"
+    },
+    "governance/requirements.json": {
+     "previous": "dde909ac51e7b56befff97046281ee893c17d35c47df56ec3055d8d3f9317740",
+     "new": "e9b943815ce04ced1acacfaabc8e517c27ba615e411d1abd0e755e017e577492"
+    },
+    "governance/weaknesses.json": {
+     "previous": "f5bddbe0f3b878e3e7b523bdac56e197a776db3039ed09c20d678cd0d0c67bcb",
+     "new": "8ab60e2b8b0975b7f454fce0080214b2fdc95bcaac3bee8bb509f4dd8e3e7c4f"
     }
    },
    "approval_status": "pending_review",

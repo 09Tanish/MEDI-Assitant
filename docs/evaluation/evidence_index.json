@@ -96,12 +96,12 @@
    "sha256": "874e256ef031867ba14a5d8b08ab0b83df23450d47ec77ab75f95665ca0ad032"
   },
   {
-   "last_committed": null,
+   "last_committed": "2026-12-20",
    "path": "docs/evaluation/phase18c_results.json",
    "sha256": "2eed1eb81feb9653e680e3512290b4c0ef4cd6659cfc68090e13a3d87b7b7f55"
   },
   {
-   "last_committed": null,
+   "last_committed": "2026-12-20",
    "path": "docs/evaluation/phase18c_snapshot_drill.json",
    "sha256": "db5176f9164d29285175ad7de8f4be0aad34e337086828cad20e701016254ce9"
   },
@@ -114,6 +114,26 @@
    "last_committed": "2026-12-18",
    "path": "docs/evaluation/phase20_results_run1_prefix.json",
    "sha256": "f839058701ff371576ae24699af47e1ca59cf918b1d6cf57b342ef32cd4d77ff"
+  },
+  {
+   "last_committed": "2026-12-20",
+   "path": "docs/evaluation/phase20b_accessibility.json",
+   "sha256": "94f4220ed7c6c0f570a704059d64bf9c01328d7ada04ba112b3570422a8b41c4"
+  },
+  {
+   "last_committed": "2026-12-22",
+   "path": "docs/evaluation/phase20b_fhir_validation.json",
+   "sha256": "0c5319870363b231221e310ea4f97b1e3a4d55e54381728fc56d23eaaa5b3a77"
+  },
+  {
+   "last_committed": "2026-12-20",
+   "path": "docs/evaluation/phase20b_results.json",
+   "sha256": "8599bcd6e94e58d7516dfe29fd8cbd2bb3d4574172a5c3bd47bfc83579ca6b4a"
+  },
+  {
+   "last_committed": "2026-12-20",
+   "path": "docs/evaluation/phase20b_results_run1.json",
+   "sha256": "dc9491c448da798523673c3c30ca6a85eb8b3a0733796d46b960257fe655e3ce"
   },
   {
    "last_committed": "2026-12-18",

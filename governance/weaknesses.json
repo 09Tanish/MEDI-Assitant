@@ -309,8 +309,12 @@
    "residual_risk": "Interoperability limited to MeSH and LOINC-style mappings already governed.",
    "related_hazards": [],
    "status": "in_progress",
-   "status_note": "Phase 20 (2026-12-18): licensing research recorded in governance/snomed_licence_record.json with sources in governance/phase20_standards_research.json. Decision: BLOCKED - no NRCeS registration or licence evidence exists; India's Member status not confirmed from SNOMED International's member list. Safe fallback in force (FHIR code.text and governed local identifiers; no SNOMED CT content), enforced by tests/dataquality/test_snomed_guard.py. Not closed: requires written registration or licence, a named licensing reviewer and a date.",
-   "closure_evidence": []
+   "status_note": "Phase 20 (2026-12-18): licensing research recorded in governance/snomed_licence_record.json with sources in governance/phase20_standards_research.json. Decision: BLOCKED - no NRCeS registration or licence evidence exists; India's Member status not confirmed from SNOMED International's member list. Safe fallback in force (FHIR code.text and governed local identifiers; no SNOMED CT content), enforced by tests/dataquality/test_snomed_guard.py. Not closed: requires written registration or licence, a named licensing reviewer and a date. Phase 20B (2026-12-20/22): verification repeated: India listed on snomed.org/members; NRCeS states an MLDS Affiliate Licence is required; the SNOMED web-application clause applies. Decision still BLOCKED; permission_evidence empty (governance/snomed_licence_record.json verification_2026_12_20). No SNOMED CT content added; FHIR output text-only (tests/dataquality/test_snomed_guard.py). Not closed: needs the licence document, a named licensing reviewer and a date.",
+   "closure_evidence": [],
+   "phase20b_evidence": [
+    "governance/snomed_licence_record.json",
+    "tests/dataquality/test_snomed_guard.py::test_phase20b_licence_verification_recorded_without_granting_permission"
+   ]
   },
   {
    "id": "W08",
@@ -548,9 +552,14 @@
    "related_hazards": [
     "HAZ-051"
    ],
-   "status": "open",
-   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 21 (2026-12-18): verification preparation done: worksheet section 4 lists method-dependent candidates for reviewer linkage to printed method wording; printed methods are now recorded (unverified). No mapping verified; status unchanged.",
-   "closure_evidence": []
+   "status": "in_progress",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 21 (2026-12-18): verification preparation done: worksheet section 4 lists method-dependent candidates for reviewer linkage to printed method wording; printed methods are now recorded (unverified). No mapping verified; status unchanged. Phase 20B (2026-12-20/22): all 13 mappings (15 codes) looked up in LOINC 2.83 via tx.fhir.org and cross-checked with NLM Clinical Tables: all exist and are ACTIVE, axes match for the 12 single-code candidates. Found and corrected a Phase 20 error (LDL 2089-1 has no method; direct assay is 18262-6). Still 0 verified_exact: an automated lookup is refused as a verifier. Not closed: needs a named terminology reviewer.",
+   "closure_evidence": [],
+   "phase20b_evidence": [
+    "preventvital/dataquality/loinc_mappings.json",
+    "docs/standards/LOINC_MAPPING.md",
+    "tests/dataquality/test_phase20b_loinc_release.py"
+   ]
   },
   {
    "id": "W14",
@@ -589,9 +598,14 @@
    "related_hazards": [
     "HAZ-051"
    ],
-   "status": "open",
-   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc.",
-   "closure_evidence": []
+   "status": "in_progress",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): analyte conversion registry with cited molar masses (ChEBI via EBI OLS4, IUPAC atomic weights; formula masses recomputed independently) for glucose, cholesterol fractions and creatinine; triglyceride, 25-OH vitamin D and B12 recorded as conventions not performed; HbA1c IFCC-NGSP equation cited (PMID 14709644), not performed. Registry clinical_use not_approved: conversions only annotate, never merge or plot. Not closed: no reviewer has approved any factor.",
+   "closure_evidence": [],
+   "phase20b_evidence": [
+    "preventvital/dataquality/analyte_conversions.json",
+    "preventvital/dataquality/analyte.py",
+    "tests/dataquality/test_phase20b_analyte.py"
+   ]
   },
   {
    "id": "W15",
@@ -624,9 +638,33 @@
    "related_hazards": [
     "HAZ-050"
    ],
-   "status": "open",
-   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 21 (2026-12-18): printed method, specimen, fasting and collection time are extracted with source and passed to Phase 20 method compatibility (tests/dataquality/test_phase21_methods.py); method extraction accuracy measured on the synthetic benchmark only (docs/evaluation/PHASE21_OCR_BENCHMARK.md). Closure needs review of that evidence; remains open.",
-   "closure_evidence": []
+   "status": "remediated_pending_verification",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 21 (2026-12-18): printed method, specimen, fasting and collection time are extracted with source and passed to Phase 20 method compatibility (tests/dataquality/test_phase21_methods.py); method extraction accuracy measured on the synthetic benchmark only (docs/evaluation/PHASE21_OCR_BENCHMARK.md). Closure needs review of that evidence; remains open. Phase 20B (2026-12-20/22): method compatibility now takes method requirements from LOINC method_specific entries (LDL needs a printed assay on both results), compares specimen/fasting/assay with no synonym inference, and excludes minority-method or unrecorded-method points from trends (tests/dataquality/test_phase20b_method.py). With the Phase 21 extraction evidence all three acceptance criteria have implementation evidence. Not closed: method accuracy is measured on synthetic data only and the evidence has not been reviewed.",
+   "closure_evidence": [
+    {
+     "path": "preventvital/dataquality/compatibility.py",
+     "description": "Phase 20B implementation evidence (engineering; not independently verified)",
+     "verified_by": null,
+     "date": null
+    },
+    {
+     "path": "tests/dataquality/test_phase20b_method.py",
+     "description": "Phase 20B implementation evidence (engineering; not independently verified)",
+     "verified_by": null,
+     "date": null
+    },
+    {
+     "path": "tests/dataquality/test_phase21_methods.py",
+     "description": "Phase 20B implementation evidence (engineering; not independently verified)",
+     "verified_by": null,
+     "date": null
+    }
+   ],
+   "phase20b_evidence": [
+    "preventvital/dataquality/compatibility.py",
+    "tests/dataquality/test_phase20b_method.py",
+    "tests/dataquality/test_phase21_methods.py"
+   ]
   },
   {
    "id": "W16",
@@ -655,9 +693,13 @@
    "verification_method": "Clinical rule register review; tests.",
    "residual_risk": "Old results may feed analytics with an age label only.",
    "related_hazards": [],
-   "status": "open",
-   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc.",
-   "closure_evidence": []
+   "status": "in_progress",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): freshness research recorded with quoted sources (ICMR T2DM 2018, MedlinePlus, NICE NG203, NICE NG238); every max_age_days null and approved false; the engine applies no age limit without an approved configuration (tests/dataquality/test_phase20b_freshness.py). ADA 2025 not obtained (publisher restriction not bypassed). Not closed: no approved rule records.",
+   "closure_evidence": [],
+   "phase20b_evidence": [
+    "governance/phase20b_freshness_research.json",
+    "tests/dataquality/test_phase20b_freshness.py"
+   ]
   },
   {
    "id": "W17",
@@ -691,9 +733,14 @@
    "verification_method": "Benchmark provenance review.",
    "residual_risk": "Engineering correctness only; no clinical validity.",
    "related_hazards": [],
-   "status": "open",
-   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc.",
-   "closure_evidence": []
+   "status": "in_progress",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): fresh pint-oracle-checked set (independent_v1: 152 conversion, 36 analyte, 24 pair cases, frozen before running) and v2 regression set; results reported with denominators (docs/evaluation/phase20b_results.json). It is NOT author-independent (same author as the engine), so the acceptance criterion 'authored by a different person' is unmet.",
+   "closure_evidence": [],
+   "phase20b_evidence": [
+    "evaluation/data_quality/independent_v1/FROZEN.json",
+    "docs/evaluation/phase20b_results.json",
+    "tests/dataquality/test_phase20b_evaluation.py"
+   ]
   },
   {
    "id": "W18",
@@ -730,9 +777,14 @@
    "verification_method": "Validator output review.",
    "residual_risk": "No external exchange.",
    "related_hazards": [],
-   "status": "open",
-   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc.",
-   "closure_evidence": []
+   "status": "in_progress",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): official HL7 validator (org.hl7.fhir.validation 7.0.10) run against R4 core and NRCeS ABDM IG 6.5.0: R4 core 62 -> 0 errors after fixing four defects it found; ABDM 28 errors (classified; 5 are blocked by project policy). ABDM decision recorded (DR-20B-ABDM-1: the app will not author ABDM diagnostic report documents; future path is receiving laboratory-authored documents). Not closed: zero errors on the target profiles is not achieved.",
+   "closure_evidence": [],
+   "phase20b_evidence": [
+    "docs/evaluation/phase20b_fhir_validation.json",
+    "docs/standards/ABDM_INTEROPERABILITY_PREPARATION.md",
+    "tests/dataquality/test_fhir.py::test_recorded_validator_run_has_no_core_errors_and_claims_no_abdm_conformance"
+   ]
   },
   {
    "id": "W19",
@@ -760,9 +812,33 @@
    "verification_method": "Benchmark change log review.",
    "residual_risk": "Two cases reported as failures in v1.",
    "related_hazards": [],
-   "status": "open",
-   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc.",
-   "closure_evidence": []
+   "status": "remediated_pending_verification",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): cases_v2_regression.json frozen (FROZEN_v2.json) with a change log restating C06/C11 in the status vocabulary; v1 cases, frozen hash and original results unchanged (tests/dataquality/test_phase20b_evaluation.py). v2 scored 10/12: V2-A01/A02 expected values were authoring errors, recorded not edited. Not closed: the label vocabulary has not been reviewed by an independent evaluator.",
+   "closure_evidence": [
+    {
+     "path": "evaluation/data_quality/cases_v2_regression.json",
+     "description": "Phase 20B implementation evidence (engineering; not independently verified)",
+     "verified_by": null,
+     "date": null
+    },
+    {
+     "path": "evaluation/data_quality/FROZEN_v2.json",
+     "description": "Phase 20B implementation evidence (engineering; not independently verified)",
+     "verified_by": null,
+     "date": null
+    },
+    {
+     "path": "tests/dataquality/test_phase20b_evaluation.py",
+     "description": "Phase 20B implementation evidence (engineering; not independently verified)",
+     "verified_by": null,
+     "date": null
+    }
+   ],
+   "phase20b_evidence": [
+    "evaluation/data_quality/cases_v2_regression.json",
+    "evaluation/data_quality/FROZEN_v2.json",
+    "tests/dataquality/test_phase20b_evaluation.py"
+   ]
   },
   {
    "id": "W20",
@@ -796,9 +872,14 @@
    "verification_method": "Manual test record review.",
    "residual_risk": "Some interaction barriers may remain undetected.",
    "related_hazards": [],
-   "status": "open",
-   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc.",
-   "closure_evidence": []
+   "status": "in_progress",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): authenticated scripted pass (axe-core 4.14.1 plus scripted keyboard flow) on /data-quality, /labs, /trends, /overview at 4 viewport/theme combinations and interactive states: 0 axe violations; one keyboard finding (WCAG 2.4.3 focus not returned after Cancel) fixed and re-verified (docs/evaluation/phase20b_accessibility.json). Not closed: no named human tester and no screen-reader session.",
+   "closure_evidence": [],
+   "phase20b_evidence": [
+    "docs/evaluation/phase20b_accessibility.json",
+    "tools/browser/dq_a11y_check.js",
+    "frontend/src/test/phase20.test.tsx"
+   ]
   },
   {
    "id": "W21",

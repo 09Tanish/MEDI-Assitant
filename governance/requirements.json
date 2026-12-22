@@ -1839,6 +1839,110 @@
     "tests/knowledge/test_phase18b_language_and_eval.py::test_illustration_mapping_blocks_unreviewed_and_has_no_servier"
    ],
    "status": "prepared_pending_external_review"
+  },
+  {
+   "id": "REQ-125",
+   "source_section": "Phase 20B §LOINC",
+   "requirement": "All 13 catalogue LOINC mappings checked against a named release (LOINC 2.83) by automated lookup with response hashes; errors found are corrected; no mapping becomes verified_exact without a named human verifier.",
+   "implementation": [
+    "preventvital/dataquality/loinc_mappings.json",
+    "preventvital/dataquality/loinc.py"
+   ],
+   "verification": [
+    "tests/dataquality/test_phase20b_loinc_release.py::test_all_13_mappings_were_checked_against_a_named_release_and_none_is_verified",
+    "tests/dataquality/test_phase20b_loinc_release.py::test_an_automated_lookup_cannot_promote_a_mapping_to_verified_exact"
+   ],
+   "status": "implemented_pending_terminology_review"
+  },
+  {
+   "id": "REQ-126",
+   "source_section": "Phase 20B §analyte conversions",
+   "requirement": "Analyte-specific conversions only from cited molar masses whose formula mass is recomputed independently; conventions and regression equations recorded but not performed; without clinical approval a conversion only annotates a conflict and never merges or plots.",
+   "implementation": [
+    "preventvital/dataquality/analyte_conversions.json",
+    "preventvital/dataquality/analyte.py",
+    "preventvital/dataquality/detection.py"
+   ],
+   "verification": [
+    "tests/dataquality/test_phase20b_analyte.py::test_cited_molar_mass_matches_formula_independently",
+    "tests/dataquality/test_phase20b_analyte.py::test_detection_uses_cited_conversion_only_to_annotate_a_conflict",
+    "tests/dataquality/test_phase20b_analyte.py::test_trend_still_excludes_converted_points_until_clinical_approval"
+   ],
+   "status": "implemented_pending_clinical_approval"
+  },
+  {
+   "id": "REQ-127",
+   "source_section": "Phase 20B §method integration",
+   "requirement": "Method requirements come from LOINC method_specific entries; specimen, fasting and assay are compared without synonym inference; points with a differing or unrecorded required method are excluded from series.",
+   "implementation": [
+    "preventvital/dataquality/compatibility.py"
+   ],
+   "verification": [
+    "tests/dataquality/test_phase20b_method.py::test_ldl_requires_printed_assay_on_both_results",
+    "tests/dataquality/test_phase20b_method.py::test_no_synonym_inference",
+    "tests/dataquality/test_phase20b_method.py::test_series_excludes_minority_method_and_keeps_unknowns"
+   ],
+   "status": "implemented"
+  },
+  {
+   "id": "REQ-128",
+   "source_section": "Phase 20B §freshness",
+   "requirement": "Freshness research recorded with quoted sources; no age limit is applied without an approved configuration.",
+   "implementation": [
+    "governance/phase20b_freshness_research.json",
+    "preventvital/dataquality/freshness.py"
+   ],
+   "verification": [
+    "tests/dataquality/test_phase20b_freshness.py::test_no_test_has_an_age_limit_or_approval",
+    "tests/dataquality/test_phase20b_freshness.py::test_freshness_still_never_marks_old_results_without_an_approved_config"
+   ],
+   "status": "prepared_pending_clinical_approval"
+  },
+  {
+   "id": "REQ-129",
+   "source_section": "Phase 20B §evaluation",
+   "requirement": "v1 benchmark and results preserved; v2 regression set and a fresh oracle-checked set frozen before running; results reproducible from a clean run with denominators.",
+   "implementation": [
+    "tools/evaluate_phase20b.py",
+    "tools/build_dq_independent_set.py",
+    "docs/evaluation/phase20b_results.json"
+   ],
+   "verification": [
+    "tests/dataquality/test_phase20b_evaluation.py::test_v1_case_file_and_original_results_are_preserved",
+    "tests/dataquality/test_phase20b_evaluation.py::test_reported_results_match_a_fresh_run"
+   ],
+   "status": "implemented_not_independent"
+  },
+  {
+   "id": "REQ-130",
+   "source_section": "Phase 20B §FHIR/ABDM",
+   "requirement": "FHIR prototype output validated with the official HL7 validator: zero errors against R4 core; ABDM IG results recorded and classified with a decision record; no conformance claim.",
+   "implementation": [
+    "preventvital/dataquality/fhir.py",
+    "tools/fhir_validation/run.sh",
+    "docs/standards/ABDM_INTEROPERABILITY_PREPARATION.md"
+   ],
+   "verification": [
+    "tests/dataquality/test_fhir.py::test_recorded_validator_run_has_no_core_errors_and_claims_no_abdm_conformance",
+    "tests/dataquality/test_fhir.py::test_exchange_json_writes_quantities_as_numbers_with_the_original_digits"
+   ],
+   "status": "implemented_not_conformant"
+  },
+  {
+   "id": "REQ-131",
+   "source_section": "Phase 20B §cross-module, correction, concurrency, recovery",
+   "requirement": "A conflicting result is excluded from risk, Vital Score, programme matching and trends and annotated in VITA, report summaries and programme progress; corrections are atomic, version-checked and survive backup/restore; concurrent writers and first review decisions resolve to one success and 409s, never a server error.",
+   "implementation": [
+    "preventvital/programs/service.py",
+    "preventvital/dataquality/service.py"
+   ],
+   "verification": [
+    "tests/integration/test_phase20b_cross_module.py::test_programme_matching_excludes_and_progress_annotates",
+    "tests/dataquality/test_phase20b_recovery.py::test_many_simultaneous_writers_exactly_one_correction_wins",
+    "tests/dataquality/test_phase20b_recovery.py::test_simultaneous_first_review_decisions_one_wins_without_server_error",
+    "tests/dataquality/test_phase20b_recovery.py::test_backup_restore_keeps_corrections_and_review_decisions"
+   ],
+   "status": "implemented"
   }
  ]
 }
