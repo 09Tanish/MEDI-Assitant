@@ -213,3 +213,20 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 73. No published limit was found for how old a model input may be, so age is shown and never enforced (W16).
 74. The research was done by one team without independent screening or a formal risk-of-bias rating.
 75. The heart-health panel has automated tests only. No usability study was run.
+
+## Phase 19 medical AI reliability (2026-12-22)
+
+76. Every Phase 19 question was written by the developer. The hold-out has been run and later results on it are not
+    independent (W25).
+77. The hold-out showed 2 of 28 active emergencies missed. The layers added afterwards caught 34 of 35 unseen indirect
+    descriptions, but these came from the same developer. A missed emergency remains possible (HAZ-070).
+78. The semantic emergency check is English only and needs the embedding model. Without it, indirect wording mostly gets
+    only the 112 notice. The first message after a restart waits while the model loads.
+79. Some ordinary messages get an emergency response: 2 of 35 in the last round (HAZ-071). General statements about oneself
+    get a 112 notice even when nothing is wrong.
+80. Strict Hit@4 on the frozen Phase 18 set is 93.0%, below the 96.5% target.
+81. Hindi and Telugu questions are not answered. Related English sources are offered in development only (W05).
+82. Seven frozen answers cite documents that their label list does not include. The developer read them; nobody independent
+    has (`governance/phase19_adjudication.json`).
+83. The claim checker accepted 1 of 26 unseen false claims (a dropped population) and rejected 1 of 8 true ones.
+84. Models were compared on 5,019 of 20,908 passages, not the full library.

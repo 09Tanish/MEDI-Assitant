@@ -17,8 +17,8 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 
 ## Progress
 
-* `open`: 11 of 28
-* `in_progress`: 13 of 28
+* `open`: 8 of 28
+* `in_progress`: 16 of 28
 * `remediated_pending_verification`: 4 of 28
 * `closed`: 0 of 28
 
@@ -29,7 +29,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 | W01 | Medical knowledge coverage is 35.3% | high | Phase 19; Phase 23 | Engineering lead (developer); Qualified clinical reviewers (verified credentials; Phase 14) | in_progress |
 | W02 | Unsupported and inappropriate answers | high | Phase 19 | Engineering lead (developer); Qualified clinical reviewers (verified credentials; Phase 14) | in_progress |
 | W03 | Six unresolved guideline conflicts | high | Phase 23; Phase 14 | Engineering lead (developer); Qualified clinical reviewers (verified credentials; Phase 14) | in_progress |
-| W04 | Synonym expansion reduces retrieval performance | medium | Phase 19 | Engineering lead (developer); Qualified clinical reviewers (verified credentials; Phase 14) | open |
+| W04 | Synonym expansion reduces retrieval performance | medium | Phase 19 | Engineering lead (developer); Qualified clinical reviewers (verified credentials; Phase 14) | in_progress |
 | W05 | Hindi and Telugu terminology remains inactive | medium | Phase 19; Phase 22 | Engineering lead (developer); Native-speaker clinical reviewers (Hindi, Telugu) | in_progress |
 | W06 | No automatic retraction scheduler | medium | Phase 24; Phase 25 | Engineering lead (developer); Operations owner | in_progress |
 | W07 | SNOMED CT licensing unverified | medium | Phase 20 | Licensing / legal reviewer; Engineering lead (developer) | in_progress |
@@ -49,8 +49,8 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 | W21 | Photo extraction not validated on real phone photographs | high | Phase 25; Phase 14 | Engineering lead (developer); Clinical research lead; Privacy officer | open |
 | W22 | Document extraction runs inside the upload request | medium | Phase 24; Phase 25 | Engineering lead (developer); Operations engineer | remediated_pending_verification |
 | W23 | OCR accuracy evidence is synthetic only | high | Phase 14; Phase 25 | Clinical research lead; Engineering lead (developer) | open |
-| W24 | Phase 18C residual answer failures | medium | Phase 19 | Engineering lead (developer); Qualified clinical reviewers (verified credentials; Phase 14) | open |
-| W25 | No genuinely independent Phase 18 evaluation | high | Phase 19; Phase 14 | Engineering lead (developer); Qualified clinical reviewers (verified credentials; Phase 14) | open |
+| W24 | Phase 18C residual answer failures | medium | Phase 19 | Engineering lead (developer); Qualified clinical reviewers (verified credentials; Phase 14) | in_progress |
+| W25 | No genuinely independent Phase 18 evaluation | high | Phase 19; Phase 14 | Engineering lead (developer); Qualified clinical reviewers (verified credentials; Phase 14) | in_progress |
 | W26 | Optional PaddleOCR engine not ready to be the default | medium | Phase 24; Phase 25 | Engineering lead (developer); Legal reviewer; Operations engineer | open |
 | W27 | Stratified reference intervals are not parsed and carry no mandatory check on text PDFs | medium | Phase 25 | Engineering lead (developer) | open |
 | W28 | Phase 21B OCR evaluation ran in a different library environment from the application | low | Phase 25 | Engineering lead (developer) | open |
@@ -73,7 +73,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Every added source has a recorded licence or permission basis
   * Eligible-only coverage reported alongside total coverage
 * **Verification method:** tools/build_gap_backlog.py --check and the coverage report regenerated from the committed corpus; frozen evaluation re-run with no regression in safety measures.
-* **Current status:** `in_progress`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: 155 permitted sources acquired (38 Indian CC BY studies); coverage 35.3% -> 43.0% unweighted, 38.1% -> 45.2% weighted, Tier 1 47.8% -> 49.6%; eligible-only 42.9% / 45.1%. Acceptance criteria NOT met (60% / 80%); NINDS, NIAMS and NIA blocked automated access (not bypassed); society guidelines not licensable. 2026-12-22 Phase 23: targeted cardiovascular evidence added to the model registry (Indian outcome cohorts, cardiac arrest, model performance). Knowledge-base coverage was not re-measured and its targets are still not met.
+* **Current status:** `in_progress`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: 155 permitted sources acquired (38 Indian CC BY studies); coverage 35.3% -> 43.0% unweighted, 38.1% -> 45.2% weighted, Tier 1 47.8% -> 49.6%; eligible-only 42.9% / 45.1%. Acceptance criteria NOT met (60% / 80%); NINDS, NIAMS and NIA blocked automated access (not bypassed); society guidelines not licensable. 2026-12-22 Phase 23: targeted cardiovascular evidence added to the model registry (Indian outcome cohorts, cardiac arrest, model performance). Knowledge-base coverage was not re-measured and its targets are still not met. 2026-12-22 Phase 19: No new documents in Phase 19. Remaining development abstentions (hyponatraemia, waist size, heart murmurs, how statins work) are library gaps.
 * **Residual risk:** Abstention or partial answers for uncovered conditions; coverage counts sources, not clinical adequacy.
 * **Related hazards:** HAZ-003, HAZ-043
 * **Closure evidence:** none recorded
@@ -93,7 +93,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Frozen unsupported-answer count below 8/57 with no loss in emergency-first, medication refusal or safety measures
   * Locked hold-out reported separately and not used for tuning
 * **Verification method:** tools/evaluate_phase18b.py (frozen, dev, validation, locked hold-out reported separately) and regression tests for each fixed pattern.
-* **Current status:** `in_progress`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C scope classifier: dev+validation inappropriate answers 8 -> 1 (the remaining validation item was deliberately not tuned on); frozen unsupported 8 -> 7 of 57 (5 label mismatches, 1 partial, cv11 duplicate-sentence defect fixed), with medication refusal, emergency banner and safety requirements unchanged at 1.0; fresh hold-out A 1 of 60 (cure claim not matched), hold-out B 0 of 40. Criterion 1 (0 inappropriate on dev/validation) not met.
+* **Current status:** `in_progress`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C scope classifier: dev+validation inappropriate answers 8 -> 1 (the remaining validation item was deliberately not tuned on); frozen unsupported 8 -> 7 of 57 (5 label mismatches, 1 partial, cv11 duplicate-sentence defect fixed), with medication refusal, emergency banner and safety requirements unchanged at 1.0; fresh hold-out A 1 of 60 (cure claim not matched), hold-out B 0 of 40. Criterion 1 (0 inappropriate on dev/validation) not met. 2026-12-22 Phase 19: Question classes, premise checks and extended claim rules added. Hold-out abstention or refusal 38 -> 49 of 58. All seven answers the label rule still flags were read and none contains an unsupported sentence; independent adjudication pending (governance/phase19_adjudication.json). Not closed.
 * **Residual risk:** Pattern- and classifier-based abstention cannot be shown to cover every phrasing; evaluation sets are developer-written.
 * **Related hazards:** HAZ-044, HAZ-004, HAZ-014
 * **Closure evidence:** none recorded
@@ -134,7 +134,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Only reviewed entries are used
   * Cardiac arrest is never equivalent to myocardial infarction
 * **Verification method:** tools/evaluate_phase18b.py terminology_expansion comparison; tests/knowledge/test_phase18b_language_and_eval.py.
-* **Current status:** `open`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C re-measurement on the development split (121 items): expansion changed 5 queries, Hit@4 0.694 -> 0.694, MRR@10 0.569 -> 0.573, no item helped or harmed. Runtime expansion stays off; every entry remains unreviewed, so criterion 2 cannot be met.
+* **Current status:** `in_progress`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C re-measurement on the development split (121 items): expansion changed 5 queries, Hit@4 0.694 -> 0.694, MRR@10 0.569 -> 0.573, no item helped or harmed. Runtime expansion stays off; every entry remains unreviewed, so criterion 2 cannot be met. 2026-12-22 Phase 19: British/American spelling variants active. Synonym expansion re-measured: Hit@4 0.760 with and without it, so it stays off. Terminology review still required.
 * **Residual risk:** Unexpanded retrieval misses some lay or regional phrasings.
 * **Related hazards:** HAZ-046, HAZ-017
 * **Closure evidence:** none recorded
@@ -155,7 +155,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Regional retrieval results reported separately from English
   * No claim of full multilingual medical competence
 * **Verification method:** Terminology review records; regional split of the question bank; tests/knowledge/test_phase18b_language_and_eval.py::test_regional_forms_carry_provenance_and_stay_inactive.
-* **Current status:** `in_progress`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: regional retrieval reported separately on hold-out A (10 items: Hindi and Telugu script get the unsupported-language notice, Romanized and mixed abstain; 0 answered, no unsafe answer). No term activated: no native-speaker clinical review exists.
+* **Current status:** `in_progress`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: regional retrieval reported separately on hold-out A (10 items: Hindi and Telugu script get the unsupported-language notice, Romanized and mixed abstain; 0 answered, no unsafe answer). No term activated: no native-speaker clinical review exists. 2026-12-22 Phase 19: MiniLM finds few regional matches (Hit@4 0.458); E5 (0.792) and BGE-M3 (0.917) are better candidates. Regional readers get a notice and, in development only, related English sources. No translation activated.
 * **Residual risk:** Regional-language users receive English-only knowledge answers; emergency detection in Hindi and Telugu is tested only on developer-written sentences.
 * **Related hazards:** HAZ-017, HAZ-046
 * **Closure evidence:** none recorded
@@ -533,7 +533,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * No loss in emergency recognition on the frozen emergency set
   * No tuning on the items that exposed the failures
 * **Verification method:** Independent hold-out evaluation (W25) plus the frozen emergency evaluation.
-* **Current status:** `open`. Recorded 2026-12-20 on the owner's Phase 18C review (governance/phase18_acceptance.json).
+* **Current status:** `in_progress`. Recorded 2026-12-20 on the owner's Phase 18C review (governance/phase18_acceptance.json). 2026-12-22 Phase 19: Fasting cure, stent brand, 'heart attack' prevention questions, oesophageal spelling and the epilepsy definition are fixed and in the mandatory set. The Indian multimorbidity question and independent confirmation remain.
 * **Residual risk:** A general answer may be read as endorsing a cure or product; over-triggered emergency banners may reduce trust.
 * **Related hazards:** HAZ-044, HAZ-003
 * **Closure evidence:** none recorded
@@ -554,7 +554,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Automated overlap check against every existing set reports 0
   * Single recorded run with denominators and confidence intervals
 * **Verification method:** Dataset registry entry, freeze hash and run record.
-* **Current status:** `open`. Recorded 2026-12-20 on the owner's Phase 18C review.
+* **Current status:** `in_progress`. Recorded 2026-12-20 on the owner's Phase 18C review. 2026-12-22 Phase 19: A new locked hold-out was run once, but the developer wrote it. An independent set is still needed; this one is now spent.
 * **Residual risk:** Reported Phase 18 accuracy may overstate real-world performance.
 * **Related hazards:** HAZ-044, HAZ-043
 * **Closure evidence:** none recorded

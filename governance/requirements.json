@@ -2279,6 +2279,253 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": ""
+  },
+  {
+   "id": "REQ-154",
+   "source_section": "Phase 19 AI-01",
+   "requirement": "Audit of retrieval, answering, citation and emergency behaviour reusing the Phase 18C reports.",
+   "implementation": [
+    "docs/evaluation/PHASE19_EVALUATION.md"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_holdout_is_unchanged_since_it_was_frozen"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-155",
+   "source_section": "Phase 19 AI-02",
+   "requirement": "Comparison of MiniLM, MedCPT, a PubMedBERT retrieval model, BGE-M3 and Multilingual E5 on identical data.",
+   "implementation": [
+    "tools/evaluate_phase19_retrieval.py",
+    "docs/evaluation/PHASE19_EVALUATION.md"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_title_match_is_bounded_and_prefers_the_named_topic"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "MiniLM kept. Compared on a fixed subset of 5,019 passages."
+  },
+  {
+   "id": "REQ-156",
+   "source_section": "Phase 19 AI-03",
+   "requirement": "Hybrid retrieval with bounded title matching; eligibility and medical identity preserved.",
+   "implementation": [
+    "preventvital/knowledge/retrieval.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_title_match_is_bounded_and_prefers_the_named_topic"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "96.5% frozen Hit@4 target not met (93.0%)."
+  },
+  {
+   "id": "REQ-157",
+   "source_section": "Phase 19 AI-04",
+   "requirement": "Cross-encoder reranking compared; enabled only if justified.",
+   "implementation": [
+    "docs/evaluation/PHASE19_EVALUATION.md"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_holdout_is_unchanged_since_it_was_frozen"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Not enabled."
+  },
+  {
+   "id": "REQ-158",
+   "source_section": "Phase 19 AI-05",
+   "requirement": "Question classes with emergency handling first.",
+   "implementation": [
+    "preventvital/knowledge/query_understanding.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_query_classes",
+    "tests/knowledge/test_phase19_reliability.py::test_genuine_questions_are_not_declined"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-159",
+   "source_section": "Phase 19 AI-06",
+   "requirement": "Controlled spelling variants without merging different conditions.",
+   "implementation": [
+    "preventvital/knowledge/spelling.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_british_and_american_spellings_match",
+    "tests/knowledge/test_phase19_reliability.py::test_spelling_never_merges_different_conditions"
+   ],
+   "status": "implemented_pending_terminology_review",
+   "status_note": "Synonym expansion stays off: no measured gain (W04)."
+  },
+  {
+   "id": "REQ-160",
+   "source_section": "Phase 19 AI-07",
+   "requirement": "Regional-language questions keep negation, medicines and emergencies safe; no external translation.",
+   "implementation": [
+    "preventvital/knowledge/multilingual.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_romanised_language_is_recognised_without_catching_english",
+    "tests/knowledge/test_phase19_reliability.py::test_no_source_suggestion_with_medicine_or_negation"
+   ],
+   "status": "implemented_pending_terminology_review",
+   "status_note": "English sources are offered in development only. No Hindi or Telugu medical text is active (W05)."
+  },
+  {
+   "id": "REQ-161",
+   "source_section": "Phase 19 AI-08",
+   "requirement": "Only eligible evidence is used, also for suggested sources.",
+   "implementation": [
+    "preventvital/knowledge/answer.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_regional_sources_are_never_offered_in_production"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-162",
+   "source_section": "Phase 19 AI-09",
+   "requirement": "Claim-level verification with entity, number, strength, population and causal checks.",
+   "implementation": [
+    "preventvital/knowledge/claim_checks.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_claims_are_checked_against_the_sentence",
+    "tests/knowledge/test_phase19_reliability.py::test_each_part_of_a_compound_sentence_needs_support"
+   ],
+   "status": "implemented_not_independent",
+   "status_note": "1 of 26 unseen false claims still passes; 1 of 8 true claims is rejected."
+  },
+  {
+   "id": "REQ-163",
+   "source_section": "Phase 19 AI-10",
+   "requirement": "Frozen answers flagged as unsupported investigated without changing labels.",
+   "implementation": [
+    "governance/phase19_adjudication.json"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_partial_answer_names_the_part_that_is_missing",
+    "tests/knowledge/test_phase19_reliability.py::test_only_a_defining_sentence_counts_as_a_definition"
+   ],
+   "status": "prepared_pending_external_review",
+   "status_note": "Independent adjudication not done."
+  },
+  {
+   "id": "REQ-164",
+   "source_section": "Phase 19 AI-11",
+   "requirement": "False premises, cure claims and product choices corrected or declined.",
+   "implementation": [
+    "preventvital/knowledge/query_understanding.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_cure_claim_is_declined_and_never_answered_loosely",
+    "tests/knowledge/test_phase19_reliability.py::test_causal_question_needs_a_source_sentence_about_both_things"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-165",
+   "source_section": "Phase 19 AI-12",
+   "requirement": "Emergency context separated from education without losing detections; indirect wording covered.",
+   "implementation": [
+    "preventvital/knowledge/emergency_semantic.py",
+    "chatbot/emergency_detector.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_active_emergencies_still_escalate",
+    "tests/knowledge/test_phase19_reliability.py::test_indirect_emergencies_found_by_patterns_alone",
+    "tests/knowledge/test_phase19_reliability.py::test_semantic_layer_only_adds_and_survives_a_missing_model",
+    "tests/knowledge/test_phase19_reliability.py::test_statement_about_a_person_gets_the_112_notice"
+   ],
+   "status": "implemented_pending_clinical_approval",
+   "status_note": "Example file, threshold and wording need clinical review."
+  },
+  {
+   "id": "REQ-166",
+   "source_section": "Phase 19 AI-13",
+   "requirement": "Every shown sentence is backed by its own citation, with title, version and section.",
+   "implementation": [
+    "preventvital/knowledge/answer.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_each_part_of_a_compound_sentence_needs_support"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-167",
+   "source_section": "Phase 19 AI-14",
+   "requirement": "VITA reuses authorized tools and the data-quality engine; nothing inferred or calculated.",
+   "implementation": [
+    "preventvital/vita/service.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_dose_and_personal_value_questions_are_refused"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-168",
+   "source_section": "Phase 19 AI-15",
+   "requirement": "New hold-out frozen before tuning, overlap-checked and run once.",
+   "implementation": [
+    "knowledge/evaluation/phase19/holdout_v1.json",
+    "tools/evaluate_phase19.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_holdout_is_unchanged_since_it_was_frozen"
+   ],
+   "status": "implemented_not_independent",
+   "status_note": "Developer-written (W25). Now spent."
+  },
+  {
+   "id": "REQ-169",
+   "source_section": "Phase 19 AI-16",
+   "requirement": "Latency, memory and model size measured; quotation-only answers stay the default.",
+   "implementation": [
+    "docs/evaluation/PHASE19_EVALUATION.md"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_semantic_layer_only_adds_and_survives_a_missing_model"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-170",
+   "source_section": "Phase 19 AI-17",
+   "requirement": "Limitations, abstention reasons and language notices in the existing interface.",
+   "implementation": [
+    "frontend/src/components/AnswerNotes.tsx"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_abstention_says_why_and_what_to_do"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "No usability test with people."
+  },
+  {
+   "id": "REQ-171",
+   "source_section": "Phase 19 AI-18",
+   "requirement": "Mandatory regression, hazards, weaknesses and change control updated; release gates unchanged.",
+   "implementation": [
+    "governance/hazards.json",
+    "docs/architecture/PHASE19_AI_RELIABILITY.md"
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_mandatory_set_safety_items"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
   }
  ]
 }

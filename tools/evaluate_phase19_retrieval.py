@@ -1,8 +1,7 @@
 """
 Phase 19 retrieval comparison (AI-02 to AI-04): every candidate on the same chunks, queries and labels.
 
-  PYTHONPATH=.:tools python tools/evaluate_phase19_retrieval.py --records recs.json --vectors DIR --qvectors DIR \
-      --sets p19dev,cardiac,validation,p8bdev,bankdev --out FILE
+Library functions: the callers supply the inputs (there is no command line).
 
 `recs.json` is an export of the records the production retriever uses (eligibility filter applied); the vectors are
 cached so no model is run twice. Rankings are ungated, like the frozen Phase 18 retrieval measure, and are produced by

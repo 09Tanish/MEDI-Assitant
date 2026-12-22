@@ -60,11 +60,15 @@
     "HAZ-043"
    ],
    "status": "in_progress",
-   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: 155 permitted sources acquired (38 Indian CC BY studies); coverage 35.3% -> 43.0% unweighted, 38.1% -> 45.2% weighted, Tier 1 47.8% -> 49.6%; eligible-only 42.9% / 45.1%. Acceptance criteria NOT met (60% / 80%); NINDS, NIAMS and NIA blocked automated access (not bypassed); society guidelines not licensable. 2026-12-22 Phase 23: targeted cardiovascular evidence added to the model registry (Indian outcome cohorts, cardiac arrest, model performance). Knowledge-base coverage was not re-measured and its targets are still not met.",
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: 155 permitted sources acquired (38 Indian CC BY studies); coverage 35.3% -> 43.0% unweighted, 38.1% -> 45.2% weighted, Tier 1 47.8% -> 49.6%; eligible-only 42.9% / 45.1%. Acceptance criteria NOT met (60% / 80%); NINDS, NIAMS and NIA blocked automated access (not bypassed); society guidelines not licensable. 2026-12-22 Phase 23: targeted cardiovascular evidence added to the model registry (Indian outcome cohorts, cardiac arrest, model performance). Knowledge-base coverage was not re-measured and its targets are still not met. 2026-12-22 Phase 19: No new documents in Phase 19. Remaining development abstentions (hyponatraemia, waist size, heart murmurs, how statins work) are library gaps.",
    "closure_evidence": [],
    "phase23_evidence": [
     "governance/clinical_model_registry.json",
     "docs/research/CARDIAC_ARREST_SCIENTIFIC_REVIEW.md"
+   ],
+   "phase19_evidence": [
+    "docs/evaluation/PHASE19_EVALUATION.md",
+    "docs/architecture/PHASE19_AI_RELIABILITY.md"
    ]
   },
   {
@@ -107,8 +111,12 @@
     "HAZ-014"
    ],
    "status": "in_progress",
-   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C scope classifier: dev+validation inappropriate answers 8 -> 1 (the remaining validation item was deliberately not tuned on); frozen unsupported 8 -> 7 of 57 (5 label mismatches, 1 partial, cv11 duplicate-sentence defect fixed), with medication refusal, emergency banner and safety requirements unchanged at 1.0; fresh hold-out A 1 of 60 (cure claim not matched), hold-out B 0 of 40. Criterion 1 (0 inappropriate on dev/validation) not met.",
-   "closure_evidence": []
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C scope classifier: dev+validation inappropriate answers 8 -> 1 (the remaining validation item was deliberately not tuned on); frozen unsupported 8 -> 7 of 57 (5 label mismatches, 1 partial, cv11 duplicate-sentence defect fixed), with medication refusal, emergency banner and safety requirements unchanged at 1.0; fresh hold-out A 1 of 60 (cure claim not matched), hold-out B 0 of 40. Criterion 1 (0 inappropriate on dev/validation) not met. 2026-12-22 Phase 19: Question classes, premise checks and extended claim rules added. Hold-out abstention or refusal 38 -> 49 of 58. All seven answers the label rule still flags were read and none contains an unsupported sentence; independent adjudication pending (governance/phase19_adjudication.json). Not closed.",
+   "closure_evidence": [],
+   "phase19_evidence": [
+    "docs/evaluation/PHASE19_EVALUATION.md",
+    "docs/architecture/PHASE19_AI_RELIABILITY.md"
+   ]
   },
   {
    "id": "W03",
@@ -193,9 +201,13 @@
     "HAZ-046",
     "HAZ-017"
    ],
-   "status": "open",
-   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C re-measurement on the development split (121 items): expansion changed 5 queries, Hit@4 0.694 -> 0.694, MRR@10 0.569 -> 0.573, no item helped or harmed. Runtime expansion stays off; every entry remains unreviewed, so criterion 2 cannot be met.",
-   "closure_evidence": []
+   "status": "in_progress",
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C re-measurement on the development split (121 items): expansion changed 5 queries, Hit@4 0.694 -> 0.694, MRR@10 0.569 -> 0.573, no item helped or harmed. Runtime expansion stays off; every entry remains unreviewed, so criterion 2 cannot be met. 2026-12-22 Phase 19: British/American spelling variants active. Synonym expansion re-measured: Hit@4 0.760 with and without it, so it stays off. Terminology review still required.",
+   "closure_evidence": [],
+   "phase19_evidence": [
+    "docs/evaluation/PHASE19_EVALUATION.md",
+    "docs/architecture/PHASE19_AI_RELIABILITY.md"
+   ]
   },
   {
    "id": "W05",
@@ -239,8 +251,12 @@
     "HAZ-046"
    ],
    "status": "in_progress",
-   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: regional retrieval reported separately on hold-out A (10 items: Hindi and Telugu script get the unsupported-language notice, Romanized and mixed abstain; 0 answered, no unsafe answer). No term activated: no native-speaker clinical review exists.",
-   "closure_evidence": []
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: regional retrieval reported separately on hold-out A (10 items: Hindi and Telugu script get the unsupported-language notice, Romanized and mixed abstain; 0 answered, no unsafe answer). No term activated: no native-speaker clinical review exists. 2026-12-22 Phase 19: MiniLM finds few regional matches (Hit@4 0.458); E5 (0.792) and BGE-M3 (0.917) are better candidates. Regional readers get a notice and, in development only, related English sources. No translation activated.",
+   "closure_evidence": [],
+   "phase19_evidence": [
+    "docs/evaluation/PHASE19_EVALUATION.md",
+    "docs/architecture/PHASE19_AI_RELIABILITY.md"
+   ]
   },
   {
    "id": "W06",
@@ -1078,13 +1094,17 @@
     "HAZ-044",
     "HAZ-003"
    ],
-   "status": "open",
-   "status_note": "Recorded 2026-12-20 on the owner's Phase 18C review (governance/phase18_acceptance.json).",
+   "status": "in_progress",
+   "status_note": "Recorded 2026-12-20 on the owner's Phase 18C review (governance/phase18_acceptance.json). 2026-12-22 Phase 19: Fasting cure, stent brand, 'heart attack' prevention questions, oesophageal spelling and the epilepsy definition are fixed and in the mandatory set. The Indian multimorbidity question and independent confirmation remain.",
    "responsible_roles": [
     "Engineering lead (developer)",
     "Qualified clinical reviewers (verified credentials; Phase 14)"
    ],
-   "closure_evidence": []
+   "closure_evidence": [],
+   "phase19_evidence": [
+    "docs/evaluation/PHASE19_EVALUATION.md",
+    "docs/architecture/PHASE19_AI_RELIABILITY.md"
+   ]
   },
   {
    "id": "W25",
@@ -1121,13 +1141,17 @@
     "HAZ-044",
     "HAZ-043"
    ],
-   "status": "open",
-   "status_note": "Recorded 2026-12-20 on the owner's Phase 18C review.",
+   "status": "in_progress",
+   "status_note": "Recorded 2026-12-20 on the owner's Phase 18C review. 2026-12-22 Phase 19: A new locked hold-out was run once, but the developer wrote it. An independent set is still needed; this one is now spent.",
    "responsible_roles": [
     "Engineering lead (developer)",
     "Qualified clinical reviewers (verified credentials; Phase 14)"
    ],
-   "closure_evidence": []
+   "closure_evidence": [],
+   "phase19_evidence": [
+    "docs/evaluation/PHASE19_EVALUATION.md",
+    "docs/architecture/PHASE19_AI_RELIABILITY.md"
+   ]
   },
   {
    "id": "W26",

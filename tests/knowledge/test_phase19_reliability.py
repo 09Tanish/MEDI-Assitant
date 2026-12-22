@@ -334,3 +334,10 @@ def test_guards_leave_education_alone(app):
     assert qu.classify_query("What do the 2020 hypertension guidelines say?").name == "general_education"
     assert qu.classify_query("Which insulin pump is the best on the market?").name == "product_selection"
     assert qu.classify_query("Which exercise is best for the heart?").name == "general_education"
+
+
+def test_adjudication_record_keeps_labels_and_waits_for_an_independent_reviewer():
+    rec = json.loads((ROOT / "governance" / "phase19_adjudication.json").read_text(encoding="utf-8"))
+    assert rec["labels_changed"] is False and rec["independent_adjudication"] == "pending"
+    assert len(rec["items"]) == 7
+    assert all(i["independent_reviewer"] is None and i["independent_decision"] is None for i in rec["items"])

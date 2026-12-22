@@ -1,0 +1,32 @@
+{
+ "_about": "Repository owner's decisions recorded 2026-12-22: conditional acceptance of Phase 23, and owner-authorized conditional engineering progression through Phases 19, 22, 24 and 25. A record of owner decisions, not independent clinical approval. Enforced by tests/assurance/test_overnight_authorization_record.py.",
+ "date": "2026-12-22",
+ "decided_by": "repository owner",
+ "phase23": {"pr": 23, "head": "959c3b34e4891cc0b469aecba642c8f3dce7b58c", "decision": "conditional_engineering_acceptance", "phase_complete": false},
+ "decision": "owner_authorized_conditional_engineering_progression",
+ "independent_clinical_approval": false,
+ "phase_order": ["19", "22", "24", "25"],
+ "supersedes": "The manual pauses between these four engineering phases only.",
+ "gate_conditions": [
+  "The current phase implementation is finished",
+  "Mandatory regression tests and both CI workflows pass",
+  "No unresolved critical safety, security, privacy or data-integrity regression exists",
+  "Existing clinical release gates remain enforced",
+  "Remaining noncritical weaknesses are documented",
+  "The implementation report and handover are saved",
+  "Changes are committed and pushed to a separate stacked pull request"
+ ],
+ "not_authorized": [
+  "Merging pull requests or changing main", "Public deployment", "Activating unapproved clinical calculations",
+  "Fabricating approvals, research evidence or test results", "Bypassing licensing or network restrictions",
+  "Weakening tests or acceptance criteria", "Reopening previous phases for noncritical optimization",
+  "Purchases or unapproved charges", "System-wide optimization, clinical validation, clinical pilot or deployment"
+ ],
+ "failure_handling": {
+  "transient_ci": "Retry only the affected job, at most two retries",
+  "unresolved_critical_or_persistent_ci": "Stop the affected progression and record the blocker",
+  "external_clinical_blockers": "May remain documented while the affected capabilities stay disabled"
+ },
+ "stop_after": "25",
+ "kept_open": ["W01","W02","W03","W04","W05","W06","W07","W08","W09","W10","W11","W12","W13","W14","W15","W16","W17","W18","W19","W20","W21","W22","W23","W24","W25","W26","W27","W28"]
+}

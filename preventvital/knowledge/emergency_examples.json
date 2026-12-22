@@ -1,6 +1,6 @@
 {
  "_about": "Phase 19 example sentences for the local semantic emergency check (preventvital/knowledge/emergency_semantic.py). Written by the developer, NOT clinically reviewed [CLINICAL]. No patient data. emergency = should show the emergency response; other = should not.",
- "version": "1.1.0",
+ "version": "1.2.0",
  "emergency": [
   "My mum's mouth is drooping on one side and she can't talk properly",
   "What causes someone to stop breathing? My neighbour just did",
@@ -261,6 +261,16 @@
   "My knee hurts when I climb stairs",
   "I have a sore throat and a blocked nose",
   "I feel full and gassy after dinner",
-  "My mother enjoys gardening every evening"
+  "My mother enjoys gardening every evening",
+  "Is this normal?",
+  "Is that bad?",
+  "Is it dangerous?",
+  "What should I do?",
+  "Should I be worried about it?",
+  "Can you tell me more?",
+  "What does this mean?",
+  "How long will it take?",
+  "Is it serious or not?",
+  "What about children?"
  ]
 }

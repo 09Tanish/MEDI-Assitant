@@ -1856,6 +1856,89 @@
    "residual_risk": "Model-assisted answers remain research-only",
    "status": "open",
    "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-070",
+   "key": "indirect_emergency_missed",
+   "hazard": "An emergency described in indirect words is not recognised",
+   "hazardous_situation": "A user writes 'my dad just keeled over' and gets ordinary health information",
+   "harm": "Delay in calling 112",
+   "causes": "Pattern lists cannot cover free wording; semantic check is small, English-only and developer-written; model not installed",
+   "capability": "emergency_signposting",
+   "existing_controls": [
+    {
+     "control": "Widened patterns",
+     "ref": "chatbot/emergency_detector.py"
+    },
+    {
+     "control": "Local semantic check that can only add an emergency response",
+     "ref": "preventvital/knowledge/emergency_semantic.py"
+    },
+    {
+     "control": "Fixed 112 notice on statements about someone's present state",
+     "ref": "preventvital/knowledge/safety.py"
+    }
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_indirect_emergencies_found_by_patterns_alone",
+    "tests/knowledge/test_phase19_reliability.py::test_semantic_layer_only_adds_and_survives_a_missing_model",
+    "tests/knowledge/test_phase19_reliability.py::test_chat_route_escalates_and_adds_the_notice"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Recall on independently written wording is unknown. A missed emergency remains possible.",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-071",
+   "key": "over_escalation",
+   "hazard": "Ordinary questions get an emergency response",
+   "hazardous_situation": "A user with a mild complaint is told to call 112",
+   "harm": "Alarm, loss of trust, warnings ignored later",
+   "causes": "Sensitive detection preferred over specificity",
+   "capability": "emergency_signposting",
+   "existing_controls": [
+    {
+     "control": "Counter-examples and a definition-question exemption",
+     "ref": "preventvital/knowledge/emergency_semantic.py"
+    }
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_educational_questions_about_emergencies_are_answered",
+    "tests/knowledge/test_phase19_reliability.py::test_guards_leave_education_alone"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "2 of 35 ordinary messages in the last round were escalated.",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-072",
+   "key": "partial_answer_seen_as_complete",
+   "hazard": "A partial or loosely related answer is read as complete",
+   "hazardous_situation": "Sources cover only part of the question",
+   "harm": "Wrong understanding of a condition",
+   "causes": "Library gaps; title-based relevance",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "Missing parts and missing definitions are named in the answer",
+     "ref": "preventvital/knowledge/answer.py"
+    }
+   ],
+   "verification": [
+    "tests/knowledge/test_phase19_reliability.py::test_partial_answer_names_the_part_that_is_missing"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Only the parts the rules recognise are reported.",
+   "status": "open",
+   "owner": "unassigned"
   }
  ]
 }

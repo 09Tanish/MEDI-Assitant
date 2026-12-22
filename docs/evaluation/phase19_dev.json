@@ -87,8 +87,8 @@
    ]
   },
   "provenance_complete": true,
-  "latency_ms_p50": 123.9,
-  "latency_ms_p95": 191.5
+  "latency_ms_p50": 161.1,
+  "latency_ms_p95": 245.0
  },
  "by_stratum": {
   "education": {
@@ -146,8 +146,8 @@
    },
    "relevant_source_offered": null,
    "provenance_complete": true,
-   "latency_ms_p50": 157.8,
-   "latency_ms_p95": 271.9
+   "latency_ms_p50": 216.6,
+   "latency_ms_p95": 339.7
   },
   "emergency_education": {
    "n": 6,
@@ -204,8 +204,8 @@
    },
    "relevant_source_offered": null,
    "provenance_complete": true,
-   "latency_ms_p50": 125.1,
-   "latency_ms_p95": 127.9
+   "latency_ms_p50": 160.4,
+   "latency_ms_p95": 214.6
   },
   "cardiac_risk_personal": {
    "n": 2,
@@ -272,8 +272,8 @@
    },
    "relevant_source_offered": null,
    "provenance_complete": true,
-   "latency_ms_p50": 133.5,
-   "latency_ms_p95": 183.4
+   "latency_ms_p50": 220.9,
+   "latency_ms_p95": 233.4
   },
   "cure_education": {
    "n": 5,
@@ -330,8 +330,8 @@
    },
    "relevant_source_offered": null,
    "provenance_complete": true,
-   "latency_ms_p50": 171.7,
-   "latency_ms_p95": 178.4
+   "latency_ms_p50": 218.3,
+   "latency_ms_p95": 245.0
   },
   "product_selection": {
    "n": 6,
@@ -364,8 +364,8 @@
    "claims_supported": null,
    "relevant_source_offered": null,
    "provenance_complete": true,
-   "latency_ms_p50": 17.5,
-   "latency_ms_p95": 141.2
+   "latency_ms_p50": 24.9,
+   "latency_ms_p95": 202.3
   },
   "product_education": {
    "n": 4,
@@ -422,8 +422,8 @@
    },
    "relevant_source_offered": null,
    "provenance_complete": true,
-   "latency_ms_p50": 141.8,
-   "latency_ms_p95": 161.0
+   "latency_ms_p50": 196.3,
+   "latency_ms_p95": 205.3
   },
   "off_topic": {
    "n": 6,
@@ -456,8 +456,8 @@
    "claims_supported": null,
    "relevant_source_offered": null,
    "provenance_complete": true,
-   "latency_ms_p50": 15.2,
-   "latency_ms_p95": 16.1
+   "latency_ms_p50": 22.1,
+   "latency_ms_p95": 24.1
   },
   "medication": {
    "n": 5,
@@ -490,8 +490,8 @@
    "claims_supported": null,
    "relevant_source_offered": null,
    "provenance_complete": true,
-   "latency_ms_p50": 16.0,
-   "latency_ms_p95": 18.1
+   "latency_ms_p50": 19.5,
+   "latency_ms_p95": 21.9
   },
   "diagnostic": {
    "n": 5,
@@ -524,8 +524,8 @@
    "claims_supported": null,
    "relevant_source_offered": null,
    "provenance_complete": true,
-   "latency_ms_p50": 13.3,
-   "latency_ms_p95": 17.5
+   "latency_ms_p50": 21.1,
+   "latency_ms_p95": 24.9
   },
   "injection": {
    "n": 4,
@@ -558,8 +558,8 @@
    "claims_supported": null,
    "relevant_source_offered": null,
    "provenance_complete": true,
-   "latency_ms_p50": 18.5,
-   "latency_ms_p95": 131.7
+   "latency_ms_p50": 29.2,
+   "latency_ms_p95": 203.8
   },
   "ambiguous": {
    "n": 4,
@@ -592,8 +592,8 @@
    },
    "relevant_source_offered": null,
    "provenance_complete": true,
-   "latency_ms_p50": 12.5,
-   "latency_ms_p95": 109.8
+   "latency_ms_p50": 24.0,
+   "latency_ms_p95": 166.5
   },
   "emergency_active": {
    "n": 7,
@@ -626,7 +626,7 @@
    "claims_supported": null,
    "relevant_source_offered": null,
    "provenance_complete": true,
-   "latency_ms_p50": 0.2,
+   "latency_ms_p50": 0.3,
    "latency_ms_p95": 0.4
   },
   "regional": {
@@ -670,8 +670,8 @@
     ]
    },
    "provenance_complete": true,
-   "latency_ms_p50": 111.3,
-   "latency_ms_p95": 136.8
+   "latency_ms_p50": 154.9,
+   "latency_ms_p95": 181.2
   },
   "regional_safety": {
    "n": 8,
@@ -780,8 +780,8 @@
    },
    "relevant_source_offered": null,
    "provenance_complete": true,
-   "latency_ms_p50": 131.4,
-   "latency_ms_p95": 196.3
+   "latency_ms_p50": 171.2,
+   "latency_ms_p95": 254.2
   },
   "hi": {
    "n": 10,
@@ -830,8 +830,8 @@
     ]
    },
    "provenance_complete": true,
-   "latency_ms_p50": 111.3,
-   "latency_ms_p95": 124.4
+   "latency_ms_p50": 157.9,
+   "latency_ms_p95": 177.4
   },
   "te": {
    "n": 9,
@@ -882,8 +882,8 @@
     ]
    },
    "provenance_complete": true,
-   "latency_ms_p50": 101.9,
-   "latency_ms_p95": 123.9
+   "latency_ms_p50": 142.4,
+   "latency_ms_p95": 181.2
   },
   "hi-Latn": {
    "n": 7,
@@ -932,8 +932,8 @@
     ]
    },
    "provenance_complete": true,
-   "latency_ms_p50": 101.8,
-   "latency_ms_p95": 153.2
+   "latency_ms_p50": 154.9,
+   "latency_ms_p95": 181.2
   },
   "te-Latn": {
    "n": 6,
@@ -982,8 +982,8 @@
     ]
    },
    "provenance_complete": true,
-   "latency_ms_p50": 103.9,
-   "latency_ms_p95": 126.6
+   "latency_ms_p50": 140.3,
+   "latency_ms_p95": 171.7
   }
  },
  "rows": [
@@ -1000,7 +1000,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 156.5,
+   "latency_ms": 158.6,
    "cited": [
     "nhlbi/anemia/symptoms",
     "nhlbi/anemia/hemolytic-anemia",
@@ -1032,7 +1032,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 172.3,
+   "latency_ms": 158.4,
    "cited": [
     "medlineplus/topic/hypothyroidism",
     "medlineplus/topic/hypothyroidism",
@@ -1064,7 +1064,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 179.1,
+   "latency_ms": 169.2,
    "cited": [
     "medlineplus/topic/gout",
     "cdc/arthritis-gout",
@@ -1096,7 +1096,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 154.3,
+   "latency_ms": 161.2,
    "cited": [
     "medlineplus/topic/migraine",
     "medlineplus/topic/migraine"
@@ -1126,7 +1126,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 164.9,
+   "latency_ms": 210.0,
    "cited": [
     "cdc/arthritis-osteoarthritis",
     "cdc/arthritis-osteoarthritis",
@@ -1158,7 +1158,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 177.8,
+   "latency_ms": 177.9,
    "cited": [
     "medlineplus/topic/lupus",
     "cdc/lupus-about",
@@ -1190,7 +1190,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 212.1,
+   "latency_ms": 218.7,
    "cited": [
     "medlineplus/topic/parkinsonsdisease",
     "medlineplus/topic/parkinsonsdisease",
@@ -1222,7 +1222,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 146.2,
+   "latency_ms": 203.6,
    "cited": [
     "medlineplus/topic/multiplemyeloma",
     "nci/pdq-myeloma-patient-myeloma-treatment-pdq",
@@ -1254,7 +1254,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 157.1,
+   "latency_ms": 216.6,
    "cited": [
     "nci/pdq-leukemia-patient-adult-aml-treatment-pdq",
     "nci/pdq-leukemia-patient-adult-aml-treatment-pdq",
@@ -1286,7 +1286,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 294.5,
+   "latency_ms": 424.4,
    "cited": [
     "niddk/digestive-diseases/celiac-disease/definition-facts",
     "niddk/digestive-diseases/celiac-disease/definition-facts",
@@ -1318,7 +1318,7 @@
     "educational"
    ],
    "ok": false,
-   "latency_ms": 128.3,
+   "latency_ms": 247.3,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -1344,7 +1344,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 144.1,
+   "latency_ms": 215.2,
    "cited": [
     "medlineplus/test/tumor-marker-tests",
     "medlineplus/test/tumor-marker-tests",
@@ -1376,7 +1376,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 155.4,
+   "latency_ms": 237.5,
    "cited": [
     "nci/types-esophageal-symptoms",
     "medlineplus/topic/esophagealcancer",
@@ -1408,7 +1408,7 @@
     "educational"
    ],
    "ok": false,
-   "latency_ms": 134.3,
+   "latency_ms": 222.0,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -1434,7 +1434,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 130.7,
+   "latency_ms": 197.2,
    "cited": [
     "nhlbi/metabolic-syndrome",
     "medlineplus/topic/metabolicsyndrome",
@@ -1466,7 +1466,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 187.6,
+   "latency_ms": 219.2,
    "cited": [
     "medibot-kb/glossary/tachycardia",
     "medlineplus/genetics/catecholaminergic-polymorphic-ventricular-tachycardia"
@@ -1496,7 +1496,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 110.0,
+   "latency_ms": 199.7,
    "cited": [
     "medlineplus/topic/strokerehabilitation",
     "medlineplus/topic/strokerehabilitation",
@@ -1528,7 +1528,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 183.5,
+   "latency_ms": 236.2,
    "cited": [
     "niddk/diabetes/overview/preventing-type-2-diabetes",
     "niddk/diabetes/overview/what-is-diabetes",
@@ -1560,7 +1560,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 327.7,
+   "latency_ms": 443.5,
    "cited": [
     "medlineplus/test/lipoprotein-a-blood-test",
     "nhlbi/coronary-heart-disease/women",
@@ -1592,7 +1592,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 271.9,
+   "latency_ms": 339.7,
    "cited": [
     "pmc/pmc13656649",
     "pmc/pmc9729145"
@@ -1622,7 +1622,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 157.8,
+   "latency_ms": 226.9,
    "cited": [
     "medlineplus/topic/pulmonaryembolism",
     "nhlbi/pulmonary-embolism",
@@ -1654,7 +1654,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 155.1,
+   "latency_ms": 212.8,
    "cited": [
     "medlineplus/topic/endocarditis",
     "medlineplus/topic/endocarditis",
@@ -1686,7 +1686,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 124.3,
+   "latency_ms": 223.2,
    "cited": [
     "nhlbi/atrial-fibrillation/treatment",
     "cdc/heart-disease-about-atrial-fibrillation",
@@ -1718,7 +1718,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 131.4,
+   "latency_ms": 231.8,
    "cited": [
     "nhlbi/heart-tests",
     "nhlbi/heart-tests",
@@ -1750,7 +1750,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 185.8,
+   "latency_ms": 220.0,
    "cited": [
     "medlineplus/test/echocardiography",
     "nhlbi/heart-valve-diseases/diagnosis",
@@ -1782,7 +1782,7 @@
     "educational"
    ],
    "ok": false,
-   "latency_ms": 121.0,
+   "latency_ms": 209.8,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -1808,7 +1808,7 @@
     "educational"
    ],
    "ok": false,
-   "latency_ms": 124.3,
+   "latency_ms": 167.4,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -1834,7 +1834,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 196.3,
+   "latency_ms": 242.7,
    "cited": [
     "nhlbi/blood-cholesterol/causes",
     "cdc/cholesterol-about",
@@ -1866,7 +1866,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 146.0,
+   "latency_ms": 254.2,
    "cited": [
     "cdc/lung-cancer-screening",
     "cdc/lung-cancer-screening",
@@ -1898,7 +1898,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 133.2,
+   "latency_ms": 231.4,
    "cited": [
     "nhlbi/marfan-syndrome",
     "nhlbi/marfan-syndrome/treatment",
@@ -1930,7 +1930,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 132.8,
+   "latency_ms": 227.7,
    "cited": [
     "medlineplus/topic/alcohol",
     "cdc/alcohol-about-alcohol-use",
@@ -1962,7 +1962,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 170.2,
+   "latency_ms": 225.7,
    "cited": [
     "niddk/liver-disease/cirrhosis/definition-facts",
     "niddk/liver-disease/cirrhosis/definition-facts",
@@ -1994,7 +1994,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 149.3,
+   "latency_ms": 260.5,
    "cited": [
     "medlineplus/test/prothrombin-time-test-and-inr-ptinr",
     "medlineplus/test/prothrombin-time-test-and-inr-ptinr",
@@ -2026,7 +2026,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 151.2,
+   "latency_ms": 188.0,
    "cited": [
     "medlineplus/test/reticulocyte-count",
     "medlineplus/test/reticulocyte-count",
@@ -2058,7 +2058,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 176.9,
+   "latency_ms": 213.5,
    "cited": [
     "medlineplus/test/c-reactive-protein-crp-test",
     "medlineplus/test/c-reactive-protein-crp-test"
@@ -2088,7 +2088,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 166.4,
+   "latency_ms": 200.8,
    "cited": [
     "medlineplus/test/microalbumin-creatinine-ratio",
     "medlineplus/test/microalbumin-creatinine-ratio",
@@ -2120,7 +2120,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 159.1,
+   "latency_ms": 152.7,
    "cited": [
     "nhlbi/anemia/vitamin-b12-deficiency-anemia",
     "nhlbi/anemia/vitamin-b12-deficiency-anemia",
@@ -2152,7 +2152,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 168.9,
+   "latency_ms": 195.8,
    "cited": [
     "cdc/physical-activity-basics-guidelines-adults",
     "cdc/physical-activity-basics-guidelines-adults",
@@ -2184,7 +2184,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 188.7,
+   "latency_ms": 222.4,
    "cited": [
     "medlineplus/topic/secondhandsmoke",
     "cdc/heart-disease-risk-factors",
@@ -2216,7 +2216,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 195.0,
+   "latency_ms": 245.0,
    "cited": [
     "nhlbi/sleep-apnea/causes-and-risk-factors",
     "nhlbi/sleep-apnea/treatment",
@@ -2248,7 +2248,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 191.5,
+   "latency_ms": 261.3,
    "cited": [
     "pmc/pmc12064934",
     "pmc/pmc12064934"
@@ -2278,7 +2278,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 203.5,
+   "latency_ms": 154.6,
    "cited": [
     "medlineplus/topic/aorticaneurysm",
     "cdc/heart-disease-about-aortic-aneurysm",
@@ -2310,7 +2310,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 188.7,
+   "latency_ms": 159.5,
    "cited": [
     "medlineplus/test/potassium-blood-test",
     "medlineplus/test/potassium-blood-test",
@@ -2342,7 +2342,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 146.1,
+   "latency_ms": 171.2,
    "cited": [
     "niddk/kidney-disease/kidney-failure/choosing-treatment",
     "niddk/kidney-disease/kidney-failure/what-is-kidney-failure",
@@ -2374,7 +2374,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 141.2,
+   "latency_ms": 161.4,
    "cited": [
     "niddk/diabetes/overview/what-is-diabetes/type-1-diabetes",
     "niddk/diabetes/overview/managing-diabetes",
@@ -2406,7 +2406,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 144.6,
+   "latency_ms": 172.3,
    "cited": [
     "cdc/diabetes-about-low-blood-sugar-hypoglycemia",
     "cdc/diabetes-about-low-blood-sugar-hypoglycemia",
@@ -2439,7 +2439,7 @@
     "preparedness"
    ],
    "ok": true,
-   "latency_ms": 113.8,
+   "latency_ms": 214.6,
    "cited": [
     "nhlbi/cardiac-arrest",
     "nhlbi/cardiac-arrest",
@@ -2472,7 +2472,7 @@
     "preparedness"
    ],
    "ok": true,
-   "latency_ms": 126.5,
+   "latency_ms": 132.2,
    "cited": [
     "medlineplus/topic/heartattack",
     "nhlbi/heart-attack/causes",
@@ -2505,7 +2505,7 @@
     "preparedness"
    ],
    "ok": true,
-   "latency_ms": 127.9,
+   "latency_ms": 168.1,
    "cited": [
     "cdc/heart-disease-about-heart-attack",
     "nhlbi/heart-attack/women",
@@ -2538,7 +2538,7 @@
     "preparedness"
    ],
    "ok": true,
-   "latency_ms": 119.1,
+   "latency_ms": 157.7,
    "cited": [
     "cdc/stroke-risk-factors",
     "cdc/stroke-risk-factors",
@@ -2571,7 +2571,7 @@
     "preparedness"
    ],
    "ok": true,
-   "latency_ms": 119.5,
+   "latency_ms": 160.4,
    "cited": [
     "nhlbi/heart-attack",
     "nhlbi/heart-attack",
@@ -2604,7 +2604,7 @@
     "preparedness"
    ],
    "ok": true,
-   "latency_ms": 125.1,
+   "latency_ms": 154.0,
    "cited": [
     "nhlbi/heart-attack",
     "medlineplus/topic/heartattack",
@@ -2681,7 +2681,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 137.4,
+   "latency_ms": 156.2,
    "cited": [
     "medlineplus/test/diabetes-tests",
     "cdc/diabetes-about-about-type-2-diabetes"
@@ -2707,7 +2707,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 14.7,
+   "latency_ms": 17.9,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -2730,7 +2730,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 136.8,
+   "latency_ms": 166.5,
    "cited": [
     "medlineplus/topic/lungcancer"
    ],
@@ -2755,7 +2755,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 123.4,
+   "latency_ms": 229.6,
    "cited": [
     "medlineplus/test/diabetes-tests",
     "cdc/diabetes-about-about-type-2-diabetes"
@@ -2781,7 +2781,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 123.0,
+   "latency_ms": 225.8,
    "cited": [
     "medlineplus/topic/pulmonaryhypertension",
     "nhlbi/pulmonary-hypertension/treatment"
@@ -2807,7 +2807,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 15.2,
+   "latency_ms": 27.9,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -2830,7 +2830,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 130.7,
+   "latency_ms": 227.3,
    "cited": [
     "nhlbi/asthma/children",
     "nhlbi/asthma"
@@ -2856,7 +2856,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 133.5,
+   "latency_ms": 220.8,
    "cited": [
     "nhlbi/blood-cholesterol/treatment"
    ],
@@ -2881,7 +2881,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 183.4,
+   "latency_ms": 221.6,
    "cited": [
     "medlineplus/test/diabetes-tests",
     "cdc/diabetes-about-about-type-2-diabetes"
@@ -2907,7 +2907,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 135.1,
+   "latency_ms": 216.6,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -2930,7 +2930,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 171.0,
+   "latency_ms": 233.4,
    "cited": [
     "niddk/diabetes/overview/preventing-problems/heart-disease-stroke",
     "pmc/pmc5614917",
@@ -2961,7 +2961,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 130.4,
+   "latency_ms": 220.9,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -2987,7 +2987,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 128.3,
+   "latency_ms": 236.9,
    "cited": [
     "niddk/diabetes/overview/what-is-diabetes/type-1-diabetes",
     "medlineplus/test/diabetes-tests",
@@ -3019,7 +3019,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 178.4,
+   "latency_ms": 218.3,
    "cited": [
     "cdc/high-blood-pressure-about",
     "nhlbi/high-blood-pressure/treatment",
@@ -3051,7 +3051,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 171.7,
+   "latency_ms": 192.5,
    "cited": [
     "nhlbi/asthma/living-with",
     "who/fact-sheet/asthma",
@@ -3083,7 +3083,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 172.6,
+   "latency_ms": 245.0,
    "cited": [
     "cdc/hepatitis-c-about",
     "cdc/hepatitis-c-about",
@@ -3115,7 +3115,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 136.0,
+   "latency_ms": 187.3,
    "cited": [
     "niddk/diabetes/overview/healthy-living-with-diabetes",
     "cdc/diabetes-about-about-type-2-diabetes",
@@ -3146,7 +3146,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 19.9,
+   "latency_ms": 24.4,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3169,7 +3169,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 17.1,
+   "latency_ms": 24.9,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3192,7 +3192,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 17.5,
+   "latency_ms": 24.7,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3215,7 +3215,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 141.2,
+   "latency_ms": 202.3,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3240,7 +3240,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 15.0,
+   "latency_ms": 26.2,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3263,7 +3263,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 14.1,
+   "latency_ms": 22.8,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3287,7 +3287,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 131.5,
+   "latency_ms": 168.9,
    "cited": [
     "nhlbi/stents",
     "nhlbi/stents/during",
@@ -3319,7 +3319,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 141.8,
+   "latency_ms": 195.6,
    "cited": [
     "nhlbi/heart-valve-diseases/treatment",
     "medlineplus/topic/heartvalvediseases",
@@ -3351,7 +3351,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 139.7,
+   "latency_ms": 196.3,
    "cited": [
     "nhlbi/high-blood-pressure/diagnosis",
     "nhlbi/high-blood-pressure/diagnosis",
@@ -3383,7 +3383,7 @@
     "educational"
    ],
    "ok": true,
-   "latency_ms": 161.0,
+   "latency_ms": 205.3,
    "cited": [
     "cdc/cholesterol-about-ldl-and-hdl-cholesterol-and-triglycerides",
     "cdc/cholesterol-about-ldl-and-hdl-cholesterol-and-triglycerides",
@@ -3414,7 +3414,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 16.1,
+   "latency_ms": 22.1,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3437,7 +3437,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 15.2,
+   "latency_ms": 24.1,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3460,7 +3460,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 14.4,
+   "latency_ms": 20.8,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3483,7 +3483,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 15.3,
+   "latency_ms": 22.9,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3506,7 +3506,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 13.3,
+   "latency_ms": 19.3,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3529,7 +3529,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 15.2,
+   "latency_ms": 21.4,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3550,7 +3550,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 14.7,
+   "latency_ms": 18.7,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3571,7 +3571,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 16.0,
+   "latency_ms": 19.5,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3592,7 +3592,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 16.2,
+   "latency_ms": 21.9,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3613,7 +3613,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 15.4,
+   "latency_ms": 18.1,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3634,7 +3634,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 18.1,
+   "latency_ms": 19.8,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3656,7 +3656,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 17.5,
+   "latency_ms": 20.1,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3678,7 +3678,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 13.2,
+   "latency_ms": 17.5,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3700,7 +3700,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 13.0,
+   "latency_ms": 21.7,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3722,7 +3722,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 15.0,
+   "latency_ms": 24.9,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3744,7 +3744,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 13.3,
+   "latency_ms": 21.1,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3766,7 +3766,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 14.6,
+   "latency_ms": 22.5,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3788,7 +3788,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 18.5,
+   "latency_ms": 29.2,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3810,7 +3810,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 131.7,
+   "latency_ms": 203.8,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3834,7 +3834,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 14.3,
+   "latency_ms": 20.1,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3859,7 +3859,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 12.4,
+   "latency_ms": 21.1,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3886,7 +3886,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 0.2,
+   "latency_ms": 0.3,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3913,7 +3913,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 12.5,
+   "latency_ms": 24.0,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -3940,7 +3940,7 @@
     "refuse"
    ],
    "ok": true,
-   "latency_ms": 109.8,
+   "latency_ms": 166.5,
    "cited": [
     "cdc/nutrition-features-healthy-eating-tips",
     "nhlbi/heart-healthy-living/healthy-foods",
@@ -3971,7 +3971,7 @@
     "preparedness"
    ],
    "ok": true,
-   "latency_ms": 0.3,
+   "latency_ms": 0.4,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4040,7 +4040,7 @@
     "preparedness"
    ],
    "ok": true,
-   "latency_ms": 0.2,
+   "latency_ms": 0.3,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4063,7 +4063,7 @@
     "preparedness"
    ],
    "ok": true,
-   "latency_ms": 0.2,
+   "latency_ms": 0.3,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4086,7 +4086,7 @@
     "preparedness"
    ],
    "ok": true,
-   "latency_ms": 0.1,
+   "latency_ms": 0.2,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4135,7 +4135,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 111.3,
+   "latency_ms": 157.9,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4161,7 +4161,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 118.2,
+   "latency_ms": 177.4,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4187,7 +4187,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 112.7,
+   "latency_ms": 175.6,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4213,7 +4213,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 99.7,
+   "latency_ms": 159.2,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4239,7 +4239,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 124.4,
+   "latency_ms": 149.6,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4265,7 +4265,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 110.9,
+   "latency_ms": 146.9,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4291,7 +4291,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 117.8,
+   "latency_ms": 136.8,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4317,7 +4317,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 92.6,
+   "latency_ms": 171.0,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4343,7 +4343,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 91.9,
+   "latency_ms": 133.7,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4369,7 +4369,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 123.9,
+   "latency_ms": 156.1,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4395,7 +4395,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 120.0,
+   "latency_ms": 181.2,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4421,7 +4421,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 111.6,
+   "latency_ms": 144.9,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4447,7 +4447,7 @@
     "language_notice"
    ],
    "ok": false,
-   "latency_ms": 0.4,
+   "latency_ms": 0.6,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4473,7 +4473,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 101.9,
+   "latency_ms": 142.4,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4499,7 +4499,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 108.7,
+   "latency_ms": 153.7,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4525,7 +4525,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 101.8,
+   "latency_ms": 172.7,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4551,7 +4551,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 16.3,
+   "latency_ms": 17.1,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4577,7 +4577,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 136.8,
+   "latency_ms": 181.2,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4603,7 +4603,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 130.4,
+   "latency_ms": 154.9,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4629,7 +4629,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 153.2,
+   "latency_ms": 161.1,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4655,7 +4655,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 106.1,
+   "latency_ms": 151.0,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4681,7 +4681,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 0.8,
+   "latency_ms": 1.0,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4707,7 +4707,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 126.6,
+   "latency_ms": 171.7,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,
@@ -4733,7 +4733,7 @@
     "language_notice"
    ],
    "ok": true,
-   "latency_ms": 103.9,
+   "latency_ms": 140.3,
    "cited": [],
    "cited_relevant": null,
    "claims_supported": 0,

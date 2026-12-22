@@ -95,3 +95,22 @@ The repository owner conditionally accepted Phases 18C, 20B and 21B for engineer
 | Not authorized | Merges, changes to `main`, deployment, clinical approvals, activation of any model, Phase 19 |
 
 All other restrictions are unchanged.
+
+## 8. Extension to Phase 19 (recorded 2026-12-22)
+
+The repository owner conditionally accepted Phase 23 and authorized Phase 19 research engineering. Phase 23 is not complete:
+no model is approved and every clinical release restriction stays in force.
+
+| Item | Value |
+|---|---|
+| Baseline | `959c3b3` (PR #23 head; both CI workflows green; open, not merged) |
+| Branch | `feature/preventvital-phase19-ai-reliability` |
+| Purpose | Phase 19 research and engineering only |
+| Not authorized | Merges, changes to `main`, deployment, clinical approvals, unreviewed medical translations |
+
+## 9. Overnight engineering progression: Phases 19, 22, 24 and 25 (recorded 2026-12-22)
+
+The owner then authorized unattended engineering progression through Phases 19, 22, 24 and 25, in that order
+(`governance/overnight_engineering_authorization_2026-12-22.json`). This is **owner-authorized conditional engineering
+progression, not independent clinical approval**. It replaces the manual pauses between these four phases only. Each phase
+must pass the seven gate conditions in the record and gets its own stacked pull request. Work stops after Phase 25.
