@@ -724,7 +724,7 @@ def _regional(svc, s, question: str, reason: str | None) -> dict:
         r = h.record
         if r.doc_key not in seen:
             seen.add(r.doc_key)
-            rows.append({"title": r.title, "organization": r.organization, "source_url": r.source_url,
+            rows.append({"doc_key": r.doc_key, "title": r.title, "organization": r.organization, "source_url": r.source_url,
                          "review_status": r.review_status, "language": "en"})
     return {"related_sources": rows[:3], "related_sources_note": _REGIONAL_NOTE} if rows else {}
 

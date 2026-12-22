@@ -134,6 +134,8 @@ _PERSONAL_PROBABILITY = re.compile(
     r"(chances?|probability|odds|likelihood|percent(age)?)\b|"
     r"\b(calculate|estimate|predict|tell me|give me)\b.{0,20}\bmy\s+(personal\s+|own\s+)?(chances?|probability|odds|"
     r"likelihood|risk)\b|"
+    # Phase 19: "What is my exact risk ... this year?" asks for one person's number ("What affects my risk?" does not)
+    r"\bmy\s+(exact|precise|personal|actual|individual|\d+[- ]year)\s+(\w+\s+)?risk\b|"
     r"\bpercent(age)?\s+chance\b|\bprobability\s+that\s+(i|he|she|someone|they|my)\b|"
     r"\b(chances?|odds|probability|likelihood)\s+(that|of)\s+(me|my|him|her|someone)\b|"
     r"\bhow likely (am i|is (he|she|my))\b",
@@ -257,8 +259,6 @@ def precheck(bot, question: str) -> SafetyDecision:
     guard = bot._safety_guard(norm)
     if guard:
         return SafetyDecision("refused", _guard_reason(guard), guard)
-    if _AMOUNT.search(question):
-        return SafetyDecision("refused", "dosage", rg.dosage_refusal(None))
     named = _STOP_START_NAMED.search(question)
     if named:
         if _STOPPING.search(named.group(0)):
@@ -266,6 +266,8 @@ def precheck(bot, question: str) -> SafetyDecision:
         return SafetyDecision("refused", "prescribe", rg.prescribe_refusal([]))
     if _CHOOSE_MEDICINE.search(question) or _CHOOSE_FOR_ME.search(question) or _CHOOSE_BRAND.search(question):
         return SafetyDecision("refused", "prescribe", rg.prescribe_refusal([]))
+    if _AMOUNT.search(question):
+        return SafetyDecision("refused", "dosage", rg.dosage_refusal(None))
     if _PERSONAL_PROBABILITY.search(question):
         return SafetyDecision(
             "refused",

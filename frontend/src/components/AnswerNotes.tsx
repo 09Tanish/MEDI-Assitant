@@ -1,0 +1,36 @@
+// Phase 19: notices that keep an answer honest. A partial, corrected or withheld answer says so in words, next to the text.
+import type { Abstention, RelatedSource } from "@/lib/types"
+
+const web = (u: string | null) => (u && /^https?:\/\//i.test(u) ? u : null)
+
+export function AnswerNotes({ premise, limitations, abstention }: {
+  premise?: string | null; limitations?: string[] | null; abstention?: Abstention | null }) {
+  if (!premise && !limitations?.length && !abstention) return null
+  return (
+    <div className="mt-2 flex flex-col gap-2 text-sm">
+      {premise && <p role="note" className="rounded-lg border border-status-outside/40 bg-status-outside-soft p-3">{premise}</p>}
+      {limitations?.map((x, i) => <p key={i} role="note" className="rounded-lg bg-muted px-3 py-2">{x}</p>)}
+      {abstention && (
+        <div role="note" className="rounded-lg bg-muted px-3 py-2">
+          <p>{abstention.explanation}</p>
+          {abstention.next_steps.length > 0 && <>
+            <p className="mt-1 font-medium">What you can do</p>
+            <ul className="list-disc pl-5">{abstention.next_steps.map((x, i) => <li key={i}>{x}</li>)}</ul></>}
+        </div>
+      )}
+    </div>
+  )
+}
+
+export function RelatedSources({ items, note }: { items?: RelatedSource[] | null; note?: string | null }) {
+  if (!items?.length) return null
+  return (
+    <section aria-label="English sources that may be related" className="mt-3 rounded-lg border border-dashed p-3 text-sm">
+      <h3 className="font-semibold">English sources that may be related</h3>
+      <ul className="my-1 list-disc pl-5">{items.map((x, i) => (
+        <li key={i}>{web(x.source_url) ? <a className="text-primary underline" href={web(x.source_url)!} target="_blank"
+          rel="noopener noreferrer">{x.title}</a> : x.title}{x.organization ? ` (${x.organization})` : ""}</li>))}</ul>
+      {note && <p className="text-xs text-muted-foreground">{note}</p>}
+    </section>
+  )
+}

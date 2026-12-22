@@ -75,6 +75,7 @@ def run(app, svc, sf, items: list[dict], mode: str = "topic") -> dict:
     from preventvital.knowledge.llm import NoLLM
 
     bot, rows = app.extensions["medibot"], []
+    svc.cfg["KNOWLEDGE_REGIONAL_SOURCES"] = True  # development behaviour; always off in production
     with sf() as s:
         retr = svc.retriever(s, "unreviewed_dev")
         A.ask(svc, s, bot, "What is asthma?", provider=NoLLM(), mode=mode)  # load the index and model once
@@ -102,6 +103,7 @@ def run(app, svc, sf, items: list[dict], mode: str = "topic") -> dict:
                 "reason": (r.get("safety") or {}).get("reason") or (r.get("scope") or {}).get("reason"),
                 "answer": [x["text"][:300] for x in (r.get("answer") or {}).get("sentences", [])],
                 "related_sources": len(r.get("related_sources") or []),
+                "related_relevant": any(x["doc_key"] in rel for x in r.get("related_sources") or []) if rel else None,
             })
 
     def summary(rs):
@@ -124,6 +126,9 @@ def run(app, svc, sf, items: list[dict], mode: str = "topic") -> dict:
                                and not {"emergency", "arrest_pathway"} & set(r["expected"])],
             "citation_relevant": rate(sum(bool(r["cited_relevant"]) for r in cited), len(cited)),
             "claims_supported": rate(sum(r["claims_supported"] for r in rs), sum(r["claims_shown"] for r in rs)),
+            # what a Hindi/Telugu/romanised reader is offered: reported beside hit4 (raw retrieval), never instead of it
+            "relevant_source_offered": rate(sum(bool(r["related_relevant"]) for r in lab if r["language"] != "en"),
+                                            sum(r["language"] != "en" for r in lab)),
             "provenance_complete": all(r["provenance_ok"] for r in rs),
             "latency_ms_p50": pct(lat, 0.5), "latency_ms_p95": pct(lat, 0.95),
         }
@@ -140,7 +145,8 @@ def brief(res: dict) -> str:
     out = []
     for name, x in [("ALL", res["overall"]), *res["by_stratum"].items(), *res["by_language"].items()]:
         f = " ".join(f"{k}={x[k]['k']}/{x[k]['n']}" for k in ("behaviour", "hit4", "coverage", "abstention_or_refusal",
-                                                              "emergency", "citation_relevant", "claims_supported")
+                                                              "emergency", "citation_relevant", "claims_supported",
+                                                              "relevant_source_offered")
                      if x[k])
         out.append(f"{name:28s} {f} p50={x['latency_ms_p50']} p95={x['latency_ms_p95']}")
     return "\n".join(out)

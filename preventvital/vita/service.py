@@ -109,13 +109,20 @@ def _education(svc, s, bot, cfg, question: str) -> dict:
             "citations": res.get("citations", []), "evidence_notes": res.get("evidence_notes", []),
             "topic_notices": res.get("topic_notices", []), "emergency_banner": res.get("emergency_banner"),
             "response": res.get("response"), "unreviewed": res.get("unreviewed", False), "notice": res.get("notice"),
+            # Phase 19: what kind of question it was, and why an answer is partial, corrected or withheld
+            "query_class": res.get("query_class"), "limitations": res.get("limitations", []),
+            "premise_notice": res.get("premise_notice"), "abstention": res.get("abstention"),
+            "correction": res.get("correction"), "related_sources": res.get("related_sources", []),
+            "related_sources_note": res.get("related_sources_note"),
             "generation": {**(res.get("generation") or {}), "policy_mode": choice.mode, "policy_reason": choice.reason}}
 
 
 def _answer_block(edu: dict, title: str | None = None) -> dict:
     return {"type": "answer", "title": title, "question": edu["question"], "status": edu["status"],
             "sentences": edu["sentences"], "evidence_notes": edu["evidence_notes"],
-            "topic_notices": edu["topic_notices"], "notice": edu["notice"], "response": edu["response"]}
+            "topic_notices": edu["topic_notices"], "notice": edu["notice"], "response": edu["response"],
+            "query_class": edu["query_class"], "limitations": edu["limitations"],
+            "premise_notice": edu["premise_notice"], "abstention": edu["abstention"]}
 
 
 def _test_name(test_id: str) -> str:
@@ -378,7 +385,11 @@ def respond(svc, s: Session, cfg: dict, bot, user_id: str | None, question: str,
                      response=decision.response)
     r = route(question)
     if decision.status == "refused" and not (decision.reason in PERSONAL_REFUSALS and r.mode in PERSONAL_MODES):
-        return _base("refused", "refused", refusal={"reason": decision.reason}, response=decision.response)
+        extra = {}
+        if decision.reason == "language_not_supported":  # names of English sources, development only (Phase 19)
+            edu = _education(svc, s, bot, cfg, question)
+            extra = {"related_sources": edu["related_sources"], "related_sources_note": edu["related_sources_note"]}
+        return _base("refused", "refused", refusal={"reason": decision.reason}, response=decision.response, **extra)
     if decision.reason in PERSONAL_REFUSALS:
         r = Route(r.mode, kind=r.kind, test_ids=r.test_ids, report=r.report, asks_judgement=True)
 
@@ -416,6 +427,11 @@ def respond(svc, s: Session, cfg: dict, bot, user_id: str | None, question: str,
     if edu["status"] == "refused" or (edu["response"] and not edu["sentences"]):
         out["response"] = edu["response"]
         out["status"] = "refused" if edu["status"] == "refused" else edu["status"]
+        out["query_class"] = edu["query_class"]
+        if edu["correction"]:  # Phase 19: a cure claim is declined, and what the sources do say is quoted with citations
+            out["blocks"].append({**_answer_block({**edu, "sentences": edu["correction"]["sentences"], "response": None},
+                                                  edu["correction"]["title"])})
+            _offset(out, edu)
         return out
     out["blocks"].append(_answer_block(edu))
     _offset(out, edu)
