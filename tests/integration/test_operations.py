@@ -148,7 +148,7 @@ def test_backup_verify_and_isolated_restore_round_trip(app, api, tmp_path, backu
     assert b"Sunrise" not in raw and b"%PDF" not in raw and b"example.test" not in raw   # encrypted bundle
     v = backup.verify_backup(str(bundle))
     assert v["status"] == "ok" and v["files"] == 3   # two report files and the store marker
-    assert v["revision"] == "0017"
+    assert v["revision"] == "0018"
 
     # restore into a NEW database and directory, proving the data keys still decrypt everything
     from preventvital import _data_keys
@@ -222,7 +222,7 @@ def test_postgresql_backup_rehearsal(tmp_path, backup_key, monkeypatch):
         migrate.upgrade(src)
         out = backup.rehearse(src, None, str(tmp_path / "b"))
         assert out["verify"]["status"] == "ok" and out["restore"]["status"] == "ok", out
-        assert out["restore"]["revision"] == "0017"
+        assert out["restore"]["revision"] == "0018"
     finally:
         with admin.connect() as conn:
             conn.execute(text(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)'))

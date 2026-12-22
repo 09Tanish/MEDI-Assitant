@@ -1,0 +1,578 @@
+{
+ "_about": "Clinical model registry (Phase 23, CR-13). Version-controlled description of every researched cardiovascular model. Approval for personal use is never set here: it can only come from a clinician review in the cardio_model_approvals governance table (clinical.governance.Registry), and is then checked against the entry hash below. preventvital/cardio/registry.py validates this file.",
+ "registry_version": "1.0.0",
+ "date": "2026-12-22",
+ "prohibited_outcomes": [
+  "sudden cardiac arrest",
+  "sudden cardiac death",
+  "cardiac arrest timing"
+ ],
+ "prohibited_outcomes_rule": "No general-population model may predict cardiac arrest or sudden death; disease-specific specialist tools are recorded as not_permitted_general_population and never used for personal output.",
+ "models": [
+  {
+   "approval": {
+    "status": "not_approved",
+    "record": null
+   },
+   "effective_date": null,
+   "retirement_date": null,
+   "personal_use_permitted": false,
+   "model_id": "pce_2013",
+   "version": "2013",
+   "name": "ACC/AHA Pooled Cohort Equations",
+   "category": "risk_prediction",
+   "predicted_outcome": "First hard ASCVD event (nonfatal MI, CHD death, fatal or nonfatal stroke)",
+   "horizon_years": 10,
+   "development_population": "US cohorts (ARIC, CHS, CARDIA, Framingham original and offspring); non-Hispanic White and African American adults 40-79 without ASCVD",
+   "validation_evidence": [
+    {
+     "population": "Internal and external US cohorts in the derivation report",
+     "source": "PMID 24239921"
+    },
+    {
+     "population": "South Asian members of Kaiser Permanente Northern California, age 30-70, n=1,835",
+     "finding": "Risk underestimated in low-risk groups (predicted 1.8% vs observed 4.9%, whole cohort)",
+     "source": "PMID 36564709 (PMC9789536, CC BY)"
+    }
+   ],
+   "indian_applicability": "Not established. No validation in Indian cohorts found. Evidence of underestimation in US South Asians. The source allows the White equations for other populations only as expert opinion (Grade E).",
+   "required_inputs": [
+    "age",
+    "sex",
+    "race_group (stated, never inferred)",
+    "total_cholesterol_mg_dl",
+    "hdl_mg_dl",
+    "sbp_mmhg",
+    "bp_treated",
+    "current_smoker",
+    "diabetes"
+   ],
+   "eligibility": {
+    "age_min": 40,
+    "age_max": 79,
+    "exclusions": [
+     "known ASCVD"
+    ],
+    "population": "non-Hispanic White or African American; others only by clinical decision"
+   },
+   "equation_provenance": "preventvital/cardio/coefficients.json#pce_2013 (Goff 2014 Table A, PMC4700825)",
+   "licence": {
+    "status": "coefficients_published_reproduced_as_facts",
+    "review": "[LEGAL] permission review outstanding"
+   },
+   "implementation_status": "implemented",
+   "reference_verification": "verified_against_published_example",
+   "eligibility_verified": true,
+   "limitations": [
+    "US-derived; not calibrated for India",
+    "Overestimation reported in some contemporary US cohorts",
+    "Race-based equations",
+    "Published example uses rounded logarithms (exact computation 5.4% vs published 5.3% for White men)"
+   ]
+  },
+  {
+   "approval": {
+    "status": "not_approved",
+    "record": null
+   },
+   "effective_date": null,
+   "retirement_date": null,
+   "personal_use_permitted": false,
+   "model_id": "framingham_bmi_2008",
+   "version": "2008",
+   "name": "Framingham general CVD, office-based (BMI) model",
+   "category": "risk_prediction",
+   "predicted_outcome": "General cardiovascular disease (definition per D'Agostino 2008, not verified from the primary source)",
+   "horizon_years": 10,
+   "development_population": "Framingham Heart Study (US), predominantly White",
+   "validation_evidence": [
+    {
+     "population": "Urban India (CARRS, ICMR) - recalibration only, no outcomes",
+     "source": "PMID 32518840"
+    },
+    {
+     "population": "Rural Andhra Pradesh, lab vs non-lab agreement only",
+     "source": "PMID 39660447"
+    }
+   ],
+   "indian_applicability": "Not validated against outcomes in India. Published recalibrations differ materially from each other.",
+   "required_inputs": [
+    "age",
+    "sex",
+    "bmi",
+    "sbp_mmhg",
+    "bp_treated",
+    "current_smoker",
+    "diabetes"
+   ],
+   "eligibility": {
+    "age_min": null,
+    "age_max": null,
+    "exclusions": [
+     "known CVD"
+    ],
+    "note": "Age range not verifiable from an accessible primary source"
+   },
+   "equation_provenance": "preventvital/cardio/coefficients.json#framingham_bmi_2008 (reprinted in Mansoori 2019 Table 1, CC BY)",
+   "licence": {
+    "status": "cc_by_secondary_source",
+    "review": "Primary 2008 article not accessible"
+   },
+   "implementation_status": "implemented",
+   "reference_verification": "partial_secondary_source_arithmetic_only",
+   "eligibility_verified": false,
+   "limitations": [
+    "Coefficients verified only against a secondary source",
+    "Age eligibility unverified",
+    "US-derived"
+   ]
+  },
+  {
+   "approval": {
+    "status": "not_approved",
+    "record": null
+   },
+   "effective_date": null,
+   "retirement_date": null,
+   "personal_use_permitted": false,
+   "model_id": "framingham_bmi_2008_india_carrs",
+   "version": "2019",
+   "name": "Framingham BMI model recalibrated with CARRS means and WHO 2012 India survival",
+   "category": "risk_prediction",
+   "predicted_outcome": "10-year CVD (as Framingham BMI model)",
+   "horizon_years": 10,
+   "development_population": "Recalibration: CARRS Delhi and Chennai risk-factor means; survival from WHO 2012 India CVD mortality with an assumed 2:1 non-fatal:fatal ratio",
+   "validation_evidence": [
+    {
+     "population": "None with outcomes",
+     "finding": "Authors could not check improvement because of lack of events",
+     "source": "PMID 32518840"
+    }
+   ],
+   "indian_applicability": "India-specific recalibration, but unvalidated; differs from the ICMR recalibration; a reference-score discrepancy exists in the source.",
+   "required_inputs": [
+    "age",
+    "sex",
+    "bmi",
+    "sbp_mmhg",
+    "bp_treated",
+    "current_smoker",
+    "diabetes"
+   ],
+   "eligibility": {
+    "age_min": null,
+    "age_max": null,
+    "exclusions": [
+     "known CVD"
+    ]
+   },
+   "equation_provenance": "coefficients.json#framingham_bmi_2008.reference_sets.india_carrs_who2012",
+   "licence": {
+    "status": "cc_by"
+   },
+   "implementation_status": "implemented",
+   "reference_verification": "partial_source_discrepancy_recorded",
+   "eligibility_verified": false,
+   "limitations": [
+    "No outcome validation",
+    "Table 3 and Table 4 reference scores disagree"
+   ]
+  },
+  {
+   "approval": {
+    "status": "not_approved",
+    "record": null
+   },
+   "effective_date": null,
+   "retirement_date": null,
+   "personal_use_permitted": false,
+   "model_id": "framingham_bmi_2008_india_icmr",
+   "version": "2019",
+   "name": "Framingham BMI model recalibrated with ICMR means and WHO 2012 India survival",
+   "category": "risk_prediction",
+   "predicted_outcome": "10-year CVD (as Framingham BMI model)",
+   "horizon_years": 10,
+   "development_population": "Recalibration: ICMR urban survey risk-factor means; WHO 2012 India survival",
+   "validation_evidence": [
+    {
+     "population": "None with outcomes",
+     "source": "PMID 32518840"
+    }
+   ],
+   "indian_applicability": "India-specific recalibration, unvalidated.",
+   "required_inputs": [
+    "age",
+    "sex",
+    "bmi",
+    "sbp_mmhg",
+    "bp_treated",
+    "current_smoker",
+    "diabetes"
+   ],
+   "eligibility": {
+    "age_min": null,
+    "age_max": null,
+    "exclusions": [
+     "known CVD"
+    ]
+   },
+   "equation_provenance": "coefficients.json#framingham_bmi_2008.reference_sets.india_icmr_who2012",
+   "licence": {
+    "status": "cc_by"
+   },
+   "implementation_status": "implemented",
+   "reference_verification": "partial_secondary_source_arithmetic_only",
+   "eligibility_verified": false,
+   "limitations": [
+    "No outcome validation"
+   ]
+  },
+  {
+   "approval": {
+    "status": "not_approved",
+    "record": null
+   },
+   "effective_date": null,
+   "retirement_date": null,
+   "personal_use_permitted": false,
+   "model_id": "who_cvd_2019",
+   "version": "2019",
+   "name": "WHO CVD risk charts (lab and non-lab), South Asia recalibration",
+   "category": "risk_prediction",
+   "predicted_outcome": "Fatal or non-fatal MI, CHD death or stroke",
+   "horizon_years": 10,
+   "development_population": "Emerging Risk Factors Collaboration (85 cohorts); recalibrated to 21 GBD regions using age-sex incidence and risk-factor means",
+   "validation_evidence": [
+    {
+     "population": "Sri Lanka (WHO/ISH 2007 SEAR-B charts, older version), n=2,517",
+     "finding": "Agreement in males; in females only low-risk group",
+     "source": "PMID 34097699"
+    },
+    {
+     "population": "Rural India agreement lab vs non-lab",
+     "source": "PMID 39660447"
+    }
+   ],
+   "indian_applicability": "Only model with an explicit South Asia recalibration; no outcome validation of the 2019 charts in Indian cohorts found.",
+   "required_inputs": [
+    "age",
+    "sex",
+    "current_smoker",
+    "sbp_mmhg",
+    "diabetes",
+    "total_cholesterol_mmol_l (lab)",
+    "bmi (non-lab)"
+   ],
+   "eligibility": {
+    "age_min": 40,
+    "age_max": 80,
+    "exclusions": [
+     "known CVD"
+    ]
+   },
+   "equation_provenance": "Main text gives HRs to 2 decimals and baseline survival only; regional recalibration parameters are in Supplementary appendix 1, which could not be retrieved (PMC reCAPTCHA; Europe PMC refused).",
+   "licence": {
+    "status": "cc_by",
+    "chart_pdf": "WHO copyright, blocked"
+   },
+   "implementation_status": "blocked_source_unavailable",
+   "reference_verification": "not_possible",
+   "eligibility_verified": true,
+   "limitations": [
+    "Exact South Asia model cannot be reproduced from accessible material",
+    "An unrecalibrated model from rounded HRs would not be the WHO model and is not built"
+   ]
+  },
+  {
+   "approval": {
+    "status": "not_approved",
+    "record": null
+   },
+   "effective_date": null,
+   "retirement_date": null,
+   "personal_use_permitted": false,
+   "model_id": "prevent_2024",
+   "version": "2024 (corrections 2024, 2026)",
+   "name": "AHA PREVENT equations",
+   "category": "risk_prediction",
+   "predicted_outcome": "Total CVD, ASCVD and heart failure",
+   "horizon_years": [
+    10,
+    30
+   ],
+   "development_population": "US cohorts and EHR data, ~6.6 million adults 30-79",
+   "validation_evidence": [
+    {
+     "population": "US external validation in the derivation paper",
+     "source": "PMID 37947085"
+    }
+   ],
+   "indian_applicability": "Not validated in India.",
+   "required_inputs": [
+    "age",
+    "sex",
+    "total and HDL cholesterol",
+    "sbp",
+    "bp_treated",
+    "diabetes",
+    "smoking",
+    "eGFR",
+    "statin use",
+    "optional: UACR, HbA1c, SDI"
+   ],
+   "eligibility": {
+    "age_min": 30,
+    "age_max": 79,
+    "exclusions": [
+     "known CVD"
+    ]
+   },
+   "equation_provenance": "Coefficients are in supplementary tables (xlsx) of PMC10910659, not open access in Europe PMC and blocked on PMC; corrections PMID 38466792 and 42872321 not accessible.",
+   "licence": {
+    "status": "unverified"
+   },
+   "implementation_status": "blocked_source_unavailable",
+   "reference_verification": "not_possible",
+   "eligibility_verified": false,
+   "limitations": [
+    "Two published corrections; any implementation must track them",
+    "US-derived"
+   ]
+  },
+  {
+   "approval": {
+    "status": "not_approved",
+    "record": null
+   },
+   "effective_date": null,
+   "retirement_date": null,
+   "personal_use_permitted": false,
+   "model_id": "score2_2021",
+   "version": "2021",
+   "name": "SCORE2",
+   "category": "risk_prediction",
+   "predicted_outcome": "Fatal and non-fatal CVD",
+   "horizon_years": 10,
+   "development_population": "45 European cohorts; recalibrated to four European risk regions",
+   "validation_evidence": [],
+   "indian_applicability": "No Indian or South Asian region.",
+   "required_inputs": [
+    "age",
+    "sex",
+    "smoking",
+    "sbp",
+    "total cholesterol",
+    "HDL"
+   ],
+   "eligibility": {
+    "age_min": 40,
+    "age_max": 69
+   },
+   "equation_provenance": "Coefficients in supplement of PMC8248998; full text not retrievable (not OA).",
+   "licence": {
+    "status": "unverified"
+   },
+   "implementation_status": "blocked_source_unavailable",
+   "reference_verification": "not_possible",
+   "eligibility_verified": false,
+   "limitations": [
+    "European calibration only"
+   ]
+  },
+  {
+   "approval": {
+    "status": "not_approved",
+    "record": null
+   },
+   "effective_date": null,
+   "retirement_date": null,
+   "personal_use_permitted": false,
+   "model_id": "score2_op_2021",
+   "version": "2021",
+   "name": "SCORE2-OP",
+   "category": "risk_prediction",
+   "predicted_outcome": "Fatal and non-fatal CVD",
+   "horizon_years": [
+    5,
+    10
+   ],
+   "development_population": "Older Europeans (age >=70)",
+   "validation_evidence": [],
+   "indian_applicability": "No Indian or South Asian region.",
+   "required_inputs": [
+    "age",
+    "sex",
+    "smoking",
+    "sbp",
+    "total cholesterol",
+    "HDL",
+    "diabetes"
+   ],
+   "eligibility": {
+    "age_min": 70,
+    "age_max": null
+   },
+   "equation_provenance": "Supplement of PMC8248997, not retrievable.",
+   "licence": {
+    "status": "unverified"
+   },
+   "implementation_status": "blocked_source_unavailable",
+   "reference_verification": "not_possible",
+   "eligibility_verified": false,
+   "limitations": [
+    "European calibration only"
+   ]
+  },
+  {
+   "approval": {
+    "status": "not_approved",
+    "record": null
+   },
+   "effective_date": null,
+   "retirement_date": null,
+   "personal_use_permitted": false,
+   "model_id": "qrisk3_2017",
+   "version": "2017",
+   "name": "QRISK3",
+   "category": "risk_prediction",
+   "predicted_outcome": "CVD (CHD, stroke, TIA)",
+   "horizon_years": 10,
+   "development_population": "UK primary care (QResearch), includes British Indian, Pakistani and Bangladeshi ethnicity terms",
+   "validation_evidence": [],
+   "indian_applicability": "UK South Asian ethnicity terms; not validated in India; needs UK Townsend deprivation score.",
+   "required_inputs": [
+    "~20 inputs incl. ethnicity, Townsend score, conditions and medicines"
+   ],
+   "eligibility": {
+    "age_min": 25,
+    "age_max": 84
+   },
+   "equation_provenance": "Source code published by its authors under LGPL at qrisk.org; host not reachable from this environment.",
+   "licence": {
+    "status": "lgpl_with_trademark_conditions",
+    "review": "[LEGAL]"
+   },
+   "implementation_status": "blocked_source_unavailable",
+   "reference_verification": "not_possible",
+   "eligibility_verified": false,
+   "limitations": [
+    "UK deprivation input has no Indian equivalent"
+   ]
+  },
+  {
+   "approval": {
+    "status": "not_approved",
+    "record": null
+   },
+   "effective_date": null,
+   "retirement_date": null,
+   "personal_use_permitted": false,
+   "model_id": "interheart_modifiable_risk_score",
+   "version": "2011",
+   "name": "INTERHEART modifiable risk score",
+   "category": "research_only",
+   "predicted_outcome": "Odds of acute MI in a case-control design (not an absolute risk)",
+   "horizon_years": null,
+   "development_population": "INTERHEART case-control study, 52 countries including South Asia",
+   "validation_evidence": [],
+   "indian_applicability": "Includes South Asian participants; case-control odds cannot give absolute risk.",
+   "required_inputs": [],
+   "eligibility": {},
+   "equation_provenance": "Not acquired.",
+   "licence": {
+    "status": "unverified"
+   },
+   "implementation_status": "not_implemented_research_context_only",
+   "reference_verification": "not_applicable",
+   "eligibility_verified": false,
+   "limitations": [
+    "Not an absolute-risk model"
+   ]
+  },
+  {
+   "approval": {
+    "status": "not_approved",
+    "record": null
+   },
+   "effective_date": null,
+   "retirement_date": null,
+   "personal_use_permitted": false,
+   "model_id": "le8_2022",
+   "version": "le8-2022-adult-1",
+   "name": "AHA Life's Essential 8 (adult)",
+   "category": "health_construct",
+   "predicted_outcome": null,
+   "horizon_years": null,
+   "development_population": "AHA presidential advisory; metric cut-points from US guidelines and data",
+   "validation_evidence": [
+    {
+     "population": "US cohorts (associations of higher LE8 with lower CVD)",
+     "source": "PMID 35766027 and follow-on cohorts"
+    }
+   ],
+   "indian_applicability": "Not validated in India; Asian BMI alternative scale described by the source; diet questionnaire (MEPA) not adapted to Indian diets.",
+   "required_inputs": [
+    "MEPA diet score",
+    "activity minutes/week",
+    "nicotine status + household exposure",
+    "sleep hours",
+    "BMI",
+    "non-HDL + treatment",
+    "glucose/HbA1c + diabetes",
+    "BP + treatment"
+   ],
+   "eligibility": {
+    "age_min": 20,
+    "age_max": null,
+    "note": "Adult scoring; children use separate tables not implemented"
+   },
+   "equation_provenance": "preventvital/cardio/le8.py (Table 1 of PMC10503546)",
+   "licence": {
+    "status": "aha_copyright_metric_tables_reproduced_as_facts",
+    "review": "[LEGAL]"
+   },
+   "implementation_status": "implemented",
+   "reference_verification": "verified_against_published_point_tables",
+   "eligibility_verified": true,
+   "limitations": [
+    "Health construct, not risk prediction",
+    "Composite needs all 8 metrics",
+    "Underweight BMI requires clinician judgement"
+   ]
+  },
+  {
+   "approval": {
+    "status": "not_approved",
+    "record": null
+   },
+   "effective_date": null,
+   "retirement_date": null,
+   "personal_use_permitted": false,
+   "model_id": "hcm_risk_scd",
+   "version": "2014",
+   "name": "HCM Risk-SCD",
+   "category": "specialist_disease_specific",
+   "predicted_outcome": "Sudden cardiac death in diagnosed hypertrophic cardiomyopathy",
+   "horizon_years": 5,
+   "development_population": "Patients with diagnosed HCM in European centres",
+   "validation_evidence": [],
+   "indian_applicability": "Specialist tool; not for the general population.",
+   "required_inputs": [
+    "echocardiographic and clinical HCM measures"
+   ],
+   "eligibility": {
+    "population": "diagnosed HCM only"
+   },
+   "equation_provenance": "Not acquired.",
+   "licence": {
+    "status": "unverified"
+   },
+   "implementation_status": "not_permitted_general_population",
+   "reference_verification": "not_applicable",
+   "eligibility_verified": false,
+   "limitations": [
+    "Specialist use only; never offered to the public"
+   ]
+  }
+ ]
+}
