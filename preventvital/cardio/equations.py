@@ -45,8 +45,8 @@ def coefficients_sha256() -> str:
 class Result:
     model_id: str
     risk: float               # proportion in [0, 1], full precision
-    linear_predictor: float   # sum of coefficient x term
-    reference: dict           # mean / baseline survival actually used
+    linear_predictor: float | None   # sum of coefficient x term (None for year-by-year hazard models)
+    reference: dict | str     # mean / baseline survival or country parameters actually used
     terms: dict               # every term value, for reproduction
     coefficients_sha256: str
 

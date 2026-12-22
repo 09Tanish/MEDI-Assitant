@@ -50,10 +50,12 @@ def test_blocked_models_and_their_reasons_are_recorded():
         assert "blocked_source_unavailable" in registry.personal_use_blockers(ms[mid])
 
 
-def test_no_model_claims_indian_validation():
+def test_indian_applicability_is_stated_and_never_claims_calibration():
     for m in registry.models().values():
-        txt = m["indian_applicability"].lower()
-        assert "validated in india" not in txt or "not validated" in txt or "unvalidated" in txt
+        assert len(m["indian_applicability"]) > 30 or m["category"] != "risk_prediction", m["model_id"]
+        assert "calibrated for india" not in m["indian_applicability"].lower().replace("not calibrated for india", "")
+    who = registry.models()["who_cvd_2019"]
+    assert any("38149975" in e["source"] and "UNDERESTIMATED" in e["finding"] for e in who["validation_evidence"])
 
 
 def test_entry_hash_changes_with_content():

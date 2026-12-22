@@ -21,7 +21,7 @@ REQUIRED = ("model_id", "version", "name", "category", "predicted_outcome", "hor
             "licence", "implementation_status", "reference_verification", "eligibility_verified", "approval",
             "limitations", "effective_date", "retirement_date", "personal_use_permitted")
 CALCULATORS = {"pce_2013", "framingham_bmi_2008", "framingham_bmi_2008_india_carrs",
-               "framingham_bmi_2008_india_icmr", "le8_2022"}
+               "framingham_bmi_2008_india_icmr", "le8_2022", "globorisk_lab_india", "globorisk_office_india"}
 
 
 class RegistryError(ValueError):
@@ -83,6 +83,16 @@ def models() -> dict[str, dict]:
 def entry_sha256(model_id: str) -> str:
     m = models()[model_id]
     return hashlib.sha256(json.dumps(m, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def parameters_sha256(model_id: str) -> str:
+    """Hash of the file that holds a model's parameters (an approval names it, so any edit invalidates it)."""
+    from . import equations, globorisk
+    if model_id.startswith("globorisk_"):
+        return globorisk.parameters_sha256()
+    if model_id == "le8_2022":
+        return hashlib.sha256((Path(__file__).with_name("le8.py")).read_bytes()).hexdigest()
+    return equations.coefficients_sha256()
 
 
 def personal_use_blockers(m: dict) -> list[str]:

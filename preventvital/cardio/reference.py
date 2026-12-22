@@ -5,10 +5,12 @@ is valid for a person or a population.
 """
 from __future__ import annotations
 
+import json
 import math
+from pathlib import Path
 
 from . import equations as E
-from . import le8
+from . import globorisk, le8
 
 def _case(name, expected, got, tol, kind="match"):
     return {"case": name, "expected": expected, "got": got, "tolerance": tol, "kind": kind,
@@ -38,6 +40,18 @@ def run_all() -> list[dict]:
         got = (c["ln_age"] * lage + c["ln_bmi"] * lbmi + c["ln_sbp_untreated"] * lsu * pu
                + c["ln_sbp_treated"] * lst * pt + c["smoker"] * smk + c["diabetes"] * dm)
         out.append(_case(f"framingham_bmi_2008 {sex}: Mansoori Table 4 CARRS reference sum", pub, round(got, 5), 0.002))
+    # Globorisk: output printed in the authors' package documentation (laboratory version).
+    rows_path = Path(__file__).resolve().parents[2] / "tests" / "cardio" / "globorisk_reference_rows.json"
+    if rows_path.exists():   # reference rows for other countries are test data, not shipped in the package
+        rows = json.loads(rows_path.read_text())["rows"]
+        people = [dict(female=1, age=52, sbp=140, tc=4.5, diabetes=1, smoker=0),
+                  dict(female=0, age=60, sbp=160, tc=5, diabetes=1, smoker=1),
+                  dict(female=0, age=65, sbp=170, tc=5, diabetes=1, smoker=1)]
+        for row, person, pub in zip(rows, people, (0.3559493, 0.6000554, 0.2284217), strict=True):
+            got = globorisk.ten_year_risk(version="lab", coef=globorisk.parameters()["coefficients"]["lab"],
+                                          means=row["means"], rates=row["rates"], **person)
+            out.append(_case(f"globorisk lab {row['iso']} {row['year']}: package documentation output", pub,
+                             round(got, 7), 1.5e-7))
     # LE8 band edges straight from Table 1.
     edges = [(le8.physical_activity(150), 100), (le8.physical_activity(149), 90), (le8.physical_activity(0), 0),
              (le8.sleep(7), 100), (le8.sleep(9), 90), (le8.sleep(10), 40), (le8.sleep(3.9), 0),

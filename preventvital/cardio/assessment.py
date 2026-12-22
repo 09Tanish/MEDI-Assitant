@@ -25,7 +25,7 @@ from sqlalchemy.orm import Session
 
 from ..consent import service as consent
 from ..core.db import utcnow
-from . import equations, registry, service
+from . import equations, globorisk, registry, service
 
 ASSESSMENT_VERSION = "cardio-assessment-1.0.0"
 STATES = ("model_unavailable", "not_a_personal_model", "unapproved_methodology", "not_applicable",
@@ -41,12 +41,19 @@ STATE_TEXT = {
     "estimate_available": "An estimate is available from an approved model.",
 }
 # Model input -> how it is read. Units are each model's own source units.
+HISTORY = "cardiovascular_history"   # every risk model excludes people with known CVD: unanswered is missing, not "no"
 MODEL_INPUTS = {
+    "globorisk_office_india": ("age", "sex", "sbp_mmhg", "bmi", "current_smoker", HISTORY),
+    "globorisk_lab_india": ("age", "sex", "sbp_mmhg", "total_cholesterol_mmol_l", "current_smoker", "diabetes",
+                            HISTORY),
     "pce_2013": ("age", "sex", "race_group", "total_cholesterol_mg_dl", "hdl_mg_dl", "sbp_mmhg", "bp_treated",
-                 "current_smoker", "diabetes"),
-    "framingham_bmi_2008": ("age", "sex", "bmi", "sbp_mmhg", "bp_treated", "current_smoker", "diabetes"),
-    "framingham_bmi_2008_india_carrs": ("age", "sex", "bmi", "sbp_mmhg", "bp_treated", "current_smoker", "diabetes"),
-    "framingham_bmi_2008_india_icmr": ("age", "sex", "bmi", "sbp_mmhg", "bp_treated", "current_smoker", "diabetes"),
+                 "current_smoker", "diabetes", HISTORY),
+    "framingham_bmi_2008": ("age", "sex", "bmi", "sbp_mmhg", "bp_treated", "current_smoker", "diabetes",
+                            HISTORY),
+    "framingham_bmi_2008_india_carrs": ("age", "sex", "bmi", "sbp_mmhg", "bp_treated", "current_smoker", "diabetes",
+                            HISTORY),
+    "framingham_bmi_2008_india_icmr": ("age", "sex", "bmi", "sbp_mmhg", "bp_treated", "current_smoker", "diabetes",
+                            HISTORY),
 }
 NOT_RECORDED_BY_DESIGN = {
     "race_group": "PreventVital does not record race or ethnicity and never infers it.",
@@ -77,6 +84,16 @@ def _lab(s: Session, user_id: str, test_id: str, unit: str) -> dict:
             "source_kind": "laboratory_report_confirmed_by_user", "observation_id": r.get("observation_id")}
 
 
+def _number(item: dict) -> dict:
+    """Health records store exact decimal text; the equations need a number. The stored value is not changed."""
+    if item.get("status") != "available":
+        return item
+    try:
+        return {**item, "value": float(item["value"])}
+    except (TypeError, ValueError):
+        return {"status": "not_usable", "reasons": ["non_numeric_value"]}
+
+
 def collect_inputs(s: Session, user_id: str) -> dict:
     """Every model input the user has recorded, each with status and provenance. Nothing is filled or inferred."""
     from ..health import integration as hi
@@ -96,30 +113,43 @@ def collect_inputs(s: Session, user_id: str) -> dict:
             "status": "missing"}
 
     out["age"], out["sex"] = prof_item("age"), prof_item("sex")
+    if out["sex"].get("value") == "prefer_not_to_say":
+        out["sex"] = {"status": "declined"}
+    elif out["sex"].get("value") not in (None, "male", "female"):   # the published equations have no other category
+        out["sex"] = {"status": "not_usable", "reasons": ["no_published_equation_for_recorded_sex"],
+                      "source_kind": "self_reported"}
     if tracking:
-        out["sbp_mmhg"] = hi._vital(s, user_id, "blood_pressure", "systolic", "mmHg", now)
-        out["bmi"] = hi._bmi(s, user_id, now)
+        out["sbp_mmhg"] = _number(hi._vital(s, user_id, "blood_pressure", "systolic", "mmHg", now))
+        out["bmi"] = _number(hi._bmi(s, user_id, now))
         tob = hi._lifestyle(s, user_id, "tobacco", "status", None, now)
         if tob["status"] == "available":
             tob = {**tob, "value": tob["value"] == "current", "recorded_answer": tob["value"]}
         out["current_smoker"] = tob
     else:
-        out["sbp_mmhg"] = out["bmi"] = out["current_smoker"] = {"status": "no_consent"}
+        for k in ("sbp_mmhg", "bmi", "current_smoker"):
+            out[k] = {"status": "no_consent"}
     if history:
         dm = hi._history(s, user_id, "diabetes")
         out["diabetes"] = ({"status": "available", "value": dm["status"] == "reported_present",
                             "source_kind": "self_reported"} if dm["status"] in ("reported_present", "reported_absent")
                            else dm)
         cvd = [hi._history(s, user_id, c)["status"] for c in ("cardiovascular", "cardiac_event")]
-        out["_known_cvd"] = {"status": "available", "value": "reported_present" in cvd} if any(
-            c in ("reported_present", "reported_absent") for c in cvd) else {"status": "missing"}
+        if "reported_present" in cvd:
+            out[HISTORY] = {"status": "available", "value": True, "source_kind": "self_reported"}
+        elif all(c == "reported_absent" for c in cvd):
+            out[HISTORY] = {"status": "available", "value": False, "source_kind": "self_reported"}
+        else:
+            out[HISTORY] = {"status": "missing",
+                            "note": "Heart history has not been fully answered; it is never assumed to be absent."}
     else:
-        out["diabetes"] = out["_known_cvd"] = {"status": "no_consent"}
+        out["diabetes"], out[HISTORY] = {"status": "no_consent"}, {"status": "no_consent"}
     if labs_ok:
         out["total_cholesterol_mg_dl"] = _lab(s, user_id, "cholesterol_total", "mg/dL")
+        out["total_cholesterol_mmol_l"] = _lab(s, user_id, "cholesterol_total", "mmol/L")
         out["hdl_mg_dl"] = _lab(s, user_id, "hdl_cholesterol", "mg/dL")
     else:
-        out["total_cholesterol_mg_dl"] = out["hdl_mg_dl"] = {"status": "no_consent"}
+        for k in ("total_cholesterol_mg_dl", "total_cholesterol_mmol_l", "hdl_mg_dl"):
+            out[k] = {"status": "no_consent"}
     for k, why in NOT_RECORDED_BY_DESIGN.items():
         out[k] = {"status": "not_recorded_by_design", "note": why}
     for v in out.values():   # recency is reported, never used to exclude: no approved freshness policy (W16)
@@ -143,8 +173,7 @@ def _applicability(m: dict, inputs: dict) -> list[str]:
                 problems.append("age_outside_published_range")
         except (TypeError, ValueError):
             problems.append("age_not_numeric")
-    if inputs.get("_known_cvd", {}).get("value") is True and any("cvd" in x.lower() for x in el.get("exclusions",
-                                                                                                    [])):
+    if inputs.get(HISTORY, {}).get("value") is True and el.get("exclusions"):
         problems.append("reported_existing_cardiovascular_disease")
     return problems
 
@@ -155,6 +184,11 @@ def _calculate(model_id: str, inputs: dict, sex: str, group: str | None):
         return equations.pce_2013(group=group, age=v["age"], total_cholesterol_mg_dl=v["total_cholesterol_mg_dl"],
                                   hdl_mg_dl=v["hdl_mg_dl"], sbp_mmhg=v["sbp_mmhg"], bp_treated=v["bp_treated"],
                                   smoker=v["current_smoker"], diabetes=v["diabetes"])
+    if model_id.startswith("globorisk_"):
+        lab = model_id == "globorisk_lab_india"
+        return globorisk.india(version="lab" if lab else "office", sex=sex, age=v["age"], sbp_mmhg=v["sbp_mmhg"],
+                               smoker=v["current_smoker"], diabetes=v.get("diabetes"), bmi=v.get("bmi"),
+                               total_cholesterol_mmol_l=v.get("total_cholesterol_mmol_l"))
     ref = {"framingham_bmi_2008": "framingham_original", "framingham_bmi_2008_india_carrs": "india_carrs_who2012",
            "framingham_bmi_2008_india_icmr": "india_icmr_who2012"}[model_id]
     return equations.framingham_bmi_2008(sex=sex, age=v["age"], bmi=v["bmi"], sbp_mmhg=v["sbp_mmhg"],
@@ -201,16 +235,19 @@ def assess_user(s: Session, cfg: dict, user_id: str) -> dict:
                             "coefficients_sha256": r.coefficients_sha256,
                             "approval_id": approved[mid].id, "confidence_interval": None,
                             "confidence_interval_note": "The published model gives a point estimate only."}
-            except (equations.InvalidInput, equations.NotApplicable) as exc:
-                state, estimate = "not_applicable", None
+            except equations.NotApplicable as exc:
+                state = "not_applicable"
                 applicability = applicability + [f"calculation_refused: {exc}"]
+            except equations.InvalidInput as exc:
+                state = "inputs_not_usable"
+                not_usable = {**not_usable, "calculation": [str(exc)]}
         results.append({"model_id": mid, "name": m["name"], "category": m["category"], "state": state,
                         "state_text": STATE_TEXT[state], "inputs_required": list(needed),
                         "inputs_recorded": recorded, "inputs_missing": missing, "inputs_not_usable": not_usable,
                         "applicability_problems": applicability, "estimate": estimate,
                         "indian_applicability": m["indian_applicability"], "limitations": m["limitations"]})
     return {"assessment_version": ASSESSMENT_VERSION, "registry_version": registry.load()["registry_version"],
-            "inputs": {k: _public_input(v) for k, v in inputs.items() if not k.startswith("_")},
+            "inputs": {k: _public_input(v) for k, v in inputs.items()},
             "models": results, "approval_refusals": refused,
             "cardiac_arrest_note": "No model here predicts cardiac arrest or when one might happen. Cardiac arrest is "
                                    "an emergency: call 112 and start CPR.",

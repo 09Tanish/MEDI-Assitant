@@ -1,6 +1,6 @@
 {
  "_about": "Clinical model registry (Phase 23, CR-13). Version-controlled description of every researched cardiovascular model. Approval for personal use is never set here: it can only come from a clinician review in the cardio_model_approvals governance table (clinical.governance.Registry), and is then checked against the entry hash below. preventvital/cardio/registry.py validates this file.",
- "registry_version": "1.0.0",
+ "registry_version": "1.1.0",
  "date": "2026-12-22",
  "prohibited_outcomes": [
   "sudden cardiac arrest",
@@ -9,6 +9,118 @@
  ],
  "prohibited_outcomes_rule": "No general-population model may predict cardiac arrest or sudden death; disease-specific specialist tools are recorded as not_permitted_general_population and never used for personal output.",
  "models": [
+  {
+   "approval": {
+    "status": "not_approved",
+    "record": null
+   },
+   "effective_date": null,
+   "retirement_date": null,
+   "personal_use_permitted": false,
+   "model_id": "globorisk_office_india",
+   "version": "1.0.2 (India, baseline year 2020)",
+   "name": "Globorisk office (non-laboratory)-based, India parameters",
+   "category": "risk_prediction",
+   "predicted_outcome": "Fatal or non-fatal heart attack or stroke",
+   "horizon_years": 10,
+   "development_population": "Pooled prospective cohorts, recalibrated to each country using national mean risk factors and CVD rates; India rates are modelled estimates, not cohort observations",
+   "validation_evidence": [
+    {
+     "population": "Rishi Valley Prospective Cohort, rural Andhra Pradesh, India; n=2,333, age 40-74, 102 events over 5 years (verbal autopsy and self-report)",
+     "source": "PMID 38149975 (abstract; full text not open)",
+     "finding": "Non-laboratory version C 0.69; the authors report relatively good discrimination and agreement, and the best performance of the tools compared (chi-squared P = 0.003; what this implies for calibration needs the full text)"
+    }
+   ],
+   "indian_applicability": "Best performing tool in the one rural Indian cohort that compared tools against outcomes. That is one small cohort with 5-year follow-up; no urban, national or 10-year validation was found.",
+   "required_inputs": [
+    "age",
+    "sex",
+    "current_smoker",
+    "sbp_mmhg",
+    "bmi"
+   ],
+   "eligibility": {
+    "age_min": 40,
+    "age_max": 80,
+    "exclusions": [
+     "known CVD"
+    ],
+    "note": "Range enforced by the authors' package; Rishi Valley covered 40-74"
+   },
+   "equation_provenance": "preventvital/cardio/globorisk.py and globorisk_india.json, extracted unchanged from github.com/boyercb/globorisk commit ea833709 by tools/extract_globorisk.py",
+   "licence": {
+    "status": "mit",
+    "holder": "globorisk authors (2021)",
+    "notice": "preventvital/cardio/GLOBORISK_LICENSE.md"
+   },
+   "implementation_status": "implemented",
+   "reference_verification": "verified_against_authors_code",
+   "eligibility_verified": true,
+   "limitations": [
+    "Newest baseline year is 2020; India's CVD rates may have changed",
+    "India rates are modelled, not observed in a cohort",
+    "One small rural Indian validation only",
+    "Uses single recorded values where studies used protocol-based averages",
+    "The package publishes no numeric example for the office version; it is verified against the authors' R code instead",
+    "Does not use diabetes or cholesterol"
+   ]
+  },
+  {
+   "approval": {
+    "status": "not_approved",
+    "record": null
+   },
+   "effective_date": null,
+   "retirement_date": null,
+   "personal_use_permitted": false,
+   "model_id": "globorisk_lab_india",
+   "version": "1.0.2 (India, baseline year 2020)",
+   "name": "Globorisk laboratory-based, India parameters",
+   "category": "risk_prediction",
+   "predicted_outcome": "Fatal or non-fatal heart attack or stroke",
+   "horizon_years": 10,
+   "development_population": "Pooled prospective cohorts, recalibrated to each country using national mean risk factors and CVD rates; India rates are modelled estimates, not cohort observations",
+   "validation_evidence": [
+    {
+     "population": "Rishi Valley Prospective Cohort, rural Andhra Pradesh, India; n=2,333, age 40-74, 102 events over 5 years (verbal autopsy and self-report)",
+     "source": "PMID 38149975 (abstract; full text not open)",
+     "finding": "Laboratory version C 0.68; the authors report relatively good discrimination and agreement, and the best performance of the tools compared (chi-squared P = 0.003; what this implies for calibration needs the full text)"
+    }
+   ],
+   "indian_applicability": "Best performing tool in the one rural Indian cohort that compared tools against outcomes. That is one small cohort with 5-year follow-up; no urban, national or 10-year validation was found.",
+   "required_inputs": [
+    "age",
+    "sex",
+    "current_smoker",
+    "sbp_mmhg",
+    "total_cholesterol_mmol_l",
+    "diabetes"
+   ],
+   "eligibility": {
+    "age_min": 40,
+    "age_max": 80,
+    "exclusions": [
+     "known CVD"
+    ],
+    "note": "Range enforced by the authors' package; Rishi Valley covered 40-74"
+   },
+   "equation_provenance": "preventvital/cardio/globorisk.py and globorisk_india.json, extracted unchanged from github.com/boyercb/globorisk commit ea833709 by tools/extract_globorisk.py",
+   "licence": {
+    "status": "mit",
+    "holder": "globorisk authors (2021)",
+    "notice": "preventvital/cardio/GLOBORISK_LICENSE.md"
+   },
+   "implementation_status": "implemented",
+   "reference_verification": "verified_against_authors_published_output_and_code",
+   "eligibility_verified": true,
+   "limitations": [
+    "Newest baseline year is 2020; India's CVD rates may have changed",
+    "India rates are modelled, not observed in a cohort",
+    "One small rural Indian validation only",
+    "Uses single recorded values where studies used protocol-based averages",
+    "Needs cholesterol in mmol/L; most Indian reports use mg/dL and that conversion is not clinically approved (W14)"
+   ]
+  },
   {
    "approval": {
     "status": "not_approved",
@@ -82,10 +194,20 @@
    "version": "2008",
    "name": "Framingham general CVD, office-based (BMI) model",
    "category": "risk_prediction",
-   "predicted_outcome": "General cardiovascular disease (definition per D'Agostino 2008, not verified from the primary source)",
+   "predicted_outcome": "First CVD event: coronary heart disease, stroke, peripheral artery disease or heart failure",
    "horizon_years": 10,
-   "development_population": "Framingham Heart Study (US), predominantly White",
+   "development_population": "8,491 Framingham study participants aged 30-74 without CVD (US)",
    "validation_evidence": [
+    {
+     "population": "Derivation cohort",
+     "finding": "C 0.763 (men), 0.793 (women) for the main algorithms",
+     "source": "PMID 18212285 (abstract)"
+    },
+    {
+     "population": "Rural Tamil Nadu, India; 3,418 people aged 30-64, 10-year follow-up; outcome CVD DEATH only; LIPID-based Framingham scores, not this BMI model",
+     "finding": "Harrell's C 0.755 (men), 0.734 (women) original; 0.751 and 0.842 recalibrated. Discrimination, not calibration of 10-year event risk",
+     "source": "PMID 40633685 (abstract)"
+    },
     {
      "population": "Urban India (CARRS, ICMR) - recalibration only, no outcomes",
      "source": "PMID 32518840"
@@ -95,7 +217,7 @@
      "source": "PMID 39660447"
     }
    ],
-   "indian_applicability": "Not validated against outcomes in India. Published recalibrations differ materially from each other.",
+   "indian_applicability": "The lipid-based version ranked CVD death risk reasonably in one rural Tamil Nadu cohort. This BMI version has no outcome validation in India, and published recalibrations differ materially from each other.",
    "required_inputs": [
     "age",
     "sex",
@@ -106,12 +228,12 @@
     "diabetes"
    ],
    "eligibility": {
-    "age_min": null,
-    "age_max": null,
+    "age_min": 30,
+    "age_max": 74,
     "exclusions": [
      "known CVD"
     ],
-    "note": "Age range not verifiable from an accessible primary source"
+    "note": "Age range from the primary abstract (participants aged 30-74); full eligibility text not accessible"
    },
    "equation_provenance": "preventvital/cardio/coefficients.json#framingham_bmi_2008 (reprinted in Mansoori 2019 Table 1, CC BY)",
    "licence": {
@@ -123,7 +245,7 @@
    "eligibility_verified": false,
    "limitations": [
     "Coefficients verified only against a secondary source",
-    "Age eligibility unverified",
+    "Full eligibility text of the primary paper not read",
     "US-derived"
    ]
   },
@@ -244,6 +366,21 @@
    "development_population": "Emerging Risk Factors Collaboration (85 cohorts); recalibrated to 21 GBD regions using age-sex incidence and risk-factor means",
    "validation_evidence": [
     {
+     "population": "External validation in the derivation paper: 19 cohorts, 1,096,061 people",
+     "finding": "Harrell's C 0.685 to 0.833",
+     "source": "PMID 31488387"
+    },
+    {
+     "population": "Rishi Valley Prospective Cohort, rural Andhra Pradesh, India; n=2,333, age 40-74, 102 events over 5 years (verbal autopsy and self-report)",
+     "source": "PMID 38149975 (abstract; full text not open)",
+     "finding": "WHO risk score tools UNDERESTIMATED risk (observed 5-year risk 4.4%, 95% CI 3.6-5.3)"
+    },
+    {
+     "population": "4,975 Indian patients at first acute MI, age 40-79; cases only, so calibration cannot be assessed",
+     "source": "PMID 42470426 (abstract)",
+     "finding": "15.0% classed as high risk before the event"
+    },
+    {
      "population": "Sri Lanka (WHO/ISH 2007 SEAR-B charts, older version), n=2,517",
      "finding": "Agreement in males; in females only low-risk group",
      "source": "PMID 34097699"
@@ -253,7 +390,7 @@
      "source": "PMID 39660447"
     }
    ],
-   "indian_applicability": "Only model with an explicit South Asia recalibration; no outcome validation of the 2019 charts in Indian cohorts found.",
+   "indian_applicability": "Explicit South Asia recalibration, but one small outcome-based evaluation in rural India found that the WHO tools underestimated risk. Calibration in Indian adults is therefore NOT established.",
    "required_inputs": [
     "age",
     "sex",
@@ -280,7 +417,8 @@
    "eligibility_verified": true,
    "limitations": [
     "Exact South Asia model cannot be reproduced from accessible material",
-    "An unrecalibrated model from rounded HRs would not be the WHO model and is not built"
+    "An unrecalibrated model from rounded HRs would not be the WHO model and is not built",
+    "Underestimated risk in the only outcome-based rural Indian evaluation found"
    ]
   },
   {
@@ -303,11 +441,22 @@
    "development_population": "US cohorts and EHR data, ~6.6 million adults 30-79",
    "validation_evidence": [
     {
-     "population": "US external validation in the derivation paper",
+     "population": "US external validation, 3,330,085 people",
+     "finding": "Median C 0.794 (women), 0.757 (men); calibration slopes 1.03 and 0.94",
      "source": "PMID 37947085"
+    },
+    {
+     "population": "Sutter Health, Northern California; 361,778 people including Asian Indian patients",
+     "finding": "Asian Indian subgroup C 0.85 (0.83-0.87); calibration slope below 1 for every Asian subgroup except Asian Indian",
+     "source": "PMID 40560603 (abstract)"
+    },
+    {
+     "population": "4,975 Indian patients at first acute MI, age 40-79; cases only, so calibration cannot be assessed",
+     "source": "PMID 42470426 (abstract)",
+     "finding": "19.8% classed as high risk before the event"
     }
    ],
-   "indian_applicability": "Not validated in India.",
+   "indian_applicability": "Performed well in Asian Indian patients living in California. Not validated in a cohort in India; care setting, migration and event rates differ.",
    "required_inputs": [
     "age",
     "sex",
@@ -353,8 +502,14 @@
    "category": "risk_prediction",
    "predicted_outcome": "Fatal and non-fatal CVD",
    "horizon_years": 10,
-   "development_population": "45 European cohorts; recalibrated to four European risk regions",
-   "validation_evidence": [],
+   "development_population": "45 cohorts in 13 countries (677,684 people), without CVD or diabetes, age 40-69; four European risk regions",
+   "validation_evidence": [
+    {
+     "population": "25 cohorts in 15 European countries",
+     "finding": "C 0.67 to 0.81",
+     "source": "PMID 34120177"
+    }
+   ],
    "indian_applicability": "No Indian or South Asian region.",
    "required_inputs": [
     "age",
@@ -366,7 +521,11 @@
    ],
    "eligibility": {
     "age_min": 40,
-    "age_max": 69
+    "age_max": 69,
+    "exclusions": [
+     "known CVD",
+     "diabetes"
+    ]
    },
    "equation_provenance": "Coefficients in supplement of PMC8248998; full text not retrievable (not OA).",
    "licence": {
@@ -396,8 +555,14 @@
     5,
     10
    ],
-   "development_population": "Older Europeans (age >=70)",
-   "validation_evidence": [],
+   "development_population": "Cohort of Norway (28,503 people over 65); four European risk regions",
+   "validation_evidence": [
+    {
+     "population": "6 study populations, 338,615 people",
+     "finding": "C 0.63 to 0.67",
+     "source": "PMID 34120185"
+    }
+   ],
    "indian_applicability": "No Indian or South Asian region.",
    "required_inputs": [
     "age",
@@ -437,8 +602,14 @@
    "category": "risk_prediction",
    "predicted_outcome": "CVD (CHD, stroke, TIA)",
    "horizon_years": 10,
-   "development_population": "UK primary care (QResearch), includes British Indian, Pakistani and Bangladeshi ethnicity terms",
-   "validation_evidence": [],
+   "development_population": "7.89 million patients aged 25-84 in English general practice, free of CVD and not prescribed statins",
+   "validation_evidence": [
+    {
+     "population": "2.67 million patients in 328 separate English practices",
+     "finding": "Harrell's C 0.88 in women; good calibration reported",
+     "source": "PMID 28536104"
+    }
+   ],
    "indian_applicability": "UK South Asian ethnicity terms; not validated in India; needs UK Townsend deprivation score.",
    "required_inputs": [
     "~20 inputs incl. ethnicity, Townsend score, conditions and medicines"
@@ -474,11 +645,17 @@
    "predicted_outcome": "Odds of acute MI in a case-control design (not an absolute risk)",
    "horizon_years": null,
    "development_population": "INTERHEART case-control study, 52 countries including South Asia",
-   "validation_evidence": [],
-   "indian_applicability": "Includes South Asian participants; case-control odds cannot give absolute risk.",
+   "validation_evidence": [
+    {
+     "population": "Split sample; and an international prospective cohort",
+     "finding": "C 0.71 (0.70-0.72); external 0.69 (0.64-0.74); consistent across ethnic groups and regions",
+     "source": "PMID 21177699"
+    }
+   ],
+   "indian_applicability": "South Asian participants were included and results were consistent across regions, but the score ranks relative burden and gives no absolute risk.",
    "required_inputs": [],
    "eligibility": {},
-   "equation_provenance": "Not acquired.",
+   "equation_provenance": "Not acquired (score sheet in PMID 21177699 not transcribed).",
    "licence": {
     "status": "unverified"
    },
@@ -572,6 +749,100 @@
    "eligibility_verified": false,
    "limitations": [
     "Specialist use only; never offered to the public"
+   ]
+  },
+  {
+   "approval": {
+    "status": "not_approved",
+    "record": null
+   },
+   "effective_date": null,
+   "retirement_date": null,
+   "personal_use_permitted": false,
+   "model_id": "score2_asia_pacific_2025",
+   "version": "2025",
+   "name": "SCORE2 Asia-Pacific",
+   "category": "risk_prediction",
+   "predicted_outcome": "Fatal and non-fatal CVD",
+   "horizon_years": 10,
+   "development_population": "SCORE2 recalibrated to four Asia-Pacific risk regions",
+   "validation_evidence": [
+    {
+     "population": "13 prospective studies in 12 countries, 9,560,266 people",
+     "finding": "Pooled C 0.710 (0.677-0.744)",
+     "source": "PMID 39217477"
+    }
+   ],
+   "indian_applicability": "The accessible full text does not name India among its regions or validation cohorts; not assumed to apply.",
+   "required_inputs": [
+    "age",
+    "sex",
+    "smoking",
+    "sbp",
+    "total cholesterol",
+    "HDL"
+   ],
+   "eligibility": {
+    "age_min": 40,
+    "age_max": 69,
+    "exclusions": [
+     "known CVD",
+     "diabetes"
+    ]
+   },
+   "equation_provenance": "Region parameters are not in the accessible article text (PMC11842970).",
+   "licence": {
+    "status": "cc_by_nc",
+    "review": "[LEGAL] non-commercial licence"
+   },
+   "implementation_status": "blocked_source_unavailable",
+   "reference_verification": "not_possible",
+   "eligibility_verified": false,
+   "limitations": [
+    "Excludes people with diabetes"
+   ]
+  },
+  {
+   "approval": {
+    "status": "not_approved",
+    "record": null
+   },
+   "effective_date": null,
+   "retirement_date": null,
+   "personal_use_permitted": false,
+   "model_id": "aicvd_2024",
+   "version": "2024",
+   "name": "AICVD (Apollo Hospitals deep-learning score)",
+   "category": "risk_prediction",
+   "predicted_outcome": "Cardiovascular event",
+   "horizon_years": 10,
+   "development_population": "31,599 people aged 18-91 in six Apollo hospitals, India",
+   "validation_evidence": [
+    {
+     "population": "Independent retrospective cohorts in India and the Netherlands",
+     "finding": "Reported AUC 0.84 to 0.92 (India cohorts), 0.737 (Netherlands)",
+     "source": "PMID 38238156"
+    }
+   ],
+   "indian_applicability": "Developed in India, but in hospital health-check patients with propensity-matched controls, so its absolute risk is not representative. No independent validation by other groups was found.",
+   "required_inputs": [
+    "14 to 21 health-check parameters"
+   ],
+   "eligibility": {
+    "age_min": 18,
+    "age_max": 91
+   },
+   "equation_provenance": "Model weights are not published; the article cites an internal interface.",
+   "licence": {
+    "status": "cc_by_nc_article_only"
+   },
+   "implementation_status": "blocked_source_unavailable",
+   "reference_verification": "not_possible",
+   "eligibility_verified": false,
+   "limitations": [
+    "Weights unavailable",
+    "Case selection affects absolute risk",
+    "Independent appraisal needed"
    ]
   }
  ]

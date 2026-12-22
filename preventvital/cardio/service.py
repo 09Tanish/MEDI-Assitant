@@ -21,7 +21,7 @@ from sqlalchemy.orm import Session
 from ..clinical.governance import Registry
 from ..clinical.service import ClinicalConfigError
 from ..core.db import utcnow
-from . import equations, registry
+from . import registry
 from .models import CardioModelApproval
 
 FORBIDDEN_KEYS = {"review_status", "status", "approver", "approved_by", "approver_name", "approval_date", "reviewer",
@@ -77,7 +77,7 @@ def _extra_problem(rec: CardioModelApproval) -> str | None:
         return "model_not_in_registry"
     if rec.config.get("registry_entry_sha256") != registry.entry_sha256(rec.model_id):
         return "registry_entry_changed_since_approval"
-    if rec.config.get("coefficients_sha256") != equations.coefficients_sha256():
+    if rec.config.get("coefficients_sha256") != registry.parameters_sha256(rec.model_id):
         return "coefficients_changed_since_approval"
     blockers = registry.personal_use_blockers(m)
     return "+".join(blockers) if blockers else None

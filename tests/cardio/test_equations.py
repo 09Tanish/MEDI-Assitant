@@ -4,12 +4,14 @@ Passing these shows the code reproduces published arithmetic. It is NOT evidence
 """
 from __future__ import annotations
 
+import csv
 import math
+from pathlib import Path
 
 import pytest
 
 from preventvital.cardio import equations as E
-from preventvital.cardio import reference
+from preventvital.cardio import globorisk, reference
 
 P = dict(age=55, total_cholesterol_mg_dl=213, hdl_mg_dl=50, sbp_mmhg=120, bp_treated=False, smoker=False,
          diabetes=False)
@@ -18,7 +20,7 @@ FR = dict(sex="male", age=50, bmi=25, sbp_mmhg=130, bp_treated=False, smoker=Fal
 
 def test_every_published_reference_case_reproduces():
     results = reference.run_all()
-    assert len(results) >= 39
+    assert len(results) == 42
     assert [r for r in results if not r["passed"]] == []
 
 
@@ -89,3 +91,36 @@ def test_monotonic_in_systolic_pressure():
     lo = E.pce_2013(group="white_male", **{**P, "sbp_mmhg": 110}).risk
     hi = E.pce_2013(group="white_male", **{**P, "sbp_mmhg": 160}).risk
     assert hi > lo
+
+
+def test_globorisk_equals_the_authors_r_code_for_india():
+    """528 synthetic India profiles computed by the authors' own R package (tools/globorisk_reference_grid.R)."""
+    rows = list(csv.DictReader((Path(__file__).with_name("globorisk_india_grid.csv")).open()))
+    assert len(rows) == 528
+    for r in rows:
+        kw = dict(sex=["male", "female"][int(r["sex"])], age=int(r["age"]), sbp_mmhg=float(r["sbp"]),
+                  smoker=r["smk"] == "1")
+        lab = globorisk.india(version="lab", total_cholesterol_mmol_l=float(r["tc"]), diabetes=r["dm"] == "1", **kw)
+        assert lab.risk == pytest.approx(float(r["lab"]), abs=1e-12)
+        office = globorisk.india(version="office", bmi=float(r["bmi"]), **kw)
+        assert office.risk == pytest.approx(float(r["office"]), abs=1e-12)
+
+
+G = dict(sex="male", age=50, sbp_mmhg=130, smoker=False)
+
+
+@pytest.mark.parametrize("change,exc", [({"age": 39}, E.NotApplicable), ({"age": 81}, E.NotApplicable),
+                                        ({"sex": "other"}, E.InvalidInput), ({"smoker": None}, E.InvalidInput),
+                                        ({"sbp_mmhg": 13}, E.InvalidInput)])
+def test_globorisk_boundaries(change, exc):
+    with pytest.raises(exc):
+        globorisk.india(version="office", bmi=25, **{**G, **change})
+
+
+def test_globorisk_refuses_cholesterol_in_the_wrong_unit_and_missing_inputs():
+    with pytest.raises(E.InvalidInput):
+        globorisk.india(version="lab", total_cholesterol_mmol_l=190, diabetes=False, **G)   # a mg/dL value
+    with pytest.raises(E.InvalidInput):
+        globorisk.india(version="lab", total_cholesterol_mmol_l=5, diabetes=None, **G)
+    with pytest.raises(E.InvalidInput):
+        globorisk.india(version="office", bmi=None, **G)

@@ -1,0 +1,354 @@
+{
+ "_about": "Phase 23 clinical review packages. Research findings and questions for named reviewers. Nothing here is approved, resolved or active; tests/cardio/test_review_packages.py enforces that. Rendered by tools/build_phase23_docs.py.",
+ "version": "1.0.0",
+ "date": "2026-12-22",
+ "conversions": {
+  "weakness": "W14",
+  "reviewer_role": "Clinical biochemist",
+  "evidence": "preventvital/dataquality/analyte_conversions.json (Phase 20B: ChEBI molar masses, recomputed from IUPAC weights)",
+  "items": [
+   {
+    "analyte": "glucose",
+    "test_ids": [
+     "glucose_fasting"
+    ],
+    "from": "mg/dL",
+    "to": "mmol/L",
+    "molar_mass_g_per_mol": "180.156",
+    "factor": "value x 10 / 180.156",
+    "molecular_basis": "One defined molecule (C6H12O6); mass-to-amount conversion is exact arithmetic.",
+    "needed_by": "No Phase 23 model takes a glucose value; Globorisk and PCE take diabetes yes/no",
+    "reviewer_questions": [
+     "Is the specimen (plasma, serum or whole blood) recorded well enough? The conversion does not correct for specimen.",
+     "Which rounding should be shown?"
+    ],
+    "recommendation": "Suitable for approval as a unit change only; never a specimen or method correction.",
+    "approval": {
+     "approved": false,
+     "reviewer": null,
+     "date": null
+    }
+   },
+   {
+    "analyte": "cholesterol (total, LDL, HDL)",
+    "test_ids": [
+     "cholesterol_total",
+     "ldl_cholesterol",
+     "hdl_cholesterol"
+    ],
+    "from": "mg/dL",
+    "to": "mmol/L",
+    "molar_mass_g_per_mol": "386.664",
+    "factor": "value x 10 / 386.664",
+    "molecular_basis": "Results are reported as the cholesterol moiety (C27H46O), whichever lipoprotein carries it.",
+    "needed_by": "Globorisk laboratory version needs mmol/L; Indian reports usually print mg/dL",
+    "reviewer_questions": [
+     "Confirm that total, LDL and HDL results are all reported as cholesterol.",
+     "Does calculated versus direct LDL need a separate rule? (It is a method question, not a unit question.)"
+    ],
+    "recommendation": "Highest value approval: it is the only unit barrier for the Globorisk laboratory version.",
+    "approval": {
+     "approved": false,
+     "reviewer": null,
+     "date": null
+    }
+   },
+   {
+    "analyte": "creatinine",
+    "test_ids": [
+     "creatinine"
+    ],
+    "from": "mg/dL",
+    "to": "µmol/L",
+    "molar_mass_g_per_mol": "113.12",
+    "factor": "value x 10000 / 113.12",
+    "molecular_basis": "One defined molecule (C4H7N3O).",
+    "needed_by": "PREVENT needs eGFR (blocked); no implemented model uses creatinine",
+    "reviewer_questions": [
+     "Must the assay method (Jaffe or enzymatic) be known before values are compared over time?",
+     "eGFR is a separate equation, not a conversion. Confirm it stays out of scope here."
+    ],
+    "recommendation": "Suitable for approval as a unit change only.",
+    "approval": {
+     "approved": false,
+     "reviewer": null,
+     "date": null
+    }
+   }
+  ],
+  "stays_refused": [
+   "triglycerides",
+   "vitamin_d_25oh",
+   "vitamin_b12",
+   "hba1c"
+  ],
+  "stays_refused_reason": "A mixture, a reference-molecule convention, or a regression between measurement systems, not a unit conversion."
+ },
+ "freshness": {
+  "weakness": "W16",
+  "reviewer_role": "Cardiologist or physician, per operation",
+  "rule": "A retesting interval says when to test again. An input-validity window says how old an input may be in a calculation. One is never used as the other. No universal expiry exists.",
+  "testing_intervals": [
+   {
+    "operation": "Repeat ASCVD risk assessment",
+    "interval": "every 4 to 6 years",
+    "population": "Adults 40-79 free of ASCVD (US)",
+    "source": "PMID 24239921"
+   },
+   {
+    "operation": "HbA1c monitoring",
+    "interval": "every 6 to 12 months; every 3 months if above target",
+    "population": "Adults with type 2 diabetes (India)",
+    "source": "ICMR T2DM 2018"
+   },
+   {
+    "operation": "HbA1c monitoring",
+    "interval": "at least every 3 months",
+    "population": "People with type 1 diabetes (India)",
+    "source": "ICMR T1DM guideline"
+   },
+   {
+    "operation": "Lipid profile",
+    "interval": "yearly (secondary prevention)",
+    "population": "People on lipid-lowering treatment (UK)",
+    "source": "NICE NG238"
+   }
+  ],
+  "input_validity": [
+   {
+    "model_id": "globorisk_office_india",
+    "published_window": null,
+    "finding": "The authors' package states no maximum age for blood pressure, BMI or smoking status."
+   },
+   {
+    "model_id": "globorisk_lab_india",
+    "published_window": null,
+    "finding": "Package documentation says to use the office version if there is no 'recent' cholesterol or diabetes test, and does not define recent."
+   },
+   {
+    "model_id": "pce_2013",
+    "published_window": null,
+    "finding": "No window in the sections read; only the reassessment interval."
+   },
+   {
+    "model_id": "le8_2022",
+    "published_window": null,
+    "finding": "No window in the tables used."
+   }
+  ],
+  "current_behaviour": "Age in days is shown for every input; nothing is excluded for age.",
+  "reviewer_questions": [
+   "For each model, what is the oldest blood pressure, weight and cholesterol you would accept, and why?",
+   "Should an estimate be withheld, or shown with a warning, past that age?"
+  ],
+  "approval": {
+   "approved": false,
+   "reviewer": null,
+   "date": null
+  }
+ },
+ "conflicts": {
+  "weakness": "W03",
+  "reviewer_role": "Two verified clinicians (primary and second)",
+  "registry_state": "unchanged: all six detected, none resolved",
+  "items": [
+   {
+    "conflict_id": "CONF-17fcac3d",
+    "concept": "BMI overweight",
+    "investigation": "Two frameworks. WHO keeps 25 as the international class and lists 23 as an additional public-health action point for Asian populations, without redefining cut-offs (PMID 14726171). Indian guidance and studies use 23 (ICMR T2DM 2018; Asian Indian consensus, PMID 19582986).",
+    "likely_explanation": "population_and_purpose",
+    "extraction_artefacts": [
+     "26.6 is one person's BMI in a CDC example, not a cut-off",
+     "26 is the US value for Pacific Islanders"
+    ],
+    "candidate_wording": "Many Indian guidelines use 23 or more; the WHO international class starts at 25."
+   },
+   {
+    "conflict_id": "CONF-2fe53151",
+    "concept": "BMI obesity",
+    "investigation": "Three values in use: 30 (WHO international), 25 (Asia-Pacific and Asian Indian criteria), 27.5 (WHO Asian action point; also the ICMR type 2 diabetes workflow, as a point for treatment decisions). 25 and 27.5 both appear in Indian sources.",
+    "likely_explanation": "genuine_indian_disagreement_or_different_purpose",
+    "extraction_artefacts": [
+     "ICMR 2018 'BMI > 25' describes pre-pregnancy obesity as a risk factor"
+    ],
+    "candidate_wording": null
+   },
+   {
+    "conflict_id": "CONF-35bec96e",
+    "concept": "Hypertension",
+    "investigation": "Indian national sources diagnose at 140/90 or more, on two visits (ICMR Standard Treatment Workflow; NP-NCD training module). US sources use 130/80 (CDC, NIDDK); the 2025 AHA/ACC guideline replaced the 2017 one (PMID 40811497). ICMR T2DM 2018 uses 130/80 only as a risk factor that prompts diabetes screening and as an ideal target, and 140/90 to start treatment.",
+    "likely_explanation": "geography_and_purpose",
+    "extraction_artefacts": [
+     "The 140/90 pregnancy statement is about gestational hypertension"
+    ],
+    "candidate_wording": "In India, national guidance diagnoses high blood pressure at 140/90 or more on two visits; US guidance uses 130/80."
+   },
+   {
+    "conflict_id": "CONF-8fc90882",
+    "concept": "Fasting glucose, diabetes",
+    "investigation": "Every diagnostic statement uses 126 mg/dL. The 125 is the top of a 92-125 mg/dL early-pregnancy prediabetes range.",
+    "likely_explanation": "not_a_conflict_after_correct_extraction",
+    "extraction_artefacts": [
+     "125 mg/dL is an upper bound of a different category"
+    ],
+    "candidate_wording": "Fasting plasma glucose of 126 mg/dL or more is the diabetes threshold in all sources read; diagnosis needs a clinician."
+   },
+   {
+    "conflict_id": "CONF-ad33fa8c",
+    "concept": "Waist circumference",
+    "investigation": "US sources use 40 in (men) and 35 in (women). Indian and Asia-Pacific criteria use 90 cm and 80 cm. One Indian study applied 94 cm for men.",
+    "likely_explanation": "population_plus_one_study_choice",
+    "extraction_artefacts": [
+     "14 cm is a standard deviation (83.03 ± 14 cm), not a cut-off",
+     "PMID 24817067 prints the male and female values reversed in one table row; its methods text gives 90 cm men, 80 cm women"
+    ],
+    "candidate_wording": "Indian guidance uses more than 90 cm for men and more than 80 cm for women."
+   },
+   {
+    "conflict_id": "CONF-d55be45c",
+    "concept": "HbA1c, diabetes",
+    "investigation": "The diagnostic statements agree on 6.5%. The other values are treatment targets or prediabetes cut-offs.",
+    "likely_explanation": "not_a_conflict_after_correct_extraction",
+    "extraction_artefacts": [
+     "'5%' was read from '< 7.5%' (a type 1 diabetes target)",
+     "'7%' was read from '5.7%' twice (prediabetes)",
+     "Three statements of 7% are treatment goals"
+    ],
+    "candidate_wording": "HbA1c of 6.5% or more is the diagnostic threshold in the sources read; 7% is a common treatment goal, not a diagnosis."
+   }
+  ],
+  "reviewer_questions": [
+   "Do you agree with the likely explanation?",
+   "Is the candidate wording acceptable for Indian users, or should the restriction stay?"
+  ],
+  "approval": {
+   "approved": false,
+   "reviewer": null,
+   "date": null
+  },
+  "engineering_finding": "The Phase 18 value extractor drops the digit before a decimal point in some percentages and accepts standard deviations. The effect is over-restriction (a false conflict), never a wrong threshold shown. Recorded for the final audit; Phase 18 is not reopened."
+ },
+ "vital_score": {
+  "reviewer_role": "Cardiologist and preventive medicine specialist",
+  "decision": "No methodology is activated. Life's Essential 8 as published is the leading candidate; until a clinician approves one, PreventVital shows individual measurements, not a composite.",
+  "concepts": [
+   {
+    "concept": "Validated risk model",
+    "example": "Globorisk, WHO, PREVENT",
+    "answers": "What proportion of similar people had an event?",
+    "not": "A wellness score; it cannot be inverted into 0-100 'health'"
+   },
+   {
+    "concept": "Published health construct",
+    "example": "Life's Essential 8",
+    "answers": "How many recommended health behaviours and factors are met?",
+    "not": "A probability of disease"
+   },
+   {
+    "concept": "Biomarker summary",
+    "example": "Laboratory interpretation cards",
+    "answers": "How does each result compare with its own reference interval?",
+    "not": "A combined score"
+   },
+   {
+    "concept": "Composite wellness indicator",
+    "example": "Consumer 'health scores'",
+    "answers": "Whatever the vendor chose",
+    "not": "Evidence-based unless weights come from a published method"
+   }
+  ],
+  "engine_audit": [
+   "The Phase 5 engine is deterministic, versioned and refuses unapproved configurations; it is kept unchanged.",
+   "Its configuration schema accepts laboratory parameters only, so it cannot express LE8 (6 of 8 metrics are behaviours or body measurements).",
+   "Its missing-data rule re-weights the remaining inputs. LE8's published composite averages all eight metrics, so re-weighting would create a different, unvalidated score.",
+   "LE8 therefore has its own scorer (preventvital/cardio/le8.py) that gives no composite unless all eight metrics are present.",
+   "PreventVital does not collect the diet questionnaire LE8 uses (MEPA), so a complete LE8 cannot be calculated today."
+  ],
+  "candidates": [
+   {
+    "id": "vs-candidate-le8-standard",
+    "methodology": "LE8 2022 adult scoring, standard BMI scale",
+    "status": "disabled",
+    "for": "Published, transparent, unweighted average",
+    "against": "US-derived; diet questionnaire not Indian; standard BMI bands"
+   },
+   {
+    "id": "vs-candidate-le8-asian-bmi",
+    "methodology": "LE8 2022 with the Asian/Pacific BMI alternative described in the same paper",
+    "status": "disabled",
+    "for": "BMI bands closer to Indian guidance; no invented numbers",
+    "against": "Fewer validation data; must be labelled as a variant"
+   },
+   {
+    "id": "vs-candidate-no-composite",
+    "methodology": "Show each measurement with its status; no combined number",
+    "status": "disabled",
+    "for": "Makes no unsupported claim",
+    "against": "No single headline figure"
+   }
+  ],
+  "rejected": [
+   "A universal 0-100 disease-risk score",
+   "Weights chosen by engineering",
+   "Turning a 10-year risk into a 'heart age' or health score without a published method"
+  ],
+  "approval": {
+   "approved": false,
+   "reviewer": null,
+   "date": null
+  }
+ },
+ "programs": {
+  "reviewer_role": "Preventive medicine specialist, plus the condition's specialist",
+  "rule": "General education is open to everyone and says nothing about the reader. Personalised eligibility needs an approved program configuration. None is approved.",
+  "items": [
+   {
+    "program": "Heart health",
+    "framework": "WHO total-risk approach; Globorisk or WHO charts once approved",
+    "candidate_criteria": "Age 40 or over, no known CVD, complete model inputs",
+    "education_now": true
+   },
+   {
+    "program": "Diabetes prevention",
+    "framework": "NP-NCD population screening from age 30; ICMR T2DM 2018 screening risk factors",
+    "candidate_criteria": "Age 30 or over; BMI 23 or more, waist over 90 cm (men) or 80 cm (women), family history, blood pressure history (ICMR list). Threshold use waits for W03",
+    "education_now": true
+   },
+   {
+    "program": "Blood pressure",
+    "framework": "ICMR Standard Treatment Workflow; NP-NCD",
+    "candidate_criteria": "Repeated readings of 140/90 or more on two visits lead to 'see a clinician', not to a program",
+    "education_now": true
+   },
+   {
+    "program": "Kidney health",
+    "framework": "NP-NCD module; ICMR CKD workflow",
+    "candidate_criteria": "Diabetes or hypertension reported; needs eGFR and urine albumin, not collected as such",
+    "education_now": true
+   },
+   {
+    "program": "Healthy weight",
+    "framework": "Asian Indian consensus (PMID 19582986); WHO action points",
+    "candidate_criteria": "BMI and waist; blocked by CONF-17fcac3d, CONF-2fe53151 and CONF-ad33fa8c",
+    "education_now": true
+   },
+   {
+    "program": "Tobacco cessation",
+    "framework": "NP-NCD risk-factor module",
+    "candidate_criteria": "Reported current tobacco use, smoked or smokeless",
+    "education_now": true
+   },
+   {
+    "program": "COPD, asthma, common cancers",
+    "framework": "NP-NCD screening (CBAC at age 30 or over; score 4 or more implies high risk)",
+    "candidate_criteria": "Refer to the national screening pathway. CBAC is a community health-worker tool and is not reproduced as a self-score",
+    "education_now": true
+   }
+  ],
+  "approval": {
+   "approved": false,
+   "reviewer": null,
+   "date": null
+  }
+ }
+}

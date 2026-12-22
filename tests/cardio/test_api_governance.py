@@ -19,7 +19,8 @@ ADMIN = "/api/v1/admin/cardio/approvals"
 def approval(model_id="pce_2013", **kw):
     body = {"model_id": model_id, "version": 1, "effective_date": "2026-12-01",
             "registry_entry_sha256": registry.entry_sha256(model_id) if model_id in registry.models() else "0" * 64,
-            "coefficients_sha256": equations.coefficients_sha256(),
+            "coefficients_sha256": (registry.parameters_sha256(model_id) if model_id in registry.models()
+                                    else equations.coefficients_sha256()),
             "approved_population": "Synthetic governance test population (test only)",
             "intended_use": "clinician_reviewed_display_with_limitations",
             "evidence_summary": "Synthetic governance test; not a real approval and never shipped."}
@@ -181,3 +182,97 @@ def test_even_an_approved_pce_cannot_estimate_without_a_stated_population_group(
     pce = next(m for m in r["models"] if m["model_id"] == "pce_2013")
     assert pce["state"] == "incomplete_inputs" and pce["estimate"] is None
     assert "race_group" in pce["inputs_missing"]
+
+
+def _complete_office_inputs(user, *, sex="male", age=50, history=True):
+    user.put("/api/v1/me/profile", {"age": age, "sex": sex})
+    user.post(f"{H}/vitals", bp(sys=130))
+    user.post(f"{H}/vitals", single("height", 170, "cm"))
+    user.post(f"{H}/vitals", single("weight", 72.25, "kg"))
+    user.post(f"{H}/lifestyle", {"domain": "tobacco", "answers": {"status": "never"}})
+    if history:
+        for c in ("cardiovascular", "cardiac_event"):
+            assert user.post(f"{H}/history", {"category": c, "none_reported": True}).status_code == 201
+
+
+def _office(user):
+    return next(m for m in user.get(f"{C}/assessment").get_json()["models"]
+                if m["model_id"] == "globorisk_office_india")
+
+
+def test_complete_inputs_alone_never_produce_an_estimate(api):
+    user = tracked(api, history=True)
+    _complete_office_inputs(user)
+    m = _office(user)
+    assert m["inputs_missing"] == [] and m["state"] == "unapproved_methodology" and m["estimate"] is None
+
+
+def test_approved_path_is_deterministic_and_matches_the_reference_engine(app, new_api, api):
+    """The only route to a number: workflow approval, all inputs, eligible. Exercised with a TEST approval."""
+    from preventvital.cardio import globorisk
+    _approve(app, new_api, "globorisk_office_india", "glob")
+    user = tracked(api, history=True)
+    _complete_office_inputs(user)
+    m = _office(user)
+    expected = globorisk.india(version="office", sex="male", age=50, sbp_mmhg=130, smoker=False, bmi=25.0)
+    assert m["state"] == "estimate_available", m["applicability_problems"]
+    assert m["estimate"]["risk_percent_1dp"] == expected.risk_percent_1dp
+    assert m["estimate"]["confidence_interval"] is None and m["limitations"]
+    assert _office(user)["estimate"] == m["estimate"]
+
+
+def test_unanswered_heart_history_is_missing_not_absent(app, new_api, api):
+    _approve(app, new_api, "globorisk_office_india", "hist")
+    user = tracked(api, history=True)
+    _complete_office_inputs(user, history=False)
+    m = _office(user)
+    assert m["state"] == "incomplete_inputs" and m["inputs_missing"] == ["cardiovascular_history"]
+    user.post(f"{H}/history", {"category": "cardiac_event", "none_reported": True})
+    assert _office(user)["state"] == "incomplete_inputs"   # half answered is still missing
+    user.post(f"{H}/history", {"category": "cardiovascular", "details": {"name": "angina"}})
+    m = _office(user)
+    assert m["state"] == "not_applicable" and m["estimate"] is None
+    assert "reported_existing_cardiovascular_disease" in m["applicability_problems"]
+
+
+@pytest.mark.parametrize("age,state", [(39, "not_applicable"), (40, "estimate_available"), (80, "estimate_available"),
+                                       (81, "not_applicable")])
+def test_age_eligibility_in_the_personal_path(app, new_api, api, age, state):
+    _approve(app, new_api, "globorisk_office_india", f"age{age}")
+    user = tracked(api, history=True)
+    _complete_office_inputs(user, age=age)
+    assert _office(user)["state"] == state
+
+
+def test_recorded_sex_without_a_published_equation_is_not_mapped(app, new_api, api):
+    _approve(app, new_api, "globorisk_office_india", "sex")
+    user = tracked(api, history=True)
+    _complete_office_inputs(user, sex="intersex")
+    m = _office(user)
+    assert m["state"] == "inputs_not_usable" and "sex" in m["inputs_not_usable"] and m["estimate"] is None
+    user.put("/api/v1/me/profile", {"age": 50, "sex": "prefer_not_to_say"})
+    m = _office(user)
+    assert m["state"] == "incomplete_inputs" and "sex" in m["inputs_missing"]
+
+
+def test_an_implausible_stored_value_is_unusable_not_inapplicable(app, new_api, api, monkeypatch):
+    from preventvital.cardio import assessment
+    from preventvital.cardio import equations as eq
+    _approve(app, new_api, "globorisk_office_india", "bad")
+    user = tracked(api, history=True)
+    _complete_office_inputs(user)
+
+    def refuse(*_a, **_k):
+        raise eq.InvalidInput("value outside the package's plausible range; check the unit")
+    monkeypatch.setattr(assessment.globorisk, "india", refuse)
+    m = _office(user)
+    assert m["state"] == "inputs_not_usable" and m["estimate"] is None
+
+
+def test_production_refuses_an_approved_model_without_passed_gates(app, new_api, monkeypatch):
+    from preventvital.assurance.gates import release_problem
+    ext = app.extensions["preventvital"]
+    monkeypatch.setitem(ext.cfg, "ENV_NAME", "production")
+    with ext.db.session_factory() as s:
+        assert release_problem(s, ext.cfg, "cardiovascular_model_estimate") == "release_gate_not_passed"
+        assert release_problem(s, ext.cfg, "cardiac_arrest_prediction") == "capability_prohibited_by_intended_use"
