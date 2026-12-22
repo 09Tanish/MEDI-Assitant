@@ -50,7 +50,7 @@ def _columns(url, table):
 
 def _check_upgrade_downgrade_cycle(url):
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0016"
+    assert migrate.current_revision(url) == "0017"
     expected = (FOUNDATION_TABLES | LAB_TABLES | KNOWLEDGE_TABLES | INTERP_TABLES | SCORE_TABLES | RISK_TABLES
                 | PROGRAM_TABLES | EVIDENCE_TABLES | HEALTH_TABLES | ASSURANCE_TABLES | VITA_TABLES
                 | REVIEW_WORKFLOW_TABLES | DATA_QUALITY_TABLES)
@@ -101,7 +101,7 @@ def _check_upgrade_downgrade_cycle(url):
     assert not (FOUNDATION_TABLES & _tables(url))
     assert {"conversations", "messages"} <= _tables(url)
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0016"
+    assert migrate.current_revision(url) == "0017"
 
 
 def test_fresh_sqlite_upgrade_downgrade(tmp_path):
@@ -118,7 +118,7 @@ def test_legacy_medibot_database_is_preserved(tmp_path):
 
     url = f"sqlite:///{path}"
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0016"
+    assert migrate.current_revision(url) == "0017"
     con = sqlite3.connect(path)
     assert con.execute("SELECT title FROM conversations").fetchall() == [("Saved chat",)]
     assert con.execute("SELECT COUNT(*) FROM messages").fetchone() == (2,)
@@ -140,7 +140,7 @@ def test_migration_is_idempotent(tmp_path):
     url = f"sqlite:///{tmp_path / 'twice.db'}"
     migrate.upgrade(url)
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0016"
+    assert migrate.current_revision(url) == "0017"
 
 
 POSTGRES_URL = os.environ.get("PREVENTVITAL_TEST_POSTGRES_URL")
@@ -189,7 +189,8 @@ def test_upgrade_preserves_existing_records_across_the_latest_migrations(tmp_pat
 
     # Phase 21 (0016) added lab_reports.analysis and lab_observations.evidence. A downgrade below 0016 removes them
     # (provenance is lost; every report, value and account is kept); after the upgrade back they are empty.
-    added = {"lab_reports": ("analysis",), "lab_observations": ("evidence",)}
+    # Phase 21B (0017) added lab_reports.upload_key_hmac (NULL for reports uploaded without an Idempotency-Key).
+    added = {"lab_reports": ("analysis", "upload_key_hmac"), "lab_observations": ("evidence",)}
 
     def snapshot():
         engine = create_engine(url)
@@ -204,16 +205,16 @@ def test_upgrade_preserves_existing_records_across_the_latest_migrations(tmp_pat
     def added_values():
         engine = create_engine(url)
         with engine.connect() as conn:
-            out = {t: [r[0] for r in conn.execute(text(f"SELECT {c} FROM {t}"))]  # nosec B608
-                   for t, (c,) in added.items()}
+            out = {f"{t}.{c}": [r[0] for r in conn.execute(text(f"SELECT {c} FROM {t}"))]  # nosec B608
+                   for t, cols in added.items() for c in cols}
         engine.dispose()
         return out
 
     before = snapshot()
     assert before["lab_observations"] and before["users"]
-    assert any(v is not None for v in added_values()["lab_observations"])   # provenance was recorded
+    assert any(v is not None for v in added_values()["lab_observations.evidence"])   # provenance was recorded
     migrate.downgrade(url, "0009")       # the state of a Phase 8B-era installation
     assert snapshot() == before
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0016" and snapshot() == before
+    assert migrate.current_revision(url) == "0017" and snapshot() == before
     assert all(v is None for vs in added_values().values() for v in vs)

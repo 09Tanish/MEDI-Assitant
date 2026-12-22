@@ -8,6 +8,7 @@ Operator commands:  flask --app app preventvital <command>
   purge-vita-conversations  delete VITA conversations past their retention date (schedule daily)
   rotate-encryption   re-encrypt health data and stored lab files with the first key in PREVENTVITAL_DATA_KEYS
   process-lab-reports run extraction for lab reports still waiting (when LAB_PROCESS_INLINE is off)
+  lab-worker          Phase 21B asynchronous extraction worker (leases, retries, cancellation)
   generate-key        print a new random data encryption key
   enqueue-review-package  load knowledge/review/packages/<name>.json tasks into the assurance review queue
                       (idempotent; content changes retire the stale open version; approves nothing)
@@ -220,6 +221,30 @@ def process_lab_reports_cmd(limit):
             labs.process_report(s, report, _ext().cfg)
             done += 1
     click.echo(f"Processed {done} lab report(s).")
+
+
+@group.command("lab-worker")
+@click.option("--max-jobs", type=int, default=None, help="Stop after this many jobs (default: run until stopped).")
+@click.option("--idle-exit", is_flag=True, help="Exit when the queue is empty (batch and test use).")
+@click.option("--poll-seconds", type=float, default=2.0, show_default=True)
+def lab_worker_cmd(max_jobs, idle_exit, poll_seconds):
+    """Phase 21B: run queued lab extractions, one at a time, until SIGTERM/SIGINT (deploy/entrypoint.sh worker)."""
+    import signal
+
+    from .labs import jobs
+    cfg = _ext().cfg
+    stop = {"flag": False}
+
+    def _stop(*_):
+        stop["flag"] = True          # finish the current document, then exit
+
+    signal.signal(signal.SIGTERM, _stop)
+    signal.signal(signal.SIGINT, _stop)
+    if jobs.set_memory_limit(int(cfg.get("LAB_WORKER_MEMORY_MB") or 0)):
+        click.echo(f"Worker address space limited to {cfg['LAB_WORKER_MEMORY_MB']} MB.")
+    done = jobs.worker_loop(independent_session, cfg, max_jobs=max_jobs, idle_exit=idle_exit,
+                            poll_seconds=poll_seconds, should_stop=lambda: stop["flag"])
+    click.echo(f"Lab worker finished {done} job(s).")
 
 
 @group.command("generate-key")

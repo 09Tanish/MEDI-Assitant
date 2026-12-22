@@ -26,7 +26,7 @@ from ..models import Base, OwnedMixin, new_id
 
 REPORT_STATUSES = ("uploaded", "processing", "review_required", "confirmed", "failed", "deleted")
 OBSERVATION_STATUSES = ("pending", "confirmed", "rejected")
-JOB_STATUSES = ("queued", "running", "succeeded", "failed")
+JOB_STATUSES = ("queued", "running", "succeeded", "failed", "cancelled")
 
 
 def _in(values) -> str:
@@ -39,6 +39,7 @@ class LabReport(OwnedMixin, Base):
         CheckConstraint(_in(REPORT_STATUSES), name="status"),
         CheckConstraint("file_kind IN ('pdf','image')", name="file_kind"),
         Index("ix_lab_reports_user_status", "user_id", "status"),
+        Index("uq_lab_reports_user_upload_key", "user_id", "upload_key_hmac", unique=True),
     )
 
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
@@ -49,6 +50,9 @@ class LabReport(OwnedMixin, Base):
     size_bytes: Mapped[int] = mapped_column(Integer, nullable=False)
     # HMAC of the file bytes (keyed), used only to warn about re-uploads of the same file.
     content_hmac: Mapped[str | None] = mapped_column(String(64))
+    # Phase 21B: keyed hash of the client's Idempotency-Key header (never the key itself), so a repeated upload
+    # request returns the report it already created instead of storing and processing the document twice
+    upload_key_hmac: Mapped[str | None] = mapped_column(String(64))
     # Random name of the encrypted file in LAB_STORAGE_DIR; NULL once the file is deleted.
     storage_key: Mapped[str | None] = mapped_column(String(64))
     page_count: Mapped[int | None] = mapped_column(Integer)
@@ -87,6 +91,11 @@ class LabExtractionJob(OwnedMixin, Base):
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
     started_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
     finished_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    # Phase 21B asynchronous processing (labs/jobs.py). One row per attempt; a retry is a new row.
+    attempt: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    worker_id: Mapped[str | None] = mapped_column(String(64))
+    lease_expires_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    cancel_requested_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
 
 
 class LabObservation(OwnedMixin, Base):

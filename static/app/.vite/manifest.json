@@ -1,262 +1,262 @@
 {
-  "_AccessibleChartTable-CxA1068k.js": {
-    "file": "assets/AccessibleChartTable-CxA1068k.js",
+  "_AccessibleChartTable-DRIQ79BO.js": {
+    "file": "assets/AccessibleChartTable-DRIQ79BO.js",
     "name": "AccessibleChartTable",
     "imports": [
       "index.html",
-      "_CategoricalChart-BLRH9h9D.js"
+      "_CategoricalChart-SpSbgL1_.js"
     ]
   },
-  "_AskVitaActions-CpltxihS.js": {
-    "file": "assets/AskVitaActions-CpltxihS.js",
+  "_AskVitaActions-B6CauMAY.js": {
+    "file": "assets/AskVitaActions-B6CauMAY.js",
     "name": "AskVitaActions",
     "imports": [
       "index.html"
     ]
   },
-  "_CartesianChart-DCvFt1lg.js": {
-    "file": "assets/CartesianChart-DCvFt1lg.js",
+  "_CartesianChart-CaUNDE7K.js": {
+    "file": "assets/CartesianChart-CaUNDE7K.js",
     "name": "CartesianChart",
     "imports": [
       "index.html",
-      "_CategoricalChart-BLRH9h9D.js"
+      "_CategoricalChart-SpSbgL1_.js"
     ]
   },
-  "_CategoricalChart-BLRH9h9D.js": {
-    "file": "assets/CategoricalChart-BLRH9h9D.js",
+  "_CategoricalChart-SpSbgL1_.js": {
+    "file": "assets/CategoricalChart-SpSbgL1_.js",
     "name": "CategoricalChart",
     "imports": [
       "index.html"
     ]
   },
-  "_HealthCategoryCard-Dvrt_7oK.js": {
-    "file": "assets/HealthCategoryCard-Dvrt_7oK.js",
+  "_HealthCategoryCard-BC5oZwGl.js": {
+    "file": "assets/HealthCategoryCard-BC5oZwGl.js",
     "name": "HealthCategoryCard",
     "imports": [
       "index.html",
-      "_arrow-right-CpWznFZ4.js"
+      "_arrow-right-TfPr6jms.js"
     ]
   },
-  "_Legend-Du4cGBZR.js": {
-    "file": "assets/Legend-Du4cGBZR.js",
+  "_Legend-8fP5pfAH.js": {
+    "file": "assets/Legend-8fP5pfAH.js",
     "name": "Legend",
     "imports": [
       "index.html",
-      "_CategoricalChart-BLRH9h9D.js",
-      "_CartesianChart-DCvFt1lg.js"
+      "_CategoricalChart-SpSbgL1_.js",
+      "_CartesianChart-CaUNDE7K.js"
     ]
   },
-  "_MediBotBlocks-DrAKez8c.js": {
-    "file": "assets/MediBotBlocks-DrAKez8c.js",
+  "_MediBotBlocks-CRsqQOYm.js": {
+    "file": "assets/MediBotBlocks-CRsqQOYm.js",
     "name": "MediBotBlocks",
     "imports": [
       "index.html"
     ]
   },
-  "_MedicalIllustration-7001Tr5E.js": {
-    "file": "assets/MedicalIllustration-7001Tr5E.js",
+  "_MedicalIllustration-8Q6e4lWx.js": {
+    "file": "assets/MedicalIllustration-8Q6e4lWx.js",
     "name": "MedicalIllustration",
     "imports": [
       "index.html"
     ]
   },
-  "_ReportDistributionDonut-DlUFjEte.js": {
-    "file": "assets/ReportDistributionDonut-DlUFjEte.js",
+  "_ReportDistributionDonut-BfMM1j4p.js": {
+    "file": "assets/ReportDistributionDonut-BfMM1j4p.js",
     "name": "ReportDistributionDonut",
     "imports": [
-      "_AccessibleChartTable-CxA1068k.js",
+      "_AccessibleChartTable-DRIQ79BO.js",
       "index.html",
-      "_CategoricalChart-BLRH9h9D.js",
-      "_status-1fa4nBST.js"
+      "_CategoricalChart-SpSbgL1_.js",
+      "_status-Dv8zd0E7.js"
     ]
   },
-  "_ScatterChart-BR1xU0uy.js": {
-    "file": "assets/ScatterChart-BR1xU0uy.js",
+  "_ScatterChart-D523zJ_I.js": {
+    "file": "assets/ScatterChart-D523zJ_I.js",
     "name": "ScatterChart",
     "imports": [
       "index.html",
-      "_AccessibleChartTable-CxA1068k.js",
-      "_CategoricalChart-BLRH9h9D.js",
-      "_CartesianChart-DCvFt1lg.js"
+      "_AccessibleChartTable-DRIQ79BO.js",
+      "_CategoricalChart-SpSbgL1_.js",
+      "_CartesianChart-CaUNDE7K.js"
     ]
   },
-  "_arrow-right-CpWznFZ4.js": {
-    "file": "assets/arrow-right-CpWznFZ4.js",
+  "_arrow-right-TfPr6jms.js": {
+    "file": "assets/arrow-right-TfPr6jms.js",
     "name": "arrow-right",
     "imports": [
       "index.html"
     ]
   },
-  "_assessment-D0Qr0KF3.js": {
-    "file": "assets/assessment-D0Qr0KF3.js",
+  "_assessment-DRO9AIGf.js": {
+    "file": "assets/assessment-DRO9AIGf.js",
     "name": "assessment",
     "imports": [
-      "_status-1fa4nBST.js",
-      "_flask-conical-PJkIalfm.js",
+      "_status-Dv8zd0E7.js",
+      "_flask-conical-D-fgVjlF.js",
       "index.html"
     ]
   },
-  "_badge-DIedz49r.js": {
-    "file": "assets/badge-DIedz49r.js",
+  "_badge-B1DO7ORx.js": {
+    "file": "assets/badge-B1DO7ORx.js",
     "name": "badge",
     "imports": [
       "index.html"
     ]
   },
-  "_circle-check-ZX5EivEd.js": {
-    "file": "assets/circle-check-ZX5EivEd.js",
+  "_circle-check-Da1kU2nW.js": {
+    "file": "assets/circle-check-Da1kU2nW.js",
     "name": "circle-check",
     "imports": [
       "index.html"
     ]
   },
-  "_circle-minus-Z57L5OWE.js": {
-    "file": "assets/circle-minus-Z57L5OWE.js",
+  "_circle-minus-DiMdw8B1.js": {
+    "file": "assets/circle-minus-DiMdw8B1.js",
     "name": "circle-minus",
     "imports": [
       "index.html"
     ]
   },
-  "_clipboard-list-CdLGRhLm.js": {
-    "file": "assets/clipboard-list-CdLGRhLm.js",
+  "_clipboard-list-BRLNsjJs.js": {
+    "file": "assets/clipboard-list-BRLNsjJs.js",
     "name": "clipboard-list",
     "imports": [
       "index.html"
     ]
   },
-  "_dialog-Cqs75sY8.js": {
-    "file": "assets/dialog-Cqs75sY8.js",
+  "_dialog-94le4QGe.js": {
+    "file": "assets/dialog-94le4QGe.js",
     "name": "dialog",
     "imports": [
       "index.html"
     ]
   },
-  "_evidence-CsDrNqDt.js": {
-    "file": "assets/evidence-CsDrNqDt.js",
+  "_evidence-D2jA8Ekb.js": {
+    "file": "assets/evidence-D2jA8Ekb.js",
     "name": "evidence",
     "imports": [
       "index.html",
-      "_circle-check-ZX5EivEd.js",
-      "_circle-minus-Z57L5OWE.js"
+      "_circle-check-Da1kU2nW.js",
+      "_circle-minus-DiMdw8B1.js"
     ]
   },
-  "_external-link-ClzPl-eP.js": {
-    "file": "assets/external-link-ClzPl-eP.js",
+  "_external-link-un8YTGVJ.js": {
+    "file": "assets/external-link-un8YTGVJ.js",
     "name": "external-link",
     "imports": [
       "index.html"
     ]
   },
-  "_file-exclamation-point-Blh7ZNd3.js": {
-    "file": "assets/file-exclamation-point-Blh7ZNd3.js",
+  "_file-exclamation-point-CZJcl4Ar.js": {
+    "file": "assets/file-exclamation-point-CZJcl4Ar.js",
     "name": "file-exclamation-point",
     "imports": [
       "index.html"
     ]
   },
-  "_flask-conical-PJkIalfm.js": {
-    "file": "assets/flask-conical-PJkIalfm.js",
+  "_flask-conical-D-fgVjlF.js": {
+    "file": "assets/flask-conical-D-fgVjlF.js",
     "name": "flask-conical",
     "imports": [
       "index.html"
     ]
   },
-  "_info-BX-CKa-I.js": {
-    "file": "assets/info-BX-CKa-I.js",
+  "_info-BnEK5cSm.js": {
+    "file": "assets/info-BnEK5cSm.js",
     "name": "info",
     "imports": [
       "index.html"
     ]
   },
-  "_list-checks-DL81m8gE.js": {
-    "file": "assets/list-checks-DL81m8gE.js",
+  "_list-checks-DzSo4b-L.js": {
+    "file": "assets/list-checks-DzSo4b-L.js",
     "name": "list-checks",
     "imports": [
       "index.html"
     ]
   },
-  "_page-CK6foJUY.js": {
-    "file": "assets/page-CK6foJUY.js",
+  "_page-B8-OEAx7.js": {
+    "file": "assets/page-B8-OEAx7.js",
     "name": "page",
     "imports": [
       "index.html",
-      "_skeleton-DANyBC18.js"
+      "_skeleton-OnT3Qcdn.js"
     ]
   },
-  "_pencil-DBUvsFm9.js": {
-    "file": "assets/pencil-DBUvsFm9.js",
+  "_pencil-ZGV_y0Yl.js": {
+    "file": "assets/pencil-ZGV_y0Yl.js",
     "name": "pencil",
     "imports": [
       "index.html"
     ]
   },
-  "_rotate-ccw-clock-DTlKupNh.js": {
-    "file": "assets/rotate-ccw-clock-DTlKupNh.js",
+  "_rotate-ccw-clock-BX57FsF5.js": {
+    "file": "assets/rotate-ccw-clock-BX57FsF5.js",
     "name": "rotate-ccw-clock",
     "imports": [
       "index.html"
     ]
   },
-  "_skeleton-DANyBC18.js": {
-    "file": "assets/skeleton-DANyBC18.js",
+  "_skeleton-OnT3Qcdn.js": {
+    "file": "assets/skeleton-OnT3Qcdn.js",
     "name": "skeleton",
     "imports": [
       "index.html"
     ]
   },
-  "_slash-DEjC-i2i.js": {
-    "file": "assets/slash-DEjC-i2i.js",
+  "_slash-C3ZMveqf.js": {
+    "file": "assets/slash-C3ZMveqf.js",
     "name": "slash",
     "imports": [
       "index.html"
     ]
   },
-  "_status-1fa4nBST.js": {
-    "file": "assets/status-1fa4nBST.js",
+  "_status-Dv8zd0E7.js": {
+    "file": "assets/status-Dv8zd0E7.js",
     "name": "status",
     "imports": [
       "index.html",
-      "_info-BX-CKa-I.js",
-      "_circle-check-ZX5EivEd.js"
+      "_info-BnEK5cSm.js",
+      "_circle-check-Da1kU2nW.js"
     ]
   },
-  "_switch-gaQnguSc.js": {
-    "file": "assets/switch-gaQnguSc.js",
+  "_switch-DFidBSc5.js": {
+    "file": "assets/switch-DFidBSc5.js",
     "name": "switch",
     "imports": [
       "index.html"
     ]
   },
-  "_tabs-DW4nJNC9.js": {
-    "file": "assets/tabs-DW4nJNC9.js",
+  "_tabs-Bs_35IPu.js": {
+    "file": "assets/tabs-Bs_35IPu.js",
     "name": "tabs",
     "imports": [
       "index.html"
     ]
   },
-  "_textarea-BI9eltmA.js": {
-    "file": "assets/textarea-BI9eltmA.js",
+  "_textarea-B8bSpmHI.js": {
+    "file": "assets/textarea-B8bSpmHI.js",
     "name": "textarea",
     "imports": [
       "index.html"
     ]
   },
-  "_trash-DwL0a_cs.js": {
-    "file": "assets/trash-DwL0a_cs.js",
+  "_trash-CLqt_huj.js": {
+    "file": "assets/trash-CLqt_huj.js",
     "name": "trash",
     "imports": [
       "index.html"
     ]
   },
-  "_useQueries-03-MW3sk.js": {
-    "file": "assets/useQueries-03-MW3sk.js",
+  "_useQueries-ClmCH1Fh.js": {
+    "file": "assets/useQueries-ClmCH1Fh.js",
     "name": "useQueries",
     "imports": [
       "index.html"
     ]
   },
   "index.html": {
-    "file": "assets/index-BJURAU_r.js",
+    "file": "assets/index-DEZ87FT9.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -319,265 +319,265 @@
     "src": "node_modules/@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2"
   },
   "src/pages/DataQualityPage.tsx": {
-    "file": "assets/DataQualityPage-BVSMnD-V.js",
+    "file": "assets/DataQualityPage-CscGv7AN.js",
     "name": "DataQualityPage",
     "src": "src/pages/DataQualityPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_page-CK6foJUY.js",
-      "_skeleton-DANyBC18.js",
-      "_file-exclamation-point-Blh7ZNd3.js",
-      "_rotate-ccw-clock-DTlKupNh.js",
-      "_status-1fa4nBST.js",
-      "_textarea-BI9eltmA.js"
+      "_page-B8-OEAx7.js",
+      "_skeleton-OnT3Qcdn.js",
+      "_file-exclamation-point-CZJcl4Ar.js",
+      "_rotate-ccw-clock-BX57FsF5.js",
+      "_status-Dv8zd0E7.js",
+      "_textarea-B8bSpmHI.js"
     ]
   },
   "src/pages/HealthProfilePage.tsx": {
-    "file": "assets/HealthProfilePage-Bl6vgGwj.js",
+    "file": "assets/HealthProfilePage-B8IdmxNP.js",
     "name": "HealthProfilePage",
     "src": "src/pages/HealthProfilePage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_clipboard-list-CdLGRhLm.js",
-      "_HealthCategoryCard-Dvrt_7oK.js",
-      "_trash-DwL0a_cs.js",
-      "_page-CK6foJUY.js",
-      "_status-1fa4nBST.js",
-      "_badge-DIedz49r.js",
-      "_dialog-Cqs75sY8.js",
-      "_skeleton-DANyBC18.js",
-      "_tabs-DW4nJNC9.js"
+      "_clipboard-list-BRLNsjJs.js",
+      "_HealthCategoryCard-BC5oZwGl.js",
+      "_trash-CLqt_huj.js",
+      "_page-B8-OEAx7.js",
+      "_status-Dv8zd0E7.js",
+      "_badge-B1DO7ORx.js",
+      "_dialog-94le4QGe.js",
+      "_skeleton-OnT3Qcdn.js",
+      "_tabs-Bs_35IPu.js"
     ]
   },
   "src/pages/KnowledgeAdminPage.tsx": {
-    "file": "assets/KnowledgeAdminPage-BOozT4LG.js",
+    "file": "assets/KnowledgeAdminPage-WGb8T7lv.js",
     "name": "KnowledgeAdminPage",
     "src": "src/pages/KnowledgeAdminPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_skeleton-DANyBC18.js",
-      "_page-CK6foJUY.js",
-      "_evidence-CsDrNqDt.js",
-      "_dialog-Cqs75sY8.js",
-      "_tabs-DW4nJNC9.js"
+      "_skeleton-OnT3Qcdn.js",
+      "_page-B8-OEAx7.js",
+      "_evidence-D2jA8Ekb.js",
+      "_dialog-94le4QGe.js",
+      "_tabs-Bs_35IPu.js"
     ]
   },
   "src/pages/KnowledgePage.tsx": {
-    "file": "assets/KnowledgePage-BY7zdgzy.js",
+    "file": "assets/KnowledgePage-DVno2o6U.js",
     "name": "KnowledgePage",
     "src": "src/pages/KnowledgePage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_skeleton-DANyBC18.js",
-      "_external-link-ClzPl-eP.js",
-      "_MediBotBlocks-DrAKez8c.js",
-      "_page-CK6foJUY.js",
-      "_MedicalIllustration-7001Tr5E.js",
-      "_badge-DIedz49r.js",
-      "_textarea-BI9eltmA.js"
+      "_skeleton-OnT3Qcdn.js",
+      "_external-link-un8YTGVJ.js",
+      "_MediBotBlocks-CRsqQOYm.js",
+      "_page-B8-OEAx7.js",
+      "_MedicalIllustration-8Q6e4lWx.js",
+      "_badge-B1DO7ORx.js",
+      "_textarea-B8bSpmHI.js"
     ]
   },
   "src/pages/LabsPage.tsx": {
-    "file": "assets/LabsPage-BlLRkL6u.js",
+    "file": "assets/LabsPage-BnvbC0if.js",
     "name": "LabsPage",
     "src": "src/pages/LabsPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_skeleton-DANyBC18.js",
-      "_circle-check-ZX5EivEd.js",
-      "_clipboard-list-CdLGRhLm.js",
-      "_pencil-DBUvsFm9.js",
-      "_list-checks-DL81m8gE.js",
-      "_trash-DwL0a_cs.js",
-      "_page-CK6foJUY.js",
-      "_status-1fa4nBST.js",
-      "_tabs-DW4nJNC9.js",
-      "_AskVitaActions-CpltxihS.js",
-      "_external-link-ClzPl-eP.js",
-      "_MedicalIllustration-7001Tr5E.js",
-      "_arrow-right-CpWznFZ4.js",
-      "_ReportDistributionDonut-DlUFjEte.js",
-      "_flask-conical-PJkIalfm.js",
-      "_badge-DIedz49r.js",
-      "_dialog-Cqs75sY8.js",
-      "_file-exclamation-point-Blh7ZNd3.js"
+      "_skeleton-OnT3Qcdn.js",
+      "_circle-check-Da1kU2nW.js",
+      "_clipboard-list-BRLNsjJs.js",
+      "_pencil-ZGV_y0Yl.js",
+      "_list-checks-DzSo4b-L.js",
+      "_trash-CLqt_huj.js",
+      "_page-B8-OEAx7.js",
+      "_status-Dv8zd0E7.js",
+      "_tabs-Bs_35IPu.js",
+      "_AskVitaActions-B6CauMAY.js",
+      "_external-link-un8YTGVJ.js",
+      "_MedicalIllustration-8Q6e4lWx.js",
+      "_arrow-right-TfPr6jms.js",
+      "_ReportDistributionDonut-BfMM1j4p.js",
+      "_flask-conical-D-fgVjlF.js",
+      "_badge-B1DO7ORx.js",
+      "_dialog-94le4QGe.js",
+      "_file-exclamation-point-CZJcl4Ar.js"
     ]
   },
   "src/pages/OverviewPage.tsx": {
-    "file": "assets/OverviewPage-Czq48F8z.js",
+    "file": "assets/OverviewPage-BkLOsNXW.js",
     "name": "OverviewPage",
     "src": "src/pages/OverviewPage.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_useQueries-03-MW3sk.js",
+      "_useQueries-ClmCH1Fh.js",
       "index.html",
-      "_status-1fa4nBST.js",
-      "_arrow-right-CpWznFZ4.js",
-      "_flask-conical-PJkIalfm.js",
-      "_list-checks-DL81m8gE.js",
-      "_skeleton-DANyBC18.js",
-      "_HealthCategoryCard-Dvrt_7oK.js",
-      "_page-CK6foJUY.js",
-      "_ReportDistributionDonut-DlUFjEte.js"
+      "_status-Dv8zd0E7.js",
+      "_arrow-right-TfPr6jms.js",
+      "_flask-conical-D-fgVjlF.js",
+      "_list-checks-DzSo4b-L.js",
+      "_skeleton-OnT3Qcdn.js",
+      "_HealthCategoryCard-BC5oZwGl.js",
+      "_page-B8-OEAx7.js",
+      "_ReportDistributionDonut-BfMM1j4p.js"
     ]
   },
   "src/pages/ProgramsPage.tsx": {
-    "file": "assets/ProgramsPage-0BtVKbW8.js",
+    "file": "assets/ProgramsPage-DLTdtX7b.js",
     "name": "ProgramsPage",
     "src": "src/pages/ProgramsPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_skeleton-DANyBC18.js",
-      "_useQueries-03-MW3sk.js",
-      "_circle-check-ZX5EivEd.js",
-      "_status-1fa4nBST.js",
-      "_list-checks-DL81m8gE.js",
-      "_circle-minus-Z57L5OWE.js",
-      "_slash-DEjC-i2i.js",
-      "_assessment-D0Qr0KF3.js",
-      "_page-CK6foJUY.js",
-      "_badge-DIedz49r.js",
-      "_dialog-Cqs75sY8.js"
+      "_skeleton-OnT3Qcdn.js",
+      "_useQueries-ClmCH1Fh.js",
+      "_circle-check-Da1kU2nW.js",
+      "_status-Dv8zd0E7.js",
+      "_list-checks-DzSo4b-L.js",
+      "_circle-minus-DiMdw8B1.js",
+      "_slash-C3ZMveqf.js",
+      "_assessment-DRO9AIGf.js",
+      "_page-B8-OEAx7.js",
+      "_badge-B1DO7ORx.js",
+      "_dialog-94le4QGe.js"
     ]
   },
   "src/pages/ResearchPage.tsx": {
-    "file": "assets/ResearchPage-CSWG-_Lu.js",
+    "file": "assets/ResearchPage-A8x2ssbK.js",
     "name": "ResearchPage",
     "src": "src/pages/ResearchPage.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_useQueries-03-MW3sk.js",
+      "_useQueries-ClmCH1Fh.js",
       "index.html",
-      "_CategoricalChart-BLRH9h9D.js",
-      "_CartesianChart-DCvFt1lg.js",
-      "_AccessibleChartTable-CxA1068k.js",
-      "_Legend-Du4cGBZR.js",
-      "_page-CK6foJUY.js",
-      "_evidence-CsDrNqDt.js",
-      "_skeleton-DANyBC18.js",
-      "_badge-DIedz49r.js",
-      "_tabs-DW4nJNC9.js"
+      "_CategoricalChart-SpSbgL1_.js",
+      "_CartesianChart-CaUNDE7K.js",
+      "_AccessibleChartTable-DRIQ79BO.js",
+      "_Legend-8fP5pfAH.js",
+      "_page-B8-OEAx7.js",
+      "_evidence-D2jA8Ekb.js",
+      "_skeleton-OnT3Qcdn.js",
+      "_badge-B1DO7ORx.js",
+      "_tabs-Bs_35IPu.js"
     ]
   },
   "src/pages/ReviewPage.tsx": {
-    "file": "assets/ReviewPage-jfvIpXsh.js",
+    "file": "assets/ReviewPage-rdDqWzgo.js",
     "name": "ReviewPage",
     "src": "src/pages/ReviewPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_skeleton-DANyBC18.js",
-      "_page-CK6foJUY.js",
-      "_badge-DIedz49r.js",
-      "_textarea-BI9eltmA.js"
+      "_skeleton-OnT3Qcdn.js",
+      "_page-B8-OEAx7.js",
+      "_badge-B1DO7ORx.js",
+      "_textarea-B8bSpmHI.js"
     ]
   },
   "src/pages/RisksPage.tsx": {
-    "file": "assets/RisksPage--SLuYvC5.js",
+    "file": "assets/RisksPage-ByMFlqZP.js",
     "name": "RisksPage",
     "src": "src/pages/RisksPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_status-1fa4nBST.js",
-      "_circle-minus-Z57L5OWE.js",
-      "_slash-DEjC-i2i.js",
-      "_assessment-D0Qr0KF3.js",
-      "_page-CK6foJUY.js",
-      "_AskVitaActions-CpltxihS.js",
-      "_skeleton-DANyBC18.js"
+      "_status-Dv8zd0E7.js",
+      "_circle-minus-DiMdw8B1.js",
+      "_slash-C3ZMveqf.js",
+      "_assessment-DRO9AIGf.js",
+      "_page-B8-OEAx7.js",
+      "_AskVitaActions-B6CauMAY.js",
+      "_skeleton-OnT3Qcdn.js"
     ]
   },
   "src/pages/SettingsPage.tsx": {
-    "file": "assets/SettingsPage-Dh7MOOI4.js",
+    "file": "assets/SettingsPage-B7EZYdnO.js",
     "name": "SettingsPage",
     "src": "src/pages/SettingsPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_dialog-Cqs75sY8.js",
-      "_switch-gaQnguSc.js"
+      "_dialog-94le4QGe.js",
+      "_switch-DFidBSc5.js"
     ]
   },
   "src/pages/TrendsPage.tsx": {
-    "file": "assets/TrendsPage-Dc-O1qCE.js",
+    "file": "assets/TrendsPage-DuctnwXj.js",
     "name": "TrendsPage",
     "src": "src/pages/TrendsPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_flask-conical-PJkIalfm.js",
-      "_page-CK6foJUY.js",
-      "_CartesianChart-DCvFt1lg.js",
-      "_Legend-Du4cGBZR.js",
-      "_CategoricalChart-BLRH9h9D.js",
-      "_ScatterChart-BR1xU0uy.js",
-      "_AccessibleChartTable-CxA1068k.js",
-      "_status-1fa4nBST.js",
-      "_MedicalIllustration-7001Tr5E.js",
-      "_useQueries-03-MW3sk.js",
-      "_arrow-right-CpWznFZ4.js",
-      "_skeleton-DANyBC18.js",
-      "_AskVitaActions-CpltxihS.js",
-      "_tabs-DW4nJNC9.js"
+      "_flask-conical-D-fgVjlF.js",
+      "_page-B8-OEAx7.js",
+      "_CartesianChart-CaUNDE7K.js",
+      "_Legend-8fP5pfAH.js",
+      "_CategoricalChart-SpSbgL1_.js",
+      "_ScatterChart-D523zJ_I.js",
+      "_AccessibleChartTable-DRIQ79BO.js",
+      "_status-Dv8zd0E7.js",
+      "_MedicalIllustration-8Q6e4lWx.js",
+      "_useQueries-ClmCH1Fh.js",
+      "_arrow-right-TfPr6jms.js",
+      "_skeleton-OnT3Qcdn.js",
+      "_AskVitaActions-B6CauMAY.js",
+      "_tabs-Bs_35IPu.js"
     ]
   },
   "src/pages/ValidationPage.tsx": {
-    "file": "assets/ValidationPage-DF9xpgm8.js",
+    "file": "assets/ValidationPage-CiTQOTDJ.js",
     "name": "ValidationPage",
     "src": "src/pages/ValidationPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_skeleton-DANyBC18.js",
-      "_page-CK6foJUY.js",
-      "_evidence-CsDrNqDt.js",
-      "_textarea-BI9eltmA.js"
+      "_skeleton-OnT3Qcdn.js",
+      "_page-B8-OEAx7.js",
+      "_evidence-D2jA8Ekb.js",
+      "_textarea-B8bSpmHI.js"
     ]
   },
   "src/pages/VitaPage.tsx": {
-    "file": "assets/VitaPage-BOGYuGuN.js",
+    "file": "assets/VitaPage-BDng4IqL.js",
     "name": "VitaPage",
     "src": "src/pages/VitaPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_skeleton-DANyBC18.js",
-      "_rotate-ccw-clock-DTlKupNh.js",
-      "_info-BX-CKa-I.js",
-      "_badge-DIedz49r.js",
-      "_pencil-DBUvsFm9.js",
-      "_external-link-ClzPl-eP.js",
-      "_MediBotBlocks-DrAKez8c.js",
-      "_CartesianChart-DCvFt1lg.js",
-      "_CategoricalChart-BLRH9h9D.js",
-      "_switch-gaQnguSc.js",
-      "_textarea-BI9eltmA.js",
-      "_trash-DwL0a_cs.js",
-      "_dialog-Cqs75sY8.js"
+      "_skeleton-OnT3Qcdn.js",
+      "_rotate-ccw-clock-BX57FsF5.js",
+      "_info-BnEK5cSm.js",
+      "_badge-B1DO7ORx.js",
+      "_pencil-ZGV_y0Yl.js",
+      "_external-link-un8YTGVJ.js",
+      "_MediBotBlocks-CRsqQOYm.js",
+      "_CartesianChart-CaUNDE7K.js",
+      "_CategoricalChart-SpSbgL1_.js",
+      "_switch-DFidBSc5.js",
+      "_textarea-B8bSpmHI.js",
+      "_trash-CLqt_huj.js",
+      "_dialog-94le4QGe.js"
     ]
   },
   "src/pages/VitalScorePage.tsx": {
-    "file": "assets/VitalScorePage-CHrRiDaD.js",
+    "file": "assets/VitalScorePage-C_5fuOn9.js",
     "name": "VitalScorePage",
     "src": "src/pages/VitalScorePage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_CartesianChart-DCvFt1lg.js",
-      "_CategoricalChart-BLRH9h9D.js",
-      "_ScatterChart-BR1xU0uy.js",
-      "_assessment-D0Qr0KF3.js",
-      "_page-CK6foJUY.js",
-      "_AccessibleChartTable-CxA1068k.js",
-      "_status-1fa4nBST.js",
-      "_skeleton-DANyBC18.js"
+      "_CartesianChart-CaUNDE7K.js",
+      "_CategoricalChart-SpSbgL1_.js",
+      "_ScatterChart-D523zJ_I.js",
+      "_assessment-DRO9AIGf.js",
+      "_page-B8-OEAx7.js",
+      "_AccessibleChartTable-DRIQ79BO.js",
+      "_status-Dv8zd0E7.js",
+      "_skeleton-OnT3Qcdn.js"
     ]
   }
 }

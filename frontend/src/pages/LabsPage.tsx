@@ -405,6 +405,34 @@ function ConfirmedReport({ report }: { report: LabReport }) {
   return <UnderstandReport s={summary.data!} cards={cards.data?.cards} />
 }
 
+type Processing = { job_status: string; attempt: number; max_attempts: number; cancel_requested: boolean
+  can_cancel: boolean; can_retry: boolean } | null
+
+/** Phase 21B: cancel a report that is still being read, or try again after a failure that can be transient. */
+function ProcessingControls({ id, status, onChanged }: { id: string; status: string; onChanged: () => void }) {
+  const st = useQuery({ queryKey: ["lab-report-status", id, status],
+    queryFn: () => api<{ processing: Processing }>("GET", `/labs/reports/${id}/status`) })
+  const cancel = useMutation({ mutationFn: () => api("POST", `/labs/reports/${id}/cancel`, {}),
+    onSuccess: () => { st.refetch(); onChanged() } })
+  const retry = useMutation({ mutationFn: () => api("POST", `/labs/reports/${id}/retry`, {}),
+    onSuccess: () => { st.refetch(); onChanged() } })
+  const p = st.data?.processing
+  if (!p) return null
+  const err = (cancel.error || retry.error) as Error | null
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-sm">
+      {p.attempt > 1 && <span className="text-muted-foreground">Attempt {p.attempt} of {p.max_attempts}</span>}
+      {p.cancel_requested && <span role="status">Stopping… nothing read so far will be kept.</span>}
+      {p.can_cancel && !p.cancel_requested &&
+        <Button variant="outline" className="min-h-11" onClick={() => cancel.mutate()} disabled={cancel.isPending}>
+          Stop reading</Button>}
+      {p.can_retry && <Button className="min-h-11" onClick={() => retry.mutate()} disabled={retry.isPending}>
+        Try again</Button>}
+      {err && <p role="alert" className="text-status-critical">{err.message}</p>}
+    </div>
+  )
+}
+
 function ReportView({ id, onDeleted, onChanged }: { id: string; onDeleted: () => void; onChanged: () => void }) {
   const r = useQuery({ queryKey: ["lab-report", id], queryFn: () => api<{ report: LabReport }>("GET", `/labs/reports/${id}`),
     refetchInterval: (q) => (["uploaded", "processing"].includes(q.state.data?.report.status ?? "") ? 2000 : false) })
@@ -426,6 +454,8 @@ function ReportView({ id, onDeleted, onChanged }: { id: string; onDeleted: () =>
       {report.status === "failed" && <ToneNote tone="missing" title="This report could not be read">{report.error_message}</ToneNote>}
       {["uploaded", "processing"].includes(report.status) && <p role="status" className="flex items-center gap-2 text-sm">
         <Loader2 className="size-4 animate-spin" aria-hidden="true" />Reading the report…</p>}
+      {["uploaded", "processing", "failed"].includes(report.status) &&
+        <ProcessingControls id={id} status={report.status} onChanged={() => { r.refetch(); onChanged() }} />}
       {report.status === "review_required" && <ReviewReport report={report} onChanged={onChanged} />}
       {report.status === "confirmed" && <ConfirmedReport report={report} />}
       <Dialog open={ask} onOpenChange={setAsk}>

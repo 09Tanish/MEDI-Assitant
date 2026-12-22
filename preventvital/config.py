@@ -91,7 +91,13 @@ class BaseConfig:
     # for release. On synthetic simulated photos OCR lost decimal points and misread digits (tenfold errors), so
     # photo uploads are refused unless explicitly enabled for evaluation outside production. PDF and PNG remain.
     LAB_PHOTO_UPLOADS = False
-    LAB_PROCESS_INLINE = True                   # extract during the upload request
+    LAB_PROCESS_INLINE = True                   # extract during the upload request (False: queue for lab-worker)
+    # Phase 21B asynchronous extraction (preventvital/labs/jobs.py). Engineering limits, not clinical values.
+    LAB_QUEUE_MAX_PER_USER = 3                  # active (queued or running) jobs per user; more uploads get 429
+    LAB_QUEUE_MAX_TOTAL = 200                   # active jobs overall; more uploads get 503
+    LAB_MAX_ATTEMPTS = 3                        # attempts per report, including automatic recovery after a crash
+    LAB_WORK_DIR: str | None = None             # worker temporary files; default <LAB_STORAGE_DIR>/.work
+    LAB_WORKER_MEMORY_MB = 0                    # worker address-space cap (Linux RLIMIT_AS); 0 = no cap
     # Phase 21 document intelligence (docs/architecture/PHASE21_LAB_DOCUMENT_INTELLIGENCE.md). Engine and
     # preprocessing profiles were selected by measurement on the dev split (docs/research/OCR_TECHNOLOGY_COMPARISON.md)
     LAB_EXTRACTOR = "docintel"                  # docintel | legacy (the pre-Phase-21 extractor, kept for rollback)
@@ -189,6 +195,7 @@ class TestingConfig(BaseConfig):
 
 class ProductionConfig(BaseConfig):
     ENV_NAME = "production"
+    LAB_PROCESS_INLINE = False      # Phase 21B: uploads are queued; run `deploy/entrypoint.sh worker` (W22)
     AUTO_MIGRATE = False            # run `flask --app app preventvital migrate` explicitly
     ALLOW_SQLITE = False
     FORCE_HTTPS = True
@@ -267,6 +274,12 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
             cfg[key] = os.environ["PREVENTVITAL_" + key].strip() or None
     if os.environ.get("PREVENTVITAL_LAB_OCR_CROSSCHECK") == "none":
         cfg["LAB_OCR_CROSSCHECK"] = None
+    if os.environ.get("PREVENTVITAL_LAB_PROCESS_INLINE") in ("0", "1"):
+        cfg["LAB_PROCESS_INLINE"] = os.environ["PREVENTVITAL_LAB_PROCESS_INLINE"] == "1"
+    for key in ("LAB_QUEUE_MAX_PER_USER", "LAB_QUEUE_MAX_TOTAL", "LAB_MAX_ATTEMPTS", "LAB_WORKER_MEMORY_MB"):
+        cfg[key] = _env_int("PREVENTVITAL_" + key, cfg[key])
+    if os.environ.get("PREVENTVITAL_LAB_WORK_DIR"):
+        cfg["LAB_WORK_DIR"] = os.environ["PREVENTVITAL_LAB_WORK_DIR"]
     if os.environ.get("PREVENTVITAL_LAB_PHOTO_UPLOADS") in ("0", "1"):
         cfg["LAB_PHOTO_UPLOADS"] = os.environ["PREVENTVITAL_LAB_PHOTO_UPLOADS"] == "1"
     _knowledge_config(cfg, db_path)
@@ -298,6 +311,10 @@ def _validate_lab_extraction(cfg: dict) -> None:
     for key in ("LAB_PREPROCESS_SCAN", "LAB_PREPROCESS_PHOTO"):
         if cfg.get(key, "none") not in PROFILES:
             raise ConfigError(f"PREVENTVITAL_{key} must be one of " + ", ".join(PROFILES))
+    for key, lo, hi in (("LAB_QUEUE_MAX_PER_USER", 1, 50), ("LAB_QUEUE_MAX_TOTAL", 1, 100_000),
+                        ("LAB_MAX_ATTEMPTS", 1, 10), ("LAB_WORKER_MEMORY_MB", 0, 1_000_000)):
+        if not lo <= int(cfg.get(key, lo)) <= hi:
+            raise ConfigError(f"PREVENTVITAL_{key} must be between {lo} and {hi}")
 
 
 def _knowledge_config(cfg: dict, db_path: str | None) -> None:

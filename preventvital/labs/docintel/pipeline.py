@@ -48,12 +48,21 @@ class DocumentResult:
 
 
 class _Deadline:
-    def __init__(self, seconds: float):
+    """Wall-clock limit for one document. Phase 21B: an optional `stop` callable (the asynchronous worker's
+    cancellation probe, cfg["LAB_STOP_CHECK"]) is polled at most every `interval` seconds at the same points."""
+
+    def __init__(self, seconds: float, stop=None, interval: float = 1.0):
         self.end = time.monotonic() + seconds
+        self.stop, self.interval, self._next = stop, interval, 0.0
 
     def check(self) -> None:
-        if time.monotonic() > self.end:
+        now = time.monotonic()
+        if now > self.end:
             raise ExtractionFailed("processing_timeout")
+        if self.stop is not None and now >= self._next:
+            self._next = now + self.interval
+            if self.stop():
+                raise ExtractionFailed("cancelled")
 
 
 def _fail(code: str, doc_class: str | None) -> ExtractionFailed:
@@ -157,7 +166,7 @@ def analyse_document(data: bytes, kind: str, cfg: dict, *, engine: str | None = 
     crosscheck = crosscheck if crosscheck is not None else cfg.get("LAB_OCR_CROSSCHECK")
     if crosscheck and not _engine_ok(crosscheck):
         crosscheck = None
-    deadline = _Deadline(float(cfg.get("LAB_PROCESS_DEADLINE_SECONDS", 240)))
+    deadline = _Deadline(float(cfg.get("LAB_PROCESS_DEADLINE_SECONDS", 240)), cfg.get("LAB_STOP_CHECK"))
     started = time.perf_counter()
     page_words: dict[int, list[Word]] = {}
     cross_words: dict[int, list[Word]] = {}
