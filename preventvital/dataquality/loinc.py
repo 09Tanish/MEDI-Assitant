@@ -15,6 +15,9 @@ from pathlib import Path
 PATH = Path(__file__).with_name("loinc_mappings.json")
 CATEGORIES = ("verified_exact", "candidate", "ambiguous", "method_specific", "unmapped")
 _CODE = re.compile(r"^\d{1,7}-\d$")
+_RC_REQUIRED = ("release", "status", "display_in_release", "primary_source", "checked_on", "checked_by")
+# A machine lookup proves a code exists in a release; it is never a human verification (20B).
+_AUTOMATED = re.compile(r"automat|tx\.fhir\.org|clinicaltables|script|lookup|claude|llm|bot", re.I)
 
 
 class MappingRegistryError(ValueError):
@@ -56,6 +59,18 @@ def validate(data: dict) -> dict:
             missing = [k for k in ("verified_against_release", "verifier", "date", "source") if not ev.get(k)]
             if missing or not m.get("loinc"):
                 raise MappingRegistryError(f"{tid}: verified_exact needs a code and evidence {missing}")
+            if _AUTOMATED.search(str(ev.get("verifier"))):
+                raise MappingRegistryError(f"{tid}: an automated lookup is not a named human verifier")
+        checks = [(m.get("loinc"), m.get("release_check"))] + [(c.get("loinc"), c.get("release_check"))
+                                                               for c in m.get("candidates", [])]
+        for code, rc in checks:
+            if rc is None:
+                continue
+            gaps = [k for k in _RC_REQUIRED if not rc.get(k)]
+            if gaps or not code:
+                raise MappingRegistryError(f"{tid}: release_check for {code!r} incomplete {gaps}")
+            if "human" in str(rc.get("checked_by")).lower() and "not" not in str(rc.get("checked_by")).lower():
+                raise MappingRegistryError(f"{tid}: a release_check is an automated lookup, not a human review")
     return data
 
 
@@ -81,8 +96,22 @@ def summary() -> dict:
     counts = {c: 0 for c in CATEGORIES}
     for m in reg["mappings"]:
         counts[m["category"]] += 1
+    def rc_status(m):
+        rcs = [m.get("release_check")] + [c.get("release_check") for c in m.get("candidates", [])]
+        rcs = [r for r in rcs if r]
+        if not rcs:
+            return "not_checked"
+        if all(r["status"] == "ACTIVE" for r in rcs) and not any(r.get("differences_from_catalogue_description")
+                                                                 and any(not d.startswith("display:") for d in
+                                                                         r["differences_from_catalogue_description"])
+                                                                 for r in rcs):
+            return "exists_active_axes_match"
+        return "exists_with_differences"
     return {"version": reg["version"], "status": reg["status"], "loinc_release_checked": reg["loinc_release_checked"],
-            "counts": counts, "mappings": [{"test_id": m["test_id"], "name": m["catalogue_name"],
+            "counts": counts,
+            "release_checked": sum(1 for m in reg["mappings"] if rc_status(m) != "not_checked"),
+            "mappings": [{"test_id": m["test_id"], "name": m["catalogue_name"],
                                             "category": m["category"], "loinc": m.get("loinc"),
                                             "candidates": [c["loinc"] for c in m.get("candidates", [])],
+                                            "release_check": rc_status(m),
                                             "open_questions": m.get("open_questions", [])} for m in reg["mappings"]]}

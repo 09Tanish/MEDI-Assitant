@@ -14,7 +14,9 @@ def test_every_catalogue_test_is_assessed_and_none_is_verified_without_evidence(
     reg = L.registry()
     cat = get_catalogue()
     assert {m["test_id"] for m in reg["mappings"]} == set(cat.tests)
-    assert reg["loinc_release_checked"] is None
+    # 20B: every code was looked up in a named release, but a lookup is not a review: nothing is verified_exact.
+    assert reg["loinc_release_checked"].startswith("LOINC 2.83")
+    assert all(m["category"] != "verified_exact" for m in reg["mappings"])
     assert L.summary()["counts"]["verified_exact"] == 0
     for m in reg["mappings"]:
         # the assessment carries the catalogue's code, never a new one
@@ -25,7 +27,11 @@ def test_every_catalogue_test_is_assessed_and_none_is_verified_without_evidence(
 def test_method_dependent_ldl_is_not_given_a_single_code():
     m = L.mapping("ldl_cholesterol")
     assert m["category"] == "method_specific" and m["loinc"] is None
-    assert {c["method"] for c in m["candidates"]} == {"direct measurement", "calculated"}
+    # 20B correction against LOINC 2.83: 18262-6 is the direct-assay code, 2089-1 carries no method.
+    methods = {c["loinc"]: c["method"] for c in m["candidates"]}
+    assert methods == {"18262-6": "Direct assay", "13457-7": "Calculated", "2089-1": None}
+    for c in m["candidates"]:
+        assert c["release_check"]["axes_in_release"]["method"] == c["method"]
 
 
 def test_unknown_tests_are_unmapped_not_guessed():
