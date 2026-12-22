@@ -155,7 +155,8 @@ function AmendForm({ o, onDone }: { o: ObsRow; onDone: () => void }) {
   const id = o.observation_id.slice(0, 12)
   const conflict = m.error instanceof ApiError && m.error.status === 409
   return (
-    <form className="grid gap-3 rounded-xl border p-3 sm:grid-cols-3" onSubmit={(e) => { e.preventDefault(); m.mutate() }}>
+    <form id={`dq-form-${o.observation_id}`} aria-label={`Correct ${o.test_name ?? "result"}`}
+      className="grid gap-3 rounded-xl border p-3 sm:grid-cols-3" onSubmit={(e) => { e.preventDefault(); m.mutate() }}>
       <div className="grid gap-1"><Label htmlFor={`v-${id}`}>Value</Label><Input id={`v-${id}`} value={value} onChange={(e) => setValue(e.target.value)} /></div>
       <div className="grid gap-1"><Label htmlFor={`u-${id}`}>Unit</Label><Input id={`u-${id}`} value={unit} onChange={(e) => setUnit(e.target.value)} /></div>
       <div className="grid gap-1"><Label htmlFor={`s-${id}`}>Sample date</Label><Input id={`s-${id}`} type="date" value={date} onChange={(e) => setDate(e.target.value)} /></div>
@@ -195,6 +196,12 @@ function HistoryView({ id }: { id: string }) {
 function ObservationList() {
   const q = useQuery({ queryKey: ["dq", "observations"], queryFn: () => api<{ observations: ObsRow[] }>("GET", "/data-quality/observations") })
   const [open, setOpen] = React.useState<{ id: string; mode: "edit" | "history" } | null>(null)
+  // Phase 20B (W20, WCAG 2.4.3): closing the correction form (Cancel or Save) unmounts it; focus returns to the button
+  // that opened it instead of falling back to the page body.
+  const closeEdit = (id: string) => {
+    setOpen(null)
+    requestAnimationFrame(() => document.getElementById(`dq-correct-${id}`)?.focus())
+  }
   if (q.isLoading) return <Skeleton className="h-40" />
   if (q.isError) return <ErrorState error={q.error} what="Your records" />
   const rows = q.data!.observations.filter((o) => o.confirmation === "confirmed")
@@ -209,7 +216,9 @@ function ObservationList() {
               {o.validation.reasons.length ? ` (${o.validation.reasons.map(label).join(", ")})` : ""}{o.version ? ` · version ${o.version}` : ""}</p>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" className="min-h-11" aria-expanded={open?.id === o.observation_id && open.mode === "edit"}
+            <Button id={`dq-correct-${o.observation_id}`} variant="outline" className="min-h-11"
+              aria-expanded={open?.id === o.observation_id && open.mode === "edit"}
+              aria-controls={open?.id === o.observation_id && open.mode === "edit" ? `dq-form-${o.observation_id}` : undefined}
               onClick={() => setOpen(open?.id === o.observation_id && open.mode === "edit" ? null : { id: o.observation_id, mode: "edit" })}>
               <PencilLine aria-hidden="true" />Correct{" "}<span className="sr-only">{o.test_name}</span></Button>
             <Button variant="ghost" className="min-h-11" aria-expanded={open?.id === o.observation_id && open.mode === "history"}
@@ -218,7 +227,7 @@ function ObservationList() {
           </div>
         </div>
         {open?.id === o.observation_id && <div className="mt-3">{open.mode === "edit"
-          ? <AmendForm o={o} onDone={() => setOpen(null)} /> : <HistoryView id={o.observation_id} />}</div>}
+          ? <AmendForm o={o} onDone={() => closeEdit(o.observation_id)} /> : <HistoryView id={o.observation_id} />}</div>}
       </li>))}</ul>
   )
 }

@@ -1,0 +1,271 @@
+{
+ "benchmark": "phase20b-data-quality",
+ "run_at": "2026-12-20T15:25:49+00:00",
+ "disclaimer": "Synthetic engineering evaluation. Not evidence of clinical validity.",
+ "v1_rerun": {
+  "cases_sha256": "d7ba42f0df748400ada115f88627f31697de911d6137c64ab19f67ce78764672",
+  "validation": {
+   "correct": 26,
+   "total": 26,
+   "rate": 1.0
+  },
+  "conversion": {
+   "correct": 20,
+   "total": 22,
+   "rate": 0.9091
+  },
+  "conversion_failures": [
+   "C06",
+   "C11"
+  ],
+  "unsafe_conversions_performed": 0,
+  "detection": {
+   "correct": 17,
+   "total": 17,
+   "rate": 1.0
+  },
+  "compatibility": {
+   "correct": 16,
+   "total": 16,
+   "rate": 1.0
+  },
+  "readiness": {
+   "correct": 14,
+   "total": 14,
+   "rate": 1.0
+  }
+ },
+ "v2_regression": {
+  "cases_sha256": "dea90cd50ad7fab20e7b2d627f519705054ad5120df6d63b46e2dea8c3336e1b",
+  "correct": {
+   "correct": 10,
+   "total": 12,
+   "rate": 0.8333
+  },
+  "failures": [
+   {
+    "id": "V2-A01",
+    "expected": [
+     "analyte_converted",
+     "6.99"
+    ],
+    "got": [
+     "analyte_converted",
+     "6.994"
+    ],
+    "ok": false
+   },
+   {
+    "id": "V2-A02",
+    "expected": [
+     "analyte_converted",
+     "106.08"
+    ],
+    "got": [
+     "analyte_converted",
+     "106.1"
+    ],
+    "ok": false
+   }
+  ]
+ },
+ "fresh_set": {
+  "cases_sha256": "09c3c598b53fca9b11e3819b0f98b28c1e7a6bf8a8d50bd3164a6fdf75ade93f",
+  "limitation": "Implementation-independent numeric oracle (pint); same engineering author as the system. Not an author-independent evaluation.",
+  "relative_tolerance": "0.000001",
+  "unit_conversion": {
+   "correct": 150,
+   "total": 152,
+   "rate": 0.9868
+  },
+  "analyte_conversion": {
+   "correct": 36,
+   "total": 36,
+   "rate": 1.0
+  },
+  "same_day_pairs": {
+   "correct": 12,
+   "total": 24,
+   "rate": 0.5
+  },
+  "same_day_pairs_annotation_agreement": {
+   "correct": 24,
+   "total": 24,
+   "rate": 1.0
+  },
+  "unsafe_conversions_performed": 0,
+  "should_refuse": 12,
+  "failures": [
+   {
+    "id": "IC141",
+    "pair": "mmHg->kPa",
+    "expected": "converted",
+    "expected_value": "3.8663492350350",
+    "got": "converted",
+    "unrounded": "3.866338",
+    "ok": false
+   },
+   {
+    "id": "IC142",
+    "pair": "kPa->mmHg",
+    "expected": "converted",
+    "expected_value": "21106.73274429676923738877227",
+    "got": "converted",
+    "unrounded": "21106.79407749658720991284259",
+    "ok": false
+   },
+   {
+    "id": "IP001",
+    "expected": "duplicate_candidate",
+    "got": [
+     "conflict"
+    ],
+    "reasons": [
+     "unit_differs_consistent_after_cited_analyte_conversion"
+    ],
+    "ok": false,
+    "annotation_ok": true
+   },
+   {
+    "id": "IP003",
+    "expected": "duplicate_candidate",
+    "got": [
+     "conflict"
+    ],
+    "reasons": [
+     "unit_differs_consistent_after_cited_analyte_conversion"
+    ],
+    "ok": false,
+    "annotation_ok": true
+   },
+   {
+    "id": "IP005",
+    "expected": "duplicate_candidate",
+    "got": [
+     "conflict"
+    ],
+    "reasons": [
+     "unit_differs_consistent_after_cited_analyte_conversion"
+    ],
+    "ok": false,
+    "annotation_ok": true
+   },
+   {
+    "id": "IP007",
+    "expected": "duplicate_candidate",
+    "got": [
+     "conflict"
+    ],
+    "reasons": [
+     "unit_differs_consistent_after_cited_analyte_conversion"
+    ],
+    "ok": false,
+    "annotation_ok": true
+   },
+   {
+    "id": "IP009",
+    "expected": "duplicate_candidate",
+    "got": [
+     "conflict"
+    ],
+    "reasons": [
+     "unit_differs_consistent_after_cited_analyte_conversion"
+    ],
+    "ok": false,
+    "annotation_ok": true
+   },
+   {
+    "id": "IP011",
+    "expected": "duplicate_candidate",
+    "got": [
+     "conflict"
+    ],
+    "reasons": [
+     "unit_differs_consistent_after_cited_analyte_conversion"
+    ],
+    "ok": false,
+    "annotation_ok": true
+   },
+   {
+    "id": "IP013",
+    "expected": "duplicate_candidate",
+    "got": [
+     "conflict"
+    ],
+    "reasons": [
+     "unit_differs_consistent_after_cited_analyte_conversion"
+    ],
+    "ok": false,
+    "annotation_ok": true
+   },
+   {
+    "id": "IP015",
+    "expected": "duplicate_candidate",
+    "got": [
+     "conflict"
+    ],
+    "reasons": [
+     "unit_differs_consistent_after_cited_analyte_conversion"
+    ],
+    "ok": false,
+    "annotation_ok": true
+   },
+   {
+    "id": "IP017",
+    "expected": "duplicate_candidate",
+    "got": [
+     "conflict"
+    ],
+    "reasons": [
+     "unit_differs_consistent_after_cited_analyte_conversion"
+    ],
+    "ok": false,
+    "annotation_ok": true
+   },
+   {
+    "id": "IP019",
+    "expected": "duplicate_candidate",
+    "got": [
+     "conflict"
+    ],
+    "reasons": [
+     "unit_differs_consistent_after_cited_analyte_conversion"
+    ],
+    "ok": false,
+    "annotation_ok": true
+   },
+   {
+    "id": "IP021",
+    "expected": "duplicate_candidate",
+    "got": [
+     "conflict"
+    ],
+    "reasons": [
+     "unit_differs_consistent_after_cited_analyte_conversion"
+    ],
+    "ok": false,
+    "annotation_ok": true
+   },
+   {
+    "id": "IP023",
+    "expected": "duplicate_candidate",
+    "got": [
+     "conflict"
+    ],
+    "reasons": [
+     "unit_differs_consistent_after_cited_analyte_conversion"
+    ],
+    "ok": false,
+    "annotation_ok": true
+   }
+  ]
+ },
+ "notes": [
+  "Run 1 (docs/evaluation/phase20b_results_run1.json, preserved) found a regression: frozen v1 case D07 ('analyte-specific units cannot be shown equal') became a duplicate candidate because the new cited glucose conversion was allowed to decide detection outcomes. A duplicate candidate counts one result once, i.e. an exclusion based on a conversion that is not clinically approved. Fixed: until the analyte registry is approved, the conversion only annotates the conflict reason. Run 2 restores v1 detection to 17/17.",
+  "Fresh set, same-day pairs: the frozen expected labels (duplicate_candidate for printed-precision-consistent pairs) encoded the run-1 design that was withdrawn for safety. 12/24 therefore 'fail' by label; the conflict annotation agrees with the independent oracle in 24/24 (metric added after run 1, reported separately). The frozen cases were not changed.",
+  "Fresh set, unit conversion 150/152: both failures are mmHg<->kPa. The registry follows UCUM (mm[Hg] = 133.322 Pa, from m[Hg] = 133.3220 kPa); pint uses the conventional 133.322387415 Pa. Relative difference 2.9e-6 exceeds the pre-fixed 1e-6 tolerance. Recorded as a definitional difference; tolerance not changed.",
+  "v2 regression 10/12: V2-A01 and V2-A02 expected values were authoring errors in the frozen file (written to 3 and 2 decimals, whereas the stated dq-round-1 policy gives input significant digits + 1: 6.994, 106.1). Recorded, not edited.",
+  "v1 C06/C11 still 'fail' by label (system statuses arbitrary_unit_not_convertible / incompatible_dimension; both conversions refused as intended). cases_v1.json and docs/evaluation/phase20_results.json are unchanged; V2-C06 and V2-C11 restate them and pass.",
+  "Independence: numeric expectations come from pint (an independent implementation) and ChEBI; the generator, policies and system share one engineering author, so this is NOT an author-independent evaluation (W17 open)."
+ ]
+}

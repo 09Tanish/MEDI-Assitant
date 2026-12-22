@@ -1,0 +1,196 @@
+{
+ "benchmark": "phase20-data-quality-regression",
+ "version": "v2_regression",
+ "frozen": "2026-12-20",
+ "note": "Regression cases added in Phase 20B. cases_v1.json is NOT modified: its C06 and C11 expected labels ('arbitrary_unit', 'incompatible') are not values the system can return ('arbitrary_unit_not_convertible', 'incompatible_dimension'); the system refused both conversions as intended. V2-C06 and V2-C11 restate those two cases with the status vocabulary. Synthetic data only.",
+ "conversion": [
+  {
+   "id": "V2-C06",
+   "supersedes": "C06",
+   "desc": "IU/L is not U/L",
+   "value": "40",
+   "from": "IU/L",
+   "to": "U/L",
+   "expected": "arbitrary_unit_not_convertible"
+  },
+  {
+   "id": "V2-C11",
+   "supersedes": "C11",
+   "desc": "mass concentration to mass",
+   "value": "104",
+   "from": "mg/dL",
+   "to": "kg",
+   "expected": "incompatible_dimension"
+  },
+  {
+   "id": "V2-C23",
+   "desc": "generic converter still refuses mg/dL to mmol/L",
+   "value": "99",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "expected": "requires_clinical_verification"
+  }
+ ],
+ "analyte": [
+  {
+   "id": "V2-A01",
+   "test_id": "glucose_fasting",
+   "value": "126",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "expected": "analyte_converted",
+   "expected_value": "6.99"
+  },
+  {
+   "id": "V2-A02",
+   "test_id": "creatinine",
+   "value": "1.20",
+   "from": "mg/dL",
+   "to": "µmol/L",
+   "expected": "analyte_converted",
+   "expected_value": "106.08"
+  },
+  {
+   "id": "V2-A03",
+   "test_id": "triglycerides",
+   "value": "150",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "expected": "analyte_conversion_not_performed"
+  },
+  {
+   "id": "V2-A04",
+   "test_id": "hba1c",
+   "value": "6.5",
+   "from": "%",
+   "to": "mmol/mol",
+   "expected": "analyte_conversion_not_performed"
+  },
+  {
+   "id": "V2-A05",
+   "test_id": "ferritin",
+   "value": "50",
+   "from": "ng/mL",
+   "to": "pmol/L",
+   "expected": "no_cited_conversion"
+  }
+ ],
+ "method_series": [
+  {
+   "id": "V2-M01",
+   "test_id": "glucose_fasting",
+   "points": [
+    [
+     "a",
+     "2026-01-01",
+     "99",
+     "mg/dL",
+     {
+      "specimen": "Serum"
+     }
+    ],
+    [
+     "b",
+     "2026-02-01",
+     "101",
+     "mg/dL",
+     {
+      "specimen": "Serum"
+     }
+    ],
+    [
+     "c",
+     "2026-03-01",
+     "97",
+     "mg/dL",
+     {
+      "specimen": "Capillary whole blood"
+     }
+    ]
+   ],
+   "expected_excluded": {
+    "c": "method_differs:specimen"
+   }
+  },
+  {
+   "id": "V2-M02",
+   "test_id": "ldl_cholesterol",
+   "points": [
+    [
+     "a",
+     "2026-01-01",
+     "100",
+     "mg/dL",
+     {
+      "assay": "Direct"
+     }
+    ],
+    [
+     "b",
+     "2026-02-01",
+     "104",
+     "mg/dL",
+     {}
+    ]
+   ],
+   "expected_excluded": {
+    "b": "method_not_recorded:assay"
+   }
+  },
+  {
+   "id": "V2-M03",
+   "test_id": "glucose_fasting",
+   "points": [
+    [
+     "a",
+     "2026-01-01",
+     "99",
+     "mg/dL",
+     {
+      "fasting_status": "Fasting"
+     }
+    ],
+    [
+     "b",
+     "2026-02-01",
+     "130",
+     "mg/dL",
+     {
+      "fasting_status": "Random"
+     }
+    ]
+   ],
+   "expected_excluded": {
+    "a": "method_differs_no_majority:fasting_status",
+    "b": "method_differs_no_majority:fasting_status"
+   }
+  },
+  {
+   "id": "V2-M04",
+   "test_id": "glucose_fasting",
+   "points": [
+    [
+     "a",
+     "2026-01-01",
+     "99",
+     "mg/dL",
+     {
+      "specimen": "Serum"
+     }
+    ],
+    [
+     "b",
+     "2026-02-01",
+     "5.6",
+     "mmol/L",
+     {
+      "specimen": "Serum"
+     }
+    ]
+   ],
+   "expected_excluded": {
+    "b": "unit_conversion_not_verified"
+   }
+  }
+ ]
+}

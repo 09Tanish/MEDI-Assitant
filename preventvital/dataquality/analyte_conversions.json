@@ -1,0 +1,167 @@
+{
+ "registry_id": "preventvital-analyte-conversions",
+ "version": "1.0.0",
+ "status": "engineering_verified_not_clinically_approved",
+ "clinical_use": "not_approved",
+ "note": "Analyte-specific conversions between mass and substance concentration. A conversion is PERFORMED only for status evidence_cited: one defined molecule, molar mass cited from ChEBI and re-derived independently from the formula with IUPAC standard atomic weights (tests). Results are data-quality transformations (comparison of duplicates and conflicts, display of an alternative unit); they are never written over the reported value and are not used by risk, scoring or interpretation engines until a clinical biochemist approves this registry [CLINICAL].",
+ "atomic_weights": {
+  "source": "IUPAC abridged standard atomic weights (conventional values), as quoted in the CIAAW/IUPAC table; values entered by engineering and to be confirmed by the reviewer",
+  "values": {
+   "H": "1.008",
+   "C": "12.011",
+   "N": "14.007",
+   "O": "15.999",
+   "P": "30.974",
+   "Co": "58.933"
+  }
+ },
+ "agreement_tolerance_g_per_mol": "0.02",
+ "rounding": "dq-round-1 (input significant digits + 1, ROUND_HALF_EVEN); unrounded value kept",
+ "approval": {
+  "approved": false,
+  "approver": null,
+  "date": null
+ },
+ "entries": [
+  {
+   "test_ids": [
+    "glucose_fasting"
+   ],
+   "kind": "molar_mass",
+   "status": "evidence_cited",
+   "mass_unit": "mg/dL",
+   "substance_unit": "mmol/L",
+   "evidence": {
+    "source": "ChEBI via EBI Ontology Lookup Service (OLS4)",
+    "url": "https://www.ebi.ac.uk/ols4/api/ontologies/chebi/terms?obo_id=CHEBI:17234",
+    "chebi_id": "CHEBI:17234",
+    "label": "glucose",
+    "formula": "C6H12O6",
+    "molar_mass_g_per_mol": "180.156",
+    "retrieved": "2026-12-20",
+    "sha256": "91e3580b7a2c3718d25272b7ac62fe34badfa75bf58b16dd6ba08dfca987b859"
+   },
+   "note": "Glucose is a single defined molecule (C6H12O6); the conversion depends only on its molar mass."
+  },
+  {
+   "test_ids": [
+    "cholesterol_total",
+    "ldl_cholesterol",
+    "hdl_cholesterol"
+   ],
+   "kind": "molar_mass",
+   "status": "evidence_cited",
+   "mass_unit": "mg/dL",
+   "substance_unit": "mmol/L",
+   "evidence": {
+    "source": "ChEBI via EBI Ontology Lookup Service (OLS4)",
+    "url": "https://www.ebi.ac.uk/ols4/api/ontologies/chebi/terms?obo_id=CHEBI:16113",
+    "chebi_id": "CHEBI:16113",
+    "label": "cholesterol",
+    "formula": "C27H46O",
+    "molar_mass_g_per_mol": "386.664",
+    "retrieved": "2026-12-20",
+    "sha256": "df42fcd210101630d2f94d0862229dc7059e0676171d0c402d7343e1d7402400"
+   },
+   "note": "Total, LDL and HDL cholesterol all report the cholesterol moiety (C27H46O); the lipoprotein fraction does not change the analyte's molar mass."
+  },
+  {
+   "test_ids": [
+    "creatinine"
+   ],
+   "kind": "molar_mass",
+   "status": "evidence_cited",
+   "mass_unit": "mg/dL",
+   "substance_unit": "µmol/L",
+   "evidence": {
+    "source": "ChEBI via EBI Ontology Lookup Service (OLS4)",
+    "url": "https://www.ebi.ac.uk/ols4/api/ontologies/chebi/terms?obo_id=CHEBI:16737",
+    "chebi_id": "CHEBI:16737",
+    "label": "creatinine",
+    "formula": "C4H7N3O",
+    "molar_mass_g_per_mol": "113.12",
+    "retrieved": "2026-12-20",
+    "sha256": "ab79e41f0f3da72f732bb1086d45649d30caf65501f6c22ab53a5319f0b3ff1a"
+   },
+   "note": "Creatinine is a single defined molecule (C4H7N3O)."
+  },
+  {
+   "test_ids": [
+    "triglycerides"
+   ],
+   "kind": "molar_mass",
+   "status": "convention_not_performed",
+   "mass_unit": "mg/dL",
+   "substance_unit": "mmol/L",
+   "evidence": {
+    "source": "ChEBI via EBI Ontology Lookup Service (OLS4)",
+    "url": "https://www.ebi.ac.uk/ols4/api/ontologies/chebi/terms?obo_id=CHEBI:53753",
+    "chebi_id": "CHEBI:53753",
+    "label": "triolein",
+    "formula": "C57H104O6",
+    "molar_mass_g_per_mol": "885.453",
+    "retrieved": "2026-12-20",
+    "sha256": "c5529825a9aa695cf3c10cd97d2a0fcc7e73fc71c5b4f55b27b800e44928ce39"
+   },
+   "note": "NOT PERFORMED. Serum triglycerides are a mixture of molecules; laboratories convert using triolein as a convention. The convention's choice of reference molecule is a clinical-biochemistry decision [CLINICAL]."
+  },
+  {
+   "test_ids": [
+    "vitamin_d_25oh"
+   ],
+   "kind": "molar_mass",
+   "status": "convention_not_performed",
+   "mass_unit": "ng/mL",
+   "substance_unit": "nmol/L",
+   "evidence": {
+    "source": "ChEBI via EBI Ontology Lookup Service (OLS4)",
+    "url": "https://www.ebi.ac.uk/ols4/api/ontologies/chebi/terms?obo_id=CHEBI:17933",
+    "chebi_id": "CHEBI:17933",
+    "label": "calcidiol",
+    "formula": "C27H44O2",
+    "molar_mass_g_per_mol": "400.647",
+    "retrieved": "2026-12-20",
+    "sha256": "54c174980f52a8449b9ad6c7d1e07972b39ddd9205279dbafc02022531de4741"
+   },
+   "note": "NOT PERFORMED. Assays report 25-hydroxyvitamin D2 + D3; the calcidiol (D3) molar mass is a convention that does not hold exactly for D2 (ergocalciferol-derived, CHEBI:28934 parent 396.659). Requires a biochemist's decision [CLINICAL]."
+  },
+  {
+   "test_ids": [
+    "vitamin_b12"
+   ],
+   "kind": "molar_mass",
+   "status": "convention_not_performed",
+   "mass_unit": "pg/mL",
+   "substance_unit": "pmol/L",
+   "evidence": {
+    "source": "ChEBI via EBI Ontology Lookup Service (OLS4)",
+    "url": "https://www.ebi.ac.uk/ols4/api/ontologies/chebi/terms?obo_id=CHEBI:17439",
+    "chebi_id": "CHEBI:17439",
+    "label": "cyanocob(III)alamin",
+    "formula": "C63H88CoN14O14P",
+    "molar_mass_g_per_mol": "1355.388",
+    "retrieved": "2026-12-20",
+    "sha256": "71dca75ee64801424c519bde7667291decd3b97f0c4e46c3d9b9405fa04a71d4"
+   },
+   "note": "NOT PERFORMED. Assays measure endogenous cobalamins; cyanocobalamin's molar mass is a convention [CLINICAL]."
+  },
+  {
+   "test_ids": [
+    "hba1c"
+   ],
+   "kind": "method_comparison_equation",
+   "status": "cited_not_performed",
+   "mass_unit": null,
+   "substance_unit": null,
+   "evidence": {
+    "source": "PubMed abstract via NCBI E-utilities",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=14709644&rettype=abstract&retmode=text",
+    "citation": "Hoelzel W et al. Clin Chem 2004;50(1):166-74. doi:10.1373/clinchem.2003.024802. PMID 14709644",
+    "retrieved": "2026-12-20",
+    "sha256": "3ba40e218c44cc83daa23e791639fc90c020a60875a8cf6d56dbe3d772b4c20f",
+    "equation_as_published": "NGSP-HbA1c = 0.915 (IFCC-HbA1c) + 2.15% (r2 = 0.998), IFCC expressed in %"
+   },
+   "note": "NOT PERFORMED. % (NGSP/DCCT) and mmol/mol (IFCC) are results of different reference systems linked by a regression equation, not a unit conversion. The catalogue's coefficients (0.09148, 2.152) carry more digits than the abstract read here (0.915 with IFCC in %, i.e. 0.0915 per mmol/mol; 2.15); their source is not recorded. Which equation and rounding apply is a biochemist's decision [CLINICAL]."
+  }
+ ]
+}

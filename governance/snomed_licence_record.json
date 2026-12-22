@@ -7,7 +7,7 @@
  "decision_text": "SNOMED CT is NOT used, ingested, distributed or activated by PreventVital. No permission evidence exists. W07 stays open.",
  "licensing_basis_researched": {
   "summary": "SNOMED International does not charge for use in Member countries; deployers there should register their use with the country's National Release Centre (NRC), or through MLDS where that country uses it. Use in non-Member territories requires an annual affiliate licence and Statement of Usage via MLDS. SNOMED International states that other modes of deployment, e.g. web applications and browsers, require special permission and fees.",
-  "india": "NRCeS (National Resource Centre for EHR Standards) publishes national SNOMED CT releases and refsets, consistent with India being a Member with NRCeS as NRC. India's Member status was NOT confirmed from SNOMED International's member list (page returned 404) [LEGAL].",
+  "india": "India is listed as a SNOMED International Member (snomed.org/members, read 2026-12-20). NRCeS is the NRC and requires an MLDS Affiliate Licence for use [LEGAL].",
   "sources": "governance/phase20_standards_research.json (snomed.org/get-snomed, snomed.org/licensing, nrces.in)"
  },
  "permitted_use": "Unknown for this project until registration with NRCeS (or an MLDS affiliate licence) is completed and its terms read [LEGAL].",
@@ -16,11 +16,11 @@
  "attribution_requirements": "Unknown until the licence terms are obtained [LEGAL].",
  "version_requirements": "A specific edition (International or Indian extension) and release date must be recorded with any future use. None chosen.",
  "open_legal_questions": [
-  "Is India currently a SNOMED International Member, and does NRCeS registration cover a research web application hosted by an individual developer?",
   "Does the 'web applications and browsers' special-permission clause apply to PreventVital's planned deployment?",
   "May SNOMED CT concept identifiers appear in an open-source repository (tests, fixtures, configuration)?",
   "What attribution and end-user notice are required?",
-  "Does use for patients outside India (if ever) require separate licensing?"
+  "Does use for patients outside India (if ever) require separate licensing?",
+  "Does NRCeS / MLDS Affiliate registration by an individual developer cover a research web application, or is the 'web applications and browsers' special permission also needed?"
  ],
  "permission_evidence": [],
  "umls_note": "UMLS (nlm.nih.gov) was not reachable from the build environment and was not reviewed; UMLS licensing would not by itself establish rights for deployment in India [LEGAL].",
@@ -29,5 +29,48 @@
   "Written registration confirmation or licence from NRCeS / SNOMED International naming the permitted use",
   "Named legal / licensing reviewer and date",
   "Recorded edition and version"
- ]
+ ],
+ "verification_2026_12_20": {
+  "performed_by": "Engineering (Claude Code session), Phase 20B; not a legal review [LEGAL]",
+  "sources_read": [
+   {
+    "url": "https://www.snomed.org/members",
+    "http_status": 200,
+    "sha256": "1d88b6c4c84dfadf77ad7ab1b474db8b646c950adf6135e4f6b6ea791496b561",
+    "finding": "India appears in SNOMED International's Member list (Asia Pacific). Resolves the 2026-12-18 open item 'India's Member status was NOT confirmed'."
+   },
+   {
+    "url": "https://www.snomed.org/get-snomed",
+    "http_status": 200,
+    "sha256": "8c2e7fb1c3465ad530df7b9950c082792a2b286ccc6f69dd72b8ee91f6a6e4d5",
+    "finding": "No charge for use in Member countries; deployers register their use with the country's NRC, or via MLDS where the country uses MLDS. 'Other modes of deployment e.g. web applications and browsers, will require special permission and fees applied.'"
+   },
+   {
+    "url": "https://www.snomed.org/licensing",
+    "http_status": 200,
+    "sha256": "4c48052fb465ecf12f2adfc08bee7253626883e13e617edfd2bc560c893039c1",
+    "finding": "Same web-application special-permission statement; non-Member fee bands."
+   },
+   {
+    "url": "https://www.nrces.in/standards/snomed-ct",
+    "http_status": 200,
+    "sha256": "e6dc7a67774de4a5747c13d05163376987b673e760a3eaa1965e2cbc54dc3b7a",
+    "finding": "NRCeS (India's NRC) requires an Affiliate Licence obtained by: registering at MLDS, activating the account, accepting the SNOMED CT Affiliate License Agreement and requesting access; NRCeS publishes India reference sets and an India Drug Extension."
+   }
+  ],
+  "conclusions": [
+   "India is a Member country: SNOMED International states no fee for use there.",
+   "Use still requires the deploying party to hold an Affiliate Licence via MLDS (per NRCeS). PreventVital has none: the repository owner must register; Claude cannot register or accept a licence on the owner's behalf.",
+   "PreventVital is a web application: the published 'web applications and browsers' special-permission clause may apply; only SNOMED International / NRCeS can answer this [LEGAL].",
+   "Therefore W07 remains OPEN and the decision remains 'blocked'. No SNOMED CT content is added."
+  ],
+  "resolved_questions": [
+   "Is India currently a SNOMED International Member? -> Yes (members page, 2026-12-20). Registration route -> MLDS Affiliate Licence per NRCeS."
+  ],
+  "owner_actions_required": [
+   "Register the deploying organisation (or the owner) at MLDS and accept the SNOMED CT Affiliate License Agreement.",
+   "Ask NRCeS / SNOMED International in writing whether PreventVital's web-application deployment needs the special permission, and whether concept identifiers may appear in an open-source repository.",
+   "Record the licence reference, edition (International / India extension), version and reviewer in permission_evidence."
+  ]
+ }
 }

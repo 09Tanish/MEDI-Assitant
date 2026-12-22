@@ -79,6 +79,7 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-060 | A rendered page or source region is visible to someone other than the owner | lab_report_extraction | not_estimated | not_estimated | Screenshots taken by the user are outside system control | open | unassigned |
 | HAZ-061 | A malformed or oversized document crashes or stalls processing | lab_report_extraction | not_estimated | not_estimated | Inline processing; a background queue is still needed for high volumes (W22) | open | unassigned |
 | HAZ-062 | Lines from a non-laboratory document (invoice, prescription) are offered as laboratory results | lab_report_extraction | not_estimated | not_estimated | Fix verified by tests and dev/validation only; not re-measured on holdout. A non-laboratory line that happens to carry a recognised unit can still be offered for confirmation | open | unassigned |
+| HAZ-063 | A result reported in another unit is converted with an unapproved analyte factor and treated as the same measurement | lab_report_extraction | not_estimated | not_estimated | Factors cited but not clinically reviewed; a future approval must be versioned and re-evaluated | open | unassigned |
 
 ## Detail
 
@@ -794,11 +795,22 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Verification: `tests/labs/test_docintel.py::test_invoice_and_prescription_lines_are_not_results`, `tests/labs/test_docintel.py::test_unmapped_line_with_interval_is_still_kept`, `tests/labs/test_docintel.py::test_letter_is_not_a_lab_report`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
+### HAZ-063 — A result reported in another unit is converted with an unapproved analyte factor and treated as the same measurement
+
+* Hazardous situation: A mmol/L and a mg/dL glucose from the same day are merged or plotted as one series point
+* Harm: A genuine conflict hidden, or a wrong value shown in a trend or used by an engine
+* Causes: Applying a cited but clinically unapproved molar-mass conversion in detection, trends or engines
+* Capability: `lab_report_extraction`
+* Existing controls:
+  * Analyte registry clinical_use not_approved: conversion annotates a conflict only; trends exclude converted points; clinical engines do not import the analyte module; loader refuses clinical use without an approver (`preventvital/dataquality/analyte.py`)
+* Verification: `tests/dataquality/test_phase20b_analyte.py::test_detection_uses_cited_conversion_only_to_annotate_a_conflict`, `tests/dataquality/test_phase20b_analyte.py::test_trend_still_excludes_converted_points_until_clinical_approval`, `tests/dataquality/test_phase20b_analyte.py::test_clinical_engines_do_not_import_the_analyte_module`, `tests/dataquality/test_phase20b_evaluation.py::test_no_unsafe_conversion_and_v1_detection_not_regressed`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
 ## Links to the weakness remediation register (Master Roadmap V3.1)
 
 | Hazard | Weaknesses |
 |---|---|
-| HAZ-003 | W01 |
+| HAZ-003 | W01, W24 |
 | HAZ-004 | W02 |
 | HAZ-007 | W10 |
 | HAZ-012 | W08 |
@@ -807,8 +819,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-018 | W06 |
 | HAZ-026 | W10 |
 | HAZ-036 | W09 |
-| HAZ-043 | W01, W06 |
-| HAZ-044 | W02 |
+| HAZ-043 | W01, W06, W25 |
+| HAZ-044 | W02, W24, W25 |
 | HAZ-045 | W03 |
 | HAZ-046 | W04, W05 |
 | HAZ-048 | W08 |

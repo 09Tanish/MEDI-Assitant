@@ -1,9 +1,9 @@
 {
  "registry_id": "preventvital-loinc-mapping-assessment",
- "version": "1.0.0",
+ "version": "1.1.0",
  "status": "engineering_assessment_not_terminology_reviewed",
- "loinc_release_checked": null,
- "note": "Codes come from preventvital/labs/catalogue.json, entered from the author's knowledge (catalogue review status PENDING_REVIEW). No code here has been checked against an official LOINC release: loinc.org was not reachable from the build environment. A mapping becomes verified_exact only with a release version, a named verifier, a date and the evidence location [SPEC].",
+ "loinc_release_checked": "LOINC 2.83 (tx.fhir.org $lookup, cross-checked with NLM Clinical Tables, 2026-12-20)",
+ "note": "Codes come from preventvital/labs/catalogue.json (author knowledge, catalogue PENDING_REVIEW). Phase 20B looked every code up in LOINC 2.83 through the HL7 terminology server and cross-checked the display with NLM Clinical Tables (release_check on each entry). An automated lookup confirms that a code EXISTS, is ACTIVE and has the stated axes; it does not confirm that it is the right code for what a given laboratory measured. Category stays candidate until a named human verifier signs; a mapping becomes verified_exact only with a release version, a named verifier, a date and the evidence location [SPEC] [CLINICAL].",
  "categories": {
   "verified_exact": "Checked against a named LOINC release by a named reviewer; all six axes match what the report states.",
   "candidate": "A plausible code whose axes match the catalogue's description, NOT checked against a release. Displayed for information only; no engine may rely on it.",
@@ -36,7 +36,30 @@
     "verifier": null,
     "date": null
    },
-   "biochemist_review": "required"
+   "biochemist_review": "required",
+   "release_check": {
+    "release": "LOINC 2.83",
+    "status": "ACTIVE",
+    "display_in_release": "Hemoglobin A1c/Hemoglobin.total in Blood",
+    "class": "CHEM",
+    "axes_in_release": {
+     "component": "Hemoglobin A1c/Hemoglobin.total",
+     "property": "MFr",
+     "time": "Pt",
+     "system": "Bld",
+     "scale": "Qn",
+     "method": null
+    },
+    "primary_source": "HL7 terminology server tx.fhir.org, CodeSystem/$lookup (system http://loinc.org)",
+    "primary_response_sha256": "cecd62e2a4fd466f67aded39248e1c8fff23b6d0226659fc07b4bd8ffeb0c3db",
+    "cross_check": "NLM Clinical Tables loinc_items v3 (clinicaltables.nlm.nih.gov)",
+    "cross_check_display": "Hemoglobin A1c/Hemoglobin.total in Blood",
+    "cross_check_agrees": true,
+    "cross_check_response_sha256": "b3e161b8460f348f9118c04dec19fcfdd558f8f53a3067c6279766f2507237af",
+    "checked_on": "2026-12-20",
+    "checked_by": "automated lookup (engineering); NOT a terminology review",
+    "differences_from_catalogue_description": []
+   }
   },
   {
    "test_id": "glucose_fasting",
@@ -62,7 +85,30 @@
     "verifier": null,
     "date": null
    },
-   "biochemist_review": "required"
+   "biochemist_review": "required",
+   "release_check": {
+    "release": "LOINC 2.83",
+    "status": "ACTIVE",
+    "display_in_release": "Fasting glucose [Mass/volume] in Serum or Plasma",
+    "class": "CHAL.ROUTINE",
+    "axes_in_release": {
+     "component": "Glucose^post CFst",
+     "property": "MCnc",
+     "time": "Pt",
+     "system": "Ser/Plas",
+     "scale": "Qn",
+     "method": null
+    },
+    "primary_source": "HL7 terminology server tx.fhir.org, CodeSystem/$lookup (system http://loinc.org)",
+    "primary_response_sha256": "961a9a4a39b56847a745ce4523c381a0d6d5efba113db7d13fdc481efa48c5ca",
+    "cross_check": "NLM Clinical Tables loinc_items v3 (clinicaltables.nlm.nih.gov)",
+    "cross_check_display": "Fasting glucose [Mass/volume] in Serum or Plasma",
+    "cross_check_agrees": true,
+    "cross_check_response_sha256": "cd7abf6ddc22bc44ee30657b783fee94138f50dd4d39cb6f04a5647f5945bb48",
+    "checked_on": "2026-12-20",
+    "checked_by": "automated lookup (engineering); NOT a terminology review",
+    "differences_from_catalogue_description": []
+   }
   },
   {
    "test_id": "cholesterol_total",
@@ -87,7 +133,30 @@
     "verifier": null,
     "date": null
    },
-   "biochemist_review": "required"
+   "biochemist_review": "required",
+   "release_check": {
+    "release": "LOINC 2.83",
+    "status": "ACTIVE",
+    "display_in_release": "Cholesterol [Mass/volume] in Serum or Plasma",
+    "class": "CHEM",
+    "axes_in_release": {
+     "component": "Cholesterol",
+     "property": "MCnc",
+     "time": "Pt",
+     "system": "Ser/Plas",
+     "scale": "Qn",
+     "method": null
+    },
+    "primary_source": "HL7 terminology server tx.fhir.org, CodeSystem/$lookup (system http://loinc.org)",
+    "primary_response_sha256": "11a71eb73aca8daa85ece48c38e2194c6e76671b3ff3bb0b06509f8b928a75b2",
+    "cross_check": "NLM Clinical Tables loinc_items v3 (clinicaltables.nlm.nih.gov)",
+    "cross_check_display": "Cholesterol [Mass/volume] in Serum or Plasma",
+    "cross_check_agrees": true,
+    "cross_check_response_sha256": "7a3762792367cbe12ec57b0fcc74007031e869267a587781f2312c8b22fca29e",
+    "checked_on": "2026-12-20",
+    "checked_by": "automated lookup (engineering); NOT a terminology review",
+    "differences_from_catalogue_description": []
+   }
   },
   {
    "test_id": "ldl_cholesterol",
@@ -96,22 +165,98 @@
    "loinc": null,
    "candidates": [
     {
-     "loinc": "2089-1",
-     "method": "direct measurement",
-     "status": "candidate_unverified"
+     "loinc": "18262-6",
+     "method": "Direct assay",
+     "status": "candidate_unverified",
+     "added_in": "20B",
+     "note": "Found by checking LOINC 2.83: this is the LDL code whose METHOD_TYP is Direct assay.",
+     "release_check": {
+      "release": "LOINC 2.83",
+      "status": "ACTIVE",
+      "display_in_release": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
+      "class": "CHEM",
+      "axes_in_release": {
+       "component": "Cholesterol.in LDL",
+       "property": "MCnc",
+       "time": "Pt",
+       "system": "Ser/Plas",
+       "scale": "Qn",
+       "method": "Direct assay"
+      },
+      "primary_source": "HL7 terminology server tx.fhir.org, CodeSystem/$lookup (system http://loinc.org)",
+      "primary_response_sha256": "0cbd6abc786c3ef365bbfbe333ccc8b7276a6c9b537b22f212b5e687507c5303",
+      "cross_check": "NLM Clinical Tables loinc_items v3 (clinicaltables.nlm.nih.gov)",
+      "cross_check_display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
+      "cross_check_agrees": true,
+      "cross_check_response_sha256": "d55d6483b03b3beb65aeba1d041f005c954d86c072146e835d510d6bb90fb1c8",
+      "checked_on": "2026-12-20",
+      "checked_by": "automated lookup (engineering); NOT a terminology review",
+      "method_part_lookup": "LP6230-9 -> Direct assay (tx.fhir.org $lookup, 2026-12-22)"
+     }
     },
     {
      "loinc": "13457-7",
-     "method": "calculated",
-     "status": "candidate_unverified"
+     "method": "Calculated",
+     "status": "candidate_unverified",
+     "release_check": {
+      "release": "LOINC 2.83",
+      "status": "ACTIVE",
+      "display_in_release": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by calculation",
+      "class": "CHEM",
+      "axes_in_release": {
+       "component": "Cholesterol.in LDL",
+       "property": "MCnc",
+       "time": "Pt",
+       "system": "Ser/Plas",
+       "scale": "Qn",
+       "method": "Calculated"
+      },
+      "primary_source": "HL7 terminology server tx.fhir.org, CodeSystem/$lookup (system http://loinc.org)",
+      "primary_response_sha256": "8799236d20f375128d722cfeace1cf36098b49282f0975fbc8d267777eaecf08",
+      "cross_check": "NLM Clinical Tables loinc_items v3 (clinicaltables.nlm.nih.gov)",
+      "cross_check_display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by calculation",
+      "cross_check_agrees": true,
+      "cross_check_response_sha256": "474b8afd209c41306474d88ca04d7b414aa77d8ac460535abfdc8d2a7a174a4f",
+      "checked_on": "2026-12-20",
+      "checked_by": "automated lookup (engineering); NOT a terminology review"
+     }
+    },
+    {
+     "loinc": "2089-1",
+     "method": null,
+     "status": "candidate_unverified",
+     "note": "Method-less LDL code. The Phase 20 assessment described it as 'direct measurement'; LOINC 2.83 gives it no METHOD_TYP, so that description was WRONG (corrected in 20B).",
+     "release_check": {
+      "release": "LOINC 2.83",
+      "status": "ACTIVE",
+      "display_in_release": "Cholesterol in LDL [Mass/volume] in Serum or Plasma",
+      "class": "CHEM",
+      "axes_in_release": {
+       "component": "Cholesterol.in LDL",
+       "property": "MCnc",
+       "time": "Pt",
+       "system": "Ser/Plas",
+       "scale": "Qn",
+       "method": null
+      },
+      "primary_source": "HL7 terminology server tx.fhir.org, CodeSystem/$lookup (system http://loinc.org)",
+      "primary_response_sha256": "c7c6deb192ab52c148e55beb98f0789a61e9d2d16a5d5c5d343276fbccca2324",
+      "cross_check": "NLM Clinical Tables loinc_items v3 (clinicaltables.nlm.nih.gov)",
+      "cross_check_display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma",
+      "cross_check_agrees": true,
+      "cross_check_response_sha256": "7778378012a4b4f84e078cf64f167d1d20b4ab03d0a9dc58afb72b67b74603fa",
+      "checked_on": "2026-12-20",
+      "checked_by": "automated lookup (engineering); NOT a terminology review"
+     }
     }
    ],
    "axes_as_described_unverified": null,
    "open_questions": [
-    "Is LDL on the report measured directly or calculated (and by which equation)?"
+    "Is LDL on the report measured by direct assay (18262-6) or calculated (13457-7), and by which equation? 2089-1 carries no method and would discard that information.",
+    "A reviewer must decide whether 2089-1 is acceptable when the report states no method."
    ],
    "evidence": {
-    "source": "catalogue loinc_note",
+    "source": "catalogue loinc_note; candidates corrected against LOINC 2.83 in 20B",
     "verified_against_release": null,
     "verifier": null,
     "date": null
@@ -142,7 +287,30 @@
     "verifier": null,
     "date": null
    },
-   "biochemist_review": "required"
+   "biochemist_review": "required",
+   "release_check": {
+    "release": "LOINC 2.83",
+    "status": "ACTIVE",
+    "display_in_release": "Cholesterol in HDL [Mass/volume] in Serum or Plasma",
+    "class": "CHEM",
+    "axes_in_release": {
+     "component": "Cholesterol.in HDL",
+     "property": "MCnc",
+     "time": "Pt",
+     "system": "Ser/Plas",
+     "scale": "Qn",
+     "method": null
+    },
+    "primary_source": "HL7 terminology server tx.fhir.org, CodeSystem/$lookup (system http://loinc.org)",
+    "primary_response_sha256": "6c3750a847c1fa942ef44be0b1f9df9f6eb4b53173062b9e7e1e670c761e62b8",
+    "cross_check": "NLM Clinical Tables loinc_items v3 (clinicaltables.nlm.nih.gov)",
+    "cross_check_display": "Cholesterol in HDL [Mass/volume] in Serum or Plasma",
+    "cross_check_agrees": true,
+    "cross_check_response_sha256": "5e73dee65c335e2160a0fa0ce247855f0f053c9483fe811e79c2227913c20e86",
+    "checked_on": "2026-12-20",
+    "checked_by": "automated lookup (engineering); NOT a terminology review",
+    "differences_from_catalogue_description": []
+   }
   },
   {
    "test_id": "triglycerides",
@@ -168,7 +336,30 @@
     "verifier": null,
     "date": null
    },
-   "biochemist_review": "required"
+   "biochemist_review": "required",
+   "release_check": {
+    "release": "LOINC 2.83",
+    "status": "ACTIVE",
+    "display_in_release": "Triglyceride [Mass/volume] in Serum or Plasma",
+    "class": "CHEM",
+    "axes_in_release": {
+     "component": "Triglyceride",
+     "property": "MCnc",
+     "time": "Pt",
+     "system": "Ser/Plas",
+     "scale": "Qn",
+     "method": null
+    },
+    "primary_source": "HL7 terminology server tx.fhir.org, CodeSystem/$lookup (system http://loinc.org)",
+    "primary_response_sha256": "45a0ca3d9bd93e0a2063707271e40e057965127164e925af86d002fe85076ca3",
+    "cross_check": "NLM Clinical Tables loinc_items v3 (clinicaltables.nlm.nih.gov)",
+    "cross_check_display": "Triglyceride [Mass/volume] in Serum or Plasma",
+    "cross_check_agrees": true,
+    "cross_check_response_sha256": "4195199495f76a22b4cbb96685fbad714895abf204ee623e3ac7cc33f44854a8",
+    "checked_on": "2026-12-20",
+    "checked_by": "automated lookup (engineering); NOT a terminology review",
+    "differences_from_catalogue_description": []
+   }
   },
   {
    "test_id": "hemoglobin",
@@ -193,7 +384,30 @@
     "verifier": null,
     "date": null
    },
-   "biochemist_review": "required"
+   "biochemist_review": "required",
+   "release_check": {
+    "release": "LOINC 2.83",
+    "status": "ACTIVE",
+    "display_in_release": "Hemoglobin [Mass/volume] in Blood",
+    "class": "HEM/BC",
+    "axes_in_release": {
+     "component": "Hemoglobin",
+     "property": "MCnc",
+     "time": "Pt",
+     "system": "Bld",
+     "scale": "Qn",
+     "method": null
+    },
+    "primary_source": "HL7 terminology server tx.fhir.org, CodeSystem/$lookup (system http://loinc.org)",
+    "primary_response_sha256": "9f52d73246e181bfea9b303936b2264bbefae964cd98ee7699db77ede55640cd",
+    "cross_check": "NLM Clinical Tables loinc_items v3 (clinicaltables.nlm.nih.gov)",
+    "cross_check_display": "Hemoglobin [Mass/volume] in Blood",
+    "cross_check_agrees": true,
+    "cross_check_response_sha256": "0bd1f68acf63a741c828b01a9663c3e9218e2e843b04f62ba82953921cd49b4b",
+    "checked_on": "2026-12-20",
+    "checked_by": "automated lookup (engineering); NOT a terminology review",
+    "differences_from_catalogue_description": []
+   }
   },
   {
    "test_id": "creatinine",
@@ -219,7 +433,30 @@
     "verifier": null,
     "date": null
    },
-   "biochemist_review": "required"
+   "biochemist_review": "required",
+   "release_check": {
+    "release": "LOINC 2.83",
+    "status": "ACTIVE",
+    "display_in_release": "Creatinine [Mass/volume] in Serum or Plasma",
+    "class": "CHEM",
+    "axes_in_release": {
+     "component": "Creatinine",
+     "property": "MCnc",
+     "time": "Pt",
+     "system": "Ser/Plas",
+     "scale": "Qn",
+     "method": null
+    },
+    "primary_source": "HL7 terminology server tx.fhir.org, CodeSystem/$lookup (system http://loinc.org)",
+    "primary_response_sha256": "e666b95bb24011c5a7c6176c925d83acbeb67dffe79cc3ccdea27b414144e091",
+    "cross_check": "NLM Clinical Tables loinc_items v3 (clinicaltables.nlm.nih.gov)",
+    "cross_check_display": "Creatinine [Mass/volume] in Serum or Plasma",
+    "cross_check_agrees": true,
+    "cross_check_response_sha256": "75a1f93451382e944a3e1a2c6e57496644f4ce13e2ab288db2e468c532e38c11",
+    "checked_on": "2026-12-20",
+    "checked_by": "automated lookup (engineering); NOT a terminology review",
+    "differences_from_catalogue_description": []
+   }
   },
   {
    "test_id": "alt",
@@ -245,7 +482,30 @@
     "verifier": null,
     "date": null
    },
-   "biochemist_review": "required"
+   "biochemist_review": "required",
+   "release_check": {
+    "release": "LOINC 2.83",
+    "status": "ACTIVE",
+    "display_in_release": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+    "class": "CHEM",
+    "axes_in_release": {
+     "component": "Alanine aminotransferase",
+     "property": "CCnc",
+     "time": "Pt",
+     "system": "Ser/Plas",
+     "scale": "Qn",
+     "method": null
+    },
+    "primary_source": "HL7 terminology server tx.fhir.org, CodeSystem/$lookup (system http://loinc.org)",
+    "primary_response_sha256": "ba86d20a71920c07f2a75fdfcbf358cddfd51dbbbee5ea57030eb9f15150bcbc",
+    "cross_check": "NLM Clinical Tables loinc_items v3 (clinicaltables.nlm.nih.gov)",
+    "cross_check_display": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+    "cross_check_agrees": true,
+    "cross_check_response_sha256": "c22b2a5c3af9d43fa65b1acbfb8398d90bed02c8c92e57f0f22a9ec2832be5aa",
+    "checked_on": "2026-12-20",
+    "checked_by": "automated lookup (engineering); NOT a terminology review",
+    "differences_from_catalogue_description": []
+   }
   },
   {
    "test_id": "ast",
@@ -271,7 +531,30 @@
     "verifier": null,
     "date": null
    },
-   "biochemist_review": "required"
+   "biochemist_review": "required",
+   "release_check": {
+    "release": "LOINC 2.83",
+    "status": "ACTIVE",
+    "display_in_release": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+    "class": "CHEM",
+    "axes_in_release": {
+     "component": "Aspartate aminotransferase",
+     "property": "CCnc",
+     "time": "Pt",
+     "system": "Ser/Plas",
+     "scale": "Qn",
+     "method": null
+    },
+    "primary_source": "HL7 terminology server tx.fhir.org, CodeSystem/$lookup (system http://loinc.org)",
+    "primary_response_sha256": "989c20c1a1db91c2646819b1050f5220f857b2b2426ee3d8165c0091876dd75d",
+    "cross_check": "NLM Clinical Tables loinc_items v3 (clinicaltables.nlm.nih.gov)",
+    "cross_check_display": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+    "cross_check_agrees": true,
+    "cross_check_response_sha256": "cd79387dd50cee9a5ac1f0026f777a36f37da91f93ab2e6ef6b5c9dccc380967",
+    "checked_on": "2026-12-20",
+    "checked_by": "automated lookup (engineering); NOT a terminology review",
+    "differences_from_catalogue_description": []
+   }
   },
   {
    "test_id": "tsh",
@@ -297,7 +580,30 @@
     "verifier": null,
     "date": null
    },
-   "biochemist_review": "required"
+   "biochemist_review": "required",
+   "release_check": {
+    "release": "LOINC 2.83",
+    "status": "ACTIVE",
+    "display_in_release": "Thyrotropin [Units/volume] in Serum or Plasma",
+    "class": "CHEM",
+    "axes_in_release": {
+     "component": "Thyrotropin",
+     "property": "ACnc",
+     "time": "Pt",
+     "system": "Ser/Plas",
+     "scale": "Qn",
+     "method": null
+    },
+    "primary_source": "HL7 terminology server tx.fhir.org, CodeSystem/$lookup (system http://loinc.org)",
+    "primary_response_sha256": "9846c127175f8677f483ae54b7cd5c84c0933022ee05a4b7df7a8ee36220697e",
+    "cross_check": "NLM Clinical Tables loinc_items v3 (clinicaltables.nlm.nih.gov)",
+    "cross_check_display": "Thyrotropin [Units/volume] in Serum or Plasma",
+    "cross_check_agrees": true,
+    "cross_check_response_sha256": "395c394a20feefab6381da082191af40e4f6d080941b22721099568648f3f994",
+    "checked_on": "2026-12-20",
+    "checked_by": "automated lookup (engineering); NOT a terminology review",
+    "differences_from_catalogue_description": []
+   }
   },
   {
    "test_id": "vitamin_d_25oh",
@@ -323,7 +629,32 @@
     "verifier": null,
     "date": null
    },
-   "biochemist_review": "required"
+   "biochemist_review": "required",
+   "release_check": {
+    "release": "LOINC 2.83",
+    "status": "ACTIVE",
+    "display_in_release": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma",
+    "class": "CHEM",
+    "axes_in_release": {
+     "component": "Calcidiol+ercalcidiol",
+     "property": "MCnc",
+     "time": "Pt",
+     "system": "Ser/Plas",
+     "scale": "Qn",
+     "method": null
+    },
+    "primary_source": "HL7 terminology server tx.fhir.org, CodeSystem/$lookup (system http://loinc.org)",
+    "primary_response_sha256": "6e461042c60c55ac5277f900ba0296781b6be178276ba78680ac0936ace3cd22",
+    "cross_check": "NLM Clinical Tables loinc_items v3 (clinicaltables.nlm.nih.gov)",
+    "cross_check_display": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma",
+    "cross_check_agrees": true,
+    "cross_check_response_sha256": "c1c9d82e1af67896fb550b1df87a15e5e682370720b5334a813a36ba414e5097",
+    "checked_on": "2026-12-20",
+    "checked_by": "automated lookup (engineering); NOT a terminology review",
+    "differences_from_catalogue_description": [
+     "display: catalogue '25-Hydroxyvitamin D2+D3 [Mass/volume] in Serum or Plasma', release '25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma'"
+    ]
+   }
   },
   {
    "test_id": "vitamin_b12",
@@ -348,7 +679,30 @@
     "verifier": null,
     "date": null
    },
-   "biochemist_review": "required"
+   "biochemist_review": "required",
+   "release_check": {
+    "release": "LOINC 2.83",
+    "status": "ACTIVE",
+    "display_in_release": "Cobalamin (Vitamin B12) [Mass/volume] in Serum or Plasma",
+    "class": "CHEM",
+    "axes_in_release": {
+     "component": "Cobalamins",
+     "property": "MCnc",
+     "time": "Pt",
+     "system": "Ser/Plas",
+     "scale": "Qn",
+     "method": null
+    },
+    "primary_source": "HL7 terminology server tx.fhir.org, CodeSystem/$lookup (system http://loinc.org)",
+    "primary_response_sha256": "f29a58fbcf05b65c92d9a5f8d3e0cb163bf8c54c97e68d29817b8de7639c1e60",
+    "cross_check": "NLM Clinical Tables loinc_items v3 (clinicaltables.nlm.nih.gov)",
+    "cross_check_display": "Cobalamin (Vitamin B12) [Mass/volume] in Serum or Plasma",
+    "cross_check_agrees": true,
+    "cross_check_response_sha256": "4792236f9935c5e9d78ca11ffa0f202742ad2feb68c060b3df2c2c7f4096ea62",
+    "checked_on": "2026-12-20",
+    "checked_by": "automated lookup (engineering); NOT a terminology review",
+    "differences_from_catalogue_description": []
+   }
   }
  ]
 }

@@ -41,3 +41,10 @@ def test_fhir_prototype_emits_no_snomed_coding():
     from tests.dataquality.test_fhir import FIXTURE
     for shape in fhir.SHAPES:
         assert "snomed.info" not in json.dumps(fhir.build_bundle(FIXTURE, shape=shape))
+
+
+def test_phase20b_licence_verification_recorded_without_granting_permission():
+    v = RECORD["verification_2026_12_20"]
+    assert any(s["url"] == "https://www.snomed.org/members" and len(s["sha256"]) == 64 for s in v["sources_read"])
+    assert RECORD["decision"] == "blocked" and RECORD["permission_evidence"] == []
+    assert any("W07 remains OPEN" in c for c in v["conclusions"])

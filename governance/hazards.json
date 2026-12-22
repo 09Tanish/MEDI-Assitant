@@ -1672,6 +1672,33 @@
    "residual_risk": "Fix verified by tests and dev/validation only; not re-measured on holdout. A non-laboratory line that happens to carry a recognised unit can still be offered for confirmation",
    "status": "open",
    "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-063",
+   "key": "converted_value_treated_as_same_result",
+   "hazard": "A result reported in another unit is converted with an unapproved analyte factor and treated as the same measurement",
+   "hazardous_situation": "A mmol/L and a mg/dL glucose from the same day are merged or plotted as one series point",
+   "harm": "A genuine conflict hidden, or a wrong value shown in a trend or used by an engine",
+   "causes": "Applying a cited but clinically unapproved molar-mass conversion in detection, trends or engines",
+   "capability": "lab_report_extraction",
+   "existing_controls": [
+    {
+     "control": "Analyte registry clinical_use not_approved: conversion annotates a conflict only; trends exclude converted points; clinical engines do not import the analyte module; loader refuses clinical use without an approver",
+     "ref": "preventvital/dataquality/analyte.py"
+    }
+   ],
+   "verification": [
+    "tests/dataquality/test_phase20b_analyte.py::test_detection_uses_cited_conversion_only_to_annotate_a_conflict",
+    "tests/dataquality/test_phase20b_analyte.py::test_trend_still_excludes_converted_points_until_clinical_approval",
+    "tests/dataquality/test_phase20b_analyte.py::test_clinical_engines_do_not_import_the_analyte_module",
+    "tests/dataquality/test_phase20b_evaluation.py::test_no_unsafe_conversion_and_v1_detection_not_regressed"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Factors cited but not clinically reviewed; a future approval must be versioned and re-evaluated",
+   "status": "open",
+   "owner": "unassigned"
   }
  ]
 }

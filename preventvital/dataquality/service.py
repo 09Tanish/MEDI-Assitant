@@ -152,7 +152,11 @@ def decide(s: Session, user_id: str, group_id: str, decision: str, *, kept_obser
                                      record={"observation_ids": g["observation_ids"], "report_ids": g["report_ids"],
                                              "reasons": g["reasons"], "detector": D.DETECTOR_VERSION})
         s.add(item)
-        s.flush()
+        try:
+            s.flush()
+        except IntegrityError as exc:   # Phase 20B: a simultaneous first decision created the item first (PostgreSQL)
+            raise ApiError(409, "version_conflict", "This item changed while you were reviewing it. Reload and try "
+                           "again.") from exc
     seq = (s.scalar(select(func.max(DataQualityDecision.sequence))
                     .where(DataQualityDecision.item_id == item.id)) or 0) + 1
     s.add(DataQualityDecision(user_id=user_id, item_id=item.id, sequence=seq, decision=decision,

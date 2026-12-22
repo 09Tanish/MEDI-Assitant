@@ -34,17 +34,26 @@ def build() -> str:
         f"- Catalogue version: {cat.version}, review status {cat.review.get('status')}",
         f"- Unit registry version: {units.version}", "",
         "## 1. LOINC mappings", "",
-        "| Test | Category | Code in catalogue | Candidates | Axes as described (unverified) | Open questions | "
-        "Verified code | Release | Reviewer | Date |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "The *Release check* column is an AUTOMATED lookup (20B: tx.fhir.org $lookup, cross-checked with NLM "
+        "Clinical Tables). It shows that a code exists, is ACTIVE and has the stated axes. It is not a review: "
+        "the reviewer still confirms the code fits what each laboratory measured.", "",
+        "| Test | Category | Code in catalogue | Candidates | Axes as described (unverified) | Release check "
+        "(automated) | Open questions | Verified code | Release | Reviewer | Date |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for m in reg["mappings"]:
         ax = m.get("axes_as_described_unverified") or {}
         axes = "; ".join(f"{k}: {v}" for k, v in ax.items() if v) or "-"
-        cands = ", ".join(f"{c['loinc']} ({c['method']})" for c in m.get("candidates", [])) or "-"
+        cands = ", ".join(f"{c['loinc']} ({c.get('method') or 'no method'})" for c in m.get("candidates", [])) or "-"
+        rcs = ([(m["loinc"], m["release_check"])] if m.get("release_check") else []) + \
+            [(c["loinc"], c["release_check"]) for c in m.get("candidates", []) if c.get("release_check")]
+        rc_text = "; ".join(f"{code}: {rc['release']} {rc['status']}, \"{rc['display_in_release']}\""
+                            + ("" if not rc.get("differences_from_catalogue_description") else
+                               " (differs: " + ", ".join(rc["differences_from_catalogue_description"]) + ")")
+                            for code, rc in rcs).replace("|", "/") or "not checked"
         qs = " ".join(m.get("open_questions", [])).replace("|", "/")
         lines.append(f"| {m['catalogue_name']} | {m['category']} | {m.get('loinc') or '-'} | {cands} | {axes} | "
-                     f"{qs} |  |  |  |  |")
+                     f"{rc_text} | {qs} |  |  |  |  |")
     lines += ["", "## 2. Analyte-specific unit conversions held in the catalogue (unavailable)", "",
               "The data-quality engine never applies these. A converted value is shown or used only after the "
               "factor, the assay and the rounding are verified and a versioned approval is recorded.", "",

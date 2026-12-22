@@ -12,11 +12,15 @@ Deliberate limits:
   * Units use UCUM codes from the unit registry (http://unitsofmeasure.org); a unit outside the registry is sent
     as text only (no system/code), never guessed.
   * Clinician identity is never fabricated: a clinician-recorded value names no practitioner.
-  * ABDM/NRCeS profiles were not available for verification (docs/standards/FHIR_INTEROPERABILITY.md); nothing
-    here claims conformance to them or to any implementation guide.
+  * Phase 20B: output was run through the official HL7 validator (org.hl7.fhir.validation 7.0.10) against R4 core
+    and the NRCeS ABDM IG 6.5.0 (docs/evaluation/phase20b_fhir_validation.json). R4 core: 0 errors after the fixes
+    it found. ABDM: NOT conformant, and partly cannot be by policy (no fabricated clinician, no machine conclusion,
+    raw reports not exported). Nothing here claims conformance to any implementation guide.
 """
 from __future__ import annotations
 
+import json
+import re
 import uuid
 from datetime import datetime, timezone
 
@@ -24,7 +28,7 @@ from . import model as M
 from . import units as U
 
 FHIR_VERSION = "4.0.1"
-PROTOTYPE_VERSION = "dq-fhir-prototype-1.0.0"
+PROTOTYPE_VERSION = "dq-fhir-prototype-1.1.0"
 LOCAL_TEST_SYSTEM = "urn:preventvital:prototype:lab-test"   # local, non-resolvable; not a terminology claim
 SYNTHETIC_TAG = {"system": "urn:preventvital:prototype:tag", "code": "synthetic",
                  "display": "Synthetic test data - not a real person"}
@@ -59,6 +63,19 @@ class NotSynthetic(ValueError):
 
 def _id() -> str:
     return str(uuid.uuid4())
+
+
+def _ref(rid: str) -> str:
+    # Entries carry fullUrl urn:uuid:<id>, so references inside the Bundle use the same form (FHIR R4 Bundle
+    # resolution rules; the HL7 validator could not resolve "Type/id" against a non-RESTful fullUrl, 20B run).
+    return f"urn:uuid:{rid}"
+
+
+# FHIR core infrastructure codes only (no clinical terminology): data-absent-reason and condition-ver-status are
+# defined by HL7 in R4 itself (terminology.hl7.org), with required/extensible bindings in the base resources.
+_DAR = "http://terminology.hl7.org/CodeSystem/data-absent-reason"
+_VER = "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+_SCOPE = "http://terminology.hl7.org/CodeSystem/consentscope"
 
 
 def _meta() -> dict:
@@ -100,7 +117,9 @@ def _observation(o: dict, patient_ref: str, device_ref: str | None, sample_date:
     elif kind["kind"] == "qualitative":
         res["valueString"] = kind["value"]
     else:
-        res["dataAbsentReason"] = {"text": "not recorded" if kind["kind"] == "missing" else "not measured"}
+        missing = kind["kind"] == "missing"
+        res["dataAbsentReason"] = {"coding": [{"system": _DAR, "code": "unknown" if missing else "not-performed"}],
+                                   "text": "not recorded" if missing else "not measured"}
     if o.get("reference_range_text"):
         res["referenceRange"] = [{"text": o["reference_range_text"]}]   # printed text only; nothing derived
     if o.get("printed_flag"):
@@ -120,7 +139,7 @@ def build_bundle(fixture: dict, shape: str = "internal") -> dict:
     entries = [{"resourceType": "Patient", "id": pid, "meta": _meta(),
                 "identifier": [{"system": "urn:preventvital:prototype:synthetic-patient",
                                 "value": fixture["patient_pseudonym"]}]}]
-    pref = f"Patient/{pid}"
+    pref = _ref(pid)
     if fixture.get("device"):
         dev = _id()
         entries.append({"resourceType": "Device", "id": dev, "meta": _meta(),
@@ -130,28 +149,35 @@ def build_bundle(fixture: dict, shape: str = "internal") -> dict:
            "content": [{"attachment": {"contentType": fixture.get("content_type", "application/pdf"),
                                        "title": "Synthetic laboratory report (content not included)"}}]}
     entries.append(doc)
-    obs = [_observation(o, pref, f"Device/{dev}" if dev else None, fixture["sample_date"], shape)
+    obs = [_observation(o, pref, _ref(dev) if dev else None, fixture["sample_date"], shape)
            for o in fixture["observations"]]
     entries.extend(obs)
     entries.append({"resourceType": "DiagnosticReport", "id": _id(), "meta": _meta(), "status": "final",
                     "code": {"text": "Laboratory report (synthetic)"}, "subject": {"reference": pref},
                     "effectiveDateTime": fixture["sample_date"],
-                    "result": [{"reference": f"Observation/{o['id']}"} for o in obs],
+                    "result": [{"reference": _ref(o['id'])} for o in obs],
                     "presentedForm": [{"title": "See DocumentReference"}]})
     source = fixture.get("provenance", M.LAB_ORIGINATED)
     entries.append({"resourceType": "Provenance", "id": _id(), "meta": _meta(),
-                    "target": [{"reference": f"Observation/{o['id']}"} for o in obs],
+                    "target": [{"reference": _ref(o['id'])} for o in obs],
                     "recorded": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                     "activity": {"text": _PROV_ACTIVITY[source]},
                     "agent": [{"who": {"reference": pref}, "type": {"text": "patient confirmed the values"}}],
-                    "entity": [{"role": "source", "what": {"reference": f"DocumentReference/{doc['id']}"}}]})
+                    "entity": [{"role": "source", "what": {"reference": _ref(doc['id'])}}]})
     for c in fixture.get("conditions", []):
         entries.append({"resourceType": "Condition", "id": _id(), "meta": _meta(), "subject": {"reference": pref},
-                        "code": {"text": c}, "verificationStatus": {"text": "self-reported; unverified"}})
+                        "code": {"text": c},
+                        "verificationStatus": {"coding": [{"system": _VER, "code": "unconfirmed"}],
+                                               "text": "self-reported; unverified"}})
     if fixture.get("consent"):
         entries.append({"resourceType": "Consent", "id": _id(), "meta": _meta(),
                         "status": "active" if fixture["consent"]["granted"] else "rejected",
-                        "scope": {"text": "patient-privacy"}, "category": [{"text": fixture["consent"]["purpose"]}],
+                        "scope": {"coding": [{"system": _SCOPE, "code": "patient-privacy"}],
+                                  "text": "patient-privacy"},
+                        "category": [{"text": fixture["consent"]["purpose"]}],
+                        # R4 ppc-1 needs policy or policyRule. Stated as text: it names the app's own consent
+                        # record, not a legal policy or a reviewed one [LEGAL].
+                        "policyRule": {"text": "PreventVital in-app consent record (prototype; not legally reviewed)"},
                         "patient": {"reference": pref}})
     return {"resourceType": "Bundle", "id": _id(), "meta": _meta(), "type": "collection",
             "entry": [{"fullUrl": f"urn:uuid:{r['id']}", "resource": r} for r in entries]}
@@ -178,7 +204,7 @@ def validate_resource(r: dict) -> list[str]:
 
 
 def validate_bundle(b: dict) -> list[str]:
-    ids = {f"{e['resource']['resourceType']}/{e['resource']['id']}" for e in b.get("entry", [])}
+    ids = {e.get("fullUrl") for e in b.get("entry", [])}
     problems = []
     for e in b.get("entry", []):
         r = e["resource"]
@@ -201,3 +227,26 @@ def _references(node) -> list[str]:
         for v in node:
             out += _references(v)
     return out
+
+
+_DEC = re.compile(r'"__pv_decimal__(-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?)"')
+
+
+def exchange_json(bundle: dict) -> str:
+    """Serialise for exchange: Quantity.value becomes a JSON NUMBER written with exactly the original digits
+    (FHIR R4 JSON requires a number; the in-memory prototype keeps text so no precision is lost). A value that is
+    not a plain decimal is refused rather than rewritten."""
+    def walk(node):
+        if isinstance(node, dict):
+            out = {}
+            for k, v in node.items():
+                if k == "valueQuantity" and isinstance(v, dict) and isinstance(v.get("value"), str):
+                    if not re.fullmatch(r"-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?", v["value"]):
+                        raise ValueError("valueQuantity.value is not a plain decimal; refusing to rewrite it")
+                    v = {**v, "value": "__pv_decimal__" + v["value"]}
+                out[k] = walk(v)
+            return out
+        if isinstance(node, list):
+            return [walk(v) for v in node]
+        return node
+    return _DEC.sub(r"\1", json.dumps(walk(bundle), ensure_ascii=False, indent=1))

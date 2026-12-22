@@ -1,0 +1,302 @@
+{
+ "check": "Phase 20B authenticated accessibility pass of the Data quality page (W20)",
+ "date": "2026-12-20",
+ "performed_by": "Automated browser session driven by engineering (Claude Code). NOT a manual test by a named human tester; no screen reader, switch access or 400% zoom testing.",
+ "environment": "Disposable local server, SYNTHETIC account (a11y.synthetic@example.test) with a seeded duplicate and conflict; Chromium via Playwright; axe-core 4.14.1",
+ "scripts": [
+  "tools/browser/axe_check.js (pages /data-quality, /labs, /trends, /overview at 1440 light, 1440 dark, 390 light, 320 dark: 0 violations in 16 page loads)",
+  "tools/browser/dq_a11y_check.js (interactive states and keyboard)"
+ ],
+ "finding": {
+  "id": "A11Y-20B-1",
+  "wcag": "2.4.3 Focus Order",
+  "severity": "blocking for keyboard users",
+  "description": "Cancelling or saving the correction form unmounted it and focus fell back to the page body.",
+  "fix": "frontend/src/components/DataQuality.tsx returns focus to the row's Correct button; aria-controls links the button to the form; vitest test proves it fails without the fix.",
+  "status": "fixed and re-verified in the browser"
+ },
+ "run_before_fix": {
+  "authenticated": true,
+  "axe_states": [
+   {
+    "state": "1440-light: loaded",
+    "violations": 0
+   },
+   {
+    "state": "1440-light: /^Correct/ open",
+    "violations": 0
+   },
+   {
+    "state": "1440-light: /^History/ open",
+    "violations": 0
+   },
+   {
+    "state": "1440-light: review decision selected",
+    "violations": 0
+   },
+   {
+    "state": "390-dark: loaded",
+    "violations": 0
+   },
+   {
+    "state": "390-dark: /^Correct/ open",
+    "violations": 0
+   },
+   {
+    "state": "390-dark: /^History/ open",
+    "violations": 0
+   },
+   {
+    "state": "390-dark: review decision selected",
+    "violations": 0
+   }
+  ],
+  "total_violations": 0,
+  "keyboard": [
+   {
+    "state": "1440-light: tab walk",
+    "stops": 80,
+    "without_indicator": [],
+    "invisible": [],
+    "first": "Skip to content"
+   },
+   {
+    "state": "1440-light: /^Correct/",
+    "found": true,
+    "aria_expanded_after_open": "true",
+    "next_focus_after_open": {
+     "tag": "BUTTON",
+     "name": "History of HbA1c (glycated haemoglobin)",
+     "ring": true,
+     "visible": true
+    },
+    "focus_after_close": null,
+    "closed": true
+   },
+   {
+    "state": "1440-light: /^History/",
+    "found": true,
+    "aria_expanded_after_open": "true",
+    "next_focus_after_open": {
+     "tag": "BUTTON",
+     "name": "Correct HbA1c (glycated haemoglobin)",
+     "ring": true,
+     "visible": true
+    },
+    "focus_after_close": {
+     "tag": "BUTTON",
+     "name": "History of HbA1c (glycated haemoglobin)",
+     "ring": true,
+     "visible": true
+    },
+    "closed": true
+   },
+   {
+    "state": "1440-light: review radio",
+    "focus": {
+     "tag": "INPUT",
+     "name": "",
+     "ring": true,
+     "visible": true
+    }
+   },
+   {
+    "state": "390-dark: tab walk",
+    "stops": 80,
+    "without_indicator": [],
+    "invisible": [],
+    "first": "Skip to content"
+   },
+   {
+    "state": "390-dark: /^Correct/",
+    "found": true,
+    "aria_expanded_after_open": "true",
+    "next_focus_after_open": {
+     "tag": "BUTTON",
+     "name": "History of HbA1c (glycated haemoglobin)",
+     "ring": true,
+     "visible": true
+    },
+    "focus_after_close": null,
+    "closed": true
+   },
+   {
+    "state": "390-dark: /^History/",
+    "found": true,
+    "aria_expanded_after_open": "true",
+    "next_focus_after_open": {
+     "tag": "BUTTON",
+     "name": "Correct HbA1c (glycated haemoglobin)",
+     "ring": true,
+     "visible": true
+    },
+    "focus_after_close": {
+     "tag": "BUTTON",
+     "name": "History of HbA1c (glycated haemoglobin)",
+     "ring": true,
+     "visible": true
+    },
+    "closed": true
+   },
+   {
+    "state": "390-dark: review radio",
+    "focus": {
+     "tag": "INPUT",
+     "name": "",
+     "ring": true,
+     "visible": true
+    }
+   }
+  ]
+ },
+ "run_after_fix": {
+  "authenticated": true,
+  "axe_states": [
+   {
+    "state": "1440-light: loaded",
+    "violations": 0
+   },
+   {
+    "state": "1440-light: /^Correct/ open",
+    "violations": 0
+   },
+   {
+    "state": "1440-light: /^History/ open",
+    "violations": 0
+   },
+   {
+    "state": "1440-light: review decision selected",
+    "violations": 0
+   },
+   {
+    "state": "390-dark: loaded",
+    "violations": 0
+   },
+   {
+    "state": "390-dark: /^Correct/ open",
+    "violations": 0
+   },
+   {
+    "state": "390-dark: /^History/ open",
+    "violations": 0
+   },
+   {
+    "state": "390-dark: review decision selected",
+    "violations": 0
+   }
+  ],
+  "total_violations": 0,
+  "keyboard": [
+   {
+    "state": "1440-light: tab walk",
+    "stops": 80,
+    "without_indicator": [],
+    "invisible": [],
+    "first": "Skip to content"
+   },
+   {
+    "state": "1440-light: /^Correct/",
+    "found": true,
+    "aria_expanded_after_open": "true",
+    "next_focus_after_open": {
+     "tag": "BUTTON",
+     "name": "History of HbA1c (glycated haemoglobin)",
+     "ring": true,
+     "visible": true
+    },
+    "focus_after_close": {
+     "tag": "BUTTON",
+     "name": "Correct HbA1c (glycated haemoglobin)",
+     "ring": true,
+     "visible": true
+    },
+    "closed": true
+   },
+   {
+    "state": "1440-light: /^History/",
+    "found": true,
+    "aria_expanded_after_open": "true",
+    "next_focus_after_open": {
+     "tag": "BUTTON",
+     "name": "Correct HbA1c (glycated haemoglobin)",
+     "ring": true,
+     "visible": true
+    },
+    "focus_after_close": {
+     "tag": "BUTTON",
+     "name": "History of HbA1c (glycated haemoglobin)",
+     "ring": true,
+     "visible": true
+    },
+    "closed": true
+   },
+   {
+    "state": "1440-light: review radio",
+    "focus": {
+     "tag": "INPUT",
+     "name": "",
+     "ring": true,
+     "visible": true
+    }
+   },
+   {
+    "state": "390-dark: tab walk",
+    "stops": 80,
+    "without_indicator": [],
+    "invisible": [],
+    "first": "Skip to content"
+   },
+   {
+    "state": "390-dark: /^Correct/",
+    "found": true,
+    "aria_expanded_after_open": "true",
+    "next_focus_after_open": {
+     "tag": "BUTTON",
+     "name": "History of HbA1c (glycated haemoglobin)",
+     "ring": true,
+     "visible": true
+    },
+    "focus_after_close": {
+     "tag": "BUTTON",
+     "name": "Correct HbA1c (glycated haemoglobin)",
+     "ring": true,
+     "visible": true
+    },
+    "closed": true
+   },
+   {
+    "state": "390-dark: /^History/",
+    "found": true,
+    "aria_expanded_after_open": "true",
+    "next_focus_after_open": {
+     "tag": "BUTTON",
+     "name": "Correct HbA1c (glycated haemoglobin)",
+     "ring": true,
+     "visible": true
+    },
+    "focus_after_close": {
+     "tag": "BUTTON",
+     "name": "History of HbA1c (glycated haemoglobin)",
+     "ring": true,
+     "visible": true
+    },
+    "closed": true
+   },
+   {
+    "state": "390-dark: review radio",
+    "focus": {
+     "tag": "INPUT",
+     "name": "",
+     "ring": true,
+     "visible": true
+    }
+   }
+  ]
+ },
+ "not_done": [
+  "Manual session by a named human tester",
+  "Screen reader testing (NVDA, JAWS, VoiceOver, TalkBack)",
+  "Testing at 400% browser zoom on every page"
+ ],
+ "w20_status": "stays open: acceptance requires recorded manual sessions with a named tester and date"
+}

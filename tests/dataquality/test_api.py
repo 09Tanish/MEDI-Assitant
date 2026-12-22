@@ -331,7 +331,7 @@ def test_unit_registry_endpoint_contains_no_personal_data(patient):
 def test_terminology_endpoint_and_observation_identity_show_unverified_loinc(patient):
     _rid, ids = confirm_report(patient)
     body = patient.get(f"{DQ}/terminology").get_json()
-    assert body["counts"]["verified_exact"] == 0 and body["loinc_release_checked"] is None
+    assert body["counts"]["verified_exact"] == 0 and body["loinc_release_checked"].startswith("LOINC 2.83")
     obs = patient.get(f"{DQ}/observations").get_json()["observations"]
     cats = {o["test_id"]: o["loinc_mapping_category"] for o in obs}
     assert cats.get("ldl_cholesterol") == "method_specific"

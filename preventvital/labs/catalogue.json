@@ -78,7 +78,7 @@
                   "Low Density Lipoprotein Cholesterol", "Cholesterol LDL", "LDL Cholesterol Direct",
                   "LDL Cholesterol (Calculated)", "Direct LDL"],
       "loinc": null,
-      "loinc_note": "LOINC depends on the method: directly measured (e.g. 2089-1) or calculated (e.g. 13457-7). Left unmapped until the method is captured.",
+      "loinc_note": "LOINC depends on the method: direct assay (18262-6) or calculated (13457-7) in LOINC 2.83; 2089-1 carries no method. Left unmapped until the method is captured and a reviewer decides.",
       "canonical_unit": "mg/dL",
       "units": {
         "mg/dL": {"factor": 1},

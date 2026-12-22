@@ -1,0 +1,6 @@
+{
+ "file": "cases_v2_regression.json",
+ "sha256": "dea90cd50ad7fab20e7b2d627f519705054ad5120df6d63b46e2dea8c3336e1b",
+ "frozen": "2026-12-20",
+ "rule": "Frozen before the first evaluator run; cases_v1.json and its FROZEN.json are unchanged."
+}

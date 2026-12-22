@@ -1,0 +1,415 @@
+{
+ "phase": "20B",
+ "item": "FHIR profile validation and ABDM interoperability preparation",
+ "date": "2026-12-20",
+ "synthetic_data_only": true,
+ "conformance_claim": "none",
+ "validator": {
+  "artifact": "ca.uhn.hapi.fhir:org.hl7.fhir.validation:7.0.10 (Maven Central)",
+  "jar_sha256": "0cabc22a2ff20d1c79ed2a6f62fecfc2c1ad4d9b824b429c6e8cd0efa8507d2a",
+  "driver": "tools/fhir_validation/Drv.java",
+  "runner": "tools/fhir_validation/run.sh",
+  "terminology_server": "none (offline; terminology bindings were checked only where the validator can without a server)",
+  "note": "The library has no CLI entry point in 7.x and the separate validation.cli artifact on Maven Central is 5.0.0 (2020), so a 40-line driver calls ValidationEngine directly."
+ },
+ "packages": {
+  "hl7.fhir.r4.core#4.0.1": {
+   "source": "https://hl7.org/fhir/R4/hl7.fhir.r4.core.tgz",
+   "sha256": "b090bf929e1f665cf2c91583720849695bc38d2892a7c5037c56cb00817fb091"
+  },
+  "ndhm.in#6.5.0": {
+   "source": "https://nrces.in/ndhm/fhir/r4/package.tgz",
+   "sha256": "41fa99955adbd1983a235d7c7136b30f423ce34ff541d86b354d95b7704527d4",
+   "dependencies": {
+    "hl7.fhir.r4.core": "4.0.1",
+    "hl7.terminology.r4": "6.0.2",
+    "hl7.fhir.uv.extensions.r4": "5.1.0"
+   }
+  },
+  "dependencies_fetched_from": "packages.fhir.org (validator package manager)"
+ },
+ "run_before_fixes": {
+  "profile": "R4 core",
+  "counts": {
+   "R4 core :: abdm_shape.json": {
+    "error": 31,
+    "information": 40,
+    "warning": 51
+   },
+   "R4 core :: internal.json": {
+    "error": 31,
+    "information": 40,
+    "warning": 56
+   }
+  },
+  "errors_by_message_id": {
+   "null": 6,
+   "Reference_REF_CantResolve": 52,
+   "Terminology_TX_Code_ValueSet": 2,
+   "http://hl7.org/fhir/StructureDefinition/Consent#ppc-1": 2
+  },
+  "defects_found": [
+   "Bundle-internal references used Type/id against urn:uuid fullUrls (unresolvable under R4 Bundle rules)",
+   "Quantity.value written as a JSON string (R4 JSON requires a number)",
+   "Consent failed invariant ppc-1 (policy or policyRule required)",
+   "Condition.verificationStatus had text only against a REQUIRED binding"
+  ]
+ },
+ "fixes": [
+  "references use urn:uuid:<id> matching entry.fullUrl",
+  "fhir.exchange_json() writes Quantity.value as a JSON number with exactly the original digits; anything that is not a plain decimal is refused, never rewritten",
+  "Condition.verificationStatus = condition-ver-status#unconfirmed (FHIR core code; the condition is self-reported) with the original text",
+  "Consent.scope = consentscope#patient-privacy; Consent.policyRule given as TEXT naming the app's own consent record, marked not legally reviewed [LEGAL]",
+  "Observation.dataAbsentReason = data-absent-reason#unknown (not recorded) / #not-performed (not measured), original text kept"
+ ],
+ "run_after_fixes_r4_core": {
+  "counts": {
+   "R4 core :: abdm_shape.json": {
+    "information": 14,
+    "warning": 24
+   },
+   "R4 core :: internal.json": {
+    "information": 14,
+    "warning": 29
+   }
+  },
+  "errors": [],
+  "warnings_by_message_id": {
+   "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": 24,
+   "All_observations_should_have_a_performer": 10,
+   "UNKNOWN_CODESYSTEM": 5,
+   "Error_validating_code_running_without_terminology_services": 4,
+   "TYPE_SPECIFIC_CHECKS_DT_ATT_NO_CONTENT": 2,
+   "Terminology_TX_Code_ValueSet_Ext": 8
+  },
+  "warnings_left_by_design": {
+   "All_observations_should_have_a_performer": "no performer is fabricated",
+   "UNKNOWN_CODESYSTEM": "internal shape uses a local, non-resolvable test code system; LOINC candidates are unverified",
+   "dom-6": "no narrative generated (best-practice warning)",
+   "Terminology_TX_Code_ValueSet_Ext": "provenance activity/agent type and consent category kept as text; extensible bindings"
+  }
+ },
+ "run_abdm_ig_6_5_0": {
+  "method": "abdm_shape bundle validated against DocumentBundle; each resource validated standalone against its NRCeS profile",
+  "counts": {
+   "abdm:Condition :: abdm_10_Condition.json": {
+    "information": 1,
+    "error": 1,
+    "warning": 1
+   },
+   "abdm:DiagnosticReportLab :: abdm_08_DiagnosticReport.json": {
+    "error": 10,
+    "information": 1,
+    "warning": 2
+   },
+   "abdm:DocumentBundle :: abdm_shape.json": {
+    "error": 4,
+    "information": 14,
+    "warning": 24
+   },
+   "abdm:DocumentReference :: abdm_02_DocumentReference.json": {
+    "information": 2,
+    "error": 2,
+    "warning": 1
+   },
+   "abdm:Observation :: abdm_03_Observation.json": {
+    "information": 1,
+    "error": 2,
+    "warning": 3
+   },
+   "abdm:Observation :: abdm_04_Observation.json": {
+    "information": 1,
+    "error": 2,
+    "warning": 3
+   },
+   "abdm:Observation :: abdm_05_Observation.json": {
+    "information": 1,
+    "error": 2,
+    "warning": 2
+   },
+   "abdm:Observation :: abdm_06_Observation.json": {
+    "information": 1,
+    "error": 2,
+    "warning": 2
+   },
+   "abdm:Observation :: abdm_07_Observation.json": {
+    "information": 1,
+    "error": 2,
+    "warning": 2
+   },
+   "abdm:Patient :: abdm_00_Patient.json": {
+    "information": 1,
+    "error": 1,
+    "warning": 1
+   }
+  },
+  "errors": [
+   {
+    "target": "abdm_shape.json",
+    "profile": "abdm:DocumentBundle",
+    "level": "error",
+    "location": "Bundle",
+    "message_id": "Validation_VAL_Profile_Minimum",
+    "message": "Bundle.identifier: minimum required = 1, but only found 0 (from https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle|6.5.0)",
+    "classification": "gap_document_bundle_shape_not_implemented"
+   },
+   {
+    "target": "abdm_shape.json",
+    "profile": "abdm:DocumentBundle",
+    "level": "error",
+    "location": "Bundle",
+    "message_id": "Validation_VAL_Profile_Minimum",
+    "message": "Bundle.timestamp: minimum required = 1, but only found 0 (from https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle|6.5.0)",
+    "classification": "gap_document_bundle_shape_not_implemented"
+   },
+   {
+    "target": "abdm_shape.json",
+    "profile": "abdm:DocumentBundle",
+    "level": "error",
+    "location": "Bundle.meta",
+    "message_id": "Validation_VAL_Profile_Minimum",
+    "message": "Bundle.meta.versionId: minimum required = 1, but only found 0 (from https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle|6.5.0)",
+    "classification": "gap_document_bundle_shape_not_implemented"
+   },
+   {
+    "target": "abdm_shape.json",
+    "profile": "abdm:DocumentBundle",
+    "level": "error",
+    "location": "Bundle.type",
+    "message_id": "_DT_Fixed_Wrong",
+    "message": "Value is 'collection' but is fixed to 'document' in the profile https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle|6.5.0#Bundle.type",
+    "classification": "gap_document_bundle_shape_not_implemented"
+   },
+   {
+    "target": "abdm_00_Patient.json",
+    "profile": "abdm:Patient",
+    "level": "error",
+    "location": "Patient.identifier[0]",
+    "message_id": "Validation_VAL_Profile_Minimum",
+    "message": "Patient.identifier.type: minimum required = 1, but only found 0 (from https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient|6.5.0)",
+    "classification": "gap_identifier_type_requires_abdm_identifier_decision"
+   },
+   {
+    "target": "abdm_02_DocumentReference.json",
+    "profile": "abdm:DocumentReference",
+    "level": "error",
+    "location": "DocumentReference.subject",
+    "message_id": "Reference_REF_CantResolve",
+    "message": "Unable to resolve resource with reference 'urn:uuid:<uuid>'",
+    "classification": "artefact_standalone_resource_validation"
+   },
+   {
+    "target": "abdm_02_DocumentReference.json",
+    "profile": "abdm:DocumentReference",
+    "level": "error",
+    "location": "DocumentReference.content[0].attachment",
+    "message_id": "Validation_VAL_Profile_Minimum",
+    "message": "DocumentReference.content.attachment.data: minimum required = 1, but only found 0 (from https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentReference|6.5.0)",
+    "classification": "blocked_by_policy_raw_report_not_exported"
+   },
+   {
+    "target": "abdm_03_Observation.json",
+    "profile": "abdm:Observation",
+    "level": "error",
+    "location": "Observation.subject",
+    "message_id": "Reference_REF_CantResolve",
+    "message": "Unable to resolve resource with reference 'urn:uuid:<uuid>'",
+    "classification": "artefact_standalone_resource_validation"
+   },
+   {
+    "target": "abdm_03_Observation.json",
+    "profile": "abdm:Observation",
+    "level": "error",
+    "location": "Observation.device",
+    "message_id": "Reference_REF_CantResolve",
+    "message": "Unable to resolve resource with reference 'urn:uuid:<uuid>'",
+    "classification": "artefact_standalone_resource_validation"
+   },
+   {
+    "target": "abdm_04_Observation.json",
+    "profile": "abdm:Observation",
+    "level": "error",
+    "location": "Observation.subject",
+    "message_id": "Reference_REF_CantResolve",
+    "message": "Unable to resolve resource with reference 'urn:uuid:<uuid>'",
+    "classification": "artefact_standalone_resource_validation"
+   },
+   {
+    "target": "abdm_04_Observation.json",
+    "profile": "abdm:Observation",
+    "level": "error",
+    "location": "Observation.device",
+    "message_id": "Reference_REF_CantResolve",
+    "message": "Unable to resolve resource with reference 'urn:uuid:<uuid>'",
+    "classification": "artefact_standalone_resource_validation"
+   },
+   {
+    "target": "abdm_05_Observation.json",
+    "profile": "abdm:Observation",
+    "level": "error",
+    "location": "Observation.subject",
+    "message_id": "Reference_REF_CantResolve",
+    "message": "Unable to resolve resource with reference 'urn:uuid:<uuid>'",
+    "classification": "artefact_standalone_resource_validation"
+   },
+   {
+    "target": "abdm_05_Observation.json",
+    "profile": "abdm:Observation",
+    "level": "error",
+    "location": "Observation.device",
+    "message_id": "Reference_REF_CantResolve",
+    "message": "Unable to resolve resource with reference 'urn:uuid:<uuid>'",
+    "classification": "artefact_standalone_resource_validation"
+   },
+   {
+    "target": "abdm_06_Observation.json",
+    "profile": "abdm:Observation",
+    "level": "error",
+    "location": "Observation.subject",
+    "message_id": "Reference_REF_CantResolve",
+    "message": "Unable to resolve resource with reference 'urn:uuid:<uuid>'",
+    "classification": "artefact_standalone_resource_validation"
+   },
+   {
+    "target": "abdm_06_Observation.json",
+    "profile": "abdm:Observation",
+    "level": "error",
+    "location": "Observation.device",
+    "message_id": "Reference_REF_CantResolve",
+    "message": "Unable to resolve resource with reference 'urn:uuid:<uuid>'",
+    "classification": "artefact_standalone_resource_validation"
+   },
+   {
+    "target": "abdm_07_Observation.json",
+    "profile": "abdm:Observation",
+    "level": "error",
+    "location": "Observation.subject",
+    "message_id": "Reference_REF_CantResolve",
+    "message": "Unable to resolve resource with reference 'urn:uuid:<uuid>'",
+    "classification": "artefact_standalone_resource_validation"
+   },
+   {
+    "target": "abdm_07_Observation.json",
+    "profile": "abdm:Observation",
+    "level": "error",
+    "location": "Observation.device",
+    "message_id": "Reference_REF_CantResolve",
+    "message": "Unable to resolve resource with reference 'urn:uuid:<uuid>'",
+    "classification": "artefact_standalone_resource_validation"
+   },
+   {
+    "target": "abdm_08_DiagnosticReport.json",
+    "profile": "abdm:DiagnosticReportLab",
+    "level": "error",
+    "location": "DiagnosticReport",
+    "message_id": "Validation_VAL_Profile_Minimum",
+    "message": "DiagnosticReport.resultsInterpreter: minimum required = 1, but only found 0 (from https://nrces.in/ndhm/fhir/r4/StructureDefinition/DiagnosticReportLab|6.5.0)",
+    "classification": "blocked_by_policy_no_fabricated_clinician"
+   },
+   {
+    "target": "abdm_08_DiagnosticReport.json",
+    "profile": "abdm:DiagnosticReportLab",
+    "level": "error",
+    "location": "DiagnosticReport",
+    "message_id": "Validation_VAL_Profile_Minimum",
+    "message": "DiagnosticReport.conclusion: minimum required = 1, but only found 0 (from https://nrces.in/ndhm/fhir/r4/StructureDefinition/DiagnosticReportLab|6.5.0)",
+    "classification": "blocked_by_policy_no_machine_interpretation"
+   },
+   {
+    "target": "abdm_08_DiagnosticReport.json",
+    "profile": "abdm:DiagnosticReportLab",
+    "level": "error",
+    "location": "DiagnosticReport.subject",
+    "message_id": "Reference_REF_CantResolve",
+    "message": "Unable to resolve resource with reference 'urn:uuid:<uuid>'",
+    "classification": "artefact_standalone_resource_validation"
+   },
+   {
+    "target": "abdm_08_DiagnosticReport.json",
+    "profile": "abdm:DiagnosticReportLab",
+    "level": "error",
+    "location": "DiagnosticReport.result[0]",
+    "message_id": "Reference_REF_CantResolve",
+    "message": "Unable to resolve resource with reference 'urn:uuid:<uuid>'",
+    "classification": "artefact_standalone_resource_validation"
+   },
+   {
+    "target": "abdm_08_DiagnosticReport.json",
+    "profile": "abdm:DiagnosticReportLab",
+    "level": "error",
+    "location": "DiagnosticReport.result[1]",
+    "message_id": "Reference_REF_CantResolve",
+    "message": "Unable to resolve resource with reference 'urn:uuid:<uuid>'",
+    "classification": "artefact_standalone_resource_validation"
+   },
+   {
+    "target": "abdm_08_DiagnosticReport.json",
+    "profile": "abdm:DiagnosticReportLab",
+    "level": "error",
+    "location": "DiagnosticReport.result[2]",
+    "message_id": "Reference_REF_CantResolve",
+    "message": "Unable to resolve resource with reference 'urn:uuid:<uuid>'",
+    "classification": "artefact_standalone_resource_validation"
+   },
+   {
+    "target": "abdm_08_DiagnosticReport.json",
+    "profile": "abdm:DiagnosticReportLab",
+    "level": "error",
+    "location": "DiagnosticReport.result[3]",
+    "message_id": "Reference_REF_CantResolve",
+    "message": "Unable to resolve resource with reference 'urn:uuid:<uuid>'",
+    "classification": "artefact_standalone_resource_validation"
+   },
+   {
+    "target": "abdm_08_DiagnosticReport.json",
+    "profile": "abdm:DiagnosticReportLab",
+    "level": "error",
+    "location": "DiagnosticReport.result[4]",
+    "message_id": "Reference_REF_CantResolve",
+    "message": "Unable to resolve resource with reference 'urn:uuid:<uuid>'",
+    "classification": "artefact_standalone_resource_validation"
+   },
+   {
+    "target": "abdm_08_DiagnosticReport.json",
+    "profile": "abdm:DiagnosticReportLab",
+    "level": "error",
+    "location": "DiagnosticReport.presentedForm[0]",
+    "message_id": "Validation_VAL_Profile_Minimum",
+    "message": "DiagnosticReport.presentedForm.contentType: minimum required = 1, but only found 0 (from https://nrces.in/ndhm/fhir/r4/StructureDefinition/DiagnosticReportLab|6.5.0)",
+    "classification": "blocked_by_policy_raw_report_not_exported"
+   },
+   {
+    "target": "abdm_08_DiagnosticReport.json",
+    "profile": "abdm:DiagnosticReportLab",
+    "level": "error",
+    "location": "DiagnosticReport.presentedForm[0]",
+    "message_id": "Validation_VAL_Profile_Minimum",
+    "message": "DiagnosticReport.presentedForm.data: minimum required = 1, but only found 0 (from https://nrces.in/ndhm/fhir/r4/StructureDefinition/DiagnosticReportLab|6.5.0)",
+    "classification": "blocked_by_policy_raw_report_not_exported"
+   },
+   {
+    "target": "abdm_10_Condition.json",
+    "profile": "abdm:Condition",
+    "level": "error",
+    "location": "Condition.subject",
+    "message_id": "Reference_REF_CantResolve",
+    "message": "Unable to resolve resource with reference 'urn:uuid:<uuid>'",
+    "classification": "artefact_standalone_resource_validation"
+   }
+  ],
+  "errors_by_classification": {
+   "gap_document_bundle_shape_not_implemented": 4,
+   "gap_identifier_type_requires_abdm_identifier_decision": 1,
+   "artefact_standalone_resource_validation": 18,
+   "blocked_by_policy_raw_report_not_exported": 3,
+   "blocked_by_policy_no_fabricated_clinician": 1,
+   "blocked_by_policy_no_machine_interpretation": 1
+  },
+  "observation_profile_result": "With code.text only (no LOINC, no SNOMED CT), the NRCeS Observation profile reported no profile errors; the only errors were references that cannot resolve outside the Bundle (standalone validation artefact)."
+ },
+ "interpretation": [
+  "R4 core: 0 errors for both shapes after the fixes (62 before). This is structural validity of synthetic prototype output only.",
+  "ABDM: NOT conformant. The DiagnosticReportLab profile requires resultsInterpreter and conclusion; PreventVital must not fabricate a clinician or let software interpret results, so a patient-held app cannot itself author an ABDM DiagnosticReportRecord. The realistic path is to receive and preserve laboratory-authored ABDM documents (see docs/standards/ABDM_INTEROPERABILITY_PREPARATION.md).",
+  "Terminology bindings were not checked against a terminology server; LOINC codes remain unverified candidates."
+ ]
+}

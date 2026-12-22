@@ -27,9 +27,24 @@ Provenance, Condition (text, self-reported, unverified), Consent and Device. Eve
 * `shape="internal"`: a local, non-resolvable test code system plus text.
   `shape="abdm_shape"`: `code.text` only, because our LOINC codes are unverified and SNOMED CT is not licensed.
   No `meta.profile` is set in either shape.
-* `validate_bundle` checks required elements, status codes and dangling references. It is **not** an IG validator;
-  no official FHIR validator was run.
+* `validate_bundle` checks required elements, status codes and dangling references. It is **not** an IG validator.
+* `exchange_json(bundle)` (20B) serialises with `Quantity.value` as a JSON number carrying exactly the original digits.
+
+## Official validator run (Phase 20B, 2026-12-20)
+
+The official HL7 validator library (`org.hl7.fhir.validation` 7.0.10) was run offline on the synthetic fixture,
+against R4 core 4.0.1 and NRCeS ABDM IG 6.5.0. Record: `docs/evaluation/phase20b_fhir_validation.json`;
+reproduce with `tools/fhir_validation/run.sh`.
+
+* R4 core, before the fixes: 62 errors across the two shapes. The validator found four real defects:
+  - references did not resolve inside the Bundle;
+  - Quantity.value was written as a string;
+  - Consent failed ppc-1;
+  - Condition.verificationStatus had no code.
+* R4 core, after the fixes: **0 errors**. Warnings remain by design: no performer, no narrative, a local code system,
+  and text-only extensible bindings.
+* ABDM IG 6.5.0: **not conformant**. See `ABDM_INTEROPERABILITY_PREPARATION.md`.
 
 ## Not done (outside Phase 20)
 
-Exchange endpoints, ABDM HIP/HIU integration, consent artefacts, official validator runs, terminology bindings.
+Exchange endpoints, ABDM HIP/HIU integration, consent artefacts, terminology-server validation of bindings.

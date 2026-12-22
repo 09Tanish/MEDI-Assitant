@@ -19,7 +19,7 @@ from decimal import Decimal
 
 from . import units as U
 
-DETECTOR_VERSION = "dq-detect-1.0.0"
+DETECTOR_VERSION = "dq-detect-1.1.0"
 
 
 def _event_key(v: dict) -> tuple | None:
@@ -49,6 +49,18 @@ def _same_result(a: dict, b: dict) -> tuple[bool, str | None]:
     conv = U.convert(ca.get("value"), ua.code, ub.code)
     if conv.status == U.CONVERTED and conv.exact and Decimal(conv.unrounded) == vb:
         return True, "equal_after_exact_unit_conversion"
+    if conv.status == U.ANALYTE_SPECIFIC:
+        from . import analyte as A  # Phase 20B: cited molar mass; a hint for the user's review only
+        chk = A.consistent_within_reported_precision((a.get("identity") or {}).get("test_id"), ca.get("value"),
+                                                     ua.code, cb.get("value"), ub.code)
+        if chk["status"] == A.PERFORMED:
+            # Until the analyte registry is clinically approved, a cited conversion may only ANNOTATE the conflict:
+            # treating the pair as a duplicate would count one result once (an exclusion) on unapproved evidence.
+            if A.registry()["clinical_use"] == "approved":
+                return (True, "consistent_after_cited_analyte_conversion") if chk["consistent"] else \
+                    (False, "value_differs_after_cited_analyte_conversion")
+            return False, ("unit_differs_consistent_after_cited_analyte_conversion" if chk["consistent"]
+                           else "unit_differs_value_differs_after_cited_analyte_conversion")
     return False, "unit_differs" if conv.status != U.CONVERTED else "value_differs"
 
 
@@ -95,7 +107,10 @@ def detect(views: list[dict], report_hmac: dict[str, str | None]) -> list[dict]:
         verdicts = [_same_result(first, other) for other in rep_list[1:]]
         ids = sorted(x["observation_id"] for x in rep_list)
         if all(same for same, _ in verdicts):
-            reasons = sorted({r for _, r in verdicts if r} | {"same_test_same_sample_date_same_value"})
+            base = ("same_test_same_sample_date_consistent_value"
+                    if any(r == "consistent_after_cited_analyte_conversion" for _, r in verdicts)
+                    else "same_test_same_sample_date_same_value")
+            reasons = sorted({r for _, r in verdicts if r} | {base})
             groups.append({"kind": "duplicate_candidate", "test_id": tid, "sample_date": sample,
                            "observation_ids": ids, "report_ids": sorted(reps), "reasons": reasons})
         else:

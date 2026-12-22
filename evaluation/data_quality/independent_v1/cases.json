@@ -1,0 +1,2194 @@
+{
+ "benchmark": "phase20b-data-quality-fresh",
+ "version": "independent_v1",
+ "seed": 20261220,
+ "generated_with": "tools/build_dq_independent_set.py",
+ "note": "Build the Phase 20B fresh data-quality evaluation set (evaluation/data_quality/independent_v1/cases.json).",
+ "limitation": "Implementation-independent numeric oracle (pint); same engineering author as the system. Not an author-independent evaluation.",
+ "conversion": [
+  {
+   "id": "IC001",
+   "kind": "unit",
+   "value": "581",
+   "from": "g/L",
+   "to": "g/dL",
+   "expected": "converted",
+   "expected_value": "58.1",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC002",
+   "kind": "unit",
+   "value": "0.100",
+   "from": "g/L",
+   "to": "mg/dL",
+   "expected": "converted",
+   "expected_value": "10.0",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC003",
+   "kind": "unit",
+   "value": "303.5",
+   "from": "g/L",
+   "to": "mg/L",
+   "expected": "converted",
+   "expected_value": "3.035E+5",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC004",
+   "kind": "unit",
+   "value": "9.02",
+   "from": "g/L",
+   "to": "µg/dL",
+   "expected": "converted",
+   "expected_value": "9.02E+5",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC005",
+   "kind": "unit",
+   "value": "587",
+   "from": "g/L",
+   "to": "µg/L",
+   "expected": "converted",
+   "expected_value": "5.87E+8",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC006",
+   "kind": "unit",
+   "value": "9961.2",
+   "from": "g/L",
+   "to": "ng/mL",
+   "expected": "converted",
+   "expected_value": "9.9612E+9",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC007",
+   "kind": "unit",
+   "value": "0.5260",
+   "from": "g/L",
+   "to": "ng/dL",
+   "expected": "converted",
+   "expected_value": "5.260E+7",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC008",
+   "kind": "unit",
+   "value": "3",
+   "from": "g/L",
+   "to": "pg/mL",
+   "expected": "converted",
+   "expected_value": "3E+9",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC009",
+   "kind": "unit",
+   "value": "0.02",
+   "from": "g/dL",
+   "to": "g/L",
+   "expected": "converted",
+   "expected_value": "0.2",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC010",
+   "kind": "unit",
+   "value": "305",
+   "from": "g/dL",
+   "to": "mg/dL",
+   "expected": "converted",
+   "expected_value": "3.05E+5",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC011",
+   "kind": "unit",
+   "value": "0.14",
+   "from": "g/dL",
+   "to": "mg/L",
+   "expected": "converted",
+   "expected_value": "1.4E+3",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC012",
+   "kind": "unit",
+   "value": "28",
+   "from": "g/dL",
+   "to": "µg/dL",
+   "expected": "converted",
+   "expected_value": "2.8E+7",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC013",
+   "kind": "unit",
+   "value": "2218.72",
+   "from": "g/dL",
+   "to": "µg/L",
+   "expected": "converted",
+   "expected_value": "2.21872E+10",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC014",
+   "kind": "unit",
+   "value": "9",
+   "from": "g/dL",
+   "to": "ng/mL",
+   "expected": "converted",
+   "expected_value": "9E+7",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC015",
+   "kind": "unit",
+   "value": "4",
+   "from": "g/dL",
+   "to": "ng/dL",
+   "expected": "converted",
+   "expected_value": "4E+9",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC016",
+   "kind": "unit",
+   "value": "60",
+   "from": "g/dL",
+   "to": "pg/mL",
+   "expected": "converted",
+   "expected_value": "6.0E+11",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC017",
+   "kind": "unit",
+   "value": "31.49",
+   "from": "mg/dL",
+   "to": "g/L",
+   "expected": "converted",
+   "expected_value": "0.3149",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC018",
+   "kind": "unit",
+   "value": "20",
+   "from": "mg/dL",
+   "to": "g/dL",
+   "expected": "converted",
+   "expected_value": "0.020",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC019",
+   "kind": "unit",
+   "value": "0.08",
+   "from": "mg/dL",
+   "to": "mg/L",
+   "expected": "converted",
+   "expected_value": "0.8",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC020",
+   "kind": "unit",
+   "value": "5.2",
+   "from": "mg/dL",
+   "to": "µg/dL",
+   "expected": "converted",
+   "expected_value": "5.2E+3",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC021",
+   "kind": "unit",
+   "value": "0.989",
+   "from": "mg/dL",
+   "to": "µg/L",
+   "expected": "converted",
+   "expected_value": "9.89E+3",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC022",
+   "kind": "unit",
+   "value": "878.1",
+   "from": "mg/dL",
+   "to": "ng/mL",
+   "expected": "converted",
+   "expected_value": "8.781E+6",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC023",
+   "kind": "unit",
+   "value": "422",
+   "from": "mg/dL",
+   "to": "ng/dL",
+   "expected": "converted",
+   "expected_value": "4.22E+8",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC024",
+   "kind": "unit",
+   "value": "419",
+   "from": "mg/dL",
+   "to": "pg/mL",
+   "expected": "converted",
+   "expected_value": "4.19E+9",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC025",
+   "kind": "unit",
+   "value": "0.75",
+   "from": "mg/L",
+   "to": "g/L",
+   "expected": "converted",
+   "expected_value": "0.00075",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC026",
+   "kind": "unit",
+   "value": "0.28",
+   "from": "mg/L",
+   "to": "g/dL",
+   "expected": "converted",
+   "expected_value": "0.000028",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC027",
+   "kind": "unit",
+   "value": "0.012",
+   "from": "mg/L",
+   "to": "mg/dL",
+   "expected": "converted",
+   "expected_value": "0.0012",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC028",
+   "kind": "unit",
+   "value": "60",
+   "from": "mg/L",
+   "to": "µg/dL",
+   "expected": "converted",
+   "expected_value": "6.0E+3",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC029",
+   "kind": "unit",
+   "value": "3753.23",
+   "from": "mg/L",
+   "to": "µg/L",
+   "expected": "converted",
+   "expected_value": "3.75323E+6",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC030",
+   "kind": "unit",
+   "value": "7.9",
+   "from": "mg/L",
+   "to": "ng/mL",
+   "expected": "converted",
+   "expected_value": "7.9E+3",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC031",
+   "kind": "unit",
+   "value": "7.3",
+   "from": "mg/L",
+   "to": "ng/dL",
+   "expected": "converted",
+   "expected_value": "7.3E+5",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC032",
+   "kind": "unit",
+   "value": "49.25",
+   "from": "mg/L",
+   "to": "pg/mL",
+   "expected": "converted",
+   "expected_value": "4.925E+7",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC033",
+   "kind": "unit",
+   "value": "931.85",
+   "from": "µg/dL",
+   "to": "g/L",
+   "expected": "converted",
+   "expected_value": "0.0093185",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC034",
+   "kind": "unit",
+   "value": "7248.40",
+   "from": "µg/dL",
+   "to": "g/dL",
+   "expected": "converted",
+   "expected_value": "0.00724840",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC035",
+   "kind": "unit",
+   "value": "13.9",
+   "from": "µg/dL",
+   "to": "mg/dL",
+   "expected": "converted",
+   "expected_value": "0.0139",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC036",
+   "kind": "unit",
+   "value": "90.88",
+   "from": "µg/dL",
+   "to": "mg/L",
+   "expected": "converted",
+   "expected_value": "0.9088",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC037",
+   "kind": "unit",
+   "value": "0.05",
+   "from": "µg/dL",
+   "to": "µg/L",
+   "expected": "converted",
+   "expected_value": "0.5",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC038",
+   "kind": "unit",
+   "value": "0.72",
+   "from": "µg/dL",
+   "to": "ng/mL",
+   "expected": "converted",
+   "expected_value": "7.2",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC039",
+   "kind": "unit",
+   "value": "30",
+   "from": "µg/dL",
+   "to": "ng/dL",
+   "expected": "converted",
+   "expected_value": "3.0E+4",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC040",
+   "kind": "unit",
+   "value": "0.08",
+   "from": "µg/dL",
+   "to": "pg/mL",
+   "expected": "converted",
+   "expected_value": "8E+2",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC041",
+   "kind": "unit",
+   "value": "0.135",
+   "from": "µg/L",
+   "to": "g/L",
+   "expected": "converted",
+   "expected_value": "1.35E-7",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC042",
+   "kind": "unit",
+   "value": "0.0293",
+   "from": "µg/L",
+   "to": "g/dL",
+   "expected": "converted",
+   "expected_value": "2.93E-9",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC043",
+   "kind": "unit",
+   "value": "7.2",
+   "from": "µg/L",
+   "to": "mg/dL",
+   "expected": "converted",
+   "expected_value": "0.00072",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC044",
+   "kind": "unit",
+   "value": "4922.8",
+   "from": "µg/L",
+   "to": "mg/L",
+   "expected": "converted",
+   "expected_value": "4.9228",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC045",
+   "kind": "unit",
+   "value": "0.0480",
+   "from": "µg/L",
+   "to": "µg/dL",
+   "expected": "converted",
+   "expected_value": "0.00480",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC046",
+   "kind": "unit",
+   "value": "9.7",
+   "from": "µg/L",
+   "to": "ng/mL",
+   "expected": "converted",
+   "expected_value": "9.7",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC047",
+   "kind": "unit",
+   "value": "3.6",
+   "from": "µg/L",
+   "to": "ng/dL",
+   "expected": "converted",
+   "expected_value": "3.6E+2",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC048",
+   "kind": "unit",
+   "value": "31",
+   "from": "µg/L",
+   "to": "pg/mL",
+   "expected": "converted",
+   "expected_value": "3.1E+4",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC049",
+   "kind": "unit",
+   "value": "1863.14",
+   "from": "ng/mL",
+   "to": "g/L",
+   "expected": "converted",
+   "expected_value": "0.00186314",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC050",
+   "kind": "unit",
+   "value": "65",
+   "from": "ng/mL",
+   "to": "g/dL",
+   "expected": "converted",
+   "expected_value": "0.0000065",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC051",
+   "kind": "unit",
+   "value": "406.43",
+   "from": "ng/mL",
+   "to": "mg/dL",
+   "expected": "converted",
+   "expected_value": "0.040643",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC052",
+   "kind": "unit",
+   "value": "0.05",
+   "from": "ng/mL",
+   "to": "mg/L",
+   "expected": "converted",
+   "expected_value": "0.00005",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC053",
+   "kind": "unit",
+   "value": "0.58",
+   "from": "ng/mL",
+   "to": "µg/dL",
+   "expected": "converted",
+   "expected_value": "0.058",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC054",
+   "kind": "unit",
+   "value": "1.30",
+   "from": "ng/mL",
+   "to": "µg/L",
+   "expected": "converted",
+   "expected_value": "1.30",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC055",
+   "kind": "unit",
+   "value": "182",
+   "from": "ng/mL",
+   "to": "ng/dL",
+   "expected": "converted",
+   "expected_value": "1.82E+4",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC056",
+   "kind": "unit",
+   "value": "1.7",
+   "from": "ng/mL",
+   "to": "pg/mL",
+   "expected": "converted",
+   "expected_value": "1.7E+3",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC057",
+   "kind": "unit",
+   "value": "12",
+   "from": "ng/dL",
+   "to": "g/L",
+   "expected": "converted",
+   "expected_value": "1.2E-7",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC058",
+   "kind": "unit",
+   "value": "1730",
+   "from": "ng/dL",
+   "to": "g/dL",
+   "expected": "converted",
+   "expected_value": "0.000001730",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC059",
+   "kind": "unit",
+   "value": "1.2",
+   "from": "ng/dL",
+   "to": "mg/dL",
+   "expected": "converted",
+   "expected_value": "0.0000012",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC060",
+   "kind": "unit",
+   "value": "7584",
+   "from": "ng/dL",
+   "to": "mg/L",
+   "expected": "converted",
+   "expected_value": "0.07584",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC061",
+   "kind": "unit",
+   "value": "9.8",
+   "from": "ng/dL",
+   "to": "µg/dL",
+   "expected": "converted",
+   "expected_value": "0.0098",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC062",
+   "kind": "unit",
+   "value": "373.3",
+   "from": "ng/dL",
+   "to": "µg/L",
+   "expected": "converted",
+   "expected_value": "3.733",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC063",
+   "kind": "unit",
+   "value": "0.0708",
+   "from": "ng/dL",
+   "to": "ng/mL",
+   "expected": "converted",
+   "expected_value": "0.000708",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC064",
+   "kind": "unit",
+   "value": "8906.2",
+   "from": "ng/dL",
+   "to": "pg/mL",
+   "expected": "converted",
+   "expected_value": "89062",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC065",
+   "kind": "unit",
+   "value": "0.0317",
+   "from": "pg/mL",
+   "to": "g/L",
+   "expected": "converted",
+   "expected_value": "3.17E-11",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC066",
+   "kind": "unit",
+   "value": "697",
+   "from": "pg/mL",
+   "to": "g/dL",
+   "expected": "converted",
+   "expected_value": "6.97E-8",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC067",
+   "kind": "unit",
+   "value": "2411",
+   "from": "pg/mL",
+   "to": "mg/dL",
+   "expected": "converted",
+   "expected_value": "0.0002411",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC068",
+   "kind": "unit",
+   "value": "8",
+   "from": "pg/mL",
+   "to": "mg/L",
+   "expected": "converted",
+   "expected_value": "0.000008",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC069",
+   "kind": "unit",
+   "value": "771.4",
+   "from": "pg/mL",
+   "to": "µg/dL",
+   "expected": "converted",
+   "expected_value": "0.07714",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC070",
+   "kind": "unit",
+   "value": "25.95",
+   "from": "pg/mL",
+   "to": "µg/L",
+   "expected": "converted",
+   "expected_value": "0.02595",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC071",
+   "kind": "unit",
+   "value": "9.33",
+   "from": "pg/mL",
+   "to": "ng/mL",
+   "expected": "converted",
+   "expected_value": "0.00933",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC072",
+   "kind": "unit",
+   "value": "373",
+   "from": "pg/mL",
+   "to": "ng/dL",
+   "expected": "converted",
+   "expected_value": "37.3",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC073",
+   "kind": "unit",
+   "value": "25.8",
+   "from": "mol/L",
+   "to": "mmol/L",
+   "expected": "converted",
+   "expected_value": "2.58E+4",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC074",
+   "kind": "unit",
+   "value": "8.68",
+   "from": "mol/L",
+   "to": "µmol/L",
+   "expected": "converted",
+   "expected_value": "8.68E+6",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC075",
+   "kind": "unit",
+   "value": "65",
+   "from": "mol/L",
+   "to": "nmol/L",
+   "expected": "converted",
+   "expected_value": "6.5E+10",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC076",
+   "kind": "unit",
+   "value": "0.10",
+   "from": "mol/L",
+   "to": "pmol/L",
+   "expected": "converted",
+   "expected_value": "1.0E+11",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC077",
+   "kind": "unit",
+   "value": "73",
+   "from": "mmol/L",
+   "to": "mol/L",
+   "expected": "converted",
+   "expected_value": "0.073",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC078",
+   "kind": "unit",
+   "value": "642",
+   "from": "mmol/L",
+   "to": "µmol/L",
+   "expected": "converted",
+   "expected_value": "6.42E+5",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC079",
+   "kind": "unit",
+   "value": "719",
+   "from": "mmol/L",
+   "to": "nmol/L",
+   "expected": "converted",
+   "expected_value": "7.19E+8",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC080",
+   "kind": "unit",
+   "value": "74",
+   "from": "mmol/L",
+   "to": "pmol/L",
+   "expected": "converted",
+   "expected_value": "7.4E+10",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC081",
+   "kind": "unit",
+   "value": "83",
+   "from": "µmol/L",
+   "to": "mol/L",
+   "expected": "converted",
+   "expected_value": "0.000083",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC082",
+   "kind": "unit",
+   "value": "16.9",
+   "from": "µmol/L",
+   "to": "mmol/L",
+   "expected": "converted",
+   "expected_value": "0.0169",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC083",
+   "kind": "unit",
+   "value": "8501.6",
+   "from": "µmol/L",
+   "to": "nmol/L",
+   "expected": "converted",
+   "expected_value": "8.5016E+6",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC084",
+   "kind": "unit",
+   "value": "6063.47",
+   "from": "µmol/L",
+   "to": "pmol/L",
+   "expected": "converted",
+   "expected_value": "6.06347E+9",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC085",
+   "kind": "unit",
+   "value": "0.093",
+   "from": "nmol/L",
+   "to": "mol/L",
+   "expected": "converted",
+   "expected_value": "9.3E-11",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC086",
+   "kind": "unit",
+   "value": "6099.0",
+   "from": "nmol/L",
+   "to": "mmol/L",
+   "expected": "converted",
+   "expected_value": "0.0060990",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC087",
+   "kind": "unit",
+   "value": "5735",
+   "from": "nmol/L",
+   "to": "µmol/L",
+   "expected": "converted",
+   "expected_value": "5.735",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC088",
+   "kind": "unit",
+   "value": "0.301",
+   "from": "nmol/L",
+   "to": "pmol/L",
+   "expected": "converted",
+   "expected_value": "301",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC089",
+   "kind": "unit",
+   "value": "6",
+   "from": "pmol/L",
+   "to": "mol/L",
+   "expected": "converted",
+   "expected_value": "6E-12",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC090",
+   "kind": "unit",
+   "value": "2.15",
+   "from": "pmol/L",
+   "to": "mmol/L",
+   "expected": "converted",
+   "expected_value": "2.15E-9",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC091",
+   "kind": "unit",
+   "value": "609",
+   "from": "pmol/L",
+   "to": "µmol/L",
+   "expected": "converted",
+   "expected_value": "0.000609",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC092",
+   "kind": "unit",
+   "value": "7061.13",
+   "from": "pmol/L",
+   "to": "nmol/L",
+   "expected": "converted",
+   "expected_value": "7.06113",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC093",
+   "kind": "unit",
+   "value": "5769.45",
+   "from": "µkat/L",
+   "to": "U/L",
+   "expected": "converted",
+   "expected_value": "346167.00",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC094",
+   "kind": "unit",
+   "value": "0.821",
+   "from": "U/L",
+   "to": "µkat/L",
+   "expected": "converted",
+   "expected_value": "0.01368333333333333333333333334",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC095",
+   "kind": "unit",
+   "value": "662.8",
+   "from": "10^3/µL",
+   "to": "10^6/µL",
+   "expected": "converted",
+   "expected_value": "0.6628",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC096",
+   "kind": "unit",
+   "value": "37",
+   "from": "10^3/µL",
+   "to": "/cumm",
+   "expected": "converted",
+   "expected_value": "3.7E+4",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC097",
+   "kind": "unit",
+   "value": "806.08",
+   "from": "10^3/µL",
+   "to": "10^9/L",
+   "expected": "converted",
+   "expected_value": "806.08",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC098",
+   "kind": "unit",
+   "value": "6772",
+   "from": "10^3/µL",
+   "to": "10^12/L",
+   "expected": "converted",
+   "expected_value": "6.772",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC099",
+   "kind": "unit",
+   "value": "51",
+   "from": "10^6/µL",
+   "to": "10^3/µL",
+   "expected": "converted",
+   "expected_value": "5.1E+4",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC100",
+   "kind": "unit",
+   "value": "46",
+   "from": "10^6/µL",
+   "to": "/cumm",
+   "expected": "converted",
+   "expected_value": "4.6E+7",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC101",
+   "kind": "unit",
+   "value": "1.5",
+   "from": "10^6/µL",
+   "to": "10^9/L",
+   "expected": "converted",
+   "expected_value": "1.5E+3",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC102",
+   "kind": "unit",
+   "value": "3.4",
+   "from": "10^6/µL",
+   "to": "10^12/L",
+   "expected": "converted",
+   "expected_value": "3.4",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC103",
+   "kind": "unit",
+   "value": "0.04",
+   "from": "/cumm",
+   "to": "10^3/µL",
+   "expected": "converted",
+   "expected_value": "0.00004",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC104",
+   "kind": "unit",
+   "value": "1656.15",
+   "from": "/cumm",
+   "to": "10^6/µL",
+   "expected": "converted",
+   "expected_value": "0.00165615",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC105",
+   "kind": "unit",
+   "value": "5111",
+   "from": "/cumm",
+   "to": "10^9/L",
+   "expected": "converted",
+   "expected_value": "5.111",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC106",
+   "kind": "unit",
+   "value": "1.1",
+   "from": "/cumm",
+   "to": "10^12/L",
+   "expected": "converted",
+   "expected_value": "0.0000011",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC107",
+   "kind": "unit",
+   "value": "5",
+   "from": "10^9/L",
+   "to": "10^3/µL",
+   "expected": "converted",
+   "expected_value": "5",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC108",
+   "kind": "unit",
+   "value": "5",
+   "from": "10^9/L",
+   "to": "10^6/µL",
+   "expected": "converted",
+   "expected_value": "0.005",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC109",
+   "kind": "unit",
+   "value": "244.2",
+   "from": "10^9/L",
+   "to": "/cumm",
+   "expected": "converted",
+   "expected_value": "2.442E+5",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC110",
+   "kind": "unit",
+   "value": "0.16",
+   "from": "10^9/L",
+   "to": "10^12/L",
+   "expected": "converted",
+   "expected_value": "0.00016",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC111",
+   "kind": "unit",
+   "value": "59.43",
+   "from": "10^12/L",
+   "to": "10^3/µL",
+   "expected": "converted",
+   "expected_value": "5.943E+4",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC112",
+   "kind": "unit",
+   "value": "71.9",
+   "from": "10^12/L",
+   "to": "10^6/µL",
+   "expected": "converted",
+   "expected_value": "71.9",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC113",
+   "kind": "unit",
+   "value": "0.2440",
+   "from": "10^12/L",
+   "to": "/cumm",
+   "expected": "converted",
+   "expected_value": "2.440E+5",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC114",
+   "kind": "unit",
+   "value": "428.9",
+   "from": "10^12/L",
+   "to": "10^9/L",
+   "expected": "converted",
+   "expected_value": "4.289E+5",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC115",
+   "kind": "unit",
+   "value": "2.0",
+   "from": "kg",
+   "to": "g",
+   "expected": "converted",
+   "expected_value": "2.0E+3",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC116",
+   "kind": "unit",
+   "value": "985.87",
+   "from": "kg",
+   "to": "lb",
+   "expected": "converted",
+   "expected_value": "2173.471304202052605073581816",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC117",
+   "kind": "unit",
+   "value": "514.9",
+   "from": "g",
+   "to": "kg",
+   "expected": "converted",
+   "expected_value": "0.5149",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC118",
+   "kind": "unit",
+   "value": "2.07",
+   "from": "g",
+   "to": "lb",
+   "expected": "converted",
+   "expected_value": "0.004563568827226965920965557689",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC119",
+   "kind": "unit",
+   "value": "1.2",
+   "from": "lb",
+   "to": "kg",
+   "expected": "converted",
+   "expected_value": "0.544310844",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC120",
+   "kind": "unit",
+   "value": "9",
+   "from": "lb",
+   "to": "g",
+   "expected": "converted",
+   "expected_value": "4082.33133",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC121",
+   "kind": "unit",
+   "value": "9370.60",
+   "from": "m",
+   "to": "cm",
+   "expected": "converted",
+   "expected_value": "937060",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC122",
+   "kind": "unit",
+   "value": "3",
+   "from": "m",
+   "to": "mm",
+   "expected": "converted",
+   "expected_value": "3E+3",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC123",
+   "kind": "unit",
+   "value": "208",
+   "from": "m",
+   "to": "in",
+   "expected": "converted",
+   "expected_value": "8188.976377952755905511811019",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC124",
+   "kind": "unit",
+   "value": "2292",
+   "from": "m",
+   "to": "ft",
+   "expected": "converted",
+   "expected_value": "7519.685039370078740157480312",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC125",
+   "kind": "unit",
+   "value": "139.9",
+   "from": "cm",
+   "to": "m",
+   "expected": "converted",
+   "expected_value": "1.399",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC126",
+   "kind": "unit",
+   "value": "6588.93",
+   "from": "cm",
+   "to": "mm",
+   "expected": "converted",
+   "expected_value": "65889.3",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC127",
+   "kind": "unit",
+   "value": "476.3",
+   "from": "cm",
+   "to": "in",
+   "expected": "converted",
+   "expected_value": "187.5196850393700787401574802",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC128",
+   "kind": "unit",
+   "value": "5657",
+   "from": "cm",
+   "to": "ft",
+   "expected": "converted",
+   "expected_value": "185.5971128608923884514435695",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC129",
+   "kind": "unit",
+   "value": "0.98",
+   "from": "mm",
+   "to": "m",
+   "expected": "converted",
+   "expected_value": "0.00098",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC130",
+   "kind": "unit",
+   "value": "7",
+   "from": "mm",
+   "to": "cm",
+   "expected": "converted",
+   "expected_value": "0.7",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC131",
+   "kind": "unit",
+   "value": "722.2",
+   "from": "mm",
+   "to": "in",
+   "expected": "converted",
+   "expected_value": "28.43307086614173228346456691",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC132",
+   "kind": "unit",
+   "value": "0.0328",
+   "from": "mm",
+   "to": "ft",
+   "expected": "converted",
+   "expected_value": "0.0001076115485564304461942257217",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC133",
+   "kind": "unit",
+   "value": "2694",
+   "from": "in",
+   "to": "m",
+   "expected": "converted",
+   "expected_value": "68.42760000000000000000000000",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC134",
+   "kind": "unit",
+   "value": "0.2581",
+   "from": "in",
+   "to": "cm",
+   "expected": "converted",
+   "expected_value": "0.6555740000000000000000000000",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC135",
+   "kind": "unit",
+   "value": "0.29",
+   "from": "in",
+   "to": "mm",
+   "expected": "converted",
+   "expected_value": "7.366000000000000000000000000",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC136",
+   "kind": "unit",
+   "value": "0.0923",
+   "from": "in",
+   "to": "ft",
+   "expected": "converted",
+   "expected_value": "0.007691666666666666666666666667",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC137",
+   "kind": "unit",
+   "value": "714",
+   "from": "ft",
+   "to": "m",
+   "expected": "converted",
+   "expected_value": "217.6272000000000000000000000",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC138",
+   "kind": "unit",
+   "value": "0.529",
+   "from": "ft",
+   "to": "cm",
+   "expected": "converted",
+   "expected_value": "16.12392000000000000000000000",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC139",
+   "kind": "unit",
+   "value": "55.64",
+   "from": "ft",
+   "to": "mm",
+   "expected": "converted",
+   "expected_value": "16959.07200000000000000000000",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC140",
+   "kind": "unit",
+   "value": "22.68",
+   "from": "ft",
+   "to": "in",
+   "expected": "converted",
+   "expected_value": "272.1600000000000000000000000",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC141",
+   "kind": "unit",
+   "value": "29.0",
+   "from": "mmHg",
+   "to": "kPa",
+   "expected": "converted",
+   "expected_value": "3.8663492350350",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC142",
+   "kind": "unit",
+   "value": "2814",
+   "from": "kPa",
+   "to": "mmHg",
+   "expected": "converted",
+   "expected_value": "21106.73274429676923738877227",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC143",
+   "kind": "unit",
+   "value": "39.7",
+   "from": "°C",
+   "to": "°F",
+   "expected": "converted",
+   "expected_value": "103.4600000000000000000000000",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC144",
+   "kind": "unit",
+   "value": "102.3",
+   "from": "°F",
+   "to": "°C",
+   "expected": "converted",
+   "expected_value": "39.0555555555555555555555555",
+   "oracle": "pint 0.26.2"
+  },
+  {
+   "id": "IC145",
+   "kind": "unit",
+   "value": "5",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "expected": "refused",
+   "policy": "analyte-specific: generic converter must refuse"
+  },
+  {
+   "id": "IC146",
+   "kind": "unit",
+   "value": "5",
+   "from": "%",
+   "to": "mmol/mol",
+   "expected": "refused",
+   "policy": "policy: HbA1c systems are never interconverted as units"
+  },
+  {
+   "id": "IC147",
+   "kind": "unit",
+   "value": "5",
+   "from": "mEq/L",
+   "to": "mmol/L",
+   "expected": "refused",
+   "policy": "policy: valence-dependent"
+  },
+  {
+   "id": "IC148",
+   "kind": "unit",
+   "value": "5",
+   "from": "IU/L",
+   "to": "U/L",
+   "expected": "refused",
+   "policy": "arbitrary [IU]"
+  },
+  {
+   "id": "IC149",
+   "kind": "unit",
+   "value": "5",
+   "from": "mg/dL",
+   "to": "kg",
+   "expected": "refused",
+   "policy": "different dimension"
+  },
+  {
+   "id": "IC150",
+   "kind": "unit",
+   "value": "5",
+   "from": "mmHg",
+   "to": "°C",
+   "expected": "refused",
+   "policy": "different dimension"
+  },
+  {
+   "id": "IC151",
+   "kind": "unit",
+   "value": "5",
+   "from": "10^3/µL",
+   "to": "g/dL",
+   "expected": "refused",
+   "policy": "different dimension"
+  },
+  {
+   "id": "IC152",
+   "kind": "unit",
+   "value": "5",
+   "from": "cm",
+   "to": "kg",
+   "expected": "refused",
+   "policy": "different dimension"
+  }
+ ],
+ "analyte": [
+  {
+   "id": "IA001",
+   "test_id": "glucose_fasting",
+   "value": "26",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "expected": "performed",
+   "expected_value": "1.443193676591398565687515265",
+   "oracle": "pint 0.26.2; ChEBI molar mass 180.156"
+  },
+  {
+   "id": "IA002",
+   "test_id": "glucose_fasting",
+   "value": "1.44",
+   "from": "mmol/L",
+   "to": "mg/dL",
+   "expected": "performed",
+   "expected_value": "25.942464",
+   "oracle": "pint 0.26.2; ChEBI molar mass 180.156"
+  },
+  {
+   "id": "IA003",
+   "test_id": "glucose_fasting",
+   "value": "206",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "expected": "performed",
+   "expected_value": "11.43453451453185017429339017",
+   "oracle": "pint 0.26.2; ChEBI molar mass 180.156"
+  },
+  {
+   "id": "IA004",
+   "test_id": "glucose_fasting",
+   "value": "11.43",
+   "from": "mmol/L",
+   "to": "mg/dL",
+   "expected": "performed",
+   "expected_value": "205.918308",
+   "oracle": "pint 0.26.2; ChEBI molar mass 180.156"
+  },
+  {
+   "id": "IA005",
+   "test_id": "glucose_fasting",
+   "value": "278",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "expected": "performed",
+   "expected_value": "15.43107084970803081773574014",
+   "oracle": "pint 0.26.2; ChEBI molar mass 180.156"
+  },
+  {
+   "id": "IA006",
+   "test_id": "glucose_fasting",
+   "value": "15.43",
+   "from": "mmol/L",
+   "to": "mg/dL",
+   "expected": "performed",
+   "expected_value": "277.980708",
+   "oracle": "pint 0.26.2; ChEBI molar mass 180.156"
+  },
+  {
+   "id": "IA007",
+   "test_id": "glucose_fasting",
+   "value": "29",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "expected": "performed",
+   "expected_value": "1.609716023890406092497613180",
+   "oracle": "pint 0.26.2; ChEBI molar mass 180.156"
+  },
+  {
+   "id": "IA008",
+   "test_id": "glucose_fasting",
+   "value": "1.61",
+   "from": "mmol/L",
+   "to": "mg/dL",
+   "expected": "performed",
+   "expected_value": "29.005116",
+   "oracle": "pint 0.26.2; ChEBI molar mass 180.156"
+  },
+  {
+   "id": "IA009",
+   "test_id": "cholesterol_total",
+   "value": "50",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "expected": "performed",
+   "expected_value": "1.293112366292181325388450955",
+   "oracle": "pint 0.26.2; ChEBI molar mass 386.664"
+  },
+  {
+   "id": "IA010",
+   "test_id": "cholesterol_total",
+   "value": "1.29",
+   "from": "mmol/L",
+   "to": "mg/dL",
+   "expected": "performed",
+   "expected_value": "49.879656",
+   "oracle": "pint 0.26.2; ChEBI molar mass 386.664"
+  },
+  {
+   "id": "IA011",
+   "test_id": "cholesterol_total",
+   "value": "15",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "expected": "performed",
+   "expected_value": "0.3879337098876543976165352865",
+   "oracle": "pint 0.26.2; ChEBI molar mass 386.664"
+  },
+  {
+   "id": "IA012",
+   "test_id": "cholesterol_total",
+   "value": "0.39",
+   "from": "mmol/L",
+   "to": "mg/dL",
+   "expected": "performed",
+   "expected_value": "15.079896",
+   "oracle": "pint 0.26.2; ChEBI molar mass 386.664"
+  },
+  {
+   "id": "IA013",
+   "test_id": "cholesterol_total",
+   "value": "216",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "expected": "performed",
+   "expected_value": "5.586245422382223325678108125",
+   "oracle": "pint 0.26.2; ChEBI molar mass 386.664"
+  },
+  {
+   "id": "IA014",
+   "test_id": "cholesterol_total",
+   "value": "5.59",
+   "from": "mmol/L",
+   "to": "mg/dL",
+   "expected": "performed",
+   "expected_value": "216.145176",
+   "oracle": "pint 0.26.2; ChEBI molar mass 386.664"
+  },
+  {
+   "id": "IA015",
+   "test_id": "cholesterol_total",
+   "value": "232",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "expected": "performed",
+   "expected_value": "6.000041379595721349802412430",
+   "oracle": "pint 0.26.2; ChEBI molar mass 386.664"
+  },
+  {
+   "id": "IA016",
+   "test_id": "cholesterol_total",
+   "value": "6.00",
+   "from": "mmol/L",
+   "to": "mg/dL",
+   "expected": "performed",
+   "expected_value": "231.998400",
+   "oracle": "pint 0.26.2; ChEBI molar mass 386.664"
+  },
+  {
+   "id": "IA017",
+   "test_id": "hdl_cholesterol",
+   "value": "81",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "expected": "performed",
+   "expected_value": "2.094842033393333747129290547",
+   "oracle": "pint 0.26.2; ChEBI molar mass 386.664"
+  },
+  {
+   "id": "IA018",
+   "test_id": "hdl_cholesterol",
+   "value": "2.09",
+   "from": "mmol/L",
+   "to": "mg/dL",
+   "expected": "performed",
+   "expected_value": "80.812776",
+   "oracle": "pint 0.26.2; ChEBI molar mass 386.664"
+  },
+  {
+   "id": "IA019",
+   "test_id": "hdl_cholesterol",
+   "value": "232",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "expected": "performed",
+   "expected_value": "6.000041379595721349802412430",
+   "oracle": "pint 0.26.2; ChEBI molar mass 386.664"
+  },
+  {
+   "id": "IA020",
+   "test_id": "hdl_cholesterol",
+   "value": "6.00",
+   "from": "mmol/L",
+   "to": "mg/dL",
+   "expected": "performed",
+   "expected_value": "231.998400",
+   "oracle": "pint 0.26.2; ChEBI molar mass 386.664"
+  },
+  {
+   "id": "IA021",
+   "test_id": "hdl_cholesterol",
+   "value": "135",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "expected": "performed",
+   "expected_value": "3.491403388988889578548817578",
+   "oracle": "pint 0.26.2; ChEBI molar mass 386.664"
+  },
+  {
+   "id": "IA022",
+   "test_id": "hdl_cholesterol",
+   "value": "3.49",
+   "from": "mmol/L",
+   "to": "mg/dL",
+   "expected": "performed",
+   "expected_value": "134.945736",
+   "oracle": "pint 0.26.2; ChEBI molar mass 386.664"
+  },
+  {
+   "id": "IA023",
+   "test_id": "hdl_cholesterol",
+   "value": "189",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "expected": "performed",
+   "expected_value": "4.887964744584445409968344609",
+   "oracle": "pint 0.26.2; ChEBI molar mass 386.664"
+  },
+  {
+   "id": "IA024",
+   "test_id": "hdl_cholesterol",
+   "value": "4.89",
+   "from": "mmol/L",
+   "to": "mg/dL",
+   "expected": "performed",
+   "expected_value": "189.078696",
+   "oracle": "pint 0.26.2; ChEBI molar mass 386.664"
+  },
+  {
+   "id": "IA025",
+   "test_id": "creatinine",
+   "value": "4.73",
+   "from": "mg/dL",
+   "to": "µmol/L",
+   "expected": "performed",
+   "expected_value": "418.1400282885431400282885431",
+   "oracle": "pint 0.26.2; ChEBI molar mass 113.12"
+  },
+  {
+   "id": "IA026",
+   "test_id": "creatinine",
+   "value": "418.14",
+   "from": "µmol/L",
+   "to": "mg/dL",
+   "expected": "performed",
+   "expected_value": "4.72999968",
+   "oracle": "pint 0.26.2; ChEBI molar mass 113.12"
+  },
+  {
+   "id": "IA027",
+   "test_id": "creatinine",
+   "value": "2.00",
+   "from": "mg/dL",
+   "to": "µmol/L",
+   "expected": "performed",
+   "expected_value": "176.8033946251768033946251768",
+   "oracle": "pint 0.26.2; ChEBI molar mass 113.12"
+  },
+  {
+   "id": "IA028",
+   "test_id": "creatinine",
+   "value": "176.80",
+   "from": "µmol/L",
+   "to": "mg/dL",
+   "expected": "performed",
+   "expected_value": "1.99996160",
+   "oracle": "pint 0.26.2; ChEBI molar mass 113.12"
+  },
+  {
+   "id": "IA029",
+   "test_id": "creatinine",
+   "value": "4.67",
+   "from": "mg/dL",
+   "to": "µmol/L",
+   "expected": "performed",
+   "expected_value": "412.8359264497878359264497878",
+   "oracle": "pint 0.26.2; ChEBI molar mass 113.12"
+  },
+  {
+   "id": "IA030",
+   "test_id": "creatinine",
+   "value": "412.84",
+   "from": "µmol/L",
+   "to": "mg/dL",
+   "expected": "performed",
+   "expected_value": "4.67004608",
+   "oracle": "pint 0.26.2; ChEBI molar mass 113.12"
+  },
+  {
+   "id": "IA031",
+   "test_id": "creatinine",
+   "value": "4.15",
+   "from": "mg/dL",
+   "to": "µmol/L",
+   "expected": "performed",
+   "expected_value": "366.8670438472418670438472419",
+   "oracle": "pint 0.26.2; ChEBI molar mass 113.12"
+  },
+  {
+   "id": "IA032",
+   "test_id": "creatinine",
+   "value": "366.87",
+   "from": "µmol/L",
+   "to": "mg/dL",
+   "expected": "performed",
+   "expected_value": "4.15003344",
+   "oracle": "pint 0.26.2; ChEBI molar mass 113.12"
+  },
+  {
+   "id": "IA033",
+   "test_id": "triglycerides",
+   "value": "5",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "expected": "not_performed",
+   "policy": "convention or regression: never performed"
+  },
+  {
+   "id": "IA034",
+   "test_id": "vitamin_d_25oh",
+   "value": "5",
+   "from": "ng/mL",
+   "to": "nmol/L",
+   "expected": "not_performed",
+   "policy": "convention or regression: never performed"
+  },
+  {
+   "id": "IA035",
+   "test_id": "vitamin_b12",
+   "value": "5",
+   "from": "pg/mL",
+   "to": "pmol/L",
+   "expected": "not_performed",
+   "policy": "convention or regression: never performed"
+  },
+  {
+   "id": "IA036",
+   "test_id": "hba1c",
+   "value": "5",
+   "from": "%",
+   "to": "mmol/mol",
+   "expected": "not_performed",
+   "policy": "convention or regression: never performed"
+  }
+ ],
+ "same_day_pairs": [
+  {
+   "id": "IP001",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "196",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "10.9",
+    "unit": "mmol/L"
+   },
+   "expected": "duplicate_candidate"
+  },
+  {
+   "id": "IP002",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "162",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "9.6",
+    "unit": "mmol/L"
+   },
+   "expected": "conflict"
+  },
+  {
+   "id": "IP003",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "75",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "4.2",
+    "unit": "mmol/L"
+   },
+   "expected": "duplicate_candidate"
+  },
+  {
+   "id": "IP004",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "215",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "11.3",
+    "unit": "mmol/L"
+   },
+   "expected": "conflict"
+  },
+  {
+   "id": "IP005",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "227",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "12.6",
+    "unit": "mmol/L"
+   },
+   "expected": "duplicate_candidate"
+  },
+  {
+   "id": "IP006",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "223",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "13.6",
+    "unit": "mmol/L"
+   },
+   "expected": "conflict"
+  },
+  {
+   "id": "IP007",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "231",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "12.8",
+    "unit": "mmol/L"
+   },
+   "expected": "duplicate_candidate"
+  },
+  {
+   "id": "IP008",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "233",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "14.1",
+    "unit": "mmol/L"
+   },
+   "expected": "conflict"
+  },
+  {
+   "id": "IP009",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "86",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "4.8",
+    "unit": "mmol/L"
+   },
+   "expected": "duplicate_candidate"
+  },
+  {
+   "id": "IP010",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "191",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "11.2",
+    "unit": "mmol/L"
+   },
+   "expected": "conflict"
+  },
+  {
+   "id": "IP011",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "143",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "7.9",
+    "unit": "mmol/L"
+   },
+   "expected": "duplicate_candidate"
+  },
+  {
+   "id": "IP012",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "122",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "6.2",
+    "unit": "mmol/L"
+   },
+   "expected": "conflict"
+  },
+  {
+   "id": "IP013",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "218",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "12.1",
+    "unit": "mmol/L"
+   },
+   "expected": "duplicate_candidate"
+  },
+  {
+   "id": "IP014",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "107",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "7.1",
+    "unit": "mmol/L"
+   },
+   "expected": "conflict"
+  },
+  {
+   "id": "IP015",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "189",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "10.5",
+    "unit": "mmol/L"
+   },
+   "expected": "duplicate_candidate"
+  },
+  {
+   "id": "IP016",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "134",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "8.0",
+    "unit": "mmol/L"
+   },
+   "expected": "conflict"
+  },
+  {
+   "id": "IP017",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "218",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "12.1",
+    "unit": "mmol/L"
+   },
+   "expected": "duplicate_candidate"
+  },
+  {
+   "id": "IP018",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "232",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "13.5",
+    "unit": "mmol/L"
+   },
+   "expected": "conflict"
+  },
+  {
+   "id": "IP019",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "215",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "11.9",
+    "unit": "mmol/L"
+   },
+   "expected": "duplicate_candidate"
+  },
+  {
+   "id": "IP020",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "178",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "9.3",
+    "unit": "mmol/L"
+   },
+   "expected": "conflict"
+  },
+  {
+   "id": "IP021",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "124",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "6.9",
+    "unit": "mmol/L"
+   },
+   "expected": "duplicate_candidate"
+  },
+  {
+   "id": "IP022",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "134",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "6.8",
+    "unit": "mmol/L"
+   },
+   "expected": "conflict"
+  },
+  {
+   "id": "IP023",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "237",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "13.2",
+    "unit": "mmol/L"
+   },
+   "expected": "duplicate_candidate"
+  },
+  {
+   "id": "IP024",
+   "test_id": "glucose_fasting",
+   "a": {
+    "value": "91",
+    "unit": "mg/dL"
+   },
+   "b": {
+    "value": "6.3",
+    "unit": "mmol/L"
+   },
+   "expected": "conflict"
+  }
+ ]
+}
