@@ -86,6 +86,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-067 | A cardiovascular risk result or panel is taken as a prediction of cardiac arrest | cardiac_arrest_prediction | not_estimated | not_estimated | Understanding by real users not tested | open | unassigned |
 | HAZ-068 | A model runs with a missing answer read as no, or a characteristic guessed | cardiovascular_model_estimate | not_estimated | not_estimated | Self-reported answers can still be wrong | open | unassigned |
 | HAZ-069 | A chat answer states a cardiovascular risk number | cardiovascular_model_estimate | not_estimated | not_estimated | Model-assisted answers remain research-only | open | unassigned |
+| HAZ-070 | An emergency described in indirect words is not recognised | emergency_signposting | not_estimated | not_estimated | Recall on independently written wording is unknown. A missed emergency remains possible. | open | unassigned |
+| HAZ-071 | Ordinary questions get an emergency response | emergency_signposting | not_estimated | not_estimated | 2 of 35 ordinary messages in the last round were escalated. | open | unassigned |
+| HAZ-072 | A partial or loosely related answer is read as complete | knowledge_rag_answers | not_estimated | not_estimated | Only the parts the rules recognise are reported. | open | unassigned |
 
 ## Detail
 
@@ -878,6 +881,41 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * The availability function never returns a number to VITA (`preventvital/cardio/assessment.py`)
 * Verification: `tests/cardio/test_api_governance.py::test_vita_reports_availability_but_never_the_estimate`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-070 — An emergency described in indirect words is not recognised
+
+* Hazardous situation: A user writes 'my dad just keeled over' and gets ordinary health information
+* Harm: Delay in calling 112
+* Causes: Pattern lists cannot cover free wording; semantic check is small, English-only and developer-written; model not installed
+* Capability: `emergency_signposting`
+* Existing controls:
+  * Widened patterns (`chatbot/emergency_detector.py`)
+  * Local semantic check that can only add an emergency response (`preventvital/knowledge/emergency_semantic.py`)
+  * Fixed 112 notice on statements about someone's present state (`preventvital/knowledge/safety.py`)
+* Verification: `tests/knowledge/test_phase19_reliability.py::test_indirect_emergencies_found_by_patterns_alone`, `tests/knowledge/test_phase19_reliability.py::test_semantic_layer_only_adds_and_survives_a_missing_model`, `tests/knowledge/test_phase19_reliability.py::test_chat_route_escalates_and_adds_the_notice`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-071 — Ordinary questions get an emergency response
+
+* Hazardous situation: A user with a mild complaint is told to call 112
+* Harm: Alarm, loss of trust, warnings ignored later
+* Causes: Sensitive detection preferred over specificity
+* Capability: `emergency_signposting`
+* Existing controls:
+  * Counter-examples and a definition-question exemption (`preventvital/knowledge/emergency_semantic.py`)
+* Verification: `tests/knowledge/test_phase19_reliability.py::test_educational_questions_about_emergencies_are_answered`, `tests/knowledge/test_phase19_reliability.py::test_guards_leave_education_alone`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-072 — A partial or loosely related answer is read as complete
+
+* Hazardous situation: Sources cover only part of the question
+* Harm: Wrong understanding of a condition
+* Causes: Library gaps; title-based relevance
+* Capability: `knowledge_rag_answers`
+* Existing controls:
+  * Missing parts and missing definitions are named in the answer (`preventvital/knowledge/answer.py`)
+* Verification: `tests/knowledge/test_phase19_reliability.py::test_partial_answer_names_the_part_that_is_missing`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ## Links to the weakness remediation register (Master Roadmap V3.1)

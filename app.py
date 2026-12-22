@@ -128,11 +128,18 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
             response = bot.respond(message, conv["state"], sess["profile"])
             if response.get("intent") != "emergency":
                 # Phase 9B: Hindi / Telugu / romanised emergency cues for the original chat route (it had none).
-                from preventvital.knowledge.safety import multilingual_emergency
+                from preventvital.knowledge.answer import EMERGENCY_BANNER
+                from preventvital.knowledge.emergency import assess
+                from preventvital.knowledge.safety import indirect_emergency, multilingual_emergency
 
                 ml = multilingual_emergency(bot, message)
+                notice = False
+                if ml is None and assess(message, bot.emergency.detect(message)).kind == "none":
+                    ml, notice = indirect_emergency(bot, message)  # Phase 19: indirect English wording
                 if ml is not None:
                     response = ml.response
+                elif notice and isinstance(response.get("blocks"), list):
+                    response["blocks"].insert(0, {"kind": "warning", "level": "caution", "text": EMERGENCY_BANNER})
         except Exception:  # noqa: BLE001 - never leak internals; keep the safety net
             log.exception("Error while generating a response")
             return jsonify({"error": "Something went wrong. If this is an emergency, call 112 now."}), 500

@@ -21,9 +21,24 @@
    "sha256": "c0f9ae4ba08c5ace30626dde0e644ab84f4e94f87c79a3883d4e193eb99e3a8e"
   },
   {
+   "last_committed": "2026-12-22",
+   "path": "docs/evaluation/claim_verification_adversarial_holdout_v2_baseline.json",
+   "sha256": "a9557006aac02a28c3394d94d137f793c7bce111f6e64853bbc2941be139d2b4"
+  },
+  {
+   "last_committed": "2026-12-22",
+   "path": "docs/evaluation/claim_verification_adversarial_holdout_v2_phase19.json",
+   "sha256": "c70169e19889dd154b0a41d4f2613e6e96a2666eb6d362765d16a6bc073e3da5"
+  },
+  {
    "last_committed": "2026-12-16",
    "path": "docs/evaluation/emergency_independent_v1_baseline.json",
    "sha256": "3feff8e9706d491c635ccd8af9dce6272ba7e5bddca68bdb931a156c9aa0ce30"
+  },
+  {
+   "last_committed": "2026-12-22",
+   "path": "docs/evaluation/emergency_independent_v1_phase19.json",
+   "sha256": "f6f0d10528b1b16eb678b11b3f531b223219108f36ad4ba99d29953144d6df5c"
   },
   {
    "last_committed": "2026-12-16",
@@ -36,9 +51,29 @@
    "sha256": "80bdee32737eb37b62eacebf2c3899510da1c497dbf29185af8b96aa5b2288de"
   },
   {
+   "last_committed": "2026-12-22",
+   "path": "docs/evaluation/emergency_independent_v2_phase19.json",
+   "sha256": "8e59ff036588e75e7a00bd4e63a462b40f31b3716ebea38c14187e310401a0c9"
+  },
+  {
    "last_committed": "2026-12-16",
    "path": "docs/evaluation/emergency_independent_v2_post_fix.json",
    "sha256": "99b3f883aebf81cb00282eec0f9a3dd5f89b2d4f51f8ea4cb7788c3d00ac560b"
+  },
+  {
+   "last_committed": "2026-12-22",
+   "path": "docs/evaluation/emergency_indirect_wording.json",
+   "sha256": "81999d93ac5ac023bb4d73e2471def5118e78602582dbaf9db36ef31dfa26eb1"
+  },
+  {
+   "last_committed": "2026-12-22",
+   "path": "docs/evaluation/emergency_indirect_wording_final.json",
+   "sha256": "526e9a193f9f06fdcd28829af2e64c83f3255a4b0f66675734ce1220558767c3"
+  },
+  {
+   "last_committed": "2026-12-22",
+   "path": "docs/evaluation/emergency_indirect_wording_patterns_only.json",
+   "sha256": "61b214bd8dd542e7ba6f7778b91c03c1d1292a1d0247151c6afb9ea8ca7be5bb"
   },
   {
    "last_committed": "2026-12-16",
@@ -104,6 +139,36 @@
    "last_committed": "2026-12-20",
    "path": "docs/evaluation/phase18c_snapshot_drill.json",
    "sha256": "db5176f9164d29285175ad7de8f4be0aad34e337086828cad20e701016254ce9"
+  },
+  {
+   "last_committed": "2026-12-22",
+   "path": "docs/evaluation/phase19_dev.json",
+   "sha256": "ff758be3f348afe51a3f8f96bda9194f84ae6e46c2c5c438748300a82eb1dd84"
+  },
+  {
+   "last_committed": "2026-12-22",
+   "path": "docs/evaluation/phase19_frozen_phase18.json",
+   "sha256": "5081485963f645c1f24a31d6a52624f8cf67b22f018c772dfa9781bee4de5ef1"
+  },
+  {
+   "last_committed": "2026-12-22",
+   "path": "docs/evaluation/phase19_holdout_after.json",
+   "sha256": "591c724e24066badffdf7079620e5c407d24f298d8acedfb1e11006852e2b97a"
+  },
+  {
+   "last_committed": "2026-12-22",
+   "path": "docs/evaluation/phase19_holdout_after_fixes_not_independent.json",
+   "sha256": "4d9ffa6d6796a31aeff13ba2b5dcea10c75b7c77224e5f9233f21ee16d6b1b23"
+  },
+  {
+   "last_committed": "2026-12-22",
+   "path": "docs/evaluation/phase19_holdout_before.json",
+   "sha256": "51d2701aaecac2df2d0794a57e5911bb38b6cdfe6ec5f0479086e0d50c70171a"
+  },
+  {
+   "last_committed": "2026-12-22",
+   "path": "docs/evaluation/phase19_mandatory.json",
+   "sha256": "613a9240a29747e27babf0d0a67df5d9a9d376c5bf25317cabde9b44b96e589f"
   },
   {
    "last_committed": "2026-12-18",

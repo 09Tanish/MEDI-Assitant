@@ -9,6 +9,10 @@ export interface Citation {
   content_kind?: string | null; applicability?: string | string[] | null
 }
 export interface Sentence { text: string; citations: number[] }
+/** Phase 19: why no answer (or only part of one) is given, and sources named for a question in another language. */
+export interface Abstention { reason: string; explanation: string; next_steps: string[] }
+export interface RelatedSource { title: string; organization: string | null; source_url: string | null
+  review_status: string; language: string }
 export interface PersonalItem {
   label: string; value: string | null; unit: string | null; date: string | null; source: string
   verification_status: string; limitations: string[]; method?: string | null; comparator?: string | null
@@ -19,7 +23,8 @@ export interface Change { component: string; from: string; to: string; differenc
 export type Block =
   | { type: "notice"; tone: "info" | "warning"; text: string }
   | { type: "answer"; title: string | null; question: string; status: string; sentences: Sentence[]
-      evidence_notes: string[]; topic_notices: unknown[]; notice: string | null; response: MediBotResponse | null }
+      evidence_notes: string[]; topic_notices: unknown[]; notice: string | null; response: MediBotResponse | null
+      query_class?: string | null; limitations?: string[]; premise_notice?: string | null; abstention?: Abstention | null }
   | { type: "personal_values"; title: string; group: string; items: PersonalItem[]; link: string }
   | { type: "history"; title: string; unit: string | null; items: PersonalItem[]; changes: Change[]
       total_confirmed: number; pending_confirmation?: number; link: string }
@@ -58,6 +63,7 @@ export interface VitaResponse {
   generation: { mode?: string; policy_mode?: string; policy_reason?: string; provider?: string }
   disclaimer: string; emergency?: EmergencyInfo; response?: MediBotResponse; refusal?: { reason: string }
   personal_refusal?: string; emergency_banner?: string | null; unreviewed?: boolean
+  query_class?: string | null; related_sources?: RelatedSource[]; related_sources_note?: string | null
   stored?: boolean; storage_note?: string; conversation?: Conversation | null
   records_used?: RecordUsed[]; tools_used?: ToolUse[]; assistant?: AssistantInfo
 }

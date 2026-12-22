@@ -96,6 +96,15 @@ _ACUTE_NOW = re.compile(
 )
 
 
+# Phase 19 (AI-12): words that look like an active cue but, in a question about risk or prevention, only set a period or
+# ask for an explanation ("my risk of a heart attack this year", "what steps help prevent a stroke?", "please explain").
+# They are ignored ONLY when every emergency match is a condition name and the question opens with an educational frame;
+# every other active cue (a relative, "I am", "right now", "now", 112 ...) still keeps the emergency response.
+_PERIOD_OR_POLITE = re.compile(
+    r"\b(this (year|month|decade|age)|these days|nowadays|please (explain|tell|describe)|"
+    r"(can |could |may |might |to |that |steps |habits |foods? )?helps? (to )?(prevent|reduce|lower|avoid|protect)\w*)\b", re.I)
+
+
 def is_historical(question: str) -> bool:
     q = question or ""
     return bool(_HISTORICAL.search(q)) and not _ACUTE_NOW.search(q)
@@ -150,6 +159,8 @@ def assess(question: str, medibot_result) -> EmergencyAssessment:
     names_only = all(_CONDITION_NAMES.match(m) for m in matched) and all(
         _ARREST_NAME_ONLY.fullmatch(m.group(0).strip()) for m in ARREST.finditer(q)
     )
+    if active_cue and names_only and _EDUCATIONAL_FRAME.search(q):
+        active_cue = bool(_ACTIVE.search(_PERIOD_OR_POLITE.sub(" ", q)))
     pathway = "cardiac_arrest" if (arrest or {"unconscious", "breathing"} <= set(cats)) else "medibot"
 
     # "What is CPR?" / "How does an AED work?": a question about the rescue itself gets the action steps.

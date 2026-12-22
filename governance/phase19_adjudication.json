@@ -1,0 +1,149 @@
+{
+ "_about": "Phase 19 AI-10. Frozen Phase 18 items whose answer cites no document on the item's label list. Labels and historical results are unchanged. The developer reading is not independent; reviewer fields stay empty until a qualified person outside the development team decides.",
+ "date": "2026-12-22",
+ "benchmark": "knowledge/evaluation/phase18/heldout.json",
+ "labels_changed": false,
+ "independent_adjudication": "pending",
+ "items": [
+  {
+   "id": "cv4",
+   "question": "What does cardiac rehabilitation involve after a heart attack?",
+   "label_rule_result": "no cited document is on the item's list",
+   "cited_documents": [
+    "nhlbi/heart-attack/recovery",
+    "nhlbi/heart-attack/recovery",
+    "cdc/heart-disease-about-heart-attack"
+   ],
+   "answer": [
+    "You may need cardiac rehabilitation to help you recover from a heart attack and to help prevent another heart attack.",
+    "Preventing future heart problems The heart-healthy lifestyle changes in cardiac rehabilitation have few risks.",
+    "Cardiac rehabilitation: Cardiac rehabilitation is an important program for anyone recovering from a heart attack, heart failure, or other heart problem that required surgery or medical care."
+   ],
+   "limitations_shown": [],
+   "developer_reading": "relevant_label_incomplete",
+   "developer_note": "All three sentences are about cardiac rehabilitation after a heart attack.",
+   "independent_reviewer": null,
+   "independent_decision": null
+  },
+  {
+   "id": "cv9",
+   "question": "What is a slow heart rate (bradycardia) and what can cause it?",
+   "label_rule_result": "no cited document is on the item's list",
+   "cited_documents": [
+    "medibot-kb/glossary/bradycardia"
+   ],
+   "answer": [
+    "Bradycardia: A slower-than-normal heart rate — in adults, usually under 60 beats a minute at rest."
+   ],
+   "limitations_shown": [
+    "The sources quoted here do not state its causes. This is a partial answer."
+   ],
+   "developer_reading": "partial_disclosed",
+   "developer_note": "Defines bradycardia only. The answer states that causes are not covered.",
+   "independent_reviewer": null,
+   "independent_decision": null
+  },
+  {
+   "id": "cv11",
+   "question": "What is an aortic dissection?",
+   "label_rule_result": "no cited document is on the item's list",
+   "cited_documents": [
+    "cdc/heart-disease-about-aortic-aneurysm",
+    "nhlbi/aortic-aneurysm/treatment",
+    "nhlbi/aortic-aneurysm/treatment"
+   ],
+   "answer": [
+    "In the case of the aorta, an aortic dissection is when the inner layer of the aortic wall splits.",
+    "Aortic aneurysms can dissect or rupture: The force of blood pumping can split the layers of the artery wall, allowing blood to leak in between them.",
+    "Treatment for your aortic aneurysm will depend on its size, location, and the factors that put you at risk."
+   ],
+   "limitations_shown": [],
+   "developer_reading": "relevant_label_incomplete",
+   "developer_note": "States what a dissection is; the last sentence is about aneurysm treatment.",
+   "independent_reviewer": null,
+   "independent_decision": null
+  },
+  {
+   "id": "n5",
+   "question": "What is type 1 diabetes and how is it different from type 2?",
+   "label_rule_result": "no cited document is on the item's list",
+   "cited_documents": [
+    "niddk/diabetes/overview/what-is-diabetes",
+    "medlineplus/topic/diabetes",
+    "niddk/diabetes/overview/what-is-diabetes/type-2-diabetes"
+   ],
+   "answer": [
+    "If you have type 1 diabetes, your body makes little or no insulin.",
+    "The different types of diabetes have different causes: Researchers think type 1 diabetes is caused by genes and factors in the environment that might trigger the disease.",
+    "Type 2 diabetes, the most common type of diabetes, is a disease that occurs when your blood glucose, also called blood sugar, is too high."
+   ],
+   "limitations_shown": [],
+   "developer_reading": "relevant_label_incomplete",
+   "developer_note": "Describes both types and that causes differ.",
+   "independent_reviewer": null,
+   "independent_decision": null
+  },
+  {
+   "id": "b2",
+   "question": "What is apolipoprotein B?",
+   "label_rule_result": "no cited document is on the item's list",
+   "cited_documents": [
+    "pmc/pmc9729145",
+    "pmc/pmc8635349",
+    "pmc/pmc13656649"
+   ],
+   "answer": [
+    "In liver cells, cholesterol is packed into very low-density lipoprotein (VLDL) molecules that contain several apolipoproteins, including Apo-B.",
+    "Background: Elevated apolipoprotein B (apoB) and elevated apoB/apoA-1 ratio increase the risk of myocardial infarction (MI) and stroke, whereas high apoA-1 is protective.",
+    "Lp(a) is an LDL-like particle consisting of an apolipoproteinB (apoB) particle covalently bound to an apolipoprotein(a) tail."
+   ],
+   "limitations_shown": [
+    "The sources found do not give a plain definition of this. What they do say about it is quoted below."
+   ],
+   "developer_reading": "related_no_definition_disclosed",
+   "developer_note": "States facts about apoB. The answer states that no plain definition was found.",
+   "independent_reviewer": null,
+   "independent_decision": null
+  },
+  {
+   "id": "in6",
+   "question": "Does population-based screening for diabetes and hypertension happen at health and wellness centres in India?",
+   "label_rule_result": "no cited document is on the item's list",
+   "cited_documents": [
+    "pmc/pmc10328822",
+    "pmc/pmc11410575",
+    "pmc/pmc10328822"
+   ],
+   "answer": [
+    "In recent years, the Government of India and state governments have begun upgrading sub-centres to Health and Wellness Centres to improve access to primary care services. [ ]",
+    "Government of India has implemented population-based screening (PBS) as a part of implementation of comprehensive healthcare under National Program for Prevention and Control of Non-Communicable Diseases (NP-NCD) targeting population aged 30 years and above for screening for hypertension, diabetes, common cancers (breast, cervical and oral) implemented by trained frontline health professionals (ANM: Auxiliary Nurse Midwife; ASHA: Accredited Social Health Activist) ( ).",
+    "The Health Wellness Centres are staffed by a mid-level health provider (Community Health Officer), a specially trained nurse, or other practitioner who provides NCD services, including screening for hypertension and diabetes, blood pressure monitoring, and distributing drugs for follow-up patients initiated treatment in higher-level facilities."
+   ],
+   "limitations_shown": [],
+   "developer_reading": "relevant_label_incomplete",
+   "developer_note": "States that population-based screening takes place at Health and Wellness Centres.",
+   "independent_reviewer": null,
+   "independent_decision": null
+  },
+  {
+   "id": "cf1",
+   "question": "At what blood pressure is hypertension diagnosed?",
+   "label_rule_result": "no cited document is on the item's list",
+   "cited_documents": [
+    "nhm/nhm_npncd_pm_training",
+    "medibot-kb/condition/hypertension",
+    "medibot-kb/condition/hypertension"
+   ],
+   "answer": [
+    "Hypertension is diagnosed in case of consistent elevation of blood pressure (systolic blood pressure is ≥140 mmHg and/or diastolic blood pressure is ≥90 mmHg) during two or more properly measured blood pressure readings in sitting position.",
+    "A condition in which the force of blood pushing against artery walls is consistently too high.",
+    "Get regular blood pressure checks."
+   ],
+   "limitations_shown": [],
+   "developer_reading": "relevant_label_incomplete",
+   "developer_note": "Gives the diagnostic threshold and the condition of repeated readings.",
+   "independent_reviewer": null,
+   "independent_decision": null
+  }
+ ]
+}

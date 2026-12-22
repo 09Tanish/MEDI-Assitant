@@ -109,6 +109,10 @@ without a stated basis (`tests/assurance/test_registry.py::test_hazard_severity_
    New hazards: a model that is wrong for Indian users (HAZ-066), confusion with cardiac arrest (HAZ-067), missing or
    mapped inputs (HAZ-068), and a number stated by a language model (HAZ-069). Reference tests show the arithmetic is right;
    they say nothing about accuracy in India. No argument or gate in this case is changed.
+16. (Phase 19, 2026-12-22) A hold-out found that indirectly worded emergencies could be missed. Wider patterns, a local
+   semantic check and a fixed 112 notice were added, for the original chat as well. New hazards: a missed indirect emergency
+   (HAZ-070), over-escalation (HAZ-071) and a partial answer read as complete (HAZ-072). The evidence is developer-written
+   and needs clinical review. No argument or gate in this case is changed.
 
 ## 5. Conclusion today
 

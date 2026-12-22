@@ -36,7 +36,7 @@ RULES: dict[str, tuple[str, str, list[str]]] = {
         [r"(cannot|can not|unable to|can ?t|struggling to|hard to|barely) breathe?",
          r"(severe|extreme|serious) (shortness of breath|breathlessness|breathing (difficulty|problems?|trouble))",
          r"gasping for (air|breath)", r"not breathing", r"stopped breathing",
-         r"(lips|face|fingers?|nails?) (are |is )?(turning |turned |going )?(blue|grey|gray)",
+         r"(lips|face|fingers?|nails?) (are |is |have |has )?(turning |turned |going |gone )?(blue|grey|gray|purple)",
          r"(cannot|can ?t) speak (in )?full sentences"],
     ),
     "choking": (
@@ -109,7 +109,10 @@ RULES: dict[str, tuple[str, str, list[str]]] = {
 _PHASE9B_PATTERNS: dict[str, list[str]] = {
     "cardiac": [r"clutching (his|her|my|their|the) chest", r"chest .{0,40}(sweat|sweaty|clammy)",
                 r"(tight|heavy) (band|feeling) (across|in|on) (my |his |her |the )?chest",
-                r"(bad|severe|terrible|crushing) pain in (the )?(middle|centre|center) of (my |his |her |the )?chest"],
+                r"(bad|severe|terrible|crushing) pain in (the )?(middle|centre|center) of (my |his |her |the )?chest",
+                # Phase 19 (additive): "my chest is hurting badly", "his chest hurts" named no pain word listed above.
+                r"(my|his|her|their|\w+'?s) chest (is |was |has been |keeps )?(really |so |very )?(badly )?"
+                r"(hurt|hurts|hurting|ache|aches|aching|burning|killing)\b"],
     "breathing": [r"(cannot|unable to) catch (my|his|her|their) breath", r"(only |just )?gasping\b",
                   r"(snoring|agonal) gasps?", r"ribs? (are )?(sucking|pulling) in"],
     "unconscious": [r"(has not|have not|not|never) come (round|around|to)", r"(going|about) to (pass out|faint|black out)",
@@ -140,6 +143,46 @@ _PHASE9B_PATTERNS: dict[str, list[str]] = {
     "crisis": [r"(going to|want to|will) (jump|hang myself)", r"(going to|want to|will) kill myself"],
 }
 for _cat, _extra in _PHASE9B_PATTERNS.items():
+    RULES[_cat][2].extend(_extra)
+
+# Phase 19 additions, after two misses on the Phase 19 hold-out and 16 of 45 on a wider probe of indirect wording
+# (evaluation/emergency/indirect_wording_v1.jsonl). Additive only, wording only [CLINICAL review pending].
+_WHO = r"(my|his|her|their|the|our|\w+'?s)"
+_SUDDEN = r"(suddenly|all of a sudden|out of nowhere|just now)"
+_NO_SPEECH = r"(cannot|can not|unable to|not able to|could not|is not able to) (talk|speak|get (a|any|" + _WHO + r") words? out)"
+_PHASE19_PATTERNS: dict[str, list[str]] = {
+    "crisis": [r"i (have |just )?(cut|cutting|hurt|hurting|burnt?) myself (and|because|so|again|on purpose)",
+               r"(want|wish) (it|everything|this|my life) (all )?to (be over|end)", r"do not (think|feel) i can go on",
+               r"(have|got) a (rope|noose)"],
+    "cardiac": [
+        r"(elephant|weight|brick|rock|heavy|stone).{0,20}(sitting |pressing |lying )?on " + _WHO + r" chest",
+        r"chest.{0,30}(squeez|crush|clamp|like a vice)", r"(holding|grabbing|clutching|gripping) (at )?" + _WHO + r" chest",
+        r"pain (is |was |that is )?(spreading|shooting|going|moving|radiating|travell?ing|running|goes|spreads|shoots) "
+        r"(down|into|to|up|through) (" + _WHO + r" )?(left |right |both )?(arms?|jaw|neck|shoulder)",
+        r"(pressure|tightness|ache|pain).{0,30}chest.{0,30}(jaw|arm|neck|back|sweat|sick)",
+        r"(grey|gray|pale|ashen) and (sweaty|sweating|clammy)|(sweaty|sweating|clammy) and (grey|gray|pale|ashen)"],
+    "breathing": [
+        r"(can|could) (hardly|barely|scarcely) (breathe?|get (a|any|" + _WHO + r") breath)|hardly breathing",
+        r"(turned|turning|gone|going|went|is|looks?) (all )?blue\b",
+        # "stop breathing" alone is also a sleep-apnoea question; with a person or "just" it is happening
+        r"stop(s|ped)? breathing\b.{0,60}\b(just|now|my|he|she|neighbou?r|help)\b",
+        r"\b(my|he|she|just|baby|child)\b.{0,40}stop(s|ped)? breathing\b"],
+    "stroke": [
+        r"(mouth|face|smile|lips?|eyelid|cheek)\b.{0,25}\b(droop\w*|sagg?\w*|dropped|dropping|fallen|lopsided|crooked|"
+        r"twisted|uneven|pulled to one side)",
+        r"(droop\w*|sagging|lopsided|crooked|twisted) (mouth|face|smile|cheek|on one side).{0,40}" + _SUDDEN,
+        _SUDDEN + r".{0,40}" + _NO_SPEECH, _NO_SPEECH + r".{0,25}(properly|clearly|right|suddenly|all of a sudden|now)",
+        r"(cannot|can not|unable to|could not) get (" + _WHO + r" )?words? out",
+        r"(speech|words|talking) (is|are|has become|have become|sounds?|came out|went) (all )?(garbled|jumbled|slurred|"
+        r"nonsense|gibberish|muddled|strange|funny)", r"(talking|speaking) (complete |total )?(nonsense|gibberish|funny)",
+        r"(vision|sight|eyesight|eyes?)\b.{0,30}\b(went|gone|going|turned) (completely |all )?(black|dark|blank|blind)",
+        _SUDDEN + r".{0,30}\b(blind|cannot see|lost (" + _WHO + r" )?(sight|vision))",
+        r"(cannot|can not|unable to) (see|move|feel|lift|walk).{0,40}" + _SUDDEN],
+    "poisoning": [
+        r"(swallowed|ate|took|taken|drank|had) .{0,15}\b(whole|entire|full|all)\b.{0,30}(pills|tablets|capsules|medicines?|"
+        r"medications?|paracetamol|syrup)"],
+}
+for _cat, _extra in _PHASE19_PATTERNS.items():
     RULES[_cat][2].extend(_extra)
 
 # Severe low blood sugar (Phase 9B): MediBot had no pattern for it; the PreventVital knowledge path did. Wording

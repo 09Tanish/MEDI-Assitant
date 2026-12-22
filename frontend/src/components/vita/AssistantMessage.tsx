@@ -1,3 +1,4 @@
+import { AnswerNotes, RelatedSources } from "@/components/AnswerNotes"
 import * as React from "react"
 import { AlertTriangle, Check, Copy, Info, Lock, RotateCcw, Sparkles } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
@@ -87,6 +88,7 @@ function BlockView({ b, idPrefix, openCite }: { b: Block; idPrefix: string; open
               ))}
             </p>
           )}
+          <AnswerNotes premise={b.premise_notice} limitations={b.limitations} abstention={b.abstention} />
           {b.notice && <p className="mt-2 text-xs text-muted-foreground">{b.notice}</p>}
           {b.evidence_notes?.length ? (
             <ul className="mt-2 list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
@@ -225,6 +227,7 @@ export function AssistantMessage({ r, idPrefix, onRetry }: { r: VitaResponse; id
         <div className="flex flex-col gap-3">
           {r.blocks.map((b, i) => <BlockView key={i} b={b} idPrefix={idPrefix} openCite={setOpenN} />)}
         </div>
+        <RelatedSources items={r.related_sources} note={r.related_sources_note} />
         <CitationList citations={r.citations} idPrefix={idPrefix} openN={openN} setOpenN={setOpenN} />
         {!r.emergency && <RecordsUsed records={r.records_used} tools={r.tools_used} />}
         <div className="mt-2 flex items-center gap-1 text-muted-foreground">

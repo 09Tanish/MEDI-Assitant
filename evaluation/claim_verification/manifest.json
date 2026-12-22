@@ -15,6 +15,12 @@
       "sha256": "08cb36a45cff4570cc72f6e97b530a3dfc5a8b8e4efbb876ac99bbbf7cdd2048",
       "items": 26,
       "use": "hold-out: frozen with the dev set. Its BASELINE (pre-change) result was run together with the dev baseline and its misses were displayed to the developer, so the post-change hold-out result is partly contaminated: the changes were written against the dev-set misses only, but the developer had seen the hold-out misses."
+    },
+    "adversarial_holdout_v2": {
+      "file": "adversarial_holdout_v2.jsonl",
+      "sha256": "e3fdf55d9871925988e22ddbe13488c154940db4928f43c6b394d6592e9f0cd9",
+      "items": 34,
+      "use": "Phase 19 hold-out: frozen 2026-12-22 before any Phase 19 verifier change. Baseline misses are saved, not displayed, until the final run. Same developer authorship; not independent."
     }
   },
   "independence_limits": [

@@ -25,6 +25,8 @@ from dataclasses import dataclass, field
 import numpy as np
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, TfidfVectorizer
 
+from .spelling import canonical
+
 MODES = ("hybrid", "lexical", "semantic", "topic")  # topic = PR 8 topic-aware hybrid (see _topic_search)
 TOKEN_PATTERN = r"(?u)\b\w[\w\-]*\w\b|\b\w\b"
 _QUESTION_WORDS = {
@@ -70,7 +72,7 @@ def _stem(term: str) -> str:
 
 
 def content_terms(text: str) -> list[str]:
-    toks = re.findall(TOKEN_PATTERN, text.lower())
+    toks = re.findall(TOKEN_PATTERN, canonical(text))  # Phase 19: oesophageal = esophageal
     return [t for t in toks if len(t) > 2 and t not in ENGLISH_STOP_WORDS and t not in _QUESTION_WORDS]
 
 
@@ -114,9 +116,10 @@ class LexicalIndex:
         if records:
             texts = [r.index_text for r in records]
             self._word = TfidfVectorizer(
-                ngram_range=(1, 2), sublinear_tf=True, token_pattern=TOKEN_PATTERN, stop_words="english", lowercase=True
+                ngram_range=(1, 2), sublinear_tf=True, token_pattern=TOKEN_PATTERN, stop_words="english",
+                preprocessor=canonical,
             )
-            self._char = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True, lowercase=True)
+            self._char = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True, preprocessor=canonical)
             self._wm = self._word.fit_transform(texts).tocsr()
             self._cm = self._char.fit_transform(texts).tocsr()
             vocab = self._word.vocabulary_
@@ -300,11 +303,11 @@ class HybridRetriever:
         for rank, (cid, s, w, cov) in enumerate(lex, start=1):
             h = hits.setdefault(cid, Hit(self.records[cid]))
             h.lexical, h.lexical_word, h.coverage, h.lexical_rank = s, w, cov, rank
-            h.fused += 1.0 / (k + rank)
+            h.fused += cfg.get("KNOWLEDGE_LEXICAL_WEIGHT", 1.0) / (k + rank)
         for rank, (cid, s) in enumerate(sem, start=1):
             h = hits.setdefault(cid, Hit(self.records[cid]))
             h.semantic, h.semantic_rank = s, rank
-            h.fused += 1.0 / (k + rank)
+            h.fused += cfg.get("KNOWLEDGE_SEMANTIC_WEIGHT", 1.0) / (k + rank)
         lex_norm = _minmax({cid: s for cid, s, _w, _c in lex})
         sem_norm = _minmax({cid: s for cid, s in sem})
         for cid, h in hits.items():
@@ -338,6 +341,13 @@ class HybridRetriever:
 TOPIC_BOOST = 1.5  # evidence whose topics match the question's topics (retrieval ordering only)
 CONFUSION_PENALTY = 0.4  # evidence only about a known look-alike topic (heart attack vs cardiac arrest, ...)
 POPULATION_PENALTY = 0.8  # question names a population the source does not state it covers
+
+
+def title_match(query_stems: set[str], title: str) -> float:
+    """How well a document title matches the question's words (F1 of word stems, 0..1); ordering only (Phase 19)."""
+    t = {x[:5] for x in content_terms(title)}
+    shared = len(t & query_stems)
+    return 2 * shared / (len(t) + len(query_stems)) if shared else 0.0
 
 
 def _record_topics(r: ChunkRecord) -> set[str]:
@@ -386,6 +396,8 @@ def _topic_search(self, query: str, *, top_k: int | None = None, filters: dict |
     q_topics = query_topics(query) | {t for sub in subjects for t in query_topics(sub)}
     q_pops = query_populations(query) - {"women", "men"}
     confusable = {c for t in q_topics for c in CONFUSIONS.get(t, ())} - q_topics
+    title_weight = self.cfg.get("KNOWLEDGE_TITLE_WEIGHT", 0.0)
+    q_stems = {t[:5] for t in content_terms(expanded)}
     hits: dict[str, Hit] = {}
     for r in runs:
         for h in r.hits:
@@ -400,6 +412,7 @@ def _topic_search(self, query: str, *, top_k: int | None = None, filters: dict |
             factor *= TOPIC_BOOST
         elif confusable & rt:
             factor *= CONFUSION_PENALTY
+        factor *= 1.0 + title_weight * title_match(q_stems, h.record.title)
         pops = set(h.record.population)
         h.applicability = []
         for p in sorted(q_pops):

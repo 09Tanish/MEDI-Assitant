@@ -120,6 +120,70 @@ def script_of(text: str) -> str:
     return "mixed" if d and t else "devanagari" if d else "telugu" if t else "latin"
 
 
+# Phase 19: function words that identify a message as romanised Hindi or Telugu. Two different ones are needed, so an
+# English sentence with one borrowed word is not matched. Language identification only: nothing is translated.
+_ROMANISED = re.compile(
+    r"\b(kya|hai|hain|kaise|kaisa|kyun|kyon|kab|kahan|kaun|kaunsi|kaunsa|kitna|kitni|kitne|mujhe|mera|meri|mere|hota|hoti|"
+    r"hote|karna|karne|karein|kare|karu|karoon|lakshan|bimari|dawai|dawa|goli|chahiye|sakta|sakti|nahi|nahin|"
+    r"wajah|karan|matlab|bachav|bache|ka|ki|ke|ko|ho|du|lu|aur|main|mein|"
+    r"ante|emiti|enti|ela|enduku|ekkada|eppudu|naaku|naku|nenu|naa|mee|vastundi|vastayi|avutundi|unte|lakshanalu|"
+    r"vyadhi|jabbu|jabbulu|mandu|mandulu|matra|matralu|vesukovali|vesukovacha|aapeyavacha|aapeyocha|aapavacha|"
+    r"manchidi|cheyali|cheyyali|tagginchukovali|ekkuva|takkuva|ledu|kaadu|undi)\b", re.I)
+
+
+def romanised_indic(text: str) -> bool:
+    return script_of(text) == "latin" and len({m.lower() for m in _ROMANISED.findall(text or "")}) >= 2
+
+
+_MEDICINE_OR_NEGATION = re.compile(
+    r"दवा|दवाई|गोली|गोलियां|इंसुलिन|मेटफॉर्मिन|खुराक|बंद कर|नहीं|मत |मना|మందు|మాత్ర|ఇన్సులిన్|మెట్|మోతాదు|ఆప|లేదు|కాదు|వద్దు|"
+    r"\b(dawai|dawa|goli|goliyan|insulin|metformin|tablet|tablets|dose|khurak|band|nahi|nahin|mat|mandu|mandulu|matra|"
+    r"matralu|aap\w*|ledu|kaadu|vaddu)\b", re.I)
+
+
+# Word beginnings for everyday topics, so case endings still match (मोटापा / मोटापे, మధుమేహం / మధుమేహానికి). UNREVIEWED,
+# like terminology v1 and v2: used only to name English sources in development, never to answer or translate.
+_TOPIC_STEMS: tuple[tuple[str, str], ...] = (
+    (r"गर्भावस्था|गर्भवती|గర్భ|\bgarbh", "pregnancy"), (r"मधुमेह|डायबिटीज|మధుమేహ|డయాబెటిస్|\bmadhumeh|\bsugar ki bimari",
+                                                       "diabetes"),
+    (r"कोलेस्ट्र|కొలెస్ట్ర|\b[ck]h?olesterol", "blood cholesterol"), (r"मोटाप|ఊబకా|\bmotap|\boo?bakaay", "obesity overweight"),
+    (r"रक्तचाप|हाई बीपी|రక్తపోటు|\braktachaap|\brakta ?chap|\braktapotu|\bhigh bp\b", "high blood pressure"),
+    (r"स्ट्रोक|लकव|పక్షవాత|స్ట్రోక్|\blakwa|\bpaksha?vaa?tam", "stroke"),
+    (r"टीबी|क्षय|క్షయ|టీబీ|\btb\b|\bkshaya", "tuberculosis"),
+    (r"(हृदय|दिल) (रोग|की बीमार)|గుండె (జబ్బు|వ్యాధ)|\bdil ki bimari|\bgunde (jabbu|vyadh)", "heart disease"),
+    (r"दमा|అస్తమా|ఉబ్బస|\bdama\b|\bubbasam", "asthma"), (r"खून की कमी|एनीमिया|రక్తహీన|\bkhoon ki kami|\brakta ?heen", "anaemia"),
+    (r"कैंसर|క్యాన్సర్|\bcancer\b", "cancer"), (r"गुर्दे|किडनी|కిడ్నీ|మూత్రపిండ|\bkidney|\bgurde", "chronic kidney disease"),
+    (r"थायरॉ?इड|థైరాయిడ్|\bthyroid", "thyroid disease"), (r"धूम्रपान|సిగరెట్|ధూమపాన|\bdhoo?mrapan|\bsmoking", "smoking"),
+    (r"तंबाकू|गुटखा|పొగాకు|గుట్కా|\btambaku|\bgutkh?a|\bpogaku", "smokeless tobacco"),
+)
+_ASPECT_STEMS: tuple[tuple[str, str], ...] = (
+    (r"लक्षण|లక్షణ|\blakshan", "symptoms"), (r"बचाव|बचें|రాకుండా|నివార|\bbacha?v|\brakunda|\bnivar", "prevention"),
+    (r"जोखिम|ప్రమాద|\bjokhim|\bpramada", "risk factors"), (r"जांच|పరీక్ష|\bjaa?nch|\bpareeksha", "tests"),
+    (r"कारण|क्यों|ఎందుకు|కారణ|\bkaran|\bkyon?\b|\bkyun\b|\benduku", "causes"),
+)
+
+
+def regional_query(text: str) -> str | None:
+    """English topic words for a regional question, from UNREVIEWED word lists; None when it must not be used.
+
+    Only the names of recognised topics are returned, so symptoms, numbers, negation and medicine names are never
+    paraphrased: a message containing a medicine or negation word gets no source suggestion at all.
+    """
+    from .terminology_service import expand, load
+
+    t = (text or "").lower()
+    if _MEDICINE_OR_NEGATION.search(t):
+        return None
+    words = [en for rx, en in _TOPIC_STEMS if re.search(rx, t)]
+    if not words:
+        e = expand(text, include_unreviewed=True)
+        if e["negated"] or not e["matched"]:
+            return None
+        names = {x["id"]: x["preferred_term"].split(" (")[0] for x in load()["terms"]}
+        words = list(dict.fromkeys(names[m["term_id"]] for m in e["matched"]))
+    return " ".join(words + [en for rx, en in _ASPECT_STEMS if re.search(rx, t)])
+
+
 def emergency_cues(text: str) -> list[MultilingualCue]:
     out = []
     for cat, (probe, pats) in _COMPILED.items():

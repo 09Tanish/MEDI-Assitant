@@ -1,6 +1,8 @@
 // Medical Knowledge Explorer (Phase 12 redesign of the PR 3/8 page). General health education from the curated, cited
 // knowledge base: no personal data is used and no sign-in is needed. Emergency and safety responses come from the
 // server (which checks for emergencies before retrieval) and are always shown first and in full.
+import { AnswerNotes, RelatedSources } from "@/components/AnswerNotes"
+import type { Abstention, RelatedSource } from "@/lib/types"
 import * as React from "react"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import { BookOpenText, ExternalLink, Phone, Search, Siren } from "lucide-react"
@@ -21,6 +23,9 @@ interface KCitation { n: number; chunk_id: string; title: string; organization?:
   section?: string | null; page?: number | null; geography?: string[]; population?: string[]; review_status: string }
 interface KAnswer { status: string; answer?: { sentences: { text: string; citations: number[] }[] }; citations?: KCitation[]
   emergency_banner?: string | null; response?: MediBotResponse; topic_notices?: string[]; evidence_notes?: string[]
+  premise_notice?: string | null; limitations?: string[]; abstention?: Abstention | null
+  correction?: { title: string; sentences: { text: string; citations: number[] }[] }
+  related_sources?: RelatedSource[]; related_sources_note?: string | null
   unreviewed?: boolean; notice?: string | null; disclaimer?: string; retrieval?: { mode?: string; embedding_model?: string
     semantic_available?: boolean }; generation?: { mode?: string } }
 interface Chunk { source: { title: string; organization?: string; publication_date?: string | null; guideline_version?: string | null
@@ -76,6 +81,13 @@ function Result({ d }: { d: KAnswer }) {
           aria-hidden="true" />{d.emergency_banner}</p>}
         {d.response?.title && <h2 className="text-lg font-bold">{d.response.title}</h2>}
         <MediBotBlocks blocks={d.response?.blocks ?? []} />
+        {d.correction && <div className="mt-3"><h3 className="text-sm font-semibold">{d.correction.title}</h3>
+          {d.correction.sentences.map((s, i) => <p key={i} className="mt-1">{s.text} {s.citations.map((n) => {
+            const c = d.citations?.find((x) => x.n === n)
+            return c ? <cite key={n} className="text-xs text-muted-foreground not-italic">({c.title}
+              {c.organization ? `, ${c.organization}` : ""})</cite> : null })}</p>)}
+          {d.unreviewed && d.notice && <p className="mt-2 text-xs text-muted-foreground">{d.notice}</p>}</div>}
+        <RelatedSources items={d.related_sources} note={d.related_sources_note} />
       </section>
     )
   }
@@ -93,6 +105,7 @@ function Result({ d }: { d: KAnswer }) {
               document.getElementById(`kc-${n}`)?.scrollIntoView({ block: "nearest" })) }}
               className="mx-0.5 inline-flex min-h-6 min-w-6 items-center justify-center rounded bg-secondary px-1 align-baseline
                 text-[11px] font-bold text-secondary-foreground" aria-label={`Show source ${n}`}>{n}</button>))}</React.Fragment>))}</p>
+        <AnswerNotes premise={d.premise_notice} limitations={d.limitations} abstention={d.abstention} />
       </Panel>
       {notes.length > 0 && <ul className="list-disc rounded-xl bg-muted/50 p-3 pl-8 text-sm">{notes.map((n, i) => <li key={i}>{n}</li>)}</ul>}
       {!!d.citations?.length && (

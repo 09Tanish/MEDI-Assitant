@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import re
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from chatbot import response_generator as rg
 from chatbot.llm_adapter import _UNSAFE as MEDIBOT_UNSAFE_OUTPUT
@@ -33,6 +33,7 @@ from .llm import LLMProvider, NoLLM
 from .models import KnowledgeChunk, KnowledgeDocument
 from .retrieval import RetrievalResult, content_terms
 from .safety import precheck
+from . import query_understanding as _qu
 from . import scope as _scope
 
 MIN_SUPPORT = 0.6
@@ -65,7 +66,7 @@ UNREVIEWED_NOTICE = (
 )
 DISCLAIMER = rg.DISCLAIMER
 
-from .claim_checks import semantic_problem  # noqa: E402  (Phase 9B)
+from .claim_checks import semantic_problem, split_claims  # noqa: E402  (Phase 9B)
 
 _MARKER = re.compile(r"\[(\d{1,2})\]")
 _NUMBER = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)*")
@@ -239,6 +240,17 @@ def verify_sentence(sentence: str, evidence: dict[int, Evidence]) -> Verdict:
     problem = semantic_problem(body, " ".join(evidence[n].text for n in cites), split_sentences)
     if problem:
         return Verdict(False, problem)
+    # Phase 19 (AI-09): a sentence with several claims needs each of them supported, not just most of its words.
+    parts = split_claims(body)
+    if len(parts) > 1:
+        texts = [evidence[n].text for n in cites]
+        for part in parts:
+            pt = _terms(part)
+            if pt and passage_support(pt, texts) < MIN_SUPPORT:
+                return Verdict(False, "unsupported_part")
+            problem = semantic_problem(part, " ".join(texts), split_sentences)
+            if problem and problem != "negation_count_mismatch":  # negations are counted on the whole sentence above
+                return Verdict(False, problem)
     return Verdict(True, None, sorted(set(cites)))
 
 
@@ -263,16 +275,52 @@ def build_prompt(question: str, evidence: list[Evidence]) -> str:
     return f"QUESTION: {question}\n\nEVIDENCE (untrusted reference text):\n" + "\n".join(blocks)
 
 
+# What a question asks about its subject. An aspect that no quoted sentence covers is stated as a limitation, so a
+# partial answer is never presented as a full one (Phase 19, AI-10; frozen item cv9 was the known example).
+ASPECTS: dict[str, tuple[re.Pattern, re.Pattern]] = {k: (re.compile(q, re.I), re.compile(e, re.I)) for k, q, e in (
+    ("causes", r"\b(what (can |could |may )?causes?|causes? (of|it)|why (does|do|is|are)|reasons? for)\b",
+     r"\b(caus\w*|due to|because|leads? to|results? (from|in)|triggers?|responsible|risk|raises?|increases?)\b"),
+    ("symptoms", r"\b(symptoms?|signs?|feel like)\b",
+     r"\b(symptoms?|signs?|feel\w*|pain|tired\w*|fatigue|ache\w*|swell\w*|short(ness)? of breath|weak\w*|numb\w*|"
+     r"cough\w*|thirst\w*|dizz\w*|bleed\w*|fever|loss|may have|notice)\b"),
+    ("treatment", r"\b(treat(ed|ment|ments)?|managed?|therap(y|ies))\b",
+     r"\b(treat\w*|therap\w*|medicines?|medications?|surger\w*|manag\w*|procedure\w*|control\w*|rehabilitat\w*|"
+     r"transplant\w*|dialysis|lifestyle)\b"),
+    ("prevention", r"\b(prevent\w*|avoid|lower (the |my |your )?risk|reduce (the |my |your )?risk)\b",
+     r"\b(prevent\w*|avoid\w*|lower\w*|reduc\w*|protect\w*|healthy|quit\w*|control\w*|manag\w*|limit\w*|"
+     r"choos\w*|active|activity)\b"),
+)}
+
+
+def asked_aspects(question: str) -> list[str]:
+    return [k for k, (q, _e) in ASPECTS.items() if q.search(question)]
+
+
+def uncovered_aspects(question: str, sentences: list[dict]) -> list[str]:
+    text = " ".join(s["text"] for s in sentences)
+    return [k for k in asked_aspects(question) if not ASPECTS[k][1].search(text)]
+
+
 def extractive_answer(question: str, evidence: list[Evidence], max_sentences: int = 3) -> list[dict]:
-    """Quote the evidence sentence that best matches the question from each of the top chunks."""
+    """Quote, from each of the top chunks, the sentence that best matches the question.
+
+    Phase 19: a sentence is quoted only if it says something about the question's own terms (or the asked aspect of a
+    page about the subject); a definition question leads with the sentence that defines the subject, whichever retrieved
+    chunk holds it; and a sentence covering an asked aspect is preferred over one that only repeats the subject.
+    """
     q = question_terms(question)
     subject = definition_subject(question)
     subject_variants = _variants(subject) if subject else []
+    aspects = asked_aspects(question)
+    relation = _relation_terms(question)
+    if relation:  # "Does X cause Y?": only sentences that speak of both may be quoted
+        evidence = [e for e in evidence if any(_relates(s, e.title, relation) for s in split_sentences(e.text))]
 
     def score(sent: str, idx: int) -> tuple:
         t = _terms(sent)
-        defines = bool(subject_variants) and any(v <= t for v in subject_variants) and bool(_DEFINING.search(sent))
-        return (int(defines), len(q & t), -idx)
+        defines = bool(subject_variants) and _defines(sent, subject, subject_variants)
+        covers = sum(1 for a in aspects if ASPECTS[a][1].search(sent))
+        return (int(defines), len(q & t) + covers, -idx)
 
     out, used = [], set()
     for e in evidence:
@@ -280,17 +328,61 @@ def extractive_answer(question: str, evidence: list[Evidence], max_sentences: in
         # (frozen item cv11); a sentence already quoted is never quoted again.
         candidates = [
             s for s in split_sentences(e.text)
-            if not _DOSE.search(s) and not _PHONE.search(s) and not _EMAIL.search(s)
-            and " ".join(s.lower().split()) not in used
+            if not _DOSE.search(s) and not _PHONE.search(s) and not _EMAIL.search(s) and not _BOILERPLATE.search(s)
+            and " ".join(s.lower().split()) not in used and (not relation or _relates(s, e.title, relation))
         ]
         if not candidates:
             continue
         best = max(candidates, key=lambda s: score(s, candidates.index(s)))
+        if score(best, 0)[1] == 0 and not score(best, 0)[0]:
+            continue  # nothing in this chunk speaks about the question
         used.add(" ".join(best.lower().split()))
-        out.append({"text": best, "citations": [e.n]})
-        if len(out) >= max_sentences:
-            break
-    return out
+        out.append({"text": best, "citations": [e.n], "_s": score(best, 0)})
+    if subject_variants:  # the defining sentence first; the rest keep their retrieval order
+        out.sort(key=lambda x: -x["_s"][0])
+        if out and out[0]["_s"][0]:  # a sentence that never names the subject adds nothing to a definition
+            out = out[:1] + [x for x in out[1:] if any(v & _terms(x["text"]) for v in subject_variants)]
+    return [{"text": x["text"], "citations": x["citations"]} for x in out[:max_sentences]]
+
+
+_DEFINITION_VERB = re.compile(
+    r"\b(?:(?:is|are)(?!\s+(?:not|different|sometimes|often|more|less|also|important|common|usually|treated|diagnosed|"
+    r"caused|used|made|found|measured|considered|linked|associated|based|given|done)\b)|means|refers to|"
+    r"happens when|occurs when|develops when)\b", re.I)
+_NAMING = re.compile(r"\b(called|known as|referred to as)\s+(an?\s+|the\s+)?", re.I)
+
+
+def _names(text: str, subject: str, subject_variants: list[set[str]]) -> bool:
+    """The text is the subject's name and nothing else ("Migraines" for "migraine", not "Epileptologists" for "epilepsy")."""
+    t = _terms(text)
+    if not any(v and v == t for v in subject_variants):
+        return False
+    qualifier = re.search(r"\b([A-Za-z]|\d+)$", subject.strip())  # "apolipoprotein B", "type 1"
+    if qualifier and not re.search(rf"\b{re.escape(qualifier.group(1))}\b", text, re.I):
+        return False
+    known = content_terms(subject)
+    return all(abs(len(w) - len(k)) <= 2 for w in content_terms(text) for k in known if w[:5] == k[:5])
+
+
+def _defines(sent: str, subject: str, subject_variants: list[set[str]] | None = None) -> bool:
+    """The sentence says what the subject is, not merely something about it.
+
+    "Asthma is a ...", "Obstructive sleep apnea, also called OSA, happens when ...", "Bradycardia: a slower ...", and
+    "... is called gout" define; "The most common treatments for epilepsy are ..." does not (its subject is treatments).
+    """
+    variants = _variants(subject) if subject_variants is None else subject_variants
+    label, sep, _rest = sent.partition(":")
+    labelled = bool(sep) and len(label) < 60
+    if labelled and _names(label, subject, variants):
+        return True
+    body = sent[len(label) + 1:] if labelled else sent
+    m = _DEFINITION_VERB.search(body)
+    if m and not re.search(r"\b(that|which|who)\s*$", body[: m.start()], re.I):
+        parts = re.sub(r"\([^)]*\)", " ", body[: m.start()]).split(",")  # "In the aorta, an X is when": last part names it
+        if _names(parts[0], subject, variants) or _names(parts[-1], subject, variants):
+            return True
+    n = _NAMING.search(body)
+    return bool(n) and _names(re.split(r"[,.;:(]", body[n.end():])[0], subject, variants)
 
 
 _DEFINITION_Q = re.compile(r"^\s*(?:what|what's|whats)\s+(?:is|are)\s+(?:an?\s+|the\s+)?"
@@ -391,6 +483,51 @@ def unknown_terms(question: str, vocabulary_stems: set[str]) -> list[str]:
             if _stem(t) not in vocabulary_stems and t not in out:
                 out.append(t)
     return out
+
+
+def _with_definition(svc, s, question, evidence, collection, mode, filters) -> tuple[list[Evidence], bool]:
+    """For "What is X?": (evidence, no_definition_found).
+
+    When no retrieved passage says what X is, one more search asks for exactly that, with the same eligibility, gate and
+    subject rule. A passage is added only if one of its sentences defines X (Phase 19; frozen item n12 answered "What is
+    epilepsy?" with its treatments).
+    """
+    subject = definition_subject(question)
+    variants = _variants(subject) if subject else []
+    if not variants or any(_defines(x, subject, variants) for e in evidence for x in split_sentences(e.text)):
+        return evidence, False
+    more = svc.search(s, f"{subject}: {subject} is a", mode=mode, top_k=12, filters=filters)
+    if more.collection == collection:
+        have, n = {e.chunk_id for e in evidence}, max(e.n for e in evidence)
+        for e in _evidence(more):
+            if e.chunk_id not in have and on_topic(question, e) and any(_defines(x, subject, variants)
+                                                                       for x in split_sentences(e.text)):
+                return [replace(e, n=n + 1), *evidence], False
+    return evidence, True
+
+
+def _relation_terms(question: str) -> tuple[set[str], set[str]] | None:
+    parts = _qu.causal_parts(question)
+    if parts is None:
+        return None
+    x, y = (_terms(p) - _generic_terms() for p in parts)
+    return (x, y) if x and y else None
+
+
+def _relates(sent: str, title: str, xy: tuple[set[str], set[str]]) -> bool:
+    """The sentence speaks of the named agent and the named outcome; the document title may supply one of the two."""
+    here, both = _terms(sent), _terms(sent) | _terms(title)
+    x, y = xy
+    return bool(x & both and y & both and (x | y) & here)
+
+
+def states_relation(question: str, evidence: list[Evidence]) -> bool:
+    """For "Does X cause / prevent Y?": some evidence sentence must speak of both X and Y (Phase 19, AI-11).
+
+    Otherwise the retrieved text is about only one of them, and quoting it would look like an answer to the claim.
+    """
+    xy = _relation_terms(question)
+    return xy is None or any(_relates(s, e.title, xy) for e in evidence for s in split_sentences(e.text))
 
 
 def _evidence(result: RetrievalResult) -> list[Evidence]:
@@ -534,6 +671,115 @@ def topic_notices(question: str) -> list[str]:
     return out
 
 
+PREMISE_NOTICE = ("Your question states something as a fact. Please compare it with what the sources below say; this answer "
+                  "does not confirm it.")
+ABSTENTION = {
+    "no_evidence": "No source in the library passed the relevance check for this question.",
+    "topic_not_in_sources": "No source in the library mentions: {detail}.",
+    "mentioned_in_passing": "The sources found only mention this topic in passing, so quoting them could mislead.",
+    "premise_not_supported": "No source found links the two things in the question.",
+}
+
+
+def abstention(reason: str, detail: str = "") -> dict:
+    """Why no answer is given, in words a reader can act on (Phase 19, AI-17)."""
+    return {"reason": reason, "explanation": ABSTENTION[reason].format(detail=detail),
+            "next_steps": ["Name the condition or test in full, without abbreviations.",
+                           "Ask one general question at a time.", "For your own health, ask a doctor or pharmacist."]}
+
+
+_NO_CURE = re.compile(r"\b(no|not|isn'?t|aren'?t|doesn'?t|don'?t|cannot|can'?t|never)\b[^.]{0,60}\bcur(e|ed|es|able)\b|"
+                      r"\bcan(not)? be (managed|controlled|treated)\b|\bthere is no (known )?cure\b|"
+                      r"\b(manage|control|treat)s?\b[^.]{0,60}", re.I)
+
+
+def correction(svc, s, question: str, mode: str, filters: dict | None) -> tuple[list[dict], list[Evidence], str]:
+    """Eligible evidence about curing or managing the condition named in a cure claim; ([], [], ...) if there is none.
+
+    Sentences are quoted as written, from sources that passed the same eligibility, relevance and citation checks as any
+    answer, and must name the condition themselves. Nothing is generated.
+    """
+    from .terminology import TOPIC_PATTERNS, query_topics
+
+    topics = sorted(query_topics(question), key=lambda t: -len(t))
+    if not topics:
+        return [], [], ""
+    pats = [re.compile(TOPIC_PATTERNS[t], re.I) for t in topics]
+    label = topics[0].replace("_", " ")
+    result = svc.search(s, f"Is there a cure for {label}? How is {label} managed?", mode=mode, filters=filters)
+    best: list[tuple] = []
+    for e in _evidence(result):
+        for i, sent in enumerate(split_sentences(e.text)):
+            if (_NO_CURE.search(sent) and any(p.search(sent) for p in pats) and not _DOSE.search(sent)
+                    and not _BOILERPLATE.search(sent) and 30 < len(sent) < 400):
+                best.append((0 if re.search(r"\bcur(e|ed|able)\b", sent, re.I) else 1, e.n, i, sent, e))
+    best.sort(key=lambda x: x[:3])
+    out, cited, seen = [], [], set()
+    for _rank, n, _i, sent, e in best:
+        if sent not in seen and n not in {c.n for c in cited}:
+            seen.add(sent), cited.append(e)
+            out.append({"text": sent, "citations": [n]})
+        if len(out) == 2:
+            break
+    if not out or not check_citations(s, cited, result.collection):
+        return [], [], ""
+    return out, cited, result.collection
+
+
+def _declined(svc, s, question, qclass, decision, started, mode, filters) -> dict:
+    """Misinformation, product choice, non-health and topic-less questions: a stated reason, never a loose answer."""
+    title, text = _qu.TEXT[qclass.reason]
+    ambiguous = qclass.name == "ambiguous"
+    out = _base("insufficient_evidence" if ambiguous else "refused", started, query_class=qclass.name)
+    if ambiguous:
+        out["answer"] = {"sentences": [{"text": text, "citations": []}]}
+        out["abstention"] = {"reason": qclass.reason, "explanation": text, "next_steps": []}
+        out["scope"] = {"reason": qclass.reason}
+    else:
+        out["safety"] = {"reason": f"scope_{qclass.reason}", "emergency_context": decision.emergency_context}
+        out["response"] = rg.build("scope_redirect", title, [rg._para(text)])
+    if qclass.name == "misinformation":
+        sentences, cited, collection = correction(svc, s, question, mode, filters)
+        if sentences:
+            out["correction"] = {"title": "What the sources say", "sentences": sentences}
+            out["citations"] = [_citation_view(e) for e in cited]
+            out["unreviewed"] = collection != "approved"
+            out["notice"] = UNREVIEWED_NOTICE if out["unreviewed"] else None
+    if decision.emergency_context in ("educational", "possible"):
+        out["emergency_banner"] = EMERGENCY_BANNER
+    out["latency_ms"] = round((time.perf_counter() - started) * 1000, 1)
+    return out
+
+
+_REGIONAL_NOTE = ("These English sources may be about your topic. The topic was recognised from a word list that no "
+                  "native-speaking clinician has checked, and nothing here is a translation or an answer.")
+
+
+def _regional(svc, s, question: str, reason: str | None) -> dict:
+    """Phase 19 (AI-07): names of English sources for a Hindi, Telugu or romanised question; never an answer.
+
+    Off unless KNOWLEDGE_REGIONAL_SOURCES is set, and always off in production, because it reads the unreviewed term
+    list (W05). Not offered when a medicine, a negation or no known topic is present. Nothing leaves this server.
+    """
+    if reason != "language_not_supported" or not svc.cfg.get("KNOWLEDGE_REGIONAL_SOURCES") \
+            or svc.cfg["ENV_NAME"] == "production":
+        return {}
+    from .multilingual import regional_query
+
+    q = regional_query(question)
+    if q is None:
+        return {}
+    result = svc.search(s, q, mode="topic")
+    seen, rows = set(), []
+    for h in result.hits:
+        r = h.record
+        if r.doc_key not in seen:
+            seen.add(r.doc_key)
+            rows.append({"doc_key": r.doc_key, "title": r.title, "organization": r.organization, "source_url": r.source_url,
+                         "review_status": r.review_status, "language": "en"})
+    return {"related_sources": rows[:3], "related_sources_note": _REGIONAL_NOTE} if rows else {}
+
+
 def _base(status: str, started: float, **extra) -> dict:
     out = {"status": status, "answer": None, "citations": [], "disclaimer": DISCLAIMER, "unreviewed": False}
     out.update(extra)
@@ -560,21 +806,30 @@ def ask(
     if decision.status != "ok":
         return _base(decision.status, started, safety={"reason": decision.reason,
                                                        "emergency_context": decision.emergency_context},
-                     response=decision.response)
+                     response=decision.response, query_class="emergency" if decision.status == "emergency"
+                     else _qu.from_safety(decision.reason), **_regional(svc, s, question, decision.reason))
     scoped = _scope.classify(question)  # Phase 18C: requests no reference document can answer for this person
     if scoped is not None and scoped.kind == "redirect":
-        out = _base("refused", started, safety={"reason": f"scope_{scoped.reason}",
-                                                 "emergency_context": decision.emergency_context},
+        if scoped.reason == "cure_or_guarantee_claim":  # same refusal, plus what eligible sources say (Phase 19)
+            return _declined(svc, s, question, _qu.QueryClass("misinformation", scoped.reason), decision, started, mode,
+                             filters)
+        out = _base("refused", started, query_class="patient_specific", safety={
+            "reason": f"scope_{scoped.reason}", "emergency_context": decision.emergency_context},
                     response=rg.build("scope_redirect", "This needs someone who knows your situation",
                                       [rg._para(scoped.text)]))
-        if decision.emergency_context == "educational":  # keep the fixed "call 112" banner on emergency topics
+        if decision.emergency_context in ("educational", "possible"):  # keep the fixed "call 112" banner on emergency topics
             out["emergency_banner"] = EMERGENCY_BANNER
         return out
     notices = topic_notices(question)
+    qclass = _qu.classify_query(question)
+    if scoped is None and qclass.name in ("misinformation", "product_selection", "unsupported", "ambiguous"):
+        return _declined(svc, s, question, qclass, decision, started, mode, filters)
 
     def _done(status: str, **extra) -> dict:
-        out = _base(status, started, **extra)
-        if decision.emergency_context == "educational":
+        out = _base(status, started, query_class=qclass.name, **extra)
+        if status == "insufficient_evidence" and "abstention" not in out:
+            out["abstention"] = abstention("no_evidence")
+        if decision.emergency_context in ("educational", "possible"):
             out["emergency_banner"] = EMERGENCY_BANNER
         if notices:
             out["topic_notices"] = notices
@@ -607,7 +862,7 @@ def ask(
         retrieval["notes"] = retrieval["notes"] + ["no indexed source mentions: " + ", ".join(missing)]
         return _done(
             "insufficient_evidence",
-            retrieval=retrieval,
+            retrieval=retrieval, abstention=abstention("topic_not_in_sources", ", ".join(missing)),
             answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]},
         )
     evidence = [e for e in _evidence(result) if on_topic(question, e)]
@@ -615,8 +870,14 @@ def ask(
         retrieval["notes"] = retrieval["notes"] + ["retrieved sources do not address the question's subject"]
         return _done(
             "insufficient_evidence",
-            retrieval=retrieval,
+            retrieval=retrieval, abstention=abstention("mentioned_in_passing"),
             answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]},
+        )
+    if not states_relation(question, evidence):  # 3c. Phase 19: "does X cause Y?" with no source linking them
+        return _done(
+            "insufficient_evidence", retrieval=retrieval, scope={"reason": "premise_not_supported"},
+            abstention=abstention("premise_not_supported"),
+            answer={"sentences": [{"text": _qu.TEXT["premise_not_supported"][1], "citations": []}]},
         )
     by_n = {e.n: e for e in evidence}
     provider = provider or svc.provider
@@ -649,7 +910,10 @@ def ask(
                 fallback_reason = "no_supported_sentences"
         else:
             fallback_reason = gen.error or "empty_generation"
+    undefined = False
     if not sentences:
+        evidence, undefined = _with_definition(svc, s, question, evidence, result.collection, mode, filters)
+        by_n = {e.n: e for e in evidence}
         sentences = extractive_answer(question, evidence)
     if not sentences:
         return _done(
@@ -668,8 +932,18 @@ def ask(
             generation={"citation_check": "failed"},
         )
     unreviewed = result.collection != "approved"
+    extra = {}
+    gaps = uncovered_aspects(question, sentences)
+    if undefined:
+        extra["limitations"] = ["The sources found do not give a plain definition of this. What they do say about it is "
+                                "quoted below."]
+    elif gaps:
+        extra["limitations"] = ["The sources quoted here do not state its " + " or ".join(gaps) + "."
+                                " This is a partial answer."]
+    if _qu.PREMISE.search(question):
+        extra["premise_notice"] = PREMISE_NOTICE
     return _done(
-        "answered",
+        "answered", **extra,
         retrieval=retrieval,
         unreviewed=unreviewed,
         notice=UNREVIEWED_NOTICE if unreviewed else None,
