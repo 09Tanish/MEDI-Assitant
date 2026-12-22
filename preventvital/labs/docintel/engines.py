@@ -135,10 +135,10 @@ def _lines_to_words(lines) -> list[Word]:
     return out
 
 
-# ---------------------------------------------------------------- evaluation-only engines (Phase 21B)
-# Measured in docs/research/OCR_TECHNOLOGY_COMPARISON.md section 5. They are NOT in config.LAB_ENGINES, so the
-# application cannot select them; tools/evaluate_phase21.py passes the engine name straight to the pipeline.
-# Neither downloads anything at run time: weights must already be in the local cache (DOCTR_CACHE_DIR).
+# ---------------------------------------------------------------- Phase 21B engines
+# Measured in docs/research/OCR_TECHNOLOGY_COMPARISON.md section 5. docTR and "paddleocr_server" are evaluation-only:
+# they are NOT in config.LAB_ENGINES, so the application cannot select them. "paddleocr" (PP-OCRv5 mobile) is an
+# optional application engine loaded from LAB_PADDLE_MODEL_DIR only. Nothing downloads weights at run time.
 
 @lru_cache(maxsize=1)
 def _doctr():
@@ -179,19 +179,24 @@ def doctr_words(gray: np.ndarray) -> list[Word]:
     return out
 
 
-PADDLE_DET_MAX_SIDE = int(os.environ.get("PREVENTVITAL_PADDLE_DET_MAX_SIDE", "0") or 0)   # 0 = library default
-
-
 @lru_cache(maxsize=2)
-def _paddle(variant: str):
+def _paddle(variant: str, model_dir: str | None, det_side: int):
+    os.environ.setdefault("PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK", "True")   # no connectivity probe at start-up
     from paddleocr import PaddleOCR
+    det, rec = f"PP-OCRv5_{variant}_det", f"PP-OCRv5_{variant}_rec"
+    kw = {}
+    if model_dir:   # application path: local directories only, so nothing is ever downloaded
+        kw = {"text_detection_model_dir": os.path.join(model_dir, det),
+              "text_recognition_model_dir": os.path.join(model_dir, rec)}
+        for d in kw.values():
+            if not os.path.isdir(d):
+                raise FileNotFoundError(f"PaddleOCR model directory missing: {os.path.basename(d)}")
+    if det_side:
+        kw.update(text_det_limit_type="max", text_det_limit_side_len=det_side)
     # oneDNN is disabled: Paddle 3.3 on this CPU failed in the oneDNN executor (NotImplementedError)
-    extra = ({"text_det_limit_type": "max", "text_det_limit_side_len": PADDLE_DET_MAX_SIDE}
-             if PADDLE_DET_MAX_SIDE else {})
-    return PaddleOCR(text_detection_model_name=f"PP-OCRv5_{variant}_det",
-                     text_recognition_model_name=f"PP-OCRv5_{variant}_rec", use_doc_orientation_classify=False,
-                     use_doc_unwarping=False, use_textline_orientation=False, device="cpu", enable_mkldnn=False,
-                     **extra)
+    return PaddleOCR(text_detection_model_name=det, text_recognition_model_name=rec,
+                     use_doc_orientation_classify=False, use_doc_unwarping=False, use_textline_orientation=False,
+                     device="cpu", enable_mkldnn=False, **kw)
 
 
 def paddleocr_available() -> bool:
@@ -211,10 +216,11 @@ def paddleocr_version() -> str:
         return "paddleocr-unknown"
 
 
-def paddleocr_words(gray: np.ndarray, variant: str = "mobile") -> list[Word]:
+def paddleocr_words(gray: np.ndarray, variant: str = "mobile", cfg: dict | None = None) -> list[Word]:
     import cv2
+    cfg = cfg or {}
     img = cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR) if gray.ndim == 2 else gray
-    r = _paddle(variant).predict(img)[0]
+    r = _paddle(variant, cfg.get("LAB_PADDLE_MODEL_DIR"), int(cfg.get("LAB_PADDLE_DET_MAX_SIDE") or 0)).predict(img)[0]
     return _lines_to_words(zip(r["rec_polys"], r["rec_texts"], r["rec_scores"]))
 
 
@@ -224,7 +230,7 @@ ENGINES = {"tesseract": (tesseract_available, tesseract_version),
            "paddleocr": (paddleocr_available, paddleocr_version)}
 
 
-def run(engine: str, gray: np.ndarray, timeout: int) -> list[Word]:
+def run(engine: str, gray: np.ndarray, timeout: int, cfg: dict | None = None) -> list[Word]:
     if engine == "tesseract":
         return tesseract_words(gray, timeout)
     if engine == "tesseract_psm4":
@@ -234,7 +240,7 @@ def run(engine: str, gray: np.ndarray, timeout: int) -> list[Word]:
     if engine == "doctr":
         return doctr_words(gray)
     if engine in ("paddleocr", "paddleocr_server"):
-        return paddleocr_words(gray, "server" if engine == "paddleocr_server" else "mobile")
+        return paddleocr_words(gray, "server" if engine == "paddleocr_server" else "mobile", cfg)
     raise ValueError(f"unknown OCR engine {engine}")
 
 

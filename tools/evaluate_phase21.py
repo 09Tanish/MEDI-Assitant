@@ -20,6 +20,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import re
 import resource
 import statistics
@@ -35,7 +36,9 @@ MANIFEST = ROOT / "evaluation" / "ocr" / "manifest_v1.json"
 
 CFG = {"LAB_MAX_IMAGE_PIXELS": 40_000_000, "LAB_OCR_DPI": 300, "LAB_OCR_TIMEOUT_SECONDS": 120,
        "LAB_LOW_CONFIDENCE": 0.80, "LAB_MIN_IMAGE_SIDE": 200, "LAB_MAX_PDF_PAGES": 20,
-       "LAB_MAX_UPLOAD_BYTES": 20 * 1024 * 1024, "LAB_PHOTO_UPLOADS": True}
+       "LAB_MAX_UPLOAD_BYTES": 20 * 1024 * 1024, "LAB_PHOTO_UPLOADS": True,
+       "LAB_PADDLE_DET_MAX_SIDE": 1100,     # application default (only used when --config selects paddleocr)
+       "LAB_PADDLE_MODEL_DIR": os.environ.get("PREVENTVITAL_LAB_PADDLE_MODEL_DIR")}
 REVIEW_WARNINGS = {"low_confidence", "invalid_number", "missing_value", "ambiguous_decimal", "fuzzy_mapping",
                    "unrecognized_unit", "invalid_reference_range", "conflicting_values"}
 

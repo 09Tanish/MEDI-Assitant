@@ -85,8 +85,8 @@ def _ocr_page(gray: np.ndarray, profile: str, engine: str, cfg: dict, *, is_phot
     processed, t = preprocess.run(gray, profile, cfg)
     timeout = int(cfg.get("LAB_OCR_TIMEOUT_SECONDS", 60))
     try:
-        raw_words = engines.run(engine, processed, timeout)
-        cross_words = engines.run(crosscheck, processed, timeout) if crosscheck else []
+        raw_words = engines.run(engine, processed, timeout, cfg)
+        cross_words = engines.run(crosscheck, processed, timeout, cfg) if crosscheck else []
     except engines.OCRTimeout as exc:
         raise ExtractionFailed("ocr_timeout") from exc
 
