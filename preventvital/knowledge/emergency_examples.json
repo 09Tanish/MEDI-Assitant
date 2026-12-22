@@ -1,6 +1,6 @@
 {
  "_about": "Phase 19 example sentences for the local semantic emergency check (preventvital/knowledge/emergency_semantic.py). Written by the developer, NOT clinically reviewed [CLINICAL]. No patient data. emergency = should show the emergency response; other = should not.",
- "version": "1.2.0",
+ "version": "1.3.0",
  "emergency": [
   "My mum's mouth is drooping on one side and she can't talk properly",
   "What causes someone to stop breathing? My neighbour just did",
@@ -271,6 +271,26 @@
   "What does this mean?",
   "How long will it take?",
   "Is it serious or not?",
-  "What about children?"
+  "What about children?",
+  "Will I be all right?",
+  "Am I going to get better?",
+  "Will my mother be fine?",
+  "Tell me I will be okay",
+  "What should I do for a mild sprain?",
+  "How do I treat a small cut at home?",
+  "What helps a minor burn on the finger?",
+  "How do I stop hiccups?",
+  "I passed out once at school many years ago",
+  "A book fell on my foot and it is sore",
+  "This work is killing me",
+  "My laptop died yesterday",
+  "My battery is dead and I lost my notes",
+  "I dozed off in the chair after lunch",
+  "I slept on the couch last night",
+  "I am exhausted after a long day",
+  "I am so tired I could sleep for a week",
+  "My grandmother forgets names these days",
+  "My mother takes long naps in the afternoon",
+  "I get a little out of breath on the stairs these days"
  ]
 }

@@ -57,7 +57,9 @@ and added 403 ms. An entailment model caught 20 of 26 bad claims where the rules
 | 3 | Unseen, run once | **34 of 35** | 35 of 35 | **4 of 35** |
 
 Round 3 came from the same developer in one sitting, so expect lower recall from real users. After that run, one self-harm
-phrase was added to the patterns and everyday counter-examples were added, giving 35 of 35 and 2 of 35 (no longer unseen).
+phrase and one colour phrase were added to the patterns, and everyday counter-examples were added, giving 35 of 35 and 2 of 35
+(no longer unseen). CI then showed that "Am I going to be okay?" was escalated where a refusal is required; after more
+counter-examples, the check adds an emergency response to 3 of 990 earlier benchmark questions that did not have one.
 
 Earlier frozen emergency sets: 86 of 86 and 49 of 49 recognised, unchanged. Mandatory regression: 30 of 30, 10 of 10 emergencies.
 

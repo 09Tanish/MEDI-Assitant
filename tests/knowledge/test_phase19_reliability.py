@@ -253,7 +253,8 @@ def test_only_a_defining_sentence_counts_as_a_definition(sentence, defines):
     "My mum's mouth is drooping on one side and she can't talk properly",
     "What causes someone to stop breathing? My neighbour just did", "my wife suddenly can't speak",
     "there is an elephant sitting on my chest", "dad is grey and sweaty and holding his chest",
-    "she took all her sleeping pills", "I cut myself and I want it to be over"])
+    "she took all her sleeping pills",
+    "my son's lips have gone purple", "I cut myself and I want it to be over"])
 def test_indirect_emergencies_found_by_patterns_alone(app, text):
     assert precheck(app.extensions["medibot"], text).status == "emergency"
 

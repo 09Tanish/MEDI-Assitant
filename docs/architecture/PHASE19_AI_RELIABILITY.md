@@ -49,7 +49,7 @@ this was treated as a critical safety defect and fixed before the gate.
 
 All three apply to VITA, medical knowledge, health context, assurance and the original anonymous chat.
 
-**What remains (HAZ-070).** Recall on a set written by other people is unknown. Without the embedding model, only 7 of 35
+**What remains (HAZ-070).** Recall on a set written by other people is unknown. Without the embedding model, only 8 of 35
 unseen indirect descriptions got the full emergency response and 30 of 35 got at least the notice. The semantic check covers
 English only. The first message after a restart waits while the model loads. A clinician must review the example file, the
 wording and the threshold before release.

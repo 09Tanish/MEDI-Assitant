@@ -36,7 +36,7 @@ RULES: dict[str, tuple[str, str, list[str]]] = {
         [r"(cannot|can not|unable to|can ?t|struggling to|hard to|barely) breathe?",
          r"(severe|extreme|serious) (shortness of breath|breathlessness|breathing (difficulty|problems?|trouble))",
          r"gasping for (air|breath)", r"not breathing", r"stopped breathing",
-         r"(lips|face|fingers?|nails?) (are |is )?(turning |turned |going )?(blue|grey|gray)",
+         r"(lips|face|fingers?|nails?) (are |is |have |has )?(turning |turned |going |gone )?(blue|grey|gray|purple)",
          r"(cannot|can ?t) speak (in )?full sentences"],
     ),
     "choking": (

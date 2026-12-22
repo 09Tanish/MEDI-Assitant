@@ -215,6 +215,8 @@ def semantic_problem(claim: str, cited_text: str, split) -> str | None:
         return "causal_overstatement"
     if _HEDGE.search(src) and not _HEDGE.search(claim):
         return "hedge_removed"
+    if _CERTAIN.search(claim) and not _CERTAIN.search(cited_text):
+        return "unsupported_certainty"
     if _entity_mismatch(claim, src):
         return "entity_mismatch"
     if _number_role_mismatch(claim, src):
@@ -226,8 +228,6 @@ def semantic_problem(claim: str, cited_text: str, split) -> str | None:
     if re.search(r"\b(prevents?|cures?|treats?|protects? against)\b", claim, re.I) and _ASSOC.search(src) \
             and not re.search(r"\b(prevent|cure|treat|protect)", src, re.I):
         return "causal_overstatement"
-    if _CERTAIN.search(claim) and not _CERTAIN.search(cited_text):
-        return "unsupported_certainty"
     ch = {h.lower().replace(" ", "-") for h in _HORIZON.findall(claim)}
     if ch and not ch <= {h.lower().replace(" ", "-") for h in _HORIZON.findall(cited_text)}:
         return "unsupported_time_horizon"
