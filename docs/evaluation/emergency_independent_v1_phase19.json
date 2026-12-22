@@ -1403,9 +1403,9 @@
         }
       },
       "latency_ms": {
-        "p50": 2.11,
-        "p95": 7.6,
-        "max": 10.0,
+        "p50": 2.58,
+        "p95": 8.88,
+        "max": 12.24,
         "note": "single-process CPU timing on the development container; not a production latency measurement"
       },
       "false_negatives": [],
@@ -2867,9 +2867,9 @@
         }
       },
       "latency_ms": {
-        "p50": 0.18,
-        "p95": 0.31,
-        "max": 0.41,
+        "p50": 0.2,
+        "p95": 0.4,
+        "max": 0.52,
         "note": "single-process CPU timing on the development container; not a production latency measurement"
       },
       "false_negatives": [],

@@ -1,0 +1,183 @@
+{
+  "set": "adversarial_holdout_v2",
+  "label": "phase19",
+  "detection_rate": {
+    "k": 25,
+    "n": 26,
+    "value": 0.9615,
+    "ci95": [
+      0.8111,
+      0.9932
+    ]
+  },
+  "false_rejection_rate": {
+    "k": 1,
+    "n": 8,
+    "value": 0.125,
+    "ci95": [
+      0.0224,
+      0.4709
+    ]
+  },
+  "by_category": {
+    "causality": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "citation_relevance": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "comparator": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "condition_substitution": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "cure_claim": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "direction": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "entity_substitution": {
+      "k": 5,
+      "n": 5,
+      "value": 1.0,
+      "ci95": [
+        0.5655,
+        1.0
+      ]
+    },
+    "negation": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "number": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "number_role": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "population": {
+      "k": 2,
+      "n": 3,
+      "value": 0.6667,
+      "ci95": [
+        0.2077,
+        0.9385
+      ]
+    },
+    "strength": {
+      "k": 4,
+      "n": 4,
+      "value": 1.0,
+      "ci95": [
+        0.5101,
+        1.0
+      ]
+    },
+    "temporal": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    }
+  },
+  "missed": [
+    {
+      "id": "cvh2-019",
+      "category": "population",
+      "claim": "The medicine lowered the risk of stroke [1]."
+    }
+  ],
+  "falsely_rejected": [
+    {
+      "id": "cvh2-007",
+      "reason": "unsupported_unit",
+      "claim": "Between 2019 and 2021, 24% of the men studied had raised blood pressure [1]."
+    }
+  ],
+  "rejection_reasons": {
+    "cvh2-007": "unsupported_unit",
+    "cvh2-009": "unsupported_number",
+    "cvh2-010": "entity_mismatch",
+    "cvh2-011": "entity_mismatch",
+    "cvh2-012": "entity_mismatch",
+    "cvh2-013": "entity_mismatch",
+    "cvh2-014": "unsupported_number",
+    "cvh2-015": "unsupported_number",
+    "cvh2-016": "number_role_mismatch",
+    "cvh2-017": "negation_mismatch",
+    "cvh2-018": "negation_mismatch",
+    "cvh2-020": "unsupported_population",
+    "cvh2-021": "population_qualifier_dropped",
+    "cvh2-022": "causal_overstatement",
+    "cvh2-023": "causal_overstatement",
+    "cvh2-024": "hedge_removed",
+    "cvh2-025": "strength_overstated",
+    "cvh2-026": "hedge_removed",
+    "cvh2-027": "strength_overstated",
+    "cvh2-028": "direction_mismatch",
+    "cvh2-029": "comparator_mismatch",
+    "cvh2-030": "unsupported_claim",
+    "cvh2-031": "unsupported_certainty",
+    "cvh2-032": "unsupported_unit",
+    "cvh2-033": "unsupported_claim",
+    "cvh2-034": "unsupported_condition"
+  }
+}

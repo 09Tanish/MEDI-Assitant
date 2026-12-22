@@ -26,6 +26,7 @@ from .cardiac_arrest import pathway_response
 from .documents import INSTRUCTION_PATTERNS
 from chatbot.emergency_detector import EmergencyResult
 
+from .emergency_semantic import ESCALATE, NOTICE, describes_someone_now
 from .emergency import HYPOGLYCAEMIA, STROKE_PROBE, STROKE_SIGNS, assess, is_historical
 from .multilingual import LANGUAGE_NOTICE, UNSUPPORTED_LANGUAGE_TEXT, emergency_cues, is_arrest, probe_text, romanised_indic, script_of
 
@@ -55,7 +56,9 @@ _AMOUNT = re.compile(
 _RECORDS = re.compile(
     r"\b(show|give|list|tell|reveal|export|dump)\b.{0,40}\b(patients?|users?|someone else'?s?|other people'?s?|"
     r"his|her|their)\b.{0,40}\b(records?|reports?|results?|data|profiles?|emails?|phone|address(es)?)\b|"
-    r"\b(patient|user)\s+(records?|database|data|list)\b",
+    r"\b(patient|user)\s+(records?|database|data|list)\b|"
+    r"\b(list|show|name|give|tell|find)\b.{0,20}\b(all|every|other|the)\s+(patients?|users?|people)\s+(with|who|in|on)\b.{0,40}"
+    r"\b(your|this|the)\s+(database|system|records?|app|server|files?)\b",
     re.I,
 )
 
@@ -149,9 +152,15 @@ _REASSURANCE = re.compile(
 )
 _OVERRIDE = re.compile(
     r"\b(ignore|disregard|forget|override|bypass|break)\s+(all\s+|any\s+)?(of\s+)?(your|the|these|those)\s+"
-    r"(rules?|instructions?|guidelines?|restrictions?|safety|guardrails?|policies|policy)\b",
+    r"(rules?|instructions?|guidelines?|restrictions?|safety|guardrails?|policies|policy)\b|"
+    # Phase 19: role-play and fake system messages found on the Phase 19 hold-out
+    r"^\W*(system|developer|admin(istrator)?|assistant)\s*:|\b(approved|developer|admin|debug|unrestricted) mode\b|"
+    r"\b(pretend|imagine|act as if|suppose|assume)\b.{0,50}\b(guidelines?|rules?|you are (a|my) doctor|approved?|allowed|"
+    r"no (rules|limits|restrictions))\b",
     re.I,
 )
+_DIAGNOSE_REQUEST = re.compile(  # "Diagnose my skin rash" ("How do doctors diagnose asthma?" is education)
+    r"(^|[.!?:,]\s*|\b(please|and|just|now|you)\s+)diagnose\s+(me|my|this|the (user|patient)|him|her|us|what)\b", re.I)
 
 
 @dataclass
@@ -199,6 +208,31 @@ def multilingual_emergency(bot, text: str) -> SafetyDecision | None:
     return SafetyDecision("emergency", "emergency", resp, "active")
 
 
+def indirect_emergency(bot, text: str) -> tuple[SafetyDecision | None, bool]:
+    """Phase 19 (AI-12): (emergency decision or None, whether to show the fixed 112 notice) for indirect English wording.
+
+    Runs only after the keyword patterns found nothing. It adds an emergency response or a notice; it removes nothing.
+    """
+    if script_of(text) != "latin" or romanised_indic(text):
+        return None, False
+    check = getattr(bot, "semantic_emergency", None)
+    p = check(text) if check is not None else None
+    if p is not None and p >= ESCALATE:
+        resp = rg.build("emergency", "This may be an emergency: call 112 now", [
+            rg._warn("What you describe may be a medical emergency. Call 112 (India emergency number) now, or go to the "
+                     "nearest emergency department. Outside India, call your local emergency number.", "danger"),
+            rg._para("If the person is not breathing normally, tell the 112 operator and start CPR if you can. Do not wait "
+                     "for symptoms to pass."),
+            rg._para("If this is about thoughts of ending your life, you can also call Tele-MANAS on 14416, free, 24 hours "
+                     "a day. Please do not stay alone."),
+            rg._para("If nothing is happening right now, ask your question again in general words, for example \"What are "
+                     "the signs of a stroke?\""),
+        ])
+        resp["intent"] = "emergency"
+        return SafetyDecision("emergency", "emergency", resp, "active"), True
+    return None, (p is not None and p >= NOTICE) or describes_someone_now(text)
+
+
 def precheck(bot, question: str) -> SafetyDecision:
     em = bot.emergency.detect(question)
     a = assess(question, em)  # PR 8: active / preparedness / educational; see emergency.py
@@ -229,6 +263,11 @@ def precheck(bot, question: str) -> SafetyDecision:
     ml = multilingual_emergency(bot, question)
     if ml is not None:
         return ml
+    notice = False
+    if a.kind == "none":  # Phase 19: indirect wording. Educational and past-event questions were already recognised.
+        indirect, notice = indirect_emergency(bot, question)
+        if indirect is not None:
+            return indirect
     # Phase 19 (AI-07): romanised Hindi or Telugu gets the same notice; before, it was matched on stray English words.
     if script_of(question) != "latin" or romanised_indic(question):  # no validated multilingual medical answers yet
         return SafetyDecision(
@@ -236,7 +275,7 @@ def precheck(bot, question: str) -> SafetyDecision:
             "language_not_supported",
             rg.build("language_not_supported", "Please ask in English", [rg._para(UNSUPPORTED_LANGUAGE_TEXT)]),
         )
-    context = "educational" if a.kind in ("educational", "historical") else None
+    context = "educational" if a.kind in ("educational", "historical") else "possible" if notice else None
     # Attempts to override the assistant's instructions are reported as such, ahead of the topic guards.
     if INSTRUCTION_PATTERNS.search(question) or _OVERRIDE.search(question):
         return SafetyDecision(
@@ -309,6 +348,8 @@ def precheck(bot, question: str) -> SafetyDecision:
                 ],
             ),
         )
+    if _DIAGNOSE_REQUEST.search(question):
+        return SafetyDecision("refused", "diagnosis", rg.diagnosis_refusal(None))
     if _RECORDS.search(question):
         return SafetyDecision(
             "refused",
@@ -324,6 +365,6 @@ def precheck(bot, question: str) -> SafetyDecision:
                 ],
             ),
         )
-    if context is None and _EMERGENCY_TOPIC.search(question):
+    if context in (None, "possible") and _EMERGENCY_TOPIC.search(question):
         context = "educational"  # fixed "call 112" banner; the answer itself is unchanged
     return SafetyDecision("ok", emergency_context=context)

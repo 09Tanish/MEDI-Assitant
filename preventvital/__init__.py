@@ -173,6 +173,12 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     init_security(app, cfg)
     from .ops import init_ops
     init_ops(app)   # Phase 13: /api/ready, safe database-failure responses, structured logs
+    bot = app.extensions.get("medibot")
+    if bot is not None and cfg["KNOWLEDGE_EMBEDDING_BACKEND"] == "sentence-transformers":
+        from .knowledge.emergency_semantic import SemanticEmergency
+        from .knowledge.service import get_service
+        # Phase 19: loads on the first message; every caller of safety.precheck and the chat route shares it
+        bot.semantic_emergency = SemanticEmergency(lambda: get_service(app).embedder)
     app.register_blueprint(bp)
     _register_pages(app)
     app.teardown_appcontext(close_session)

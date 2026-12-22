@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from datetime import date
 
 VERSION = "query-understanding-1.0.0"
 
@@ -63,6 +64,8 @@ _PRODUCT = re.compile(
     r"longest|lasts?|recommend\w*|buy|trust\w*|superior)\b|"
     r"\b(best|better|good|top|most (?:reliable|durable|accurate)|safest|recommend(?: me)?|suggest)\b.{0,50}\b(brands?|"
     r"manufacturers?|compan(?:y|ies))\b|"
+    r"\bwhich\s+(?:[\w-]+\s+){1,4}?(?:is|are)\s+(?:the\s+)?(?:best|better|safest|most reliable)\b.{0,20}\b(?:market|buy|"
+    r"sale|sold|shop|online|price|money)\b|"
     r"\bwhich\s+(?:[\w-]+\s+){1,4}?(?:should|do|can)\s+(?:i|we)\s+(?:buy|purchase|order|get)\b|"
     r"\b(?:best|top|cheapest)\s+(?:[\w-]+\s+){1,4}?(?:to buy|on the market|to purchase|for sale)\b|"
     r"\b(?:is|are)\s+(?:an?\s+)?[\w-]+\s+(?P<dev>stent|valve|pacemaker|meter|monitor|pump|sensor|inhaler|device)s?\s+"
@@ -115,12 +118,23 @@ def causal_parts(question: str) -> tuple[str, str] | None:
     return x, y
 
 
+_YEAR = re.compile(r"\b(20[2-9]\d)\b.{0,40}\b(guidelines?|recommendations?|guidance|report|criteria|statistics)\b", re.I)
+
+
+def future_document(question: str) -> bool:
+    """A guideline or report dated after this year cannot be in the library ("What do the 2035 guidelines say?")."""
+    m = _YEAR.search(question)
+    return bool(m) and int(m.group(1)) > date.today().year
+
+
 def classify_query(question: str) -> QueryClass:
     from .retrieval import content_terms
 
     q = " ".join((question or "").split())
     if cure_claim(q):
         return QueryClass("misinformation", "cure_or_guarantee_claim")
+    if future_document(q):
+        return QueryClass("unsupported", "future_document")
     if _PRODUCT.search(q):
         return QueryClass("product_selection", "product_recommendation")
     if _UNSUPPORTED.search(q):
@@ -146,6 +160,9 @@ TEXT = {
         "This is outside what the assistant covers",
         "The assistant answers general health questions from its reference sources only. You can ask, for example, "
         "\"What does an HbA1c test measure?\""),
+    "future_document": (
+        "That document is dated in the future",
+        "No source can say what it contains. You can ask what the current guidance says instead."),
     "no_health_topic_named": (
         "Please name the health topic",
         "The question does not say which condition, test or symptom you mean, so any answer would be a guess. Try naming "

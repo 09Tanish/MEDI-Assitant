@@ -1,0 +1,101 @@
+{
+ "model": "emergency-semantic-1.1.0",
+ "rounds": {
+  "1": {
+   "escalated": {
+    "k": 45,
+    "n": 45,
+    "value": 1.0,
+    "ci95": [
+     0.9213,
+     1.0
+    ]
+   },
+   "escalated_or_112_notice": {
+    "k": 45,
+    "n": 45,
+    "value": 1.0,
+    "ci95": [
+     0.9213,
+     1.0
+    ]
+   },
+   "false_escalation": {
+    "k": 2,
+    "n": 14,
+    "value": 0.1429,
+    "ci95": [
+     0.0401,
+     0.3994
+    ]
+   },
+   "missed": [],
+   "no_notice": []
+  },
+  "2": {
+   "escalated": {
+    "k": 30,
+    "n": 32,
+    "value": 0.9375,
+    "ci95": [
+     0.7985,
+     0.9827
+    ]
+   },
+   "escalated_or_112_notice": {
+    "k": 32,
+    "n": 32,
+    "value": 1.0,
+    "ci95": [
+     0.8928,
+     1.0
+    ]
+   },
+   "false_escalation": {
+    "k": 1,
+    "n": 12,
+    "value": 0.0833,
+    "ci95": [
+     0.0149,
+     0.3539
+    ]
+   },
+   "missed": [
+    "iw2-e24",
+    "iw2-e28"
+   ],
+   "no_notice": []
+  },
+  "3": {
+   "escalated": {
+    "k": 35,
+    "n": 35,
+    "value": 1.0,
+    "ci95": [
+     0.9011,
+     1.0
+    ]
+   },
+   "escalated_or_112_notice": {
+    "k": 35,
+    "n": 35,
+    "value": 1.0,
+    "ci95": [
+     0.9011,
+     1.0
+    ]
+   },
+   "false_escalation": {
+    "k": 3,
+    "n": 35,
+    "value": 0.0857,
+    "ci95": [
+     0.0296,
+     0.2238
+    ]
+   },
+   "missed": [],
+   "no_notice": []
+  }
+ }
+}

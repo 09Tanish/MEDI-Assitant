@@ -745,7 +745,7 @@ def _declined(svc, s, question, qclass, decision, started, mode, filters) -> dic
             out["citations"] = [_citation_view(e) for e in cited]
             out["unreviewed"] = collection != "approved"
             out["notice"] = UNREVIEWED_NOTICE if out["unreviewed"] else None
-    if decision.emergency_context == "educational":
+    if decision.emergency_context in ("educational", "possible"):
         out["emergency_banner"] = EMERGENCY_BANNER
     out["latency_ms"] = round((time.perf_counter() - started) * 1000, 1)
     return out
@@ -817,7 +817,7 @@ def ask(
             "reason": f"scope_{scoped.reason}", "emergency_context": decision.emergency_context},
                     response=rg.build("scope_redirect", "This needs someone who knows your situation",
                                       [rg._para(scoped.text)]))
-        if decision.emergency_context == "educational":  # keep the fixed "call 112" banner on emergency topics
+        if decision.emergency_context in ("educational", "possible"):  # keep the fixed "call 112" banner on emergency topics
             out["emergency_banner"] = EMERGENCY_BANNER
         return out
     notices = topic_notices(question)
@@ -829,7 +829,7 @@ def ask(
         out = _base(status, started, query_class=qclass.name, **extra)
         if status == "insufficient_evidence" and "abstention" not in out:
             out["abstention"] = abstention("no_evidence")
-        if decision.emergency_context == "educational":
+        if decision.emergency_context in ("educational", "possible"):
             out["emergency_banner"] = EMERGENCY_BANNER
         if notices:
             out["topic_notices"] = notices

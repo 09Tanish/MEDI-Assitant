@@ -310,6 +310,8 @@ def existing_questions() -> dict[str, str]:
         for f in sorted([*base.rglob("*.json"), *base.rglob("*.jsonl")]):
             if "phase19" in f.parts or f.name.startswith("phase19"):
                 continue
+            if f.name == "indirect_wording_v1.jsonl":  # written AFTER the hold-out run; it repeats the two missed items
+                continue
             rel = str(f.relative_to(ROOT))
             if f.suffix == ".jsonl":
                 for line in f.read_text(encoding="utf-8").splitlines():
