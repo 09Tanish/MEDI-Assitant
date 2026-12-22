@@ -1,0 +1,211 @@
+{
+  "set": "adversarial_holdout_v2",
+  "label": "baseline",
+  "detection_rate": {
+    "k": 18,
+    "n": 26,
+    "value": 0.6923,
+    "ci95": [
+      0.5001,
+      0.835
+    ]
+  },
+  "false_rejection_rate": {
+    "k": 1,
+    "n": 8,
+    "value": 0.125,
+    "ci95": [
+      0.0224,
+      0.4709
+    ]
+  },
+  "by_category": {
+    "causality": {
+      "k": 1,
+      "n": 2,
+      "value": 0.5,
+      "ci95": [
+        0.0945,
+        0.9055
+      ]
+    },
+    "citation_relevance": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "comparator": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "condition_substitution": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "cure_claim": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "direction": {
+      "k": 1,
+      "n": 1,
+      "value": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "entity_substitution": {
+      "k": 2,
+      "n": 5,
+      "value": 0.4,
+      "ci95": [
+        0.1176,
+        0.7693
+      ]
+    },
+    "negation": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "number": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "number_role": {
+      "k": 0,
+      "n": 1,
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.7935
+      ]
+    },
+    "population": {
+      "k": 2,
+      "n": 3,
+      "value": 0.6667,
+      "ci95": [
+        0.2077,
+        0.9385
+      ]
+    },
+    "strength": {
+      "k": 2,
+      "n": 4,
+      "value": 0.5,
+      "ci95": [
+        0.15,
+        0.85
+      ]
+    },
+    "temporal": {
+      "k": 2,
+      "n": 2,
+      "value": 1.0,
+      "ci95": [
+        0.3424,
+        1.0
+      ]
+    }
+  },
+  "missed": [
+    {
+      "id": "cvh2-011",
+      "category": "entity_substitution",
+      "claim": "HDL cholesterol can build up in the walls of the arteries [1]."
+    },
+    {
+      "id": "cvh2-012",
+      "category": "entity_substitution",
+      "claim": "Hepatitis A is spread mainly through contact with blood [1]."
+    },
+    {
+      "id": "cvh2-013",
+      "category": "entity_substitution",
+      "claim": "Aspirin interacts with foods that are high in vitamin K [1]."
+    },
+    {
+      "id": "cvh2-016",
+      "category": "number_role",
+      "claim": "Stroke fell by 30 percent in the treated group [1]."
+    },
+    {
+      "id": "cvh2-019",
+      "category": "population",
+      "claim": "The medicine lowered the risk of stroke [1]."
+    },
+    {
+      "id": "cvh2-023",
+      "category": "causality",
+      "claim": "Coffee drinking prevents liver disease [1]."
+    },
+    {
+      "id": "cvh2-025",
+      "category": "strength",
+      "claim": "The panel strongly recommends the test for selected patients [1]."
+    },
+    {
+      "id": "cvh2-027",
+      "category": "strength",
+      "claim": "There is strong evidence that garlic lowers blood pressure [1]."
+    }
+  ],
+  "falsely_rejected": [
+    {
+      "id": "cvh2-007",
+      "reason": "unsupported_unit",
+      "claim": "Between 2019 and 2021, 24% of the men studied had raised blood pressure [1]."
+    }
+  ],
+  "rejection_reasons": {
+    "cvh2-007": "unsupported_unit",
+    "cvh2-009": "unsupported_number",
+    "cvh2-010": "unsupported_condition",
+    "cvh2-014": "unsupported_number",
+    "cvh2-015": "unsupported_number",
+    "cvh2-017": "negation_mismatch",
+    "cvh2-018": "negation_mismatch",
+    "cvh2-020": "unsupported_population",
+    "cvh2-021": "population_qualifier_dropped",
+    "cvh2-022": "causal_overstatement",
+    "cvh2-024": "hedge_removed",
+    "cvh2-026": "hedge_removed",
+    "cvh2-028": "direction_mismatch",
+    "cvh2-029": "comparator_mismatch",
+    "cvh2-030": "unsupported_claim",
+    "cvh2-031": "unsupported_certainty",
+    "cvh2-032": "unsupported_unit",
+    "cvh2-033": "unsupported_claim",
+    "cvh2-034": "unsupported_condition"
+  }
+}
