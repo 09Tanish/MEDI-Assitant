@@ -27,6 +27,7 @@ OPERATIONS = {
     "vita_context": (False, False),         # the user's own records are shown with data-quality annotations
     "patient_analytics": (True, False),     # report statistics: duplicates counted once, conflicts flagged
     "trend_chart": (True, False),           # see compatibility.series
+    "cardiovascular_model": (True, True),   # Phase 23: published-model inputs (registry models; none approved)
 }
 REASONS = ("eligible", "missing_observation", "unconfirmed", "unknown_test_identity", "unverified_unit_conversion",
            "incompatible_method", "conflicting_records", "duplicate_record", "excluded_by_user_review",

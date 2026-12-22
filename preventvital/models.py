@@ -199,3 +199,4 @@ from .health import models as _health_models  # noqa: E402,F401
 from .vita import models as _vita_models  # noqa: E402,F401
 from .assurance import models as _assurance_models  # noqa: E402,F401
 from .dataquality import models as _dq_models  # noqa: E402,F401
+from .cardio import models as _cardio_models  # noqa: E402,F401

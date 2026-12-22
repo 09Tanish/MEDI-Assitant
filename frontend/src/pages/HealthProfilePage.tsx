@@ -4,9 +4,10 @@
 // only: PreventVital never advises starting, stopping or changing them.
 import * as React from "react"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
-import { Activity, ClipboardList, HeartPulse, Ruler, Target, Trash2, UsersRound } from "lucide-react"
+import { Activity, ClipboardList, Ruler, Target, Trash2, UsersRound } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
 import { ConsentGate, ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
+import { CardioMethodology } from "@/components/health/CardioMethodology"
 import { HealthCategoryCard } from "@/components/health/HealthCategoryCard"
 import { human, readSpec, SpecField, type Spec } from "@/components/health/SpecForm"
 import { ToneNote, fmtDate } from "@/components/health/status"
@@ -403,8 +404,6 @@ function Overview() {
   const comp = useQuery({ queryKey: ["completeness"], queryFn: () => api<Completeness>("GET", "/health/completeness") })
   const calc = useQuery({ queryKey: ["calculations"], queryFn: () => api<{ calculations: { value: string; unit: string; formula: string
     formula_version: string; calculated_at: string; limitations: string[]; inputs: { value: string; measured_at: string }[] }[] }>("GET", "/health/calculations") })
-  const ready = useQuery({ queryKey: ["cvd-readiness"], queryFn: () => api<{ model_status_text: string; notes: string[]
-    non_laboratory_model_inputs_recorded: string[]; non_laboratory_model_inputs_missing: string[] }>("GET", "/health/cvd-input-readiness") })
   if (comp.isLoading) return <Skeleton className="h-64" />
   if (comp.isError) return <ErrorState error={comp.error} what="Your profile" />
   const groups: Record<string, Completeness["items"]> = {}
@@ -412,17 +411,15 @@ function Overview() {
   const bmi = calc.data?.calculations[0]
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2">
         <HealthCategoryCard title="Recorded" icon={ClipboardList} value={`${comp.data!.recorded_count} of ${comp.data!.item_count}`}
           detail="items in your profile" footnote={comp.data!.note} />
         <HealthCategoryCard title="Body mass index (calculated)" icon={Ruler} state={bmi ? "recorded" : "missing"}
           value={bmi ? `${bmi.value} ${bmi.unit}` : "Not available"} detail={bmi ? `${bmi.formula} (${bmi.formula_version}), from weight ` +
             `${bmi.inputs[0].value} kg and height ${bmi.inputs[1].value} cm` : "Record a height and a weight to see the calculated BMI."}
           footnote={bmi?.limitations.join(" ")} />
-        <HealthCategoryCard title="Heart-risk assessment inputs" icon={HeartPulse} state="unavailable"
-          value={ready.data ? `${ready.data.non_laboratory_model_inputs_recorded.length} recorded` : "…"}
-          detail={ready.data?.model_status_text} footnote={ready.data ? `Not recorded: ${ready.data.non_laboratory_model_inputs_missing.map(human).join(", ") || "none"}` : null} />
       </div>
+      <CardioMethodology />
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{Object.entries(groups).map(([s, items]) => (
         <Panel key={s}><h3 className="mb-2 font-semibold">{human(s)}</h3>
           <ul className="flex flex-col gap-1 text-sm">{items.map((i) => (

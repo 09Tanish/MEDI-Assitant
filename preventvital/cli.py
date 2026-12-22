@@ -269,3 +269,7 @@ from .programs.cli import programs_group  # noqa: E402
 
 group.add_command(risk_group)
 group.add_command(programs_group)
+
+from .cardio.cli import cardio_group  # noqa: E402
+
+group.add_command(cardio_group)

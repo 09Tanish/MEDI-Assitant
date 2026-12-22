@@ -4,7 +4,9 @@ Status key: **[VERIFIED]** checked here · **[PROPOSED]** not yet run · **[PEND
 **[UNAVAILABLE]** evidence absent · **[CLINICAL]/[LEGAL]**.
 Capability `who_cvd_risk_estimate` (`not_implemented`) · claim CLM-010 (not eligible) · hazards HAZ-006 (wrong population), HAZ-007, HAZ-020.
 
-**No cardiovascular risk model is implemented or active.** PR 9 built an input-readiness view
+**Phase 23 update (2026-12-22):** some models are now implemented for research (`docs/research/CARDIOVASCULAR_MODEL_COMPARISON.md`), and one Indian cohort has tested models against outcomes (`docs/research/INDIAN_POPULATION_EVIDENCE.md` §5). **None is approved or active.** The detailed study design is `CVD_CLINICAL_VALIDATION_PROTOCOL.md`. The text below is the Phase 9B record.
+
+PR 9 built an input-readiness view
 (`docs/clinical/CVD_INPUT_READINESS.md`) that only reports which inputs are present. This document plans how a
 model would be chosen and validated; it does not choose one.
 

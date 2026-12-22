@@ -46,7 +46,7 @@ DISCLAIMER = ("VITA gives general health information and shows your own records.
 PERSONAL_REFUSALS = {"personal_interpretation", "reassurance"}  # handled by showing values, never by judging them
 
 ASSESSMENT_CAPABILITY = {"vital_score": "vital_score", "health_risk": "health_risk_rules",
-                         "preventive_programs": "preventive_program_matching", "who_cvd": "who_cvd_risk_estimate"}
+                         "preventive_programs": "preventive_program_matching", "who_cvd": "cardiovascular_model_estimate"}
 
 SUGGESTED = [
     {"text": "Explain my latest lab report", "personal": True},
@@ -334,14 +334,14 @@ def _unavailable_assessment(s, cfg, uid: str | None, r: Route, out: dict, person
         link = "/programs"
     else:
         title = "Cardiovascular risk estimate"
-        text = hi.WHO_STATUS[1]
+        from ..cardio import assessment as cardio
+        rd = cardio.availability(s, cfg, uid if personal_ok else None)
+        text = rd["text"]
         link = "/health-profile"
-        if personal_ok and uid:
-            ready = hi.who_cvd_readiness(s, uid)
+        if rd["reference_model"]:
             out["personal_context_used"] = True
-            missing = sorted(set(ready["laboratory_model_inputs_missing"]) |
-                             set(ready["non_laboratory_model_inputs_missing"]))
-            items = [{"label": "Model inputs not recorded", "value": ", ".join(missing) or "none"}]
+            items = [{"label": "Usual model inputs not recorded",
+                      "value": ", ".join(k.replace("_", " ") for k in rd["inputs_missing"]) or "none"}]
     if gate:
         items.append({"label": "Release gate", "value": gate})
     out["blocks"].append({"type": "assessment_status", "title": title, "assessment": which, "text": text,

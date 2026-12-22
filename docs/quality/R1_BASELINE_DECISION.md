@@ -80,3 +80,18 @@ branch stacked on PR #18, still with no merges, no deployment and no clinical us
 
 All other restrictions in §2 and decisions in §4 are unchanged. Phase 23 needs a separate decision after Phase 21 is
 reviewed.
+
+## 7. Extension to Phase 23 (recorded 2026-12-22)
+
+The repository owner conditionally accepted Phases 18C, 20B and 21B for engineering progression
+(`governance/remediation_acceptance_2026-12-22.json`). The owner then issued the Phase 23 specification with the instruction
+"Begin Phase 23 implementation". Together these are the separate decision that §6 required.
+
+| Item | Value |
+|---|---|
+| Baseline | `9a2350d` (PR #22 head; CI green; open, not merged) plus CHG-2026-022 (`96f9775`) |
+| Branch | `feature/preventvital-phase23-clinical-research-methodology` |
+| Purpose | Phase 23 research and engineering only |
+| Not authorized | Merges, changes to `main`, deployment, clinical approvals, activation of any model, Phase 19 |
+
+All other restrictions are unchanged.

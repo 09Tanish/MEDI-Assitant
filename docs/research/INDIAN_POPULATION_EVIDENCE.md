@@ -29,7 +29,7 @@ already in the repository.
 | Emergency signposting | 112 and Tele-MANAS 14416 numbers; Hindi/Telugu cues | No other Indian languages; no native-speaker review **[UNAVAILABLE]** |
 | Lab extraction | Synthetic layouts modelled on common Indian report formats (scientific-notation units such as `x10^3/uL`, decimal commas, unit spelling variants) | No real Indian lab reports tested **[UNAVAILABLE]** |
 | Vital Score / LE8 | LE8 derived in US data | South Asian BMI/waist cut-offs; diet questionnaire not adapted **[CLINICAL]** |
-| Risk rules / CVD models | WHO South Asia recalibration only | No external validation in an Indian cohort with outcomes **[UNAVAILABLE]** |
+| Risk rules / CVD models | Phase 23: one rural cohort tested models against outcomes (§5) | No urban, national or 10-year validation found |
 | Program matching | — | NPNCD operational guidelines not acquired **[UNAVAILABLE]** |
 
 ## 3. Subgroups and special populations [PROPOSED handling]
@@ -53,3 +53,26 @@ already in the repository.
 
 Until these exist, PreventVital may say that it *uses* Indian population context; it may not say that any
 personalised output is *validated for Indian adults*.
+
+## 5. Phase 23 update: models tested against outcomes in India (CR-03)
+
+Found on 2026-12-22. The abstracts were read; the full texts were not open. This corrects the earlier statement that no Indian
+cohort with outcomes had tested these models.
+
+| Study | People | Result | Limits |
+|---|---|---|---|
+| Rishi Valley, rural Andhra Pradesh (PMID 38149975) | 2,333 aged 40 to 74; 102 events in 5 years | Globorisk performed best (C 0.68 laboratory, 0.69 office). WHO tools underestimated risk and the Australian score overestimated it. | One rural area; 5 years; some outcomes self-reported or by verbal autopsy |
+| Rural Tamil Nadu (PMID 40633685) | 3,418 aged 30 to 64; 10 years | Lipid-based Framingham score ranked cardiovascular *deaths* reasonably (C 0.755 men, 0.734 women) | Deaths only; not the BMI version implemented here |
+| First heart attacks (PMID 42470426) | 4,975 patients | 80% were not classed as high risk beforehand, and models disagreed with each other | Cases only, so it cannot show calibration |
+| Asian Indian patients in California (PMID 40560603) | Subgroup of 361,778 | PREVENT ranked well (C 0.85) | US care and US residents |
+
+What this supports:
+
+- **Premature disease.** In a national registry of coronary disease at a young age, the mean age was 49; diabetes (44%),
+  hypertension (49%), tobacco (39%) and family history (50%) were common (PMID 28460769). Most models start at age 40, so
+  they miss some of this group.
+- **Central obesity.** Indian guidance uses lower BMI and waist limits. No implemented risk model uses waist size.
+- **Smokeless tobacco** is common in India, but none of the implemented models counts it.
+- **No correction factor was added, and no model was recalibrated here.** That needs suitable cohort data.
+
+Burden and prevalence figures are unchanged; see `INDIAN_NCD_EPIDEMIOLOGY.md`.

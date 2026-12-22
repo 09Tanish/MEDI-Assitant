@@ -1,4 +1,4 @@
-# Clinical safety case (Phase 9B, draft; updated in Phases 10, 11, 13, 20 and 21)
+# Clinical safety case (Phase 9B, draft; updated in Phases 10, 11, 13, 20, 21 and 23)
 
 Status key: **[VERIFIED]** checked here · **[PROPOSED]** argument not yet supported by evidence · **[PENDING]**
 decision owed · **[UNAVAILABLE]** evidence absent · **[CLINICAL]/[LEGAL]**.
@@ -105,6 +105,10 @@ without a stated basis (`tests/assurance/test_registry.py::test_hazard_severity_
    (HAZ-056, W21); non-laboratory lines found offered as results on the holdout were fixed afterwards (HAZ-062).
    Evidence is a synthetic benchmark only (`docs/evaluation/PHASE21_OCR_BENCHMARK.md`, W23); the
    real-world misread rate is unknown. No argument or gate in this case is changed.
+15. (Phase 23, 2026-12-22) Cardiovascular models are implemented for research, but none is approved and no estimate is shown.
+   New hazards: a model that is wrong for Indian users (HAZ-066), confusion with cardiac arrest (HAZ-067), missing or
+   mapped inputs (HAZ-068), and a number stated by a language model (HAZ-069). Reference tests show the arithmetic is right;
+   they say nothing about accuracy in India. No argument or gate in this case is changed.
 
 ## 5. Conclusion today
 

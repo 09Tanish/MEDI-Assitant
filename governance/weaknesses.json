@@ -60,8 +60,12 @@
     "HAZ-043"
    ],
    "status": "in_progress",
-   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: 155 permitted sources acquired (38 Indian CC BY studies); coverage 35.3% -> 43.0% unweighted, 38.1% -> 45.2% weighted, Tier 1 47.8% -> 49.6%; eligible-only 42.9% / 45.1%. Acceptance criteria NOT met (60% / 80%); NINDS, NIAMS and NIA blocked automated access (not bypassed); society guidelines not licensable.",
-   "closure_evidence": []
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: 155 permitted sources acquired (38 Indian CC BY studies); coverage 35.3% -> 43.0% unweighted, 38.1% -> 45.2% weighted, Tier 1 47.8% -> 49.6%; eligible-only 42.9% / 45.1%. Acceptance criteria NOT met (60% / 80%); NINDS, NIAMS and NIA blocked automated access (not bypassed); society guidelines not licensable. 2026-12-22 Phase 23: targeted cardiovascular evidence added to the model registry (Indian outcome cohorts, cardiac arrest, model performance). Knowledge-base coverage was not re-measured and its targets are still not met.",
+   "closure_evidence": [],
+   "phase23_evidence": [
+    "governance/clinical_model_registry.json",
+    "docs/research/CARDIAC_ARREST_SCIENTIFIC_REVIEW.md"
+   ]
   },
   {
    "id": "W02",
@@ -146,8 +150,12 @@
     "HAZ-045"
    ],
    "status": "in_progress",
-   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: adjudication package for each of the 6 conflicts (verbatim statements, groupings, reviewer questions, blank decisions). No conflict resolved: no verified reviewer exists (W10).",
-   "closure_evidence": []
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: adjudication package for each of the 6 conflicts (verbatim statements, groupings, reviewer questions, blank decisions). No conflict resolved: no verified reviewer exists (W10). 2026-12-22 Phase 23: all six conflicts investigated; likely explanations, extraction artefacts and candidate wording prepared for two clinicians. None resolved. The value extractor drops digits before a decimal point in some percentages (over-restriction only).",
+   "closure_evidence": [],
+   "phase23_evidence": [
+    "governance/phase23_review_packages.json",
+    "docs/research/PHASE23_REVIEW_PACKAGES.md"
+   ]
   },
   {
    "id": "W04",
@@ -599,12 +607,15 @@
     "HAZ-051"
    ],
    "status": "in_progress",
-   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): analyte conversion registry with cited molar masses (ChEBI via EBI OLS4, IUPAC atomic weights; formula masses recomputed independently) for glucose, cholesterol fractions and creatinine; triglyceride, 25-OH vitamin D and B12 recorded as conventions not performed; HbA1c IFCC-NGSP equation cited (PMID 14709644), not performed. Registry clinical_use not_approved: conversions only annotate, never merge or plot. Not closed: no reviewer has approved any factor.",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): analyte conversion registry with cited molar masses (ChEBI via EBI OLS4, IUPAC atomic weights; formula masses recomputed independently) for glucose, cholesterol fractions and creatinine; triglyceride, 25-OH vitamin D and B12 recorded as conventions not performed; HbA1c IFCC-NGSP equation cited (PMID 14709644), not performed. Registry clinical_use not_approved: conversions only annotate, never merge or plot. Not closed: no reviewer has approved any factor. 2026-12-22 Phase 23: biochemist review package prepared for glucose, cholesterol and creatinine. Cholesterol matters most: it is the only unit barrier for the Globorisk laboratory model. No factor approved.",
    "closure_evidence": [],
    "phase20b_evidence": [
     "preventvital/dataquality/analyte_conversions.json",
     "preventvital/dataquality/analyte.py",
     "tests/dataquality/test_phase20b_analyte.py"
+   ],
+   "phase23_evidence": [
+    "governance/phase23_review_packages.json"
    ]
   },
   {
@@ -694,11 +705,14 @@
    "residual_risk": "Old results may feed analytics with an age label only.",
    "related_hazards": [],
    "status": "in_progress",
-   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): freshness research recorded with quoted sources (ICMR T2DM 2018, MedlinePlus, NICE NG203, NICE NG238); every max_age_days null and approved false; the engine applies no age limit without an approved configuration (tests/dataquality/test_phase20b_freshness.py). ADA 2025 not obtained (publisher restriction not bypassed). Not closed: no approved rule records.",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): freshness research recorded with quoted sources (ICMR T2DM 2018, MedlinePlus, NICE NG203, NICE NG238); every max_age_days null and approved false; the engine applies no age limit without an approved configuration (tests/dataquality/test_phase20b_freshness.py). ADA 2025 not obtained (publisher restriction not bypassed). Not closed: no approved rule records. 2026-12-22 Phase 23: no published input-validity window was found for any implemented model; testing intervals recorded separately. Age is shown and never enforced. No rule approved.",
    "closure_evidence": [],
    "phase20b_evidence": [
     "governance/phase20b_freshness_research.json",
     "tests/dataquality/test_phase20b_freshness.py"
+   ],
+   "phase23_evidence": [
+    "governance/phase23_review_packages.json"
    ]
   },
   {
@@ -1155,6 +1169,76 @@
    ],
    "status": "open",
    "status_note": "Recorded 2026-12-22 during Phase 21B.",
+   "closure_evidence": []
+  },
+  {
+   "id": "W27",
+   "title": "Stratified reference intervals are not parsed and carry no mandatory check on text PDFs",
+   "original_finding": "v2 hold-out H014: a TSH interval printed as trimester strata was not parsed on a text PDF. It was flagged invalid_reference_range (soft on text pages). No numeric interval is stored, so it cannot drive a high/low comparison, but the wrong field did not require a confirmation. Same in both engines.",
+   "source_evidence": [
+    "docs/evaluation/PHASE21B_OCR_EVALUATION.md",
+    "governance/remediation_acceptance_2026-12-22.json"
+   ],
+   "severity": "medium",
+   "assigned": [
+    {
+     "phase": "25",
+     "scope": "Stratified/partitioned interval handling, decided with the final audit"
+    }
+   ],
+   "dependencies": [
+    "W23"
+   ],
+   "required_implementation": "Represent stratified intervals (trimester, age, sex) explicitly, or make an unreadable interval a mandatory check on every page type. Never choose a stratum without evidence.",
+   "acceptance_criteria": [
+    "Zero wrong intervals without a mandatory check on a fresh locked set",
+    "No stratum selected automatically"
+   ],
+   "verification_method": "Fresh hold-out and targeted tests.",
+   "residual_risk": "A pregnant patient's printed interval is shown only as unreadable text; no interval is inferred.",
+   "related_hazards": [
+    "HAZ-005",
+    "HAZ-035",
+    "HAZ-059"
+   ],
+   "status_note": "Recorded 2026-12-22 in the combined remediation acceptance; non-critical (assessment in that record).",
+   "responsible_roles": [
+    "Engineering lead (developer)"
+   ],
+   "status": "open",
+   "closure_evidence": []
+  },
+  {
+   "id": "W28",
+   "title": "Phase 21B OCR evaluation ran in a different library environment from the application",
+   "original_finding": "The v2 hold-out and the full v1 selection runs loaded OpenCV 4.10 / NumPy 2.3.5 from the PaddleOCR environment, not the application's OpenCV 5.1 / NumPy 2.5.5. On the v1 splits the default moved by up to 0.04 whole-report and 0.007 recall in both directions, with zero wrong observations lacking a mandatory check in both environments. The hold-out was not re-run.",
+   "source_evidence": [
+    "docs/evaluation/PHASE21B_OCR_EVALUATION.md"
+   ],
+   "severity": "low",
+   "assigned": [
+    {
+     "phase": "25",
+     "scope": "Final evaluation in the exact release image"
+    }
+   ],
+   "dependencies": [
+    "W23"
+   ],
+   "required_implementation": "Run every release evaluation in the image that will be deployed, with library versions recorded in the result.",
+   "acceptance_criteria": [
+    "Evaluation result records library versions matching the release image"
+   ],
+   "verification_method": "Result metadata compared with the image lock file.",
+   "residual_risk": "Default-engine figures uncertain by a few points.",
+   "related_hazards": [
+    "HAZ-065"
+   ],
+   "status_note": "Recorded 2026-12-22 in the combined remediation acceptance.",
+   "responsible_roles": [
+    "Engineering lead (developer)"
+   ],
+   "status": "open",
    "closure_evidence": []
   }
  ]

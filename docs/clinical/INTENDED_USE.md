@@ -45,6 +45,8 @@ It does **not** diagnose, treat, prescribe, triage, or replace a clinician.
 | Health risk rules | risk prediction | runtime release gate | **refused** |
 | Preventive program matching | CDS | runtime release gate | **refused** |
 | WHO CVD risk estimate | risk prediction | not implemented | refused |
+| Cardiovascular model estimate (Phase 23) | risk prediction | clinician approval and runtime release gate | **refused** |
+| Cardiac arrest prediction | — | prohibited | always refused |
 | VITA personalisation | — | not implemented | refused (not started) |
 | Diagnostic output | diagnostic | prohibited | always refused |
 | Medication advice | CDS | prohibited | always refused |

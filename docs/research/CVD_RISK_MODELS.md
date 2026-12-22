@@ -1,6 +1,8 @@
 # Cardiovascular risk models — documentation only (PR 8)
 
-**Status:** documented; **no calculator is implemented or activated.** None of these models feeds the Vital Score (PR 5) or the Health Risk Engine (PR 6).
+**Updated by Phase 23** (`CARDIOVASCULAR_MODEL_COMPARISON.md` is now the current record): calculators for Globorisk, PCE, Framingham BMI and LE8 are implemented and tested, but **none is approved or activated.** The table below is the Phase 8 record.
+
+**Status:** documented. None of these models feeds the Vital Score (PR 5) or the Health Risk Engine (PR 6).
 
 | Model | Record | What the record describes | Stored text | Applicability to India |
 |---|---|---|---|---|

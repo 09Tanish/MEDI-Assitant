@@ -178,6 +178,8 @@ def test_score_and_risk_report_unavailable_without_approved_configuration(app, a
     assert run(app, uid_of(api), "get_risk_insights").status == "unavailable"
     a = run(app, uid_of(api), "get_assessment_availability", {"assessment": "who_cvd"})
     assert a.items[0]["value"] == "not available"
+    assert "None has been approved" in a.notices[0] and "cardiac arrest" in a.notices[0]
+    assert "%" not in str(a.items) + str(a.notices)
 
 
 def test_evidence_tool_returns_approved_passages_and_no_personal_data(app, api):
