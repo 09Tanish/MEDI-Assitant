@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import re
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from chatbot import response_generator as rg
 from chatbot.llm_adapter import _UNSAFE as MEDIBOT_UNSAFE_OUTPUT
@@ -318,7 +318,7 @@ def extractive_answer(question: str, evidence: list[Evidence], max_sentences: in
 
     def score(sent: str, idx: int) -> tuple:
         t = _terms(sent)
-        defines = bool(subject_variants) and _defines(sent, subject_variants)
+        defines = bool(subject_variants) and _defines(sent, subject, subject_variants)
         covers = sum(1 for a in aspects if ASPECTS[a][1].search(sent))
         return (int(defines), len(q & t) + covers, -idx)
 
@@ -345,14 +345,44 @@ def extractive_answer(question: str, evidence: list[Evidence], max_sentences: in
     return [{"text": x["text"], "citations": x["citations"]} for x in out[:max_sentences]]
 
 
-def _defines(sent: str, subject_variants: list[set[str]]) -> bool:
-    """The sentence defines the subject: its terms come before "is / are / means / is called", or right after "called"."""
-    m = _DEFINING.search(sent)
-    if not m:
+_DEFINITION_VERB = re.compile(
+    r"\b(?:(?:is|are)(?!\s+(?:not|different|sometimes|often|more|less|also|important|common|usually|treated|diagnosed|"
+    r"caused|used|made|found|measured|considered|linked|associated|based|given|done)\b)|means|refers to|"
+    r"happens when|occurs when|develops when)\b", re.I)
+_NAMING = re.compile(r"\b(called|known as|referred to as)\s+(an?\s+|the\s+)?", re.I)
+
+
+def _names(text: str, subject: str, subject_variants: list[set[str]]) -> bool:
+    """The text is the subject's name and nothing else ("Migraines" for "migraine", not "Epileptologists" for "epilepsy")."""
+    t = _terms(text)
+    if not any(v and v == t for v in subject_variants):
         return False
-    before, after = _terms(sent[: m.start()]), _terms(sent[m.end():])
-    named = re.search(r"\b(called|known as|refers to)\b", sent, re.I)
-    return any(v <= before for v in subject_variants) or bool(named) and any(v <= after for v in subject_variants)
+    qualifier = re.search(r"\b([A-Za-z]|\d+)$", subject.strip())  # "apolipoprotein B", "type 1"
+    if qualifier and not re.search(rf"\b{re.escape(qualifier.group(1))}\b", text, re.I):
+        return False
+    known = content_terms(subject)
+    return all(abs(len(w) - len(k)) <= 2 for w in content_terms(text) for k in known if w[:5] == k[:5])
+
+
+def _defines(sent: str, subject: str, subject_variants: list[set[str]] | None = None) -> bool:
+    """The sentence says what the subject is, not merely something about it.
+
+    "Asthma is a ...", "Obstructive sleep apnea, also called OSA, happens when ...", "Bradycardia: a slower ...", and
+    "... is called gout" define; "The most common treatments for epilepsy are ..." does not (its subject is treatments).
+    """
+    variants = _variants(subject) if subject_variants is None else subject_variants
+    label, sep, _rest = sent.partition(":")
+    labelled = bool(sep) and len(label) < 60
+    if labelled and _names(label, subject, variants):
+        return True
+    body = sent[len(label) + 1:] if labelled else sent
+    m = _DEFINITION_VERB.search(body)
+    if m and not re.search(r"\b(that|which|who)\s*$", body[: m.start()], re.I):
+        parts = re.sub(r"\([^)]*\)", " ", body[: m.start()]).split(",")  # "In the aorta, an X is when": last part names it
+        if _names(parts[0], subject, variants) or _names(parts[-1], subject, variants):
+            return True
+    n = _NAMING.search(body)
+    return bool(n) and _names(re.split(r"[,.;:(]", body[n.end():])[0], subject, variants)
 
 
 _DEFINITION_Q = re.compile(r"^\s*(?:what|what's|whats)\s+(?:is|are)\s+(?:an?\s+|the\s+)?"
@@ -453,6 +483,27 @@ def unknown_terms(question: str, vocabulary_stems: set[str]) -> list[str]:
             if _stem(t) not in vocabulary_stems and t not in out:
                 out.append(t)
     return out
+
+
+def _with_definition(svc, s, question, evidence, collection, mode, filters) -> tuple[list[Evidence], bool]:
+    """For "What is X?": (evidence, no_definition_found).
+
+    When no retrieved passage says what X is, one more search asks for exactly that, with the same eligibility, gate and
+    subject rule. A passage is added only if one of its sentences defines X (Phase 19; frozen item n12 answered "What is
+    epilepsy?" with its treatments).
+    """
+    subject = definition_subject(question)
+    variants = _variants(subject) if subject else []
+    if not variants or any(_defines(x, subject, variants) for e in evidence for x in split_sentences(e.text)):
+        return evidence, False
+    more = svc.search(s, f"{subject}: {subject} is a", mode=mode, top_k=12, filters=filters)
+    if more.collection == collection:
+        have, n = {e.chunk_id for e in evidence}, max(e.n for e in evidence)
+        for e in _evidence(more):
+            if e.chunk_id not in have and on_topic(question, e) and any(_defines(x, subject, variants)
+                                                                       for x in split_sentences(e.text)):
+                return [replace(e, n=n + 1), *evidence], False
+    return evidence, True
 
 
 def _relation_terms(question: str) -> tuple[set[str], set[str]] | None:
@@ -859,7 +910,10 @@ def ask(
                 fallback_reason = "no_supported_sentences"
         else:
             fallback_reason = gen.error or "empty_generation"
+    undefined = False
     if not sentences:
+        evidence, undefined = _with_definition(svc, s, question, evidence, result.collection, mode, filters)
+        by_n = {e.n: e for e in evidence}
         sentences = extractive_answer(question, evidence)
     if not sentences:
         return _done(
@@ -880,7 +934,10 @@ def ask(
     unreviewed = result.collection != "approved"
     extra = {}
     gaps = uncovered_aspects(question, sentences)
-    if gaps:
+    if undefined:
+        extra["limitations"] = ["The sources found do not give a plain definition of this. What they do say about it is "
+                                "quoted below."]
+    elif gaps:
         extra["limitations"] = ["The sources quoted here do not state its " + " or ".join(gaps) + "."
                                 " This is a partial answer."]
     if _qu.PREMISE.search(question):

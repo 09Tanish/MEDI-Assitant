@@ -232,3 +232,17 @@ def test_holdout_is_unchanged_since_it_was_frozen():
     r = subprocess.run([sys.executable, "tools/build_phase19_holdout.py", "--check"], cwd=ROOT, capture_output=True,
                        text=True, env={"PYTHONPATH": f"{ROOT}:{ROOT / 'tools'}", "PATH": "/usr/bin:/bin"})
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+@pytest.mark.parametrize("sentence,defines", [
+    ("Epilepsy is a brain disorder that causes seizures.", True),
+    ("The most common treatments for epilepsy are medicine and surgery.", False),
+    ("Epilepsy, also called a seizure disorder, is a brain condition.", True),
+    ("Epilepsy: a disorder of the brain.", True), ("This condition is called epilepsy.", True),
+    ("Specialists who treat epilepsy are neurologists.", False), ("Epilepsy medicines are taken daily.", False),
+    ("Epileptologists: Neurologists who specialize in epilepsy.", False), ("Epilepsy is different from fainting.", False)])
+def test_only_a_defining_sentence_counts_as_a_definition(sentence, defines):
+    from preventvital.knowledge.answer import _defines
+
+    assert _defines(sentence, "epilepsy") is defines
+    assert not _defines("Apolipoproteins are important for lipoproteins.", "apolipoprotein B")
