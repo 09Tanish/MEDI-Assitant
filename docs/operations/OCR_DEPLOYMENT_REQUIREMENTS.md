@@ -48,6 +48,10 @@ Models tested (official PaddlePaddle Hugging Face repositories, fetched once, of
 | `PP-OCRv5_mobile_rec/inference.pdiparams` | `2460da90875937c94db97eba74ae3d9e5d4c4c57c42f1f41531c09a26bcc771a` |
 | `PP-OCRv5_mobile_rec/inference.json` | `24587345250c7332d0fc6f9a44e794d078cdaeb64c302fef906f325619de2569` |
 
+Installing these packages brings in OpenCV 4.10 and NumPy 2.3 (PaddleX dependencies), replacing the versions the
+default image was tested with. All PaddleOCR measurements were taken in that environment; install it in a
+separate worker image, not in the web image, and re-run the regression suite there.
+
 Selecting PaddleOCR without `LAB_PADDLE_MODEL_DIR` is a start-up configuration error; a directory missing either
 model fails the extraction with `ocr_unavailable`, never a download. Use greyscale profiles
 (`LAB_PREPROCESS_SCAN=scan`, `LAB_PREPROCESS_PHOTO=photo`): binarisation reduced its recall from 0.894 to 0.758 on

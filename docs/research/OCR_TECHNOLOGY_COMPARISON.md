@@ -109,6 +109,11 @@ Findings:
 | validation (105) | Tesseract default | 0.821 | 0.870 | 0.975 | 0.953 | 0.971 | 0.529 | 0 / 207 | 15.9% | 482 | 2.2 / 1.8 |
 | validation (105) | PaddleOCR, side 1100 | **0.932** | **0.974** | 0.995 | 0.980 | 1.000 | **0.846** | 0 / 204 | 3.2% | 1831 | 7.3 / 6.6 |
 
+Environment note: these full-split runs loaded OpenCV 4.10 / NumPy 2.3.5 from the PaddleOCR package directory for
+both engines. With the application's OpenCV 5.1 / NumPy 2.5.5 the Tesseract default measured dev 0.851 / 0.582 and
+validation 0.814 / 0.490 (recall / whole report), with zero wrong observations lacking a mandatory check
+(`docs/evaluation/PHASE21B_OCR_EVALUATION.md` §1).
+
 Dev photographs, complete recall (Tesseract → PaddleOCR): clean 0.79 → 1.00, glare 0.74 → 0.93, shadow 0.76 →
 0.93, low light 0.84 → 0.94, perspective 0.73 → 0.96, low resolution 0.35 → 0.82, cropped 0.83 → 1.00. Blurred
 photographs are refused by the quality gate in both (recall 0 by design).

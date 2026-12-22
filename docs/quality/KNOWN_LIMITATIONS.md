@@ -195,3 +195,6 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
     release volumes has not been done (W22).
 65. Garbled multiplier units (`1043/uL`, `103/uL`) are left unrecognised and mandatory; they are never mapped to
     10^3 or 10^6. Users therefore correct them by hand.
+66. The v2 hold-out and the full v1 selection runs used OpenCV 4.10 / NumPy 2.3 from the PaddleOCR environment
+    for every configuration, not the application's OpenCV 5.1 / NumPy 2.5. On the v1 splits this moved the default
+    by up to 0.04 whole-report and 0.007 recall in either direction. The hold-out was not re-run.

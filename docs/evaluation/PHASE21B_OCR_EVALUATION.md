@@ -17,6 +17,14 @@ whole-report exact, zero unflagged material numeric errors) are targets, not pro
   at about the time the PaddleOCR run started, may have been loaded by the PaddleOCR and legacy runs: an
   incomplete PaddleOCR model directory now fails as `ocr_unavailable`. It is an error path only and cannot change output when the models are
   present, as they were.
+* **Environment deviation (found after the runs).** All three hold-out runs, and the full v1 dev/validation
+  selection runs, had the isolated PaddleOCR package directory on `PYTHONPATH`, so they loaded OpenCV 4.10 and
+  NumPy 2.3.5 from it instead of the application's OpenCV 5.1 and NumPy 2.5.5. This is the environment PaddleOCR
+  would run in, but not the default deployment. Re-running the v1 splits with the application environment after
+  the hold-out (Tesseract default): dev recall 0.851 vs 0.848 and whole-report 0.582 vs 0.587; validation 0.814 vs
+  0.821 and 0.490 vs 0.529. Differences are scattered ±1 observation per document in both directions; zero wrong
+  observations without a mandatory check in both environments (0/290 dev, 0/208 validation). The v2 hold-out was
+  **not** re-run; read the default figures with this uncertainty of a few points.
 * All development and selection used the v1 dev split; v1 validation confirmed it
   (`docs/research/OCR_TECHNOLOGY_COMPARISON.md` §5). Machine: 4 vCPU, 15 GB RAM, no GPU, one run at a time.
 * Scoring definitions as in Phase 21 (`docs/evaluation/PHASE21_OCR_BENCHMARK.md`): a complete observation has
