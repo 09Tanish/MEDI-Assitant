@@ -427,6 +427,13 @@ def analyse_document(data: bytes, kind: str, cfg: dict, *, engine: str | None = 
         ev["uncertain_fields"] = sorted(set(ev["uncertain_fields"]) | extra)
         ev["required_fields"] = sorted(set(ev["required_fields"]) | {confidence.FIELD_OF_WARNING[w] for w in
                                                                     res.warnings if w in confidence.REQUIRED_WARNINGS})
+        # Phase 21B post-hold-out (v2 H040): rows on a page detected as a duplicate of another page were only
+        # highlighted on text pages. The user must keep or exclude each such row before confirming. (Repeats and
+        # conflicts within one report keep their Phase 20 handling: highlighted here, de-duplicated or excluded
+        # from engines by the data-quality layer.)
+        if ev.get("duplicate_page_of"):
+            ev["required_fields"] = sorted(set(ev["required_fields"]) | {"row"})
+            ev["uncertain_fields"] = sorted(set(ev["uncertain_fields"]) | {"row"})
         ev["needs_review"] = bool(ev["uncertain_fields"])
         # findings normalisation cannot recompute from the raw text; the service re-applies them until the user
         # corrects or verifies the field concerned

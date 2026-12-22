@@ -49,7 +49,7 @@
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
   "governance/hazards.json": "7a6bebb663c42c760197b4eacac0a34753481725981eb8b368a62ec2d610b9ea",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "8f4e45a1c5cb402f57253f2a29d73a64a7fb2caf88102d2961082c72b3b2f0bd",
+  "governance/requirements.json": "f296fe812276b2416b53946103889d958d04f1fc9f1777c112ab3e486c95236e",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "26ad73dfcbc6ed85c25ae15b1694ee4113e708bfa494a5b77af0b8eac89a9dcb",
@@ -1004,6 +1004,29 @@
     "governance/weaknesses.json": {
      "previous": "8ab60e2b8b0975b7f454fce0080214b2fdc95bcaac3bee8bb509f4dd8e3e7c4f",
      "new": "90d51d8bcd0ff6a07f6f4533dd65140f195ca350c98ab492a5c8875c69e5affd"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-021",
+   "date": "2026-12-22",
+   "summary": "Phase 21B post-hold-out: rows on a page detected as a duplicate page become mandatory row checks on every page type",
+   "rationale": "v2 locked hold-out H040: 11 duplicated-page rows on a text PDF carried only soft warnings",
+   "regression_evidence": [
+    "tests/labs/test_phase21b_ocr.py::test_rows_on_a_duplicated_page_are_mandatory_checks",
+    "tests/labs and tests/dataquality",
+    "v1 dev/validation regression runs",
+    "hold-out not re-run"
+   ],
+   "hazards": [
+    "HAZ-065"
+   ],
+   "artifacts": {
+    "governance/requirements.json": {
+     "previous": "8f4e45a1c5cb402f57253f2a29d73a64a7fb2caf88102d2961082c72b3b2f0bd",
+     "new": "f296fe812276b2416b53946103889d958d04f1fc9f1777c112ab3e486c95236e"
     }
    },
    "approval_status": "pending_review",

@@ -176,3 +176,22 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
     Production-scale load was not tested.
 59. Phase 18 is NOT complete (owner decision 2026-12-20). Phase 20B does not change that; the combined acceptance
     gate still applies.
+
+## Phase 21B OCR completion (2026-12-22)
+
+60. OCR accuracy evidence is still synthetic only. On the fresh locked v2 hold-out (282 documents, run once) the
+    default reached 0.799 complete recall and 0.514 whole-report exact. The optional PaddleOCR engine reached 0.905
+    and 0.710. Neither meets the 0.98 / 0.90 targets. No real reports were available (W23).
+61. On that hold-out, 12 wrong observations per configuration had no mandatory check. None was shown without a
+    highlight.
+    * 11 were rows on a duplicated page of a text PDF. Fixed after the hold-out and not re-measured.
+    * 1 was a trimester-stratified TSH interval on a text PDF. Unchanged.
+62. PaddleOCR is optional and off by default. It needs about 2 GB per worker and is about 3.5× slower than
+    Tesseract. Its weight licence is unconfirmed [LEGAL]. Its confidences are uncalibrated, so every value, unit
+    and interval it reads is a mandatory check: verification burden is not reduced (W26).
+63. Photographs stay refused in production. The better synthetic-photo results are not evidence about camera
+    photographs (W21).
+64. The queued worker was tested on SQLite and on PostgreSQL 16 with up to six concurrent claims. A load test at
+    release volumes has not been done (W22).
+65. Garbled multiplier units (`1043/uL`, `103/uL`) are left unrecognised and mandatory; they are never mapped to
+    10^3 or 10^6. Users therefore correct them by hand.

@@ -1491,9 +1491,11 @@
    ],
    "verification": [
     "tests/labs/test_docintel.py::test_mixed_patient_page_is_quarantined_without_storing_names",
-    "tests/labs/test_docintel.py::test_same_patient_pages_are_not_quarantined"
+    "tests/labs/test_docintel.py::test_same_patient_pages_are_not_quarantined",
+    "tests/labs/test_phase21b_ocr.py::test_rows_on_a_duplicated_page_are_mandatory_checks"
    ],
-   "status": "implemented_technically_verified"
+   "status": "implemented_technically_verified",
+   "status_note": "Phase 21B post-hold-out: rows on a detected duplicate page are mandatory row checks (v2 H040)."
   },
   {
    "id": "REQ-103",

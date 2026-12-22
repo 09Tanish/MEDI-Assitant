@@ -136,3 +136,22 @@ def test_v2_hold_out_is_frozen_and_locked(monkeypatch):
             ev.main()
     finally:
         ev.use_manifest("v1")
+
+
+def test_rows_on_a_duplicated_page_are_mandatory_checks():
+    """Post-hold-out finding (v2 H040): rows repeated on a duplicate page of a text PDF had only a soft warning."""
+    import pymupdf
+
+    from preventvital.labs.docintel.pipeline import analyse_document
+    from tests.labs.conftest import sample
+    one = pymupdf.open(stream=sample("report_table_lft")[0], filetype="pdf")
+    doc = pymupdf.open()
+    doc.insert_pdf(one)
+    doc.insert_pdf(one)                       # page 2 repeats page 1
+    res = analyse_document(doc.tobytes(), "pdf", load_config("testing"))
+    assert res.analysis["page_analysis"]["pages"][1].get("duplicate_of") == 1
+    first = [ev for ev in res.evidence if ev["page"] == 1]
+    second = [ev for ev in res.evidence if ev["page"] == 2]
+    assert first and second
+    assert all("row" in ev["required_fields"] and ev["needs_review"] for ev in second)
+    assert not any(ev.get("duplicate_page_of") for ev in first)   # the original page keeps its own review state

@@ -100,6 +100,11 @@ record, so a correction is reflected immediately; there is no cached data-qualit
 * Warnings derived during processing are paired with rows by position, because new rows have no ids until the
   session flushes (see `docs/evaluation/PHASE21_OCR_BENCHMARK.md` §5a).
 
+## 8b. Phase 21B
+
+Asynchronous extraction, the optional PaddleOCR engine, engine-aware mandatory checks and the v2 hold-out:
+`docs/architecture/PHASE21B_OCR_COMPLETION.md`.
+
 ## 9. Related documents
 
 Research: `docs/research/OCR_TECHNOLOGY_COMPARISON.md`, `INDIAN_LAB_REPORT_FORMATS.md`.
