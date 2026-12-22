@@ -1680,7 +1680,7 @@
    "hazardous_situation": "A mmol/L and a mg/dL glucose from the same day are merged or plotted as one series point",
    "harm": "A genuine conflict hidden, or a wrong value shown in a trend or used by an engine",
    "causes": "Applying a cited but clinically unapproved molar-mass conversion in detection, trends or engines",
-   "capability": "data_quality",
+   "capability": "lab_report_extraction",
    "existing_controls": [
     {
      "control": "Analyte registry clinical_use not_approved: conversion annotates a conflict only; trends exclude converted points; clinical engines do not import the analyte module; loader refuses clinical use without an approver",
