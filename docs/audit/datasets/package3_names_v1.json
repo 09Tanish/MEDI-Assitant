@@ -1,0 +1,793 @@
+{
+ "title": "Laboratory test names, list 1",
+ "collected": "2026-12-23",
+ "how": "web search; titles of public test pages copied exactly, page codes, city names and site names removed",
+ "names": [
+  {
+   "laboratory": "Mayo Clinic Laboratories",
+   "name": "Hemoglobin A1c, Blood",
+   "test": "hba1c",
+   "url": "mayocliniclabs.com/test-catalog/overview/82080",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Labcorp",
+   "name": "Hemoglobin (Hb) A1c",
+   "test": "hba1c",
+   "url": "labcorp.com/tests/001453",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "ARUP Laboratories",
+   "name": "Hemoglobin A1c",
+   "test": "hba1c",
+   "url": "ltd.aruplab.com/Tests/Pub/0070426",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Quest Diagnostics",
+   "name": "Hemoglobin A1c",
+   "test": "hba1c",
+   "url": "testdirectory.questdiagnostics.com/test/test-detail/496",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Neuberg Diagnostics",
+   "name": "Glyco Hemoglobin (HbA1c)",
+   "test": "hba1c",
+   "url": "neubergdiagnostics.com/book-a-test",
+   "taken_from": "quoted in the search result"
+  },
+  {
+   "laboratory": "Apollo 24|7",
+   "name": "HbA1c Test (Hemoglobin A1c)",
+   "test": "hba1c",
+   "url": "apollo247.com/lab-tests-city/delhi",
+   "taken_from": "quoted in the search result"
+  },
+  {
+   "laboratory": "Geisinger Medical Laboratories",
+   "name": "HEMOGLOBIN A1C",
+   "test": "hba1c",
+   "url": "geisingermedicallabs.com/catalog/",
+   "taken_from": "quoted in the search result"
+  },
+  {
+   "laboratory": "Alberta health laboratories",
+   "name": "Hemoglobin A1C",
+   "test": "hba1c",
+   "url": "myhealth.alberta.ca Available_Lab_Tests.pdf",
+   "taken_from": "quoted in the search result"
+  },
+  {
+   "laboratory": "Labcorp",
+   "name": "Vitamin D, 25-Hydroxy",
+   "test": "vitamin_d_25oh",
+   "url": "labcorp.com/tests/081950",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Mayo Clinic Laboratories",
+   "name": "25-Hydroxyvitamin D2 and D3, Serum",
+   "test": "vitamin_d_25oh",
+   "url": "mayocliniclabs.com/test-catalog/overview/83670",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Mayo Clinic Laboratories",
+   "name": "25-Hydroxy D Total",
+   "test": "vitamin_d_25oh",
+   "url": "mayocliniclabs.com/test-catalog/overview/83670",
+   "taken_from": "quoted in the search result"
+  },
+  {
+   "laboratory": "Quest Diagnostics",
+   "name": "Vitamin D, 25-Hydroxy, Total, Immunoassay",
+   "test": "vitamin_d_25oh",
+   "url": "testdirectory.questdiagnostics.com/test/test-detail/17306",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Quest Diagnostics",
+   "name": "Cardio IQ® Vitamin D, 25-Hydroxy",
+   "test": "vitamin_d_25oh",
+   "url": "testdirectory.questdiagnostics.com/test/test-detail/91735",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Quest Diagnostics",
+   "name": "QuestAssureD™ 25-Hydroxyvitamin D (D2, D3)",
+   "test": "vitamin_d_25oh",
+   "url": "testdirectory.questdiagnostics.com/test/test-detail/92888",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "University of Michigan MLabs",
+   "name": "Vitamin D 25-hydroxy",
+   "test": "vitamin_d_25oh",
+   "url": "mlabs.umich.edu/tests/vitamin-d-25-hydroxy",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "University of Washington",
+   "name": "Vitamin D (25 Hydroxy)",
+   "test": "vitamin_d_25oh",
+   "url": "testguide.labmed.uw.edu/view/VITDG2",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "University Hospitals Sussex",
+   "name": "25-hydroxyvitamin D",
+   "test": "vitamin_d_25oh",
+   "url": "pathology.uhsussex.nhs.uk 478-25-hydroxyvitamin-d",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Alberta health laboratories",
+   "name": "Vitamin D(25 Hydroxy)",
+   "test": "vitamin_d_25oh",
+   "url": "myhealth.alberta.ca Available_Lab_Tests.pdf",
+   "taken_from": "quoted in the search result"
+  },
+  {
+   "laboratory": "Interpath Laboratory",
+   "name": "Vitamin D 25-OH",
+   "test": "vitamin_d_25oh",
+   "url": "interpathlab.com/test-library/",
+   "taken_from": "quoted in the search result"
+  },
+  {
+   "laboratory": "Geisinger Medical Laboratories",
+   "name": "25-HYDROXY VITAMIN D",
+   "test": "vitamin_d_25oh",
+   "url": "geisingermedicallabs.com/catalog/",
+   "taken_from": "quoted in the search result"
+  },
+  {
+   "laboratory": "Mayo Clinic Laboratories",
+   "name": "Thyroid-Stimulating Hormone-Sensitive (s-TSH), Serum",
+   "test": "tsh",
+   "url": "mayocliniclabs.com/test-catalog/overview/8939",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Mayo Clinic Laboratories",
+   "name": "Ultra-Sensitive TSH",
+   "test": "tsh",
+   "url": "mayocliniclabs.com/test-catalog/overview/8939",
+   "taken_from": "quoted in the search result"
+  },
+  {
+   "laboratory": "Mayo Clinic Laboratories",
+   "name": "TSH, 3rd Generation",
+   "test": "tsh",
+   "url": "mayocliniclabs.com/test-catalog/overview/8939",
+   "taken_from": "quoted in the search result"
+  },
+  {
+   "laboratory": "Vijaya Diagnostic",
+   "name": "THYROID STIMULATING HORMONE (TSH)- Ultrasensitive",
+   "test": "tsh",
+   "url": "vijayadiagnostic.com/tests/biochemistry1/",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Labcorp",
+   "name": "Thyroid-stimulating Hormone (TSH)",
+   "test": "tsh",
+   "url": "labcorp.com/tests/004259",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Healthians",
+   "name": "TSH Ultrasensitive",
+   "test": "tsh",
+   "url": "healthians.com/blog/tsh-ultrasensitive-test/",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "ARUP Laboratories",
+   "name": "Thyroid Stimulating Hormone 3rd Generation",
+   "test": "tsh",
+   "url": "ltd.aruplab.com/Tests/Pub/0070225",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Agilus Diagnostics",
+   "name": "TSH Ultrasensitive",
+   "test": "tsh",
+   "url": "agilusdiagnostics.com/test/beas/100000215",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Agilus Diagnostics",
+   "name": "Tsh( (thyroid Stimulating Hormone) 3g Ultra)",
+   "test": "tsh",
+   "url": "agilusdiagnostics.com/test/kalyani/100000215",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "HNL Lab Medicine",
+   "name": "Thyroid Stimulating Hormone",
+   "test": "tsh",
+   "url": "hnl.com/test-directory/",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Diagnostic Laboratory of Oklahoma",
+   "name": "THYROID STIMULATING HORMONE (TSH)",
+   "test": "tsh",
+   "url": "labcatalog.net/tests/?test=21143",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Beaumont Laboratory",
+   "name": "Thyroid Stimulating Hormone (TSH) 3rd Generation",
+   "test": "tsh",
+   "url": "beaumontlaboratory.com/lab-test-directory/detail",
+   "taken_from": "page address"
+  },
+  {
+   "laboratory": "Vibra Health Laboratory",
+   "name": "TSH, Thyroid Stimulating Hormone, HYPER sensitive (Thyrotropin)",
+   "test": "tsh",
+   "url": "vibrahealthlab.com/test-directory-1/",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Marshfield Labs",
+   "name": "Thyroid Stimulating Hormone",
+   "test": "tsh",
+   "url": "marshfieldlabs.testcatalog.org/show/TSH",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Springfield Hospital",
+   "name": "Thyroid-Stimulating Hormone-Sensitive (s-TSH), Serum",
+   "test": "tsh",
+   "url": "springfield.testcatalog.org/show/STSH",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Alberta health laboratories",
+   "name": "Thyroid Stimulating Hormone (TSH)",
+   "test": "tsh",
+   "url": "myhealth.alberta.ca Available_Lab_Tests.pdf",
+   "taken_from": "quoted in the search result"
+  },
+  {
+   "laboratory": "Labcorp",
+   "name": "Alanine Aminotransferase (ALT/SGPT)",
+   "test": "alt",
+   "url": "labcorp.com/tests/001545",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Mayo Clinic Laboratories",
+   "name": "Alanine Aminotransferase (ALT) (GPT), Serum",
+   "test": "alt",
+   "url": "mayocliniclabs.com/test-catalog/overview/8362",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Quest Diagnostics",
+   "name": "Alanine Aminotransferase (ALT)",
+   "test": "alt",
+   "url": "testdirectory.questdiagnostics.com/test/test-detail/823",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Quest Diagnostics",
+   "name": "Alanine Aminotransferase (ALT) (REFL)",
+   "test": "alt",
+   "url": "testdirectory.questdiagnostics.com/test/test-detail/15219",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Apollo Diagnostics",
+   "name": "ALANINE AMINOTRANSFERASE (ALT/SGPT), SERUM",
+   "test": "alt",
+   "url": "apollodiagnostics.in/test-details/",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Healthians",
+   "name": "SGPT Test",
+   "test": "alt",
+   "url": "healthians.com/lab-test/sgpt-test",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Neuberg Diagnostics",
+   "name": "SGPT (ALT)",
+   "test": "alt",
+   "url": "neubergdiagnostics.com/book-a-test",
+   "taken_from": "quoted in the search result"
+  },
+  {
+   "laboratory": "Ganesh Diagnostic",
+   "name": "SGPT (ALT)",
+   "test": "alt",
+   "url": "ganeshdiagnostic.com/sgpt-alt-test",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Medall",
+   "name": "Alt SGPT",
+   "test": "alt",
+   "url": "medall.in/labtest/alt-sgpt/",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Sterling Accuris",
+   "name": "ALT (SGPT), Serum/plasma",
+   "test": "alt",
+   "url": "sterlingaccuris.com/lab/ahmedabad/",
+   "taken_from": "quoted in the search result"
+  },
+  {
+   "laboratory": "Interpath Laboratory",
+   "name": "ALT (SGPT)",
+   "test": "alt",
+   "url": "interpathlab.com/test-library/",
+   "taken_from": "quoted in the search result"
+  },
+  {
+   "laboratory": "Geisinger Medical Laboratories",
+   "name": "ALT",
+   "test": "alt",
+   "url": "geisingermedicallabs.com/catalog/",
+   "taken_from": "quoted in the search result"
+  },
+  {
+   "laboratory": "Quest Diagnostics",
+   "name": "Aspartate Aminotransferase (AST)",
+   "test": "ast",
+   "url": "testdirectory.questdiagnostics.com/test/test-detail/822",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Agilus Diagnostics",
+   "name": "Aspartate Aminotransferase (AST/SGOT)",
+   "test": "ast",
+   "url": "agilusdiagnostics.com/test/100000057",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Agilus Diagnostics",
+   "name": "Aspartate Aminotransferase (ast/sgot),serum",
+   "test": "ast",
+   "url": "agilusdiagnostics.com/test/virar/100000057",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Aster Labs",
+   "name": "SGOT Aspartate Aminotrans Ferase (AST)",
+   "test": "ast",
+   "url": "asterlabs.in/tests/sgot-aspartate-aminotrans-ferase-ast",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Pathkind Labs",
+   "name": "SGOT / AST",
+   "test": "ast",
+   "url": "pathkindlabs.com/diagnostic/sgot-ast",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Mayo Clinic Laboratories",
+   "name": "Vitamin B12 Assay, Serum",
+   "test": "vitamin_b12",
+   "url": "mayocliniclabs.com/test-catalog/overview/9154",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Quest Diagnostics",
+   "name": "Vitamin B12 (Cobalamin)",
+   "test": "vitamin_b12",
+   "url": "testdirectory.questdiagnostics.com/test/test-detail/927",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Redcliffe Labs",
+   "name": "Vitamin B12 Test",
+   "test": "vitamin_b12",
+   "url": "redcliffelabs.com/vitamin-b12-test",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Agilus Diagnostics",
+   "name": "Vitamin B12, Cyanocobalamin",
+   "test": "vitamin_b12",
+   "url": "agilusdiagnostics.com/test/narendrapur/100001690",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Metropolis Healthcare",
+   "name": "Vitamin B12 Test",
+   "test": "vitamin_b12",
+   "url": "metropolisindia.com/parameter/vitamin-b-12",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "UChicago Medicine",
+   "name": "Vitamin B12",
+   "test": "vitamin_b12",
+   "url": "uchicagomedlabs.testcatalog.org/show/B12-1",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Logan Health",
+   "name": "VITAMIN B12",
+   "test": "vitamin_b12",
+   "url": "logan.testcatalog.org/show/VITB12-1",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Munson Healthcare",
+   "name": "Vitamin B12 Level",
+   "test": "vitamin_b12",
+   "url": "mhc.testcatalog.org/show/B12-1",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "UVMH Porter Medical Center",
+   "name": "VITAMIN B12",
+   "test": "vitamin_b12",
+   "url": "porterlab.testcatalog.org/show/VB12",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Network Reference Lab",
+   "name": "Vitamin B12 Assay (Cyanocobalamin), Plasma or Serum",
+   "test": "vitamin_b12",
+   "url": "nrl.testcatalog.org/show/Vitamin-B12-Level-1",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Essentia Health",
+   "name": "Vitamin B12, Serum",
+   "test": "vitamin_b12",
+   "url": "essentiahealth.testcatalog.org/show/LAB106",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Ridgeview Laboratory",
+   "name": "Vitamin B12 Assay, Serum and Plasma",
+   "test": "vitamin_b12",
+   "url": "ridgeviewmedical.testcatalog.org/show/LAB106-1",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Meadville Medical Center",
+   "name": "Vitamin B12, Serum",
+   "test": "vitamin_b12",
+   "url": "mmchs.org test-menu-index/vitamin-b12-serum",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "WMCG Laboratory",
+   "name": "Vitamin B12",
+   "test": "vitamin_b12",
+   "url": "augustahealth.testcatalog.org/show/B12",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Labcorp",
+   "name": "Creatinine",
+   "test": "creatinine",
+   "url": "labcorp.com/tests/001370",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "ARUP Laboratories",
+   "name": "Creatinine, Serum or Plasma",
+   "test": "creatinine",
+   "url": "ltd.aruplab.com/Tests/Pub/0020025",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Redcliffe Labs",
+   "name": "Serum Creatinine Test",
+   "test": "creatinine",
+   "url": "redcliffelabs.com/myhealth/blood-test/",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Healthians",
+   "name": "Creatinine Serum Test",
+   "test": "creatinine",
+   "url": "healthians.com/blog/creatinine-serum-test",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Apollo Diagnostics",
+   "name": "CREATININE, SERUM",
+   "test": "creatinine",
+   "url": "apollodiagnostics.in/test-details/",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Vijaya Diagnostic",
+   "name": "CREATININE",
+   "test": "creatinine",
+   "url": "vijayadiagnostic.com/tests/biochemistry1/creatinine",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Pathkind Labs",
+   "name": "Fasting Plasma Glucose",
+   "test": "glucose_fasting",
+   "url": "pathkindlabs.com/diagnostic/fasting-plasma-glucose",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Metropolis Healthcare",
+   "name": "FBS Test (Fasting Blood Sugar)",
+   "test": "glucose_fasting",
+   "url": "metropolisindia.com/parameter/blood-sugar-fasting-test",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Dr Lal PathLabs",
+   "name": "Blood Sugar/Glucose Fasting Test",
+   "test": "glucose_fasting",
+   "url": "lalpathlabs.com/pathology-test/glucose-fasting",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Max Lab",
+   "name": "FBS Test - Fasting Blood Sugar Test",
+   "test": "glucose_fasting",
+   "url": "maxlab.co.in/lab-tests/fasting-blood-sugar-fbs-test",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "ARUP Laboratories",
+   "name": "LDL Cholesterol, Direct",
+   "test": "ldl_cholesterol",
+   "url": "ltd.aruplab.com/Tests/Pub/0020257",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Mayo Clinic Laboratories",
+   "name": "LDL Cholesterol, Direct",
+   "test": "ldl_cholesterol",
+   "url": "mayocliniclabs.com/test-catalog/overview/75160",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Mayo Clinic Laboratories",
+   "name": "Low-Density Lipoprotein (LDL) Cholesterol, Beta-Quantification, Serum",
+   "test": "ldl_cholesterol",
+   "url": "mayocliniclabs.com/test-catalog/overview/606898",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Mayo Clinic Laboratories",
+   "name": "Cholesterol, High-Density Lipoprotein (HDL), Serum",
+   "test": "hdl_cholesterol",
+   "url": "mayocliniclabs.com/test-catalog/overview/8429",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Corewell Health",
+   "name": "High Density Lipid (HDL) Cholesterol",
+   "test": "hdl_cholesterol",
+   "url": "corewellhealth.testcatalog.org/show/LAB101-1",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "University of Washington",
+   "name": "HDL Cholesterol",
+   "test": "hdl_cholesterol",
+   "url": "testguide.labmed.uw.edu/view/HDL",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "North Country Hospital",
+   "name": "HDL Cholesterol",
+   "test": "hdl_cholesterol",
+   "url": "nchlab.testcatalog.org/show/HDL",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Cleveland Clinic Laboratories",
+   "name": "HDL Cholesterol",
+   "test": "hdl_cholesterol",
+   "url": "clevelandcliniclabs.com/test/hdl-cholesterol/",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Sky Lakes Medical Center",
+   "name": "High-Density Lipoprotein (HDL Cholesterol)",
+   "test": "hdl_cholesterol",
+   "url": "skylakeslaboratory.testcatalog.org/show/HDL",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Missouri Baptist Medical Center",
+   "name": "HDL Cholesterol",
+   "test": "hdl_cholesterol",
+   "url": "mbmc.testcatalog.org/show/00080-1",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "St. Francis Medical Center",
+   "name": "Cholesterol, HDL",
+   "test": "hdl_cholesterol",
+   "url": "stfranlab.testcatalog.org/show/0294",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Hunterdon Medical Center",
+   "name": "High Density Lipoprotein (HDL) Cholesterol, Direct",
+   "test": "hdl_cholesterol",
+   "url": "hmc.testcatalog.org/show/HDL",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Mayo Clinic Laboratories",
+   "name": "Triglycerides, Serum",
+   "test": "triglycerides",
+   "url": "mayocliniclabs.com/test-catalog/overview/616665",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Quest Diagnostics",
+   "name": "Cholesterol, Total",
+   "test": "cholesterol_total",
+   "url": "testdirectory.questdiagnostics.com/test/test-detail/334",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Mayo Clinic Laboratories",
+   "name": "Hemoglobin, Blood",
+   "test": "hemoglobin",
+   "url": "mayocliniclabs.com/test-catalog/overview/801417",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Quest Diagnostics",
+   "name": "Hemoglobin",
+   "test": "hemoglobin",
+   "url": "testdirectory.questdiagnostics.com/test/test-detail/510",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Labcorp",
+   "name": "Hemoglobin (Hb)",
+   "test": "hemoglobin",
+   "url": "labcorp.com/tests/005041",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Pathkind Labs",
+   "name": "Haemoglobin (Hb)",
+   "test": "hemoglobin",
+   "url": "pathkindlabs.com/tests/haemoglobin-hb/",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Mayo Clinic Laboratories",
+   "name": "1,25-Dihydroxyvitamin D, Serum",
+   "test": null,
+   "url": "mayocliniclabs.com/test-catalog/overview/8822",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Mayo Clinic Laboratories",
+   "name": "Creatinine Clearance, Serum and 24-Hour Urine",
+   "test": null,
+   "url": "mayocliniclabs.com/test-catalog/overview/615813",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "ARUP Laboratories",
+   "name": "Creatine, Serum or Plasma",
+   "test": null,
+   "url": "ltd.aruplab.com/Tests/Pub/2002340",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Labcorp",
+   "name": "Hemoglobin (Hb) A1c With eAG",
+   "test": null,
+   "url": "labcorp.com/tests/102525",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Max Lab",
+   "name": "Glucose Fasting And 2 Hrs Ppfluoride Plasma",
+   "test": null,
+   "url": "maxlab.co.in/lab-tests/glucose-fasting-and-2-hrs-ppfluoride-plasma",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Pathkind Labs",
+   "name": "FBS & Ppbs",
+   "test": null,
+   "url": "pathkindlabs.com/packages/fbs-ppbs/",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Aster Labs",
+   "name": "Fasting and Post Prandial Blood Sugar Test",
+   "test": null,
+   "url": "asterlabs.in/tests/",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Dr Lal PathLabs",
+   "name": "Glucose fasting (f) and post prandial (pp)",
+   "test": null,
+   "url": "lalpathlabs.com/test/pathology/glucose-fasting-pp/patna",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Labcorp",
+   "name": "Hemoglobin (Hb) A2, Quantitative",
+   "test": null,
+   "url": "labcorp.com/tests/121060",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Mayo Clinic Laboratories",
+   "name": "Hemoglobin Electrophoresis Evaluation, Blood",
+   "test": null,
+   "url": "mayocliniclabs.com/test-catalog/overview/608083",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Quest Diagnostics",
+   "name": "Hemoglobinopathy Evaluation",
+   "test": null,
+   "url": "testdirectory.questdiagnostics.com/test/test-detail/35489",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Mayo Clinic Laboratories",
+   "name": "Lipid Panel, Serum",
+   "test": null,
+   "url": "mayocliniclabs.com/test-catalog/overview/616696",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Quest Diagnostics",
+   "name": "Lipid Panel with Reflex to Direct LDL",
+   "test": null,
+   "url": "testdirectory.questdiagnostics.com/test/test-detail/14852",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Quest Diagnostics",
+   "name": "Lipid Panel with Ratios",
+   "test": null,
+   "url": "testdirectory.questdiagnostics.com/test/test-detail/19543",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Pathkind Labs",
+   "name": "Lipid Profile",
+   "test": null,
+   "url": "pathkindlabs.com/tests/lipid-profile/",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Redcliffe Labs",
+   "name": "SGPT & SGOT Test",
+   "test": null,
+   "url": "redcliffelabs.com/myhealth/liver-test/",
+   "taken_from": "title"
+  },
+  {
+   "laboratory": "Max Lab",
+   "name": "GGTP (Gamma GT), Serum",
+   "test": null,
+   "url": "maxlab.co.in/lab-test/profile/patiala/ggtp-gamma-gt-serum",
+   "taken_from": "title"
+  }
+ ],
+ "sha256": "cce5746541115a5034c594f7d022190453b69943ed089cb0a56d33337b5489dd",
+ "laboratories": 47
+}

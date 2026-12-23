@@ -32,7 +32,7 @@
     "/cumm": ["/cumm", "cells/cumm", "/ul", "cells/ul"]
   },
   "word_groups": {
-    "general": ["test", "tests", "level", "levels", "estimation", "quantitative", "quantitation", "concentration", "conc", "assay", "value", "measurement", "determination", "investigation", "by", "method", "and", "in", "of", "the", "with", "without", "automated", "analyser", "analyzer"],
+    "general": ["test", "tests", "level", "levels", "estimation", "quantitative", "quantitation", "concentration", "conc", "assay", "value", "measurement", "determination", "investigation", "by", "method", "and", "or", "in", "of", "the", "with", "without", "automated", "analyser", "analyzer"],
     "methods": ["hplc", "clia", "eclia", "ecl", "cmia", "elisa", "elfa", "fia", "ria", "ifcc", "ngsp", "dcct", "uv", "kinetic", "kinetics", "rate", "enzymatic", "enzymic", "colorimetric", "colourimetric", "photometric", "photometry", "spectrophotometry", "nephelometry", "turbidimetry", "turbidimetric", "immunoturbidimetry", "immunoturbidimetric", "immunoassay", "chemiluminescence", "chemiluminescent", "electrochemiluminescence", "lcms", "lc", "ms", "tandem", "mass", "spectrometry", "hexokinase", "god", "pod", "pap", "gpo", "chod", "cho", "trinder", "jaffe", "jaffes", "modified", "compensated", "idms", "traceable", "p5p", "pyridoxal", "phosphate", "cyanmeth", "cyanmethemoglobin", "sls", "slsh"],
     "serum": ["serum", "sr", "s", "plasma", "blood", "venous", "sst"],
     "whole_blood": ["blood", "whole", "edta", "wb", "venous"]
@@ -44,7 +44,7 @@
       "aliases": ["HbA1c", "Hb A1c", "HbA1C", "A1C", "Glycated Hemoglobin", "Glycated Haemoglobin",
                   "Glycosylated Hemoglobin", "Glycosylated Haemoglobin", "Hemoglobin A1c", "Haemoglobin A1c",
                   "Glycated Hb", "Glycosylated Hb", "HbA1c Glycated"],
-      "word_groups": ["general", "methods", "whole_blood"], "words": [], "also": ["GHb", "Glycohemoglobin", "Glyco Hemoglobin", "Glyco Hb", "Glycated", "Glycosylated", "Glycosylated Hb"],
+      "word_groups": ["general", "methods", "whole_blood"], "words": [], "also": ["Hb", "GHb", "Glycohemoglobin", "Glyco Hemoglobin", "Glyco Hb", "Glycated", "Glycosylated", "Glycosylated Hb"],
       "loinc": "4548-4",
       "loinc_display": "Hemoglobin A1c/Hemoglobin.total in Blood",
       "canonical_unit": "%",
@@ -87,7 +87,7 @@
       "aliases": ["LDL Cholesterol", "LDL-Cholesterol", "LDL-C", "LDL", "Low Density Lipoprotein",
                   "Low Density Lipoprotein Cholesterol", "Cholesterol LDL", "LDL Cholesterol Direct",
                   "LDL Cholesterol (Calculated)", "Direct LDL"],
-      "word_groups": ["general", "methods", "serum"], "words": ["direct", "calculated", "calc", "homogeneous"],
+      "word_groups": ["general", "methods", "serum"], "words": ["direct", "calculated", "calc", "homogeneous", "beta", "quantification", "friedewald", "martin", "hopkins", "sampson"],
       "loinc": null,
       "loinc_note": "LOINC depends on the method: direct assay (18262-6) or calculated (13457-7) in LOINC 2.83; 2089-1 carries no method. Left unmapped until the method is captured and a reviewer decides.",
       "canonical_unit": "mg/dL",
@@ -183,7 +183,7 @@
       "name": "TSH (thyroid stimulating hormone)",
       "aliases": ["TSH", "Thyroid Stimulating Hormone", "TSH (Ultrasensitive)", "Ultrasensitive TSH", "TSH Ultrasensitive",
                   "Thyrotropin", "TSH 3rd Generation", "Serum TSH"],
-      "word_groups": ["general", "methods", "serum"], "words": ["ultrasensitive", "ultra", "sensitive", "high", "sensitivity", "hs", "us", "u", "3rd", "third", "4th", "fourth", "generation", "gen", "human"], "also": ["Thyrotropin"],
+      "word_groups": ["general", "methods", "serum"], "words": ["ultrasensitive", "ultra", "hypersensitive", "hyper", "supersensitive", "super", "3g", "4g", "sensitive", "high", "sensitivity", "hs", "us", "u", "3rd", "third", "4th", "fourth", "generation", "gen", "human"], "also": ["Thyrotropin"],
       "loinc": "3016-3",
       "loinc_display": "Thyrotropin [Units/volume] in Serum or Plasma",
       "canonical_unit": "µIU/mL",

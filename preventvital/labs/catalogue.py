@@ -43,12 +43,12 @@ def ocr_key(text: str) -> str:
 
 _WORD_RULES = [(re.compile(p, re.I), r) for p, r in (
     (r"[µμ]", "u"), (r"haemo", "hemo"), (r"hydroxy\s*vitamin", "hydroxy vitamin"),
-    (r"\bd2\s*(?:\+|&|and|plus)\s*d3\b|\bd3\s*(?:\+|&|and|plus)\s*d2\b", " total "),   # the sum is the total
+    (r"\bd2\s*(?:\+|&|and|plus)\s*d3\b|\bd3\s*(?:\+|&|and|plus)\s*d2\b", " d total "),   # the sum is the total
     (r"(?<![\d,.])25\s*[-(]*\s*(?:oh|hydroxy)\b", " 25 oh "), (r"\bhydroxy\b", " oh "),
     (r"\b25 oh\s*[)\-]*\s*d\b", " 25 oh vitamin d "),
     (r"\bb\s*-?\s*12\b", " b12 "), (r"\bhb\s*-?\s*a\s*1\s*-?\s*c\b", " hba1c "), (r"\ba\s*1\s*-?\s*c\b", " a1c "),
     (r"\b(hdl|ldl)\s*-\s*c\b|\bc\s*-\s*(hdl|ldl)\b", r" \1\2 cholesterol "), (r"\bp\s*-?\s*5\s*'?\s*-?\s*p\b", " p5p "),
-    (r"\bamino\s*-?\s*transferase\b", "aminotransferase"), (r"\btrans\s*-?\s*aminase\b", "transaminase"))]
+    (r"\bamino\s*-?\s*trans\s*-?\s*ferase\b", "aminotransferase"), (r"\btrans\s*-?\s*aminase\b", "transaminase"))]
 _WORD_SYNONYMS = {"chol": "cholesterol", "vit": "vitamin", "creat": "creatinine", "triglyceride": "triglycerides",
                   "jaffes": "jaffe"}
 
