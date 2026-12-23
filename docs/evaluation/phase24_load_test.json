@@ -1,0 +1,194 @@
+{
+ "measured_on": "2026-12-23",
+ "synthetic_only": true,
+ "independent": false,
+ "machine": {
+  "cpus": 4,
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39"
+ },
+ "setup": "gunicorn 1 worker x 4 threads, PostgreSQL 16 and all lab workers on the same machine; mix of 2 text PDFs, 1 scanned PDF and 1 PNG per 4 reports",
+ "throughput": [
+  {
+   "workers": 1,
+   "concurrent_users": 8,
+   "reports": 16,
+   "upload_status": [
+    202
+   ],
+   "upload_request": {
+    "n": 16,
+    "median_s": 0.115,
+    "p95_s": 0.188,
+    "max_s": 0.19
+   },
+   "upload_to_result": {
+    "n": 16,
+    "median_s": 4.811,
+    "p95_s": 8.014,
+    "max_s": 9.11
+   },
+   "reading_time": {
+    "n": 16,
+    "median_s": 1.026,
+    "p95_s": 1.107,
+    "max_s": 1.23
+   },
+   "job_states": {
+    "succeeded": 16
+   },
+   "reports_per_minute": 99.4,
+   "web_response_during_load": {
+    "n": 94,
+    "median_s": 0.003,
+    "p95_s": 0.005,
+    "max_s": 0.053
+   }
+  },
+  {
+   "workers": 2,
+   "concurrent_users": 8,
+   "reports": 24,
+   "upload_status": [
+    202
+   ],
+   "upload_request": {
+    "n": 24,
+    "median_s": 0.099,
+    "p95_s": 0.167,
+    "max_s": 0.168
+   },
+   "upload_to_result": {
+    "n": 24,
+    "median_s": 4.307,
+    "p95_s": 7.988,
+    "max_s": 8.041
+   },
+   "reading_time": {
+    "n": 24,
+    "median_s": 1.166,
+    "p95_s": 1.456,
+    "max_s": 1.488
+   },
+   "job_states": {
+    "succeeded": 24
+   },
+   "reports_per_minute": 168.5,
+   "web_response_during_load": {
+    "n": 82,
+    "median_s": 0.003,
+    "p95_s": 0.007,
+    "max_s": 0.102
+   }
+  },
+  {
+   "workers": 3,
+   "concurrent_users": 12,
+   "reports": 36,
+   "upload_status": [
+    202
+   ],
+   "upload_request": {
+    "n": 36,
+    "median_s": 0.17,
+    "p95_s": 0.225,
+    "max_s": 0.28
+   },
+   "upload_to_result": {
+    "n": 36,
+    "median_s": 3.528,
+    "p95_s": 6.308,
+    "max_s": 7.117
+   },
+   "reading_time": {
+    "n": 36,
+    "median_s": 1.055,
+    "p95_s": 1.255,
+    "max_s": 1.421
+   },
+   "job_states": {
+    "succeeded": 36
+   },
+   "reports_per_minute": 266.8,
+   "web_response_during_load": {
+    "n": 75,
+    "median_s": 0.003,
+    "p95_s": 0.009,
+    "max_s": 0.124
+   }
+  }
+ ],
+ "per_person_limit": {
+  "upload_status": [
+   202,
+   202,
+   202,
+   429
+  ],
+  "cancel": 200,
+  "retry": 202
+ },
+ "malformed_files": {
+  "empty.pdf": {
+   "status": 400,
+   "code": "empty_file",
+   "seconds": 0.016
+  },
+  "text_named_pdf.pdf": {
+   "status": 415,
+   "code": "unsupported_type",
+   "seconds": 0.019
+  },
+  "cut.pdf": {
+   "status": 202,
+   "code": null,
+   "seconds": 0.024
+  },
+  "header_only.pdf": {
+   "status": 400,
+   "code": "corrupt_file",
+   "seconds": 0.013
+  },
+  "cut.png": {
+   "status": 400,
+   "code": "corrupt_file",
+   "seconds": 0.015
+  },
+  "random.png": {
+   "status": 400,
+   "code": "corrupt_file",
+   "seconds": 0.012
+  },
+  "zip.pdf": {
+   "status": 415,
+   "code": "unsupported_type",
+   "seconds": 0.009
+  },
+  "deep_nesting.pdf": {
+   "status": 400,
+   "code": "corrupt_file",
+   "seconds": 0.015
+  }
+ },
+ "killed_worker": {
+  "new_worker_after_s": 1.25,
+  "jobs_interrupted": 1,
+  "job_states": {
+   "failed:worker_lost": 1,
+   "succeeded": 1
+  },
+  "note": "The lease (300 s) was expired by hand. Without that, the report waits up to 300 s."
+ },
+ "overall_limit_5": {
+  "upload_status": [
+   202,
+   202,
+   202,
+   202,
+   202,
+   503,
+   503,
+   503
+  ]
+ }
+}

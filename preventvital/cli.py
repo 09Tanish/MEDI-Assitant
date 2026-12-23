@@ -216,34 +216,14 @@ def rotate_encryption_cmd():
 
 
 @group.command("maintenance")
-@click.option("--every", type=int, default=0, help="Repeat every N seconds (0 = once).")
-def maintenance_cmd(every):
+def maintenance_cmd():
     """Phase 24: due deletions, retention, erasures after a restore, audit seal, and a security status check."""
-    import signal
-    import time
-
     from .core import maintenance
-    stop = {"flag": False}
-    signal.signal(signal.SIGTERM, lambda *_: stop.update(flag=True))
-    while True:
-        try:
-            out = maintenance.run()
-            click.echo("Maintenance: " + ", ".join(f"{k}={v}" for k, v in out["counts"].items()))
-            for a in out["alerts"]:
-                click.echo(f"ALERT {a['severity']} {a['code']}: {a['message']}")
-            failed = bool(out["failed"])
-        except Exception as exc:  # noqa: BLE001 - keep the schedule alive; the type is enough to investigate
-            if not every:
-                raise
-            log.error("maintenance failed: %s", type(exc).__name__)
-            failed = True
-        if not every:
-            raise SystemExit(1 if failed else 0)
-        end = time.monotonic() + every
-        while time.monotonic() < end and not stop["flag"]:
-            time.sleep(0.5)
-        if stop["flag"]:
-            return
+    out = maintenance.run()
+    click.echo("Maintenance: " + ", ".join(f"{k}={v}" for k, v in out["counts"].items()))
+    for a in out["alerts"]:
+        click.echo(f"ALERT {a['severity']} {a['code']}: {a['message']}")
+    raise SystemExit(1 if out["failed"] else 0)
 
 
 @group.command("security-status")
@@ -277,9 +257,9 @@ def process_lab_reports_cmd(limit):
 @click.option("--max-jobs", type=int, default=None, help="Stop after this many jobs (default: run until stopped).")
 @click.option("--idle-exit", is_flag=True, help="Exit when the queue is empty (batch and test use).")
 @click.option("--poll-seconds", type=float, default=2.0, show_default=True)
-@click.option("--supervise", is_flag=True, help="Run in a child process and restart it after a crash or hang.")
-@click.option("--supervised-child", is_flag=True, hidden=True)
-def lab_worker_cmd(max_jobs, idle_exit, poll_seconds, supervise, supervised_child):
+@click.option("--hard-deadline", is_flag=True,
+              help="Let the system end this process when a document hangs. Run it under deploy/supervise.py.")
+def lab_worker_cmd(max_jobs, idle_exit, poll_seconds, hard_deadline):
     """Phase 21B: run queued lab extractions, one at a time, until SIGTERM/SIGINT (deploy/entrypoint.sh worker)."""
     import signal
 
@@ -292,13 +272,7 @@ def lab_worker_cmd(max_jobs, idle_exit, poll_seconds, supervise, supervised_chil
 
     signal.signal(signal.SIGTERM, _stop)
     signal.signal(signal.SIGINT, _stop)
-    if supervise:
-        import sys
-        command = [sys.executable, "-m", "flask", "--app", "app", "preventvital", "lab-worker", "--supervised-child",
-                   "--poll-seconds", str(poll_seconds)]
-        jobs.supervise(command, should_stop=lambda: stop["flag"])
-        return
-    if supervised_child:
+    if hard_deadline:
         cfg = dict(cfg, LAB_WORKER_HARD_KILL=True)
     if jobs.set_memory_limit(int(cfg.get("LAB_WORKER_MEMORY_MB") or 0)):
         click.echo(f"Worker address space limited to {cfg['LAB_WORKER_MEMORY_MB']} MB.")

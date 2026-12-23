@@ -74,6 +74,10 @@ def status(s, ext, *, hours: int = 24, verify_audit: bool = True) -> dict:
     if last is None or now - last > MAINTENANCE_OVERDUE:
         alert("warning", "maintenance_overdue", "Maintenance has not run in the last day.")
 
+    from ..knowledge import retraction_schedule
+    if retraction_schedule.status()["overdue"]:
+        alert("warning", "retraction_check_overdue", "Medical sources were not checked for retractions recently.")
+
     unlinked = None
     if ext.cfg.get("LAB_STORAGE_DIR"):
         known = set(s.scalars(select(LabReport.storage_key).where(LabReport.storage_key.is_not(None))))

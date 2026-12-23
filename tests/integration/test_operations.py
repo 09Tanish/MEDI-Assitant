@@ -367,3 +367,34 @@ def test_readiness_reports_unreadable_storage_by_code_only(app, api, monkeypatch
     assert r.status_code == 503 and r.get_json()["checks"]["report_storage"] == {
         "status": "error", "code": "storage_unreadable"}
     assert "/secret/path" not in r.get_data(as_text=True)
+
+
+def test_an_erased_account_stays_erased_after_restoring_an_older_backup(app, api, tmp_path, backup_key, monkeypatch):
+    """Phase 24: the backup still holds the account; the ledger beside the report files lets maintenance erase it."""
+    from app import create_app
+    from preventvital.core import maintenance
+    from preventvital.core.db import independent_session
+    from preventvital.models import User
+    from preventvital.privacy.erasure import LEDGER_NAME
+    from tests.foundation.conftest import PASSWORD
+
+    uid = consented(api)["id"]
+    confirm_report(api)
+    ext = app.extensions["preventvital"]
+    bundle = backup.create_backup(ext.cfg["DATABASE_URL"], str(_store_dir(app)), str(tmp_path / "b"))
+    r = api.post("/api/v1/me/deletion-requests", {"password": PASSWORD, "confirm": "DELETE MY ACCOUNT"})
+    assert r.status_code in (200, 201, 202)
+    ledger = _store_dir(app) / LEDGER_NAME
+    assert uid in ledger.read_text() and "@" not in ledger.read_text()
+
+    url, files = f"sqlite:///{tmp_path / 'restored.db'}", tmp_path / "restored-files"
+    assert backup.restore_backup(str(bundle), url, str(files), erasure_ledger=str(ledger))["status"] == "ok"
+    restored = create_app(db_path=str(tmp_path / "r.db"), env="testing",
+                          overrides={"DATABASE_URL": url, "LAB_STORAGE_DIR": str(files)})
+    with restored.app_context():
+        with independent_session() as s:
+            assert s.get(User, uid).status == "active"                 # the backup brought the account back
+        assert maintenance.run()["counts"]["erased_again_after_restore"] == 1
+        with independent_session() as s:
+            assert s.get(User, uid).status == "deleted" and s.query(LabReport).count() == 0
+    assert [p.name for p in files.iterdir() if len(p.name) == 32] == []

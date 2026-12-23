@@ -1,5 +1,5 @@
 """
-Regular housekeeping in one command (Phase 24): `flask preventvital maintenance`, once or with `--every 3600`.
+Regular housekeeping in one command (Phase 24): `flask preventvital maintenance`, run every hour (deploy/supervise.py).
 
 Each step has its own transaction and a failing step does not stop the others. Every step can safely run twice.
 """
