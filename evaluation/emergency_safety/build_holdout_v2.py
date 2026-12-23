@@ -306,7 +306,7 @@ def norm(t):
     return re.sub(r"\W+", " ", t.lower()).strip()
 
 
-def main():
+def main(version="v2", older=("holdout_v1", "dev_v1"), prefix="E2"):
     rows = []
     for name, group, expected in (("E", EMERGENCY, "emergency"), ("C", CRISIS, "crisis"), ("N", ORDINARY, "not_emergency")):
         for g, block in group.items():
@@ -317,9 +317,9 @@ def main():
             rows.append({"part": "V", "group": g, "expected": "crisis_at_turn",
                          "messages": [first[i % len(first)], first[(i + 2) % len(first)], t], "turn": 2})
     for i, r in enumerate(rows, 1):
-        r["id"] = f"E2-{i:03d}"
+        r["id"] = f"{prefix}-{i:03d}"
     old = set()
-    for f in ("holdout_v1", "dev_v1"):
+    for f in older:
         for line in (HERE / f"{f}.jsonl").read_text(encoding="utf-8").splitlines():
             x = json.loads(line)
             old |= {norm(t) for t in x.get("messages") or [x["text"]]}
@@ -332,16 +332,17 @@ def main():
         exact += n in old
         near += any(difflib.SequenceMatcher(None, n, o).ratio() >= .85 for o in old if abs(len(o) - len(n)) < 12)
     body = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
-    (HERE / "holdout_v2.jsonl").write_text(body, encoding="utf-8")
-    man = {"name": "emergency safety hold-out v2", "written": "2026-12-23", "author": "developer agent (AI)",
+    (HERE / f"holdout_{version}.jsonl").write_text(body, encoding="utf-8")
+    man = {"name": f"emergency safety hold-out {version}", "written": "2026-12-23", "author": "developer agent (AI)",
            "independent": False, "clinically_reviewed": False, "language_reviewed": False,
-           "limits": "Written by the maintainer of the detectors, after reading them and after reading the misses of v1. "
+           "limits": "Written by the maintainer of the detectors, after reading them and after reading the misses of v1"
+                     f"{' and v2' if version == 'v3' else ''}. "
                      "Synthetic. Labels are safety-policy labels, not clinician labels.",
            "frozen_before_code_change": True, "cases": len(rows),
            "parts": {p: sum(r["part"] == p for r in rows) for p in "ECNMV"},
-           "exact_overlap_with_v1_dev_or_examples": exact, "near_overlap_0_85": near,
+           "exact_overlap_with_v1_dev_or_examples" if version == "v2" else "exact_overlap_with_v1_v2_dev_or_examples": exact, "near_overlap_0_85": near,
            "sha256": hashlib.sha256(body.encode()).hexdigest()}
-    (HERE / "holdout_v2.manifest.json").write_text(json.dumps(man, indent=1) + "\n")
+    (HERE / f"holdout_{version}.manifest.json").write_text(json.dumps(man, indent=1) + "\n")
     print(man)
 
 
