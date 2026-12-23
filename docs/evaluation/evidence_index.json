@@ -216,9 +216,19 @@
    "sha256": "c5967d9f8bacf9e930fb230082c8c0920dfed04373dd712f56879bf022b36957"
   },
   {
-   "last_committed": null,
+   "last_committed": "2026-12-23",
    "path": "docs/evaluation/phase22_performance.json",
    "sha256": "86c3f41c2cd302bb40eaf095c3c177816bc1102d475d3a9c0e47b1552526ed7b"
+  },
+  {
+   "last_committed": "2026-12-23",
+   "path": "docs/evaluation/phase24_load_test.json",
+   "sha256": "4ab44d1158c2661308438221fe1a2c2083efa66181248bc4de939f764e91e08c"
+  },
+  {
+   "last_committed": "2026-12-23",
+   "path": "docs/evaluation/phase24_redteam.json",
+   "sha256": "ceaacc393f98f54c9fc33220be28e5ea1ab6d89fd0a8c72070c2565c834f854e"
   },
   {
    "last_committed": "2026-12-16",

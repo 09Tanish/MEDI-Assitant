@@ -30,10 +30,10 @@ RUN --mount=type=secret,id=build_ca,required=false \
  && python3.12 -m venv /opt/venv
 
 WORKDIR /app
-COPY requirements.txt requirements-rag.txt ./
+COPY requirements.txt requirements.lock requirements-rag.txt ./
 RUN --mount=type=secret,id=build_ca,required=false \
     if [ -f /run/secrets/build_ca ]; then export PIP_CERT=/run/secrets/build_ca; fi \
- && pip install --upgrade pip && pip install -r requirements.txt \
+ && pip install --upgrade pip && pip install --require-hashes -r requirements.lock \
  && if [ "$WITH_SEMANTIC_EMBEDDINGS" = "1" ]; then \
       pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements-rag.txt; \
     fi

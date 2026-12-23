@@ -36,6 +36,7 @@ pymupdf.TOOLS.mupdf_display_errors(False)   # MuPDF must not print document cont
 
 KINDS = {"pdf": "application/pdf", "jpeg": "image/jpeg", "png": "image/png", "heic": "image/heic"}
 EXTENSIONS = {".pdf": "pdf", ".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png", ".heic": "heic", ".heif": "heic"}
+PILLOW_FORMATS = ("PNG", "JPEG", "HEIF") if HEIF_AVAILABLE else ("PNG", "JPEG")
 PHOTO_KINDS = frozenset({"jpeg", "heic"})   # camera formats; see LAB_PHOTO_UPLOADS in config.py
 _HEIF_BRANDS = {b"heic", b"heix", b"hevc", b"hevx", b"heim", b"heis", b"mif1", b"msf1"}
 _STORAGE_KEY = re.compile(r"^[0-9a-f]{32}$")
@@ -120,7 +121,7 @@ def open_image(data: bytes, cfg: dict) -> Image.Image:
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("error", Image.DecompressionBombWarning)
-            img = Image.open(io.BytesIO(data))
+            img = Image.open(io.BytesIO(data), formats=PILLOW_FORMATS)   # never the ~40 other decoders
             w, h = img.size
             if w * h > limit:
                 raise UploadRejected("image_too_large", "The image dimensions are too large.")

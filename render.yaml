@@ -17,7 +17,9 @@ services:
   - type: web
     name: preventvital
     runtime: docker
-    plan: starter             # paid: required for a persistent disk
+    # Paid: required for a persistent disk. Web server and report worker together use about 400 MB at rest and more
+    # while reading a scan (Phase 24, measured locally), so the 512 MB plan is too small.
+    plan: standard
     dockerfilePath: ./Dockerfile
     numInstances: 1           # one instance: the disk attaches to one instance; rate limits are in-process
     healthCheckPath: /api/ready   # 503 until migrations, encryption keys and report storage are all usable
@@ -52,5 +54,11 @@ services:
         sync: false
       - key: PREVENTVITAL_ILLUSTRATION_POLICY
         value: "off"          # unreviewed illustrations are research/demo material; enable only for such a deployment
+      # Uploads are queued in production. The disk attaches to one instance only, so the report worker and the
+      # hourly maintenance run inside this service (deploy/entrypoint.sh, Phase 24).
+      - key: PREVENTVITAL_EMBEDDED_WORKER
+        value: "1"
+      - key: PREVENTVITAL_AUDIT_KEY
+        sync: false           # seals the audit log; keep a copy away from the database (Phase 24)
       - key: GUNICORN_TIMEOUT
         value: "120"

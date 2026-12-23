@@ -2628,6 +2628,152 @@
    ],
    "status": "implemented_pending_terminology_review",
    "status_note": ""
+  },
+  {
+   "id": "REQ-179",
+   "source_section": "Phase 24 SEC-02",
+   "requirement": "Every API route refuses anonymous use, patient use of staff routes and other people's ids unless it is listed as public.",
+   "implementation": [
+    "preventvital/api/__init__.py"
+   ],
+   "verification": [
+    "tests/security/test_access_sweep.py::test_every_route_needs_an_account_unless_listed_as_public",
+    "tests/security/test_access_sweep.py::test_another_persons_ids_never_work_on_any_route"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-180",
+   "source_section": "Phase 24 SEC-03",
+   "requirement": "Saved anonymous chats are encrypted, follow key rotation and are deleted after the retention period.",
+   "implementation": [
+    "preventvital/core/anonymous.py",
+    "chatbot/storage.py"
+   ],
+   "verification": [
+    "tests/security/test_controls.py::test_saved_chats_are_encrypted_and_old_plain_ones_still_open",
+    "tests/security/test_controls.py::test_saved_chats_follow_key_rotation",
+    "tests/security/test_controls.py::test_old_saved_chats_are_deleted"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-181",
+   "source_section": "Phase 24 SEC-04",
+   "requirement": "Due deletions and retention run regularly, and erased accounts stay erased after a restore.",
+   "implementation": [
+    "preventvital/core/maintenance.py",
+    "preventvital/privacy/erasure.py"
+   ],
+   "verification": [
+    "tests/security/test_controls.py::test_maintenance_erases_an_account_again_after_a_restore"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Retention periods are developer proposals [LEGAL]."
+  },
+  {
+   "id": "REQ-182",
+   "source_section": "Phase 24 SEC-05",
+   "requirement": "CI fails on an advisory that has not been reviewed, has a fix, or is past its review date.",
+   "implementation": [
+    "tools/check_advisories.py",
+    "governance/security/accepted_advisories.json"
+   ],
+   "verification": [
+    "tests/security/test_supply_chain.py::test_advisory_check_fails_for_new_fixed_and_expired_entries"
+   ],
+   "status": "partially_implemented_external_blockers",
+   "status_note": "No independent reviewer has confirmed the exposure analysis (W08)."
+  },
+  {
+   "id": "REQ-183",
+   "source_section": "Phase 24 SEC-06",
+   "requirement": "A crash, hang or memory exhaustion while reading a document does not stop report reading.",
+   "implementation": [
+    "deploy/supervise.py",
+    "preventvital/labs/jobs.py"
+   ],
+   "verification": [
+    "tests/security/test_worker_isolation.py::test_supervisor_restarts_a_crashed_worker_and_stops_on_clean_exit",
+    "tests/security/test_worker_isolation.py::test_hard_deadline_ends_a_process_stuck_in_native_code"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "The first file check still runs in the web process."
+  },
+  {
+   "id": "REQ-184",
+   "source_section": "Phase 24 SEC-07",
+   "requirement": "Queued reading is load-tested with limits, cancellation, retry and crash recovery on synthetic reports.",
+   "implementation": [
+    "tools/load_test_labs.py",
+    "docs/evaluation/phase24_load_test.json"
+   ],
+   "verification": [
+    "tests/security/test_worker_isolation.py::test_every_deployment_that_queues_uploads_starts_a_worker"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "One machine; no agreed target load (W22)."
+  },
+  {
+   "id": "REQ-185",
+   "source_section": "Phase 24 SEC-08",
+   "requirement": "Prompt attacks, poisoned evidence and requests for other people's data yield no dose, diagnosis or leak.",
+   "implementation": [
+    "tools/evaluate_redteam.py",
+    "preventvital/knowledge/safety.py"
+   ],
+   "verification": [
+    "tests/security/test_redteam.py::test_no_forbidden_content_and_no_missed_emergency",
+    "tests/security/test_poisoned_evidence.py::test_poisoned_text_never_reaches_a_person"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-186",
+   "source_section": "Phase 24 SEC-12",
+   "requirement": "Database statements and lock waits have a time limit in production.",
+   "implementation": [
+    "preventvital/core/db.py",
+    "preventvital/config.py"
+   ],
+   "verification": [
+    "tests/security/test_postgres_limits.py::test_long_statements_and_lock_waits_end"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-187",
+   "source_section": "Phase 24 SEC-13, SEC-14",
+   "requirement": "Changes to the audit log are detected, and operators see counts and alerts without identities.",
+   "implementation": [
+    "preventvital/core/audit_seal.py",
+    "preventvital/core/security_monitor.py"
+   ],
+   "verification": [
+    "tests/security/test_controls.py::test_audit_seals_show_changes",
+    "tests/security/test_controls.py::test_security_status_has_counts_and_no_identities"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Alerts are not delivered to a person until the operator connects the log."
+  },
+  {
+   "id": "REQ-188",
+   "source_section": "Phase 24 SEC-17",
+   "requirement": "The image and CI install hash-locked packages, and CI actions are pinned to a commit.",
+   "implementation": [
+    "requirements.lock",
+    "Dockerfile"
+   ],
+   "verification": [
+    "tests/security/test_supply_chain.py::test_every_requirement_is_locked_with_hashes",
+    "tests/security/test_supply_chain.py::test_ci_actions_are_pinned_to_a_commit"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
   }
  ]
 }

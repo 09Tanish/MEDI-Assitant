@@ -300,8 +300,12 @@
     "HAZ-018"
    ],
    "status": "in_progress",
-   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: scheduler tick implemented (due check, lock, failure/overdue/quarantine alerts, quarantine verification); forced tick run 2026-12-20: 149 records, all three services succeeded, 0 retractions, 13 correction signals for review. No operator schedule is deployed or verified (Phase 24/25).",
-   "closure_evidence": []
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: scheduler tick implemented (due check, lock, failure/overdue/quarantine alerts, quarantine verification); forced tick run 2026-12-20: 149 records, all three services succeeded, 0 retractions, 13 correction signals for review. No operator schedule is deployed or verified (Phase 24/25). Phase 24 (2026-12-23): weekly GitHub workflow added (.github/workflows/scheduled-checks.yml) that fails, and so alerts, on a failed check or a new quarantine; the security monitor reports an overdue check. Scheduled workflows run only from the default branch, so no scheduled run has been seen. Stays open for operational verification.",
+   "closure_evidence": [],
+   "phase24_evidence": [
+    ".github/workflows/scheduled-checks.yml",
+    "preventvital/core/security_monitor.py"
+   ]
   },
   {
    "id": "W07",
@@ -374,9 +378,14 @@
     "HAZ-048",
     "HAZ-012"
    ],
-   "status": "open",
-   "status_note": "Assigned in V3.1. Interim control in place: Chroma server mode refused in production, embedded client only. Not deployed, so no external exposure yet. Phase 21 (2026-12-18): no new advisories from added packages (opencv-python-headless, numpy; optional rapidocr/onnxruntime) by pip-audit; PyMuPDF AGPL-3.0 obligation restated in docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md [LEGAL]. Status unchanged.",
-   "closure_evidence": []
+   "status": "in_progress",
+   "status_note": "Assigned in V3.1. Interim control in place: Chroma server mode refused in production, embedded client only. Not deployed, so no external exposure yet. Phase 21 (2026-12-18): no new advisories from added packages (opencv-python-headless, numpy; optional rapidocr/onnxruntime) by pip-audit; PyMuPDF AGPL-3.0 obligation restated in docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md [LEGAL]. Status unchanged. Phase 24 (2026-12-23): re-audited. ChromaDB and orjson still have no fixed release; Pillow CVE-2026-137940 is new and also unfixed. None is reachable by the developer's analysis. CI now fails on an unreviewed, fixed or expired advisory. Not closed: no independent security reviewer has accepted them.",
+   "closure_evidence": [],
+   "phase24_evidence": [
+    "docs/security/DEPENDENCY_ADVISORIES.md",
+    "governance/security/accepted_advisories.json",
+    "tools/check_advisories.py"
+   ]
   },
   {
    "id": "W09",
@@ -995,7 +1004,7 @@
     "HAZ-061"
    ],
    "status": "remediated_pending_verification",
-   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B (2026-12-22): bounded queued worker implemented; uploads return 202 without reading the document (p95 about 13 ms in tests). Load test at release volumes still outstanding.",
+   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B (2026-12-22): bounded queued worker implemented; uploads return 202 without reading the document (p95 about 13 ms in tests). Load test at release volumes still outstanding. Phase 24 (2026-12-23): load test on one machine: 76 of 76 synthetic reports read; upload to result p95 8.0 s (1 worker, 8 people) and 6.3 s (3 workers, 12 people); limits, cancellation, retry and kill -9 recovery work. The production blueprint had no worker and now has one. Not closed: no target concurrency is agreed and nothing was measured on release infrastructure.",
    "closure_evidence": [
     {
      "path": "preventvital/labs/jobs.py",
@@ -1021,6 +1030,11 @@
      "verified_by": null,
      "date": null
     }
+   ],
+   "phase24_evidence": [
+    "docs/evaluation/phase24_load_test.json",
+    "tools/load_test_labs.py",
+    "deploy/supervise.py"
    ]
   },
   {
@@ -1196,8 +1210,11 @@
     "HAZ-065"
    ],
    "status": "open",
-   "status_note": "Recorded 2026-12-22 during Phase 21B.",
-   "closure_evidence": []
+   "status_note": "Recorded 2026-12-22 during Phase 21B. Phase 24 (2026-12-23): not addressed. The engine stays optional and off, its weight licence is unconfirmed, and no image with models was built.",
+   "closure_evidence": [],
+   "phase24_evidence": [
+    "docs/architecture/PHASE24_SAFETY_SECURITY.md"
+   ]
   },
   {
    "id": "W27",

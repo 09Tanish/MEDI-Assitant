@@ -245,3 +245,16 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 91. LDL cholesterol results are not joined in a trend when the report does not print the test method. This is the Phase 20
     rule, now explained in words.
 92. Speed was measured on one development machine with one user. These are not production figures.
+
+### Phase 24 (2026-12-23)
+
+93. No independent security review or penetration test has been done. The OWASP tables are a self-assessment.
+94. Sign-in uses a password only, also for administrators.
+95. Nine advisories in ChromaDB, orjson and Pillow have no fixed release. They are judged not reachable, without independent
+    confirmation (W08).
+96. The weekly source and dependency checks run only after a merge to the default branch, so they have not been seen running (W06).
+97. The load test used one machine and synthetic reports. No target load has been agreed (W22).
+98. The red-team set has 36 prompts written by the developer. Emergency wording outside the known patterns can still be missed.
+99. Security alerts are written to the log. Nobody is notified until an operator connects them.
+100. The DPDP assessment is a list of gaps by the developer. There is no age check, grievance contact or breach contact.
+101. After a worker crash a report waits up to five minutes before the next attempt.

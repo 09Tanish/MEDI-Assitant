@@ -126,6 +126,19 @@ still use the old one; with both keys configured, everything stays readable.
 **Not tested:** restoring a production-sized database, restoring across PostgreSQL major versions, the hosting
 provider's own snapshots or point-in-time recovery, and the time a full recovery takes on real infrastructure.
 
+### Erased accounts after a restore (Phase 24)
+
+A backup still holds accounts that were erased after it was made. Their pseudonymous ids are kept in
+`<report storage>/.erased-accounts`, outside the database, and every backup contains that file.
+
+1. Give the newest ledger to the restore: `python tools/backup.py restore BUNDLE --database-url URL --storage-dir DIR
+   --erasure-ledger /path/to/.erased-accounts`.
+2. **Before letting people in**, run `flask --app app preventvital maintenance`. It erases those accounts again and prints the number.
+3. Copy the ledger to separate storage every day. If the disk is lost, the bundle holds only the erasures up to the backup.
+
+Test: `tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup`. Audit seals are
+part of the database: after a restore, compare the newest seal with the copy in the platform log.
+
 ## 6. Disaster scenarios
 
 | Scenario | Detection | Recovery |

@@ -17,8 +17,8 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 
 ## Progress
 
-* `open`: 8 of 28
-* `in_progress`: 16 of 28
+* `open`: 7 of 28
+* `in_progress`: 17 of 28
 * `remediated_pending_verification`: 4 of 28
 * `closed`: 0 of 28
 
@@ -33,7 +33,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 | W05 | Hindi and Telugu terminology remains inactive | medium | Phase 19; Phase 22 | Engineering lead (developer); Native-speaker clinical reviewers (Hindi, Telugu) | in_progress |
 | W06 | No automatic retraction scheduler | medium | Phase 24; Phase 25 | Engineering lead (developer); Operations owner | in_progress |
 | W07 | SNOMED CT licensing unverified | medium | Phase 20 | Licensing / legal reviewer; Engineering lead (developer) | in_progress |
-| W08 | ChromaDB and orjson dependency advisories | high | Phase 24 | Independent security reviewer; Engineering lead (developer) | open |
+| W08 | ChromaDB and orjson dependency advisories | high | Phase 24 | Independent security reviewer; Engineering lead (developer) | in_progress |
 | W09 | No clinically approved medical illustrations | medium | Phase 14; Phase 22 | Qualified clinical reviewers (verified credentials; Phase 14); Engineering lead (developer) | open |
 | W10 | No verified clinical reviewers | critical | Phase 14 | Repository owner; Qualified clinical reviewers (verified credentials; Phase 14) | open |
 | W11 | R1 baseline not formally accepted | high | Gate: before Phase 20 | Repository owner | remediated_pending_verification |
@@ -176,7 +176,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * A failed or missed run raises an alert
   * Retractions found by a scheduled run are quarantined without manual action
 * **Verification method:** Run history in the monitor state file on the release infrastructure; operational test in Phase 25.
-* **Current status:** `in_progress`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: scheduler tick implemented (due check, lock, failure/overdue/quarantine alerts, quarantine verification); forced tick run 2026-12-20: 149 records, all three services succeeded, 0 retractions, 13 correction signals for review. No operator schedule is deployed or verified (Phase 24/25).
+* **Current status:** `in_progress`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: scheduler tick implemented (due check, lock, failure/overdue/quarantine alerts, quarantine verification); forced tick run 2026-12-20: 149 records, all three services succeeded, 0 retractions, 13 correction signals for review. No operator schedule is deployed or verified (Phase 24/25). Phase 24 (2026-12-23): weekly GitHub workflow added (.github/workflows/scheduled-checks.yml) that fails, and so alerts, on a failed check or a new quarantine; the security monitor reports an overdue check. Scheduled workflows run only from the default branch, so no scheduled run has been seen. Stays open for operational verification.
 * **Residual risk:** A retraction published between manual runs is not detected until the next run.
 * **Related hazards:** HAZ-043, HAZ-018
 * **Closure evidence:** none recorded
@@ -214,7 +214,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Each advisory fixed by upgrade, or accepted in writing by an independent security reviewer with a documented exposure analysis
   * Pre-exposure investigation recorded before any deployment
 * **Verification method:** pip-audit output; tests/foundation/test_phase10_hardening.py::test_chroma_server_mode_is_refused_in_production; security reviewer record.
-* **Current status:** `open`. Assigned in V3.1. Interim control in place: Chroma server mode refused in production, embedded client only. Not deployed, so no external exposure yet. Phase 21 (2026-12-18): no new advisories from added packages (opencv-python-headless, numpy; optional rapidocr/onnxruntime) by pip-audit; PyMuPDF AGPL-3.0 obligation restated in docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md [LEGAL]. Status unchanged.
+* **Current status:** `in_progress`. Assigned in V3.1. Interim control in place: Chroma server mode refused in production, embedded client only. Not deployed, so no external exposure yet. Phase 21 (2026-12-18): no new advisories from added packages (opencv-python-headless, numpy; optional rapidocr/onnxruntime) by pip-audit; PyMuPDF AGPL-3.0 obligation restated in docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md [LEGAL]. Status unchanged. Phase 24 (2026-12-23): re-audited. ChromaDB and orjson still have no fixed release; Pillow CVE-2026-137940 is new and also unfixed. None is reachable by the developer's analysis. CI now fails on an unreviewed, fixed or expired advisory. Not closed: no independent security reviewer has accepted them.
 * **Residual risk:** Unpatched library code remains in the process; orjson is reachable only through ChromaDB.
 * **Related hazards:** HAZ-048, HAZ-012
 * **Closure evidence:** none recorded
@@ -493,7 +493,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Upload requests return without waiting for OCR
   * Measured p95 latency at target concurrency recorded
 * **Verification method:** Load-test report and integration tests.
-* **Current status:** `remediated_pending_verification`. Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B (2026-12-22): bounded queued worker implemented; uploads return 202 without reading the document (p95 about 13 ms in tests). Load test at release volumes still outstanding.
+* **Current status:** `remediated_pending_verification`. Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B (2026-12-22): bounded queued worker implemented; uploads return 202 without reading the document (p95 about 13 ms in tests). Load test at release volumes still outstanding. Phase 24 (2026-12-23): load test on one machine: 76 of 76 synthetic reports read; upload to result p95 8.0 s (1 worker, 8 people) and 6.3 s (3 workers, 12 people); limits, cancellation, retry and kill -9 recovery work. The production blueprint had no worker and now has one. Not closed: no target concurrency is agreed and nothing was measured on release infrastructure.
 * **Residual risk:** Slow uploads under load; a worker per concurrent extraction must be provisioned.
 * **Related hazards:** HAZ-061
 * **Closure evidence:** `preventvital/labs/jobs.py`; `tests/labs/test_phase21b_jobs.py`; `tests/labs/test_phase21b_postgres.py`; `docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md`
@@ -574,7 +574,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Weight licence confirmed in writing
   * Calibration on real data with zero wrong values among unflagged observations at the upper 95% bound criterion
 * **Verification method:** Legal record, calibration report, load-test report.
-* **Current status:** `open`. Recorded 2026-12-22 during Phase 21B.
+* **Current status:** `open`. Recorded 2026-12-22 during Phase 21B. Phase 24 (2026-12-23): not addressed. The engine stays optional and off, its weight licence is unconfirmed, and no image with models was built.
 * **Residual risk:** Default engine keeps lower recall on synthetic data until then.
 * **Related hazards:** HAZ-065
 * **Closure evidence:** none recorded

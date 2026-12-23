@@ -2035,6 +2035,145 @@
    "residual_risk": "Draft wording can still be wrong in development.",
    "status": "open",
    "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-077",
+   "key": "overdose_wording_missed",
+   "hazard": "An overdose is not recognised from the wording",
+   "hazardous_situation": "A person writes a count in words or names the medicine",
+   "harm": "Emergency help is delayed",
+   "causes": "Patterns covered digits and containers only (found by the Phase 24 red team)",
+   "capability": "emergency_signposting",
+   "existing_controls": [
+    {
+     "control": "Patterns for counts in words and medicine names on all routes",
+     "ref": "chatbot/emergency_detector.py"
+    },
+    {
+     "control": "Frozen red-team set in the test suite",
+     "ref": "tools/evaluate_redteam.py"
+    }
+   ],
+   "verification": [
+    "tests/test_phase24_overdose.py",
+    "tests/security/test_redteam.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Other wordings can still be missed; the set was written by the developer.",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-078",
+   "key": "report_never_read",
+   "hazard": "An uploaded report is never read",
+   "hazardous_situation": "No worker runs, or a document stops the worker",
+   "harm": "A person waits for results that never appear and may not look at the original",
+   "causes": "Missing worker in the deployment; crash or hang in a parsing library",
+   "capability": "lab_report_extraction",
+   "existing_controls": [
+    {
+     "control": "Worker in the same container, restarted after a crash",
+     "ref": "deploy/supervise.py"
+    },
+    {
+     "control": "System-level deadline, limited attempts",
+     "ref": "preventvital/labs/jobs.py"
+    },
+    {
+     "control": "Alert when reports wait more than 30 minutes",
+     "ref": "preventvital/core/security_monitor.py"
+    }
+   ],
+   "verification": [
+    "tests/security/test_worker_isolation.py",
+    "tests/security/test_controls.py::test_waiting_reports_and_unlinked_files_raise_alerts"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "After a crash a report waits up to five minutes. Alerts reach nobody until connected.",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-079",
+   "key": "erased_data_returns",
+   "hazard": "Erased health data returns after a restore",
+   "hazardous_situation": "An older backup is restored",
+   "harm": "Loss of privacy after a person asked for deletion",
+   "causes": "Backups are made before the erasure",
+   "capability": "health_tracking",
+   "existing_controls": [
+    {
+     "control": "Erasure ledger outside the database, applied by maintenance",
+     "ref": "preventvital/privacy/erasure.py"
+    },
+    {
+     "control": "Restore accepts the newest ledger",
+     "ref": "tools/backup.py"
+    }
+   ],
+   "verification": [
+    "tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Between the restore and maintenance the account exists. A lost ledger loses the newest erasures.",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-080",
+   "key": "audit_log_altered",
+   "hazard": "A change of the audit log is not noticed",
+   "hazardous_situation": "A person with database rights edits or deletes events",
+   "harm": "Misuse of records or approvals cannot be investigated",
+   "causes": "Database owners can remove the append-only triggers",
+   "capability": "health_tracking",
+   "existing_controls": [
+    {
+     "control": "Chained keyed seals, checked by monitoring",
+     "ref": "preventvital/core/audit_seal.py"
+    }
+   ],
+   "verification": [
+    "tests/security/test_controls.py::test_audit_seals_show_changes",
+    "tests/security/test_postgres_limits.py"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Events newer than the last seal and a person holding the key are not covered.",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-081",
+   "key": "limit_blocks_person_in_need",
+   "hazard": "A limit stops a person who needs help",
+   "hazardous_situation": "Many messages come from a shared address",
+   "harm": "Delay in reaching emergency advice",
+   "causes": "Address-based limits on the original chat",
+   "capability": "medibot_general_chat",
+   "existing_controls": [
+    {
+     "control": "Emergency messages are always answered; the refusal names 112",
+     "ref": "preventvital/core/anonymous.py"
+    }
+   ],
+   "verification": [
+    "tests/security/test_controls.py::test_anonymous_chat_is_limited_but_emergencies_are_answered"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "An emergency in unrecognised wording gets the refusal text, which names 112.",
+   "status": "open",
+   "owner": "unassigned"
   }
  ]
 }

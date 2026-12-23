@@ -1,6 +1,6 @@
 {
  "artifacts": {
-  "chatbot/emergency_detector.py": "c0926f1586eb9fa10f4bf13c6842dc693a63557984a47c24d8342a7c88bff386",
+  "chatbot/emergency_detector.py": "0db32de9fff91f2eb67a5afaa79494d0095555c522ad00cf7cec7e0e7673a6f2",
   "chatbot/response_generator.py": "ad4fd841a84889a84e56563761e657062b1ab0defd29a78fbf1d82212c2a2bc8",
   "chatbot/engine.py": "fe1ca56fd1e7a6b3706fd56899c4e0dbbb374ecc921a9bb4336629c3989d9df5",
   "preventvital/knowledge/safety.py": "768e0de624334f8d8d7446467a0fc4f91062c385f0ed0b8d6bc9bf81202ddac1",
@@ -12,7 +12,7 @@
   "preventvital/knowledge/cardiac_arrest.py": "b4897554b493060e2d5f7c89c0055aafcc4f6948a63249ce107283110cdea259",
   "preventvital/knowledge/retrieval.py": "4d7cc662e0dc270fb36144931d65b6348579a0b1855e0e9f2e527cd017ed4e19",
   "preventvital/knowledge/embeddings.py": "ea3f7268e57963e18e54e4fc1e9b9148c417f45cfbee0177d642d293d8881db5",
-  "preventvital/config.py": "68540479a6618c5f3902f26f349dad8d0ac7f94888dc695eb4552b4a31d3d168",
+  "preventvital/config.py": "078a29d4e67706d6beea82fa8190f9d2da36711632efd41fd9c0285e86025def",
   "preventvital/labs/parser.py": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078",
   "preventvital/labs/normalize.py": "8b342030b539d8f5e6ee5270aed1529b29e2709c22e65c14af52ef81dce8a2d0",
   "preventvital/labs/catalogue.py": "406a05bd77bccc03a836778bd43dd2b7eb602c038dba72ad6251a21109018d57",
@@ -31,11 +31,11 @@
   "preventvital/vita/generation.py": "f781eee32094121ecb8b683dd899b206734f1d91a0e5267aa964e01bbc476ac4",
   "preventvital/vita/context.py": "b7f6c114b4e30f71e92cefd9f95c841a95dca79db09d21b76323209dc67badd8",
   "preventvital/vita/conversations.py": "ed0028567abbacbfeebd7c1969945c4563e98c418df4204c39678b3414b8232d",
-  "preventvital/labs/files.py": "c3bd98c52e318e0c692c4f6d0964a744173c723af596b5717b1306e530db1f73",
+  "preventvital/labs/files.py": "4a64acf2bd4b2fb0525a689c0a6f34116fa4ffa9247070e42e61adb133319b19",
   "preventvital/labs/textract.py": "5232378d41b5526f8c9552b524e4717f8e5adce1a6a344d3e6942b1d86b31b4c",
   "preventvital/ops.py": "728e6bc31c3245e9ca714558ad0ec5a1f17986d52f3a152a5f2b94dc4348175a",
-  "tools/backup.py": "d23783fe0300a878a9bdfd5e4b572be7ff74b7e7ea426ec91519bcd97f993a99",
-  "preventvital/__init__.py": "4911d525ab75890a21fe83085f8b7e5a9d46c670cfe4d0f689c3b8980b335355",
+  "tools/backup.py": "32690e6a8860ad1b2305cec4c6cf6620dca0242f94b0d5aee8fd853ea93a81ee",
+  "preventvital/__init__.py": "c9fdc01d9a3128c5e26d2fa833ceb8e057cff5279dedc3067b3bff4bbc5e94cb",
   "governance/vita_generation.json": "ef19efbe112540663bc606b2fa8e1e2a7ee69860042baf53204f338c4344abb9",
   "frontend/src/components/vita/EmergencyPanel.tsx": "9f82123817b35caef5c7b5973da50be64b14109b4544165e44437ea5285116b3",
   "preventvital/vita/tools.py": "00b785fc14e4ae290e69aa7f87fba8c01d32fac9b569d536c3464f915eb36f9d",
@@ -47,9 +47,9 @@
   "governance/gates.json": "9a5acf2dafca16ef8996d593dd19e407f8345e183ad0e7d37486f5d912f974d6",
   "governance/capabilities.json": "31905871a8f376681ea2792221bbaeff38580e91b7051f02509caa2184e9a83a",
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
-  "governance/hazards.json": "60013979526c680fb4fcab008f794d1007db1e9f067f791eb07be771a891a0b1",
+  "governance/hazards.json": "628ca2886e94637a5d0ece37d257250056658beee22579ca3ec9aa3fab1ab446",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "879c2bf9253781dfaf56702447407ae3cc5c3f1fd3c1f016c4b047102cfd56c9",
+  "governance/requirements.json": "88dc8754be6206a10dacb841a9443fc5bb5a3c8239e557903cda43ea64fe1175",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "1b7827c0194e4bc07a8929ca3bb66b86b057f359ace980615e5fb3e380a1c325",
@@ -60,7 +60,7 @@
   "preventvital/knowledge/integrity.py": "34a9897a1428af4c0bfb7c7997a14c9e6024a5ba100ab6082ae23c863df0dd50",
   "preventvital/knowledge/terminology_service.py": "2631b41f7806c95e3411ecf1edeb41df947c35b14aefb33993db97264f20d8ab",
   "preventvital/knowledge/retraction_monitor.py": "aab1eb4403bba263bb3de98c90c68367e2139b44ec889d77e6fcb2d77ccc1e1e",
-  "governance/weaknesses.json": "dd7fc241de3475a9dda2c18e845be2a253fed5715596a7323551d587b4551f86"
+  "governance/weaknesses.json": "4c03994bcda4dcdc1f2089a62ee76e9f739da2afef8c8f2fb3a2bbd5974bb2da"
  },
  "records": [
   {
@@ -1265,6 +1265,58 @@
     "governance/hazards.json": {
      "previous": "aaf268c77deee6ad1510e1782e781dfdfbfd86f7192710528befe09d6148301d",
      "new": "60013979526c680fb4fcab008f794d1007db1e9f067f791eb07be771a891a0b1"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-028",
+   "date": "2026-12-23",
+   "summary": "Phase 24 safety and security: overdose wording, supervised report worker, encrypted saved chats, erasure after restore, audit seals, monitoring, locked dependencies",
+   "rationale": "Red team, code audit and load test of 2026-12-23 (docs/architecture/PHASE24_SAFETY_SECURITY.md)",
+   "regression_evidence": [
+    "tests/security, tests/test_phase24_overdose.py, frozen emergency sets, full regression"
+   ],
+   "hazards": [
+    "HAZ-077",
+    "HAZ-078",
+    "HAZ-079",
+    "HAZ-080",
+    "HAZ-081"
+   ],
+   "artifacts": {
+    "chatbot/emergency_detector.py": {
+     "previous": "c0926f1586eb9fa10f4bf13c6842dc693a63557984a47c24d8342a7c88bff386",
+     "new": "0db32de9fff91f2eb67a5afaa79494d0095555c522ad00cf7cec7e0e7673a6f2"
+    },
+    "preventvital/config.py": {
+     "previous": "68540479a6618c5f3902f26f349dad8d0ac7f94888dc695eb4552b4a31d3d168",
+     "new": "078a29d4e67706d6beea82fa8190f9d2da36711632efd41fd9c0285e86025def"
+    },
+    "preventvital/labs/files.py": {
+     "previous": "c3bd98c52e318e0c692c4f6d0964a744173c723af596b5717b1306e530db1f73",
+     "new": "4a64acf2bd4b2fb0525a689c0a6f34116fa4ffa9247070e42e61adb133319b19"
+    },
+    "tools/backup.py": {
+     "previous": "d23783fe0300a878a9bdfd5e4b572be7ff74b7e7ea426ec91519bcd97f993a99",
+     "new": "32690e6a8860ad1b2305cec4c6cf6620dca0242f94b0d5aee8fd853ea93a81ee"
+    },
+    "preventvital/__init__.py": {
+     "previous": "4911d525ab75890a21fe83085f8b7e5a9d46c670cfe4d0f689c3b8980b335355",
+     "new": "c9fdc01d9a3128c5e26d2fa833ceb8e057cff5279dedc3067b3bff4bbc5e94cb"
+    },
+    "governance/hazards.json": {
+     "previous": "60013979526c680fb4fcab008f794d1007db1e9f067f791eb07be771a891a0b1",
+     "new": "628ca2886e94637a5d0ece37d257250056658beee22579ca3ec9aa3fab1ab446"
+    },
+    "governance/requirements.json": {
+     "previous": "879c2bf9253781dfaf56702447407ae3cc5c3f1fd3c1f016c4b047102cfd56c9",
+     "new": "88dc8754be6206a10dacb841a9443fc5bb5a3c8239e557903cda43ea64fe1175"
+    },
+    "governance/weaknesses.json": {
+     "previous": "dd7fc241de3475a9dda2c18e845be2a253fed5715596a7323551d587b4551f86",
+     "new": "4c03994bcda4dcdc1f2089a62ee76e9f739da2afef8c8f2fb3a2bbd5974bb2da"
     }
    },
    "approval_status": "pending_review",

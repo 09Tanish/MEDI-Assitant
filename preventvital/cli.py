@@ -9,6 +9,8 @@ Operator commands:  flask --app app preventvital <command>
   rotate-encryption   re-encrypt health data and stored lab files with the first key in PREVENTVITAL_DATA_KEYS
   process-lab-reports run extraction for lab reports still waiting (when LAB_PROCESS_INLINE is off)
   lab-worker          Phase 21B asynchronous extraction worker (leases, retries, cancellation)
+  maintenance         deletions, retention, erasures after a restore, audit seal, security alerts (schedule hourly)
+  security-status     counts and alerts for operators; exit code 1 on an error-level alert
   generate-key        print a new random data encryption key
   enqueue-review-package  load knowledge/review/packages/<name>.json tasks into the assurance review queue
                       (idempotent; content changes retire the stale open version; approves nothing)
@@ -19,6 +21,8 @@ Operator commands:  flask --app app preventvital <command>
   programs ...        Preventive programs and prioritization policies: import (as draft), list, readiness, demo-activate
 """
 from __future__ import annotations
+
+import logging
 
 import click
 from flask import current_app
@@ -32,6 +36,7 @@ from .core.db import independent_session, utcnow
 from .core.errors import ApiError, clean_email
 from .models import ROLE_ADMIN, Role, User, UserProfile
 
+log = logging.getLogger(__name__)
 group = AppGroup("preventvital", help="PreventVital operator commands.")
 
 
@@ -207,6 +212,30 @@ def rotate_encryption_cmd():
     click.echo(f"Re-encrypted {rotate_encryption()} profile(s) with the primary key.")
     labs = rotate_lab_encryption()
     click.echo(f"Re-encrypted {labs['rows']} lab record(s) and {labs['files']} lab file(s).")
+    click.echo(f"Re-encrypted {current_app.extensions['medibot_store'].db.reseal_all()} saved anonymous chat(s).")
+
+
+@group.command("maintenance")
+def maintenance_cmd():
+    """Phase 24: due deletions, retention, erasures after a restore, audit seal, and a security status check."""
+    from .core import maintenance
+    out = maintenance.run()
+    click.echo("Maintenance: " + ", ".join(f"{k}={v}" for k, v in out["counts"].items()))
+    for a in out["alerts"]:
+        click.echo(f"ALERT {a['severity']} {a['code']}: {a['message']}")
+    raise SystemExit(1 if out["failed"] else 0)
+
+
+@group.command("security-status")
+def security_status_cmd():
+    """Counts and alerts only, never identities. Exit code 1 when an error-level alert is open."""
+    import json
+
+    from .core import security_monitor
+    with independent_session() as s:
+        out = security_monitor.status(s, _ext())
+    click.echo(json.dumps(out, indent=1))
+    raise SystemExit(1 if any(a["severity"] == "error" for a in out["alerts"]) else 0)
 
 
 @group.command("process-lab-reports")
@@ -228,7 +257,9 @@ def process_lab_reports_cmd(limit):
 @click.option("--max-jobs", type=int, default=None, help="Stop after this many jobs (default: run until stopped).")
 @click.option("--idle-exit", is_flag=True, help="Exit when the queue is empty (batch and test use).")
 @click.option("--poll-seconds", type=float, default=2.0, show_default=True)
-def lab_worker_cmd(max_jobs, idle_exit, poll_seconds):
+@click.option("--hard-deadline", is_flag=True,
+              help="Let the system end this process when a document hangs. Run it under deploy/supervise.py.")
+def lab_worker_cmd(max_jobs, idle_exit, poll_seconds, hard_deadline):
     """Phase 21B: run queued lab extractions, one at a time, until SIGTERM/SIGINT (deploy/entrypoint.sh worker)."""
     import signal
 
@@ -241,6 +272,8 @@ def lab_worker_cmd(max_jobs, idle_exit, poll_seconds):
 
     signal.signal(signal.SIGTERM, _stop)
     signal.signal(signal.SIGINT, _stop)
+    if hard_deadline:
+        cfg = dict(cfg, LAB_WORKER_HARD_KILL=True)
     if jobs.set_memory_limit(int(cfg.get("LAB_WORKER_MEMORY_MB") or 0)):
         click.echo(f"Worker address space limited to {cfg['LAB_WORKER_MEMORY_MB']} MB.")
     done = jobs.worker_loop(independent_session, cfg, max_jobs=max_jobs, idle_exit=idle_exit,

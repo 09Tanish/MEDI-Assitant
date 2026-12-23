@@ -1,0 +1,89 @@
+"""
+Regular housekeeping in one command (Phase 24): `flask preventvital maintenance`, run every hour (deploy/supervise.py).
+
+Each step has its own transaction and a failing step does not stop the others. Every step can safely run twice.
+"""
+from __future__ import annotations
+
+import logging
+import time
+from datetime import timedelta
+
+from flask import current_app
+from sqlalchemy import delete, or_
+
+from ..models import AuthSession, PasswordResetToken
+from . import audit, audit_seal, security_monitor
+from .db import independent_session, utcnow
+
+log = logging.getLogger("preventvital.security")
+EVENT = "security.alert"
+
+
+def _deletions(s, cfg):
+    from sqlalchemy import event
+
+    from ..privacy import erasure
+    done = []
+    for req in erasure.due_requests(s):
+        erasure.execute_deletion(s, req)
+        done.append((req.user_id, req.id, req.summary))
+
+    def _audit(_s):      # only after the erasure has committed
+        for user_id, req_id, summary in done:
+            audit.record("account.erased", actor_user_id=user_id, target_type="data_deletion_request",
+                         target_id=req_id, details={"erased": summary})
+    event.listen(s, "after_commit", _audit, once=True)
+    return len(done)
+
+
+def _reapply(s, cfg):
+    from ..privacy import erasure
+    return erasure.reapply_ledger(s)
+
+
+def _vita(s, cfg):
+    from ..vita.conversations import purge_expired
+    return purge_expired(s)
+
+
+def _auth_records(s, cfg):
+    cutoff = utcnow() - timedelta(days=cfg["AUTH_RECORD_RETENTION_DAYS"])
+    n = s.execute(delete(AuthSession).where(or_(AuthSession.expires_at < cutoff,
+                                                AuthSession.revoked_at < cutoff))).rowcount
+    return n + s.execute(delete(PasswordResetToken).where(PasswordResetToken.expires_at < cutoff)).rowcount
+
+
+def _saved_chats(s, cfg):
+    db = current_app.extensions["medibot_store"].db
+    return db.purge_older_than(time.time() - cfg["MEDIBOT_SAVED_CHAT_DAYS"] * 86400)
+
+
+def _seal(s, cfg):
+    row = audit_seal.seal(s)
+    return row.event_count if row else 0
+
+
+STEPS = (("accounts_erased", _deletions), ("erased_again_after_restore", _reapply),
+         ("vita_conversations", _vita), ("ended_sessions", _auth_records), ("saved_chats", _saved_chats),
+         ("audit_events_sealed", _seal))
+
+
+def run() -> dict:
+    ext = current_app.extensions["preventvital"]
+    counts, failed = {}, []
+    for name, step in STEPS:
+        try:
+            with independent_session() as s:
+                counts[name] = step(s, ext.cfg)
+        except Exception as exc:  # noqa: BLE001 - reported below; the other steps must still run
+            log.error("%s maintenance_step_failed %s %s", EVENT, name, type(exc).__name__)
+            failed.append(name)
+    audit.record("ops.maintenance", "failure" if failed else "success", details={"erased": counts, "fields": failed})
+    with independent_session() as s:
+        alerts = security_monitor.status(s, ext)["alerts"]
+    if failed:
+        alerts.append({"severity": "error", "code": "maintenance_failed", "message": "A maintenance step failed."})
+    for a in alerts:
+        (log.error if a["severity"] == "error" else log.warning)("%s %s", EVENT, a["code"])
+    return {"counts": counts, "failed": failed, "alerts": alerts}

@@ -53,6 +53,7 @@ FORMAT = 1
 MAGIC = b"PVBK1\n"
 FRAME = 8 * 1024 * 1024
 STORAGE_KEY_LEN = 32
+ERASURE_LEDGER = ".erased-accounts"      # preventvital/privacy/erasure.LEDGER_NAME (Phase 24)
 
 
 class BackupError(RuntimeError):
@@ -227,7 +228,7 @@ def create_backup(database_url: str, storage_dir: str | None, out_dir: str, back
         file_hashes: dict[str, str] = {}
         if storage_dir and Path(storage_dir).is_dir():
             for p in sorted(Path(storage_dir).iterdir()):
-                if p.is_file() and (len(p.name) == STORAGE_KEY_LEN or p.name == ".preventvital-store"):
+                if p.is_file() and (len(p.name) == STORAGE_KEY_LEN or p.name in (".preventvital-store", ERASURE_LEDGER)):
                     shutil.copy2(p, files_dir / p.name)
                     file_hashes[p.name] = _sha256(files_dir / p.name)
         referenced = _storage_keys(url)
@@ -286,7 +287,11 @@ def verify_backup(bundle: str, backup_key: str | None = None) -> dict:
 
 
 # ----------------------------------------------------------------- restore
-def restore_backup(bundle: str, database_url: str, storage_dir: str, backup_key: str | None = None) -> dict:
+def restore_backup(bundle: str, database_url: str, storage_dir: str, backup_key: str | None = None,
+                   erasure_ledger: str | None = None) -> dict:
+    """erasure_ledger: the current `.erased-accounts` file. Accounts erased after the backup was made come back with
+    the database; `flask preventvital maintenance` erases them again when their ids are in the restored ledger."""
+    ledger_ids = set(re.findall(r"^[0-9a-f]{32}$", Path(erasure_ledger).read_text(), re.M)) if erasure_ledger else set()
     fernet = _backup_fernet(backup_key)
     url = _normalize(database_url)
     target_files = Path(storage_dir)
@@ -322,6 +327,11 @@ def restore_backup(bundle: str, database_url: str, storage_dir: str, backup_key:
         for name in m["files"]:
             shutil.copy2(work / "files" / name, target_files / name)
             os.chmod(target_files / name, 0o600)
+        if ledger_ids:
+            ledger = target_files / ERASURE_LEDGER
+            old = set(ledger.read_text().split()) if ledger.exists() else set()
+            ledger.write_text("".join(f"{x}\n" for x in sorted(old | ledger_ids)))
+            os.chmod(ledger, 0o600)
     return validate_restore(m, url, storage_dir)
 
 
@@ -420,6 +430,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("bundle")
     r.add_argument("--database-url", required=True)
     r.add_argument("--storage-dir", required=True)
+    r.add_argument("--erasure-ledger", help="the current .erased-accounts file; run maintenance after the restore")
     a = ap.parse_args(argv)
     db = os.environ.get("PREVENTVITAL_DATABASE_URL") or os.environ.get("DATABASE_URL")
     store = os.environ.get("PREVENTVITAL_LAB_STORAGE_DIR")
@@ -431,7 +442,7 @@ def main(argv: list[str] | None = None) -> int:
         elif a.cmd == "verify":
             out = verify_backup(a.bundle)
         elif a.cmd == "restore":
-            out = restore_backup(a.bundle, a.database_url, a.storage_dir)
+            out = restore_backup(a.bundle, a.database_url, a.storage_dir, erasure_ledger=a.erasure_ledger)
         else:
             out = rehearse(db, store, a.out)
     except (BackupError, subprocess.CalledProcessError) as exc:

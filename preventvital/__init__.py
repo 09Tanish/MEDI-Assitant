@@ -168,7 +168,7 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     from .experience import api as _experience_api  # noqa: F401  (Phase 22: body explorer, care notes, export)
     from .core.security import init_security
 
-    db = Database(cfg["DATABASE_URL"])
+    db = Database(cfg["DATABASE_URL"], cfg["DB_STATEMENT_TIMEOUT_MS"])
     if cfg["AUTO_MIGRATE"]:
         from .migrate import upgrade
         upgrade(cfg["DATABASE_URL"])
@@ -178,6 +178,8 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     app.extensions["preventvital"] = ext
     app.config["PREVENTVITAL_ENV"] = cfg["ENV_NAME"]
     init_security(app, cfg)
+    from .core.anonymous import init_anonymous_protection
+    init_anonymous_protection(app, cfg)      # Phase 24: limits, encryption and retention for the original chat
     from .ops import init_ops
     init_ops(app)   # Phase 13: /api/ready, safe database-failure responses, structured logs
     bot = app.extensions.get("medibot")

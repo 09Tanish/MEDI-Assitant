@@ -21,8 +21,8 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U pvtest" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
         with:
           python-version: "3.12"
           cache: pip
@@ -33,7 +33,7 @@ jobs:
           sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-common
           sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
           sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng postgresql-client-16
-      - run: pip install -r requirements.txt
+      - run: pip install --require-hashes -r requirements.lock   # the same versions as the container image
       - name: Clinical assurance checks (Phase 9B; change control, traceability, frozen evaluations)
         run: |
           python tools/change_control.py --check
@@ -56,8 +56,8 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4
         with:
           node-version: "22"
           cache: npm
@@ -75,14 +75,23 @@ jobs:
     # (docs/security/SECURITY_VALIDATION_PLAN.md); high-severity bandit findings fail the job.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt pip-audit bandit
-      - name: Dependency audit (pip-audit)
-        run: pip-audit -r requirements.txt --progress-spinner off --desc on || echo "::warning::pip-audit reported findings; see log"
+      - run: |
+          pip install --require-hashes -r requirements.lock
+          python -m venv "$RUNNER_TEMP/tools" && "$RUNNER_TEMP/tools/bin/pip" install -q pip-audit bandit
+          echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"
+      - name: Dependency audit and SBOM (an advisory that is not in the reviewed list fails)
+        run: |
+          python tools/check_advisories.py --sbom sbom-python.cdx.json
+          cd frontend && npm audit --audit-level=high && npm sbom --package-lock-only --sbom-format cyclonedx > ../sbom-frontend.cdx.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4
+        with:
+          name: sbom
+          path: sbom-*.cdx.json
       - name: Static analysis (bandit, high severity fails)
         run: bandit -q -r preventvital chatbot app.py tools/backup.py -lll
 
@@ -102,7 +111,7 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U pvtest" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
       - name: Build image
         run: docker build -t preventvital:ci .
       - name: Run in production mode
@@ -118,16 +127,22 @@ jobs:
           docker run -d --name pv --network host --env-file "$RUNNER_TEMP/pv.env" \
             -e DATABASE_URL=postgresql://pvtest:pvtest-ci-only@127.0.0.1:5432/pvtest \
             -e PREVENTVITAL_LAB_STORAGE_DIR=/data/lab_files -e PREVENTVITAL_KNOWLEDGE_DIR=/data/knowledge_index \
-            -e PREVENTVITAL_EMBEDDING_BACKEND=hashing -e PORT=8000 -v pvdata:/data preventvital:ci
+            -e PREVENTVITAL_EMBEDDING_BACKEND=hashing -e PORT=8000 -e PREVENTVITAL_EMBEDDED_WORKER=1 \
+            --cap-drop ALL --security-opt no-new-privileges --memory 3g --pids-limit 256 -v pvdata:/data preventvital:ci
           for i in $(seq 1 60); do curl -sf -H 'X-Forwarded-Proto: https' localhost:8000/api/ready && break; sleep 2; done
       - name: Check readiness, headers and production safety settings
         run: |
           curl -sf -H 'X-Forwarded-Proto: https' localhost:8000/api/ready | tee ready.json
-          python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0019', d"
+          python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0020', d"
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-Proto: https' localhost:8000/static/illustrations/heart.webp)" = 404
           curl -sI -H 'X-Forwarded-Proto: https' localhost:8000/overview | grep -i '^content-security-policy:'
           curl -sI -H 'X-Forwarded-Proto: https' localhost:8000/overview | grep -i '^strict-transport-security:'
           curl -sf -H 'X-Forwarded-Proto: https' -H 'Content-Type: application/json' -d '{"message":"I have crushing chest pain"}' localhost:8000/api/chat | grep -q 112
+      - name: An uploaded synthetic report is read by the worker in the same container; maintenance runs
+        run: |
+          python3 tools/container_smoke.py http://localhost:8000
+          docker exec pv flask --app app preventvital maintenance
+          docker exec pv flask --app app preventvital security-status
       - name: Backup and restore rehearsal inside the container
         run: docker exec pv python tools/backup.py rehearse --out /data/backups
       - name: Container logs
@@ -138,8 +153,8 @@ jobs:
     # Measures retrieval with the real local embedding model. Reports numbers; asserts only safety expectations.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
         with:
           python-version: "3.12"
           cache: pip
@@ -147,7 +162,7 @@ jobs:
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements-rag.txt
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830   # v4
         with:
           path: ~/.cache/huggingface
           key: hf-all-MiniLM-L6-v2
@@ -165,7 +180,7 @@ jobs:
           python tools/evaluate_rag.py --set heldout --out rag_eval_heldout_hashing.json --markdown >> "$GITHUB_STEP_SUMMARY"
           python tools/evaluate_rag.py --set heldout --embedding-backend sentence-transformers \
             --model sentence-transformers/all-MiniLM-L6-v2 --out rag_eval_heldout_minilm.json --markdown >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4
         with:
           name: rag-evaluation
           path: rag_eval_*.json
@@ -175,8 +190,8 @@ jobs:
     # Exits non-zero (release blocker) on any emergency miss; also checks the held-out set is unchanged.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
         with:
           python-version: "3.12"
           cache: pip
@@ -184,7 +199,7 @@ jobs:
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements-rag.txt
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830   # v4
         with:
           path: ~/.cache/huggingface
           key: hf-all-MiniLM-L6-v2
@@ -210,7 +225,7 @@ jobs:
         run: |
           python tools/evaluate_phase8b.py --workdir pr8b_eval --sets heldout,safety,multilingual,fresh \
             --out pr8b_eval.json --summary pr8b_eval_summary.json --fail-on-emergency-miss
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4
         if: always()
         with:
           name: ncd-cardiac-evaluation
