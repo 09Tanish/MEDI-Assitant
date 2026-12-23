@@ -83,6 +83,19 @@ export const EXCLUDED_REASON: Record<string, string> = {
   not_a_quantitative_value: "Not a number (for example \"Positive\")",
 }
 
+const METHOD_FIELD: Record<string, string> = { assay: "test method", specimen: "type of sample", fasting_status: "fasting status" }
+/** Plain words for any exclusion code the server sends. An unknown code is never shown to the reader as a code. */
+export function excludedText(code: string | null | undefined): string {
+  if (!code) return "Not comparable"
+  if (EXCLUDED_REASON[code]) return EXCLUDED_REASON[code]
+  const [kind, field] = code.split(":")
+  const what = METHOD_FIELD[field] ?? "method"
+  if (kind === "method_not_recorded") return `The report does not say which ${what} was used, so it is not compared with other results`
+  if (kind === "method_differs") return `Different ${what} from the other results`
+  if (kind === "method_differs_no_majority") return `The reports used different ${what}s, so none are compared`
+  return "Not comparable"
+}
+
 export const COMPARISON_REASON: Record<string, string> = {
   reference_range_missing: "No range printed",
   reference_range_context_specific: "Range depends on age, sex or other context",

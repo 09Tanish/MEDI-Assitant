@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { setNonce } from "get-nonce"
 import { App } from "./App"
 import { applyTheme, storedTheme, ThemeProvider } from "./lib/theme"
+import { I18nProvider } from "./lib/i18n"
 import { applyLargeText, PrefsProvider, storedLargeText } from "./lib/prefs"
 import "./styles/index.css"
 
@@ -20,7 +21,7 @@ const qc = new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWin
 ReactDOM.createRoot(root).render(
   <React.StrictMode>
     <QueryClientProvider client={qc}>
-      <ThemeProvider><PrefsProvider><App page={page} /></PrefsProvider></ThemeProvider>
+      <ThemeProvider><PrefsProvider><I18nProvider><App page={page} /></I18nProvider></PrefsProvider></ThemeProvider>
     </QueryClientProvider>
   </React.StrictMode>,
 )

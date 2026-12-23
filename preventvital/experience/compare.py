@@ -2,26 +2,16 @@
 between two values that series plots in one unit. It is arithmetic and carries no judgement."""
 from __future__ import annotations
 
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import Decimal
 
 from sqlalchemy.orm import Session
 
 from ..core.errors import ApiError
 from ..interpretation import service as interp
+from ..interpretation.service import percent_change
 
 NOTICE = ("Changes are simple arithmetic between two confirmed values in the same unit. They do not say whether a result "
           "got better or worse. Laboratories can use different methods and ranges.")
-
-
-def percent_change(prev, cur, unit: str | None) -> dict:
-    """Percentage change, or why it is not shown. Never for a unit that is itself a percentage: '6.0 % to 6.6 %' could be
-    read as 0.6 or as 10, so only the absolute difference is given."""
-    p, c = Decimal(str(prev)), Decimal(str(cur))
-    if (unit or "").strip().startswith("%"):
-        return {"value": None, "reason": "unit_is_percent"}
-    if p <= 0 or c < 0:
-        return {"value": None, "reason": "no_meaningful_base"}
-    return {"value": str(((c - p) / p * 100).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)), "reason": None}
 
 
 def _side(o: dict | None) -> dict | None:

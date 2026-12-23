@@ -89,6 +89,10 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-070 | An emergency described in indirect words is not recognised | emergency_signposting | not_estimated | not_estimated | Recall on independently written wording is unknown. A missed emergency remains possible. | open | unassigned |
 | HAZ-071 | Ordinary questions get an emergency response | emergency_signposting | not_estimated | not_estimated | 2 of 35 ordinary messages in the last round were escalated. | open | unassigned |
 | HAZ-072 | A partial or loosely related answer is read as complete | knowledge_rag_answers | not_estimated | not_estimated | Only the parts the rules recognise are reported. | open | unassigned |
+| HAZ-073 | An anatomy drawing is read as a picture of the person's own body | knowledge_rag_answers | not_estimated | not_estimated | Some readers may still connect the two. | open | unassigned |
+| HAZ-074 | An out-of-range result is shown with the wrong direction | lab_interpretation_rules | not_estimated | not_estimated | Only the Home summary was affected; the report page and the server were correct. | open | unassigned |
+| HAZ-075 | A person relies on PreventVital to remind them | health_tracking | not_estimated | not_estimated | People may not read the sentence. | open | unassigned |
+| HAZ-076 | A draft Hindi or Telugu label is misunderstood | knowledge_rag_answers | not_estimated | not_estimated | Draft wording can still be wrong in development. | open | unassigned |
 
 ## Detail
 
@@ -916,6 +920,50 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * Missing parts and missing definitions are named in the answer (`preventvital/knowledge/answer.py`)
 * Verification: `tests/knowledge/test_phase19_reliability.py::test_partial_answer_names_the_part_that_is_missing`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-073 — An anatomy drawing is read as a picture of the person's own body
+
+* Hazardous situation: A person opens a body part after seeing a flagged result
+* Harm: Worry or a wrong conclusion about an organ
+* Causes: Drawing shown beside health records
+* Capability: `knowledge_rag_answers`
+* Existing controls:
+  * The page never uses records and says it is a drawing for learning (`preventvital/experience/body.py`)
+* Verification: `tests/experience/test_body.py::test_response_does_not_depend_on_the_patient`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-074 — An out-of-range result is shown with the wrong direction
+
+* Hazardous situation: The Home page labelled every out-of-range result as above range
+* Harm: A low result is read as high
+* Causes: Name lookup against a server list of observation ids (present since Phase 12)
+* Capability: `lab_interpretation_rules`
+* Existing controls:
+  * Results are looked up by observation id and a component test covers low and high (`frontend/src/pages/OverviewPage.tsx`)
+* Verification: `frontend/src/test/phase22.test.tsx`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-075 — A person relies on PreventVital to remind them
+
+* Hazardous situation: An appointment or medicine reminder is saved
+* Harm: A missed appointment or dose
+* Causes: No notification service exists
+* Capability: `health_tracking`
+* Existing controls:
+  * The form says that no alerts are sent (`frontend/src/pages/CarePlanPage.tsx`)
+* Verification: `frontend/src/test/phase22.test.tsx`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-076 — A draft Hindi or Telugu label is misunderstood
+
+* Hazardous situation: A menu label is mistranslated
+* Harm: A person opens the wrong page
+* Causes: No native-speaker review
+* Capability: `knowledge_rag_answers`
+* Existing controls:
+  * Menus only, labelled as draft, off in production; medical text and 112 are unchanged (`preventvital/config.py`)
+* Verification: `frontend/src/test/phase22.test.tsx`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ## Links to the weakness remediation register (Master Roadmap V3.1)

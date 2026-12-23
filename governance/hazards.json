@@ -1939,6 +1939,102 @@
    "residual_risk": "Only the parts the rules recognise are reported.",
    "status": "open",
    "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-073",
+   "key": "anatomy_read_as_own_body",
+   "hazard": "An anatomy drawing is read as a picture of the person's own body",
+   "hazardous_situation": "A person opens a body part after seeing a flagged result",
+   "harm": "Worry or a wrong conclusion about an organ",
+   "causes": "Drawing shown beside health records",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "The page never uses records and says it is a drawing for learning",
+     "ref": "preventvital/experience/body.py"
+    }
+   ],
+   "verification": [
+    "tests/experience/test_body.py::test_response_does_not_depend_on_the_patient"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Some readers may still connect the two.",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-074",
+   "key": "range_direction_mislabelled",
+   "hazard": "An out-of-range result is shown with the wrong direction",
+   "hazardous_situation": "The Home page labelled every out-of-range result as above range",
+   "harm": "A low result is read as high",
+   "causes": "Name lookup against a server list of observation ids (present since Phase 12)",
+   "capability": "lab_interpretation_rules",
+   "existing_controls": [
+    {
+     "control": "Results are looked up by observation id and a component test covers low and high",
+     "ref": "frontend/src/pages/OverviewPage.tsx"
+    }
+   ],
+   "verification": [
+    "frontend/src/test/phase22.test.tsx"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Only the Home summary was affected; the report page and the server were correct.",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-075",
+   "key": "care_note_expected_to_alert",
+   "hazard": "A person relies on PreventVital to remind them",
+   "hazardous_situation": "An appointment or medicine reminder is saved",
+   "harm": "A missed appointment or dose",
+   "causes": "No notification service exists",
+   "capability": "health_tracking",
+   "existing_controls": [
+    {
+     "control": "The form says that no alerts are sent",
+     "ref": "frontend/src/pages/CarePlanPage.tsx"
+    }
+   ],
+   "verification": [
+    "frontend/src/test/phase22.test.tsx"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "People may not read the sentence.",
+   "status": "open",
+   "owner": "unassigned"
+  },
+  {
+   "id": "HAZ-076",
+   "key": "draft_translation_misread",
+   "hazard": "A draft Hindi or Telugu label is misunderstood",
+   "hazardous_situation": "A menu label is mistranslated",
+   "harm": "A person opens the wrong page",
+   "causes": "No native-speaker review",
+   "capability": "knowledge_rag_answers",
+   "existing_controls": [
+    {
+     "control": "Menus only, labelled as draft, off in production; medical text and 112 are unchanged",
+     "ref": "preventvital/config.py"
+    }
+   ],
+   "verification": [
+    "frontend/src/test/phase22.test.tsx"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "Draft wording can still be wrong in development.",
+   "status": "open",
+   "owner": "unassigned"
   }
  ]
 }

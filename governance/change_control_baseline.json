@@ -12,12 +12,12 @@
   "preventvital/knowledge/cardiac_arrest.py": "b4897554b493060e2d5f7c89c0055aafcc4f6948a63249ce107283110cdea259",
   "preventvital/knowledge/retrieval.py": "4d7cc662e0dc270fb36144931d65b6348579a0b1855e0e9f2e527cd017ed4e19",
   "preventvital/knowledge/embeddings.py": "ea3f7268e57963e18e54e4fc1e9b9148c417f45cfbee0177d642d293d8881db5",
-  "preventvital/config.py": "3abf15e0940b8e6599620270fcd5c360bedc8a363f03ae341f649345a38f5216",
+  "preventvital/config.py": "68540479a6618c5f3902f26f349dad8d0ac7f94888dc695eb4552b4a31d3d168",
   "preventvital/labs/parser.py": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078",
   "preventvital/labs/normalize.py": "8b342030b539d8f5e6ee5270aed1529b29e2709c22e65c14af52ef81dce8a2d0",
   "preventvital/labs/catalogue.py": "406a05bd77bccc03a836778bd43dd2b7eb602c038dba72ad6251a21109018d57",
   "preventvital/labs/service.py": "3040ba613436645324838fcdf5bc73d8f0227d7eeb6a7a7c78e37f727b09f1fa",
-  "preventvital/interpretation/service.py": "51965239f286a02e192d9c8285878bacf04f7c8fc5def3b34ff8c06f1ccf36cf",
+  "preventvital/interpretation/service.py": "0cd47a8f19a1da816330a5cb0895e70fc79dabc4cfcc07d944cfcbe638e00cc4",
   "tools/illustrations.py": "5be28c7b0eb9de7b5132cd0cf36209797e43eedf2f0b135cd4051c9b7d5067bc",
   "preventvital/clinical/governance.py": "a6e6beeb3942cff8953d00a96afe3f99b71fea28f3e4aba135a85f307db2d26d",
   "preventvital/clinical/service.py": "b6c71d5912a4173d814dcf5e21ffe17d468339a524d72268f062006e1fd45b08",
@@ -35,7 +35,7 @@
   "preventvital/labs/textract.py": "5232378d41b5526f8c9552b524e4717f8e5adce1a6a344d3e6942b1d86b31b4c",
   "preventvital/ops.py": "728e6bc31c3245e9ca714558ad0ec5a1f17986d52f3a152a5f2b94dc4348175a",
   "tools/backup.py": "d23783fe0300a878a9bdfd5e4b572be7ff74b7e7ea426ec91519bcd97f993a99",
-  "preventvital/__init__.py": "1ba88f18d89d3df627391a595cfd99f733a5cd1f8e63722cc0a92e1c156e413c",
+  "preventvital/__init__.py": "4911d525ab75890a21fe83085f8b7e5a9d46c670cfe4d0f689c3b8980b335355",
   "governance/vita_generation.json": "ef19efbe112540663bc606b2fa8e1e2a7ee69860042baf53204f338c4344abb9",
   "frontend/src/components/vita/EmergencyPanel.tsx": "9f82123817b35caef5c7b5973da50be64b14109b4544165e44437ea5285116b3",
   "preventvital/vita/tools.py": "00b785fc14e4ae290e69aa7f87fba8c01d32fac9b569d536c3464f915eb36f9d",
@@ -47,9 +47,9 @@
   "governance/gates.json": "9a5acf2dafca16ef8996d593dd19e407f8345e183ad0e7d37486f5d912f974d6",
   "governance/capabilities.json": "31905871a8f376681ea2792221bbaeff38580e91b7051f02509caa2184e9a83a",
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
-  "governance/hazards.json": "a328168bb23abde0c62576a4c89c6ccaf2d607c3bc50136ff633c84fdf062cd7",
+  "governance/hazards.json": "aaf268c77deee6ad1510e1782e781dfdfbfd86f7192710528befe09d6148301d",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "ea418e0bd0ba19301f1a4cf5c5ae60a5dfbdab9a4d39e84d6f0ad7f0114777bf",
+  "governance/requirements.json": "879c2bf9253781dfaf56702447407ae3cc5c3f1fd3c1f016c4b047102cfd56c9",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "1b7827c0194e4bc07a8929ca3bb66b86b057f359ace980615e5fb3e380a1c325",
@@ -60,7 +60,7 @@
   "preventvital/knowledge/integrity.py": "34a9897a1428af4c0bfb7c7997a14c9e6024a5ba100ab6082ae23c863df0dd50",
   "preventvital/knowledge/terminology_service.py": "2631b41f7806c95e3411ecf1edeb41df947c35b14aefb33993db97264f20d8ab",
   "preventvital/knowledge/retraction_monitor.py": "aab1eb4403bba263bb3de98c90c68367e2139b44ec889d77e6fcb2d77ccc1e1e",
-  "governance/weaknesses.json": "a19df0d07d3101ed27108cfa930e675c207d1c3e8d8c5080e03c6ce376f45052"
+  "governance/weaknesses.json": "dd7fc241de3475a9dda2c18e845be2a253fed5715596a7323551d587b4551f86"
  },
  "records": [
   {
@@ -1200,6 +1200,49 @@
     "preventvital/knowledge/claim_checks.py": {
      "previous": "6173ba1232a462400b7b4458f4a7b3416df959c3b72776a829ebaec187720f7a",
      "new": "b715585fd88574e4a1d1db1985d9ff3ce740f587762e0bbd525d9e11ff2c61ac"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-026",
+   "date": "2026-12-23",
+   "summary": "Phase 22 patient experience",
+   "rationale": "Owner-authorized Phase 22; includes the Home range-direction defect fix",
+   "regression_evidence": [
+    "Full regression and both CI workflows on the Phase 22 pull request"
+   ],
+   "hazards": [
+    "HAZ-073",
+    "HAZ-074",
+    "HAZ-075",
+    "HAZ-076"
+   ],
+   "artifacts": {
+    "preventvital/config.py": {
+     "previous": "3abf15e0940b8e6599620270fcd5c360bedc8a363f03ae341f649345a38f5216",
+     "new": "68540479a6618c5f3902f26f349dad8d0ac7f94888dc695eb4552b4a31d3d168"
+    },
+    "preventvital/interpretation/service.py": {
+     "previous": "51965239f286a02e192d9c8285878bacf04f7c8fc5def3b34ff8c06f1ccf36cf",
+     "new": "0cd47a8f19a1da816330a5cb0895e70fc79dabc4cfcc07d944cfcbe638e00cc4"
+    },
+    "preventvital/__init__.py": {
+     "previous": "1ba88f18d89d3df627391a595cfd99f733a5cd1f8e63722cc0a92e1c156e413c",
+     "new": "4911d525ab75890a21fe83085f8b7e5a9d46c670cfe4d0f689c3b8980b335355"
+    },
+    "governance/hazards.json": {
+     "previous": "a328168bb23abde0c62576a4c89c6ccaf2d607c3bc50136ff633c84fdf062cd7",
+     "new": "aaf268c77deee6ad1510e1782e781dfdfbfd86f7192710528befe09d6148301d"
+    },
+    "governance/requirements.json": {
+     "previous": "ea418e0bd0ba19301f1a4cf5c5ae60a5dfbdab9a4d39e84d6f0ad7f0114777bf",
+     "new": "879c2bf9253781dfaf56702447407ae3cc5c3f1fd3c1f016c4b047102cfd56c9"
+    },
+    "governance/weaknesses.json": {
+     "previous": "a19df0d07d3101ed27108cfa930e675c207d1c3e8d8c5080e03c6ce376f45052",
+     "new": "dd7fc241de3475a9dda2c18e845be2a253fed5715596a7323551d587b4551f86"
     }
    },
    "approval_status": "pending_review",

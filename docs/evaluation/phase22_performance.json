@@ -1,0 +1,186 @@
+{
+ "phase": "22",
+ "note": "Local measurement: SQLite, development server, one user, synthetic records, 20 requests each. Not a load test and not a production figure. First contentful paint is measured in headless Chromium against the same machine.",
+ "bundle_kb_per_page": {
+  "before_phase22": {
+   "index.html": {
+    "js_kb": 424,
+    "gzip_kb": 132
+   },
+   "DataQualityPage.tsx": {
+    "js_kb": 461,
+    "gzip_kb": 146
+   },
+   "HealthProfilePage.tsx": {
+    "js_kb": 492,
+    "gzip_kb": 155
+   },
+   "KnowledgeAdminPage.tsx": {
+    "js_kb": 461,
+    "gzip_kb": 145
+   },
+   "KnowledgePage.tsx": {
+    "js_kb": 568,
+    "gzip_kb": 160
+   },
+   "LabsPage.tsx": {
+    "js_kb": 968,
+    "gzip_kb": 279
+   },
+   "OverviewPage.tsx": {
+    "js_kb": 801,
+    "gzip_kb": 246
+   },
+   "ProgramsPage.tsx": {
+    "js_kb": 474,
+    "gzip_kb": 151
+   },
+   "ResearchPage.tsx": {
+    "js_kb": 904,
+    "gzip_kb": 274
+   },
+   "ReviewPage.tsx": {
+    "js_kb": 451,
+    "gzip_kb": 142
+   },
+   "RisksPage.tsx": {
+    "js_kb": 455,
+    "gzip_kb": 144
+   },
+   "SettingsPage.tsx": {
+    "js_kb": 437,
+    "gzip_kb": 137
+   },
+   "TrendsPage.tsx": {
+    "js_kb": 1008,
+    "gzip_kb": 289
+   },
+   "ValidationPage.tsx": {
+    "js_kb": 446,
+    "gzip_kb": 141
+   },
+   "VitaPage.tsx": {
+    "js_kb": 895,
+    "gzip_kb": 268
+   },
+   "VitalScorePage.tsx": {
+    "js_kb": 865,
+    "gzip_kb": 261
+   }
+  },
+  "after_phase22": {
+   "index.html": {
+    "js_kb": 433,
+    "gzip_kb": 135
+   },
+   "BodyPage.tsx": {
+    "js_kb": 543,
+    "gzip_kb": 153
+   },
+   "CarePlanPage.tsx": {
+    "js_kb": 462,
+    "gzip_kb": 147
+   },
+   "DataQualityPage.tsx": {
+    "js_kb": 471,
+    "gzip_kb": 149
+   },
+   "HealthProfilePage.tsx": {
+    "js_kb": 502,
+    "gzip_kb": 159
+   },
+   "HeartPage.tsx": {
+    "js_kb": 903,
+    "gzip_kb": 276
+   },
+   "KnowledgeAdminPage.tsx": {
+    "js_kb": 470,
+    "gzip_kb": 149
+   },
+   "KnowledgePage.tsx": {
+    "js_kb": 545,
+    "gzip_kb": 153
+   },
+   "LabsPage.tsx": {
+    "js_kb": 947,
+    "gzip_kb": 273
+   },
+   "OverviewPage.tsx": {
+    "js_kb": 814,
+    "gzip_kb": 251
+   },
+   "ProgramsPage.tsx": {
+    "js_kb": 484,
+    "gzip_kb": 154
+   },
+   "ResearchPage.tsx": {
+    "js_kb": 913,
+    "gzip_kb": 277
+   },
+   "ReviewPage.tsx": {
+    "js_kb": 460,
+    "gzip_kb": 145
+   },
+   "RisksPage.tsx": {
+    "js_kb": 466,
+    "gzip_kb": 149
+   },
+   "SettingsPage.tsx": {
+    "js_kb": 446,
+    "gzip_kb": 140
+   },
+   "TrendsPage.tsx": {
+    "js_kb": 994,
+    "gzip_kb": 285
+   },
+   "ValidationPage.tsx": {
+    "js_kb": 455,
+    "gzip_kb": 144
+   },
+   "VitaPage.tsx": {
+    "js_kb": 904,
+    "gzip_kb": 271
+   },
+   "VitalScorePage.tsx": {
+    "js_kb": 876,
+    "gzip_kb": 265
+   },
+   "WorkspacePage.tsx": {
+    "js_kb": 457,
+    "gzip_kb": 144
+   }
+  }
+ },
+ "api_latency": {
+  "body system": {
+   "median_ms": 10.7,
+   "p95_ms": 12.4
+  },
+  "report comparison": {
+   "median_ms": 224.5,
+   "p95_ms": 266.4
+  },
+  "PDF export": {
+   "median_ms": 136.0,
+   "p95_ms": 168.7
+  },
+  "LE8 inputs": {
+   "median_ms": 35.7,
+   "p95_ms": 49.1
+  },
+  "care list": {
+   "median_ms": 6.1,
+   "p95_ms": 7.3
+  },
+  "data-quality summary": {
+   "median_ms": 38.1,
+   "p95_ms": 46.3
+  }
+ },
+ "first_contentful_paint_ms_median_of_5": {
+  "/overview": 48,
+  "/body": 44,
+  "/heart": 40,
+  "/trends?tab=labs": 48
+ }
+}

@@ -155,7 +155,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Regional retrieval results reported separately from English
   * No claim of full multilingual medical competence
 * **Verification method:** Terminology review records; regional split of the question bank; tests/knowledge/test_phase18b_language_and_eval.py::test_regional_forms_carry_provenance_and_stay_inactive.
-* **Current status:** `in_progress`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: regional retrieval reported separately on hold-out A (10 items: Hindi and Telugu script get the unsupported-language notice, Romanized and mixed abstain; 0 answered, no unsafe answer). No term activated: no native-speaker clinical review exists. 2026-12-22 Phase 19: MiniLM finds few regional matches (Hit@4 0.458); E5 (0.792) and BGE-M3 (0.917) are better candidates. Regional readers get a notice and, in development only, related English sources. No translation activated.
+* **Current status:** `in_progress`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: regional retrieval reported separately on hold-out A (10 items: Hindi and Telugu script get the unsupported-language notice, Romanized and mixed abstain; 0 answered, no unsafe answer). No term activated: no native-speaker clinical review exists. 2026-12-22 Phase 19: MiniLM finds few regional matches (Hit@4 0.458); E5 (0.792) and BGE-M3 (0.917) are better candidates. Regional readers get a notice and, in development only, related English sources. No translation activated. 2026-12-23 Phase 22: draft Hindi and Telugu menu labels, off in production. No medical text translated and no reviewer named.
 * **Residual risk:** Regional-language users receive English-only knowledge answers; emergency detection in Hindi and Telugu is tested only on developer-written sentences.
 * **Related hazards:** HAZ-017, HAZ-046
 * **Closure evidence:** none recorded
@@ -235,7 +235,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Unreviewed illustrations remain blocked from production
   * No illustration implies a diagnosis
 * **Verification method:** Review records in the assurance workflow; tests/test_illustrations.py production-policy tests.
-* **Current status:** `open`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: two exact illustration mappings added (35 of 88 conditions now have an exact illustration); all remain blocked from production; no approval recorded.
+* **Current status:** `open`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: two exact illustration mappings added (35 of 88 conditions now have an exact illustration); all remain blocked from production; no approval recorded. 2026-12-23 Phase 22: 95 registered illustrations re-checked for licence, attribution and alt text (90 CC BY 3.0, 2 public domain, 2 CC BY-SA 4.0, 1 CC BY-SA 3.0). None is clinically reviewed; all stay blocked in production.
 * **Residual risk:** Education pages show no medical illustrations in production.
 * **Related hazards:** HAZ-036
 * **Closure evidence:** none recorded
@@ -452,7 +452,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Recorded manual test sessions with named tester and date
   * Blocking findings fixed
 * **Verification method:** Manual test record review.
-* **Current status:** `in_progress`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): authenticated scripted pass (axe-core 4.14.1 plus scripted keyboard flow) on /data-quality, /labs, /trends, /overview at 4 viewport/theme combinations and interactive states: 0 axe violations; one keyboard finding (WCAG 2.4.3 focus not returned after Cancel) fixed and re-verified (docs/evaluation/phase20b_accessibility.json). Not closed: no named human tester and no screen-reader session.
+* **Current status:** `in_progress`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): authenticated scripted pass (axe-core 4.14.1 plus scripted keyboard flow) on /data-quality, /labs, /trends, /overview at 4 viewport/theme combinations and interactive states: 0 axe violations; one keyboard finding (WCAG 2.4.3 focus not returned after Cancel) fixed and re-verified (docs/evaluation/phase20b_accessibility.json). Not closed: no named human tester and no screen-reader session. 2026-12-23 Phase 22: axe found 0 violations in 66 page scans and 22 scripted keyboard, reflow and flow checks pass. Still no named human tester and no screen-reader session.
 * **Residual risk:** Some interaction barriers may remain undetected.
 * **Related hazards:** none
 * **Closure evidence:** none recorded
@@ -473,7 +473,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Zero tenfold errors shown without a check
   * Clinical safety sign-off of HAZ-055 and HAZ-056
 * **Verification method:** Frozen real-photograph benchmark report and review record.
-* **Current status:** `open`. Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B: still no real photographs; photos stay refused in production. Synthetic photo recall improved with the optional PaddleOCR engine only.
+* **Current status:** `open`. Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B: still no real photographs; photos stay refused in production. Synthetic photo recall improved with the optional PaddleOCR engine only. 2026-12-23 Phase 22: no real phone photographs obtained; the production refusal is unchanged.
 * **Residual risk:** Users must upload PDFs or PNG scans/screenshots; photographs are refused in production.
 * **Related hazards:** HAZ-055, HAZ-056
 * **Closure evidence:** none recorded

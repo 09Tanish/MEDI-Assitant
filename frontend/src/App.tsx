@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { Logo } from "@/brand/Logo"
+import { ErrorBoundary } from "@/components/ErrorBoundary"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { api } from "@/lib/api"
 import type { Me, User } from "@/lib/types"
@@ -26,12 +27,16 @@ const PAGES: Record<string, React.LazyExoticComponent<PageC>> = {
   review: page("ReviewPage", () => import("@/pages/ReviewPage")),
   research: page("ResearchPage", () => import("@/pages/ResearchPage")),
   "knowledge-admin": page("KnowledgeAdminPage", () => import("@/pages/KnowledgeAdminPage")),
+  heart: page("HeartPage", () => import("@/pages/HeartPage")),
+  "care-plan": page("CarePlanPage", () => import("@/pages/CarePlanPage")),
+  workspace: page("WorkspacePage", () => import("@/pages/WorkspacePage")),
   "data-quality": page("DataQualityPage", () => import("@/pages/DataQualityPage")),
 }
 // Pages that worked without an account before Phase 12 keep working without one (general education and published
 // validation results use no personal data).
 const PUBLIC: Record<string, React.LazyExoticComponent<PublicC>> = {
   knowledge: page("KnowledgePage", () => import("@/pages/KnowledgePage")),
+  body: page("BodyPage", () => import("@/pages/BodyPage")),
   validation: page("ValidationPage", () => import("@/pages/ValidationPage")),
 }
 
@@ -54,9 +59,9 @@ export function App({ page }: { page: string }) {
   if (!user && !pub) return <SignInPage onSignedIn={() => qc.invalidateQueries()} />
   return (
     <TooltipProvider delayDuration={200}>
-      <React.Suspense fallback={<Loading />}>
+      <ErrorBoundary><React.Suspense fallback={<Loading />}>
         {pub ? React.createElement(pub, { user }) : React.createElement(PAGES[page] ?? PAGES.vita, { user: user! })}
-      </React.Suspense>
+      </React.Suspense></ErrorBoundary>
     </TooltipProvider>
   )
 }

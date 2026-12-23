@@ -37,6 +37,7 @@ Secrets are set in the hosting provider's secret store. **Never commit them, and
 | `MEDIBOT_DB_PATH` | no | `/data/medibot_chat.db` (set in the image) |
 | `PREVENTVITAL_TRUSTED_PROXY_COUNT` | no | `1` behind one HTTPS-terminating proxy (Render), so client IPs and HTTPS are read correctly |
 | `PREVENTVITAL_ILLUSTRATION_POLICY` | no | `off` (forced in production: the 9 illustrations are not clinically reviewed) |
+| `PREVENTVITAL_UI_TRANSLATION_POLICY` | no | `off` (forced in production: the Hindi and Telugu menu text is a draft without a qualified review) |
 | `PREVENTVITAL_LOG_FORMAT` | no | `json` (set in the image) |
 | `WEB_CONCURRENCY`, `GUNICORN_TIMEOUT` | no | `1`, `120`. **Keep one worker**: login rate limits are held in memory per process |
 

@@ -79,6 +79,14 @@ def test_unreviewed_illustrations_are_labelled_research_material_elsewhere(make_
     assert 'data-illustrations="research_labelled"' in c.get("/labs").get_data(as_text=True)
 
 
+def test_unreviewed_interface_translations_are_off_in_production(prod, make_app, monkeypatch):
+    assert 'data-ui-languages="en"' in https(prod).get("/labs").get_data(as_text=True)
+    assert 'data-ui-languages="en,hi,te"' in Api(make_app()).get("/labs").get_data(as_text=True)
+    monkeypatch.setenv("PREVENTVITAL_UI_TRANSLATION_POLICY", "reviewed")   # no such policy can be self-declared
+    with pytest.raises(ConfigError):
+        load_config("testing")
+
+
 def test_readiness_and_emergency_first_in_production(prod):
     c = https(prod)
     r = c.get("/api/ready")

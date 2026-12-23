@@ -2,7 +2,7 @@
 // The change is arithmetic only; no "improved" or "worse" label exists without an approved methodology (§15).
 import { ArrowRight, MoveRight } from "lucide-react"
 import type { SummaryObservation } from "@/lib/health"
-import { EXCLUDED_REASON, fmtDate, fmtDelta, fmtValue } from "./status"
+import { excludedText, fmtDate, fmtDelta, fmtValue } from "./status"
 
 export function ReportComparisonCard({ o }: { o: SummaryObservation }) {
   const pc = o.previous_compatible
@@ -11,7 +11,7 @@ export function ReportComparisonCard({ o }: { o: SummaryObservation }) {
       <p className="text-sm text-muted-foreground">
         {!pc ? "History is not available for tests that are not in the catalogue."
           : pc.status === "no_previous" ? "This is the first compatible result of this test in your records."
-          : `Not compared with earlier results: ${EXCLUDED_REASON[pc.reason ?? ""] ?? "not comparable"}.`}
+          : `Not compared with earlier results: ${excludedText(pc.reason)}.`}
       </p>
     )
   }
@@ -33,7 +33,8 @@ export function ReportComparisonCard({ o }: { o: SummaryObservation }) {
       </div>
       {pc.change && (
         <p className="flex items-center gap-1.5 text-sm"><MoveRight className="size-4 text-muted-foreground" aria-hidden="true" />
-          Numerical change: <strong className="tabular-nums">{fmtDelta(pc.change.delta, pc.change.unit)}</strong></p>
+          Numerical change: <strong className="tabular-nums">{fmtDelta(pc.change.delta, pc.change.unit)}{pc.change.percent?.value
+            ? ` (${fmtDelta(pc.change.percent.value)}%)` : ""}</strong></p>
       )}
       <p className="text-xs text-muted-foreground">Simple subtraction between two confirmed values in the same unit. It is
         not an assessment of improvement or worsening.{unit !== o.unit ? ` Shown in ${unit}; the report printed ` +

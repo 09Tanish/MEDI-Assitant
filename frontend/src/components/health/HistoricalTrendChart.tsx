@@ -5,8 +5,9 @@
 import { CartesianGrid, ReferenceArea, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis } from "recharts"
 import type { RangeUsed, Trend } from "@/lib/health"
 import { AccessibleChartTable } from "./AccessibleChartTable"
-import { EXCLUDED_REASON, fmtDate, fmtDelta, fmtValue } from "./status"
+import { excludedText, fmtDate, fmtDelta, fmtValue } from "./status"
 
+const pct = (v?: string | null) => (v ? ` (${fmtDelta(v)}%)` : "")
 const day = (d: string) => Date.parse(d + "T00:00:00Z")
 
 export function HistoricalTrendChart({ trend, range, height = 240 }: { trend: Trend; range?: RangeUsed | null
@@ -16,7 +17,7 @@ export function HistoricalTrendChart({ trend, range, height = 240 }: { trend: Tr
   const ranges = new Set(trend.points.filter((p) => p.plotted).map((p) => p.reported_range ?? ""))
   const sameRange = ranges.size === 1 && range && (range.low != null || range.high != null)
   const unit = trend.plot_unit ?? ""
-  const summary = pts.length === 0 ? `${trend.test_name}: no values can be plotted.`
+  const summary = pts.length === 0 ? `${trend.test_name}: ${trend.points.length ? `${trend.points.length} recorded, none can be put on one chart. ${excludedText(trend.points[trend.points.length - 1].excluded_reason)}.` : "no values recorded."}`
     : `${trend.test_name}: ${pts.length} confirmed value${pts.length > 1 ? "s" : ""} in ${unit}, from ` +
       `${fmtDate(pts[0].p.sample_date)} to ${fmtDate(pts[pts.length - 1].p.sample_date)}.` +
       (trend.excluded_count ? ` ${trend.excluded_count} not plotted (see table).` : "")
@@ -27,8 +28,8 @@ export function HistoricalTrendChart({ trend, range, height = 240 }: { trend: Tr
       columns={["Sample date", "Value as reported", "Plotted", "Change from previous plotted value", "Range printed on that report", "Note"]}
       rows={trend.points.map((p) => [fmtDate(p.sample_date), fmtValue(p.value_as_reported, p.comparator, p.unit_as_reported),
         p.plotted ? `${p.plot_value} ${unit}` : "Not plotted",
-        p.change_from_previous ? fmtDelta(p.change_from_previous.delta, p.change_from_previous.unit) : "—",
-        p.reported_range ?? "None printed", p.excluded_reason ? EXCLUDED_REASON[p.excluded_reason] ?? p.excluded_reason : ""])}>
+        p.change_from_previous ? fmtDelta(p.change_from_previous.delta, p.change_from_previous.unit) + pct(p.change_from_previous.percent?.value) : "—",
+        p.reported_range ?? "None printed", p.excluded_reason ? excludedText(p.excluded_reason) : ""])}>
       {pts.length > 0 ? (
         <div style={{ height }}>
           <ResponsiveContainer width="100%" height="100%">
@@ -50,7 +51,7 @@ export function HistoricalTrendChart({ trend, range, height = 240 }: { trend: Tr
                   <div className="rounded-lg border bg-popover px-3 py-2 text-xs text-popover-foreground shadow">
                     <p className="font-semibold">{fmtDate(d.p.sample_date)}</p>
                     <p>{d.p.plot_value} {unit}</p>
-                    {d.p.change_from_previous && <p>Change: {fmtDelta(d.p.change_from_previous.delta, d.p.change_from_previous.unit)}</p>}
+                    {d.p.change_from_previous && <p>Change: {fmtDelta(d.p.change_from_previous.delta, d.p.change_from_previous.unit)}{pct(d.p.change_from_previous.percent?.value)}</p>}
                     <p className="text-muted-foreground">Printed range: {d.p.reported_range ?? "none"}</p>
                   </div>
                 )

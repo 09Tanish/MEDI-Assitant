@@ -67,14 +67,14 @@ describe("Composer", () => {
 
 describe("navigation", () => {
   it("lists the Phase 12 destinations and only shows staff pages to staff roles", () => {
-    expect(NAV.map((n) => n.label)).toEqual(["Home", "My Reports", "My Trends", "VITA AI", "Health Profile", "Data Quality",
-      "Vital Score", "Risk Insights", "Preventive Programs", "Medical Knowledge", "Settings"])
-    // Reserved for Phase 22 and not shown in Phase 12.
-    for (const reserved of ["My Body", "My Journey", "My Doctor"]) expect(ALL_ITEMS.map((i) => i.label)).not.toContain(reserved)
+    expect(NAV.map((n) => n.label)).toEqual(["Home", "My Reports", "My Trends", "VITA AI", "Heart Health", "Care Plan",
+      "Health Profile", "Data Quality", "Vital Score", "Risk Insights", "Preventive Programs", "My Body", "Medical Knowledge", "Settings"])
+    // Not built, so not shown.
+    for (const reserved of ["My Journey", "My Doctor"]) expect(ALL_ITEMS.map((i) => i.label)).not.toContain(reserved)
     expect(navFor([])).toEqual([])
     expect(navFor(["user"])).toEqual([])
-    expect(navFor(["clinician"]).map((n) => n.key)).toEqual(["review", "validation", "knowledge-admin"])
-    expect(navFor(["admin"]).map((n) => n.key)).toEqual(["review", "validation", "research", "knowledge-admin"])
+    expect(navFor(["clinician"]).map((n) => n.key)).toEqual(["workspace", "review", "validation", "knowledge-admin"])
+    expect(navFor(["admin"]).map((n) => n.key)).toEqual(["workspace", "review", "validation", "research", "knowledge-admin"])
     expect(groupsFor(["user"]).map((g) => g.key)).not.toContain("staff")
     expect(MOBILE_ITEMS.length).toBeLessThanOrEqual(5)
   })

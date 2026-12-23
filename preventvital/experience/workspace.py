@@ -52,7 +52,7 @@ def overview(s: Session, cfg: dict) -> dict:
         "evaluation": {
             "note": "Recorded results on synthetic or developer-written sets. They are not clinical validation and do not "
                     "describe real patients.",
-            "extraction": doc_intel["synthetic"].get("status"),
+            "extraction": doc_intel["synthetic"],
             "emergency": dashboard.emergency_results(),
             "lab_extraction": dashboard.lab_results(),
             "source": "docs/evaluation/",
