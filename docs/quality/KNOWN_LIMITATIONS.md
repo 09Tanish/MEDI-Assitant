@@ -258,3 +258,11 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 99. Security alerts are written to the log. Nobody is notified until an operator connects them.
 100. The DPDP assessment is a list of gaps by the developer. There is no age check, grievance contact or breach contact.
 101. After a worker crash a report waits up to five minutes before the next attempt.
+
+### Phase 25 (2026-12-23)
+
+102. The release drill, journey and timings used local containers and synthetic data. Nothing has run on a hosting platform.
+103. The document-reading set was reused in the release image. It confirms the environment, not accuracy on unseen reports.
+104. All releases since Phase 13 carry the same version label. Use the commit and image digest to tell them apart.
+105. A row that a scan reads twice is only a hint, not a required check (one case in 282 synthetic documents).
+106. A closed release gate is now named correctly in VITA, but no usability test has checked that people understand it.

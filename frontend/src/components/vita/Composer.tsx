@@ -7,9 +7,9 @@ import { Textarea } from "@/components/ui/textarea"
 
 export const MAX_CHARS = 1000
 
-export function Composer({ onSend, busy, personal, setPersonal, personalAvailable, initialText }: {
+export function Composer({ onSend, busy, personal, setPersonal, personalAvailable, offReason, initialText }: {
   onSend: (text: string) => void; busy: boolean; personal: boolean; setPersonal: (v: boolean) => void
-  personalAvailable: boolean; initialText?: string
+  personalAvailable: boolean; offReason?: string | null; initialText?: string
 }) {
   // A contextual "Ask VITA" link (Phase 12) only PRE-FILLS the question; the person reads it and presses Send.
   const [text, setText] = React.useState(initialText ?? "")
@@ -45,7 +45,8 @@ export function Composer({ onSend, busy, personal, setPersonal, personalAvailabl
           text-xs text-muted-foreground has-[:disabled]:cursor-not-allowed">
           <Switch id="vita-personal" checked={personal && personalAvailable} disabled={!personalAvailable}
             onCheckedChange={setPersonal} aria-describedby="vita-personal-help" />
-          <span>Use my records{!personalAvailable && " (off: consent needed)"}</span>
+          <span>Use my records{!personalAvailable && (offReason?.startsWith("release_gate:")
+            ? " (not available yet)" : " (off: consent needed)")}</span>
           <span id="vita-personal-help" className="sr-only">When on, VITA may read only the records your question needs.
             When off, it does not read your records.</span>
         </label>

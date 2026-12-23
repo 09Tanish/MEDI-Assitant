@@ -201,6 +201,9 @@ def test_personal_answers_refused_in_production_until_release_gates_pass(app, ap
     monkeypatch.setitem(app.extensions["preventvital"].cfg, "ENV_NAME", "production")
     r = ask(api, "Show my recorded blood pressure history").get_json()
     assert r["status"] == "personal_unavailable" and r["personal_refusal"].startswith("release_gate:")
+    # Phase 25: the closed gate is named even when the page sent the switch as off or the consent is missing
+    off = ask(api, "Show my recorded blood pressure history", use_personal_context=False).get_json()
+    assert off["personal_refusal"].startswith("release_gate:") and "switched off personal context" not in str(off)
     assert "126" not in str(r)
     assert api.get(f"{V}/context").get_json()["status"] == "unavailable"
 

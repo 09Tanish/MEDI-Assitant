@@ -63,13 +63,15 @@ def personal_permission(s: Session, cfg: dict, user_id: str | None, use_personal
     """None if VITA may read this user's own records for this message; else the reason it may not."""
     if not user_id:
         return "sign_in_required"
-    if not use_personal:
-        return "personal_context_switched_off"
-    if not consent.has_consent(s, user_id, "personalized_ai"):
-        return "personalized_ai_consent_missing"
+    # The person's own switch comes last: a closed release gate or a missing consent is never described as their choice,
+    # and no consent is asked for while the gate is closed (Phase 25).
     from ..assurance.gates import release_problem
     gate = release_problem(s, cfg, "vita_personalization")
-    return f"release_gate:{gate}" if gate else None
+    if gate:
+        return f"release_gate:{gate}"
+    if not consent.has_consent(s, user_id, "personalized_ai"):
+        return "personalized_ai_consent_missing"
+    return None if use_personal else "personal_context_switched_off"
 
 
 PERMISSION_TEXT = {

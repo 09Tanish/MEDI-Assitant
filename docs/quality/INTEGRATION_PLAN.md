@@ -166,3 +166,40 @@ PR #12 CI condition.
 3. Accept #12's known flaky failure at merge time, or require a green re-run?
 4. Enable branch protection on `main` before stage A?
 5. Who records the R1 baseline decision (W11), and where? Proposed: `docs/quality/R1_BASELINE_DECISION.md`, at stage F.
+
+## 11. Update for the full stack (Phase 25, 2026-12-23)
+
+**No merge was performed or authorized by this update.** The plan of sections 2 to 9 stays in force. Pull requests #18 and later
+were added after it and need the owner's authorization in the same way.
+
+**Checked on 2026-12-23:** `main` is still `497ef26` and has no branch protection. Pull requests #1 to #26 are open and form one line.
+In a scratch clone, #1 to #25 and then #26 can be merged in order: the first 25 were merged one by one without a conflict, and every
+result was identical to the files of that pull request. #26 and the Phase 25 pull request extend the same line. Migrations form one
+chain, `0001` to `0020`, each with a downgrade.
+
+| Pull request | Phase | Head | Commits | Migrations | CI at head |
+|---|---|---|---|---|---|
+| #17 (moved since section 1) | 18B | `111ab61` | 4 | 0014 | 12/12 |
+| #18 | 20 Data quality | `ab00afc` | 2 | 0015 | 12/12 |
+| #19 | 21 Document intelligence | `c3169a1` | 2 | 0016 | 12/12 |
+| #20 | 18C Knowledge completion | `fb8cd84` | 4 | — | 12/12 |
+| #21 | 20B Data-quality completion | `8ef9dba` | 11 | — | 12/12 |
+| #22 | 21B OCR completion | `9a2350d` | 10 | 0017 | 12/12 |
+| #23 | 23 Cardiovascular methods | `959c3b3` | 4 | 0018 | 12/12 |
+| #24 | 19 AI reliability | `31ff4df` | 7 | — | 12/12 |
+| #25 | 22 Patient experience | `c8d7adf` | 4 | 0019 | 12/12 |
+| #26 | 24 Safety and security | `ea568ef` | 3 | 0020 | 12/12 |
+| Phase 25 | 25 Final integration | see the pull request | — | — | see the pull request |
+
+Proposed further stages, each with its own authorization and the section 5 checks:
+
+| Stage | Pull requests | Review focus |
+|---|---|---|
+| H | #18, #19 | Original values are never changed; uncertain readings need a check |
+| I | #20, #21, #22 | Sources and licences; background reading of reports |
+| J | #23, #24 | Estimates stay off; emergency handling |
+| K | #25, #26, Phase 25 | Patient pages; security; release configuration |
+
+Before stage A the owner needs to protect `main`. **Security fixes sit at the top of the stack**, so do not deploy an earlier stage:
+the missed overdose wording, for example, is only fixed from #26 on. After the last stage, run the Phase 25 checks again on `main`
+(W12) and look for the first scheduled run of the weekly source check (W06).

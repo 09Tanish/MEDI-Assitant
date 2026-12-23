@@ -41,18 +41,18 @@ order or wording.
 | 23 Clinical research and cardiovascular methodology | #23 (stacked on #22) | **Conditionally accepted for engineering progression** (owner, 2026-12-22; `governance/overnight_engineering_authorization_2026-12-22.json`). Not complete. Model registry (16 entries), calculators for Globorisk, PCE, Framingham BMI and LE8, eligibility states, approval gate, review packages for W03, W14 and W16, validation protocol, heart-health panel. **No model, score, conversion or program approved; no estimate shown to users.** | `docs/architecture/PHASE23_CLINICAL_RESEARCH_METHODOLOGY.md` |
 | 19 Advanced medical AI reliability | PR 24 | **Conditionally accepted for engineering progression** (owner, 2026-12-23), not complete. Better ranking, question classes, claim checks, clear abstentions and three emergency layers. MiniLM kept after comparing five models. Frozen Hit@4 93.0% (target 96.5% not met); hold-out behaviour 171/183 with 2 of 28 emergencies missed, fixed afterwards. Developer-written evidence only | `docs/architecture/PHASE19_AI_RELIABILITY.md`, `docs/evaluation/PHASE19_EVALUATION.md` |
 | 22 Advanced patient experience | #25 (stacked on #24) | **Engineering delivered, awaiting review** (2026-12-23). Body explorer, heart dashboard, report comparison, care notes, PDF export, input readiness, draft Hindi/Telugu menus, staff workspace. No clinical score or risk activated; no illustration or translation approved | `docs/architecture/PHASE22_PATIENT_EXPERIENCE.md` |
-| 24 Safety and security | stacked on #25 | **Engineering delivered, awaiting review** (2026-12-23). Missed overdose wording fixed, supervised report worker, encrypted saved chats, erasure after restore, audit seals, monitoring, locked dependencies, load test, red team. No independent security review; no legal compliance claimed | `docs/architecture/PHASE24_SAFETY_SECURITY.md` |
-| 25 Final integration | — | **Not started.** V3.1 sequence continues with 25, then 14 → 15 → 16 → 17. Owner-authorized conditional engineering progression | `docs/architecture/MASTER_PROJECT_ROADMAP.md` |
+| 24 Safety and security | #26 (stacked on #25) | **Engineering delivered, awaiting review** (2026-12-23). Missed overdose wording fixed, supervised report worker, encrypted saved chats, erasure after restore, audit seals, monitoring, locked dependencies, load test, red team. No independent security review; no legal compliance claimed | `docs/architecture/PHASE24_SAFETY_SECURITY.md` |
+| 25 Final integration | stacked on #26 | **Engineering delivered, awaiting review** (2026-12-23). Full journey, release drill, accessibility and performance checked on the release image; all 25 lower pull requests merge cleanly in a trial. **Not independently validated and not clinically ready.** No weakness closed. Next in V3.1: 14 → 15 → 16 → 17, which need separate decisions and are not started | `docs/architecture/PHASE25_FINAL_INTEGRATION.md`, `docs/quality/SYSTEM_AUDIT_READINESS.md` |
 
 Milestone counts (denominator of 28 preserved; each measure is separate):
 
 | Measure | Status |
 |---|---|
-| Engineering phases delivered | original **16 / 16**, expanded **22 / 24**, long-term **22 / 28** |
+| Engineering phases delivered | original **16 / 16**, expanded **24 / 24**, long-term **24 / 28** (engineering only; Phase 21 had been left out of this count since 2026-12-18, corrected here) |
 | Conditionally accepted for engineering progression | **5 / 28** (Phases 18, 19, 20, 21, 23, each with unresolved requirements; none complete) |
-| Reviewed and merged | **0 / 28** (26 pull requests open) |
+| Reviewed and merged | **0 / 28** (27 pull requests open) |
 | Baseline decision before Phase 20 | **Recorded 2026-12-18**: conditional engineering baseline `ac7b82e` for Phase 20 research engineering only (W11 pending owner confirmation; not R1 release acceptance) |
 | Clinical approvals | **0** |
 | Deployment | **Not deployed** |
-| Weakness remediation | **0 / 12 closed** (W11 remediated pending verification, W07 and W12 in progress; `docs/quality/WEAKNESS_REMEDIATION_REGISTER.md`) |
+| Weakness remediation | **0 / 28 closed** (6 remediated pending verification, 17 in progress, 5 open; `docs/quality/WEAKNESS_REMEDIATION_REGISTER.md`) |
 

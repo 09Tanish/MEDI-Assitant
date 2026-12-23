@@ -239,6 +239,8 @@ def test_confidence_components_and_required_fields():
     assert _assess(warnings=["unrecognized_unit"], unit_ok=False)["required_fields"] == ["unit"]
     assert _assess(warnings=["invalid_reference_range"])["required_fields"] == ["reference_range"]
     assert _assess(native=True, warnings=["unrecognized_unit"], unit_ok=False)["required_fields"] == []
+    # W27: an interval that could not be read is a mandatory check on a text PDF too
+    assert _assess(native=True, warnings=["invalid_reference_range"])["required_fields"] == ["reference_range"]
 
 
 # ------------------------------------------------------------------ end to end on OCR (needs tesseract)
