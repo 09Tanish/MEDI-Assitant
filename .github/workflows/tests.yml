@@ -123,7 +123,7 @@ jobs:
       - name: Check readiness, headers and production safety settings
         run: |
           curl -sf -H 'X-Forwarded-Proto: https' localhost:8000/api/ready | tee ready.json
-          python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0018', d"
+          python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0019', d"
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-Proto: https' localhost:8000/static/illustrations/heart.webp)" = 404
           curl -sI -H 'X-Forwarded-Proto: https' localhost:8000/overview | grep -i '^content-security-policy:'
           curl -sI -H 'X-Forwarded-Proto: https' localhost:8000/overview | grep -i '^strict-transport-security:'

@@ -62,6 +62,7 @@ class BaseConfig:
         "incident_report": (20, 60 * 60),        # per user: safety incident reports (Phase 9B)
         "vita": (240, 60 * 60),                  # per user: VITA messages, context and conversations (Phase 10)
         "data_quality": (600, 60 * 60),          # per user: data-quality summary, review, amendments (Phase 20)
+        "report_export": (30, 60 * 60),          # per user: PDF export of a confirmed report (Phase 22)
     }
 
     # Account deletion grace period. 0 = erase immediately. [LEGAL] decision.

@@ -6,7 +6,7 @@ from sqlalchemy import select
 from preventvital.consent.purposes import PURPOSES
 from preventvital.models import ConsentRecord, UserProfile
 
-EXPECTED_PURPOSES = {"health_data_storage", "lab_report_processing", "personalized_ai", "conversation_memory",
+EXPECTED_PURPOSES = {"health_data_storage", "care_planning", "lab_report_processing", "personalized_ai", "conversation_memory",
                      "third_party_ai_processing", "employer_wellness_sharing",
                      "health_tracking", "medical_history_storage"}  # PR 9
 
