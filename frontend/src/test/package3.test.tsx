@@ -45,7 +45,7 @@ describe("UnreadLines", () => {
   it("starts the form empty and sends exactly what was typed", async () => {
     const calls = stubApi()
     wrap(<UnreadLines report={report()} editable />)
-    fireEvent.click(screen.getByRole("button", { name: /Add the result in/ }))
+    fireEvent.click(screen.getByRole("button", { name: /Add this result/ }))
     const dlg = within(screen.getByRole("dialog"))
     for (const f of ["Test name on the report", "Value", "Unit", "Printed range"]) expect(dlg.getByLabelText(f)).toHaveValue("")
     fireEvent.change(dlg.getByLabelText("Test name on the report"), { target: { value: "Sodium" } })

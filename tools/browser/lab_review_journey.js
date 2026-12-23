@@ -5,10 +5,19 @@
 const { chromium } = require("playwright");
 const signIn = require("./login");
 const base = process.env.BASE || "http://127.0.0.1:5000", out = process.env.OUT || ".";
+let axeSource = "";                                    // the accessibility checks run only when axe-core is installed
+try { axeSource = require("fs").readFileSync(require.resolve("axe-core/axe.min.js"), "utf8"); } catch { /* optional */ }
 const checks = [];
 const check = (name, ok, detail) => { checks.push({ name, ok: !!ok, ...(detail === undefined ? {} : { detail }) }); };
 async function settle(p) { await p.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {}); await p.waitForTimeout(300); }
 async function go(p, path) { await p.goto(base + path, { waitUntil: "load" }); await settle(p); }
+async function accessible(p, where) {
+  if (!axeSource) return;
+  await p.evaluate(axeSource);
+  const v = await p.evaluate(async () => (await axe.run(document, { runOnly: { type: "tag",
+    values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] } })).violations.map((x) => [x.id, x.nodes[0].target.join(" ")]));
+  check(`${where}: no accessibility violation found by axe`, v.length === 0, v);
+}
 async function apiGet(p, path) { return (await p.request.get(base + "/api/v1" + path)).json(); }
 async function apiSend(p, method, path, data) {
   const t = (await apiGet(p, "/auth/csrf")).csrf_token;
@@ -19,7 +28,7 @@ async function apiSend(p, method, path, data) {
 (async () => {
   const b = await chromium.launch();
   const errors = [];
-  const ctx = await b.newContext({ viewport: { width: 1366, height: 900 } });
+  const ctx = await b.newContext({ viewport: { width: 1366, height: 900 }, bypassCSP: !!axeSource });
   const p = await ctx.newPage();
   p.on("pageerror", (e) => errors.push(String(e).slice(0, 160)));
   const email = `lab.${Date.now()}@example.test`;
@@ -63,11 +72,13 @@ async function apiSend(p, method, path, data) {
   await p.locator('img[alt*="with this line outlined"]').waitFor();
   await p.waitForFunction(() => document.querySelector('img[alt*="with this line outlined"]')?.naturalWidth > 0);
   check("the line is outlined on the page of the report", await lines.first().getByTestId("hl-field").count() === 1);
+  await accessible(p, "review with open lines");
   await p.screenshot({ path: `${out}/unread-lines.png`, fullPage: true });
   await lines.first().getByRole("button", { name: /^Show on page/ }).click();
-  await lines.first().getByRole("button", { name: /^Add the result in/ }).click();
+  await lines.first().getByRole("button", { name: /^Add this result/ }).click();
   const dlg = p.getByRole("dialog");
   check("nothing is proposed", (await dlg.locator("input").evaluateAll((e) => e.map((x) => x.value).join(""))) === "");
+  await accessible(p, "form for a missing result");
   await dlg.getByLabel("Test name on the report").fill("Potassium");
   await dlg.getByLabel("Value").fill("5.3");
   await dlg.getByLabel("Unit").fill("mmol/L");
@@ -76,6 +87,20 @@ async function apiSend(p, method, path, data) {
   await dlg.waitFor({ state: "hidden" }); await settle(p);
   check("the typed result is in the list and marked", await p.getByRole("list", { name: "Results read from the report" })
     .locator("li", { hasText: "Potassium" }).getByText("Typed by you").count() === 1);
+
+  // ------------------------------------------------------------ the classic page shows the same open lines
+  const classic = await ctx.newPage();
+  classic.on("pageerror", (e) => errors.push(String(e).slice(0, 160)));
+  await go(classic, "/classic/labs");
+  await classic.locator("#reportList button").first().click(); await settle(classic);
+  const openNow = (await apiGet(p, `/labs/reports/${id}`)).report.unread_lines.open;
+  check("classic page: the open lines are listed", openNow > 0 && await classic.locator("#unreadBox").isVisible()
+    && (await classic.locator("#unreadList").getByRole("button", { name: /Not a result/ }).count()) === openNow, openNow);
+  await classic.locator("#unreadList").getByRole("button", { name: /Not a result/ }).first().click(); await settle(classic);
+  check("classic page: a line can be settled there", (await apiGet(p, `/labs/reports/${id}`)).report.unread_lines.open === openNow - 1);
+  await classic.close(); await p.reload({ waitUntil: "load" }); await settle(p);
+  await p.locator("button", { hasText: "Needs your review" }).first().click().catch(() => {}); await settle(p);
+
   for (let i = 0; i < 40; i++) {
     const no = lines.getByRole("button", { name: /^Not a result/ });
     if (!(await no.count())) break;
@@ -99,6 +124,7 @@ async function apiSend(p, method, path, data) {
   const prof = (await apiGet(p, "/me/profile")).profile;
   check("the server records the day the age was given", prof.health.age === 47 && /^\d{4}-\d\d-\d\d$/.test(prof.health.age_recorded_on || "")
     && prof.age_status === "current", prof.health.age_recorded_on);
+  await accessible(p, "profile with a dated age");
   await p.screenshot({ path: `${out}/about-you.png` });
 
   // ------------------------------------------------------------ narrow screen: nothing runs off the side

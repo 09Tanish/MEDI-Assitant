@@ -126,7 +126,7 @@ export function UnreadLines({ report, editable }: { report: LabReport; editable:
                     aria-label={`Show on page ${l.page}: ${l.text}`}
                     onClick={() => setViewing(viewing === l.id ? null : l.id)}><Eye aria-hidden="true" />Show</Button>}
                   {editable && !l.decision && <>
-                    <Button variant="outline" size="sm" className="min-h-11" aria-label={`Add the result in: ${l.text}`}
+                    <Button variant="outline" size="sm" className="min-h-11" aria-label={`Add this result: ${l.text}`}
                       onClick={() => setAdding({ line: l })}><PencilLine aria-hidden="true" />Add this result</Button>
                     <Button variant="outline" size="sm" className="min-h-11" disabled={settle.isPending}
                       aria-label={`Not a result: ${l.text}`} onClick={() => settle.mutate({ line_ids: [l.id] })}>Not a result</Button></>}

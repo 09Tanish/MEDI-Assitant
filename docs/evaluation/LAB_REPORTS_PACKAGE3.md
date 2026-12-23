@@ -126,6 +126,20 @@ Scripts `docs/audit/scripts/package3_*.py`, sets `docs/audit/datasets/package3_*
 Tests: `tests/labs/test_unread_lines.py`, `tests/labs/test_names_and_factors.py`, `tests/labs/test_docintel.py`, `tests/cardio/test_limits.py`,
 `tests/foundation/test_profile_age.py`, `frontend/src/test/package3.test.tsx`, browser: `tools/browser/lab_review_journey.js`.
 
+## Checks of the whole application (2026-12-23)
+
+| Check | Result |
+|---|---|
+| Full Python regression, 143 files | 2,604 passed, 24 skipped, 0 failed |
+| PostgreSQL tests | 53 passed |
+| Front-end tests | 78 passed |
+| Browser check of the new screens, with accessibility and the classic page | 18 of 18 |
+| Patient journey in the browser | 65 of 65 |
+| Accessibility (axe) and keyboard on account and staff pages | no violation |
+| Local production rehearsal | starts and answers; no new database migration |
+
+The browser check found one accessibility error in a new button (the spoken label differed from the visible one). It is corrected.
+
 ## Still open
 
 | What | Who |
