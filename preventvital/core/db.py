@@ -43,11 +43,15 @@ class UTCDateTime(TypeDecorator):
 
 
 class Database:
-    def __init__(self, url: str) -> None:
+    def __init__(self, url: str, statement_timeout_ms: int = 0) -> None:
         self.url = url
         kwargs: dict = {"pool_pre_ping": True}
         if url.startswith("sqlite"):
             kwargs["connect_args"] = {"check_same_thread": False}
+        elif statement_timeout_ms:      # Phase 24: one slow or stuck query cannot hold a connection or a lock forever
+            ms = int(statement_timeout_ms)
+            kwargs["connect_args"] = {"options": f"-c statement_timeout={ms} -c lock_timeout={ms // 3} "
+                                                 f"-c idle_in_transaction_session_timeout={ms * 4}"}
         self.engine: Engine = create_engine(url, **kwargs)
         if url.startswith("sqlite"):
             event.listen(self.engine, "connect", _sqlite_pragmas)

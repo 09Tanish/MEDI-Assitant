@@ -62,6 +62,7 @@ class BaseConfig:
         "incident_report": (20, 60 * 60),        # per user: safety incident reports (Phase 9B)
         "vita": (240, 60 * 60),                  # per user: VITA messages, context and conversations (Phase 10)
         "data_quality": (600, 60 * 60),          # per user: data-quality summary, review, amendments (Phase 20)
+        "medibot_write": (120, 60),              # per client IP: original chatbot requests that do work (Phase 24)
         "report_export": (30, 60 * 60),          # per user: PDF export of a confirmed report (Phase 22)
     }
 
@@ -82,6 +83,10 @@ class BaseConfig:
     # Phase 22: Hindi and Telugu interface text is a draft that no qualified translator has reviewed. "draft_labelled"
     # offers it with a label; "off" (production) serves English only. Medical content is never translated here.
     UI_TRANSLATION_POLICY = "draft_labelled"
+    DB_STATEMENT_TIMEOUT_MS = 0                 # PostgreSQL only; 0 = no limit (Phase 24)
+    MEDIBOT_SAVED_CHAT_DAYS = 365               # equals the device cookie lifetime: older chats are unreachable
+    AUTH_RECORD_RETENTION_DAYS = 30             # ended sessions and used reset codes [LEGAL]
+    AUDIT_KEY: str | None = None                # seals the audit log; default: derived from the session key
     ACCESS_LOG = False   # Phase 13: one non-sensitive line per request (method, route pattern, status, duration)
     LAB_MAX_UPLOAD_BYTES = 20 * 1024 * 1024
     LAB_MAX_PDF_PAGES = 20
@@ -101,6 +106,7 @@ class BaseConfig:
     LAB_QUEUE_MAX_TOTAL = 200                   # active jobs overall; more uploads get 503
     LAB_MAX_ATTEMPTS = 3                        # attempts per report, including automatic recovery after a crash
     LAB_WORK_DIR: str | None = None             # worker temporary files; default <LAB_STORAGE_DIR>/.work
+    LAB_WORKER_HARD_KILL = False                # set by the supervised worker process only (Phase 24)
     LAB_WORKER_MEMORY_MB = 0                    # worker address-space cap (Linux RLIMIT_AS); 0 = no cap
     # Phase 21 document intelligence (docs/architecture/PHASE21_LAB_DOCUMENT_INTELLIGENCE.md). Engine and
     # preprocessing profiles were selected by measurement on the dev split (docs/research/OCR_TECHNOLOGY_COMPARISON.md)
@@ -212,6 +218,8 @@ class TestingConfig(BaseConfig):
 
 class ProductionConfig(BaseConfig):
     ENV_NAME = "production"
+    DB_STATEMENT_TIMEOUT_MS = 30_000
+    LAB_WORKER_MEMORY_MB = 4096
     LAB_PROCESS_INLINE = False      # Phase 21B: uploads are queued; run `deploy/entrypoint.sh worker` (W22)
     AUTO_MIGRATE = False            # run `flask --app app preventvital migrate` explicitly
     ALLOW_SQLITE = False
@@ -267,6 +275,8 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
         url = f"sqlite:///{path}"
     cfg["DATABASE_URL"] = normalize_database_url(url)
     cfg["DATA_KEYS"] = [k.strip() for k in os.environ.get("PREVENTVITAL_DATA_KEYS", "").split(",") if k.strip()]
+    cfg["AUDIT_KEY"] = os.environ.get("PREVENTVITAL_AUDIT_KEY") or None
+    cfg["DB_STATEMENT_TIMEOUT_MS"] = _env_int("PREVENTVITAL_DB_STATEMENT_TIMEOUT_MS", cfg["DB_STATEMENT_TIMEOUT_MS"])
     cfg["MAIL_TRANSPORT"] = os.environ.get("PREVENTVITAL_MAIL_TRANSPORT", cfg["MAIL_TRANSPORT"])
     cfg["PUBLIC_BASE_URL"] = os.environ.get("PREVENTVITAL_PUBLIC_BASE_URL", cfg["PUBLIC_BASE_URL"]).rstrip("/")
     cfg["TRUSTED_PROXY_COUNT"] = _env_int("PREVENTVITAL_TRUSTED_PROXY_COUNT", cfg["TRUSTED_PROXY_COUNT"])

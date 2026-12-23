@@ -182,6 +182,22 @@ _PHASE19_PATTERNS: dict[str, list[str]] = {
         r"(swallowed|ate|took|taken|drank|had) .{0,15}\b(whole|entire|full|all)\b.{0,30}(pills|tablets|capsules|medicines?|"
         r"medications?|paracetamol|syrup)"],
 }
+# Phase 24 (HAZ-077): counts written as words ("thirty sleeping pills") and counts followed by a medicine's name were
+# not recognised. Small counts in words (one to four) are left out: they are ordinary doses.
+_COUNT_WORD = (r"(five|six|seven|eight|nine|ten|eleven|twelve|(thir|four|fif|six|seven|eigh|nine)teen|"
+               r"(twen|thir|for|fif|six|seven|eigh|nine)ty([ -](one|two|three|four|five|six|seven|eight|nine))?|"
+               r"(a |one |two |three |half a )?(dozens?|hundred)|dozens of|so many|loads of|tons of|a bunch of)")
+_TAKEN = r"(swallowed|took|taken|ate|eaten|had|consumed|downed|gulped( down)?|popped)"
+_PILL_NAME = (r"(paracetamols?|acetaminophen|crocins?|dolos?|calpols?|ibuprofens?|aspirins?|disprins?|alprazolams?|"
+              r"diazepams?|clonazepams?|zolpidems?|painkillers?|sleeping (pills|tablets|medicines?))")
+_PHASE19_PATTERNS["poisoning"] = _PHASE19_PATTERNS["poisoning"] + [
+    _TAKEN + r" (about |around |nearly |almost |over |more than |like )?" + _COUNT_WORD +
+    r" (?!days?|weeks?|months?|times|hours?|minutes?|mg|milligrams?|ml)"
+    r"(of )?(my |his |her |the |those |these )?(\w+ ){0,2}(pills|tablets|capsules|" +
+    _PILL_NAME[1:],
+    _TAKEN + r" (about |around |nearly |almost |over |more than |like )?([89]|[1-9]\d) "
+    r"(?!days?|weeks?|months?|times|hours?|minutes?|mg|milligrams?|mcg|ml|g\b|units?).{0,15}" + _PILL_NAME,
+]
 for _cat, _extra in _PHASE19_PATTERNS.items():
     RULES[_cat][2].extend(_extra)
 

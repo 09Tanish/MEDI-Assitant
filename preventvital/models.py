@@ -163,6 +163,18 @@ class AuditEvent(Base):
     details: Mapped[dict | None] = mapped_column(JSON)
 
 
+class AuditSeal(Base):
+    """Phase 24: a keyed digest over a closed range of audit events, chained to the previous seal (core/audit_seal)."""
+    __tablename__ = "audit_seals"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+    last_event_id: Mapped[int] = mapped_column(BigInteger(), nullable=False, unique=True)
+    event_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    key_id: Mapped[str] = mapped_column(String(16), nullable=False)
+    digest: Mapped[str] = mapped_column(String(64), nullable=False)
+
+
 class DataDeletionRequest(Base):
     __tablename__ = "data_deletion_requests"
     __table_args__ = (

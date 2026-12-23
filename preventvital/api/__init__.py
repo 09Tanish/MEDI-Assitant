@@ -28,6 +28,9 @@ def rate_limit(name: str, key: str) -> None:
     limit, window = ext.cfg["RATE_LIMITS"][name]
     allowed, retry = ext.limiter.hit(f"{name}:{key}", limit, window)
     if not allowed:
+        if ext.limiter.first_block(f"{name}:{key}", window):
+            from ..core import audit
+            audit.record("security.rate_limited", "denied", details={"kind": name})
         raise ApiError(429, "rate_limited", "Too many attempts. Please wait and try again.",
                        headers={"Retry-After": str(retry)}, retry_after=retry)
 

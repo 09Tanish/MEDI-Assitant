@@ -76,6 +76,18 @@ def revoke_role(user_id, role_name):
     return jsonify({"user": _admin_user_json(target)})
 
 
+@bp.get("/admin/security/status")
+@roles_required(ROLE_ADMIN)
+def security_status():
+    from flask import current_app
+
+    from ..core import security_monitor
+    admin = require_user()
+    out = security_monitor.status(get_session(), current_app.extensions["preventvital"])
+    audit.record("admin.security.status", actor_user_id=admin.id)
+    return jsonify(out)
+
+
 @bp.get("/admin/audit-events")
 @roles_required(ROLE_ADMIN)
 def list_audit_events():

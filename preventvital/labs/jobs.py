@@ -280,6 +280,7 @@ def run_one(session_factory, worker_id: str, cfg: dict) -> str | None:
                 return not _still_wanted(probe, job_id, worker_id)
 
         run_cfg = dict(cfg, LAB_STOP_CHECK=stop)
+        _hard_deadline(cfg, on=True)
         try:
             with _JobTempDir(work_dir(cfg)):
                 data = service.file_store(cfg).get(storage_key)
@@ -293,6 +294,8 @@ def run_one(session_factory, worker_id: str, cfg: dict) -> str | None:
         except Exception:  # noqa: BLE001 - never leak parser internals; the traceback has no report content
             log.exception("lab extraction failed for job %s", job_id)
             error_code = "extraction_error"
+        finally:
+            _hard_deadline(cfg, on=False)
 
     with session_factory() as s:
         report = s.get(LabReport, report_id, with_for_update=True)
@@ -316,6 +319,56 @@ def run_one(session_factory, worker_id: str, cfg: dict) -> str | None:
             return "cancelled"
         service.apply_extraction(s, report, job, result, error_code, cfg)
         return job.status
+
+
+def _hard_deadline(cfg: dict, *, on: bool) -> None:
+    """Phase 24: the deadline inside `run_extraction` is checked between steps, so a decoder stuck in native code would
+    never reach it. In a supervised worker the kernel then ends the process (SIGALRM, default action). The supervisor
+    starts a new one, and the job is recovered as worker_lost, with the usual limit on attempts."""
+    if not cfg.get("LAB_WORKER_HARD_KILL"):
+        return
+    import signal
+    signal.signal(signal.SIGALRM, signal.SIG_DFL)
+    signal.alarm(int(cfg.get("LAB_PROCESS_DEADLINE_SECONDS", 240)) + LEASE_MARGIN_SECONDS // 2 if on else 0)
+
+
+def supervise(command: list[str], *, should_stop, max_restarts: int | None = None, backoff=(1, 2, 5, 15, 30)) -> int:
+    """Run the worker as a child process and restart it when it dies (crash in a parser, memory limit, hard deadline).
+    The child has its own process group, so an OCR program it left behind is ended too. Returns the restart count."""
+    import signal
+    import subprocess   # nosec B404 - fixed command built from sys.executable, never from input
+    restarts = 0
+    while not should_stop():
+        started = time.monotonic()
+        child = subprocess.Popen(command, start_new_session=True)   # nosec B603
+        while child.poll() is None:
+            if should_stop():
+                child.terminate()       # finishes the current document
+                try:
+                    child.wait(timeout=25)
+                except subprocess.TimeoutExpired:
+                    pass
+                break
+            time.sleep(0.2)
+        try:
+            os.killpg(child.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+        code = child.wait()
+        if should_stop() or code == 0:
+            break
+        restarts += 1
+        log.error("lab worker ended unexpectedly (exit %s); restart %d", code, restarts)
+        if max_restarts is not None and restarts >= max_restarts:
+            break
+        if time.monotonic() - started > 60:
+            quick = 0
+        else:
+            quick = min(restarts, len(backoff)) - 1
+        end = time.monotonic() + backoff[max(quick, 0)]
+        while time.monotonic() < end and not should_stop():
+            time.sleep(0.1)
+    return restarts
 
 
 def set_memory_limit(megabytes: int) -> bool:

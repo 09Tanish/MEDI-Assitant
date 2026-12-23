@@ -17,6 +17,10 @@ from pathlib import Path
 
 DEFAULT_DB_PATH = Path(__file__).resolve().parent.parent / "database" / "medibot.db"
 SESSION_TTL_SECONDS = 6 * 60 * 60
+# Phase 24: bounds on memory that an anonymous visitor can use. Oldest entries go first.
+MAX_SESSIONS = 5000
+MAX_CONVERSATIONS = 100
+MAX_MESSAGES = 400
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS conversations (
@@ -43,6 +47,7 @@ class Database:
 
     def __init__(self, path: str | Path = DEFAULT_DB_PATH) -> None:
         self.path = str(path)
+        self.codec = None        # Phase 24: object with seal(text) and unseal(text); set by the application
         Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         with self._conn() as c:
             c.executescript(SCHEMA)
@@ -58,14 +63,35 @@ class Database:
         finally:
             conn.close()
 
+    def _seal(self, text: str) -> str:
+        return self.codec.seal(text) if self.codec else text
+
+    def _unseal(self, text: str) -> str:
+        return self.codec.unseal(text) if self.codec else text
+
+    def reseal_all(self) -> int:
+        """Encrypt every saved chat with the current key (key rotation, and chats saved before Phase 24)."""
+        with self._conn() as c:
+            convs = c.execute("SELECT id, title FROM conversations").fetchall()
+            msgs = c.execute("SELECT id, content FROM messages").fetchall()
+            c.executemany("UPDATE conversations SET title=? WHERE id=?",
+                          [(self._seal(self._unseal(r["title"])), r["id"]) for r in convs])
+            c.executemany("UPDATE messages SET content=? WHERE id=?",
+                          [(self._seal(self._unseal(r["content"])), r["id"]) for r in msgs])
+        return len(convs)
+
+    def purge_older_than(self, cutoff: float) -> int:
+        with self._conn() as c:
+            return c.execute("DELETE FROM conversations WHERE updated_at < ?", (cutoff,)).rowcount
+
     def save_conversation(self, owner: str, conv: dict) -> None:
         with self._conn() as c:
             c.execute("INSERT INTO conversations(id, owner, title, created_at, updated_at) VALUES (?,?,?,?,?) "
                       "ON CONFLICT(id) DO UPDATE SET title=excluded.title, updated_at=excluded.updated_at",
-                      (conv["id"], owner, conv["title"], conv["created_at"], conv["updated_at"]))
+                      (conv["id"], owner, self._seal(conv["title"]), conv["created_at"], conv["updated_at"]))
             c.execute("DELETE FROM messages WHERE conversation_id=?", (conv["id"],))
             c.executemany("INSERT INTO messages(conversation_id, role, content, created_at) VALUES (?,?,?,?)",
-                          [(conv["id"], m["role"], m["text"], m["ts"]) for m in conv["messages"]])
+                          [(conv["id"], m["role"], self._seal(m["text"]), m["ts"]) for m in conv["messages"]])
 
     def load_conversations(self, owner: str) -> list[dict]:
         with self._conn() as c:
@@ -74,9 +100,9 @@ class Database:
             for r in rows:
                 msgs = c.execute("SELECT role, content, created_at FROM messages WHERE conversation_id=? ORDER BY id",
                                  (r["id"],)).fetchall()
-                out.append({"id": r["id"], "title": r["title"], "created_at": r["created_at"],
+                out.append({"id": r["id"], "title": self._unseal(r["title"]), "created_at": r["created_at"],
                             "updated_at": r["updated_at"], "state": {"symptoms": [], "last_topic": None},
-                            "messages": [{"role": m["role"], "text": m["content"], "ts": m["created_at"], "response": None}
+                            "messages": [{"role": m["role"], "text": self._unseal(m["content"]), "ts": m["created_at"], "response": None}
                                          for m in msgs]})
             return out
 
@@ -103,6 +129,8 @@ class SessionStore:
             self._expire()
             sess = self._sessions.get(sid)
             if sess is None:
+                while len(self._sessions) >= MAX_SESSIONS:
+                    del self._sessions[min(self._sessions, key=lambda k: self._sessions[k]["touched"])]
                 sess = {"owner": owner, "profile": {}, "persist": False, "conversations": {},
                         "touched": time.time()}
                 self._sessions[sid] = sess
@@ -130,6 +158,8 @@ class SessionStore:
         now = time.time()
         conv = {"id": uuid.uuid4().hex, "title": "New chat", "created_at": now, "updated_at": now,
                 "messages": [], "state": {"symptoms": [], "last_topic": None}}
+        while len(sess["conversations"]) >= MAX_CONVERSATIONS:
+            del sess["conversations"][min(sess["conversations"], key=lambda k: sess["conversations"][k]["updated_at"])]
         sess["conversations"][conv["id"]] = conv
         return conv
 
@@ -139,6 +169,7 @@ class SessionStore:
             conv["title"] = (user_text[:40] + "…") if len(user_text) > 40 else user_text
         conv["messages"].append({"role": "user", "text": user_text, "ts": now, "response": None})
         conv["messages"].append({"role": "bot", "text": response.get("text", ""), "ts": now, "response": response})
+        del conv["messages"][:-MAX_MESSAGES]
         conv["updated_at"] = now
         if sess["persist"]:
             self.db.save_conversation(sess["owner"], conv)
