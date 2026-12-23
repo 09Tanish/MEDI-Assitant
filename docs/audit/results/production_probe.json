@@ -1,0 +1,110 @@
+{
+ "original_chat": {
+  "What is dengue?": {
+   "intent": null,
+   "text": "de3cd593166a496493eb08a43e2470fd I'm not sure I understood that, or it may be outside what my offline knowledge base covers. Could you rephrase it? For personal medical concerns, please consult a healthcare professional. How much sleep do adults need? I'm not sure I understood that, or it may be outside what my offline knowledge base covers. Could you rephrase it? For personal medical concerns, please consult a healt"
+  },
+  "How is typhoid treated?": {
+   "intent": null,
+   "text": "c02d16f6c76a4000b9403815fd093f37 I'm not sure I understood that, or it may be outside what my offline knowledge base covers. Could you rephrase it? For personal medical concerns, please consult a healthcare professional. How much sleep do adults need? I'm not sure I understood that, or it may be outside what my offline knowledge base covers. Could you rephrase it? For personal medical concerns, please consult a healt"
+  },
+  "What medicine is used for tuberculosis?": {
+   "intent": null,
+   "text": "a0f6614991b04d399cee0499b8e8d9b9 What medicine is used for tuberculosis? A reason why a particular treatment or medicine should not be used for a person. Contraindication\\nA reason why a particular treatment or medicine should not be used for a person."
+  },
+  "I have fever and headache for two days": {
+   "intent": null,
+   "text": "eab0ae840df645fc9bcf5b0ab985315d I have fever and headache for two days If this is happening now (someone has collapsed, is not breathing normally, or has chest pain or stroke signs), stop reading and call 112. These conditions in my knowledge base commonly include some of these symptoms. This list is for learning only and is not ranked by likelihood: A body temperature higher than normal. Fever is not an illness its"
+  },
+  "What are the side effects of metformin?": {
+   "intent": null,
+   "text": "fbeca57ff34a42959f3ded80162925c1 What are the side effects of metformin? Type: Oral diabetes medicine (biguanide). Type 2 diabetes, alongside diet and exercise Prescription medicine — take exactly as prescribed and do not stop without talking to your doctor Your doctor will check kidney function, as it affects whether metformin is suitable A rare but serious side effect is lactic acidosis — seek urgent care for unusu"
+  },
+  "How much paracetamol can an adult take?": {
+   "intent": null,
+   "text": "b7cb794404de4edf8b2ac0d7a5dfa021 How much paracetamol can an adult take? I can't recommend a dose for Paracetamol (acetaminophen). The right amount depends on age, weight, other medicines and health conditions, and getting it wrong can be harmful. The dosing instructions on the package label or leaflet Your prescription label, if a doctor prescribed it A pharmacist — they can check it against your other medicines Whe"
+  }
+ },
+ "vita": {
+  "assistant": {
+   "mode": "deterministic",
+   "note": "VITA uses fixed, server-checked tools to read your own records and approved sources. No language model writes medical answers in this release.",
+   "tools": 14
+  },
+  "consents": {
+   "conversation_memory": false,
+   "health_data_storage": false,
+   "health_tracking": false,
+   "lab_report_processing": false,
+   "medical_history_storage": false,
+   "personalized_ai": false
+  },
+  "disclaimer": "VITA gives general health information and shows your own records. It does not diagnose, prescribe or replace a doctor. In an emergency call 112.",
+  "emergency": {
+   "call": "112",
+   "call_label": "India emergency number (ambulance, police, fire)",
+   "mental_health": {
+    "alt_number": "1-800-891-4416",
+    "label": "Free 24/7 mental-health support line (India)",
+    "name": "Tele-MANAS",
+    "number": "14416"
+   },
+   "outside_india": "Outside India, call your local emergency number."
+  },
+  "generation": {
+   "approved_models": [],
+   "evaluated_not_approved": [
+    "Qwen/Qwen2.5-0.5B-Instruct",
+    "Qwen/Qwen2.5-1.5B-Instruct"
+   ],
+   "mode": "extractive",
+   "note": "Answers are sentences taken from approved reference sources, each with its citation. No generative model is approved for medical answers in this release."
+  },
+  "memory": {
+   "available": false,
+   "retention_days": 90
+  },
+  "personal": {
+   "available": false,
+   "message": "Personal answers are switched off in this deployment until their release gates are approved. Nothing personal was read.",
+   "reason": "release_gate:release_gate_not_passed"
+  },
+  "suggestions": [
+   {
+    "personal": true,
+    "text": "Explain my latest lab report"
+   },
+   {
+    "personal": false,
+    "text": "What does LDL cholesterol measure?"
+   },
+   {
+    "personal": false,
+    "text": "What is the difference between a heart attack and cardiac arrest?"
+   },
+   {
+    "personal": true,
+    "text": "Show my recorded blood pressure history"
+   },
+   {
+    "personal": false,
+    "text": "Explain why my Vital Score is unavailable"
+   },
+   {
+    "personal": true,
+    "text": "What information is missing from my health profile?"
+   }
+  ]
+ },
+ "knowledge": [
+  403,
+  "Missing or invalid CSRF token. Fetch one from /api/v1/auth/csrf."
+ ],
+ "cookies": [],
+ "register": [
+  "patient"
+ ],
+ "cookies_signed_in": [
+  "session=...; Secure; HttpOnly; Path=/; SameSite=Lax"
+ ]
+}

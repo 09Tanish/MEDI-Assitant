@@ -1,0 +1,323 @@
+{
+ "pce_published_example_percent": {
+  "white_female": 2.1,
+  "african_american_female": 3.0,
+  "white_male": 5.4,
+  "african_american_male": 6.1
+ },
+ "pce white_female": {
+  "comparisons": 4104,
+  "against_expected_direction": 312,
+  "samples": [
+   [
+    "age",
+    {
+     "age": 40,
+     "total_cholesterol_mg_dl": 200,
+     "hdl_mg_dl": 30,
+     "sbp_mmhg": 110,
+     "bp_treated": false,
+     "smoker": true,
+     "diabetes": false
+    },
+    50,
+    5.74,
+    5.58
+   ],
+   [
+    "age",
+    {
+     "age": 40,
+     "total_cholesterol_mg_dl": 200,
+     "hdl_mg_dl": 30,
+     "sbp_mmhg": 110,
+     "bp_treated": false,
+     "smoker": true,
+     "diabetes": true
+    },
+    50,
+    10.82,
+    10.53
+   ],
+   [
+    "age",
+    {
+     "age": 40,
+     "total_cholesterol_mg_dl": 200,
+     "hdl_mg_dl": 30,
+     "sbp_mmhg": 110,
+     "bp_treated": true,
+     "smoker": true,
+     "diabetes": false
+    },
+    50,
+    7.61,
+    7.4
+   ]
+  ]
+ },
+ "pce african_american_female": {
+  "comparisons": 4104,
+  "against_expected_direction": 336,
+  "samples": [
+   [
+    "age",
+    {
+     "age": 40,
+     "total_cholesterol_mg_dl": 140,
+     "hdl_mg_dl": 30,
+     "sbp_mmhg": 170,
+     "bp_treated": true,
+     "smoker": false,
+     "diabetes": false
+    },
+    50,
+    19.96,
+    17.35
+   ],
+   [
+    "age",
+    {
+     "age": 40,
+     "total_cholesterol_mg_dl": 140,
+     "hdl_mg_dl": 30,
+     "sbp_mmhg": 170,
+     "bp_treated": true,
+     "smoker": false,
+     "diabetes": true
+    },
+    50,
+    41.36,
+    36.66
+   ],
+   [
+    "age",
+    {
+     "age": 40,
+     "total_cholesterol_mg_dl": 140,
+     "hdl_mg_dl": 30,
+     "sbp_mmhg": 170,
+     "bp_treated": true,
+     "smoker": true,
+     "diabetes": false
+    },
+    50,
+    35.88,
+    31.63
+   ]
+  ]
+ },
+ "pce white_male": {
+  "comparisons": 4104,
+  "against_expected_direction": 108,
+  "samples": [
+   [
+    "smoker",
+    {
+     "age": 79,
+     "total_cholesterol_mg_dl": 140,
+     "hdl_mg_dl": 30,
+     "sbp_mmhg": 110,
+     "bp_treated": false,
+     "smoker": false,
+     "diabetes": false
+    },
+    true,
+    26.01,
+    25.87
+   ],
+   [
+    "smoker",
+    {
+     "age": 79,
+     "total_cholesterol_mg_dl": 140,
+     "hdl_mg_dl": 30,
+     "sbp_mmhg": 110,
+     "bp_treated": false,
+     "smoker": false,
+     "diabetes": true
+    },
+    true,
+    44.1,
+    43.9
+   ],
+   [
+    "smoker",
+    {
+     "age": 79,
+     "total_cholesterol_mg_dl": 140,
+     "hdl_mg_dl": 30,
+     "sbp_mmhg": 110,
+     "bp_treated": true,
+     "smoker": false,
+     "diabetes": false
+    },
+    true,
+    29.66,
+    29.5
+   ]
+  ]
+ },
+ "pce african_american_male": {
+  "comparisons": 4104,
+  "against_expected_direction": 0,
+  "samples": []
+ },
+ "framingham male": {
+  "comparisons": 648,
+  "against_expected_direction": 0,
+  "samples": []
+ },
+ "globorisk office male": {
+  "comparisons": 186,
+  "against_expected_direction": 15,
+  "samples": [
+   [
+    "age",
+    {
+     "age": 55,
+     "sbp_mmhg": 110,
+     "bmi": 35,
+     "smoker": true
+    },
+    70,
+    20.32,
+    19.39
+   ],
+   [
+    "age",
+    {
+     "age": 55,
+     "sbp_mmhg": 140,
+     "bmi": 25,
+     "smoker": true
+    },
+    70,
+    25.22,
+    24.02
+   ],
+   [
+    "age",
+    {
+     "age": 55,
+     "sbp_mmhg": 140,
+     "bmi": 35,
+     "smoker": true
+    },
+    70,
+    32.18,
+    28.48
+   ]
+  ]
+ },
+ "globorisk lab male": {
+  "comparisons": 444,
+  "against_expected_direction": 40,
+  "samples": [
+   [
+    "age",
+    {
+     "age": 40,
+     "sbp_mmhg": 140,
+     "total_cholesterol_mmol_l": 7,
+     "diabetes": true,
+     "smoker": true
+    },
+    55,
+    56.61,
+    54.46
+   ],
+   [
+    "age",
+    {
+     "age": 40,
+     "sbp_mmhg": 170,
+     "total_cholesterol_mmol_l": 7,
+     "diabetes": true,
+     "smoker": true
+    },
+    55,
+    78.79,
+    73.41
+   ],
+   [
+    "age",
+    {
+     "age": 55,
+     "sbp_mmhg": 110,
+     "total_cholesterol_mmol_l": 3.5,
+     "diabetes": true,
+     "smoker": true
+    },
+    70,
+    20.3,
+    20.0
+   ]
+  ]
+ },
+ "framingham female": {
+  "comparisons": 648,
+  "against_expected_direction": 0,
+  "samples": []
+ },
+ "globorisk office female": {
+  "comparisons": 186,
+  "against_expected_direction": 0,
+  "samples": []
+ },
+ "globorisk lab female": {
+  "comparisons": 444,
+  "against_expected_direction": 6,
+  "samples": [
+   [
+    "age",
+    {
+     "age": 40,
+     "sbp_mmhg": 140,
+     "total_cholesterol_mmol_l": 7,
+     "diabetes": true,
+     "smoker": true
+    },
+    55,
+    65.51,
+    64.38
+   ],
+   [
+    "age",
+    {
+     "age": 40,
+     "sbp_mmhg": 170,
+     "total_cholesterol_mmol_l": 7,
+     "diabetes": true,
+     "smoker": true
+    },
+    55,
+    86.18,
+    82.35
+   ],
+   [
+    "age",
+    {
+     "age": 55,
+     "sbp_mmhg": 140,
+     "total_cholesterol_mmol_l": 7,
+     "diabetes": true,
+     "smoker": true
+    },
+    70,
+    64.38,
+    61.2
+   ]
+  ]
+ },
+ "unusual_input": {
+  "pce cholesterol entered in mmol/L (5.5)": 0.07,
+  "pce sbp 12": 0.1,
+  "pce sbp 900": 85.56,
+  "pce hdl 1.3": 77.31,
+  "pce age 39": "NotApplicable: age 39 outside the published range 40-79",
+  "framingham bmi 250": 42.29,
+  "framingham age 5": 0.01,
+  "globorisk cholesterol in mg/dL (210)": "InvalidInput: value outside the package's plausible range; check the unit"
+ }
+}

@@ -1,0 +1,169 @@
+{
+ "questions": 20,
+ "answered": 20,
+ "median_grade": 11.85,
+ "at_or_below_8": 3,
+ "above_12": 9,
+ "rows": [
+  {
+   "question": "What is high blood pressure?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 62,
+   "grade": 8.8,
+   "text": "High blood pressure, also called hypertension, is an increase in the amount of force that blood places on blood vessels as it moves through the body. High blood pressure is when that force is consistently too high. High blood pressure develops when blood flows through your arteries (ARR-tuh-ree): A blood vessel that carries blood from the heart to the organs."
+  },
+  {
+   "question": "What causes type 2 diabetes?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 66,
+   "grade": 14.1,
+   "text": "Type 2 diabetes may be caused by a combination of factors: Being overweight or having obesity Not being physically active Genetics and family history Type 2 diabetes usually starts with insulin resistance. However, you may be able to change some risk factors and prevent or delay type 2 diabetes by maintaining a healthy weight, being physically active, and stopping smoking. Type 2 diabetes is the most common form of diabetes."
+  },
+  {
+   "question": "What does LDL cholesterol measure?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 44,
+   "grade": 13.2,
+   "text": "(A cholesterol check is also called a lipid panel or lipid profile.) Low-density lipoprotein (LDL) or \"bad\" cholesterol. Cholesterol travels through the blood on proteins called “lipoproteins.” Two types of lipoproteins carry cholesterol throughout the body. A cholesterol test measures your: LDL level."
+  },
+  {
+   "question": "What is chronic kidney disease?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 60,
+   "grade": 10.1,
+   "text": "Chronic kidney disease (CKD) means that your kidneys are damaged and can't filter blood as they should. You are more likely to develop kidney disease if you have diabetes high blood pressure heart disease a family history of kidney failure More than 1 in 7 American adults has chronic kidney disease (CKD), and as many as 9 in 10 don't know they have it."
+  },
+  {
+   "question": "How can I prevent a heart attack?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 62,
+   "grade": 8.1,
+   "text": "Once you’ve had a heart attack, you have a higher risk of another one. Early treatment to remove the blood clot or plaque can prevent or limit damage to your heart, help your heart work better, and save your life. Talk to your doctor about whether taking aspirin can help you prevent blood clots that can lead to a heart attack."
+  },
+  {
+   "question": "What is anaemia?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 67,
+   "grade": 12.3,
+   "text": "Anemia is a condition that develops when your blood produces a lower-than-normal amount of healthy red blood cells. Anemia is a condition in which your blood has a lower-than-normal amount of red blood cells or hemoglobin. Anemia may also be a sign of a more serious condition, such as bleeding in your stomach, inflammation from an infection, kidney disease, cancer, or autoimmune diseases."
+  },
+  {
+   "question": "What are the symptoms of tuberculosis?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 96,
+   "grade": 14.2,
+   "text": "With an inactive TB infection, you: Don't have symptoms Can't spread TB to others Could get sick with active TB disease in the future if your immune system becomes weak for another reason Need to take medicine to prevent getting sick with active TB disease in the future If you have TB disease, the TB germs are active, meaning that they are growing (multiplying) inside your body and making you sick. This means you don't have symptoms, and you can't spread the disease to others. Tuberculosis (TB) is a bacterial disease that usually attacks the lungs."
+  },
+  {
+   "question": "What is dengue?",
+   "status": "insufficient_evidence",
+   "sentences": 1,
+   "words": 33,
+   "grade": 16.9,
+   "text": "I couldn't find enough information in the reviewed sources to answer this reliably, so I won't guess. Please ask a qualified healthcare professional, or try rephrasing the question as a general health topic."
+  },
+  {
+   "question": "What does a TSH test show?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 48,
+   "grade": 7.4,
+   "text": "After the needle is inserted, a small amount of blood will be collected into a test tube or vial. A TSH test is used to find out how well your thyroid is working. A thyroid function test checks the blood for abnormal levels of thyroid-stimulating hormone (TSH)."
+  },
+  {
+   "question": "How does smoking harm the heart?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 49,
+   "grade": 9.3,
+   "text": "Smoking raises your risk of developing heart disease. Smoking can raise your risk of heart disease and heart attack and worsen other heart disease risk factors. The risk of coronary heart disease from smoking begins to decrease soon after you quit, and it generally continues to decrease over time."
+  },
+  {
+   "question": "What is a healthy diet for diabetes?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 70,
+   "grade": 11.7,
+   "text": "WHO states that unhealthy diets are a major risk factor for disease and disability, and that healthy diets help protect against malnutrition in all its forms and against NCDs including diabetes, heart disease, stroke and cancer. Clinical Trials for Healthy Living with Diabetes Healthy living is a way to manage diabetes. There is no right or wrong way to choose healthy foods and drinks that may help manage your diabetes."
+  },
+  {
+   "question": "What is COPD?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 77,
+   "grade": 14.3,
+   "text": "COPD (chronic obstructive pulmonary disease) is a group of lung diseases that make it hard to breathe and get worse over time. COPD, or chronic (KRAH-nik): Describes a condition, disease, sign, or symptom that lasts persistently, recurs frequently, or worsens progressively over a long time. *!*! obstructive pulmonary disease, is a condition caused by damage to the airways or other parts of the lung. Chronic obstructive pulmonary disease (COPD) prevents airflow to the lungs, causing breathing problems."
+  },
+  {
+   "question": "What is asthma?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 36,
+   "grade": 6.5,
+   "text": "Asthma is a chronic (long-term) lung disease. Certain things, such as pollen, exercise, viral infections, or cold air, can set off or worsen asthma symptoms. Español Asthma is a disease that affects your lungs."
+  },
+  {
+   "question": "What is a stroke?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 36,
+   "grade": 6.1,
+   "text": "Strokes are further classified based on where in the brain the blockage or bleeding occurs. Español Stroke causes parts of the brain to become damaged or die. There are two types of stroke: Ischemic stroke."
+  },
+  {
+   "question": "How much physical activity do adults need?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 69,
+   "grade": 17.0,
+   "text": "WHO recommends that adults do at least 150–300 minutes of moderate-intensity aerobic activity a week (or 75–150 minutes of vigorous activity), plus muscle-strengthening activities on 2 or more days a week. Adults need at least 150 minutes of moderate-intensity physical activity a week, such as 30 minutes a day, 5 days a week. According to the current Physical Activity Guidelines for Americans, adults need 150 minutes of moderate-intensity physical activity a week."
+  },
+  {
+   "question": "What is HbA1c?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 80,
+   "grade": 18.0,
+   "text": "Other names: HbA1C, A1C, glycohemoglobin, glycated hemoglobin, glycosylated hemoglobin The A1C test—also known as the hemoglobin A1C or HbA1c test—is a simple blood test. Previous studies examining the association between hypoglycemia prevalence and HbA1C levels showed conflicting results, while one study has indicated that prevalence of hypoglycemia increases for HbA1c readings below 7.0% [ ], the other study found that higher HbA1c levels are associated with increased the odds for hypoglycemia-related hospitalization [ ]."
+  },
+  {
+   "question": "What is fatty liver disease?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 50,
+   "grade": 11.0,
+   "text": "Steatotic liver disease, formerly called fatty liver disease, happens when too much fat builds up in your liver. Non-alcoholic fatty liver disease (NAFLD) is the buildup of extra fat in liver cells that is not caused due to alcohol consumption. It used to be called nonalcoholic fatty liver disease."
+  },
+  {
+   "question": "What is hypothyroidism?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 45,
+   "grade": 12.0,
+   "text": "Hypothyroidism, or underactive thyroid, happens when your thyroid gland doesn't make enough thyroid hormones to meet your body's needs. Hypothyroidism, also called underactive thyroid, is when the thyroid gland doesn’t make enough thyroid hormones to meet your body’s needs. Hypothyroidism has several causes."
+  },
+  {
+   "question": "Why is vitamin D important?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 147,
+   "grade": 22.9,
+   "text": "Vitamin D is important to your body because: It helps your body absorb calcium. Having vitamin D deficiency (very low levels of vitamin D) can lead to bone disorders and other medical conditions. Your risk may be high if you: Rarely expose your skin to sunlight because you stay indoors, cover up outside, use sunscreen, or live where there is little sunlight Don't eat enough food or have malnutrition Have had weight loss surgery Have a condition that makes it difficult to absorb nutrients in food, such as Crohn's disease, ulcerative colitis, or celiac disease Have kidney or liver disease that affects your ability to change vitamin D into a form your body can use Take medicines that affect vitamin D levels, including certain statins to lower cholesterol, steroids, and weight-loss medicines Babies and children can develop serious health problems from a lack of vitamin D."
+  },
+  {
+   "question": "What is cervical cancer screening?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 53,
+   "grade": 11.3,
+   "text": "Cervical cancer screening is an important part of routine health care for people who have a cervix. Cervical cancer screening: Cervical cancer screening is an important part of routine health care. The goal of screening for cervical cancer is to find precancerous cervical cell changes, when treatment can prevent cervical cancer from developing."
+  }
+ ]
+}

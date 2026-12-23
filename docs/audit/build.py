@@ -1,4 +1,4 @@
-"""Checks docs/audit/findings.json and writes FINDINGS.md.   python docs/audit/build.py [--check]"""
+"""Checks docs/audit/findings.json and the master backlog, and writes FINDINGS.md.   python docs/audit/build.py [--check]"""
 import json
 import re
 import sys
@@ -70,7 +70,11 @@ def render(data):
 if __name__ == "__main__":
     data = json.loads((HERE / "findings.json").read_text())
     bad = problems(data["findings"])
-    out = HERE / "FINDINGS.md"
+    out, master = HERE / "FINDINGS.md", HERE / "MASTER_SYSTEM_AUDIT.md"
+    if master.exists():
+        backlog = master.read_text().split("## Improvement backlog")[-1]
+        bad += [f"{f['id']}: not in the master backlog" for f in data["findings"]
+                if f["priority"] != "S" and f["id"][4:] not in backlog]
     if "--check" in sys.argv:
         if not out.exists() or out.read_text() != render(data):
             bad.append("FINDINGS.md is out of date")
