@@ -8,6 +8,7 @@ import logging
 import pytest
 from sqlalchemy import select
 
+from tests.encrypted_storage import decrypt_all
 from tests.foundation.conftest import api, app, make_app, new_api  # noqa: F401
 from tests.interpretation.conftest import by_test, confirm_report
 from tests.labs.conftest import consented
@@ -160,7 +161,8 @@ def test_amending_a_confirmed_result_keeps_every_version_and_supersedes_derived_
         a = s.scalar(select(LabAmendment).where(LabAmendment.observation_id == oid))
         assert a.record["before"]["value"] == "104" and a.record["after"]["value"] == "105"
         raw = s.connection().exec_driver_sql("SELECT record, reason FROM lab_amendments").fetchone()
-        assert "104" not in raw[0] and "Transcription" not in raw[1]
+        record, reason = decrypt_all(raw)
+        assert "104" in record and "Transcription" in reason
 
 
 def test_amendment_refuses_unsupported_unit_unknown_test_future_date_and_unconfirmed(patient):

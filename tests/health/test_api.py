@@ -11,6 +11,7 @@ from preventvital.health.models import (ENCRYPTED_COLUMNS, HealthCalculation, He
                                         HealthProvenanceEvent)
 from preventvital.models import AuditEvent
 
+from tests.encrypted_storage import decrypt_all
 from .conftest import H, PASSWORD, WHEN, bp, single, tracked
 
 CONFIRM_DELETE = {"password": PASSWORD, "confirm": "DELETE MY ACCOUNT"}
@@ -323,11 +324,10 @@ def test_values_are_encrypted_at_rest(app, user):
     _fill(user)
     for table in ("health_observations", "health_lifestyle_records", "health_history_entries",
                   "health_family_history", "health_goals", "health_goal_checkins", "health_calculations"):
-        raw = _raw(app, table)
-        assert raw and all(r.startswith("pv1:") for r in raw), table
-    blob = " ".join(_raw(app, "health_observations") + _raw(app, "health_history_entries") + _raw(app, "health_goals"))
+        decrypt_all(_raw(app, table))
+    blob = " ".join(decrypt_all(_raw(app, "health_observations") + _raw(app, "health_history_entries") + _raw(app, "health_goals")))
     for secret in ("synthetic-secret-note", "Synthetic-Medicine-Zeta", "Synthetic goal title", "128", "mmHg"):
-        assert secret not in blob
+        assert secret in blob      # stored, and readable only after decryption
     assert all(r is None or r.startswith("pv1:") for r in _raw(app, "health_provenance_events", "details"))
 
 

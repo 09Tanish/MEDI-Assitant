@@ -10,6 +10,8 @@ from preventvital.models import AuditEvent
 from preventvital.vita import generation, router
 from preventvital.vita.models import VitaConversation, VitaMessage
 
+from tests.encrypted_storage import decrypt_all
+
 from .conftest import H, V, ask, bp, confirm_report, grant, person, single
 
 
@@ -244,9 +246,10 @@ def test_conversations_are_encrypted_listed_renamed_and_deleted(app, api):
     assert [m["role"] for m in conv["messages"]] == ["user", "assistant", "user", "assistant"]
     assert conv["title"] == "Show my recorded blood pressure history"
     with app.extensions["preventvital"].db.session_factory() as s:
-        raw = " ".join(str(x) for x in s.execute(text("SELECT title FROM vita_conversations")).scalars())
-        raw += " ".join(str(x) for x in s.execute(text("SELECT content FROM vita_messages")).scalars())
-    assert "blood pressure" not in raw and "126" not in raw and "Quellin" not in raw
+        titles = decrypt_all(s.execute(text("SELECT title FROM vita_conversations")).scalars())
+        messages = decrypt_all(s.execute(text("SELECT content FROM vita_messages")).scalars())
+    assert len(messages) == 4 and "blood pressure" in titles[0]
+    assert any("126" in m for m in messages) and any("Quellin" in m for m in messages)
     assert api.patch(f"{V}/conversations/{cid}", {"title": "BP check"}).get_json()["title"] == "BP check"
     lst = api.get(f"{V}/conversations").get_json()["conversations"]
     assert lst[0]["message_count"] == 4
