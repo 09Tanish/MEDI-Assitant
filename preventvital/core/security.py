@@ -57,7 +57,9 @@ def init_security(app: Flask, cfg: dict) -> None:
         n = cfg["TRUSTED_PROXY_COUNT"]
         app.wsgi_app = ProxyFix(app.wsgi_app, x_for=n, x_proto=n, x_host=n)
     if cfg["ENV_NAME"] == "production":
-        app.config.update(SESSION_COOKIE_SECURE=True, PREFERRED_URL_SCHEME="https")
+        # The __Host- prefix makes browsers refuse a session cookie that came over plain HTTP or from a sibling domain.
+        app.config.update(SESSION_COOKIE_SECURE=True, SESSION_COOKIE_NAME="__Host-session", SESSION_COOKIE_PATH="/",
+                          SESSION_COOKIE_DOMAIN=None, PREFERRED_URL_SCHEME="https")
 
     @app.before_request
     def _request_id_and_https():

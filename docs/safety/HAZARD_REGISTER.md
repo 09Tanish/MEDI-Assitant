@@ -192,7 +192,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Approval workflow with self-approval refusal (`preventvital/clinical/governance.py`)
   * Runtime release gates (`preventvital/assurance/gates.py`)
   * Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants (`preventvital/assurance/content_policy.py`)
-* Verification: `tests/assurance/test_release_gates.py`, `tests/score`, `tests/risk`, `tests/integration/test_content_release_policy.py`
+  * Package 2: staff who approve anything need a second factor, and in production a clinical review is recorded by the signed-in reviewer only (`preventvital/accounts/second_factor.py`)
+* Verification: `tests/assurance/test_release_gates.py`, `tests/score`, `tests/risk`, `tests/integration/test_content_release_policy.py`, `tests/security/test_account_security.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-008 — A synthetic demonstration configuration is used in production
@@ -203,7 +204,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `vital_score`
 * Existing controls:
   * Synthetic refusal in production (`preventvital/clinical/governance.py`)
-* Verification: `tests/score`, `tests/risk`, `tests/programs`
+  * Package 2: no default environment; the application does not start without an explicit setting (`preventvital/config.py`)
+* Verification: `tests/score`, `tests/risk`, `tests/programs`, `tests/security/test_production_settings.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-009 — Missing data is treated as normal or as poor health
@@ -249,7 +251,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Owner-scoped queries and cross-user denial audit (`preventvital/core/authz.py`)
   * Encryption at rest (`preventvital/core/crypto.py`)
   * No raw reports to external services (`preventvital/knowledge/service.py`)
-* Verification: `tests/foundation`, `tests/health/test_api.py`, `tests/assurance/test_access_control.py`
+  * Package 2: account limits survive restarts, reset links work once and end older sessions, answers do not show whether an account exists (`preventvital/accounts/service.py`)
+* Verification: `tests/foundation`, `tests/health/test_api.py`, `tests/assurance/test_access_control.py`, `tests/security/test_account_security.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-013 — A clinician or admin account is used to browse patient records without need
@@ -260,7 +263,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `lab_report_extraction`
 * Existing controls:
   * Clinician role grants governance actions only (`preventvital/models.py`)
-* Verification: `tests/assurance/test_access_control.py`
+  * Package 2: no staff rights without a second factor; role changes need a recent code (`preventvital/core/authz.py`)
+* Verification: `tests/assurance/test_access_control.py`, `tests/security/test_account_security.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-014 — A language model invents facts or citations

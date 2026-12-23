@@ -30,7 +30,10 @@ import requests
 from sqlalchemy import create_engine, text
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
+from local_mailbox import Mailbox, mailed_token  # noqa: E402
+
+MAIL_DIR = str(Path(tempfile.gettempdir()) / f"pv-load-mail-{os.getpid()}")
 SAMPLES = ROOT / "samples/lab_reports"
 PASSWORD = "Synthetic-Passw0rd-For-Tests"   # nosec B105
 PORT = 5077
@@ -51,7 +54,9 @@ class Client:
     def __init__(self):
         self.s = requests.Session()
         self.s.trust_env = False
-        self.post("/api/v1/auth/register", {"email": f"load-{secrets.token_hex(6)}@example.test", "password": PASSWORD})
+        email = f"load-{secrets.token_hex(6)}@example.test"
+        self.post("/api/v1/auth/register", {"email": email})
+        self.post("/api/v1/auth/register/confirm", {"token": mailed_token(MAIL_DIR, email), "password": PASSWORD})
         purposes = {p["purpose"]: p["notice_version"] for p in self.get("/api/v1/consents/purposes").json()["purposes"]}
         for p in ("health_data_storage", "lab_report_processing"):
             self.post("/api/v1/me/consents", {"purpose": p, "notice_version": purposes[p], "granted": True})
@@ -78,7 +83,10 @@ class Client:
 class Env:
     def __init__(self, url: str, workers: int, tmp: Path, **extra):
         from cryptography.fernet import Fernet
-        self.env = {**os.environ, "PREVENTVITAL_ENV": "development", "DATABASE_URL": url, "PYTHONPATH": str(ROOT),
+        self.box = Mailbox(directory=MAIL_DIR).__enter__()      # registration needs the mailed link
+        self.env = {**os.environ, "PREVENTVITAL_MAIL_TRANSPORT": "smtp", "PREVENTVITAL_SMTP_HOST": "127.0.0.1",
+                    "PREVENTVITAL_SMTP_PORT": str(self.box.port), "PREVENTVITAL_SMTP_SECURITY": "local",
+                    "PREVENTVITAL_SMTP_FROM": "no-reply@example.test", "PREVENTVITAL_ENV": "development", "DATABASE_URL": url, "PYTHONPATH": str(ROOT),
                     "PREVENTVITAL_LAB_PROCESS_INLINE": "0", "PREVENTVITAL_LAB_STORAGE_DIR": str(tmp / "labs"),
                     "PREVENTVITAL_KNOWLEDGE_DIR": str(tmp / "k"), "MEDIBOT_DB_PATH": str(tmp / "chat.db"),
                     "MEDIBOT_SECRET_KEY": secrets.token_urlsafe(48), "PREVENTVITAL_DATA_KEYS": Fernet.generate_key().decode(),
@@ -118,6 +126,7 @@ class Env:
         self.scale(0)
         self.web.terminate()
         self.web.wait(40)
+        self.box.__exit__()
         self.log.close()
 
 

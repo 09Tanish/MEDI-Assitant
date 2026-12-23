@@ -10,12 +10,15 @@ from datetime import timedelta
 
 from sqlalchemy import func, select
 
-from ..models import AuditEvent, DataDeletionRequest
+from ..models import PUBLIC_REGISTRATION_ROLE, AuditEvent, DataDeletionRequest, Role, StaffSecondFactor, UserRole
 from . import audit_seal
 from .db import utcnow
 
 WATCHED = {
     "failed_sign_ins": ("auth.login", "failure"),
+    "failed_second_factor": ("auth.second_factor", "failure"),
+    "second_factor_resets": ("admin.second_factor.reset", "success"),
+    "account_mail_failures": ("account.mail", "failure"),
     "refused_other_persons_record": ("authz.cross_user_denied", "denied"),
     "refused_missing_role": ("authz.denied", "denied"),
     "rate_limited": ("security.rate_limited", "denied"),
@@ -24,6 +27,8 @@ WATCHED = {
 }
 MAX_FAILED_PER_SOURCE = 30
 MAX_CROSS_USER = 10
+MAX_FAILED_SECOND_FACTOR = 10
+MAX_MAIL_FAILURES = 3
 MAX_QUEUE_AGE = timedelta(minutes=30)
 MAINTENANCE_OVERDUE = timedelta(hours=26)
 
@@ -52,8 +57,17 @@ def status(s, ext, *, hours: int = 24, verify_audit: bool = True) -> dict:
         AuditEvent.ip_hmac.is_not(None)).group_by(AuditEvent.ip_hmac).order_by(func.count().desc()).limit(1)) or 0
     if worst >= MAX_FAILED_PER_SOURCE:
         alert("warning", "sign_in_guessing", "One source failed to sign in many times.")
+    if counts["failed_second_factor"] >= MAX_FAILED_SECOND_FACTOR:
+        alert("error", "second_factor_guessing", "Many wrong second-step codes. Somebody may know the password of a staff account.")
+    if counts["account_mail_failures"] >= MAX_MAIL_FAILURES:
+        alert("error", "account_mail_failing", "The mail server refused account mail. Nobody can register or recover an account.")
     if counts["refused_other_persons_record"] >= MAX_CROSS_USER:
         alert("error", "record_probing", "Many requests asked for another person's record. All were refused.")
+
+    set_up = select(StaffSecondFactor.user_id).where(StaffSecondFactor.confirmed_at.is_not(None))
+    counts["staff_without_second_factor"] = s.scalar(
+        select(func.count(func.distinct(UserRole.user_id))).join(Role, Role.id == UserRole.role_id)
+        .where(Role.name != PUBLIC_REGISTRATION_ROLE, UserRole.user_id.not_in(set_up))) or 0
 
     oldest = s.scalar(select(func.min(LabExtractionJob.created_at)).where(LabExtractionJob.status == "queued"))
     queue = {"queued": s.scalar(select(func.count()).select_from(LabExtractionJob)

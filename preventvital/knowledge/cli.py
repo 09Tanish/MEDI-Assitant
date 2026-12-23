@@ -18,6 +18,7 @@ import json
 from pathlib import Path
 
 import click
+from flask import current_app
 from flask.cli import AppGroup
 from sqlalchemy import select
 
@@ -121,6 +122,10 @@ def list_cmd(status):
 @click.option("--version", type=int, required=True, help="The document version that was reviewed.")
 @click.option("--note")
 def review_cmd(doc_key, decision, reviewer_email, reviewer_name, version, note):
+    if current_app.extensions["preventvital"].cfg["ENV_NAME"] == "production":
+        # AUD-06-004: this would record a decision in the name of a clinician who did not sign in for it.
+        raise click.ClickException("In production the clinician records the review in their own signed-in account "
+                                   "(Knowledge Admin page), which needs their second sign-in step.")
     with independent_session() as s:
         reviewer = s.scalar(select(User).where(User.email == reviewer_email.strip().lower()))
         if reviewer is None or reviewer.status != "active" or ROLE_CLINICIAN not in reviewer.role_names:

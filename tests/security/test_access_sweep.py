@@ -12,7 +12,7 @@ from tests.integration.test_key_rotation import _seed_every_kind_of_record
 PUBLIC = {
     "GET /assurance/dashboard", "GET /assurance/registry", "GET /assurance/release-status", "GET /auth/csrf",
     "GET /auth/me", "POST /auth/login", "POST /auth/logout", "POST /auth/password/reset",
-    "POST /auth/password/reset-request", "POST /auth/register", "GET /cardio/models", "GET /consents/purposes",
+    "POST /auth/password/reset-request", "POST /auth/register", "POST /auth/register/confirm", "GET /cardio/models", "GET /consents/purposes",
     "GET /experience/body-systems", "GET /experience/body-systems/<system_id>", "GET /health/catalogue",
     "POST /knowledge/ask", "GET /knowledge/categories", "GET /knowledge/chunks/<chunk_id>", "GET /knowledge/health",
     "GET /knowledge/ready", "GET /knowledge/sources", "GET /knowledge/sources/<path:doc_key>",

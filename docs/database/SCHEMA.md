@@ -45,10 +45,19 @@ audit_events.actor_user_id       (no FK: survives erasure; append-only)
 `user_id` → users (CASCADE), `role_id` → roles (CASCADE), composite PK; `granted_at`; `granted_by` String(32) NULL (no FK).
 
 ### `auth_sessions`
-`id` PK; `user_id` → users (CASCADE, indexed); `token_hash` String(64) UNIQUE (SHA-256 of the cookie token); `created_at`, `last_seen_at`, `expires_at`, `revoked_at` NULL; `user_agent` String(200) NULL.
+`id` PK; `user_id` → users (CASCADE, indexed); `token_hash` String(64) UNIQUE (SHA-256 of the cookie token); `created_at`, `last_seen_at`, `expires_at`, `revoked_at` NULL; `user_agent` String(200) NULL; `second_factor_at` NULL (0021): when the second factor was last confirmed in this session. A session of a staff member without it counts as signed out.
 
 ### `password_reset_tokens`
 `id` PK; `user_id` → users (CASCADE, indexed); `token_hash` UNIQUE; `created_at`, `expires_at`, `used_at` NULL.
+
+### `rate_limits` (0021)
+`key_hash` String(64) PK (keyed hash of the limited account, address or network); `started_ms`, `used`, `used_before`, `noted_until_ms`, `expires_ms` (indexed). Shared by all processes; expired rows are removed.
+
+### `staff_second_factors` (0021)
+`user_id` PK → users (CASCADE); `secret` and `pending_secret` **encrypted**; `confirmed_at` NULL; `last_step` BigInteger (a code works once); `setup_code_hash`, `setup_expires_at`, `setup_issued_by` NULL; `updated_at`.
+
+### `staff_recovery_codes` (0021)
+`id` PK; `user_id` → users (CASCADE, indexed); `code_hash` UNIQUE; `created_at`; `used_at` NULL.
 
 ### `user_profiles`
 | Column | Type | Notes |
@@ -281,6 +290,7 @@ outcome only).
 ```bash
 flask --app app preventvital migrate          # recommended (handles legacy databases)
 DATABASE_URL=postgresql://... alembic upgrade head
+DATABASE_URL=postgresql://... alembic downgrade 0020   # removes the shared rate limits and every second factor of staff
 DATABASE_URL=postgresql://... alembic downgrade 0010   # removes Phase 9B gate decisions, incident reports and review records
 DATABASE_URL=postgresql://... alembic downgrade 0009   # removes all PR 9 personal health data tables and their data
 DATABASE_URL=postgresql://... alembic downgrade 0007   # removes program configs, policies, eligibility runs, enrollments and activity records

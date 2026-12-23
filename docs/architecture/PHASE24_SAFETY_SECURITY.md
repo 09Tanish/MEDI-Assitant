@@ -1,5 +1,8 @@
 # Phase 24: medical safety and cybersecurity
 
+> **Later change (2026-12-23, audit package 2):** staff now need a second factor, account limits are shared through the database, and
+> registration no longer shows whether an address exists. This document keeps the state of Phase 24. See `docs/security/ACCOUNT_SECURITY.md`.
+
 > **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md). Older
 > figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
 

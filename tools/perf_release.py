@@ -24,10 +24,7 @@ READS = {"overview page": "/overview", "ready": "/api/ready", "report list": "/a
 
 def person() -> pp.Client:
     c, email = pp.Client(), f"perf.{uuid.uuid4().hex[:12]}@example.test"
-    for path in ("register", "login"):
-        status, _, _ = c.call("POST", f"/api/v1/auth/{path}", {"email": email, "password": pp.PASSWORD})
-        assert status in (200, 201), (path, status)
-        c.csrf = None
+    c.register(email)
     notices = {p["purpose"]: p["notice_version"] for p in c.call("GET", "/api/v1/consents/purposes")[1]["purposes"]}
     for purpose in ("health_data_storage", "lab_report_processing"):
         assert c.call("POST", "/api/v1/me/consents", {"purpose": purpose, "notice_version": notices[purpose],

@@ -25,6 +25,9 @@ Nothing about anonymous use changed in this phase.
 | Extracted report details (lab, patient name/age/sex on the report, sample date) and results (raw, corrections, confirmed) | Review and the user's confirmed history | Same | `lab_reports`, `lab_observations`, `lab_revisions` | Yes | Same |
 | Lab processing metadata (status, counts, warning codes, sizes, timestamps) | Operating the workflow | Same | `lab_reports`, `lab_extraction_jobs` | No (no content) | Same; a content-free tombstone of a user-deleted report remains until account deletion **[LEGAL]** retention |
 | Session records (hashed token, user agent, timestamps) | Security | Legitimate security need **[LEGAL]** | `auth_sessions` | Token hashed | Account deletion |
+| Rate-limit counters (keyed hash of account, address or network; counts; times) | Security | Legitimate security need **[LEGAL]** | `rate_limits` | Keyed hash | Expire by themselves, at most 60 days |
+| Second factor of staff (app key, setup and recovery codes) | Security | Same | `staff_second_factors`, `staff_recovery_codes` | App key encrypted, codes hashed | Account deletion |
+| Address of a person who registers and has no account yet | Sending the link | Necessary for the account the user asked for **[LEGAL]** | Not stored; inside the signed link only | — | — |
 | Consent records | Proof of consent and withdrawal | Legal obligation / evidence **[LEGAL]** | `consent_records` | No (no health data) | **Kept** after deletion (pseudonymous). Retention period **[LEGAL]** |
 | Audit events | Security and accountability | Legitimate security need **[LEGAL]** | `audit_events` | No (no health data, no email; IP as HMAC) | **Kept** (pseudonymous). Retention period **[LEGAL]** |
 

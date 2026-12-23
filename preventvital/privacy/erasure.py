@@ -26,7 +26,8 @@ from sqlalchemy.orm import Session
 
 from ..consent import service as consent
 from ..core.db import utcnow
-from ..models import AuthSession, DataDeletionRequest, PasswordResetToken, User, UserProfile, UserRole
+from ..models import (AuthSession, DataDeletionRequest, PasswordResetToken, StaffRecoveryCode, StaffSecondFactor, User,
+                      UserProfile, UserRole)
 
 log = logging.getLogger(__name__)
 LEDGER_NAME = ".erased-accounts"
@@ -56,6 +57,8 @@ def _erase_core(s: Session, user_id: str) -> dict:
         "profile": s.execute(delete(UserProfile).where(UserProfile.user_id == user_id)).rowcount,
         "sessions": s.execute(delete(AuthSession).where(AuthSession.user_id == user_id)).rowcount,
         "reset_tokens": s.execute(delete(PasswordResetToken).where(PasswordResetToken.user_id == user_id)).rowcount,
+        "second_factor": sum(s.execute(delete(m).where(m.user_id == user_id)).rowcount
+                             for m in (StaffRecoveryCode, StaffSecondFactor)),
         "roles": s.execute(delete(UserRole).where(UserRole.user_id == user_id)).rowcount,
     }
     return counts

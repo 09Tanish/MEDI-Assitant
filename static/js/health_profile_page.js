@@ -66,10 +66,10 @@
 
   $("authForm").addEventListener("submit", async (ev) => {
     ev.preventDefault();
-    const mode = (ev.submitter && ev.submitter.dataset.mode) || "login";
     try {
-      await call("POST", "/auth/" + mode, { email: $("email").value, password: $("password").value });
-      notify(mode === "register" ? "Account created." : "Signed in.", "success");
+      const r = await call("POST", "/auth/login", { email: $("email").value, password: $("password").value });
+      if (r.second_factor) { location.href = "/overview"; return; }   // staff: the second sign-in step is there
+      notify("Signed in.", "success");
       await start();
     } catch (e) { notify(e.message, "danger"); }
   });

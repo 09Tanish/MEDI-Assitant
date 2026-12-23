@@ -421,9 +421,9 @@ def test_article_boilerplate_is_never_an_answer_sentence():
 def test_local_llm_provider_is_refused_in_production(monkeypatch):
     from preventvital.config import ConfigError, validate_config
 
-    monkeypatch.setenv("MEDIBOT_SECRET_KEY", "x" * 40)
-    cfg = {"ENV_NAME": "production", "DATA_KEYS": ["k"], "DATABASE_URL": "postgresql://u@h/db", "ALLOW_SQLITE": False,
-           "KNOWLEDGE_LLM_PROVIDER": "local"}
+    from tests.production import production_cfg, set_env
+    set_env(monkeypatch)
+    cfg = production_cfg(KNOWLEDGE_LLM_PROVIDER="local")
     with pytest.raises(ConfigError, match="local"):
         validate_config(cfg)
     validate_config({**cfg, "KNOWLEDGE_LLM_PROVIDER": "none"})

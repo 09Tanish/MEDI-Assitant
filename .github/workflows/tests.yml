@@ -119,12 +119,19 @@ jobs:
         run: docker build -t preventvital:ci .
       - name: Run in production mode
         run: |
+          # Account mail goes to a mailbox on this machine that delivers nothing (audit package 2).
+          nohup python3 tools/local_mailbox.py --port 2525 --dir "$RUNNER_TEMP/mail" > "$RUNNER_TEMP/mail.log" 2>&1 &
           gen() { python3 -c "import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).decode())"; }
           umask 077
           {
             echo "MEDIBOT_SECRET_KEY=$(python3 -c 'import secrets;print(secrets.token_urlsafe(64))')"
             echo "PREVENTVITAL_DATA_KEYS=$(gen)"
             echo "PREVENTVITAL_BACKUP_KEY=$(gen)"
+            echo "PREVENTVITAL_PUBLIC_BASE_URL=https://localhost:8000"
+            echo "PREVENTVITAL_SMTP_HOST=127.0.0.1"
+            echo "PREVENTVITAL_SMTP_PORT=2525"
+            echo "PREVENTVITAL_SMTP_SECURITY=local"
+            echo "PREVENTVITAL_SMTP_FROM=no-reply@example.test"
           } > "$RUNNER_TEMP/pv.env"
           docker volume create pvdata
           docker run -d --name pv --network host --env-file "$RUNNER_TEMP/pv.env" \
@@ -136,7 +143,7 @@ jobs:
       - name: Check readiness, headers and production safety settings
         run: |
           curl -sf -H 'X-Forwarded-Proto: https' localhost:8000/api/ready | tee ready.json
-          python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0020' and d['checks']['emergency_recognition']['status']=='ok', d"
+          python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0021' and d['checks']['emergency_recognition']['status']=='ok', d"
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-Proto: https' localhost:8000/static/illustrations/heart.webp)" = 404
           curl -sI -H 'X-Forwarded-Proto: https' localhost:8000/overview | grep -i '^content-security-policy:'
           curl -sI -H 'X-Forwarded-Proto: https' localhost:8000/overview | grep -i '^strict-transport-security:'
@@ -147,9 +154,14 @@ jobs:
         run: |
           if docker run --rm -e PREVENTVITAL_EMERGENCY_MODEL_DIR=/nowhere preventvital:ci > nomodel.log 2>&1; then exit 1; fi
           grep -i 'emergency model' nomodel.log
+      - name: The image refuses to start with incomplete settings and shows no value
+        run: |
+          if docker run --rm -e MEDIBOT_SECRET_KEY=sentinel-value preventvital:ci > incomplete.log 2>&1; then exit 1; fi
+          grep 'PREVENTVITAL_SMTP_HOST must be set' incomplete.log
+          if grep sentinel-value incomplete.log; then exit 1; fi
       - name: An uploaded synthetic report is read by the worker in the same container; maintenance runs
         run: |
-          python3 tools/container_smoke.py http://localhost:8000
+          python3 tools/container_smoke.py http://localhost:8000 "$RUNNER_TEMP/mail"
           docker exec pv flask --app app preventvital maintenance
           docker exec pv flask --app app preventvital security-status
       - name: Backup and restore rehearsal inside the container

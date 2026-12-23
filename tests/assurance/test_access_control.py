@@ -22,8 +22,7 @@ def test_clinician_cannot_read_other_users_records_or_admin_lists(app, api, new_
 
 
 def test_public_registration_cannot_assign_staff_roles(api):
-    r = api.post("/api/v1/auth/register", {"email": "x@example.test", "password": "Synthetic-Pass-2026!",
-                                           "roles": ["clinician"]})
+    r = api.post("/api/v1/auth/register", {"email": "x@example.test", "roles": ["clinician"]})
     assert r.status_code == 400
     api.register()
     assert api.get("/api/v1/auth/me").get_json()["user"]["roles"] == ["patient"]

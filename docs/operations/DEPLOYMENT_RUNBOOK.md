@@ -29,12 +29,16 @@ Secrets are set in the hosting provider's secret store. **Never commit them, and
 
 | Variable | Secret? | Value |
 |---|---|---|
-| `PREVENTVITAL_ENV` | no | `production` (set in the image) |
+| `PREVENTVITAL_ENV` | no | `production` (set in the image). There is no default: without it nothing starts |
 | `DATABASE_URL` | yes | PostgreSQL URL from the managed database |
-| `MEDIBOT_SECRET_KEY` | yes | 64+ random characters (`python -c "import secrets;print(secrets.token_urlsafe(64))"`) |
+| `MEDIBOT_SECRET_KEY` | yes | 64+ random characters; fewer than 32 are refused (`python -c "import secrets;print(secrets.token_urlsafe(64))"`) |
 | `PREVENTVITAL_DATA_KEYS` | yes | Comma-separated Fernet keys, newest first (`python -c "from cryptography.fernet import Fernet;print(Fernet.generate_key().decode())"`) |
 | `PREVENTVITAL_BACKUP_KEY` | yes | A **different** Fernet key, kept somewhere other than the data keys (see `BACKUP_AND_RECOVERY.md`) |
 | `PREVENTVITAL_AUDIT_KEY` | yes | Random text that seals the audit log. Keep a copy away from the database. Without it the key comes from `MEDIBOT_SECRET_KEY`, and older seals cannot be checked after that is changed |
+| `PREVENTVITAL_PUBLIC_BASE_URL` | no | The public `https://` address without a path. Links in account mail start with it. Required |
+| `PREVENTVITAL_SMTP_HOST`, `_PORT`, `_FROM` | no | Mail service, port (`587`) and sender address. Host and sender are required: without mail nobody can register or recover an account |
+| `PREVENTVITAL_SMTP_USER`, `_PASSWORD` | yes | Credentials of the mail service, if it needs them |
+| `PREVENTVITAL_SMTP_SECURITY` | no | `starttls` (default) or `tls`. The certificate is always checked. `local` works only for a mailbox on the same machine |
 | `PREVENTVITAL_LAB_STORAGE_DIR` | no | `/data/lab_files` (must be absolute; production refuses a relative path) |
 | `PREVENTVITAL_KNOWLEDGE_DIR` | no | `/data/knowledge_index` |
 | `MEDIBOT_DB_PATH` | no | `/data/medibot_chat.db` (set in the image) |
@@ -44,7 +48,7 @@ Secrets are set in the hosting provider's secret store. **Never commit them, and
 | `PREVENTVITAL_EMERGENCY_MODEL_DIR` | no | `/opt/models/emergency` (set in the image). The image build downloads this 90 MB model from Hugging Face and checks its checksum. Without the model the container does not start, and `/api/ready` answers 503 with `emergency_model_unavailable` if it is lost later. Production cannot switch it off |
 | `PREVENTVITAL_CLINICAL_APPROVAL_MAX_AGE_DAYS` | no | `365` (default). Days until a clinical approval or a release-gate decision expires; 1 to 365, so it can be shortened only. **[CLINICAL] [SPEC]** |
 | `PREVENTVITAL_LOG_FORMAT` | no | `json` (set in the image) |
-| `WEB_CONCURRENCY`, `GUNICORN_TIMEOUT` | no | `1`, `120`. **Keep one worker**: login rate limits are held in memory per process |
+| `WEB_CONCURRENCY`, `GUNICORN_TIMEOUT` | no | `1`, `120`. **Keep one worker**: anonymous chats are held in the memory of the process. Account limits are in the database |
 
 ## 3. First deployment (Render, using `render.yaml`)
 
@@ -53,13 +57,14 @@ health check `/api/ready`) and one PostgreSQL 16 database (`basic-256mb`). Plan 
 by the operator in Render's dashboard; they were not checked against a live account. **[SPEC]**
 
 1. Create the Blueprint from the repository. Render asks for the `sync: false` values: `PREVENTVITAL_DATA_KEYS`,
-   `PREVENTVITAL_BACKUP_KEY` and `PREVENTVITAL_PUBLIC_BASE_URL` (the service's public `https://` address). Render
+   `PREVENTVITAL_BACKUP_KEY`, `PREVENTVITAL_PUBLIC_BASE_URL` (the service's public `https://` address) and the mail service
+   (`PREVENTVITAL_SMTP_HOST`, `_USER`, `_PASSWORD`, `_FROM`). If one is missing, the log names it and the server does not start. Render
    generates `MEDIBOT_SECRET_KEY` itself (`generateValue: true`); `DATABASE_URL` comes from the database. (Corrected
    at final verification: this step previously listed `MEDIBOT_SECRET_KEY` as operator-entered.)
 2. Store copies of the data keys and the backup key **outside Render** (two people, separate places). Losing the
    data keys makes every stored report unreadable; there is no recovery.
-3. Deploy. The entrypoint runs the migrations to revision `0020`, then starts the web server, the report worker and the hourly maintenance.
-4. Check: `curl https://<host>/api/ready` returns `{"status":"ready"}` with `database.revision` `0020`,
+3. Deploy. The entrypoint runs the migrations to revision `0021`, then starts the web server, the report worker and the hourly maintenance.
+4. Check: `curl https://<host>/api/ready` returns `{"status":"ready"}` with `database.revision` `0021`,
    `encryption` `ok`, `report_storage` `ok`.
 5. Check headers: `curl -I https://<host>/overview` shows `Strict-Transport-Security`, `Content-Security-Policy`
    (no `unsafe-inline` scripts), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`.
@@ -69,6 +74,9 @@ by the operator in Render's dashboard; they were not checked against a live acco
    withhold medical content; emergency replies with 112 and Tele-MANAS 14416 always work. The original MediBot content needs
    `flask --app app preventvital knowledge import-medibot`, otherwise there is no record that could be reviewed.
 8. Create the first administrator: `flask --app app preventvital create-admin` (roles are never assignable through registration).
+   It prints a **setup code**. The administrator signs in with the password, enters the setup code, scans the picture with an
+   authenticator app and stores the ten recovery codes. Create a second administrator, so that one can help the other after a lost
+   phone. Hand over setup codes in person, never by mail. **[SPEC]** how the identity is checked.
 9. Run a backup and a restore rehearsal (`BACKUP_AND_RECOVERY.md` §3) and record the result.
 10. Record the deployment in the change log with the image digest, the migration revision and the check results.
 
@@ -79,6 +87,8 @@ by the operator in Render's dashboard; they were not checked against a live acco
    (`tests/foundation/test_migrations.py`), but **roll back by restoring the backup**, not by downgrading a live
    database with patient data.
 3. Check `/api/ready`. Readiness reports `migrations_pending` if the database is behind the code.
+4. **From a version before revision `0021`:** staff cannot sign in until each has a setup code:
+   `flask --app app preventvital reset-second-factor --email <staff address>`. Patients sign in once more.
 
 ## 5. Health endpoints
 
@@ -123,7 +133,7 @@ public deployment.
 | Confirmation of plan names, prices and region in the provider's dashboard | `render.yaml` plan names were not checked against a live account **[SPEC]** | Operator |
 | `PREVENTVITAL_DATA_KEYS` and `PREVENTVITAL_BACKUP_KEY`, generated by the operator, with offline escrow held by two named people | Losing the data keys makes stored health data unrecoverable | Owner + operator **[LEGAL]** custody decision |
 | The public `https://` address (`PREVENTVITAL_PUBLIC_BASE_URL`) and, if used, a custom domain and its DNS | Links in e-mails and absolute URLs | Operator |
-| An outgoing e-mail service (SMTP) and `PREVENTVITAL_MAIL_TRANSPORT=smtp` with its settings, if account e-mails such as password reset are wanted | Production defaults to `none`: no e-mail is sent; not configured in `render.yaml` | Operator |
+| An outgoing e-mail service (SMTP) with its settings | **Required since audit package 2**: registration and password recovery go by mail, and production does not start without it. `render.yaml` asks for the values | Owner (choice of service) + operator |
 | A WAF or address limits in front of the service | Phase 24 added an application limit (120 changes per minute per address); it cannot stop a distributed flood | Operator |
 | A decision on backup schedule, off-platform storage, RPO and RTO | Not agreed (`BACKUP_AND_RECOVERY.md`) | Owner |
 | Security reviewer sign-off on S13-8, S13-10 (9 unfixed dependency advisories) | Release condition | Independent security reviewer |

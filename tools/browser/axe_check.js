@@ -1,7 +1,8 @@
 // Phase 12 accessibility check. Needs playwright and axe-core (npm i axe-core@4) in the working directory.
 // Run against a local server with SYNTHETIC accounts only.
-// node axe.js <width> <dark0/1> paths...   env: BASE, EMAIL, PASSWORD. Prints axe WCAG 2.2 A/AA violations.
+// node axe.js <width> <dark0/1> paths...   env: BASE, EMAIL, PASSWORD, TOTP_SECRET (staff). Prints axe WCAG 2.2 A/AA violations.
 const { chromium } = require("playwright");
+const { login } = require("./login");
 const src = require("fs").readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 const [, , width, dark, ...paths] = process.argv;
 (async () => {
@@ -10,8 +11,7 @@ const [, , width, dark, ...paths] = process.argv;
   const base = process.env.BASE || "http://127.0.0.1:5090";
   const p = await ctx.newPage();
   if (process.env.EMAIL) {
-    const { csrf_token } = await (await p.request.get(base + "/api/v1/auth/csrf")).json();
-    await p.request.post(base + "/api/v1/auth/login", { data: { email: process.env.EMAIL, password: process.env.PASSWORD }, headers: { "X-CSRF-Token": csrf_token } });
+    await login(p, base, process.env.EMAIL, process.env.PASSWORD);
   }
   let total = 0;
   for (const path of paths) {

@@ -9,22 +9,19 @@ import pytest
 
 from preventvital.config import ConfigError, load_config
 from tests.foundation.conftest import Api
+from tests.production import production_app, set_env
 
 SCORE, RISKS, PROGRAMS = "/api/v1/vital-score", "/api/v1/risks", "/api/v1/programs"
 
 
 @pytest.fixture()
 def prod(monkeypatch, tmp_path):
-    monkeypatch.setenv("MEDIBOT_SECRET_KEY", "s" * 64)
-    monkeypatch.setenv("PREVENTVITAL_DATA_KEYS", "synthetic-production-like-key-material-000000")
-    monkeypatch.setenv("PREVENTVITAL_ALLOW_SQLITE", "1")
+    set_env(monkeypatch)
     monkeypatch.setenv("PREVENTVITAL_LAB_STORAGE_DIR", str(tmp_path / "files"))
     monkeypatch.setenv("PREVENTVITAL_LAB_PHOTO_UPLOADS", "1")          # asked for: production still refuses
     monkeypatch.setenv("PREVENTVITAL_KNOWLEDGE_ALLOW_UNREVIEWED", "1")  # asked for: production still refuses
     monkeypatch.setenv("PREVENTVITAL_EMERGENCY_MODEL_DIR", str(tmp_path / "no-model"))
-    from app import create_app
-    app = create_app(db_path=str(tmp_path / "prod.db"), env="production", overrides={"AUTO_MIGRATE": True})
-    return app
+    return production_app(tmp_path / "prod.db")
 
 
 def https(app) -> Api:
@@ -52,11 +49,10 @@ def test_production_forces_safe_settings(prod):
     ("PREVENTVITAL_LAB_STORAGE_DIR", "relative/lab_files"),
 ])
 def test_production_refuses_unapproved_or_unsafe_configuration(monkeypatch, var, value):
-    monkeypatch.setenv("MEDIBOT_SECRET_KEY", "s" * 64)
-    monkeypatch.setenv("PREVENTVITAL_DATA_KEYS", "k" * 44)
-    monkeypatch.setenv("PREVENTVITAL_DATABASE_URL", "postgresql://u@h/db")
+    set_env(monkeypatch, PREVENTVITAL_DATABASE_URL="postgresql://u@h/db")
+    load_config("production")                       # accepted without the one unsafe setting
     monkeypatch.setenv(var, value)
-    with pytest.raises(ConfigError):
+    with pytest.raises(ConfigError, match=var):
         load_config("production")
 
 

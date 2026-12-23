@@ -3,7 +3,7 @@
 Phase 24: against a running, isolated test deployment, register a synthetic person, upload a synthetic report and wait
 until the queued worker has read it. Standard library only. Refuses any host except this machine.
 
-    python3 tools/container_smoke.py http://localhost:8000
+    python3 tools/container_smoke.py http://localhost:8000 <folder of tools/local_mailbox.py>
 """
 from __future__ import annotations
 
@@ -16,10 +16,13 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlsplit
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from local_mailbox import mailed_token  # noqa: E402
+
 SAMPLE = Path(__file__).resolve().parents[1] / "samples/lab_reports/report_text_basic.pdf"
 
 
-def main(base: str) -> int:
+def main(base: str, mail_dir: str) -> int:
     if urlsplit(base).hostname not in ("localhost", "127.0.0.1"):
         print("refused: local test deployments only")
         return 2
@@ -49,8 +52,10 @@ def main(base: str) -> int:
         return call("GET", "/api/v1/auth/csrf")[1]["csrf_token"]
 
     password = secrets.token_urlsafe(18)
-    call("POST", "/api/v1/auth/register", {"email": f"smoke-{secrets.token_hex(4)}@example.test",
-                                           "password": password}, csrf())
+    email = f"smoke-{secrets.token_hex(4)}@example.test"
+    call("POST", "/api/v1/auth/register", {"email": email}, csrf())
+    call("POST", "/api/v1/auth/register/confirm", {"token": mailed_token(mail_dir, email), "password": password}, csrf())
+    print("account created with the mailed link")
     for purpose in ("health_data_storage", "lab_report_processing"):
         notice = next(p for p in call("GET", "/api/v1/consents/purposes")[1]["purposes"] if p["purpose"] == purpose)
         call("POST", "/api/v1/me/consents", {"purpose": purpose, "notice_version": notice["notice_version"],
@@ -72,4 +77,4 @@ def main(base: str) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1].rstrip("/")))
+    raise SystemExit(main(sys.argv[1].rstrip("/"), sys.argv[2]))

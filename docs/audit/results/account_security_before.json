@@ -1,0 +1,73 @@
+{
+ "AUD-06-003": {
+  "wrong_passwords_until_block": 10,
+  "more_after_a_restart": 10,
+  "with_two_processes": 20
+ },
+ "AUD-06-002": {
+  "reset_page_status": 404,
+  "one_token_used_8_times_at_once": {
+   "200": 8
+  },
+  "token_used_again_later": 400
+ },
+ "AUD-06-004": {
+  "sign_in_status": 200,
+  "admin_user_list_with_password_only": 200
+ },
+ "AUD-06-006": {
+  "register": {
+   "same_answer": false,
+   "known": [
+    409,
+    "{\"code\": \"account_exists\", \"error\": \"An account with this email already exists.\"}"
+   ],
+   "unknown": [
+    201,
+    "{\"user\": \"account data\"}"
+   ],
+   "median_ms_known": 3.0,
+   "median_ms_unknown": 89.7
+  },
+  "reset_request": {
+   "same_answer": true,
+   "known": [
+    202,
+    "{\"message\": \"If an account exists for that email, we have sent password reset instructions.\"}"
+   ],
+   "unknown": [
+    202,
+    "{\"message\": \"If an account exists for that email, we have sent password reset instructions.\"}"
+   ],
+   "median_ms_known": 200.0,
+   "median_ms_unknown": 2.9
+  },
+  "sign_in": {
+   "same_answer": true,
+   "known": [
+    401,
+    "{\"code\": \"invalid_credentials\", \"error\": \"Invalid email or password.\"}"
+   ],
+   "unknown": [
+    401,
+    "{\"code\": \"invalid_credentials\", \"error\": \"Invalid email or password.\"}"
+   ],
+   "median_ms_known": 48.2,
+   "median_ms_unknown": 46.2
+  }
+ },
+ "AUD-06-005": {
+  "no_environment_setting": "STARTS as development",
+  "weak_production_settings": "STARTS as production"
+ },
+ "AUD-06-009": {
+  "cookies": [
+   "medibot_device=…; Expires=Thu, 23 Dec 2027 13:21:10 GMT; Max-Age=31536000; HttpOnly; Path=/; SameSite=Lax",
+   "session=…; Secure; HttpOnly; Path=/; SameSite=Lax"
+  ]
+ },
+ "mail_to_a_server_with_an_untrusted_certificate": {
+  "client": "sent",
+  "messages_received": 1
+ }
+}

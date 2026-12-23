@@ -1,6 +1,7 @@
 // Phase 13 §13: every React and /classic route at 1366 px light and 390 px dark + large text; status, h1, theme, horizontal scroll, JS errors.
 // Usage (from a directory with playwright installed): BASE=http://127.0.0.1:5000 EMAIL=... PASSWORD=... OUT=shots node route_check.js > routes.json
 const { chromium } = require("playwright");
+const { login } = require("./login");
 const base = process.env.BASE || "http://127.0.0.1:5000", out = process.env.OUT || ".";
 const routes = ["/overview","/labs","/trends","/vita","/health-profile","/vital-score","/risks","/programs","/knowledge","/settings","/review","/validation","/research","/knowledge/admin"];
 const classic = ["labs","knowledge","knowledge/admin","vital-score","risks","programs","health-profile","validation","review"].map(r=>"/classic/"+r);
@@ -11,9 +12,8 @@ const classic = ["labs","knowledge","knowledge/admin","vital-score","risks","pro
     p.on("pageerror", e => errors.push(String(e).slice(0,160)));
     p.on("console", m => { if (m.type()==="error") errors.push(m.text().slice(0,160)); });
     if (process.env.EMAIL) {
-      const { csrf_token } = await (await p.request.get(base + "/api/v1/auth/csrf")).json();
-      const r = await p.request.post(base + "/api/v1/auth/login", { data: { email: process.env.EMAIL, password: process.env.PASSWORD }, headers: { "X-CSRF-Token": csrf_token } });
-      res.push({label, login: r.status()});
+      const r = await login(p, base, process.env.EMAIL, process.env.PASSWORD);
+      res.push({label, login: r.status});
     }
     await p.addInitScript((dark) => { try { localStorage.setItem("pv-theme", dark ? "dark" : "light"); localStorage.setItem("pv-large-text", dark ? "1" : "0"); } catch {} }, label.includes("dark"));
     for (const path of [...routes, ...classic]) {

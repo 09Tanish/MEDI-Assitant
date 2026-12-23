@@ -64,9 +64,9 @@
 
   $("authForm").addEventListener("submit", async (ev) => {
     ev.preventDefault();
-    const mode = ev.submitter && ev.submitter.dataset.mode === "register" ? "register" : "login";
     try {
-      await call("POST", "/auth/" + mode, { email: $("email").value, password: $("password").value });
+      const r = await call("POST", "/auth/login", { email: $("email").value, password: $("password").value });
+      if (r.second_factor) { location.href = "/overview"; return; }   // staff: the second sign-in step is there
       $("password").value = "";
       await start();
     } catch (e) { alertMsg(e.message); }

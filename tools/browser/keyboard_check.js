@@ -1,11 +1,11 @@
 // Phase 13 §13: keyboard walkthrough. Skip link first, Tab order, visible focus indicator on every stop, skip link lands in main.
 // Usage: BASE=http://127.0.0.1:5000 EMAIL=... PASSWORD=... node keyboard_check.js /overview /labs ...
 const { chromium } = require("playwright");
+const { login } = require("./login");
 const base = process.env.BASE;
 (async () => {
   const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1366, height: 900 } }); const p = await ctx.newPage();
-  if (process.env.EMAIL) { const { csrf_token } = await (await p.request.get(base + "/api/v1/auth/csrf")).json();
-    await p.request.post(base + "/api/v1/auth/login", { data: { email: process.env.EMAIL, password: process.env.PASSWORD }, headers: { "X-CSRF-Token": csrf_token } }); }
+  if (process.env.EMAIL) { await login(p, base, process.env.EMAIL, process.env.PASSWORD); }
   for (const path of (process.argv.slice(2))) {
     await p.goto(base + path, { waitUntil: "load" }); await p.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(500);
     const stops = []; let noRing = 0;

@@ -25,6 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lab_samples  # noqa: E402
+import local_mailbox  # noqa: E402
 
 BASE = os.environ.get("BASE", "http://127.0.0.1:8000").rstrip("/")
 PASSWORD = "Synthetic-Perf-Pass-2026!"
@@ -39,6 +40,13 @@ class Client:
         self.opener = urllib.request.build_opener()
         self.csrf = None
         self.forwarded = os.environ.get("FORWARDED_PROTO")
+
+    def register(self, email: str) -> None:
+        """Needs a server that sends its mail to tools/local_mailbox.py; MAILBOX_DIR is the folder of that mailbox."""
+        assert self.call("POST", "/api/v1/auth/register", {"email": email})[0] == 202
+        token = local_mailbox.mailed_token(os.environ["MAILBOX_DIR"], email)
+        assert self.call("POST", "/api/v1/auth/register/confirm", {"token": token, "password": PASSWORD})[0] == 201
+        self.csrf = None
 
     def call(self, method: str, path: str, body=None, *, raw: bytes | None = None, ctype: str | None = None):
         headers = {"Accept": "application/json"}
@@ -115,7 +123,7 @@ def main() -> int:
     before = proc_stats(pid)
     c = Client()
     email = f"perf.{uuid.uuid4().hex[:10]}@example.test"
-    assert c.call("POST", "/api/v1/auth/register", {"email": email, "password": PASSWORD})[0] == 201
+    c.register(email)
     purposes = {p["purpose"]: p["notice_version"] for p in c.call("GET", "/api/v1/consents/purposes")[1]["purposes"]}
     for p in ("health_data_storage", "lab_report_processing", "health_tracking", "personalized_ai"):
         c.call("POST", "/api/v1/me/consents", {"purpose": p, "notice_version": purposes[p], "granted": True})

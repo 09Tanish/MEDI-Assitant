@@ -7,7 +7,7 @@ import subprocess  # nosec B404
 import sys
 from pathlib import Path
 
-from tests.assurance.conftest import ADMIN, PASSWORD, make_admin
+from tests.assurance.conftest import ADMIN, make_admin
 from tests.interpretation.conftest import staff
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,7 +22,7 @@ def test_research_overview_is_admin_only(app, api, new_api):
     assert doc.get(URL).status_code == 403
     make_admin(app, "admin-ro@example.test")
     adm = new_api()
-    assert adm.post("/api/v1/auth/login", {"email": "admin-ro@example.test", "password": PASSWORD}).status_code == 200
+    assert adm.login("admin-ro@example.test").status_code == 200
     d = adm.get(URL).get_json()
     assert d["security"]["status"] in ("recorded", "not_available")
     paths = {f["path"] for f in d["evidence"]["files"]}

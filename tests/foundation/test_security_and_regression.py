@@ -5,6 +5,7 @@ import pytest
 
 from app import create_app
 from preventvital.config import ConfigError, load_config, normalize_database_url
+from tests.production import production_app, set_env
 
 
 # ------------------------------------------------------------------ headers
@@ -32,9 +33,7 @@ def test_invalid_json_and_unknown_fields(api):
 # ------------------------------------------------------------ configuration
 @pytest.fixture()
 def prod_env(monkeypatch, tmp_path):
-    monkeypatch.setenv("MEDIBOT_SECRET_KEY", "s" * 64)
-    monkeypatch.setenv("PREVENTVITAL_DATA_KEYS", "synthetic-production-like-key-material-000000")
-    monkeypatch.setenv("PREVENTVITAL_ALLOW_SQLITE", "1")
+    set_env(monkeypatch)
     return tmp_path
 
 
@@ -60,7 +59,7 @@ def test_database_url_normalisation():
 
 
 def test_production_forces_https_and_hsts(prod_env):
-    app = create_app(db_path=str(prod_env / "prod.db"), env="production", overrides={"AUTO_MIGRATE": True})
+    app = production_app(prod_env / "prod.db")
     c = app.test_client()
     http = {"base_url": "http://localhost"}  # Flask's test client defaults to PREFERRED_URL_SCHEME (https)
     r = c.get("/api/v1/auth/me", **http)

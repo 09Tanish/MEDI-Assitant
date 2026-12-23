@@ -103,6 +103,46 @@ class AuthSession(OwnedMixin, Base):
     expires_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False)
     revoked_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
     user_agent: Mapped[str | None] = mapped_column(String(200))
+    # When the second factor was last given in this session. NULL: password only (core/authz.py closes it for staff).
+    second_factor_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+
+
+class RateLimit(Base):
+    """One counter per limited key, shared by every process (core/ratelimit.py). The key (an e-mail address, a network
+    address or an account id) is stored only as a keyed digest."""
+    __tablename__ = "rate_limits"
+
+    key_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    started_ms: Mapped[int] = mapped_column(BigInteger(), nullable=False)       # start of the current window
+    used: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    used_before: Mapped[int] = mapped_column(Integer, nullable=False, default=0)   # in the window before
+    noted_until_ms: Mapped[int] = mapped_column(BigInteger(), nullable=False, default=0)
+    expires_ms: Mapped[int] = mapped_column(BigInteger(), nullable=False, index=True)
+
+
+class StaffSecondFactor(Base):
+    """The authenticator app of a staff member (accounts/second_factor.py). Secrets are encrypted, the setup code hashed."""
+    __tablename__ = "staff_second_factors"
+
+    user_id: Mapped[str] = mapped_column(String(32), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    secret: Mapped[str | None] = mapped_column(EncryptedText())
+    confirmed_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    last_step: Mapped[int] = mapped_column(BigInteger(), nullable=False, default=0)   # an app code works once
+    pending_secret: Mapped[str | None] = mapped_column(EncryptedText())
+    setup_code_hash: Mapped[str | None] = mapped_column(String(64))
+    setup_expires_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    setup_issued_by: Mapped[str | None] = mapped_column(String(32))     # user id; no FK so it survives erasure
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+
+
+class StaffRecoveryCode(OwnedMixin, Base):
+    """Single-use codes for a lost authenticator app; only the SHA-256 of 120 random bits is stored."""
+    __tablename__ = "staff_recovery_codes"
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
+    code_hash: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+    used_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
 
 
 class PasswordResetToken(OwnedMixin, Base):

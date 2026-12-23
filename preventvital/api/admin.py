@@ -11,7 +11,9 @@ from flask import jsonify, request
 from sqlalchemy import func, select
 
 from ..core import audit
-from ..core.authz import require_user, roles_required
+from ..accounts import second_factor
+from ..accounts import service as accounts
+from ..core.authz import is_staff, recent_second_factor, require_user, roles_required
 from ..core.db import get_session, transaction
 from ..core.errors import ApiError
 from ..models import ALL_ROLES, ROLE_ADMIN, AuditEvent, Role, User
@@ -20,6 +22,7 @@ from . import bp
 
 def _admin_user_json(u: User) -> dict:
     return {"id": u.id, "email": u.email, "status": u.status, "roles": sorted(u.role_names),
+            "second_factor": second_factor.is_set_up(u.id) if is_staff(u) else None,
             "created_at": u.created_at.isoformat(),
             "last_login_at": u.last_login_at.isoformat() if u.last_login_at else None}
 
@@ -50,19 +53,46 @@ def _target_and_role(user_id: str, role_name: str):
 
 @bp.put("/admin/users/<user_id>/roles/<role_name>")
 @roles_required(ROLE_ADMIN)
+@recent_second_factor
 def grant_role(user_id, role_name):
+    """A new staff member needs a second factor before the role has any effect. The answer then holds a setup code, once,
+    for the administrator to hand over in person."""
     admin = require_user()
+    code = None
     with transaction():
         target, role = _target_and_role(user_id, role_name)
         if role not in target.roles:
             target.roles.append(role)
+        if is_staff(target) and not second_factor.is_set_up(target.id):
+            code = second_factor.issue_setup_code(target.id, admin.id)
     audit.record("admin.role.grant", actor_user_id=admin.id, target_type="user", target_id=target.id,
                  details={"role": role_name})
-    return jsonify({"user": _admin_user_json(target)})
+    return jsonify({"user": _admin_user_json(target), "setup_code": code})
+
+
+@bp.post("/admin/users/<user_id>/second-factor/reset")
+@roles_required(ROLE_ADMIN)
+@recent_second_factor
+def reset_second_factor(user_id):
+    """For a staff member who lost the authenticator app and the recovery codes, or whose setup code is too old.
+    The administrator must first make sure who is asking [SPEC]; the code is handed over in person."""
+    admin = require_user()
+    if user_id == admin.id:
+        raise ApiError(409, "self_lockout", "Another administrator must do this for you. To change your own app, "
+                                            "use “Replace authenticator app” in Settings.")
+    with transaction():
+        target, _role = _target_and_role(user_id, ROLE_ADMIN)
+        if not is_staff(target):
+            raise ApiError(409, "not_staff", "Only staff accounts have a second sign-in step.")
+        code = accounts.restart_second_factor(target, admin.id)
+    audit.record("admin.second_factor.reset", actor_user_id=admin.id, target_type="user", target_id=target.id)
+    accounts.notify(target, "second_factor_removed")
+    return jsonify({"user": _admin_user_json(target), "setup_code": code})
 
 
 @bp.delete("/admin/users/<user_id>/roles/<role_name>")
 @roles_required(ROLE_ADMIN)
+@recent_second_factor
 def revoke_role(user_id, role_name):
     admin = require_user()
     if user_id == admin.id and role_name == ROLE_ADMIN:

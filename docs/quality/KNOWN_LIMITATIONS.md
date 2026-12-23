@@ -62,7 +62,8 @@ names where it is recorded in more detail.
 15. **No DPDP Act legal review.** Retention periods, breach notification and grievance handling are unconfirmed. **[LEGAL]**
 16. chromadb and orjson: 8 advisories without fixes (chromadb: 2 Critical, 2 High; orjson: severity not published);
     mitigated by the embedded-only configuration, **not resolved** (`docs/security/DEPENDENCY_ADVISORIES.md`).
-17. Rate limits are in memory, per process. The release must run one instance with one worker.
+17. Anonymous chats and the limits of the anonymous chat and public knowledge questions are in memory, so the release must run one
+    instance with one worker. All account limits are shared through the database since audit package 2.
 18. The original MediBot `/api/chat` has no application rate limit (left unchanged by rule); platform limits needed.
 
 ## Operations
@@ -252,7 +253,8 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 ### Phase 24 (2026-12-23)
 
 93. No independent security review or penetration test has been done. The OWASP tables are a self-assessment.
-94. Sign-in uses a password only, also for administrators.
+94. Patients sign in with a password only. Staff need a code from an authenticator app since audit package 2; it is not
+    phishing-resistant (`docs/security/ACCOUNT_SECURITY.md`).
 95. Nine advisories in ChromaDB, orjson and Pillow have no fixed release. They are judged not reachable, without independent
     confirmation (W08).
 96. The weekly source and dependency checks run only after a merge to the default branch, so they have not been seen running (W06).
@@ -269,3 +271,12 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 104. All releases since Phase 13 carry the same version label. Use the commit and image digest to tell them apart.
 105. A row that a scan reads twice is only a hint, not a required check (one case in 282 synthetic documents).
 106. A closed release gate is now named correctly in VITA, but no usability test has checked that people understand it.
+
+## Audit package 2, accounts and sign-in
+
+107. Registration and password recovery need an outgoing mail service. None has been chosen, so the journey was tested with a local
+     mailbox only.
+108. Passkeys are not built, because they belong to one final web address and that is not decided.
+109. Staff accounts from before the package need a setup code, handed over in person, before they can sign in.
+110. Somebody can block another person's sign-in for up to 15 minutes at a time, and after 100 failures until a password reset.
+111. The account checks are the developer's own. There was no independent penetration test.

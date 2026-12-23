@@ -23,6 +23,7 @@ from preventvital.core.db import utcnow
 from preventvital.knowledge.models import KnowledgeChunk, KnowledgeClaim, KnowledgeDocument
 from tests.assurance.helpers import pass_all_gates
 from tests.foundation.conftest import Api
+from tests.production import ENV, production_app
 
 CHAT, ANSWERS = policy.CHAT, policy.ANSWERS
 KB = load_knowledge_base()
@@ -88,7 +89,8 @@ class World:
             s.execute(update(KnowledgeClaim).values(review_status="pending_review", reviewer_user_id=None,
                                                     reviewer_name=None, reviewed_at=None))
             s.commit()
-        self.app.extensions["preventvital"].limiter = type(self.app.extensions["preventvital"].limiter)()
+        self.app.extensions["preventvital"].limiter.reset()
+        self.app.extensions["preventvital"].chat_limiter.reset()
 
     def approve(self, *keys, **changes):
         """SYNTHETIC approval through the service that a clinician's review uses."""
@@ -170,16 +172,14 @@ NONE = dict.fromkeys(ALL, False)
 def _world(tmp_path_factory):
     tmp = tmp_path_factory.mktemp("prod")
     with pytest.MonkeyPatch.context() as mp:
-        for k, v in {"MEDIBOT_SECRET_KEY": "s" * 64, "PREVENTVITAL_DATA_KEYS": "synthetic-production-like-key-material-000000",
-                     "PREVENTVITAL_ALLOW_SQLITE": "1", "PREVENTVITAL_LAB_STORAGE_DIR": str(tmp / "files"),
+        for k, v in {**ENV, "PREVENTVITAL_LAB_STORAGE_DIR": str(tmp / "files"),
                      "PREVENTVITAL_KNOWLEDGE_DIR": str(tmp / "index"), "PREVENTVITAL_EMBEDDING_BACKEND": "hashing",
                      "PREVENTVITAL_KNOWLEDGE_ALLOW_UNREVIEWED": "1"}.items():  # asked for: production refuses it
             mp.setenv(k, v)
-        from app import create_app
         from preventvital.core.db import transaction
         from preventvital.knowledge.corpus_import import sync_claims
         from preventvital.knowledge.service import get_service
-        app = create_app(db_path=str(tmp / "prod.db"), env="production", overrides={"AUTO_MIGRATE": True})
+        app = production_app(tmp / "prod.db")
         with app.app_context(), transaction() as s:
             assert get_service().import_medibot(s, DEFAULT_KB_PATH)["created"] == 78
             sync_claims(s, records=[])

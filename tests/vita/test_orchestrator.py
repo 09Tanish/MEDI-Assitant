@@ -304,9 +304,9 @@ def test_postfix_router_sends_own_record_questions_to_profile_tools():
 
 # ----------------------------------------------------------------------------------------------- config
 def test_production_config_refuses_llm_modes(monkeypatch):
-    monkeypatch.setenv("MEDIBOT_SECRET_KEY", "synthetic")
-    cfg = {"ENV_NAME": "production", "DATA_KEYS": ["k"], "DATABASE_URL": "postgresql://x", "ALLOW_SQLITE": False,
-           "VITA_LLM_MODE": "research"}
+    from tests.production import production_cfg, set_env
+    set_env(monkeypatch)
+    cfg = production_cfg(VITA_LLM_MODE="research")
     with pytest.raises(ConfigError, match="VITA_LLM_MODE"):
         validate_config(cfg)
     validate_config({**cfg, "VITA_LLM_MODE": "off"})
