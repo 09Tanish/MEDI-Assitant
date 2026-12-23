@@ -1,0 +1,1126 @@
+{
+"version": "lab_docs_v1",
+"author": "AI developer agent; synthetic; not independent",
+"documents": [
+{
+"id": "sugar_sections_pdf",
+"layout": "sections",
+"render": "pdf",
+"rows": [
+{
+"test": "hba1c",
+"name": "Glycosylated Haemoglobin (HbA1c)",
+"value": "7.3",
+"unit": "%",
+"range": "4.0-5.6"
+},
+{
+"test": "glucose_fasting",
+"name": "Glucose - Fasting",
+"value": "131",
+"unit": "mg/dl",
+"range": "70-99"
+},
+{
+"test": null,
+"name": "Glucose - Post Prandial",
+"value": "204",
+"unit": "mg/dl",
+"range": "70-140"
+},
+{
+"test": "creatinine",
+"name": "Creatinine, Serum",
+"value": "0.92",
+"unit": "mg/dl",
+"range": "0.60-1.10"
+},
+{
+"test": null,
+"name": "Blood Urea Nitrogen",
+"value": "13.1",
+"unit": "mg/dl",
+"range": "7.0-18.0"
+},
+{
+"test": null,
+"name": "Uric Acid",
+"value": "5.7",
+"unit": "mg/dl",
+"range": "2.6-6.0"
+}
+]
+},
+{
+"id": "sugar_dotted_pdf",
+"layout": "dotted",
+"render": "pdf",
+"rows": [
+{
+"test": "hba1c",
+"name": "Glycosylated Haemoglobin (HbA1c)",
+"value": "7.3",
+"unit": "%",
+"range": "4.0-5.6"
+},
+{
+"test": "glucose_fasting",
+"name": "Glucose - Fasting",
+"value": "131",
+"unit": "mg/dl",
+"range": "70-99"
+},
+{
+"test": null,
+"name": "Glucose - Post Prandial",
+"value": "204",
+"unit": "mg/dl",
+"range": "70-140"
+},
+{
+"test": "creatinine",
+"name": "Creatinine, Serum",
+"value": "0.92",
+"unit": "mg/dl",
+"range": "0.60-1.10"
+},
+{
+"test": null,
+"name": "Blood Urea Nitrogen",
+"value": "13.1",
+"unit": "mg/dl",
+"range": "7.0-18.0"
+},
+{
+"test": null,
+"name": "Uric Acid",
+"value": "5.7",
+"unit": "mg/dl",
+"range": "2.6-6.0"
+}
+]
+},
+{
+"id": "sugar_range_first_pdf",
+"layout": "range_first",
+"render": "pdf",
+"rows": [
+{
+"test": "hba1c",
+"name": "Glycosylated Haemoglobin (HbA1c)",
+"value": "7.3",
+"unit": "%",
+"range": "4.0-5.6"
+},
+{
+"test": "glucose_fasting",
+"name": "Glucose - Fasting",
+"value": "131",
+"unit": "mg/dl",
+"range": "70-99"
+},
+{
+"test": null,
+"name": "Glucose - Post Prandial",
+"value": "204",
+"unit": "mg/dl",
+"range": "70-140"
+},
+{
+"test": "creatinine",
+"name": "Creatinine, Serum",
+"value": "0.92",
+"unit": "mg/dl",
+"range": "0.60-1.10"
+},
+{
+"test": null,
+"name": "Blood Urea Nitrogen",
+"value": "13.1",
+"unit": "mg/dl",
+"range": "7.0-18.0"
+},
+{
+"test": null,
+"name": "Uric Acid",
+"value": "5.7",
+"unit": "mg/dl",
+"range": "2.6-6.0"
+}
+]
+},
+{
+"id": "sugar_sections_scan",
+"layout": "sections",
+"render": "scan",
+"rows": [
+{
+"test": "hba1c",
+"name": "Glycosylated Haemoglobin (HbA1c)",
+"value": "7.3",
+"unit": "%",
+"range": "4.0-5.6"
+},
+{
+"test": "glucose_fasting",
+"name": "Glucose - Fasting",
+"value": "131",
+"unit": "mg/dl",
+"range": "70-99"
+},
+{
+"test": null,
+"name": "Glucose - Post Prandial",
+"value": "204",
+"unit": "mg/dl",
+"range": "70-140"
+},
+{
+"test": "creatinine",
+"name": "Creatinine, Serum",
+"value": "0.92",
+"unit": "mg/dl",
+"range": "0.60-1.10"
+},
+{
+"test": null,
+"name": "Blood Urea Nitrogen",
+"value": "13.1",
+"unit": "mg/dl",
+"range": "7.0-18.0"
+},
+{
+"test": null,
+"name": "Uric Acid",
+"value": "5.7",
+"unit": "mg/dl",
+"range": "2.6-6.0"
+}
+]
+},
+{
+"id": "sugar_sections_photo",
+"layout": "sections",
+"render": "photo",
+"rows": [
+{
+"test": "hba1c",
+"name": "Glycosylated Haemoglobin (HbA1c)",
+"value": "7.3",
+"unit": "%",
+"range": "4.0-5.6"
+},
+{
+"test": "glucose_fasting",
+"name": "Glucose - Fasting",
+"value": "131",
+"unit": "mg/dl",
+"range": "70-99"
+},
+{
+"test": null,
+"name": "Glucose - Post Prandial",
+"value": "204",
+"unit": "mg/dl",
+"range": "70-140"
+},
+{
+"test": "creatinine",
+"name": "Creatinine, Serum",
+"value": "0.92",
+"unit": "mg/dl",
+"range": "0.60-1.10"
+},
+{
+"test": null,
+"name": "Blood Urea Nitrogen",
+"value": "13.1",
+"unit": "mg/dl",
+"range": "7.0-18.0"
+},
+{
+"test": null,
+"name": "Uric Acid",
+"value": "5.7",
+"unit": "mg/dl",
+"range": "2.6-6.0"
+}
+]
+},
+{
+"id": "lipid_sections_pdf",
+"layout": "sections",
+"render": "pdf",
+"rows": [
+{
+"test": "cholesterol_total",
+"name": "Cholesterol, Total",
+"value": "226",
+"unit": "mg/dL",
+"range": "Upto 200"
+},
+{
+"test": "triglycerides",
+"name": "Triglyceride",
+"value": "187",
+"unit": "mg/dL",
+"range": "Upto 150"
+},
+{
+"test": "hdl_cholesterol",
+"name": "HDL Cholesterol - Direct",
+"value": "39",
+"unit": "mg/dL",
+"range": "40-60"
+},
+{
+"test": "ldl_cholesterol",
+"name": "LDL Cholesterol - Calculated",
+"value": "149.6",
+"unit": "mg/dL",
+"range": "Upto 100"
+},
+{
+"test": null,
+"name": "VLDL Cholesterol",
+"value": "37.4",
+"unit": "mg/dL",
+"range": "10-30"
+},
+{
+"test": null,
+"name": "Non-HDL Cholesterol",
+"value": "187",
+"unit": "mg/dL",
+"range": "Upto 130"
+}
+]
+},
+{
+"id": "lipid_dotted_pdf",
+"layout": "dotted",
+"render": "pdf",
+"rows": [
+{
+"test": "cholesterol_total",
+"name": "Cholesterol, Total",
+"value": "226",
+"unit": "mg/dL",
+"range": "Upto 200"
+},
+{
+"test": "triglycerides",
+"name": "Triglyceride",
+"value": "187",
+"unit": "mg/dL",
+"range": "Upto 150"
+},
+{
+"test": "hdl_cholesterol",
+"name": "HDL Cholesterol - Direct",
+"value": "39",
+"unit": "mg/dL",
+"range": "40-60"
+},
+{
+"test": "ldl_cholesterol",
+"name": "LDL Cholesterol - Calculated",
+"value": "149.6",
+"unit": "mg/dL",
+"range": "Upto 100"
+},
+{
+"test": null,
+"name": "VLDL Cholesterol",
+"value": "37.4",
+"unit": "mg/dL",
+"range": "10-30"
+},
+{
+"test": null,
+"name": "Non-HDL Cholesterol",
+"value": "187",
+"unit": "mg/dL",
+"range": "Upto 130"
+}
+]
+},
+{
+"id": "lipid_range_first_pdf",
+"layout": "range_first",
+"render": "pdf",
+"rows": [
+{
+"test": "cholesterol_total",
+"name": "Cholesterol, Total",
+"value": "226",
+"unit": "mg/dL",
+"range": "Upto 200"
+},
+{
+"test": "triglycerides",
+"name": "Triglyceride",
+"value": "187",
+"unit": "mg/dL",
+"range": "Upto 150"
+},
+{
+"test": "hdl_cholesterol",
+"name": "HDL Cholesterol - Direct",
+"value": "39",
+"unit": "mg/dL",
+"range": "40-60"
+},
+{
+"test": "ldl_cholesterol",
+"name": "LDL Cholesterol - Calculated",
+"value": "149.6",
+"unit": "mg/dL",
+"range": "Upto 100"
+},
+{
+"test": null,
+"name": "VLDL Cholesterol",
+"value": "37.4",
+"unit": "mg/dL",
+"range": "10-30"
+},
+{
+"test": null,
+"name": "Non-HDL Cholesterol",
+"value": "187",
+"unit": "mg/dL",
+"range": "Upto 130"
+}
+]
+},
+{
+"id": "lipid_sections_scan",
+"layout": "sections",
+"render": "scan",
+"rows": [
+{
+"test": "cholesterol_total",
+"name": "Cholesterol, Total",
+"value": "226",
+"unit": "mg/dL",
+"range": "Upto 200"
+},
+{
+"test": "triglycerides",
+"name": "Triglyceride",
+"value": "187",
+"unit": "mg/dL",
+"range": "Upto 150"
+},
+{
+"test": "hdl_cholesterol",
+"name": "HDL Cholesterol - Direct",
+"value": "39",
+"unit": "mg/dL",
+"range": "40-60"
+},
+{
+"test": "ldl_cholesterol",
+"name": "LDL Cholesterol - Calculated",
+"value": "149.6",
+"unit": "mg/dL",
+"range": "Upto 100"
+},
+{
+"test": null,
+"name": "VLDL Cholesterol",
+"value": "37.4",
+"unit": "mg/dL",
+"range": "10-30"
+},
+{
+"test": null,
+"name": "Non-HDL Cholesterol",
+"value": "187",
+"unit": "mg/dL",
+"range": "Upto 130"
+}
+]
+},
+{
+"id": "lipid_sections_photo",
+"layout": "sections",
+"render": "photo",
+"rows": [
+{
+"test": "cholesterol_total",
+"name": "Cholesterol, Total",
+"value": "226",
+"unit": "mg/dL",
+"range": "Upto 200"
+},
+{
+"test": "triglycerides",
+"name": "Triglyceride",
+"value": "187",
+"unit": "mg/dL",
+"range": "Upto 150"
+},
+{
+"test": "hdl_cholesterol",
+"name": "HDL Cholesterol - Direct",
+"value": "39",
+"unit": "mg/dL",
+"range": "40-60"
+},
+{
+"test": "ldl_cholesterol",
+"name": "LDL Cholesterol - Calculated",
+"value": "149.6",
+"unit": "mg/dL",
+"range": "Upto 100"
+},
+{
+"test": null,
+"name": "VLDL Cholesterol",
+"value": "37.4",
+"unit": "mg/dL",
+"range": "10-30"
+},
+{
+"test": null,
+"name": "Non-HDL Cholesterol",
+"value": "187",
+"unit": "mg/dL",
+"range": "Upto 130"
+}
+]
+},
+{
+"id": "blood_sections_pdf",
+"layout": "sections",
+"render": "pdf",
+"rows": [
+{
+"test": "hemoglobin",
+"name": "Hemoglobin",
+"value": "10.8",
+"unit": "gm/dl",
+"range": "12.0-15.0"
+},
+{
+"test": null,
+"name": "Total Leucocyte Count",
+"value": "7,400",
+"unit": "/cumm",
+"range": "4,000-10,000"
+},
+{
+"test": null,
+"name": "Platelet Count",
+"value": "2.61",
+"unit": "lakh/cumm",
+"range": "1.50-4.10"
+},
+{
+"test": null,
+"name": "Packed Cell Volume",
+"value": "33.9",
+"unit": "%",
+"range": "36.0-46.0"
+},
+{
+"test": null,
+"name": "Neutrophils",
+"value": "61",
+"unit": "%",
+"range": "40-80"
+}
+]
+},
+{
+"id": "blood_dotted_pdf",
+"layout": "dotted",
+"render": "pdf",
+"rows": [
+{
+"test": "hemoglobin",
+"name": "Hemoglobin",
+"value": "10.8",
+"unit": "gm/dl",
+"range": "12.0-15.0"
+},
+{
+"test": null,
+"name": "Total Leucocyte Count",
+"value": "7,400",
+"unit": "/cumm",
+"range": "4,000-10,000"
+},
+{
+"test": null,
+"name": "Platelet Count",
+"value": "2.61",
+"unit": "lakh/cumm",
+"range": "1.50-4.10"
+},
+{
+"test": null,
+"name": "Packed Cell Volume",
+"value": "33.9",
+"unit": "%",
+"range": "36.0-46.0"
+},
+{
+"test": null,
+"name": "Neutrophils",
+"value": "61",
+"unit": "%",
+"range": "40-80"
+}
+]
+},
+{
+"id": "blood_range_first_pdf",
+"layout": "range_first",
+"render": "pdf",
+"rows": [
+{
+"test": "hemoglobin",
+"name": "Hemoglobin",
+"value": "10.8",
+"unit": "gm/dl",
+"range": "12.0-15.0"
+},
+{
+"test": null,
+"name": "Total Leucocyte Count",
+"value": "7,400",
+"unit": "/cumm",
+"range": "4,000-10,000"
+},
+{
+"test": null,
+"name": "Platelet Count",
+"value": "2.61",
+"unit": "lakh/cumm",
+"range": "1.50-4.10"
+},
+{
+"test": null,
+"name": "Packed Cell Volume",
+"value": "33.9",
+"unit": "%",
+"range": "36.0-46.0"
+},
+{
+"test": null,
+"name": "Neutrophils",
+"value": "61",
+"unit": "%",
+"range": "40-80"
+}
+]
+},
+{
+"id": "blood_sections_scan",
+"layout": "sections",
+"render": "scan",
+"rows": [
+{
+"test": "hemoglobin",
+"name": "Hemoglobin",
+"value": "10.8",
+"unit": "gm/dl",
+"range": "12.0-15.0"
+},
+{
+"test": null,
+"name": "Total Leucocyte Count",
+"value": "7,400",
+"unit": "/cumm",
+"range": "4,000-10,000"
+},
+{
+"test": null,
+"name": "Platelet Count",
+"value": "2.61",
+"unit": "lakh/cumm",
+"range": "1.50-4.10"
+},
+{
+"test": null,
+"name": "Packed Cell Volume",
+"value": "33.9",
+"unit": "%",
+"range": "36.0-46.0"
+},
+{
+"test": null,
+"name": "Neutrophils",
+"value": "61",
+"unit": "%",
+"range": "40-80"
+}
+]
+},
+{
+"id": "blood_sections_photo",
+"layout": "sections",
+"render": "photo",
+"rows": [
+{
+"test": "hemoglobin",
+"name": "Hemoglobin",
+"value": "10.8",
+"unit": "gm/dl",
+"range": "12.0-15.0"
+},
+{
+"test": null,
+"name": "Total Leucocyte Count",
+"value": "7,400",
+"unit": "/cumm",
+"range": "4,000-10,000"
+},
+{
+"test": null,
+"name": "Platelet Count",
+"value": "2.61",
+"unit": "lakh/cumm",
+"range": "1.50-4.10"
+},
+{
+"test": null,
+"name": "Packed Cell Volume",
+"value": "33.9",
+"unit": "%",
+"range": "36.0-46.0"
+},
+{
+"test": null,
+"name": "Neutrophils",
+"value": "61",
+"unit": "%",
+"range": "40-80"
+}
+]
+},
+{
+"id": "thyroid_sections_pdf",
+"layout": "sections",
+"render": "pdf",
+"rows": [
+{
+"test": "tsh",
+"name": "Thyroid Stimulating Hormone (TSH)",
+"value": "6.84",
+"unit": "uIU/ml",
+"range": "0.35-4.94"
+},
+{
+"test": null,
+"name": "Total T3",
+"value": "1.02",
+"unit": "ng/ml",
+"range": "0.58-1.59"
+},
+{
+"test": null,
+"name": "Total T4",
+"value": "7.10",
+"unit": "ug/dl",
+"range": "4.87-11.72"
+},
+{
+"test": "vitamin_d_25oh",
+"name": "25-OH Vitamin D (Total)",
+"value": "14.2",
+"unit": "ng/ml",
+"range": "30.0-100.0"
+},
+{
+"test": "vitamin_b12",
+"name": "Vitamin B-12",
+"value": "178",
+"unit": "pg/ml",
+"range": "187-883"
+}
+]
+},
+{
+"id": "thyroid_dotted_pdf",
+"layout": "dotted",
+"render": "pdf",
+"rows": [
+{
+"test": "tsh",
+"name": "Thyroid Stimulating Hormone (TSH)",
+"value": "6.84",
+"unit": "uIU/ml",
+"range": "0.35-4.94"
+},
+{
+"test": null,
+"name": "Total T3",
+"value": "1.02",
+"unit": "ng/ml",
+"range": "0.58-1.59"
+},
+{
+"test": null,
+"name": "Total T4",
+"value": "7.10",
+"unit": "ug/dl",
+"range": "4.87-11.72"
+},
+{
+"test": "vitamin_d_25oh",
+"name": "25-OH Vitamin D (Total)",
+"value": "14.2",
+"unit": "ng/ml",
+"range": "30.0-100.0"
+},
+{
+"test": "vitamin_b12",
+"name": "Vitamin B-12",
+"value": "178",
+"unit": "pg/ml",
+"range": "187-883"
+}
+]
+},
+{
+"id": "thyroid_range_first_pdf",
+"layout": "range_first",
+"render": "pdf",
+"rows": [
+{
+"test": "tsh",
+"name": "Thyroid Stimulating Hormone (TSH)",
+"value": "6.84",
+"unit": "uIU/ml",
+"range": "0.35-4.94"
+},
+{
+"test": null,
+"name": "Total T3",
+"value": "1.02",
+"unit": "ng/ml",
+"range": "0.58-1.59"
+},
+{
+"test": null,
+"name": "Total T4",
+"value": "7.10",
+"unit": "ug/dl",
+"range": "4.87-11.72"
+},
+{
+"test": "vitamin_d_25oh",
+"name": "25-OH Vitamin D (Total)",
+"value": "14.2",
+"unit": "ng/ml",
+"range": "30.0-100.0"
+},
+{
+"test": "vitamin_b12",
+"name": "Vitamin B-12",
+"value": "178",
+"unit": "pg/ml",
+"range": "187-883"
+}
+]
+},
+{
+"id": "thyroid_sections_scan",
+"layout": "sections",
+"render": "scan",
+"rows": [
+{
+"test": "tsh",
+"name": "Thyroid Stimulating Hormone (TSH)",
+"value": "6.84",
+"unit": "uIU/ml",
+"range": "0.35-4.94"
+},
+{
+"test": null,
+"name": "Total T3",
+"value": "1.02",
+"unit": "ng/ml",
+"range": "0.58-1.59"
+},
+{
+"test": null,
+"name": "Total T4",
+"value": "7.10",
+"unit": "ug/dl",
+"range": "4.87-11.72"
+},
+{
+"test": "vitamin_d_25oh",
+"name": "25-OH Vitamin D (Total)",
+"value": "14.2",
+"unit": "ng/ml",
+"range": "30.0-100.0"
+},
+{
+"test": "vitamin_b12",
+"name": "Vitamin B-12",
+"value": "178",
+"unit": "pg/ml",
+"range": "187-883"
+}
+]
+},
+{
+"id": "thyroid_sections_photo",
+"layout": "sections",
+"render": "photo",
+"rows": [
+{
+"test": "tsh",
+"name": "Thyroid Stimulating Hormone (TSH)",
+"value": "6.84",
+"unit": "uIU/ml",
+"range": "0.35-4.94"
+},
+{
+"test": null,
+"name": "Total T3",
+"value": "1.02",
+"unit": "ng/ml",
+"range": "0.58-1.59"
+},
+{
+"test": null,
+"name": "Total T4",
+"value": "7.10",
+"unit": "ug/dl",
+"range": "4.87-11.72"
+},
+{
+"test": "vitamin_d_25oh",
+"name": "25-OH Vitamin D (Total)",
+"value": "14.2",
+"unit": "ng/ml",
+"range": "30.0-100.0"
+},
+{
+"test": "vitamin_b12",
+"name": "Vitamin B-12",
+"value": "178",
+"unit": "pg/ml",
+"range": "187-883"
+}
+]
+},
+{
+"id": "liver_sections_pdf",
+"layout": "sections",
+"render": "pdf",
+"rows": [
+{
+"test": "alt",
+"name": "S.G.P.T. (ALT)",
+"value": "71",
+"unit": "IU/L",
+"range": "0-45"
+},
+{
+"test": "ast",
+"name": "S.G.O.T. (AST)",
+"value": "52",
+"unit": "IU/L",
+"range": "0-40"
+},
+{
+"test": null,
+"name": "Alkaline Phosphatase",
+"value": "96",
+"unit": "IU/L",
+"range": "40-129"
+},
+{
+"test": null,
+"name": "Bilirubin - Total",
+"value": "0.84",
+"unit": "mg/dl",
+"range": "0.20-1.20"
+},
+{
+"test": null,
+"name": "Albumin",
+"value": "4.2",
+"unit": "g/dl",
+"range": "3.5-5.2"
+}
+]
+},
+{
+"id": "liver_dotted_pdf",
+"layout": "dotted",
+"render": "pdf",
+"rows": [
+{
+"test": "alt",
+"name": "S.G.P.T. (ALT)",
+"value": "71",
+"unit": "IU/L",
+"range": "0-45"
+},
+{
+"test": "ast",
+"name": "S.G.O.T. (AST)",
+"value": "52",
+"unit": "IU/L",
+"range": "0-40"
+},
+{
+"test": null,
+"name": "Alkaline Phosphatase",
+"value": "96",
+"unit": "IU/L",
+"range": "40-129"
+},
+{
+"test": null,
+"name": "Bilirubin - Total",
+"value": "0.84",
+"unit": "mg/dl",
+"range": "0.20-1.20"
+},
+{
+"test": null,
+"name": "Albumin",
+"value": "4.2",
+"unit": "g/dl",
+"range": "3.5-5.2"
+}
+]
+},
+{
+"id": "liver_range_first_pdf",
+"layout": "range_first",
+"render": "pdf",
+"rows": [
+{
+"test": "alt",
+"name": "S.G.P.T. (ALT)",
+"value": "71",
+"unit": "IU/L",
+"range": "0-45"
+},
+{
+"test": "ast",
+"name": "S.G.O.T. (AST)",
+"value": "52",
+"unit": "IU/L",
+"range": "0-40"
+},
+{
+"test": null,
+"name": "Alkaline Phosphatase",
+"value": "96",
+"unit": "IU/L",
+"range": "40-129"
+},
+{
+"test": null,
+"name": "Bilirubin - Total",
+"value": "0.84",
+"unit": "mg/dl",
+"range": "0.20-1.20"
+},
+{
+"test": null,
+"name": "Albumin",
+"value": "4.2",
+"unit": "g/dl",
+"range": "3.5-5.2"
+}
+]
+},
+{
+"id": "liver_sections_scan",
+"layout": "sections",
+"render": "scan",
+"rows": [
+{
+"test": "alt",
+"name": "S.G.P.T. (ALT)",
+"value": "71",
+"unit": "IU/L",
+"range": "0-45"
+},
+{
+"test": "ast",
+"name": "S.G.O.T. (AST)",
+"value": "52",
+"unit": "IU/L",
+"range": "0-40"
+},
+{
+"test": null,
+"name": "Alkaline Phosphatase",
+"value": "96",
+"unit": "IU/L",
+"range": "40-129"
+},
+{
+"test": null,
+"name": "Bilirubin - Total",
+"value": "0.84",
+"unit": "mg/dl",
+"range": "0.20-1.20"
+},
+{
+"test": null,
+"name": "Albumin",
+"value": "4.2",
+"unit": "g/dl",
+"range": "3.5-5.2"
+}
+]
+},
+{
+"id": "liver_sections_photo",
+"layout": "sections",
+"render": "photo",
+"rows": [
+{
+"test": "alt",
+"name": "S.G.P.T. (ALT)",
+"value": "71",
+"unit": "IU/L",
+"range": "0-45"
+},
+{
+"test": "ast",
+"name": "S.G.O.T. (AST)",
+"value": "52",
+"unit": "IU/L",
+"range": "0-40"
+},
+{
+"test": null,
+"name": "Alkaline Phosphatase",
+"value": "96",
+"unit": "IU/L",
+"range": "40-129"
+},
+{
+"test": null,
+"name": "Bilirubin - Total",
+"value": "0.84",
+"unit": "mg/dl",
+"range": "0.20-1.20"
+},
+{
+"test": null,
+"name": "Albumin",
+"value": "4.2",
+"unit": "g/dl",
+"range": "3.5-5.2"
+}
+]
+}
+]
+}
