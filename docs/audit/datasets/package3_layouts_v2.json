@@ -1,0 +1,1519 @@
+{
+"version": "package3_layouts_v2",
+"author": "AI developer agent; synthetic; not independent",
+"documents": [
+{
+"id": "kidney_side_labels",
+"layout": "side_labels",
+"rows": [
+{
+"name": "Creatinine",
+"value": "1.62",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Blood Urea",
+"value": "58",
+"unit": "mg/dL",
+"range": "15 - 40"
+},
+{
+"name": "Uric Acid",
+"value": "7.9",
+"unit": "mg/dL",
+"range": "3.5 - 7.2"
+},
+{
+"name": "Potassium",
+"value": "5.3",
+"unit": "mmol/L",
+"range": "3.5 - 5.1"
+},
+{
+"name": "Calcium",
+"value": "9.1",
+"unit": "mg/dL",
+"range": "8.6 - 10.2"
+}
+]
+},
+{
+"id": "heart_side_labels",
+"layout": "side_labels",
+"rows": [
+{
+"name": "Cholesterol",
+"value": "243",
+"unit": "mg/dL",
+"range": "125 - 200"
+},
+{
+"name": "Triglyceride",
+"value": "212",
+"unit": "mg/dL",
+"range": "40 - 150"
+},
+{
+"name": "HDL",
+"value": "36",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL",
+"value": "164.6",
+"unit": "mg/dL",
+"range": "50 - 130"
+},
+{
+"name": "HbA1c",
+"value": "7.7",
+"unit": "%",
+"range": "4.0 - 5.6"
+}
+]
+},
+{
+"id": "blood_side_labels",
+"layout": "side_labels",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "9.8",
+"unit": "g/dL",
+"range": "12.0 - 15.0"
+},
+{
+"name": "WBC Count",
+"value": "11.4",
+"unit": "10^3/uL",
+"range": "4.0 - 10.0"
+},
+{
+"name": "Platelets",
+"value": "148",
+"unit": "10^3/uL",
+"range": "150 - 410"
+},
+{
+"name": "Ferritin",
+"value": "8.7",
+"unit": "ng/mL",
+"range": "13 - 150"
+},
+{
+"name": "TSH",
+"value": "0.21",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+}
+]
+},
+{
+"id": "kidney_three_visits",
+"layout": "three_visits",
+"rows": [
+{
+"name": "Creatinine",
+"value": "1.62",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Blood Urea",
+"value": "58",
+"unit": "mg/dL",
+"range": "15 - 40"
+},
+{
+"name": "Uric Acid",
+"value": "7.9",
+"unit": "mg/dL",
+"range": "3.5 - 7.2"
+},
+{
+"name": "Potassium",
+"value": "5.3",
+"unit": "mmol/L",
+"range": "3.5 - 5.1"
+},
+{
+"name": "Calcium",
+"value": "9.1",
+"unit": "mg/dL",
+"range": "8.6 - 10.2"
+}
+]
+},
+{
+"id": "heart_three_visits",
+"layout": "three_visits",
+"rows": [
+{
+"name": "Cholesterol",
+"value": "243",
+"unit": "mg/dL",
+"range": "125 - 200"
+},
+{
+"name": "Triglyceride",
+"value": "212",
+"unit": "mg/dL",
+"range": "40 - 150"
+},
+{
+"name": "HDL",
+"value": "36",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL",
+"value": "164.6",
+"unit": "mg/dL",
+"range": "50 - 130"
+},
+{
+"name": "HbA1c",
+"value": "7.7",
+"unit": "%",
+"range": "4.0 - 5.6"
+}
+]
+},
+{
+"id": "blood_three_visits",
+"layout": "three_visits",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "9.8",
+"unit": "g/dL",
+"range": "12.0 - 15.0"
+},
+{
+"name": "WBC Count",
+"value": "11.4",
+"unit": "10^3/uL",
+"range": "4.0 - 10.0"
+},
+{
+"name": "Platelets",
+"value": "148",
+"unit": "10^3/uL",
+"range": "150 - 410"
+},
+{
+"name": "Ferritin",
+"value": "8.7",
+"unit": "ng/mL",
+"range": "13 - 150"
+},
+{
+"name": "TSH",
+"value": "0.21",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+}
+]
+},
+{
+"id": "kidney_unit_range_first",
+"layout": "unit_range_first",
+"rows": [
+{
+"name": "Creatinine",
+"value": "1.62",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Blood Urea",
+"value": "58",
+"unit": "mg/dL",
+"range": "15 - 40"
+},
+{
+"name": "Uric Acid",
+"value": "7.9",
+"unit": "mg/dL",
+"range": "3.5 - 7.2"
+},
+{
+"name": "Potassium",
+"value": "5.3",
+"unit": "mmol/L",
+"range": "3.5 - 5.1"
+},
+{
+"name": "Calcium",
+"value": "9.1",
+"unit": "mg/dL",
+"range": "8.6 - 10.2"
+}
+]
+},
+{
+"id": "heart_unit_range_first",
+"layout": "unit_range_first",
+"rows": [
+{
+"name": "Cholesterol",
+"value": "243",
+"unit": "mg/dL",
+"range": "125 - 200"
+},
+{
+"name": "Triglyceride",
+"value": "212",
+"unit": "mg/dL",
+"range": "40 - 150"
+},
+{
+"name": "HDL",
+"value": "36",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL",
+"value": "164.6",
+"unit": "mg/dL",
+"range": "50 - 130"
+},
+{
+"name": "HbA1c",
+"value": "7.7",
+"unit": "%",
+"range": "4.0 - 5.6"
+}
+]
+},
+{
+"id": "blood_unit_range_first",
+"layout": "unit_range_first",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "9.8",
+"unit": "g/dL",
+"range": "12.0 - 15.0"
+},
+{
+"name": "WBC Count",
+"value": "11.4",
+"unit": "10^3/uL",
+"range": "4.0 - 10.0"
+},
+{
+"name": "Platelets",
+"value": "148",
+"unit": "10^3/uL",
+"range": "150 - 410"
+},
+{
+"name": "Ferritin",
+"value": "8.7",
+"unit": "ng/mL",
+"range": "13 - 150"
+},
+{
+"name": "TSH",
+"value": "0.21",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+}
+]
+},
+{
+"id": "kidney_word_with_value",
+"layout": "word_with_value",
+"rows": [
+{
+"name": "Creatinine",
+"value": "1.62",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Blood Urea",
+"value": "58",
+"unit": "mg/dL",
+"range": "15 - 40"
+},
+{
+"name": "Uric Acid",
+"value": "7.9",
+"unit": "mg/dL",
+"range": "3.5 - 7.2"
+},
+{
+"name": "Potassium",
+"value": "5.3",
+"unit": "mmol/L",
+"range": "3.5 - 5.1"
+},
+{
+"name": "Calcium",
+"value": "9.1",
+"unit": "mg/dL",
+"range": "8.6 - 10.2"
+}
+]
+},
+{
+"id": "heart_word_with_value",
+"layout": "word_with_value",
+"rows": [
+{
+"name": "Cholesterol",
+"value": "243",
+"unit": "mg/dL",
+"range": "125 - 200"
+},
+{
+"name": "Triglyceride",
+"value": "212",
+"unit": "mg/dL",
+"range": "40 - 150"
+},
+{
+"name": "HDL",
+"value": "36",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL",
+"value": "164.6",
+"unit": "mg/dL",
+"range": "50 - 130"
+},
+{
+"name": "HbA1c",
+"value": "7.7",
+"unit": "%",
+"range": "4.0 - 5.6"
+}
+]
+},
+{
+"id": "blood_word_with_value",
+"layout": "word_with_value",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "9.8",
+"unit": "g/dL",
+"range": "12.0 - 15.0"
+},
+{
+"name": "WBC Count",
+"value": "11.4",
+"unit": "10^3/uL",
+"range": "4.0 - 10.0"
+},
+{
+"name": "Platelets",
+"value": "148",
+"unit": "10^3/uL",
+"range": "150 - 410"
+},
+{
+"name": "Ferritin",
+"value": "8.7",
+"unit": "ng/mL",
+"range": "13 - 150"
+},
+{
+"name": "TSH",
+"value": "0.21",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+}
+]
+},
+{
+"id": "kidney_result_on_next_line",
+"layout": "result_on_next_line",
+"rows": [
+{
+"name": "Creatinine",
+"value": "1.62",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Blood Urea",
+"value": "58",
+"unit": "mg/dL",
+"range": "15 - 40"
+},
+{
+"name": "Uric Acid",
+"value": "7.9",
+"unit": "mg/dL",
+"range": "3.5 - 7.2"
+},
+{
+"name": "Potassium",
+"value": "5.3",
+"unit": "mmol/L",
+"range": "3.5 - 5.1"
+},
+{
+"name": "Calcium",
+"value": "9.1",
+"unit": "mg/dL",
+"range": "8.6 - 10.2"
+}
+]
+},
+{
+"id": "heart_result_on_next_line",
+"layout": "result_on_next_line",
+"rows": [
+{
+"name": "Cholesterol",
+"value": "243",
+"unit": "mg/dL",
+"range": "125 - 200"
+},
+{
+"name": "Triglyceride",
+"value": "212",
+"unit": "mg/dL",
+"range": "40 - 150"
+},
+{
+"name": "HDL",
+"value": "36",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL",
+"value": "164.6",
+"unit": "mg/dL",
+"range": "50 - 130"
+},
+{
+"name": "HbA1c",
+"value": "7.7",
+"unit": "%",
+"range": "4.0 - 5.6"
+}
+]
+},
+{
+"id": "blood_result_on_next_line",
+"layout": "result_on_next_line",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "9.8",
+"unit": "g/dL",
+"range": "12.0 - 15.0"
+},
+{
+"name": "WBC Count",
+"value": "11.4",
+"unit": "10^3/uL",
+"range": "4.0 - 10.0"
+},
+{
+"name": "Platelets",
+"value": "148",
+"unit": "10^3/uL",
+"range": "150 - 410"
+},
+{
+"name": "Ferritin",
+"value": "8.7",
+"unit": "ng/mL",
+"range": "13 - 150"
+},
+{
+"name": "TSH",
+"value": "0.21",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+}
+]
+},
+{
+"id": "kidney_value_slash_range",
+"layout": "value_slash_range",
+"rows": [
+{
+"name": "Creatinine",
+"value": "1.62",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Blood Urea",
+"value": "58",
+"unit": "mg/dL",
+"range": "15 - 40"
+},
+{
+"name": "Uric Acid",
+"value": "7.9",
+"unit": "mg/dL",
+"range": "3.5 - 7.2"
+},
+{
+"name": "Potassium",
+"value": "5.3",
+"unit": "mmol/L",
+"range": "3.5 - 5.1"
+},
+{
+"name": "Calcium",
+"value": "9.1",
+"unit": "mg/dL",
+"range": "8.6 - 10.2"
+}
+]
+},
+{
+"id": "heart_value_slash_range",
+"layout": "value_slash_range",
+"rows": [
+{
+"name": "Cholesterol",
+"value": "243",
+"unit": "mg/dL",
+"range": "125 - 200"
+},
+{
+"name": "Triglyceride",
+"value": "212",
+"unit": "mg/dL",
+"range": "40 - 150"
+},
+{
+"name": "HDL",
+"value": "36",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL",
+"value": "164.6",
+"unit": "mg/dL",
+"range": "50 - 130"
+},
+{
+"name": "HbA1c",
+"value": "7.7",
+"unit": "%",
+"range": "4.0 - 5.6"
+}
+]
+},
+{
+"id": "blood_value_slash_range",
+"layout": "value_slash_range",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "9.8",
+"unit": "g/dL",
+"range": "12.0 - 15.0"
+},
+{
+"name": "WBC Count",
+"value": "11.4",
+"unit": "10^3/uL",
+"range": "4.0 - 10.0"
+},
+{
+"name": "Platelets",
+"value": "148",
+"unit": "10^3/uL",
+"range": "150 - 410"
+},
+{
+"name": "Ferritin",
+"value": "8.7",
+"unit": "ng/mL",
+"range": "13 - 150"
+},
+{
+"name": "TSH",
+"value": "0.21",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+}
+]
+},
+{
+"id": "kidney_running_text",
+"layout": "running_text",
+"rows": [
+{
+"name": "Creatinine",
+"value": "1.62",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Blood Urea",
+"value": "58",
+"unit": "mg/dL",
+"range": "15 - 40"
+},
+{
+"name": "Uric Acid",
+"value": "7.9",
+"unit": "mg/dL",
+"range": "3.5 - 7.2"
+},
+{
+"name": "Potassium",
+"value": "5.3",
+"unit": "mmol/L",
+"range": "3.5 - 5.1"
+},
+{
+"name": "Calcium",
+"value": "9.1",
+"unit": "mg/dL",
+"range": "8.6 - 10.2"
+}
+]
+},
+{
+"id": "heart_running_text",
+"layout": "running_text",
+"rows": [
+{
+"name": "Cholesterol",
+"value": "243",
+"unit": "mg/dL",
+"range": "125 - 200"
+},
+{
+"name": "Triglyceride",
+"value": "212",
+"unit": "mg/dL",
+"range": "40 - 150"
+},
+{
+"name": "HDL",
+"value": "36",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL",
+"value": "164.6",
+"unit": "mg/dL",
+"range": "50 - 130"
+},
+{
+"name": "HbA1c",
+"value": "7.7",
+"unit": "%",
+"range": "4.0 - 5.6"
+}
+]
+},
+{
+"id": "blood_running_text",
+"layout": "running_text",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "9.8",
+"unit": "g/dL",
+"range": "12.0 - 15.0"
+},
+{
+"name": "WBC Count",
+"value": "11.4",
+"unit": "10^3/uL",
+"range": "4.0 - 10.0"
+},
+{
+"name": "Platelets",
+"value": "148",
+"unit": "10^3/uL",
+"range": "150 - 410"
+},
+{
+"name": "Ferritin",
+"value": "8.7",
+"unit": "ng/mL",
+"range": "13 - 150"
+},
+{
+"name": "TSH",
+"value": "0.21",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+}
+]
+},
+{
+"id": "kidney_risk_bands_below",
+"layout": "risk_bands_below",
+"rows": [
+{
+"name": "Creatinine",
+"value": "1.62",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Blood Urea",
+"value": "58",
+"unit": "mg/dL",
+"range": "15 - 40"
+},
+{
+"name": "Uric Acid",
+"value": "7.9",
+"unit": "mg/dL",
+"range": "3.5 - 7.2"
+},
+{
+"name": "Potassium",
+"value": "5.3",
+"unit": "mmol/L",
+"range": "3.5 - 5.1"
+},
+{
+"name": "Calcium",
+"value": "9.1",
+"unit": "mg/dL",
+"range": "8.6 - 10.2"
+}
+]
+},
+{
+"id": "heart_risk_bands_below",
+"layout": "risk_bands_below",
+"rows": [
+{
+"name": "Cholesterol",
+"value": "243",
+"unit": "mg/dL",
+"range": "125 - 200"
+},
+{
+"name": "Triglyceride",
+"value": "212",
+"unit": "mg/dL",
+"range": "40 - 150"
+},
+{
+"name": "HDL",
+"value": "36",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL",
+"value": "164.6",
+"unit": "mg/dL",
+"range": "50 - 130"
+},
+{
+"name": "HbA1c",
+"value": "7.7",
+"unit": "%",
+"range": "4.0 - 5.6"
+}
+]
+},
+{
+"id": "blood_risk_bands_below",
+"layout": "risk_bands_below",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "9.8",
+"unit": "g/dL",
+"range": "12.0 - 15.0"
+},
+{
+"name": "WBC Count",
+"value": "11.4",
+"unit": "10^3/uL",
+"range": "4.0 - 10.0"
+},
+{
+"name": "Platelets",
+"value": "148",
+"unit": "10^3/uL",
+"range": "150 - 410"
+},
+{
+"name": "Ferritin",
+"value": "8.7",
+"unit": "ng/mL",
+"range": "13 - 150"
+},
+{
+"name": "TSH",
+"value": "0.21",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+}
+]
+},
+{
+"id": "kidney_two_tables",
+"layout": "two_tables",
+"rows": [
+{
+"name": "Creatinine",
+"value": "1.62",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Blood Urea",
+"value": "58",
+"unit": "mg/dL",
+"range": "15 - 40"
+},
+{
+"name": "Uric Acid",
+"value": "7.9",
+"unit": "mg/dL",
+"range": "3.5 - 7.2"
+},
+{
+"name": "Potassium",
+"value": "5.3",
+"unit": "mmol/L",
+"range": "3.5 - 5.1"
+},
+{
+"name": "Calcium",
+"value": "9.1",
+"unit": "mg/dL",
+"range": "8.6 - 10.2"
+}
+]
+},
+{
+"id": "heart_two_tables",
+"layout": "two_tables",
+"rows": [
+{
+"name": "Cholesterol",
+"value": "243",
+"unit": "mg/dL",
+"range": "125 - 200"
+},
+{
+"name": "Triglyceride",
+"value": "212",
+"unit": "mg/dL",
+"range": "40 - 150"
+},
+{
+"name": "HDL",
+"value": "36",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL",
+"value": "164.6",
+"unit": "mg/dL",
+"range": "50 - 130"
+},
+{
+"name": "HbA1c",
+"value": "7.7",
+"unit": "%",
+"range": "4.0 - 5.6"
+}
+]
+},
+{
+"id": "blood_two_tables",
+"layout": "two_tables",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "9.8",
+"unit": "g/dL",
+"range": "12.0 - 15.0"
+},
+{
+"name": "WBC Count",
+"value": "11.4",
+"unit": "10^3/uL",
+"range": "4.0 - 10.0"
+},
+{
+"name": "Platelets",
+"value": "148",
+"unit": "10^3/uL",
+"range": "150 - 410"
+},
+{
+"name": "Ferritin",
+"value": "8.7",
+"unit": "ng/mL",
+"range": "13 - 150"
+},
+{
+"name": "TSH",
+"value": "0.21",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+}
+]
+},
+{
+"id": "kidney_boxes_in_two_columns",
+"layout": "boxes_in_two_columns",
+"rows": [
+{
+"name": "Creatinine",
+"value": "1.62",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Blood Urea",
+"value": "58",
+"unit": "mg/dL",
+"range": "15 - 40"
+},
+{
+"name": "Uric Acid",
+"value": "7.9",
+"unit": "mg/dL",
+"range": "3.5 - 7.2"
+},
+{
+"name": "Potassium",
+"value": "5.3",
+"unit": "mmol/L",
+"range": "3.5 - 5.1"
+},
+{
+"name": "Calcium",
+"value": "9.1",
+"unit": "mg/dL",
+"range": "8.6 - 10.2"
+}
+]
+},
+{
+"id": "heart_boxes_in_two_columns",
+"layout": "boxes_in_two_columns",
+"rows": [
+{
+"name": "Cholesterol",
+"value": "243",
+"unit": "mg/dL",
+"range": "125 - 200"
+},
+{
+"name": "Triglyceride",
+"value": "212",
+"unit": "mg/dL",
+"range": "40 - 150"
+},
+{
+"name": "HDL",
+"value": "36",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL",
+"value": "164.6",
+"unit": "mg/dL",
+"range": "50 - 130"
+},
+{
+"name": "HbA1c",
+"value": "7.7",
+"unit": "%",
+"range": "4.0 - 5.6"
+}
+]
+},
+{
+"id": "blood_boxes_in_two_columns",
+"layout": "boxes_in_two_columns",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "9.8",
+"unit": "g/dL",
+"range": "12.0 - 15.0"
+},
+{
+"name": "WBC Count",
+"value": "11.4",
+"unit": "10^3/uL",
+"range": "4.0 - 10.0"
+},
+{
+"name": "Platelets",
+"value": "148",
+"unit": "10^3/uL",
+"range": "150 - 410"
+},
+{
+"name": "Ferritin",
+"value": "8.7",
+"unit": "ng/mL",
+"range": "13 - 150"
+},
+{
+"name": "TSH",
+"value": "0.21",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+}
+]
+},
+{
+"id": "kidney_scan_result_on_next_line",
+"layout": "scan_result_on_next_line",
+"rows": [
+{
+"name": "Creatinine",
+"value": "1.62",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Blood Urea",
+"value": "58",
+"unit": "mg/dL",
+"range": "15 - 40"
+},
+{
+"name": "Uric Acid",
+"value": "7.9",
+"unit": "mg/dL",
+"range": "3.5 - 7.2"
+},
+{
+"name": "Potassium",
+"value": "5.3",
+"unit": "mmol/L",
+"range": "3.5 - 5.1"
+},
+{
+"name": "Calcium",
+"value": "9.1",
+"unit": "mg/dL",
+"range": "8.6 - 10.2"
+}
+]
+},
+{
+"id": "heart_scan_result_on_next_line",
+"layout": "scan_result_on_next_line",
+"rows": [
+{
+"name": "Cholesterol",
+"value": "243",
+"unit": "mg/dL",
+"range": "125 - 200"
+},
+{
+"name": "Triglyceride",
+"value": "212",
+"unit": "mg/dL",
+"range": "40 - 150"
+},
+{
+"name": "HDL",
+"value": "36",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL",
+"value": "164.6",
+"unit": "mg/dL",
+"range": "50 - 130"
+},
+{
+"name": "HbA1c",
+"value": "7.7",
+"unit": "%",
+"range": "4.0 - 5.6"
+}
+]
+},
+{
+"id": "blood_scan_result_on_next_line",
+"layout": "scan_result_on_next_line",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "9.8",
+"unit": "g/dL",
+"range": "12.0 - 15.0"
+},
+{
+"name": "WBC Count",
+"value": "11.4",
+"unit": "10^3/uL",
+"range": "4.0 - 10.0"
+},
+{
+"name": "Platelets",
+"value": "148",
+"unit": "10^3/uL",
+"range": "150 - 410"
+},
+{
+"name": "Ferritin",
+"value": "8.7",
+"unit": "ng/mL",
+"range": "13 - 150"
+},
+{
+"name": "TSH",
+"value": "0.21",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+}
+]
+},
+{
+"id": "kidney_scan_word_with_value",
+"layout": "scan_word_with_value",
+"rows": [
+{
+"name": "Creatinine",
+"value": "1.62",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Blood Urea",
+"value": "58",
+"unit": "mg/dL",
+"range": "15 - 40"
+},
+{
+"name": "Uric Acid",
+"value": "7.9",
+"unit": "mg/dL",
+"range": "3.5 - 7.2"
+},
+{
+"name": "Potassium",
+"value": "5.3",
+"unit": "mmol/L",
+"range": "3.5 - 5.1"
+},
+{
+"name": "Calcium",
+"value": "9.1",
+"unit": "mg/dL",
+"range": "8.6 - 10.2"
+}
+]
+},
+{
+"id": "heart_scan_word_with_value",
+"layout": "scan_word_with_value",
+"rows": [
+{
+"name": "Cholesterol",
+"value": "243",
+"unit": "mg/dL",
+"range": "125 - 200"
+},
+{
+"name": "Triglyceride",
+"value": "212",
+"unit": "mg/dL",
+"range": "40 - 150"
+},
+{
+"name": "HDL",
+"value": "36",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL",
+"value": "164.6",
+"unit": "mg/dL",
+"range": "50 - 130"
+},
+{
+"name": "HbA1c",
+"value": "7.7",
+"unit": "%",
+"range": "4.0 - 5.6"
+}
+]
+},
+{
+"id": "blood_scan_word_with_value",
+"layout": "scan_word_with_value",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "9.8",
+"unit": "g/dL",
+"range": "12.0 - 15.0"
+},
+{
+"name": "WBC Count",
+"value": "11.4",
+"unit": "10^3/uL",
+"range": "4.0 - 10.0"
+},
+{
+"name": "Platelets",
+"value": "148",
+"unit": "10^3/uL",
+"range": "150 - 410"
+},
+{
+"name": "Ferritin",
+"value": "8.7",
+"unit": "ng/mL",
+"range": "13 - 150"
+},
+{
+"name": "TSH",
+"value": "0.21",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+}
+]
+},
+{
+"id": "kidney_scan_two_tables",
+"layout": "scan_two_tables",
+"rows": [
+{
+"name": "Creatinine",
+"value": "1.62",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Blood Urea",
+"value": "58",
+"unit": "mg/dL",
+"range": "15 - 40"
+},
+{
+"name": "Uric Acid",
+"value": "7.9",
+"unit": "mg/dL",
+"range": "3.5 - 7.2"
+},
+{
+"name": "Potassium",
+"value": "5.3",
+"unit": "mmol/L",
+"range": "3.5 - 5.1"
+},
+{
+"name": "Calcium",
+"value": "9.1",
+"unit": "mg/dL",
+"range": "8.6 - 10.2"
+}
+]
+},
+{
+"id": "heart_scan_two_tables",
+"layout": "scan_two_tables",
+"rows": [
+{
+"name": "Cholesterol",
+"value": "243",
+"unit": "mg/dL",
+"range": "125 - 200"
+},
+{
+"name": "Triglyceride",
+"value": "212",
+"unit": "mg/dL",
+"range": "40 - 150"
+},
+{
+"name": "HDL",
+"value": "36",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL",
+"value": "164.6",
+"unit": "mg/dL",
+"range": "50 - 130"
+},
+{
+"name": "HbA1c",
+"value": "7.7",
+"unit": "%",
+"range": "4.0 - 5.6"
+}
+]
+},
+{
+"id": "blood_scan_two_tables",
+"layout": "scan_two_tables",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "9.8",
+"unit": "g/dL",
+"range": "12.0 - 15.0"
+},
+{
+"name": "WBC Count",
+"value": "11.4",
+"unit": "10^3/uL",
+"range": "4.0 - 10.0"
+},
+{
+"name": "Platelets",
+"value": "148",
+"unit": "10^3/uL",
+"range": "150 - 410"
+},
+{
+"name": "Ferritin",
+"value": "8.7",
+"unit": "ng/mL",
+"range": "13 - 150"
+},
+{
+"name": "TSH",
+"value": "0.21",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+}
+]
+},
+{
+"id": "kidney_scan_risk_bands_below",
+"layout": "scan_risk_bands_below",
+"rows": [
+{
+"name": "Creatinine",
+"value": "1.62",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Blood Urea",
+"value": "58",
+"unit": "mg/dL",
+"range": "15 - 40"
+},
+{
+"name": "Uric Acid",
+"value": "7.9",
+"unit": "mg/dL",
+"range": "3.5 - 7.2"
+},
+{
+"name": "Potassium",
+"value": "5.3",
+"unit": "mmol/L",
+"range": "3.5 - 5.1"
+},
+{
+"name": "Calcium",
+"value": "9.1",
+"unit": "mg/dL",
+"range": "8.6 - 10.2"
+}
+]
+},
+{
+"id": "heart_scan_risk_bands_below",
+"layout": "scan_risk_bands_below",
+"rows": [
+{
+"name": "Cholesterol",
+"value": "243",
+"unit": "mg/dL",
+"range": "125 - 200"
+},
+{
+"name": "Triglyceride",
+"value": "212",
+"unit": "mg/dL",
+"range": "40 - 150"
+},
+{
+"name": "HDL",
+"value": "36",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL",
+"value": "164.6",
+"unit": "mg/dL",
+"range": "50 - 130"
+},
+{
+"name": "HbA1c",
+"value": "7.7",
+"unit": "%",
+"range": "4.0 - 5.6"
+}
+]
+},
+{
+"id": "blood_scan_risk_bands_below",
+"layout": "scan_risk_bands_below",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "9.8",
+"unit": "g/dL",
+"range": "12.0 - 15.0"
+},
+{
+"name": "WBC Count",
+"value": "11.4",
+"unit": "10^3/uL",
+"range": "4.0 - 10.0"
+},
+{
+"name": "Platelets",
+"value": "148",
+"unit": "10^3/uL",
+"range": "150 - 410"
+},
+{
+"name": "Ferritin",
+"value": "8.7",
+"unit": "ng/mL",
+"range": "13 - 150"
+},
+{
+"name": "TSH",
+"value": "0.21",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+}
+]
+}
+],
+"script_sha256": "b9f931f6484655273eb5591f8d5dd59e601fc00878d334303a1d372f7aa107ae"
+}

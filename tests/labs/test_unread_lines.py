@@ -105,6 +105,11 @@ def test_why_unread_keeps_ordinary_text_out():
     for t in ("Vitamin B12", "BIOCHEMISTRY", "Reported On : 18-Nov-2026 04:10 PM", "Page 2 of 3", "www.example.org",
               "Helpline 1800 000 0000", "12, MG Road, Sector 14, Gurugram 122001", "Expected 13.0 - 17.0 g/dL", "Age / Sex : 44 Years / Female"):
         assert unread.why_unread(t, cat) is None, t
+    # a time span in a note, and a line with only the usual limits; a time that IS the result is still listed
+    for t in ("Repeat after 3 months if advised by your doctor.", "Avoid food for 12 hours before the test", "Usual: 3.5 to 7.2"):
+        assert unread.why_unread(t, cat) is None, t
+    for t in ("Bleeding time 3 min", "Clotting time 5 minutes 30 seconds", "Stone free for 3 months, uric acid 7.9 mg/dL"):
+        assert unread.why_unread(t, cat), t
 
 
 # -------------------------------------------------------------- service and API

@@ -1,0 +1,486 @@
+{
+ "split": "dev",
+ "total": {
+  "photos": 36,
+  "refused": 0,
+  "rows": 204,
+  "read": 148,
+  "wrong": 9,
+  "wrong_not_flagged": 0,
+  "missing_without_a_sign": 11
+ },
+ "by_light": {
+  "ramp_down": {
+   "photos": 6,
+   "refused": 0,
+   "rows": 34,
+   "read": 23,
+   "wrong": 1,
+   "wrong_not_flagged": 0,
+   "missing_without_a_sign": 2
+  },
+  "ramp_across": {
+   "photos": 6,
+   "refused": 0,
+   "rows": 34,
+   "read": 28,
+   "wrong": 1,
+   "wrong_not_flagged": 0,
+   "missing_without_a_sign": 2
+  },
+  "ramp_corner": {
+   "photos": 6,
+   "refused": 0,
+   "rows": 34,
+   "read": 27,
+   "wrong": 2,
+   "wrong_not_flagged": 0,
+   "missing_without_a_sign": 1
+  },
+  "soft_hand": {
+   "photos": 6,
+   "refused": 0,
+   "rows": 34,
+   "read": 24,
+   "wrong": 2,
+   "wrong_not_flagged": 0,
+   "missing_without_a_sign": 3
+  },
+  "phone_edge": {
+   "photos": 6,
+   "refused": 0,
+   "rows": 34,
+   "read": 23,
+   "wrong": 2,
+   "wrong_not_flagged": 0,
+   "missing_without_a_sign": 1
+  },
+  "fold": {
+   "photos": 6,
+   "refused": 0,
+   "rows": 34,
+   "read": 23,
+   "wrong": 1,
+   "wrong_not_flagged": 0,
+   "missing_without_a_sign": 2
+  }
+ },
+ "by_place": {
+  "flat": {
+   "photos": 18,
+   "refused": 0,
+   "rows": 102,
+   "read": 88,
+   "wrong": 2,
+   "wrong_not_flagged": 0,
+   "missing_without_a_sign": 6
+  },
+  "on_desk": {
+   "photos": 18,
+   "refused": 0,
+   "rows": 102,
+   "read": 60,
+   "wrong": 7,
+   "wrong_not_flagged": 0,
+   "missing_without_a_sign": 5
+  }
+ },
+ "photos": [
+  {
+   "panel": "sugar",
+   "light": "ramp_down",
+   "place": "flat",
+   "refused": null,
+   "rows": 6,
+   "read": 6,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "lipid",
+   "light": "ramp_down",
+   "place": "flat",
+   "refused": null,
+   "rows": 6,
+   "read": 4,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": true
+  },
+  {
+   "panel": "thyroid",
+   "light": "ramp_down",
+   "place": "flat",
+   "refused": null,
+   "rows": 5,
+   "read": 5,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "sugar",
+   "light": "ramp_down",
+   "place": "on_desk",
+   "refused": null,
+   "rows": 6,
+   "read": 1,
+   "wrong": 1,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "lipid",
+   "light": "ramp_down",
+   "place": "on_desk",
+   "refused": null,
+   "rows": 6,
+   "read": 6,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "thyroid",
+   "light": "ramp_down",
+   "place": "on_desk",
+   "refused": null,
+   "rows": 5,
+   "read": 1,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": true
+  },
+  {
+   "panel": "sugar",
+   "light": "ramp_across",
+   "place": "flat",
+   "refused": null,
+   "rows": 6,
+   "read": 6,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "lipid",
+   "light": "ramp_across",
+   "place": "flat",
+   "refused": null,
+   "rows": 6,
+   "read": 5,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": true
+  },
+  {
+   "panel": "thyroid",
+   "light": "ramp_across",
+   "place": "flat",
+   "refused": null,
+   "rows": 5,
+   "read": 5,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "sugar",
+   "light": "ramp_across",
+   "place": "on_desk",
+   "refused": null,
+   "rows": 6,
+   "read": 4,
+   "wrong": 1,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "lipid",
+   "light": "ramp_across",
+   "place": "on_desk",
+   "refused": null,
+   "rows": 6,
+   "read": 6,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "thyroid",
+   "light": "ramp_across",
+   "place": "on_desk",
+   "refused": null,
+   "rows": 5,
+   "read": 2,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": true
+  },
+  {
+   "panel": "sugar",
+   "light": "ramp_corner",
+   "place": "flat",
+   "refused": null,
+   "rows": 6,
+   "read": 6,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "lipid",
+   "light": "ramp_corner",
+   "place": "flat",
+   "refused": null,
+   "rows": 6,
+   "read": 5,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": true
+  },
+  {
+   "panel": "thyroid",
+   "light": "ramp_corner",
+   "place": "flat",
+   "refused": null,
+   "rows": 5,
+   "read": 5,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "sugar",
+   "light": "ramp_corner",
+   "place": "on_desk",
+   "refused": null,
+   "rows": 6,
+   "read": 3,
+   "wrong": 1,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "lipid",
+   "light": "ramp_corner",
+   "place": "on_desk",
+   "refused": null,
+   "rows": 6,
+   "read": 6,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "thyroid",
+   "light": "ramp_corner",
+   "place": "on_desk",
+   "refused": null,
+   "rows": 5,
+   "read": 2,
+   "wrong": 1,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "sugar",
+   "light": "soft_hand",
+   "place": "flat",
+   "refused": null,
+   "rows": 6,
+   "read": 5,
+   "wrong": 1,
+   "wrong_not_flagged": 0,
+   "silent": true
+  },
+  {
+   "panel": "lipid",
+   "light": "soft_hand",
+   "place": "flat",
+   "refused": null,
+   "rows": 6,
+   "read": 4,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": true
+  },
+  {
+   "panel": "thyroid",
+   "light": "soft_hand",
+   "place": "flat",
+   "refused": null,
+   "rows": 5,
+   "read": 5,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "sugar",
+   "light": "soft_hand",
+   "place": "on_desk",
+   "refused": null,
+   "rows": 6,
+   "read": 3,
+   "wrong": 1,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "lipid",
+   "light": "soft_hand",
+   "place": "on_desk",
+   "refused": null,
+   "rows": 6,
+   "read": 6,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "thyroid",
+   "light": "soft_hand",
+   "place": "on_desk",
+   "refused": null,
+   "rows": 5,
+   "read": 1,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": true
+  },
+  {
+   "panel": "sugar",
+   "light": "phone_edge",
+   "place": "flat",
+   "refused": null,
+   "rows": 6,
+   "read": 6,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "lipid",
+   "light": "phone_edge",
+   "place": "flat",
+   "refused": null,
+   "rows": 6,
+   "read": 3,
+   "wrong": 1,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "thyroid",
+   "light": "phone_edge",
+   "place": "flat",
+   "refused": null,
+   "rows": 5,
+   "read": 5,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "sugar",
+   "light": "phone_edge",
+   "place": "on_desk",
+   "refused": null,
+   "rows": 6,
+   "read": 2,
+   "wrong": 1,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "lipid",
+   "light": "phone_edge",
+   "place": "on_desk",
+   "refused": null,
+   "rows": 6,
+   "read": 6,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "thyroid",
+   "light": "phone_edge",
+   "place": "on_desk",
+   "refused": null,
+   "rows": 5,
+   "read": 1,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": true
+  },
+  {
+   "panel": "sugar",
+   "light": "fold",
+   "place": "flat",
+   "refused": null,
+   "rows": 6,
+   "read": 6,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "lipid",
+   "light": "fold",
+   "place": "flat",
+   "refused": null,
+   "rows": 6,
+   "read": 2,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": true
+  },
+  {
+   "panel": "thyroid",
+   "light": "fold",
+   "place": "flat",
+   "refused": null,
+   "rows": 5,
+   "read": 5,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "sugar",
+   "light": "fold",
+   "place": "on_desk",
+   "refused": null,
+   "rows": 6,
+   "read": 2,
+   "wrong": 1,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "lipid",
+   "light": "fold",
+   "place": "on_desk",
+   "refused": null,
+   "rows": 6,
+   "read": 6,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": false
+  },
+  {
+   "panel": "thyroid",
+   "light": "fold",
+   "place": "on_desk",
+   "refused": null,
+   "rows": 5,
+   "read": 2,
+   "wrong": 0,
+   "wrong_not_flagged": 0,
+   "silent": true
+  }
+ ]
+}

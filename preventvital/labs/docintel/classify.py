@@ -68,6 +68,17 @@ PAGE_AREA_MIN = 0.18
 # photo (synthetic low light) is 111. 70 leaves a wide margin for darker real rooms while refusing near-black images
 # (lens cap, pocket shot, dark noise) that the relative page-area test above cannot tell apart.
 PAPER_P95_MIN = 70.0
+UNEVEN_LIGHT_MAX = 0.12          # developer choice (audit package 3): benchmark scans and screenshots stay below 0.03
+
+
+def uneven_light_fraction(g: np.ndarray) -> float:
+    """Share of the page whose background (print removed) is clearly darker than its brightest part. A scanner lights the
+    whole sheet the same; a large share means a camera and a shadow, also when the edges of the picture are white."""
+    import cv2
+    s = 400 / max(g.shape)
+    small = cv2.resize(g, None, fx=s, fy=s, interpolation=cv2.INTER_AREA) if s < 1 else g
+    bg = cv2.medianBlur(cv2.morphologyEx(small, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)), 21)
+    return float((bg < 0.85 * (float(np.percentile(bg, 95)) or 1.0)).mean())
 
 
 def classify_image(img, raw: bytes, kind: str) -> dict:
@@ -95,13 +106,14 @@ def classify_image(img, raw: bytes, kind: str) -> dict:
              "border_std": round(border_std, 1), "white_exact_fraction": round(white_exact, 4),
              "bright_fraction": round(bright, 4), "page_area_fraction": round(page_area, 4), "width": w, "height": h}
     feats["paper_p95"] = round(p95, 1)
+    feats["uneven_light_fraction"] = round(uneven_light_fraction(g), 4)
     if page_area < PAGE_AREA_MIN or p95 < PAPER_P95_MIN:
         cls = "unsupported"
     elif feats["exif_camera"] or (border_mean < 200 and kind in ("jpeg", "heic")):
         cls = "mobile_photograph"
     elif kind == "png" and white_exact > 0.5 and border_mean > 250:
         cls = "screenshot"
-    elif border_mean > 225:
+    elif border_mean > 225 and feats["uneven_light_fraction"] < UNEVEN_LIGHT_MAX:
         cls = "scanned_image"
     else:
         cls = "mobile_photograph"

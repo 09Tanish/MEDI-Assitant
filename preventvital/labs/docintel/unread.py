@@ -20,7 +20,7 @@ from . import layout
 from .engines import Word
 from .values import QUALITATIVE, range_structure
 
-UNREAD_VERSION = "labs-unread-1.0.0"
+UNREAD_VERSION = "labs-unread-1.0.1"
 MAX_LINES = 150
 PICTURE_MIN_AREA = 0.06          # of the page; logos, stamps, signatures and codes are usually smaller
 
@@ -38,7 +38,9 @@ _NOT_RESULTS = [re.compile(p, re.I) for p in (
     r"barcode|bar\s*code|sr|serial|ref|report|accession|uhid|sin|srf|mrn|crn|cin|gstin|nabl|cap|iso|id|bed|ward|room)"
     r"\s*\.?\s*(?:no|id|number|code)?\s*[.:#\-]*\s*[A-Z]{0,6}[\-/]?\d[\w\-/]*",
     r"\bversion\s*[:\-]?\s*\d[\w.]*", r"\b(?:https?://|www\.)\S+", r"\S+@\S+",
-    r"\b(?:pin(?:\s*code)?|zip)\s*[:\-]?\s*\d{6}\b", r"\b\d{1,3}\s*(?:years?|yrs?|y)\b\.?")]
+    r"\b(?:pin(?:\s*code)?|zip)\s*[:\-]?\s*\d{6}\b", r"\b\d{1,3}\s*(?:years?|yrs?|y)\b\.?",
+    # a span of time in a note ("repeat after 3 months"). Minutes and seconds stay: they are results (bleeding time)
+    r"\b\d{1,3}\s*(?:months?|weeks?|days?|hours?)\b")]
 _ADDRESS = re.compile(r"\b(road|rd|street|st|nagar|marg|lane|floor|near|opp(?:osite)?|plot|sector|colony|building|bldg|"
                       r"tower|complex|circle|chowk|dist(?:rict)?|taluk|village|p\.?o|block|phase|layout|main|cross)\b", re.I)
 _PIN = re.compile(r"(?<![\d.])[1-9]\d{2}\s?\d{3}(?![\d.])")
@@ -50,7 +52,7 @@ _COMPARED = re.compile(r"(?:<=|>=|<|>|≤|≥|\+/?-|±|up\s*to|upto|below|less\s
 _CATEGORY = re.compile(r"\b(normal|desirable|optimal|borderline|high|low|very\s*high|deficien\w*|insufficien\w*|"
                        r"sufficien\w*|toxic\w*|pre[\s\-]*diabet\w*|diabet\w*|non[\s\-]*diabet\w*|risk|goal|target|"
                        r"trimester|cut[\s\-]*off|male|female|men|women|adults?|child(?:ren)?)\b", re.I)
-_RANGE_LABEL = re.compile(r"\b(expected|normal|bio(?:logical)?|ref(?:erence)?|range|interval|values?|healthy|limits?|"
+_RANGE_LABEL = re.compile(r"\b(expected|usual|normal|bio(?:logical)?|ref(?:erence)?|range|interval|values?|healthy|limits?|"
                           r"between|from)\b", re.I)
 _REMARK = re.compile(r"^\s*(note|notes|interpretation|comments?|remarks?|method(?:ology)?|technique|disclaimer|"
                      r"reported|registered|received|ref(?:erred)?\.?\s*by|dr\.|doctor|consultant|address|e-?mail|page|"

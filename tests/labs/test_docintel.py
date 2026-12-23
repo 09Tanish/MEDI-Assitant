@@ -178,6 +178,51 @@ def test_remove_rules_keeps_decimal_points_and_minus_signs():
     assert (out[text_region] == img[text_region]).all()                       # text pixels untouched
 
 
+def _sheet(light=None, desk: int | None = None) -> np.ndarray:
+    """A printed page, optionally under uneven light (share of light per point) and lying on a dark desk."""
+    page = _text_image().astype(np.float32) * 0.96
+    if desk is not None:
+        big = np.full((1100, 1440), float(desk), np.float32)
+        big[100:1000, 120:1320] = page
+        page = big
+    if light is not None:
+        h, w = page.shape
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        page = page * light(yy / h, xx / w)
+    return np.clip(page, 0, 255).astype(np.uint8)
+
+
+@pytest.mark.parametrize("name,light", [
+    ("light falls off down the page", lambda y, x: 0.5 + 0.5 * y), ("across", lambda y, x: 1 - 0.5 * x),
+    ("straight shadow", lambda y, x: np.where(y < 0.5, 0.55, 1.0))])
+def test_the_bright_part_of_a_shaded_sheet_is_not_taken_for_the_page(name, light):
+    """AUD-03-004: half of the page was cut away before reading, and nothing said so."""
+    assert preprocess.find_document_quad(_sheet(light)) is None, name
+
+
+@pytest.mark.parametrize("light", [None, lambda y, x: 0.6 + 0.4 * y, lambda y, x: np.where(x < 0.5, 0.62, 1.0)])
+def test_a_sheet_on_a_dark_desk_is_found_whole(light):
+    quad = preprocess.find_document_quad(_sheet(light, desk=70))
+    assert quad is not None
+    assert np.abs(quad - np.float32([[120, 100], [1320, 100], [1320, 1000], [120, 1000]])).max() < 12
+
+
+def test_the_shadow_is_removed_before_the_angle_is_measured():
+    for name in ("photo", "photo_otsu"):
+        steps = preprocess.PROFILES[name]
+        assert steps.index("document_boundary") < steps.index("flatten_illumination") < steps.index("deskew")
+    slanted = lambda y, x: np.where(y + 0.12 * x < 0.55, 0.55, 1.0)   # noqa: E731
+    _, t = preprocess.run(_sheet(slanted), "photo_otsu", CFG)
+    assert next(s for s in t.steps if s["step"] == "deskew").get("result") == "not_needed"
+
+
+def test_a_picture_with_a_shadow_is_a_photo_even_with_white_edges():
+    spot = lambda y, x: 1 - 0.5 * np.exp(-(((x - 0.5) / 0.25) ** 2 + ((y - 0.5) / 0.25) ** 2))   # noqa: E731
+    shaded, even = Image.fromarray(_sheet(spot)), Image.fromarray(_sheet())
+    assert classify.classify_image(even, b"", "jpeg")["class"] == "scanned_image"
+    assert classify.classify_image(shaded, b"", "jpeg")["class"] == "mobile_photograph"
+
+
 def test_original_document_is_not_modified():
     img = _text_image(1.0)
     before = img.copy()
