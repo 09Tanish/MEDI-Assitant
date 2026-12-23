@@ -47,7 +47,7 @@
   "governance/gates.json": "9a5acf2dafca16ef8996d593dd19e407f8345e183ad0e7d37486f5d912f974d6",
   "governance/capabilities.json": "31905871a8f376681ea2792221bbaeff38580e91b7051f02509caa2184e9a83a",
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
-  "governance/hazards.json": "aaf268c77deee6ad1510e1782e781dfdfbfd86f7192710528befe09d6148301d",
+  "governance/hazards.json": "60013979526c680fb4fcab008f794d1007db1e9f067f791eb07be771a891a0b1",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
   "governance/requirements.json": "879c2bf9253781dfaf56702447407ae3cc5c3f1fd3c1f016c4b047102cfd56c9",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
@@ -1243,6 +1243,28 @@
     "governance/weaknesses.json": {
      "previous": "a19df0d07d3101ed27108cfa930e675c207d1c3e8d8c5080e03c6ce376f45052",
      "new": "dd7fc241de3475a9dda2c18e845be2a253fed5715596a7323551d587b4551f86"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-027",
+   "date": "2026-12-23",
+   "summary": "Correct the verification references of HAZ-074 to HAZ-076",
+   "rationale": "They now name the component tests that cover the controls",
+   "regression_evidence": [
+    "Full regression on the Phase 22 pull request"
+   ],
+   "hazards": [
+    "HAZ-074",
+    "HAZ-075",
+    "HAZ-076"
+   ],
+   "artifacts": {
+    "governance/hazards.json": {
+     "previous": "aaf268c77deee6ad1510e1782e781dfdfbfd86f7192710528befe09d6148301d",
+     "new": "60013979526c680fb4fcab008f794d1007db1e9f067f791eb07be771a891a0b1"
     }
    },
    "approval_status": "pending_review",
