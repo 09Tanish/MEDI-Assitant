@@ -30,7 +30,7 @@ Passing tests do not change the last two answers.
 | INT-11 Container | Done | Builds from hash-locked packages; runs without capabilities, 3 GB and 256 processes at most |
 | INT-12 FHIR and ABDM | **Not conformant** | HL7 validator: base R4 0 errors, Indian ABDM profile 28 errors. No conformance claimed (W18) |
 | INT-13 Evaluations | Consolidated | `docs/quality/SYSTEM_AUDIT_READINESS.md` |
-| INT-14 Weaknesses and hazards | Reviewed, **none closed** | 28 weaknesses and 81 hazards. W27 and W28 moved to "remediated, pending verification" |
+| INT-14 Weaknesses and hazards | Reviewed, **none closed** | 28 weaknesses and 81 hazards. W27 and W28 have new evidence but stay open, as the owner's acceptance record lists them |
 | INT-15 Integration plan | Updated | `docs/quality/INTEGRATION_PLAN.md` section 11. No merge performed |
 | INT-16 Release configuration | Done | `docs/operations/DEPLOYMENT_RUNBOOK.md` section 9: release, rollback, cost |
 | INT-17 Regression and CI | See the pull request | Local result below |
@@ -93,7 +93,10 @@ Files: `docs/evaluation/phase25_release.json` (all figures above), `tools/browse
 
 ## Tests
 
-See the pull request for the final numbers.
+Full local regression, with PostgreSQL 16: **2,166 passed, 4 skipped, 0 failed**. The first run also had 5 failures in record checks: the
+records were being edited while it ran, and W27 and W28 had been given a status that the owner's acceptance record does not
+allow. The records were corrected, no test was changed, and `tests/assurance` was run again.
+Frontend: 59 component tests, type check, build and contrast check pass. CI results are in the pull request.
 
 ## Stop
 

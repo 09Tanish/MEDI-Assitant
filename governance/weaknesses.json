@@ -1276,33 +1276,16 @@
     "HAZ-035",
     "HAZ-059"
    ],
-   "status_note": "Recorded 2026-12-22 in the combined remediation acceptance; non-critical (assessment in that record). Phase 25 (2026-12-23): an interval that cannot be read is now a mandatory check on every page type, and no stratum is chosen (tests/labs/test_docintel.py). In the reused v2 set the known case is caught. Not closed: a fresh locked set is still required.",
+   "status_note": "Recorded 2026-12-22 in the combined remediation acceptance; non-critical (assessment in that record). Phase 25 (2026-12-23): an interval that cannot be read is now a mandatory check on every page type, and no stratum is chosen (tests/labs/test_docintel.py). In the reused v2 set the known case is caught. Status stays open as in the owner's acceptance record: a fresh locked set is still required.",
    "responsible_roles": [
     "Engineering lead (developer)"
    ],
-   "status": "remediated_pending_verification",
-   "closure_evidence": [
-    {
-     "path": "preventvital/labs/docintel/confidence.py",
-     "description": "An unreadable interval is a mandatory check on every page type",
-     "verified_by": null,
-     "date": null
-    },
-    {
-     "path": "tests/labs/test_docintel.py",
-     "description": "Rule test for text and scanned pages",
-     "verified_by": null,
-     "date": null
-    },
-    {
-     "path": "docs/evaluation/phase25_release.json",
-     "description": "Reused v2 set: known case caught; no fresh set",
-     "verified_by": null,
-     "date": null
-    }
-   ],
+   "status": "open",
+   "closure_evidence": [],
    "phase25_evidence": [
-    "docs/architecture/PHASE25_FINAL_INTEGRATION.md"
+    "docs/architecture/PHASE25_FINAL_INTEGRATION.md",
+    "preventvital/labs/docintel/confidence.py",
+    "tests/labs/test_docintel.py"
    ]
   },
   {
@@ -1331,21 +1314,15 @@
    "related_hazards": [
     "HAZ-065"
    ],
-   "status_note": "Recorded 2026-12-22 in the combined remediation acceptance. Phase 25 (2026-12-23): the v2 evaluation was repeated inside the release image and the library versions are recorded (docs/evaluation/phase25_release.json). Not closed: awaiting owner confirmation.",
+   "status_note": "Recorded 2026-12-22 in the combined remediation acceptance. Phase 25 (2026-12-23): the v2 evaluation was repeated inside the release image and the library versions are recorded (docs/evaluation/phase25_release.json). Status stays open as in the owner's acceptance record until the owner confirms.",
    "responsible_roles": [
     "Engineering lead (developer)"
    ],
-   "status": "remediated_pending_verification",
-   "closure_evidence": [
-    {
-     "path": "docs/evaluation/phase25_release.json",
-     "description": "v2 set repeated in the release image with library versions",
-     "verified_by": null,
-     "date": null
-    }
-   ],
+   "status": "open",
+   "closure_evidence": [],
    "phase25_evidence": [
-    "docs/architecture/PHASE25_FINAL_INTEGRATION.md"
+    "docs/architecture/PHASE25_FINAL_INTEGRATION.md",
+    "docs/evaluation/phase25_release.json"
    ]
   }
  ]

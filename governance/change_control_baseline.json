@@ -60,7 +60,7 @@
   "preventvital/knowledge/integrity.py": "34a9897a1428af4c0bfb7c7997a14c9e6024a5ba100ab6082ae23c863df0dd50",
   "preventvital/knowledge/terminology_service.py": "2631b41f7806c95e3411ecf1edeb41df947c35b14aefb33993db97264f20d8ab",
   "preventvital/knowledge/retraction_monitor.py": "aab1eb4403bba263bb3de98c90c68367e2139b44ec889d77e6fcb2d77ccc1e1e",
-  "governance/weaknesses.json": "977233dbdfee6f0102965fb87bffd8ef2cb15831e5b1ec0f27dbcf59a1a62b6e"
+  "governance/weaknesses.json": "308cd86a738900600cdd21ffe75fc2d1041ffea88cb6b1fd45dfdbce17a3b8fd"
  },
  "records": [
   {
@@ -1347,6 +1347,26 @@
     "governance/weaknesses.json": {
      "previous": "4c03994bcda4dcdc1f2089a62ee76e9f739da2afef8c8f2fb3a2bbd5974bb2da",
      "new": "977233dbdfee6f0102965fb87bffd8ef2cb15831e5b1ec0f27dbcf59a1a62b6e"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-030",
+   "date": "2026-12-23",
+   "summary": "W27 and W28 stay open in the register, with the Phase 25 evidence noted",
+   "rationale": "The owner's acceptance record of 2026-12-22 lists both as open",
+   "regression_evidence": [
+    "tests/assurance"
+   ],
+   "hazards": [
+    "HAZ-035"
+   ],
+   "artifacts": {
+    "governance/weaknesses.json": {
+     "previous": "977233dbdfee6f0102965fb87bffd8ef2cb15831e5b1ec0f27dbcf59a1a62b6e",
+     "new": "308cd86a738900600cdd21ffe75fc2d1041ffea88cb6b1fd45dfdbce17a3b8fd"
     }
    },
    "approval_status": "pending_review",

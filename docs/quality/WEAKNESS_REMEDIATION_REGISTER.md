@@ -17,9 +17,9 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 
 ## Progress
 
-* `open`: 5 of 28
+* `open`: 7 of 28
 * `in_progress`: 17 of 28
-* `remediated_pending_verification`: 6 of 28
+* `remediated_pending_verification`: 4 of 28
 * `closed`: 0 of 28
 
 ## Summary
@@ -52,8 +52,8 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 | W24 | Phase 18C residual answer failures | medium | Phase 19 | Engineering lead (developer); Qualified clinical reviewers (verified credentials; Phase 14) | in_progress |
 | W25 | No genuinely independent Phase 18 evaluation | high | Phase 19; Phase 14 | Engineering lead (developer); Qualified clinical reviewers (verified credentials; Phase 14) | in_progress |
 | W26 | Optional PaddleOCR engine not ready to be the default | medium | Phase 24; Phase 25 | Engineering lead (developer); Legal reviewer; Operations engineer | open |
-| W27 | Stratified reference intervals are not parsed and carry no mandatory check on text PDFs | medium | Phase 25 | Engineering lead (developer) | remediated_pending_verification |
-| W28 | Phase 21B OCR evaluation ran in a different library environment from the application | low | Phase 25 | Engineering lead (developer) | remediated_pending_verification |
+| W27 | Stratified reference intervals are not parsed and carry no mandatory check on text PDFs | medium | Phase 25 | Engineering lead (developer) | open |
+| W28 | Phase 21B OCR evaluation ran in a different library environment from the application | low | Phase 25 | Engineering lead (developer) | open |
 
 ## Detail
 
@@ -593,10 +593,10 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Zero wrong intervals without a mandatory check on a fresh locked set
   * No stratum selected automatically
 * **Verification method:** Fresh hold-out and targeted tests.
-* **Current status:** `remediated_pending_verification`. Recorded 2026-12-22 in the combined remediation acceptance; non-critical (assessment in that record). Phase 25 (2026-12-23): an interval that cannot be read is now a mandatory check on every page type, and no stratum is chosen (tests/labs/test_docintel.py). In the reused v2 set the known case is caught. Not closed: a fresh locked set is still required.
+* **Current status:** `open`. Recorded 2026-12-22 in the combined remediation acceptance; non-critical (assessment in that record). Phase 25 (2026-12-23): an interval that cannot be read is now a mandatory check on every page type, and no stratum is chosen (tests/labs/test_docintel.py). In the reused v2 set the known case is caught. Status stays open as in the owner's acceptance record: a fresh locked set is still required.
 * **Residual risk:** A pregnant patient's printed interval is shown only as unreadable text; no interval is inferred.
 * **Related hazards:** HAZ-005, HAZ-035, HAZ-059
-* **Closure evidence:** `preventvital/labs/docintel/confidence.py`; `tests/labs/test_docintel.py`; `docs/evaluation/phase25_release.json`
+* **Closure evidence:** none recorded
 
 ### W28 — Phase 21B OCR evaluation ran in a different library environment from the application
 
@@ -611,7 +611,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 * **Acceptance criteria:**
   * Evaluation result records library versions matching the release image
 * **Verification method:** Result metadata compared with the image lock file.
-* **Current status:** `remediated_pending_verification`. Recorded 2026-12-22 in the combined remediation acceptance. Phase 25 (2026-12-23): the v2 evaluation was repeated inside the release image and the library versions are recorded (docs/evaluation/phase25_release.json). Not closed: awaiting owner confirmation.
+* **Current status:** `open`. Recorded 2026-12-22 in the combined remediation acceptance. Phase 25 (2026-12-23): the v2 evaluation was repeated inside the release image and the library versions are recorded (docs/evaluation/phase25_release.json). Status stays open as in the owner's acceptance record until the owner confirms.
 * **Residual risk:** Default-engine figures uncertain by a few points.
 * **Related hazards:** HAZ-065
-* **Closure evidence:** `docs/evaluation/phase25_release.json`
+* **Closure evidence:** none recorded

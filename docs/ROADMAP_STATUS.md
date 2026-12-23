@@ -54,5 +54,5 @@ Milestone counts (denominator of 28 preserved; each measure is separate):
 | Baseline decision before Phase 20 | **Recorded 2026-12-18**: conditional engineering baseline `ac7b82e` for Phase 20 research engineering only (W11 pending owner confirmation; not R1 release acceptance) |
 | Clinical approvals | **0** |
 | Deployment | **Not deployed** |
-| Weakness remediation | **0 / 28 closed** (6 remediated pending verification, 17 in progress, 5 open; `docs/quality/WEAKNESS_REMEDIATION_REGISTER.md`) |
+| Weakness remediation | **0 / 28 closed** (4 remediated pending verification, 17 in progress, 7 open; `docs/quality/WEAKNESS_REMEDIATION_REGISTER.md`) |
 
