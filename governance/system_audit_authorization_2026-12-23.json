@@ -1,0 +1,34 @@
+{
+ "_about": "Repository owner's authorization of the comprehensive system audit. Audit only: not a feature phase, not clinical approval, not authorization to merge or deploy.",
+ "date": "2026-12-23",
+ "decided_by": "repository owner",
+ "decision": "system_audit_authorized",
+ "acceptance_record": "governance/phase22_24_25_acceptance_2026-12-23.json",
+ "baseline": {
+  "commit": "f43e736297c86193b809a980a4995d3237037f26",
+  "pr": 27,
+  "engineering_milestones": "24/24",
+  "overall_milestones": "24/28",
+  "verified_once": {
+   "pr_state": "open, not merged",
+   "pr_head": "f43e736297c86193b809a980a4995d3237037f26",
+   "tree": "b3fc792d9185cfc04e10d4262dd65356ac29b4d6",
+   "ci_checks": "12 of 12 success",
+   "main": "497ef269d1a12ad365bee05477a61d6a8b010764",
+   "weaknesses": 28,
+   "open_hazards": 81
+  }
+ },
+ "authorized": [
+  "Queued audit tasks run one after another without routine approval pauses",
+  "New experiments only where existing evidence is insufficient"
+ ],
+ "not_authorized": [
+  "Feature improvements during the audit",
+  "Merging or changing main",
+  "Deployment",
+  "Activation of any clinical capability"
+ ],
+ "critical_defect_rule": "Document immediately, keep the affected capability restricted, stop unsafe progression",
+ "workspace": "docs/audit/"
+}

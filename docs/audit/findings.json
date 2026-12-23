@@ -1,0 +1,144 @@
+{
+ "_about": "One register for all audit findings. Edit this file, then run python docs/audit/build.py",
+ "baseline": "f43e736297c86193b809a980a4995d3237037f26",
+ "findings": [
+  {
+   "id": "AUD-00-001",
+   "audit": "AUD-00",
+   "kind": "strength",
+   "classification": "verified",
+   "title": "Safety records point to code and tests that exist, and a change to a governed file without a change record fails CI",
+   "evidence": [
+    "tools/check_traceability.py",
+    "tools/change_control.py",
+    "tests/assurance/test_traceability.py"
+   ],
+   "root_cause": null,
+   "improvement": null,
+   "measure": null,
+   "severity": "info",
+   "impact": "Later audits can trust the references; they still have to judge whether each test really covers its hazard",
+   "effort": "none",
+   "dependencies": [],
+   "weaknesses": [
+    "W12"
+   ],
+   "hazards": [
+    "HAZ-049"
+   ],
+   "sources": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-00-002",
+   "audit": "AUD-00",
+   "kind": "weakness",
+   "classification": "verified",
+   "title": "Figures copied by hand into documents have gone out of date: the safety case says 40 hazards (there are 81) and eight advisories (there are nine)",
+   "evidence": [
+    "docs/clinical/CLINICAL_SAFETY_CASE.md",
+    "governance/hazards.json",
+    "docs/security/DEPENDENCY_ADVISORIES.md",
+    "governance/security/accepted_advisories.json"
+   ],
+   "root_cause": "The checks compare references, not numbers. The safety case is written by hand and only its added sections are updated.",
+   "improvement": "Generate these counts from the registers, or test them against the registers",
+   "measure": "Counts in the safety case that differ from the registers: 2 found now, target 0",
+   "severity": "medium",
+   "impact": "A reviewer who starts from the safety case sees half of the hazards",
+   "effort": "S",
+   "dependencies": [],
+   "weaknesses": [
+    "W10"
+   ],
+   "hazards": [
+    "HAZ-049"
+   ],
+   "sources": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-00-003",
+   "audit": "AUD-00",
+   "kind": "weakness",
+   "classification": "verified",
+   "title": "The hazard register says no hazard has a residual-risk evaluation, but 27 of 81 carry text in that field, and one text is out of date (HAZ-061 still says a queue is needed)",
+   "evidence": [
+    "tools/build_assurance_docs.py",
+    "governance/hazards.json",
+    "docs/safety/HAZARD_REGISTER.md",
+    "preventvital/labs/jobs.py"
+   ],
+   "root_cause": "One field holds two things: a formal evaluation and an engineer's note. The sentence in the generator is fixed text.",
+   "improvement": "Separate the engineer's note from the formal evaluation and compute the sentence",
+   "measure": "Hazards with a note in the evaluation field: 27 now, target 0; outdated notes: 1 found, target 0",
+   "severity": "medium",
+   "impact": "An engineer's note can be mistaken for an accepted residual risk",
+   "effort": "S",
+   "dependencies": [],
+   "weaknesses": [
+    "W10",
+    "W22"
+   ],
+   "hazards": [
+    "HAZ-061"
+   ],
+   "sources": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-00-004",
+   "audit": "AUD-00",
+   "kind": "weakness",
+   "classification": "verified",
+   "title": "Two switched-off capabilities, health risk rules and preventive program matching, have no hazard of their own",
+   "evidence": [
+    "governance/capabilities.json",
+    "governance/hazards.json",
+    "preventvital/risk/service.py",
+    "preventvital/programs/service.py"
+   ],
+   "root_cause": "HAZ-007 covers running them without approval. Harm from a wrong risk flag or an unsuitable program after approval was never written down.",
+   "improvement": "Write hazards for both before any approval is considered",
+   "measure": "Gated, implemented capabilities without their own hazard: 2 now, target 0",
+   "severity": "medium",
+   "impact": "No effect today because both are closed in production. An approval could be asked for with an incomplete risk file",
+   "effort": "S",
+   "dependencies": [
+    "Clinical reviewer for the harm wording (W10)"
+   ],
+   "weaknesses": [
+    "W10"
+   ],
+   "hazards": [
+    "HAZ-007"
+   ],
+   "sources": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-00-005",
+   "audit": "AUD-00",
+   "kind": "weakness",
+   "classification": "hypothesis",
+   "title": "For 56 of 81 open hazards the register does not show whether any work is left: no weakness refers to them",
+   "evidence": [
+    "governance/hazards.json",
+    "governance/weaknesses.json"
+   ],
+   "root_cause": "Links run only from weaknesses to hazards. Many of these hazards may only be waiting for a clinician's estimate.",
+   "improvement": "Give each open hazard a reason: engineering work left, evidence missing, or only a clinical estimate missing",
+   "measure": "Open hazards without a stated reason: 56 now, target 0",
+   "severity": "low",
+   "impact": "Remaining work cannot be planned from the register alone. To be tested area by area in the next audits",
+   "effort": "M",
+   "dependencies": [],
+   "weaknesses": [
+    "W10"
+   ],
+   "hazards": [],
+   "sources": [],
+   "status": "open"
+  }
+ ]
+}
