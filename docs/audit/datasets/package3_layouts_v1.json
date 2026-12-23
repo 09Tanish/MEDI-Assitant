@@ -1,0 +1,1951 @@
+{
+"version": "package3_layouts_v1",
+"author": "AI developer agent; synthetic; not independent",
+"frozen_before": "any change to the reader in audit package 3",
+"documents": [
+{
+"id": "sugar_control_table",
+"layout": "control_table",
+"rows": [
+{
+"name": "Fasting Blood Sugar",
+"value": "118",
+"unit": "mg/dL",
+"range": "70 - 100"
+},
+{
+"name": "HbA1c",
+"value": "6.8",
+"unit": "%",
+"range": "4.0 - 5.6"
+},
+{
+"name": "Serum Creatinine",
+"value": "1.04",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Urea",
+"value": "27",
+"unit": "mg/dL",
+"range": "17 - 43"
+},
+{
+"name": "Sodium",
+"value": "139",
+"unit": "mmol/L",
+"range": "136 - 145"
+}
+]
+},
+{
+"id": "lipid_control_table",
+"layout": "control_table",
+"rows": [
+{
+"name": "Total Cholesterol",
+"value": "231",
+"unit": "mg/dL",
+"range": "0 - 200"
+},
+{
+"name": "Triglycerides",
+"value": "164",
+"unit": "mg/dL",
+"range": "0 - 150"
+},
+{
+"name": "HDL Cholesterol",
+"value": "41",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL Cholesterol",
+"value": "157",
+"unit": "mg/dL",
+"range": "0 - 100"
+},
+{
+"name": "VLDL Cholesterol",
+"value": "33",
+"unit": "mg/dL",
+"range": "10 - 30"
+}
+]
+},
+{
+"id": "mixed_control_table",
+"layout": "control_table",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "11.7",
+"unit": "g/dL",
+"range": "13.0 - 17.0"
+},
+{
+"name": "TSH",
+"value": "7.42",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+},
+{
+"name": "SGPT",
+"value": "63",
+"unit": "U/L",
+"range": "0 - 50"
+},
+{
+"name": "Vitamin B12",
+"value": "164",
+"unit": "pg/mL",
+"range": "211 - 911"
+},
+{
+"name": "Vitamin D Total",
+"value": "17.8",
+"unit": "ng/mL",
+"range": "30 - 100"
+}
+]
+},
+{
+"id": "sugar_control_colon",
+"layout": "control_colon",
+"rows": [
+{
+"name": "Fasting Blood Sugar",
+"value": "118",
+"unit": "mg/dL",
+"range": "70 - 100"
+},
+{
+"name": "HbA1c",
+"value": "6.8",
+"unit": "%",
+"range": "4.0 - 5.6"
+},
+{
+"name": "Serum Creatinine",
+"value": "1.04",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Urea",
+"value": "27",
+"unit": "mg/dL",
+"range": "17 - 43"
+},
+{
+"name": "Sodium",
+"value": "139",
+"unit": "mmol/L",
+"range": "136 - 145"
+}
+]
+},
+{
+"id": "lipid_control_colon",
+"layout": "control_colon",
+"rows": [
+{
+"name": "Total Cholesterol",
+"value": "231",
+"unit": "mg/dL",
+"range": "0 - 200"
+},
+{
+"name": "Triglycerides",
+"value": "164",
+"unit": "mg/dL",
+"range": "0 - 150"
+},
+{
+"name": "HDL Cholesterol",
+"value": "41",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL Cholesterol",
+"value": "157",
+"unit": "mg/dL",
+"range": "0 - 100"
+},
+{
+"name": "VLDL Cholesterol",
+"value": "33",
+"unit": "mg/dL",
+"range": "10 - 30"
+}
+]
+},
+{
+"id": "mixed_control_colon",
+"layout": "control_colon",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "11.7",
+"unit": "g/dL",
+"range": "13.0 - 17.0"
+},
+{
+"name": "TSH",
+"value": "7.42",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+},
+{
+"name": "SGPT",
+"value": "63",
+"unit": "U/L",
+"range": "0 - 50"
+},
+{
+"name": "Vitamin B12",
+"value": "164",
+"unit": "pg/mL",
+"range": "211 - 911"
+},
+{
+"name": "Vitamin D Total",
+"value": "17.8",
+"unit": "ng/mL",
+"range": "30 - 100"
+}
+]
+},
+{
+"id": "sugar_two_results_per_line",
+"layout": "two_results_per_line",
+"rows": [
+{
+"name": "Fasting Blood Sugar",
+"value": "118",
+"unit": "mg/dL",
+"range": "70 - 100"
+},
+{
+"name": "HbA1c",
+"value": "6.8",
+"unit": "%",
+"range": "4.0 - 5.6"
+},
+{
+"name": "Serum Creatinine",
+"value": "1.04",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Urea",
+"value": "27",
+"unit": "mg/dL",
+"range": "17 - 43"
+},
+{
+"name": "Sodium",
+"value": "139",
+"unit": "mmol/L",
+"range": "136 - 145"
+}
+]
+},
+{
+"id": "lipid_two_results_per_line",
+"layout": "two_results_per_line",
+"rows": [
+{
+"name": "Total Cholesterol",
+"value": "231",
+"unit": "mg/dL",
+"range": "0 - 200"
+},
+{
+"name": "Triglycerides",
+"value": "164",
+"unit": "mg/dL",
+"range": "0 - 150"
+},
+{
+"name": "HDL Cholesterol",
+"value": "41",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL Cholesterol",
+"value": "157",
+"unit": "mg/dL",
+"range": "0 - 100"
+},
+{
+"name": "VLDL Cholesterol",
+"value": "33",
+"unit": "mg/dL",
+"range": "10 - 30"
+}
+]
+},
+{
+"id": "mixed_two_results_per_line",
+"layout": "two_results_per_line",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "11.7",
+"unit": "g/dL",
+"range": "13.0 - 17.0"
+},
+{
+"name": "TSH",
+"value": "7.42",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+},
+{
+"name": "SGPT",
+"value": "63",
+"unit": "U/L",
+"range": "0 - 50"
+},
+{
+"name": "Vitamin B12",
+"value": "164",
+"unit": "pg/mL",
+"range": "211 - 911"
+},
+{
+"name": "Vitamin D Total",
+"value": "17.8",
+"unit": "ng/mL",
+"range": "30 - 100"
+}
+]
+},
+{
+"id": "sugar_stacked_card",
+"layout": "stacked_card",
+"rows": [
+{
+"name": "Fasting Blood Sugar",
+"value": "118",
+"unit": "mg/dL",
+"range": "70 - 100"
+},
+{
+"name": "HbA1c",
+"value": "6.8",
+"unit": "%",
+"range": "4.0 - 5.6"
+},
+{
+"name": "Serum Creatinine",
+"value": "1.04",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Urea",
+"value": "27",
+"unit": "mg/dL",
+"range": "17 - 43"
+},
+{
+"name": "Sodium",
+"value": "139",
+"unit": "mmol/L",
+"range": "136 - 145"
+}
+]
+},
+{
+"id": "lipid_stacked_card",
+"layout": "stacked_card",
+"rows": [
+{
+"name": "Total Cholesterol",
+"value": "231",
+"unit": "mg/dL",
+"range": "0 - 200"
+},
+{
+"name": "Triglycerides",
+"value": "164",
+"unit": "mg/dL",
+"range": "0 - 150"
+},
+{
+"name": "HDL Cholesterol",
+"value": "41",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL Cholesterol",
+"value": "157",
+"unit": "mg/dL",
+"range": "0 - 100"
+},
+{
+"name": "VLDL Cholesterol",
+"value": "33",
+"unit": "mg/dL",
+"range": "10 - 30"
+}
+]
+},
+{
+"id": "mixed_stacked_card",
+"layout": "stacked_card",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "11.7",
+"unit": "g/dL",
+"range": "13.0 - 17.0"
+},
+{
+"name": "TSH",
+"value": "7.42",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+},
+{
+"name": "SGPT",
+"value": "63",
+"unit": "U/L",
+"range": "0 - 50"
+},
+{
+"name": "Vitamin B12",
+"value": "164",
+"unit": "pg/mL",
+"range": "211 - 911"
+},
+{
+"name": "Vitamin D Total",
+"value": "17.8",
+"unit": "ng/mL",
+"range": "30 - 100"
+}
+]
+},
+{
+"id": "sugar_sentence",
+"layout": "sentence",
+"rows": [
+{
+"name": "Fasting Blood Sugar",
+"value": "118",
+"unit": "mg/dL",
+"range": "70 - 100"
+},
+{
+"name": "HbA1c",
+"value": "6.8",
+"unit": "%",
+"range": "4.0 - 5.6"
+},
+{
+"name": "Serum Creatinine",
+"value": "1.04",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Urea",
+"value": "27",
+"unit": "mg/dL",
+"range": "17 - 43"
+},
+{
+"name": "Sodium",
+"value": "139",
+"unit": "mmol/L",
+"range": "136 - 145"
+}
+]
+},
+{
+"id": "lipid_sentence",
+"layout": "sentence",
+"rows": [
+{
+"name": "Total Cholesterol",
+"value": "231",
+"unit": "mg/dL",
+"range": "0 - 200"
+},
+{
+"name": "Triglycerides",
+"value": "164",
+"unit": "mg/dL",
+"range": "0 - 150"
+},
+{
+"name": "HDL Cholesterol",
+"value": "41",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL Cholesterol",
+"value": "157",
+"unit": "mg/dL",
+"range": "0 - 100"
+},
+{
+"name": "VLDL Cholesterol",
+"value": "33",
+"unit": "mg/dL",
+"range": "10 - 30"
+}
+]
+},
+{
+"id": "mixed_sentence",
+"layout": "sentence",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "11.7",
+"unit": "g/dL",
+"range": "13.0 - 17.0"
+},
+{
+"name": "TSH",
+"value": "7.42",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+},
+{
+"name": "SGPT",
+"value": "63",
+"unit": "U/L",
+"range": "0 - 50"
+},
+{
+"name": "Vitamin B12",
+"value": "164",
+"unit": "pg/mL",
+"range": "211 - 911"
+},
+{
+"name": "Vitamin D Total",
+"value": "17.8",
+"unit": "ng/mL",
+"range": "30 - 100"
+}
+]
+},
+{
+"id": "sugar_grid_values_below",
+"layout": "grid_values_below",
+"rows": [
+{
+"name": "Fasting Blood Sugar",
+"value": "118",
+"unit": "mg/dL",
+"range": "70 - 100"
+},
+{
+"name": "HbA1c",
+"value": "6.8",
+"unit": "%",
+"range": "4.0 - 5.6"
+},
+{
+"name": "Serum Creatinine",
+"value": "1.04",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Urea",
+"value": "27",
+"unit": "mg/dL",
+"range": "17 - 43"
+},
+{
+"name": "Sodium",
+"value": "139",
+"unit": "mmol/L",
+"range": "136 - 145"
+}
+]
+},
+{
+"id": "lipid_grid_values_below",
+"layout": "grid_values_below",
+"rows": [
+{
+"name": "Total Cholesterol",
+"value": "231",
+"unit": "mg/dL",
+"range": "0 - 200"
+},
+{
+"name": "Triglycerides",
+"value": "164",
+"unit": "mg/dL",
+"range": "0 - 150"
+},
+{
+"name": "HDL Cholesterol",
+"value": "41",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL Cholesterol",
+"value": "157",
+"unit": "mg/dL",
+"range": "0 - 100"
+},
+{
+"name": "VLDL Cholesterol",
+"value": "33",
+"unit": "mg/dL",
+"range": "10 - 30"
+}
+]
+},
+{
+"id": "mixed_grid_values_below",
+"layout": "grid_values_below",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "11.7",
+"unit": "g/dL",
+"range": "13.0 - 17.0"
+},
+{
+"name": "TSH",
+"value": "7.42",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+},
+{
+"name": "SGPT",
+"value": "63",
+"unit": "U/L",
+"range": "0 - 50"
+},
+{
+"name": "Vitamin B12",
+"value": "164",
+"unit": "pg/mL",
+"range": "211 - 911"
+},
+{
+"name": "Vitamin D Total",
+"value": "17.8",
+"unit": "ng/mL",
+"range": "30 - 100"
+}
+]
+},
+{
+"id": "sugar_previous_results",
+"layout": "previous_results",
+"rows": [
+{
+"name": "Fasting Blood Sugar",
+"value": "118",
+"unit": "mg/dL",
+"range": "70 - 100"
+},
+{
+"name": "HbA1c",
+"value": "6.8",
+"unit": "%",
+"range": "4.0 - 5.6"
+},
+{
+"name": "Serum Creatinine",
+"value": "1.04",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Urea",
+"value": "27",
+"unit": "mg/dL",
+"range": "17 - 43"
+},
+{
+"name": "Sodium",
+"value": "139",
+"unit": "mmol/L",
+"range": "136 - 145"
+}
+]
+},
+{
+"id": "lipid_previous_results",
+"layout": "previous_results",
+"rows": [
+{
+"name": "Total Cholesterol",
+"value": "231",
+"unit": "mg/dL",
+"range": "0 - 200"
+},
+{
+"name": "Triglycerides",
+"value": "164",
+"unit": "mg/dL",
+"range": "0 - 150"
+},
+{
+"name": "HDL Cholesterol",
+"value": "41",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL Cholesterol",
+"value": "157",
+"unit": "mg/dL",
+"range": "0 - 100"
+},
+{
+"name": "VLDL Cholesterol",
+"value": "33",
+"unit": "mg/dL",
+"range": "10 - 30"
+}
+]
+},
+{
+"id": "mixed_previous_results",
+"layout": "previous_results",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "11.7",
+"unit": "g/dL",
+"range": "13.0 - 17.0"
+},
+{
+"name": "TSH",
+"value": "7.42",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+},
+{
+"name": "SGPT",
+"value": "63",
+"unit": "U/L",
+"range": "0 - 50"
+},
+{
+"name": "Vitamin B12",
+"value": "164",
+"unit": "pg/mL",
+"range": "211 - 911"
+},
+{
+"name": "Vitamin D Total",
+"value": "17.8",
+"unit": "ng/mL",
+"range": "30 - 100"
+}
+]
+},
+{
+"id": "sugar_value_before_name",
+"layout": "value_before_name",
+"rows": [
+{
+"name": "Fasting Blood Sugar",
+"value": "118",
+"unit": "mg/dL",
+"range": "70 - 100"
+},
+{
+"name": "HbA1c",
+"value": "6.8",
+"unit": "%",
+"range": "4.0 - 5.6"
+},
+{
+"name": "Serum Creatinine",
+"value": "1.04",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Urea",
+"value": "27",
+"unit": "mg/dL",
+"range": "17 - 43"
+},
+{
+"name": "Sodium",
+"value": "139",
+"unit": "mmol/L",
+"range": "136 - 145"
+}
+]
+},
+{
+"id": "lipid_value_before_name",
+"layout": "value_before_name",
+"rows": [
+{
+"name": "Total Cholesterol",
+"value": "231",
+"unit": "mg/dL",
+"range": "0 - 200"
+},
+{
+"name": "Triglycerides",
+"value": "164",
+"unit": "mg/dL",
+"range": "0 - 150"
+},
+{
+"name": "HDL Cholesterol",
+"value": "41",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL Cholesterol",
+"value": "157",
+"unit": "mg/dL",
+"range": "0 - 100"
+},
+{
+"name": "VLDL Cholesterol",
+"value": "33",
+"unit": "mg/dL",
+"range": "10 - 30"
+}
+]
+},
+{
+"id": "mixed_value_before_name",
+"layout": "value_before_name",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "11.7",
+"unit": "g/dL",
+"range": "13.0 - 17.0"
+},
+{
+"name": "TSH",
+"value": "7.42",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+},
+{
+"name": "SGPT",
+"value": "63",
+"unit": "U/L",
+"range": "0 - 50"
+},
+{
+"name": "Vitamin B12",
+"value": "164",
+"unit": "pg/mL",
+"range": "211 - 911"
+},
+{
+"name": "Vitamin D Total",
+"value": "17.8",
+"unit": "ng/mL",
+"range": "30 - 100"
+}
+]
+},
+{
+"id": "sugar_unusual_headers",
+"layout": "unusual_headers",
+"rows": [
+{
+"name": "Fasting Blood Sugar",
+"value": "118",
+"unit": "mg/dL",
+"range": "70 - 100"
+},
+{
+"name": "HbA1c",
+"value": "6.8",
+"unit": "%",
+"range": "4.0 - 5.6"
+},
+{
+"name": "Serum Creatinine",
+"value": "1.04",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Urea",
+"value": "27",
+"unit": "mg/dL",
+"range": "17 - 43"
+},
+{
+"name": "Sodium",
+"value": "139",
+"unit": "mmol/L",
+"range": "136 - 145"
+}
+]
+},
+{
+"id": "lipid_unusual_headers",
+"layout": "unusual_headers",
+"rows": [
+{
+"name": "Total Cholesterol",
+"value": "231",
+"unit": "mg/dL",
+"range": "0 - 200"
+},
+{
+"name": "Triglycerides",
+"value": "164",
+"unit": "mg/dL",
+"range": "0 - 150"
+},
+{
+"name": "HDL Cholesterol",
+"value": "41",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL Cholesterol",
+"value": "157",
+"unit": "mg/dL",
+"range": "0 - 100"
+},
+{
+"name": "VLDL Cholesterol",
+"value": "33",
+"unit": "mg/dL",
+"range": "10 - 30"
+}
+]
+},
+{
+"id": "mixed_unusual_headers",
+"layout": "unusual_headers",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "11.7",
+"unit": "g/dL",
+"range": "13.0 - 17.0"
+},
+{
+"name": "TSH",
+"value": "7.42",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+},
+{
+"name": "SGPT",
+"value": "63",
+"unit": "U/L",
+"range": "0 - 50"
+},
+{
+"name": "Vitamin B12",
+"value": "164",
+"unit": "pg/mL",
+"range": "211 - 911"
+},
+{
+"name": "Vitamin D Total",
+"value": "17.8",
+"unit": "ng/mL",
+"range": "30 - 100"
+}
+]
+},
+{
+"id": "sugar_unit_in_name",
+"layout": "unit_in_name",
+"rows": [
+{
+"name": "Fasting Blood Sugar",
+"value": "118",
+"unit": "mg/dL",
+"range": "70 - 100"
+},
+{
+"name": "HbA1c",
+"value": "6.8",
+"unit": "%",
+"range": "4.0 - 5.6"
+},
+{
+"name": "Serum Creatinine",
+"value": "1.04",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Urea",
+"value": "27",
+"unit": "mg/dL",
+"range": "17 - 43"
+},
+{
+"name": "Sodium",
+"value": "139",
+"unit": "mmol/L",
+"range": "136 - 145"
+}
+]
+},
+{
+"id": "lipid_unit_in_name",
+"layout": "unit_in_name",
+"rows": [
+{
+"name": "Total Cholesterol",
+"value": "231",
+"unit": "mg/dL",
+"range": "0 - 200"
+},
+{
+"name": "Triglycerides",
+"value": "164",
+"unit": "mg/dL",
+"range": "0 - 150"
+},
+{
+"name": "HDL Cholesterol",
+"value": "41",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL Cholesterol",
+"value": "157",
+"unit": "mg/dL",
+"range": "0 - 100"
+},
+{
+"name": "VLDL Cholesterol",
+"value": "33",
+"unit": "mg/dL",
+"range": "10 - 30"
+}
+]
+},
+{
+"id": "mixed_unit_in_name",
+"layout": "unit_in_name",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "11.7",
+"unit": "g/dL",
+"range": "13.0 - 17.0"
+},
+{
+"name": "TSH",
+"value": "7.42",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+},
+{
+"name": "SGPT",
+"value": "63",
+"unit": "U/L",
+"range": "0 - 50"
+},
+{
+"name": "Vitamin B12",
+"value": "164",
+"unit": "pg/mL",
+"range": "211 - 911"
+},
+{
+"name": "Vitamin D Total",
+"value": "17.8",
+"unit": "ng/mL",
+"range": "30 - 100"
+}
+]
+},
+{
+"id": "sugar_range_bar",
+"layout": "range_bar",
+"rows": [
+{
+"name": "Fasting Blood Sugar",
+"value": "118",
+"unit": "mg/dL",
+"range": "70 - 100"
+},
+{
+"name": "HbA1c",
+"value": "6.8",
+"unit": "%",
+"range": "4.0 - 5.6"
+},
+{
+"name": "Serum Creatinine",
+"value": "1.04",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Urea",
+"value": "27",
+"unit": "mg/dL",
+"range": "17 - 43"
+},
+{
+"name": "Sodium",
+"value": "139",
+"unit": "mmol/L",
+"range": "136 - 145"
+}
+]
+},
+{
+"id": "lipid_range_bar",
+"layout": "range_bar",
+"rows": [
+{
+"name": "Total Cholesterol",
+"value": "231",
+"unit": "mg/dL",
+"range": "0 - 200"
+},
+{
+"name": "Triglycerides",
+"value": "164",
+"unit": "mg/dL",
+"range": "0 - 150"
+},
+{
+"name": "HDL Cholesterol",
+"value": "41",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL Cholesterol",
+"value": "157",
+"unit": "mg/dL",
+"range": "0 - 100"
+},
+{
+"name": "VLDL Cholesterol",
+"value": "33",
+"unit": "mg/dL",
+"range": "10 - 30"
+}
+]
+},
+{
+"id": "mixed_range_bar",
+"layout": "range_bar",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "11.7",
+"unit": "g/dL",
+"range": "13.0 - 17.0"
+},
+{
+"name": "TSH",
+"value": "7.42",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+},
+{
+"name": "SGPT",
+"value": "63",
+"unit": "U/L",
+"range": "0 - 50"
+},
+{
+"name": "Vitamin B12",
+"value": "164",
+"unit": "pg/mL",
+"range": "211 - 911"
+},
+{
+"name": "Vitamin D Total",
+"value": "17.8",
+"unit": "ng/mL",
+"range": "30 - 100"
+}
+]
+},
+{
+"id": "sugar_centred_name",
+"layout": "centred_name",
+"rows": [
+{
+"name": "Fasting Blood Sugar",
+"value": "118",
+"unit": "mg/dL",
+"range": "70 - 100"
+},
+{
+"name": "HbA1c",
+"value": "6.8",
+"unit": "%",
+"range": "4.0 - 5.6"
+},
+{
+"name": "Serum Creatinine",
+"value": "1.04",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Urea",
+"value": "27",
+"unit": "mg/dL",
+"range": "17 - 43"
+},
+{
+"name": "Sodium",
+"value": "139",
+"unit": "mmol/L",
+"range": "136 - 145"
+}
+]
+},
+{
+"id": "lipid_centred_name",
+"layout": "centred_name",
+"rows": [
+{
+"name": "Total Cholesterol",
+"value": "231",
+"unit": "mg/dL",
+"range": "0 - 200"
+},
+{
+"name": "Triglycerides",
+"value": "164",
+"unit": "mg/dL",
+"range": "0 - 150"
+},
+{
+"name": "HDL Cholesterol",
+"value": "41",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL Cholesterol",
+"value": "157",
+"unit": "mg/dL",
+"range": "0 - 100"
+},
+{
+"name": "VLDL Cholesterol",
+"value": "33",
+"unit": "mg/dL",
+"range": "10 - 30"
+}
+]
+},
+{
+"id": "mixed_centred_name",
+"layout": "centred_name",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "11.7",
+"unit": "g/dL",
+"range": "13.0 - 17.0"
+},
+{
+"name": "TSH",
+"value": "7.42",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+},
+{
+"name": "SGPT",
+"value": "63",
+"unit": "U/L",
+"range": "0 - 50"
+},
+{
+"name": "Vitamin B12",
+"value": "164",
+"unit": "pg/mL",
+"range": "211 - 911"
+},
+{
+"name": "Vitamin D Total",
+"value": "17.8",
+"unit": "ng/mL",
+"range": "30 - 100"
+}
+]
+},
+{
+"id": "sugar_semicolon_list",
+"layout": "semicolon_list",
+"rows": [
+{
+"name": "Fasting Blood Sugar",
+"value": "118",
+"unit": "mg/dL",
+"range": "70 - 100"
+},
+{
+"name": "HbA1c",
+"value": "6.8",
+"unit": "%",
+"range": "4.0 - 5.6"
+},
+{
+"name": "Serum Creatinine",
+"value": "1.04",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Urea",
+"value": "27",
+"unit": "mg/dL",
+"range": "17 - 43"
+},
+{
+"name": "Sodium",
+"value": "139",
+"unit": "mmol/L",
+"range": "136 - 145"
+}
+]
+},
+{
+"id": "lipid_semicolon_list",
+"layout": "semicolon_list",
+"rows": [
+{
+"name": "Total Cholesterol",
+"value": "231",
+"unit": "mg/dL",
+"range": "0 - 200"
+},
+{
+"name": "Triglycerides",
+"value": "164",
+"unit": "mg/dL",
+"range": "0 - 150"
+},
+{
+"name": "HDL Cholesterol",
+"value": "41",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL Cholesterol",
+"value": "157",
+"unit": "mg/dL",
+"range": "0 - 100"
+},
+{
+"name": "VLDL Cholesterol",
+"value": "33",
+"unit": "mg/dL",
+"range": "10 - 30"
+}
+]
+},
+{
+"id": "mixed_semicolon_list",
+"layout": "semicolon_list",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "11.7",
+"unit": "g/dL",
+"range": "13.0 - 17.0"
+},
+{
+"name": "TSH",
+"value": "7.42",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+},
+{
+"name": "SGPT",
+"value": "63",
+"unit": "U/L",
+"range": "0 - 50"
+},
+{
+"name": "Vitamin B12",
+"value": "164",
+"unit": "pg/mL",
+"range": "211 - 911"
+},
+{
+"name": "Vitamin D Total",
+"value": "17.8",
+"unit": "ng/mL",
+"range": "30 - 100"
+}
+]
+},
+{
+"id": "sugar_plus_minus_interval",
+"layout": "plus_minus_interval",
+"rows": [
+{
+"name": "Fasting Blood Sugar",
+"value": "118",
+"unit": "mg/dL",
+"range": "70 - 100"
+},
+{
+"name": "HbA1c",
+"value": "6.8",
+"unit": "%",
+"range": "4.0 - 5.6"
+},
+{
+"name": "Serum Creatinine",
+"value": "1.04",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Urea",
+"value": "27",
+"unit": "mg/dL",
+"range": "17 - 43"
+},
+{
+"name": "Sodium",
+"value": "139",
+"unit": "mmol/L",
+"range": "136 - 145"
+}
+]
+},
+{
+"id": "lipid_plus_minus_interval",
+"layout": "plus_minus_interval",
+"rows": [
+{
+"name": "Total Cholesterol",
+"value": "231",
+"unit": "mg/dL",
+"range": "0 - 200"
+},
+{
+"name": "Triglycerides",
+"value": "164",
+"unit": "mg/dL",
+"range": "0 - 150"
+},
+{
+"name": "HDL Cholesterol",
+"value": "41",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL Cholesterol",
+"value": "157",
+"unit": "mg/dL",
+"range": "0 - 100"
+},
+{
+"name": "VLDL Cholesterol",
+"value": "33",
+"unit": "mg/dL",
+"range": "10 - 30"
+}
+]
+},
+{
+"id": "mixed_plus_minus_interval",
+"layout": "plus_minus_interval",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "11.7",
+"unit": "g/dL",
+"range": "13.0 - 17.0"
+},
+{
+"name": "TSH",
+"value": "7.42",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+},
+{
+"name": "SGPT",
+"value": "63",
+"unit": "U/L",
+"range": "0 - 50"
+},
+{
+"name": "Vitamin B12",
+"value": "164",
+"unit": "pg/mL",
+"range": "211 - 911"
+},
+{
+"name": "Vitamin D Total",
+"value": "17.8",
+"unit": "ng/mL",
+"range": "30 - 100"
+}
+]
+},
+{
+"id": "sugar_table_as_picture",
+"layout": "table_as_picture",
+"rows": [
+{
+"name": "Fasting Blood Sugar",
+"value": "118",
+"unit": "mg/dL",
+"range": "70 - 100"
+},
+{
+"name": "HbA1c",
+"value": "6.8",
+"unit": "%",
+"range": "4.0 - 5.6"
+},
+{
+"name": "Serum Creatinine",
+"value": "1.04",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Urea",
+"value": "27",
+"unit": "mg/dL",
+"range": "17 - 43"
+},
+{
+"name": "Sodium",
+"value": "139",
+"unit": "mmol/L",
+"range": "136 - 145"
+}
+]
+},
+{
+"id": "lipid_table_as_picture",
+"layout": "table_as_picture",
+"rows": [
+{
+"name": "Total Cholesterol",
+"value": "231",
+"unit": "mg/dL",
+"range": "0 - 200"
+},
+{
+"name": "Triglycerides",
+"value": "164",
+"unit": "mg/dL",
+"range": "0 - 150"
+},
+{
+"name": "HDL Cholesterol",
+"value": "41",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL Cholesterol",
+"value": "157",
+"unit": "mg/dL",
+"range": "0 - 100"
+},
+{
+"name": "VLDL Cholesterol",
+"value": "33",
+"unit": "mg/dL",
+"range": "10 - 30"
+}
+]
+},
+{
+"id": "mixed_table_as_picture",
+"layout": "table_as_picture",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "11.7",
+"unit": "g/dL",
+"range": "13.0 - 17.0"
+},
+{
+"name": "TSH",
+"value": "7.42",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+},
+{
+"name": "SGPT",
+"value": "63",
+"unit": "U/L",
+"range": "0 - 50"
+},
+{
+"name": "Vitamin B12",
+"value": "164",
+"unit": "pg/mL",
+"range": "211 - 911"
+},
+{
+"name": "Vitamin D Total",
+"value": "17.8",
+"unit": "ng/mL",
+"range": "30 - 100"
+}
+]
+},
+{
+"id": "sugar_scan_two_results_per_line",
+"layout": "scan_two_results_per_line",
+"rows": [
+{
+"name": "Fasting Blood Sugar",
+"value": "118",
+"unit": "mg/dL",
+"range": "70 - 100"
+},
+{
+"name": "HbA1c",
+"value": "6.8",
+"unit": "%",
+"range": "4.0 - 5.6"
+},
+{
+"name": "Serum Creatinine",
+"value": "1.04",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Urea",
+"value": "27",
+"unit": "mg/dL",
+"range": "17 - 43"
+},
+{
+"name": "Sodium",
+"value": "139",
+"unit": "mmol/L",
+"range": "136 - 145"
+}
+]
+},
+{
+"id": "lipid_scan_two_results_per_line",
+"layout": "scan_two_results_per_line",
+"rows": [
+{
+"name": "Total Cholesterol",
+"value": "231",
+"unit": "mg/dL",
+"range": "0 - 200"
+},
+{
+"name": "Triglycerides",
+"value": "164",
+"unit": "mg/dL",
+"range": "0 - 150"
+},
+{
+"name": "HDL Cholesterol",
+"value": "41",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL Cholesterol",
+"value": "157",
+"unit": "mg/dL",
+"range": "0 - 100"
+},
+{
+"name": "VLDL Cholesterol",
+"value": "33",
+"unit": "mg/dL",
+"range": "10 - 30"
+}
+]
+},
+{
+"id": "mixed_scan_two_results_per_line",
+"layout": "scan_two_results_per_line",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "11.7",
+"unit": "g/dL",
+"range": "13.0 - 17.0"
+},
+{
+"name": "TSH",
+"value": "7.42",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+},
+{
+"name": "SGPT",
+"value": "63",
+"unit": "U/L",
+"range": "0 - 50"
+},
+{
+"name": "Vitamin B12",
+"value": "164",
+"unit": "pg/mL",
+"range": "211 - 911"
+},
+{
+"name": "Vitamin D Total",
+"value": "17.8",
+"unit": "ng/mL",
+"range": "30 - 100"
+}
+]
+},
+{
+"id": "sugar_scan_stacked_card",
+"layout": "scan_stacked_card",
+"rows": [
+{
+"name": "Fasting Blood Sugar",
+"value": "118",
+"unit": "mg/dL",
+"range": "70 - 100"
+},
+{
+"name": "HbA1c",
+"value": "6.8",
+"unit": "%",
+"range": "4.0 - 5.6"
+},
+{
+"name": "Serum Creatinine",
+"value": "1.04",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Urea",
+"value": "27",
+"unit": "mg/dL",
+"range": "17 - 43"
+},
+{
+"name": "Sodium",
+"value": "139",
+"unit": "mmol/L",
+"range": "136 - 145"
+}
+]
+},
+{
+"id": "lipid_scan_stacked_card",
+"layout": "scan_stacked_card",
+"rows": [
+{
+"name": "Total Cholesterol",
+"value": "231",
+"unit": "mg/dL",
+"range": "0 - 200"
+},
+{
+"name": "Triglycerides",
+"value": "164",
+"unit": "mg/dL",
+"range": "0 - 150"
+},
+{
+"name": "HDL Cholesterol",
+"value": "41",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL Cholesterol",
+"value": "157",
+"unit": "mg/dL",
+"range": "0 - 100"
+},
+{
+"name": "VLDL Cholesterol",
+"value": "33",
+"unit": "mg/dL",
+"range": "10 - 30"
+}
+]
+},
+{
+"id": "mixed_scan_stacked_card",
+"layout": "scan_stacked_card",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "11.7",
+"unit": "g/dL",
+"range": "13.0 - 17.0"
+},
+{
+"name": "TSH",
+"value": "7.42",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+},
+{
+"name": "SGPT",
+"value": "63",
+"unit": "U/L",
+"range": "0 - 50"
+},
+{
+"name": "Vitamin B12",
+"value": "164",
+"unit": "pg/mL",
+"range": "211 - 911"
+},
+{
+"name": "Vitamin D Total",
+"value": "17.8",
+"unit": "ng/mL",
+"range": "30 - 100"
+}
+]
+},
+{
+"id": "sugar_scan_control_table",
+"layout": "scan_control_table",
+"rows": [
+{
+"name": "Fasting Blood Sugar",
+"value": "118",
+"unit": "mg/dL",
+"range": "70 - 100"
+},
+{
+"name": "HbA1c",
+"value": "6.8",
+"unit": "%",
+"range": "4.0 - 5.6"
+},
+{
+"name": "Serum Creatinine",
+"value": "1.04",
+"unit": "mg/dL",
+"range": "0.70 - 1.30"
+},
+{
+"name": "Urea",
+"value": "27",
+"unit": "mg/dL",
+"range": "17 - 43"
+},
+{
+"name": "Sodium",
+"value": "139",
+"unit": "mmol/L",
+"range": "136 - 145"
+}
+]
+},
+{
+"id": "lipid_scan_control_table",
+"layout": "scan_control_table",
+"rows": [
+{
+"name": "Total Cholesterol",
+"value": "231",
+"unit": "mg/dL",
+"range": "0 - 200"
+},
+{
+"name": "Triglycerides",
+"value": "164",
+"unit": "mg/dL",
+"range": "0 - 150"
+},
+{
+"name": "HDL Cholesterol",
+"value": "41",
+"unit": "mg/dL",
+"range": "40 - 60"
+},
+{
+"name": "LDL Cholesterol",
+"value": "157",
+"unit": "mg/dL",
+"range": "0 - 100"
+},
+{
+"name": "VLDL Cholesterol",
+"value": "33",
+"unit": "mg/dL",
+"range": "10 - 30"
+}
+]
+},
+{
+"id": "mixed_scan_control_table",
+"layout": "scan_control_table",
+"rows": [
+{
+"name": "Haemoglobin",
+"value": "11.7",
+"unit": "g/dL",
+"range": "13.0 - 17.0"
+},
+{
+"name": "TSH",
+"value": "7.42",
+"unit": "uIU/mL",
+"range": "0.40 - 4.20"
+},
+{
+"name": "SGPT",
+"value": "63",
+"unit": "U/L",
+"range": "0 - 50"
+},
+{
+"name": "Vitamin B12",
+"value": "164",
+"unit": "pg/mL",
+"range": "211 - 911"
+},
+{
+"name": "Vitamin D Total",
+"value": "17.8",
+"unit": "ng/mL",
+"range": "30 - 100"
+}
+]
+}
+]
+}

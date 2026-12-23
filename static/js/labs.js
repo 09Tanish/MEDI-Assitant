@@ -161,6 +161,7 @@
     ["sampleDate", "labName"].forEach((f) => { $(f).disabled = !editable; });
     $("reportWarnings").replaceChildren(...(report.warnings || []).map((w) =>
       el("li", { text: w.message + (w.blocking ? " (required)" : "") })));
+    showUnread(report, editable);
     const body = $("obsBody");
     body.replaceChildren();
     obsData.observations.forEach((o) => body.appendChild(obsRow(o, editable)));
@@ -168,6 +169,60 @@
     if (report.status === "confirmed") await loadCards(id);
     else show("explainCard", false);
   }
+
+  // Lines the reader did not use (AUD-03-001). Nothing is proposed: the person types what the report shows.
+  let addingFrom = null;
+  function chooseLine(line) {
+    addingFrom = line;
+    $("addResultForm").reset();
+    $("addResultLine").textContent = line ? "From page " + line.page + ": " + line.text : "Type a result exactly as the report shows it.";
+    if (line) $("addName").focus();
+  }
+  function showUnread(report, editable) {
+    const u = report.unread_lines;
+    show("unreadBox", !!u && (editable || u.total > 0));
+    if (!u) return;
+    $("unreadText").textContent = !u.checked ? "This report was read before missed lines were checked for. Compare it with the original yourself."
+      : u.open ? u.open + " line(s) were not read. Compare each with your report before you confirm."
+        : u.total ? "All lines that were not read have been checked."
+          : "No unread line was found. A line the reader could not see at all is not listed, so compare the number of results with your report.";
+    $("unreadList").replaceChildren(...u.lines.map((l) => {
+      const li = el("li", { class: "mb-1", text: "p." + l.page + ": " + l.text + " " });
+      if (l.decision || !editable) {
+        li.appendChild(el("strong", { text: l.decision === "added" ? "(result added)" : l.decision ? "(not a result)" : "(not checked)" }));
+        return li;
+      }
+      const add = el("button", { type: "button", class: "btn btn-sm btn-outline-primary me-1", text: "Add this result" });
+      add.addEventListener("click", () => chooseLine(l));
+      const no = el("button", { type: "button", class: "btn btn-sm btn-outline-secondary", text: "Not a result" });
+      no.addEventListener("click", () => settleLines({ line_ids: [l.id] }));
+      li.append(add, no);
+      return li;
+    }));
+    $("unreadAll").classList.toggle("d-none", !(editable && u.open > 1));
+    $("addResultForm").classList.toggle("d-none", !editable);
+    chooseLine(null);
+  }
+  async function settleLines(body) {
+    try {
+      await call("POST", "/labs/reports/" + current + "/unread-lines", body);
+      openReport(current);
+    } catch (e) { alertMsg(e.message); }
+  }
+  $("unreadAll").addEventListener("click", () => {
+    if (window.confirm("Did you compare all these lines with your report, and is none of them a result?")) settleLines({ all: true });
+  });
+  $("addResultForm").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const body = { printed_name: $("addName").value, value: $("addValue").value, unit: $("addUnit").value || null,
+      reference_range: $("addRange").value || null };
+    if (addingFrom) body.line_id = addingFrom.id;
+    try {
+      await call("POST", "/labs/reports/" + current + "/observations", body);
+      alertMsg("Result added and marked as typed by you.", "success");
+      openReport(current);
+    } catch (e) { alertMsg(e.message); }
+  });
 
   function obsRow(o, editable) {
     const eff = o.effective;
@@ -200,7 +255,7 @@
     });
     const tr = el("tr", { class: o.status === "rejected" ? "rejected" : (o.blocking_warnings.length ? "blocking" : "") }, [
       el("td", {}, [include]),
-      el("td", { class: "raw-cell", text: "p." + o.source_page + ": " + o.raw.source_text }),
+      el("td", { class: "raw-cell", text: "p." + o.source_page + ": " + (o.raw.source === "user_entered" ? o.raw.printed_name + " (typed by you)" : o.raw.source_text) }),
       el("td", {}, [testSel]), el("td", {}, [value]), el("td", {}, [unit]), el("td", {}, [range]),
       el("td", { text: eff.printed_flag || "" }),
       el("td", {}, [warnList(o.warnings)]),

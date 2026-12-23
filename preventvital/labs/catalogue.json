@@ -1,9 +1,10 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "review": {
     "status": "PENDING_REVIEW",
     "loinc": "LOINC codes were entered from the author's knowledge of the LOINC table and have NOT yet been checked against an official LOINC release. A terminology reviewer must verify each code (https://loinc.org) and record the release version before production use.",
-    "conversions": "Unit conversion factors are derived from molar masses / published equivalences (noted per entry). A clinical biochemist must verify them before converted values are shown to users or used by any engine.",
+    "names": "Names are matched by exact alias, by OCR variant, by a complete cover of the printed words (word_groups and the per-test words/also lists below), and last by close spelling. The word lists are engineering work and need review by a laboratory professional.",
+    "conversions": "No factor is stored in this file (audit package 3, AUD-04-006). 'molar_mass' and 'equation' are read from preventvital/dataquality/analyte_conversions.json and 'unit_registry' from preventvital/dataquality/unit_registry.json, the only places a number is kept. A clinical biochemist must verify them before converted values are shown to users or used by any engine.",
     "thresholds": "This catalogue contains NO reference ranges, clinical bands or critical values. Interpretation is out of scope until clinically approved rules exist."
   },
   "units": {
@@ -30,19 +31,26 @@
     "10^6/µL": ["10^6/ul", "x10^6/ul", "10*6/ul", "x10*6/ul", "mill/ul", "million/ul", "10^6/cumm"],
     "/cumm": ["/cumm", "cells/cumm", "/ul", "cells/ul"]
   },
+  "word_groups": {
+    "general": ["test", "tests", "level", "levels", "estimation", "quantitative", "quantitation", "concentration", "conc", "assay", "value", "measurement", "determination", "investigation", "by", "method", "and", "or", "in", "of", "the", "with", "without", "automated", "analyser", "analyzer", "point", "care", "poc", "poct"],
+    "methods": ["hplc", "clia", "eclia", "ecl", "cmia", "elisa", "elfa", "fia", "ria", "ifcc", "ngsp", "dcct", "uv", "kinetic", "kinetics", "rate", "enzymatic", "enzymic", "colorimetric", "colourimetric", "photometric", "photometry", "spectrophotometry", "nephelometry", "turbidimetry", "turbidimetric", "immunoturbidimetry", "immunoturbidimetric", "immunoassay", "chemiluminescence", "chemiluminescent", "electrochemiluminescence", "lcms", "lc", "ms", "tandem", "mass", "spectrometry", "hexokinase", "god", "pod", "pap", "gpo", "chod", "cho", "trinder", "jaffe", "jaffes", "modified", "compensated", "idms", "traceable", "p5p", "pyridoxal", "phosphate", "cyanmeth", "cyanmethemoglobin", "sls", "slsh"],
+    "serum": ["serum", "sr", "s", "plasma", "blood", "venous", "sst"],
+    "whole_blood": ["blood", "whole", "edta", "wb", "venous"]
+  },
   "tests": [
     {
       "id": "hba1c",
       "name": "HbA1c (glycated haemoglobin)",
       "aliases": ["HbA1c", "Hb A1c", "HbA1C", "A1C", "Glycated Hemoglobin", "Glycated Haemoglobin",
                   "Glycosylated Hemoglobin", "Glycosylated Haemoglobin", "Hemoglobin A1c", "Haemoglobin A1c",
-                  "Glycated Hb", "Glycosylated Hb"],
+                  "Glycated Hb", "Glycosylated Hb", "HbA1c Glycated"],
+      "word_groups": ["general", "methods", "whole_blood"], "words": [], "also": ["Hb", "GHb", "Glycohemoglobin", "Glyco Hemoglobin", "Glyco Hb", "Glycated", "Glycosylated", "Glycosylated Hb"],
       "loinc": "4548-4",
       "loinc_display": "Hemoglobin A1c/Hemoglobin.total in Blood",
       "canonical_unit": "%",
       "units": {
         "%": {"factor": 1},
-        "mmol/mol": {"factor": 0.09148, "offset": 2.152, "basis": "IFCC-NGSP master equation: NGSP% = 0.09148 x IFCC + 2.152"}
+        "mmol/mol": {"from": "equation"}
       }
     },
     {
@@ -50,25 +58,27 @@
       "name": "Fasting plasma glucose",
       "aliases": ["Fasting Glucose", "Fasting Blood Glucose", "Fasting Blood Sugar", "Fasting Plasma Glucose",
                   "Glucose Fasting", "Glucose, Fasting", "Glucose (Fasting)", "Blood Sugar Fasting", "Blood Glucose Fasting",
-                  "Plasma Glucose Fasting", "FBS", "FBG", "FPG"],
+                  "Plasma Glucose Fasting", "FBS", "FBG", "FPG", "Fasting Sugar", "Plasma Sugar Fasting", "BSF", {"alias": "Glucose F", "confidence": 0.85, "note": "'F' after a glucose name usually means fasting; confirm on the report."}, {"alias": "Blood Sugar F", "confidence": 0.85, "note": "'F' after a glucose name usually means fasting; confirm on the report."}],
+      "word_groups": ["general", "methods", "serum"], "words": ["fluoride", "naf"], "also": ["Fasting", "F"],
       "loinc": "1558-6",
       "loinc_display": "Fasting glucose [Mass/volume] in Serum or Plasma",
       "canonical_unit": "mg/dL",
       "units": {
         "mg/dL": {"factor": 1},
-        "mmol/L": {"factor": 18.016, "basis": "glucose molar mass 180.16 g/mol"}
+        "mmol/L": {"from": "molar_mass"}
       }
     },
     {
       "id": "cholesterol_total",
       "name": "Total cholesterol",
       "aliases": ["Total Cholesterol", "Cholesterol Total", "Cholesterol, Total", "Serum Cholesterol", "Cholesterol"],
+      "word_groups": ["general", "methods", "serum"], "words": ["total"], "also": ["TC"],
       "loinc": "2093-3",
       "loinc_display": "Cholesterol [Mass/volume] in Serum or Plasma",
       "canonical_unit": "mg/dL",
       "units": {
         "mg/dL": {"factor": 1},
-        "mmol/L": {"factor": 38.67, "basis": "cholesterol molar mass 386.65 g/mol"}
+        "mmol/L": {"from": "molar_mass"}
       }
     },
     {
@@ -77,12 +87,13 @@
       "aliases": ["LDL Cholesterol", "LDL-Cholesterol", "LDL-C", "LDL", "Low Density Lipoprotein",
                   "Low Density Lipoprotein Cholesterol", "Cholesterol LDL", "LDL Cholesterol Direct",
                   "LDL Cholesterol (Calculated)", "Direct LDL"],
+      "word_groups": ["general", "methods", "serum"], "words": ["direct", "calculated", "calc", "homogeneous", "beta", "quantification", "friedewald", "martin", "hopkins", "sampson"],
       "loinc": null,
       "loinc_note": "LOINC depends on the method: direct assay (18262-6) or calculated (13457-7) in LOINC 2.83; 2089-1 carries no method. Left unmapped until the method is captured and a reviewer decides.",
       "canonical_unit": "mg/dL",
       "units": {
         "mg/dL": {"factor": 1},
-        "mmol/L": {"factor": 38.67, "basis": "cholesterol molar mass 386.65 g/mol"}
+        "mmol/L": {"from": "molar_mass"}
       }
     },
     {
@@ -90,36 +101,39 @@
       "name": "HDL cholesterol",
       "aliases": ["HDL Cholesterol", "HDL-Cholesterol", "HDL-C", "HDL", "High Density Lipoprotein",
                   "High Density Lipoprotein Cholesterol", "Cholesterol HDL", "HDL Cholesterol Direct"],
+      "word_groups": ["general", "methods", "serum"], "words": ["direct", "homogeneous"],
       "loinc": "2085-9",
       "loinc_display": "Cholesterol in HDL [Mass/volume] in Serum or Plasma",
       "canonical_unit": "mg/dL",
       "units": {
         "mg/dL": {"factor": 1},
-        "mmol/L": {"factor": 38.67, "basis": "cholesterol molar mass 386.65 g/mol"}
+        "mmol/L": {"from": "molar_mass"}
       }
     },
     {
       "id": "triglycerides",
       "name": "Triglycerides",
-      "aliases": ["Triglycerides", "Triglyceride", "Serum Triglycerides", "TG", "TGL"],
+      "aliases": ["Triglycerides", "Triglyceride", "Serum Triglycerides", "TG", "TGL", "Triacylglycerol", "Triacylglycerols"],
+      "word_groups": ["general", "methods", "serum"], "words": [],
       "loinc": "2571-8",
       "loinc_display": "Triglyceride [Mass/volume] in Serum or Plasma",
       "canonical_unit": "mg/dL",
       "units": {
         "mg/dL": {"factor": 1},
-        "mmol/L": {"factor": 88.57, "basis": "triolein molar mass 885.7 g/mol (laboratory convention)"}
+        "mmol/L": {"from": "molar_mass"}
       }
     },
     {
       "id": "hemoglobin",
       "name": "Haemoglobin",
       "aliases": ["Hemoglobin", "Haemoglobin", "Hb", "Hgb", "HGB", "Hemoglobin (Hb)", "Haemoglobin (Hb)"],
+      "word_groups": ["general", "methods", "whole_blood"], "words": [],
       "loinc": "718-7",
       "loinc_display": "Hemoglobin [Mass/volume] in Blood",
       "canonical_unit": "g/dL",
       "units": {
         "g/dL": {"factor": 1},
-        "g/L": {"factor": 0.1, "basis": "1 g/dL = 10 g/L"}
+        "g/L": {"from": "unit_registry"}
       }
     },
     {
@@ -127,38 +141,41 @@
       "name": "Creatinine (serum)",
       "aliases": ["Creatinine", "Serum Creatinine", "Creatinine, Serum", "Creatinine Serum", "S. Creatinine",
                   "S Creatinine", "Creatinine (Serum)"],
+      "word_groups": ["general", "methods", "serum"], "words": [],
       "loinc": "2160-0",
       "loinc_display": "Creatinine [Mass/volume] in Serum or Plasma",
       "canonical_unit": "mg/dL",
       "units": {
         "mg/dL": {"factor": 1},
-        "µmol/L": {"factor": 0.011312, "basis": "creatinine molar mass 113.12 g/mol (1 mg/dL = 88.4 µmol/L)"}
+        "µmol/L": {"from": "molar_mass"}
       }
     },
     {
       "id": "alt",
       "name": "ALT (SGPT)",
       "aliases": ["ALT", "SGPT", "ALT (SGPT)", "SGPT (ALT)", "ALT/SGPT", "SGPT/ALT", "Alanine Aminotransferase",
-                  "Alanine Transaminase", "Alanine Aminotransferase (ALT)"],
+                  "Alanine Transaminase", "Alanine Aminotransferase (ALT)", "Glutamic Pyruvic Transaminase", "Glutamate Pyruvate Transaminase", "Alanine Aminotransferase SGPT"],
+      "word_groups": ["general", "methods", "serum"], "words": [], "also": ["Alanine", "GPT"],
       "loinc": "1742-6",
       "loinc_display": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
       "canonical_unit": "U/L",
       "units": {
         "U/L": {"factor": 1},
-        "µkat/L": {"factor": 60, "basis": "1 µkat/L = 60 U/L"}
+        "µkat/L": {"from": "unit_registry"}
       }
     },
     {
       "id": "ast",
       "name": "AST (SGOT)",
       "aliases": ["AST", "SGOT", "AST (SGOT)", "SGOT (AST)", "AST/SGOT", "SGOT/AST", "Aspartate Aminotransferase",
-                  "Aspartate Transaminase", "Aspartate Aminotransferase (AST)"],
+                  "Aspartate Transaminase", "Aspartate Aminotransferase (AST)", "Glutamic Oxaloacetic Transaminase", "Glutamate Oxaloacetate Transaminase"],
+      "word_groups": ["general", "methods", "serum"], "words": [], "also": ["Aspartate", "GOT"],
       "loinc": "1920-8",
       "loinc_display": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
       "canonical_unit": "U/L",
       "units": {
         "U/L": {"factor": 1},
-        "µkat/L": {"factor": 60, "basis": "1 µkat/L = 60 U/L"}
+        "µkat/L": {"from": "unit_registry"}
       }
     },
     {
@@ -166,6 +183,7 @@
       "name": "TSH (thyroid stimulating hormone)",
       "aliases": ["TSH", "Thyroid Stimulating Hormone", "TSH (Ultrasensitive)", "Ultrasensitive TSH", "TSH Ultrasensitive",
                   "Thyrotropin", "TSH 3rd Generation", "Serum TSH"],
+      "word_groups": ["general", "methods", "serum"], "words": ["ultrasensitive", "ultra", "hypersensitive", "hyper", "supersensitive", "super", "3g", "4g", "sensitive", "high", "sensitivity", "hs", "us", "u", "3rd", "third", "4th", "fourth", "generation", "gen", "human"], "also": ["Thyrotropin"],
       "loinc": "3016-3",
       "loinc_display": "Thyrotropin [Units/volume] in Serum or Plasma",
       "canonical_unit": "µIU/mL",
@@ -179,13 +197,14 @@
       "aliases": ["25-OH Vitamin D", "25 OH Vitamin D", "25(OH) Vitamin D", "25-Hydroxy Vitamin D", "25-Hydroxyvitamin D",
                   "Vitamin D (25-OH)", "Vitamin D 25-OH", "Vitamin D Total", "Total Vitamin D", "25-OH Vit D",
                   {"alias": "Vitamin D", "confidence": 0.85, "note": "Bare 'Vitamin D' usually means total 25-OH vitamin D; confirm on the report."},
-                  {"alias": "Vit D", "confidence": 0.85, "note": "Bare 'Vit D' usually means total 25-OH vitamin D; confirm on the report."}],
+                  {"alias": "Vit D", "confidence": 0.85, "note": "Bare 'Vit D' usually means total 25-OH vitamin D; confirm on the report."}, "25-OH D"],
+      "word_groups": ["general", "methods", "serum"], "words": [],
       "loinc": "62292-8",
       "loinc_display": "25-Hydroxyvitamin D2+D3 [Mass/volume] in Serum or Plasma",
       "canonical_unit": "ng/mL",
       "units": {
         "ng/mL": {"factor": 1},
-        "nmol/L": {"factor": 0.4006, "basis": "25-OH vitamin D molar mass 400.6 g/mol (1 ng/mL = 2.496 nmol/L)"}
+        "nmol/L": {"from": "molar_mass"}
       }
     },
     {
@@ -193,12 +212,13 @@
       "name": "Vitamin B12 (cobalamin)",
       "aliases": ["Vitamin B12", "Vitamin B-12", "Vit B12", "Vit. B12", "Serum B12", "Serum Vitamin B12", "Cobalamin",
                   "Cyanocobalamin", "B12"],
+      "word_groups": ["general", "methods", "serum"], "words": [], "also": ["B12"],
       "loinc": "2132-9",
       "loinc_display": "Cobalamin (Vitamin B12) [Mass/volume] in Serum or Plasma",
       "canonical_unit": "pg/mL",
       "units": {
         "pg/mL": {"factor": 1},
-        "pmol/L": {"factor": 1.3554, "basis": "cyanocobalamin molar mass 1355.4 g/mol"}
+        "pmol/L": {"from": "molar_mass"}
       }
     }
   ]

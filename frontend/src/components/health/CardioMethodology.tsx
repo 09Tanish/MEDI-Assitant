@@ -9,7 +9,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Skeleton } from "@/components/ui/skeleton"
 import { api } from "@/lib/api"
 
-interface CardioInput { status: string; measured_at?: string; recorded_for?: string; age_days?: number; source_kind?: string }
+interface CardioInput { status: string; measured_at?: string; recorded_for?: string; age_days?: number; source_kind?: string; note?: string }
 export interface CardioModel { model_id: string; name: string; category: string; state: string; state_text: string
   inputs_required: string[]; inputs_missing: string[]; inputs_not_usable: Record<string, string[] | null>
   applicability_problems: string[]; indian_applicability: string; limitations: string[]
@@ -67,6 +67,7 @@ export function CardioMethodologyView({ data }: { data: CardioAssessment }) {
               <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
               <div className="min-w-0"><div className="font-medium">{INPUT[k]?.label ?? k.replaceAll("_", " ")}</div>
                 <div>{STATUS[i.status] ?? i.status.replaceAll("_", " ")}{ok && when ? `, ${fmtDate(when)}` : ""}</div>
+                {i.status === "not_usable" && i.note && <div className="text-xs">{i.note}</div>}
                 <div className="text-xs text-muted-foreground">{INPUT[k]?.why}</div></div>
             </li>)
         })}</ul>

@@ -1,0 +1,21 @@
+{
+ "_about": "Repository owner's authorization of audit package 3. A record of an owner decision, not a clinical approval, not release acceptance and not authorization to merge or deploy.",
+ "date": "2026-12-23",
+ "decided_by": "repository owner",
+ "owner_words": "Start Package 3",
+ "scope": "Audit package 3, laboratory reports and inputs, as described in docs/audit/MASTER_SYSTEM_AUDIT.md: AUD-03-001, AUD-03-003, AUD-03-004, AUD-04-002, AUD-04-004, AUD-04-006",
+ "base": {
+  "branch": "feature/preventvital-account-security",
+  "head": "403e2d32b1105f2cc6a655249ddff479fe112be6"
+ },
+ "branch": "feature/preventvital-lab-reports-inputs",
+ "not_authorized": [
+  "Merging or changing main",
+  "Deployment",
+  "Audit packages 4 to 7",
+  "Phases 14 to 17",
+  "Photos of reports in production",
+  "Activation of any clinical capability"
+ ],
+ "next": "Stop after package 3 and wait for the owner"
+}

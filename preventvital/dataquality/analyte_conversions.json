@@ -1,9 +1,9 @@
 {
  "registry_id": "preventvital-analyte-conversions",
- "version": "1.0.0",
+ "version": "1.1.0",
  "status": "engineering_verified_not_clinically_approved",
  "clinical_use": "not_approved",
- "note": "Analyte-specific conversions between mass and substance concentration. A conversion is PERFORMED only for status evidence_cited: one defined molecule, molar mass cited from ChEBI and re-derived independently from the formula with IUPAC standard atomic weights (tests). Results are data-quality transformations (comparison of duplicates and conflicts, display of an alternative unit); they are never written over the reported value and are not used by risk, scoring or interpretation engines until a clinical biochemist approves this registry [CLINICAL].",
+ "note": "Analyte-specific conversions between mass and substance concentration. A conversion is PERFORMED only for status evidence_cited: one defined molecule, molar mass cited from ChEBI and re-derived independently from the formula with IUPAC standard atomic weights (tests). Results are data-quality transformations (comparison of duplicates and conflicts, display of an alternative unit); they are never written over the reported value and are not used by risk, scoring or interpretation engines until a clinical biochemist approves this registry [CLINICAL]. Audit package 3 (AUD-04-006): this file is the only place where a molar mass or the HbA1c equation is stored; the laboratory catalogue reads its canonical-unit factors from here. `status` decides what the data-quality module itself performs, and is unchanged.",
  "atomic_weights": {
   "source": "IUPAC abridged standard atomic weights (conventional values), as quoted in the CIAAW/IUPAC table; values entered by engineering and to be confirmed by the reviewer",
   "values": {
@@ -161,7 +161,15 @@
     "sha256": "3ba40e218c44cc83daa23e791639fc90c020a60875a8cf6d56dbe3d772b4c20f",
     "equation_as_published": "NGSP-HbA1c = 0.915 (IFCC-HbA1c) + 2.15% (r2 = 0.998), IFCC expressed in %"
    },
-   "note": "NOT PERFORMED. % (NGSP/DCCT) and mmol/mol (IFCC) are results of different reference systems linked by a regression equation, not a unit conversion. The catalogue's coefficients (0.09148, 2.152) carry more digits than the abstract read here (0.915 with IFCC in %, i.e. 0.0915 per mmol/mol; 2.15); their source is not recorded. Which equation and rounding apply is a biochemist's decision [CLINICAL]."
+   "note": "NOT PERFORMED. % (NGSP/DCCT) and mmol/mol (IFCC) are results of different reference systems linked by a regression equation, not a unit conversion. The coefficients in `equation` (used by the laboratory catalogue) carry more digits than the abstract read here (0.915 with IFCC in %, i.e. 0.0915 per mmol/mol; 2.15); their source is not recorded. Which equation and rounding apply is a biochemist's decision [CLINICAL].",
+   "equation": {
+    "from_unit": "mmol/mol",
+    "to_unit": "%",
+    "slope": "0.09148",
+    "intercept": "2.152",
+    "source_status": "not_recorded",
+    "note": "Coefficients used by the laboratory catalogue since its first version, moved here unchanged [CLINICAL]."
+   }
   }
  ]
 }

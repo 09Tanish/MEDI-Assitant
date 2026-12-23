@@ -1,0 +1,763 @@
+{
+ "values": {
+  "gone": 84,
+  "read": 97,
+  "shown under another name, flagged": 29
+ },
+ "reports": 42,
+ "reports_with_a_value_not_read": 28,
+ "of_these_with_every_value_traceable": 5,
+ "needless_lines": 0,
+ "documents": [
+  {
+   "id": "kidney_side_labels",
+   "refused": null,
+   "values": {
+    "gone": 5
+   },
+   "gone": [
+    [
+     "Creatinine",
+     "1.62"
+    ],
+    [
+     "Blood Urea",
+     "58"
+    ],
+    [
+     "Uric Acid",
+     "7.9"
+    ],
+    [
+     "Potassium",
+     "5.3"
+    ],
+    [
+     "Calcium",
+     "9.1"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "heart_side_labels",
+   "refused": null,
+   "values": {
+    "gone": 5
+   },
+   "gone": [
+    [
+     "Cholesterol",
+     "243"
+    ],
+    [
+     "Triglyceride",
+     "212"
+    ],
+    [
+     "HDL",
+     "36"
+    ],
+    [
+     "LDL",
+     "164.6"
+    ],
+    [
+     "HbA1c",
+     "7.7"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "blood_side_labels",
+   "refused": null,
+   "values": {
+    "gone": 5
+   },
+   "gone": [
+    [
+     "Haemoglobin",
+     "9.8"
+    ],
+    [
+     "WBC Count",
+     "11.4"
+    ],
+    [
+     "Platelets",
+     "148"
+    ],
+    [
+     "Ferritin",
+     "8.7"
+    ],
+    [
+     "TSH",
+     "0.21"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "kidney_three_visits",
+   "refused": null,
+   "values": {
+    "gone": 5
+   },
+   "gone": [
+    [
+     "Creatinine",
+     "1.62"
+    ],
+    [
+     "Blood Urea",
+     "58"
+    ],
+    [
+     "Uric Acid",
+     "7.9"
+    ],
+    [
+     "Potassium",
+     "5.3"
+    ],
+    [
+     "Calcium",
+     "9.1"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "heart_three_visits",
+   "refused": null,
+   "values": {
+    "gone": 4,
+    "read": 1
+   },
+   "gone": [
+    [
+     "Cholesterol",
+     "243"
+    ],
+    [
+     "Triglyceride",
+     "212"
+    ],
+    [
+     "HDL",
+     "36"
+    ],
+    [
+     "LDL",
+     "164.6"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "blood_three_visits",
+   "refused": null,
+   "values": {
+    "gone": 5
+   },
+   "gone": [
+    [
+     "Haemoglobin",
+     "9.8"
+    ],
+    [
+     "WBC Count",
+     "11.4"
+    ],
+    [
+     "Platelets",
+     "148"
+    ],
+    [
+     "Ferritin",
+     "8.7"
+    ],
+    [
+     "TSH",
+     "0.21"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "kidney_unit_range_first",
+   "refused": null,
+   "values": {
+    "gone": 5
+   },
+   "gone": [
+    [
+     "Creatinine",
+     "1.62"
+    ],
+    [
+     "Blood Urea",
+     "58"
+    ],
+    [
+     "Uric Acid",
+     "7.9"
+    ],
+    [
+     "Potassium",
+     "5.3"
+    ],
+    [
+     "Calcium",
+     "9.1"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "heart_unit_range_first",
+   "refused": null,
+   "values": {
+    "gone": 5
+   },
+   "gone": [
+    [
+     "Cholesterol",
+     "243"
+    ],
+    [
+     "Triglyceride",
+     "212"
+    ],
+    [
+     "HDL",
+     "36"
+    ],
+    [
+     "LDL",
+     "164.6"
+    ],
+    [
+     "HbA1c",
+     "7.7"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "blood_unit_range_first",
+   "refused": null,
+   "values": {
+    "gone": 5
+   },
+   "gone": [
+    [
+     "Haemoglobin",
+     "9.8"
+    ],
+    [
+     "WBC Count",
+     "11.4"
+    ],
+    [
+     "Platelets",
+     "148"
+    ],
+    [
+     "Ferritin",
+     "8.7"
+    ],
+    [
+     "TSH",
+     "0.21"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "kidney_word_with_value",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 0
+  },
+  {
+   "id": "heart_word_with_value",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 0
+  },
+  {
+   "id": "blood_word_with_value",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 0
+  },
+  {
+   "id": "kidney_result_on_next_line",
+   "refused": null,
+   "values": {
+    "shown under another name, flagged": 5
+   },
+   "gone": [],
+   "needless_lines": 0
+  },
+  {
+   "id": "heart_result_on_next_line",
+   "refused": null,
+   "values": {
+    "shown under another name, flagged": 5
+   },
+   "gone": [],
+   "needless_lines": 0
+  },
+  {
+   "id": "blood_result_on_next_line",
+   "refused": null,
+   "values": {
+    "shown under another name, flagged": 5
+   },
+   "gone": [],
+   "needless_lines": 0
+  },
+  {
+   "id": "kidney_value_slash_range",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 0
+  },
+  {
+   "id": "heart_value_slash_range",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 0
+  },
+  {
+   "id": "blood_value_slash_range",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 0
+  },
+  {
+   "id": "kidney_running_text",
+   "refused": null,
+   "values": {
+    "read": 1,
+    "gone": 4
+   },
+   "gone": [
+    [
+     "Blood Urea",
+     "58"
+    ],
+    [
+     "Uric Acid",
+     "7.9"
+    ],
+    [
+     "Potassium",
+     "5.3"
+    ],
+    [
+     "Calcium",
+     "9.1"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "heart_running_text",
+   "refused": null,
+   "values": {
+    "read": 2,
+    "gone": 3
+   },
+   "gone": [
+    [
+     "Triglyceride",
+     "212"
+    ],
+    [
+     "HDL",
+     "36"
+    ],
+    [
+     "HbA1c",
+     "7.7"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "blood_running_text",
+   "refused": null,
+   "values": {
+    "read": 2,
+    "gone": 3
+   },
+   "gone": [
+    [
+     "WBC Count",
+     "11.4"
+    ],
+    [
+     "Ferritin",
+     "8.7"
+    ],
+    [
+     "TSH",
+     "0.21"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "kidney_risk_bands_below",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 0
+  },
+  {
+   "id": "heart_risk_bands_below",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 0
+  },
+  {
+   "id": "blood_risk_bands_below",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 0
+  },
+  {
+   "id": "kidney_two_tables",
+   "refused": null,
+   "values": {
+    "read": 3,
+    "gone": 2
+   },
+   "gone": [
+    [
+     "Potassium",
+     "5.3"
+    ],
+    [
+     "Calcium",
+     "9.1"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "heart_two_tables",
+   "refused": null,
+   "values": {
+    "read": 3,
+    "gone": 2
+   },
+   "gone": [
+    [
+     "LDL",
+     "164.6"
+    ],
+    [
+     "HbA1c",
+     "7.7"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "blood_two_tables",
+   "refused": null,
+   "values": {
+    "read": 3,
+    "gone": 2
+   },
+   "gone": [
+    [
+     "Ferritin",
+     "8.7"
+    ],
+    [
+     "TSH",
+     "0.21"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "kidney_boxes_in_two_columns",
+   "refused": null,
+   "values": {
+    "gone": 5
+   },
+   "gone": [
+    [
+     "Creatinine",
+     "1.62"
+    ],
+    [
+     "Blood Urea",
+     "58"
+    ],
+    [
+     "Uric Acid",
+     "7.9"
+    ],
+    [
+     "Potassium",
+     "5.3"
+    ],
+    [
+     "Calcium",
+     "9.1"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "heart_boxes_in_two_columns",
+   "refused": null,
+   "values": {
+    "gone": 5
+   },
+   "gone": [
+    [
+     "Cholesterol",
+     "243"
+    ],
+    [
+     "Triglyceride",
+     "212"
+    ],
+    [
+     "HDL",
+     "36"
+    ],
+    [
+     "LDL",
+     "164.6"
+    ],
+    [
+     "HbA1c",
+     "7.7"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "blood_boxes_in_two_columns",
+   "refused": null,
+   "values": {
+    "gone": 5
+   },
+   "gone": [
+    [
+     "Haemoglobin",
+     "9.8"
+    ],
+    [
+     "WBC Count",
+     "11.4"
+    ],
+    [
+     "Platelets",
+     "148"
+    ],
+    [
+     "Ferritin",
+     "8.7"
+    ],
+    [
+     "TSH",
+     "0.21"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "kidney_scan_result_on_next_line",
+   "refused": null,
+   "values": {
+    "shown under another name, flagged": 5
+   },
+   "gone": [],
+   "needless_lines": 0
+  },
+  {
+   "id": "heart_scan_result_on_next_line",
+   "refused": null,
+   "values": {
+    "shown under another name, flagged": 4,
+    "gone": 1
+   },
+   "gone": [
+    [
+     "HbA1c",
+     "7.7"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "blood_scan_result_on_next_line",
+   "refused": null,
+   "values": {
+    "shown under another name, flagged": 4,
+    "gone": 1
+   },
+   "gone": [
+    [
+     "Platelets",
+     "148"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "kidney_scan_word_with_value",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 0
+  },
+  {
+   "id": "heart_scan_word_with_value",
+   "refused": null,
+   "values": {
+    "read": 4,
+    "shown under another name, flagged": 1
+   },
+   "gone": [],
+   "needless_lines": 0
+  },
+  {
+   "id": "blood_scan_word_with_value",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 0
+  },
+  {
+   "id": "kidney_scan_two_tables",
+   "refused": null,
+   "values": {
+    "read": 3,
+    "gone": 2
+   },
+   "gone": [
+    [
+     "Potassium",
+     "5.3"
+    ],
+    [
+     "Calcium",
+     "9.1"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "heart_scan_two_tables",
+   "refused": null,
+   "values": {
+    "read": 3,
+    "gone": 2
+   },
+   "gone": [
+    [
+     "LDL",
+     "164.6"
+    ],
+    [
+     "HbA1c",
+     "7.7"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "blood_scan_two_tables",
+   "refused": null,
+   "values": {
+    "read": 2,
+    "gone": 3
+   },
+   "gone": [
+    [
+     "WBC Count",
+     "11.4"
+    ],
+    [
+     "Ferritin",
+     "8.7"
+    ],
+    [
+     "TSH",
+     "0.21"
+    ]
+   ],
+   "needless_lines": 0
+  },
+  {
+   "id": "kidney_scan_risk_bands_below",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 0
+  },
+  {
+   "id": "heart_scan_risk_bands_below",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 0
+  },
+  {
+   "id": "blood_scan_risk_bands_below",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 0
+  }
+ ]
+}

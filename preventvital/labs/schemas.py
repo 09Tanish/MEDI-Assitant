@@ -16,7 +16,8 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 STRICT = ConfigDict(strict=True, extra="forbid", frozen=True)
-Source = Literal["pdf_text", "pdf_table", "ocr"]
+USER_ENTERED = "user_entered"   # typed by the person from the report (audit package 3), never read by the software
+Source = Literal["pdf_text", "pdf_table", "ocr", "user_entered"]
 Flag = Literal["high", "low", "abnormal", "marked"]
 
 
@@ -47,7 +48,7 @@ class NormalizedObservation(BaseModel):
     test_id: str | None                               # None = unmapped (never scored)
     test_name: str | None
     loinc: str | None
-    mapping_method: Literal["exact", "ocr_variant", "fuzzy", "user", "none"]
+    mapping_method: Literal["exact", "ocr_variant", "words", "fuzzy", "user", "none"]
     mapping_confidence: float = Field(ge=0, le=1)
     value: str | None                                 # Decimal as string, as printed
     comparator: Literal["<", "<=", ">", ">="] | None = None
@@ -106,6 +107,24 @@ class ObservationCorrection(BaseModel):
     @classmethod
     def _strip(cls, v):
         return v.strip() if isinstance(v, str) else v
+
+
+class ObservationAddition(BaseModel):
+    """A result the reader missed, typed by the person from the report (audit package 3, AUD-03-001)."""
+    model_config = ConfigDict(strict=True, extra="forbid", str_strip_whitespace=True)
+    printed_name: str = Field(min_length=2, max_length=200)
+    value: str = Field(min_length=1, max_length=60)
+    unit: str | None = Field(default=None, max_length=40)
+    reference_range: str | None = Field(default=None, max_length=120)
+    line_id: str | None = Field(default=None, max_length=8)      # the unread line it was typed from, if any
+    page: int | None = Field(default=None, ge=1, le=500)
+
+
+class UnreadLinesCheck(BaseModel):
+    """Unread lines the person compared with the report and found to hold no result."""
+    model_config = ConfigDict(strict=True, extra="forbid")
+    line_ids: list[str] = Field(default_factory=list, max_length=200)
+    all: bool = False
 
 
 class MetadataCorrection(BaseModel):

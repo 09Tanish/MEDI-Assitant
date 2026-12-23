@@ -14,6 +14,9 @@ Rules enforced here:
   * Confirmation requires a sample date, at least one included observation and no blocking
     warning on any included observation. Only confirmed observations are returned by
     `confirmed_history`, which is the only interface later engines may use.
+  * A line with a number that was not read is never dropped without a sign: the report cannot be confirmed until the
+    person has added the result or marked the line as holding none (audit package 3). A typed result keeps the source
+    `user_entered` for good.
   * Nothing here classifies values as normal/abnormal. `printed_flag` is the lab's own flag.
   * No report content is logged or audited; audit details are ids, counts and codes only.
 """
@@ -46,8 +49,8 @@ from .normalize import (
     report_warnings,
 )
 from .pipeline import EXTRACTOR_VERSION, run_extraction
-from .schemas import (ConfirmedObservation, MetadataCorrection, ObservationCorrection, RawObservation,
-                      ReportMetadata)
+from .schemas import (USER_ENTERED, ConfirmedObservation, MetadataCorrection, ObservationAddition,
+                      ObservationCorrection, RawObservation, ReportMetadata, UnreadLinesCheck)
 from .textract import ExtractionFailed
 
 log = logging.getLogger(__name__)
@@ -64,7 +67,8 @@ FAILURE_MESSAGES = {
     "image_too_blurry": "The photo is too blurred to read reliably. Hold the phone still, tap to focus and take it "
                         "again, or upload the original PDF.",
     "not_a_document_image": "This image does not look like a photo or scan of a report page.",
-    "not_a_lab_report": "This document does not look like a laboratory report. You can delete it.",
+    "not_a_lab_report": "No laboratory results could be read from this document. If it is a laboratory report, its "
+                        "layout is not supported yet. You can delete it.",
     "processing_timeout": "Reading the report took too long. Try a clearer or smaller file.",
     # Phase 21B asynchronous processing
     "cancelled": "Reading was cancelled. Nothing was extracted. You can try again or delete the report.",
@@ -192,7 +196,41 @@ def _report_warning_codes(report: LabReport) -> list[str]:
     for code in (report.analysis or {}).get("report_warnings") or []:
         if code in REPORT_WARNINGS and code not in codes:
             codes.append(code)
+    unread = unread_state(report)
+    if not unread["checked"]:
+        codes.append("unread_lines_not_checked")
+    elif unread["open"]:
+        codes.append("unread_lines")
     return codes
+
+
+def unread_state(report: LabReport) -> dict:
+    """Lines the reader did not use, and what the person decided about each (audit package 3, AUD-03-001)."""
+    found = (report.analysis or {}).get("unread_lines")
+    if found is None:     # legacy extractor, or a report read before this check existed
+        return {"checked": False, "lines": [], "total": 0, "not_shown": 0, "open": 0, "pictures": []}
+    settled = found.get("settled") or {}
+    lines = [{**ln, "decision": settled.get(ln["id"])} for ln in found.get("lines") or []]
+    not_shown = max(found.get("total", len(lines)) - len(lines), 0)
+    waiting = sum(ln["decision"] is None for ln in lines) + (0 if found.get("rest_checked") else not_shown)
+    return {"checked": True, "lines": lines, "total": len(lines) + not_shown, "not_shown": not_shown, "open": waiting,
+            "pictures": found.get("pictures") or []}
+
+
+def _settle_lines(report: LabReport, line_ids: list[str], decision: str, *, rest: bool = False) -> dict:
+    """Record a decision for unread lines (a new object: the encrypted column does not track changes inside it)."""
+    found = dict((report.analysis or {}).get("unread_lines") or {})
+    known = {ln["id"] for ln in found.get("lines") or []}
+    unknown = [i for i in line_ids if i not in known]
+    if unknown:
+        raise ApiError(400, "unknown_line", "That line does not belong to this report.", fields=["line_ids"])
+    settled = dict(found.get("settled") or {})
+    new = {i: decision for i in line_ids if settled.get(i) not in (decision, "added")}
+    found["settled"] = {**settled, **new}
+    if rest:
+        found["rest_checked"] = True
+    report.analysis = {**(report.analysis or {}), "unread_lines": found}
+    return new
 
 
 # Phase 21: which correction field settles which uncertain field of the extraction evidence
@@ -331,6 +369,7 @@ def report_json(report: LabReport, *, detail: bool = False) -> dict:
         out["blocking_warnings"] = blocking(report.warnings or [])
         out["stats"] = report.stats
         out["document"] = document_json(report.analysis)
+        out["unread_lines"] = unread_state(report)
     return out
 
 
@@ -539,6 +578,74 @@ def correct_observation(s: Session, report: LabReport, obs: LabObservation, data
     return obs
 
 
+MAX_ADDED_RESULTS = 60
+
+
+def add_observation(s: Session, report: LabReport, data: dict) -> LabObservation:
+    """Store a result the person typed from the report because the reader missed it. Nothing is prefilled or guessed;
+    the row goes through the same checks as an extracted one and is marked as typed for good."""
+    _lock_for_edit(s, report)
+    _require_editable(report)
+    new = ObservationAddition.model_validate(data)
+    typed = [o for o in report.observations if (o.raw or {}).get("source") == USER_ENTERED]
+    if len(typed) >= MAX_ADDED_RESULTS:
+        raise ApiError(409, "too_many_added_results", "No more results can be added to this report.")
+    line = None
+    if new.line_id:
+        line = next((ln for ln in unread_state(report)["lines"] if ln["id"] == new.line_id), None)
+        if line is None:
+            raise ApiError(400, "unknown_line", "That line does not belong to this report.", fields=["line_id"])
+    page = line["page"] if line else (new.page or 1)
+    if page > (report.page_count or 1):
+        raise ApiError(400, "invalid_field", "The report has no such page.", fields=["page"])
+    raw = RawObservation(printed_name=new.printed_name, value_text=new.value, unit_text=new.unit or None,
+                         reference_range_text=new.reference_range or None, page=page, source=USER_ENTERED,
+                         source_text=line["text"] if line else "", line_confidence=1.0)
+    res = normalize(raw, low_confidence=_cfg()["LAB_LOW_CONFIDENCE"])
+    evidence = None
+    if line and line.get("bbox"):       # where the person found it, so the source can still be shown next to it
+        pg = ((report.analysis or {}).get("pages") or {}).get(str(page)) or {}
+        evidence = {"page": page, "bbox": line["bbox"], "page_size": pg.get("size"),
+                    "coordinate_space": (report.analysis or {}).get("coordinate_space"), "route": USER_ENTERED,
+                    "association": USER_ENTERED, "uncertain_fields": [], "required_fields": [], "field_warnings": {}}
+    obs = LabObservation(user_id=report.user_id, report_id=report.id, status="pending", raw=raw.model_dump(mode="json"),
+                         position=max((o.position for o in report.observations), default=-1) + 1,
+                         normalized=res.normalized.model_dump(mode="json"), warnings=list(res.warnings),
+                         confidence=res.confidence, source_page=page, scorable=False, evidence=evidence)
+    report.observations.append(obs)
+    s.flush()
+    if line:
+        _settle_lines(report, [line["id"]], "added")
+    s.add(LabRevision(user_id=report.user_id, report_id=report.id, observation_id=obs.id, kind="observation",
+                      sequence=_next_sequence(s, report.id),
+                      changes={"added": {"from": None, "to": {"printed_name": new.printed_name, "value": new.value,
+                                                              "unit": new.unit or None,
+                                                              "reference_range": new.reference_range or None}}}))
+    refresh_report(report, _cfg())
+    _audit(s, "lab.observation.add", actor_user_id=report.user_id, target_type="lab_observation", target_id=obs.id,
+           details={"from_unread_line": bool(line)})
+    return obs
+
+
+def check_unread_lines(s: Session, report: LabReport, data: dict) -> LabReport:
+    """The person compared unread lines with the report and says that they hold no result."""
+    _lock_for_edit(s, report)
+    _require_editable(report)
+    req = UnreadLinesCheck.model_validate(data)
+    state = unread_state(report)
+    ids = [ln["id"] for ln in state["lines"] if ln["decision"] is None] if req.all else list(dict.fromkeys(req.line_ids))
+    if not ids and not (req.all and state["not_shown"]):
+        raise ApiError(400, "no_changes", "There is no line left to check.")
+    new = _settle_lines(report, ids, "not_a_result", rest=req.all)
+    s.add(LabRevision(user_id=report.user_id, report_id=report.id, kind="metadata",
+                      sequence=_next_sequence(s, report.id),
+                      changes={"unread_lines": {"from": None, "to": {"not_a_result": sorted(new)}}}))
+    report.warnings = _report_warning_codes(report)
+    _audit(s, "lab.report.unread_checked", actor_user_id=report.user_id, target_type="lab_report", target_id=report.id,
+           details={"lines": len(new)})
+    return report
+
+
 def correct_metadata(s: Session, report: LabReport, data: dict) -> LabReport:
     _lock_for_edit(s, report)
     _require_editable(report)
@@ -652,6 +759,7 @@ def confirmed_history(s: Session, user_id: str, test_id: str | None = None,
         if test_id and c.get("test_id") != test_id:
             continue
         out.append({"observation_id": obs.id, "report_id": report_id, **c,
+                    "typed_by_user": (obs.raw or {}).get("source") == USER_ENTERED,
                     "printed_flag_text": (obs.raw or {}).get("flag_text"),
                     "confirmed_at": obs.confirmed_at.isoformat() if obs.confirmed_at else None})
     out.sort(key=lambda r: (r.get("sample_date") or "", r.get("test_id") or ""), reverse=True)

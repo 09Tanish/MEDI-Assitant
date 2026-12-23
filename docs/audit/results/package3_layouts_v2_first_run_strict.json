@@ -1,0 +1,405 @@
+{
+ "values": {
+  "refused": 55,
+  "on a listed line": 29,
+  "read": 97,
+  "shown under another name, flagged": 29
+ },
+ "reports": 42,
+ "reports_with_a_value_not_read": 28,
+ "of_these_with_every_value_traceable": 28,
+ "needless_lines": 63,
+ "documents": [
+  {
+   "id": "kidney_side_labels",
+   "refused": "not_a_lab_report",
+   "values": {
+    "refused": 5
+   },
+   "needless_lines": 0,
+   "gone": []
+  },
+  {
+   "id": "heart_side_labels",
+   "refused": "not_a_lab_report",
+   "values": {
+    "refused": 5
+   },
+   "needless_lines": 0,
+   "gone": []
+  },
+  {
+   "id": "blood_side_labels",
+   "refused": "not_a_lab_report",
+   "values": {
+    "refused": 5
+   },
+   "needless_lines": 0,
+   "gone": []
+  },
+  {
+   "id": "kidney_three_visits",
+   "refused": "not_a_lab_report",
+   "values": {
+    "refused": 5
+   },
+   "needless_lines": 0,
+   "gone": []
+  },
+  {
+   "id": "heart_three_visits",
+   "refused": null,
+   "values": {
+    "on a listed line": 4,
+    "read": 1
+   },
+   "gone": [],
+   "needless_lines": 2
+  },
+  {
+   "id": "blood_three_visits",
+   "refused": "not_a_lab_report",
+   "values": {
+    "refused": 5
+   },
+   "needless_lines": 0,
+   "gone": []
+  },
+  {
+   "id": "kidney_unit_range_first",
+   "refused": "not_a_lab_report",
+   "values": {
+    "refused": 5
+   },
+   "needless_lines": 0,
+   "gone": []
+  },
+  {
+   "id": "heart_unit_range_first",
+   "refused": "not_a_lab_report",
+   "values": {
+    "refused": 5
+   },
+   "needless_lines": 0,
+   "gone": []
+  },
+  {
+   "id": "blood_unit_range_first",
+   "refused": "not_a_lab_report",
+   "values": {
+    "refused": 5
+   },
+   "needless_lines": 0,
+   "gone": []
+  },
+  {
+   "id": "kidney_word_with_value",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "heart_word_with_value",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "blood_word_with_value",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "kidney_result_on_next_line",
+   "refused": null,
+   "values": {
+    "shown under another name, flagged": 5
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "heart_result_on_next_line",
+   "refused": null,
+   "values": {
+    "shown under another name, flagged": 5
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "blood_result_on_next_line",
+   "refused": null,
+   "values": {
+    "shown under another name, flagged": 5
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "kidney_value_slash_range",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "heart_value_slash_range",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "blood_value_slash_range",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "kidney_running_text",
+   "refused": null,
+   "values": {
+    "read": 1,
+    "on a listed line": 4
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "heart_running_text",
+   "refused": null,
+   "values": {
+    "read": 2,
+    "on a listed line": 3
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "blood_running_text",
+   "refused": null,
+   "values": {
+    "read": 2,
+    "on a listed line": 3
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "kidney_risk_bands_below",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 6
+  },
+  {
+   "id": "heart_risk_bands_below",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 6
+  },
+  {
+   "id": "blood_risk_bands_below",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 6
+  },
+  {
+   "id": "kidney_two_tables",
+   "refused": null,
+   "values": {
+    "read": 3,
+    "on a listed line": 2
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "heart_two_tables",
+   "refused": null,
+   "values": {
+    "read": 3,
+    "on a listed line": 2
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "blood_two_tables",
+   "refused": null,
+   "values": {
+    "read": 3,
+    "on a listed line": 2
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "kidney_boxes_in_two_columns",
+   "refused": "not_a_lab_report",
+   "values": {
+    "refused": 5
+   },
+   "needless_lines": 0,
+   "gone": []
+  },
+  {
+   "id": "heart_boxes_in_two_columns",
+   "refused": "not_a_lab_report",
+   "values": {
+    "refused": 5
+   },
+   "needless_lines": 0,
+   "gone": []
+  },
+  {
+   "id": "blood_boxes_in_two_columns",
+   "refused": "not_a_lab_report",
+   "values": {
+    "refused": 5
+   },
+   "needless_lines": 0,
+   "gone": []
+  },
+  {
+   "id": "kidney_scan_result_on_next_line",
+   "refused": null,
+   "values": {
+    "shown under another name, flagged": 5
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "heart_scan_result_on_next_line",
+   "refused": null,
+   "values": {
+    "shown under another name, flagged": 4,
+    "on a listed line": 1
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "blood_scan_result_on_next_line",
+   "refused": null,
+   "values": {
+    "shown under another name, flagged": 4,
+    "on a listed line": 1
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "kidney_scan_word_with_value",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "heart_scan_word_with_value",
+   "refused": null,
+   "values": {
+    "read": 4,
+    "shown under another name, flagged": 1
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "blood_scan_word_with_value",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "kidney_scan_two_tables",
+   "refused": null,
+   "values": {
+    "read": 3,
+    "on a listed line": 2
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "heart_scan_two_tables",
+   "refused": null,
+   "values": {
+    "read": 3,
+    "on a listed line": 2
+   },
+   "gone": [],
+   "needless_lines": 1
+  },
+  {
+   "id": "blood_scan_two_tables",
+   "refused": null,
+   "values": {
+    "read": 2,
+    "on a listed line": 3
+   },
+   "gone": [],
+   "needless_lines": 2
+  },
+  {
+   "id": "kidney_scan_risk_bands_below",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 6
+  },
+  {
+   "id": "heart_scan_risk_bands_below",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 6
+  },
+  {
+   "id": "blood_scan_risk_bands_below",
+   "refused": null,
+   "values": {
+    "read": 5
+   },
+   "gone": [],
+   "needless_lines": 6
+  }
+ ]
+}

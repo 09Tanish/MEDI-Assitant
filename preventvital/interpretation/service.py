@@ -19,6 +19,7 @@ from flask import current_app
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
+from ..accounts.profile_age import usable_age
 from ..clinical import service as clinical
 from ..consent import service as consent
 from ..core.db import utcnow
@@ -69,12 +70,13 @@ def _fingerprint(payload: dict) -> str:
 
 
 def population(s: Session, user_id: str) -> dict:
-    """Facts a rule's population may depend on. Pregnancy is never recorded in this phase (always unknown)."""
+    """Facts a rule's population may depend on. An age given more than 12 months ago is unknown (AUD-04-004).
+    Pregnancy is never recorded in this phase (always unknown)."""
     prof = s.get(UserProfile, user_id)
     hd = (prof.health_data or {}) if prof else {}
-    age, sex = hd.get("age"), hd.get("sex")
+    sex = hd.get("sex")
     return {
-        "age_years": age if isinstance(age, int) and not isinstance(age, bool) else None,
+        "age_years": usable_age(hd),
         "sex": sex if sex in ("male", "female") else None,
         "pregnancy": None,
     }

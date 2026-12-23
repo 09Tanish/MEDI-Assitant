@@ -149,6 +149,21 @@ def test_missing_stays_missing(app, api):
     assert "normal" not in str(p.to_dict()).lower()
 
 
+def test_an_age_given_more_than_a_year_ago_is_not_offered_as_a_fact(app, api):
+    from preventvital.core.db import transaction
+    from preventvital.models import UserProfile
+    person(api)
+    api.put("/api/v1/me/profile", {"age": 54, "sex": "male"})
+    now = run(app, uid_of(api), "get_health_profile")
+    assert next(i for i in now.items if i["code"] == "profile.age")["date"]
+    with app.app_context(), transaction() as s:
+        s.query(UserProfile).one().health_data = {"age": 54, "sex": "male", "age_recorded_on": "2020-01-01"}
+    old = run(app, uid_of(api), "get_health_profile")
+    assert "profile.age" not in {i.get("code") for i in old.items}
+    assert {"label": "Age", "status": "needs_update"} in old.missing
+    assert any("enter your age again" in n for n in old.notices)
+
+
 def test_lab_results_are_copied_with_printed_range_and_report_date(app, api):
     person(api, labs=True)
     confirm_report(api, sample_date="2026-03-12")

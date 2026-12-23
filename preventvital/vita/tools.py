@@ -38,6 +38,7 @@ from sqlalchemy.orm import Session
 from ..consent import service as consent
 from ..core import audit
 from ..health import integration as hi
+from ..accounts.profile_age import AGE_TEXT, age_state
 
 log = logging.getLogger(__name__)
 
@@ -352,15 +353,20 @@ def _h_profile(ctx: ToolContext, a: dict) -> dict:
         items.append(it) if it else missing.append(_missing(label, rec["inputs"][rid].get("status")))
     prof = ctx.s.get(UserProfile, ctx.user_id)
     hd = (prof.health_data or {}) if prof and consent.has_consent(ctx.s, ctx.user_id, "health_data_storage") else {}
+    age = age_state(hd)
+    notices = [AGE_TEXT[age]] if age in AGE_TEXT else []
     for key, label in (("age", "Age"), ("sex", "Sex")):
-        if hd.get(key) not in (None, ""):
+        if key == "age" and age in AGE_TEXT:          # an old age is not offered as a current fact (AUD-04-004)
+            missing.append(_missing(label, "needs_update"))
+        elif hd.get(key) not in (None, ""):
             items.append({"label": label, "code": f"profile.{key}", "value": _s(hd[key]), "unit": "years" if
-                          key == "age" else None, "date": None, "source": "self_reported",
+                          key == "age" else None, "date": hd.get("age_recorded_on") if key == "age" else None,
+                          "source": "self_reported",
                           "confirmation_status": "user_entered", "verification_status": "not_verified",
                           "limitations": [hi.LIMITATIONS["self_reported"]]})
         else:
             missing.append(_missing(label, "not_recorded"))
-    return {"status": "ok" if items else "no_data", "items": items, "missing": missing}
+    return {"status": "ok" if items else "no_data", "items": items, "missing": missing, "notices": notices}
 
 
 def _own_group(ctx: ToolContext, prefixes: tuple[str, ...], labels: dict[str, str]) -> dict:

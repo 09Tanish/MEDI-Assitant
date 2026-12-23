@@ -51,7 +51,7 @@ async function uploadAndConfirm(p, file, date, correctLdl) {
   }
   // Phase 21: the person must compare uncertain fields with the report before saving. Click every such check.
   for (let i = 0; i < 80; i++) {
-    const v = p.getByRole("button", { name: /matches the report/i });
+    const v = p.getByRole("button", { name: /^matches report/i });
     if (!(await v.count())) break;
     await v.first().click(); await settle(p); mandatory++;
   }

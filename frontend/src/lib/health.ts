@@ -69,6 +69,16 @@ export interface LabReport {
   metadata?: { effective: Record<string, string | number | null>; extracted: unknown; corrections: unknown }
   warnings?: { code: string; message: string; blocking: boolean }[]; blocking_warnings?: string[]
   document?: DocumentAnalysis | null
+  unread_lines?: UnreadLinesState
+}
+// Audit package 3: lines the reader did not use, with the person's decision about each
+export interface UnreadLine {
+  id: string; page: number; text: string; bbox: number[] | null
+  reason: "not_read" | "more_than_one_number" | "text_result"; decision: "added" | "not_a_result" | null
+}
+export interface UnreadLinesState {
+  checked: boolean; lines: UnreadLine[]; total: number; not_shown: number; open: number
+  pictures: { page: number; bbox: number[] }[]
 }
 // Phase 21: where a result was read from, and what the patient still has to check
 export type VerifiableField = "value" | "unit" | "reference_range" | "test" | "row"
@@ -95,7 +105,7 @@ export interface DocumentAnalysis {
 export interface ReviewObservation {
   id: string; status: string; source_page: number; confidence: number
   raw: { printed_name: string; value_text: string | null; unit_text: string | null; reference_range_text: string | null
-    flag_text: string | null; source_text: string }
+    flag_text: string | null; source_text: string; source?: string }
   corrections: Record<string, string | null>
   effective: { test_id: string | null; test_name: string | null; value: string | null; unit: string | null
     comparator: string | null; printed_flag: string | null; reference_range: { text: string } | null }

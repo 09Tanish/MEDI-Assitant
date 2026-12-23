@@ -34,6 +34,7 @@ HEADER_PATTERNS = {
 }
 _NUMBER = re.compile(r"^[<>≤≥]?=?\d+(?:[.,]\d+)?[HL*]?$")
 _END = re.compile(r"(end\s+of\s+(report|section)|\*{3}|page\s+\d+\s+of\s+\d+|signature|pathologist)", re.I)
+_NOTE_LINE = re.compile(r"^\s*(notes?|interpretation|comments?|remarks?|disclaimer)\b", re.I)
 _METHOD_LINE = re.compile(r"^\s*(method(?:ology)?|technique)\s*[:\-]\s*(?P<m>.+)$", re.I)
 
 
@@ -212,6 +213,9 @@ def reconstruct(page: int, words: list[Word]) -> tuple[list[Row], list[TableRow]
             continue
         if _END.search(row.text):
             cols, last, pending_name = None, None, []
+            continue
+        if _NOTE_LINE.match(row.text):    # a note is not a row; its words were read as a name and a value before package 3
+            last, pending_name = None, []
             continue
         m = _METHOD_LINE.match(row.text)
         if m and last is not None and i - last_row_index <= 2:

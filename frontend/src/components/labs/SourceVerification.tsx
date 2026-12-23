@@ -82,6 +82,20 @@ export function SourcePage({ reportId, o }: { reportId: string; o: ReviewObserva
   )
 }
 
+/** One region outlined on its page, for a line that belongs to no result. */
+export function PageRegion({ reportId, page, size, bbox, label }: { reportId: string; page: number; size: number[]
+  bbox: number[]; label: string }) {
+  const [failed, setFailed] = React.useState(false)
+  if (failed) return <p role="alert" className="text-sm text-status-critical">The page preview could not be shown.</p>
+  return (
+    <div className="relative overflow-hidden rounded-lg border bg-white">
+      <img src={`/api/v1/labs/reports/${reportId}/pages/${page}/image`} alt={`Page ${page} of your report, with this line outlined`}
+        className="block h-auto w-full" onError={() => setFailed(true)} />
+      <Box bbox={bbox} size={size} tone="field" label={label} />
+    </div>
+  )
+}
+
 /** Close-up of the region a result was read from. */
 export function SourceRegion({ reportId, o }: { reportId: string; o: ReviewObservation }) {
   const [failed, setFailed] = React.useState(false)

@@ -15,7 +15,7 @@ import math
 from functools import lru_cache
 from pathlib import Path
 
-from .equations import InvalidInput, NotApplicable, Result, _flag, _pos
+from .equations import InvalidInput, NotApplicable, Result, _flag, _measured, _pos
 
 PATH = Path(__file__).with_name("globorisk_india.json")
 AGE_MIN, AGE_MAX = 40, 80   # the package refuses age < 40 and is "not calibrated" above 80
@@ -67,15 +67,13 @@ def india(*, version: str, sex: str, age, sbp_mmhg, smoker, total_cholesterol_mm
         raise NotApplicable(f"age {age} outside the package's range {AGE_MIN}-{AGE_MAX}")
     if version not in p["coefficients"]:
         raise InvalidInput("version must be lab or office")
-    kw = {"sbp": _pos("sbp_mmhg", sbp_mmhg), "smoker": int(_flag("smoker", smoker))}
+    # the package's plausibility warnings are refusals here: an implausible input never yields a number
+    kw = {"sbp": _measured("sbp_mmhg", sbp_mmhg), "smoker": int(_flag("smoker", smoker))}
     if version == "lab":
-        kw |= {"tc": _pos("total_cholesterol_mmol_l", total_cholesterol_mmol_l),
+        kw |= {"tc": _measured("total_cholesterol_mmol_l", total_cholesterol_mmol_l),
                "diabetes": int(_flag("diabetes", diabetes))}
     else:
-        kw["bmi"] = _pos("bmi", bmi)
-    # the package's plausibility warnings are refusals here: an implausible input never yields a number
-    if not 70 <= kw["sbp"] <= 270 or not 1.75 <= kw.get("tc", 5) <= 20 or not 10 <= kw.get("bmi", 25) <= 80:
-        raise InvalidInput("value outside the package's plausible range; check the unit")
+        kw["bmi"] = _measured("bmi", bmi)
     agec = str(age // 5 - 7)
     risk = ten_year_risk(version=version, coef=p["coefficients"][version], means=p["means"][sex][agec],
                          rates=p["baseline_rates"][sex][str(age)], female=p["sex_coding"][sex], age=age, **kw)

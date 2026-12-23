@@ -21,6 +21,8 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
+from . import limits
+
 COEFFICIENTS_PATH = Path(__file__).with_name("coefficients.json")
 
 
@@ -69,6 +71,15 @@ def _pos(name: str, v) -> float:
     return float(v)
 
 
+def _measured(name: str, v) -> float:
+    """A measured input inside the shared limits table (AUD-04-002); anything else is refused, never clamped."""
+    v = _pos(name, v)
+    why = limits.problem(name, v)
+    if why:
+        raise InvalidInput(why)
+    return v
+
+
 def _flag(name: str, v) -> int:
     if not isinstance(v, bool):
         raise InvalidInput(f"{name} must be true or false (not inferred)")
@@ -98,8 +109,10 @@ def pce_2013(*, group: str, age: float, total_cholesterol_mg_dl: float, hdl_mg_d
     if not elig["age_min"] <= age < elig["age_max"] + 1:   # published range is in completed years
         raise NotApplicable(f"age {age:g} outside the published range {elig['age_min']}-{elig['age_max']}")
     k = c["groups"][group]
-    la, ltc, lhdl, lsbp = (math.log(age), math.log(_pos("total_cholesterol_mg_dl", total_cholesterol_mg_dl)),
-                           math.log(_pos("hdl_mg_dl", hdl_mg_dl)), math.log(_pos("sbp_mmhg", sbp_mmhg)))
+    tc, hdl = _measured("total_cholesterol_mg_dl", total_cholesterol_mg_dl), _measured("hdl_mg_dl", hdl_mg_dl)
+    if hdl >= tc:   # HDL is a part of the total: one of the two has another unit or was typed wrongly
+        raise InvalidInput("hdl_mg_dl must be lower than total_cholesterol_mg_dl; check the units")
+    la, ltc, lhdl, lsbp = math.log(age), math.log(tc), math.log(hdl), math.log(_measured("sbp_mmhg", sbp_mmhg))
     trt, smk, dm = _flag("bp_treated", bp_treated), _flag("smoker", smoker), _flag("diabetes", diabetes)
     terms = {"ln_age": la, "ln_age_sq": la * la, "ln_tc": ltc, "ln_age_x_ln_tc": la * ltc, "ln_hdl": lhdl,
              "ln_age_x_ln_hdl": la * lhdl,
@@ -121,8 +134,8 @@ def framingham_bmi_2008(*, sex: str, age: float, bmi: float, sbp_mmhg: float, bp
     `reference_set` selects the published reference score and baseline survival: the original Framingham values
     or the published urban-India recalibrations (CARRS or ICMR means with WHO 2012 survival). Those
     recalibrations were not validated against outcomes; PreventVital adds no correction of its own.
-    The model's age range could not be verified from an accessible primary source, so no age check is applied
-    here and the registry blocks personal use.
+    Ages outside 30-74 are refused (`limits.FRAMINGHAM_AGE`, from the abstract of the 2008 paper). The other
+    eligibility rules of the model are still unverified and the registry blocks personal use.
     """
     c = coefficients()["framingham_bmi_2008"]
     if sex not in ("male", "female"):
@@ -131,8 +144,12 @@ def framingham_bmi_2008(*, sex: str, age: float, bmi: float, sbp_mmhg: float, bp
         raise InvalidInput(f"reference_set must be one of {FRAMINGHAM_REFERENCE_SETS}")
     k, ref = c["coefficients"][sex], c["reference_sets"][reference_set]
     trt = _flag("bp_treated", bp_treated)
-    lsbp = math.log(_pos("sbp_mmhg", sbp_mmhg))
-    terms = {"ln_age": math.log(_pos("age", age)), "ln_bmi": math.log(_pos("bmi", bmi)),
+    age = _pos("age", age)
+    lo, hi = limits.FRAMINGHAM_AGE
+    if not lo <= age < hi + 1:   # completed years
+        raise NotApplicable(f"age {age:g} outside the published range {lo}-{hi}")
+    lsbp = math.log(_measured("sbp_mmhg", sbp_mmhg))
+    terms = {"ln_age": math.log(age), "ln_bmi": math.log(_measured("bmi", bmi)),
              "ln_sbp_untreated": lsbp * (1 - trt), "ln_sbp_treated": lsbp * trt,
              "smoker": _flag("smoker", smoker), "diabetes": _flag("diabetes", diabetes)}
     lp = sum(k[t] * v for t, v in terms.items())

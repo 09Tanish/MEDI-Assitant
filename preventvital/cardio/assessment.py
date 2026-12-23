@@ -98,6 +98,7 @@ def collect_inputs(s: Session, user_id: str) -> dict:
     """Every model input the user has recorded, each with status and provenance. Nothing is filled or inferred."""
     from ..health import integration as hi
     from ..health import service as hsvc
+    from ..accounts.profile_age import age_input
     from ..models import UserProfile
     now = utcnow()
     prof = s.get(UserProfile, user_id)
@@ -112,7 +113,7 @@ def collect_inputs(s: Session, user_id: str) -> dict:
         return {"status": "available", "value": v, "source_kind": "self_reported"} if v not in (None, "") else {
             "status": "missing"}
 
-    out["age"], out["sex"] = prof_item("age"), prof_item("sex")
+    out["age"], out["sex"] = age_input(hd), prof_item("sex")
     if out["sex"].get("value") == "prefer_not_to_say":
         out["sex"] = {"status": "declined"}
     elif out["sex"].get("value") not in (None, "male", "female"):   # the published equations have no other category

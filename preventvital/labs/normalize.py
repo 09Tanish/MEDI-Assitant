@@ -35,7 +35,8 @@ WARNINGS = {
     "unit_not_expected_for_test": ("This unit is not one the catalogue expects for this test.", False),
     "invalid_reference_range": ("The printed reference range could not be read.", False),
     "missing_reference_range": ("No reference range was printed or found.", False),
-    "unmapped_test": ("This test is not in the catalogue; it is kept but will not be used for scoring.", False),
+    "unmapped_test": ("This name was not recognised as one of the supported tests. The result is kept as printed and is not used "
+                      "for scoring. If it is a supported test, choose it with Correct.", False),
     "fuzzy_mapping": ("The test name was matched approximately; check it.", False),
     "conflicting_values": ("The same test appears with different values.", False),
     "duplicate_candidate": ("This result appears more than once.", False),
@@ -90,6 +91,13 @@ REPORT_WARNINGS = {
     "image_perspective": ("The page was straightened automatically.", False),
     "image_cropped": ("Part of the page may be cut off.", False),
     "image_page_not_found": ("The edges of the page could not be found.", False),
+    # Audit package 3 (AUD-03-001): nothing that could be a result is dropped without a sign
+    "unread_lines": ("Some lines with numbers were not read. Compare each with the report: add the result, or mark that "
+                     "it is not a result.", True),
+    "picture_not_read": ("A page contains a picture, for example a logo, a graph or a table. Text inside pictures was "
+                         "not read: check whether a result is in it.", False),
+    "unread_lines_not_checked": ("This report was read before missed lines were checked for. Compare it with the "
+                                 "original: a result may be missing.", False),
 }
 
 

@@ -1,0 +1,42 @@
+{
+ "clean": {
+  "failed": null,
+  "rows_of_6": 6,
+  "values_right": 6
+ },
+ "blur": {
+  "failed": null,
+  "rows_of_6": 6,
+  "values_right": 6
+ },
+ "slight perspective": {
+  "failed": null,
+  "rows_of_6": 6,
+  "values_right": 6
+ },
+ "shadow 150": {
+  "failed": null,
+  "rows_of_6": 6,
+  "values_right": 6
+ },
+ "shadow 200": {
+  "failed": null,
+  "rows_of_6": 6,
+  "values_right": 6
+ },
+ "shadow 230": {
+  "failed": null,
+  "rows_of_6": 6,
+  "values_right": 6
+ },
+ "rotated 1 degree": {
+  "failed": null,
+  "rows_of_6": 6,
+  "values_right": 5
+ },
+ "perspective, white background": {
+  "failed": null,
+  "rows_of_6": 6,
+  "values_right": 6
+ }
+}

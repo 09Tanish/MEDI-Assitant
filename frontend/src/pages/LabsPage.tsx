@@ -24,6 +24,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Skeleton } from "@/components/ui/skeleton"
 import { DocumentFindings, SourcePage, VerifyFields, verificationProgress } from "@/components/labs/SourceVerification"
+import { UnreadLines } from "@/components/labs/UnreadLines"
 import { api, ApiError } from "@/lib/api"
 import type { LabReport, ReportSummary, ResultCard, ReviewObservation } from "@/lib/health"
 import type { User } from "@/lib/types"
@@ -204,6 +205,7 @@ function ReviewReport({ report, onChanged }: { report: LabReport; onChanged: () 
   const shown = list.find((o) => o.id === viewing) ?? list.find((o) => o.provenance?.bbox) ?? null
   const hasSource = list.some((o) => o.provenance?.bbox)
   const progress = verificationProgress(list, excluded)
+  const linesOpen = editable ? report.unread_lines?.open ?? 0 : 0
   const saveMeta = useMutation({
     mutationFn: () => api("PATCH", `/labs/reports/${report.id}/metadata`, { ...(sampleDate ? { sample_date: sampleDate } : {}),
       lab_name: labName }),
@@ -214,7 +216,7 @@ function ReviewReport({ report, onChanged }: { report: LabReport; onChanged: () 
     mutationFn: () => api("POST", `/labs/reports/${report.id}/confirm`, { exclude: [...excluded] }),
     onSuccess: () => { setNote(null); onChanged() },
     onError: (e) => setNote(e instanceof ApiError && e.code === "unresolved_warnings"
-      ? "Some results still need a fix or a check (marked “Required” or “Must check”). Correct, verify or untick them, and enter the sample date."
+      ? "Some results still need a fix or a check (marked “Required” or “Must check”). Correct, verify or untick them, check the lines that were not read, and enter the sample date."
       : (e as Error).message),
   })
   return (
@@ -243,8 +245,9 @@ function ReviewReport({ report, onChanged }: { report: LabReport; onChanged: () 
         <div className={cn("grid gap-4", hasSource && "lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-start")}>
         <div className="flex flex-col gap-2">
         <p className="text-sm" role="status" aria-live="polite" data-testid="verify-progress">
-          {progress.open === 0 ? `All ${progress.total} included results are ready to confirm.`
-            : `${progress.done} of ${progress.total} included results ready; ${progress.open} still need a fix or a check.`}</p>
+          {progress.open === 0 ? (linesOpen ? `All ${progress.total} included results are checked.` : `All ${progress.total} included results are ready to confirm.`)
+            : `${progress.done} of ${progress.total} included results ready; ${progress.open} still need a fix or a check.`}
+          {linesOpen > 0 && ` ${linesOpen} ${linesOpen === 1 ? "line that was not read needs" : "lines that were not read need"} a check below.`}</p>
         <ul className="flex flex-col gap-2" aria-label="Results read from the report">
           {obs.data!.observations.map((o) => {
             const on = !excluded.has(o.id) && o.status !== "rejected"
@@ -260,6 +263,7 @@ function ReviewReport({ report, onChanged }: { report: LabReport; onChanged: () 
                   <label htmlFor={`inc-${o.id}`} className="min-w-0">
                     <span className="block truncate font-medium">{o.effective.test_name ?? o.raw.printed_name}</span>
                     <span className="block truncate text-xs text-muted-foreground">Printed: {o.raw.printed_name}</span>
+                    {o.raw.source === "user_entered" && <Badge variant="outline" className="mt-1">Typed by you</Badge>}
                   </label>
                 </div>
                 <div className="grid flex-1 grid-cols-3 gap-2 text-sm">
@@ -289,6 +293,7 @@ function ReviewReport({ report, onChanged }: { report: LabReport; onChanged: () 
         {hasSource && <aside aria-label="Original report" className="lg:sticky lg:top-4"><Panel><SourcePage reportId={report.id} o={shown} /></Panel></aside>}
         </div>
       )}
+      <UnreadLines report={report} editable={editable} />
       {note && <p role="status" className="text-sm">{note}</p>}
       {editable && <div className="flex flex-wrap gap-2">
         <Button className="min-h-11" onClick={() => confirm.mutate()} disabled={confirm.isPending}>

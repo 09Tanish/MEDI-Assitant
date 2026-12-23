@@ -1,0 +1,173 @@
+[
+ {
+  "photo": [
+   "sugar",
+   "ramp_down",
+   "flat",
+   500
+  ],
+  "expected": [
+   "HbA1c",
+   "6.8"
+  ],
+  "shown_as": [
+   "HbAic",
+   "6.8"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value right, name misread"
+ },
+ {
+  "photo": [
+   "sugar",
+   "ramp_down",
+   "on_desk",
+   503
+  ],
+  "expected": [
+   "HbA1c",
+   "6.8"
+  ],
+  "shown_as": [
+   "HbAtc",
+   "6.8"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value right, name misread"
+ },
+ {
+  "photo": [
+   "mixed",
+   "ramp_across",
+   "flat",
+   508
+  ],
+  "expected": [
+   "Haemoglobin",
+   "11.7"
+  ],
+  "shown_as": [
+   "Haemoglobin",
+   "17"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value misread"
+ },
+ {
+  "photo": [
+   "sugar",
+   "ramp_corner",
+   "on_desk",
+   515
+  ],
+  "expected": [
+   "HbA1c",
+   "6.8"
+  ],
+  "shown_as": [
+   "HbAtc",
+   "6.8"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value right, name misread"
+ },
+ {
+  "photo": [
+   "sugar",
+   "soft_hand",
+   "on_desk",
+   521
+  ],
+  "expected": [
+   "HbA1c",
+   "6.8"
+  ],
+  "shown_as": [
+   "HbAtc",
+   "6.8"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value right, name misread"
+ },
+ {
+  "photo": [
+   "mixed",
+   "phone_edge",
+   "flat",
+   526
+  ],
+  "expected": [
+   "Haemoglobin",
+   "11.7"
+  ],
+  "shown_as": [
+   "Haemoglobin",
+   "VU"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value misread"
+ },
+ {
+  "photo": [
+   "sugar",
+   "phone_edge",
+   "on_desk",
+   527
+  ],
+  "expected": [
+   "HbA1c",
+   "6.8"
+  ],
+  "shown_as": [
+   "HbAtc",
+   "6.8"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value right, name misread"
+ },
+ {
+  "photo": [
+   "sugar",
+   "fold",
+   "flat",
+   530
+  ],
+  "expected": [
+   "HbA1c",
+   "6.8"
+  ],
+  "shown_as": [
+   "HbAic",
+   "6.8"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value right, name misread"
+ },
+ {
+  "photo": [
+   "mixed",
+   "fold",
+   "flat",
+   532
+  ],
+  "expected": [
+   "Haemoglobin",
+   "11.7"
+  ],
+  "shown_as": [
+   "Haemoglobin",
+   "UZ"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value misread"
+ }
+]

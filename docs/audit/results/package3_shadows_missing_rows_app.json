@@ -1,0 +1,211 @@
+[
+ {
+  "photo": [
+   "sugar",
+   "ramp_down",
+   "flat",
+   500
+  ],
+  "expected": [
+   "HbA1c",
+   "6.8"
+  ],
+  "shown_as": [
+   "HbAtc",
+   "6.8"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value right, name misread"
+ },
+ {
+  "photo": [
+   "sugar",
+   "ramp_across",
+   "flat",
+   506
+  ],
+  "expected": [
+   "HbA1c",
+   "6.8"
+  ],
+  "shown_as": [
+   "HbAtc",
+   "6.8"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value right, name misread"
+ },
+ {
+  "photo": [
+   "sugar",
+   "ramp_across",
+   "on_desk",
+   509
+  ],
+  "expected": [
+   "HbA1c",
+   "6.8"
+  ],
+  "shown_as": [
+   "HbAtc",
+   "6.8"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value right, name misread"
+ },
+ {
+  "photo": [
+   "sugar",
+   "ramp_corner",
+   "flat",
+   512
+  ],
+  "expected": [
+   "HbA1c",
+   "6.8"
+  ],
+  "shown_as": [
+   "HbAtc",
+   "6.8"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value right, name misread"
+ },
+ {
+  "photo": [
+   "sugar",
+   "ramp_corner",
+   "on_desk",
+   515
+  ],
+  "expected": [
+   "HbA1c",
+   "6.8"
+  ],
+  "shown_as": [
+   "HbAtc",
+   "6.8"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value right, name misread"
+ },
+ {
+  "photo": [
+   "sugar",
+   "soft_hand",
+   "flat",
+   518
+  ],
+  "expected": [
+   "HbA1c",
+   "6.8"
+  ],
+  "shown_as": [
+   "HbAtc",
+   "6.8"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value right, name misread"
+ },
+ {
+  "photo": [
+   "sugar",
+   "soft_hand",
+   "on_desk",
+   521
+  ],
+  "expected": [
+   "HbA1c",
+   "6.8"
+  ],
+  "shown_as": [
+   "HbAtc",
+   "6.8"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value right, name misread"
+ },
+ {
+  "photo": [
+   "sugar",
+   "phone_edge",
+   "flat",
+   524
+  ],
+  "expected": [
+   "HbA1c",
+   "6.8"
+  ],
+  "shown_as": [
+   "HbAic",
+   "6.8"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value right, name misread"
+ },
+ {
+  "photo": [
+   "sugar",
+   "phone_edge",
+   "on_desk",
+   527
+  ],
+  "expected": [
+   "HbA1c",
+   "6.8"
+  ],
+  "shown_as": [
+   "HbAtc",
+   "6.8"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value right, name misread"
+ },
+ {
+  "photo": [
+   "sugar",
+   "fold",
+   "flat",
+   530
+  ],
+  "expected": [
+   "HbA1c",
+   "6.8"
+  ],
+  "shown_as": [
+   "HbAic",
+   "6.8"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value right, name misread"
+ },
+ {
+  "photo": [
+   "sugar",
+   "fold",
+   "on_desk",
+   533
+  ],
+  "expected": [
+   "HbA1c",
+   "6.8"
+  ],
+  "shown_as": [
+   "HbAtc",
+   "6.8"
+  ],
+  "flagged": true,
+  "listed_as_unread": false,
+  "what": "value right, name misread"
+ }
+]

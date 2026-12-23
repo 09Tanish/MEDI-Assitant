@@ -12,6 +12,7 @@ from ..core import audit
 from ..core.authz import AUTH_SESSION_KEY, get_owned_or_404, login_required, owned_query, require_user
 from ..core.db import get_session, transaction, utcnow
 from ..core.errors import ApiError, json_body, require_str
+from ..accounts import profile_age as age_rules
 from ..models import AuditEvent, ConsentRecord, DataDeletionRequest, UserProfile
 from ..privacy import erasure
 from . import bp, rate_limit
@@ -58,7 +59,9 @@ def _validate_health(data: dict) -> dict:
 def _profile_json(p: UserProfile | None) -> dict:
     if p is None:
         return {"display_name": None, "language": None, "health": None}
+    state = age_rules.age_state(p.health_data)
     return {"display_name": p.display_name, "language": p.language, "health": p.health_data,
+            "age_status": state, "age_status_text": age_rules.AGE_TEXT.get(state),
             "updated_at": p.updated_at.isoformat()}
 
 
@@ -75,8 +78,11 @@ def get_profile():
 @login_required
 def put_profile():
     user = require_user()
-    data = json_body(set(HEALTH_FIELDS) | set(ACCOUNT_FIELDS))
+    data = json_body(set(HEALTH_FIELDS) | set(ACCOUNT_FIELDS) | {"age_confirmed"})
     health = _validate_health(data)
+    confirmed = data.get("age_confirmed", False)
+    if not isinstance(confirmed, bool):
+        raise ApiError(400, "invalid_field", "age_confirmed must be true or false.", fields=["age_confirmed"])
     display_name = data.get("display_name")
     if display_name not in (None, ""):
         display_name = require_str(data, "display_name", 80).strip()
@@ -95,6 +101,7 @@ def put_profile():
                            purpose="health_data_storage", notice_version=PURPOSES["health_data_storage"].version)
         profile = s.get(UserProfile, user.id) or UserProfile(user_id=user.id)
         profile.display_name, profile.language = display_name, language
+        age_rules.stamp_age(health, profile.health_data, confirmed)
         profile.health_data = health or None
         profile.updated_at = utcnow()
         s.add(profile)

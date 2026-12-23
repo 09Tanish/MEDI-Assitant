@@ -101,6 +101,8 @@ Pydantic models are strict (`strict=True, extra="forbid"`, frozen for extraction
 | low_confidence | no | heuristic confidence < `LAB_LOW_CONFIDENCE` (0.80) |
 | sample_date_day_first_assumed (report) | no | an ambiguous date like 12/03/2026 was read as day-first |
 | no_patient_name (report) | no | no name found on the report |
+| unread_lines (report) | yes | lines that may hold a result were not read and nobody has dealt with them yet |
+| unread_lines_not_checked (report) | no | the report was read before this check existed |
 
 No warning compares a value with any range or limit.
 
@@ -128,12 +130,14 @@ Every route needs a signed-in session. Every non-GET request needs `X-CSRF-Token
 | `GET /labs/catalogue` | – | `{version, review, tests[]}` | 401 |
 | `POST /labs/reports` | multipart, one `file` | 201 `{report, notices}`; `notices` may hold `duplicate_upload` | 400 `one_file_required` / `empty_file` / `corrupt_file` / `encrypted_pdf` / `too_many_pages` / `image_too_large` / `image_too_small`; 413 `file_too_large`; 415 `unsupported_type` / `type_mismatch`; 409 `report_limit_reached`; 429 |
 | `GET /labs/reports` | – | `{reports[]}` (deleted reports excluded) | |
-| `GET /labs/reports/<id>` | – | `{report}` with `metadata.{extracted,corrections,effective,confirmed}`, `warnings[]`, `blocking_warnings[]`, `stats` | 404 |
+| `GET /labs/reports/<id>` | – | `{report}` with `metadata.{extracted,corrections,effective,confirmed}`, `warnings[]`, `blocking_warnings[]`, `stats`, `unread_lines.{checked,open,lines[]}` | 404 |
 | `GET /labs/reports/<id>/status` | – | `{id, status, error_code, error_message}` | 404 |
 | `GET /labs/reports/<id>/file` | – | original bytes; PDFs as attachment, images inline; `Cache-Control: no-store`, sandbox CSP | 404 |
 | `GET /labs/reports/<id>/observations` | – | `{observations[]}`: `raw`, `corrections`, `effective`, `confirmed`, `warnings[]`, `blocking_warnings[]`, `confidence`, `source_page`, `status` | 404 |
 | `GET /labs/reports/<id>/revisions` | – | `{revisions[]}`: `sequence, kind, observation_id, changes{field:{from,to}}, reason, created_at` | 404 |
 | `PATCH /labs/reports/<id>/observations/<obs_id>` | any of `test_id` (catalogue id, or `null` = not a catalogue test), `printed_name`, `value`, `unit`, `reference_range`, `reason` (all strings) | `{observation, report}` | 400 `invalid_field` / `unknown_fields` / `unknown_test` / `no_changes`; 409 `invalid_state` |
+| `POST /labs/reports/<id>/observations` | `printed_name`, `value`, optional `unit`, `reference_range`, `page`, `line_id` (the unread line it was typed from) | 201 `{observation, report}`; the result is marked as typed by the person | 400, 409 `invalid_state` |
+| `POST /labs/reports/<id>/unread-lines` | `line_ids: [...]`, or `all: true` for every open line: the person says that they hold no result | `{report}` | 400, 409 `invalid_state` |
 | `PATCH /labs/reports/<id>/metadata` | `sample_date` (YYYY-MM-DD, not future), `lab_name` | `{report}` | 400, 409 |
 | `POST /labs/reports/<id>/confirm` | `{"exclude": [obs_id…]}` (optional) | `{report, observations}` | 409 `unresolved_warnings` (`observations: {id: [codes]}`, `report: [codes]`), `nothing_to_confirm`, `invalid_state`; 400 `unknown_observation` |
 | `DELETE /labs/reports/<id>` | – | `{deleted: true}` | 404 |

@@ -4,6 +4,7 @@ from __future__ import annotations
 from sqlalchemy import select
 
 from preventvital.consent.purposes import PURPOSES
+from preventvital.core.db import utcnow
 from preventvital.models import ConsentRecord, UserProfile
 
 EXPECTED_PURPOSES = {"health_data_storage", "care_planning", "lab_report_processing", "personalized_ai", "conversation_memory",
@@ -69,7 +70,8 @@ def test_health_profile_needs_consent(api):
     assert ok.status_code == 200, "non-health account fields do not need health consent"
     api.grant("health_data_storage")
     r = api.put("/api/v1/me/profile", {"age": 34, "conditions": "synthetic"})
-    assert r.get_json()["profile"]["health"] == {"age": 34, "conditions": ["synthetic"]}
+    assert r.get_json()["profile"]["health"] == {"age": 34, "conditions": ["synthetic"],
+                                                 "age_recorded_on": utcnow().date().isoformat()}   # AUD-04-004
 
 
 def test_withdrawal_cascades_and_erases(api, db_session):

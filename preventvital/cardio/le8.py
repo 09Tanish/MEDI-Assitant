@@ -20,6 +20,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from . import limits
+
 LE8_VERSION = "le8-2022-adult-1"
 METRICS = ("diet", "physical_activity", "nicotine", "sleep", "bmi", "blood_lipids", "blood_glucose",
            "blood_pressure")
@@ -59,6 +61,15 @@ def _num(v) -> float | None:
     return float(v)
 
 
+def _refused(metric: str, **values) -> Metric | None:
+    """`invalid_input` when a recorded value is outside the shared limits table (AUD-04-002)."""
+    for name, v in values.items():
+        why = None if v is None else limits.problem(name, v)
+        if why:
+            return Metric(metric, "invalid_input", detail=why)
+    return None
+
+
 def diet(mepa: int | None) -> Metric:
     """Individual scoring from the MEPA questionnaire (0-16 points)."""
     if mepa is None:
@@ -73,7 +84,7 @@ def physical_activity(minutes_per_week) -> Metric:
     m = _num(minutes_per_week)
     if m is None:
         return Metric("physical_activity", "missing")
-    if m < 0:
+    if not 0 <= m <= 7 * 24 * 60:
         return Metric("physical_activity", "invalid_input")
     for lo, pts in ((150, 100), (120, 90), (90, 80), (60, 60), (30, 40), (1, 20)):
         if m >= lo:
@@ -102,7 +113,7 @@ def sleep(hours_per_night) -> Metric:
     h = _num(hours_per_night)
     if h is None:
         return Metric("sleep", "missing")
-    if h < 0 or h > 24:
+    if not 0 <= h <= 24:
         return Metric("sleep", "invalid_input")
     if 7 <= h < 9:
         pts = 100
@@ -123,8 +134,8 @@ def bmi(value, scale: str = "standard") -> Metric:
     b = _num(value)
     if b is None:
         return Metric("bmi", "missing")
-    if b <= 0:
-        return Metric("bmi", "invalid_input")
+    if bad := _refused("bmi", bmi=b):
+        return bad
     if b < 18.5:
         return Metric("bmi", "requires_clinician_judgement",
                       detail="The source defers scoring of underweight BMI to clinician judgement.")
@@ -143,8 +154,8 @@ def blood_lipids(non_hdl_mg_dl, drug_treated: bool | None) -> Metric:
         return Metric("blood_lipids", "missing")
     if drug_treated is None:
         return Metric("blood_lipids", "missing", detail="lipid-lowering treatment status not recorded")
-    if v <= 0:
-        return Metric("blood_lipids", "invalid_input")
+    if bad := _refused("blood_lipids", non_hdl_mg_dl=v):
+        return bad
     pts = 100 if v < 130 else 60 if v < 160 else 40 if v < 190 else 20 if v < 220 else 0
     if drug_treated:
         pts = max(pts - 20, 0)
@@ -155,6 +166,8 @@ def blood_glucose(*, diabetes: bool | None, fasting_glucose_mg_dl=None, hba1c_pc
     if diabetes is None:
         return Metric("blood_glucose", "missing", detail="diabetes history not recorded")
     fbg, a1c = _num(fasting_glucose_mg_dl), _num(hba1c_pct)
+    if bad := _refused("blood_glucose", fasting_glucose_mg_dl=fbg, hba1c_pct=a1c):
+        return bad
     if diabetes:
         if a1c is None:
             return Metric("blood_glucose", "missing", detail="HbA1c required when diabetes is reported")
@@ -181,8 +194,10 @@ def blood_pressure(sbp, dbp, treated: bool | None) -> Metric:
         return Metric("blood_pressure", "missing")
     if treated is None:
         return Metric("blood_pressure", "missing", detail="antihypertensive treatment status not recorded")
-    if s <= 0 or d <= 0:
-        return Metric("blood_pressure", "invalid_input")
+    if bad := _refused("blood_pressure", sbp_mmhg=s, dbp_mmhg=d):
+        return bad
+    if d >= s:
+        return Metric("blood_pressure", "invalid_input", detail="dbp_mmhg must be lower than sbp_mmhg")
     if s >= 160 or d >= 100:
         pts = 0
     elif s >= 140 or d >= 90:

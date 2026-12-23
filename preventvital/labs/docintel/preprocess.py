@@ -18,17 +18,18 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-PREPROCESS_VERSION = "labs-preprocess-1.0.0"
+PREPROCESS_VERSION = "labs-preprocess-1.1.0"
 PROFILES = {
     # name: ordered steps. Chosen by measurement on the dev split (docs/research/OCR_TECHNOLOGY_COMPARISON.md).
     "none": (),
     "scan": ("orientation", "deskew", "upscale"),
-    "photo": ("orientation", "document_boundary", "deskew", "flatten_illumination", "upscale"),
+    # light first, then the angle: a shadow edge looks like a tilted line to the angle estimate (audit AUD-03-004)
+    "photo": ("orientation", "document_boundary", "flatten_illumination", "deskew", "upscale"),
     "photo_contrast": ("orientation", "document_boundary", "deskew", "flatten_illumination", "contrast", "upscale"),
     "photo_threshold": ("orientation", "document_boundary", "deskew", "flatten_illumination", "adaptive_threshold",
                         "upscale"),
     "scan_otsu": ("orientation", "deskew", "upscale", "denoise_binarize", "remove_rules"),
-    "photo_otsu": ("orientation", "document_boundary", "deskew", "flatten_illumination", "upscale",
+    "photo_otsu": ("orientation", "document_boundary", "flatten_illumination", "deskew", "upscale",
                    "denoise_binarize", "remove_rules"),
 }
 
@@ -126,27 +127,79 @@ def _order_quad(pts: np.ndarray) -> np.ndarray:
 
 
 def find_document_quad(gray: np.ndarray) -> np.ndarray | None:
-    """Largest convex quadrilateral covering 25-98 % of the image (a sheet of paper), or None."""
+    """Largest convex quadrilateral covering 25-98 % of the image (a sheet of paper), or None.
+
+    Uneven light can split a sheet into a bright and a dark part, and the bright part is a clean quadrilateral too.
+    Warping to it removes the rest of the page without a trace (audit package 3, AUD-03-004), so a candidate is used only
+    when it is bounded by real edges and leaves no print outside. Without one the whole photo is read, which loses nothing.
+    A second, lower threshold finds a sheet whose shaded part is still brighter than the surface it lies on."""
     import cv2
     h, w = gray.shape
     scale = 900 / max(h, w)
     small = cv2.resize(gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA) if scale < 1 else gray
     scale = min(scale, 1.0)
     blur = cv2.GaussianBlur(small, (5, 5), 0)
-    _, th = cv2.threshold(blur, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-    th = cv2.morphologyEx(th, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
-    contours, _ = cv2.findContours(th, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    area_img = small.shape[0] * small.shape[1]
-    for c in sorted(contours, key=cv2.contourArea, reverse=True)[:3]:
-        a = cv2.contourArea(c)
-        if not 0.25 * area_img <= a <= 0.98 * area_img:
-            continue
-        approx = cv2.approxPolyDP(c, 0.02 * cv2.arcLength(c, True), True)
-        if len(approx) == 4 and cv2.isContourConvex(approx):
-            quad = _order_quad(approx.reshape(4, 2).astype(np.float32) / scale)
-            if plausible_page(quad):
-                return quad
+    high, _ = cv2.threshold(blur, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    darker = blur[blur <= high]
+    low = cv2.threshold(darker.reshape(-1, 1), 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)[0] if darker.size else high
+    print_mask = None
+    for level in (high, low):
+        th = cv2.morphologyEx(np.where(blur > level, 255, 0).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+        contours, _ = cv2.findContours(th, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        area_img = small.shape[0] * small.shape[1]
+        for c in sorted(contours, key=cv2.contourArea, reverse=True)[:3]:
+            if not 0.25 * area_img <= cv2.contourArea(c) <= 0.98 * area_img:
+                continue
+            approx = cv2.approxPolyDP(c, 0.02 * cv2.arcLength(c, True), True)
+            if len(approx) != 4 or not cv2.isContourConvex(approx):
+                continue
+            quad = _order_quad(approx.reshape(4, 2).astype(np.float32))
+            if print_mask is None:
+                print_mask = _print_mask(small)
+            if plausible_page(quad) and _has_page_edges(blur, quad) and not _print_outside(print_mask, quad):
+                return quad / scale
     return None
+
+
+def _print_mask(small: np.ndarray) -> np.ndarray:
+    """Pixels clearly darker than the surface right around them, in small pieces: letters and digits, not large shapes."""
+    import cv2
+    bg = cv2.medianBlur(cv2.morphologyEx(small, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)), 9)
+    dark = (small.astype(np.float32) < 0.80 * bg.astype(np.float32)).astype(np.uint8)
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(dark, connectivity=8)
+    keep = np.zeros(n, np.uint8)
+    keep[1:] = (stats[1:, cv2.CC_STAT_HEIGHT] <= 30) & (stats[1:, cv2.CC_STAT_AREA] >= 3)
+    return keep[labels]
+
+
+def _print_outside(mask: np.ndarray, quad: np.ndarray, share: float = 0.03) -> bool:
+    """True when more than `share` of the print lies outside the quadrilateral (a margin of 6 pixels is allowed)."""
+    import cv2
+    inside = np.zeros(mask.shape, np.uint8)
+    cv2.fillConvexPoly(inside, quad.astype(np.int32), 1)
+    inside = cv2.dilate(inside, np.ones((13, 13), np.uint8))
+    total = int(mask.sum())
+    return total > 0 and int((mask & (1 - inside)).sum()) > share * total
+
+
+def _has_page_edges(blur: np.ndarray, quad: np.ndarray, min_step: float = 0.06) -> bool:
+    """The edge of a sheet is a step in brightness; a contour of slowly changing light is not. Every side that does not
+    lie on the border of the image must be brighter just inside than just outside, along most of its length."""
+    h, w = blur.shape
+    centre = quad.mean(0)
+    for a, b in zip(quad, np.roll(quad, -1, axis=0)):
+        if any(max(abs(p[axis] - border) for p in (a, b)) <= 6 for axis, border in ((0, 0), (0, w - 1), (1, 0), (1, h - 1))):
+            continue
+        along = a + np.linspace(0.05, 0.95, 60)[:, None] * (b - a)
+        normal = np.array([a[1] - b[1], b[0] - a[0]]) / max(float(np.linalg.norm(b - a)), 1e-6)
+        if normal @ (centre - (a + b) / 2) < 0:
+            normal = -normal
+        take = lambda pts: blur[np.clip(pts[:, 1].round().astype(int), 0, h - 1),   # noqa: E731
+                                np.clip(pts[:, 0].round().astype(int), 0, w - 1)].astype(float)
+        inner, outer = take(along + 6 * normal), take(along - 6 * normal)
+        if float(np.median((inner - outer) / np.maximum(inner, 1))) < min_step:
+            return False
+    return True
 
 
 def plausible_page(quad: np.ndarray, min_ratio: float = 0.6) -> bool:

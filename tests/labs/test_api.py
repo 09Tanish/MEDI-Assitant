@@ -301,7 +301,11 @@ def test_corrected_invalid_value_clears_blocking_warning(lab_api):
 def test_confirmation_requires_sample_date_and_resolved_warnings(lab_api):
     rid = upload(lab_api, sample("report_edge_cases")[0]).get_json()["report"]["id"]
     resp = lab_api.post(f"{BASE}/reports/{rid}/confirm", {})
-    assert resp.status_code == 409 and resp.get_json()["report"] == ["missing_sample_date"]
+    # audit package 3: "Glucose 1,234" (no unit, no range) is on this page and was dropped without a sign before
+    assert resp.status_code == 409 and resp.get_json()["report"] == ["missing_sample_date", "unread_lines"]
+    unread = lab_api.get(f"{BASE}/reports/{rid}").get_json()["report"]["unread_lines"]
+    assert [ln["text"] for ln in unread["lines"]] == ["Glucose  1,234"] and unread["open"] == 1
+    assert lab_api.post(f"{BASE}/reports/{rid}/unread-lines", {"all": True}).status_code == 200
     assert lab_api.get(BASE + "/observations").get_json()["observations"] == []
     assert lab_api.patch(f"{BASE}/reports/{rid}/metadata", {"sample_date": "2026-02-02"}).status_code == 200
     obs = _obs(lab_api, rid)

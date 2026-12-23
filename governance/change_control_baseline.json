@@ -23,10 +23,10 @@
   "preventvital/knowledge/embeddings.py": "ea3f7268e57963e18e54e4fc1e9b9148c417f45cfbee0177d642d293d8881db5",
   "preventvital/config.py": "b7b201bcaf9fdc61a68be045808eef2ea9984e249f2e3afb9f2b566f96a4dc6b",
   "preventvital/labs/parser.py": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078",
-  "preventvital/labs/normalize.py": "8b342030b539d8f5e6ee5270aed1529b29e2709c22e65c14af52ef81dce8a2d0",
-  "preventvital/labs/catalogue.py": "406a05bd77bccc03a836778bd43dd2b7eb602c038dba72ad6251a21109018d57",
-  "preventvital/labs/service.py": "3040ba613436645324838fcdf5bc73d8f0227d7eeb6a7a7c78e37f727b09f1fa",
-  "preventvital/interpretation/service.py": "0cd47a8f19a1da816330a5cb0895e70fc79dabc4cfcc07d944cfcbe638e00cc4",
+  "preventvital/labs/normalize.py": "80a0b4cc37da5c31557574571c79ecf59694379f5a18b3a6f8265c1cbf7fb1b9",
+  "preventvital/labs/catalogue.py": "f2b8b720346b9e91adfe710b4a1014b9b9f8da669e09d14cadffd448a8c79632",
+  "preventvital/labs/service.py": "01c37486485369c78102e48cab6ed12bbc49ee82997c077d9197d4e51e9840a9",
+  "preventvital/interpretation/service.py": "85798e599e39fb110891be69e2923b5206504d9ea90c5f4b36c46babeac0ee73",
   "tools/illustrations.py": "5be28c7b0eb9de7b5132cd0cf36209797e43eedf2f0b135cd4051c9b7d5067bc",
   "preventvital/clinical/governance.py": "a6e6beeb3942cff8953d00a96afe3f99b71fea28f3e4aba135a85f307db2d26d",
   "preventvital/clinical/service.py": "b6c71d5912a4173d814dcf5e21ffe17d468339a524d72268f062006e1fd45b08",
@@ -34,7 +34,7 @@
   "preventvital/assurance/registry.py": "385478777302ca10e359e081650099fe3602f4d862a2864fc4c13998323c0d8e",
   "preventvital/health/catalogue.py": "a6780df816ed37a3e912d9cda262b3c8ba4bcff15754f15d80d11d04bf27429b",
   "preventvital/health/calculations.py": "32239e186487e5c4f9dac59ac7957471af0ce3b6ce97be3fa0378ae2f76e44b0",
-  "preventvital/health/integration.py": "0af97e2a7615eee0a658d772ea604ac1979a904928da0fb4e07818dd2cf4f26d",
+  "preventvital/health/integration.py": "5c9496ac8a0b9f8089b5527f2e2997415e0ca6a57ccd42df70ba7a5783413bf7",
   "preventvital/vita/service.py": "af0101feb0312ae023a0fbda96c53534bd39c04e84bc05bb8e8cbb317f0f5da7",
   "preventvital/vita/router.py": "332226ae919abb3075fc71e99c5728cf0a1d307197835f0f1a48483f286bf398",
   "preventvital/vita/generation.py": "f781eee32094121ecb8b683dd899b206734f1d91a0e5267aa964e01bbc476ac4",
@@ -47,7 +47,7 @@
   "preventvital/__init__.py": "649af87da55c8158c03a30fc364380e972f67f0aacedb0f3f062bdc36c825800",
   "governance/vita_generation.json": "ef19efbe112540663bc606b2fa8e1e2a7ee69860042baf53204f338c4344abb9",
   "frontend/src/components/vita/EmergencyPanel.tsx": "9f82123817b35caef5c7b5973da50be64b14109b4544165e44437ea5285116b3",
-  "preventvital/vita/tools.py": "00b785fc14e4ae290e69aa7f87fba8c01d32fac9b569d536c3464f915eb36f9d",
+  "preventvital/vita/tools.py": "4c521397d9f9a968c3a8a05a487822df39e9900d8e44ddb9a42c6ac192bac414",
   "preventvital/vita/verify.py": "6de83af539153ffd00111449547590ecc57c8f503e9a9da78b546fba2ae2569a",
   "preventvital/vita/orchestrator.py": "ea6d730511b5ce995829a45eec4e8efc9dcb5b772a80c411da39c6bc8a62a1d8",
   "preventvital/vita/providers.py": "e193b20f50190722dedbfa82b6d3eff62c70480287dd2d0d39a50a0cd29174a9",
@@ -56,7 +56,7 @@
   "governance/gates.json": "9a5acf2dafca16ef8996d593dd19e407f8345e183ad0e7d37486f5d912f974d6",
   "governance/capabilities.json": "2b1e3ca41c2c948e638eb80ad9586684acaf2ee6139dac6d4625de4bd480cabe",
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
-  "governance/hazards.json": "325d9e947a1939ea9dbef30214118cfc4fe57e19ca77076e81ee122e5c7efb44",
+  "governance/hazards.json": "6fb55ac52e74d3f6f3a8428fcd2aa8e1ad091f3bc7baf086ef3b12b217599797",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
   "governance/requirements.json": "4861e1c97a79331333138ec6e9a1ffe15b092479ac72c98d38065d3cc90101cd",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
@@ -1600,6 +1600,59 @@
     "governance/hazards.json": {
      "previous": "464aafa29064c749740a957a6c353fb0b403885be4f8d605c828f378784381e0",
      "new": "325d9e947a1939ea9dbef30214118cfc4fe57e19ca77076e81ee122e5c7efb44"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-035",
+   "date": "2026-12-23",
+   "summary": "Audit package 3: unread report lines are shown and block confirmation; more printed test names; one table of accepted cardiovascular inputs; age stored with its date; shaded pages read whole; one source for conversion factors",
+   "rationale": "Findings AUD-03-001, 03-003, 03-004, 04-002, 04-004 and 04-006 of the system audit; authorized by the repository owner (governance/package3_authorization_2026-12-23.json)",
+   "regression_evidence": [
+    "docs/evaluation/LAB_REPORTS_PACKAGE3.md",
+    "tests/labs",
+    "tests/cardio",
+    "tests/foundation/test_profile_age.py"
+   ],
+   "hazards": [
+    "HAZ-005",
+    "HAZ-006",
+    "HAZ-010",
+    "HAZ-056",
+    "HAZ-063",
+    "HAZ-066",
+    "HAZ-072"
+   ],
+   "artifacts": {
+    "preventvital/labs/normalize.py": {
+     "previous": "8b342030b539d8f5e6ee5270aed1529b29e2709c22e65c14af52ef81dce8a2d0",
+     "new": "80a0b4cc37da5c31557574571c79ecf59694379f5a18b3a6f8265c1cbf7fb1b9"
+    },
+    "preventvital/labs/catalogue.py": {
+     "previous": "406a05bd77bccc03a836778bd43dd2b7eb602c038dba72ad6251a21109018d57",
+     "new": "f2b8b720346b9e91adfe710b4a1014b9b9f8da669e09d14cadffd448a8c79632"
+    },
+    "preventvital/labs/service.py": {
+     "previous": "3040ba613436645324838fcdf5bc73d8f0227d7eeb6a7a7c78e37f727b09f1fa",
+     "new": "01c37486485369c78102e48cab6ed12bbc49ee82997c077d9197d4e51e9840a9"
+    },
+    "preventvital/interpretation/service.py": {
+     "previous": "0cd47a8f19a1da816330a5cb0895e70fc79dabc4cfcc07d944cfcbe638e00cc4",
+     "new": "85798e599e39fb110891be69e2923b5206504d9ea90c5f4b36c46babeac0ee73"
+    },
+    "preventvital/health/integration.py": {
+     "previous": "0af97e2a7615eee0a658d772ea604ac1979a904928da0fb4e07818dd2cf4f26d",
+     "new": "5c9496ac8a0b9f8089b5527f2e2997415e0ca6a57ccd42df70ba7a5783413bf7"
+    },
+    "preventvital/vita/tools.py": {
+     "previous": "00b785fc14e4ae290e69aa7f87fba8c01d32fac9b569d536c3464f915eb36f9d",
+     "new": "4c521397d9f9a968c3a8a05a487822df39e9900d8e44ddb9a42c6ac192bac414"
+    },
+    "governance/hazards.json": {
+     "previous": "325d9e947a1939ea9dbef30214118cfc4fe57e19ca77076e81ee122e5c7efb44",
+     "new": "6fb55ac52e74d3f6f3a8428fcd2aa8e1ad091f3bc7baf086ef3b12b217599797"
     }
    },
    "approval_status": "pending_review",
