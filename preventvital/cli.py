@@ -164,11 +164,12 @@ def rotation_targets() -> dict:
     from .score.models import VitalScoreSnapshot
     from .vita.models import ENCRYPTED_COLUMNS as VITA_ENCRYPTED  # Phase 10: conversations
     from .dataquality.models import ENCRYPTED_COLUMNS as DQ_ENCRYPTED  # Phase 20: amendments, review decisions
+    from .experience.models import CareItem  # Phase 22: care notes
     targets = {UserProfile: ("display_name", "health_data")}
     targets.update({getattr(lab_models, name): attrs for name, attrs in _LAB_ENCRYPTED.items()})
     targets.update({m: ("record",) for m in (LabInterpretation, VitalScoreSnapshot, RiskEvaluation, ProgramEvaluation,
                                              ProgramEnrollment, ProgramActivityRecord)})
-    targets.update({**HEALTH_ENCRYPTED, **ASSURANCE_ENCRYPTED, **VITA_ENCRYPTED, **DQ_ENCRYPTED})
+    targets.update({**HEALTH_ENCRYPTED, **ASSURANCE_ENCRYPTED, **VITA_ENCRYPTED, **DQ_ENCRYPTED, CareItem: ("record",)})
     return targets
 
 
