@@ -2774,6 +2774,50 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": ""
+  },
+  {
+   "id": "REQ-189",
+   "source_section": "Phase 25 INT-02/INT-07",
+   "requirement": "When VITA may not use personal records, it names the real reason: a closed release gate first, then a missing consent, then the person's own switch. No consent is asked for while the gate is closed.",
+   "implementation": [
+    "preventvital/vita/service.py",
+    "frontend/src/components/vita/Composer.tsx"
+   ],
+   "verification": [
+    "tests/vita/test_vita.py::test_personal_answers_refused_in_production_until_release_gates_pass",
+    "tests/vita/test_vita.py::test_user_can_switch_personal_context_off"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-190",
+   "source_section": "Phase 25 / W27",
+   "requirement": "A printed reference interval that could not be read is a mandatory check before saving on every page type; no stratum is chosen.",
+   "implementation": [
+    "preventvital/labs/docintel/confidence.py"
+   ],
+   "verification": [
+    "tests/labs/test_docintel.py::test_confidence_components_and_required_fields"
+   ],
+   "status": "implemented_synthetic_evidence_only",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-191",
+   "source_section": "Phase 25 INT-01/INT-14/INT-18",
+   "requirement": "The release record keeps engineering delivery apart from validation and clinical readiness, the migration chain is one line with downgrades, and no weakness is closed without evidence.",
+   "implementation": [
+    "docs/evaluation/phase25_release.json",
+    "docs/quality/SYSTEM_AUDIT_READINESS.md"
+   ],
+   "verification": [
+    "tests/assurance/test_phase25_release_record.py::test_record_claims_no_validation_or_clinical_readiness",
+    "tests/assurance/test_phase25_release_record.py::test_migrations_are_one_chain_with_downgrades",
+    "tests/assurance/test_phase25_release_record.py::test_no_weakness_or_hazard_is_closed_without_evidence"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
   }
  ]
 }

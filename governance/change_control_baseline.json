@@ -26,7 +26,7 @@
   "preventvital/health/catalogue.py": "a6780df816ed37a3e912d9cda262b3c8ba4bcff15754f15d80d11d04bf27429b",
   "preventvital/health/calculations.py": "32239e186487e5c4f9dac59ac7957471af0ce3b6ce97be3fa0378ae2f76e44b0",
   "preventvital/health/integration.py": "0af97e2a7615eee0a658d772ea604ac1979a904928da0fb4e07818dd2cf4f26d",
-  "preventvital/vita/service.py": "58048303ba74f74e1d4d1ae93cee29a8c545a0fcbe98f575186a99ca7c74d4b4",
+  "preventvital/vita/service.py": "af0101feb0312ae023a0fbda96c53534bd39c04e84bc05bb8e8cbb317f0f5da7",
   "preventvital/vita/router.py": "332226ae919abb3075fc71e99c5728cf0a1d307197835f0f1a48483f286bf398",
   "preventvital/vita/generation.py": "f781eee32094121ecb8b683dd899b206734f1d91a0e5267aa964e01bbc476ac4",
   "preventvital/vita/context.py": "b7f6c114b4e30f71e92cefd9f95c841a95dca79db09d21b76323209dc67badd8",
@@ -49,7 +49,7 @@
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
   "governance/hazards.json": "628ca2886e94637a5d0ece37d257250056658beee22579ca3ec9aa3fab1ab446",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "88dc8754be6206a10dacb841a9443fc5bb5a3c8239e557903cda43ea64fe1175",
+  "governance/requirements.json": "4861e1c97a79331333138ec6e9a1ffe15b092479ac72c98d38065d3cc90101cd",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "1b7827c0194e4bc07a8929ca3bb66b86b057f359ace980615e5fb3e380a1c325",
@@ -60,7 +60,7 @@
   "preventvital/knowledge/integrity.py": "34a9897a1428af4c0bfb7c7997a14c9e6024a5ba100ab6082ae23c863df0dd50",
   "preventvital/knowledge/terminology_service.py": "2631b41f7806c95e3411ecf1edeb41df947c35b14aefb33993db97264f20d8ab",
   "preventvital/knowledge/retraction_monitor.py": "aab1eb4403bba263bb3de98c90c68367e2139b44ec889d77e6fcb2d77ccc1e1e",
-  "governance/weaknesses.json": "4c03994bcda4dcdc1f2089a62ee76e9f739da2afef8c8f2fb3a2bbd5974bb2da"
+  "governance/weaknesses.json": "308cd86a738900600cdd21ffe75fc2d1041ffea88cb6b1fd45dfdbce17a3b8fd"
  },
  "records": [
   {
@@ -1317,6 +1317,56 @@
     "governance/weaknesses.json": {
      "previous": "dd7fc241de3475a9dda2c18e845be2a253fed5715596a7323551d587b4551f86",
      "new": "4c03994bcda4dcdc1f2089a62ee76e9f739da2afef8c8f2fb3a2bbd5974bb2da"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-029",
+   "date": "2026-12-23",
+   "summary": "Phase 25 integration: VITA names the real reason for refusing personal records; unreadable reference intervals need a check on every page type",
+   "rationale": "Findings of the production-mode browser journey and weakness W27 (docs/architecture/PHASE25_FINAL_INTEGRATION.md)",
+   "regression_evidence": [
+    "tests/vita, tests/labs, browser journey 66/66 on the release image, full regression"
+   ],
+   "hazards": [
+    "HAZ-005",
+    "HAZ-035",
+    "HAZ-055"
+   ],
+   "artifacts": {
+    "preventvital/vita/service.py": {
+     "previous": "58048303ba74f74e1d4d1ae93cee29a8c545a0fcbe98f575186a99ca7c74d4b4",
+     "new": "af0101feb0312ae023a0fbda96c53534bd39c04e84bc05bb8e8cbb317f0f5da7"
+    },
+    "governance/requirements.json": {
+     "previous": "88dc8754be6206a10dacb841a9443fc5bb5a3c8239e557903cda43ea64fe1175",
+     "new": "4861e1c97a79331333138ec6e9a1ffe15b092479ac72c98d38065d3cc90101cd"
+    },
+    "governance/weaknesses.json": {
+     "previous": "4c03994bcda4dcdc1f2089a62ee76e9f739da2afef8c8f2fb3a2bbd5974bb2da",
+     "new": "977233dbdfee6f0102965fb87bffd8ef2cb15831e5b1ec0f27dbcf59a1a62b6e"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-030",
+   "date": "2026-12-23",
+   "summary": "W27 and W28 stay open in the register, with the Phase 25 evidence noted",
+   "rationale": "The owner's acceptance record of 2026-12-22 lists both as open",
+   "regression_evidence": [
+    "tests/assurance"
+   ],
+   "hazards": [
+    "HAZ-035"
+   ],
+   "artifacts": {
+    "governance/weaknesses.json": {
+     "previous": "977233dbdfee6f0102965fb87bffd8ef2cb15831e5b1ec0f27dbcf59a1a62b6e",
+     "new": "308cd86a738900600cdd21ffe75fc2d1041ffea88cb6b1fd45dfdbce17a3b8fd"
     }
    },
    "approval_status": "pending_review",

@@ -176,7 +176,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * A failed or missed run raises an alert
   * Retractions found by a scheduled run are quarantined without manual action
 * **Verification method:** Run history in the monitor state file on the release infrastructure; operational test in Phase 25.
-* **Current status:** `in_progress`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: scheduler tick implemented (due check, lock, failure/overdue/quarantine alerts, quarantine verification); forced tick run 2026-12-20: 149 records, all three services succeeded, 0 retractions, 13 correction signals for review. No operator schedule is deployed or verified (Phase 24/25). Phase 24 (2026-12-23): weekly GitHub workflow added (.github/workflows/scheduled-checks.yml) that fails, and so alerts, on a failed check or a new quarantine; the security monitor reports an overdue check. Scheduled workflows run only from the default branch, so no scheduled run has been seen. Stays open for operational verification.
+* **Current status:** `in_progress`. Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: scheduler tick implemented (due check, lock, failure/overdue/quarantine alerts, quarantine verification); forced tick run 2026-12-20: 149 records, all three services succeeded, 0 retractions, 13 correction signals for review. No operator schedule is deployed or verified (Phase 24/25). Phase 24 (2026-12-23): weekly GitHub workflow added (.github/workflows/scheduled-checks.yml) that fails, and so alerts, on a failed check or a new quarantine; the security monitor reports an overdue check. Scheduled workflows run only from the default branch, so no scheduled run has been seen. Stays open for operational verification. Phase 25 (2026-12-23): no scheduled run exists yet because nothing is merged; operational verification remains.
 * **Residual risk:** A retraction published between manual runs is not detected until the next run.
 * **Related hazards:** HAZ-043, HAZ-018
 * **Closure evidence:** none recorded
@@ -295,7 +295,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Each merge authorized by the owner
   * Phase 25 integration verification passes on the merged main branch
 * **Verification method:** Recorded plan and authorization; CI on the integrated branch; Phase 25 verification report.
-* **Current status:** `in_progress`. Integration plan authorized with conditions by the repository owner on 2026-12-18 (docs/quality/INTEGRATION_PLAN.md §9). No merge authorized or performed; stages A-G need separate authorization; branch protection before stage A and the PR #12 CI condition before stage E. Not closable until merges complete and Phase 25 verification passes.
+* **Current status:** `in_progress`. Integration plan authorized with conditions by the repository owner on 2026-12-18 (docs/quality/INTEGRATION_PLAN.md §9). No merge authorized or performed; stages A-G need separate authorization; branch protection before stage A and the PR #12 CI condition before stage E. Not closable until merges complete and Phase 25 verification passes. Phase 25 (2026-12-23): the integration plan covers all pull requests (section 11); a trial merge of 25 in a scratch clone had no conflict. No merge authorized or performed.
 * **Residual risk:** Long unmerged stacks increase integration and review effort.
 * **Related hazards:** HAZ-049
 * **Closure evidence:** none recorded
@@ -394,7 +394,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Held-out set authored by a different person, frozen before running
   * Results reported with denominators
 * **Verification method:** Benchmark provenance review.
-* **Current status:** `in_progress`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): fresh pint-oracle-checked set (independent_v1: 152 conversion, 36 analyte, 24 pair cases, frozen before running) and v2 regression set; results reported with denominators (docs/evaluation/phase20b_results.json). It is NOT author-independent (same author as the engine), so the acceptance criterion 'authored by a different person' is unmet.
+* **Current status:** `in_progress`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): fresh pint-oracle-checked set (independent_v1: 152 conversion, 36 analyte, 24 pair cases, frozen before running) and v2 regression set; results reported with denominators (docs/evaluation/phase20b_results.json). It is NOT author-independent (same author as the engine), so the acceptance criterion 'authored by a different person' is unmet. Phase 25 (2026-12-23): no set written by another person was available.
 * **Residual risk:** Engineering correctness only; no clinical validity.
 * **Related hazards:** none
 * **Closure evidence:** none recorded
@@ -414,7 +414,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Official validator report with zero errors on the target profiles
   * Recorded ABDM integration decision
 * **Verification method:** Validator output review.
-* **Current status:** `in_progress`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): official HL7 validator (org.hl7.fhir.validation 7.0.10) run against R4 core and NRCeS ABDM IG 6.5.0: R4 core 62 -> 0 errors after fixing four defects it found; ABDM 28 errors (classified; 5 are blocked by project policy). ABDM decision recorded (DR-20B-ABDM-1: the app will not author ABDM diagnostic report documents; future path is receiving laboratory-authored documents). Not closed: zero errors on the target profiles is not achieved.
+* **Current status:** `in_progress`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): official HL7 validator (org.hl7.fhir.validation 7.0.10) run against R4 core and NRCeS ABDM IG 6.5.0: R4 core 62 -> 0 errors after fixing four defects it found; ABDM 28 errors (classified; 5 are blocked by project policy). ABDM decision recorded (DR-20B-ABDM-1: the app will not author ABDM diagnostic report documents; future path is receiving laboratory-authored documents). Not closed: zero errors on the target profiles is not achieved. Phase 25 (2026-12-23): not re-run; the validator result of Phase 20B stands (R4 0 errors, ABDM 28). No conformance claimed.
 * **Residual risk:** No external exchange.
 * **Related hazards:** none
 * **Closure evidence:** none recorded
@@ -432,7 +432,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 * **Acceptance criteria:**
   * cases_v2 with a change log; v1 frozen hash unchanged
 * **Verification method:** Benchmark change log review.
-* **Current status:** `remediated_pending_verification`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): cases_v2_regression.json frozen (FROZEN_v2.json) with a change log restating C06/C11 in the status vocabulary; v1 cases, frozen hash and original results unchanged (tests/dataquality/test_phase20b_evaluation.py). v2 scored 10/12: V2-A01/A02 expected values were authoring errors, recorded not edited. Not closed: the label vocabulary has not been reviewed by an independent evaluator.
+* **Current status:** `remediated_pending_verification`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): cases_v2_regression.json frozen (FROZEN_v2.json) with a change log restating C06/C11 in the status vocabulary; v1 cases, frozen hash and original results unchanged (tests/dataquality/test_phase20b_evaluation.py). v2 scored 10/12: V2-A01/A02 expected values were authoring errors, recorded not edited. Not closed: the label vocabulary has not been reviewed by an independent evaluator. Phase 25 (2026-12-23): no independent evaluator was available to review the labels.
 * **Residual risk:** Two cases reported as failures in v1.
 * **Related hazards:** none
 * **Closure evidence:** `evaluation/data_quality/cases_v2_regression.json`; `evaluation/data_quality/FROZEN_v2.json`; `tests/dataquality/test_phase20b_evaluation.py`
@@ -452,7 +452,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Recorded manual test sessions with named tester and date
   * Blocking findings fixed
 * **Verification method:** Manual test record review.
-* **Current status:** `in_progress`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): authenticated scripted pass (axe-core 4.14.1 plus scripted keyboard flow) on /data-quality, /labs, /trends, /overview at 4 viewport/theme combinations and interactive states: 0 axe violations; one keyboard finding (WCAG 2.4.3 focus not returned after Cancel) fixed and re-verified (docs/evaluation/phase20b_accessibility.json). Not closed: no named human tester and no screen-reader session. 2026-12-23 Phase 22: axe found 0 violations in 66 page scans and 22 scripted keyboard, reflow and flow checks pass. Still no named human tester and no screen-reader session.
+* **Current status:** `in_progress`. Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): authenticated scripted pass (axe-core 4.14.1 plus scripted keyboard flow) on /data-quality, /labs, /trends, /overview at 4 viewport/theme combinations and interactive states: 0 axe violations; one keyboard finding (WCAG 2.4.3 focus not returned after Cancel) fixed and re-verified (docs/evaluation/phase20b_accessibility.json). Not closed: no named human tester and no screen-reader session. 2026-12-23 Phase 22: axe found 0 violations in 66 page scans and 22 scripted keyboard, reflow and flow checks pass. Still no named human tester and no screen-reader session. Phase 25 (2026-12-23): axe on the release image: 56 scans, 0 violations. Still no named human tester and no screen-reader session.
 * **Residual risk:** Some interaction barriers may remain undetected.
 * **Related hazards:** none
 * **Closure evidence:** none recorded
@@ -473,7 +473,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Zero tenfold errors shown without a check
   * Clinical safety sign-off of HAZ-055 and HAZ-056
 * **Verification method:** Frozen real-photograph benchmark report and review record.
-* **Current status:** `open`. Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B: still no real photographs; photos stay refused in production. Synthetic photo recall improved with the optional PaddleOCR engine only. 2026-12-23 Phase 22: no real phone photographs obtained; the production refusal is unchanged.
+* **Current status:** `open`. Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B: still no real photographs; photos stay refused in production. Synthetic photo recall improved with the optional PaddleOCR engine only. 2026-12-23 Phase 22: no real phone photographs obtained; the production refusal is unchanged. Phase 25 (2026-12-23): no real photographs were available; photos stay refused in production.
 * **Residual risk:** Users must upload PDFs or PNG scans/screenshots; photographs are refused in production.
 * **Related hazards:** HAZ-055, HAZ-056
 * **Closure evidence:** none recorded
@@ -493,7 +493,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Upload requests return without waiting for OCR
   * Measured p95 latency at target concurrency recorded
 * **Verification method:** Load-test report and integration tests.
-* **Current status:** `remediated_pending_verification`. Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B (2026-12-22): bounded queued worker implemented; uploads return 202 without reading the document (p95 about 13 ms in tests). Load test at release volumes still outstanding. Phase 24 (2026-12-23): load test on one machine: 76 of 76 synthetic reports read; upload to result p95 8.0 s (1 worker, 8 people) and 6.3 s (3 workers, 12 people); limits, cancellation, retry and kill -9 recovery work. The production blueprint had no worker and now has one. Not closed: no target concurrency is agreed and nothing was measured on release infrastructure.
+* **Current status:** `remediated_pending_verification`. Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B (2026-12-22): bounded queued worker implemented; uploads return 202 without reading the document (p95 about 13 ms in tests). Load test at release volumes still outstanding. Phase 24 (2026-12-23): load test on one machine: 76 of 76 synthetic reports read; upload to result p95 8.0 s (1 worker, 8 people) and 6.3 s (3 workers, 12 people); limits, cancellation, retry and kill -9 recovery work. The production blueprint had no worker and now has one. Not closed: no target concurrency is agreed and nothing was measured on release infrastructure. Phase 25 (2026-12-23): 8 people uploading and browsing on the release image: result ready within 2.1 s (95th percentile), reads 117 ms. No target concurrency is agreed, so it is not closed.
 * **Residual risk:** Slow uploads under load; a worker per concurrent extraction must be provisioned.
 * **Related hazards:** HAZ-061
 * **Closure evidence:** `preventvital/labs/jobs.py`; `tests/labs/test_phase21b_jobs.py`; `tests/labs/test_phase21b_postgres.py`; `docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md`
@@ -513,7 +513,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Real-report benchmark frozen before running, annotated by people other than the developer
   * Results reported with denominators and confidence intervals
 * **Verification method:** Benchmark record review.
-* **Current status:** `open`. Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B: fresh locked v2 hold-out (282 synthetic documents, unseen layouts) run once; still synthetic and not independently annotated; no authorised source of real reports was available.
+* **Current status:** `open`. Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B: fresh locked v2 hold-out (282 synthetic documents, unseen layouts) run once; still synthetic and not independently annotated; no authorised source of real reports was available. Phase 25 (2026-12-23): no real reports were available.
 * **Residual risk:** Real-world extraction accuracy is unknown; every value requires patient verification.
 * **Related hazards:** HAZ-055, HAZ-057
 * **Closure evidence:** none recorded
@@ -574,7 +574,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Weight licence confirmed in writing
   * Calibration on real data with zero wrong values among unflagged observations at the upper 95% bound criterion
 * **Verification method:** Legal record, calibration report, load-test report.
-* **Current status:** `open`. Recorded 2026-12-22 during Phase 21B. Phase 24 (2026-12-23): not addressed. The engine stays optional and off, its weight licence is unconfirmed, and no image with models was built.
+* **Current status:** `open`. Recorded 2026-12-22 during Phase 21B. Phase 24 (2026-12-23): not addressed. The engine stays optional and off, its weight licence is unconfirmed, and no image with models was built. Phase 25 (2026-12-23): unchanged; the engine stays off.
 * **Residual risk:** Default engine keeps lower recall on synthetic data until then.
 * **Related hazards:** HAZ-065
 * **Closure evidence:** none recorded
@@ -593,7 +593,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Zero wrong intervals without a mandatory check on a fresh locked set
   * No stratum selected automatically
 * **Verification method:** Fresh hold-out and targeted tests.
-* **Current status:** `open`. Recorded 2026-12-22 in the combined remediation acceptance; non-critical (assessment in that record).
+* **Current status:** `open`. Recorded 2026-12-22 in the combined remediation acceptance; non-critical (assessment in that record). Phase 25 (2026-12-23): an interval that cannot be read is now a mandatory check on every page type, and no stratum is chosen (tests/labs/test_docintel.py). In the reused v2 set the known case is caught. Status stays open as in the owner's acceptance record: a fresh locked set is still required.
 * **Residual risk:** A pregnant patient's printed interval is shown only as unreadable text; no interval is inferred.
 * **Related hazards:** HAZ-005, HAZ-035, HAZ-059
 * **Closure evidence:** none recorded
@@ -611,7 +611,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 * **Acceptance criteria:**
   * Evaluation result records library versions matching the release image
 * **Verification method:** Result metadata compared with the image lock file.
-* **Current status:** `open`. Recorded 2026-12-22 in the combined remediation acceptance.
+* **Current status:** `open`. Recorded 2026-12-22 in the combined remediation acceptance. Phase 25 (2026-12-23): the v2 evaluation was repeated inside the release image and the library versions are recorded (docs/evaluation/phase25_release.json). Status stays open as in the owner's acceptance record until the owner confirms.
 * **Residual risk:** Default-engine figures uncertain by a few points.
 * **Related hazards:** HAZ-065
 * **Closure evidence:** none recorded

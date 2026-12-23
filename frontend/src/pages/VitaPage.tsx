@@ -226,7 +226,7 @@ export function VitaPage({ user }: { user: User }) {
           <div className="sticky bottom-16 border-t bg-background/95 px-3 pt-3 pb-3 backdrop-blur lg:bottom-0 sm:px-6">
             <div className="mx-auto max-w-3xl">
               <Composer onSend={ask} busy={busy} personal={personal} setPersonal={setPersonal}
-                personalAvailable={personalAvailable} initialText={askParam()} />
+                personalAvailable={personalAvailable} offReason={status.data?.personal.reason} initialText={askParam()} />
               <p className="mt-2 text-center text-[11px] text-muted-foreground">
                 {status.data?.generation.mode === "extractive"
                   ? "Answers quote approved sources; no generative model writes medical text. "

@@ -31,6 +31,9 @@ FIELD_OF_WARNING = {
     "table_association_uncertain": "row", "page_patient_mismatch": "row", "conflicting_values": "value",
     "duplicate_candidate": "row", "range_confusable_characters": "reference_range",
 }
+# An interval that was printed but could not be read is a mandatory check on every page type (W27, Phase 25). No stratum
+# (trimester, age, sex) is ever chosen, and no interval is stored.
+ALWAYS_REQUIRED_WARNINGS = ("invalid_reference_range",)
 # Normalisation findings that become mandatory checks on OCR pages only (text layers keep their existing rules)
 OCR_REQUIRED_WARNINGS = ("unrecognized_unit", "invalid_reference_range", "unit_not_expected_for_test",
                          "ambiguous_decimal", "low_confidence")
@@ -63,8 +66,8 @@ def assess(*, native: bool, value_words_conf: list[float], row_words_conf: list[
     # put together). The user must correct or explicitly verify these fields before confirming (blocking
     # `needs_verification`). Findings that normalisation already recomputes from the text (an ambiguous decimal, a
     # missing unit, a method-dependent identity...) keep their existing blocking or non-blocking status and are only
-    # highlighted here, so the established review rules do not change for text PDFs.
-    required = {FIELD_OF_WARNING[w] for w in warnings if w in REQUIRED_WARNINGS}
+    # highlighted here, so the established review rules do not change for text PDFs, except for an unreadable interval.
+    required = {FIELD_OF_WARNING[w] for w in warnings if w in REQUIRED_WARNINGS or w in ALWAYS_REQUIRED_WARNINGS}
     if not native:
         # On an OCR page an unrecognised unit or unreadable interval is usually a misread, not an unusual printed
         # unit. Dev split (tesseract_psm4, otsu profiles): all 8 wrong OCR observations that had no mandatory check

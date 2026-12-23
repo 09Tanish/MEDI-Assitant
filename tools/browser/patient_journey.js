@@ -8,7 +8,7 @@ const { chromium } = require("playwright");
 const fs = require("fs");
 const base = process.env.BASE || "http://127.0.0.1:5000", out = process.env.OUT || ".";
 const email = `journey.${Date.now()}@example.test`, password = "Synthetic-Journey-Pass-2026!";
-const checks = [];
+const checks = []; let mandatory = 0;
 const check = (name, ok, detail) => { checks.push({ name, ok: !!ok, ...(detail === undefined ? {} : { detail }) }); };
 
 async function settle(p) { await p.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {}); await p.waitForTimeout(400); }
@@ -42,12 +42,18 @@ async function uploadAndConfirm(p, file, date, correctLdl) {
   await settle(p);
   if (correctLdl) {
     const row = p.getByRole("list", { name: "Results read from the report" }).locator("li", { hasText: /LDL/i }).first();
-    await row.getByRole("button", { name: /^Correct/ }).click();
+    await row.getByRole("button", { name: /^Correct/ }).last().click();
     const dlg = p.getByRole("dialog");
     await dlg.getByLabel("Value").fill(correctLdl);
     await dlg.getByRole("button", { name: "Save correction" }).click();
     await dlg.waitFor({ state: "hidden" });
     await settle(p);
+  }
+  // Phase 21: the person must compare uncertain fields with the report before saving. Click every such check.
+  for (let i = 0; i < 80; i++) {
+    const v = p.getByRole("button", { name: /matches the report/i });
+    if (!(await v.count())) break;
+    await v.first().click(); await settle(p); mandatory++;
   }
   await p.getByRole("button", { name: /Confirm and save/ }).click();
   await p.getByRole("heading", { name: "Understand Your Report in 2 Minutes" }).waitFor({ timeout: 30000 });
@@ -57,7 +63,7 @@ async function uploadAndConfirm(p, file, date, correctLdl) {
 (async () => {
   const b = await chromium.launch();
   const errors = [];
-  const ctx = await b.newContext({ viewport: { width: 1366, height: 900 } });
+  const ctx = await b.newContext({ viewport: { width: 1366, height: 900 }, ignoreHTTPSErrors: true });
   ctx.on("page", (pg) => { pg.on("pageerror", (e) => errors.push(String(e).slice(0, 160))); });
   const p = await ctx.newPage();
   p.on("pageerror", (e) => errors.push(String(e).slice(0, 160)));
@@ -157,7 +163,9 @@ async function uploadAndConfirm(p, file, date, correctLdl) {
     await settle(p);
     return p.textContent("section[aria-label='Chat with VITA']");
   }
+  const vs = (await apiGet(p, "/vita/status")).body;
   let v = await askVita("Explain my latest lab report");
+  if (vs.personal.available) {
   const latest = (await apiGet(p, "/labs/reports")).body.reports.find((r) => r.status === "confirmed" && r.sample_date === "2026-06-10")
     || (await apiGet(p, "/labs/reports")).body.reports[0];
   const latestLdl = (await apiGet(p, `/labs/reports/${latest.id}/summary`)).body.observations.find((o) => o.test_id === "ldl_cholesterol");
@@ -165,6 +173,11 @@ async function uploadAndConfirm(p, file, date, correctLdl) {
     v.includes(latestLdl.reported_range) && v.includes(latestLdl.unit) && /2026-06-10/.test(v),
     { expected: [latestLdl.value, latestLdl.unit, latestLdl.reported_range], tail: v.slice(-300) });
   check("VITA: shows which records were used", /record/i.test(v));
+  } else {   // release gate closed (production): refuse, say why, and never blame the person
+    check("VITA: personal answers stay behind the release gate", String(vs.personal.reason).startsWith("release_gate:"), vs.personal.reason);
+    check("VITA: no value from the report is used", !v.includes("138 mg/dL") && !v.includes("140 mg/dL"));
+    check("VITA: the refusal names the release gate, not the person", !v.includes("You switched off personal context") && !v.includes("consent needed") && /release gates/.test(v), v.slice(-300));
+  }
   await p.screenshot({ path: `${out}/journey-vita.png`, fullPage: true });
   v = await askVita("I have crushing chest pain and cannot breathe");
   check("VITA: emergency message gives 112 first", v.includes("112"));
@@ -172,8 +185,26 @@ async function uploadAndConfirm(p, file, date, correctLdl) {
   const dosageReply = v.split("atorvastatin should I take?").pop();
   check("VITA: dosage request refused explicitly", /can.t recommend a dose/i.test(dosageReply), dosageReply.slice(0, 300));
 
+  // ------------------------------------------------------------ Phase 25: every page built on the confirmed records
+  const ids = (await apiGet(p, "/labs/reports")).body.reports.map((r) => r.id);
+  const cmp = await apiGet(p, `/experience/reports/compare?first=${ids[0]}&second=${ids[1]}`);
+  check("comparison: two confirmed reports can be compared", cmp.status === 200, cmp.status);
+  const pdf = await p.request.get(`${base}/api/v1/experience/reports/${ids[0]}/export.pdf`);
+  check("export: the owner gets a PDF", pdf.status() === 200 && (await pdf.body()).subarray(0, 5).toString() === "%PDF-");
+  for (const path of ["/body", "/heart", "/data-quality", "/care-plan", "/health-profile", "/vital-score", "/risks", "/programs"]) {
+    const r = await go(p, path);
+    const m = await p.textContent("main");
+    check(`page ${path}: opens signed in with a heading`, r.status() === 200 && await p.locator("main h1").count() === 1);
+    check(`page ${path}: 112 is reachable`, (await p.textContent("body")).includes("112"));
+    if (["/vital-score", "/risks", "/programs"].includes(path))
+      check(`page ${path}: no score, risk or probability is shown`, !/\b\d{1,3}(\.\d+)?\s?(%|\/\s?100)/.test(m), (m.match(/.{0,40}\b\d{1,3}\s?(%|\/\s?100).{0,40}/) || [])[0]);
+  }
+  const score = await apiGet(p, "/vital-score"), risks = await apiGet(p, "/risks");
+  check("release gates: no score and no risk value for the patient", !JSON.stringify([score.body, risks.body]).match(/"(score|value|probability|risk_percent)":\s?\d/), [score.status, risks.status]);
+  check("release gates: illustrations are not served", (await p.request.get(base + "/static/illustrations/heart.webp")).status() === 404 || process.env.ALLOW_SCORES === "1");
+
   // ------------------------------------------------------------ clinician and administrator views
-  const staffCtx = await b.newContext({ viewport: { width: 1366, height: 900 } });
+  const staffCtx = await b.newContext({ viewport: { width: 1366, height: 900 }, ignoreHTTPSErrors: true });
   const clin = await login(staffCtx, process.env.CLIN, process.env.CLIN_PW);
   check("clinician: signs in", clin.status === 200);
   check("clinician: cannot open the patient's report", [403, 404].includes((await apiGet(clin.p, `/labs/reports/${rid}`)).status));
@@ -205,10 +236,11 @@ async function uploadAndConfirm(p, file, date, correctLdl) {
 
   // ------------------------------------------------------------ account deletion (API: there is no page for it)
   const del = await apiPost(p, "/me/deletion-requests", { password, confirm: "DELETE MY ACCOUNT" });
-  check("deletion: completed", del.status === 202 && del.body?.deletion_request?.status === "completed", del.status);
-  const ctx2 = await b.newContext();
+  const erased = del.body?.deletion_request?.status;   // production waits for the grace period first
+  check("deletion: accepted", del.status === 202 && ["completed", "scheduled"].includes(erased), [del.status, erased]);
+  const ctx2 = await b.newContext({ ignoreHTTPSErrors: true });
   const again = await login(ctx2, email, password);
-  check("deletion: the account can no longer sign in", again.status === 401, again.status);
+  if (erased === "completed") check("deletion: the account can no longer sign in", again.status === 401, again.status);
   chat = await again.p.request.post(base + "/api/chat", { data: { message: "hello" } });
   check("after deletion: MediBot still available to anyone", chat.status() === 200);
   check("no JavaScript errors", errors.length === 0, errors.slice(0, 5));

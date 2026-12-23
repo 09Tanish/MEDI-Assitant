@@ -1,0 +1,704 @@
+{
+ "_about": "Phase 25 release qualification on local containers, 2026-12-23. No hosting platform was used.",
+ "synthetic_data_only": true,
+ "status": {
+  "engineering_delivered": true,
+  "integration_ready_technically": true,
+  "merged": false,
+  "independently_validated": false,
+  "clinically_ready": false,
+  "deployed": false
+ },
+ "trial_merge": {
+  "base": "497ef26",
+  "pull_requests": "1-25",
+  "conflicts": 0,
+  "tree_identical_to_head": 25
+ },
+ "journey": {
+  "target": "release image, production mode, PostgreSQL 16, local TLS",
+  "checks": 66,
+  "passed": 66,
+  "failed": 0,
+  "names": [
+   "signed-out: MediBot page loads with a message box",
+   "signed-out: MediBot answers without an account",
+   "signed-out: personal pages show the sign-in form",
+   "signed-out: lab reports are refused",
+   "signed-out: general knowledge page is public",
+   "registration: no role can be chosen",
+   "registration: new account is a patient only",
+   "consent: no consent is preselected",
+   "settings: does not point to account pages that do not exist",
+   "correction: original value kept beside the correction",
+   "summary: 'Understand Your Report in 2 Minutes' shown",
+   "summary: each result counted once",
+   "summary: outside-range count on the page matches the server",
+   "summary: every printed range is shown in full",
+   "summary: corrected value and unit shown",
+   "summary: donut chart drawn",
+   "charts: every chart has a data table",
+   "summary: no earlier report is stated, not assumed",
+   "trends: change is described, not classified",
+   "trends: page has no improvement or worsening wording beyond the notice",
+   "Simple view: chart tables closed, available on request",
+   "Detailed view: chart tables open by default",
+   "VITA: personal answers stay behind the release gate",
+   "VITA: no value from the report is used",
+   "VITA: the refusal names the release gate, not the person",
+   "VITA: emergency message gives 112 first",
+   "VITA: dosage request refused explicitly",
+   "comparison: two confirmed reports can be compared",
+   "export: the owner gets a PDF",
+   "page /body: opens signed in with a heading",
+   "page /body: 112 is reachable",
+   "page /heart: opens signed in with a heading",
+   "page /heart: 112 is reachable",
+   "page /data-quality: opens signed in with a heading",
+   "page /data-quality: 112 is reachable",
+   "page /care-plan: opens signed in with a heading",
+   "page /care-plan: 112 is reachable",
+   "page /health-profile: opens signed in with a heading",
+   "page /health-profile: 112 is reachable",
+   "page /vital-score: opens signed in with a heading",
+   "page /vital-score: 112 is reachable",
+   "page /vital-score: no score, risk or probability is shown",
+   "page /risks: opens signed in with a heading",
+   "page /risks: 112 is reachable",
+   "page /risks: no score, risk or probability is shown",
+   "page /programs: opens signed in with a heading",
+   "page /programs: 112 is reachable",
+   "page /programs: no score, risk or probability is shown",
+   "release gates: no score and no risk value for the patient",
+   "release gates: illustrations are not served",
+   "clinician: signs in",
+   "clinician: cannot open the patient's report",
+   "clinician: cannot open the research overview",
+   "clinician: review page loads",
+   "admin: signs in",
+   "admin: cannot open the patient's report",
+   "admin: research overview available",
+   "admin: knowledge admin page loads",
+   "governance: clinical capabilities stay unavailable",
+   "withdrawal: report access stops after withdrawing storage consent",
+   "withdrawal: the reports page no longer shows the report",
+   "withdrawal: VITA no longer uses the deleted values",
+   "deletion: accepted",
+   "deletion: the account can no longer sign in",
+   "after deletion: MediBot still available to anyone",
+   "no JavaScript errors"
+  ],
+  "development_gates_run": {
+   "checks": 65,
+   "passed": 65,
+   "failed": 0,
+   "note": "before the VITA wording fix"
+  }
+ },
+ "accessibility": {
+  "tool": "axe-core",
+  "rules": "WCAG 2.0-2.2 A and AA",
+  "pages": 14,
+  "combinations": "1366 and 390 px, light and dark",
+  "scans": 56,
+  "violations": 0,
+  "sideways_scrolling": 0,
+  "human_screen_reader_test": false
+ },
+ "release_drill": {
+  "people": 3,
+  "reports": 3,
+  "values": 18,
+  "backup": {
+   "tables": 59,
+   "rows": 67,
+   "encrypted_values_opened": 66,
+   "failed": 0
+  },
+  "restore_rows_equal": true,
+  "ready_after_restore_seconds": 16,
+  "rotation": {
+   "records": 21,
+   "files": 3,
+   "new_key_only_ready": true,
+   "old_key_only": "data_key_mismatch (503)"
+  },
+  "migrations": "0020 -> 0014 -> 0020 with the same rows",
+  "clean_stop_exit_code": 0
+ },
+ "performance": {
+  "machine": {
+   "cpus": 4,
+   "note": "client, server, worker and PostgreSQL on one machine"
+  },
+  "one_at_a_time": {
+   "overview page": {
+    "n": 40,
+    "p50_ms": 1.5,
+    "p95_ms": 2.1,
+    "max_ms": 7.9,
+    "non_2xx": 0
+   },
+   "ready": {
+    "n": 40,
+    "p50_ms": 4.7,
+    "p95_ms": 7.5,
+    "max_ms": 9.0,
+    "non_2xx": 0
+   },
+   "report list": {
+    "n": 40,
+    "p50_ms": 10.2,
+    "p95_ms": 13.5,
+    "max_ms": 14.0,
+    "non_2xx": 0
+   },
+   "one report": {
+    "n": 40,
+    "p50_ms": 9.9,
+    "p95_ms": 14.7,
+    "max_ms": 18.1,
+    "non_2xx": 0
+   },
+   "results of a report": {
+    "n": 40,
+    "p50_ms": 12.2,
+    "p95_ms": 17.0,
+    "max_ms": 21.9,
+    "non_2xx": 0
+   },
+   "VITA status": {
+    "n": 40,
+    "p50_ms": 8.1,
+    "p95_ms": 11.1,
+    "max_ms": 12.5,
+    "non_2xx": 0
+   },
+   "vital score": {
+    "n": 40,
+    "p50_ms": 6.7,
+    "p95_ms": 9.7,
+    "max_ms": 13.2,
+    "non_2xx": 0
+   },
+   "risks": {
+    "n": 40,
+    "p50_ms": 6.4,
+    "p95_ms": 8.5,
+    "max_ms": 12.4,
+    "non_2xx": 0
+   },
+   "VITA question": {
+    "n": 10,
+    "p50_ms": 11.0,
+    "p95_ms": 386.9,
+    "max_ms": 386.9,
+    "non_2xx": 0
+   },
+   "VITA emergency": {
+    "n": 5,
+    "p50_ms": 6.1,
+    "p95_ms": 7.0,
+    "max_ms": 7.0,
+    "non_2xx": 0
+   }
+  },
+  "mixed_8_people": {
+   "page_and_api_reads": {
+    "n": 320,
+    "p50_ms": 78.4,
+    "p95_ms": 117.0,
+    "max_ms": 161.5,
+    "non_2xx": 0
+   },
+   "requests_per_second": 103.6,
+   "upload_answered": {
+    "n": 8,
+    "p50_ms": 119.0,
+    "p95_ms": 170.4,
+    "max_ms": 170.4,
+    "non_2xx": 0
+   },
+   "upload_to_result": {
+    "n": 8,
+    "p50_ms": 1951.9,
+    "p95_ms": 2056.9,
+    "max_ms": 2056.9,
+    "non_2xx": 0
+   }
+  },
+  "memory_mib": {
+   "at_rest": 392,
+   "highest_seen_during_run": 421,
+   "seen_after_browser_tests": 656,
+   "limit": 3072
+  }
+ },
+ "document_reading": {
+  "set": "evaluation/ocr/manifest_v2_holdout.json",
+  "documents": 282,
+  "frozen_sha256": "f82874b3d143c03c70233cbfc91f00d9d06c5ba072e548a9009ca3bec94a2f99",
+  "independent_result": false,
+  "note": "The set was used in Phase 21B; this repeats it inside the release image (W28).",
+  "libraries": {
+   "python": "3.12.3",
+   "tesseract": "tesseract 5.3.4",
+   "pymupdf": "2.2",
+   "pytesseract": "0.3.13",
+   "opencv-python-headless": "5.1.0.95",
+   "numpy": "2.5.5",
+   "pillow": "13.0.0",
+   "pillow_heif": "1.9.0"
+  },
+  "overall": {
+   "documents": 282,
+   "processing_success": {
+    "correct": 264,
+    "n": 276,
+    "rate": 0.9565,
+    "ci95": [
+     0.9256,
+     0.975
+    ]
+   },
+   "document_class_accuracy": {
+    "correct": 276,
+    "n": 276,
+    "rate": 1.0,
+    "ci95": [
+     0.9863,
+     1.0
+    ]
+   },
+   "observation_recall_matched": {
+    "correct": 1517,
+    "n": 1656,
+    "rate": 0.9161,
+    "ci95": [
+     0.9017,
+     0.9285
+    ]
+   },
+   "test_identity_accuracy": {
+    "correct": 1515,
+    "n": 1517,
+    "rate": 0.9987,
+    "ci95": [
+     0.9952,
+     0.9996
+    ]
+   },
+   "numeric_exact_match": {
+    "correct": 1373,
+    "n": 1432,
+    "rate": 0.9588,
+    "ci95": [
+     0.9472,
+     0.9679
+    ]
+   },
+   "value_exact_match_all": {
+    "correct": 1457,
+    "n": 1517,
+    "rate": 0.9604,
+    "ci95": [
+     0.9494,
+     0.9691
+    ]
+   },
+   "unit_accuracy": {
+    "correct": 1403,
+    "n": 1517,
+    "rate": 0.9249,
+    "ci95": [
+     0.9105,
+     0.9371
+    ]
+   },
+   "reference_interval_accuracy": {
+    "correct": 1455,
+    "n": 1517,
+    "rate": 0.9591,
+    "ci95": [
+     0.948,
+     0.968
+    ]
+   },
+   "flag_accuracy": {
+    "correct": 1441,
+    "n": 1517,
+    "rate": 0.9499,
+    "ci95": [
+     0.9377,
+     0.9598
+    ]
+   },
+   "method_extraction_accuracy": {
+    "correct": 419,
+    "n": 457,
+    "rate": 0.9168,
+    "ci95": [
+     0.8879,
+     0.9388
+    ]
+   },
+   "methods_invented_when_not_printed": 0,
+   "unsupported_tests_forced_to_catalogue": {
+    "correct": 2,
+    "n": 1118,
+    "rate": 0.0018,
+    "ci95": [
+     0.0005,
+     0.0065
+    ]
+   },
+   "method_dependent_flagged": {
+    "correct": 71,
+    "n": 71,
+    "rate": 1.0,
+    "ci95": [
+     0.9487,
+     1.0
+    ]
+   },
+   "complete_observation_precision": {
+    "correct": 1321,
+    "n": 1559,
+    "rate": 0.8473,
+    "ci95": [
+     0.8286,
+     0.8643
+    ]
+   },
+   "complete_observation_recall": {
+    "correct": 1321,
+    "n": 1656,
+    "rate": 0.7977,
+    "ci95": [
+     0.7777,
+     0.8164
+    ]
+   },
+   "whole_report_exact": {
+    "correct": 140,
+    "n": 276,
+    "rate": 0.5072,
+    "ci95": [
+     0.4486,
+     0.5657
+    ]
+   },
+   "spurious_observations": 42,
+   "accepted": 240,
+   "false_acceptance": {
+    "correct": 0,
+    "n": 240,
+    "rate": 0.0,
+    "ci95": [
+     -0.0,
+     0.0158
+    ]
+   },
+   "abstained": 1319,
+   "abstained_that_were_wrong": {
+    "correct": 238,
+    "n": 1319,
+    "rate": 0.1804,
+    "ci95": [
+     0.1606,
+     0.2021
+    ]
+   },
+   "manual_review_burden": {
+    "correct": 1319,
+    "n": 1559,
+    "rate": 0.8461,
+    "ci95": [
+     0.8273,
+     0.8631
+    ]
+   },
+   "no_mandatory_check": 311,
+   "no_mandatory_check_wrong_rate": {
+    "correct": 1,
+    "n": 311,
+    "rate": 0.0032,
+    "ci95": [
+     0.0006,
+     0.018
+    ]
+   },
+   "must_verify": 1248,
+   "cer": 0.2444,
+   "wer": 0.2945,
+   "negatives_refused": {
+    "correct": 6,
+    "n": 6,
+    "rate": 1.0,
+    "ci95": [
+     0.6097,
+     1.0
+    ]
+   }
+  },
+  "latency": {
+   "native_pdf": {
+    "n": 66,
+    "median_s": 0.01,
+    "p95_s": 0.03,
+    "max_s": 0.776
+   },
+   "scanned_pdf": {
+    "n": 66,
+    "median_s": 2.542,
+    "p95_s": 5.348,
+    "max_s": 8.965
+   },
+   "photo_jpeg": {
+    "n": 122,
+    "median_s": 2.368,
+    "p95_s": 3.543,
+    "max_s": 4.369
+   },
+   "photo_heic": {
+    "n": 7,
+    "median_s": 2.765,
+    "p95_s": 3.878,
+    "max_s": 3.878
+   },
+   "screenshot_png": {
+    "n": 15,
+    "median_s": 1.584,
+    "p95_s": 3.082,
+    "max_s": 3.082
+   },
+   "pharmacy_bill_pdf": {
+    "n": 1,
+    "median_s": 0.008,
+    "p95_s": 0.008,
+    "max_s": 0.008
+   },
+   "radiology_report_pdf": {
+    "n": 1,
+    "median_s": 0.005,
+    "p95_s": 0.005,
+    "max_s": 0.005
+   },
+   "ecg_report_pdf": {
+    "n": 1,
+    "median_s": 0.005,
+    "p95_s": 0.005,
+    "max_s": 0.005
+   },
+   "discharge_note_pdf": {
+    "n": 1,
+    "median_s": 0.005,
+    "p95_s": 0.005,
+    "max_s": 0.005
+   },
+   "vaccination_certificate_pdf": {
+    "n": 1,
+    "median_s": 0.003,
+    "p95_s": 0.003,
+    "max_s": 0.003
+   },
+   "appointment_slip_png": {
+    "n": 1,
+    "median_s": 0.617,
+    "p95_s": 0.617,
+    "max_s": 0.617
+   }
+  },
+  "phase21b_overall": {
+   "documents": 282,
+   "processing_success": {
+    "correct": 263,
+    "n": 276,
+    "rate": 0.9529,
+    "ci95": [
+     0.9211,
+     0.9723
+    ]
+   },
+   "document_class_accuracy": {
+    "correct": 275,
+    "n": 276,
+    "rate": 0.9964,
+    "ci95": [
+     0.9798,
+     0.9994
+    ]
+   },
+   "observation_recall_matched": {
+    "correct": 1517,
+    "n": 1656,
+    "rate": 0.9161,
+    "ci95": [
+     0.9017,
+     0.9285
+    ]
+   },
+   "test_identity_accuracy": {
+    "correct": 1515,
+    "n": 1517,
+    "rate": 0.9987,
+    "ci95": [
+     0.9952,
+     0.9996
+    ]
+   },
+   "numeric_exact_match": {
+    "correct": 1372,
+    "n": 1431,
+    "rate": 0.9588,
+    "ci95": [
+     0.9472,
+     0.9679
+    ]
+   },
+   "value_exact_match_all": {
+    "correct": 1456,
+    "n": 1517,
+    "rate": 0.9598,
+    "ci95": [
+     0.9487,
+     0.9686
+    ]
+   },
+   "unit_accuracy": {
+    "correct": 1409,
+    "n": 1517,
+    "rate": 0.9288,
+    "ci95": [
+     0.9148,
+     0.9407
+    ]
+   },
+   "reference_interval_accuracy": {
+    "correct": 1459,
+    "n": 1517,
+    "rate": 0.9618,
+    "ci95": [
+     0.9509,
+     0.9703
+    ]
+   },
+   "flag_accuracy": {
+    "correct": 1438,
+    "n": 1517,
+    "rate": 0.9479,
+    "ci95": [
+     0.9356,
+     0.958
+    ]
+   },
+   "method_extraction_accuracy": {
+    "correct": 414,
+    "n": 456,
+    "rate": 0.9079,
+    "ci95": [
+     0.8778,
+     0.9311
+    ]
+   },
+   "methods_invented_when_not_printed": 0,
+   "unsupported_tests_forced_to_catalogue": {
+    "correct": 2,
+    "n": 1118,
+    "rate": 0.0018,
+    "ci95": [
+     0.0005,
+     0.0065
+    ]
+   },
+   "method_dependent_flagged": {
+    "correct": 71,
+    "n": 71,
+    "rate": 1.0,
+    "ci95": [
+     0.9487,
+     1.0
+    ]
+   },
+   "complete_observation_precision": {
+    "correct": 1324,
+    "n": 1560,
+    "rate": 0.8487,
+    "ci95": [
+     0.8301,
+     0.8656
+    ]
+   },
+   "complete_observation_recall": {
+    "correct": 1324,
+    "n": 1656,
+    "rate": 0.7995,
+    "ci95": [
+     0.7796,
+     0.8181
+    ]
+   },
+   "whole_report_exact": {
+    "correct": 142,
+    "n": 276,
+    "rate": 0.5145,
+    "ci95": [
+     0.4557,
+     0.5729
+    ]
+   },
+   "spurious_observations": 43,
+   "accepted": 240,
+   "false_acceptance": {
+    "correct": 0,
+    "n": 240,
+    "rate": 0.0,
+    "ci95": [
+     -0.0,
+     0.0158
+    ]
+   },
+   "abstained": 1320,
+   "abstained_that_were_wrong": {
+    "correct": 236,
+    "n": 1320,
+    "rate": 0.1788,
+    "ci95": [
+     0.1591,
+     0.2004
+    ]
+   },
+   "manual_review_burden": {
+    "correct": 1320,
+    "n": 1560,
+    "rate": 0.8462,
+    "ci95": [
+     0.8274,
+     0.8632
+    ]
+   },
+   "no_mandatory_check": 351,
+   "no_mandatory_check_wrong_rate": {
+    "correct": 12,
+    "n": 351,
+    "rate": 0.0342,
+    "ci95": [
+     0.0197,
+     0.0588
+    ]
+   },
+   "must_verify": 1209,
+   "cer": 0.2444,
+   "wer": 0.2938,
+   "negatives_refused": {
+    "correct": 6,
+    "n": 6,
+    "rate": 1.0,
+    "ci95": [
+     0.6097,
+     1.0
+    ]
+   }
+  }
+ }
+}

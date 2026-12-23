@@ -63,6 +63,13 @@ describe("Composer", () => {
     render(<Composer onSend={() => {}} busy={false} personal={false} setPersonal={() => {}} personalAvailable={false} />)
     expect(screen.getByText(/Use my records \(off: consent needed\)/)).toBeInTheDocument()
   })
+
+  it("does not ask for consent when a release gate, not the person, keeps personal answers off", () => {
+    const { container } = render(<Composer onSend={() => {}} busy={false} personal setPersonal={() => {}}
+      personalAvailable={false} offReason="release_gate:not_approved" />)
+    expect(container).toHaveTextContent("Use my records (not available yet)")
+    expect(container).not.toHaveTextContent("consent needed")
+  })
 })
 
 describe("navigation", () => {

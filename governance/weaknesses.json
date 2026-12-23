@@ -300,11 +300,14 @@
     "HAZ-018"
    ],
    "status": "in_progress",
-   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: scheduler tick implemented (due check, lock, failure/overdue/quarantine alerts, quarantine verification); forced tick run 2026-12-20: 149 records, all three services succeeded, 0 retractions, 13 correction signals for review. No operator schedule is deployed or verified (Phase 24/25). Phase 24 (2026-12-23): weekly GitHub workflow added (.github/workflows/scheduled-checks.yml) that fails, and so alerts, on a failed check or a new quarantine; the security monitor reports an overdue check. Scheduled workflows run only from the default branch, so no scheduled run has been seen. Stays open for operational verification.",
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: scheduler tick implemented (due check, lock, failure/overdue/quarantine alerts, quarantine verification); forced tick run 2026-12-20: 149 records, all three services succeeded, 0 retractions, 13 correction signals for review. No operator schedule is deployed or verified (Phase 24/25). Phase 24 (2026-12-23): weekly GitHub workflow added (.github/workflows/scheduled-checks.yml) that fails, and so alerts, on a failed check or a new quarantine; the security monitor reports an overdue check. Scheduled workflows run only from the default branch, so no scheduled run has been seen. Stays open for operational verification. Phase 25 (2026-12-23): no scheduled run exists yet because nothing is merged; operational verification remains.",
    "closure_evidence": [],
    "phase24_evidence": [
     ".github/workflows/scheduled-checks.yml",
     "preventvital/core/security_monitor.py"
+   ],
+   "phase25_evidence": [
+    "docs/architecture/PHASE25_FINAL_INTEGRATION.md"
    ]
   },
   {
@@ -547,8 +550,11 @@
     "HAZ-049"
    ],
    "status": "in_progress",
-   "status_note": "Integration plan authorized with conditions by the repository owner on 2026-12-18 (docs/quality/INTEGRATION_PLAN.md §9). No merge authorized or performed; stages A-G need separate authorization; branch protection before stage A and the PR #12 CI condition before stage E. Not closable until merges complete and Phase 25 verification passes.",
-   "closure_evidence": []
+   "status_note": "Integration plan authorized with conditions by the repository owner on 2026-12-18 (docs/quality/INTEGRATION_PLAN.md §9). No merge authorized or performed; stages A-G need separate authorization; branch protection before stage A and the PR #12 CI condition before stage E. Not closable until merges complete and Phase 25 verification passes. Phase 25 (2026-12-23): the integration plan covers all pull requests (section 11); a trial merge of 25 in a scratch clone had no conflict. No merge authorized or performed.",
+   "closure_evidence": [],
+   "phase25_evidence": [
+    "docs/architecture/PHASE25_FINAL_INTEGRATION.md"
+   ]
   },
   {
    "id": "W13",
@@ -775,12 +781,15 @@
    "residual_risk": "Engineering correctness only; no clinical validity.",
    "related_hazards": [],
    "status": "in_progress",
-   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): fresh pint-oracle-checked set (independent_v1: 152 conversion, 36 analyte, 24 pair cases, frozen before running) and v2 regression set; results reported with denominators (docs/evaluation/phase20b_results.json). It is NOT author-independent (same author as the engine), so the acceptance criterion 'authored by a different person' is unmet.",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): fresh pint-oracle-checked set (independent_v1: 152 conversion, 36 analyte, 24 pair cases, frozen before running) and v2 regression set; results reported with denominators (docs/evaluation/phase20b_results.json). It is NOT author-independent (same author as the engine), so the acceptance criterion 'authored by a different person' is unmet. Phase 25 (2026-12-23): no set written by another person was available.",
    "closure_evidence": [],
    "phase20b_evidence": [
     "evaluation/data_quality/independent_v1/FROZEN.json",
     "docs/evaluation/phase20b_results.json",
     "tests/dataquality/test_phase20b_evaluation.py"
+   ],
+   "phase25_evidence": [
+    "docs/architecture/PHASE25_FINAL_INTEGRATION.md"
    ]
   },
   {
@@ -819,12 +828,15 @@
    "residual_risk": "No external exchange.",
    "related_hazards": [],
    "status": "in_progress",
-   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): official HL7 validator (org.hl7.fhir.validation 7.0.10) run against R4 core and NRCeS ABDM IG 6.5.0: R4 core 62 -> 0 errors after fixing four defects it found; ABDM 28 errors (classified; 5 are blocked by project policy). ABDM decision recorded (DR-20B-ABDM-1: the app will not author ABDM diagnostic report documents; future path is receiving laboratory-authored documents). Not closed: zero errors on the target profiles is not achieved.",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): official HL7 validator (org.hl7.fhir.validation 7.0.10) run against R4 core and NRCeS ABDM IG 6.5.0: R4 core 62 -> 0 errors after fixing four defects it found; ABDM 28 errors (classified; 5 are blocked by project policy). ABDM decision recorded (DR-20B-ABDM-1: the app will not author ABDM diagnostic report documents; future path is receiving laboratory-authored documents). Not closed: zero errors on the target profiles is not achieved. Phase 25 (2026-12-23): not re-run; the validator result of Phase 20B stands (R4 0 errors, ABDM 28). No conformance claimed.",
    "closure_evidence": [],
    "phase20b_evidence": [
     "docs/evaluation/phase20b_fhir_validation.json",
     "docs/standards/ABDM_INTEROPERABILITY_PREPARATION.md",
     "tests/dataquality/test_fhir.py::test_recorded_validator_run_has_no_core_errors_and_claims_no_abdm_conformance"
+   ],
+   "phase25_evidence": [
+    "docs/architecture/PHASE25_FINAL_INTEGRATION.md"
    ]
   },
   {
@@ -854,7 +866,7 @@
    "residual_risk": "Two cases reported as failures in v1.",
    "related_hazards": [],
    "status": "remediated_pending_verification",
-   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): cases_v2_regression.json frozen (FROZEN_v2.json) with a change log restating C06/C11 in the status vocabulary; v1 cases, frozen hash and original results unchanged (tests/dataquality/test_phase20b_evaluation.py). v2 scored 10/12: V2-A01/A02 expected values were authoring errors, recorded not edited. Not closed: the label vocabulary has not been reviewed by an independent evaluator.",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): cases_v2_regression.json frozen (FROZEN_v2.json) with a change log restating C06/C11 in the status vocabulary; v1 cases, frozen hash and original results unchanged (tests/dataquality/test_phase20b_evaluation.py). v2 scored 10/12: V2-A01/A02 expected values were authoring errors, recorded not edited. Not closed: the label vocabulary has not been reviewed by an independent evaluator. Phase 25 (2026-12-23): no independent evaluator was available to review the labels.",
    "closure_evidence": [
     {
      "path": "evaluation/data_quality/cases_v2_regression.json",
@@ -879,6 +891,9 @@
     "evaluation/data_quality/cases_v2_regression.json",
     "evaluation/data_quality/FROZEN_v2.json",
     "tests/dataquality/test_phase20b_evaluation.py"
+   ],
+   "phase25_evidence": [
+    "docs/architecture/PHASE25_FINAL_INTEGRATION.md"
    ]
   },
   {
@@ -914,14 +929,17 @@
    "residual_risk": "Some interaction barriers may remain undetected.",
    "related_hazards": [],
    "status": "in_progress",
-   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): authenticated scripted pass (axe-core 4.14.1 plus scripted keyboard flow) on /data-quality, /labs, /trends, /overview at 4 viewport/theme combinations and interactive states: 0 axe violations; one keyboard finding (WCAG 2.4.3 focus not returned after Cancel) fixed and re-verified (docs/evaluation/phase20b_accessibility.json). Not closed: no named human tester and no screen-reader session. 2026-12-23 Phase 22: axe found 0 violations in 66 page scans and 22 scripted keyboard, reflow and flow checks pass. Still no named human tester and no screen-reader session.",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): authenticated scripted pass (axe-core 4.14.1 plus scripted keyboard flow) on /data-quality, /labs, /trends, /overview at 4 viewport/theme combinations and interactive states: 0 axe violations; one keyboard finding (WCAG 2.4.3 focus not returned after Cancel) fixed and re-verified (docs/evaluation/phase20b_accessibility.json). Not closed: no named human tester and no screen-reader session. 2026-12-23 Phase 22: axe found 0 violations in 66 page scans and 22 scripted keyboard, reflow and flow checks pass. Still no named human tester and no screen-reader session. Phase 25 (2026-12-23): axe on the release image: 56 scans, 0 violations. Still no named human tester and no screen-reader session.",
    "closure_evidence": [],
    "phase20b_evidence": [
     "docs/evaluation/phase20b_accessibility.json",
     "tools/browser/dq_a11y_check.js",
     "frontend/src/test/phase20.test.tsx"
    ],
-   "phase22_evidence": "docs/architecture/PHASE22_PATIENT_EXPERIENCE.md"
+   "phase22_evidence": "docs/architecture/PHASE22_PATIENT_EXPERIENCE.md",
+   "phase25_evidence": [
+    "docs/architecture/PHASE25_FINAL_INTEGRATION.md"
+   ]
   },
   {
    "id": "W21",
@@ -964,9 +982,12 @@
     "HAZ-056"
    ],
    "status": "open",
-   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B: still no real photographs; photos stay refused in production. Synthetic photo recall improved with the optional PaddleOCR engine only. 2026-12-23 Phase 22: no real phone photographs obtained; the production refusal is unchanged.",
+   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B: still no real photographs; photos stay refused in production. Synthetic photo recall improved with the optional PaddleOCR engine only. 2026-12-23 Phase 22: no real phone photographs obtained; the production refusal is unchanged. Phase 25 (2026-12-23): no real photographs were available; photos stay refused in production.",
    "closure_evidence": [],
-   "phase22_evidence": "docs/architecture/PHASE22_PATIENT_EXPERIENCE.md"
+   "phase22_evidence": "docs/architecture/PHASE22_PATIENT_EXPERIENCE.md",
+   "phase25_evidence": [
+    "docs/architecture/PHASE25_FINAL_INTEGRATION.md"
+   ]
   },
   {
    "id": "W22",
@@ -1004,7 +1025,7 @@
     "HAZ-061"
    ],
    "status": "remediated_pending_verification",
-   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B (2026-12-22): bounded queued worker implemented; uploads return 202 without reading the document (p95 about 13 ms in tests). Load test at release volumes still outstanding. Phase 24 (2026-12-23): load test on one machine: 76 of 76 synthetic reports read; upload to result p95 8.0 s (1 worker, 8 people) and 6.3 s (3 workers, 12 people); limits, cancellation, retry and kill -9 recovery work. The production blueprint had no worker and now has one. Not closed: no target concurrency is agreed and nothing was measured on release infrastructure.",
+   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B (2026-12-22): bounded queued worker implemented; uploads return 202 without reading the document (p95 about 13 ms in tests). Load test at release volumes still outstanding. Phase 24 (2026-12-23): load test on one machine: 76 of 76 synthetic reports read; upload to result p95 8.0 s (1 worker, 8 people) and 6.3 s (3 workers, 12 people); limits, cancellation, retry and kill -9 recovery work. The production blueprint had no worker and now has one. Not closed: no target concurrency is agreed and nothing was measured on release infrastructure. Phase 25 (2026-12-23): 8 people uploading and browsing on the release image: result ready within 2.1 s (95th percentile), reads 117 ms. No target concurrency is agreed, so it is not closed.",
    "closure_evidence": [
     {
      "path": "preventvital/labs/jobs.py",
@@ -1035,6 +1056,9 @@
     "docs/evaluation/phase24_load_test.json",
     "tools/load_test_labs.py",
     "deploy/supervise.py"
+   ],
+   "phase25_evidence": [
+    "docs/architecture/PHASE25_FINAL_INTEGRATION.md"
    ]
   },
   {
@@ -1076,8 +1100,11 @@
     "HAZ-057"
    ],
    "status": "open",
-   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B: fresh locked v2 hold-out (282 synthetic documents, unseen layouts) run once; still synthetic and not independently annotated; no authorised source of real reports was available.",
-   "closure_evidence": []
+   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B: fresh locked v2 hold-out (282 synthetic documents, unseen layouts) run once; still synthetic and not independently annotated; no authorised source of real reports was available. Phase 25 (2026-12-23): no real reports were available.",
+   "closure_evidence": [],
+   "phase25_evidence": [
+    "docs/architecture/PHASE25_FINAL_INTEGRATION.md"
+   ]
   },
   {
    "id": "W24",
@@ -1210,10 +1237,13 @@
     "HAZ-065"
    ],
    "status": "open",
-   "status_note": "Recorded 2026-12-22 during Phase 21B. Phase 24 (2026-12-23): not addressed. The engine stays optional and off, its weight licence is unconfirmed, and no image with models was built.",
+   "status_note": "Recorded 2026-12-22 during Phase 21B. Phase 24 (2026-12-23): not addressed. The engine stays optional and off, its weight licence is unconfirmed, and no image with models was built. Phase 25 (2026-12-23): unchanged; the engine stays off.",
    "closure_evidence": [],
    "phase24_evidence": [
     "docs/architecture/PHASE24_SAFETY_SECURITY.md"
+   ],
+   "phase25_evidence": [
+    "docs/architecture/PHASE25_FINAL_INTEGRATION.md"
    ]
   },
   {
@@ -1246,12 +1276,17 @@
     "HAZ-035",
     "HAZ-059"
    ],
-   "status_note": "Recorded 2026-12-22 in the combined remediation acceptance; non-critical (assessment in that record).",
+   "status_note": "Recorded 2026-12-22 in the combined remediation acceptance; non-critical (assessment in that record). Phase 25 (2026-12-23): an interval that cannot be read is now a mandatory check on every page type, and no stratum is chosen (tests/labs/test_docintel.py). In the reused v2 set the known case is caught. Status stays open as in the owner's acceptance record: a fresh locked set is still required.",
    "responsible_roles": [
     "Engineering lead (developer)"
    ],
    "status": "open",
-   "closure_evidence": []
+   "closure_evidence": [],
+   "phase25_evidence": [
+    "docs/architecture/PHASE25_FINAL_INTEGRATION.md",
+    "preventvital/labs/docintel/confidence.py",
+    "tests/labs/test_docintel.py"
+   ]
   },
   {
    "id": "W28",
@@ -1279,12 +1314,16 @@
    "related_hazards": [
     "HAZ-065"
    ],
-   "status_note": "Recorded 2026-12-22 in the combined remediation acceptance.",
+   "status_note": "Recorded 2026-12-22 in the combined remediation acceptance. Phase 25 (2026-12-23): the v2 evaluation was repeated inside the release image and the library versions are recorded (docs/evaluation/phase25_release.json). Status stays open as in the owner's acceptance record until the owner confirms.",
    "responsible_roles": [
     "Engineering lead (developer)"
    ],
    "status": "open",
-   "closure_evidence": []
+   "closure_evidence": [],
+   "phase25_evidence": [
+    "docs/architecture/PHASE25_FINAL_INTEGRATION.md",
+    "docs/evaluation/phase25_release.json"
+   ]
   }
  ]
 }
