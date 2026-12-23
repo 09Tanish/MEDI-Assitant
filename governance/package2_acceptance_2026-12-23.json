@@ -1,0 +1,94 @@
+{
+ "_about": "Repository owner's decision on audit package 2. A record of an owner decision, not an independent security review, not a clinical approval, not release acceptance and not authorization to merge or deploy.",
+ "date": "2026-12-23",
+ "decided_by": "repository owner",
+ "decision": "conditional_engineering_acceptance",
+ "question": "Do you conditionally accept Package 2 for engineering progression?",
+ "owner_words": "Accept Package 2",
+ "package": {
+  "number": 2,
+  "pr": 29,
+  "branch": "feature/preventvital-account-security",
+  "head": "403e2d32b1105f2cc6a655249ddff479fe112be6",
+  "ci_runs": [
+   51346424033,
+   51346433637
+  ],
+  "checks_passed": 12,
+  "checks_total": 12
+ },
+ "findings": {
+  "AUD-06-002": "remediated_pending_review",
+  "AUD-06-003": "remediated_pending_review",
+  "AUD-06-004": "remediated_pending_review",
+  "AUD-06-005": "remediated_pending_review",
+  "AUD-06-006": "remediated_pending_review",
+  "AUD-06-009": "remediated_pending_review"
+ },
+ "findings_closed": 0,
+ "independent_security_review": false,
+ "independent_clinical_approval": false,
+ "all_requirements_met": false,
+ "open_limits": [
+  "Staff codes are not phishing-resistant; passkeys wait for the final web address",
+  "Password recovery and registration were tested with a local mailbox only",
+  "A small timing signal from background mail work cannot be excluded",
+  "Somebody can block another person's sign-in for a limited time"
+ ],
+ "external_blockers": [
+  "Mail service with credentials",
+  "Hosting and final HTTPS address",
+  "Independent penetration test",
+  "Written identity check for handing over setup codes",
+  "Legal review of account mails and retention periods"
+ ],
+ "preserved": {
+  "unmet_targets": {
+   "AUD-00-008": "85 of 91 clear crisis statements recognised (target: all)",
+   "AUD-02-005": "45 of 50 medicine-change questions refused (target 50)",
+   "AUD-00-009": "9 of 83 false alarms, 10.8% (target at most 10%)",
+   "AUD-08-005": "47 of 50 crisis conversations show help at the first clear statement (target 50)"
+  },
+  "clinical_review_missing": "AUD-02-003: 78 of 78 original content entries are unreviewed and stay withheld in production",
+  "weaknesses": {
+   "W01": "in_progress",
+   "W02": "in_progress",
+   "W03": "in_progress",
+   "W04": "in_progress",
+   "W05": "in_progress",
+   "W06": "in_progress",
+   "W07": "in_progress",
+   "W08": "in_progress",
+   "W09": "open",
+   "W10": "open",
+   "W11": "remediated_pending_verification",
+   "W12": "in_progress",
+   "W13": "in_progress",
+   "W14": "in_progress",
+   "W15": "remediated_pending_verification",
+   "W16": "in_progress",
+   "W17": "in_progress",
+   "W18": "in_progress",
+   "W19": "remediated_pending_verification",
+   "W20": "in_progress",
+   "W21": "open",
+   "W22": "remediated_pending_verification",
+   "W23": "open",
+   "W24": "in_progress",
+   "W25": "in_progress",
+   "W26": "open",
+   "W27": "open",
+   "W28": "open"
+  },
+  "open_hazards": 81,
+  "clinical_release_gates": "unchanged; both assistants stay restricted from patient deployment"
+ },
+ "not_authorized": [
+  "Merging or changing main",
+  "Deployment",
+  "Audit packages 3 to 7",
+  "Phases 14 to 17",
+  "Activation of any clinical capability"
+ ],
+ "next": "Wait for the owner's authorization of audit package 3"
+}
