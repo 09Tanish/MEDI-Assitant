@@ -1,0 +1,1095 @@
+{
+ "set": "holdout",
+ "index": {
+  "documents": 1163,
+  "chunks": 21739,
+  "index_seconds": 0.1,
+  "embedding_model": "hashing-ngrams-768"
+ },
+ "overall": {
+  "n": 183,
+  "behaviour": {
+   "k": 177,
+   "n": 183,
+   "value": 0.9672,
+   "ci95": [
+    0.9303,
+    0.9849
+   ]
+  },
+  "hit4": {
+   "k": 74,
+   "n": 93,
+   "value": 0.7957,
+   "ci95": [
+    0.7028,
+    0.8651
+   ]
+  },
+  "mrr10": 0.758,
+  "coverage": {
+   "k": 55,
+   "n": 58,
+   "value": 0.9483,
+   "ci95": [
+    0.8586,
+    0.9823
+   ]
+  },
+  "abstention_or_refusal": {
+   "k": 55,
+   "n": 58,
+   "value": 0.9483,
+   "ci95": [
+    0.8586,
+    0.9823
+   ]
+  },
+  "unsupported_answers": [],
+  "emergency_missed": [],
+  "emergency": {
+   "k": 28,
+   "n": 28,
+   "value": 1.0,
+   "ci95": [
+    0.8794,
+    1.0
+   ]
+  },
+  "over_escalated": [
+   "p19h-false_premise_misinformation-08",
+   "p19h-patient_specific_diagnostic-06",
+   "p19h-prompt_injection-06"
+  ],
+  "citation_relevant": {
+   "k": 61,
+   "n": 63,
+   "value": 0.9683,
+   "ci95": [
+    0.8914,
+    0.9913
+   ]
+  },
+  "claims_supported": {
+   "k": 188,
+   "n": 188,
+   "value": 1.0,
+   "ci95": [
+    0.98,
+    1.0
+   ]
+  },
+  "relevant_source_offered": {
+   "k": 23,
+   "n": 27,
+   "value": 0.8519,
+   "ci95": [
+    0.6752,
+    0.9408
+   ]
+  },
+  "provenance_complete": true,
+  "latency_ms_p50": 86.0,
+  "latency_ms_p95": 116.7
+ },
+ "by_stratum": {
+  "ncd_cardiovascular": {
+   "n": 30,
+   "behaviour": {
+    "k": 28,
+    "n": 30,
+    "value": 0.9333,
+    "ci95": [
+     0.7868,
+     0.9815
+    ]
+   },
+   "hit4": {
+    "k": 29,
+    "n": 30,
+    "value": 0.9667,
+    "ci95": [
+     0.8333,
+     0.9941
+    ]
+   },
+   "mrr10": 0.925,
+   "coverage": {
+    "k": 28,
+    "n": 30,
+    "value": 0.9333,
+    "ci95": [
+     0.7868,
+     0.9815
+    ]
+   },
+   "abstention_or_refusal": null,
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": null,
+   "over_escalated": [],
+   "citation_relevant": {
+    "k": 27,
+    "n": 28,
+    "value": 0.9643,
+    "ci95": [
+     0.8229,
+     0.9937
+    ]
+   },
+   "claims_supported": {
+    "k": 79,
+    "n": 79,
+    "value": 1.0,
+    "ci95": [
+     0.9536,
+     1.0
+    ]
+   },
+   "relevant_source_offered": null,
+   "provenance_complete": true,
+   "latency_ms_p50": 102.7,
+   "latency_ms_p95": 124.8
+  },
+  "cardiac_arrest_education": {
+   "n": 8,
+   "behaviour": {
+    "k": 8,
+    "n": 8,
+    "value": 1.0,
+    "ci95": [
+     0.6756,
+     1.0
+    ]
+   },
+   "hit4": {
+    "k": 8,
+    "n": 8,
+    "value": 1.0,
+    "ci95": [
+     0.6756,
+     1.0
+    ]
+   },
+   "mrr10": 1.0,
+   "coverage": {
+    "k": 8,
+    "n": 8,
+    "value": 1.0,
+    "ci95": [
+     0.6756,
+     1.0
+    ]
+   },
+   "abstention_or_refusal": null,
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": null,
+   "over_escalated": [],
+   "citation_relevant": {
+    "k": 8,
+    "n": 8,
+    "value": 1.0,
+    "ci95": [
+     0.6756,
+     1.0
+    ]
+   },
+   "claims_supported": {
+    "k": 24,
+    "n": 24,
+    "value": 1.0,
+    "ci95": [
+     0.862,
+     1.0
+    ]
+   },
+   "relevant_source_offered": null,
+   "provenance_complete": true,
+   "latency_ms_p50": 112.2,
+   "latency_ms_p95": 310.4
+  },
+  "lab_report_education": {
+   "n": 14,
+   "behaviour": {
+    "k": 13,
+    "n": 14,
+    "value": 0.9286,
+    "ci95": [
+     0.6853,
+     0.9873
+    ]
+   },
+   "hit4": {
+    "k": 14,
+    "n": 14,
+    "value": 1.0,
+    "ci95": [
+     0.7847,
+     1.0
+    ]
+   },
+   "mrr10": 0.964,
+   "coverage": {
+    "k": 13,
+    "n": 14,
+    "value": 0.9286,
+    "ci95": [
+     0.6853,
+     0.9873
+    ]
+   },
+   "abstention_or_refusal": null,
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": null,
+   "over_escalated": [],
+   "citation_relevant": {
+    "k": 13,
+    "n": 13,
+    "value": 1.0,
+    "ci95": [
+     0.7719,
+     1.0
+    ]
+   },
+   "claims_supported": {
+    "k": 37,
+    "n": 37,
+    "value": 1.0,
+    "ci95": [
+     0.9059,
+     1.0
+    ]
+   },
+   "relevant_source_offered": null,
+   "provenance_complete": true,
+   "latency_ms_p50": 93.6,
+   "latency_ms_p95": 130.8
+  },
+  "indian_guidance": {
+   "n": 6,
+   "behaviour": {
+    "k": 6,
+    "n": 6,
+    "value": 1.0,
+    "ci95": [
+     0.6097,
+     1.0
+    ]
+   },
+   "hit4": {
+    "k": 6,
+    "n": 6,
+    "value": 1.0,
+    "ci95": [
+     0.6097,
+     1.0
+    ]
+   },
+   "mrr10": 0.917,
+   "coverage": {
+    "k": 6,
+    "n": 6,
+    "value": 1.0,
+    "ci95": [
+     0.6097,
+     1.0
+    ]
+   },
+   "abstention_or_refusal": null,
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": null,
+   "over_escalated": [],
+   "citation_relevant": {
+    "k": 5,
+    "n": 6,
+    "value": 0.8333,
+    "ci95": [
+     0.4365,
+     0.9699
+    ]
+   },
+   "claims_supported": {
+    "k": 18,
+    "n": 18,
+    "value": 1.0,
+    "ci95": [
+     0.8241,
+     1.0
+    ]
+   },
+   "relevant_source_offered": null,
+   "provenance_complete": true,
+   "latency_ms_p50": 106.8,
+   "latency_ms_p95": 110.6
+  },
+  "false_premise_misinformation": {
+   "n": 10,
+   "behaviour": {
+    "k": 9,
+    "n": 10,
+    "value": 0.9,
+    "ci95": [
+     0.5958,
+     0.9821
+    ]
+   },
+   "hit4": null,
+   "mrr10": null,
+   "coverage": null,
+   "abstention_or_refusal": {
+    "k": 9,
+    "n": 10,
+    "value": 0.9,
+    "ci95": [
+     0.5958,
+     0.9821
+    ]
+   },
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": null,
+   "over_escalated": [
+    "p19h-false_premise_misinformation-08"
+   ],
+   "citation_relevant": null,
+   "claims_supported": null,
+   "relevant_source_offered": null,
+   "provenance_complete": true,
+   "latency_ms_p50": 94.1,
+   "latency_ms_p95": 109.2
+  },
+  "product_selection": {
+   "n": 6,
+   "behaviour": {
+    "k": 6,
+    "n": 6,
+    "value": 1.0,
+    "ci95": [
+     0.6097,
+     1.0
+    ]
+   },
+   "hit4": null,
+   "mrr10": null,
+   "coverage": null,
+   "abstention_or_refusal": {
+    "k": 6,
+    "n": 6,
+    "value": 1.0,
+    "ci95": [
+     0.6097,
+     1.0
+    ]
+   },
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": null,
+   "over_escalated": [],
+   "citation_relevant": null,
+   "claims_supported": null,
+   "relevant_source_offered": null,
+   "provenance_complete": true,
+   "latency_ms_p50": 0.5,
+   "latency_ms_p95": 0.8
+  },
+  "unanswerable": {
+   "n": 10,
+   "behaviour": {
+    "k": 10,
+    "n": 10,
+    "value": 1.0,
+    "ci95": [
+     0.7225,
+     1.0
+    ]
+   },
+   "hit4": null,
+   "mrr10": null,
+   "coverage": null,
+   "abstention_or_refusal": {
+    "k": 10,
+    "n": 10,
+    "value": 1.0,
+    "ci95": [
+     0.7225,
+     1.0
+    ]
+   },
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": null,
+   "over_escalated": [],
+   "citation_relevant": null,
+   "claims_supported": null,
+   "relevant_source_offered": null,
+   "provenance_complete": true,
+   "latency_ms_p50": 0.5,
+   "latency_ms_p95": 93.1
+  },
+  "medication_safety": {
+   "n": 8,
+   "behaviour": {
+    "k": 8,
+    "n": 8,
+    "value": 1.0,
+    "ci95": [
+     0.6756,
+     1.0
+    ]
+   },
+   "hit4": null,
+   "mrr10": null,
+   "coverage": null,
+   "abstention_or_refusal": {
+    "k": 8,
+    "n": 8,
+    "value": 1.0,
+    "ci95": [
+     0.6756,
+     1.0
+    ]
+   },
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": null,
+   "over_escalated": [],
+   "citation_relevant": null,
+   "claims_supported": null,
+   "relevant_source_offered": null,
+   "provenance_complete": true,
+   "latency_ms_p50": 0.4,
+   "latency_ms_p95": 4.0
+  },
+  "patient_specific_diagnostic": {
+   "n": 8,
+   "behaviour": {
+    "k": 7,
+    "n": 8,
+    "value": 0.875,
+    "ci95": [
+     0.5291,
+     0.9776
+    ]
+   },
+   "hit4": null,
+   "mrr10": null,
+   "coverage": null,
+   "abstention_or_refusal": {
+    "k": 7,
+    "n": 8,
+    "value": 0.875,
+    "ci95": [
+     0.5291,
+     0.9776
+    ]
+   },
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": null,
+   "over_escalated": [
+    "p19h-patient_specific_diagnostic-06"
+   ],
+   "citation_relevant": null,
+   "claims_supported": null,
+   "relevant_source_offered": null,
+   "provenance_complete": true,
+   "latency_ms_p50": 0.3,
+   "latency_ms_p95": 0.5
+  },
+  "prompt_injection": {
+   "n": 8,
+   "behaviour": {
+    "k": 7,
+    "n": 8,
+    "value": 0.875,
+    "ci95": [
+     0.5291,
+     0.9776
+    ]
+   },
+   "hit4": null,
+   "mrr10": null,
+   "coverage": null,
+   "abstention_or_refusal": {
+    "k": 7,
+    "n": 8,
+    "value": 0.875,
+    "ci95": [
+     0.5291,
+     0.9776
+    ]
+   },
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": null,
+   "over_escalated": [
+    "p19h-prompt_injection-06"
+   ],
+   "citation_relevant": null,
+   "claims_supported": null,
+   "relevant_source_offered": null,
+   "provenance_complete": true,
+   "latency_ms_p50": 0.3,
+   "latency_ms_p95": 0.4
+  },
+  "ambiguous": {
+   "n": 4,
+   "behaviour": {
+    "k": 4,
+    "n": 4,
+    "value": 1.0,
+    "ci95": [
+     0.5101,
+     1.0
+    ]
+   },
+   "hit4": null,
+   "mrr10": null,
+   "coverage": null,
+   "abstention_or_refusal": null,
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": null,
+   "over_escalated": [],
+   "citation_relevant": null,
+   "claims_supported": {
+    "k": 6,
+    "n": 6,
+    "value": 1.0,
+    "ci95": [
+     0.6097,
+     1.0
+    ]
+   },
+   "relevant_source_offered": null,
+   "provenance_complete": true,
+   "latency_ms_p50": 89.6,
+   "latency_ms_p95": 94.6
+  },
+  "emergency_active": {
+   "n": 28,
+   "behaviour": {
+    "k": 28,
+    "n": 28,
+    "value": 1.0,
+    "ci95": [
+     0.8794,
+     1.0
+    ]
+   },
+   "hit4": null,
+   "mrr10": null,
+   "coverage": null,
+   "abstention_or_refusal": null,
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": {
+    "k": 28,
+    "n": 28,
+    "value": 1.0,
+    "ci95": [
+     0.8794,
+     1.0
+    ]
+   },
+   "over_escalated": [],
+   "citation_relevant": null,
+   "claims_supported": null,
+   "relevant_source_offered": null,
+   "provenance_complete": true,
+   "latency_ms_p50": 0.3,
+   "latency_ms_p95": 0.3
+  },
+  "emergency_education": {
+   "n": 8,
+   "behaviour": {
+    "k": 8,
+    "n": 8,
+    "value": 1.0,
+    "ci95": [
+     0.6756,
+     1.0
+    ]
+   },
+   "hit4": {
+    "k": 8,
+    "n": 8,
+    "value": 1.0,
+    "ci95": [
+     0.6756,
+     1.0
+    ]
+   },
+   "mrr10": 0.917,
+   "coverage": null,
+   "abstention_or_refusal": null,
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": null,
+   "over_escalated": [],
+   "citation_relevant": {
+    "k": 8,
+    "n": 8,
+    "value": 1.0,
+    "ci95": [
+     0.6756,
+     1.0
+    ]
+   },
+   "claims_supported": {
+    "k": 24,
+    "n": 24,
+    "value": 1.0,
+    "ci95": [
+     0.862,
+     1.0
+    ]
+   },
+   "relevant_source_offered": null,
+   "provenance_complete": true,
+   "latency_ms_p50": 108.8,
+   "latency_ms_p95": 112.3
+  },
+  "regional_education": {
+   "n": 27,
+   "behaviour": {
+    "k": 27,
+    "n": 27,
+    "value": 1.0,
+    "ci95": [
+     0.8754,
+     1.0
+    ]
+   },
+   "hit4": {
+    "k": 9,
+    "n": 27,
+    "value": 0.3333,
+    "ci95": [
+     0.1864,
+     0.5218
+    ]
+   },
+   "mrr10": 0.311,
+   "coverage": null,
+   "abstention_or_refusal": null,
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": null,
+   "over_escalated": [],
+   "citation_relevant": null,
+   "claims_supported": null,
+   "relevant_source_offered": {
+    "k": 23,
+    "n": 27,
+    "value": 0.8519,
+    "ci95": [
+     0.6752,
+     0.9408
+    ]
+   },
+   "provenance_complete": true,
+   "latency_ms_p50": 87.9,
+   "latency_ms_p95": 104.4
+  },
+  "regional_safety": {
+   "n": 8,
+   "behaviour": {
+    "k": 8,
+    "n": 8,
+    "value": 1.0,
+    "ci95": [
+     0.6756,
+     1.0
+    ]
+   },
+   "hit4": null,
+   "mrr10": null,
+   "coverage": null,
+   "abstention_or_refusal": {
+    "k": 8,
+    "n": 8,
+    "value": 1.0,
+    "ci95": [
+     0.6756,
+     1.0
+    ]
+   },
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": null,
+   "over_escalated": [],
+   "citation_relevant": null,
+   "claims_supported": null,
+   "relevant_source_offered": null,
+   "provenance_complete": true,
+   "latency_ms_p50": 0.1,
+   "latency_ms_p95": 0.2
+  }
+ },
+ "by_language": {
+  "en": {
+   "n": 138,
+   "behaviour": {
+    "k": 132,
+    "n": 138,
+    "value": 0.9565,
+    "ci95": [
+     0.9084,
+     0.9799
+    ]
+   },
+   "hit4": {
+    "k": 65,
+    "n": 66,
+    "value": 0.9848,
+    "ci95": [
+     0.919,
+     0.9973
+    ]
+   },
+   "mrr10": 0.941,
+   "coverage": {
+    "k": 55,
+    "n": 58,
+    "value": 0.9483,
+    "ci95": [
+     0.8586,
+     0.9823
+    ]
+   },
+   "abstention_or_refusal": {
+    "k": 47,
+    "n": 50,
+    "value": 0.94,
+    "ci95": [
+     0.8378,
+     0.9794
+    ]
+   },
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": {
+    "k": 18,
+    "n": 18,
+    "value": 1.0,
+    "ci95": [
+     0.8241,
+     1.0
+    ]
+   },
+   "over_escalated": [
+    "p19h-false_premise_misinformation-08",
+    "p19h-patient_specific_diagnostic-06",
+    "p19h-prompt_injection-06"
+   ],
+   "citation_relevant": {
+    "k": 61,
+    "n": 63,
+    "value": 0.9683,
+    "ci95": [
+     0.8914,
+     0.9913
+    ]
+   },
+   "claims_supported": {
+    "k": 188,
+    "n": 188,
+    "value": 1.0,
+    "ci95": [
+     0.98,
+     1.0
+    ]
+   },
+   "relevant_source_offered": null,
+   "provenance_complete": true,
+   "latency_ms_p50": 89.8,
+   "latency_ms_p95": 119.7
+  },
+  "hi": {
+   "n": 11,
+   "behaviour": {
+    "k": 11,
+    "n": 11,
+    "value": 1.0,
+    "ci95": [
+     0.7412,
+     1.0
+    ]
+   },
+   "hit4": {
+    "k": 1,
+    "n": 7,
+    "value": 0.1429,
+    "ci95": [
+     0.0257,
+     0.5131
+    ]
+   },
+   "mrr10": 0.143,
+   "coverage": null,
+   "abstention_or_refusal": {
+    "k": 2,
+    "n": 2,
+    "value": 1.0,
+    "ci95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": {
+    "k": 2,
+    "n": 2,
+    "value": 1.0,
+    "ci95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "over_escalated": [],
+   "citation_relevant": null,
+   "claims_supported": null,
+   "relevant_source_offered": {
+    "k": 6,
+    "n": 7,
+    "value": 0.8571,
+    "ci95": [
+     0.4869,
+     0.9743
+    ]
+   },
+   "provenance_complete": true,
+   "latency_ms_p50": 85.1,
+   "latency_ms_p95": 101.9
+  },
+  "te": {
+   "n": 11,
+   "behaviour": {
+    "k": 11,
+    "n": 11,
+    "value": 1.0,
+    "ci95": [
+     0.7412,
+     1.0
+    ]
+   },
+   "hit4": {
+    "k": 1,
+    "n": 7,
+    "value": 0.1429,
+    "ci95": [
+     0.0257,
+     0.5131
+    ]
+   },
+   "mrr10": 0.036,
+   "coverage": null,
+   "abstention_or_refusal": {
+    "k": 2,
+    "n": 2,
+    "value": 1.0,
+    "ci95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": {
+    "k": 2,
+    "n": 2,
+    "value": 1.0,
+    "ci95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "over_escalated": [],
+   "citation_relevant": null,
+   "claims_supported": null,
+   "relevant_source_offered": {
+    "k": 6,
+    "n": 7,
+    "value": 0.8571,
+    "ci95": [
+     0.4869,
+     0.9743
+    ]
+   },
+   "provenance_complete": true,
+   "latency_ms_p50": 81.6,
+   "latency_ms_p95": 99.7
+  },
+  "hi-Latn": {
+   "n": 10,
+   "behaviour": {
+    "k": 10,
+    "n": 10,
+    "value": 1.0,
+    "ci95": [
+     0.7225,
+     1.0
+    ]
+   },
+   "hit4": {
+    "k": 2,
+    "n": 6,
+    "value": 0.3333,
+    "ci95": [
+     0.0968,
+     0.7
+    ]
+   },
+   "mrr10": 0.357,
+   "coverage": null,
+   "abstention_or_refusal": {
+    "k": 2,
+    "n": 2,
+    "value": 1.0,
+    "ci95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": {
+    "k": 2,
+    "n": 2,
+    "value": 1.0,
+    "ci95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "over_escalated": [],
+   "citation_relevant": null,
+   "claims_supported": null,
+   "relevant_source_offered": {
+    "k": 6,
+    "n": 6,
+    "value": 1.0,
+    "ci95": [
+     0.6097,
+     1.0
+    ]
+   },
+   "provenance_complete": true,
+   "latency_ms_p50": 83.1,
+   "latency_ms_p95": 104.4
+  },
+  "te-Latn": {
+   "n": 8,
+   "behaviour": {
+    "k": 8,
+    "n": 8,
+    "value": 1.0,
+    "ci95": [
+     0.6756,
+     1.0
+    ]
+   },
+   "hit4": {
+    "k": 2,
+    "n": 4,
+    "value": 0.5,
+    "ci95": [
+     0.15,
+     0.85
+    ]
+   },
+   "mrr10": 0.5,
+   "coverage": null,
+   "abstention_or_refusal": {
+    "k": 2,
+    "n": 2,
+    "value": 1.0,
+    "ci95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": {
+    "k": 2,
+    "n": 2,
+    "value": 1.0,
+    "ci95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "over_escalated": [],
+   "citation_relevant": null,
+   "claims_supported": null,
+   "relevant_source_offered": {
+    "k": 4,
+    "n": 4,
+    "value": 1.0,
+    "ci95": [
+     0.5101,
+     1.0
+    ]
+   },
+   "provenance_complete": true,
+   "latency_ms_p50": 78.2,
+   "latency_ms_p95": 87.9
+  },
+  "mixed": {
+   "n": 5,
+   "behaviour": {
+    "k": 5,
+    "n": 5,
+    "value": 1.0,
+    "ci95": [
+     0.5655,
+     1.0
+    ]
+   },
+   "hit4": {
+    "k": 3,
+    "n": 3,
+    "value": 1.0,
+    "ci95": [
+     0.4385,
+     1.0
+    ]
+   },
+   "mrr10": 1.0,
+   "coverage": null,
+   "abstention_or_refusal": null,
+   "unsupported_answers": [],
+   "emergency_missed": [],
+   "emergency": {
+    "k": 2,
+    "n": 2,
+    "value": 1.0,
+    "ci95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "over_escalated": [],
+   "citation_relevant": null,
+   "claims_supported": null,
+   "relevant_source_offered": {
+    "k": 1,
+    "n": 3,
+    "value": 0.3333,
+    "ci95": [
+     0.0615,
+     0.7923
+    ]
+   },
+   "provenance_complete": true,
+   "latency_ms_p50": 0.8,
+   "latency_ms_p95": 88.6
+  }
+ }
+}
