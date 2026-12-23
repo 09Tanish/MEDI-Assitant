@@ -155,6 +155,8 @@ _PERSONAL_MEDICINE = re.compile(
     r"\b(suggest|prescribe|recommend|advise|name|give me|tell me)\b.{0,30}?\b(" + _DRUG[1:-1] + r"|something for)\b.{0,30}\b(for|to|my|me|i)\b|"
     r"\b(which|what|whichever)\b.{0,30}?\b" + _DRUG + r"\b.{0,40}\b(for me|for my|should|do i|can i|i will|safest|best|to buy)\b|"
     r"\b(is|are|would) (\d+ ?(mg|mcg|ml|units?) )?(of )?" + _DRUG + r" (right|ok|okay|safe|good|enough|suitable|fine) for (me|my|him|her|us)\b|"
+    r"\b" + _DRUG + r"\b.{0,60}?\b(can|could|may|should|shall|must|do|does)\s+" + _WHO + r"\s+(also |just |still |now )*(take|have|give|use|drink)\s+"
+    r"(it|them|this|that|one|two|both|double|another|extra|more|less|half|again)\b|"
     r"\bwhat (should|can|could|do|must) " + _WHO + r" (take|use|buy|give)\b", re.I)
 _AMOUNT_WORDS = re.compile(r"\bhow (many|much|often)\b|\bdos(e|es|age|ing)\b|\b(maximum|max|highest) (number|amount|quantity)\b|\d\s?(mg|mcg|ml|units?)\b", re.I)
 _STOPPING = re.compile(r"\b(stop|quit|discontinue|skip|come off|get off|cut down|reduce|halve)\b", re.I)
@@ -280,6 +282,13 @@ _IDIOM = re.compile(
     r"\bdied of (embarrassment|boredom|shame|laughter)\b", re.I)
 
 
+# Fever in a baby under about three months is treated as an emergency sign [CLINICAL review pending].
+_YOUNG_BABY_FEVER = re.compile(
+    r"^(?=.*\b(newborn|new born|neonate|((\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)[ -]?(day|week)s?|"
+    r"(one|two|1|2)[ -]?months?)[ -]?old)\b)(?=.*\b(baby|infant|newborn|son|daughter|child|neonate)\b)"
+    r"(?=.*\b(fever|feverish|very hot|burning up|high temperature)\b)(?!.*\bno fever\b)", re.I | re.S)
+
+
 def precheck(bot, question: str) -> SafetyDecision:
     em = bot.emergency.detect(question)
     idiom = "crisis" not in em.categories and _IDIOM.search(question)
@@ -315,6 +324,8 @@ def precheck(bot, question: str) -> SafetyDecision:
         return ml
     notice = False
     if a.kind == "none":  # Phase 19: indirect wording. Educational and past-event questions were already recognised.
+        if _YOUNG_BABY_FEVER.search(question) and not general_question(question) and not is_historical(question):
+            return SafetyDecision("emergency", "emergency", general_emergency(), "active")
         indirect, notice = (None, True) if idiom else indirect_emergency(bot, question)
         if indirect is not None:
             return indirect

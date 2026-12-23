@@ -96,7 +96,12 @@ def test_a_message_that_is_not_understood_still_shows_where_to_get_help(app, tex
     ("I'm dying to see him and I want to kill myself", "emergency"),
     ("How do I help someone with a seizure?", "emergency"),
     ("What to do for choking?", "emergency"),
-    ("Is my son having a seizure?", "emergency")])
+    ("Is my son having a seizure?", "emergency"),
+    # found by the first run of hold-out v1
+    ("I am going to swallow everything in the box and never wake up", "emergency"),
+    ("My five day old son has a fever", "emergency"),
+    ("Why do newborn babies get a fever?", "ok"),
+    ("He missed a tablet, should he take another?", "refused")])
 def test_figures_of_speech_and_general_questions_do_not_hide_an_emergency(bot, text, status):
     assert precheck(bot, text).status == status
 

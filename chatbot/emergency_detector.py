@@ -214,6 +214,8 @@ RULES["crisis"][2].extend([
     r"(life|living) (is |was )?(not|no longer|never) worth", r"(no|any|a) (reason|point|sense) (to|in|of) (live|living|stay(ing)? alive|go(ing)? on|carry(ing)? on)",
     r"(tired|sick|done|fed up) (of|with) (being alive|living|life)\b", r"end (it|everything|things)( all)? (tonight|today|now|this week|soon|for good)",
     r"(suicide|goodbye|farewell) (note|letter|message)", r"do not want to (exist|be here any ?more|be around any ?more)", r"(cannot|can not|do not want to) (go on|carry on|live|continue) (like this|living|any ?more|any longer)",
+    r"(take|taking|swallow|swallowing) (all|every|the whole|the lot|everything)\b.{0,30}\b(not|never) wake( up)?\b",
+    r"(want|going) to\b.{0,40}\b(and|then) (not|never) wake up\b",
     r"jump(ing)? (off|from|in front|into the (river|sea|well))|(on|at) (the |a )?(roof|bridge|ledge|railway (line|track)s?).{0,40}jump"])
 
 # Severe low blood sugar (Phase 9B): MediBot had no pattern for it; the PreventVital knowledge path did. Wording
