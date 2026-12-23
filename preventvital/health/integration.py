@@ -376,7 +376,8 @@ def own_lab_results(s: Session, user_id: str, *, test_id: str | None = None, lim
                 "printed_flag": r.get("printed_flag"), "printed_flag_text": r.get("printed_flag_text"),
                 "sample_date": r.get("sample_date"),
                 "source_kind": "laboratory_report", "confirmation_status": "user_confirmed",
-                "verification_status": "copied_from_report_confirmed_by_user", "limitations": [LIMITATIONS["lab"]]}
+                "verification_status": "typed_from_report_by_user" if r.get("typed_by_user") else
+                "copied_from_report_confirmed_by_user", "limitations": [LIMITATIONS["lab"]]}
                for r in rows]
     # Phase 20 (DQ-13, vita_context): annotate, never hide. A possible duplicate, a conflicting record or a unit
     # whose conversion is unverified is shown with a limitation, so VITA cannot present it as settled.

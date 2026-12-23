@@ -26,7 +26,8 @@ from ..parser import ReportParser
 from ..pipeline import ExtractionResult
 from ..schemas import RawObservation
 from ..textract import ExtractionFailed, Line
-from . import DOCINTEL_VERSION, classify, confidence, engines, identity, layout, pages, preprocess, quality, values
+from . import (DOCINTEL_VERSION, classify, confidence, engines, identity, layout, pages, preprocess, quality, unread,
+               values)
 from .engines import Word
 
 _MULTIPLIER_PREFIX = re.compile(r"^(?:[x×X*]\s?10(?:\^\d{1,2}|[³⁴⁵⁶⁹])|10\^\d{1,2})")
@@ -136,13 +137,18 @@ _COLON_LINE = re.compile(
     r"\s*(?:\[\s*(?P<flag>[HL*]|high|low)\s*\])?\s*$", re.I)
 
 
+_RANGE_WORD_AT_END = re.compile(r"\d.*\b(normal|ref(?:erence)?|range|interval|expected|desirable|limits?)\.?$", re.I)
+
+
 def _parse_colon_line(ln: Line) -> RawObservation | None:
     text = " ".join(ln.text.replace("–", "-").replace("—", "-").split())
     m = _COLON_LINE.match(text)
     if not m or _META_LABEL.search(text):
         return None
     name = m["name"].strip(" .-")
-    if "|" in name:
+    if "|" in name or name.count("(") != name.count(")") or _RANGE_WORD_AT_END.search(name):
+        # Audit package 3 (AUD-03-001): the colon belongs to a printed interval, not to a name. "Glucose ... 104 mg/dL
+        # (Normal: 70-100)" was read here as value 70 and then dropped; the line parser reads it correctly.
         return None
     if len(re.sub(r"[^A-Za-z]", "", name)) < 2:
         return None
@@ -174,6 +180,7 @@ def analyse_document(data: bytes, kind: str, cfg: dict, *, engine: str | None = 
     cross_words: dict[int, list[Word]] = {}
     page_meta: dict[int, dict] = {}
     analysis: dict = {"version": DOCINTEL_VERSION, "engine": None, "engine_version": None}
+    picture_list: list[dict] = []      # pictures on pages whose text layer was used: their content is not read
     ocr_used = False
     if kind == "pdf":
         try:
@@ -196,6 +203,7 @@ def analyse_document(data: bytes, kind: str, cfg: dict, *, engine: str | None = 
                     page_words[p] = [Word(w[4], w[0], w[1], w[2], w[3], 1.0, (w[5], w[6]))
                                      for w in page.get_text("words")]
                     page_meta[p] = {"route": "native_text", "size": [page.rect.width, page.rect.height]}
+                    picture_list += [{"page": p, "bbox": b} for b in unread.pictures(page)]
                     continue
                 if not _engine_ok(engine):
                     raise _fail("ocr_unavailable", cls["class"])
@@ -249,6 +257,7 @@ def analyse_document(data: bytes, kind: str, cfg: dict, *, engine: str | None = 
     used_words: set[int] = set()
     header_rows_found = 0
     for p in sorted(page_words):
+        page_words[p] = unread.split_leaders(page_words[p])
         rows, trs = layout.reconstruct(p, page_words[p])
         source = "ocr" if page_meta[p]["route"] == "ocr" else "pdf_text"
         header_rows_found += sum(1 for r in rows if layout.header_columns(r))
@@ -264,6 +273,8 @@ def analyse_document(data: bytes, kind: str, cfg: dict, *, engine: str | None = 
 
     results: list[N.ObservationResult] = []
     evidence: list[dict] = []
+    read_words: set[int] = set()       # words of rows that became an observation
+    unexplained: set[int] = set()      # words of those rows holding a number the observation does not account for
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     page_lines = {p: [] for p in page_words}
     for ln in lines:
@@ -348,6 +359,11 @@ def analyse_document(data: bytes, kind: str, cfg: dict, *, engine: str | None = 
         }
         results.append(res)
         evidence.append(ev)
+        read_words.update(id(w) for w in all_words)
+        if association == "header_columns":
+            unexplained.update(id(w) for w in unread.extra_words(cells, cat))
+        elif unread.leftover_in_range(raw.reference_range_text, cat):
+            unexplained.update(id(w) for w in all_words)
 
     for tr in table_rows:
         deadline.check()
@@ -388,7 +404,7 @@ def analyse_document(data: bytes, kind: str, cfg: dict, *, engine: str | None = 
                 or any(layout.header_columns(r) for r in [layout.Row(ws, 0, 1)])):
             continue
         raw = _parse_colon_line(ln) or parser._parse_result(ln)
-        if raw is None:
+        if raw is None or unread.is_printed_limit(raw.printed_name, ln.text, cat):
             continue
         interval = values.range_structure(raw.reference_range_text)["structure"] not in ("unparsed", "absent")
         if cat.lookup(raw.printed_name).test is None and not interval and \
@@ -398,6 +414,20 @@ def analyse_document(data: bytes, kind: str, cfg: dict, *, engine: str | None = 
             # prescription lines ("Tab Example 500") were otherwise offered as laboratory results.
             continue
         add(raw, {"name": ws}, "line_pattern", [], [], [], None, None)
+
+    # Audit package 3 (AUD-03-001): every line that could hold a result and was not used is reported, never dropped
+    listed = []
+    for idx, (ln, ws) in enumerate(zip(lines, line_words)):
+        ids = {id(w) for w in ws}
+        if ids & unexplained:
+            why = unread.MORE_NUMBERS
+        elif ids & read_words or idx in used_lines or layout.header_columns(layout.Row(ws, 0, 1)):
+            continue
+        else:
+            why = unread.why_unread(ln.text, cat)
+        if why:
+            listed.append({"page": ln.page, "text": ln.text[:200], "bbox": layout.orig_box(ws), "reason": why})
+    analysis["unread_lines"] = unread.report(listed, picture_list)
 
     if not results:
         doc_class = analysis["document"]["class"]
@@ -446,7 +476,12 @@ def analyse_document(data: bytes, kind: str, cfg: dict, *, engine: str | None = 
     q_issues = sorted({i for m in page_meta.values() for i in (m.get("quality") or {}).get("issues", [])})
     for i in q_issues:
         report_warns.append(f"image_{i}")
-    analysis["report_warnings"] = [w for w in report_warns if w in pa["findings"] or w.startswith("image_")]
+    if picture_list:
+        report_warns.append("picture_not_read")
+    analysis["report_warnings"] = [w for w in report_warns if w in pa["findings"] or w.startswith("image_")
+                                   or w == "picture_not_read"]
+    if listed:                         # open until the person has checked each line (labs.service)
+        report_warns.append("unread_lines")
     analysis["fasting"] = fasting or {"text": None, "source": "not_printed"}
     analysis["collection_time"] = {"text": _TIME.search(meta_obj.sample_date_text).group(0), "source": "extracted"} \
         if meta_obj.sample_date_text and _TIME.search(meta_obj.sample_date_text) else {"text": None,
@@ -459,7 +494,7 @@ def analyse_document(data: bytes, kind: str, cfg: dict, *, engine: str | None = 
              "table_rows": len(table_rows), "lines": len(lines), "observations": len(results),
              "mean_ocr_confidence": round(sum(ocr_conf) / len(ocr_conf), 3) if ocr_conf else None,
              "extractor_version": DOCINTEL_VERSION, "document_class": analysis["document"]["class"],
-             "needs_review": sum(1 for e in evidence if e["needs_review"]),
+             "needs_review": sum(1 for e in evidence if e["needs_review"]), "unread_lines": len(listed),
              "elapsed_seconds": analysis["elapsed_seconds"], "engine": analysis["engine"]}
     if ocr_conf and not stats["text_pages"] and stats["mean_ocr_confidence"] < 0.40:
         raise _fail("text_unrecoverable", analysis["document"]["class"])

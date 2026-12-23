@@ -304,6 +304,37 @@ def correct_observation(report_id, obs_id):
                     "report": service.report_json(report, detail=True)})
 
 
+@bp.post("/labs/reports/<report_id>/observations")
+@login_required
+def add_observation(report_id):
+    """Audit package 3: add a result the reader missed, typed by the person from the report."""
+    _consented_user()
+    data = json_body({"printed_name", "value", "unit", "reference_range", "line_id", "page"})
+    with transaction() as s:
+        report = _report(report_id)
+        try:
+            obs = service.add_observation(s, report, data)
+        except ValidationError as exc:
+            raise _invalid(exc) from exc
+    return jsonify({"observation": service.observation_json(obs, _cfg()),
+                    "report": service.report_json(report, detail=True)}), 201
+
+
+@bp.post("/labs/reports/<report_id>/unread-lines")
+@login_required
+def check_unread_lines(report_id):
+    """Audit package 3: the person compared unread lines with the report; they hold no result."""
+    _consented_user()
+    data = json_body({"line_ids", "all"})
+    with transaction() as s:
+        report = _report(report_id)
+        try:
+            service.check_unread_lines(s, report, data)
+        except ValidationError as exc:
+            raise _invalid(exc) from exc
+    return jsonify({"report": service.report_json(report, detail=True)})
+
+
 @bp.patch("/labs/reports/<report_id>/metadata")
 @login_required
 def correct_metadata(report_id):
