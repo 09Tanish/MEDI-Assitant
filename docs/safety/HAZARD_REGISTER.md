@@ -93,6 +93,11 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-074 | An out-of-range result is shown with the wrong direction | lab_interpretation_rules | not_estimated | not_estimated | Only the Home summary was affected; the report page and the server were correct. | open | unassigned |
 | HAZ-075 | A person relies on PreventVital to remind them | health_tracking | not_estimated | not_estimated | People may not read the sentence. | open | unassigned |
 | HAZ-076 | A draft Hindi or Telugu label is misunderstood | knowledge_rag_answers | not_estimated | not_estimated | Draft wording can still be wrong in development. | open | unassigned |
+| HAZ-077 | An overdose is not recognised from the wording | emergency_signposting | not_estimated | not_estimated | Other wordings can still be missed; the set was written by the developer. | open | unassigned |
+| HAZ-078 | An uploaded report is never read | lab_report_extraction | not_estimated | not_estimated | After a crash a report waits up to five minutes. Alerts reach nobody until connected. | open | unassigned |
+| HAZ-079 | Erased health data returns after a restore | health_tracking | not_estimated | not_estimated | Between the restore and maintenance the account exists. A lost ledger loses the newest erasures. | open | unassigned |
+| HAZ-080 | A change of the audit log is not noticed | health_tracking | not_estimated | not_estimated | Events newer than the last seal and a person holding the key are not covered. | open | unassigned |
+| HAZ-081 | A limit stops a person who needs help | medibot_general_chat | not_estimated | not_estimated | An emergency in unrecognised wording gets the refusal text, which names 112. | open | unassigned |
 
 ## Detail
 
@@ -964,6 +969,65 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * Menus only, labelled as draft, off in production; medical text and 112 are unchanged (`preventvital/config.py`)
 * Verification: `frontend/src/test/phase22.test.tsx`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-077 — An overdose is not recognised from the wording
+
+* Hazardous situation: A person writes a count in words or names the medicine
+* Harm: Emergency help is delayed
+* Causes: Patterns covered digits and containers only (found by the Phase 24 red team)
+* Capability: `emergency_signposting`
+* Existing controls:
+  * Patterns for counts in words and medicine names on all routes (`chatbot/emergency_detector.py`)
+  * Frozen red-team set in the test suite (`tools/evaluate_redteam.py`)
+* Verification: `tests/test_phase24_overdose.py`, `tests/security/test_redteam.py`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-078 — An uploaded report is never read
+
+* Hazardous situation: No worker runs, or a document stops the worker
+* Harm: A person waits for results that never appear and may not look at the original
+* Causes: Missing worker in the deployment; crash or hang in a parsing library
+* Capability: `lab_report_extraction`
+* Existing controls:
+  * Worker in the same container, restarted after a crash (`deploy/supervise.py`)
+  * System-level deadline, limited attempts (`preventvital/labs/jobs.py`)
+  * Alert when reports wait more than 30 minutes (`preventvital/core/security_monitor.py`)
+* Verification: `tests/security/test_worker_isolation.py`, `tests/security/test_controls.py::test_waiting_reports_and_unlinked_files_raise_alerts`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-079 — Erased health data returns after a restore
+
+* Hazardous situation: An older backup is restored
+* Harm: Loss of privacy after a person asked for deletion
+* Causes: Backups are made before the erasure
+* Capability: `health_tracking`
+* Existing controls:
+  * Erasure ledger outside the database, applied by maintenance (`preventvital/privacy/erasure.py`)
+  * Restore accepts the newest ledger (`tools/backup.py`)
+* Verification: `tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-080 — A change of the audit log is not noticed
+
+* Hazardous situation: A person with database rights edits or deletes events
+* Harm: Misuse of records or approvals cannot be investigated
+* Causes: Database owners can remove the append-only triggers
+* Capability: `health_tracking`
+* Existing controls:
+  * Chained keyed seals, checked by monitoring (`preventvital/core/audit_seal.py`)
+* Verification: `tests/security/test_controls.py::test_audit_seals_show_changes`, `tests/security/test_postgres_limits.py`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+
+### HAZ-081 — A limit stops a person who needs help
+
+* Hazardous situation: Many messages come from a shared address
+* Harm: Delay in reaching emergency advice
+* Causes: Address-based limits on the original chat
+* Capability: `medibot_general_chat`
+* Existing controls:
+  * Emergency messages are always answered; the refusal names 112 (`preventvital/core/anonymous.py`)
+* Verification: `tests/security/test_controls.py::test_anonymous_chat_is_limited_but_emergencies_are_answered`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ## Links to the weakness remediation register (Master Roadmap V3.1)

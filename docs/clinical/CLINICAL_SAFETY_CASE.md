@@ -113,6 +113,10 @@ without a stated basis (`tests/assurance/test_registry.py::test_hazard_severity_
    semantic check and a fixed 112 notice were added, for the original chat as well. New hazards: a missed indirect emergency
    (HAZ-070), over-escalation (HAZ-071) and a partial answer read as complete (HAZ-072). The evidence is developer-written
    and needs clinical review. No argument or gate in this case is changed.
+17. (Phase 24, 2026-12-23) A red team found that an overdose told with counts in words was not recognised on any route. It is
+   fixed and tested (HAZ-077). New hazards: a report that is never read (HAZ-078), erased data returning from a backup (HAZ-079),
+   an unnoticed change of the audit log (HAZ-080) and limits that delay a person in need (HAZ-081). No independent security
+   review exists. No argument or gate in this case is changed.
 
 ## 5. Conclusion today
 

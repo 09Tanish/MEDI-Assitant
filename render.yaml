@@ -17,7 +17,7 @@ services:
   - type: web
     name: preventvital
     runtime: docker
-    # Paid: required for a persistent disk. Web server and report worker together use about 600 MB at rest and more
+    # Paid: required for a persistent disk. Web server and report worker together use about 400 MB at rest and more
     # while reading a scan (Phase 24, measured locally), so the 512 MB plan is too small.
     plan: standard
     dockerfilePath: ./Dockerfile

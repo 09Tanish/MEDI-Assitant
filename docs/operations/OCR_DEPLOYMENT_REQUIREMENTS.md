@@ -80,7 +80,7 @@ the dev subset. Measured cost on 4 vCPUs: ≈ 1.8–2.0 GB peak memory and ≈ 7
 | `LAB_QUEUE_MAX_PER_USER` / `LAB_QUEUE_MAX_TOTAL` | 3 / 200 | active jobs; above them uploads get 429 `processing_queue_full` / 503 `processing_busy` |
 | `LAB_MAX_ATTEMPTS` | 3 | attempts per report, including automatic recovery after a worker crash |
 | `LAB_WORK_DIR` | `<LAB_STORAGE_DIR>/.work` | worker temporary files (private 0700 directory per job, removed afterwards) |
-| `LAB_WORKER_MEMORY_MB` | 0 (no cap) | worker address-space cap (Linux `RLIMIT_AS`) |
+| `LAB_WORKER_MEMORY_MB` | 0 (no cap); **4096 in production** (Phase 24) | worker address-space cap (Linux `RLIMIT_AS`) |
 | `LAB_OCR_CROSSCHECK` | none | second local engine compared on value cells; disagreement → mandatory check |
 | `LAB_PREPROCESS_SCAN` / `LAB_PREPROCESS_PHOTO` | `scan_otsu` / `photo_otsu` | profiles in `DOCUMENT_PREPROCESSING.md` |
 | `LAB_PHOTO_UPLOADS` | off; **forced off in production** | `MOBILE_REPORT_SCANNING.md` |
@@ -100,7 +100,7 @@ uploads, SQLite, test client; `tests/labs/test_phase21b_jobs.py::test_queued_upl
 Run one or more workers next to the web process:
 
 ```
-deploy/entrypoint.sh worker      # = flask --app app preventvital lab-worker
+deploy/entrypoint.sh worker      # supervised: restarts after a crash or hang (Phase 24)
 ```
 
 Workers claim jobs with `SELECT … FOR UPDATE SKIP LOCKED` on PostgreSQL, hold a lease of

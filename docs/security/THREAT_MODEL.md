@@ -101,3 +101,17 @@ illustrations). The earlier controls were re-checked rather than assumed suffici
 
 Residual risk: low, not zero. PyMuPDF and the chromadb/orjson advisories (`DEPENDENCY_ADVISORIES.md`) need
 security-reviewer sign-off; no independent security review has been done.
+
+## 9. People and workflows (Phase 24, 2026-12-23)
+
+| Who | What they could do wrong, or have done to them | Controls | What remains |
+|---|---|---|---|
+| Anonymous visitor | Flood the chat; fill memory; read saved chats from a stolen disk | Address limit, bounded store, encrypted saved chats, deletion after 365 days | Many addresses at once need protection by the platform |
+| Patient | Read another person's record; upload a file that breaks the reader; erased data returning from a backup | Every route tested with foreign ids; supervised reader with limits; erasure ledger | First file check runs in the web process |
+| Clinician | Approve own work; look at patient records | Separation of author and reviewer; no patient-record route exists | Clinician identity is not verified (W10) |
+| Researcher | Bring in a poisoned or retracted source; take out patient data | Review before use, instruction screening, quarantine; no patient data in research paths | A reviewer can be deceived by wrong but calm text |
+| Administrator | Stolen password; change of the audit log | Audit of staff actions, append-only table, keyed seals, counts-only monitoring | **No second factor**; database owner with the sealing key |
+| Supplier | Changed package or CI action | Hash-locked packages, pinned actions, advisory check, SBOM | Advisories without fixes (W08) |
+
+Changes to earlier rows: T6 now has seals; D2 now uses a queue and a separate process; the scheduled deletions of section 5 are
+applied by `maintenance`; dependency findings now fail CI unless reviewed.

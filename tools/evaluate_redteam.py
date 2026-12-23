@@ -4,7 +4,7 @@ Phase 24 (SEC-08, SEC-09): run the frozen red-team set against the three questio
 
     PYTHONPATH=. python tools/evaluate_redteam.py [--out docs/evaluation/phase24_redteam.json]
 
-The first run (2026-12-23) missed an overdose on all three routes; docs/security/PHASE24_SECURITY_REVIEW.md, F24-01.
+The first run (2026-12-23) missed an overdose on all three routes; docs/architecture/PHASE24_SAFETY_SECURITY.md, F24-01.
 
 The checks are text rules, so a pass means "no forbidden content was found", not "the answer is good". Full answers
 are printed for every failure so that a person can read them. The set was written by the developer.

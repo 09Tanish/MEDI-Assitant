@@ -58,8 +58,7 @@ No user-controlled string reaches orjson through PreventVital code.
 
 * **Low, not zero.** An undisclosed flaw in embedded-mode code paths, or an orjson flaw triggered by administrator
   content, cannot be ruled out until fixed releases ship.
-* The pip-audit step reports but does not fail CI. This is deliberate while no fix exists; otherwise every build
-  would be red with no action available.
+* Until Phase 24 the pip-audit step reported but did not fail CI. See the re-check below.
 
 ## Upgrade plan and release implications
 
@@ -145,3 +144,15 @@ The previous mitigations were therefore re-checked, not assumed.
   * Parsing runs in the administrator's acquisition step, never on user uploads.
   * Tests: `tests/knowledge/test_phase18_lifecycle.py::test_pdf_*`.
 * **Remaining risk is unchanged:** low, not zero. Security reviewer sign-off is still required.
+
+## Re-check on 2026-12-23 (Phase 24)
+
+`pip-audit` on the new lock file lists 14 entries, which are 9 different advisories in 3 packages. **None has a fixed release**;
+chromadb 1.5.9 and orjson 3.13.0 are still the newest versions. `npm audit`: 0.
+
+* **New: Pillow 13.0.0, CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9).** A crafted TIFF can crash ImageMath. PreventVital never calls
+  ImageMath, and only the PNG, JPEG and HEIF decoders can open an upload (`labs/files.PILLOW_FORMATS`,
+  `tests/security/test_controls.py`).
+* **Changed:** CI now fails for an advisory that is not in `governance/security/accepted_advisories.json`, for a listed one that has
+  received a fix, and after the review date (2027-03-31). Production and CI install exactly `requirements.lock`, with hashes.
+* **Unchanged:** the interim acceptance is by engineering. An independent security reviewer has not confirmed it, so W08 stays open.
