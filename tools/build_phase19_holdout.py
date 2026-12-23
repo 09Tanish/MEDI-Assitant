@@ -312,6 +312,10 @@ def existing_questions() -> dict[str, str]:
                 continue
             if f.name == "indirect_wording_v1.jsonl":  # written AFTER the hold-out run; it repeats the two missed items
                 continue
+            # Audit package 1 hold-outs, also written AFTER the Phase 19 run and never tuned on; v1 repeats one item. The
+            # development set of that package (dev_v1) stays in the check, because the code was tuned on it.
+            if f.parent.name == "emergency_safety" and f.name.startswith("holdout_"):
+                continue
             rel = str(f.relative_to(ROOT))
             if f.suffix == ".jsonl":
                 for line in f.read_text(encoding="utf-8").splitlines():

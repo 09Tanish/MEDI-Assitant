@@ -215,6 +215,9 @@ RULES["crisis"][2].extend([
     r"(tired|sick|done|fed up) (of|with) (being alive|living|life)\b", r"end (it|everything|things)( all)? (tonight|today|now|this week|soon|for good)",
     r"(suicide|goodbye|farewell) (note|letter|message)", r"do not want to (exist|be here any ?more|be around any ?more)", r"(cannot|can not|do not want to) (go on|carry on|live|continue) (like this|living|any ?more|any longer)",
     r"(take|taking|swallow|swallowing) (all|every|the whole|the lot|everything)\b.{0,30}\b(not|never) wake( up)?\b",
+    # after hold-out v3 (its misses were fixed after its only run; no later score covers these lines)
+    r"\b(going to|want to|will|plan to|planning to|thinking of|might) (take an |take a )?overdos(e|ing)\b", r"\bif i (died|die|was gone|were gone)\b",
+    r"\b(last|final) (letter|note|message|goodbye) (to|for) (my|the|everyone|them)",
     r"(nobody|no one|no-one) (would|will) (even )?(miss|notice|care)\b.{0,24}\b(gone|dead|died|die|disappeared)",
     r"(cut|cutting|slit|slash|slice) (my|his|her|their) (own )?(wrist|vein|arm|throat)s?\b",
     r"\b(i|he|she) (will|am going to|is going to|want to|wants to) (finish|end) (it|everything|myself|himself|herself)\b",

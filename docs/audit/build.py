@@ -33,7 +33,10 @@ def problems(findings):
                 out.append(f"{i}: unknown effort or root cause status")
             if not isinstance(f.get("release_blocker"), bool) or (f["priority"] == "P0" and not f["release_blocker"]):
                 out.append(f"{i}: release_blocker must be set")
-        out += [f"{i}: no such file {e}" for e in f["evidence"] if not (ROOT / e.split("::")[0]).exists()]
+        if f.get("status") not in ("open", "in_progress", "remediated_pending_review") or \
+                (f["status"] != "open") != bool(f.get("remediation")):
+            out.append(f"{i}: a status other than open needs a remediation record")
+        out += [f"{i}: no such file {e}" for e in f["evidence"] + f.get("remediation", {}).get("records", []) if not (ROOT / e.split("::")[0]).exists()]
         out += [f"{i}: unknown {x}" for x in f["weaknesses"] if x not in weak]
         out += [f"{i}: unknown {x}" for x in f["hazards"] if x not in haz]
     return out
@@ -64,6 +67,10 @@ def render(data):
         for k, label in (("dependencies", "Depends on"), ("sources", "Research"), ("external_review", "Outside review needed")):
             if f.get(k):
                 lines.append(f"* **{label}:** " + "; ".join(f[k]))
+        if f.get("remediation"):
+            r = f["remediation"]
+            lines.append(f"* **After package {r['package']} ({r['date']}), {f['status'].replace('_', ' ')}. Acceptance {r['acceptance']}:** "
+                         f"{r['measured']}. See " + ", ".join(f"`{e}`" for e in r["records"]))
     return "\n".join(lines) + "\n"
 
 

@@ -1,5 +1,8 @@
 # Phase 19 evaluation
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 Internal, developer-written questions; not clinical validation. Intervals are in the JSON files.
 
 ## 1. Starting point

@@ -1,5 +1,8 @@
 # Phase 18B: advanced medical evidence intelligence, knowledge governance and RAG improvements
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 Phase 18B is the **second work package of Phase 18**, not a new roadmap milestone. Master Roadmap V3.0 is unchanged
 (`docs/architecture/MASTER_PROJECT_ROADMAP.md`). It is delivered on branch
 `feature/preventvital-phase18b-evidence-intelligence`, stacked on Phase 18A (PR #16). No pull request has been

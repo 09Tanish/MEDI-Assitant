@@ -1,5 +1,8 @@
 # NCD and cardiac RAG evaluation (PR 8)
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 All numbers were **measured** on 2026-12-16 with `tools/evaluate_ncd.py` (full output: `ncd_cardiac_results.md` and `.json` in this folder). They describe retrieval and answer-routing behaviour against labels written for this repository. **They are not clinical accuracy figures**: no clinician has reviewed the answers, the labels or the corpus.
 
 ## 1. Set-up

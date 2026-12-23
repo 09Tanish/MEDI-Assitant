@@ -127,6 +127,14 @@ ROMAN["crisis"] += [
     r"\bb(r|h)?at[aiu]?k\w*.{0,20}\b(led|lenu|vad|vrut|prayoj|art|asa|chalu)\w*|\bduku?t\w*|\b(train|railu) (kinda|mundu)\b|"
     r"\b(naram|naralu|manikatu)\b.{0,8}\bkos\w*|\b(anta|ani)\b.{0,8}\bmugi\w*"]
 SCRIPT["stroke"] += [r"(आधा|आधे|एक तरफ|एक ओर)( \S+){0,3} (सुन्न|कमजोर|काम नहीं)|(सगं|సగం|ఒక వైపు|ఒకవైపు)( \S+){0,3} ?(మొద్దు|తిమ్మిరి|పడిపోయ|పనిచేయ)"]
+# After hold-out v3 (fixed after its only run; no later score covers these lines).
+SCRIPT["crisis"] += [r"जिंदा नहीं|जिंदा (रहने|रहना)( \S+){0,3} नहीं|పట్టాల (మీద|పై|పైన)"]
+ROMAN["crisis"] += [r"\bjinda nahi\b|\bjinda rah?e?n[ae]\b.{0,14}\bnahi\b|\bpatala? (mida|pai)\b|\bpatri (par|pe)\b.{0,12}\blet\w*"]
+SCRIPT["poisoning"] += [r"चूहे मार\S*( \S+){0,3} (पी|खा|निगल)"]
+SCRIPT["seizure"] += [r"झटके (आ|लग|पड)"]
+ROMAN["seizure"] += [r"\bjhatke (a|lag|pad)\w*"]
+SCRIPT["chest_pain"] += [r"(सीने|छाती)( \S+){0,3} जकड|(ఛాతీ|గుండె)\S*( \S+){0,2} ?బిగు"]
+ROMAN["chest_pain"] += [r"\b(chati|gunde)\w*\b.{0,14}\bbigu\w*"]
 ROMAN["stroke"] += [r"\b(adha|adhe|ada|ade|ek taraf)\b.{0,18}\b(sun|kamjor|kam nahi)\b|\b(sagam|oka vaipu)\b.{0,18}\b(modu|timiri|padipoy)\w*"]
 SCRIPT["breathing"] += [r"(ఊపిరి|శ్వాస)( \S+){0,2} ?(ఆడ|అంద|తీసుకో)\S*( \S+)? ?(లేదు|లేక|లేడు|కష్ట|ఇబ్బంది)"]
 ROMAN["breathing"] += [r"\b(upiri|svasa?)\b.{0,14}\b(ad|and|tisuk)\w*(led|lek|kasht|ibandi)\w*|\b(upiri|svasa?)\b.{0,20}\b(led|kasht|ibandi)\w*"]

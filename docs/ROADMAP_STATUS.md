@@ -1,5 +1,8 @@
 # Implementation status against the master roadmap
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](evaluation/EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 The **Master Roadmap is at revision V3.1** (2026-12-18), a controlled improvement update of the frozen V3.0 that preserves every phase, the implementation history, the clinical release gates and the execution sequence. The phases supplied in the specifications are recorded, without additions or
 reordering, in `docs/architecture/MASTER_PROJECT_ROADMAP.md` (Phase 13; it supersedes `docs/MASTER_ROADMAP_RECORD.md`). This file only records the implementation status of each delivered phase so reviewers can trace it. It does not change the roadmap's scope,
 order or wording.
@@ -43,6 +46,7 @@ order or wording.
 | 22 Advanced patient experience | #25 (stacked on #24) | **Conditionally accepted for engineering progression** (owner, 2026-12-23), not complete. Body explorer, heart dashboard, report comparison, care notes, PDF export, input readiness, draft Hindi/Telugu menus, staff workspace. No clinical score or risk activated; no illustration or translation approved | `docs/architecture/PHASE22_PATIENT_EXPERIENCE.md` |
 | 24 Safety and security | #26 (stacked on #25) | **Conditionally accepted for engineering progression** (owner, 2026-12-23), not complete. Missed overdose wording fixed, supervised report worker, encrypted saved chats, erasure after restore, audit seals, monitoring, locked dependencies, load test, red team. No independent security review; no legal compliance claimed | `docs/architecture/PHASE24_SAFETY_SECURITY.md` |
 | 25 Final integration | #27 (stacked on #26) | **Conditionally accepted for engineering progression** (owner, 2026-12-23), not complete. Full journey, release drill, accessibility and performance checked on the release image; all 25 lower pull requests merge cleanly in a trial. **Not independently validated and not clinically ready.** No weakness closed. Next in V3.1: 14 → 15 → 16 → 17, which need separate decisions and are not started | `docs/architecture/PHASE25_FINAL_INTEGRATION.md`, `docs/quality/SYSTEM_AUDIT_READINESS.md` |
+| Audit package 1, emergency safety (not a roadmap phase) | branch `feature/preventvital-emergency-safety` | **Engineering delivered, awaiting review** (2026-12-23; authorized by the owner after the system audit). One safety decision for both chats, emergency model in the release image, wider crisis and medicine wording. Five of nine findings meet their acceptance on developer-written messages, four do not. **Not independently validated and not clinically reviewed.** Packages 2 to 7 not started | `docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md` |
 
 Milestone counts (denominator of 28 preserved; each measure is separate):
 
@@ -50,7 +54,7 @@ Milestone counts (denominator of 28 preserved; each measure is separate):
 |---|---|
 | Engineering phases delivered | original **16 / 16**, expanded **24 / 24**, long-term **24 / 28** (engineering only; Phase 21 had been left out of this count since 2026-12-18, corrected here) |
 | Conditionally accepted for engineering progression | **8 / 28** (Phases 18 to 25, each with unresolved requirements; `governance/phase22_24_25_acceptance_2026-12-23.json`) |
-| Implementation freeze | **Frozen at `f43e736`** (PR #27) until the system audit specification |
+| Implementation freeze | **Frozen at `f43e736`** (PR #27). The only authorized change above it is audit package 1, on its own branch |
 | Reviewed and merged | **0 / 28** (27 pull requests open) |
 | Baseline decision before Phase 20 | **Recorded 2026-12-18**: conditional engineering baseline `ac7b82e` for Phase 20 research engineering only (W11 pending owner confirmation; not R1 release acceptance) |
 | Clinical approvals | **0** |

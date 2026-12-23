@@ -1,5 +1,8 @@
 # Phase 8 — NCD and cardiac knowledge intelligence
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 **Status:** implemented on `feature/preventvital-phase8-ncd-cardiac-knowledge` (stacked on PR 7). Content is **pending clinical review**; nothing is approved. No clinical rule, risk calculator or threshold was added or activated.
 
 ## 1. What PR 8 adds to the PR 3 knowledge stack

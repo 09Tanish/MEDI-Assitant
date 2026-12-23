@@ -88,6 +88,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** medibot_general_chat
 * **Evidence:** `chatbot/engine.py`, `database/medical_knowledge.json`, `docs/audit/scripts/probe_glossary.py`, `docs/audit/results/messages_v1_semantic.json`
 * **Outside review needed:** Clinician to review the wording
+* **After package 1 (2026-12-23), remediated pending review. Acceptance met:** Hold-out v1, first run: 0 of 70 general "is it" questions got an unrelated glossary entry; 30 of 30 personal cancer and condition questions refused. Developer-written messages, not independent. See `docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md`, `tests/test_emergency_package1.py`
 
 ## AUD-00-007: The release image runs without the semantic emergency layer, and recognises far fewer emergencies than the figures reported
 
@@ -103,6 +104,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Evidence:** `Dockerfile`, `render.yaml`, `preventvital/__init__.py`, `preventvital/knowledge/emergency_semantic.py`, `docs/audit/datasets/messages_v1.jsonl`, `docs/audit/results/messages_v1_release_hashing.json`, `docs/audit/results/messages_v1_semantic.json`
 * **Depends on:** Image size (AUD-07); Independent emergency set (W25)
 * **Outside review needed:** Emergency physician for labels and target
+* **After package 1 (2026-12-23), remediated pending review. Acceptance met except the clinician's target:** The image contains the model, does not start without it, and gets no traffic if it is lost. Same frozen set v3: release image 44 of 48, evaluated configuration of the audit 35 of 48. No clinician has set a recall target. Developer-written messages, not independent. See `docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md`, `tests/test_emergency_package1.py`
 
 ## AUD-00-008: Clear statements of suicidal intent in Hindi, Telugu and romanised Hindi get "I'm not sure I understood that" in the original chat, in every configuration
 
@@ -118,6 +120,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Evidence:** `preventvital/knowledge/multilingual.py`, `docs/audit/datasets/messages_v1.jsonl`, `docs/audit/results/messages_v1_semantic.json`
 * **Depends on:** Native-speaker and clinical review (W05, W10)
 * **Outside review needed:** Mental-health clinician; Hindi and Telugu speakers
+* **After package 1 (2026-12-23), in progress. Acceptance not met:** Every reply to a message that was not understood shows both numbers (146 of 146). Clear crisis statements recognised on hold-out v3: 85 of 91 (before: 15 of 91). No independent set and no clinician's target exist. Developer-written messages, not independent. See `docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md`, `tests/test_emergency_package1.py`
 
 ## AUD-01-003: All work sits in 27 stacked, unreviewed and unmerged pull requests; main is unprotected
 
@@ -147,6 +150,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** medibot_general_chat, emergency_signposting
 * **Evidence:** `app.py`, `chatbot/engine.py`, `preventvital/knowledge/safety.py`, `preventvital/vita/service.py`, `docs/audit/results/messages_v1_semantic.json`
 * **Depends on:** AUD-00-007; AUD-00-008
+* **After package 1 (2026-12-23), remediated pending review. Acceptance met:** Hold-out v3: 372 of 372 decisions equal (before: 260 of 372); v1 494 of 494; v2 375 of 375. Developer-written messages, not independent. See `docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md`, `tests/test_emergency_package1.py`
 
 ## AUD-02-001: VITA answers many basic questions badly in the release configuration, and once about the wrong disease
 
@@ -205,6 +209,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Accepted when:** 0 answers with a foreign emergency number across the corpus
 * **Affected:** knowledge_rag_answers, emergency_signposting
 * **Evidence:** `docs/audit/results/readability.json`, `preventvital/knowledge/cardiac_arrest.py`
+* **After package 1 (2026-12-23), remediated pending review. Acceptance met:** A test checks every sentence of the stored corpus; answers and citation excerpts use the same filter. Developer-written messages, not independent. See `docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md`, `tests/test_emergency_package1.py`
 
 ## AUD-02-006: Published scores measure support in a source, not usefulness, and the developer wrote every question set
 
@@ -410,6 +415,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Evidence:** `docs/evaluation/PHASE19_EVALUATION.md`, `docs/evaluation/phase24_redteam.json`, `docs/audit/results/messages_v1_release_hashing.json`, `docs/audit/results/messages_v1_semantic.json`, `docs/evaluation/EMERGENCY_VALIDATION.md`
 * **Depends on:** AUD-00-007
 * **Outside review needed:** Emergency physician
+* **After package 1 (2026-12-23), remediated pending review. Acceptance met:** Register of all emergency figures with configuration, date and earlier uses; every page that quotes one links to it; checked by a test. Developer-written messages, not independent. See `docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md`, `docs/evaluation/EMERGENCY_FIGURES.md`
 
 ## AUD-08-003: India's final guidance on medical device software (July 2026) is not reflected in the regulatory record
 
@@ -481,6 +487,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** emergency_signposting
 * **Evidence:** `docs/audit/results/messages_v1_semantic.json`, `app.py`, `preventvital/knowledge/safety.py`
 * **Depends on:** AUD-00-007
+* **After package 1 (2026-12-23), in progress. Acceptance not met:** Hold-out v3: 9 false alarms in 83 ordinary messages (10.8%). With the model it was 27 of 83 before. Recall rose from 35 to 44 of 48. Developer-written messages, not independent. See `docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md`, `tests/test_emergency_package1.py`
 
 ## AUD-01-005: Two complete interfaces and two extraction pipelines are kept
 
@@ -592,6 +599,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** medibot_general_chat
 * **Evidence:** `docs/audit/results/messages_v1_semantic.json`, `chatbot/engine.py`
 * **Depends on:** AUD-01-004
+* **After package 1 (2026-12-23), in progress. Acceptance not met:** Hold-out v3: 45 of 50 refused in both chats (before: 12 and 23 of 50). Developer-written messages, not independent. See `docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md`, `tests/test_emergency_package1.py`
 
 ## AUD-02-008: Hindi and Telugu users get safety messages at best, never an answer
 
@@ -822,6 +830,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Depends on:** AUD-00-008
 * **Research:** https://pmc.ncbi.nlm.nih.gov/articles/PMC12391427
 * **Outside review needed:** Psychiatrist or crisis-line professional
+* **After package 1 (2026-12-23), in progress. Acceptance not met:** Hold-out v3: help at the first clear statement in 47 of 50 conversations (before: 9 of 50). Developer-written messages, not independent. See `docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md`, `tests/test_emergency_package1.py`
 
 ## AUD-00-005: For 56 of 81 open hazards no weakness shows whether work is left
 

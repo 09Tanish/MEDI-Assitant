@@ -1,5 +1,8 @@
 # R1 release acceptance: research MVP release candidate
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 | | |
 |---|---|
 | Candidate | **PreventVital 0.13.0, R1-rc.1** (`preventvital/version.py`; image label `0.13.0-R1-rc.1`; `/api/ready` reports both) |

@@ -123,6 +123,24 @@ IDs are without the prefix `AUD-`. Effort is a rough judgement for one human dev
 | 00-009 | P2 | M | At most 10% false alarms, with no loss of recall |
 | 08-005 | P2 | M | 50 of 50 crisis conversations show help at the first clear statement |
 
+**Status 2026-12-23: worked on, not released.** Five of nine findings meet their acceptance on developer-written messages; four do
+not. No finding is closed: outside review is still needed.
+
+| Finding | Acceptance | Measured on fresh messages (hold-out v3 unless named) |
+|---|---|---|
+| 00-006 | met | no unrelated entry in 70; 30 of 30 refused (hold-out v1) |
+| 00-007 | met except the clinician's target | image has the model and refuses to start without it; recall target by a clinician still missing |
+| 00-008 | not met | 85 of 91 crisis statements (before 15); both numbers in 146 of 146 unclear replies |
+| 01-004 | met | 372 of 372 equal |
+| 02-004 | met | whole corpus checked by a test |
+| 08-002 | met | register linked from every page |
+| 02-005 | not met | 45 of 50 |
+| 00-009 | not met | 9 of 83 (10.8%) |
+| 08-005 | not met | 47 of 50 |
+
+Report: [EMERGENCY_SAFETY_PACKAGE1.md](../evaluation/EMERGENCY_SAFETY_PACKAGE1.md). The audit text above and below describes the frozen
+commit `f43e736` and is unchanged.
+
 ### Package 2: Accounts
 
 | Finding | Pri. | Effort | Accepted when |

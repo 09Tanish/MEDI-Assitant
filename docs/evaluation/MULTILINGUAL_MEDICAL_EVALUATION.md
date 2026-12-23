@@ -1,5 +1,8 @@
 # Multilingual medical evaluation (PR 8B)
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 Status: synthetic questions written by the developer. **Not checked by native speakers or clinicians
 [CLINICAL][LANGUAGE].** No real user messages were used.
 

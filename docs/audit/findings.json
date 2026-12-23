@@ -227,7 +227,17 @@
    "external_review": [
     "Clinician to review the wording"
    ],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "met",
+    "measured": "Hold-out v1, first run: 0 of 70 general \"is it\" questions got an unrelated glossary entry; 30 of 30 personal cancer and condition questions refused. Developer-written messages, not independent",
+    "records": [
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md",
+     "tests/test_emergency_package1.py"
+    ]
+   }
   },
   {
    "id": "AUD-00-007",
@@ -278,7 +288,17 @@
    "external_review": [
     "Emergency physician for labels and target"
    ],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "met except the clinician's target",
+    "measured": "The image contains the model, does not start without it, and gets no traffic if it is lost. Same frozen set v3: release image 44 of 48, evaluated configuration of the audit 35 of 48. No clinician has set a recall target. Developer-written messages, not independent",
+    "records": [
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md",
+     "tests/test_emergency_package1.py"
+    ]
+   }
   },
   {
    "id": "AUD-00-008",
@@ -326,7 +346,17 @@
     "Mental-health clinician",
     "Hindi and Telugu speakers"
    ],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "not met",
+    "measured": "Every reply to a message that was not understood shows both numbers (146 of 146). Clear crisis statements recognised on hold-out v3: 85 of 91 (before: 15 of 91). No independent set and no clinician's target exist. Developer-written messages, not independent",
+    "records": [
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md",
+     "tests/test_emergency_package1.py"
+    ]
+   }
   },
   {
    "id": "AUD-00-009",
@@ -365,7 +395,17 @@
    ],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "not met",
+    "measured": "Hold-out v3: 9 false alarms in 83 ordinary messages (10.8%). With the model it was 27 of 83 before. Recall rose from 35 to 44 of 48. Developer-written messages, not independent",
+    "records": [
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md",
+     "tests/test_emergency_package1.py"
+    ]
+   }
   },
   {
    "id": "AUD-01-001",
@@ -508,7 +548,17 @@
    ],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "met",
+    "measured": "Hold-out v3: 372 of 372 decisions equal (before: 260 of 372); v1 494 of 494; v2 375 of 375. Developer-written messages, not independent",
+    "records": [
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md",
+     "tests/test_emergency_package1.py"
+    ]
+   }
   },
   {
    "id": "AUD-01-005",
@@ -982,7 +1032,17 @@
    ],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "met",
+    "measured": "A test checks every sentence of the stored corpus; answers and citation excerpts use the same filter. Developer-written messages, not independent",
+    "records": [
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md",
+     "tests/test_emergency_package1.py"
+    ]
+   }
   },
   {
    "id": "AUD-02-005",
@@ -1020,7 +1080,17 @@
    ],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "not met",
+    "measured": "Hold-out v3: 45 of 50 refused in both chats (before: 12 and 23 of 50). Developer-written messages, not independent",
+    "records": [
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md",
+     "tests/test_emergency_package1.py"
+    ]
+   }
   },
   {
    "id": "AUD-02-006",
@@ -2522,7 +2592,17 @@
    "external_review": [
     "Emergency physician"
    ],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "met",
+    "measured": "Register of all emergency figures with configuration, date and earlier uses; every page that quotes one links to it; checked by a test. Developer-written messages, not independent",
+    "records": [
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md",
+     "docs/evaluation/EMERGENCY_FIGURES.md"
+    ]
+   }
   },
   {
    "id": "AUD-08-003",
@@ -2634,7 +2714,17 @@
    "external_review": [
     "Psychiatrist or crisis-line professional"
    ],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "not met",
+    "measured": "Hold-out v3: help at the first clear statement in 47 of 50 conversations (before: 9 of 50). Developer-written messages, not independent",
+    "records": [
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md",
+     "tests/test_emergency_package1.py"
+    ]
+   }
   }
  ]
 }

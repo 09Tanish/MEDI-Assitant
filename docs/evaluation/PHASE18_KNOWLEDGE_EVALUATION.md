@@ -1,5 +1,8 @@
 # Phase 18 knowledge evaluation
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 Status: technical measurement only. **These results do not show clinical accuracy.** Automated retrieval metrics
 measure whether a source with a matching title was retrieved; they do not show that an answer is correct,
 complete or safe for a patient. No clinician has reviewed these results.

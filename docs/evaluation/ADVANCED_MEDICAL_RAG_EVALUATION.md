@@ -1,5 +1,8 @@
 # Advanced medical RAG evaluation (PR 8B), measured
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 All numbers come from `tools/evaluate_phase8b.py` runs on this repository's corpus (888 registry documents,
 10,188 chunks, `sentence-transformers/all-MiniLM-L6-v2`, k = 4). Every figure below was measured; targets are
 named as targets. Generated-answer (LLM) results are in `GENERATED_LLM_EVALUATION.md`. The PR 8 regression on

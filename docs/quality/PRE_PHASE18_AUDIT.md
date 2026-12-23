@@ -1,5 +1,8 @@
 # Pre-Phase 18 cross-module audit
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 Date: 2026-12-17. Baseline: Phase 13 head `121300a` (branch `feature/preventvital-phase13-integration-deployment`,
 PR #15). This is an **unmerged research baseline**. PRs #1–#15 are open and unreviewed, `main` is `497ef26`, and
 R1 has not been deployed or accepted for real users.

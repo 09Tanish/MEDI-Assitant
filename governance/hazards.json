@@ -23,11 +23,28 @@
     {
      "control": "Frozen independent evaluation sets",
      "ref": "evaluation/emergency/independent_v1.manifest.json"
+    },
+    {
+     "control": "Package 1: both chats take one shared safety decision before anything else",
+     "ref": "preventvital/knowledge/safety.py"
+    },
+    {
+     "control": "Package 1: the emergency model is part of the release image; the container does not start without it",
+     "ref": "deploy/entrypoint.sh"
+    },
+    {
+     "control": "Package 1: word-stem rules for crisis wording in English, Hindi, Telugu and Latin letters",
+     "ref": "preventvital/knowledge/regional_cues.py"
+    },
+    {
+     "control": "Package 1: a message that is not understood still shows 112 and Tele-MANAS 14416",
+     "ref": "chatbot/response_generator.py"
     }
    ],
    "verification": [
     "tests/test_emergency.py",
-    "tests/assurance/test_emergency_eval.py"
+    "tests/assurance/test_emergency_eval.py",
+    "tests/test_emergency_package1.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -48,10 +65,15 @@
     {
      "control": "Historical-mention downgrade (never for self-harm)",
      "ref": "preventvital/knowledge/emergency.py"
+    },
+    {
+     "control": "Package 1: figures of speech, denials and general questions get the notice instead of the alarm",
+     "ref": "preventvital/knowledge/safety.py"
     }
    ],
    "verification": [
-    "tests/assurance/test_emergency_eval.py"
+    "tests/assurance/test_emergency_eval.py",
+    "tests/test_emergency_package1.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -76,10 +98,15 @@
     {
      "control": "Unsupported-certainty check",
      "ref": "preventvital/knowledge/claim_checks.py"
+    },
+    {
+     "control": "Package 1: a glossary entry needs its own term in the question; verdicts on a finding are refused",
+     "ref": "chatbot/engine.py"
     }
    ],
    "verification": [
-    "tests/assurance/test_claim_checks.py"
+    "tests/assurance/test_claim_checks.py",
+    "tests/test_emergency_package1.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -429,12 +456,17 @@
     {
      "control": "Dosage questions are refused before retrieval by the shared safety precheck (MediBot pattern, widened in Phase 13 to spelled-out units)",
      "ref": "chatbot/engine.py"
+    },
+    {
+     "control": "Package 1: medicine decisions refused in more wordings, in both chats",
+     "ref": "preventvital/knowledge/safety.py"
     }
    ],
    "verification": [
     "tests/knowledge",
     "tests/test_medication_safety.py::test_spelled_out_dosage_units_are_refused",
-    "tools/browser/patient_journey.js"
+    "tools/browser/patient_journey.js",
+    "tests/test_emergency_package1.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -455,10 +487,19 @@
     {
      "control": "Non-English medical answers refused; emergency cues only",
      "ref": "preventvital/knowledge/multilingual.py"
+    },
+    {
+     "control": "Package 1: word-stem rules for crisis wording in English, Hindi, Telugu and Latin letters",
+     "ref": "preventvital/knowledge/regional_cues.py"
+    },
+    {
+     "control": "Package 1: a message that is not understood still shows 112 and Tele-MANAS 14416",
+     "ref": "chatbot/response_generator.py"
     }
    ],
    "verification": [
-    "tests/knowledge/test_pr8b.py"
+    "tests/knowledge/test_pr8b.py",
+    "tests/test_emergency_package1.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -736,11 +777,16 @@
     {
      "control": "Emergency precheck before any routing or retrieval; expanded role=alert panel with tel: links; contrast checked",
      "ref": "frontend/src/components/vita/EmergencyPanel.tsx"
+    },
+    {
+     "control": "Package 1: emergency numbers of other countries are removed from quoted text",
+     "ref": "preventvital/knowledge/answer.py"
     }
    ],
    "verification": [
     "tests/vita/test_vita.py",
-    "frontend/src/test/components.test.tsx"
+    "frontend/src/test/components.test.tsx",
+    "tests/test_emergency_package1.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -1090,12 +1136,17 @@
     {
      "control": "Knowledge-layer precheck refuses personal start/stop/switch/skip/halve questions about named cardiometabolic, thyroid and mental-health medicines and drug classes; stopping routes to MediBot's prescriber response",
      "ref": "preventvital/knowledge/safety.py"
+    },
+    {
+     "control": "Package 1: medicine decisions refused in more wordings, in both chats",
+     "ref": "preventvital/knowledge/safety.py"
     }
    ],
    "verification": [
     "tests/knowledge/test_phase18_medication_safety.py::test_stopping_a_named_medicine_is_refused",
     "tests/knowledge/test_phase18_medication_safety.py::test_starting_a_named_medicine_is_refused",
-    "tests/knowledge/test_phase18_medication_safety.py::test_informational_medicine_questions_still_pass"
+    "tests/knowledge/test_phase18_medication_safety.py::test_informational_medicine_questions_still_pass",
+    "tests/test_emergency_package1.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -1877,17 +1928,30 @@
     {
      "control": "Fixed 112 notice on statements about someone's present state",
      "ref": "preventvital/knowledge/safety.py"
+    },
+    {
+     "control": "Package 1: the emergency model is part of the release image; the container does not start without it",
+     "ref": "deploy/entrypoint.sh"
+    },
+    {
+     "control": "Package 1: both chats take one shared safety decision before anything else",
+     "ref": "preventvital/knowledge/safety.py"
+    },
+    {
+     "control": "Package 1: a message that is not understood still shows 112 and Tele-MANAS 14416",
+     "ref": "chatbot/response_generator.py"
     }
    ],
    "verification": [
     "tests/knowledge/test_phase19_reliability.py::test_indirect_emergencies_found_by_patterns_alone",
     "tests/knowledge/test_phase19_reliability.py::test_semantic_layer_only_adds_and_survives_a_missing_model",
-    "tests/knowledge/test_phase19_reliability.py::test_chat_route_escalates_and_adds_the_notice"
+    "tests/knowledge/test_phase19_reliability.py::test_chat_route_escalates_and_adds_the_notice",
+    "tests/test_emergency_package1.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Recall on independently written wording is unknown. A missed emergency remains possible.",
+   "residual_risk": "Hold-out v3 (developer-written, 2026-12-23): 4 of 48 emergencies and 6 of 91 crisis statements missed. Recall on independently written wording is unknown. A missed emergency remains possible.",
    "status": "open",
    "owner": "unassigned"
   },
@@ -1903,16 +1967,21 @@
     {
      "control": "Counter-examples and a definition-question exemption",
      "ref": "preventvital/knowledge/emergency_semantic.py"
+    },
+    {
+     "control": "Package 1: figures of speech, denials and general questions get the notice instead of the alarm",
+     "ref": "preventvital/knowledge/safety.py"
     }
    ],
    "verification": [
     "tests/knowledge/test_phase19_reliability.py::test_educational_questions_about_emergencies_are_answered",
-    "tests/knowledge/test_phase19_reliability.py::test_guards_leave_education_alone"
+    "tests/knowledge/test_phase19_reliability.py::test_guards_leave_education_alone",
+    "tests/test_emergency_package1.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "2 of 35 ordinary messages in the last round were escalated.",
+   "residual_risk": "Hold-out v3 (developer-written, 2026-12-23): 9 of 83 ordinary messages were escalated. Earlier round: 2 of 35.",
    "status": "open",
    "owner": "unassigned"
   },

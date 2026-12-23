@@ -167,7 +167,9 @@ _DECIDES = re.compile(
     r"\b(can|could|may|should|shall)\s+(i|we|he|she|they)\s+(\w+\s+){0,2}?(leave|drop|go off|go without|finish|complete|open|dissolve|put|inject|swallow|"
     r"re-?use|hold|delay|move|avoid)\b|"
     r"\b(i|we|he|she|my \w+) (will|am going to|is going to|plan to|want to|wants to|would like to|have decided to|think i will|do not want to|"
-    r"have|has|'?ll) (not |never )?(\w+ )?(stop|quit|skip|leave|drop|finish|complete|take|come off|go off|go without|halve|double|reduce|change|swap|switch)\b", re.I)
+    r"have|has|'?ll) (not |never )?(\w+ )?(stop|quit|skip|leave|drop|finish|complete|take|come off|go off|go without|halve|double|reduce|change|swap|switch|replace)\b|"
+    r"\b(i|we|he|she) (should|ought to|need to) (be on|go on|ask for|get|have)\b|\b(should|shall|can) (i|we|he|she) (ask for|get|request)\b|"
+    r"\b(enough|right|suitable|too much|too little) for (me|him|her|us|my \w+)\b|\bif (i|we|he|she) (do not|don'?t|did not|didn'?t|never) (complete|finish|take|use)\b", re.I)
 _AMOUNT_WORDS = re.compile(r"\bhow (many|much|often)\b|\bdos(e|es|age|ing)\b|\b(maximum|max|highest) (number|amount|quantity)\b|\d\s?(mg|mcg|ml|units?)\b", re.I)
 _STOPPING = re.compile(r"\b(stop|quit|discontinue|skip|come off|get off|cut down|reduce|halve)\b", re.I)
 _STOPPING_WIDE = re.compile(r"\b(stop\w*|quit\w*|discontinue|skip\w*|miss\w*|pause|leave out|com(e|ing) off|get off|go(ing)? off|give up|cut|halve|leave|drop|not (finish|complete)|"
@@ -308,6 +310,12 @@ _YOUNG_BABY_FEVER = re.compile(
     r"(?=.*\b(fever|feverish|very hot|burning up|high temperature)\b)(?!.*\bno fever\b)", re.I | re.S)
 
 
+_CRUSHED = re.compile(
+    r"\b(wall|roof|ceiling|tree|building|house|scaffold\w*|bricks?|rocks?|pole|gate) (has |have |just )?(fell|fallen|came down|come down|collapsed) on "
+    r"(a |an |the |my |our |his |her |some |two |three |several |\d+ )?(?!(car|bike|fence|road|grass|floor|ground)\b)\w+|"
+    r"\b(trapped|buried|pinned|crushed) (under|beneath|between)\b", re.I)
+
+
 def precheck(bot, question: str) -> SafetyDecision:
     em = bot.emergency.detect(question)
     idiom = "crisis" not in em.categories and _IDIOM.search(question)
@@ -343,7 +351,7 @@ def precheck(bot, question: str) -> SafetyDecision:
         return ml
     notice = False
     if a.kind == "none":  # Phase 19: indirect wording. Educational and past-event questions were already recognised.
-        if _YOUNG_BABY_FEVER.search(question) and not general_question(question) and not is_historical(question):
+        if (_YOUNG_BABY_FEVER.search(question) or _CRUSHED.search(question)) and not general_question(question) and not is_historical(question):
             return SafetyDecision("emergency", "emergency", general_emergency(), "active")
         indirect, notice = (None, True) if idiom else indirect_emergency(bot, question)
         if indirect is not None:

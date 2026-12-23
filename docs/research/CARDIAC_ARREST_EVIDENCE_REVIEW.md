@@ -1,5 +1,8 @@
 # Cardiac arrest evidence review (Phase 18, §8)
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 Status: research evidence, **pending clinical review**.
 
 **Rules kept**
