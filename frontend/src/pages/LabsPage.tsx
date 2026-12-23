@@ -205,6 +205,7 @@ function ReviewReport({ report, onChanged }: { report: LabReport; onChanged: () 
   const shown = list.find((o) => o.id === viewing) ?? list.find((o) => o.provenance?.bbox) ?? null
   const hasSource = list.some((o) => o.provenance?.bbox)
   const progress = verificationProgress(list, excluded)
+  const linesOpen = editable ? report.unread_lines?.open ?? 0 : 0
   const saveMeta = useMutation({
     mutationFn: () => api("PATCH", `/labs/reports/${report.id}/metadata`, { ...(sampleDate ? { sample_date: sampleDate } : {}),
       lab_name: labName }),
@@ -244,8 +245,9 @@ function ReviewReport({ report, onChanged }: { report: LabReport; onChanged: () 
         <div className={cn("grid gap-4", hasSource && "lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-start")}>
         <div className="flex flex-col gap-2">
         <p className="text-sm" role="status" aria-live="polite" data-testid="verify-progress">
-          {progress.open === 0 ? `All ${progress.total} included results are ready to confirm.`
-            : `${progress.done} of ${progress.total} included results ready; ${progress.open} still need a fix or a check.`}</p>
+          {progress.open === 0 ? (linesOpen ? `All ${progress.total} included results are checked.` : `All ${progress.total} included results are ready to confirm.`)
+            : `${progress.done} of ${progress.total} included results ready; ${progress.open} still need a fix or a check.`}
+          {linesOpen > 0 && ` ${linesOpen} ${linesOpen === 1 ? "line that was not read needs" : "lines that were not read need"} a check below.`}</p>
         <ul className="flex flex-col gap-2" aria-label="Results read from the report">
           {obs.data!.observations.map((o) => {
             const on = !excluded.has(o.id) && o.status !== "rejected"

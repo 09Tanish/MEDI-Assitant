@@ -38,7 +38,7 @@ from sqlalchemy.orm import Session
 from ..consent import service as consent
 from ..core import audit
 from ..health import integration as hi
-from ..health.profile import AGE_TEXT, age_state
+from ..accounts.profile_age import AGE_TEXT, age_state
 
 log = logging.getLogger(__name__)
 

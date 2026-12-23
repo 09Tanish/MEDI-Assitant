@@ -32,7 +32,7 @@ def one(arg) -> dict:
         return {"id": doc_id, "refused": exc.code, "values": {"refused": len(rows)}, "needless_lines": 0, "gone": []}
     obs = [(name_key(r.raw.printed_name), key(r.raw.value_text), bool(ev.get("needs_review")))
            for r, ev in zip(res.extraction.observations, res.evidence)]
-    lines = [x["text"] for x in res.analysis["unread_lines"]["lines"]]
+    lines = [x["text"] for x in (res.analysis.get("unread_lines") or {}).get("lines") or []]
     has = lambda r, t: re.search(r"(?<![\d.])" + re.escape(r["value"]) + r"(?![\d]|\.\d)", t) is not None   # noqa: E731
     count, gone = {}, []
     for r in rows:

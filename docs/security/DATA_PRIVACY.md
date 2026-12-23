@@ -20,7 +20,7 @@ Nothing about anonymous use changed in this phase.
 | Email | Login, account messages | Necessary for the account the user asked for **[LEGAL]** | `users.email` | No (needed for lookup) | Account deletion |
 | Password hash | Authentication | Same | `users.password_hash` | Hashed (Argon2id) | Account deletion |
 | Display name, language | Personalising the interface | Same | `user_profiles` | Name: yes | Profile or account deletion |
-| Age, sex, allergies, conditions, medications | Health profile the user chooses to store | **Consent:** `health_data_storage` | `user_profiles.health_data` | Yes | Consent withdrawal, profile deletion, account deletion |
+| Age with the day it was given (no date of birth), sex, allergies, conditions, medications | Health profile the user chooses to store | **Consent:** `health_data_storage` | `user_profiles.health_data` | Yes | Consent withdrawal, profile deletion, account deletion |
 | Lab report files (as uploaded) | Extraction and comparison during review | **Consent:** `health_data_storage` + `lab_report_processing` | `PREVENTVITAL_LAB_STORAGE_DIR` (not in DB) | Yes (Fernet) | Report deletion, withdrawal of either consent, account deletion |
 | Extracted report details (lab, patient name/age/sex on the report, sample date) and results (raw, corrections, confirmed) | Review and the user's confirmed history | Same | `lab_reports`, `lab_observations`, `lab_revisions` | Yes | Same |
 | Lab processing metadata (status, counts, warning codes, sizes, timestamps) | Operating the workflow | Same | `lab_reports`, `lab_extraction_jobs` | No (no content) | Same; a content-free tombstone of a user-deleted report remains until account deletion **[LEGAL]** retention |

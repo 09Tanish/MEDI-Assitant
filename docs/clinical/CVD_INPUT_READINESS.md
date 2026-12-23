@@ -31,6 +31,7 @@ which inputs a user has recorded. Its `risk_estimate` is always `null`.
 | Model input | PreventVital source | Status after PR 9 | Gaps |
 |---|---|---|---|
 | Age | `UserProfile.health_data.age` (PR 1 profile, self-reported) | Available if entered | Self-reported. No date of birth is stored, so age is not updated over time **[SPEC]** |
+| Age, since audit package 3 | the same field with `age_recorded_on` | Available for 365 days after it was given | Replaces "age is not updated over time" above: an older age, or one without a date, is not used until the person gives it again |
 | Sex | `UserProfile.health_data.sex` (self-reported) | Available if entered | The models are sex-specific. How non-binary or unspecified answers would be handled is undecided **[CLINICAL]** |
 | Smoking status | `health_lifestyle_records` domain `tobacco`, field `status` (never / former / current / prefer not to say) | Recordable | The model definition of "current smoker" (for example, how recently someone quit) is not mapped **[CLINICAL]**. Smokeless tobacco is recorded separately and is not a model input |
 | Systolic blood pressure | `health_observations` kind `blood_pressure` | Recordable, with method, position, rest time and source | Which readings to use (single reading, mean of several, home versus clinic) is not decided **[CLINICAL]**. Self-reported home readings are not clinic measurements |
@@ -92,3 +93,10 @@ integration.engine_inputs(session, cfg, user_id,
    purpose is added.
 
 Until all six are complete, PreventVital shows only which inputs have been recorded.
+
+## Accepted input values (audit package 3)
+
+Every cardiovascular model checks its inputs against one table, `preventvital/cardio/limits.py`. A value outside it is refused and
+never changed. Blood pressure, BMI and total cholesterol follow the Globorisk package, the Framingham ages (30 to 74) the abstract of
+the 2008 paper (PMID 18212285). The other limits are the developer's proposal and need a clinician **[CLINICAL]**. A range cannot find
+a wrong unit when the number stays inside it.

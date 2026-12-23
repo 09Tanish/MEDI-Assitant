@@ -280,3 +280,20 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 109. Staff accounts from before the package need a setup code, handed over in person, before they can sign in.
 110. Somebody can block another person's sign-in for up to 15 minutes at a time, and after 100 failures until a password reset.
 111. The account checks are the developer's own. There was no independent penetration test.
+
+## Audit package 3, laboratory reports and inputs
+
+112. Every measurement used synthetic reports made by the developer. No real laboratory report and no real photo was available.
+113. A result line that text recognition does not find at all, or text inside a picture on a page with real text, cannot be listed as
+     unread. In the second case the page says that a picture was not read.
+114. The reader still reads only 97 of 210 results on unfamiliar page designs. The others are now visible, and the person has to type
+     them in.
+115. When a report prints earlier results next to the new one, the wrong column can be taken. Such a line is flagged and listed, but the
+     person has to notice.
+116. About one in eight complete scans lists a line that holds no result (17 of 135 in the known set).
+117. Three of 63 unseen test names were not recognised (target: at most one). The names come from web pages, not printed reports.
+118. The accepted input values of the cardiovascular models are partly the developer's and need a clinician. A range cannot find a wrong
+     unit when the number stays inside it.
+119. Ages stored before this package have no date and are not used until the person confirms them. The classic page cannot change an age.
+120. A scan with a strong shadow now counts as a photo and is refused in production.
+121. The audit measured pictures with library defaults instead of the application's settings. Package 3 measured both.

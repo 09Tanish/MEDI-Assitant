@@ -11,22 +11,18 @@ from __future__ import annotations
 
 import math
 
-from ..dataquality.constants import factor
-
 GLOBORISK = "Globorisk package, plausible range of its input check"
 ENGINEERING = "PreventVital entry limit, chosen to exclude other units; not from a clinical source [CLINICAL]"
-_TC = (1.75, 20.0)            # mmol/L
-_MG = float(factor("cholesterol_total", "mmol/L", "mg/dL", "molar_mass").slope)   # for the limit only; no value is converted
 
 LIMITS: dict[str, tuple[float, float, str, str]] = {
     # input: (lowest, highest, unit, source of the limit)
     "sbp_mmhg": (70, 270, "mmHg", GLOBORISK),
     "dbp_mmhg": (30, 200, "mmHg", ENGINEERING),
     "bmi": (10, 80, "kg/m2", GLOBORISK),
-    "total_cholesterol_mmol_l": (*_TC, "mmol/L", GLOBORISK),
-    "total_cholesterol_mg_dl": (_TC[0] * _MG, _TC[1] * _MG, "mg/dL", GLOBORISK + ", in mg/dL"),
+    "total_cholesterol_mmol_l": (1.75, 20, "mmol/L", GLOBORISK),
+    "total_cholesterol_mg_dl": (68, 773, "mg/dL", GLOBORISK + ", the same limits in whole mg/dL"),
     "hdl_mg_dl": (10, 200, "mg/dL", ENGINEERING),
-    "non_hdl_mg_dl": (25, _TC[1] * _MG, "mg/dL", ENGINEERING),
+    "non_hdl_mg_dl": (25, 773, "mg/dL", ENGINEERING),
     "fasting_glucose_mg_dl": (40, 1000, "mg/dL", ENGINEERING),
     "hba1c_pct": (3, 20, "%", ENGINEERING),
 }

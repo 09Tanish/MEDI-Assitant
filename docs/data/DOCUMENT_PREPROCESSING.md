@@ -1,6 +1,6 @@
 # Document preprocessing (OCR-03)
 
-Implementation: `preventvital/labs/docintel/preprocess.py` (version `labs-preprocess-1.0.0`).
+Implementation: `preventvital/labs/docintel/preprocess.py` (version `labs-preprocess-1.1.0`).
 
 ## Rules
 
@@ -24,7 +24,7 @@ Implementation: `preventvital/labs/docintel/preprocess.py` (version `labs-prepro
 | Step | What it does | Geometry recorded |
 |---|---|---|
 | `orientation` | Tesseract OSD proposes 90/180/270°; the rotation is applied only if a quick read of the rotated page finds more confident words than the unrotated one (stops false upside-down flips) | yes |
-| `document_boundary` | finds the page quadrilateral in a photo; accepted only if opposite sides differ by less than 40% (rejects shadow edges); perspective warp to a rectangle | yes |
+| `document_boundary` | finds the page quadrilateral in a photo; accepted only if opposite sides differ by less than 40%, every side away from the picture border shows a real step in brightness, and at most 3% of the print lies outside. This keeps a shadow edge from being taken for a page edge. Perspective warp to a rectangle | yes |
 | `deskew` | projection-profile search ±5° (0.25° then 0.05° steps); applied if ≥ 0.25° | yes |
 | `flatten_illumination` | divides by a large-kernel background estimate (shadows, vignetting) | no |
 | `upscale` | to ~2200 px width when smaller, capped by the pixel limit | yes |
@@ -32,7 +32,7 @@ Implementation: `preventvital/labs/docintel/preprocess.py` (version `labs-prepro
 | `remove_rules` | paints table rules and box borders with background | no |
 
 Profiles: `scan_otsu` = orientation, deskew, upscale, denoise_binarize, remove_rules.
-`photo_otsu` = orientation, document_boundary, deskew, flatten_illumination, upscale, denoise_binarize,
+`photo_otsu` = orientation, document_boundary, flatten_illumination, deskew, upscale, denoise_binarize,
 remove_rules. Other profiles (`none`, `scan`, `photo`, `photo_contrast`, `photo_threshold`) remain for comparison.
 
 ## Effect (dev subset, Tesseract)
@@ -49,3 +49,5 @@ remove_rules. Other profiles (`none`, `scan`, `photo`, `photo_contrast`, `photo_
 * Very small text (≈9 px) still reads poorly after upscaling; the user is warned to move closer.
 * A page photographed on a background of similar brightness may not yield a page boundary; the photo is then
   processed without perspective correction and a message asks for a darker plain surface.
+* Print on the desk beside the page also stops the page from being cut out; the whole picture is then read.
+* A scan with a strong shadow counts as a photo since version 1.1.0 and is refused where photos are off (production).

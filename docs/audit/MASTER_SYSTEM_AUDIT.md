@@ -179,6 +179,20 @@ Report: [ACCOUNT_SECURITY.md](../security/ACCOUNT_SECURITY.md).
 | 03-004 | P2 | M | 95% of rows on 100 real photos, 0 unflagged wrong values |
 | 04-006 | P3 | S | Each conversion factor stored once |
 
+**Status 2026-12-23: worked on, not released.** Four of six findings meet their acceptance in the developer's own tests with synthetic
+reports, two do not. None is closed.
+
+| Finding | Acceptance | Measured |
+|---|---|---|
+| 03-001 | met on synthetic pages | 28 of 28 incomplete reports show it (before 0); 0 of 210 results gone without a trace (before 84) |
+| 03-003 | **not met** | 95.2% on the first run of an unseen list from 51 laboratories (before 49%), 0 wrong |
+| 04-002 | met, clinician needed | 30 of 30 refused by every model (before 3) |
+| 04-004 | met, privacy review needed | no calculation uses an age older than 365 days or without a date |
+| 03-004 | **not met** | no real photo exists. 36 synthetic shaded photos: 0 refused (before 10), 169 of 180 rows read (before 117) |
+| 04-006 | met | one file |
+
+Report: [LAB_REPORTS_PACKAGE3.md](../evaluation/LAB_REPORTS_PACKAGE3.md).
+
 ### Package 4: Review, merge and engineering checks
 
 | Finding | Pri. | Effort | Accepted when |

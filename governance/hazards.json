@@ -168,12 +168,17 @@
     {
      "control": "Photo uploads (JPG, HEIC) disabled; refused in production (Phase 10 photo investigation)",
      "ref": "preventvital/labs/files.py"
+    },
+    {
+     "control": "Lines that may hold an unread result are listed with their place on the page, and the report cannot be confirmed until each one is dealt with",
+     "ref": "preventvital/labs/docintel/unread.py"
     }
    ],
    "verification": [
     "tests/labs",
     "tests/assurance/test_lab_challenge.py",
-    "tests/foundation/test_phase10_hardening.py"
+    "tests/foundation/test_phase10_hardening.py",
+    "tests/labs/test_unread_lines.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -194,11 +199,16 @@
     {
      "control": "Population fields in rule schema; production release gates",
      "ref": "preventvital/clinical/service.py"
+    },
+    {
+     "control": "An age is used only for 12 months after the day it was given",
+     "ref": "preventvital/accounts/profile_age.py"
     }
    ],
    "verification": [
     "tests/interpretation",
-    "tests/assurance/test_release_gates.py"
+    "tests/assurance/test_release_gates.py",
+    "tests/foundation/test_profile_age.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -314,10 +324,15 @@
     {
      "control": "Explicit unit selection, exact conversion factors, entry limits",
      "ref": "preventvital/health/catalogue.py"
+    },
+    {
+     "control": "One table of accepted values for all cardiovascular models; a value outside it is refused, never changed",
+     "ref": "preventvital/cardio/limits.py"
     }
    ],
    "verification": [
-    "tests/health/test_validation.py"
+    "tests/health/test_validation.py",
+    "tests/cardio/test_limits.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -1592,11 +1607,16 @@
     {
      "control": "Camera photographs refused in production; blur refused before OCR in other environments; quality warnings and retake guidance",
      "ref": "preventvital/config.py"
+    },
+    {
+     "control": "The page is cut only at real edges, the shadow is removed first, and an unevenly lit picture counts as a photo",
+     "ref": "preventvital/labs/docintel/preprocess.py"
     }
    ],
    "verification": [
     "tests/labs/test_docintel.py::test_blurred_photo_is_refused_on_quality",
-    "docs/design/MOBILE_REPORT_SCANNING.md"
+    "docs/design/MOBILE_REPORT_SCANNING.md",
+    "tests/labs/test_docintel.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -1771,13 +1791,18 @@
     {
      "control": "Analyte registry clinical_use not_approved: conversion annotates a conflict only; trends exclude converted points; clinical engines do not import the analyte module; loader refuses clinical use without an approver",
      "ref": "preventvital/dataquality/analyte.py"
+    },
+    {
+     "control": "Each conversion factor is stored once",
+     "ref": "preventvital/dataquality/constants.py"
     }
    ],
    "verification": [
     "tests/dataquality/test_phase20b_analyte.py::test_detection_uses_cited_conversion_only_to_annotate_a_conflict",
     "tests/dataquality/test_phase20b_analyte.py::test_trend_still_excludes_converted_points_until_clinical_approval",
     "tests/dataquality/test_phase20b_analyte.py::test_clinical_engines_do_not_import_the_analyte_module",
-    "tests/dataquality/test_phase20b_evaluation.py::test_no_unsafe_conversion_and_v1_detection_not_regressed"
+    "tests/dataquality/test_phase20b_evaluation.py::test_no_unsafe_conversion_and_v1_detection_not_regressed",
+    "tests/labs/test_names_and_factors.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -1852,11 +1877,17 @@
     {
      "control": "Indian applicability stated for every model",
      "ref": "governance/clinical_model_registry.json"
+    },
+    {
+     "control": "Inputs outside the accepted values and outdated ages stop every model",
+     "ref": "preventvital/cardio/limits.py"
     }
    ],
    "verification": [
     "tests/cardio/test_api_governance.py::test_complete_inputs_alone_never_produce_an_estimate",
-    "tests/cardio/test_api_governance.py::test_production_refuses_an_approved_model_without_passed_gates"
+    "tests/cardio/test_api_governance.py::test_production_refuses_an_approved_model_without_passed_gates",
+    "tests/cardio/test_limits.py",
+    "tests/foundation/test_profile_age.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -2032,10 +2063,15 @@
     {
      "control": "Missing parts and missing definitions are named in the answer",
      "ref": "preventvital/knowledge/answer.py"
+    },
+    {
+     "control": "An incomplete reading of a report is announced and blocks its confirmation",
+     "ref": "preventvital/labs/service.py"
     }
    ],
    "verification": [
-    "tests/knowledge/test_phase19_reliability.py::test_partial_answer_names_the_part_that_is_missing"
+    "tests/knowledge/test_phase19_reliability.py::test_partial_answer_names_the_part_that_is_missing",
+    "tests/labs/test_unread_lines.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",

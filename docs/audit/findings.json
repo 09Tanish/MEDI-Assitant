@@ -1258,7 +1258,22 @@
    ],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 3,
+    "date": "2026-12-23",
+    "acceptance": "met on synthetic pages by the developer; no real report was available",
+    "measured": "On 42 fresh synthetic reports with 10 unseen page designs, 28 of 28 incomplete reports show a warning or are refused (before: 0 of 28) and 0 of 210 results are gone without a trace (before: 84). The report cannot be confirmed until every listed line is dealt with. A line that text recognition does not find at all stays invisible",
+    "records": [
+     "preventvital/labs/docintel/unread.py",
+     "preventvital/labs/service.py",
+     "tests/labs/test_unread_lines.py",
+     "docs/audit/datasets/package3_layouts_v2.json",
+     "docs/audit/results/package3_layouts_v2_before_strict.json",
+     "docs/audit/results/package3_layouts_v2_first_run_strict.json",
+     "docs/evaluation/LAB_REPORTS_PACKAGE3.md"
+    ]
+   }
   },
   {
    "id": "AUD-03-002",
@@ -1323,7 +1338,21 @@
    ],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 3,
+    "date": "2026-12-23",
+    "acceptance": "not met: 95.2% on the first run of the unseen list (target 98%); 0 wrong matches",
+    "measured": "60 of 63 names of the 13 tests from 51 laboratories on the first run (before: 31), 0 wrong matches and 0 of 13 names of other tests matched. The names are titles of public test pages, not printed reports. 62 of 63 after a correction is not evidence. No further round, because it would only fit the list",
+    "records": [
+     "preventvital/labs/catalogue.json",
+     "preventvital/labs/catalogue.py",
+     "tests/labs/test_names_and_factors.py",
+     "docs/audit/datasets/package3_names_v2.json",
+     "docs/audit/results/package3_names_v2_first_run.json",
+     "docs/evaluation/LAB_REPORTS_PACKAGE3.md"
+    ]
+   }
   },
   {
    "id": "AUD-03-004",
@@ -1363,7 +1392,22 @@
    ],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 3,
+    "date": "2026-12-23",
+    "acceptance": "not measurable: 100 real, consented photos do not exist",
+    "measured": "Cause found: the bright half of a shaded page was taken for the whole sheet. On 36 frozen synthetic shaded photos with the application settings 0 are refused (before: 10) and 169 of 180 rows are read by name and value (before: 117), 0 unflagged wrong values. Photos stay unavailable in production",
+    "records": [
+     "preventvital/labs/docintel/preprocess.py",
+     "preventvital/labs/docintel/classify.py",
+     "tests/labs/test_docintel.py",
+     "docs/audit/datasets/package3_shadows_v1.json",
+     "docs/audit/results/package3_shadows_before_app.json",
+     "docs/audit/results/package3_shadows_after_app.json",
+     "docs/evaluation/LAB_REPORTS_PACKAGE3.md"
+    ]
+   }
   },
   {
    "id": "AUD-03-005",
@@ -1473,7 +1517,21 @@
    "external_review": [
     "Clinician for the ranges"
    ],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 3,
+    "date": "2026-12-23",
+    "acceptance": "met; the limits need a clinician",
+    "measured": "30 of 30 wrong-unit inputs are refused by every model (before: 3 of 30). One table of limits serves all models and never changes a value. A range cannot find every unit error; four such examples are listed in the set",
+    "records": [
+     "preventvital/cardio/limits.py",
+     "tests/cardio/test_limits.py",
+     "docs/audit/datasets/package3_wrong_units_v1.json",
+     "docs/audit/results/package3_wrong_units_before.json",
+     "docs/audit/results/package3_wrong_units_after.json",
+     "docs/evaluation/LAB_REPORTS_PACKAGE3.md"
+    ]
+   }
   },
   {
    "id": "AUD-04-003",
@@ -1551,7 +1609,20 @@
    ],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 3,
+    "date": "2026-12-23",
+    "acceptance": "met; a privacy review of the stored date is open",
+    "measured": "An age is stored with the day it was given and is not used after 365 days, by the models, the laboratory explanations or VITA. An age without a date is not used until it is confirmed. No date of birth is stored",
+    "records": [
+     "preventvital/accounts/profile_age.py",
+     "tests/foundation/test_profile_age.py",
+     "tools/browser/lab_review_journey.js",
+     "docs/security/DATA_PRIVACY.md",
+     "docs/evaluation/LAB_REPORTS_PACKAGE3.md"
+    ]
+   }
   },
   {
    "id": "AUD-04-005",
@@ -1634,7 +1705,19 @@
    ],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 3,
+    "date": "2026-12-23",
+    "acceptance": "met",
+    "measured": "Every conversion factor is stored in one file; a test fails when a second copy appears in the code. The factors are still not clinically approved",
+    "records": [
+     "preventvital/dataquality/analyte_conversions.json",
+     "preventvital/dataquality/constants.py",
+     "tests/labs/test_names_and_factors.py",
+     "docs/evaluation/LAB_REPORTS_PACKAGE3.md"
+    ]
+   }
   },
   {
    "id": "AUD-05-001",

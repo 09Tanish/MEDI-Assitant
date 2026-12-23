@@ -98,7 +98,7 @@ def collect_inputs(s: Session, user_id: str) -> dict:
     """Every model input the user has recorded, each with status and provenance. Nothing is filled or inferred."""
     from ..health import integration as hi
     from ..health import service as hsvc
-    from ..health.profile import age_input
+    from ..accounts.profile_age import age_input
     from ..models import UserProfile
     now = utcnow()
     prof = s.get(UserProfile, user_id)

@@ -4,7 +4,7 @@ from datetime import date, timedelta
 import pytest
 
 from preventvital.core.db import get_session, transaction, utcnow
-from preventvital.health import profile as P
+from preventvital.accounts import profile_age as P
 from preventvital.models import UserProfile
 
 URL = "/api/v1/me/profile"
@@ -89,11 +89,11 @@ def test_no_service_uses_an_age_given_more_than_twelve_months_ago(person, app, d
 
 
 def test_every_reader_of_the_stored_age_goes_through_the_rule():
-    """A new consumer must use health/profile.py: no other module may read the age out of the stored health data."""
+    """A new consumer must use accounts/profile_age.py: no other module may read the age out of the stored health data."""
     import re
     from pathlib import Path
     root = Path(__file__).parents[2] / "preventvital"
-    allowed = {"health/profile.py", "api/me.py"}
+    allowed = {"accounts/profile_age.py", "api/me.py"}
     hits = [f"{p.relative_to(root)}: {ln.strip()}" for p in root.rglob("*.py") if str(p.relative_to(root)) not in allowed
             for ln in p.read_text(encoding="utf-8").splitlines()
             if re.search(r"""\b(hd|health|health_data)\b[^#]*(\.get\(|\[)["']age["']""", ln)]

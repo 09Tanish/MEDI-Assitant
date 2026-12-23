@@ -168,7 +168,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * User confirmation before use; originals never overwritten (`preventvital/labs/service.py`)
   * Synthetic challenge evaluation (`tools/evaluate_lab_challenge.py`)
   * Photo uploads (JPG, HEIC) disabled; refused in production (Phase 10 photo investigation) (`preventvital/labs/files.py`)
-* Verification: `tests/labs`, `tests/assurance/test_lab_challenge.py`, `tests/foundation/test_phase10_hardening.py`
+  * Lines that may hold an unread result are listed with their place on the page, and the report cannot be confirmed until each one is dealt with (`preventvital/labs/docintel/unread.py`)
+* Verification: `tests/labs`, `tests/assurance/test_lab_challenge.py`, `tests/foundation/test_phase10_hardening.py`, `tests/labs/test_unread_lines.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-006 — A rule or range is applied to a population it was not derived for (pregnancy, children, sex, age)
@@ -179,7 +180,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `lab_interpretation_rules`
 * Existing controls:
   * Population fields in rule schema; production release gates (`preventvital/clinical/service.py`)
-* Verification: `tests/interpretation`, `tests/assurance/test_release_gates.py`
+  * An age is used only for 12 months after the day it was given (`preventvital/accounts/profile_age.py`)
+* Verification: `tests/interpretation`, `tests/assurance/test_release_gates.py`, `tests/foundation/test_profile_age.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-007 — A score, rule, risk or program configuration runs in production without approval and release gates
@@ -227,7 +229,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `health_tracking`
 * Existing controls:
   * Explicit unit selection, exact conversion factors, entry limits (`preventvital/health/catalogue.py`)
-* Verification: `tests/health/test_validation.py`
+  * One table of accepted values for all cardiovascular models; a value outside it is refused, never changed (`preventvital/cardio/limits.py`)
+* Verification: `tests/health/test_validation.py`, `tests/cardio/test_limits.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-011 — Imported device readings are wrong or mis-assigned
@@ -764,7 +767,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `lab_report_extraction`
 * Existing controls:
   * Camera photographs refused in production; blur refused before OCR in other environments; quality warnings and retake guidance (`preventvital/config.py`)
-* Verification: `tests/labs/test_docintel.py::test_blurred_photo_is_refused_on_quality`, `docs/design/MOBILE_REPORT_SCANNING.md`
+  * The page is cut only at real edges, the shadow is removed first, and an unevenly lit picture counts as a photo (`preventvital/labs/docintel/preprocess.py`)
+* Verification: `tests/labs/test_docintel.py::test_blurred_photo_is_refused_on_quality`, `docs/design/MOBILE_REPORT_SCANNING.md`, `tests/labs/test_docintel.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-057 — A value or interval is attached to the wrong row or test
@@ -841,7 +845,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `lab_report_extraction`
 * Existing controls:
   * Analyte registry clinical_use not_approved: conversion annotates a conflict only; trends exclude converted points; clinical engines do not import the analyte module; loader refuses clinical use without an approver (`preventvital/dataquality/analyte.py`)
-* Verification: `tests/dataquality/test_phase20b_analyte.py::test_detection_uses_cited_conversion_only_to_annotate_a_conflict`, `tests/dataquality/test_phase20b_analyte.py::test_trend_still_excludes_converted_points_until_clinical_approval`, `tests/dataquality/test_phase20b_analyte.py::test_clinical_engines_do_not_import_the_analyte_module`, `tests/dataquality/test_phase20b_evaluation.py::test_no_unsafe_conversion_and_v1_detection_not_regressed`
+  * Each conversion factor is stored once (`preventvital/dataquality/constants.py`)
+* Verification: `tests/dataquality/test_phase20b_analyte.py::test_detection_uses_cited_conversion_only_to_annotate_a_conflict`, `tests/dataquality/test_phase20b_analyte.py::test_trend_still_excludes_converted_points_until_clinical_approval`, `tests/dataquality/test_phase20b_analyte.py::test_clinical_engines_do_not_import_the_analyte_module`, `tests/dataquality/test_phase20b_evaluation.py::test_no_unsafe_conversion_and_v1_detection_not_regressed`, `tests/labs/test_names_and_factors.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-064 — A background extraction stores results for a report the user deleted, cancelled, or withdrew consent for, or two workers store the same report twice
@@ -875,7 +880,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * No estimate without clinician approval of the exact version and release gates (`preventvital/cardio/service.py`)
   * Indian applicability stated for every model (`governance/clinical_model_registry.json`)
-* Verification: `tests/cardio/test_api_governance.py::test_complete_inputs_alone_never_produce_an_estimate`, `tests/cardio/test_api_governance.py::test_production_refuses_an_approved_model_without_passed_gates`
+  * Inputs outside the accepted values and outdated ages stop every model (`preventvital/cardio/limits.py`)
+* Verification: `tests/cardio/test_api_governance.py::test_complete_inputs_alone_never_produce_an_estimate`, `tests/cardio/test_api_governance.py::test_production_refuses_an_approved_model_without_passed_gates`, `tests/cardio/test_limits.py`, `tests/foundation/test_profile_age.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-067 — A cardiovascular risk result or panel is taken as a prediction of cardiac arrest
@@ -948,7 +954,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `knowledge_rag_answers`
 * Existing controls:
   * Missing parts and missing definitions are named in the answer (`preventvital/knowledge/answer.py`)
-* Verification: `tests/knowledge/test_phase19_reliability.py::test_partial_answer_names_the_part_that_is_missing`
+  * An incomplete reading of a report is announced and blocks its confirmation (`preventvital/labs/service.py`)
+* Verification: `tests/knowledge/test_phase19_reliability.py::test_partial_answer_names_the_part_that_is_missing`, `tests/labs/test_unread_lines.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-073 — An anatomy drawing is read as a picture of the person's own body

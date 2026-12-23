@@ -411,7 +411,7 @@ WHO_STATUS = ("not_implemented", "No WHO risk calculation is implemented or acti
 def who_cvd_readiness(s: Session, user_id: str) -> dict:
     """Which inputs of the two published WHO models the user has recorded. Computes no risk."""
     from ..models import UserProfile  # local import: foundation model
-    from .profile import age_input
+    from ..accounts.profile_age import age_input
     prof = s.get(UserProfile, user_id)
     hd = (prof.health_data or {}) if prof and consent.has_consent(s, user_id, "health_data_storage") else {}
     now = utcnow()
