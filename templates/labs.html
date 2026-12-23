@@ -93,6 +93,24 @@
           <div class="col-auto align-self-end"><button class="btn btn-sm btn-outline-primary" type="submit">Save details</button></div>
         </form>
         <ul id="reportWarnings" class="small text-warning-emphasis"></ul>
+        <div id="unreadBox" class="border rounded p-2 mb-3 d-none">
+          <h3 class="h6 mb-1">Is a result missing?</h3>
+          <p id="unreadText" class="small mb-2" role="status"></p>
+          <ul id="unreadList" class="list-unstyled small mb-2" aria-label="Lines that were not read"></ul>
+          <button id="unreadAll" type="button" class="btn btn-sm btn-outline-secondary mb-2 d-none">None of these lines is a result</button>
+          <form id="addResultForm" class="row g-2 align-items-end" autocomplete="off">
+            <p id="addResultLine" class="small mb-0"></p>
+            <div class="col-sm-4"><label class="form-label small mb-0" for="addName">Test name on the report</label>
+              <input id="addName" class="form-control form-control-sm" required minlength="2" maxlength="200"></div>
+            <div class="col-sm-2"><label class="form-label small mb-0" for="addValue">Value</label>
+              <input id="addValue" class="form-control form-control-sm" required maxlength="60"></div>
+            <div class="col-sm-2"><label class="form-label small mb-0" for="addUnit">Unit</label>
+              <input id="addUnit" class="form-control form-control-sm" maxlength="40"></div>
+            <div class="col-sm-2"><label class="form-label small mb-0" for="addRange">Printed range</label>
+              <input id="addRange" class="form-control form-control-sm" maxlength="120"></div>
+            <div class="col-auto"><button class="btn btn-sm btn-outline-primary" type="submit">Add missing result</button></div>
+          </form>
+        </div>
         <div class="table-responsive">
           <table class="table table-sm align-middle">
             <thead><tr>

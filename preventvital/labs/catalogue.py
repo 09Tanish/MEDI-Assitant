@@ -48,7 +48,8 @@ _WORD_RULES = [(re.compile(p, re.I), r) for p, r in (
     (r"\b25 oh\s*[)\-]*\s*d\b", " 25 oh vitamin d "),
     (r"\bb\s*-?\s*12\b", " b12 "), (r"\bhb\s*-?\s*a\s*1\s*-?\s*c\b", " hba1c "), (r"\ba\s*1\s*-?\s*c\b", " a1c "),
     (r"\b(hdl|ldl)\s*-\s*c\b|\bc\s*-\s*(hdl|ldl)\b", r" \1\2 cholesterol "), (r"\bp\s*-?\s*5\s*'?\s*-?\s*p\b", " p5p "),
-    (r"\bamino\s*-?\s*trans\s*-?\s*ferase\b", "aminotransferase"), (r"\btrans\s*-?\s*aminase\b", "transaminase"))]
+    (r"\bamino\s*-?\s*trans\s*-?\s*ferase\b", "aminotransferase"), (r"\btrans\s*-?\s*aminase\b", "transaminase"),
+    (r"\boxal(?:o)?acetic\b", "oxaloacetic"))]
 _WORD_SYNONYMS = {"chol": "cholesterol", "vit": "vitamin", "creat": "creatinine", "triglyceride": "triglycerides",
                   "jaffes": "jaffe"}
 

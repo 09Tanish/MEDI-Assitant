@@ -1,0 +1,69 @@
+{
+ "rows": [
+  {
+   "case": "B007-scan",
+   "printed": "Free T4",
+   "value": "0.90",
+   "shown_as": [
+    "Free 14"
+   ],
+   "flagged_for_review": true
+  },
+  {
+   "case": "B021-scan",
+   "printed": "Thyroid Stimulating Hormone",
+   "value": "8.32",
+   "shown_as": [
+    "Thyroid"
+   ],
+   "flagged_for_review": true
+  },
+  {
+   "case": "B045-screenshot",
+   "printed": "TSH (Ultrasensitive)",
+   "value": "5.60",
+   "shown_as": [
+    "TSH"
+   ],
+   "flagged_for_review": true
+  },
+  {
+   "case": "B069-scan",
+   "printed": "Thyroid Stimulating Hormone",
+   "value": "3.25",
+   "shown_as": [
+    "Thyroid"
+   ],
+   "flagged_for_review": true
+  },
+  {
+   "case": "B089-scan",
+   "printed": "TLC",
+   "value": "10.70",
+   "shown_as": [
+    "TEE"
+   ],
+   "flagged_for_review": true
+  },
+  {
+   "case": "B093-scan",
+   "printed": "TSH (Ultrasensitive)",
+   "value": "0.31",
+   "shown_as": [
+    "TSH"
+   ],
+   "flagged_for_review": true
+  },
+  {
+   "case": "B095-scan",
+   "printed": "HbA1c",
+   "value": "4.6",
+   "shown_as": [
+    "HbAlIc"
+   ],
+   "flagged_for_review": true
+  }
+ ],
+ "value_shown": 7,
+ "value_lost": 0
+}

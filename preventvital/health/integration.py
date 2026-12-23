@@ -411,6 +411,7 @@ WHO_STATUS = ("not_implemented", "No WHO risk calculation is implemented or acti
 def who_cvd_readiness(s: Session, user_id: str) -> dict:
     """Which inputs of the two published WHO models the user has recorded. Computes no risk."""
     from ..models import UserProfile  # local import: foundation model
+    from .profile import age_input
     prof = s.get(UserProfile, user_id)
     hd = (prof.health_data or {}) if prof and consent.has_consent(s, user_id, "health_data_storage") else {}
     now = utcnow()
@@ -435,9 +436,9 @@ def who_cvd_readiness(s: Session, user_id: str) -> dict:
         chol = {"status": "no_consent"}
 
     def avail(x):
-        return {k: x[k] for k in ("status", "source_kind", "measured_at", "recorded_for") if k in x}
+        return {k: x[k] for k in ("status", "source_kind", "measured_at", "recorded_for", "reasons", "note") if k in x}
 
-    items = {"age": profile_item("age"), "sex": profile_item("sex"), "smoking_status": avail(smoking),
+    items = {"age": avail(age_input(hd)), "sex": profile_item("sex"), "smoking_status": avail(smoking),
              "systolic_bp": avail(sbp), "diabetes_history": avail(diabetes), "total_cholesterol": chol,
              "bmi": avail(bmi)}
     lab_need, nonlab_need = ("age", "sex", "smoking_status", "systolic_bp", "diabetes_history", "total_cholesterol"), (

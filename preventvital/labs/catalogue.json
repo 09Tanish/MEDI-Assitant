@@ -32,7 +32,7 @@
     "/cumm": ["/cumm", "cells/cumm", "/ul", "cells/ul"]
   },
   "word_groups": {
-    "general": ["test", "tests", "level", "levels", "estimation", "quantitative", "quantitation", "concentration", "conc", "assay", "value", "measurement", "determination", "investigation", "by", "method", "and", "or", "in", "of", "the", "with", "without", "automated", "analyser", "analyzer"],
+    "general": ["test", "tests", "level", "levels", "estimation", "quantitative", "quantitation", "concentration", "conc", "assay", "value", "measurement", "determination", "investigation", "by", "method", "and", "or", "in", "of", "the", "with", "without", "automated", "analyser", "analyzer", "point", "care", "poc", "poct"],
     "methods": ["hplc", "clia", "eclia", "ecl", "cmia", "elisa", "elfa", "fia", "ria", "ifcc", "ngsp", "dcct", "uv", "kinetic", "kinetics", "rate", "enzymatic", "enzymic", "colorimetric", "colourimetric", "photometric", "photometry", "spectrophotometry", "nephelometry", "turbidimetry", "turbidimetric", "immunoturbidimetry", "immunoturbidimetric", "immunoassay", "chemiluminescence", "chemiluminescent", "electrochemiluminescence", "lcms", "lc", "ms", "tandem", "mass", "spectrometry", "hexokinase", "god", "pod", "pap", "gpo", "chod", "cho", "trinder", "jaffe", "jaffes", "modified", "compensated", "idms", "traceable", "p5p", "pyridoxal", "phosphate", "cyanmeth", "cyanmethemoglobin", "sls", "slsh"],
     "serum": ["serum", "sr", "s", "plasma", "blood", "venous", "sst"],
     "whole_blood": ["blood", "whole", "edta", "wb", "venous"]

@@ -7,6 +7,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { Activity, ClipboardList, Ruler, Target, Trash2, UsersRound } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
 import { ConsentGate, ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
+import { AboutYou } from "@/components/health/AboutYou"
 import { CardioMethodology } from "@/components/health/CardioMethodology"
 import { HealthCategoryCard } from "@/components/health/HealthCategoryCard"
 import { human, readSpec, SpecField, type Spec } from "@/components/health/SpecForm"
@@ -419,6 +420,7 @@ function Overview() {
             `${bmi.inputs[0].value} kg and height ${bmi.inputs[1].value} cm` : "Record a height and a weight to see the calculated BMI."}
           footnote={bmi?.limitations.join(" ")} />
       </div>
+      <AboutYou />
       <CardioMethodology />
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{Object.entries(groups).map(([s, items]) => (
         <Panel key={s}><h3 className="mb-2 font-semibold">{human(s)}</h3>

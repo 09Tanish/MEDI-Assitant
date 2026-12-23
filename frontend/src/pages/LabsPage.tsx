@@ -24,6 +24,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Skeleton } from "@/components/ui/skeleton"
 import { DocumentFindings, SourcePage, VerifyFields, verificationProgress } from "@/components/labs/SourceVerification"
+import { UnreadLines } from "@/components/labs/UnreadLines"
 import { api, ApiError } from "@/lib/api"
 import type { LabReport, ReportSummary, ResultCard, ReviewObservation } from "@/lib/health"
 import type { User } from "@/lib/types"
@@ -214,7 +215,7 @@ function ReviewReport({ report, onChanged }: { report: LabReport; onChanged: () 
     mutationFn: () => api("POST", `/labs/reports/${report.id}/confirm`, { exclude: [...excluded] }),
     onSuccess: () => { setNote(null); onChanged() },
     onError: (e) => setNote(e instanceof ApiError && e.code === "unresolved_warnings"
-      ? "Some results still need a fix or a check (marked “Required” or “Must check”). Correct, verify or untick them, and enter the sample date."
+      ? "Some results still need a fix or a check (marked “Required” or “Must check”). Correct, verify or untick them, check the lines that were not read, and enter the sample date."
       : (e as Error).message),
   })
   return (
@@ -260,6 +261,7 @@ function ReviewReport({ report, onChanged }: { report: LabReport; onChanged: () 
                   <label htmlFor={`inc-${o.id}`} className="min-w-0">
                     <span className="block truncate font-medium">{o.effective.test_name ?? o.raw.printed_name}</span>
                     <span className="block truncate text-xs text-muted-foreground">Printed: {o.raw.printed_name}</span>
+                    {o.raw.source === "user_entered" && <Badge variant="outline" className="mt-1">Typed by you</Badge>}
                   </label>
                 </div>
                 <div className="grid flex-1 grid-cols-3 gap-2 text-sm">
@@ -289,6 +291,7 @@ function ReviewReport({ report, onChanged }: { report: LabReport; onChanged: () 
         {hasSource && <aside aria-label="Original report" className="lg:sticky lg:top-4"><Panel><SourcePage reportId={report.id} o={shown} /></Panel></aside>}
         </div>
       )}
+      <UnreadLines report={report} editable={editable} />
       {note && <p role="status" className="text-sm">{note}</p>}
       {editable && <div className="flex flex-wrap gap-2">
         <Button className="min-h-11" onClick={() => confirm.mutate()} disabled={confirm.isPending}>

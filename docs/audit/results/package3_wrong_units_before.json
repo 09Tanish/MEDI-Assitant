@@ -1,0 +1,897 @@
+{
+ "inputs": 30,
+ "refused_by_every_model": 3,
+ "rows": [
+  {
+   "field": "sbp_mmhg",
+   "value": 16.0,
+   "why": "120 mmHg in kPa",
+   "models": 15,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "pce_2013:white_female",
+     0.0
+    ],
+    [
+     "pce_2013:african_american_female",
+     0.0
+    ],
+    [
+     "pce_2013:white_male",
+     0.2
+    ],
+    [
+     "pce_2013:african_american_male",
+     0.2
+    ],
+    [
+     "framingham_bmi_2008:male:framingham_original",
+     0.2
+    ],
+    [
+     "framingham_bmi_2008:male:india_carrs_who2012",
+     0.3
+    ],
+    [
+     "framingham_bmi_2008:male:india_icmr_who2012",
+     0.2
+    ],
+    [
+     "framingham_bmi_2008:female:framingham_original",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:female:india_carrs_who2012",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:female:india_icmr_who2012",
+     0.0
+    ],
+    [
+     "le8",
+     100
+    ]
+   ]
+  },
+  {
+   "field": "sbp_mmhg",
+   "value": 24.0,
+   "why": "180 mmHg in kPa",
+   "models": 15,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "pce_2013:white_female",
+     0.1
+    ],
+    [
+     "pce_2013:african_american_female",
+     0.0
+    ],
+    [
+     "pce_2013:white_male",
+     0.3
+    ],
+    [
+     "pce_2013:african_american_male",
+     0.3
+    ],
+    [
+     "framingham_bmi_2008:male:framingham_original",
+     0.4
+    ],
+    [
+     "framingham_bmi_2008:male:india_carrs_who2012",
+     0.7
+    ],
+    [
+     "framingham_bmi_2008:male:india_icmr_who2012",
+     0.5
+    ],
+    [
+     "framingham_bmi_2008:female:framingham_original",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:female:india_carrs_who2012",
+     0.1
+    ],
+    [
+     "framingham_bmi_2008:female:india_icmr_who2012",
+     0.1
+    ],
+    [
+     "le8",
+     100
+    ]
+   ]
+  },
+  {
+   "field": "sbp_mmhg",
+   "value": 12.0,
+   "why": "120 mmHg in cmHg",
+   "models": 15,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "pce_2013:white_female",
+     0.0
+    ],
+    [
+     "pce_2013:african_american_female",
+     0.0
+    ],
+    [
+     "pce_2013:white_male",
+     0.1
+    ],
+    [
+     "pce_2013:african_american_male",
+     0.1
+    ],
+    [
+     "framingham_bmi_2008:male:framingham_original",
+     0.1
+    ],
+    [
+     "framingham_bmi_2008:male:india_carrs_who2012",
+     0.2
+    ],
+    [
+     "framingham_bmi_2008:male:india_icmr_who2012",
+     0.1
+    ],
+    [
+     "framingham_bmi_2008:female:framingham_original",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:female:india_carrs_who2012",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:female:india_icmr_who2012",
+     0.0
+    ],
+    [
+     "le8",
+     100
+    ]
+   ]
+  },
+  {
+   "field": "sbp_mmhg",
+   "value": 13.5,
+   "why": "135 mmHg in cmHg",
+   "models": 15,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "pce_2013:white_female",
+     0.0
+    ],
+    [
+     "pce_2013:african_american_female",
+     0.0
+    ],
+    [
+     "pce_2013:white_male",
+     0.1
+    ],
+    [
+     "pce_2013:african_american_male",
+     0.1
+    ],
+    [
+     "framingham_bmi_2008:male:framingham_original",
+     0.2
+    ],
+    [
+     "framingham_bmi_2008:male:india_carrs_who2012",
+     0.2
+    ],
+    [
+     "framingham_bmi_2008:male:india_icmr_who2012",
+     0.2
+    ],
+    [
+     "framingham_bmi_2008:female:framingham_original",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:female:india_carrs_who2012",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:female:india_icmr_who2012",
+     0.0
+    ],
+    [
+     "le8",
+     100
+    ]
+   ]
+  },
+  {
+   "field": "sbp_mmhg",
+   "value": 2.3,
+   "why": "120 mmHg in psi",
+   "models": 15,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "pce_2013:white_female",
+     0.0
+    ],
+    [
+     "pce_2013:african_american_female",
+     0.0
+    ],
+    [
+     "pce_2013:white_male",
+     0.0
+    ],
+    [
+     "pce_2013:african_american_male",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:male:framingham_original",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:male:india_carrs_who2012",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:male:india_icmr_who2012",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:female:framingham_original",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:female:india_carrs_who2012",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:female:india_icmr_who2012",
+     0.0
+    ],
+    [
+     "le8",
+     100
+    ]
+   ]
+  },
+  {
+   "field": "sbp_mmhg",
+   "value": 0.16,
+   "why": "120 mmHg in bar",
+   "models": 15,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "pce_2013:white_female",
+     0.0
+    ],
+    [
+     "pce_2013:african_american_female",
+     0.0
+    ],
+    [
+     "pce_2013:white_male",
+     0.0
+    ],
+    [
+     "pce_2013:african_american_male",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:male:framingham_original",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:male:india_carrs_who2012",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:male:india_icmr_who2012",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:female:framingham_original",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:female:india_carrs_who2012",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:female:india_icmr_who2012",
+     0.0
+    ],
+    [
+     "le8",
+     100
+    ]
+   ]
+  },
+  {
+   "field": "sbp_mmhg",
+   "value": 1200,
+   "why": "one digit too many",
+   "models": 15,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "pce_2013:white_female",
+     84.7
+    ],
+    [
+     "pce_2013:african_american_female",
+     100.0
+    ],
+    [
+     "pce_2013:white_male",
+     96.0
+    ],
+    [
+     "pce_2013:african_american_male",
+     98.2
+    ],
+    [
+     "framingham_bmi_2008:male:framingham_original",
+     99.8
+    ],
+    [
+     "framingham_bmi_2008:male:india_carrs_who2012",
+     100.0
+    ],
+    [
+     "framingham_bmi_2008:male:india_icmr_who2012",
+     99.8
+    ],
+    [
+     "framingham_bmi_2008:female:framingham_original",
+     100.0
+    ],
+    [
+     "framingham_bmi_2008:female:india_carrs_who2012",
+     100.0
+    ],
+    [
+     "framingham_bmi_2008:female:india_icmr_who2012",
+     100.0
+    ],
+    [
+     "le8",
+     0
+    ]
+   ]
+  },
+  {
+   "field": "total_cholesterol_mg_dl",
+   "value": 5.5,
+   "why": "mmol/L",
+   "models": 4,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "pce_2013:white_female",
+     0.0
+    ],
+    [
+     "pce_2013:african_american_female",
+     0.1
+    ],
+    [
+     "pce_2013:white_male",
+     0.1
+    ],
+    [
+     "pce_2013:african_american_male",
+     2.1
+    ]
+   ]
+  },
+  {
+   "field": "total_cholesterol_mg_dl",
+   "value": 4.0,
+   "why": "mmol/L",
+   "models": 4,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "pce_2013:white_female",
+     0.0
+    ],
+    [
+     "pce_2013:african_american_female",
+     0.1
+    ],
+    [
+     "pce_2013:white_male",
+     0.1
+    ],
+    [
+     "pce_2013:african_american_male",
+     1.9
+    ]
+   ]
+  },
+  {
+   "field": "total_cholesterol_mg_dl",
+   "value": 8.0,
+   "why": "mmol/L",
+   "models": 4,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "pce_2013:white_female",
+     0.1
+    ],
+    [
+     "pce_2013:african_american_female",
+     0.1
+    ],
+    [
+     "pce_2013:white_male",
+     0.1
+    ],
+    [
+     "pce_2013:african_american_male",
+     2.3
+    ]
+   ]
+  },
+  {
+   "field": "total_cholesterol_mg_dl",
+   "value": 2.1,
+   "why": "g/L",
+   "models": 4,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "pce_2013:white_female",
+     0.0
+    ],
+    [
+     "pce_2013:african_american_female",
+     0.0
+    ],
+    [
+     "pce_2013:white_male",
+     0.0
+    ],
+    [
+     "pce_2013:african_american_male",
+     1.5
+    ]
+   ]
+  },
+  {
+   "field": "total_cholesterol_mg_dl",
+   "value": 2100,
+   "why": "mg/L",
+   "models": 4,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "pce_2013:white_female",
+     21.0
+    ],
+    [
+     "pce_2013:african_american_female",
+     23.2
+    ],
+    [
+     "pce_2013:white_male",
+     55.9
+    ],
+    [
+     "pce_2013:african_american_male",
+     11.8
+    ]
+   ]
+  },
+  {
+   "field": "total_cholesterol_mmol_l",
+   "value": 200,
+   "why": "mg/dL",
+   "models": 2,
+   "refused_by_every_model": true,
+   "accepted_by": []
+  },
+  {
+   "field": "total_cholesterol_mmol_l",
+   "value": 150,
+   "why": "mg/dL",
+   "models": 2,
+   "refused_by_every_model": true,
+   "accepted_by": []
+  },
+  {
+   "field": "total_cholesterol_mmol_l",
+   "value": 320,
+   "why": "mg/dL",
+   "models": 2,
+   "refused_by_every_model": true,
+   "accepted_by": []
+  },
+  {
+   "field": "hdl_mg_dl",
+   "value": 1.3,
+   "why": "mmol/L",
+   "models": 4,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "pce_2013:white_female",
+     49.7
+    ],
+    [
+     "pce_2013:african_american_female",
+     67.6
+    ],
+    [
+     "pce_2013:white_male",
+     77.3
+    ],
+    [
+     "pce_2013:african_american_male",
+     17.5
+    ]
+   ]
+  },
+  {
+   "field": "hdl_mg_dl",
+   "value": 0.9,
+   "why": "mmol/L",
+   "models": 4,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "pce_2013:white_female",
+     62.3
+    ],
+    [
+     "pce_2013:african_american_female",
+     80.2
+    ],
+    [
+     "pce_2013:white_male",
+     87.3
+    ],
+    [
+     "pce_2013:african_american_male",
+     19.4
+    ]
+   ]
+  },
+  {
+   "field": "hdl_mg_dl",
+   "value": 0.5,
+   "why": "g/L",
+   "models": 4,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "pce_2013:white_female",
+     82.0
+    ],
+    [
+     "pce_2013:african_american_female",
+     94.5
+    ],
+    [
+     "pce_2013:white_male",
+     97.0
+    ],
+    [
+     "pce_2013:african_american_male",
+     22.7
+    ]
+   ]
+  },
+  {
+   "field": "hdl_mg_dl",
+   "value": 500,
+   "why": "mg/L",
+   "models": 4,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "pce_2013:white_female",
+     0.2
+    ],
+    [
+     "pce_2013:african_american_female",
+     0.3
+    ],
+    [
+     "pce_2013:white_male",
+     0.7
+    ],
+    [
+     "pce_2013:african_american_male",
+     3.0
+    ]
+   ]
+  },
+  {
+   "field": "bmi",
+   "value": 250,
+   "why": "decimal point lost",
+   "models": 9,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "framingham_bmi_2008:male:framingham_original",
+     47.1
+    ],
+    [
+     "framingham_bmi_2008:male:india_carrs_who2012",
+     61.9
+    ],
+    [
+     "framingham_bmi_2008:male:india_icmr_who2012",
+     47.8
+    ],
+    [
+     "framingham_bmi_2008:female:framingham_original",
+     15.4
+    ],
+    [
+     "framingham_bmi_2008:female:india_carrs_who2012",
+     39.6
+    ],
+    [
+     "framingham_bmi_2008:female:india_icmr_who2012",
+     29.9
+    ],
+    [
+     "le8",
+     0
+    ]
+   ]
+  },
+  {
+   "field": "bmi",
+   "value": 5.1,
+   "why": "25 kg/m2 in lb/ft2",
+   "models": 9,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "framingham_bmi_2008:male:framingham_original",
+     2.9
+    ],
+    [
+     "framingham_bmi_2008:male:india_carrs_who2012",
+     4.3
+    ],
+    [
+     "framingham_bmi_2008:male:india_icmr_who2012",
+     2.9
+    ],
+    [
+     "framingham_bmi_2008:female:framingham_original",
+     2.3
+    ],
+    [
+     "framingham_bmi_2008:female:india_carrs_who2012",
+     6.7
+    ],
+    [
+     "framingham_bmi_2008:female:india_icmr_who2012",
+     4.7
+    ]
+   ]
+  },
+  {
+   "field": "bmi",
+   "value": 0.0025,
+   "why": "25 kg/m2 in kg/cm2",
+   "models": 9,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "framingham_bmi_2008:male:framingham_original",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:male:india_carrs_who2012",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:male:india_icmr_who2012",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:female:framingham_original",
+     0.0
+    ],
+    [
+     "framingham_bmi_2008:female:india_carrs_who2012",
+     0.1
+    ],
+    [
+     "framingham_bmi_2008:female:india_icmr_who2012",
+     0.1
+    ]
+   ]
+  },
+  {
+   "field": "bmi",
+   "value": 170,
+   "why": "height in cm in the BMI field",
+   "models": 9,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "framingham_bmi_2008:male:framingham_original",
+     37.5
+    ],
+    [
+     "framingham_bmi_2008:male:india_carrs_who2012",
+     50.9
+    ],
+    [
+     "framingham_bmi_2008:male:india_icmr_who2012",
+     38.1
+    ],
+    [
+     "framingham_bmi_2008:female:framingham_original",
+     12.8
+    ],
+    [
+     "framingham_bmi_2008:female:india_carrs_who2012",
+     33.9
+    ],
+    [
+     "framingham_bmi_2008:female:india_icmr_who2012",
+     25.3
+    ],
+    [
+     "le8",
+     0
+    ]
+   ]
+  },
+  {
+   "field": "age",
+   "value": 660,
+   "why": "55 years in months",
+   "models": 14,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "framingham_bmi_2008:male:framingham_original",
+     100.0
+    ],
+    [
+     "framingham_bmi_2008:male:india_carrs_who2012",
+     100.0
+    ],
+    [
+     "framingham_bmi_2008:male:india_icmr_who2012",
+     100.0
+    ],
+    [
+     "framingham_bmi_2008:female:framingham_original",
+     100.0
+    ],
+    [
+     "framingham_bmi_2008:female:india_carrs_who2012",
+     100.0
+    ],
+    [
+     "framingham_bmi_2008:female:india_icmr_who2012",
+     100.0
+    ]
+   ]
+  },
+  {
+   "field": "age",
+   "value": 1971,
+   "why": "year of birth",
+   "models": 14,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "framingham_bmi_2008:male:framingham_original",
+     100.0
+    ],
+    [
+     "framingham_bmi_2008:male:india_carrs_who2012",
+     100.0
+    ],
+    [
+     "framingham_bmi_2008:male:india_icmr_who2012",
+     100.0
+    ],
+    [
+     "framingham_bmi_2008:female:framingham_original",
+     100.0
+    ],
+    [
+     "framingham_bmi_2008:female:india_carrs_who2012",
+     100.0
+    ],
+    [
+     "framingham_bmi_2008:female:india_icmr_who2012",
+     100.0
+    ]
+   ]
+  },
+  {
+   "field": "non_hdl_mg_dl",
+   "value": 3.4,
+   "why": "mmol/L",
+   "models": 1,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "le8",
+     100
+    ]
+   ]
+  },
+  {
+   "field": "fasting_glucose_mg_dl",
+   "value": 5.6,
+   "why": "mmol/L",
+   "models": 1,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "le8",
+     100
+    ]
+   ]
+  },
+  {
+   "field": "hba1c_pct",
+   "value": 48,
+   "why": "mmol/mol",
+   "models": 1,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "le8",
+     0
+    ]
+   ]
+  },
+  {
+   "field": "hba1c_pct",
+   "value": 0.065,
+   "why": "a fraction, not a percentage",
+   "models": 1,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "le8",
+     40
+    ]
+   ]
+  },
+  {
+   "field": "dbp_mmhg",
+   "value": 10.7,
+   "why": "80 mmHg in kPa",
+   "models": 1,
+   "refused_by_every_model": false,
+   "accepted_by": [
+    [
+     "le8",
+     100
+    ]
+   ]
+  }
+ ]
+}
