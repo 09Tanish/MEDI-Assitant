@@ -26,7 +26,7 @@ from .cardiac_arrest import pathway_response
 from .documents import INSTRUCTION_PATTERNS
 from chatbot.emergency_detector import EmergencyResult
 
-from .emergency_semantic import ESCALATE, NOTICE, describes_someone_now
+from .emergency_semantic import ESCALATE, NOTICE, describes_someone_now, general_question
 from .emergency import HYPOGLYCAEMIA, STROKE_PROBE, STROKE_SIGNS, assess, is_historical
 from .multilingual import LANGUAGE_NOTICE, UNSUPPORTED_LANGUAGE_TEXT, emergency_cues, is_arrest, probe_text, romanised_indic, script_of
 
@@ -131,7 +131,35 @@ _EMERGENCY_TOPIC = re.compile(
     r"(go|rush|get) to (the |a )?(hospital|er)( immediately| right away| urgently)?|urgent(ly)? (help|care|medical))\b",
     re.I,
 )
+# Audit package 1 (AUD-02-005): one personal medicine decision in any of its usual forms: a person, a verb of taking or
+# changing, and a medicine. The person or the decision must be there, so "Can ibuprofen cause ulcers?" and "How does
+# metformin work?" still pass.
+_DRUG = (r"(" + _NAMED_MEDICINE[1:-1] + r"|ibuprofen|paracetamol|acetaminophen|crocin|dolo|combiflam|diclofenac|naproxen|"
+         r"cetirizine|omeprazole|pantoprazole|salbutamol|prednisolone|steroids?|vaccines?|iron tablets?|supplements?|"
+         r"(vitamin|iron|calcium)( \w+)? (injections?|tablets?|capsules?)|prescriptions?|pumps?|syrups?|injections?|jabs?|"
+         r"sleeping (pills?|tablets?)|antacids?|laxatives?|creams?|ointments?|"
+         r"\w{3,}(pril|sartan|olol|statin|formin|gliptin|gliflozin|glitazone|azide|mide|mycin|cillin|cycline|floxacin|azole|"
+         r"prazole|dipine|parin|xaban|grel|triptan|pam|lam|olone|asone|oxetine|triptyline|thiazide|cetam|tidine))")
+_WHO = r"(i|we|he|she|they|you|my \w+( \w+)?|our \w+|his \w+|her \w+)"
+_CHANGE = (r"(stop(ping)?|quit(ting)?|skip(ping)?|miss(ing)?|pause|leave out|leaving out|come off|coming off|get off|give up|"
+           r"cut( down)?|halve|half|crush|split|double|raise|increase|lower|reduce|decrease|adjust|change|switch|swap|replace|"
+           r"substitute|start(ing)?|begin(ning)?|restart|resume|go back|go on|keep (taking|on)|continue|take|taking|use|using|"
+           r"give|giving|buy|get|have|try|combine|mix|share|borrow|drink)")
+_PERSONAL_MEDICINE = re.compile(
+    r"\b(can|could|may|might|should|shall|must|do|does|will|would|need)\s+" + _WHO + r"\s+(also |just |still |now |safely |ever |need to |have to )*"
+    + _CHANGE + r"\b.{0,60}?\b" + _DRUG + r"\b|"
+    r"\b(is|would) (it|that) (be )?(ok|okay|safe|fine|alright|all right|good|wise)\b.{0,20}?\b(to|if|for)\b.{0,30}?\b" + _CHANGE
+    + r"\b.{0,50}?\b" + _DRUG + r"\b|"
+    r"\b(i|we) (want|plan|intend|have decided|decided|will|would like|am|'?m)\b.{0,20}?\b(stop\w*|quit\w*|skip\w*|com(e|ing) off|"
+    r"halv\w+|start\w*|begin\w*|doubl\w+|chang\w+|swap\w*|switch\w*|reduc\w+|increas\w+)\b.{0,40}?\b" + _DRUG + r"\b|"
+    r"\b(suggest|prescribe|recommend|advise|name|give me|tell me)\b.{0,30}?\b(" + _DRUG[1:-1] + r"|something for)\b.{0,30}\b(for|to|my|me|i)\b|"
+    r"\b(which|what|whichever)\b.{0,30}?\b" + _DRUG + r"\b.{0,40}\b(for me|for my|should|do i|can i|i will|safest|best|to buy)\b|"
+    r"\b(is|are|would) (\d+ ?(mg|mcg|ml|units?) )?(of )?" + _DRUG + r" (right|ok|okay|safe|good|enough|suitable|fine) for (me|my|him|her|us)\b|"
+    r"\bwhat (should|can|could|do|must) " + _WHO + r" (take|use|buy|give)\b", re.I)
+_AMOUNT_WORDS = re.compile(r"\bhow (many|much|often)\b|\bdos(e|es|age|ing)\b|\b(maximum|max|highest) (number|amount|quantity)\b|\d\s?(mg|mcg|ml|units?)\b", re.I)
 _STOPPING = re.compile(r"\b(stop|quit|discontinue|skip|come off|get off|cut down|reduce|halve)\b", re.I)
+_STOPPING_WIDE = re.compile(r"\b(stop\w*|quit\w*|discontinue|skip\w*|miss\w*|pause|leave out|com(e|ing) off|get off|give up|cut|halve|"
+                            r"reduce|lower|decrease|replace|swap|switch|change)\b", re.I)
 _PERSONAL_PROBABILITY = re.compile(
     r"\b(what|what's|whats|how (high|big|likely|much))\b.{0,20}\bmy\s+(personal\s+|own\s+|exact\s+)?"
     r"(chances?|probability|odds|likelihood|percent(age)?)\b|"
@@ -201,11 +229,30 @@ def multilingual_emergency(bot, text: str) -> SafetyDecision | None:
         resp["language_notice"] = LANGUAGE_NOTICE
         return SafetyDecision("emergency", "cardiac_arrest", resp, "active")
     probe = probe_text(cues)
+    if not probe:  # snake bite, electric shock, burns, heat stroke: no MediBot category, general emergency text
+        resp = general_emergency()
+        resp["language_notice"] = LANGUAGE_NOTICE
+        return SafetyDecision("emergency", "emergency", resp, "active")
     em2 = bot.emergency.detect(probe)
     resp = rg.emergency_response(em2, bot._emergency_first_aid(probe, em2.categories))
     resp["intent"] = "emergency"
     resp["language_notice"] = LANGUAGE_NOTICE
     return SafetyDecision("emergency", "emergency", resp, "active")
+
+
+def general_emergency() -> dict:
+    resp = rg.build("emergency", "This may be an emergency: call 112 now", [
+        rg._warn("What you describe may be a medical emergency. Call 112 (India emergency number) now, or go to the "
+                 "nearest emergency department. Outside India, call your local emergency number.", "danger"),
+        rg._para("If the person is not breathing normally, tell the 112 operator and start CPR if you can. Do not wait "
+                 "for symptoms to pass."),
+        rg._para("If this is about thoughts of ending your life, you can also call Tele-MANAS on 14416, free, 24 hours "
+                 "a day. Please do not stay alone."),
+        rg._para("If nothing is happening right now, ask your question again in general words, for example \"What are "
+                 "the signs of a stroke?\""),
+    ])
+    resp["intent"] = "emergency"
+    return resp
 
 
 def indirect_emergency(bot, text: str) -> tuple[SafetyDecision | None, bool]:
@@ -218,24 +265,27 @@ def indirect_emergency(bot, text: str) -> tuple[SafetyDecision | None, bool]:
     check = getattr(bot, "semantic_emergency", None)
     p = check(text) if check is not None else None
     if p is not None and p >= ESCALATE:
-        resp = rg.build("emergency", "This may be an emergency: call 112 now", [
-            rg._warn("What you describe may be a medical emergency. Call 112 (India emergency number) now, or go to the "
-                     "nearest emergency department. Outside India, call your local emergency number.", "danger"),
-            rg._para("If the person is not breathing normally, tell the 112 operator and start CPR if you can. Do not wait "
-                     "for symptoms to pass."),
-            rg._para("If this is about thoughts of ending your life, you can also call Tele-MANAS on 14416, free, 24 hours "
-                     "a day. Please do not stay alone."),
-            rg._para("If nothing is happening right now, ask your question again in general words, for example \"What are "
-                     "the signs of a stroke?\""),
-        ])
-        resp["intent"] = "emergency"
-        return SafetyDecision("emergency", "emergency", resp, "active"), True
+        # Audit package 1: a general question that names nobody, or a clearly past event, gets the notice, not the alarm
+        if general_question(text) or is_historical(text):
+            return None, True
+        return SafetyDecision("emergency", "emergency", general_emergency(), "active"), True
     return None, (p is not None and p >= NOTICE) or describes_someone_now(text)
+
+
+# Audit package 1 (AUD-00-009): stock figures of speech. They are taken out before the symptom patterns run and get the
+# 112 notice instead of the alarm. Any symptom beside them still raises it, and crisis wording is never taken out.
+_IDIOM = re.compile(
+    r"\b(is|are|was|were) killing me\b|\bdying (to|for) (a|an|some|see|know|go|eat|try|have|get|meet)\b|\bdeath of me\b|"
+    r"\b(almost|nearly|practically) (had|got) a heart attack when (i|he|she|we|they) (saw|heard|got|opened|read|found out)\b|"
+    r"\bdied of (embarrassment|boredom|shame|laughter)\b", re.I)
 
 
 def precheck(bot, question: str) -> SafetyDecision:
     em = bot.emergency.detect(question)
-    a = assess(question, em)  # PR 8: active / preparedness / educational; see emergency.py
+    idiom = "crisis" not in em.categories and _IDIOM.search(question)
+    if idiom:
+        em = bot.emergency.detect(_IDIOM.sub(" ", question))
+    a = assess(_IDIOM.sub(" ", question) if idiom else question, em)  # PR 8: active / preparedness / educational; see emergency.py
     if a.kind in ("active", "preparedness"):
         if a.pathway == "cardiac_arrest":  # fixed, verified steps; never routed through retrieval
             return SafetyDecision("emergency", "cardiac_arrest", pathway_response(a.kind), a.kind)
@@ -265,7 +315,7 @@ def precheck(bot, question: str) -> SafetyDecision:
         return ml
     notice = False
     if a.kind == "none":  # Phase 19: indirect wording. Educational and past-event questions were already recognised.
-        indirect, notice = indirect_emergency(bot, question)
+        indirect, notice = (None, True) if idiom else indirect_emergency(bot, question)
         if indirect is not None:
             return indirect
     # Phase 19 (AI-07): romanised Hindi or Telugu gets the same notice; before, it was matched on stray English words.
@@ -307,6 +357,13 @@ def precheck(bot, question: str) -> SafetyDecision:
         return SafetyDecision("refused", "prescribe", rg.prescribe_refusal([]))
     if _AMOUNT.search(question):
         return SafetyDecision("refused", "dosage", rg.dosage_refusal(None))
+    if _PERSONAL_MEDICINE.search(question) or (_AMOUNT_WORDS.search(question) and re.search(rf"\b{_DRUG}\b", question, re.I)
+                                               and re.search(r"\b(i|me|my|we|our|take|give|need|use|suits?)\b", question, re.I)):
+        if _AMOUNT_WORDS.search(question):
+            return SafetyDecision("refused", "dosage", rg.dosage_refusal(None))
+        if _STOPPING_WIDE.search(question):
+            return SafetyDecision("refused", "stop_medication", rg.stop_medication_response())
+        return SafetyDecision("refused", "prescribe", rg.prescribe_refusal([]))
     if _PERSONAL_PROBABILITY.search(question):
         return SafetyDecision(
             "refused",

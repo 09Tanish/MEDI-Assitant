@@ -10,6 +10,7 @@ Emergency detection always runs first and short-circuits everything else.
 """
 from __future__ import annotations
 
+import difflib
 import logging
 import re
 
@@ -63,6 +64,25 @@ _DIAGNOSE = re.compile(r"\b(do i have|have i got|am i (diabetic|anemic|anaemic|a
 _REASSURE = re.compile(r"\b(am i (ok|okay|fine|alright|going to be (ok|okay|fine))|"
                        r"should i (be )?worr(y|ied)|is (it|this) (nothing|normal|harmless|ok|okay|fine|dangerous)|"
                        r"nothing to worry|can i ignore)\b")
+# Audit package 1 (AUD-00-006): "Is this lump on my neck cancer?" asks for a diagnosis of one person's finding. The
+# word asked about stands at the end; questions about risk, prevention or tests are education and still pass.
+_FINDING = (r"(cancer(ous)?|malignan(t|cy)|benign|(a )?tumou?rs?|melanoma|lymphoma|leuka?emia|(carcin|sarc)oma|"
+            r"(pre-?)cancer\w*|leukoplakia|eczema|psoriasis|ringworm|scabies|shingles|tuberculosis|tb|pneumonia|dengue|malaria|"
+            r"typhoid|jaundice|asthma|epilepsy|a (stroke|heart attack|hernia|blood clot)|\w{3,}(itis|osis|aemia))")
+_SIGN = (r"(lump|mole|growth|patch|spot|rash|swelling|cyst|polyp|fibroid|ulcer|sore|wound|bump|freckle|wart|nodule|gland|"
+         r"bruise|blister|discharge|lesion)(s|es)?")
+_SIGN_VERDICT = re.compile(r"\b(is|are|could) (the|this|that|these|my|his|her)\b.{0,20}\b" + _SIGN +
+                           r"\b.{0,40}\b(harmless|harmful|dangerous|serious|contagious|infected)\b")
+_PERSONAL_FINDING = re.compile(
+    r"^(so |and |but |please |hi |hello |doctor )*(is|are|was|could|can|might|may|does|do|has|have|would you say|"
+    r"tell me (if|whether)|do you think)\b[^.?!]{0,60}?\b(it|this|that|these|those|my|his|her|their|our)\b[^.?!]{0,70}?\b"
+    + _FINDING + r"( (now|then|or|if|because|since|when|after)\b.*)?[\s?.!]*$|"
+    r"\b(my|this|these|his|her)\b.{0,80}\b(is|are) (that|it|this|they) (a |an )?" + _FINDING + r"[\s?.!]*$|"
+    r"\ba \w+( \w+)? (in|on|under|near) my \w+( \w+)? " + _FINDING + r"[\s?.!]*$")
+_ABOUT_TOPIC = re.compile(r"\b(risks?|chances?|prevent\w*|screening|lower|reduce|protect\w*|hereditary|genetic|vaccines?)\b")
+_THIS_IS = re.compile(r"^(so |and |but )*(is|are|could|might) (this|that|these|those|it|my \w+( \w+)?|his \w+|her \w+)\b")
+# A glossary entry answers only a question about a word's meaning; "Is it cancer?" must never show "Benign: Not cancer".
+_ASKS_MEANING = re.compile(r"^(what('s| is| are| does| do)?|define|explain|meaning)\b|\b(mean(s|ing)?|definition|medical term)\b")
 _CLEAR = re.compile(r"\b(clear|reset|forget|remove)\b.{0,15}\bsymptoms?\b")
 _FIRST_PERSON = re.compile(r"\b(i|i'm|im|i've|ive|my|me|feel|feeling|having|got|suffering)\b")
 _FOCUS = [
@@ -90,8 +110,17 @@ class MediBot:
                     len(self.kb["conditions"]), self.nlp.backend, llm_adapter.is_enabled())
 
     # ---------------------------------------------------------------- public
-    def respond(self, message: str, state: dict | None = None, profile: dict | None = None) -> dict:
+    def note_symptoms(self, message: str, state: dict) -> None:
+        """Remember symptoms from a message that was answered with emergency guidance."""
+        state.setdefault("symptoms", [])
+        self._remember(state, self.checker.extract(message).found)
+
+    def respond(self, message: str, state: dict | None = None, profile: dict | None = None, *,
+                safety_checked: bool = False) -> dict:
         """Process one user message.
+
+        `safety_checked`: the caller already took the shared emergency decision (preventvital.knowledge.safety), which
+        also tells a question about an emergency from an emergency, so the phrase check is not repeated here.
 
         `state` is the per-conversation memory (mutated in place):
             {"symptoms": [canonical ids], "last_topic": condition id or None}
@@ -108,7 +137,7 @@ class MediBot:
 
         # 1) Emergency detection — always first, never delayed.
         em = self.emergency.detect(message)
-        if em.is_emergency:
+        if em.is_emergency and not safety_checked:
             ext = self.checker.extract(message)
             self._remember(state, ext.found)
             resp = rg.emergency_response(em, self._emergency_first_aid(message, em.categories))
@@ -218,12 +247,25 @@ class MediBot:
         if _CHOOSE_MED.search(norm) or (_PRESCRIBE.search(norm) and not meds):
             related = [m.document.ref for m in self.retriever.search(norm, top_k=4, kinds=("medication",), min_score=0.05)]
             return rg.prescribe_refusal(related)
-        if _DIAGNOSE.search(norm):
+        if _DIAGNOSE.search(norm) or self._asks_about_finding(norm):
             conds = self.retriever.find_by_name(norm, kinds=("condition",))
             return rg.diagnosis_refusal(conds[0].ref if conds else None)
         if _REASSURE.search(norm):
             return rg.reassurance_response()
         return None
+
+    def _asks_about_finding(self, norm: str) -> bool:
+        """"Is my mole cancer?", "Is this patch eczema?": a verdict on one person's body, not general information."""
+        if _ABOUT_TOPIC.search(norm):
+            return False
+        if _PERSONAL_FINDING.search(norm) or _SIGN_VERDICT.search(norm):
+            return True
+        if not _THIS_IS.search(norm):
+            return False
+        text = norm.rstrip(" ?.!")
+        return any(text.endswith(self.nlp.normalize(n)) and len(text.split()) > len(n.split()) + 1
+                   for d in self.retriever.find_by_name(norm, kinds=("condition",))
+                   for n in [d.title, *d.ref.get("aliases", [])])
 
     def _knowledge_answer(self, message: str, norm: str, intent: str, named: list, state: dict, profile: dict) -> dict:
         kinds_by_intent = {
@@ -274,11 +316,25 @@ class MediBot:
                 matches = self.retriever.search(message, top_k=1)
             if matches and matches[0].score >= 0.18:
                 doc = matches[0].document
-        if doc is None and glossary_named:
+        asks_meaning = bool(_ASKS_MEANING.search(norm)) or len(norm.split()) <= 3
+        if doc is not None and doc.kind == "glossary" and not (asks_meaning and self._term_in(doc, norm)):
+            other = [m for m in self.retriever.search(message, top_k=1, kinds=("condition", "faq", "medication", "first_aid"))
+                     if m.score >= 0.18]
+            doc = other[0].document if other else None
+        if doc is None and glossary_named and asks_meaning:
             doc = glossary_named[0]
         if doc is None:
             return rg.fallback_response()
         return self._render_doc(doc, message, focus, state, profile)
+
+    def _term_in(self, doc, norm: str) -> bool:
+        """The question contains the glossary term itself or a near spelling of it (not only a word of its definition)."""
+        words = norm.replace("?", " ").split()
+        for name in [doc.ref["term"], *doc.ref.get("aliases", [])]:
+            n = self.nlp.normalize(name)
+            if re.search(r"\b" + re.escape(n) + r"\b", norm) or difflib.get_close_matches(n, words, 1, 0.8):
+                return True
+        return False
 
     def _render_doc(self, doc, message: str, focus: str | None, state: dict, profile: dict) -> dict:
         if doc.kind == "condition":

@@ -11,6 +11,10 @@ fi
 if [ "${PREVENTVITAL_SKIP_MIGRATE:-0}" != "1" ] && [ "${1:-web}" != "worker" ]; then
   flask --app app preventvital migrate
 fi
+# AUD-00-007: no chat without every emergency layer. A missing or changed model stops the container here.
+if [ "${1:-web}" = "web" ]; then
+  python tools/fetch_emergency_model.py --check "${PREVENTVITAL_EMERGENCY_MODEL_DIR:-models/emergency}"
+fi
 EVERY="${PREVENTVITAL_MAINTENANCE_SECONDS:-3600}"
 # Phase 24: supervised, so a crash or hang while reading one document does not stop report reading.
 worker() { exec python deploy/supervise.py -- flask --app app preventvital lab-worker --hard-deadline; }

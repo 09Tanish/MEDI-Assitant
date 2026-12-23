@@ -31,6 +31,11 @@ SUGGESTIONS = ["Check my symptoms", "What is hypertension?", "First aid for burn
                "Side effects of ibuprofen", "How much sleep do adults need?"]
 
 
+# Audit package 1 (AUD-00-008): a person who was not understood still sees where to get help.
+NOT_UNDERSTOOD_HELP = (f"In an emergency call {EMERGENCY_NUMBER_INDIA}. If you are thinking about suicide or hurting "
+                       "yourself, call Tele-MANAS 14416 (free, day and night) or 112 now.")
+
+
 def _para(text: str) -> dict:
     return {"kind": "paragraph", "text": text}
 
@@ -345,6 +350,7 @@ def fallback_response() -> dict:
     return build("fallback", "", [
         _para("I'm not sure I understood that, or it may be outside what my offline knowledge base covers. "
               "Could you rephrase it? For personal medical concerns, please consult a healthcare professional."),
+        _warn(NOT_UNDERSTOOD_HELP, "caution"),
         _chips(SUGGESTIONS),
     ])
 

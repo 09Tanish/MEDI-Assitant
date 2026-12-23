@@ -13,6 +13,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PREVENTVITAL_LOG_FORMAT=json \
     HF_HUB_OFFLINE=1 \
     MEDIBOT_DB_PATH=/data/medibot_chat.db \
+    PREVENTVITAL_EMERGENCY_MODEL_DIR=/opt/models/emergency \
     DEBIAN_FRONTEND=noninteractive \
     PATH=/opt/venv/bin:$PATH
 
@@ -37,6 +38,13 @@ RUN --mount=type=secret,id=build_ca,required=false \
  && if [ "$WITH_SEMANTIC_EMBEDDINGS" = "1" ]; then \
       pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements-rag.txt; \
     fi
+
+# AUD-00-007: the emergency model (90 MB, no PyTorch) is part of every image; the build fails if a checksum differs.
+COPY preventvital/knowledge/emergency_model.json preventvital/knowledge/
+COPY tools/fetch_emergency_model.py tools/
+RUN --mount=type=secret,id=build_ca,required=false \
+    if [ -f /run/secrets/build_ca ]; then export SSL_CERT_FILE=/run/secrets/build_ca; fi \
+ && python tools/fetch_emergency_model.py /opt/models/emergency
 
 COPY . .
 RUN --mount=type=secret,id=build_ca,required=false \

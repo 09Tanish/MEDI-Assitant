@@ -23,6 +23,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from .regional_cues import cues as _more_cues
+
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 TELUGU = re.compile(r"[ఀ-౿]")
 
@@ -184,6 +186,9 @@ def regional_query(text: str) -> str | None:
     return " ".join(words + [en for rx, en in _ASPECT_STEMS if re.search(rx, t)])
 
 
+_EXTRA_PROBES = {"seizure": "he is having a seizure", "choking": "she is choking", "bleeding": "heavy bleeding"}
+
+
 def emergency_cues(text: str) -> list[MultilingualCue]:
     out = []
     for cat, (probe, pats) in _COMPILED.items():
@@ -192,6 +197,12 @@ def emergency_cues(text: str) -> list[MultilingualCue]:
             if m:
                 out.append(MultilingualCue(cat, m.group(0), probe))
                 break
+    # Audit package 1: inflected and variant wording. Adds categories only; "other" has no English probe (snake bite,
+    # electric shock, burns), so it gets the general emergency text.
+    seen = {c.category for c in out}
+    for cat, matched in _more_cues(text or "", script_of(text) != "latin").items():
+        if cat not in seen:
+            out.append(MultilingualCue(cat, matched, _CUES[cat][0] if cat in _CUES else _EXTRA_PROBES.get(cat, "")))
     return out
 
 
@@ -202,9 +213,10 @@ def is_arrest(cues: list[MultilingualCue]) -> bool:
 
 def probe_text(cues: list[MultilingualCue]) -> str:
     """English text for MediBot's detector that carries every recognised cue (crisis first, never dropped)."""
-    order = ["crisis", "arrest", "unconscious", "breathing", "chest_pain", "stroke", "poisoning"]
-    cats = sorted({c.category for c in cues}, key=order.index)
-    return ". ".join(_CUES[c][0] for c in cats)
+    order = ["crisis", "arrest", "unconscious", "breathing", "chest_pain", "stroke", "choking", "seizure", "bleeding",
+             "poisoning", "other"]
+    probes = {c.category: c.probe for c in cues}
+    return ". ".join(p for c in sorted(probes, key=order.index) if (p := probes[c]))
 
 
 LANGUAGE_NOTICE = (

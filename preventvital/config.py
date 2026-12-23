@@ -121,6 +121,11 @@ class BaseConfig:
     LAB_PREPROCESS_PHOTO = "photo_otsu"
     LAB_PROCESS_DEADLINE_SECONDS = 240          # whole-document wall-clock limit for one extraction
 
+    # AUD-00-007: local model of the semantic emergency layer (knowledge/emergency_semantic.py). auto | onnx | off.
+    # Production always uses onnx and is not ready without it.
+    EMERGENCY_MODEL = "auto"
+    EMERGENCY_MODEL_DIR: str | None = None      # None = models/emergency in the application folder
+
     # Medical knowledge retrieval (PR 3). Retrieval/engineering settings only, not clinical values.
     KNOWLEDGE_DIR: str | None = None            # Chroma persistent store; None = knowledge disabled
     KNOWLEDGE_VECTOR_STORE = "chroma-persistent"  # chroma-persistent | chroma-http
@@ -210,6 +215,7 @@ class TestingConfig(BaseConfig):
     ARGON2_TIME_COST = 1
     ARGON2_MEMORY_COST = 1024
     ARGON2_PARALLELISM = 1
+    EMERGENCY_MODEL = "off"              # tests that need the layer attach a model or a fake themselves
     # Deterministic, offline embeddings for the test suite (not semantic; see knowledge/embeddings.py).
     KNOWLEDGE_EMBEDDING_BACKEND = "hashing"
     KNOWLEDGE_ALLOW_UNREVIEWED = False   # tests opt in explicitly
@@ -218,6 +224,7 @@ class TestingConfig(BaseConfig):
 
 class ProductionConfig(BaseConfig):
     ENV_NAME = "production"
+    EMERGENCY_MODEL = "onnx"
     DB_STATEMENT_TIMEOUT_MS = 30_000
     LAB_WORKER_MEMORY_MB = 4096
     LAB_PROCESS_INLINE = False      # Phase 21B: uploads are queued; run `deploy/entrypoint.sh worker` (W22)
@@ -361,6 +368,8 @@ def _validate_lab_extraction(cfg: dict) -> None:
 
 def _knowledge_config(cfg: dict, db_path: str | None) -> None:
     env = os.environ.get
+    if env("PREVENTVITAL_EMERGENCY_MODEL_DIR"):
+        cfg["EMERGENCY_MODEL_DIR"] = env("PREVENTVITAL_EMERGENCY_MODEL_DIR")
     kdir = env("PREVENTVITAL_KNOWLEDGE_DIR")
     if kdir:
         cfg["KNOWLEDGE_DIR"] = kdir
@@ -412,6 +421,8 @@ def validate_config(cfg: dict) -> None:
     if cfg["DATABASE_URL"].startswith("sqlite") and not cfg["ALLOW_SQLITE"]:
         problems.append("DATABASE_URL must point to PostgreSQL in production "
                         "(set PREVENTVITAL_ALLOW_SQLITE=1 only for a single-machine trial)")
+    if cfg.get("EMERGENCY_MODEL", "onnx") != "onnx":
+        problems.append("EMERGENCY_MODEL must be onnx in production: the emergency layers may not be switched off")
     if cfg.get("KNOWLEDGE_LLM_PROVIDER") == "local":
         # PR 8B: measured on the frozen sets, small local models produced mostly unsupported drafts and at least one
         # wrong claim that passed lexical verification. Evaluation/development only until a model is reviewed.

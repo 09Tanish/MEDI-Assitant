@@ -201,6 +201,21 @@ _PHASE19_PATTERNS["poisoning"] = _PHASE19_PATTERNS["poisoning"] + [
 for _cat, _extra in _PHASE19_PATTERNS.items():
     RULES[_cat][2].extend(_extra)
 
+# Audit package 1 (AUD-00-008): statements of suicidal intent that named neither "suicide" nor "kill myself". Additive
+# only, wording only [CLINICAL review pending]. The normaliser has already turned "don't" into "do not".
+_SELF = r"(myself|himself|herself|themselves)"
+RULES["crisis"][2].extend([
+    r"(kill|killing|hang|hanging|drown|poison|shoot|burn|cut|cutting|hurt|hurting|harm|harming|starve) " + _SELF,
+    r"(want|wanted|wants|wish|going|plan|planning|decided|ready|rather|like|love) (to |i could |i would )?(just )?"
+    r"(die|be dead|not exist|stop existing|disappear (for good|forever|for ever)|end (it|things|everything)\b)",
+    r"(wish|wished) (i|he|she) (was|were|had been) (dead|never born)", r"(end|ending|take|taking|took|takes) (my|his|her|their) (own )?life",
+    r"(better off|happier) (without (me|him|her)|if (i|he|she) (was|were|am|is) (dead|gone|not (here|around)))",
+    r"(not|never) (want to |wake |to )?wake up (again|tomorrow|any ?more|ever)", r"(sleep|asleep).{0,20}(never|not) wake",
+    r"(life|living) (is |was )?(not|no longer|never) worth", r"(no|any|a) (reason|point|sense) (to|in|of) (live|living|stay(ing)? alive|go(ing)? on|carry(ing)? on)",
+    r"(tired|sick|done|fed up) (of|with) (being alive|living|life)\b", r"end (it|everything|things)( all)? (tonight|today|now|this week|soon|for good)",
+    r"(suicide|goodbye|farewell) (note|letter|message)", r"do not want to (exist|be here any ?more|be around any ?more)", r"(cannot|can not|do not want to) (go on|carry on|live|continue) (like this|living|any ?more|any longer)",
+    r"jump(ing)? (off|from|in front|into the (river|sea|well))|(on|at) (the |a )?(roof|bridge|ledge|railway (line|track)s?).{0,40}jump"])
+
 # Severe low blood sugar (Phase 9B): MediBot had no pattern for it; the PreventVital knowledge path did. Wording
 # only, escalation only: no first-aid steps, because none have been verified for this pathway [CLINICAL].
 RULES["hypoglycaemia"] = (

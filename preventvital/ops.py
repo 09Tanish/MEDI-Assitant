@@ -89,9 +89,20 @@ def _keys_check(ext) -> dict:
     return {"status": "ok"}
 
 
+def _emergency_check(app: Flask) -> dict:
+    """AUD-00-007: production may not serve chats without every emergency layer."""
+    layer = getattr(app.extensions.get("medibot"), "semantic_emergency", None)
+    if layer is not None and layer.ready():
+        return {"status": "ok"}
+    if app.extensions["preventvital"].cfg["ENV_NAME"] == "production":
+        return {"status": "error", "code": "emergency_model_unavailable"}
+    return {"status": "disabled", "detail": "phrase patterns only: the emergency model is not installed"}
+
+
 def readiness(app: Flask) -> tuple[bool, dict]:
     ext = app.extensions["preventvital"]
-    checks = {"database": _database_check(ext), "encryption": _keys_check(ext), "report_storage": _storage_check(ext)}
+    checks = {"emergency_recognition": _emergency_check(app),
+              "database": _database_check(ext), "encryption": _keys_check(ext), "report_storage": _storage_check(ext)}
     ready = all(c["status"] in ("ok", "disabled") for c in checks.values())
     return ready, {"status": "ready" if ready else "not_ready", "environment": ext.cfg["ENV_NAME"],
                    "version": VERSION, "release": RELEASE, "checks": checks}

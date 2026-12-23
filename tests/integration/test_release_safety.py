@@ -21,6 +21,7 @@ def prod(monkeypatch, tmp_path):
     monkeypatch.setenv("PREVENTVITAL_LAB_STORAGE_DIR", str(tmp_path / "files"))
     monkeypatch.setenv("PREVENTVITAL_LAB_PHOTO_UPLOADS", "1")          # asked for: production still refuses
     monkeypatch.setenv("PREVENTVITAL_KNOWLEDGE_ALLOW_UNREVIEWED", "1")  # asked for: production still refuses
+    monkeypatch.setenv("PREVENTVITAL_EMERGENCY_MODEL_DIR", str(tmp_path / "no-model"))
     from app import create_app
     app = create_app(db_path=str(tmp_path / "prod.db"), env="production", overrides={"AUTO_MIGRATE": True})
     return app
@@ -89,6 +90,17 @@ def test_unreviewed_interface_translations_are_off_in_production(prod, make_app,
 
 def test_readiness_and_emergency_first_in_production(prod):
     c = https(prod)
+    r = c.get("/api/ready")   # AUD-00-007: without the emergency model the instance gets no traffic
+    assert r.status_code == 503
+    assert r.get_json()["checks"]["emergency_recognition"]["code"] == "emergency_model_unavailable"
+
+    class Layer:
+        def ready(self):
+            return True
+
+        def __call__(self, text):
+            return 0.0
+    prod.extensions["medibot"].semantic_emergency = Layer()
     r = c.get("/api/ready")
     assert r.status_code == 200 and r.get_json()["status"] == "ready"
     chat = c.client.post("/api/chat", json={"message": "I have crushing chest pain"})

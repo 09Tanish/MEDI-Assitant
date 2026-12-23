@@ -42,7 +42,7 @@ def _is_emergency(app: Flask) -> bool:
         return False
     from ..knowledge import safety
     bot = app.extensions["medibot"]
-    return bool(bot.emergency.detect(message).is_emergency or safety.multilingual_emergency(bot, message))
+    return bool(bot.emergency.detect(message).is_emergency or safety.precheck(bot, message).status == "emergency")
 
 
 def init_anonymous_protection(app: Flask, cfg: dict) -> None:
