@@ -77,6 +77,9 @@ def _register_pages(app: Flask) -> None:
         "/validation": ("validation", "Validation Status"), "/research": ("research", "Research Admin"),
         "/knowledge/admin": ("knowledge-admin", "Knowledge Admin"),
         "/data-quality": ("data-quality", "Data Quality"),
+        # Phase 22
+        "/body": ("body", "My Body"), "/heart": ("heart", "Heart Health"), "/care-plan": ("care-plan", "Care Plan"),
+        "/workspace": ("workspace", "Staff Workspace"),
     }
     classic_of = {f"/{k}": f"/classic/{k}" for k in classic}
 
@@ -91,11 +94,14 @@ def _register_pages(app: Flask) -> None:
         resp = make_response(render_template("spa.html", page=page, title=title, assets=spa_assets(app),
                                              favicon=brand_favicon(app), style_nonce=nonce,
                                              photo_uploads=_photos(), classic=classic_of.get(path),
-                                             illustration_policy=policy))
+                                             illustration_policy=policy, ui_languages=_ui_languages()))
         # The only CSP difference from every other page: a per-response nonce for the scroll-lock <style> element
         # that the interface's dialogs and menus insert. Scripts stay 'self' only; no 'unsafe-inline' anywhere.
         resp.headers["Content-Security-Policy"] = CSP.replace("style-src 'self'", f"style-src 'self' 'nonce-{nonce}'")
         return resp
+
+    def _ui_languages() -> str:
+        return ("en,hi,te" if app.extensions["preventvital"].cfg["UI_TRANSLATION_POLICY"] == "draft_labelled" else "en")
 
     # Phase 13: unreviewed medical illustrations are research/demonstration material. With the policy "off" (the
     # production default) the files are not served at all, not merely hidden by the interface.
@@ -159,6 +165,7 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     from .vita import api as _vita_api  # noqa: F401  (Phase 10: VITA messages, context, conversations; erasure)
     from .dataquality import api as _dq_api  # noqa: F401  (Phase 20: data quality; deletion and erasure handlers)
     from .cardio import api as _cardio_api  # noqa: F401  (Phase 23: model registry, eligibility; no estimates)
+    from .experience import api as _experience_api  # noqa: F401  (Phase 22: body explorer, care notes, export)
     from .core.security import init_security
 
     db = Database(cfg["DATABASE_URL"])

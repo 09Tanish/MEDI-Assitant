@@ -83,6 +83,15 @@ PURPOSES: dict[str, ConsentPurpose] = {p.key: p for p in (
         "this consent, all of them are deleted. Conversations are never added to the medical reference library. "
         "Without this consent VITA still answers, and nothing is saved.",
         requires=("health_data_storage",)),
+    # Phase 22. A separate purpose: the health_tracking notice does not mention appointments, so an earlier grant must
+    # not be stretched to cover them.
+    ConsentPurpose(
+        "care_planning", DRAFT, "Keep my appointments and reminders",
+        "PreventVital will store, encrypted, the appointments, reminders and questions for your doctor that you type "
+        "in, so you can see them in the app. They are shown only when you open PreventVital: no message, email or "
+        "alarm is sent, and nothing is shared with a clinic. PreventVital does not decide which check-ups you need. "
+        "You can change or delete any entry; if you withdraw this consent, all of them are deleted.",
+        requires=("health_data_storage",)),
     ConsentPurpose(
         "third_party_ai_processing", DRAFT, "Allow processing by an external AI provider",
         "Some AI features may send minimised, de-identified information to an external AI provider, which "

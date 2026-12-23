@@ -62,6 +62,7 @@ class BaseConfig:
         "incident_report": (20, 60 * 60),        # per user: safety incident reports (Phase 9B)
         "vita": (240, 60 * 60),                  # per user: VITA messages, context and conversations (Phase 10)
         "data_quality": (600, 60 * 60),          # per user: data-quality summary, review, amendments (Phase 20)
+        "report_export": (30, 60 * 60),          # per user: PDF export of a confirmed report (Phase 22)
     }
 
     # Account deletion grace period. 0 = erase immediately. [LEGAL] decision.
@@ -78,6 +79,9 @@ class BaseConfig:
     # Phase 13: unreviewed medical illustrations. "research_labelled" shows them with the "not clinically reviewed"
     # label (research / demonstration builds); "off" hides them. Production defaults to off.
     ILLUSTRATION_POLICY = "research_labelled"
+    # Phase 22: Hindi and Telugu interface text is a draft that no qualified translator has reviewed. "draft_labelled"
+    # offers it with a label; "off" (production) serves English only. Medical content is never translated here.
+    UI_TRANSLATION_POLICY = "draft_labelled"
     ACCESS_LOG = False   # Phase 13: one non-sensitive line per request (method, route pattern, status, duration)
     LAB_MAX_UPLOAD_BYTES = 20 * 1024 * 1024
     LAB_MAX_PDF_PAGES = 20
@@ -216,6 +220,7 @@ class ProductionConfig(BaseConfig):
     TRUSTED_PROXY_COUNT = 1         # Render / most PaaS terminate TLS at one proxy
     MAIL_TRANSPORT = "none"
     ILLUSTRATION_POLICY = "off"
+    UI_TRANSLATION_POLICY = "off"
     ACCESS_LOG = True
 
 
@@ -277,6 +282,10 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
         cfg["LAB_STORAGE_DIR"] = str(base / "lab_files")
     cfg["LAB_STORAGE_MIN_FREE_BYTES"] = _env_int("PREVENTVITAL_LAB_STORAGE_MIN_FREE_BYTES",
                                                  cfg["LAB_STORAGE_MIN_FREE_BYTES"])
+    if os.environ.get("PREVENTVITAL_UI_TRANSLATION_POLICY"):
+        cfg["UI_TRANSLATION_POLICY"] = os.environ["PREVENTVITAL_UI_TRANSLATION_POLICY"].strip()
+    if cfg["UI_TRANSLATION_POLICY"] not in ("off", "draft_labelled"):
+        raise ConfigError("PREVENTVITAL_UI_TRANSLATION_POLICY must be off or draft_labelled")
     if os.environ.get("PREVENTVITAL_ILLUSTRATION_POLICY"):
         cfg["ILLUSTRATION_POLICY"] = os.environ["PREVENTVITAL_ILLUSTRATION_POLICY"].strip()
     if cfg["ILLUSTRATION_POLICY"] not in ("off", "research_labelled"):
@@ -307,6 +316,7 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
     if cfg["ENV_NAME"] == "production":
         cfg["KNOWLEDGE_ALLOW_UNREVIEWED"] = False   # unreviewed content never reaches production answers
         cfg["KNOWLEDGE_REGIONAL_SOURCES"] = False   # reads the unreviewed term list (W05)
+        cfg["UI_TRANSLATION_POLICY"] = "off"        # unreviewed interface translations (W05)
         cfg["LAB_PHOTO_UPLOADS"] = False            # photo extraction is a documented release limitation
     _validate_lab_extraction(cfg)
     validate_config(cfg)

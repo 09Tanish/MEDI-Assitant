@@ -1,0 +1,332 @@
+{
+ "version": "body-systems-1.0.0",
+ "review": {
+  "status": "PENDING_REVIEW",
+  "note": "The grouping of conditions and tests under each body system is an engineering navigation aid and has not been reviewed by a clinician [CLINICAL]. Function text is quoted word for word from the stored source."
+ },
+ "systems": [
+  {
+   "id": "heart",
+   "name": "Heart and blood vessels",
+   "system": "Cardiovascular system",
+   "map_region": "heart",
+   "illustrations": [
+    "heart",
+    "heart-blood-flow",
+    "cardiovascular-system"
+   ],
+   "function": [
+    {
+     "doc_key": "nhlbi/heart",
+     "quote": "The heart is an organ about the size of your fist that pumps blood through your body."
+    },
+    {
+     "doc_key": "nhlbi/heart",
+     "quote": "Your blood carries the oxygen and nutrients that your organs need to work properly."
+    }
+   ],
+   "conditions": [
+    "coronary_artery_disease",
+    "heart_failure",
+    "arrhythmia",
+    "hypertension",
+    "dyslipidemia",
+    "peripheral_arterial_disease"
+   ],
+   "lab_tests": [
+    "cholesterol_total",
+    "ldl_cholesterol",
+    "hdl_cholesterol",
+    "triglycerides"
+   ],
+   "vital_kinds": [
+    "blood_pressure",
+    "heart_rate"
+   ],
+   "vita_questions": [
+    "What does the heart do?",
+    "What can I do to help prevent heart disease?",
+    "What is high blood pressure?"
+   ]
+  },
+  {
+   "id": "brain",
+   "name": "Brain and nerves",
+   "system": "Nervous system",
+   "map_region": "brain",
+   "illustrations": [
+    "brain-lobes",
+    "brain-structures"
+   ],
+   "function": [
+    {
+     "doc_key": "cdc/stroke-about",
+     "quote": "The brain controls our movements, stores our memories, and is the source of our thoughts, emotions, and language."
+    },
+    {
+     "doc_key": "cdc/stroke-about",
+     "quote": "The brain also controls many functions of the body, like breathing and digestion."
+    }
+   ],
+   "conditions": [
+    "stroke",
+    "dementia",
+    "epilepsy",
+    "migraine",
+    "parkinsons_disease",
+    "peripheral_neuropathy"
+   ],
+   "lab_tests": [],
+   "vital_kinds": [
+    "blood_pressure"
+   ],
+   "vita_questions": [
+    "What are the warning signs of a stroke?",
+    "What can I do to help prevent a stroke?"
+   ]
+  },
+  {
+   "id": "lungs",
+   "name": "Lungs and airways",
+   "system": "Respiratory system",
+   "map_region": "lungs",
+   "illustrations": [
+    "respiratory-system"
+   ],
+   "function": [
+    {
+     "doc_key": "medlineplus/test/arterial-blood-gas-abg-test",
+     "quote": "Your lungs are responsible for getting oxygen into your blood, CO2 out of it, and for helping to keep your pH balance normal."
+    },
+    {
+     "doc_key": "medlineplus/topic/copd",
+     "quote": "When you breathe in, the airways bring air to the air sacs."
+    }
+   ],
+   "conditions": [
+    "asthma",
+    "copd",
+    "tuberculosis",
+    "sleep_apnea",
+    "lung_cancer"
+   ],
+   "lab_tests": [],
+   "vital_kinds": [
+    "oxygen_saturation",
+    "respiratory_rate"
+   ],
+   "vita_questions": [
+    "What is asthma?",
+    "What is COPD?"
+   ]
+  },
+  {
+   "id": "liver",
+   "name": "Liver",
+   "system": "Digestive system",
+   "map_region": "liver",
+   "illustrations": [
+    "liver"
+   ],
+   "function": [
+    {
+     "doc_key": "medlineplus/topic/livercancer",
+     "quote": "Your liver is the largest organ inside your body. It helps your body digest food, store energy, and remove poisons."
+    },
+    {
+     "doc_key": "medlineplus/test/liver-function-tests",
+     "quote": "Bile is a digestive \"juice\" that your liver makes."
+    }
+   ],
+   "conditions": [
+    "fatty_liver_disease",
+    "cirrhosis",
+    "hepatitis_b_c",
+    "liver_disease"
+   ],
+   "lab_tests": [
+    "alt",
+    "ast"
+   ],
+   "vital_kinds": [],
+   "vita_questions": [
+    "What do liver function tests measure?",
+    "What is fatty liver disease?"
+   ]
+  },
+  {
+   "id": "kidneys",
+   "name": "Kidneys",
+   "system": "Urinary system",
+   "map_region": "kidneys",
+   "illustrations": [
+    "kidney",
+    "kidney-anatomy-nephron"
+   ],
+   "function": [
+    {
+     "doc_key": "niddk/kidney-disease/kidneys-how-they-work",
+     "quote": "Your kidneys remove wastes and extra fluid from your body."
+    },
+    {
+     "doc_key": "niddk/kidney-disease/kidneys-how-they-work",
+     "quote": "Healthy kidneys filter about a half cup of blood every minute, removing wastes and extra water to make urine."
+    }
+   ],
+   "conditions": [
+    "chronic_kidney_disease",
+    "kidney_stones",
+    "kidney_cancer"
+   ],
+   "lab_tests": [
+    "creatinine"
+   ],
+   "vital_kinds": [
+    "blood_pressure"
+   ],
+   "vita_questions": [
+    "What does a creatinine test measure?",
+    "What is chronic kidney disease?"
+   ]
+  },
+  {
+   "id": "pancreas",
+   "name": "Pancreas",
+   "system": "Endocrine and digestive systems",
+   "map_region": "pancreas",
+   "illustrations": [
+    "pancreas"
+   ],
+   "function": [
+    {
+     "doc_key": "medlineplus/topic/pancreaticcancer",
+     "quote": "The pancreas is a gland behind your stomach and in front of your spine. It produces the juices that help break down food and the hormones that help control blood sugar levels."
+    },
+    {
+     "doc_key": "medlineplus/test/c-peptide-test",
+     "quote": "Insulin is a hormone that your pancreas makes to help blood glucose (blood sugar) get into your cells, where it can be used for energy."
+    }
+   ],
+   "conditions": [
+    "type_2_diabetes",
+    "type_1_diabetes",
+    "prediabetes",
+    "pancreatitis"
+   ],
+   "lab_tests": [
+    "glucose_fasting",
+    "hba1c"
+   ],
+   "vital_kinds": [],
+   "vita_questions": [
+    "What does the HbA1c test measure?",
+    "What is type 2 diabetes?"
+   ]
+  },
+  {
+   "id": "digestive",
+   "name": "Stomach and bowel",
+   "system": "Digestive system",
+   "map_region": "digestive",
+   "illustrations": [
+    "digestive-system"
+   ],
+   "function": [
+    {
+     "doc_key": "nci/pdq-colorectal-patient-colon-treatment-pdq",
+     "quote": "The digestive system takes in nutrients (vitamins, minerals, carbohydrates, fats, proteins, and water) from foods and helps pass waste material out of the body."
+    },
+    {
+     "doc_key": "medlineplus/topic/stomachcancer",
+     "quote": "The stomach is an organ between the esophagus and the small intestine. It mixes food with stomach acid and helps digest protein."
+    }
+   ],
+   "conditions": [
+    "celiac_disease",
+    "colorectal_cancer",
+    "stomach_cancer"
+   ],
+   "lab_tests": [],
+   "vital_kinds": [],
+   "vita_questions": [
+    "What is celiac disease?",
+    "What screening is there for bowel cancer?"
+   ]
+  },
+  {
+   "id": "endocrine",
+   "name": "Thyroid and hormones",
+   "system": "Endocrine system",
+   "map_region": "endocrine",
+   "illustrations": [
+    "thyroid",
+    "endocrine-system-female",
+    "endocrine-system-male"
+   ],
+   "function": [
+    {
+     "doc_key": "medlineplus/topic/hormones",
+     "quote": "Hormones are your body's chemical messengers. They travel in your bloodstream to tissues or organs."
+    },
+    {
+     "doc_key": "medlineplus/topic/thyroiddiseases",
+     "quote": "Your thyroid is a small, butterfly-shaped gland in the front of your neck. It makes hormones that control the way the body uses energy."
+    }
+   ],
+   "conditions": [
+    "hypothyroidism",
+    "hyperthyroidism",
+    "adrenal_disorders",
+    "pituitary_disorders",
+    "pcos"
+   ],
+   "lab_tests": [
+    "tsh"
+   ],
+   "vital_kinds": [],
+   "vita_questions": [
+    "What does a TSH test measure?",
+    "What is hypothyroidism?"
+   ]
+  },
+  {
+   "id": "musculoskeletal",
+   "name": "Bones, joints and muscles",
+   "system": "Musculoskeletal system",
+   "map_region": "musculoskeletal",
+   "illustrations": [
+    "bone",
+    "knee-anatomy"
+   ],
+   "function": [
+    {
+     "doc_key": "medlineplus/topic/arthritis",
+     "quote": "Joints are places where two bones meet, such as your elbow or knee."
+    },
+    {
+     "doc_key": "medlineplus/topic/osteoarthritis",
+     "quote": "In a healthy joint, the ends of the bones are covered with a smooth, slippery tissue called cartilage."
+    },
+    {
+     "doc_key": "medlineplus/topic/osteoporosis",
+     "quote": "Your bones are made of living tissue."
+    }
+   ],
+   "conditions": [
+    "osteoporosis",
+    "osteoarthritis",
+    "rheumatoid_arthritis",
+    "gout",
+    "back_pain"
+   ],
+   "lab_tests": [
+    "vitamin_d_25oh"
+   ],
+   "vital_kinds": [],
+   "vita_questions": [
+    "What is osteoporosis?",
+    "What does a vitamin D test measure?"
+   ]
+  }
+ ]
+}

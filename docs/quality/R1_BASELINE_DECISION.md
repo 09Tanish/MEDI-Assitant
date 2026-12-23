@@ -114,3 +114,10 @@ The owner then authorized unattended engineering progression through Phases 19, 
 (`governance/overnight_engineering_authorization_2026-12-22.json`). This is **owner-authorized conditional engineering
 progression, not independent clinical approval**. It replaces the manual pauses between these four phases only. Each phase
 must pass the seven gate conditions in the record and gets its own stacked pull request. Work stops after Phase 25.
+
+## 10. Phase 19 accepted; Phases 22, 24 and 25 confirmed (recorded 2026-12-23)
+
+The owner accepted Phase 19 for engineering progression and asked for Phases 22, 24 and 25 to run one after another under
+the section 9 gate (`governance/phase19_acceptance_2026-12-23.json`). This replaces the "stop after Phase 22" line in the
+Phase 22 specification. It is **not clinical approval** and Phase 19 is not complete: Hit@4 stays at 93.0% against a
+96.5% target, and its evaluation was written by the developer. Work stops after Phase 25.

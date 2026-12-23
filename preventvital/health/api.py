@@ -276,7 +276,7 @@ def vitals_trends():
     days = _days()
     s = get_session()
     try:
-        return jsonify(svc.trends(s, user.id, kind, days))
+        return jsonify(svc.trends(s, user.id, kind, days, (request.args.get("source") or "")[:40] or None))
     finally:
         s.rollback()
 

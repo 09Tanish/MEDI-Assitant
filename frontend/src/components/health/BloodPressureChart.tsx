@@ -10,7 +10,7 @@ export function BloodPressureChart({ trend, height = 240 }: { trend: VitalTrend;
   const dia = trend.points.map((p) => ({ t: Date.parse(p.measured_at), v: Number(p.values.diastolic), p }))
   const s = trend.series.systolic?.summary, d = trend.series.diastolic?.summary
   const summary = trend.points.length === 0 ? (trend.missing ?? "No confirmed readings.")
-    : `${trend.points.length} confirmed readings in the last ${trend.window_days} days. Latest ${s?.latest?.value}/${d?.latest?.value} mmHg; ` +
+    : `${trend.points.length} confirmed readings${trend.window_days ? ` in the last ${trend.window_days} days` : ""}. Latest ${s?.latest?.value}/${d?.latest?.value} mmHg; ` +
       `systolic ranged ${s?.min} to ${s?.max}, diastolic ${d?.min} to ${d?.max} mmHg.`
   return (
     <AccessibleChartTable caption="Blood pressure readings" summary={summary} note={trend.note}

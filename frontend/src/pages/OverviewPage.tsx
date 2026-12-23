@@ -3,10 +3,11 @@
 // and VITA. Nothing is calculated, scored or invented here; an area without data says so and links to where it is added.
 import { useQueries, useQuery } from "@tanstack/react-query"
 import {
-  Activity, AlertOctagon, ArrowRight, FlaskConical, Gauge, HeartPulse, ListChecks, Lock, Sparkles, Target, Upload,
+  Activity, AlertOctagon, ArrowRight, CalendarDays, ClipboardCheck, ClipboardList, DatabaseZap, FlaskConical, Gauge, HeartPulse, ListChecks, Lock, Sparkles, Target, Upload,
 } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
 import { Page, Panel, Section } from "@/components/page"
+import { useDqSummary } from "@/components/health/InputReadiness"
 import { HealthCategoryCard } from "@/components/health/HealthCategoryCard"
 import { ReportDistributionDonut } from "@/components/health/ReportDistributionDonut"
 import { StatusBadge, fmtDate } from "@/components/health/status"
@@ -35,7 +36,16 @@ function LatestReport({ report }: { report: LabReport }) {
   const s = useQuery({ queryKey: ["report-summary", report.id], queryFn: () => api<ReportSummary>("GET", `/labs/reports/${report.id}/summary`) })
   if (s.isLoading) return <Skeleton className="h-64" />
   if (!s.data) return <p className="text-sm text-muted-foreground">The summary of this report could not be loaded.</p>
-  const d = s.data, t = d.totals
+  return <LatestReportView report={report} d={s.data} />
+}
+
+export function LatestReportView({ report, d }: { report: LabReport; d: ReportSummary }) {
+  const t = d.totals
+  // The server lists these as observation ids (Phase 22 fix: they were looked up by name, so ids were shown and every
+  // result outside its range was labelled "above").
+  const byId = new Map(d.observations.map((o) => [o.observation_id, o]))
+  const pick = (ids: string[]) => ids.map((i) => byId.get(i)).filter((o) => o !== undefined)
+  const outside = pick(d.outside_range), flagged = pick(d.lab_flagged)
   return (
     <div className="flex flex-col gap-4">
       {d.lab_critical.length > 0 && (
@@ -49,14 +59,12 @@ function LatestReport({ report }: { report: LabReport }) {
         <div className="flex flex-col gap-3 text-sm">
           <div className="rounded-xl border p-3">
             <h3 className="font-semibold">Outside the printed range</h3>
-            {d.outside_range.length ? <ul className="mt-1 flex flex-wrap gap-1.5">{d.outside_range.map((n) => {
-              const o = d.observations.find((x) => x.name === n)
-              return <li key={n}><StatusBadge bucket={o?.comparison ?? "above"} short /> <span className="ml-1">{n}</span></li>
-            })}</ul> : <p className="text-muted-foreground">No result was outside the range printed on this report.</p>}
+            {d.outside_range.length ? <ul className="mt-1 flex flex-wrap gap-1.5">{outside.map((o) =>
+              <li key={o.observation_id}><StatusBadge bucket={o.comparison} critical={o.lab_critical} short /> <span className="ml-1">{o.name}</span></li>)}</ul> : <p className="text-muted-foreground">No result was outside the range printed on this report.</p>}
           </div>
           <div className="rounded-xl border p-3">
             <h3 className="font-semibold">Flags printed by the laboratory</h3>
-            <p className="text-muted-foreground">{d.lab_flagged.length ? d.lab_flagged.join(", ") : "None printed."}</p>
+            <p className="text-muted-foreground">{flagged.length ? flagged.map((o) => `${o.name} (${o.printed_flag_text ?? o.printed_flag})`).join(", ") : "None printed."}</p>
           </div>
           <div className="rounded-xl border p-3">
             <h3 className="font-semibold">Missing information</h3>
@@ -89,6 +97,12 @@ export function OverviewPage({ user }: { user: User }) {
     { queryKey: ["risk-ready"], queryFn: opt<Readiness>("/risks/readiness") },
     { queryKey: ["prog-ready"], queryFn: opt<Readiness>("/programs/readiness") },
   ] })
+  const dq = useDqSummary(g("health_data_storage"))
+  const care = useQuery({ queryKey: ["care"], enabled: g("health_data_storage") && g("care_planning"),
+    queryFn: opt<{ items: { id: string; kind: string; title: string; status: string; due_at: string | null; past_due: boolean }[] }>("/experience/care") })
+  const upcoming = (care.data?.items ?? []).filter((i) => i.status === "planned" && i.due_at && !i.past_due)
+    .sort((a, b) => a.due_at!.localeCompare(b.due_at!))
+  const lab = dq.data?.laboratory, chart = lab?.readiness?.trend_chart
   const confirmed = (reports.data?.reports ?? []).filter((r) => r.status === "confirmed")
     .sort((a, b) => (b.sample_date ?? "").localeCompare(a.sample_date ?? "") || (b.confirmed_at ?? "").localeCompare(a.confirmed_at ?? ""))
   const waiting = (reports.data?.reports ?? []).filter((r) => r.status === "review_required").length
@@ -131,6 +145,21 @@ export function OverviewPage({ user }: { user: User }) {
             {waiting > 0 && confirmed.length > 0 && <p className="mt-3 text-sm"><a className="font-medium text-primary underline" href="/labs">
               {waiting} report{waiting > 1 ? "s" : ""} waiting for your confirmation</a></p>}
           </Panel>
+        </Section>
+
+        <Section title="Your records at a glance" id="records" description="How complete your records are. This is not a measure of health.">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <HealthCategoryCard title="Confirmed results" icon={ClipboardCheck} href="/data-quality" state={lab?.confirmed ? "recorded" : "missing"}
+              value={lab?.confirmed || undefined} detail={lab?.confirmed ? "Laboratory results you checked and confirmed." : "No confirmed results yet."} />
+            <HealthCategoryCard title="Waiting for you" icon={ClipboardList} href="/labs" state={lab?.unconfirmed ? "recorded" : "missing"}
+              value={lab?.unconfirmed || undefined} detail={lab?.unconfirmed ? "Results read from a report that you have not confirmed." : "Nothing is waiting for confirmation."} />
+            <HealthCategoryCard title="Ready to use" icon={DatabaseZap} href="/data-quality" state={chart?.considered ? "recorded" : "missing"}
+              value={chart?.considered ? `${chart.eligible} of ${chart.considered}` : undefined}
+              detail={chart?.considered ? "Confirmed results complete enough for charts." : "No results to check yet."} footnote="About your records, not your health." />
+            <HealthCategoryCard title="Coming up" icon={CalendarDays} href="/care-plan" state={!g("care_planning") ? "locked" : upcoming.length ? "recorded" : "missing"}
+              value={upcoming.length || undefined} detail={!g("care_planning") ? "Keep appointments and reminders here if you allow it." : upcoming.length
+                ? `${upcoming[0].title}, ${fmtDate(upcoming[0].due_at, true)}` : "No planned appointment or reminder."} footnote="Entered by you. No alerts are sent." />
+          </div>
         </Section>
 
         <Section title="Recorded readings and goals">

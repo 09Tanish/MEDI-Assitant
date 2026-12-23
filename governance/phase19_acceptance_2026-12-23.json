@@ -1,0 +1,34 @@
+{
+ "_about": "Repository owner's decision after Phase 19. A record of an owner decision, not a clinical approval and not release acceptance.",
+ "date": "2026-12-23",
+ "decided_by": "repository owner",
+ "decision": "conditional_engineering_acceptance",
+ "owner_words": "Accept 19, run all three",
+ "phase": "19",
+ "pr": 24,
+ "head": "31ff4df99a003be1e13de8400872b4de82d6bd43",
+ "ci_runs": [
+  51190623835,
+  51190639116
+ ],
+ "phase_complete": false,
+ "independent_clinical_approval": false,
+ "unmet": [
+  "Hit@4 93.0% against a target of 96.5%",
+  "2 of 28 hold-out emergencies missed before the fix; no unseen set has been run since",
+  "No independent evaluation"
+ ],
+ "next_phases": [
+  "22",
+  "24",
+  "25"
+ ],
+ "stop_after": "25",
+ "gate": "governance/overnight_engineering_authorization_2026-12-22.json",
+ "not_authorized": [
+  "Merging or changing main",
+  "Deployment",
+  "Activation of any clinical capability",
+  "Phases 14 to 17"
+ ]
+}

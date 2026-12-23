@@ -6,6 +6,7 @@ import { Gauge } from "lucide-react"
 import { CartesianGrid, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis } from "recharts"
 import { AppShell } from "@/components/shell/AppShell"
 import { Bullets, DemoBanner, References, ReviewLine, SubLabel, Unavailable, type Reference } from "@/components/assessment"
+import { InputReadiness } from "@/components/health/InputReadiness"
 import { ConsentGate, ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
 import { AccessibleChartTable } from "@/components/health/AccessibleChartTable"
 import { fmtDate } from "@/components/health/status"
@@ -179,7 +180,8 @@ export function VitalScorePage({ user }: { user: User }) {
         <PageHeader eyebrow="Prevention" title="Vital Score" description="A score appears only when a clinician has approved
           a scoring configuration. It summarises confirmed laboratory results on a fixed scale; it is not a diagnosis and
           a higher or lower number is not labelled better or worse." />
-        <ConsentGate need={["health_data_storage", "lab_report_processing"]} what="the Vital Score"><ScoreView /></ConsentGate>
+        <ConsentGate need={["health_data_storage", "lab_report_processing"]} what="the Vital Score"><ScoreView />
+          <InputReadiness op="vital_score" tool="the Vital Score" /></ConsentGate>
         <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><Gauge className="size-3.5" aria-hidden="true" />
           Prefer the previous layout? <a className="underline" href="/classic/vital-score">Classic Vital Score page</a></p>
       </Page>

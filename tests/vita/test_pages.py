@@ -12,7 +12,8 @@ from preventvital.core.security import CSP
 SPA = [("/vita", "vita"), ("/overview", "overview"), ("/settings", "settings"), ("/labs", "labs"),
        ("/trends", "trends"), ("/health-profile", "health-profile"), ("/vital-score", "vital-score"),
        ("/risks", "risks"), ("/programs", "programs"), ("/knowledge", "knowledge"), ("/review", "review"),
-       ("/validation", "validation"), ("/research", "research"), ("/knowledge/admin", "knowledge-admin")]
+       ("/validation", "validation"), ("/research", "research"), ("/knowledge/admin", "knowledge-admin"),
+       ("/body", "body"), ("/heart", "heart"), ("/care-plan", "care-plan"), ("/workspace", "workspace")]
 
 
 @pytest.mark.parametrize("path,page", SPA)

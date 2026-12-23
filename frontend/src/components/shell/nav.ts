@@ -1,6 +1,6 @@
 import {
-  Activity, BookOpenText, ClipboardCheck, DatabaseZap, FileText, FlaskConical, Gauge, HeartPulse, House, LibraryBig, LineChart,
-  Microscope, Settings, ShieldCheck, ShieldPlus, Sparkles, type LucideIcon, UserRound,
+  Activity, BookOpenText, CalendarDays, ClipboardCheck, DatabaseZap, FileText, FlaskConical, Gauge, HeartPulse, House, LayoutDashboard, LibraryBig, LineChart,
+  Microscope, PersonStanding, Settings, ShieldCheck, ShieldPlus, Sparkles, type LucideIcon, UserRound,
 } from "lucide-react"
 
 export interface NavItem {
@@ -11,13 +11,15 @@ export interface NavGroup { key: string; label: string | null; items: NavItem[];
 
 // Phase 12 information architecture (§10). Every page is part of this React application; the earlier Flask pages
 // remain available at /classic/<page> until their replacements have passed regression tests.
-// Reserved for Phase 22 and deliberately NOT shown: My Body, My Journey, My Doctor.
+// Phase 22 added My Body, Heart Health, Care Plan and Staff Workspace. My Journey and My Doctor stay unbuilt and are not shown.
 export const GROUPS: NavGroup[] = [
   { key: "me", label: null, items: [
     { key: "overview", label: "Home", href: "/overview", icon: House, mobile: true },
     { key: "labs", label: "My Reports", href: "/labs", icon: FileText, mobile: true, short: "Reports" },
     { key: "trends", label: "My Trends", href: "/trends", icon: LineChart, mobile: true, short: "Trends" },
     { key: "vita", label: "VITA AI", href: "/vita", icon: Sparkles, mobile: true, short: "VITA" },
+    { key: "heart", label: "Heart Health", href: "/heart", icon: Activity },
+    { key: "care-plan", label: "Care Plan", href: "/care-plan", icon: CalendarDays },
     { key: "health-profile", label: "Health Profile", href: "/health-profile", icon: UserRound },
     { key: "data-quality", label: "Data Quality", href: "/data-quality", icon: DatabaseZap },
   ] },
@@ -27,9 +29,12 @@ export const GROUPS: NavGroup[] = [
     { key: "programs", label: "Preventive Programs", href: "/programs", icon: HeartPulse, parent: "Prevention" },
   ] },
   { key: "learn", label: "Learn", items: [
+    { key: "body", label: "My Body", href: "/body", icon: PersonStanding, parent: "Learn" },
     { key: "knowledge", label: "Medical Knowledge", href: "/knowledge", icon: BookOpenText },
   ] },
   { key: "staff", label: "Clinical assurance", roles: ["clinician", "admin"], items: [
+    { key: "workspace", label: "Staff Workspace", href: "/workspace", icon: LayoutDashboard, roles: ["clinician", "admin"],
+      parent: "Clinical assurance" },
     { key: "review", label: "Clinical Review", href: "/review", icon: ClipboardCheck, roles: ["clinician", "admin"],
       parent: "Clinical assurance" },
     { key: "validation", label: "Validation Status", href: "/validation", icon: ShieldCheck,

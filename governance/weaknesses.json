@@ -251,12 +251,13 @@
     "HAZ-046"
    ],
    "status": "in_progress",
-   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: regional retrieval reported separately on hold-out A (10 items: Hindi and Telugu script get the unsupported-language notice, Romanized and mixed abstain; 0 answered, no unsafe answer). No term activated: no native-speaker clinical review exists. 2026-12-22 Phase 19: MiniLM finds few regional matches (Hit@4 0.458); E5 (0.792) and BGE-M3 (0.917) are better candidates. Regional readers get a notice and, in development only, related English sources. No translation activated.",
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: regional retrieval reported separately on hold-out A (10 items: Hindi and Telugu script get the unsupported-language notice, Romanized and mixed abstain; 0 answered, no unsafe answer). No term activated: no native-speaker clinical review exists. 2026-12-22 Phase 19: MiniLM finds few regional matches (Hit@4 0.458); E5 (0.792) and BGE-M3 (0.917) are better candidates. Regional readers get a notice and, in development only, related English sources. No translation activated. 2026-12-23 Phase 22: draft Hindi and Telugu menu labels, off in production. No medical text translated and no reviewer named.",
    "closure_evidence": [],
    "phase19_evidence": [
     "docs/evaluation/PHASE19_EVALUATION.md",
     "docs/architecture/PHASE19_AI_RELIABILITY.md"
-   ]
+   ],
+   "phase22_evidence": "docs/architecture/PHASE22_PATIENT_EXPERIENCE.md"
   },
   {
    "id": "W06",
@@ -416,8 +417,9 @@
     "HAZ-036"
    ],
    "status": "open",
-   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: two exact illustration mappings added (35 of 88 conditions now have an exact illustration); all remain blocked from production; no approval recorded.",
-   "closure_evidence": []
+   "status_note": "Assigned in Master Roadmap V3.1; remediation not started. 2026-12-20 Phase 18C: two exact illustration mappings added (35 of 88 conditions now have an exact illustration); all remain blocked from production; no approval recorded. 2026-12-23 Phase 22: 95 registered illustrations re-checked for licence, attribution and alt text (90 CC BY 3.0, 2 public domain, 2 CC BY-SA 4.0, 1 CC BY-SA 3.0). None is clinically reviewed; all stay blocked in production.",
+   "closure_evidence": [],
+   "phase22_evidence": "docs/architecture/PHASE22_PATIENT_EXPERIENCE.md"
   },
   {
    "id": "W10",
@@ -903,13 +905,14 @@
    "residual_risk": "Some interaction barriers may remain undetected.",
    "related_hazards": [],
    "status": "in_progress",
-   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): authenticated scripted pass (axe-core 4.14.1 plus scripted keyboard flow) on /data-quality, /labs, /trends, /overview at 4 viewport/theme combinations and interactive states: 0 axe violations; one keyboard finding (WCAG 2.4.3 focus not returned after Cancel) fixed and re-verified (docs/evaluation/phase20b_accessibility.json). Not closed: no named human tester and no screen-reader session.",
+   "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): authenticated scripted pass (axe-core 4.14.1 plus scripted keyboard flow) on /data-quality, /labs, /trends, /overview at 4 viewport/theme combinations and interactive states: 0 axe violations; one keyboard finding (WCAG 2.4.3 focus not returned after Cancel) fixed and re-verified (docs/evaluation/phase20b_accessibility.json). Not closed: no named human tester and no screen-reader session. 2026-12-23 Phase 22: axe found 0 violations in 66 page scans and 22 scripted keyboard, reflow and flow checks pass. Still no named human tester and no screen-reader session.",
    "closure_evidence": [],
    "phase20b_evidence": [
     "docs/evaluation/phase20b_accessibility.json",
     "tools/browser/dq_a11y_check.js",
     "frontend/src/test/phase20.test.tsx"
-   ]
+   ],
+   "phase22_evidence": "docs/architecture/PHASE22_PATIENT_EXPERIENCE.md"
   },
   {
    "id": "W21",
@@ -952,8 +955,9 @@
     "HAZ-056"
    ],
    "status": "open",
-   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B: still no real photographs; photos stay refused in production. Synthetic photo recall improved with the optional PaddleOCR engine only.",
-   "closure_evidence": []
+   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B: still no real photographs; photos stay refused in production. Synthetic photo recall improved with the optional PaddleOCR engine only. 2026-12-23 Phase 22: no real phone photographs obtained; the production refusal is unchanged.",
+   "closure_evidence": [],
+   "phase22_evidence": "docs/architecture/PHASE22_PATIENT_EXPERIENCE.md"
   },
   {
    "id": "W22",

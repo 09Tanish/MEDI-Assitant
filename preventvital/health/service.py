@@ -341,7 +341,7 @@ def summarize(points: list[tuple[datetime, Decimal]], places: int) -> dict | Non
     return out
 
 
-def trends(s: Session, user_id: str, kind: str, days: int | None) -> dict:
+def trends(s: Session, user_id: str, kind: str, days: int | None, source: str | None = None) -> dict:
     if kind not in cat.KINDS:
         raise v.bad("Unknown measurement kind.", "kind")
     k = cat.KINDS[kind]
@@ -349,15 +349,17 @@ def trends(s: Session, user_id: str, kind: str, days: int | None) -> dict:
     rows = [o for o in list_observations(s, user_id, kind=kind, since=since, limit=5000)
             if o.confirmation == "user_confirmed"]
     rows.sort(key=lambda o: (o.measured_at, o.id))
+    sources = defaultdict(int)  # counted before the source filter, so the choices stay visible
+    for o in rows:
+        sources[o.source_kind] += 1
+    if source:
+        rows = [o for o in rows if o.source_kind == source]
     series = {}
     for comp in k.components:
         pts = [(o.measured_at, Decimal(o.record["components"][comp.key]["value"])) for o in rows]
         series[comp.key] = {"label": comp.label, "unit": comp.canonical_unit, "summary": summarize(pts, comp.places)}
-    sources = defaultdict(int)
-    for o in rows:
-        sources[o.source_kind] += 1
     return {
-        "kind": kind, "label": k.label, "window_days": days,
+        "kind": kind, "label": k.label, "window_days": days, "source": source,
         "points": [{"id": o.id, "measured_at": _iso(o.measured_at),
                     "values": {c: o.record["components"][c]["value"] for c in o.record["components"]},
                     "source_kind": o.source_kind, "method": o.record.get("method")} for o in rows],

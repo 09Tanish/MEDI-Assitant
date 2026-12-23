@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils"
 import * as React from "react"
 import { useQuery } from "@tanstack/react-query"
-import { FlaskConical, HeartPulse } from "lucide-react"
+import { Columns2, FlaskConical, HeartPulse } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
 import { ConsentGate, EmptyState, ErrorState, Page, PageHeader, Panel, Section, useConsents } from "@/components/page"
 import { BloodPressureChart } from "@/components/health/BloodPressureChart"
@@ -16,7 +16,9 @@ import { ToneNote } from "@/components/health/status"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { api } from "@/lib/api"
-import type { ConfirmedObservation, RangeUsed, Trend, VitalTrend } from "@/lib/health"
+import { PERIODS, filterTrend, vitalAsTrend } from "@/lib/trends"
+import { ReportCompare } from "@/components/health/ReportCompare"
+import type { LabReport, ConfirmedObservation, RangeUsed, Trend, VitalTrend } from "@/lib/health"
 import type { User } from "@/lib/types"
 
 const sel = "min-h-11 rounded-md border border-input bg-transparent px-3 text-sm"
@@ -39,6 +41,14 @@ function LabTrends() {
   const chosen = test ?? tests[0]?.test_id ?? null
   const tr = useQuery({ queryKey: ["lab-trend", chosen], enabled: !!chosen, queryFn: () => api<Trend>("GET", `/labs/trends/${chosen}`) })
   const range = useSharedRange(tr.data)
+  const reports = useQuery({ queryKey: ["lab-reports"], queryFn: () => api<{ reports: LabReport[] }>("GET", "/labs/reports") })
+  const [period, setPeriod] = React.useState("all")
+  const [lab, setLab] = React.useState("")
+  const labOf = new Map((reports.data?.reports ?? []).map((r) => [r.id, r.lab_name || "Laboratory not recorded"]))
+  const labsHere = [...new Set((tr.data?.points ?? []).map((p) => labOf.get(p.report_id)).filter((x): x is string => !!x))].sort()
+  const ofLab = lab && labsHere.includes(lab) ? new Set([...labOf].filter(([, n]) => n === lab).map(([id]) => id)) : null
+  const shown = tr.data ? filterTrend(tr.data, period, ofLab) : null
+  const undated = tr.data && period !== "all" ? tr.data.points.filter((p) => !p.sample_date).length : 0
   if (list.isLoading) return <Skeleton className="h-64" />
   if (list.isError) return <ErrorState error={list.error} what="Your laboratory trends" />
   if (!tests.length) return <EmptyState icon={FlaskConical} title="No confirmed laboratory results yet"
@@ -51,12 +61,23 @@ function LabTrends() {
           <div className="grid gap-1"><label htmlFor="trend-test" className="text-sm font-medium">Test</label>
             <select id="trend-test" className={sel} value={chosen ?? ""} onChange={(e) => setTest(e.target.value)}>
               {tests.map((t) => <option key={t.test_id} value={t.test_id}>{t.test_name} ({t.results})</option>)}</select></div>
+          <div className="grid gap-1"><label htmlFor="trend-period" className="text-sm font-medium">Period</label>
+            <select id="trend-period" className={sel} value={period} onChange={(e) => setPeriod(e.target.value)}>
+              {PERIODS.map(([v, l]) => <option key={v} value={v}>{l}{tr.data ? ` (${filterTrend(tr.data, v, ofLab).points.length})` : ""}</option>)}</select></div>
+          {labsHere.length > 1 && <div className="grid gap-1"><label htmlFor="trend-lab" className="text-sm font-medium">Laboratory</label>
+            <select id="trend-lab" className={sel} value={ofLab ? lab : ""} onChange={(e) => setLab(e.target.value)}>
+              <option value="">All laboratories</option>{labsHere.map((l) => <option key={l}>{l}</option>)}</select></div>}
           {tr.data && <AskVitaActions name={tr.data.test_name} />}
         </div>
         <div className={cn("grid min-w-0 gap-4 lg:items-start", chosen && illustrationFor(chosen) && "lg:grid-cols-[minmax(0,1fr)_16rem]")}>
-          {tr.isLoading ? <Skeleton className="h-60" /> : tr.data ? <HistoricalTrendChart trend={tr.data} range={range} /> : <div />}
+          {tr.isLoading ? <Skeleton className="h-60" /> : shown ? (shown.points.length
+            ? <HistoricalTrendChart trend={shown} range={range} />
+            : <p role="status" className="text-sm text-muted-foreground">No confirmed result in this period. This does not mean anything was normal.</p>) : <div />}
           {chosen && illustrationFor(chosen) && <MedicalIllustration id={illustrationFor(chosen)!} size="md" />}
         </div>
+        {(period !== "all" || ofLab) && <p className="text-xs text-muted-foreground">Changes in the table are always measured from the
+          previous comparable result, even when the filter hides it.{undated ? ` ${undated} result${undated > 1 ? "s" : ""} without a date
+          ${undated > 1 ? "are" : "is"} shown only under “All dates”.` : ""}</p>}
         <p className="text-xs text-muted-foreground">{list.data!.notice}</p>
       </Panel>
       <Section title="All tests at a glance" description="One small chart per test. Dots are measurements; nothing is drawn
@@ -74,19 +95,24 @@ function VitalTrends() {
   const cat = useQuery({ queryKey: ["health-catalogue"], queryFn: () => api<{ kinds: { kind: string; label: string }[] }>("GET", "/health/catalogue"), staleTime: Infinity })
   const [kind, setKind] = React.useState("blood_pressure")
   const [days, setDays] = React.useState("365")
-  const q = useQuery({ queryKey: ["vital-trend", kind, days], queryFn: () => api<VitalTrend>("GET", `/health/trends?kind=${kind}&days=${days}`) })
+  const [source, setSource] = React.useState("")
+  const q = useQuery({ queryKey: ["vital-trend", kind, days, source], queryFn: ({ signal }) => api<VitalTrend>("GET",
+    `/health/trends?kind=${kind}&days=${days}${source ? `&source=${encodeURIComponent(source)}` : ""}`, undefined, signal) })
   const d = q.data
   const keys = d ? Object.keys(d.series) : []
   return (
     <Panel className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-3">
         <div className="grid gap-1"><label htmlFor="vt-kind" className="text-sm font-medium">Measurement</label>
-          <select id="vt-kind" className={sel} value={kind} onChange={(e) => setKind(e.target.value)}>
+          <select id="vt-kind" className={sel} value={kind} onChange={(e) => { setKind(e.target.value); setSource("") }}>
             {(cat.data?.kinds ?? [{ kind: "blood_pressure", label: "Blood pressure" }]).map((k) => <option key={k.kind} value={k.kind}>{k.label}</option>)}</select></div>
         <div className="grid gap-1"><label htmlFor="vt-days" className="text-sm font-medium">Period</label>
           <select id="vt-days" className={sel} value={days} onChange={(e) => setDays(e.target.value)}>
-            <option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option>
-            <option value="all">All</option></select></div>
+            {PERIODS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>
+        {(source || Object.keys(d?.sources ?? {}).length > 1) && <div className="grid gap-1"><label htmlFor="vt-source" className="text-sm font-medium">Source</label>
+          <select id="vt-source" className={sel} value={source} onChange={(e) => setSource(e.target.value)}><option value="">All sources</option>
+            {Object.entries(d?.sources ?? {}).map(([k, n]) => <option key={k} value={k}>{k.replace(/_/g, " ")} ({n})</option>)}
+            {source && !(source in (d?.sources ?? {})) && <option value={source}>{source.replace(/_/g, " ")} (0)</option>}</select></div>}
       </div>
       {(kind === "blood_pressure" || kind === "heart_rate") && illustrationFor(kind) && (
         <MedicalIllustration id={illustrationFor(kind)!} size="sm" className="sm:max-w-xs"
@@ -94,11 +120,7 @@ function VitalTrends() {
       {q.isLoading ? <Skeleton className="h-60" /> : q.isError ? <ErrorState error={q.error} what="Your readings" /> : !d!.points.length
         ? <p className="text-sm text-muted-foreground">{d!.missing ?? "No confirmed readings in this period."}</p>
         : kind === "blood_pressure" ? <BloodPressureChart trend={d!} /> : (
-          <HistoricalTrendChart trend={{ test_id: kind, test_name: d!.label, plot_unit: d!.series[keys[0]].unit, order: "oldest_first",
-            notice: d!.note, trend_assessment: null, trend_assessment_status: "", plotted_count: d!.points.length, excluded_count: 0,
-            points: d!.points.map((p) => ({ observation_id: p.id, report_id: "", sample_date: p.measured_at.slice(0, 10),
-              value_as_reported: p.values[keys[0]], comparator: null, unit_as_reported: d!.series[keys[0]].unit, reported_range: null,
-              plotted: true, plot_value: p.values[keys[0]], change_from_previous: null, excluded_reason: null })) }} />
+          <HistoricalTrendChart trend={vitalAsTrend(d!)} />
         )}
       {d && keys.length > 0 && d.points.length > 0 && (
         <div className="overflow-x-auto rounded-xl border" tabIndex={0} role="region" aria-label="Summary of recorded readings"><table className="w-full min-w-max text-sm">
@@ -126,13 +148,15 @@ function Trends() {
   const asked = new URLSearchParams(window.location.search).get("tab")
   if (c.isLoading) return <Skeleton className="h-72" />
   return (
-    <Tabs defaultValue={asked === "vitals" || asked === "labs" ? asked : labs ? "labs" : "vitals"}>
-      <TabsList className="grid h-auto w-full grid-cols-2 gap-1 p-1 group-data-[orientation=horizontal]/tabs:h-auto sm:w-96">
+    <Tabs defaultValue={asked === "vitals" || asked === "labs" || asked === "compare" ? asked : labs ? "labs" : "vitals"}>
+      <TabsList className="grid h-auto w-full grid-cols-1 gap-1 p-1 group-data-[orientation=horizontal]/tabs:h-auto min-[480px]:grid-cols-3 sm:w-[36rem]">
         <TabsTrigger value="labs" className="min-h-11"><FlaskConical aria-hidden="true" />Laboratory results</TabsTrigger>
         <TabsTrigger value="vitals" className="min-h-11"><HeartPulse aria-hidden="true" />Vital signs</TabsTrigger>
+        <TabsTrigger value="compare" className="min-h-11"><Columns2 aria-hidden="true" />Compare reports</TabsTrigger>
       </TabsList>
       <TabsContent value="labs" className="pt-3"><ConsentGate need={["health_data_storage", "lab_report_processing"]} what="laboratory trends"><LabTrends /></ConsentGate></TabsContent>
       <TabsContent value="vitals" className="pt-3"><ConsentGate need={["health_data_storage", "health_tracking"]} what="vital-sign trends"><VitalTrends /></ConsentGate></TabsContent>
+      <TabsContent value="compare" className="pt-3"><ConsentGate need={["health_data_storage", "lab_report_processing"]} what="report comparison"><ReportCompare /></ConsentGate></TabsContent>
     </Tabs>
   )
 }

@@ -6,7 +6,7 @@ import * as React from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import {
   AlertTriangle, CheckCircle2, ClipboardList, Clock, Eye, FileText, FileUp, Loader2, ListChecks, MessageSquareText,
-  Pencil, Trash2, XCircle,
+  Pencil, Trash2, Download, XCircle,
 } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
 import { ConsentGate, EmptyState, ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
@@ -448,8 +448,11 @@ function ReportView({ id, onDeleted, onChanged }: { id: string; onDeleted: () =>
           <h2 className="truncate text-lg font-semibold">{report.lab_name || report.original_filename || "Report"}</h2>
           <p className="text-sm text-muted-foreground">{STATUS_TEXT[report.status] ?? report.status} · uploaded {fmtDate(report.created_at, true)}</p>
         </div>
-        <Button variant="outline" className="min-h-11 text-status-critical" onClick={() => setAsk(true)}>
-          <Trash2 aria-hidden="true" />Delete report</Button>
+        <div className="flex flex-wrap gap-2">
+          {report.status === "confirmed" && <Button asChild variant="outline" className="min-h-11">
+            <a href={`/api/v1/experience/reports/${id}/export.pdf`} download><Download aria-hidden="true" />Save as PDF</a></Button>}
+          <Button variant="outline" className="min-h-11 text-status-critical" onClick={() => setAsk(true)}>
+            <Trash2 aria-hidden="true" />Delete report</Button></div>
       </div>
       {report.status === "failed" && <ToneNote tone="missing" title="This report could not be read">{report.error_message}</ToneNote>}
       {["uploaded", "processing"].includes(report.status) && <p role="status" className="flex items-center gap-2 text-sm">

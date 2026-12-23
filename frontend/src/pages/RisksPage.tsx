@@ -7,6 +7,7 @@ import {
   Bullets, CriticalNotices, DemoBanner, MissingList, References, ReviewLine, SubLabel, SupportingTable, Unavailable,
   type CriticalNotice, type MissingInfo, type Reference, type SupportingObservation,
 } from "@/components/assessment"
+import { InputReadiness } from "@/components/health/InputReadiness"
 import { ConsentGate, ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
 import { AskVitaActions } from "@/components/health/AskVitaActions"
 import { TONE_CLASS, type Tone, fmtDate } from "@/components/health/status"
@@ -101,7 +102,8 @@ export function RisksPage({ user }: { user: User }) {
         <PageHeader eyebrow="Prevention" title="Risk insights" description="Patterns in your confirmed laboratory results
           that a clinician-approved rule marks for follow-up. They are not diagnoses, and a rule that did not match does not
           mean you have no health risk." />
-        <ConsentGate need={["health_data_storage", "lab_report_processing"]} what="risk insights"><RiskView /></ConsentGate>
+        <ConsentGate need={["health_data_storage", "lab_report_processing"]} what="risk insights"><RiskView />
+          <InputReadiness op="health_risk" tool="Risk Insights" /></ConsentGate>
         <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><HeartPulse className="size-3.5" aria-hidden="true" />
           Prefer the previous layout? <a className="underline" href="/classic/risks">Classic risk insights page</a></p>
       </Page>

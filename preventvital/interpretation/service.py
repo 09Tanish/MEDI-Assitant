@@ -13,7 +13,7 @@ import hmac
 import json
 import logging
 import re
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 
 from flask import current_app
 from sqlalchemy import delete, select
@@ -332,6 +332,17 @@ def report_cards(s: Session, cfg: dict, user_id: str, report_id: str) -> list[di
 
 
 # ------------------------------------------------------------------ trends
+def percent_change(prev, cur, unit: str | None) -> dict:
+    """Percentage change, or why it is not shown. Never for a unit that is itself a percentage: '6.0 % to 6.6 %' could be
+    read as 0.6 or as 10, so only the absolute difference is given."""
+    p, c = Decimal(str(prev)), Decimal(str(cur))
+    if (unit or "").strip().startswith("%"):
+        return {"value": None, "reason": "unit_is_percent"}
+    if p <= 0 or c < 0:
+        return {"value": None, "reason": "no_meaningful_base"}
+    return {"value": str(((c - p) / p * 100).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)), "reason": None}
+
+
 def trend(s: Session, user_id: str, test_id: str, *, limit: int | None = None) -> dict:
     """Confirmed results of one test, oldest first. Phase 20 (DQ-09): points are plotted in one unit only, a point
     in another unit only after an exact UCUM-derived conversion (never the catalogue's unverified analyte factors),
@@ -356,7 +367,8 @@ def trend(s: Session, user_id: str, test_id: str, *, limit: int | None = None) -
         if p["plotted"]:
             val = Decimal(p["plot_value"])
             if prev is not None:
-                p["change_from_previous"] = {"delta": str(val - prev), "unit": plot_unit, "assessment": None}
+                p["change_from_previous"] = {"delta": str(val - prev), "unit": plot_unit, "assessment": None,
+                                             "percent": percent_change(prev, val, plot_unit)}
             prev = val
         points.append(p)
     if limit:

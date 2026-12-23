@@ -230,3 +230,18 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
     has (`governance/phase19_adjudication.json`).
 83. The claim checker accepted 1 of 26 unseen false claims (a dropped population) and rejected 1 of 8 true ones.
 84. Models were compared on 5,019 of 20,908 passages, not the full library.
+
+## Phase 22
+
+85. Accessibility was checked with axe and scripted keyboard tests only. No person using a screen reader has tested the new
+    pages, so WCAG 2.2 AA conformance is not claimed (W20).
+86. Hindi and Telugu menu labels are drafts written during development. No native speaker has reviewed them. They cover menus
+    only and are off in production (W05).
+87. The grouping of conditions and tests by body part has not been reviewed by a clinician.
+88. In production the body explorer shows no quotes or illustrations until sources and images are approved (W09).
+89. There is no secure sharing with a clinician. A person can save a PDF and choose whom to give it to; once saved, the file is
+    outside PreventVital's control.
+90. Care Plan entries send no alerts. The page says so.
+91. LDL cholesterol results are not joined in a trend when the report does not print the test method. This is the Phase 20
+    rule, now explained in words.
+92. Speed was measured on one development machine with one user. These are not production figures.

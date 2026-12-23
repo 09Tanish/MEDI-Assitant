@@ -14,9 +14,9 @@ export class ApiError extends Error {
 
 let csrf: string | null = null
 
-export async function api<T = unknown>(method: string, path: string, body?: unknown): Promise<T> {
+export async function api<T = unknown>(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
   const headers: Record<string, string> = { Accept: "application/json" }
-  const init: RequestInit = { method, headers, credentials: "same-origin" }
+  const init: RequestInit = { method, headers, credentials: "same-origin", signal }
   if (method !== "GET") {
     if (!csrf) csrf = (await api<{ csrf_token: string }>("GET", "/auth/csrf")).csrf_token
     headers["X-CSRF-Token"] = csrf

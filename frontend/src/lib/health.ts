@@ -4,7 +4,7 @@ import type { Citation } from "./types"
 
 export type Bucket = "within" | "below" | "above" | "outside_expected" | "unavailable"
 
-export interface Change { delta: string; unit: string; assessment: null }
+export interface Change { delta: string; unit: string; assessment: null; percent?: { value: string | null; reason: string | null } }
 export interface TrendPoint {
   observation_id: string; report_id: string; sample_date: string | null; value_as_reported: string | null
   comparator: string | null; unit_as_reported: string | null; reported_range: string | null; plotted: boolean
@@ -109,7 +109,7 @@ export interface ConfirmedObservation {
   canonical_unit: string | null
 }
 export interface VitalTrend {
-  kind: string; label: string; window_days: number; missing: string | null; note: string
+  kind: string; label: string; window_days: number | null; source?: string | null; missing: string | null; note: string
   points: { id: string; measured_at: string; method: string | null; source_kind: string; values: Record<string, string> }[]
   series: Record<string, { label: string; unit: string; summary: { count: number; first: { at: string; value: string } | null
     latest: { at: string; value: string } | null; min: string | null; max: string | null; mean: string | null

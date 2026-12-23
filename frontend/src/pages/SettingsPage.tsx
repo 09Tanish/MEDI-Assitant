@@ -18,7 +18,7 @@ interface Purpose { purpose: string; title: string; notice: string; notice_versi
 interface MyConsents { status: Record<string, { granted: boolean; current_notice_version: string }> }
 
 const SHOWN = ["health_data_storage", "personalized_ai", "conversation_memory", "health_tracking",
-  "medical_history_storage", "lab_report_processing"]
+  "medical_history_storage", "lab_report_processing", "care_planning"]
 
 export function SettingsPage({ user }: { user: User }) {
   const qc = useQueryClient()
