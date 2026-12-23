@@ -1,5 +1,8 @@
 # RAG evaluation (PR 3)
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 All numbers below were **measured** with `tools/evaluate_rag.py` on the set and corpus described here. They describe retrieval and safety behaviour on a small synthetic set. They are **not** clinical accuracy figures, and they do not show that answers are medically correct. The content has not been clinically reviewed.
 
 ## 1. Set-up

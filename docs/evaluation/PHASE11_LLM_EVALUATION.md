@@ -1,5 +1,8 @@
 # Phase 11 — VITA tools and language-model evaluation
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 Status: **research evaluation on synthetic data only.** No language model is approved for any user-facing use in
 PreventVital. The production answer stays deterministic and extractive (`VITA_LLM_MODE=off`; production refuses
 every other mode). Nothing here supports a clinical-performance claim.

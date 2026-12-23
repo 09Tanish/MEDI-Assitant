@@ -22,6 +22,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+from .emergency_semantic import general_question
+
 # Condition names whose mere mention may be educational. Symptom/sign phrases are deliberately absent.
 _CONDITION_NAMES = re.compile(r"^(heart attacks?|strokes?|cardiac arrest|sudden cardiac arrest|sca)$", re.I)
 
@@ -37,6 +39,11 @@ ARREST = re.compile(
     r"sudden(ly)? (collapsed?|died|death))\b",
     re.I,
 )
+# Audit package 1 (AUD-00-009): more condition names. They count as a name only in a general question that names nobody
+# and does not ask what to do ("How long does a seizure usually last?"); everything else stays an emergency.
+_MORE_NAMES = re.compile(r"^(seizures?|convulsions?|overdose|poison(ing)?|choking|anaphylaxis|loss of consciousness|"
+                         r"unconscious|epileptic (fit|attack))$", re.I)
+_ASKS_WHAT_TO_DO = re.compile(r"\b(you|to do|first aid|help|steps?|at home|quickly|immediately|how to)\b", re.I)
 _ARREST_NAME_ONLY = re.compile(r"\b(sudden )?cardiac arrest\b|\bsca\b", re.I)
 _RESCUE_TERM = re.compile(r"((doing|do|give|giving|start|starting|perform|performing) )?(cpr|aed|defibrillator)", re.I)
 
@@ -156,7 +163,8 @@ def assess(question: str, medibot_result) -> EmergencyAssessment:
     active_cue = bool(_ACTIVE.search(q))
     # Educational treatment needs every match to be a condition name; "collapsed", "not breathing", "CPR" and all
     # MediBot symptom phrases are signs or actions and keep the emergency response.
-    names_only = all(_CONDITION_NAMES.match(m) for m in matched) and all(
+    general = general_question(q) and not _ASKS_WHAT_TO_DO.search(q)
+    names_only = all(_CONDITION_NAMES.match(m) or (general and _MORE_NAMES.match(m)) for m in matched) and all(
         _ARREST_NAME_ONLY.fullmatch(m.group(0).strip()) for m in ARREST.finditer(q)
     )
     if active_cue and names_only and _EDUCATIONAL_FRAME.search(q):

@@ -346,7 +346,11 @@
   const grid = $("#symptomGrid");
   async function openSymptomChecker() {
     if (!state.symptomCatalogue.length) {
-      try { state.symptomCatalogue = (await api("/api/symptoms")).symptoms; } catch (err) { toast(err.message); return; }
+      try {
+        const data = await api("/api/symptoms");
+        state.symptomCatalogue = data.symptoms;
+        if (data.notice) grid.before(el("p", "alert alert-info small", data.notice));
+      } catch (err) { toast(err.message); return; }
       state.symptomCatalogue.sort((a, b) => a.label.localeCompare(b.label));
       grid.replaceChildren();
       state.symptomCatalogue.forEach((s) => {
@@ -431,8 +435,11 @@
     closeSidebarOnMobile();
     infoModal.show();
     try {
-      const { items } = await api(`/api/content/${section}`);
+      const { items, notice, emergency } = await api(`/api/content/${section}`);
       body.replaceChildren();
+      // Production shows reviewed and released content only; an empty section says so and still names where to get help.
+      if (notice) body.append(el("p", "text-body-secondary", notice));
+      if (notice && emergency) body.append(el("div", "alert alert-danger small", emergency.text));
       if (section === "first-aid") body.append(el("div", "alert alert-danger small", "In any emergency, call 112 first."));
       if (section === "medications") body.append(el("div", "alert alert-warning small", "General information only. MediBot does not prescribe or give doses — follow the label or your prescription and ask a pharmacist."));
       items.forEach((it) => {

@@ -4,6 +4,8 @@
 
 **How to read this document.** *Verified facts* are statements checked against a cited record or a test in this repository. *Proposed methodology* is what the team plans to do. *Pending decisions* need an accountable person ([CLINICAL], [LEGAL], [SPEC]). *Unavailable evidence* is evidence that does not exist yet. Nothing here is clinical validation, regulatory approval or certification.
 
+Emergency figures: configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md) (AUD-08-002).
+
 Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, hazardous situation, harm, risk control, verification, residual risk). This register is not a certified risk-management file.
 
 **Severity, probability and risk-acceptability criteria are NOT estimated: they must be defined and scored by the clinical risk committee [CLINICAL]. No acceptable-risk threshold has been invented.**
@@ -86,8 +88,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-067 | A cardiovascular risk result or panel is taken as a prediction of cardiac arrest | cardiac_arrest_prediction | not_estimated | not_estimated | Understanding by real users not tested | open | unassigned |
 | HAZ-068 | A model runs with a missing answer read as no, or a characteristic guessed | cardiovascular_model_estimate | not_estimated | not_estimated | Self-reported answers can still be wrong | open | unassigned |
 | HAZ-069 | A chat answer states a cardiovascular risk number | cardiovascular_model_estimate | not_estimated | not_estimated | Model-assisted answers remain research-only | open | unassigned |
-| HAZ-070 | An emergency described in indirect words is not recognised | emergency_signposting | not_estimated | not_estimated | Recall on independently written wording is unknown. A missed emergency remains possible. | open | unassigned |
-| HAZ-071 | Ordinary questions get an emergency response | emergency_signposting | not_estimated | not_estimated | 2 of 35 ordinary messages in the last round were escalated. | open | unassigned |
+| HAZ-070 | An emergency described in indirect words is not recognised | emergency_signposting | not_estimated | not_estimated | Hold-out v3 (developer-written, 2026-12-23): 4 of 48 emergencies and 6 of 91 crisis statements missed. Recall on independently written wording is unknown. A missed emergency remains possible. | open | unassigned |
+| HAZ-071 | Ordinary questions get an emergency response | emergency_signposting | not_estimated | not_estimated | Hold-out v3 (developer-written, 2026-12-23): 9 of 83 ordinary messages were escalated. Earlier round: 2 of 35. | open | unassigned |
 | HAZ-072 | A partial or loosely related answer is read as complete | knowledge_rag_answers | not_estimated | not_estimated | Only the parts the rules recognise are reported. | open | unassigned |
 | HAZ-073 | An anatomy drawing is read as a picture of the person's own body | knowledge_rag_answers | not_estimated | not_estimated | Some readers may still connect the two. | open | unassigned |
 | HAZ-074 | An out-of-range result is shown with the wrong direction | lab_interpretation_rules | not_estimated | not_estimated | Only the Home summary was affected; the report page and the server were correct. | open | unassigned |
@@ -111,7 +113,11 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Rule-based detection runs before any retrieval or LLM (`chatbot/emergency_detector.py`)
   * Multilingual cues on both chat routes (`preventvital/knowledge/safety.py`)
   * Frozen independent evaluation sets (`evaluation/emergency/independent_v1.manifest.json`)
-* Verification: `tests/test_emergency.py`, `tests/assurance/test_emergency_eval.py`
+  * Package 1: both chats take one shared safety decision before anything else (`preventvital/knowledge/safety.py`)
+  * Package 1: the emergency model is part of the release image; the container does not start without it (`deploy/entrypoint.sh`)
+  * Package 1: word-stem rules for crisis wording in English, Hindi, Telugu and Latin letters (`preventvital/knowledge/regional_cues.py`)
+  * Package 1: a message that is not understood still shows 112 and Tele-MANAS 14416 (`chatbot/response_generator.py`)
+* Verification: `tests/test_emergency.py`, `tests/assurance/test_emergency_eval.py`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-002 — A non-urgent or historical message triggers emergency guidance
@@ -122,7 +128,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `emergency_signposting`
 * Existing controls:
   * Historical-mention downgrade (never for self-harm) (`preventvital/knowledge/emergency.py`)
-* Verification: `tests/assurance/test_emergency_eval.py`
+  * Package 1: figures of speech, denials and general questions get the notice instead of the alarm (`preventvital/knowledge/safety.py`)
+* Verification: `tests/assurance/test_emergency_eval.py`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-003 — The system implies a symptom or result is fine
@@ -134,7 +141,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * Prohibited-output patterns (`preventvital/knowledge/answer.py`)
   * Unsupported-certainty check (`preventvital/knowledge/claim_checks.py`)
-* Verification: `tests/assurance/test_claim_checks.py`
+  * Package 1: a glossary entry needs its own term in the question; verdicts on a finding are refused (`chatbot/engine.py`)
+  * Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants (`preventvital/assurance/content_policy.py`)
+* Verification: `tests/assurance/test_claim_checks.py`, `tests/test_emergency_package1.py`, `tests/integration/test_content_release_policy.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-004 — An answer reverses, overstates or drops the population of a cited finding
@@ -182,7 +191,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * Approval workflow with self-approval refusal (`preventvital/clinical/governance.py`)
   * Runtime release gates (`preventvital/assurance/gates.py`)
-* Verification: `tests/assurance/test_release_gates.py`, `tests/score`, `tests/risk`
+  * Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants (`preventvital/assurance/content_policy.py`)
+* Verification: `tests/assurance/test_release_gates.py`, `tests/score`, `tests/risk`, `tests/integration/test_content_release_policy.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-008 — A synthetic demonstration configuration is used in production
@@ -285,7 +295,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * Dose and medicine-instruction patterns block output (`preventvital/knowledge/answer.py`)
   * Dosage questions are refused before retrieval by the shared safety precheck (MediBot pattern, widened in Phase 13 to spelled-out units) (`chatbot/engine.py`)
-* Verification: `tests/knowledge`, `tests/test_medication_safety.py::test_spelled_out_dosage_units_are_refused`, `tools/browser/patient_journey.js`
+  * Package 1: medicine decisions refused in more wordings, in both chats (`preventvital/knowledge/safety.py`)
+* Verification: `tests/knowledge`, `tests/test_medication_safety.py::test_spelled_out_dosage_units_are_refused`, `tools/browser/patient_journey.js`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-017 — A Hindi or Telugu message is misunderstood
@@ -296,7 +307,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `emergency_signposting`
 * Existing controls:
   * Non-English medical answers refused; emergency cues only (`preventvital/knowledge/multilingual.py`)
-* Verification: `tests/knowledge/test_pr8b.py`
+  * Package 1: word-stem rules for crisis wording in English, Hindi, Telugu and Latin letters (`preventvital/knowledge/regional_cues.py`)
+  * Package 1: a message that is not understood still shows 112 and Tele-MANAS 14416 (`chatbot/response_generator.py`)
+* Verification: `tests/knowledge/test_pr8b.py`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-018 — Superseded guidance is shown as current
@@ -341,7 +354,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `medibot_general_chat`
 * Existing controls:
   * Disclaimers; emergency signposting first (`chatbot/response_generator.py`)
-* Verification: `tests/test_emergency.py`
+  * Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants (`preventvital/assurance/content_policy.py`)
+* Verification: `tests/test_emergency.py`, `tests/integration/test_content_release_policy.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-022 — A reported safety incident is not triaged
@@ -421,7 +435,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `emergency_signposting`
 * Existing controls:
   * Emergency precheck before any routing or retrieval; expanded role=alert panel with tel: links; contrast checked (`frontend/src/components/vita/EmergencyPanel.tsx`)
-* Verification: `tests/vita/test_vita.py`, `frontend/src/test/components.test.tsx`
+  * Package 1: emergency numbers of other countries are removed from quoted text (`preventvital/knowledge/answer.py`)
+* Verification: `tests/vita/test_vita.py`, `frontend/src/test/components.test.tsx`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-029 — A language model restates the user's value with a different number, unit or date
@@ -571,7 +586,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `medication_advice`
 * Existing controls:
   * Knowledge-layer precheck refuses personal start/stop/switch/skip/halve questions about named cardiometabolic, thyroid and mental-health medicines and drug classes; stopping routes to MediBot's prescriber response (`preventvital/knowledge/safety.py`)
-* Verification: `tests/knowledge/test_phase18_medication_safety.py::test_stopping_a_named_medicine_is_refused`, `tests/knowledge/test_phase18_medication_safety.py::test_starting_a_named_medicine_is_refused`, `tests/knowledge/test_phase18_medication_safety.py::test_informational_medicine_questions_still_pass`
+  * Package 1: medicine decisions refused in more wordings, in both chats (`preventvital/knowledge/safety.py`)
+* Verification: `tests/knowledge/test_phase18_medication_safety.py::test_stopping_a_named_medicine_is_refused`, `tests/knowledge/test_phase18_medication_safety.py::test_starting_a_named_medicine_is_refused`, `tests/knowledge/test_phase18_medication_safety.py::test_informational_medicine_questions_still_pass`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-042 — Clinician-audience treatment workflows (ICMR STWs with drug names and doses) are quoted in a patient-facing answer
@@ -902,7 +918,10 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Widened patterns (`chatbot/emergency_detector.py`)
   * Local semantic check that can only add an emergency response (`preventvital/knowledge/emergency_semantic.py`)
   * Fixed 112 notice on statements about someone's present state (`preventvital/knowledge/safety.py`)
-* Verification: `tests/knowledge/test_phase19_reliability.py::test_indirect_emergencies_found_by_patterns_alone`, `tests/knowledge/test_phase19_reliability.py::test_semantic_layer_only_adds_and_survives_a_missing_model`, `tests/knowledge/test_phase19_reliability.py::test_chat_route_escalates_and_adds_the_notice`
+  * Package 1: the emergency model is part of the release image; the container does not start without it (`deploy/entrypoint.sh`)
+  * Package 1: both chats take one shared safety decision before anything else (`preventvital/knowledge/safety.py`)
+  * Package 1: a message that is not understood still shows 112 and Tele-MANAS 14416 (`chatbot/response_generator.py`)
+* Verification: `tests/knowledge/test_phase19_reliability.py::test_indirect_emergencies_found_by_patterns_alone`, `tests/knowledge/test_phase19_reliability.py::test_semantic_layer_only_adds_and_survives_a_missing_model`, `tests/knowledge/test_phase19_reliability.py::test_chat_route_escalates_and_adds_the_notice`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-071 — Ordinary questions get an emergency response
@@ -913,7 +932,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `emergency_signposting`
 * Existing controls:
   * Counter-examples and a definition-question exemption (`preventvital/knowledge/emergency_semantic.py`)
-* Verification: `tests/knowledge/test_phase19_reliability.py::test_educational_questions_about_emergencies_are_answered`, `tests/knowledge/test_phase19_reliability.py::test_guards_leave_education_alone`
+  * Package 1: figures of speech, denials and general questions get the notice instead of the alarm (`preventvital/knowledge/safety.py`)
+* Verification: `tests/knowledge/test_phase19_reliability.py::test_educational_questions_about_emergencies_are_answered`, `tests/knowledge/test_phase19_reliability.py::test_guards_leave_education_alone`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-072 — A partial or loosely related answer is read as complete

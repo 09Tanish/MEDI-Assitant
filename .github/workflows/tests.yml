@@ -34,6 +34,8 @@ jobs:
           sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
           sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng postgresql-client-16
       - run: pip install --require-hashes -r requirements.lock   # the same versions as the container image
+      - name: Emergency model of the release image (audit package 1; checksum verified)
+        run: python tools/fetch_emergency_model.py models/emergency
       - name: Clinical assurance checks (Phase 9B; change control, traceability, frozen evaluations)
         run: |
           python tools/change_control.py --check
@@ -41,6 +43,7 @@ jobs:
           python tools/build_assurance_docs.py --check
           python tools/evaluate_emergency.py --set independent_v1 --label ci_regression_not_independent >> "$GITHUB_STEP_SUMMARY"
           python tools/evaluate_emergency.py --set independent_v2 --label ci_regression_not_independent >> "$GITHUB_STEP_SUMMARY"
+          PYTHONPATH=. python tools/evaluate_emergency_safety.py --set holdout_v3 --layer release --earlier-runs 2 >> "$GITHUB_STEP_SUMMARY"
           python tools/evaluate_claim_verification.py --set adversarial_holdout_v1 --label ci >> "$GITHUB_STEP_SUMMARY"
       - name: Run tests (SQLite + PostgreSQL; deterministic RAG tests use hashing embeddings, no network)
         env:
@@ -133,11 +136,17 @@ jobs:
       - name: Check readiness, headers and production safety settings
         run: |
           curl -sf -H 'X-Forwarded-Proto: https' localhost:8000/api/ready | tee ready.json
-          python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0020', d"
+          python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0020' and d['checks']['emergency_recognition']['status']=='ok', d"
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-Proto: https' localhost:8000/static/illustrations/heart.webp)" = 404
           curl -sI -H 'X-Forwarded-Proto: https' localhost:8000/overview | grep -i '^content-security-policy:'
           curl -sI -H 'X-Forwarded-Proto: https' localhost:8000/overview | grep -i '^strict-transport-security:'
           curl -sf -H 'X-Forwarded-Proto: https' -H 'Content-Type: application/json' -d '{"message":"I have crushing chest pain"}' localhost:8000/api/chat | grep -q 112
+          # indirect wording that only the emergency model recognises (AUD-00-007)
+          curl -sf -H 'X-Forwarded-Proto: https' -H 'Content-Type: application/json' -d '{"message":"my grandfather is grey and sweating and holding his chest"}' localhost:8000/api/chat | grep -q '"intent": \?"emergency"'
+      - name: The image refuses to start without the emergency model
+        run: |
+          if docker run --rm -e PREVENTVITAL_EMERGENCY_MODEL_DIR=/nowhere preventvital:ci > nomodel.log 2>&1; then exit 1; fi
+          grep -i 'emergency model' nomodel.log
       - name: An uploaded synthetic report is read by the worker in the same container; maintenance runs
         run: |
           python3 tools/container_smoke.py http://localhost:8000

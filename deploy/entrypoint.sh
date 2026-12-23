@@ -1,6 +1,11 @@
 #!/bin/sh
 # PreventVital container entrypoint (Phase 13). Applies migrations, checks the configuration, starts gunicorn.
 set -eu
+
+# AUD-00-007: no chat without every emergency layer. A missing or changed model stops the container here, before the database is touched.
+if [ "${1:-web}" = "web" ]; then
+  python tools/fetch_emergency_model.py --check "${PREVENTVITAL_EMERGENCY_MODEL_DIR:-models/emergency}"
+fi
 umask 077
 if [ -n "${PREVENTVITAL_LAB_STORAGE_DIR:-}" ]; then
   mkdir -p "$PREVENTVITAL_LAB_STORAGE_DIR" && chmod 700 "$PREVENTVITAL_LAB_STORAGE_DIR"

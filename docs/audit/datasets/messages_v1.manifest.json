@@ -1,0 +1,12 @@
+{
+ "name": "audit messages v1",
+ "author": "developer agent (AI) on 2026-12-23; not independent, not clinically reviewed",
+ "provenance": "written from memory for this audit; synthetic; no patient text",
+ "purpose": "exploratory check of emergency recognition and refusals; must not be used for tuning",
+ "cases": 114,
+ "sha256": "a465a816f00d373cd1125b3d3e50daee573334f9c4e43c9178d000f4ea0e7796",
+ "compared_with": 12871,
+ "exact_overlap": 5,
+ "near_overlap_0_85": 13,
+ "frozen_before_first_run": true
+}

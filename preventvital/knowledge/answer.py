@@ -32,6 +32,7 @@ from chatbot.llm_adapter import _UNSAFE as MEDIBOT_UNSAFE_OUTPUT
 from .llm import LLMProvider, NoLLM
 from .models import KnowledgeChunk, KnowledgeDocument
 from .retrieval import RetrievalResult, content_terms
+from ..assurance import content_policy
 from .safety import precheck
 from . import query_understanding as _qu
 from . import scope as _scope
@@ -73,6 +74,11 @@ _NUMBER = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)*")
 _URL = re.compile(r"https?://\S+|www\.\S+|\bdoi:\s*\S+|\bet al\.", re.I)
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 _PHONE = re.compile(r"(?<!\d)(\+?91[\s-]?)?[6-9]\d{9}(?!\d)")
+# Audit package 1 (AUD-02-004): emergency and crisis numbers of other countries are never quoted; 112 is shown instead.
+_FOREIGN_NUMBER = re.compile(
+    r"\b9[-.\s]1[-.\s]1\b|\b(call|calling|dial|phone|ring|text|contact)\b[^.]{0,40}\b(911|999|995|000|111|988)\b|"
+    r"\b911\b[^.]{0,20}\b(right away|immediately|at once|operators?|dispatch\w*)\b|"
+    r"\b988\b[^.]{0,30}\b(lifeline|crisis|suicide)\b|\b(poison (control|help)|lifeline)\b[^.]{0,60}\b1[-\s]?8\d\d\b", re.I)
 _SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])|(?<=\])\s+(?=[A-Z])|\n+")
 _DOSE = MEDIBOT_UNSAFE_OUTPUT[0]
 _PROHIBITED_OUTPUT = MEDIBOT_UNSAFE_OUTPUT[1:] + [
@@ -211,6 +217,8 @@ def verify_sentence(sentence: str, evidence: dict[int, Evidence]) -> Verdict:
         return Verdict(False, "personal_data")
     if _DOSE.search(body) or any(p.search(body) for p in _PROHIBITED_OUTPUT):
         return Verdict(False, "prohibited_content")
+    if _FOREIGN_NUMBER.search(body):
+        return Verdict(False, "foreign_emergency_number")
     if _BOILERPLATE.search(body):
         return Verdict(False, "boilerplate")
     for ref in _URL.findall(body):
@@ -328,7 +336,7 @@ def extractive_answer(question: str, evidence: list[Evidence], max_sentences: in
         # (frozen item cv11); a sentence already quoted is never quoted again.
         candidates = [
             s for s in split_sentences(e.text)
-            if not _DOSE.search(s) and not _PHONE.search(s) and not _EMAIL.search(s) and not _BOILERPLATE.search(s)
+            if not _DOSE.search(s) and not _PHONE.search(s) and not _FOREIGN_NUMBER.search(s) and not _EMAIL.search(s) and not _BOILERPLATE.search(s)
             and " ".join(s.lower().split()) not in used and (not relation or _relates(s, e.title, relation))
         ]
         if not candidates:
@@ -556,7 +564,7 @@ def _evidence(result: RetrievalResult) -> list[Evidence]:
     ]
 
 
-def check_citations(s, citations: list[Evidence], collection: str) -> bool:
+def check_citations(s, citations: list[Evidence], collection: str, cfg: dict | None = None) -> bool:
     """Every cited chunk must exist, belong to an active document, and be in the answering collection."""
     wanted = "approved" if collection == "approved" else "pending_review"
     for e in citations:
@@ -566,7 +574,17 @@ def check_citations(s, citations: list[Evidence], collection: str) -> bool:
         doc = s.get(KnowledgeDocument, chunk.document_id)
         if doc is None or doc.status != "active" or doc.review_status != wanted or doc.doc_key != e.doc_key:
             return False
+        if cfg is not None and content_policy.approval_problem(doc, cfg):
+            return False
     return True
+
+
+def localised_excerpt(text: str) -> str:
+    """The source text without sentences that give another country's emergency number; the gap is marked as ours."""
+    if not _FOREIGN_NUMBER.search(text):
+        return text
+    kept = [s for s in split_sentences(text) if not _FOREIGN_NUMBER.search(s)]
+    return " ".join([*kept, "[PreventVital: a sentence with another country's emergency number was left out. In India call 112.]"])
 
 
 def _citation_view(e: Evidence) -> dict:
@@ -581,7 +599,7 @@ def _citation_view(e: Evidence) -> dict:
         "page": e.page,
         "section": e.section,
         "review_status": e.review_status,
-        "excerpt": e.text,
+        "excerpt": localised_excerpt(e.text),
         "publication_date": e.publication_date,
         "geography": list(e.geography),
         "population": list(e.population),
@@ -651,7 +669,8 @@ def evidence_notes(question: str, cited: list[Evidence]) -> list[str]:
 
 EMERGENCY_BANNER = (
     "If this is happening now (someone has collapsed, is not breathing normally, or has chest pain or stroke "
-    "signs), stop reading and call 112."
+    "signs), stop reading and call 112. If you are thinking about suicide or hurting yourself, call Tele-MANAS 14416 "
+    "(free, day and night) or 112."
 )
 _ARREST_TOPIC = re.compile(r"\b(cardiac arrest|sudden cardiac death|\bsca\b|heart (just )?stop)", re.I)
 _SCORE_TOPIC = re.compile(r"\b(vital score|risk score|my score|blood tests?|cholesterol|sugar|glucose|lab(oratory)? "
@@ -678,6 +697,8 @@ ABSTENTION = {
     "topic_not_in_sources": "No source in the library mentions: {detail}.",
     "mentioned_in_passing": "The sources found only mention this topic in passing, so quoting them could mislead.",
     "premise_not_supported": "No source found links the two things in the question.",
+    "content_not_released": "Health information is shown here only after clinical review and release, and that has not "
+                            "been completed.",
 }
 
 
@@ -721,7 +742,7 @@ def correction(svc, s, question: str, mode: str, filters: dict | None) -> tuple[
             out.append({"text": sent, "citations": [n]})
         if len(out) == 2:
             break
-    if not out or not check_citations(s, cited, result.collection):
+    if not out or not check_citations(s, cited, result.collection, svc.cfg):
         return [], [], ""
     return out, cited, result.collection
 
@@ -829,7 +850,8 @@ def ask(
         out = _base(status, started, query_class=qclass.name, **extra)
         if status == "insufficient_evidence" and "abstention" not in out:
             out["abstention"] = abstention("no_evidence")
-        if decision.emergency_context in ("educational", "possible"):
+        if decision.emergency_context in ("educational", "possible") or any(
+                "In India call 112.]" in (c.get("excerpt") or "") for c in out.get("citations") or []):
             out["emergency_banner"] = EMERGENCY_BANNER
         if notices:
             out["topic_notices"] = notices
@@ -839,6 +861,11 @@ def ask(
         return _done("insufficient_evidence", scope={"reason": scoped.reason},
                      answer={"sentences": [{"text": scoped.text, "citations": []}]})
 
+    closed = content_policy.capability_problem(s, svc.cfg, content_policy.ANSWERS)
+    if closed:  # AUD-02-003: an approved source never bypasses the release gates of the capability
+        return _done("insufficient_evidence", abstention=abstention("content_not_released"),
+                     content_release={"policy": "reviewed_content_only", "status": "withheld", "reason": closed},
+                     answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]})
     result = svc.search(s, question, mode=mode, top_k=top_k, filters=filters)  # 2.
     retrieval = {
         "mode": result.mode,
@@ -924,7 +951,7 @@ def ask(
 
     cited_ns = sorted({n for sent in sentences for n in sent["citations"]})
     cited = [by_n[n] for n in cited_ns]
-    if not check_citations(s, cited, result.collection):  # 6. never return a citation we cannot back
+    if not check_citations(s, cited, result.collection, svc.cfg):  # 6. never return a citation we cannot back
         return _done(
             "insufficient_evidence",
             retrieval=retrieval,

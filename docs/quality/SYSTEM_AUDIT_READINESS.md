@@ -1,5 +1,8 @@
 # System audit readiness package
 
+**Audit subject: commit `f43e736297c86193b809a980a4995d3237037f26` (PR #27), frozen by the owner on 2026-12-23.** CI on it: runs
+51275089077 and 51275078697, 12 of 12 jobs passed. Short overview: `SESSION_HANDOVER_SYSTEM_AUDIT.md`.
+
 Prepared 2026-12-23 (Phase 25) for an independent auditor. It says where the evidence is, what it shows and what is missing.
 **All data is synthetic or public. All evaluation sets were written by the developer unless stated otherwise.**
 
@@ -22,7 +25,7 @@ Prepared 2026-12-23 (Phase 25) for an independent auditor. It says where the evi
 
 ## Technical debt
 
-* 26 stacked pull requests plus this one wait for review. Nothing has been merged.
+* 27 stacked pull requests wait for review. Nothing has been merged.
 * Two interfaces exist: the original templates (`/classic/*` and MediBot) and the React app.
 * Rate limits live in one process, so only one web instance is possible.
 * Python packages without fixes: ChromaDB, orjson, Pillow (nine advisories).

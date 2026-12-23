@@ -1,5 +1,8 @@
 # VITA personalisation evaluation (Phase 10)
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 **Scope.** Behaviour of the VITA software on a developer-written, synthetic case set. It is **not** a clinical
 validation, a usability study or an accuracy estimate for real users. **Do not quote these figures as clinical
 performance.**

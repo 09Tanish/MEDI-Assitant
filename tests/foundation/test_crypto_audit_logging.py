@@ -140,3 +140,12 @@ def test_filter_redacts_formatted_args():
     record = logging.LogRecord("x", logging.INFO, __file__, 1, "user %s reset", ("someone@example.test",), None)
     RedactingFilter().filter(record)
     assert record.getMessage() == "user [EMAIL] reset"
+
+
+@pytest.mark.parametrize("bad", ["blood pressure 126/80", "pv1:blood pressure", '{"value": 126}', None, ""])
+def test_the_shared_encryption_check_rejects_anything_but_one_ciphertext_token(app, bad):
+    from tests.encrypted_storage import decrypt_all
+    with pytest.raises(AssertionError):
+        decrypt_all([bad])
+    with pytest.raises(AssertionError):
+        decrypt_all([])

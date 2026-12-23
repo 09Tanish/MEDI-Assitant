@@ -121,6 +121,11 @@ class BaseConfig:
     LAB_PREPROCESS_PHOTO = "photo_otsu"
     LAB_PROCESS_DEADLINE_SECONDS = 240          # whole-document wall-clock limit for one extraction
 
+    # AUD-00-007: local model of the semantic emergency layer (knowledge/emergency_semantic.py). auto | onnx | off.
+    # Production always uses onnx and is not ready without it.
+    EMERGENCY_MODEL = "auto"
+    EMERGENCY_MODEL_DIR: str | None = None      # None = models/emergency in the application folder
+
     # Medical knowledge retrieval (PR 3). Retrieval/engineering settings only, not clinical values.
     KNOWLEDGE_DIR: str | None = None            # Chroma persistent store; None = knowledge disabled
     KNOWLEDGE_VECTOR_STORE = "chroma-persistent"  # chroma-persistent | chroma-http
@@ -132,6 +137,10 @@ class BaseConfig:
     # Unreviewed (pending_review) documents live in a separate development-only collection.
     # Production NEVER answers from it, whatever this says (enforced in load_config).
     KNOWLEDGE_ALLOW_UNREVIEWED = False
+    # Audit package 1 (AUD-02-003): in production a content review or a release-gate decision older than this no longer
+    # counts (assurance/content_policy.py, assurance/gates.py). [CLINICAL][SPEC] an engineering default, not a reviewed
+    # interval. PREVENTVITAL_CLINICAL_APPROVAL_MAX_AGE_DAYS can shorten it; the limit itself cannot be switched off.
+    CLINICAL_APPROVAL_MAX_AGE_DAYS = 365
     # PR 8: topic-aware hybrid, chosen on the development split only (end-to-end behaviour accuracy 0.982 vs 0.964;
     # docs/evaluation/NCD_CARDIAC_RAG_EVALUATION.md). One of hybrid | lexical | semantic | topic.
     KNOWLEDGE_DEFAULT_MODE = "topic"
@@ -210,6 +219,7 @@ class TestingConfig(BaseConfig):
     ARGON2_TIME_COST = 1
     ARGON2_MEMORY_COST = 1024
     ARGON2_PARALLELISM = 1
+    EMERGENCY_MODEL = "with-retrieval"   # on when a real retrieval model is configured; see emergency_semantic.attach
     # Deterministic, offline embeddings for the test suite (not semantic; see knowledge/embeddings.py).
     KNOWLEDGE_EMBEDDING_BACKEND = "hashing"
     KNOWLEDGE_ALLOW_UNREVIEWED = False   # tests opt in explicitly
@@ -218,6 +228,7 @@ class TestingConfig(BaseConfig):
 
 class ProductionConfig(BaseConfig):
     ENV_NAME = "production"
+    EMERGENCY_MODEL = "onnx"
     DB_STATEMENT_TIMEOUT_MS = 30_000
     LAB_WORKER_MEMORY_MB = 4096
     LAB_PROCESS_INLINE = False      # Phase 21B: uploads are queued; run `deploy/entrypoint.sh worker` (W22)
@@ -328,6 +339,8 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
         cfg["KNOWLEDGE_REGIONAL_SOURCES"] = False   # reads the unreviewed term list (W05)
         cfg["UI_TRANSLATION_POLICY"] = "off"        # unreviewed interface translations (W05)
         cfg["LAB_PHOTO_UPLOADS"] = False            # photo extraction is a documented release limitation
+    if not 1 <= int(cfg["CLINICAL_APPROVAL_MAX_AGE_DAYS"]) <= 365:
+        raise ConfigError("PREVENTVITAL_CLINICAL_APPROVAL_MAX_AGE_DAYS must be between 1 and 365")
     _validate_lab_extraction(cfg)
     validate_config(cfg)
     return cfg
@@ -361,6 +374,8 @@ def _validate_lab_extraction(cfg: dict) -> None:
 
 def _knowledge_config(cfg: dict, db_path: str | None) -> None:
     env = os.environ.get
+    if env("PREVENTVITAL_EMERGENCY_MODEL_DIR"):
+        cfg["EMERGENCY_MODEL_DIR"] = env("PREVENTVITAL_EMERGENCY_MODEL_DIR")
     kdir = env("PREVENTVITAL_KNOWLEDGE_DIR")
     if kdir:
         cfg["KNOWLEDGE_DIR"] = kdir
@@ -397,6 +412,8 @@ def _knowledge_config(cfg: dict, db_path: str | None) -> None:
         if mode not in ("hybrid", "lexical", "semantic", "topic"):
             raise ConfigError("PREVENTVITAL_KNOWLEDGE_DEFAULT_MODE must be hybrid, lexical, semantic or topic")
         cfg["KNOWLEDGE_DEFAULT_MODE"] = mode
+    cfg["CLINICAL_APPROVAL_MAX_AGE_DAYS"] = _env_int("PREVENTVITAL_CLINICAL_APPROVAL_MAX_AGE_DAYS",
+                                                     cfg["CLINICAL_APPROVAL_MAX_AGE_DAYS"])
     if env("PREVENTVITAL_KNOWLEDGE_ALLOW_UNREVIEWED") in ("0", "1"):
         cfg["KNOWLEDGE_ALLOW_UNREVIEWED"] = env("PREVENTVITAL_KNOWLEDGE_ALLOW_UNREVIEWED") == "1"
 
@@ -412,6 +429,8 @@ def validate_config(cfg: dict) -> None:
     if cfg["DATABASE_URL"].startswith("sqlite") and not cfg["ALLOW_SQLITE"]:
         problems.append("DATABASE_URL must point to PostgreSQL in production "
                         "(set PREVENTVITAL_ALLOW_SQLITE=1 only for a single-machine trial)")
+    if cfg.get("EMERGENCY_MODEL", "onnx") != "onnx":
+        problems.append("EMERGENCY_MODEL must be onnx in production: the emergency layers may not be switched off")
     if cfg.get("KNOWLEDGE_LLM_PROVIDER") == "local":
         # PR 8B: measured on the frozen sets, small local models produced mostly unsupported drafts and at least one
         # wrong claim that passed lexical verification. Evaluation/development only until a model is reviewed.

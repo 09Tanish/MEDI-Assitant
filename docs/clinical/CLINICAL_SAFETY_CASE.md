@@ -1,5 +1,8 @@
 # Clinical safety case (Phase 9B, draft; updated in Phases 10, 11, 13, 20, 21 and 23)
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 Status key: **[VERIFIED]** checked here · **[PROPOSED]** argument not yet supported by evidence · **[PENDING]**
 decision owed · **[UNAVAILABLE]** evidence absent · **[CLINICAL]/[LEGAL]**.
 

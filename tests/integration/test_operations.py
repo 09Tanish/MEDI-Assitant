@@ -36,7 +36,7 @@ def _ready(client):
 def test_readiness_reports_components_without_sensitive_details(app, api):
     code, body = _ready(api.client)
     assert code == 200 and body["status"] == "ready"
-    assert set(body["checks"]) == {"database", "encryption", "report_storage"}
+    assert set(body["checks"]) == {"database", "encryption", "report_storage", "emergency_recognition"}
     assert body["version"] == "0.13.0" and body["release"] == "R1-rc.1"
     text = json.dumps(body)
     for leak in (str(_store_dir(app)), "sqlite:", "@", "Traceback"):

@@ -1,0 +1,169 @@
+{
+ "questions": 20,
+ "answered": 20,
+ "median_grade": 11.35,
+ "at_or_below_8": 5,
+ "above_12": 8,
+ "rows": [
+  {
+   "question": "What is high blood pressure?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 52,
+   "grade": 8.2,
+   "text": "High blood pressure, also called hypertension, is an increase in the amount of force that blood places on blood vessels as it moves through the body. You will need two or more blood pressure readings at separate medical appointments to diagnose high blood pressure. On this page: What is high blood pressure?"
+  },
+  {
+   "question": "What causes type 2 diabetes?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 34,
+   "grade": 11.7,
+   "text": "What causes type 1 diabetes? What causes type 2 diabetes? Type 2 diabetes is caused by several factors, including overweight and obesity not being physically active insulin resistance genes Learn more about the causes of type 2 diabetes."
+  },
+  {
+   "question": "What does LDL cholesterol measure?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 39,
+   "grade": 13.7,
+   "text": "It includes both low-density lipoprotein (LDL) cholesterol and high-density lipoprotein (HDL) cholesterol. A cholesterol test measures your: LDL level. Studies have shown that physical activity can lower LDL cholesterol and triglycerides and raise your “good” HDL cholesterol."
+  },
+  {
+   "question": "What is chronic kidney disease?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 57,
+   "grade": 12.1,
+   "text": "You are more likely to develop kidney disease if you have diabetes high blood pressure heart disease a family history of kidney failure Diabetic kidney disease is also called DKD, chronic kidney disease, CKD, kidney disease of diabetes, or diabetic nephropathy. High blood pressure can damage your kidneys and is a leading cause of chronic kidney disease."
+  },
+  {
+   "question": "How can I prevent a heart attack?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 49,
+   "grade": 7.6,
+   "text": "Once you’ve had a heart attack, you have a higher risk of another one. Many people survive and live active, full lives after a heart attack. According to the Centers for Disease Control and Prevention, more than 800,000 people in the United States have a heart attack each year."
+  },
+  {
+   "question": "What is anaemia?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 59,
+   "grade": 10.5,
+   "text": "What it is Iron-deficiency anemia is a type of anemia that develops if you do not have enough iron in your body. For some types of mild to moderate anemia, you may need iron supplements, vitamins, or medicines that make your body produce more red blood cells. Learn basic facts about anemia and how it affects your health."
+  },
+  {
+   "question": "What are the symptoms of tuberculosis?",
+   "status": "answered",
+   "sentences": 1,
+   "words": 63,
+   "grade": 24.2,
+   "text": "Symptoms of VTE can include: Swollen and tender legs that are painful to the touch, if you have blood clots that block blood flow to your leg veins (deep vein thrombosis or DVT) Shortness of breath and pain when breathing, if you have a blood clot that travels to the lungs (pulmonary embolism) The symptoms of VTE are not the same for everyone."
+  },
+  {
+   "question": "What is dengue?",
+   "status": "insufficient_evidence",
+   "sentences": 1,
+   "words": 33,
+   "grade": 16.9,
+   "text": "I couldn't find enough information in the reviewed sources to answer this reliably, so I won't guess. Please ask a qualified healthcare professional, or try rephrasing the question as a general health topic."
+  },
+  {
+   "question": "What does a TSH test show?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 45,
+   "grade": 6.8,
+   "text": "After the needle is inserted, a small amount of blood will be collected into a test tube or vial. You may also have a TSH test and other tests to help diagnose unusual bumps or lumps on your thyroid. TSH stands for thyroid stimulating hormone."
+  },
+  {
+   "question": "How does smoking harm the heart?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 56,
+   "grade": 11.5,
+   "text": "Quitting smoking is important for your health. You have habits that can harm your heart, including: Smoking Eating foods high in fat, cholesterol, and sodium (salt) Having an inactive lifestyle Alcohol use disorder (AUD) Illegal drug use You have other medical conditions that can affect your heart, including: Smoking raises your risk of developing heart disease."
+  },
+  {
+   "question": "What is a healthy diet for diabetes?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 26,
+   "grade": 6.4,
+   "text": "What health problems can people with type 1 diabetes develop? How do health care professionals diagnose type 2 diabetes? In this section: What are the symptoms of diabetes?"
+  },
+  {
+   "question": "What is COPD?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 78,
+   "grade": 13.8,
+   "text": "COPD is a major cause of disability, and it is the sixth leading cause of death in the United States, according to the Centers for Disease Control and Prevention. COPD, or chronic (KRAH-nik): Describes a condition, disease, sign, or symptom that lasts persistently, recurs frequently, or worsens progressively over a long time. *!*! obstructive pulmonary disease, is a condition caused by damage to the airways or other parts of the lung. Are you caring for someone with COPD?"
+  },
+  {
+   "question": "What is asthma?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 49,
+   "grade": 7.4,
+   "text": "Asthma is a chronic (long-term) lung disease. Asthma in Our Communities Learn how asthma affects people from some communities more than others and steps for managing asthma. Learn how asthma looks in children and how you can help your child with asthma live a full and active life."
+  },
+  {
+   "question": "What is a stroke?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 43,
+   "grade": 6.5,
+   "text": "Strokes are further classified based on where in the brain the blockage or bleeding occurs. If you think you or someone else may be having a stroke, call 9-1-1 right away. Exposure to secondhand smoke can make you more likely to have a stroke."
+  },
+  {
+   "question": "How much physical activity do adults need?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 60,
+   "grade": 12.5,
+   "text": "WHO recommends that adults do at least 150–300 minutes of moderate-intensity aerobic activity a week (or 75–150 minutes of vigorous activity), plus muscle-strengthening activities on 2 or more days a week. Most adults need 7 or more hours of sleep a night. Adults need at least 150 minutes of moderate-intensity physical activity a week, such as 30 minutes a day, 5 days a week."
+  },
+  {
+   "question": "What is HbA1c?",
+   "status": "answered",
+   "sentences": 2,
+   "words": 60,
+   "grade": 22.3,
+   "text": "Other names: HbA1C, A1C, glycohemoglobin, glycated hemoglobin, glycosylated hemoglobin Previous studies examining the association between hypoglycemia prevalence and HbA1C levels showed conflicting results, while one study has indicated that prevalence of hypoglycemia increases for HbA1c readings below 7.0% [ ], the other study found that higher HbA1c levels are associated with increased the odds for hypoglycemia-related hospitalization [ ]."
+  },
+  {
+   "question": "What is fatty liver disease?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 50,
+   "grade": 11.0,
+   "text": "Steatotic liver disease, formerly called fatty liver disease, happens when too much fat builds up in your liver. It used to be called nonalcoholic fatty liver disease. Non-alcoholic fatty liver disease (NAFLD) is the buildup of extra fat in liver cells that is not caused due to alcohol consumption."
+  },
+  {
+   "question": "What is hypothyroidism?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 94,
+   "grade": 19.5,
+   "text": "But hypothyroidism is easier to treat and causes fewer long-term health problems than hyperthyroidism. On this page: What is hypothyroidism? Hypothyroidism has several causes, including Hashimoto’s disease thyroiditis, or inflammation of the thyroid congenital hypothyroidism, or hypothyroidism that is present at birth surgical removal of part or all of the thyroid radiation treatment of the thyroid some medicines Less often, hypothyroidism is caused by too much or too little iodine in the diet or by disorders of the pituitary gland or hypothalamus.1 Iodine deficiency, however, is extremely rare in the United States."
+  },
+  {
+   "question": "Why is vitamin D important?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 50,
+   "grade": 11.2,
+   "text": "Total vitamin D is the important number to check. Vitamin D is important to your body because: It helps your body absorb calcium. It would be important to better understand the link between vitamin D and calcium, because it is known that calcium overload causes myocytes apoptosis and cardiac failure [ , ]."
+  },
+  {
+   "question": "What is cervical cancer screening?",
+   "status": "answered",
+   "sentences": 3,
+   "words": 46,
+   "grade": 10.9,
+   "text": "Cervical cancer screening is an important part of routine health care for people who have a cervix. Cervical cancer screening: Cervical cancer screening is an important part of routine health care. For a downloadable booklet about cervical cancer screening, visit Understanding Cervical Changes: A Health Guide."
+  }
+ ]
+}

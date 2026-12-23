@@ -1,5 +1,8 @@
 # Phase 8B: advanced medical knowledge expansion and RAG validation
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 PR 8B extends the PR 8 knowledge layer. It does not add a second pipeline. The order of the `answer.ask` pipeline
 is unchanged:
 

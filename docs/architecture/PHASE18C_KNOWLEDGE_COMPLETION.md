@@ -1,5 +1,8 @@
 # Phase 18C: knowledge and evidence completion
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 Date: 2026-12-20. Branch `feature/preventvital-phase18c-knowledge-completion`, stacked on Phase 21 (PR #19).
 
 Phase 18C is a completion package inside the existing Phase 18 milestone. The roadmap denominator of 28 milestones

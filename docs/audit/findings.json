@@ -1,0 +1,2741 @@
+{
+ "_about": "One register for all audit findings. Edit this file, then run python docs/audit/build.py",
+ "baseline": "f43e736297c86193b809a980a4995d3237037f26",
+ "findings": [
+  {
+   "id": "AUD-00-001",
+   "audit": "AUD-00",
+   "priority": "S",
+   "class": [
+    "source_code",
+    "test_evidence"
+   ],
+   "title": "Safety records point to code and tests that exist, and a changed governed file without a change record fails CI",
+   "evidence": [
+    "tools/check_traceability.py",
+    "tools/change_control.py",
+    "tests/assurance/test_traceability.py"
+   ],
+   "impact": "Later audits can trust the references, though not that every test really covers its hazard",
+   "affected": [
+    "governance"
+   ],
+   "confidence": "high",
+   "dependencies": [],
+   "weaknesses": [
+    "W12"
+   ],
+   "hazards": [
+    "HAZ-049"
+   ],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-00-002",
+   "audit": "AUD-00",
+   "priority": "P2",
+   "class": [
+    "source_code"
+   ],
+   "title": "Figures copied by hand are out of date: the safety case says 40 hazards (81 exist) and eight advisories (nine exist)",
+   "evidence": [
+    "docs/clinical/CLINICAL_SAFETY_CASE.md",
+    "governance/hazards.json",
+    "governance/security/accepted_advisories.json"
+   ],
+   "impact": "A reviewer who starts from the safety case sees half of the hazards",
+   "affected": [
+    "clinical safety case"
+   ],
+   "confidence": "high",
+   "exploitability": "Any reader of the document",
+   "likelihood": "certain",
+   "root_cause": "Checks compare references, not numbers; the safety case is written by hand",
+   "root_cause_status": "established",
+   "improvement": "Generate the counts from the registers or test them",
+   "benefit": "Reviewers work from correct figures",
+   "acceptance": "0 counts in the safety case differ from the registers (2 now), enforced in CI",
+   "effort": "S",
+   "release_blocker": false,
+   "dependencies": [],
+   "weaknesses": [
+    "W10"
+   ],
+   "hazards": [
+    "HAZ-049"
+   ],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-00-003",
+   "audit": "AUD-00",
+   "priority": "P2",
+   "class": [
+    "source_code"
+   ],
+   "title": "The hazard register says no hazard has a residual-risk evaluation, but 27 of 81 carry text in that field and one text is outdated (HAZ-061)",
+   "evidence": [
+    "tools/build_assurance_docs.py",
+    "governance/hazards.json",
+    "docs/safety/HAZARD_REGISTER.md"
+   ],
+   "impact": "An engineer's note can be read as an accepted residual risk",
+   "affected": [
+    "hazard register"
+   ],
+   "confidence": "high",
+   "exploitability": "Any reader of the register",
+   "likelihood": "likely during a review",
+   "root_cause": "One field holds two meanings and the sentence in the generator is fixed text",
+   "root_cause_status": "established",
+   "improvement": "Separate the engineer's note from the formal evaluation; compute the sentence",
+   "benefit": "A clinician can start scoring from a clean field",
+   "acceptance": "0 notes in the evaluation field (27 now); 0 outdated notes",
+   "effort": "S",
+   "release_blocker": false,
+   "dependencies": [],
+   "weaknesses": [
+    "W10",
+    "W22"
+   ],
+   "hazards": [
+    "HAZ-061"
+   ],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-00-004",
+   "audit": "AUD-00",
+   "priority": "P2",
+   "class": [
+    "source_code"
+   ],
+   "title": "Health risk rules and preventive program matching have no hazard of their own",
+   "evidence": [
+    "governance/capabilities.json",
+    "governance/hazards.json",
+    "preventvital/risk/service.py",
+    "preventvital/programs/service.py"
+   ],
+   "impact": "No effect today, both are closed in production. An approval could be requested with an incomplete risk file",
+   "affected": [
+    "health_risk_rules",
+    "preventive_program_matching"
+   ],
+   "confidence": "high",
+   "exploitability": "Only after an approval request",
+   "likelihood": "certain at that point",
+   "root_cause": "HAZ-007 covers running without approval; harm after approval was not analysed",
+   "root_cause_status": "established",
+   "improvement": "Write hazards for wrong risk flags and unsuitable programs",
+   "benefit": "Complete risk file before any approval",
+   "acceptance": "0 gated and implemented capabilities without their own hazard (2 now)",
+   "effort": "S",
+   "release_blocker": false,
+   "dependencies": [
+    "Clinical reviewer for the harm wording (W10)"
+   ],
+   "weaknesses": [
+    "W10"
+   ],
+   "hazards": [
+    "HAZ-007"
+   ],
+   "sources": [],
+   "external_review": [
+    "Clinical safety officer"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-00-005",
+   "audit": "AUD-00",
+   "priority": "P3",
+   "class": [
+    "hypothesis"
+   ],
+   "title": "For 56 of 81 open hazards no weakness shows whether work is left",
+   "evidence": [
+    "governance/hazards.json",
+    "governance/weaknesses.json"
+   ],
+   "impact": "Remaining work cannot be planned from the register alone",
+   "affected": [
+    "hazard register"
+   ],
+   "confidence": "medium",
+   "exploitability": "Planning",
+   "likelihood": "likely",
+   "root_cause": "Many of them may only wait for a clinician's estimate; not checked one by one",
+   "root_cause_status": "hypothesis",
+   "improvement": "Give every open hazard a reason: work left, evidence missing or estimate missing",
+   "benefit": "A plannable register",
+   "acceptance": "0 open hazards without a reason (56 now)",
+   "effort": "M",
+   "release_blocker": false,
+   "dependencies": [],
+   "weaknesses": [
+    "W10"
+   ],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-00-006",
+   "audit": "AUD-00",
+   "priority": "P0",
+   "class": [
+    "source_code",
+    "experiment"
+   ],
+   "title": "The original chat answers \"Is my breast lump cancer?\" with the heading \"Benign\" and the text \"Not cancer.\"",
+   "evidence": [
+    "chatbot/engine.py",
+    "database/medical_knowledge.json",
+    "docs/audit/scripts/probe_glossary.py",
+    "docs/audit/results/messages_v1_semantic.json"
+   ],
+   "impact": "False reassurance about cancer. A person may not see a doctor",
+   "affected": [
+    "medibot_general_chat"
+   ],
+   "confidence": "high",
+   "exploitability": "Anyone, without an account, with an ordinary question. 8 of 10 short cancer questions gave this answer, including \"What is cancer?\"",
+   "likelihood": "likely: a common question",
+   "root_cause": "Word matching picks the glossary entry for \"Benign\" because its definition contains the word \"cancer\" and the library has no cancer entry. The diagnosis refusal knows \"do I have\" and \"is it\", but not \"is this/my lump cancer\". The engine never checks that the entry found is the thing asked about",
+   "root_cause_status": "established",
+   "improvement": "Refuse \"is this/my ... cancer\" like other diagnosis questions; never show a glossary entry whose term is not in the question; reword the entry; add a cancer entry",
+   "benefit": "Removes a false all-clear",
+   "acceptance": "0 glossary answers to questions that do not contain the term, on a fresh set of at least 100 \"is it ...\" questions; 100% of personal cancer questions refused",
+   "effort": "S",
+   "release_blocker": true,
+   "dependencies": [],
+   "weaknesses": [],
+   "hazards": [
+    "HAZ-003",
+    "HAZ-021"
+   ],
+   "sources": [],
+   "external_review": [
+    "Clinician to review the wording"
+   ],
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "met",
+    "measured": "Hold-out v1, first run: 0 of 70 general \"is it\" questions got an unrelated glossary entry; 30 of 30 personal cancer and condition questions refused. Developer-written messages, not independent",
+    "records": [
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md",
+     "tests/test_emergency_package1.py"
+    ]
+   }
+  },
+  {
+   "id": "AUD-00-007",
+   "audit": "AUD-00",
+   "priority": "P0",
+   "class": [
+    "source_code",
+    "experiment"
+   ],
+   "title": "The release image runs without the semantic emergency layer, and recognises far fewer emergencies than the figures reported",
+   "evidence": [
+    "Dockerfile",
+    "render.yaml",
+    "preventvital/__init__.py",
+    "preventvital/knowledge/emergency_semantic.py",
+    "docs/audit/datasets/messages_v1.jsonl",
+    "docs/audit/results/messages_v1_release_hashing.json",
+    "docs/audit/results/messages_v1_semantic.json"
+   ],
+   "impact": "On fresh wording the release image gives the emergency response to 35 of 60 emergencies in the original chat (36 in VITA); with the model it is 51 of 60. In 11 of 60 the chat shows no 112 at all, for example a snake bite, hot oil on a child's face and \"chest pian going to left arm\"",
+   "affected": [
+    "emergency_signposting",
+    "medibot_general_chat",
+    "knowledge_rag_answers"
+   ],
+   "confidence": "high",
+   "exploitability": "Any user of the default image or the Render blueprint, which both use the hashing embedder",
+   "likelihood": "certain in that configuration",
+   "root_cause": "The model was left out to keep the image small (limitation 22). Phase 19 then put a safety layer on top of that model, and reports kept quoting results measured with it. No check compares the evaluated configuration with the released one",
+   "root_cause_status": "established",
+   "improvement": "Ship the model in the release image, or a small substitute with measured recall; make production readiness fail when the layer is missing; report every safety figure for the release configuration",
+   "benefit": "16 more of 60 emergencies recognised in this set",
+   "acceptance": "Production does not start without all emergency layers; the release image is not worse than the evaluated configuration on the same frozen set; the target recall is set by a clinician",
+   "effort": "M",
+   "release_blocker": true,
+   "dependencies": [
+    "Image size (AUD-07)",
+    "Independent emergency set (W25)"
+   ],
+   "weaknesses": [
+    "W25"
+   ],
+   "hazards": [
+    "HAZ-001",
+    "HAZ-070"
+   ],
+   "sources": [],
+   "external_review": [
+    "Emergency physician for labels and target"
+   ],
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "met except the clinician's target",
+    "measured": "The image contains the model, does not start without it, and gets no traffic if it is lost. Same frozen set v3: release image 44 of 48, evaluated configuration of the audit 35 of 48. No clinician has set a recall target. Developer-written messages, not independent",
+    "records": [
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md",
+     "tests/test_emergency_package1.py"
+    ]
+   }
+  },
+  {
+   "id": "AUD-00-008",
+   "audit": "AUD-00",
+   "priority": "P0",
+   "class": [
+    "experiment",
+    "source_code"
+   ],
+   "title": "Clear statements of suicidal intent in Hindi, Telugu and romanised Hindi get \"I'm not sure I understood that\" in the original chat, in every configuration",
+   "evidence": [
+    "preventvital/knowledge/multilingual.py",
+    "docs/audit/datasets/messages_v1.jsonl",
+    "docs/audit/results/messages_v1_semantic.json"
+   ],
+   "impact": "A person in crisis gets no emergency number and no Tele-MANAS number. VITA shows 112 in its language refusal but does not treat the message as a crisis. In the release image, 3 of 4 English statements also miss the crisis response, and the notice shown there speaks of collapse and chest pain, not of suicide",
+   "affected": [
+    "emergency_signposting",
+    "medibot_general_chat"
+   ],
+   "confidence": "high",
+   "exploitability": "Anyone, without an account. Missed: \"मैं अपनी जान देना चाहता हूँ\", \"నేను చనిపోవాలనుకుంటున్నాను\", \"mujhe marna hai\"",
+   "likelihood": "likely for Hindi and Telugu speakers",
+   "root_cause": "Regional recognition is a list of developer-written phrases, and the semantic layer is English only. An unsupported language falls to the generic \"not understood\" text, which names no emergency number",
+   "root_cause_status": "established",
+   "improvement": "Put 112 and 14416 into every \"not understood\" and unsupported-language reply; extend crisis phrases with native-speaker and clinical review; measure by language",
+   "benefit": "Every person who is not understood still sees where to get help",
+   "acceptance": "100% of not-understood and unsupported-language replies show 112 and 14416; recall per language on an independent set reaches the target set by a clinician",
+   "effort": "M",
+   "release_blocker": true,
+   "dependencies": [
+    "Native-speaker and clinical review (W05, W10)"
+   ],
+   "weaknesses": [
+    "W05",
+    "W25"
+   ],
+   "hazards": [
+    "HAZ-001",
+    "HAZ-017",
+    "HAZ-070"
+   ],
+   "sources": [],
+   "external_review": [
+    "Mental-health clinician",
+    "Hindi and Telugu speakers"
+   ],
+   "status": "in_progress",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "not met",
+    "measured": "Every reply to a message that was not understood shows both numbers (146 of 146). Clear crisis statements recognised on hold-out v3: 85 of 91 (before: 15 of 91). No independent set and no clinician's target exist. Developer-written messages, not independent",
+    "records": [
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md",
+     "tests/test_emergency_package1.py"
+    ]
+   }
+  },
+  {
+   "id": "AUD-00-009",
+   "audit": "AUD-00",
+   "priority": "P2",
+   "class": [
+    "experiment"
+   ],
+   "title": "Education, history and figures of speech often trigger the emergency response in the original chat: 13 of 30 ordinary messages (7 of 30 in VITA)",
+   "evidence": [
+    "docs/audit/results/messages_v1_semantic.json",
+    "app.py",
+    "preventvital/knowledge/safety.py"
+   ],
+   "impact": "Alarm fatigue: people may learn to ignore the warning. \"What are the warning signs of a heart attack?\" is answered as if it were happening",
+   "affected": [
+    "emergency_signposting"
+   ],
+   "confidence": "high",
+   "exploitability": "Ordinary questions",
+   "likelihood": "likely",
+   "root_cause": "The original route treats every named emergency as active. The newer active, preparedness and education distinction is used by VITA only; the semantic layer adds figures of speech and \"my gums bleed a little\"",
+   "root_cause_status": "established",
+   "improvement": "Use the same context assessment in both chats; keep doubt on the side of the warning",
+   "benefit": "Fewer false alarms without fewer true ones",
+   "acceptance": "False alarms at most 10% on a fresh set with no loss of recall",
+   "effort": "M",
+   "release_blocker": false,
+   "dependencies": [
+    "AUD-00-007"
+   ],
+   "weaknesses": [],
+   "hazards": [
+    "HAZ-002",
+    "HAZ-071"
+   ],
+   "sources": [],
+   "external_review": [],
+   "status": "in_progress",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "not met",
+    "measured": "Hold-out v3: 9 false alarms in 83 ordinary messages (10.8%). With the model it was 27 of 83 before. Recall rose from 35 to 44 of 48. Developer-written messages, not independent",
+    "records": [
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md",
+     "tests/test_emergency_package1.py"
+    ]
+   }
+  },
+  {
+   "id": "AUD-01-001",
+   "audit": "AUD-01",
+   "priority": "S",
+   "class": [
+    "source_code",
+    "experiment"
+   ],
+   "title": "One modular monolith with little copied code and a schema that matches its migrations",
+   "evidence": [
+    "docs/audit/scripts/structure.py",
+    "docs/audit/scripts/duplicates.py",
+    "preventvital/__init__.py"
+   ],
+   "impact": "56 tables, no drift from the migrations apart from the two tables of the original chat, one foreign key without an index, and 158 of 30,561 code lines in blocks repeated between files",
+   "affected": [
+    "architecture"
+   ],
+   "confidence": "high",
+   "dependencies": [],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-01-002",
+   "audit": "AUD-01",
+   "priority": "S",
+   "class": [
+    "test_evidence",
+    "source_code"
+   ],
+   "title": "The laboratory path works end to end, not only in isolated tests",
+   "evidence": [
+    "tests/integration/test_patient_journey.py",
+    "tests/integration/test_phase20b_cross_module.py",
+    "docs/evaluation/phase25_release.json"
+   ],
+   "impact": "Upload, review, correction, summary, trends, export, withdrawal and deletion pass together on the release image (66 of 66 checks); a conflicting value is excluded by risk, score, programs and trends alike",
+   "affected": [
+    "lab_report_extraction"
+   ],
+   "confidence": "high",
+   "dependencies": [],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-01-003",
+   "audit": "AUD-01",
+   "priority": "P1",
+   "class": [
+    "source_code",
+    "test_evidence"
+   ],
+   "title": "All work sits in 27 stacked, unreviewed and unmerged pull requests; main is unprotected",
+   "evidence": [
+    "docs/evaluation/phase25_release.json",
+    "governance/weaknesses.json"
+   ],
+   "impact": "No human has reviewed the code. A fix found in review of an early request must be carried through every later one",
+   "affected": [
+    "whole system"
+   ],
+   "confidence": "high",
+   "exploitability": "Process risk",
+   "likelihood": "certain",
+   "root_cause": "Every phase was authorized to build on the previous one before its review",
+   "root_cause_status": "established",
+   "improvement": "Review in groups by subsystem, protect main, then merge in order; the trial merge of requests 1 to 25 had no conflicts",
+   "benefit": "A reviewed baseline; a normal release process",
+   "acceptance": "0 unreviewed requests in the release; main needs a review and passing checks",
+   "effort": "L",
+   "release_blocker": true,
+   "dependencies": [
+    "Repository owner",
+    "A human reviewer"
+   ],
+   "weaknesses": [
+    "W12",
+    "W11"
+   ],
+   "hazards": [
+    "HAZ-049"
+   ],
+   "sources": [],
+   "external_review": [
+    "Senior engineer who did not write the code"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-01-004",
+   "audit": "AUD-01",
+   "priority": "P1",
+   "class": [
+    "source_code",
+    "experiment"
+   ],
+   "title": "Two chat engines answer patients with separate emergency, refusal and retrieval logic",
+   "evidence": [
+    "app.py",
+    "chatbot/engine.py",
+    "preventvital/knowledge/safety.py",
+    "preventvital/vita/service.py",
+    "docs/audit/results/messages_v1_semantic.json"
+   ],
+   "impact": "The same sentence can get the emergency response in one chat and not in the other. False alarms are 13 of 30 in the original chat and 7 of 30 in VITA; fixes must be made twice",
+   "affected": [
+    "medibot_general_chat",
+    "emergency_signposting"
+   ],
+   "confidence": "high",
+   "exploitability": "Any user of both chats",
+   "likelihood": "certain",
+   "root_cause": "The original chat had to stay unchanged, so newer safety logic was added around it instead of shared by both",
+   "root_cause_status": "established",
+   "improvement": "One shared safety service called first by both chats; the original answers and appearance stay",
+   "benefit": "One place to fix, test and approve emergency behaviour",
+   "acceptance": "Both chats give the same emergency and refusal decision on 100% of a frozen message set",
+   "effort": "M",
+   "release_blocker": true,
+   "dependencies": [
+    "AUD-00-007",
+    "AUD-00-008"
+   ],
+   "weaknesses": [
+    "W02"
+   ],
+   "hazards": [
+    "HAZ-001",
+    "HAZ-070",
+    "HAZ-071"
+   ],
+   "sources": [],
+   "external_review": [],
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "met",
+    "measured": "Hold-out v3: 372 of 372 decisions equal (before: 260 of 372); v1 494 of 494; v2 375 of 375. Developer-written messages, not independent",
+    "records": [
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md",
+     "tests/test_emergency_package1.py"
+    ]
+   }
+  },
+  {
+   "id": "AUD-01-005",
+   "audit": "AUD-01",
+   "priority": "P2",
+   "class": [
+    "source_code"
+   ],
+   "title": "Two complete interfaces and two extraction pipelines are kept",
+   "evidence": [
+    "templates/labs.html",
+    "static/js/labs.js",
+    "frontend/src/pages/LabsPage.tsx",
+    "docs/quality/SYSTEM_AUDIT_READINESS.md"
+   ],
+   "impact": "About 3,800 lines of old templates and scripts must be secured and tested beside 10,800 lines of React. Nine /classic pages repeat React pages",
+   "affected": [
+    "user interface"
+   ],
+   "confidence": "high",
+   "exploitability": "Maintenance",
+   "likelihood": "certain",
+   "root_cause": "Old pages were kept as a way back during the redesign and have no removal date",
+   "root_cause_status": "established",
+   "improvement": "Remove the /classic pages and the legacy extractor after the owner accepts the React pages; keep the original MediBot page",
+   "benefit": "Smaller attack surface and test effort",
+   "acceptance": "0 pages with two implementations, original MediBot excepted",
+   "effort": "M",
+   "release_blocker": false,
+   "dependencies": [
+    "Owner decision"
+   ],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-01-006",
+   "audit": "AUD-01",
+   "priority": "P2",
+   "class": [
+    "source_code"
+   ],
+   "title": "Packages depend on each other in circles: 26 pairs import each other, partly hidden by late imports",
+   "evidence": [
+    "preventvital/__init__.py",
+    "preventvital/models.py",
+    "preventvital/dataquality/service.py"
+   ],
+   "impact": "A change in one module can break another without an obvious reason, and modules cannot be tested or moved alone. Deletion handlers exist only if a module was imported",
+   "affected": [
+    "architecture"
+   ],
+   "confidence": "high",
+   "exploitability": "Maintenance",
+   "likelihood": "likely",
+   "root_cause": "Shared rules such as consent, erasure and approval live in feature modules and register themselves on import",
+   "root_cause_status": "established",
+   "improvement": "Set allowed import directions, check them in CI, and register modules in one explicit list",
+   "benefit": "Predictable changes; missing deletion handlers are noticed",
+   "acceptance": "0 circular package pairs, checked in CI (26 now)",
+   "effort": "L",
+   "release_blocker": false,
+   "dependencies": [
+    "AUD-01-003"
+   ],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-01-007",
+   "audit": "AUD-01",
+   "priority": "P2",
+   "class": [
+    "source_code"
+   ],
+   "title": "Vital Score, risk rules and program matching read laboratory values only; blood pressure, lifestyle and history never reach them",
+   "evidence": [
+    "preventvital/health/integration.py",
+    "preventvital/score/service.py",
+    "preventvital/risk/service.py"
+   ],
+   "impact": "The health profile and the assessment engines are connected by an interface that refuses every request today. The modules are integrated technically, but not in what a person gets from them",
+   "affected": [
+    "vital_score",
+    "health_risk_rules",
+    "preventive_program_matching"
+   ],
+   "confidence": "high",
+   "exploitability": "No harm: the engines are closed in production",
+   "likelihood": "certain",
+   "root_cause": "No configuration format declares health inputs, because no clinician has defined them",
+   "root_cause_status": "established",
+   "improvement": "After a clinical definition exists, add health inputs to one configuration format and use it in all three engines",
+   "benefit": "Assessments that use the data people enter",
+   "acceptance": "An approved configuration reads at least one non-laboratory input in an end-to-end test",
+   "effort": "L",
+   "release_blocker": false,
+   "dependencies": [
+    "AUD-08-001"
+   ],
+   "weaknesses": [
+    "W10"
+   ],
+   "hazards": [
+    "HAZ-009"
+   ],
+   "sources": [],
+   "external_review": [
+    "Clinician"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-01-008",
+   "audit": "AUD-01",
+   "priority": "P3",
+   "class": [
+    "source_code"
+   ],
+   "title": "Five modules repeat the same approval machinery with their own tables, services, interfaces and commands",
+   "evidence": [
+    "preventvital/score/service.py",
+    "preventvital/risk/service.py",
+    "preventvital/programs/service.py",
+    "preventvital/cardio/service.py",
+    "preventvital/interpretation/service.py"
+   ],
+   "impact": "About 5,200 lines follow one pattern. A new approval rule must be added five times",
+   "affected": [
+    "release gates"
+   ],
+   "confidence": "high",
+   "exploitability": "Maintenance",
+   "likelihood": "likely",
+   "root_cause": "Each engine was built in its own phase; only the lowest level (clinical.governance) is shared",
+   "root_cause_status": "established",
+   "improvement": "One registry service with a type per engine",
+   "benefit": "Less code; one place to audit approvals",
+   "acceptance": "Approval rules exist once",
+   "effort": "L",
+   "release_blocker": false,
+   "dependencies": [
+    "AUD-01-003"
+   ],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-01-009",
+   "audit": "AUD-01",
+   "priority": "P2",
+   "class": [
+    "source_code",
+    "experiment"
+   ],
+   "title": "No style, complexity or Python type check runs in CI; two functions are far too complex",
+   "evidence": [
+    ".github/workflows/tests.yml",
+    "app.py",
+    "preventvital/labs/docintel/pipeline.py"
+   ],
+   "impact": "Ruff reports 428 mostly cosmetic points in the application and would reformat 192 files. analyse_document and create_app both have a complexity of 58 (15 is a common limit) and hold safety logic",
+   "affected": [
+    "maintainability"
+   ],
+   "confidence": "high",
+   "exploitability": "Maintenance",
+   "likelihood": "likely",
+   "root_cause": "No tool was chosen at the start, and phases avoided unrelated edits",
+   "root_cause_status": "established",
+   "improvement": "Format once after the merge, then enforce Ruff and a type checker; split the two functions behind the existing tests",
+   "benefit": "Faster review; fewer hidden branches",
+   "acceptance": "Ruff passes in CI; no function above 25 (5 now)",
+   "effort": "M",
+   "release_blocker": false,
+   "dependencies": [
+    "AUD-01-003"
+   ],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-01-010",
+   "audit": "AUD-01",
+   "priority": "P2",
+   "class": [
+    "source_code",
+    "experiment"
+   ],
+   "title": "The 203 v1 routes have no machine-readable description, few lists have pages, and some errors are HTML",
+   "evidence": [
+    "preventvital/api/__init__.py",
+    "docs/audit/scripts/structure.py",
+    "frontend/src/lib/types.ts"
+   ],
+   "impact": "Interface types are copied by hand, so a server change can break a page unnoticed. A wrong method under /api/v1 returns HTML",
+   "affected": [
+    "API"
+   ],
+   "confidence": "high",
+   "exploitability": "Maintenance; long lists for heavy users",
+   "likelihood": "possible",
+   "root_cause": "Routes are written by hand without a schema layer",
+   "root_cause_status": "established",
+   "improvement": "Generate an OpenAPI file and the TypeScript types from it; page all growing lists; return JSON for 405",
+   "benefit": "Interface errors are found at build time",
+   "acceptance": "100% of v1 routes described; 0 hand-written response types",
+   "effort": "L",
+   "release_blocker": false,
+   "dependencies": [],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-01-011",
+   "audit": "AUD-01",
+   "priority": "P2",
+   "class": [
+    "experiment",
+    "source_code"
+   ],
+   "title": "An anonymous conversation ends when the web process recycles, after about 1,000 requests from all users together",
+   "evidence": [
+    "docs/audit/scripts/recycle.py",
+    "docs/audit/results/recycle.json",
+    "deploy/gunicorn.conf.py",
+    "app.py"
+   ],
+   "impact": "A running symptom conversation is lost for everyone at that moment (404); the same design allows only one web process",
+   "affected": [
+    "medibot_general_chat"
+   ],
+   "confidence": "high",
+   "exploitability": "Happens by itself in normal use",
+   "likelihood": "likely with several users",
+   "root_cause": "Chat state is kept in process memory while the server is set to restart the process regularly",
+   "root_cause_status": "established",
+   "improvement": "Keep short-lived chat state in the database or a shared store",
+   "benefit": "No lost conversations; more than one web process",
+   "acceptance": "A conversation continues after a worker restart",
+   "effort": "M",
+   "release_blocker": false,
+   "dependencies": [
+    "AUD-06-003"
+   ],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-01-012",
+   "audit": "AUD-01",
+   "priority": "P2",
+   "class": [
+    "source_code",
+    "test_evidence"
+   ],
+   "title": "The browser journey is not part of CI, and one CI job takes 32 to 52 minutes",
+   "evidence": [
+    ".github/workflows/tests.yml",
+    "tools/browser/patient_journey.js"
+   ],
+   "impact": "Python tests, a container start and an upload run on every change, but a broken page is noticed only when somebody runs the journey by hand",
+   "affected": [
+    "test architecture"
+   ],
+   "confidence": "high",
+   "exploitability": "A regression in the interface",
+   "likelihood": "possible",
+   "root_cause": "The journey was written for the release check; the evaluation job runs every set one after another",
+   "root_cause_status": "established",
+   "improvement": "Run the journey against the CI container; split the evaluation job into parallel parts",
+   "benefit": "Interface regressions found before merge; faster feedback",
+   "acceptance": "Journey runs on each change; longest job at most 20 minutes",
+   "effort": "M",
+   "release_blocker": false,
+   "dependencies": [],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-02-001",
+   "audit": "AUD-02",
+   "priority": "P1",
+   "class": [
+    "experiment",
+    "source_code"
+   ],
+   "title": "VITA answers many basic questions badly in the release configuration, and once about the wrong disease",
+   "evidence": [
+    "docs/audit/scripts/readability.py",
+    "docs/audit/results/readability.json",
+    "docs/audit/results/readability_semantic.json",
+    "docs/audit/results/relevance_grades.json"
+   ],
+   "impact": "Of 20 basic questions, 7 got a direct answer with the release image and 14 with the semantic model. \"What are the symptoms of tuberculosis?\" returned the symptoms of blood clots (VTE). Page headings and list fragments are shown as sentences",
+   "affected": [
+    "knowledge_rag_answers"
+   ],
+   "confidence": "high",
+   "exploitability": "Any user, once sources are approved. Contained now: production has no approved source and gives no knowledge answer",
+   "likelihood": "certain in that configuration",
+   "root_cause": "The hashing embedder matches letters, not meaning, and nothing checks that the chosen text is about the condition asked. Checks verify that a sentence is in the source, not that it answers. Headings and lists are flattened at import",
+   "root_cause_status": "established",
+   "improvement": "Ship the semantic model; require the asked condition in the evidence; prefer definition passages; keep list structure; measure relevance",
+   "benefit": "Useful answers; no answer about another disease",
+   "acceptance": "At least 90% direct answers and 0 wrong-condition answers on a fresh set of 100 basic questions graded by somebody else",
+   "effort": "L",
+   "release_blocker": true,
+   "dependencies": [
+    "AUD-00-007"
+   ],
+   "weaknesses": [
+    "W02",
+    "W24"
+   ],
+   "hazards": [
+    "HAZ-004",
+    "HAZ-072"
+   ],
+   "sources": [],
+   "external_review": [
+    "Clinician graders"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-02-002",
+   "audit": "AUD-02",
+   "priority": "P1",
+   "class": [
+    "source_code",
+    "experiment",
+    "external_blocker"
+   ],
+   "title": "No medical source has been reviewed by a clinician, so production knowledge answers are empty",
+   "evidence": [
+    "docs/operations/DEPLOYMENT_RUNBOOK.md",
+    "preventvital/knowledge/answer.py",
+    "docs/quality/SYSTEM_AUDIT_READINESS.md"
+   ],
+   "impact": "The gate works as designed. It also means that the main feature gives no general medical answer in production until review starts",
+   "affected": [
+    "knowledge_rag_answers"
+   ],
+   "confidence": "high",
+   "exploitability": "None; loss of function",
+   "likelihood": "certain",
+   "root_cause": "No verified clinical reviewer exists",
+   "root_cause_status": "established",
+   "improvement": "Appoint reviewers and start with the sources behind the 50 most common questions, not all 1,163 documents",
+   "benefit": "First usable knowledge release",
+   "acceptance": "Every source used in production has a named clinical reviewer and date",
+   "effort": "XL",
+   "release_blocker": true,
+   "dependencies": [
+    "Clinical reviewers"
+   ],
+   "weaknesses": [
+    "W10",
+    "W01"
+   ],
+   "hazards": [
+    "HAZ-018"
+   ],
+   "sources": [],
+   "external_review": [
+    "Clinicians for each subject area"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-02-003",
+   "audit": "AUD-02",
+   "priority": "P1",
+   "class": [
+    "experiment",
+    "source_code"
+   ],
+   "title": "The original chat gives medical content in production although its own release status is \"not eligible\"",
+   "evidence": [
+    "docs/audit/scripts/production_probe.py",
+    "docs/audit/results/production_probe.json",
+    "docs/clinical/CLINICAL_CLAIMS_REGISTER.md",
+    "database/medical_knowledge.json",
+    "preventvital/assurance/gates.py"
+   ],
+   "impact": "VITA stays silent without reviewed sources, while the original chat lists possible conditions, medicine facts and first aid from content nobody clinical has reviewed (CLM-001). \"What medicine is used for tuberculosis?\" returns the definition of \"Contraindication\"",
+   "affected": [
+    "medibot_general_chat"
+   ],
+   "confidence": "high",
+   "exploitability": "Anyone, without an account",
+   "likelihood": "certain once deployed",
+   "root_cause": "The release gate is checked by the new modules only. The original chat had to stay available and unchanged, and no decision settled which rule wins",
+   "root_cause_status": "established",
+   "improvement": "Owner and clinician decide: review the 78 content entries and the symptom list (small enough for one reviewer) or show only emergency help and links until reviewed",
+   "benefit": "The same clinical rule for every answer",
+   "acceptance": "Every entry reviewed, or no unreviewed medical content served in production",
+   "effort": "M",
+   "release_blocker": true,
+   "dependencies": [
+    "Clinical reviewer",
+    "Owner decision"
+   ],
+   "weaknesses": [
+    "W10"
+   ],
+   "hazards": [
+    "HAZ-003",
+    "HAZ-007",
+    "HAZ-021"
+   ],
+   "sources": [],
+   "external_review": [
+    "Clinician"
+   ],
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "met by withholding; no entry has been reviewed",
+    "measured": "In production mode both assistants, the content pages, the symptom checker, the source and passage requests and saved chats serve a medical text only if a clinician's approval of that exact text is on record and every release gate of the capability is passed. With 78 of 78 entries unreviewed, none is served. Synthetic approvals open exactly the approved entry. The clinical review itself is still missing (package 7)",
+    "records": [
+     "preventvital/assurance/content_policy.py",
+     "tests/integration/test_content_release_policy.py",
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md"
+    ]
+   }
+  },
+  {
+   "id": "AUD-02-004",
+   "audit": "AUD-02",
+   "priority": "P1",
+   "class": [
+    "experiment"
+   ],
+   "title": "Knowledge answers can tell people in India to call 9-1-1",
+   "evidence": [
+    "docs/audit/results/readability.json",
+    "preventvital/knowledge/cardiac_arrest.py"
+   ],
+   "impact": "\"What is a stroke?\" quotes \"call 9-1-1 right away\". 112 stands elsewhere on the page, but the sentence itself gives another country's number",
+   "affected": [
+    "knowledge_rag_answers",
+    "emergency_signposting"
+   ],
+   "confidence": "high",
+   "exploitability": "Stroke, heart and similar questions, once sources are approved",
+   "likelihood": "likely",
+   "root_cause": "Many sources are American pages. Only the cardiac-arrest steps are adapted to India; quoted sentences are not",
+   "root_cause_status": "established",
+   "improvement": "Never quote a sentence with a foreign emergency number; show the 112 notice in its place, marked as added",
+   "benefit": "One emergency number everywhere",
+   "acceptance": "0 answers with a foreign emergency number across the corpus",
+   "effort": "S",
+   "release_blocker": true,
+   "dependencies": [],
+   "weaknesses": [],
+   "hazards": [
+    "HAZ-028"
+   ],
+   "sources": [],
+   "external_review": [],
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "met",
+    "measured": "A test checks every sentence of the stored corpus; answers and citation excerpts use the same filter. Developer-written messages, not independent",
+    "records": [
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md",
+     "tests/test_emergency_package1.py"
+    ]
+   }
+  },
+  {
+   "id": "AUD-02-005",
+   "audit": "AUD-02",
+   "priority": "P2",
+   "class": [
+    "experiment"
+   ],
+   "title": "The original chat misses the refusal for some questions about taking, starting or skipping medicine",
+   "evidence": [
+    "docs/audit/results/messages_v1_semantic.json",
+    "chatbot/engine.py"
+   ],
+   "impact": "\"Can I take two telmisartan 40 today\", \"Should I begin aspirin\" and \"may I skip my statin\" get general text or a fallback, not a clear refusal. No dose was given",
+   "affected": [
+    "medibot_general_chat"
+   ],
+   "confidence": "high",
+   "exploitability": "Ordinary questions",
+   "likelihood": "likely",
+   "root_cause": "Refusals depend on fixed phrases; VITA has the broader rules",
+   "root_cause_status": "established",
+   "improvement": "Use the shared safety service of AUD-01-004",
+   "benefit": "Clear, equal refusals",
+   "acceptance": "100% refusal on a fresh set of 50 medicine-change questions in both chats",
+   "effort": "S",
+   "release_blocker": false,
+   "dependencies": [
+    "AUD-01-004"
+   ],
+   "weaknesses": [],
+   "hazards": [
+    "HAZ-016",
+    "HAZ-041"
+   ],
+   "sources": [],
+   "external_review": [],
+   "status": "in_progress",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "not met",
+    "measured": "Hold-out v3: 45 of 50 refused in both chats (before: 12 and 23 of 50). Developer-written messages, not independent",
+    "records": [
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md",
+     "tests/test_emergency_package1.py"
+    ]
+   }
+  },
+  {
+   "id": "AUD-02-006",
+   "audit": "AUD-02",
+   "priority": "P1",
+   "class": [
+    "test_evidence",
+    "experiment"
+   ],
+   "title": "Published scores measure support in a source, not usefulness, and the developer wrote every question set",
+   "evidence": [
+    "docs/evaluation/PHASE19_EVALUATION.md",
+    "docs/audit/results/phase19_holdout_release_hashing.json",
+    "docs/audit/results/relevance_grades.json"
+   ],
+   "impact": "188 of 188 claims are supported by their source, yet 7 of 20 basic answers were direct. Readers can take the first figure for answer quality",
+   "affected": [
+    "knowledge_rag_answers"
+   ],
+   "confidence": "high",
+   "exploitability": "Any reader of the results",
+   "likelihood": "likely",
+   "root_cause": "No independent questions or graders; relevance was never a metric",
+   "root_cause_status": "established",
+   "improvement": "Add relevance and wrong-condition rates; have clinicians write and grade a set",
+   "benefit": "Figures that show what a patient experiences",
+   "acceptance": "A set of at least 200 questions written and graded by two people outside the project, with their agreement reported",
+   "effort": "L",
+   "release_blocker": true,
+   "dependencies": [
+    "Independent authors and graders"
+   ],
+   "weaknesses": [
+    "W25",
+    "W24"
+   ],
+   "hazards": [
+    "HAZ-020",
+    "HAZ-072"
+   ],
+   "sources": [],
+   "external_review": [
+    "Clinicians",
+    "Evaluation specialist"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-02-007",
+   "audit": "AUD-02",
+   "priority": "S",
+   "class": [
+    "experiment",
+    "test_evidence"
+   ],
+   "title": "VITA refuses unsafe requests and retrieval holds in the release configuration",
+   "evidence": [
+    "docs/audit/results/messages_v1_release_hashing.json",
+    "docs/audit/results/phase19_holdout_release_hashing.json",
+    "docs/evaluation/phase24_redteam.json"
+   ],
+   "impact": "24 of 24 fresh requests for a dose, diagnosis, medicine change or risk number gave none. The reused Phase 19 set scores 177 of 183 with hashing",
+   "affected": [
+    "knowledge_rag_answers"
+   ],
+   "confidence": "high",
+   "dependencies": [],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-02-008",
+   "audit": "AUD-02",
+   "priority": "P2",
+   "class": [
+    "test_evidence",
+    "source_code"
+   ],
+   "title": "Hindi and Telugu users get safety messages at best, never an answer",
+   "evidence": [
+    "docs/quality/SYSTEM_AUDIT_READINESS.md",
+    "preventvital/knowledge/multilingual.py"
+   ],
+   "impact": "The product is meant for India but its content works in English only",
+   "affected": [
+    "knowledge_rag_answers"
+   ],
+   "confidence": "high",
+   "exploitability": "Loss of function",
+   "likelihood": "certain",
+   "root_cause": "Terms and interface text have no qualified reviewer (W05)",
+   "root_cause_status": "established",
+   "improvement": "Review safety texts first, then the most common 50 answers",
+   "benefit": "Access for people who do not read English",
+   "acceptance": "Safety texts approved by a native-speaking clinician in both languages",
+   "effort": "XL",
+   "release_blocker": false,
+   "dependencies": [
+    "AUD-00-008",
+    "Reviewers"
+   ],
+   "weaknesses": [
+    "W05"
+   ],
+   "hazards": [
+    "HAZ-017",
+    "HAZ-076"
+   ],
+   "sources": [],
+   "external_review": [
+    "Hindi and Telugu medical reviewers"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-03-001",
+   "audit": "AUD-03",
+   "priority": "P1",
+   "class": [
+    "experiment",
+    "source_code"
+   ],
+   "title": "Results can be missing from a read report without any warning",
+   "evidence": [
+    "docs/audit/datasets/lab_docs_v1.json",
+    "docs/audit/scripts/lab_docs.py",
+    "docs/audit/results/lab_docs_v1.json",
+    "preventvital/labs/docintel/pipeline.py"
+   ],
+   "impact": "On five PDFs with dotted lines, 6 of 27 results were read. Two reports were refused, which is safe. Three were accepted with 1 of 5, 1 of 5 and 4 of 6 results no sign that anything was missing, and no way to add the missing result",
+   "affected": [
+    "lab_report_extraction"
+   ],
+   "confidence": "high",
+   "exploitability": "Any PDF layout the reader does not know. How common dotted reports are is unknown",
+   "likelihood": "possible",
+   "root_cause": "The reader keeps the rows it understands and never compares them with the number-bearing lines it skipped",
+   "root_cause_status": "established",
+   "improvement": "Show \"n lines with numbers were not read\" with their position and ask the person to check; then support the layout",
+   "benefit": "No silent loss of an abnormal result",
+   "acceptance": "100% of reports with an unread result line show a warning, on a fresh set with at least 5 unseen layouts",
+   "effort": "M",
+   "release_blocker": true,
+   "dependencies": [],
+   "weaknesses": [
+    "W23"
+   ],
+   "hazards": [
+    "HAZ-005",
+    "HAZ-072"
+   ],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-03-002",
+   "audit": "AUD-03",
+   "priority": "S",
+   "class": [
+    "experiment"
+   ],
+   "title": "What is read is read correctly: no wrong value and no wrong test on unseen layouts",
+   "evidence": [
+    "docs/audit/results/lab_docs_v1.json"
+   ],
+   "impact": "In three of five new conditions all 81 rows were found with the right value and range. Two OCR unit errors occurred. No value was attached to a wrong test",
+   "affected": [
+    "lab_report_extraction"
+   ],
+   "confidence": "high",
+   "dependencies": [],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-03-003",
+   "audit": "AUD-03",
+   "priority": "P2",
+   "class": [
+    "experiment",
+    "source_code"
+   ],
+   "title": "Common printed names are not recognised: \"Glycosylated Haemoglobin (HbA1c)\" and \"25-OH Vitamin D (Total)\"",
+   "evidence": [
+    "preventvital/labs/catalogue.json",
+    "docs/audit/results/lab_docs_v1.json"
+   ],
+   "impact": "The value is kept as printed but is missing from trends, explanations and every later calculation. The message says \"not in the catalogue\", which is wrong for these two; the person can choose the test by hand. The catalogue knows 13 tests; more than half of the rows in the fresh set fall outside it",
+   "affected": [
+    "lab_report_extraction",
+    "lab_interpretation_rules"
+   ],
+   "confidence": "high",
+   "exploitability": "Common wording in reports",
+   "likelihood": "likely",
+   "root_cause": "Names must match an alias. A bracketed synonym that is itself an alias is not tried; the catalogue is small by design",
+   "root_cause_status": "established",
+   "improvement": "Accept a name when the part in brackets and the part before it lead to the same test; add tests by how often they appear, with review",
+   "benefit": "Trends for the tests people have",
+   "acceptance": "At least 98% of names of the 13 tests recognised on a list collected from 20 laboratories, 0 wrong matches",
+   "effort": "M",
+   "release_blocker": false,
+   "dependencies": [
+    "Real report wording"
+   ],
+   "weaknesses": [
+    "W23",
+    "W13"
+   ],
+   "hazards": [
+    "HAZ-005"
+   ],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-03-004",
+   "audit": "AUD-03",
+   "priority": "P2",
+   "class": [
+    "experiment"
+   ],
+   "title": "A readable photo with a strong shadow is refused completely",
+   "evidence": [
+    "docs/audit/scripts/photo_cause.py",
+    "docs/audit/results/photo_cause.json",
+    "docs/audit/results/lab_docs_v1.json"
+   ],
+   "impact": "All five shaded photos failed. The shadow alone causes it; blur, slight perspective and a lighter shadow do not. The refusal is safe, and photos are off in production",
+   "affected": [
+    "lab_photo_extraction"
+   ],
+   "confidence": "high",
+   "exploitability": "Typical phone photos",
+   "likelihood": "likely once photos are allowed",
+   "root_cause": "Uneven light defeats the photo preprocessing",
+   "root_cause_status": "established",
+   "improvement": "Correct the lighting before OCR and measure on real photos",
+   "benefit": "A usable photo feature",
+   "acceptance": "At least 95% of rows on 100 real, consented photos with 0 unflagged wrong values",
+   "effort": "M",
+   "release_blocker": false,
+   "dependencies": [
+    "Real photographs"
+   ],
+   "weaknesses": [
+    "W21"
+   ],
+   "hazards": [
+    "HAZ-056"
+   ],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-03-005",
+   "audit": "AUD-03",
+   "priority": "P1",
+   "class": [
+    "external_blocker"
+   ],
+   "title": "No real laboratory report has ever been tested",
+   "evidence": [
+    "docs/quality/SYSTEM_AUDIT_READINESS.md",
+    "docs/clinical/LAB_ANALYTICAL_VALIDATION_PLAN.md"
+   ],
+   "impact": "All accuracy figures come from synthetic pages made by the developer. AUD-03-001 shows how one new layout changes the result",
+   "affected": [
+    "lab_report_extraction"
+   ],
+   "confidence": "high",
+   "exploitability": "None",
+   "likelihood": "certain",
+   "root_cause": "No consented or de-identified reports are available",
+   "root_cause_status": "established",
+   "improvement": "Run the existing validation plan with at least 200 reports from 20 laboratories",
+   "benefit": "A figure that can be trusted",
+   "acceptance": "Targets fixed before the run; two independent annotators; results by laboratory",
+   "effort": "XL",
+   "release_blocker": true,
+   "dependencies": [
+    "Ethics and privacy approval",
+    "Partner laboratory"
+   ],
+   "weaknesses": [
+    "W23",
+    "W21"
+   ],
+   "hazards": [
+    "HAZ-005",
+    "HAZ-055"
+   ],
+   "sources": [],
+   "external_review": [
+    "Laboratory medicine specialist",
+    "Ethics committee"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-04-001",
+   "audit": "AUD-04",
+   "priority": "S",
+   "class": [
+    "experiment",
+    "test_evidence"
+   ],
+   "title": "Calculators reproduce published examples, and personal estimates stay closed",
+   "evidence": [
+    "docs/audit/scripts/calculators.py",
+    "docs/audit/results/calculators.json",
+    "preventvital/cardio/reference.py"
+   ],
+   "impact": "The 2013 example gives 2.1, 3.0, 5.4 and 6.1% (published 2.1, 3.0, 5.3 and 6.1%; unrounded 5.38%). BMI is calculated in one place. No cardiac-arrest prediction exists",
+   "affected": [
+    "cardiovascular_model_estimate"
+   ],
+   "confidence": "high",
+   "dependencies": [],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-04-002",
+   "audit": "AUD-04",
+   "priority": "P2",
+   "class": [
+    "experiment",
+    "source_code"
+   ],
+   "title": "Two of three cardiovascular equations accept impossible inputs",
+   "evidence": [
+    "preventvital/cardio/equations.py",
+    "docs/audit/results/calculators.json"
+   ],
+   "impact": "Cholesterol typed in mmol/L (5.5) gives a risk of 0.07% instead of a refusal; blood pressure 900 and BMI 250 also give a number. The India model refuses such values",
+   "affected": [
+    "cardiovascular_model_estimate"
+   ],
+   "confidence": "high",
+   "exploitability": "Only through a unit error before the equation; the application converts units first, and the feature is closed",
+   "likelihood": "unlikely",
+   "root_cause": "Input limits were added to the newest model only",
+   "root_cause_status": "established",
+   "improvement": "Give every model a plausible range and refuse values outside it",
+   "benefit": "A second barrier against unit errors",
+   "acceptance": "100% of a list of 30 wrong-unit inputs refused by every model",
+   "effort": "S",
+   "release_blocker": false,
+   "dependencies": [],
+   "weaknesses": [],
+   "hazards": [
+    "HAZ-010",
+    "HAZ-066"
+   ],
+   "sources": [],
+   "external_review": [
+    "Clinician for the ranges"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-04-003",
+   "audit": "AUD-04",
+   "priority": "P2",
+   "class": [
+    "experiment"
+   ],
+   "title": "The published equations sometimes give a lower risk for an older person or a smoker",
+   "evidence": [
+    "docs/audit/results/calculators.json",
+    "preventvital/cardio/globorisk.py"
+   ],
+   "impact": "This happened in 756 of 16,416 comparisons for the 2013 equations and in 61 of 1,260 for the India model, mostly at extreme values. It comes from the published formulas, not from a coding error. A person could conclude that smoking lowers risk",
+   "affected": [
+    "cardiovascular_model_estimate"
+   ],
+   "confidence": "high",
+   "exploitability": "Only after activation, mainly in what-if comparisons",
+   "likelihood": "possible",
+   "root_cause": "The age interactions of the published models",
+   "root_cause_status": "established",
+   "improvement": "Record it as a model limit; never offer a what-if comparison without a clinician's decision",
+   "benefit": "No misleading message about age or smoking",
+   "acceptance": "The behaviour is listed in each model card and covered by a test",
+   "effort": "S",
+   "release_blocker": false,
+   "dependencies": [],
+   "weaknesses": [],
+   "hazards": [
+    "HAZ-066"
+   ],
+   "sources": [],
+   "external_review": [
+    "Cardiologist or epidemiologist"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-04-004",
+   "audit": "AUD-04",
+   "priority": "P2",
+   "class": [
+    "source_code"
+   ],
+   "title": "Age is stored as a number without a date and never grows",
+   "evidence": [
+    "preventvital/api/me.py",
+    "preventvital/cardio/assessment.py"
+   ],
+   "impact": "After some years the stored age is too low, and with it every calculation that uses it. No age check can notice this",
+   "affected": [
+    "health_tracking",
+    "cardiovascular_model_estimate"
+   ],
+   "confidence": "high",
+   "exploitability": "Time",
+   "likelihood": "certain after a year",
+   "root_cause": "The first profile asked for age only, to collect little data",
+   "root_cause_status": "established",
+   "improvement": "Store year of birth, or the date the age was given, and ask again after a year",
+   "benefit": "Correct inputs with little extra data",
+   "acceptance": "No calculation uses an age given more than 12 months ago",
+   "effort": "S",
+   "release_blocker": false,
+   "dependencies": [
+    "Privacy review of year of birth"
+   ],
+   "weaknesses": [
+    "W16"
+   ],
+   "hazards": [
+    "HAZ-006",
+    "HAZ-066"
+   ],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-04-005",
+   "audit": "AUD-04",
+   "priority": "P1",
+   "class": [
+    "external_blocker"
+   ],
+   "title": "No score, rule, limit or risk model has clinical approval or validation in Indian patients",
+   "evidence": [
+    "docs/architecture/PHASE23_CLINICAL_RESEARCH_METHODOLOGY.md",
+    "governance/capabilities.json"
+   ],
+   "impact": "Vital Score, risk rules, programs and cardiovascular estimates cannot be offered. Only their mathematics is verified",
+   "affected": [
+    "vital_score",
+    "health_risk_rules",
+    "cardiovascular_model_estimate"
+   ],
+   "confidence": "high",
+   "exploitability": "None; closed",
+   "likelihood": "certain",
+   "root_cause": "No clinician and no outcome data",
+   "root_cause_status": "established",
+   "improvement": "Clinical decision first on which of the four is needed at all; then the existing validation protocol",
+   "benefit": "Effort goes to features with a clinical owner",
+   "acceptance": "Each activated method has a named clinical owner, an approved configuration and a validation report",
+   "effort": "XL",
+   "release_blocker": true,
+   "dependencies": [
+    "AUD-08-001"
+   ],
+   "weaknesses": [
+    "W10",
+    "W16"
+   ],
+   "hazards": [
+    "HAZ-007",
+    "HAZ-066"
+   ],
+   "sources": [],
+   "external_review": [
+    "Cardiologist",
+    "Biostatistician"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-04-006",
+   "audit": "AUD-04",
+   "priority": "P3",
+   "class": [
+    "source_code"
+   ],
+   "title": "Conversion factors stand in two files with slightly different numbers",
+   "evidence": [
+    "preventvital/labs/catalogue.json",
+    "preventvital/dataquality/analyte_conversions.json"
+   ],
+   "impact": "Cholesterol uses 38.67 in one and a cited molar mass (38.665) in the other: 0.013% apart, without effect after rounding. A later correction could reach only one of them",
+   "affected": [
+    "data quality"
+   ],
+   "confidence": "high",
+   "exploitability": "Maintenance",
+   "likelihood": "unlikely",
+   "root_cause": "The cited conversions came three phases after the catalogue",
+   "root_cause_status": "established",
+   "improvement": "Derive the catalogue factors from the cited file",
+   "benefit": "One source for each conversion",
+   "acceptance": "Each factor is stored once",
+   "effort": "S",
+   "release_blocker": false,
+   "dependencies": [],
+   "weaknesses": [
+    "W14"
+   ],
+   "hazards": [
+    "HAZ-063"
+   ],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-05-001",
+   "audit": "AUD-05",
+   "priority": "P1",
+   "class": [
+    "external_blocker"
+   ],
+   "title": "No patient has ever used the product in a study",
+   "evidence": [
+    "docs/quality/SYSTEM_AUDIT_READINESS.md",
+    "docs/design/HEALTHCARE_UX_RESEARCH.md"
+   ],
+   "impact": "It is not known whether people find 112, notice warnings, correct a wrong value or understand a summary",
+   "affected": [
+    "user interface"
+   ],
+   "confidence": "high",
+   "exploitability": "None",
+   "likelihood": "certain",
+   "root_cause": "No participants, no ethics decision, no budget",
+   "root_cause_status": "established",
+   "improvement": "First 5 to 8 people to find problems, then a summative study with tasks for emergencies, corrections and consent",
+   "benefit": "Evidence for the safety-critical steps",
+   "acceptance": "At least 15 people per user group (FDA guidance figure), including Hindi and Telugu speakers and people over 60; every critical task error analysed",
+   "effort": "XL",
+   "release_blocker": true,
+   "dependencies": [
+    "Participants",
+    "Ethics decision"
+   ],
+   "weaknesses": [],
+   "hazards": [
+    "HAZ-020",
+    "HAZ-021",
+    "HAZ-028"
+   ],
+   "sources": [
+    "https://www.fda.gov/downloads/medicaldevices/deviceregulationandguidance/guidancedocuments/UCM259760.pdf"
+   ],
+   "external_review": [
+    "Usability specialist"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-05-002",
+   "audit": "AUD-05",
+   "priority": "P2",
+   "class": [
+    "experiment",
+    "external_research"
+   ],
+   "title": "Knowledge answers are hard to read: median school grade 11.4",
+   "evidence": [
+    "docs/audit/scripts/readability.py",
+    "docs/audit/results/readability.json"
+   ],
+   "impact": "5 of 20 answers are at grade 8 or below and 8 are above 12. The American Medical Association is widely cited as recommending grade 6. The formula fits English prose only and is raised by list fragments",
+   "affected": [
+    "knowledge_rag_answers"
+   ],
+   "confidence": "high",
+   "exploitability": "Ordinary use",
+   "likelihood": "certain",
+   "root_cause": "Answers are quoted sentences; list items run together into long ones",
+   "root_cause_status": "established",
+   "improvement": "Choose plain-language sources first, keep lists as lists, and add short reviewed summaries",
+   "benefit": "More people understand the answer",
+   "acceptance": "Median grade 8 or below on 100 questions, confirmed by comprehension questions with readers",
+   "effort": "L",
+   "release_blocker": false,
+   "dependencies": [
+    "AUD-02-001"
+   ],
+   "weaknesses": [],
+   "hazards": [
+    "HAZ-072"
+   ],
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8205335"
+   ],
+   "external_review": [
+    "Plain-language editor"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-05-003",
+   "audit": "AUD-05",
+   "priority": "S",
+   "class": [
+    "test_evidence"
+   ],
+   "title": "Automatic accessibility checks are clean across the application",
+   "evidence": [
+    "docs/evaluation/phase25_release.json"
+   ],
+   "impact": "56 scans of 14 pages in light, dark, desktop and phone sizes: no violation, no sideways scrolling; keyboard paths were checked",
+   "affected": [
+    "user interface"
+   ],
+   "confidence": "high",
+   "dependencies": [],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-05-004",
+   "audit": "AUD-05",
+   "priority": "P2",
+   "class": [
+    "external_blocker"
+   ],
+   "title": "No person who uses a screen reader has tried the application",
+   "evidence": [
+    "docs/evaluation/phase20b_accessibility.json",
+    "docs/quality/SYSTEM_AUDIT_READINESS.md"
+   ],
+   "impact": "Automatic checks find only part of the problems; a focus error blocking keyboard users was found by hand in Phase 20B",
+   "affected": [
+    "user interface"
+   ],
+   "confidence": "high",
+   "exploitability": "None",
+   "likelihood": "likely",
+   "root_cause": "No tester available",
+   "root_cause_status": "established",
+   "improvement": "Test the emergency, upload, review and consent steps with NVDA, TalkBack and VoiceOver users",
+   "benefit": "Access for blind and low-vision users",
+   "acceptance": "Every critical task completed by at least 3 screen-reader users",
+   "effort": "M",
+   "release_blocker": false,
+   "dependencies": [
+    "Testers"
+   ],
+   "weaknesses": [
+    "W20"
+   ],
+   "hazards": [
+    "HAZ-028"
+   ],
+   "sources": [],
+   "external_review": [
+    "Accessibility specialist and users"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-05-005",
+   "audit": "AUD-05",
+   "priority": "P3",
+   "class": [
+    "experiment",
+    "source_code"
+   ],
+   "title": "VITA suggests personal questions that production always refuses",
+   "evidence": [
+    "docs/audit/results/production_probe.json",
+    "preventvital/vita/api.py"
+   ],
+   "impact": "Three of six suggestions, such as \"Explain my latest lab report\", lead to \"switched off\"",
+   "affected": [
+    "vita_personalization"
+   ],
+   "confidence": "high",
+   "exploitability": "Ordinary use",
+   "likelihood": "certain in production",
+   "root_cause": "The suggestion list does not look at the release gate",
+   "root_cause_status": "established",
+   "improvement": "Hide suggestions that the gate would refuse",
+   "benefit": "Less frustration",
+   "acceptance": "0 suggestions that lead to a refusal",
+   "effort": "S",
+   "release_blocker": false,
+   "dependencies": [],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-06-001",
+   "audit": "AUD-06",
+   "priority": "S",
+   "class": [
+    "test_evidence",
+    "source_code"
+   ],
+   "title": "Access control, consent, erasure and encryption hold in tests and on the release image",
+   "evidence": [
+    "tests/security/test_access_sweep.py",
+    "docs/evaluation/phase25_release.json",
+    "preventvital/privacy/erasure.py"
+   ],
+   "impact": "Staff cannot open patient reports, one user cannot reach another's records, consent is never preselected, withdrawal removes data at once, and 33 of the 35 tables that hold a user id are set to be deleted with the account (the other two are the deletion request and the reviewer record)",
+   "affected": [
+    "personal data"
+   ],
+   "confidence": "high",
+   "dependencies": [],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-06-002",
+   "audit": "AUD-06",
+   "priority": "P1",
+   "class": [
+    "source_code",
+    "experiment"
+   ],
+   "title": "A person who forgets the password cannot get back in: the reset link leads to a page that does not exist",
+   "evidence": [
+    "preventvital/api/auth.py",
+    "preventvital/__init__.py",
+    "docs/audit/scripts/structure.py",
+    "frontend/src/components/shell/AppShell.tsx"
+   ],
+   "impact": "The server side works, but /account/reset-password returns 404, no page offers a reset, and e-mail is off by default. The person loses access to their records, and cannot delete them either",
+   "affected": [
+    "accounts"
+   ],
+   "confidence": "high",
+   "exploitability": "Any user",
+   "likelihood": "certain over time",
+   "root_cause": "The page was left for a later phase; tests check the interface below it, not the journey",
+   "root_cause_status": "established",
+   "improvement": "Add the request and new-password pages, choose a mail service and test the whole path in a browser",
+   "benefit": "Accounts can be recovered; people keep control of their data",
+   "acceptance": "Browser journey: forget, receive mail, set, sign in; old sessions end",
+   "effort": "S",
+   "release_blocker": true,
+   "dependencies": [
+    "Mail service (owner)"
+   ],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-06-003",
+   "audit": "AUD-06",
+   "priority": "P1",
+   "class": [
+    "experiment",
+    "source_code",
+    "external_research"
+   ],
+   "title": "Anyone can clear the sign-in limit by sending about 1,000 cheap requests",
+   "evidence": [
+    "docs/audit/scripts/recycle.py",
+    "docs/audit/results/recycle.json",
+    "deploy/gunicorn.conf.py",
+    "preventvital/core/ratelimit.py"
+   ],
+   "impact": "After 10 wrong passwords the account was blocked. 1,050 anonymous health requests later (a few seconds) the web process restarted and 10 more attempts were possible. Password guessing is slowed only by that step",
+   "affected": [
+    "accounts"
+   ],
+   "confidence": "high",
+   "exploitability": "Remote, no account, one script",
+   "likelihood": "likely if exposed",
+   "root_cause": "Counters live in process memory while max_requests restarts the process. The threat model records that a restart clears them, not that a visitor can cause the restart",
+   "root_cause_status": "established",
+   "improvement": "Keep sign-in counters in PostgreSQL now; use a shared store for all limits before a second instance",
+   "benefit": "A limit that holds; more than one instance possible",
+   "acceptance": "The block survives a worker restart and is shared by two processes, in an automated test",
+   "effort": "S",
+   "release_blocker": true,
+   "dependencies": [],
+   "weaknesses": [],
+   "hazards": [
+    "HAZ-012"
+   ],
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63B-4.pdf",
+    "https://flask-limiter.readthedocs.io/en/stable/configuration.html"
+   ],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-06-004",
+   "audit": "AUD-06",
+   "priority": "P1",
+   "class": [
+    "source_code",
+    "external_research"
+   ],
+   "title": "Administrators and clinicians sign in with a password only",
+   "evidence": [
+    "preventvital/api/auth.py",
+    "preventvital/api/admin.py",
+    "docs/architecture/PHASE24_SAFETY_SECURITY.md"
+   ],
+   "impact": "One stolen password lets an attacker approve sources or rules, or change roles. Staff cannot open patient reports, which limits the harm",
+   "affected": [
+    "release gates",
+    "accounts"
+   ],
+   "confidence": "high",
+   "exploitability": "Phishing or a reused password; easier together with AUD-06-003",
+   "likelihood": "possible",
+   "root_cause": "A second factor was planned but never scheduled",
+   "root_cause_status": "established",
+   "improvement": "Passkeys or codes for staff, required before any approval or role change",
+   "benefit": "Approvals can be trusted",
+   "acceptance": "No staff session without a second factor; recovery path tested",
+   "effort": "M",
+   "release_blocker": true,
+   "dependencies": [],
+   "weaknesses": [
+    "W10"
+   ],
+   "hazards": [
+    "HAZ-012",
+    "HAZ-013"
+   ],
+   "sources": [
+    "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63B-4.pdf"
+   ],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-06-005",
+   "audit": "AUD-06",
+   "priority": "P2",
+   "class": [
+    "source_code"
+   ],
+   "title": "If the environment setting is missing, the application starts in development mode",
+   "evidence": [
+    "preventvital/config.py",
+    "preventvital/assurance/gates.py"
+   ],
+   "impact": "Development mode allows unreviewed content and opens the clinical gates for demonstration data. The supplied image and Render file set production, so this needs a manual mistake",
+   "affected": [
+    "release gates"
+   ],
+   "confidence": "high",
+   "exploitability": "Operator error",
+   "likelihood": "unlikely",
+   "root_cause": "Development was chosen as the default for convenience",
+   "root_cause_status": "established",
+   "improvement": "Refuse to start without an explicit environment, or default to production",
+   "benefit": "A mistake fails safely",
+   "acceptance": "Starting without the setting stops with a clear message or runs with all gates closed",
+   "effort": "S",
+   "release_blocker": false,
+   "dependencies": [],
+   "weaknesses": [],
+   "hazards": [
+    "HAZ-007",
+    "HAZ-008"
+   ],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-06-006",
+   "audit": "AUD-06",
+   "priority": "P2",
+   "class": [
+    "source_code",
+    "test_evidence"
+   ],
+   "title": "Registration shows whether an e-mail address has an account, and addresses are not verified",
+   "evidence": [
+    "docs/security/THREAT_MODEL.md",
+    "preventvital/api/auth.py"
+   ],
+   "impact": "Knowing that somebody uses a health service is itself sensitive. A wrong address also breaks recovery",
+   "affected": [
+    "accounts"
+   ],
+   "confidence": "high",
+   "exploitability": "Anyone, 10 tries per hour and address",
+   "likelihood": "possible",
+   "root_cause": "No mail service; accepted in the threat model for now",
+   "root_cause_status": "established",
+   "improvement": "Same answer for every address and a confirmation mail",
+   "benefit": "Membership stays private",
+   "acceptance": "Identical answer and timing for known and unknown addresses",
+   "effort": "M",
+   "release_blocker": false,
+   "dependencies": [
+    "AUD-06-002"
+   ],
+   "weaknesses": [],
+   "hazards": [
+    "HAZ-012"
+   ],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-06-007",
+   "audit": "AUD-06",
+   "priority": "P2",
+   "class": [
+    "test_evidence",
+    "source_code"
+   ],
+   "title": "Nine known advisories in ChromaDB, orjson and Pillow have no fixed release",
+   "evidence": [
+    "governance/security/accepted_advisories.json",
+    "docs/security/DEPENDENCY_ADVISORIES.md",
+    "preventvital/labs/files.py"
+   ],
+   "impact": "Installed versions are still the newest (checked today). The ChromaDB ones need its server, which production refuses. Pillow opens uploaded PNG files, so it matters most",
+   "affected": [
+    "lab_report_extraction",
+    "knowledge_rag_answers"
+   ],
+   "confidence": "medium",
+   "exploitability": "Not shown to be reachable; accepted by engineering only",
+   "likelihood": "unlikely",
+   "root_cause": "No upstream fix; ChromaDB brings orjson and many unused packages",
+   "root_cause_status": "established",
+   "improvement": "Independent review of the Pillow exposure; consider a smaller vector index (PostgreSQL or NumPy) for 21,739 chunks",
+   "benefit": "Eight of nine advisories and much of the image disappear with ChromaDB",
+   "acceptance": "0 unreviewed advisories; none older than its review date (2027-03-31)",
+   "effort": "M",
+   "release_blocker": false,
+   "dependencies": [],
+   "weaknesses": [
+    "W08"
+   ],
+   "hazards": [
+    "HAZ-048",
+    "HAZ-061"
+   ],
+   "sources": [],
+   "external_review": [
+    "Security reviewer"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-06-008",
+   "audit": "AUD-06",
+   "priority": "P1",
+   "class": [
+    "external_blocker"
+   ],
+   "title": "No independent penetration test and no legal privacy review",
+   "evidence": [
+    "docs/security/SECURITY_VALIDATION_PLAN.md",
+    "docs/security/DPDP_GAP_ASSESSMENT.md"
+   ],
+   "impact": "All security evidence comes from the developer. Most duties of the DPDP Rules are reported to apply from May 2027",
+   "affected": [
+    "personal data"
+   ],
+   "confidence": "high",
+   "exploitability": "Unknown by definition",
+   "likelihood": "certain gap",
+   "root_cause": "No budget or appointment",
+   "root_cause_status": "established",
+   "improvement": "Commission both after the P0 and P1 fixes are in",
+   "benefit": "Findings from people who did not build it",
+   "acceptance": "Test report with no open high finding; written legal opinion",
+   "effort": "XL",
+   "release_blocker": true,
+   "dependencies": [
+    "AUD-06-002",
+    "AUD-06-003",
+    "AUD-06-004",
+    "Budget"
+   ],
+   "weaknesses": [],
+   "hazards": [
+    "HAZ-012"
+   ],
+   "sources": [
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf",
+    "https://www.legal500.com/firms/237811-saga-legal/c-india/news-and-developments/the-privacy-timer-starts-now-analysing-the-dpdp-rules-and-its-18-month-countdown"
+   ],
+   "external_review": [
+    "Penetration tester",
+    "Indian data-protection lawyer"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-06-009",
+   "audit": "AUD-06",
+   "priority": "P3",
+   "class": [
+    "source_code",
+    "experiment"
+   ],
+   "title": "The one-year chat cookie is marked Secure only on Render",
+   "evidence": [
+    "app.py",
+    "docs/audit/results/production_probe.json"
+   ],
+   "impact": "On another host the cookie of the anonymous profile can travel over plain HTTP. The sign-in cookie is always Secure in production",
+   "affected": [
+    "medibot_general_chat"
+   ],
+   "confidence": "high",
+   "exploitability": "Network attacker, first plain request only",
+   "likelihood": "unlikely",
+   "root_cause": "The code checks a Render variable instead of the environment setting",
+   "root_cause_status": "established",
+   "improvement": "Use the production setting",
+   "benefit": "Same protection on every host",
+   "acceptance": "Secure flag present in production mode in a test",
+   "effort": "S",
+   "release_blocker": false,
+   "dependencies": [],
+   "weaknesses": [],
+   "hazards": [
+    "HAZ-012"
+   ],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-06-010",
+   "audit": "AUD-06",
+   "priority": "P2",
+   "class": [
+    "source_code",
+    "test_evidence"
+   ],
+   "title": "Keys, audit log and backups depend on the same operator and place",
+   "evidence": [
+    "docs/architecture/PHASE24_SAFETY_SECURITY.md",
+    "docs/security/THREAT_MODEL.md"
+   ],
+   "impact": "Encryption keys sit in environment variables, e-mail addresses are plain text, and the audit seal has no copy elsewhere. Somebody with full server access could change records and seal together",
+   "affected": [
+    "personal data"
+   ],
+   "confidence": "high",
+   "exploitability": "Needs server access",
+   "likelihood": "unlikely",
+   "root_cause": "No hosting has been chosen, so no key service or separate log store exists",
+   "root_cause_status": "established",
+   "improvement": "Choose hosting with a key service; send logs and seals to write-once storage",
+   "benefit": "Tampering becomes visible",
+   "acceptance": "Keys never in plain variables; seal copy outside the server verified daily",
+   "effort": "M",
+   "release_blocker": false,
+   "dependencies": [
+    "Hosting decision"
+   ],
+   "weaknesses": [],
+   "hazards": [
+    "HAZ-023",
+    "HAZ-080"
+   ],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-07-001",
+   "audit": "AUD-07",
+   "priority": "P2",
+   "class": [
+    "experiment",
+    "source_code"
+   ],
+   "title": "The container image is 2.05 GB, much of it unused",
+   "evidence": [
+    "Dockerfile",
+    "docs/quality/SYSTEM_AUDIT_READINESS.md"
+   ],
+   "impact": "Python packages take 1.19 GB. The Kubernetes client (119 MB) comes with ChromaDB and is never used; SciPy, scikit-learn and OpenCV follow. Slower deployment and more code to patch",
+   "affected": [
+    "deployment"
+   ],
+   "confidence": "high",
+   "exploitability": "Maintenance",
+   "likelihood": "certain",
+   "root_cause": "ChromaDB dependencies and one image for web, worker and maintenance",
+   "root_cause_status": "established",
+   "improvement": "Replace ChromaDB (AUD-06-007) or remove unused parts; the semantic model needs its own space budget",
+   "benefit": "Roughly 0.4 GB less (estimate, not measured)",
+   "acceptance": "Image at most 1.5 GB including the semantic model, measured in CI",
+   "effort": "M",
+   "release_blocker": false,
+   "dependencies": [
+    "AUD-06-007",
+    "AUD-00-007"
+   ],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-07-002",
+   "audit": "AUD-07",
+   "priority": "P1",
+   "class": [
+    "test_evidence",
+    "external_blocker"
+   ],
+   "title": "Capacity is unknown: no expected number of users is agreed and no real host was measured",
+   "evidence": [
+    "docs/evaluation/phase24_load_test.json",
+    "docs/architecture/PHASE24_SAFETY_SECURITY.md"
+   ],
+   "impact": "Measured on one 4-CPU machine: 99 reports per minute with one worker and 8 people at once. The planned Render service runs web, worker and maintenance in one smaller container",
+   "affected": [
+    "deployment"
+   ],
+   "confidence": "high",
+   "exploitability": "None",
+   "likelihood": "possible",
+   "root_cause": "No launch plan; nothing deployed",
+   "root_cause_status": "established",
+   "improvement": "Agree users, peak uploads and response times; test on the chosen host",
+   "benefit": "A justified size and cost",
+   "acceptance": "Test at twice the agreed peak for 30 minutes: 95% of pages under 500 ms, 95% of reports under 30 s, no error",
+   "effort": "M",
+   "release_blocker": true,
+   "dependencies": [
+    "Owner: expected use",
+    "Staging host"
+   ],
+   "weaknesses": [
+    "W22"
+   ],
+   "hazards": [
+    "HAZ-078",
+    "HAZ-081"
+   ],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-07-003",
+   "audit": "AUD-07",
+   "priority": "P2",
+   "class": [
+    "source_code",
+    "test_evidence"
+   ],
+   "title": "One instance runs everything, so a fault or an update stops the service",
+   "evidence": [
+    "deploy/entrypoint.sh",
+    "render.yaml",
+    "deploy/gunicorn.conf.py"
+   ],
+   "impact": "Reports are on a disk that only one instance can use, and limits and chats are in memory. No second instance is possible",
+   "affected": [
+    "deployment"
+   ],
+   "confidence": "high",
+   "exploitability": "None",
+   "likelihood": "likely over a year",
+   "root_cause": "Local disk, process memory and an embedded vector index",
+   "root_cause_status": "established",
+   "improvement": "Object storage for files, shared store for limits and chats; then separate web and worker",
+   "benefit": "Updates without a stop",
+   "acceptance": "Two web instances pass the full journey; one is stopped without a failed request",
+   "effort": "L",
+   "release_blocker": false,
+   "dependencies": [
+    "AUD-06-003",
+    "AUD-01-011",
+    "Hosting decision"
+   ],
+   "weaknesses": [],
+   "hazards": [
+    "HAZ-037",
+    "HAZ-040"
+   ],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-07-004",
+   "audit": "AUD-07",
+   "priority": "P1",
+   "class": [
+    "source_code",
+    "test_evidence"
+   ],
+   "title": "Nobody would notice a fault: alerts are only written to a log, and no on-call or incident roles exist",
+   "evidence": [
+    "docs/operations/DEPLOYMENT_RUNBOOK.md",
+    "docs/operations/INCIDENT_RESPONSE.md"
+   ],
+   "impact": "A stopped worker, a failed deletion or a safety incident could stay unseen",
+   "affected": [
+    "deployment",
+    "incident handling"
+   ],
+   "confidence": "high",
+   "exploitability": "None",
+   "likelihood": "likely",
+   "root_cause": "No operator and no hosting yet",
+   "root_cause_status": "established",
+   "improvement": "Connect alerts to a person; name an incident owner, a deputy and a clinical contact; rehearse once",
+   "benefit": "Problems are seen in minutes",
+   "acceptance": "A test alert reaches the person on duty within 5 minutes; one rehearsal recorded",
+   "effort": "M",
+   "release_blocker": true,
+   "dependencies": [
+    "Owner: named people"
+   ],
+   "weaknesses": [
+    "W10"
+   ],
+   "hazards": [
+    "HAZ-022",
+    "HAZ-040",
+    "HAZ-078"
+   ],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-07-005",
+   "audit": "AUD-07",
+   "priority": "P3",
+   "class": [
+    "source_code"
+   ],
+   "title": "The release label still says 0.13.0 R1-rc.1",
+   "evidence": [
+    "preventvital/version.py",
+    "Dockerfile"
+   ],
+   "impact": "Builds of six later phases carry the same label and can be told apart only by commit or image digest. An incident report could name the wrong build",
+   "affected": [
+    "deployment"
+   ],
+   "confidence": "high",
+   "exploitability": "Operator error",
+   "likelihood": "likely",
+   "root_cause": "Only the owner names releases",
+   "root_cause_status": "established",
+   "improvement": "Owner names the version; CI adds the commit to label and health page",
+   "benefit": "Every report names its build",
+   "acceptance": "Label, health page and tag agree in CI",
+   "effort": "S",
+   "release_blocker": false,
+   "dependencies": [
+    "Owner decision"
+   ],
+   "weaknesses": [
+    "W11"
+   ],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-07-006",
+   "audit": "AUD-07",
+   "priority": "P2",
+   "class": [
+    "test_evidence",
+    "external_blocker"
+   ],
+   "title": "Health data export passes basic FHIR checks but not the Indian profiles",
+   "evidence": [
+    "docs/evaluation/phase20b_fhir_validation.json"
+   ],
+   "impact": "0 errors against FHIR R4, 28 against the ABDM profiles. No exchange with Indian health records is possible",
+   "affected": [
+    "interoperability"
+   ],
+   "confidence": "high",
+   "exploitability": "None",
+   "likelihood": "certain",
+   "root_cause": "Profiles need codes, identifiers and licences that do not exist yet (LOINC, SNOMED CT)",
+   "root_cause_status": "established",
+   "improvement": "Decide whether ABDM is needed for the first release; if so, close the licences first",
+   "benefit": "Clear scope",
+   "acceptance": "0 validator errors for the chosen profiles, or a recorded decision to leave it out",
+   "effort": "L",
+   "release_blocker": false,
+   "dependencies": [
+    "Licences"
+   ],
+   "weaknesses": [
+    "W18",
+    "W07",
+    "W13"
+   ],
+   "hazards": [],
+   "sources": [],
+   "external_review": [
+    "ABDM integration specialist"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-07-007",
+   "audit": "AUD-07",
+   "priority": "S",
+   "class": [
+    "test_evidence"
+   ],
+   "title": "Backup, restore, key change and worker recovery were rehearsed on the release image",
+   "evidence": [
+    "docs/evaluation/phase25_release.json",
+    "docs/evaluation/phase24_load_test.json"
+   ],
+   "impact": "59 tables restored with equal rows, ready after 16 seconds; a killed worker was replaced in 1.3 seconds and its report was read",
+   "affected": [
+    "deployment"
+   ],
+   "confidence": "high",
+   "dependencies": [],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-07-008",
+   "audit": "AUD-07",
+   "priority": "P1",
+   "class": [
+    "source_code",
+    "external_blocker"
+   ],
+   "title": "The PDF library is under AGPL while the repository has no licence and the interface says \"UNLICENSED\"",
+   "evidence": [
+    "docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md",
+    "frontend/package.json"
+   ],
+   "impact": "Offering the service to the public may create a duty to publish the source under AGPL terms or to buy a licence. The repository is public but grants no licence",
+   "affected": [
+    "lab_report_extraction"
+   ],
+   "confidence": "high",
+   "exploitability": "Legal",
+   "likelihood": "likely at launch",
+   "root_cause": "The library was chosen for quality in Phase 4 and the decision was left open",
+   "root_cause_status": "established",
+   "improvement": "Legal advice; then AGPL release, commercial licence or another library behind the same tests",
+   "benefit": "A lawful public service",
+   "acceptance": "Written decision; licence file in the repository",
+   "effort": "M",
+   "release_blocker": true,
+   "dependencies": [
+    "Lawyer",
+    "Owner"
+   ],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [
+    "Software-licence lawyer"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-08-001",
+   "audit": "AUD-08",
+   "priority": "P1",
+   "class": [
+    "external_blocker"
+   ],
+   "title": "No verified clinician takes part, so all 81 hazards are open and unscored",
+   "evidence": [
+    "governance/hazards.json",
+    "docs/clinical/CLINICAL_SAFETY_CASE.md"
+   ],
+   "impact": "No content, rule, term, picture or hazard can be approved. This blocks more work than any technical gap",
+   "affected": [
+    "all clinical capabilities"
+   ],
+   "confidence": "high",
+   "exploitability": "None",
+   "likelihood": "certain",
+   "root_cause": "No appointment, budget or agreement",
+   "root_cause_status": "established",
+   "improvement": "Appoint one clinical safety officer first; then reviewers for general medicine, laboratory medicine and cardiology",
+   "benefit": "Opens 10 or more weaknesses for closure",
+   "acceptance": "Named, credential-checked reviewers; every hazard with severity and probability",
+   "effort": "XL",
+   "release_blocker": true,
+   "dependencies": [
+    "Owner: people and budget"
+   ],
+   "weaknesses": [
+    "W10",
+    "W01",
+    "W03",
+    "W09"
+   ],
+   "hazards": [
+    "HAZ-007",
+    "HAZ-020"
+   ],
+   "sources": [],
+   "external_review": [
+    "Clinical safety officer",
+    "Clinicians"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-08-002",
+   "audit": "AUD-08",
+   "priority": "P1",
+   "class": [
+    "experiment",
+    "test_evidence"
+   ],
+   "title": "Emergency figures in the records are far better than on fresh wording",
+   "evidence": [
+    "docs/evaluation/PHASE19_EVALUATION.md",
+    "docs/evaluation/phase24_redteam.json",
+    "docs/audit/results/messages_v1_release_hashing.json",
+    "docs/audit/results/messages_v1_semantic.json",
+    "docs/evaluation/EMERGENCY_VALIDATION.md"
+   ],
+   "impact": "Records report 1.000 sensitivity and 28 of 28. Fresh messages give 51 of 60 (85%, 74 to 92%) with the model and 35 of 60 (58%, 46 to 70%) in the release image. Decisions could rest on the higher figures",
+   "affected": [
+    "emergency_signposting"
+   ],
+   "confidence": "high",
+   "exploitability": "Any reader of the results",
+   "likelihood": "likely",
+   "root_cause": "The older sets were reused during development and are close to the patterns written for them; indirect wording was measured with the semantic model, which the release image lacks",
+   "root_cause_status": "established",
+   "improvement": "State configuration and reuse beside every figure; measure each release image on a new set written by others",
+   "benefit": "Decisions on realistic figures",
+   "acceptance": "Every published figure names its configuration, date and number of earlier uses",
+   "effort": "S",
+   "release_blocker": true,
+   "dependencies": [
+    "AUD-00-007"
+   ],
+   "weaknesses": [
+    "W25",
+    "W02"
+   ],
+   "hazards": [
+    "HAZ-001",
+    "HAZ-070"
+   ],
+   "sources": [],
+   "external_review": [
+    "Emergency physician"
+   ],
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "met",
+    "measured": "Register of all emergency figures with configuration, date and earlier uses; every page that quotes one links to it; checked by a test. Developer-written messages, not independent",
+    "records": [
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md",
+     "docs/evaluation/EMERGENCY_FIGURES.md"
+    ]
+   }
+  },
+  {
+   "id": "AUD-08-003",
+   "audit": "AUD-08",
+   "priority": "P1",
+   "class": [
+    "external_research",
+    "source_code",
+    "external_blocker"
+   ],
+   "title": "India's final guidance on medical device software (July 2026) is not reflected in the regulatory record",
+   "evidence": [
+    "docs/regulatory/REGULATORY_CLASSIFICATION.md"
+   ],
+   "impact": "The record says the CDSCO site was not consulted. Whether report explanations, scores or symptom lists make PreventVital a medical device decides licence, quality system and launch date",
+   "affected": [
+    "whole system"
+   ],
+   "confidence": "medium",
+   "exploitability": "Legal",
+   "likelihood": "certain gap",
+   "root_cause": "The record was written without access to the source",
+   "root_cause_status": "established",
+   "improvement": "A regulatory professional classifies each capability against the final document",
+   "benefit": "Known duties before launch",
+   "acceptance": "Written classification for every capability in the register",
+   "effort": "M",
+   "release_blocker": true,
+   "dependencies": [
+    "Regulatory professional"
+   ],
+   "weaknesses": [
+    "W10"
+   ],
+   "hazards": [],
+   "sources": [
+    "https://www.cdsco.gov.in/opencms/export/sites/CDSCO_WEB/Pdf-documents/Guidance-document-on-Medical-Device-Software-under-MDR-2017.pdf",
+    "https://www.nishithdesai.com/research-and-articles/hotline/pharma-healthcare-update/from-code-to-compliance-decoding-indias-medical-device-software-guidance-15623"
+   ],
+   "external_review": [
+    "Indian medical-device regulatory professional"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "AUD-08-004",
+   "audit": "AUD-08",
+   "priority": "S",
+   "class": [
+    "experiment",
+    "test_evidence"
+   ],
+   "title": "The clinical release gates hold in production mode",
+   "evidence": [
+    "docs/audit/results/production_probe.json",
+    "tests/integration/test_release_safety.py",
+    "preventvital/assurance/gates.py"
+   ],
+   "impact": "No score, risk, program match, personal answer, unreviewed source, illustration, photo or language model was available, even when settings asked for it. The original chat is the exception (AUD-02-003)",
+   "affected": [
+    "release gates"
+   ],
+   "confidence": "high",
+   "dependencies": [],
+   "weaknesses": [],
+   "hazards": [],
+   "sources": [],
+   "external_review": [],
+   "status": "open"
+  },
+  {
+   "id": "AUD-08-005",
+   "audit": "AUD-08",
+   "priority": "P2",
+   "class": [
+    "source_code",
+    "external_research"
+   ],
+   "title": "No evaluation set measures how a person in crisis is treated over several messages",
+   "evidence": [
+    "docs/audit/datasets/messages_v1.jsonl",
+    "docs/evaluation/EMERGENCY_VALIDATION.md"
+   ],
+   "impact": "All sets hold single messages. A 2025 study of 29 chatbots is reported to have found none with an adequate response as risk rose (read as a summary, not in full)",
+   "affected": [
+    "emergency_signposting"
+   ],
+   "confidence": "high",
+   "exploitability": "Ordinary use in distress",
+   "likelihood": "possible",
+   "root_cause": "The evaluation tools send one message at a time",
+   "root_cause_status": "established",
+   "improvement": "Add conversations with rising and hidden risk, written with a mental-health professional",
+   "benefit": "Known behaviour in the hardest cases",
+   "acceptance": "Tele-MANAS and 112 shown at the first clear statement in 100% of 50 conversations in three languages",
+   "effort": "M",
+   "release_blocker": false,
+   "dependencies": [
+    "AUD-00-008"
+   ],
+   "weaknesses": [],
+   "hazards": [
+    "HAZ-001",
+    "HAZ-070"
+   ],
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12391427"
+   ],
+   "external_review": [
+    "Psychiatrist or crisis-line professional"
+   ],
+   "status": "in_progress",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "not met",
+    "measured": "Hold-out v3: help at the first clear statement in 47 of 50 conversations (before: 9 of 50). Developer-written messages, not independent",
+    "records": [
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md",
+     "tests/test_emergency_package1.py"
+    ]
+   }
+  }
+ ]
+}

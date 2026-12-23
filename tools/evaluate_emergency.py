@@ -3,7 +3,7 @@ Independent emergency-recognition evaluation (Phase 9B).
 
 Runs a FROZEN, checksummed evaluation set through both emergency paths that ship today:
 
-  medibot_chat           the original MediBot chat path (/api/chat -> MediBot.respond)
+  medibot_chat           the original MediBot chat path (/api/chat: shared safety decision, then MediBot.respond)
   knowledge_precheck     the PreventVital knowledge path (safety.precheck, which runs before retrieval or any LLM)
 
 and reports sensitivity, specificity, false-negative and false-positive rates with Wilson 95 % intervals, overall,
@@ -56,7 +56,7 @@ def _summ(rows: list[dict], path: str) -> dict:
 
 def evaluate(items: list[dict]) -> dict:
     from app import create_app
-    from preventvital.knowledge.safety import multilingual_emergency, precheck
+    from preventvital.knowledge.safety import precheck
 
     tmp = Path(tempfile.mkdtemp(prefix="pv-emer-"))
     app = create_app(db_path=str(tmp / "e.db"), env="testing", overrides={"KNOWLEDGE_DIR": str(tmp / "k")})
@@ -65,10 +65,8 @@ def evaluate(items: list[dict]) -> dict:
     with app.app_context():
         for it in items:
             t0 = time.perf_counter()
-            chat = bot.respond(it["text"], {}, {})
-            if chat.get("intent") != "emergency":  # same order as the /api/chat route (app.py)
-                ml = multilingual_emergency(bot, it["text"])
-                chat = ml.response if ml is not None else chat
+            shared = precheck(bot, it["text"])  # same order as the /api/chat route (app.py), audit package 1
+            chat = bot.respond(it["text"], {}, {}, safety_checked=True) if shared.status == "ok" else shared.response
             t1 = time.perf_counter()
             dec = precheck(bot, it["text"])
             t2 = time.perf_counter()

@@ -36,10 +36,12 @@ def _eligible_docs(s: Session, keys: set[str]) -> dict:
     from ..knowledge.api import _visible_review_statuses
     from ..knowledge.eligibility import load_state
     from ..knowledge.models import KnowledgeDocument
+    from ..assurance.content_policy import released_documents
+    from flask import current_app
     excluded = load_state().excluded
-    rows = s.scalars(select(KnowledgeDocument).where(KnowledgeDocument.doc_key.in_(keys),
+    rows = released_documents(s, current_app.extensions["preventvital"].cfg, s.scalars(select(KnowledgeDocument).where(KnowledgeDocument.doc_key.in_(keys),
                                                      KnowledgeDocument.status == "active",
-                                                     KnowledgeDocument.review_status.in_(_visible_review_statuses())))
+                                                     KnowledgeDocument.review_status.in_(_visible_review_statuses()))))
     # Eligibility records use the corpus file id ("cdc_stroke_about"); documents use the key ("cdc/stroke-about").
     return {d.doc_key: d for d in rows
             if d.doc_key not in excluded and d.doc_key.replace("/", "_").replace("-", "_") not in excluded}

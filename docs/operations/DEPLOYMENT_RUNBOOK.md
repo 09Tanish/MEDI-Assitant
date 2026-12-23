@@ -41,6 +41,8 @@ Secrets are set in the hosting provider's secret store. **Never commit them, and
 | `PREVENTVITAL_TRUSTED_PROXY_COUNT` | no | `1` behind one HTTPS-terminating proxy (Render), so client IPs and HTTPS are read correctly |
 | `PREVENTVITAL_ILLUSTRATION_POLICY` | no | `off` (forced in production: the 9 illustrations are not clinically reviewed) |
 | `PREVENTVITAL_UI_TRANSLATION_POLICY` | no | `off` (forced in production: the Hindi and Telugu menu text is a draft without a qualified review) |
+| `PREVENTVITAL_EMERGENCY_MODEL_DIR` | no | `/opt/models/emergency` (set in the image). The image build downloads this 90 MB model from Hugging Face and checks its checksum. Without the model the container does not start, and `/api/ready` answers 503 with `emergency_model_unavailable` if it is lost later. Production cannot switch it off |
+| `PREVENTVITAL_CLINICAL_APPROVAL_MAX_AGE_DAYS` | no | `365` (default). Days until a clinical approval or a release-gate decision expires; 1 to 365, so it can be shortened only. **[CLINICAL] [SPEC]** |
 | `PREVENTVITAL_LOG_FORMAT` | no | `json` (set in the image) |
 | `WEB_CONCURRENCY`, `GUNICORN_TIMEOUT` | no | `1`, `120`. **Keep one worker**: login rate limits are held in memory per process |
 
@@ -63,7 +65,9 @@ by the operator in Render's dashboard; they were not checked against a live acco
    (no `unsafe-inline` scripts), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`.
 6. Check `https://<host>/static/illustrations/heart.webp` returns 404.
 7. Load the knowledge corpus (administrator shell): `flask --app app preventvital knowledge import-corpus`. Every
-   source is imported `pending_review`, so production knowledge answers **abstain** until sources are reviewed.
+   source is imported `pending_review`. Until sources are reviewed **and** the release gates are passed, both assistants
+   withhold medical content; emergency replies with 112 and Tele-MANAS 14416 always work. The original MediBot content needs
+   `flask --app app preventvital knowledge import-medibot`, otherwise there is no record that could be reviewed.
 8. Create the first administrator: `flask --app app preventvital create-admin` (roles are never assignable through registration).
 9. Run a backup and a restore rehearsal (`BACKUP_AND_RECOVERY.md` §3) and record the result.
 10. Record the deployment in the change log with the image digest, the migration revision and the check results.

@@ -10,18 +10,21 @@ Privacy
     locally (Ollama) or extractively.
 Failure isolation
   * Any knowledge-index failure returns a 503 for these endpoints only. The
-    anonymous MediBot chatbot (/api/chat) does not use this module.
+    anonymous MediBot chatbot (/api/chat) does not use this module; in production both follow the same release policy
+    (assurance/content_policy.py).
 """
 
 from __future__ import annotations
 
 import logging
+from collections import Counter
 
 from flask import current_app, jsonify, request
 from sqlalchemy import func, select
 from werkzeug.exceptions import RequestEntityTooLarge
 
 from ..api import bp, client_ip, rate_limit
+from ..assurance import content_policy
 from ..consent.service import has_consent
 from ..core import audit
 from ..core.authz import current_user, require_user, roles_required
@@ -157,13 +160,14 @@ def knowledge_sources():
     )
     if request.args.get("category"):
         q = q.where(KnowledgeDocument.category == request.args["category"][:64])
-    docs = s.scalars(q).all()
+    docs = content_policy.released_documents(s, _cfg(), s.scalars(q))
     return jsonify({"sources": [source_json(d) for d in docs], "count": len(docs)})
 
 
 def _visible_doc(doc_key: str) -> KnowledgeDocument:
     doc = get_service().active(get_session(), doc_key)
-    if doc is None or doc.review_status not in _visible_review_statuses():
+    if doc is None or doc.review_status not in _visible_review_statuses() \
+            or content_policy.document_problem(get_session(), _cfg(), doc):
         raise ApiError(404, "not_found", "Not found.")
     return doc
 
@@ -184,7 +188,8 @@ def knowledge_chunk(chunk_id):
     s = get_session()
     chunk = s.get(KnowledgeChunk, chunk_id[:32])
     doc = s.get(KnowledgeDocument, chunk.document_id) if chunk else None
-    if doc is None or doc.status != "active" or doc.review_status not in _visible_review_statuses():
+    if doc is None or doc.status != "active" or doc.review_status not in _visible_review_statuses() \
+            or content_policy.document_problem(s, _cfg(), doc):
         raise ApiError(404, "not_found", "Not found.")
     return jsonify(
         {
@@ -203,16 +208,11 @@ def knowledge_chunk(chunk_id):
 
 @bp.get("/knowledge/categories")
 def knowledge_categories():
-    rows = (
-        get_session()
-        .execute(
-            select(KnowledgeDocument.category, func.count(KnowledgeDocument.id))
-            .where(KnowledgeDocument.status == "active", KnowledgeDocument.review_status == "approved")
-            .group_by(KnowledgeDocument.category)
-            .order_by(KnowledgeDocument.category)
-        )
-        .all()
-    )
+    s = get_session()
+    docs = content_policy.released_documents(s, _cfg(), s.scalars(select(KnowledgeDocument).where(
+        KnowledgeDocument.status == "active", KnowledgeDocument.review_status == "approved")))
+    counts = Counter(d.category for d in docs)
+    rows = sorted(counts.items(), key=lambda x: x[0] or "")
     return jsonify(
         {
             "categories": [{"category": c or "uncategorised", "documents": n} for c, n in rows],
@@ -423,7 +423,12 @@ _PROFILE_CACHE: dict = {}
 def _review_lookup(s) -> dict[str, str]:
     rows = s.execute(select(KnowledgeDocument.doc_key, KnowledgeDocument.review_status)
                      .where(KnowledgeDocument.status == "active")).all()
-    return dict(rows)
+    out = dict(rows)
+    if content_policy.enforced(_cfg()):  # an approval that does not release the source is not shown as approved
+        ok = {d.doc_key for d in content_policy.released_documents(s, _cfg(), s.scalars(select(KnowledgeDocument).where(
+            KnowledgeDocument.status == "active", KnowledgeDocument.review_status == "approved")))}
+        out = {k: "not_released" if v == "approved" and k not in ok else v for k, v in out.items()}
+    return out
 
 
 def _profiles(s) -> tuple[dict, dict]:

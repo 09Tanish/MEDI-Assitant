@@ -4,6 +4,8 @@
 
 **How to read this document.** *Verified facts* are statements checked against a cited record or a test in this repository. *Proposed methodology* is what the team plans to do. *Pending decisions* need an accountable person ([CLINICAL], [LEGAL], [SPEC]). *Unavailable evidence* is evidence that does not exist yet. Nothing here is clinical validation, regulatory approval or certification.
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md) (AUD-08-002).
+
 Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check_traceability.py` (CI) and `tests/assurance/test_weakness_register.py`.
 
 **Severity.** Engineering triage severity (critical, high, medium, low) for planning remediation. It is not a clinical risk estimate: hazard severity and probability remain not_estimated until a clinical safety committee exists [CLINICAL].

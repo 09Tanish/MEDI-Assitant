@@ -1,5 +1,8 @@
 # Known limitations of the R1 research MVP candidate (0.13.0, R1-rc.1)
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 Every item here is a reason the candidate must not be presented as a clinical service. Items are grouped; each
 names where it is recorded in more detail.
 

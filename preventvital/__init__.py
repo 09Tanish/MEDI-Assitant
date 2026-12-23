@@ -183,11 +183,11 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     from .ops import init_ops
     init_ops(app)   # Phase 13: /api/ready, safe database-failure responses, structured logs
     bot = app.extensions.get("medibot")
-    if bot is not None and cfg["KNOWLEDGE_EMBEDDING_BACKEND"] == "sentence-transformers":
-        from .knowledge.emergency_semantic import SemanticEmergency
-        from .knowledge.service import get_service
-        # Phase 19: loads on the first message; every caller of safety.precheck and the chat route shares it
-        bot.semantic_emergency = SemanticEmergency(lambda: get_service(app).embedder)
+    if bot is not None:
+        from .knowledge.emergency_semantic import attach
+        from .assurance import content_policy
+        content_policy.attach(app, bot, cfg)   # AUD-02-003: production serves reviewed and released content only
+        attach(app, bot, cfg)   # Phase 19, AUD-00-007: loads on the first message or readiness check
     app.register_blueprint(bp)
     _register_pages(app)
     app.teardown_appcontext(close_session)

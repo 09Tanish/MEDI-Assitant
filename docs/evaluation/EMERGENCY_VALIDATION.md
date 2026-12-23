@@ -1,5 +1,8 @@
 # Emergency recognition: independent evaluation (Phase 9B)
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 > **Status key** used throughout the Phase 9B documents:
 > **[VERIFIED]** measured or checked in this repository, with the file that holds the result;
 > **[PROPOSED]** methodology not yet executed; **[PENDING]** a decision that belongs to a named role;

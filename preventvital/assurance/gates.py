@@ -9,7 +9,9 @@ decision for each gate counts. A gate counts as passed only if that latest decis
   * was made for the CURRENT capability definition (fingerprint of the capability, its gates and the intended-use
     version: editing governance/*.json makes earlier decisions stale),
   * respects the gate's independence rule (its decider differs from the deciders of the gates it must be
-    independent of).
+    independent of),
+  * is complete and valid: attested, by the role the gate requires, with evidence and a rationale, not dated ahead,
+  * is not older than CLINICAL_APPROVAL_MAX_AGE_DAYS (audit package 1): an old decision is `expired` until renewed.
 
 Enforcement (`release_problem`):
   runtime_release_gate   production refuses the capability until every required gate passes
@@ -25,15 +27,32 @@ Nothing in the code base records a gate decision automatically; tests passing ne
 
 from __future__ import annotations
 
+from datetime import timedelta
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..clinical.service import is_production
+from ..core.db import utcnow
 from . import registry as reg
 from .models import ReleaseGateDecision
 
 REFUSED_ALWAYS = {"prohibited": "capability_prohibited_by_intended_use",
                   "not_implemented": "capability_not_implemented"}
+
+
+DEFAULT_MAX_AGE_DAYS = 365  # [CLINICAL][SPEC] an engineering default; the review interval needs a clinical decision
+
+
+def _validity(d: ReleaseGateDecision, gate: dict, cfg: dict | None) -> str:
+    """passed | invalid | expired for a decision that says `passed`."""
+    complete = d.attested and d.decided_by and all(
+        (v or "").strip() for v in (d.evidence_ref, d.rationale, d.decider_name)) and d.created_at
+    now = utcnow()
+    if not complete or d.decider_role != gate.get("decider_role") or d.created_at > now + timedelta(minutes=5):
+        return "invalid"
+    max_age = int((cfg or {}).get("CLINICAL_APPROVAL_MAX_AGE_DAYS", DEFAULT_MAX_AGE_DAYS))
+    return "expired" if now - d.created_at > timedelta(days=max_age) else "passed"
 
 
 def _latest(s: Session, capability_id: str) -> dict[str, ReleaseGateDecision]:
@@ -45,7 +64,8 @@ def _latest(s: Session, capability_id: str) -> dict[str, ReleaseGateDecision]:
     return latest
 
 
-def capability_status(s: Session, capability_id: str, registry: reg.Registry | None = None) -> dict:
+def capability_status(s: Session, capability_id: str, registry: reg.Registry | None = None,
+                      cfg: dict | None = None) -> dict:
     registry = registry or reg.get()
     cap = registry.capabilities.get(capability_id)
     if cap is None:
@@ -62,10 +82,10 @@ def capability_status(s: Session, capability_id: str, registry: reg.Registry | N
         elif d.decision != "passed":
             status = d.decision
         else:
-            status = "passed"
+            status = _validity(d, registry.gates[gid], cfg)
             for other in registry.gates[gid].get("independent_of", []):
                 o = latest.get(other)
-                if o is not None and o.decided_by == d.decided_by:
+                if status == "passed" and o is not None and o.decided_by == d.decided_by:
                     status = "independence_violation"
         gates.append({"gate": gid, "name": registry.gates[gid]["name"], "status": status,
                       "decision": None if d is None else {
@@ -90,7 +110,7 @@ def release_problem(s: Session, cfg: dict, capability_id: str) -> str | None:
         return REFUSED_ALWAYS[cap["enforcement"]]
     if cap["enforcement"] != "runtime_release_gate" or not is_production(cfg):
         return None
-    return None if capability_status(s, capability_id, registry)["all_passed"] else "release_gate_not_passed"
+    return None if capability_status(s, capability_id, registry, cfg)["all_passed"] else "release_gate_not_passed"
 
 
 def record_decision(s: Session, *, capability_id: str, gate_id: str, decision: str, evidence_ref: str,

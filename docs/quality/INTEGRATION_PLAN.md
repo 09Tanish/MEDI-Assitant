@@ -189,7 +189,7 @@ chain, `0001` to `0020`, each with a downgrade.
 | #24 | 19 AI reliability | `31ff4df` | 7 | — | 12/12 |
 | #25 | 22 Patient experience | `c8d7adf` | 4 | 0019 | 12/12 |
 | #26 | 24 Safety and security | `ea568ef` | 3 | 0020 | 12/12 |
-| Phase 25 | 25 Final integration | see the pull request | — | — | see the pull request |
+| #27 | 25 Final integration | `f43e736` | 2 | — | 12/12 |
 
 Proposed further stages, each with its own authorization and the section 5 checks:
 

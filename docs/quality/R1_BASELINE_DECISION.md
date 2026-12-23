@@ -121,3 +121,13 @@ The owner accepted Phase 19 for engineering progression and asked for Phases 22,
 the section 9 gate (`governance/phase19_acceptance_2026-12-23.json`). This replaces the "stop after Phase 22" line in the
 Phase 22 specification. It is **not clinical approval** and Phase 19 is not complete: Hit@4 stays at 93.0% against a
 96.5% target, and its evaluation was written by the developer. Work stops after Phase 25.
+
+## 11. Phases 22, 24 and 25 accepted; implementation frozen (recorded 2026-12-23)
+
+The owner conditionally accepted Phases 22, 24 and 25 for engineering progression
+(`governance/phase22_24_25_acceptance_2026-12-23.json`). With them, all **24 engineering milestones are delivered**. The roadmap keeps
+its **28 milestones**: 14, 15, 16 and 17 have not been started.
+
+The implementation is **frozen at `f43e736`** (PR #27) until the owner's system audit specification. The 28 weaknesses, 81 open
+hazards, unmet targets, external blockers and release gates stay as they are. This is not clinical approval and authorizes no
+merge, deployment, Phase 14 work or new feature.

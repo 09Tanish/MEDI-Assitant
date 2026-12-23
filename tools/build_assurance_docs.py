@@ -67,7 +67,8 @@ def claims_doc() -> str:
 
 def hazards_doc() -> str:
     d = _j("hazards.json")
-    out = [HEAD.format(src="governance/hazards.json"), "# Hazard register (Phase 9B)\n\n", LEGEND, "\n",
+    out = [HEAD.format(src="governance/hazards.json"), "# Hazard register (Phase 9B)\n\n", LEGEND, "\nEmergency figures: configuration, date and earlier uses are in "
+           "[EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md) (AUD-08-002).\n", "\n",
            f"Register version `{d['version']}`. {d['standard_basis']}\n\n**{d['acceptability_note']}**\n\n",
            "## Verified facts\n\n* Every control and verification reference below resolves to a file or test in this "
            "repository (`tools/check_traceability.py`, run in CI).\n* All hazards are `open`; none has a residual-risk "
@@ -151,6 +152,8 @@ def weaknesses_doc() -> str:
     ws = d["weaknesses"]
     out = [HEAD.format(src="governance/weaknesses.json"), "# Weakness remediation register (Master Roadmap "
            f"{d['roadmap_revision']})\n\n", LEGEND, "\n",
+           "> **Emergency figures on this page:** configuration, date and earlier uses are in "
+           "[EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md) (AUD-08-002).\n\n"
            f"Register version `{d['version']}`, created {d['created']}. Checked by `tools/check_traceability.py` (CI) "
            "and `tests/assurance/test_weakness_register.py`.\n\n**Severity.** " + d["severity_scale"] + "\n\n"
            "## Rules\n\n" + "".join(f"* {x}\n" for x in d["policy"]),

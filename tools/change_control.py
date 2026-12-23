@@ -37,6 +37,15 @@ TRACKED = [
     "chatbot/engine.py",                       # Phase 13: dosage and medication refusal patterns (HAZ-016)
     "preventvital/knowledge/safety.py",
     "preventvital/knowledge/emergency.py",
+    "preventvital/knowledge/regional_cues.py",       # audit package 1: Hindi/Telugu crisis and emergency wording (HAZ-017)
+    "preventvital/knowledge/emergency_semantic.py",
+    "preventvital/knowledge/emergency_examples.json",
+    "preventvital/knowledge/emergency_model.py",
+    "preventvital/knowledge/emergency_model.json",   # the pinned model and its checksums (HAZ-070)
+    "deploy/entrypoint.sh",
+    "evaluation/emergency_safety/holdout_v1.manifest.json",
+    "evaluation/emergency_safety/holdout_v2.manifest.json",
+    "evaluation/emergency_safety/holdout_v3.manifest.json",
     "preventvital/knowledge/multilingual.py",
     "preventvital/knowledge/answer.py",
     "preventvital/knowledge/claim_checks.py",

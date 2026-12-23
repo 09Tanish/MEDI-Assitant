@@ -1,5 +1,8 @@
 # Phase 19: advanced medical AI reliability
 
+> **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md). Older
+> figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
+
 Engineering delivered, awaiting review. **Nothing here is clinically validated.** All question sets were written by the
 developer, so every figure is an internal benchmark. Built on PR #23 (`959c3b3`). Owner authorization:
 `docs/quality/R1_BASELINE_DECISION.md` §8 and §9. Measurements: `docs/evaluation/PHASE19_EVALUATION.md`.
