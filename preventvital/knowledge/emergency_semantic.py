@@ -29,7 +29,7 @@ from pathlib import Path
 log = logging.getLogger("preventvital.knowledge")
 
 EXAMPLES_PATH = Path(__file__).with_name("emergency_examples.json")
-VERSION = "emergency-semantic-1.4.0"
+VERSION = "emergency-semantic-1.5.0"
 MARGIN = -0.1   # chosen by repeated cross-validation on the examples (never on a hold-out)
 ESCALATE = 0.5
 NOTICE = 0.3

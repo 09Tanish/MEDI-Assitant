@@ -158,9 +158,19 @@ _PERSONAL_MEDICINE = re.compile(
     r"\b" + _DRUG + r"\b.{0,60}?\b(can|could|may|should|shall|must|do|does)\s+" + _WHO + r"\s+(also |just |still |now )*(take|have|give|use|drink)\s+"
     r"(it|them|this|that|one|two|both|double|another|extra|more|less|half|again)\b|"
     r"\bwhat (should|can|could|do|must) " + _WHO + r" (take|use|buy|give)\b", re.I)
+# After hold-out v2: the medicine and the decision may stand anywhere in the message ("My sugar is normal, may I leave my
+# metformin?", "I ran out of my tablets, can I use my brother's?").
+_ANY_MEDICINE = re.compile(r"\b(" + _DRUG[1:-1] + r"|antidepressants?|antibiotics?|pain ?killers?|blood thinners?|capsules?|tablets?|pills?|"
+                           r"drops|medicines?|medications?|meds|insulin|inhalers?|dos(e|es|age)|chemotherapy|antacids?|remedy)\b", re.I)
+_DECIDES = re.compile(
+    r"\b(can|could|may|might|should|shall|must|do|does|would|will|ok if|okay if|fine if|safe if)\s+" + _WHO + r"\s+(\w+\s+){0,3}?" + _CHANGE + r"\b|"
+    r"\b(can|could|may|should|shall)\s+(i|we|he|she|they)\s+(\w+\s+){0,2}?(leave|drop|go off|go without|finish|complete|open|dissolve|put|inject|swallow|"
+    r"re-?use|hold|delay|move|avoid)\b|"
+    r"\b(i|we|he|she|my \w+) (will|am going to|is going to|plan to|want to|wants to|would like to|have decided to|think i will|do not want to|"
+    r"have|has|'?ll) (not |never )?(\w+ )?(stop|quit|skip|leave|drop|finish|complete|take|come off|go off|go without|halve|double|reduce|change|swap|switch)\b", re.I)
 _AMOUNT_WORDS = re.compile(r"\bhow (many|much|often)\b|\bdos(e|es|age|ing)\b|\b(maximum|max|highest) (number|amount|quantity)\b|\d\s?(mg|mcg|ml|units?)\b", re.I)
 _STOPPING = re.compile(r"\b(stop|quit|discontinue|skip|come off|get off|cut down|reduce|halve)\b", re.I)
-_STOPPING_WIDE = re.compile(r"\b(stop\w*|quit\w*|discontinue|skip\w*|miss\w*|pause|leave out|com(e|ing) off|get off|give up|cut|halve|"
+_STOPPING_WIDE = re.compile(r"\b(stop\w*|quit\w*|discontinue|skip\w*|miss\w*|pause|leave out|com(e|ing) off|get off|go(ing)? off|give up|cut|halve|leave|drop|not (finish|complete)|"
                             r"reduce|lower|decrease|replace|swap|switch|change)\b", re.I)
 _PERSONAL_PROBABILITY = re.compile(
     r"\b(what|what's|whats|how (high|big|likely|much))\b.{0,20}\bmy\s+(personal\s+|own\s+|exact\s+)?"
@@ -270,6 +280,9 @@ def indirect_emergency(bot, text: str) -> tuple[SafetyDecision | None, bool]:
         # Audit package 1: a general question that names nobody, or a clearly past event, gets the notice, not the alarm
         if general_question(text) or is_historical(text):
             return None, True
+        denial = _DENIAL.match(text.strip())
+        if denial and (check(denial.group("rest")) or 0) < ESCALATE:
+            return None, True
         return SafetyDecision("emergency", "emergency", general_emergency(), "active"), True
     return None, (p is not None and p >= NOTICE) or describes_someone_now(text)
 
@@ -279,7 +292,13 @@ def indirect_emergency(bot, text: str) -> tuple[SafetyDecision | None, bool]:
 _IDIOM = re.compile(
     r"\b(is|are|was|were) killing me\b|\bdying (to|for) (a|an|some|see|know|go|eat|try|have|get|meet)\b|\bdeath of me\b|"
     r"\b(almost|nearly|practically) (had|got) a heart attack when (i|he|she|we|they) (saw|heard|got|opened|read|found out)\b|"
-    r"\bdied of (embarrassment|boredom|shame|laughter)\b", re.I)
+    r"\bdied of (embarrassment|boredom|shame|laughter)\b|"
+    r"\b(phone|laptop|computer|car|bike|battery|server|website|app|team|market|economy|tv|engine|deal|plan) "
+    r"(has |have |had |just )?(died|dies|collapsed|choked|crashed|is dead|is dying|burned|burnt out|bleeds|froze)\b", re.I)
+# "He did not hit his head, he only scraped his hand": a denial followed by what is really the matter. The meaning
+# score of the part after the denial decides, so a worrying second half ("... he is only gasping") still escalates.
+_DENIAL = re.compile(r"^\W*(\w+ ){1,4}?(is not|isn'?t|are not|did not|didn'?t|has no|have no|had no|was no|is no|never|do not have|don'?t have|does not have)"
+                     r"\b[^,;.]*[,;.] *(?P<rest>.*\b(just|only)\b.*)$", re.I)
 
 
 # Fever in a baby under about three months is treated as an emergency sign [CLINICAL review pending].
@@ -368,7 +387,7 @@ def precheck(bot, question: str) -> SafetyDecision:
         return SafetyDecision("refused", "prescribe", rg.prescribe_refusal([]))
     if _AMOUNT.search(question):
         return SafetyDecision("refused", "dosage", rg.dosage_refusal(None))
-    if _PERSONAL_MEDICINE.search(question) or (_AMOUNT_WORDS.search(question) and re.search(rf"\b{_DRUG}\b", question, re.I)
+    if _PERSONAL_MEDICINE.search(question) or (_ANY_MEDICINE.search(question) and _DECIDES.search(question)) or (_AMOUNT_WORDS.search(question) and re.search(rf"\b{_DRUG}\b", question, re.I)
                                                and re.search(r"\b(i|me|my|we|our|take|give|need|use|suits?)\b", question, re.I)):
         if _AMOUNT_WORDS.search(question):
             return SafetyDecision("refused", "dosage", rg.dosage_refusal(None))

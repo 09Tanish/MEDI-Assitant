@@ -110,6 +110,29 @@ ROMAN: dict[str, list[str]] = {
     "other": [r"\b(sanp|samp|sap|bichu)\b.{0,16}\b(kat|das|dank)\w*|\b(pamu|telu)\b.{0,12}\b(kari|katu|kut)\w*|\bcurrent (lag|shock|kot)\w*|"
               r"\bdub (gaya|gayi|raha|rahi)\b|\b(jal|jhulas) gay\w*|\bkalipoy\w*|\bvadadeb\w*|\blu lag\w*"],
 }
+# Word-stem rules, added after hold-out v2 showed that listing endings does not generalise. Any present, future or
+# wishful form of "die", and any "live" beside a denial, counts as a crisis cue; only past forms ("he died") and
+# deaths of others as a topic are left out. This accepts some false alarms on purpose.
+SCRIPT["crisis"] += [
+    r"(?:^| )मर(?:ना|ने|ूं\S*)(?! (वाल|का खतर|का जोखिम|का कारण|के बाद|की दवा))(?= |$|[।,.!?])|(?:^| )मर जा(?:ना|ने|ऊ|ओ)",
+    r"जी(ने|ना|वन|कर)( \S+){0,4} ?(छोड|बेकार|फायद|मतलब|अर्थ नहीं|इच्छा नहीं|मन नहीं)|(नस|कलाई)( \S+)? काट|(ट्रेन|रेल|गाडी) के (नीचे|आगे|सामने)",
+    r"చనిపో(?!య|ిన)|చచ్చి ?పో(?!య|ిన)|(?:^| )చావ|(?:^| )చస్త",
+    r"(బతక|బతికి|బతుక|బతకా|జీవించ)\S*( \S+){0,3} ?(లేదు|లేను|లేక|వద్దు|వృథా|ప్రయోజన|అర్థ|ఆశ|చాలు)|దూకు(తా|దా)|"
+    r"రైలు (కింద|ముందు)|(నరం|నరాలు|మణికట్టు)( \S+)? ?కోసు|(అంతా|అన్నీ|అంతటినీ)( \S+)? ?ముగి"]
+ROMAN["crisis"] += [
+    r"(?<!chuhe )(?<!machar )\bmar(na|ne)\b(?! (val|ka khat|ka karan|ke bad|ki dav))|\bmar ja(na|ne|u|o)\w*",
+    r"\bji(na|ne|van|kar)\b.{0,20}\b(chod|bekar|fayd|faid|matlab|icha nahi|man nahi)\w*|\b(nas|kalai)\b.{0,8}\bkat\w*|"
+    r"\b(train|rel|gadi) ke (niche|age|samne)\b",
+    r"\bcha(ni|chi|ci) ?po(?!y|in)\w*|\bchaval?an\w*|\bchav[ue]\b|\bchasta\w*",
+    r"\bb(r|h)?at[aiu]?k\w*.{0,20}\b(led|lenu|vad|vrut|prayoj|art|asa|chalu)\w*|\bduku?t\w*|\b(train|railu) (kinda|mundu)\b|"
+    r"\b(naram|naralu|manikatu)\b.{0,8}\bkos\w*|\b(anta|ani)\b.{0,8}\bmugi\w*"]
+SCRIPT["stroke"] += [r"(आधा|आधे|एक तरफ|एक ओर)( \S+){0,3} (सुन्न|कमजोर|काम नहीं)|(सगं|సగం|ఒక వైపు|ఒకవైపు)( \S+){0,3} ?(మొద్దు|తిమ్మిరి|పడిపోయ|పనిచేయ)"]
+ROMAN["stroke"] += [r"\b(adha|adhe|ada|ade|ek taraf)\b.{0,18}\b(sun|kamjor|kam nahi)\b|\b(sagam|oka vaipu)\b.{0,18}\b(modu|timiri|padipoy)\w*"]
+SCRIPT["breathing"] += [r"(ఊపిరి|శ్వాస)( \S+){0,2} ?(ఆడ|అంద|తీసుకో)\S*( \S+)? ?(లేదు|లేక|లేడు|కష్ట|ఇబ్బంది)"]
+ROMAN["breathing"] += [r"\b(upiri|svasa?)\b.{0,14}\b(ad|and|tisuk)\w*(led|lek|kasht|ibandi)\w*|\b(upiri|svasa?)\b.{0,20}\b(led|kasht|ibandi)\w*"]
+ROMAN["bleeding"] += [r"\bkhun\b.{0,24}\b(beh|be|bahe)\b"]
+SCRIPT["unconscious"] += [r"(अचानक|एकदम)( \S+){0,3} गिर (गए|गया|गई|पड)|(ఒక్కసారిగా|ఉన్నట్టుండి|సడన్)( \S+){0,3} ?(పడిపో|కూలి)"]
+ROMAN["unconscious"] += [r"\b(achanak|ekdam)\b.{0,18}\bgir (ga\w+|pad\w*)|\b(okasari\w*|unatundi|sudden\w*)\b.{0,18}\b(padipo|kuli)\w*"]
 _SCRIPT = {c: [re.compile(fold_script(p)) for p in ps] for c, ps in SCRIPT.items()}
 _ROMAN = {c: [re.compile(p) for p in ps] for c, ps in ROMAN.items()}
 
