@@ -85,7 +85,51 @@ dose now gets the emergency reply, and one question about the best insulin pump 
 * **Medicine decisions** are refused in many more wordings.
 * **Numbers of other countries** (911, 999, 988) are removed from quoted text. A test checks every sentence of the stored corpus.
 
+## Clinical release gate (AUD-02-003), corrected 2026-12-23
+
+The owner decided that neither assistant may serve unreviewed medical content in production. Before this change the original chat did.
+
+**What the software now enforces.** A medical text is served in production only if (1) an approval of exactly this wording by a named
+reviewer is on record and has not expired or been withdrawn, and (2) every release gate of the capability is passed and still valid:
+`medibot_general_chat` for the original chat, `knowledge_rag_answers` for VITA and the knowledge pages, `vita_personalization` for
+personal answers. A missing, invalid, expired, revoked or unreadable record means "withheld". One module decides for both assistants:
+`preventvital/assurance/content_policy.py`.
+
+**What this is not.** It is not a clinical approval. 0 of the 78 entries and no source has been reviewed, and no release gate has been
+passed. With the real records, production therefore gives no medical information at all apart from emergency help.
+
+The checks run the application in production mode with synthetic records (`tests/integration/test_content_release_policy.py`). "Control"
+is the same request after a synthetic approval; it proves that search and display work.
+
+| Path | Unreviewed | Approved, gate closed | Unapproved, gate open | Control: both | Revoked or expired afterwards |
+|---|---|---|---|---|---|
+| MediBot chat: conditions, medicines, first aid, tips, glossary, FAQ | withheld | withheld | withheld | served | withheld |
+| Symptom checker | withheld | withheld | withheld | served | withheld |
+| `/api/content/*`: condition, medicine, first-aid, tip, FAQ pages | empty | empty | empty | approved entries only | empty |
+| VITA general answers | no answer | no answer | no answer | answered with citation | no answer |
+| `/api/v1/knowledge/*`: ask, sources, passages, categories | refused | refused | refused | approved source only | refused |
+| Saved chats and export, memory and disk | withheld | withheld | withheld | shown | withheld |
+| Saved VITA conversations | withheld | withheld | withheld | shown | withheld |
+| Emergency and crisis replies, 112 and 14416 | **available** | **available** | **available** | **available** | **available** |
+
+Further checks: signed in and not signed in give the same result; every GET route without a parameter was searched for the text of all
+entries; request fields and headers cannot ask for more; each required gate alone closes the path; unreadable records close everything
+except emergency help; development and research output is unchanged.
+
+**A clinician must look at one consequence first [CLINICAL].** The emergency reply itself is always given, but its first-aid and CPR
+steps are medical content too. Until they are approved, production tells the caller to call 112 and follow the operator, and shows no
+steps. Approving the first-aid entries and the CPR steps should come first.
+
+**Not covered by this rule, on purpose:** refusals and the advice to see a doctor, the list of symptom words that can be selected,
+explanations of interface terms, the names of body systems, descriptions of methods in the cardiovascular section (no patient
+values), and the staff pages where reviewers read the text they are to approve.
+
+An approval expires after 365 days at most (`PREVENTVITAL_CLINICAL_APPROVAL_MAX_AGE_DAYS`). That limit is a default of the developers,
+not a clinical decision **[CLINICAL] [SPEC]**.
+
 ## What stays open
+
+* The clinical review of the 78 entries, the sources, the first-aid steps and the CPR steps (package 7).
 
 * Six of 91 crisis statements were missed on fresh wording. Real people will find more ways to say it. Only wording collected and
   labelled by others can show the true rate.

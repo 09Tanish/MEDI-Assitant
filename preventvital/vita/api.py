@@ -24,6 +24,7 @@ import logging
 from flask import current_app, jsonify
 
 from ..api import bp, rate_limit
+from ..assurance.content_policy import stored_vita_messages
 from ..consent import service as consent
 from ..core import audit
 from ..core.authz import require_user
@@ -171,7 +172,8 @@ def vita_conversation(conv_id: str):
     user = _user()
     with transaction() as s:
         c = conv.get(s, user.id, conv_id)
-        out = {**conv.conversation_json(c), "messages": conv.messages(s, user.id, conv_id)}
+        out = {**conv.conversation_json(c), "messages": stored_vita_messages(
+            s, _cfg(), current_app.extensions["medibot"], conv.messages(s, user.id, conv_id))}
     return jsonify(out)
 
 

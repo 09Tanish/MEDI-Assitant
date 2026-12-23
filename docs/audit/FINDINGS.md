@@ -196,6 +196,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Evidence:** `docs/audit/scripts/production_probe.py`, `docs/audit/results/production_probe.json`, `docs/clinical/CLINICAL_CLAIMS_REGISTER.md`, `database/medical_knowledge.json`, `preventvital/assurance/gates.py`
 * **Depends on:** Clinical reviewer; Owner decision
 * **Outside review needed:** Clinician
+* **After package 1 (2026-12-23), remediated pending review. Acceptance met by withholding; no entry has been reviewed:** In production mode both assistants, the content pages, the symptom checker, the source and passage requests and saved chats serve a medical text only if a clinician's approval of that exact text is on record and every release gate of the capability is passed. With 78 of 78 entries unreviewed, none is served. Synthetic approvals open exactly the approved entry. The clinical review itself is still missing (package 7). See `preventvital/assurance/content_policy.py`, `tests/integration/test_content_release_policy.py`, `docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md`
 
 ## AUD-02-004: Knowledge answers can tell people in India to call 9-1-1
 

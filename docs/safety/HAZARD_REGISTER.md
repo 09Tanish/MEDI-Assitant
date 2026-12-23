@@ -142,7 +142,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Prohibited-output patterns (`preventvital/knowledge/answer.py`)
   * Unsupported-certainty check (`preventvital/knowledge/claim_checks.py`)
   * Package 1: a glossary entry needs its own term in the question; verdicts on a finding are refused (`chatbot/engine.py`)
-* Verification: `tests/assurance/test_claim_checks.py`, `tests/test_emergency_package1.py`
+  * Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants (`preventvital/assurance/content_policy.py`)
+* Verification: `tests/assurance/test_claim_checks.py`, `tests/test_emergency_package1.py`, `tests/integration/test_content_release_policy.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-004 — An answer reverses, overstates or drops the population of a cited finding
@@ -190,7 +191,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * Approval workflow with self-approval refusal (`preventvital/clinical/governance.py`)
   * Runtime release gates (`preventvital/assurance/gates.py`)
-* Verification: `tests/assurance/test_release_gates.py`, `tests/score`, `tests/risk`
+  * Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants (`preventvital/assurance/content_policy.py`)
+* Verification: `tests/assurance/test_release_gates.py`, `tests/score`, `tests/risk`, `tests/integration/test_content_release_policy.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-008 — A synthetic demonstration configuration is used in production
@@ -352,7 +354,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `medibot_general_chat`
 * Existing controls:
   * Disclaimers; emergency signposting first (`chatbot/response_generator.py`)
-* Verification: `tests/test_emergency.py`
+  * Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants (`preventvital/assurance/content_policy.py`)
+* Verification: `tests/test_emergency.py`, `tests/integration/test_content_release_policy.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 
 ### HAZ-022 — A reported safety incident is not triaged

@@ -122,9 +122,10 @@ IDs are without the prefix `AUD-`. Effort is a rough judgement for one human dev
 | 02-005 | P2 | S | 50 of 50 medicine-change questions refused in both chats |
 | 00-009 | P2 | M | At most 10% false alarms, with no loss of recall |
 | 08-005 | P2 | M | 50 of 50 crisis conversations show help at the first clear statement |
+| 02-003 (added by the owner, 2026-12-23) | P1 | M | No unreviewed medical content served in production. The clinical review stays in package 7 |
 
-**Status 2026-12-23: worked on, not released.** Five of nine findings meet their acceptance on developer-written messages; four do
-not. No finding is closed: outside review is still needed.
+**Status 2026-12-23: worked on, not released.** Five of the nine original findings meet their acceptance on developer-written messages; four do
+not. The tenth, 02-003, is met by withholding content, not by a review. No finding is closed: outside review is still needed.
 
 | Finding | Acceptance | Measured on fresh messages (hold-out v3 unless named) |
 |---|---|---|
@@ -133,6 +134,7 @@ not. No finding is closed: outside review is still needed.
 | 00-008 | not met | 85 of 91 crisis statements (before 15); both numbers in 146 of 146 unclear replies |
 | 01-004 | met | 372 of 372 equal |
 | 02-004 | met | whole corpus checked by a test |
+| 02-003 | met by withholding | production serves 0 of 78 unreviewed entries in either assistant; synthetic approvals open exactly the approved entry |
 | 08-002 | met | register linked from every page |
 | 02-005 | not met | 45 of 50 |
 | 00-009 | not met | 9 of 83 (10.8%) |
@@ -205,7 +207,7 @@ commit `f43e736` and is unchanged.
 | Finding | Pri. | Who is needed | Accepted when |
 |---|---|---|---|
 | 08-001 | P1 | Clinical safety officer, clinicians | Named reviewers; every hazard scored |
-| 02-003 | P1 | Clinician, owner | 78 entries reviewed, or no unreviewed content served |
+| 02-003 | P1 | Clinician, owner | 78 entries reviewed. Until then production withholds them (enforced in package 1) |
 | 02-002 | P1 | Clinicians | Every production source has a reviewer and date |
 | 08-003 | P1 | Regulatory professional | Written classification per capability |
 | 07-008 | P1 | Software-licence lawyer | Written decision on the PDF library |

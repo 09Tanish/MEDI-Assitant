@@ -368,9 +368,20 @@ class KnowledgeService:
             ).where(KnowledgeDocument.status == "active", KnowledgeDocument.review_status == review_status)
         ).one()
         # Phase 18B: a change to retirement, quarantine, guideline status or classification invalidates the cache
-        return tuple(str(v) for v in row) + (load_eligibility().signature,)
+        return tuple(str(v) for v in row) + (load_eligibility().signature,) + (
+            (self._released(s),) if review_status == "approved" else ())
+
+    def _released(self, s: Session) -> frozenset[str] | None:
+        """Ids of the approved documents that may be used now; None = no limit (development, testing)."""
+        from ..assurance import content_policy
+        if not content_policy.enforced(self.cfg):
+            return None
+        docs = s.scalars(select(KnowledgeDocument).where(KnowledgeDocument.status == "active",
+                                                         KnowledgeDocument.review_status == "approved"))
+        return frozenset(d.id for d in content_policy.released_documents(s, self.cfg, docs))
 
     def _records(self, s: Session, review_status: str) -> list[ChunkRecord]:
+        released = self._released(s) if review_status == "approved" else None
         rows = s.execute(
             select(KnowledgeChunk, KnowledgeDocument)
             .join(KnowledgeDocument, KnowledgeChunk.document_id == KnowledgeDocument.id)
@@ -382,6 +393,8 @@ class KnowledgeService:
         for c, d in rows:
             if FLAG_INSTRUCTION in (c.flags or []):
                 continue
+            if released is not None and d.id not in released:
+                continue  # production: capability gate, complete and current approval (assurance.content_policy)
             if not state.eligible((d.extra or {}).get("source_id")):
                 continue  # Phase 18B: retired, quarantined, withdrawn/superseded guideline, or no permitted use
             out.append(
@@ -495,8 +508,9 @@ class KnowledgeService:
             out["vector_store_ok"] = False
             if detailed:
                 out["vector_store_error"] = str(exc)
+        released = self._released(s)
         out["ready"] = bool(out["vector_store_ok"]) and (
-            out["documents"]["approved"] > 0 or out["unreviewed_allowed"] and out["documents"]["pending_review"] > 0
+            (out["documents"]["approved"] > 0 if released is None else bool(released)) or out["unreviewed_allowed"] and out["documents"]["pending_review"] > 0
         )
         return out
 

@@ -996,7 +996,18 @@
    "external_review": [
     "Clinician"
    ],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 1,
+    "date": "2026-12-23",
+    "acceptance": "met by withholding; no entry has been reviewed",
+    "measured": "In production mode both assistants, the content pages, the symptom checker, the source and passage requests and saved chats serve a medical text only if a clinician's approval of that exact text is on record and every release gate of the capability is passed. With 78 of 78 entries unreviewed, none is served. Synthetic approvals open exactly the approved entry. The clinical review itself is still missing (package 7)",
+    "records": [
+     "preventvital/assurance/content_policy.py",
+     "tests/integration/test_content_release_policy.py",
+     "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md"
+    ]
+   }
   },
   {
    "id": "AUD-02-004",

@@ -15,9 +15,10 @@ Identifiers travel in paths only as opaque ids; no health value is ever placed i
 """
 from __future__ import annotations
 
-from flask import jsonify, request
+from flask import current_app, jsonify, request
 
 from ..api import bp, rate_limit
+from ..clinical.service import is_production
 from ..core import audit
 from ..core.authz import require_user
 from ..core.db import get_session, transaction
@@ -111,6 +112,14 @@ def dq_terminology():
     return jsonify(loinc.summary())
 
 
+def _reviewed_text_only(ref: dict) -> dict:
+    """AUD-02-003: guideline sentences have no clinical review record, so production names the source without its text."""
+    if not is_production(current_app.extensions["preventvital"].cfg) or ref.get("approved"):
+        return ref
+    return {**ref, "text_status": "withheld_not_reviewed", "references": [
+        {k: v for k, v in r.items() if k not in ("quote", "paraphrase")} for r in ref["references"]]}
+
+
 @bp.get("/data-quality/references")
 def dq_references():
     """Phase 20B reference data (no personal data): evidence-cited analyte conversions (not clinically approved) and
@@ -124,4 +133,4 @@ def dq_references():
                                 "entries": [{"test_ids": e["test_ids"], "status": e["status"], "kind": e["kind"],
                                              "evidence": e["evidence"], "note": e["note"]} for e in reg["entries"]]},
         "freshness": {"status": freshness.policy()["status"], "statement": freshness.policy()["statement"],
-                      "tests": [freshness.reference(t) for t in tests]}})
+                      "tests": [_reviewed_text_only(freshness.reference(t)) for t in tests]}})

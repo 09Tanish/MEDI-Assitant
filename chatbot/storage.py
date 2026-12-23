@@ -8,6 +8,7 @@ explicitly turns on "Save conversations on this device". Profile data
 """
 from __future__ import annotations
 
+import json
 import sqlite3
 import threading
 import time
@@ -51,6 +52,13 @@ class Database:
         Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         with self._conn() as c:
             c.executescript(SCHEMA)
+            if "refs" not in {r["name"] for r in c.execute("PRAGMA table_info(messages)")}:
+                try:
+                    # Audit package 1: which reviewed entries a reply used, so that it can be withheld later.
+                    c.execute("ALTER TABLE messages ADD COLUMN refs TEXT")
+                except sqlite3.OperationalError as exc:  # another worker added it in the same moment
+                    if "duplicate column" not in str(exc):
+                        raise
 
     @contextmanager
     def _conn(self):
@@ -69,15 +77,26 @@ class Database:
     def _unseal(self, text: str) -> str:
         return self.codec.unseal(text) if self.codec else text
 
+    def _seal_refs(self, refs: dict | None) -> str | None:
+        return None if refs is None else self._seal(json.dumps(refs, sort_keys=True))
+
+    def _open_refs(self, stored: str | None) -> dict | None:
+        try:
+            refs = json.loads(self._unseal(stored)) if stored else None
+        except ValueError:
+            return None      # unreadable: treated as unknown, never as released
+        return refs if isinstance(refs, dict) else None
+
     def reseal_all(self) -> int:
         """Encrypt every saved chat with the current key (key rotation, and chats saved before Phase 24)."""
         with self._conn() as c:
             convs = c.execute("SELECT id, title FROM conversations").fetchall()
-            msgs = c.execute("SELECT id, content FROM messages").fetchall()
+            msgs = c.execute("SELECT id, content, refs FROM messages").fetchall()
             c.executemany("UPDATE conversations SET title=? WHERE id=?",
                           [(self._seal(self._unseal(r["title"])), r["id"]) for r in convs])
-            c.executemany("UPDATE messages SET content=? WHERE id=?",
-                          [(self._seal(self._unseal(r["content"])), r["id"]) for r in msgs])
+            c.executemany("UPDATE messages SET content=?, refs=? WHERE id=?",
+                          [(self._seal(self._unseal(r["content"])),
+                            self._seal(self._unseal(r["refs"])) if r["refs"] else None, r["id"]) for r in msgs])
         return len(convs)
 
     def purge_older_than(self, cutoff: float) -> int:
@@ -90,19 +109,21 @@ class Database:
                       "ON CONFLICT(id) DO UPDATE SET title=excluded.title, updated_at=excluded.updated_at",
                       (conv["id"], owner, self._seal(conv["title"]), conv["created_at"], conv["updated_at"]))
             c.execute("DELETE FROM messages WHERE conversation_id=?", (conv["id"],))
-            c.executemany("INSERT INTO messages(conversation_id, role, content, created_at) VALUES (?,?,?,?)",
-                          [(conv["id"], m["role"], self._seal(m["text"]), m["ts"]) for m in conv["messages"]])
+            c.executemany("INSERT INTO messages(conversation_id, role, content, created_at, refs) VALUES (?,?,?,?,?)",
+                          [(conv["id"], m["role"], self._seal(m["text"]), m["ts"], self._seal_refs(m.get("refs")))
+                           for m in conv["messages"]])
 
     def load_conversations(self, owner: str) -> list[dict]:
         with self._conn() as c:
             rows = c.execute("SELECT * FROM conversations WHERE owner=? ORDER BY updated_at DESC", (owner,)).fetchall()
             out = []
             for r in rows:
-                msgs = c.execute("SELECT role, content, created_at FROM messages WHERE conversation_id=? ORDER BY id",
+                msgs = c.execute("SELECT role, content, created_at, refs FROM messages WHERE conversation_id=? ORDER BY id",
                                  (r["id"],)).fetchall()
                 out.append({"id": r["id"], "title": self._unseal(r["title"]), "created_at": r["created_at"],
                             "updated_at": r["updated_at"], "state": {"symptoms": [], "last_topic": None},
-                            "messages": [{"role": m["role"], "text": self._unseal(m["content"]), "ts": m["created_at"], "response": None}
+                            "messages": [{"role": m["role"], "text": self._unseal(m["content"]), "ts": m["created_at"], "response": None,
+                                          "refs": self._open_refs(m["refs"])}
                                          for m in msgs]})
             return out
 
@@ -168,7 +189,8 @@ class SessionStore:
         if not conv["messages"]:
             conv["title"] = (user_text[:40] + "…") if len(user_text) > 40 else user_text
         conv["messages"].append({"role": "user", "text": user_text, "ts": now, "response": None})
-        conv["messages"].append({"role": "bot", "text": response.get("text", ""), "ts": now, "response": response})
+        conv["messages"].append({"role": "bot", "text": response.get("text", ""), "ts": now, "response": response,
+                                 "refs": response.get("content_refs")})
         del conv["messages"][:-MAX_MESSAGES]
         conv["updated_at"] = now
         if sess["persist"]:

@@ -10,6 +10,7 @@ Emergency detection always runs first and short-circuits everything else.
 """
 from __future__ import annotations
 
+import copy
 import difflib
 import logging
 import re
@@ -95,6 +96,8 @@ _FOCUS = [
 ]
 _FOLLOWUP_PRONOUN = re.compile(r"\b(it|this|that|they|them)\b")
 
+MEDICAL_SECTIONS = ("conditions", "medications", "first_aid", "glossary", "faqs", "health_tips")
+
 
 class MediBot:
     def __init__(self, kb_path: str | None = None) -> None:
@@ -108,6 +111,19 @@ class MediBot:
             c["_symptom_labels"] = [self.checker.label(s) for s in c["symptoms"]]
         logger.info("MediBot ready: %d conditions, NLP backend=%s, ollama=%s",
                     len(self.kb["conditions"]), self.nlp.backend, llm_adapter.is_enabled())
+
+    # Set by the application: the clinical release state (preventvital/assurance/content_policy.py); None = no limit.
+    content_release = None
+
+    def restricted_to(self, entry_ids: set[int]) -> "MediBot":
+        """The same chatbot over a part of its knowledge base (the given entry objects). Emergency detection, intent
+        and symptom vocabulary are shared with the full chatbot; text of the other entries cannot be reached."""
+        view = copy.copy(self)
+        view.content_release = None
+        view.kb = {k: [e for e in v if id(e) in entry_ids] if k in MEDICAL_SECTIONS else v for k, v in self.kb.items()}
+        view.retriever = KnowledgeRetriever(view.kb, self.nlp)
+        view.checker = SymptomChecker(view.kb, self.nlp)
+        return view
 
     # ---------------------------------------------------------------- public
     def note_symptoms(self, message: str, state: dict) -> None:

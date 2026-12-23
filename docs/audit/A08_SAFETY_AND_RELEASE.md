@@ -25,7 +25,7 @@ The fresh set was frozen before its first run. The same agent wrote it, so a cli
 | Area | Ready? | What is missing |
 |---|---|---|
 | Emergency guidance | No | Three P0 findings |
-| Original chat | No | P0 findings, clinical review of its content |
+| Original chat | No | P0 findings, clinical review of its content (since package 1 production withholds that content) |
 | Knowledge answers | No | Answer quality, reviewed sources |
 | Lab report reading | No | Missing-result warning, real reports |
 | Score, risk, programs, cardiovascular | No | Clinical owner, approval, validation |

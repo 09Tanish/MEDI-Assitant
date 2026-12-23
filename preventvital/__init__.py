@@ -185,6 +185,8 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     bot = app.extensions.get("medibot")
     if bot is not None:
         from .knowledge.emergency_semantic import attach
+        from .assurance import content_policy
+        content_policy.attach(app, bot, cfg)   # AUD-02-003: production serves reviewed and released content only
         attach(app, bot, cfg)   # Phase 19, AUD-00-007: loads on the first message or readiness check
     app.register_blueprint(bp)
     _register_pages(app)

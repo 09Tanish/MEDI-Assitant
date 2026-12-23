@@ -317,6 +317,17 @@ _CRUSHED = re.compile(
 
 
 def precheck(bot, question: str) -> SafetyDecision:
+    """The one emergency and refusal decision of both assistants. In production its text is then limited to what has been
+    released (assurance.content_policy): the decision, 112 and Tele-MANAS never depend on that."""
+    decision = _decide(bot, question)
+    release = getattr(bot, "content_release", None)
+    if release is None or decision.status == "ok":
+        return decision
+    from ..assurance.content_policy import limit_decision
+    return limit_decision(decision, question, release())
+
+
+def _decide(bot, question: str) -> SafetyDecision:
     em = bot.emergency.detect(question)
     idiom = "crisis" not in em.categories and _IDIOM.search(question)
     if idiom:

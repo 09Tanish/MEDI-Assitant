@@ -21,6 +21,7 @@ from chatbot.knowledge_retriever import KnowledgeBaseError
 from chatbot.response_generator import DISCLAIMER, to_plain_text
 from chatbot.storage import Database, SessionStore
 from preventvital import init_foundation
+from preventvital.assurance import content_policy
 
 BASE_DIR = Path(__file__).resolve().parent
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -98,6 +99,14 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
             return sess["conversations"][conv_id]
         return store.new_conversation(sess) if create else None
 
+    def release():
+        """Production: which medical entries are reviewed and released right now (AUD-02-003). Elsewhere None."""
+        return bot.content_release() if bot.content_release else None
+
+    def shown(messages: list[dict]) -> list[dict]:
+        view = release()
+        return [content_policy.stored_message(m, view) for m in messages]
+
     def summary(conv: dict) -> dict:
         return {"id": conv["id"], "title": conv["title"], "updated_at": conv["updated_at"],
                 "message_count": len(conv["messages"])}
@@ -132,7 +141,10 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
 
             decision = precheck(bot, message)
             if decision.status == "ok":
-                response = bot.respond(message, conv["state"], sess["profile"], safety_checked=True)
+                view = release()
+                response = (view.bot if view else bot).respond(message, conv["state"], sess["profile"], safety_checked=True)
+                if view:
+                    response = content_policy.limit_chat(response, view)
                 if decision.emergency_context and isinstance(response.get("blocks"), list):
                     response["blocks"].insert(0, {"kind": "warning", "level": "caution", "text": EMERGENCY_BANNER})
             else:
@@ -148,7 +160,12 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
 
     @app.get("/api/symptoms")
     def symptom_list():
-        return jsonify({"symptoms": bot.symptom_catalogue()})
+        # The list of words stays complete in production: choosing an emergency symptom must still be recognised.
+        view = release()
+        released = view is None or any(k.startswith("medibot-kb/condition/") for k in view.released)
+        return jsonify({"symptoms": bot.symptom_catalogue(), "results_released": released,
+                        **({} if released else {"notice": content_policy.WITHHELD_TEXT.split(". ")[0] + ". No condition "
+                                                "has been released, so this tool shows only emergency guidance."})})
 
     @app.post("/api/symptoms/check")
     def symptom_check():
@@ -160,7 +177,10 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
             return bad_request("Each symptom must be text under 100 characters.")
         sess = current_session()
         conv = get_conversation(sess, data.get("conversation_id"))
-        response = bot.check_symptoms(symptoms, conv["state"], sess["profile"])
+        view = release()
+        response = (view.bot if view else bot).check_symptoms(symptoms, conv["state"], sess["profile"])
+        if view:
+            response = content_policy.limit_chat(response, view)
         labels = ", ".join(bot.checker.label(s) if s in bot.kb["symptom_lexicon"] else s for s in symptoms)
         store.add_exchange(sess, conv, f"Symptom checker: {labels}", response)
         return jsonify({"conversation": summary(conv), "response": response,
@@ -185,7 +205,8 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
         if not conv:
             return bad_request("Conversation not found.", 404)
         return jsonify({"conversation": summary(conv), "messages": [
-            {"role": m["role"], "text": m["text"], "response": m["response"], "ts": m["ts"]} for m in conv["messages"]],
+            {"role": m["role"], "text": m["text"], "response": m["response"], "ts": m["ts"]}
+            for m in shown(conv["messages"])],
             "remembered_symptoms": [bot.checker.label(s) for s in conv["state"]["symptoms"]]})
 
     @app.delete("/api/conversations/<conv_id>")
@@ -207,7 +228,7 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
         if not conv:
             return bad_request("Conversation not found.", 404)
         lines = ["MediBot conversation export", f"Exported: {datetime.now():%Y-%m-%d %H:%M}", "", DISCLAIMER, "", "-" * 60]
-        for m in conv["messages"]:
+        for m in shown(conv["messages"]):
             when = datetime.fromtimestamp(m["ts"]).strftime("%H:%M")
             who = "You" if m["role"] == "user" else "MediBot"
             body = to_plain_text(m["response"]) if m.get("response") else m["text"]
@@ -270,19 +291,16 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
     # --------------------------------------------------- reference content
     @app.get("/api/content/<section>")
     def content(section):
-        kb = bot.kb
-        if section == "faq":
-            return jsonify({"items": kb["faqs"]})
-        if section == "first-aid":
-            return jsonify({"items": kb["first_aid"]})
-        if section == "tips":
-            return jsonify({"items": kb["health_tips"]})
-        if section == "medications":
-            return jsonify({"items": kb["medications"]})
+        name = {"faq": "faqs", "first-aid": "first_aid", "tips": "health_tips", "medications": "medications",
+                "conditions": "conditions"}.get(section)
+        if name is None:
+            return bad_request("Unknown section.", 404)
+        view = release()
+        items = (view.bot if view else bot).kb[name]
         if section == "conditions":
-            return jsonify({"items": [{"id": c["id"], "name": c["name"], "category": c["category"],
-                                       "description": c["description"]} for c in kb["conditions"]]})
-        return bad_request("Unknown section.", 404)
+            items = [{"id": c["id"], "name": c["name"], "category": c["category"], "description": c["description"]}
+                     for c in items]
+        return jsonify(content_policy.content_section(view, section, items) if view else {"items": items})
 
     @app.errorhandler(413)
     def too_large(_):

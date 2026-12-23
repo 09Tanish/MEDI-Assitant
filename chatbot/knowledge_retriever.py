@@ -73,8 +73,10 @@ class KnowledgeRetriever:
         raw = [self.nlp.normalize(d.text) for d in self.documents]
         self._word_vec = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, min_df=1)
         self._char_vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True)
-        self._word_matrix = self._word_vec.fit_transform(corpus)
-        self._char_matrix = self._char_vec.fit_transform(raw)
+        self._word_matrix = self._char_matrix = None
+        if self.documents:  # an empty view (nothing released) finds nothing; see preventvital/assurance/content_policy.py
+            self._word_matrix = self._word_vec.fit_transform(corpus)
+            self._char_matrix = self._char_vec.fit_transform(raw)
 
     # ------------------------------------------------------------- building
     def _build_documents(self) -> list[Document]:
@@ -133,7 +135,7 @@ class KnowledgeRetriever:
 
     def search(self, text: str, top_k: int = 3, kinds: tuple[str, ...] | None = None,
                min_score: float = 0.12) -> list[Match]:
-        if not text or not text.strip():
+        if not text or not text.strip() or not self.documents:
             return []
         q_word = self._word_vec.transform([self.nlp.clean_text(text)])
         q_char = self._char_vec.transform([self.nlp.normalize(text)])

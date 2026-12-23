@@ -137,6 +137,10 @@ class BaseConfig:
     # Unreviewed (pending_review) documents live in a separate development-only collection.
     # Production NEVER answers from it, whatever this says (enforced in load_config).
     KNOWLEDGE_ALLOW_UNREVIEWED = False
+    # Audit package 1 (AUD-02-003): in production a content review or a release-gate decision older than this no longer
+    # counts (assurance/content_policy.py, assurance/gates.py). [CLINICAL][SPEC] an engineering default, not a reviewed
+    # interval. PREVENTVITAL_CLINICAL_APPROVAL_MAX_AGE_DAYS can shorten it; the limit itself cannot be switched off.
+    CLINICAL_APPROVAL_MAX_AGE_DAYS = 365
     # PR 8: topic-aware hybrid, chosen on the development split only (end-to-end behaviour accuracy 0.982 vs 0.964;
     # docs/evaluation/NCD_CARDIAC_RAG_EVALUATION.md). One of hybrid | lexical | semantic | topic.
     KNOWLEDGE_DEFAULT_MODE = "topic"
@@ -335,6 +339,8 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
         cfg["KNOWLEDGE_REGIONAL_SOURCES"] = False   # reads the unreviewed term list (W05)
         cfg["UI_TRANSLATION_POLICY"] = "off"        # unreviewed interface translations (W05)
         cfg["LAB_PHOTO_UPLOADS"] = False            # photo extraction is a documented release limitation
+    if not 1 <= int(cfg["CLINICAL_APPROVAL_MAX_AGE_DAYS"]) <= 365:
+        raise ConfigError("PREVENTVITAL_CLINICAL_APPROVAL_MAX_AGE_DAYS must be between 1 and 365")
     _validate_lab_extraction(cfg)
     validate_config(cfg)
     return cfg
@@ -406,6 +412,8 @@ def _knowledge_config(cfg: dict, db_path: str | None) -> None:
         if mode not in ("hybrid", "lexical", "semantic", "topic"):
             raise ConfigError("PREVENTVITAL_KNOWLEDGE_DEFAULT_MODE must be hybrid, lexical, semantic or topic")
         cfg["KNOWLEDGE_DEFAULT_MODE"] = mode
+    cfg["CLINICAL_APPROVAL_MAX_AGE_DAYS"] = _env_int("PREVENTVITAL_CLINICAL_APPROVAL_MAX_AGE_DAYS",
+                                                     cfg["CLINICAL_APPROVAL_MAX_AGE_DAYS"])
     if env("PREVENTVITAL_KNOWLEDGE_ALLOW_UNREVIEWED") in ("0", "1"):
         cfg["KNOWLEDGE_ALLOW_UNREVIEWED"] = env("PREVENTVITAL_KNOWLEDGE_ALLOW_UNREVIEWED") == "1"
 

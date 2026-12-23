@@ -260,7 +260,7 @@ def diagnosis_refusal(cond: dict | None) -> dict:
         blocks.append(_chips([f"Tell me about {cond['name'].split(' (')[0].lower()}", "Check my symptoms"]))
     else:
         blocks.append(_chips(["Check my symptoms"]))
-    return build("safety", "I can't diagnose", blocks)
+    return build("safety", "I can't diagnose", blocks, **({"ref": cond["id"]} if cond else {}))
 
 
 def reassurance_response() -> dict:

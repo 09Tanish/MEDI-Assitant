@@ -102,11 +102,16 @@
     {
      "control": "Package 1: a glossary entry needs its own term in the question; verdicts on a finding are refused",
      "ref": "chatbot/engine.py"
+    },
+    {
+     "control": "Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants",
+     "ref": "preventvital/assurance/content_policy.py"
     }
    ],
    "verification": [
     "tests/assurance/test_claim_checks.py",
-    "tests/test_emergency_package1.py"
+    "tests/test_emergency_package1.py",
+    "tests/integration/test_content_release_policy.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -218,12 +223,17 @@
     {
      "control": "Runtime release gates",
      "ref": "preventvital/assurance/gates.py"
+    },
+    {
+     "control": "Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants",
+     "ref": "preventvital/assurance/content_policy.py"
     }
    ],
    "verification": [
     "tests/assurance/test_release_gates.py",
     "tests/score",
-    "tests/risk"
+    "tests/risk",
+    "tests/integration/test_content_release_policy.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -596,10 +606,15 @@
     {
      "control": "Disclaimers; emergency signposting first",
      "ref": "chatbot/response_generator.py"
+    },
+    {
+     "control": "Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants",
+     "ref": "preventvital/assurance/content_policy.py"
     }
    ],
    "verification": [
-    "tests/test_emergency.py"
+    "tests/test_emergency.py",
+    "tests/integration/test_content_release_policy.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",

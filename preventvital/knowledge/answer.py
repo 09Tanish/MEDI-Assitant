@@ -32,6 +32,7 @@ from chatbot.llm_adapter import _UNSAFE as MEDIBOT_UNSAFE_OUTPUT
 from .llm import LLMProvider, NoLLM
 from .models import KnowledgeChunk, KnowledgeDocument
 from .retrieval import RetrievalResult, content_terms
+from ..assurance import content_policy
 from .safety import precheck
 from . import query_understanding as _qu
 from . import scope as _scope
@@ -563,7 +564,7 @@ def _evidence(result: RetrievalResult) -> list[Evidence]:
     ]
 
 
-def check_citations(s, citations: list[Evidence], collection: str) -> bool:
+def check_citations(s, citations: list[Evidence], collection: str, cfg: dict | None = None) -> bool:
     """Every cited chunk must exist, belong to an active document, and be in the answering collection."""
     wanted = "approved" if collection == "approved" else "pending_review"
     for e in citations:
@@ -572,6 +573,8 @@ def check_citations(s, citations: list[Evidence], collection: str) -> bool:
             return False
         doc = s.get(KnowledgeDocument, chunk.document_id)
         if doc is None or doc.status != "active" or doc.review_status != wanted or doc.doc_key != e.doc_key:
+            return False
+        if cfg is not None and content_policy.approval_problem(doc, cfg):
             return False
     return True
 
@@ -694,6 +697,8 @@ ABSTENTION = {
     "topic_not_in_sources": "No source in the library mentions: {detail}.",
     "mentioned_in_passing": "The sources found only mention this topic in passing, so quoting them could mislead.",
     "premise_not_supported": "No source found links the two things in the question.",
+    "content_not_released": "Health information is shown here only after clinical review and release, and that has not "
+                            "been completed.",
 }
 
 
@@ -737,7 +742,7 @@ def correction(svc, s, question: str, mode: str, filters: dict | None) -> tuple[
             out.append({"text": sent, "citations": [n]})
         if len(out) == 2:
             break
-    if not out or not check_citations(s, cited, result.collection):
+    if not out or not check_citations(s, cited, result.collection, svc.cfg):
         return [], [], ""
     return out, cited, result.collection
 
@@ -856,6 +861,11 @@ def ask(
         return _done("insufficient_evidence", scope={"reason": scoped.reason},
                      answer={"sentences": [{"text": scoped.text, "citations": []}]})
 
+    closed = content_policy.capability_problem(s, svc.cfg, content_policy.ANSWERS)
+    if closed:  # AUD-02-003: an approved source never bypasses the release gates of the capability
+        return _done("insufficient_evidence", abstention=abstention("content_not_released"),
+                     content_release={"policy": "reviewed_content_only", "status": "withheld", "reason": closed},
+                     answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]})
     result = svc.search(s, question, mode=mode, top_k=top_k, filters=filters)  # 2.
     retrieval = {
         "mode": result.mode,
@@ -941,7 +951,7 @@ def ask(
 
     cited_ns = sorted({n for sent in sentences for n in sent["citations"]})
     cited = [by_n[n] for n in cited_ns]
-    if not check_citations(s, cited, result.collection):  # 6. never return a citation we cannot back
+    if not check_citations(s, cited, result.collection, svc.cfg):  # 6. never return a citation we cannot back
         return _done(
             "insufficient_evidence",
             retrieval=retrieval,

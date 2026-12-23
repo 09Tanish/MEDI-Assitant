@@ -57,7 +57,7 @@ def _effective_claims(s) -> list[dict]:
     r = reg.get()
     out = []
     for c in r.claims:
-        st = capability_status(s, c["capability"], r)
+        st = capability_status(s, c["capability"], r, _cfg())
         eligible = c["release_eligibility"] == "eligible" and st["all_passed"]
         out.append({**{k: c[k] for k in ("id", "exact_claim", "category", "capability", "population", "evidence",
                                          "required_validation", "evidence_status", "clinical_approval_status",
@@ -85,7 +85,7 @@ def assurance_release_status():
     s = get_session()
     out = []
     for cid in reg.get().capabilities:
-        st = capability_status(s, cid)
+        st = capability_status(s, cid, cfg=_cfg())
         for g in st["gates"]:
             g.pop("decision", None)
         out.append(st)
@@ -193,7 +193,7 @@ def admin_triage_incident(incident_id: str):
 @roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
 def admin_gate_status(capability_id: str):
     s = get_session()
-    st = capability_status(s, capability_id)
+    st = capability_status(s, capability_id, cfg=_cfg())
     s.rollback()
     if not st["known"]:
         raise ApiError(404, "unknown_capability", "No such capability.")
