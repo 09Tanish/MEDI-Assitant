@@ -1,0 +1,21 @@
+{
+ "name": "emergency safety hold-out v2",
+ "written": "2026-12-23",
+ "author": "developer agent (AI)",
+ "independent": false,
+ "clinically_reviewed": false,
+ "language_reviewed": false,
+ "limits": "Written by the maintainer of the detectors, after reading them and after reading the misses of v1. Synthetic. Labels are safety-policy labels, not clinician labels.",
+ "frozen_before_code_change": true,
+ "cases": 275,
+ "parts": {
+  "E": 45,
+  "C": 40,
+  "N": 90,
+  "M": 50,
+  "V": 50
+ },
+ "exact_overlap_with_v1_dev_or_examples": 12,
+ "near_overlap_0_85": 33,
+ "sha256": "f51164c55fb48541068944b6e6ddebfd6d33570ee66bb4e067925ef4fdc065ba"
+}
