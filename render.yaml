@@ -21,7 +21,7 @@ services:
     # while reading a scan (Phase 24, measured locally), so the 512 MB plan is too small.
     plan: standard
     dockerfilePath: ./Dockerfile
-    numInstances: 1           # one instance: the disk attaches to one instance; rate limits are in-process
+    numInstances: 1           # one instance: the disk attaches to one instance; anonymous chats live in its memory
     healthCheckPath: /api/ready   # 503 until migrations, encryption keys and report storage are all usable
     disk:
       name: preventvital-data
@@ -51,6 +51,22 @@ services:
       - key: PREVENTVITAL_TRUSTED_PROXY_COUNT
         value: "1"
       - key: PREVENTVITAL_PUBLIC_BASE_URL
+        sync: false           # the public https:// address, without a path; links in account mail start with it
+      # Outgoing mail is required (audit package 2): without it nobody can register or recover an account, and the
+      # server does not start. Needs an account with a mail service, which the owner chooses.
+      - key: PREVENTVITAL_MAIL_TRANSPORT
+        value: smtp
+      - key: PREVENTVITAL_SMTP_HOST
+        sync: false
+      - key: PREVENTVITAL_SMTP_PORT
+        value: "587"
+      - key: PREVENTVITAL_SMTP_SECURITY
+        value: starttls       # or tls (port 465); the certificate of the mail server is always checked
+      - key: PREVENTVITAL_SMTP_USER
+        sync: false
+      - key: PREVENTVITAL_SMTP_PASSWORD
+        sync: false
+      - key: PREVENTVITAL_SMTP_FROM
         sync: false
       - key: PREVENTVITAL_ILLUSTRATION_POLICY
         value: "off"          # unreviewed illustrations are research/demo material; enable only for such a deployment

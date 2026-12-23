@@ -33,6 +33,7 @@ DATA_QUALITY_TABLES = {"dq_review_items", "dq_review_decisions", "lab_amendments
 CARDIO_TABLES = {"cardio_model_approvals"}                                                           # migration 0018
 CARE_TABLES = {"care_items"}                                                                           # migration 0019
 AUDIT_SEAL_TABLES = {"audit_seals"}                                                                    # migration 0020
+ACCOUNT_SECURITY_TABLES = {"rate_limits", "staff_second_factors", "staff_recovery_codes"}               # migration 0021
 
 
 def _tables(url):
@@ -53,10 +54,11 @@ def _columns(url, table):
 
 def _check_upgrade_downgrade_cycle(url):
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0020"
+    assert migrate.current_revision(url) == "0021"
     expected = (FOUNDATION_TABLES | LAB_TABLES | KNOWLEDGE_TABLES | INTERP_TABLES | SCORE_TABLES | RISK_TABLES
                 | PROGRAM_TABLES | EVIDENCE_TABLES | HEALTH_TABLES | ASSURANCE_TABLES | VITA_TABLES
-                | REVIEW_WORKFLOW_TABLES | DATA_QUALITY_TABLES | CARDIO_TABLES | CARE_TABLES | AUDIT_SEAL_TABLES)
+                | REVIEW_WORKFLOW_TABLES | DATA_QUALITY_TABLES | CARDIO_TABLES | CARE_TABLES | AUDIT_SEAL_TABLES
+                | ACCOUNT_SECURITY_TABLES)
     assert expected | {"conversations", "messages"} <= _tables(url)
     engine = create_engine(url)
     with engine.connect() as conn:
@@ -108,7 +110,7 @@ def _check_upgrade_downgrade_cycle(url):
     assert not (FOUNDATION_TABLES & _tables(url))
     assert {"conversations", "messages"} <= _tables(url)
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0020"
+    assert migrate.current_revision(url) == "0021"
 
 
 def test_fresh_sqlite_upgrade_downgrade(tmp_path):
@@ -125,7 +127,7 @@ def test_legacy_medibot_database_is_preserved(tmp_path):
 
     url = f"sqlite:///{path}"
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0020"
+    assert migrate.current_revision(url) == "0021"
     con = sqlite3.connect(path)
     assert con.execute("SELECT title FROM conversations").fetchall() == [("Saved chat",)]
     assert con.execute("SELECT COUNT(*) FROM messages").fetchone() == (2,)
@@ -147,7 +149,7 @@ def test_migration_is_idempotent(tmp_path):
     url = f"sqlite:///{tmp_path / 'twice.db'}"
     migrate.upgrade(url)
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0020"
+    assert migrate.current_revision(url) == "0021"
 
 
 POSTGRES_URL = os.environ.get("PREVENTVITAL_TEST_POSTGRES_URL")
@@ -197,7 +199,8 @@ def test_upgrade_preserves_existing_records_across_the_latest_migrations(tmp_pat
     # Phase 21 (0016) added lab_reports.analysis and lab_observations.evidence. A downgrade below 0016 removes them
     # (provenance is lost; every report, value and account is kept); after the upgrade back they are empty.
     # Phase 21B (0017) added lab_reports.upload_key_hmac (NULL for reports uploaded without an Idempotency-Key).
-    added = {"lab_reports": ("analysis", "upload_key_hmac"), "lab_observations": ("evidence",)}
+    added = {"lab_reports": ("analysis", "upload_key_hmac"), "lab_observations": ("evidence",),
+             "auth_sessions": ("second_factor_at",)}      # 0021
 
     def snapshot():
         engine = create_engine(url)
@@ -223,5 +226,5 @@ def test_upgrade_preserves_existing_records_across_the_latest_migrations(tmp_pat
     migrate.downgrade(url, "0009")       # the state of a Phase 8B-era installation
     assert snapshot() == before
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0020" and snapshot() == before
+    assert migrate.current_revision(url) == "0021" and snapshot() == before
     assert all(v is None for vs in added_values().values() for v in vs)

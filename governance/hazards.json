@@ -227,13 +227,18 @@
     {
      "control": "Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants",
      "ref": "preventvital/assurance/content_policy.py"
+    },
+    {
+     "control": "Package 2: staff who approve anything need a second factor, and in production a clinical review is recorded by the signed-in reviewer only",
+     "ref": "preventvital/accounts/second_factor.py"
     }
    ],
    "verification": [
     "tests/assurance/test_release_gates.py",
     "tests/score",
     "tests/risk",
-    "tests/integration/test_content_release_policy.py"
+    "tests/integration/test_content_release_policy.py",
+    "tests/security/test_account_security.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -254,12 +259,17 @@
     {
      "control": "Synthetic refusal in production",
      "ref": "preventvital/clinical/governance.py"
+    },
+    {
+     "control": "Package 2: no default environment; the application does not start without an explicit setting",
+     "ref": "preventvital/config.py"
     }
    ],
    "verification": [
     "tests/score",
     "tests/risk",
-    "tests/programs"
+    "tests/programs",
+    "tests/security/test_production_settings.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -360,12 +370,17 @@
     {
      "control": "No raw reports to external services",
      "ref": "preventvital/knowledge/service.py"
+    },
+    {
+     "control": "Package 2: account limits survive restarts, reset links work once and end older sessions, answers do not show whether an account exists",
+     "ref": "preventvital/accounts/service.py"
     }
    ],
    "verification": [
     "tests/foundation",
     "tests/health/test_api.py",
-    "tests/assurance/test_access_control.py"
+    "tests/assurance/test_access_control.py",
+    "tests/security/test_account_security.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -386,10 +401,15 @@
     {
      "control": "Clinician role grants governance actions only",
      "ref": "preventvital/models.py"
+    },
+    {
+     "control": "Package 2: no staff rights without a second factor; role changes need a recent code",
+     "ref": "preventvital/core/authz.py"
     }
    ],
    "verification": [
-    "tests/assurance/test_access_control.py"
+    "tests/assurance/test_access_control.py",
+    "tests/security/test_account_security.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",

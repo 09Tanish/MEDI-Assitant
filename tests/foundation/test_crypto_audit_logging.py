@@ -77,7 +77,7 @@ def test_audit_events_for_sensitive_operations(api, db_session):
     api.post("/api/v1/auth/logout")
     api.login("audited@example.test", "Wrong-Password-123")
     actions = [(e.action, e.outcome) for e in db_session.scalars(select(AuditEvent).order_by(AuditEvent.id))]
-    assert actions == [("auth.register", "success"), ("consent.grant", "success"), ("profile.update", "success"),
+    assert actions == [("auth.register.request", "success"), ("auth.register", "success"), ("consent.grant", "success"), ("profile.update", "success"),
                        ("profile.read", "success"), ("consent.withdraw", "success"), ("auth.logout", "success"),
                        ("auth.login", "failure")]
 

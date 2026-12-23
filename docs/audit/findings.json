@@ -1882,7 +1882,19 @@
    "hazards": [],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 2,
+    "date": "2026-12-23",
+    "acceptance": "met with a local test mailbox; a mail service must still be chosen by the owner",
+    "measured": "Browser journey from the forgotten password to the new sign-in passes, 21 of 21 checks. Before: the page behind the link was a 404 and one link used 8 times at once worked 8 times. Now it works once, ends after 30 minutes and ends every older session. Synthetic accounts, one computer",
+    "records": [
+     "frontend/src/pages/AccountPages.tsx",
+     "tools/browser/account_journey.js",
+     "tests/security/test_account_security.py",
+     "docs/security/ACCOUNT_SECURITY.md"
+    ]
+   }
   },
   {
    "id": "AUD-06-003",
@@ -1924,7 +1936,19 @@
     "https://flask-limiter.readthedocs.io/en/stable/configuration.html"
    ],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 2,
+    "date": "2026-12-23",
+    "acceptance": "met",
+    "measured": "After a block, 0 more attempts were possible after a restart (before: 10) and two processes together allowed 10 (before: 20). The restart attack of the audit no longer reopens sign-in. Checked on SQLite and PostgreSQL. The anonymous chat and public knowledge questions keep their limit in memory on purpose, so that emergency answers do not depend on the database",
+    "records": [
+     "preventvital/core/ratelimit.py",
+     "tests/security/test_account_security.py",
+     "tests/security/test_account_security_postgres.py",
+     "docs/security/ACCOUNT_SECURITY.md"
+    ]
+   }
   },
   {
    "id": "AUD-06-004",
@@ -1967,7 +1991,19 @@
     "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63B-4.pdf"
    ],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 2,
+    "date": "2026-12-23",
+    "acceptance": "met with authenticator-app codes; not phishing-resistant",
+    "measured": "No route that needs an account or a role answers a staff member who gave the password only. Recovery codes, restart by another administrator and the command line are tested. Passkeys are recommended once the final web address is fixed",
+    "records": [
+     "preventvital/accounts/second_factor.py",
+     "preventvital/core/authz.py",
+     "tests/security/test_account_security.py",
+     "docs/security/ACCOUNT_SECURITY.md"
+    ]
+   }
   },
   {
    "id": "AUD-06-005",
@@ -2003,7 +2039,18 @@
    ],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 2,
+    "date": "2026-12-23",
+    "acceptance": "met",
+    "measured": "Without the setting the application stops and names it. Production also stops when the session key, data keys, database, mail service or public address is missing or unsafe. Messages name settings and never show a value",
+    "records": [
+     "preventvital/config.py",
+     "tests/security/test_production_settings.py",
+     "docs/security/ACCOUNT_SECURITY.md"
+    ]
+   }
   },
   {
    "id": "AUD-06-006",
@@ -2041,7 +2088,19 @@
    ],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 2,
+    "date": "2026-12-23",
+    "acceptance": "met for answers and timing in the test; a small signal from background work cannot be excluded",
+    "measured": "Registration: same answer for known and unknown addresses, median 5.8 and 5.0 ms (before: 409 and 201). Reset request with a slow mail server: 6.1 and 5.9 ms (before: 200.0 and 2.9 ms). Addresses are confirmed by mail before an account exists",
+    "records": [
+     "preventvital/api/auth.py",
+     "preventvital/accounts/tasks.py",
+     "tests/security/test_account_security.py",
+     "docs/security/ACCOUNT_SECURITY.md"
+    ]
+   }
   },
   {
    "id": "AUD-06-007",
@@ -2166,7 +2225,19 @@
    ],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 2,
+    "date": "2026-12-23",
+    "acceptance": "met",
+    "measured": "In production both cookies are Secure, HttpOnly and SameSite=Lax. The session cookie uses the __Host- prefix",
+    "records": [
+     "app.py",
+     "preventvital/core/security.py",
+     "tests/security/test_production_settings.py",
+     "docs/security/ACCOUNT_SECURITY.md"
+    ]
+   }
   },
   {
    "id": "AUD-06-010",

@@ -8,7 +8,7 @@ Status key: **[VERIFIED]** run here · **[PROPOSED]** · **[PENDING]** · **[UNA
 
 | Area | Tests |
 |---|---|
-| Authentication, sessions, CSRF, rate limits | `tests/foundation` (PR 1) |
+| Authentication, sessions, CSRF, rate limits | `tests/foundation` (PR 1); `tests/security/test_account_security.py`, `test_account_security_postgres.py`, `test_production_settings.py` (audit package 2) |
 | Ownership and role separation | `tests/foundation`, `tests/labs`, `tests/health`, `tests/assurance/test_access_control.py` |
 | Public registration cannot grant clinician/admin | `tests/assurance/test_access_control.py::test_public_registration_cannot_assign_staff_roles` |
 | Anonymous MediBot still works without an account | `tests/assurance/test_access_control.py::test_anonymous_users_keep_the_medibot_chat` |
@@ -52,7 +52,7 @@ To be performed by an independent tester before production; nothing has been tes
 4. Injection: SQL (ORM), stored XSS in incidents/review items/notes rendered in staff pages, prompt injection via
    uploaded or retrieved content.
 5. Cryptography: key handling, `pv1:` envelope, rotation.
-6. Rate limiting and denial of service on chat, ask, upload, incident endpoints.
+6. Account recovery, second factor and its recovery, enumeration by content and time (`ACCOUNT_SECURITY.md`); rate limiting and denial of service on chat, ask, upload, incident endpoints.
 7. Admin ingestion: SSRF, path traversal, XML attacks.
 8. Infrastructure (when deployed): TLS, headers, secrets management, backups.
 

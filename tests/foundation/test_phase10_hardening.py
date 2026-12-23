@@ -5,15 +5,12 @@ import pytest
 from PIL import Image
 
 from preventvital.config import ConfigError, validate_config
-
-
-def _prod(**extra):
-    return {"ENV_NAME": "production", "DATA_KEYS": ["k"], "DATABASE_URL": "postgresql://u@h/db", "ALLOW_SQLITE": False,
-            "KNOWLEDGE_LLM_PROVIDER": "none", **extra}
+from tests.production import production_cfg as _prod
+from tests.production import set_env
 
 
 def test_chroma_server_mode_is_refused_in_production(monkeypatch):
-    monkeypatch.setenv("MEDIBOT_SECRET_KEY", "x" * 40)
+    set_env(monkeypatch)
     with pytest.raises(ConfigError, match="chroma-http"):
         validate_config(_prod(KNOWLEDGE_VECTOR_STORE="chroma-http", KNOWLEDGE_CHROMA_HOST="chroma.internal"))
     validate_config(_prod(KNOWLEDGE_VECTOR_STORE="chroma-persistent"))
@@ -42,13 +39,8 @@ def test_photo_uploads_are_refused_by_default_and_in_production(monkeypatch):
     assert inspect_upload(_photo_bytes("PNG"), "scan.png", dev).kind == "png"   # PNG scans stay supported
     monkeypatch.setenv("PREVENTVITAL_LAB_PHOTO_UPLOADS", "1")
     assert load_config("development")["LAB_PHOTO_UPLOADS"] is True               # explicit evaluation opt-in
-    monkeypatch.setenv("MEDIBOT_SECRET_KEY", "x" * 40)
-    monkeypatch.setenv("PREVENTVITAL_DATA_KEYS", "a" * 44)
-    monkeypatch.setenv("PREVENTVITAL_DATABASE_URL", "postgresql://u@h/db")
-    try:
-        prod = load_config("production")
-    except ConfigError:
-        pytest.skip("production configuration needs further settings in this environment")
+    set_env(monkeypatch, PREVENTVITAL_DATABASE_URL="postgresql://u@h/db")
+    prod = load_config("production")
     assert prod["LAB_PHOTO_UPLOADS"] is False                                    # never in production
 
 

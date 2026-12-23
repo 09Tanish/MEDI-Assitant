@@ -2,8 +2,8 @@
 import os
 
 bind = f"0.0.0.0:{os.environ.get('PORT', '8000')}"
-# One worker process: anonymous MediBot chat sessions and the login rate limiter live in process memory
-# (docs/operations/DEPLOYMENT_RUNBOOK.md). Threads give concurrency inside that process.
+# One worker process: anonymous MediBot chat sessions live in process memory (docs/operations/DEPLOYMENT_RUNBOOK.md).
+# Sign-in and other account limits are shared through the database since audit package 2. Threads give concurrency inside that process.
 workers = int(os.environ.get("WEB_CONCURRENCY", "1"))
 threads = int(os.environ.get("GUNICORN_THREADS", "4"))
 # Lab extraction (OCR) runs inside the upload request in this release; 120 s covers a 20-page scanned PDF at the

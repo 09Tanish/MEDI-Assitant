@@ -154,6 +154,20 @@ commit `f43e736` and is unchanged.
 | 06-006 | P2 | M | Same answer for known and unknown addresses |
 | 06-009 | P3 | S | Secure flag on every production cookie |
 
+**Status 2026-12-23: worked on, not released.** All six findings meet their acceptance in the developer's own tests with synthetic
+accounts. None is closed: an independent security review is still needed.
+
+| Finding | Acceptance | Measured |
+|---|---|---|
+| 06-003 | met | 0 more attempts after a restart (before 10); two processes share one limit |
+| 06-002 | met with a local mailbox | browser journey 21 of 21; one link used 8 times at once works once (before 8). A mail service is still missing |
+| 06-004 | met, not phishing-resistant | no staff route answers with the password only; passkeys wait for the final web address |
+| 06-005 | met | no start without the setting; unsafe production settings are refused by name |
+| 06-006 | met | same answer; reset request 6.1 and 5.9 ms (before 200.0 and 2.9 ms) |
+| 06-009 | met | both production cookies are Secure |
+
+Report: [ACCOUNT_SECURITY.md](../security/ACCOUNT_SECURITY.md).
+
 ### Package 3: Laboratory reports and inputs
 
 | Finding | Pri. | Effort | Accepted when |

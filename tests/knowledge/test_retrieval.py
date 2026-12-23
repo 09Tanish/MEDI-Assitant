@@ -6,6 +6,7 @@ import pytest
 
 from preventvital.knowledge.retrieval import ChunkRecord, HybridRetriever, LexicalIndex
 from preventvital.knowledge.service import get_service
+from tests.production import set_env
 
 from .conftest import MARROW, QUELLIN, ingest, kconfig, session
 
@@ -116,13 +117,8 @@ def test_production_config_disables_unreviewed(monkeypatch):
     from preventvital.config import load_config
 
     monkeypatch.setenv("PREVENTVITAL_KNOWLEDGE_ALLOW_UNREVIEWED", "1")
-    monkeypatch.setenv("MEDIBOT_SECRET_KEY", "synthetic-test-secret-" + "x" * 48)
-    monkeypatch.setenv("PREVENTVITAL_DATA_KEYS", "synthetic-production-test-key-0000000000000000")
-    monkeypatch.setenv("DATABASE_URL", "postgresql://u:p@localhost/db")
-    try:
-        cfg = load_config("production")
-    except Exception as exc:  # noqa: BLE001 - other production prerequisites are out of scope here
-        pytest.skip(f"production config needs more settings: {exc}")
+    set_env(monkeypatch, DATABASE_URL="postgresql://u:p@localhost/db")
+    cfg = load_config("production")
     assert cfg["KNOWLEDGE_ALLOW_UNREVIEWED"] is False
 
 

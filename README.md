@@ -19,7 +19,7 @@ MediBot is an educational health-information assistant that runs **entirely on y
 | **Privacy: anonymous chat (unchanged)** | No account is needed. Chats are kept in memory only, and are written to the database **only** if you switch on *Save chats on this device*. The anonymous health profile is **never** written to disk. Deleting chats also deletes any saved copies. |
 | **Privacy: accounts (new, opt-in)** | If you create an account, health information is stored **only after you give explicit consent** for that purpose (nothing is pre-selected). It is **encrypted** in the database. You can withdraw consent at any time (the covered data is then deleted) or delete your whole account. |
 | **User profile** | Optional: age, sex, allergies, conditions and medications. These are used only for general notes, such as an allergy warning on a medicine page or a note that older adults are at higher risk from flu. |
-| **Accounts and security (new)** | Registration, login, logout, password change and reset, Argon2id password hashing, server-side revocable sessions, CSRF protection, rate limiting, roles (patient, clinician, administrator), append-only audit log, security headers, HTTPS enforcement in production. API only for now; the account screens arrive with the dashboard phase. |
+| **Accounts and security (new)** | Registration with a confirmed e-mail address, sign-in, password change and recovery, a mandatory second factor for staff, Argon2id password hashing, server-side revocable sessions, CSRF protection, rate limits that survive a restart, roles (patient, clinician, administrator), append-only audit log, security headers, HTTPS enforcement in production. See `docs/security/ACCOUNT_SECURITY.md`. |
 | **Lab reports (new, sign-in + consent)** | Upload a PDF or PNG report (≤ 20 MB) at **/labs**. **Photos (JPG, HEIC) are not supported since Phase 10**: OCR on simulated photos lost decimal points, so they are refused (see `docs/clinical/LAB_PHOTO_INVESTIGATION.md`). Text is extracted **on the server** (PyMuPDF text and tables; Tesseract OCR for scans); nothing is sent to external AI services. Results are mapped to a 13-test catalogue, units are recognised and converted with documented factors, and structural problems (missing values or units, unreadable numbers, duplicates, conflicts, low confidence, missing sample date) are flagged. **You** compare with the original, correct, and confirm; only confirmed results are kept as history. The lab's own printed flag is shown as printed; the app never decides whether a value is normal. Files and extracted values are encrypted. |
 | **Knowledge Q&A with sources (new, anonymous OK)** | At **/knowledge**, ask a general health question. The answer is built only from indexed reference documents, **every sentence links to its source** (document, version, section, page), and you can open the cited excerpt. If the sources don't cover the question, you get an "I won't guess" response. Emergency detection and all MediBot safety refusals run first. Only clinician-**approved** sources are used in production. Unreviewed sources (currently all of them) are used only in development, under a DEVELOPMENT ONLY label. Questions are not stored and are never combined with your profile or lab results. |
 | **Lab result explanations and trends (new, PR 4)** | On **/labs**, each confirmed result gets an explanation card: your value and original unit, the range printed by the lab, the lab's own flag, and a deterministic comparison ("above the range printed by the laboratory"). This is **arithmetic, not a diagnosis**: a value inside the range does not mean you are healthy. Borderline and critical-value interpretation run only from **clinician-approved, cited, versioned rules**. **None ship with this software**, so the page says plainly that critical-value screening is unavailable. General education about what a test measures comes from approved sources only, with citations, and never includes your values. Trends list your confirmed values over time; the change shown is arithmetic only, never "improving" or "worsening". No language model is involved. |
@@ -53,6 +53,8 @@ python app.py
 
 Open **http://127.0.0.1:5000**.
 
+`python app.py` chooses development mode by itself, on this computer only. Every other way to start, including the `flask` commands below, needs `PREVENTVITAL_ENV` (for example `export PREVENTVITAL_ENV=development`); without it the application refuses to start.
+
 In development the database (SQLite, `database/medibot.db`) is migrated automatically at start-up and a local encryption key is created in `database/.data_key` (git-ignored). Existing MediBot databases are upgraded in place; saved chats are kept.
 
 ### Database migrations
@@ -67,7 +69,8 @@ flask --app app preventvital revision     # show the current revision
 ### Operator commands
 
 ```bash
-flask --app app preventvital create-admin --email admin@example.org   # password is prompted
+flask --app app preventvital create-admin --email admin@example.org   # password is prompted; prints a setup code for the authenticator app
+flask --app app preventvital reset-second-factor --email staff@example.org   # lost app: new setup code
 flask --app app preventvital generate-key                             # new data encryption key
 flask --app app preventvital rotate-encryption                        # re-encrypt with the newest key
 flask --app app preventvital process-deletions                        # run due account deletions
@@ -331,11 +334,13 @@ Tests use synthetic data only.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `PREVENTVITAL_ENV` | `development` | `development`, `testing` or `production` |
+| `PREVENTVITAL_ENV` | none: **must be set** (`python app.py` uses development) | `development`, `testing` or `production` |
 | `DATABASE_URL` (or `PREVENTVITAL_DATABASE_URL`) | SQLite `database/medibot.db` | PostgreSQL URL in production (required there) |
 | `PREVENTVITAL_DATA_KEYS` | dev: generated file | Comma-separated health-data encryption keys, newest first (required in production) |
-| `PREVENTVITAL_MAIL_TRANSPORT` | `console` (dev) / `none` (prod) | Password-reset email: `none`, `console`, `smtp` (+ `PREVENTVITAL_SMTP_*`) |
-| `PREVENTVITAL_PUBLIC_BASE_URL` | `http://127.0.0.1:5000` | Used in password-reset links |
+| `PREVENTVITAL_MAIL_TRANSPORT` | `console` (dev) / `smtp` (prod, required) | Account e-mail: `none`, `console`, `smtp` |
+| `PREVENTVITAL_SMTP_HOST` / `_PORT` / `_USER` / `_PASSWORD` / `_FROM` | port `587` | Mail service (host and sender required in production) |
+| `PREVENTVITAL_SMTP_SECURITY` | `starttls` | `starttls`, `tls`, or `local` for a test mailbox on this machine (`tools/local_mailbox.py`) |
+| `PREVENTVITAL_PUBLIC_BASE_URL` | `http://127.0.0.1:5000`; production: required, `https://` | Start of the links in account e-mails |
 | `PREVENTVITAL_TRUSTED_PROXY_COUNT` | `0` (prod: `1`) | Reverse proxies trusted for `X-Forwarded-*` |
 | `PREVENTVITAL_DELETION_GRACE_SECONDS` | `0` | Delay before account erasure |
 | `PREVENTVITAL_LAB_STORAGE_DIR` | dev/test: `database/lab_files`; prod: unset (labs off) | Encrypted lab report files |
@@ -378,7 +383,9 @@ MediBot detects spaCy automatically. Without it, MediBot uses NLTK's WordNet lem
    and start command `gunicorn "app:create_app()" --workers 1 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT`.)
 3. You get a URL like `https://medibot-xxxx.onrender.com`.
 
-Keep **one worker**: anonymous chat sessions and the login rate limiter live in server memory, so all requests must reach the same process.
+Keep **one worker**: anonymous chat sessions live in server memory, so all requests must reach the same process.
+
+Render asks for a mail service (`PREVENTVITAL_SMTP_*`) and the public `https://` address. The server does not start without them, because nobody could register or recover an account.
 
 The blueprint now runs in `production` mode. It creates a Render PostgreSQL database for accounts, generates `MEDIBOT_SECRET_KEY` and `PREVENTVITAL_DATA_KEYS`, and runs migrations before start-up. **Back up `PREVENTVITAL_DATA_KEYS` outside Render**: without it, encrypted health data cannot be recovered. This blueprint has not been tested against a live Render deployment.
 
@@ -469,7 +476,9 @@ See `.env.example` for a complete template. Never commit real secrets.
 | Method | Path | Purpose |
 |---|---|---|
 | GET | `/api/v1/auth/csrf` | CSRF token for this browser session |
-| POST | `/api/v1/auth/register` · `/login` · `/logout` | Account and session |
+| POST | `/api/v1/auth/register` · `/register/confirm` | Send the link to an address; create the account with the link and a password |
+| POST | `/api/v1/auth/login` · `/logout` · `/sessions/revoke-others` | Session |
+| GET / POST | `/api/v1/auth/second-factor`, `/verify`, `/setup`, `/setup/confirm`, `/recovery-codes` | Second factor of staff |
 | GET | `/api/v1/auth/me` | Who is signed in |
 | POST | `/api/v1/auth/password/change` · `/password/reset-request` · `/password/reset` | Passwords |
 | GET / PUT / DELETE | `/api/v1/me/profile` | Own profile (health fields need consent; encrypted) |
@@ -479,7 +488,8 @@ See `.env.example` for a complete template. Never commit real secrets.
 | POST / GET | `/api/v1/me/deletion-requests`, `/api/v1/me/deletion-requests/<id>`, `/<id>/cancel` | Delete account |
 | GET | `/api/v1/me/audit-events` | Own account activity |
 | GET | `/api/v1/admin/users`, `/api/v1/admin/audit-events` | Administrators only |
-| PUT / DELETE | `/api/v1/admin/users/<id>/roles/<role>` | Administrators only |
+| PUT / DELETE | `/api/v1/admin/users/<id>/roles/<role>` | Administrators only, with a recent code |
+| POST | `/api/v1/admin/users/<id>/second-factor/reset` | Administrators only: a colleague lost the app |
 
 **Lab API (`/api/v1/labs`, new).** Requires sign-in and both `health_data_storage` and `lab_report_processing` consent (except DELETE).
 

@@ -4,6 +4,7 @@
 // For each state: axe WCAG 2.2 A/AA violations; for keyboard: every Tab stop visible with a focus indicator, the
 // opened form reachable by keyboard, and Escape/Cancel returning focus to the opening button.
 const { chromium } = require("playwright");
+const { login } = require("./login");
 const fs = require("fs");
 const axeSrc = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 const base = process.env.BASE, out = process.env.OUT || ".";
@@ -26,9 +27,7 @@ async function focusInfo(p) {
   for (const [w, scheme] of [[1440, "light"], [390, "dark"]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: 900 }, colorScheme: scheme, bypassCSP: true });
     const p = await ctx.newPage();
-    const { csrf_token } = await (await p.request.get(base + "/api/v1/auth/csrf")).json();
-    const login = await p.request.post(base + "/api/v1/auth/login", { data: { email: process.env.EMAIL, password: process.env.PASSWORD }, headers: { "X-CSRF-Token": csrf_token } });
-    results.authenticated = login.status() === 200;
+    results.authenticated = (await login(p, base, process.env.EMAIL, process.env.PASSWORD)).status === 200;
     await p.goto(base + "/data-quality", { waitUntil: "networkidle" }); await p.waitForTimeout(800);
     const heading = await p.locator("main h1").first().textContent().catch(() => null);
     results.page_heading = heading;

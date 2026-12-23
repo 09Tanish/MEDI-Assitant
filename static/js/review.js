@@ -65,7 +65,11 @@
   }
   $("authForm").addEventListener("submit", async (ev) => {
     ev.preventDefault();
-    try { await call("POST", "/auth/login", { email: $("email").value, password: $("password").value }); location.reload(); }
+    try {
+      const r = await call("POST", "/auth/login", { email: $("email").value, password: $("password").value });
+      if (r.second_factor) location.href = "/overview";   // staff: the second sign-in step is there
+      else location.reload();
+    }
     catch (e) { notify(e.message, "danger"); }
   });
   $("logoutBtn").addEventListener("click", async () => { await call("POST", "/auth/logout", {}); resetCsrf(); location.reload(); });

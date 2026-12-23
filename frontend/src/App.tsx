@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import { api } from "@/lib/api"
 import type { Me, User } from "@/lib/types"
 import * as React from "react"
+import { SecondStepPage } from "@/components/SecondFactor"
 import { SignInPage } from "@/pages/SignInPage"
 
 type PageC = React.ComponentType<{ user: User }>
@@ -38,6 +39,10 @@ const PUBLIC: Record<string, React.LazyExoticComponent<PublicC>> = {
   knowledge: page("KnowledgePage", () => import("@/pages/KnowledgePage")),
   body: page("BodyPage", () => import("@/pages/BodyPage")),
   validation: page("ValidationPage", () => import("@/pages/ValidationPage")),
+  "forgot-password": page("ForgotPasswordPage", () => import("@/pages/AccountPages")),
+  "reset-password": page("ResetPasswordPage", () => import("@/pages/AccountPages")),
+  "create-account": page("CreateAccountPage", () => import("@/pages/AccountPages")),
+  "confirm-account": page("ConfirmAccountPage", () => import("@/pages/AccountPages")),
 }
 
 function Loading() {
@@ -51,11 +56,16 @@ function Loading() {
 export function App({ page }: { page: string }) {
   const qc = useQueryClient()
   const me = useQuery({ queryKey: ["me"], queryFn: () => api<Me>("GET", "/auth/me") })
+  // Set while new recovery codes are on the screen, so that nothing replaces that page before they were saved.
+  const [held, setHeld] = React.useState<Me["second_factor"]>(null)
   if (me.isLoading) return <Loading />
   if (me.isError)
     return <p className="p-6 text-sm" role="alert">PreventVital is unavailable right now. In an emergency call 112.</p>
   const user = me.data?.user ?? null
   const pub = PUBLIC[page]
+  const step = held ?? me.data?.second_factor ?? null
+  if (step && !pub)
+    return <SecondStepPage step={step} onHold={() => setHeld(step)} onDone={() => { setHeld(null); qc.invalidateQueries() }} />
   if (!user && !pub) return <SignInPage onSignedIn={() => qc.invalidateQueries()} />
   return (
     <TooltipProvider delayDuration={200}>

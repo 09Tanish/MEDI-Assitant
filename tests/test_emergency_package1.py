@@ -164,8 +164,9 @@ def test_ordinary_numbers_are_kept():
 
 # --------------------------------------------------------------------------------- the model is part of a release
 def test_production_refuses_to_switch_the_emergency_model_off(monkeypatch):
-    monkeypatch.setenv("MEDIBOT_SECRET_KEY", "x" * 40)
-    cfg = {"ENV_NAME": "production", "DATA_KEYS": "k", "DATABASE_URL": "postgresql://h/d", "ALLOW_SQLITE": False}
+    from tests.production import production_cfg, set_env
+    set_env(monkeypatch)
+    cfg = production_cfg()
     validate_config({**cfg, "EMERGENCY_MODEL": "onnx"})
     with pytest.raises(ConfigError, match="EMERGENCY_MODEL"):
         validate_config({**cfg, "EMERGENCY_MODEL": "off"})

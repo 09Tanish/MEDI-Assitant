@@ -12,6 +12,7 @@ class ApiError(Exception):
         self.status, self.code, self.message = status, code, message
         self.headers = headers or {}
         self.extra = extra
+        self.first_in_window = False        # rate limits: the first refusal of this window (api/__init__.py)
 
     def to_response(self):
         resp = jsonify({"error": self.message, "code": self.code, **self.extra})

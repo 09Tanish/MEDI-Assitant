@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 
-from tests.assurance.conftest import ADMIN, PASSWORD, make_admin
+from tests.assurance.conftest import ADMIN, make_admin
 from tests.labs.conftest import consented, sample, upload
 
 URL = f"{ADMIN}/document-intelligence"
@@ -12,7 +12,7 @@ URL = f"{ADMIN}/document-intelligence"
 def _admin(app, new_api):
     make_admin(app, "admin-di@example.test")
     adm = new_api()
-    assert adm.post("/api/v1/auth/login", {"email": "admin-di@example.test", "password": PASSWORD}).status_code == 200
+    assert adm.login("admin-di@example.test").status_code == 200
     return adm
 
 

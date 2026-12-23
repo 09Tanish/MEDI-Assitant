@@ -23,11 +23,11 @@ Browser ↔ (TLS, terminated at the platform proxy) ↔ Flask app ↔ PostgreSQL
 
 | # | Threat | Control in this PR | Residual risk / follow-up |
 |---|---|---|---|
-| S1 | Credential stuffing or brute force | Per-account and per-IP rate limits, generic errors, Argon2id | The in-memory limiter resets on restart and is per process. Needs Redis or similar before scaling. No MFA. |
+| S1 | Credential stuffing or brute force | Per-account and per-IP rate limits, generic errors, Argon2id | Since audit package 2 the limits are in the database and survive a restart, and staff need a second factor. Patients have none. See `ACCOUNT_SECURITY.md`. |
 | S2 | Session hijacking via a stolen cookie | HttpOnly, Secure (prod), SameSite=Lax; server-side revocable sessions; idle and absolute timeouts; logout revokes | No device or IP binding. XSS would still allow actions inside the session (see T2). |
 | S3 | Session fixation | Fresh random token at every login; CSRF token rotated | — |
-| S4 | Password-reset abuse | Single-use, 30-min, hashed tokens; newest token only; rate limited; generic response; all sessions revoked after reset | Email account compromise = account compromise (inherent). No email verification yet. |
-| S5 | Account enumeration | Generic login and reset responses; timing equalised | **Registration reveals existing emails (409).** Accepted for now; remove with an email-verification flow. |
+| S4 | Password-reset abuse | Single-use, 30-min, hashed tokens; newest token only; rate limited; generic response; all sessions revoked after reset | Email account compromise = patient account compromise (inherent); a staff account also needs its second factor. Addresses are confirmed since audit package 2. |
+| S5 | Account enumeration | Generic login and reset responses; timing equalised | Registration gives the same answer for every address since audit package 2 (AUD-06-006). A small timing signal from background mail work remains (`ACCOUNT_SECURITY.md` section 6). |
 | T1 | CSRF | Synchronizer token + Origin check on `/api/v1`; SameSite=Lax | The legacy anonymous `/api/*` routes rely on SameSite and JSON bodies only (unchanged). |
 | T2 | XSS | Strict CSP (`script-src 'self'`, no inline script); frontend inserts server text with `textContent` | CSP allows `img-src data:` for Bootstrap icons. |
 | T3 | Clickjacking | `frame-ancestors 'none'`, `X-Frame-Options: DENY` | — |
@@ -110,7 +110,7 @@ security-reviewer sign-off; no independent security review has been done.
 | Patient | Read another person's record; upload a file that breaks the reader; erased data returning from a backup | Every route tested with foreign ids; supervised reader with limits; erasure ledger | First file check runs in the web process |
 | Clinician | Approve own work; look at patient records | Separation of author and reviewer; no patient-record route exists | Clinician identity is not verified (W10) |
 | Researcher | Bring in a poisoned or retracted source; take out patient data | Review before use, instruction screening, quarantine; no patient data in research paths | A reviewer can be deceived by wrong but calm text |
-| Administrator | Stolen password; change of the audit log | Audit of staff actions, append-only table, keyed seals, counts-only monitoring | **No second factor**; database owner with the sealing key |
+| Administrator | Stolen password; change of the audit log | Audit of staff actions, append-only table, keyed seals, counts-only monitoring | A false sign-in page can collect password and code (no passkeys yet); database owner with the sealing key |
 | Supplier | Changed package or CI action | Hash-locked packages, pinned actions, advisory check, SBOM | Advisories without fixes (W08) |
 
 Changes to earlier rows: T6 now has seals; D2 now uses a queue and a separate process; the scheduled deletions of section 5 are

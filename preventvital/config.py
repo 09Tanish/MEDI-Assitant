@@ -1,15 +1,18 @@
 """
 Environment-based configuration for the PreventVital foundation.
 
-Select a configuration with PREVENTVITAL_ENV = development | testing | production
-(default: development). Secrets are only ever read from environment variables
-in production; development may fall back to locally generated, git-ignored key
-files so the app still runs with zero setup, as MediBot always has.
+Select a configuration with PREVENTVITAL_ENV = development | testing | production.
+There is no default: development opens unreviewed content for demonstration, so a
+forgotten setting stops the start instead of choosing it (audit finding AUD-06-005).
+`python app.py` on this computer selects development by itself. Secrets are only ever
+read from environment variables in production; development may fall back to locally
+generated, git-ignored key files.
 """
 from __future__ import annotations
 
 import os
 from pathlib import Path
+from urllib.parse import urlsplit
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 ENV_VAR = "PREVENTVITAL_ENV"
@@ -32,6 +35,10 @@ class BaseConfig:
     SESSION_IDLE_TIMEOUT_SECONDS = 30 * 60
     SESSION_ABSOLUTE_TIMEOUT_SECONDS = 12 * 60 * 60
     PASSWORD_RESET_TTL_SECONDS = 30 * 60
+    REGISTRATION_TTL_SECONDS = 24 * 60 * 60
+    SIGN_IN_PENDING_SECONDS = 10 * 60           # staff: time between password and second factor
+    STEP_UP_SECONDS = 15 * 60                   # staff: role and second-factor changes need a code this recent
+    SECOND_FACTOR_SETUP_TTL_SECONDS = 72 * 60 * 60   # setup code handed over by an administrator [SPEC]
     PASSWORD_MIN_LENGTH = 12
     PASSWORD_MAX_LENGTH = 128
 
@@ -40,11 +47,18 @@ class BaseConfig:
     ARGON2_MEMORY_COST = 65536      # KiB
     ARGON2_PARALLELISM = 4
 
-    # Rate limits: name -> (max attempts, window seconds). In-memory, per process.
+    # Rate limits: name -> (max attempts, window seconds). Shared by all processes and kept across restarts, except
+    # medibot_write and knowledge_ask (core/ratelimit.py). [SPEC] engineering defaults.
     RATE_LIMITS = {
         "login_account": (10, 15 * 60),
+        # NIST SP 800-63B-4, 3.2.2: at most 100 failed attempts in a row. A sign-in or a password reset starts again.
+        "login_account_total": (100, 30 * 24 * 60 * 60),
         "login_ip": (50, 15 * 60),
+        "second_factor": (5, 15 * 60),           # wrong codes per staff member
+        "second_factor_total": (50, 30 * 24 * 60 * 60),   # in a row; then an administrator restarts the factor
+        "second_factor_ip": (50, 15 * 60),
         "register_ip": (10, 60 * 60),
+        "register_address": (3, 60 * 60),        # mails to one address
         "reset_request": (5, 60 * 60),
         "reset_confirm_ip": (20, 60 * 60),
         "reauth_account": (10, 15 * 60),
@@ -197,8 +211,9 @@ class BaseConfig:
     VITA_LLM_TURN_BUDGET_SECONDS = 60
     VITA_RESEARCH_SYNTHETIC_DATA_ONLY = False  # operator attestation required for research mode [LEGAL]
 
-    # Mail transport for password-reset messages: none | console | memory | smtp
+    # Mail transport for account messages: none | console | memory | smtp (production: smtp)
     MAIL_TRANSPORT = "none"
+    ACCOUNT_TASKS_INLINE = False    # True (tests): account mail inside the request, so its answer time shows an account
     PUBLIC_BASE_URL = "http://127.0.0.1:5000"
 
 
@@ -215,6 +230,7 @@ class TestingConfig(BaseConfig):
     TESTING = True
     AUTO_MIGRATE = True
     MAIL_TRANSPORT = "memory"
+    ACCOUNT_TASKS_INLINE = True
     # Cheap hashing so the suite stays fast. Never use these values in production.
     ARGON2_TIME_COST = 1
     ARGON2_MEMORY_COST = 1024
@@ -237,7 +253,7 @@ class ProductionConfig(BaseConfig):
     FORCE_HTTPS = True
     HSTS_SECONDS = 31536000
     TRUSTED_PROXY_COUNT = 1         # Render / most PaaS terminate TLS at one proxy
-    MAIL_TRANSPORT = "none"
+    MAIL_TRANSPORT = "smtp"         # registration and password recovery depend on it
     ILLUSTRATION_POLICY = "off"
     UI_TRANSLATION_POLICY = "off"
     ACCESS_LOG = True
@@ -265,6 +281,16 @@ def normalize_database_url(url: str) -> str:
     return url
 
 
+def resolve_environment(env_name: str | None = None) -> str:
+    env_name = (env_name or os.environ.get(ENV_VAR) or "").strip().lower()
+    if not env_name:
+        raise ConfigError(f"{ENV_VAR} is not set. Set it to production on a server. For work on this computer use "
+                          "development (or start with: python app.py)")
+    if env_name not in CONFIGS:
+        raise ConfigError(f"{ENV_VAR} must be one of {sorted(CONFIGS)}")
+    return env_name
+
+
 def load_config(env_name: str | None = None, db_path: str | None = None,
                 overrides: dict | None = None) -> dict:
     """Build the PreventVital settings dict for the chosen environment.
@@ -273,10 +299,7 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
     DATABASE_URL is configured the foundation tables live in that same file, so
     existing tests and local installs keep a single database.
     """
-    env_name = (env_name or os.environ.get(ENV_VAR) or "development").strip().lower()
-    if env_name not in CONFIGS:
-        raise ConfigError(f"{ENV_VAR} must be one of {sorted(CONFIGS)}, not '{env_name}'")
-    cls = CONFIGS[env_name]
+    cls = CONFIGS[resolve_environment(env_name)]
     cfg = {k: getattr(cls, k) for k in dir(cls) if k.isupper()}
     cfg["RATE_LIMITS"] = dict(cfg["RATE_LIMITS"])
 
@@ -418,14 +441,48 @@ def _knowledge_config(cfg: dict, db_path: str | None) -> None:
         cfg["KNOWLEDGE_ALLOW_UNREVIEWED"] = env("PREVENTVITAL_KNOWLEDGE_ALLOW_UNREVIEWED") == "1"
 
 
+def _guessable(secret: str) -> bool:
+    return len(secret) < 32 or len(set(secret)) < 8
+
+
+def _account_security_problems(cfg: dict) -> list[str]:
+    """Settings that sign-in, recovery and encryption depend on. Messages name a setting and never show its value."""
+    from .accounts.mailer import smtp_problems
+    env, problems = os.environ.get, []
+    session_key = env("MEDIBOT_SECRET_KEY", "")
+    if not session_key:
+        problems.append("MEDIBOT_SECRET_KEY must be set (session signing key)")
+    elif _guessable(session_key):
+        problems.append("MEDIBOT_SECRET_KEY must be a random value of at least 32 characters")
+    if not cfg["DATA_KEYS"]:
+        problems.append("PREVENTVITAL_DATA_KEYS must be set (encryption key for health data)")
+    elif any(_guessable(k) for k in cfg["DATA_KEYS"]):
+        problems.append("each key in PREVENTVITAL_DATA_KEYS must be a random value of at least 32 characters")
+    keys = [("MEDIBOT_SECRET_KEY", session_key), ("PREVENTVITAL_BACKUP_KEY", env("PREVENTVITAL_BACKUP_KEY", "")),
+            ("PREVENTVITAL_AUDIT_KEY", cfg.get("AUDIT_KEY") or ""), *(("PREVENTVITAL_DATA_KEYS", k) for k in cfg["DATA_KEYS"])]
+    seen: dict[str, str] = {}
+    for name, value in keys:
+        if value and seen.setdefault(value, name) != name:
+            problems.append(f"{name} and {seen[value]} must be different keys")
+    if cfg["MAIL_TRANSPORT"] != "smtp":
+        problems.append("PREVENTVITAL_MAIL_TRANSPORT must be smtp: without mail nobody can register or recover an account")
+    else:
+        problems += smtp_problems()
+    url = urlsplit(cfg["PUBLIC_BASE_URL"])
+    if url.scheme != "https" or not url.hostname or url.path or url.query or url.username:
+        problems.append("PREVENTVITAL_PUBLIC_BASE_URL must be the public https:// address without a path; links in account "
+                        "mail start with it")
+    if not 0 <= cfg["TRUSTED_PROXY_COUNT"] <= 5:
+        problems.append("PREVENTVITAL_TRUSTED_PROXY_COUNT must be the number of proxies in front of this server (0 to 5)")
+    if "1" in (env("MEDIBOT_DEBUG"), env("FLASK_DEBUG")):
+        problems.append("MEDIBOT_DEBUG and FLASK_DEBUG must be off: the debugger runs code sent by visitors")
+    return problems
+
+
 def validate_config(cfg: dict) -> None:
     if cfg["ENV_NAME"] != "production":
         return
-    problems = []
-    if not os.environ.get("MEDIBOT_SECRET_KEY"):
-        problems.append("MEDIBOT_SECRET_KEY must be set (session signing key)")
-    if not cfg["DATA_KEYS"]:
-        problems.append("PREVENTVITAL_DATA_KEYS must be set (encryption key for health data)")
+    problems = _account_security_problems(cfg)
     if cfg["DATABASE_URL"].startswith("sqlite") and not cfg["ALLOW_SQLITE"]:
         problems.append("DATABASE_URL must point to PostgreSQL in production "
                         "(set PREVENTVITAL_ALLOW_SQLITE=1 only for a single-machine trial)")

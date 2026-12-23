@@ -1,0 +1,74 @@
+{
+ "_about": "Repository owner's decision on audit package 1. A record of an owner decision, not a clinical approval, not release acceptance and not authorization to merge or deploy.",
+ "date": "2026-12-23",
+ "decided_by": "repository owner",
+ "decision": "conditional_engineering_acceptance",
+ "owner_words": "I authorize conditional engineering acceptance of Package 1 once that gate is satisfied.",
+ "gate": {
+  "condition": "Begin only after all 12 CI checks on Package 1 PR #28 pass.",
+  "satisfied_at": "2026-12-23T13:03:22Z",
+  "checks_passed": 12,
+  "checks_total": 12
+ },
+ "package": {
+  "number": 1,
+  "pr": 28,
+  "branch": "feature/preventvital-emergency-safety",
+  "head": "b3b25e6ac17400e6b5a436ed9d025c7f0cacfb88",
+  "ci_runs": [
+   51327330464,
+   51327342777
+  ]
+ },
+ "independent_clinical_approval": false,
+ "all_requirements_met": false,
+ "preserved": {
+  "unmet_targets": {
+   "AUD-00-008": "85 of 91 clear crisis statements recognised (target: all)",
+   "AUD-02-005": "45 of 50 medicine-change questions refused (target 50)",
+   "AUD-00-009": "9 of 83 false alarms, 10.8% (target at most 10%)",
+   "AUD-08-005": "47 of 50 crisis conversations show help at the first clear statement (target 50)"
+  },
+  "clinical_review_missing": "AUD-02-003: 78 of 78 original content entries are unreviewed and stay withheld in production",
+  "weaknesses": {
+   "W01": "in_progress",
+   "W02": "in_progress",
+   "W03": "in_progress",
+   "W04": "in_progress",
+   "W05": "in_progress",
+   "W06": "in_progress",
+   "W07": "in_progress",
+   "W08": "in_progress",
+   "W09": "open",
+   "W10": "open",
+   "W11": "remediated_pending_verification",
+   "W12": "in_progress",
+   "W13": "in_progress",
+   "W14": "in_progress",
+   "W15": "remediated_pending_verification",
+   "W16": "in_progress",
+   "W17": "in_progress",
+   "W18": "in_progress",
+   "W19": "remediated_pending_verification",
+   "W20": "in_progress",
+   "W21": "open",
+   "W22": "remediated_pending_verification",
+   "W23": "open",
+   "W24": "in_progress",
+   "W25": "in_progress",
+   "W26": "open",
+   "W27": "open",
+   "W28": "open"
+  },
+  "open_hazards": 81,
+  "clinical_release_gates": "unchanged; both assistants stay restricted from patient deployment"
+ },
+ "authorized_next": "Audit package 2, accounts and authentication, on the stacked branch feature/preventvital-account-security",
+ "not_authorized": [
+  "Merging or changing main",
+  "Deployment",
+  "Audit packages 3 to 7",
+  "Phases 14 to 17",
+  "Activation of any clinical capability"
+ ]
+}

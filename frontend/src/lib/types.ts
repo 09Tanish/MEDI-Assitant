@@ -1,6 +1,7 @@
 // Response shapes of the PreventVital API used by this interface (see preventvital/vita/*.py).
 export interface User { id: string; email: string; roles: string[] }
-export interface Me { signed_in: boolean; user: User | null }
+/** `second_factor`: a staff member has given the password and must still give (verify) or set up (setup) the second step. */
+export interface Me { signed_in: boolean; user: User | null; second_factor: "verify" | "setup" | null }
 
 export interface Citation {
   n: number; chunk_id: string; doc_key: string; version: number; title: string; organization: string | null

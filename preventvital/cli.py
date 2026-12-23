@@ -3,7 +3,8 @@ Operator commands:  flask --app app preventvital <command>
 
   migrate             apply database migrations (stamps legacy MediBot databases first)
   revision            show the current migration revision
-  create-admin        create the first administrator (password is prompted, never an argument)
+  create-admin        create the first administrator (password is prompted, never an argument); prints a setup code
+  reset-second-factor end the sessions of a staff account, remove its authenticator app and print a new setup code
   process-deletions   execute account deletion requests whose grace period has ended
   purge-vita-conversations  delete VITA conversations past their retention date (schedule daily)
   rotate-encryption   re-encrypt health data and stored lab files with the first key in PREVENTVITAL_DATA_KEYS
@@ -31,10 +32,13 @@ from sqlalchemy import select
 from sqlalchemy.orm.attributes import flag_modified
 
 from . import migrate as migrations
+from .accounts import second_factor
+from .accounts import service as accounts
 from .core import audit, crypto
-from .core.db import independent_session, utcnow
+from .core.authz import is_staff
+from .core.db import independent_session, transaction, utcnow
 from .core.errors import ApiError, clean_email
-from .models import ROLE_ADMIN, Role, User, UserProfile
+from .models import ROLE_ADMIN, Role, StaffSecondFactor, User, UserProfile
 
 log = logging.getLogger(__name__)
 group = AppGroup("preventvital", help="PreventVital operator commands.")
@@ -76,9 +80,33 @@ def create_admin(email, password):
         s.add(user)
         s.flush()
         user_id = user.id
+    with transaction():
+        code = second_factor.issue_setup_code(user_id, None)
     audit.record("admin.bootstrap", actor_user_id=None, target_type="user", target_id=user_id,
                  details={"role": ROLE_ADMIN})
     click.echo(f"Administrator created (id {user_id}).")
+    _show_setup_code(code)
+
+
+def _show_setup_code(code: str) -> None:
+    hours = _ext().cfg["SECOND_FACTOR_SETUP_TTL_SECONDS"] // 3600
+    click.echo(f"Setup code for the authenticator app: {code}\nShown once, valid for {hours} hours. Hand it over in person; "
+               "never send it to the mailbox of the account.")
+
+
+@group.command("reset-second-factor")
+@click.option("--email", required=True)
+def reset_second_factor(email):
+    """Recovery for a staff member who lost the authenticator app and the recovery codes. Check who is asking first."""
+    with transaction() as s:
+        user = s.scalar(select(User).where(User.email == email.strip().lower()))
+        if user is None or not is_staff(user):
+            raise click.ClickException("No staff account with this email.")
+        code = accounts.restart_second_factor(user, None)
+    audit.record("admin.second_factor.reset", target_type="user", target_id=user.id, details={"kind": "command_line"})
+    accounts.notify(user, "second_factor_removed")
+    _ext().tasks.wait()
+    _show_setup_code(code)
 
 
 @group.command("process-deletions")
@@ -170,7 +198,7 @@ def rotation_targets() -> dict:
     from .vita.models import ENCRYPTED_COLUMNS as VITA_ENCRYPTED  # Phase 10: conversations
     from .dataquality.models import ENCRYPTED_COLUMNS as DQ_ENCRYPTED  # Phase 20: amendments, review decisions
     from .experience.models import CareItem  # Phase 22: care notes
-    targets = {UserProfile: ("display_name", "health_data")}
+    targets = {UserProfile: ("display_name", "health_data"), StaffSecondFactor: ("secret", "pending_secret")}
     targets.update({getattr(lab_models, name): attrs for name, attrs in _LAB_ENCRYPTED.items()})
     targets.update({m: ("record",) for m in (LabInterpretation, VitalScoreSnapshot, RiskEvaluation, ProgramEvaluation,
                                              ProgramEnrollment, ProgramActivityRecord)})

@@ -2,9 +2,10 @@
 // administrator views. SYNTHETIC accounts and reports only; run against a disposable server and database.
 // Usage (from a directory with playwright installed):
 //   BASE=http://127.0.0.1:5093 REPORT=synthetic_report.pdf ADMIN=... ADMIN_PW=... CLIN=... CLIN_PW=... OUT=dir \
-//   node patient_journey.js > journey.json
+//   ADMIN_TOTP=... CLIN_TOTP=... MAILBOX_DIR=folder-of-tools/local_mailbox.py node patient_journey.js > journey.json
 // Every check compares the page with what the server returned for the same report; no clinical threshold is used.
 const { chromium } = require("playwright");
+const signIn = require("./login");
 const fs = require("fs");
 const base = process.env.BASE || "http://127.0.0.1:5000", out = process.env.OUT || ".";
 const email = `journey.${Date.now()}@example.test`, password = "Synthetic-Journey-Pass-2026!";
@@ -19,10 +20,9 @@ async function apiPost(p, path, data) {
   const r = await p.request.post(base + "/api/v1" + path, { data, headers: { "X-CSRF-Token": await csrf(p) } });
   return { status: r.status(), body: await r.json().catch(() => null) };
 }
-async function login(ctx, who, pw) {
+async function login(ctx, who, pw, secret) {
   const p = await ctx.newPage();
-  const r = await p.request.post(base + "/api/v1/auth/login", { data: { email: who, password: pw }, headers: { "X-CSRF-Token": await csrf(p) } });
-  return { p, status: r.status() };
+  return { p, status: (await signIn.login(p, base, who, pw, secret)).status };
 }
 async function switchConsent(p, key, on) {
   const sw = p.locator(`#consent-${key}`);
@@ -81,10 +81,15 @@ async function uploadAndConfirm(p, file, date, correctLdl) {
 
   // ------------------------------------------------------------ registration through the UI
   await go(p, "/overview");
-  await p.getByRole("button", { name: /Create an account|Create account|Register/ }).last().click();
+  await p.getByRole("link", { name: "Create an account" }).click();
+  await p.waitForSelector("#email"); await settle(p);
   check("registration: no role can be chosen", await p.locator("select, [name=role], [id*=role]").count() === 0);
   await p.fill("#email", email);
-  await p.fill("#password", password);
+  await p.getByRole("button", { name: "Send me a link" }).click();
+  await p.getByRole("heading", { name: "Check your email" }).waitFor();
+  const link = new URL(signIn.link(await signIn.mail(process.env.MAILBOX_DIR, email, /Finish/)));
+  await go(p, link.pathname + link.hash);
+  await p.fill("#new-password", password);
   await p.getByRole("button", { name: "Create account" }).click();
   await p.waitForSelector("input[type=password]", { state: "detached", timeout: 15000 });
   await settle(p);
@@ -205,14 +210,14 @@ async function uploadAndConfirm(p, file, date, correctLdl) {
 
   // ------------------------------------------------------------ clinician and administrator views
   const staffCtx = await b.newContext({ viewport: { width: 1366, height: 900 }, ignoreHTTPSErrors: true });
-  const clin = await login(staffCtx, process.env.CLIN, process.env.CLIN_PW);
+  const clin = await login(staffCtx, process.env.CLIN, process.env.CLIN_PW, process.env.CLIN_TOTP);
   check("clinician: signs in", clin.status === 200);
   check("clinician: cannot open the patient's report", [403, 404].includes((await apiGet(clin.p, `/labs/reports/${rid}`)).status));
   check("clinician: cannot open the research overview", (await apiGet(clin.p, "/admin/assurance/research-overview")).status === 403);
   await go(clin.p, "/review");
   check("clinician: review page loads", await clin.p.locator("h1").count() > 0);
   await staffCtx.clearCookies();
-  const adm = await login(staffCtx, process.env.ADMIN, process.env.ADMIN_PW);
+  const adm = await login(staffCtx, process.env.ADMIN, process.env.ADMIN_PW, process.env.ADMIN_TOTP);
   check("admin: signs in", adm.status === 200);
   check("admin: cannot open the patient's report", [403, 404].includes((await apiGet(adm.p, `/labs/reports/${rid}`)).status));
   check("admin: research overview available", (await apiGet(adm.p, "/admin/assurance/research-overview")).status === 200);

@@ -15,10 +15,11 @@ from flask import Flask
 
 from .accounts.mailer import Mailer, build_mailer
 from .accounts.passwords import Passwords
+from .accounts.tasks import AccountTasks
 from .config import BASE_DIR, load_config
 from .core import crypto, logredact
 from .core.db import Database, close_session
-from .core.ratelimit import RateLimiter
+from .core.ratelimit import RateLimiter, SharedRateLimiter
 
 log = logging.getLogger(__name__)
 
@@ -27,9 +28,11 @@ log = logging.getLogger(__name__)
 class PreventVital:
     cfg: dict
     db: Database
-    limiter: RateLimiter
+    limiter: SharedRateLimiter      # everything under /api/v1
+    chat_limiter: RateLimiter       # the anonymous chat, which may not depend on the database
     mailer: Mailer
     passwords: Passwords
+    tasks: AccountTasks
 
 
 def _data_keys(cfg: dict) -> list[str]:
@@ -80,6 +83,11 @@ def _register_pages(app: Flask) -> None:
         # Phase 22
         "/body": ("body", "My Body"), "/heart": ("heart", "Heart Health"), "/care-plan": ("care-plan", "Care Plan"),
         "/workspace": ("workspace", "Staff Workspace"),
+        # Audit package 2: account recovery and creation. The links in account mail lead to the last two.
+        "/account/forgot-password": ("forgot-password", "Forgot Password"),
+        "/account/create": ("create-account", "Create Account"),
+        "/account/reset-password": ("reset-password", "New Password"),
+        "/account/confirm": ("confirm-account", "Finish Account"),
     }
     classic_of = {f"/{k}": f"/classic/{k}" for k in classic}
 
@@ -173,8 +181,9 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
         from .migrate import upgrade
         upgrade(cfg["DATABASE_URL"])
 
-    ext = PreventVital(cfg=cfg, db=db, limiter=RateLimiter(), mailer=build_mailer(cfg["MAIL_TRANSPORT"]),
-                       passwords=Passwords(cfg))
+    ext = PreventVital(cfg=cfg, db=db, limiter=SharedRateLimiter(db, app.config["SECRET_KEY"]),
+                       chat_limiter=RateLimiter(), mailer=build_mailer(cfg["MAIL_TRANSPORT"]), passwords=Passwords(cfg),
+                       tasks=AccountTasks(app, inline=cfg["ACCOUNT_TASKS_INLINE"]))
     app.extensions["preventvital"] = ext
     app.config["PREVENTVITAL_ENV"] = cfg["ENV_NAME"]
     init_security(app, cfg)

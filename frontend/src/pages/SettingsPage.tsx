@@ -1,5 +1,6 @@
 import * as React from "react"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { AccountSecurity } from "@/components/AccountSecurity"
 import { AppShell } from "@/components/shell/AppShell"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -117,6 +118,7 @@ export function SettingsPage({ user }: { user: User }) {
             })}
           </CardContent>
         </Card>
+        <AccountSecurity user={user} say={(s) => { setError(null); setDone(s) }} />
         <Card>
           <CardHeader><CardTitle>More privacy controls</CardTitle></CardHeader>
           <CardContent className="text-sm">

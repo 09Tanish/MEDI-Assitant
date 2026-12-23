@@ -54,6 +54,13 @@ def _auth_records(s, cfg):
     return n + s.execute(delete(PasswordResetToken).where(PasswordResetToken.expires_at < cutoff)).rowcount
 
 
+def _rate_limits(s, cfg):
+    limiter, total = current_app.extensions["preventvital"].limiter, 0
+    while (n := limiter.sweep()) > 0:
+        total += n
+    return total
+
+
 def _saved_chats(s, cfg):
     db = current_app.extensions["medibot_store"].db
     return db.purge_older_than(time.time() - cfg["MEDIBOT_SAVED_CHAT_DAYS"] * 86400)
@@ -66,6 +73,7 @@ def _seal(s, cfg):
 
 STEPS = (("accounts_erased", _deletions), ("erased_again_after_restore", _reapply),
          ("vita_conversations", _vita), ("ended_sessions", _auth_records), ("saved_chats", _saved_chats),
+         ("rate_limits", _rate_limits),
          ("audit_events_sealed", _seal))
 
 

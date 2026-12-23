@@ -299,6 +299,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** accounts
 * **Evidence:** `preventvital/api/auth.py`, `preventvital/__init__.py`, `docs/audit/scripts/structure.py`, `frontend/src/components/shell/AppShell.tsx`
 * **Depends on:** Mail service (owner)
+* **After package 2 (2026-12-23), remediated pending review. Acceptance met with a local test mailbox; a mail service must still be chosen by the owner:** Browser journey from the forgotten password to the new sign-in passes, 21 of 21 checks. Before: the page behind the link was a 404 and one link used 8 times at once worked 8 times. Now it works once, ends after 30 minutes and ends every older session. Synthetic accounts, one computer. See `frontend/src/pages/AccountPages.tsx`, `tools/browser/account_journey.js`, `tests/security/test_account_security.py`, `docs/security/ACCOUNT_SECURITY.md`
 
 ## AUD-06-003: Anyone can clear the sign-in limit by sending about 1,000 cheap requests
 
@@ -313,6 +314,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** accounts
 * **Evidence:** `docs/audit/scripts/recycle.py`, `docs/audit/results/recycle.json`, `deploy/gunicorn.conf.py`, `preventvital/core/ratelimit.py`
 * **Research:** https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63B-4.pdf; https://flask-limiter.readthedocs.io/en/stable/configuration.html
+* **After package 2 (2026-12-23), remediated pending review. Acceptance met:** After a block, 0 more attempts were possible after a restart (before: 10) and two processes together allowed 10 (before: 20). The restart attack of the audit no longer reopens sign-in. Checked on SQLite and PostgreSQL. The anonymous chat and public knowledge questions keep their limit in memory on purpose, so that emergency answers do not depend on the database. See `preventvital/core/ratelimit.py`, `tests/security/test_account_security.py`, `tests/security/test_account_security_postgres.py`, `docs/security/ACCOUNT_SECURITY.md`
 
 ## AUD-06-004: Administrators and clinicians sign in with a password only
 
@@ -327,6 +329,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** release gates, accounts
 * **Evidence:** `preventvital/api/auth.py`, `preventvital/api/admin.py`, `docs/architecture/PHASE24_SAFETY_SECURITY.md`
 * **Research:** https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63B-4.pdf
+* **After package 2 (2026-12-23), remediated pending review. Acceptance met with authenticator-app codes; not phishing-resistant:** No route that needs an account or a role answers a staff member who gave the password only. Recovery codes, restart by another administrator and the command line are tested. Passkeys are recommended once the final web address is fixed. See `preventvital/accounts/second_factor.py`, `preventvital/core/authz.py`, `tests/security/test_account_security.py`, `docs/security/ACCOUNT_SECURITY.md`
 
 ## AUD-06-008: No independent penetration test and no legal privacy review
 
@@ -730,6 +733,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Accepted when:** Starting without the setting stops with a clear message or runs with all gates closed
 * **Affected:** release gates
 * **Evidence:** `preventvital/config.py`, `preventvital/assurance/gates.py`
+* **After package 2 (2026-12-23), remediated pending review. Acceptance met:** Without the setting the application stops and names it. Production also stops when the session key, data keys, database, mail service or public address is missing or unsafe. Messages name settings and never show a value. See `preventvital/config.py`, `tests/security/test_production_settings.py`, `docs/security/ACCOUNT_SECURITY.md`
 
 ## AUD-06-006: Registration shows whether an e-mail address has an account, and addresses are not verified
 
@@ -744,6 +748,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** accounts
 * **Evidence:** `docs/security/THREAT_MODEL.md`, `preventvital/api/auth.py`
 * **Depends on:** AUD-06-002
+* **After package 2 (2026-12-23), remediated pending review. Acceptance met for answers and timing in the test; a small signal from background work cannot be excluded:** Registration: same answer for known and unknown addresses, median 5.8 and 5.0 ms (before: 409 and 201). Reset request with a slow mail server: 6.1 and 5.9 ms (before: 200.0 and 2.9 ms). Addresses are confirmed by mail before an account exists. See `preventvital/api/auth.py`, `preventvital/accounts/tasks.py`, `tests/security/test_account_security.py`, `docs/security/ACCOUNT_SECURITY.md`
 
 ## AUD-06-007: Nine known advisories in ChromaDB, orjson and Pillow have no fixed release
 
@@ -898,6 +903,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Accepted when:** Secure flag present in production mode in a test
 * **Affected:** medibot_general_chat
 * **Evidence:** `app.py`, `docs/audit/results/production_probe.json`
+* **After package 2 (2026-12-23), remediated pending review. Acceptance met:** In production both cookies are Secure, HttpOnly and SameSite=Lax. The session cookie uses the __Host- prefix. See `app.py`, `preventvital/core/security.py`, `tests/security/test_production_settings.py`, `docs/security/ACCOUNT_SECURITY.md`
 
 ## AUD-07-005: The release label still says 0.13.0 R1-rc.1
 

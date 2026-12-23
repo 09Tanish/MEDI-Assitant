@@ -4,6 +4,7 @@ from __future__ import annotations
 from flask import Blueprint, current_app, request
 
 from ..core.errors import ApiError
+from ..core.ratelimit import network_key
 from ..core.security import check_csrf
 
 bp = Blueprint("preventvital_api", __name__, url_prefix="/api/v1")
@@ -20,19 +21,38 @@ def _api_error(err: ApiError):
 
 
 def client_ip() -> str:
-    return request.remote_addr or "unknown"
+    """The key for limits per visitor: the IPv4 address, or the /64 network of an IPv6 address."""
+    return network_key(request.remote_addr)
 
 
-def rate_limit(name: str, key: str) -> None:
+# Counted in this process only: this public endpoint recognises emergencies, and an emergency answer may not depend on
+# the account database (core/ratelimit.py). Nothing here protects an account.
+IN_PROCESS = {"knowledge_ask"}
+
+
+def _limiter(name: str):
     ext = current_app.extensions["preventvital"]
-    limit, window = ext.cfg["RATE_LIMITS"][name]
-    allowed, retry = ext.limiter.hit(f"{name}:{key}", limit, window)
+    return ext.chat_limiter if name in IN_PROCESS else ext.limiter
+
+
+def rate_limit(name: str, key: str, message: str = "Too many attempts. Please wait and try again.") -> None:
+    limiter = _limiter(name)
+    limit, window = current_app.extensions["preventvital"].cfg["RATE_LIMITS"][name]
+    allowed, retry = limiter.hit(f"{name}:{key}", limit, window)
     if not allowed:
-        if ext.limiter.first_block(f"{name}:{key}", window):
+        first = limiter.first_block(f"{name}:{key}", window)
+        if first:
             from ..core import audit
             audit.record("security.rate_limited", "denied", details={"kind": name})
-        raise ApiError(429, "rate_limited", "Too many attempts. Please wait and try again.",
-                       headers={"Retry-After": str(retry)}, retry_after=retry)
+        err = ApiError(429, "rate_limited", message, headers={"Retry-After": str(retry)}, retry_after=retry)
+        err.first_in_window = first
+        raise err
 
 
-from . import admin, auth, me  # noqa: E402,F401  (registers routes)
+def forget_limits(key: str, *names: str) -> None:
+    """After a success, for limits that count failures in a row."""
+    for name in names:
+        _limiter(name).reset(f"{name}:{key}")
+
+
+from . import admin, auth, me, second_factor  # noqa: E402,F401  (registers routes)

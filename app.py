@@ -22,6 +22,7 @@ from chatbot.response_generator import DISCLAIMER, to_plain_text
 from chatbot.storage import Database, SessionStore
 from preventvital import init_foundation
 from preventvital.assurance import content_policy
+from preventvital.config import ENV_VAR, ConfigError, load_config, resolve_environment
 
 BASE_DIR = Path(__file__).resolve().parent
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -31,26 +32,31 @@ DEVICE_COOKIE = "medibot_device"
 _ID_RE = re.compile(r"^[a-f0-9]{32}$")
 
 
-def _load_secret_key() -> str:
-    """Use MEDIBOT_SECRET_KEY, else a random key persisted next to the database."""
+def _load_secret_key(env_name: str) -> str:
+    """MEDIBOT_SECRET_KEY, else (never in production) a random key persisted next to the database."""
     env = os.environ.get("MEDIBOT_SECRET_KEY")
     if env:
         return env
+    if env_name == "production":
+        raise ConfigError("Unsafe production configuration: MEDIBOT_SECRET_KEY must be set (session signing key)")
     key_file = BASE_DIR / "database" / ".secret_key"
     if key_file.exists():
         return key_file.read_text().strip()
     key = secrets.token_hex(32)
     key_file.parent.mkdir(parents=True, exist_ok=True)
+    key_file.touch(mode=0o600)
     key_file.write_text(key)
     return key
 
 
 def create_app(db_path: str | None = None, kb_path: str | None = None, *,
                env: str | None = None, overrides: dict | None = None) -> Flask:
-    """Build the app. `env` selects development | testing | production (default: PREVENTVITAL_ENV)."""
+    """Build the app. `env` selects development | testing | production (else PREVENTVITAL_ENV; there is no default)."""
+    env = resolve_environment(env)
+    load_config(env, db_path=db_path, overrides=overrides)      # an unsafe configuration stops here, before anything runs
     app = Flask(__name__)
     app.config.update(
-        SECRET_KEY=_load_secret_key(),
+        SECRET_KEY=_load_secret_key(env),
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
         SESSION_COOKIE_SECURE=bool(os.environ.get("RENDER")),  # HTTPS-only cookies when hosted on Render
@@ -86,7 +92,7 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
         new_owner = request.environ.get("medibot.new_device")
         if new_owner:
             resp.set_cookie(DEVICE_COOKIE, new_owner, max_age=365 * 24 * 3600, httponly=True, samesite="Lax",
-                            secure=bool(os.environ.get("RENDER")))
+                            secure=app.config["SESSION_COOKIE_SECURE"])      # always in production (AUD-06-009)
         resp.headers.setdefault("X-Content-Type-Options", "nosniff")
         resp.headers.setdefault("Referrer-Policy", "no-referrer")
         return resp
@@ -318,4 +324,6 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
 if __name__ == "__main__":
     host = os.environ.get("MEDIBOT_HOST", "127.0.0.1")
     port = int(os.environ.get("MEDIBOT_PORT", "5000"))
-    create_app().run(host=host, port=port, debug=os.environ.get("MEDIBOT_DEBUG") == "1")
+    # Development is chosen by itself only while nobody else can reach the server (AUD-06-005).
+    local = "development" if host in ("127.0.0.1", "localhost", "::1") and not os.environ.get(ENV_VAR) else None
+    create_app(env=local).run(host=host, port=port, debug=os.environ.get("MEDIBOT_DEBUG") == "1")

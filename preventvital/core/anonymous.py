@@ -3,6 +3,7 @@ Protection for the original anonymous chatbot (Phase 24, finding S13-8). Its rou
 
 * Requests that do work are limited per client address. The refusal always names 112, and a message in which the
   existing emergency detector finds an emergency is never refused: emergency handling comes before rate limiting.
+  This limit stays in process memory, so that a chat never waits for the account database (core/ratelimit.py).
 * Chats that a visitor chose to save are encrypted at rest with the same keys as health data. Chats saved before
   this release stay readable and are encrypted by `rotate-encryption`.
 """
@@ -13,6 +14,7 @@ import logging
 from flask import Flask, jsonify, request
 
 from .crypto import PREFIX, EncryptionError, get_keyring
+from .ratelimit import network_key
 
 log = logging.getLogger(__name__)
 UNREADABLE = "[This saved text can no longer be opened.]"
@@ -57,11 +59,11 @@ def init_anonymous_protection(app: Flask, cfg: dict) -> None:
             return None
         ext = app.extensions["preventvital"]
         limit, window = ext.cfg["RATE_LIMITS"]["medibot_write"]
-        key = f"medibot_write:{request.remote_addr or 'unknown'}"
-        allowed, retry = ext.limiter.hit(key, limit, window)
+        key = f"medibot_write:{network_key(request.remote_addr)}"
+        allowed, retry = ext.chat_limiter.hit(key, limit, window)
         if allowed or _is_emergency(app):
             return None
-        if ext.limiter.first_block(key, window):
+        if ext.chat_limiter.first_block(key, window):
             from . import audit
             audit.record("security.rate_limited", "denied", details={"kind": "medibot_write"})
         resp = jsonify({"error": "Too many messages. Please wait a moment and try again. If this is an emergency, "

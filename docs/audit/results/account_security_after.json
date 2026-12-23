@@ -1,0 +1,74 @@
+{
+ "AUD-06-003": {
+  "wrong_passwords_until_block": 10,
+  "more_after_a_restart": 0,
+  "with_two_processes": 10
+ },
+ "AUD-06-002": {
+  "reset_page_status": 200,
+  "one_token_used_8_times_at_once": {
+   "200": 1,
+   "400": 7
+  },
+  "token_used_again_later": 400
+ },
+ "AUD-06-004": {
+  "sign_in_status": 200,
+  "admin_user_list_with_password_only": 401
+ },
+ "AUD-06-006": {
+  "register": {
+   "same_answer": true,
+   "known": [
+    202,
+    "{\"message\": \"We have sent a message to this address. Open the link in it to continue.\"}"
+   ],
+   "unknown": [
+    202,
+    "{\"message\": \"We have sent a message to this address. Open the link in it to continue.\"}"
+   ],
+   "median_ms_known": 5.8,
+   "median_ms_unknown": 5.0
+  },
+  "reset_request": {
+   "same_answer": true,
+   "known": [
+    202,
+    "{\"message\": \"If an account exists for that email, we have sent password reset instructions.\"}"
+   ],
+   "unknown": [
+    202,
+    "{\"message\": \"If an account exists for that email, we have sent password reset instructions.\"}"
+   ],
+   "median_ms_known": 6.1,
+   "median_ms_unknown": 5.9
+  },
+  "sign_in": {
+   "same_answer": true,
+   "known": [
+    401,
+    "{\"code\": \"invalid_credentials\", \"error\": \"Invalid email or password.\"}"
+   ],
+   "unknown": [
+    401,
+    "{\"code\": \"invalid_credentials\", \"error\": \"Invalid email or password.\"}"
+   ],
+   "median_ms_known": 60.9,
+   "median_ms_unknown": 58.7
+  }
+ },
+ "AUD-06-005": {
+  "no_environment_setting": "REFUSED: preventvital.config.ConfigError: PREVENTVITAL_ENV is not set. Set it to production on a server. For work on this computer use development (or start with: python app.py)",
+  "weak_production_settings": "REFUSED: preventvital.config.ConfigError: Unsafe production configuration: MEDIBOT_SECRET_KEY must be a random value of at least 32 characters; PREVENTVITAL_MAIL_TRANSPORT must be smtp: without mail nobody can register or recover an account; PREVENTVITAL_PUBLIC_BASE_URL must be the public https:// address without a path; links in account mail start with it"
+ },
+ "AUD-06-009": {
+  "cookies": [
+   "medibot_device=…; Expires=Thu, 23 Dec 2027 13:21:00 GMT; Max-Age=31536000; Secure; HttpOnly; Path=/; SameSite=Lax",
+   "__Host-session=…; Secure; HttpOnly; Path=/; SameSite=Lax"
+  ]
+ },
+ "mail_to_a_server_with_an_untrusted_certificate": {
+  "client": "refused: SSLCertVerificationError",
+  "messages_received": 0
+ }
+}

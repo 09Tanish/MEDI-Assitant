@@ -1,5 +1,8 @@
 # Release security review: Phase 13 research MVP (R1 candidate)
 
+> **Later change (2026-12-23, audit package 2):** S13-9 (limits in process memory) no longer applies to accounts, and staff need a second
+> factor. The review below keeps its original wording. See `ACCOUNT_SECURITY.md`.
+
 Date: 2026-12-17. Reviewer: the development agent. **This is a developer self-review, not an independent security
 assessment or a penetration test.** It does not certify the system as secure, and it is not evidence of DPDP Act
 compliance. **[SPEC]** An independent security reviewer must sign the `security_review` release gate before any

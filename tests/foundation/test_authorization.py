@@ -18,7 +18,7 @@ def test_unauthenticated_requests_get_401(api):
 
 def test_registration_cannot_choose_role(api):
     for extra in ({"roles": ["admin"]}, {"role": "clinician"}, {"is_admin": True}):
-        r = api.post("/api/v1/auth/register", {"email": "sneaky@example.test", "password": PASSWORD, **extra})
+        r = api.post("/api/v1/auth/register", {"email": "sneaky@example.test", **extra})
         assert r.status_code == 400 and r.get_json()["code"] == "unknown_fields"
 
 
@@ -30,6 +30,7 @@ def test_patient_and_clinician_cannot_use_admin_endpoints(app, api, new_api, db_
     clinician = new_api()
     cid = clinician.register("clinician@example.test")["id"]
     assert admin.put(f"/api/v1/admin/users/{cid}/roles/clinician").status_code == 200
+    clinician.second_factor()       # a new staff member is outside until the second factor is set up
 
     for who in (api, clinician):
         assert who.get("/api/v1/admin/users").status_code == 403

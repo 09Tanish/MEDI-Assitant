@@ -1,6 +1,7 @@
 // Phase 12 screenshot and overflow check (playwright). Use SYNTHETIC accounts only.
 // node shots.js <outdir> <width> <dark0/1> path1 path2 ...   env: BASE, EMAIL, PASSWORD
 const { chromium } = require("playwright");
+const { login } = require("./login");
 const [, , outdir, width, dark, ...paths] = process.argv;
 (async () => {
   const b = await chromium.launch();
@@ -8,10 +9,8 @@ const [, , outdir, width, dark, ...paths] = process.argv;
   const base = process.env.BASE || "http://127.0.0.1:5090";
   const p = await ctx.newPage();
   if (process.env.EMAIL) {
-    const r = await p.request.get(base + "/api/v1/auth/csrf");
-    const { csrf_token } = await r.json();
-    const lr = await p.request.post(base + "/api/v1/auth/login", { data: { email: process.env.EMAIL, password: process.env.PASSWORD }, headers: { "X-CSRF-Token": csrf_token } });
-    if (!lr.ok()) console.log("login failed", lr.status());
+    const lr = await login(p, base, process.env.EMAIL, process.env.PASSWORD);
+    if (lr.status !== 200) console.log("login failed", lr.status);
   }
   for (const path of paths) {
     const errs = [];

@@ -9,6 +9,8 @@ from sqlalchemy import select, text
 from preventvital.core.db import utcnow
 from preventvital.models import AuthSession, PasswordResetToken, User
 
+from tests.production import production_app, set_env
+
 from .conftest import PASSWORD, Api
 
 
@@ -23,20 +25,25 @@ def test_register_creates_patient_and_signs_in(api):
 def test_email_is_normalised_and_validated(api):
     user = api.register("  Mixed.Case@Example.TEST ")
     assert user["email"] == "mixed.case@example.test"
-    r = api.post("/api/v1/auth/register", {"email": "not-an-email", "password": PASSWORD})
+    r = api.post("/api/v1/auth/register", {"email": "not-an-email"})
     assert r.status_code == 400 and r.get_json()["code"] == "invalid_email"
 
 
-def test_duplicate_registration_rejected(api, new_api):
+def test_duplicate_registration_changes_nothing_and_is_told_only_to_the_mailbox(app, api, new_api, db_session):
     api.register("dup@example.test")
     other = new_api()
-    r = other.post("/api/v1/auth/register", {"email": "DUP@example.test", "password": PASSWORD})
-    assert r.status_code == 409 and r.get_json()["code"] == "account_exists"
+    r = other.post("/api/v1/auth/register", {"email": "DUP@example.test"})
+    assert r.status_code == 202 and r.get_json() == new_api().post("/api/v1/auth/register", {"email": "new@example.test"}).get_json()
+    mail = app.extensions["preventvital"].mailer.outbox[-2]
+    assert mail["to"] == "dup@example.test" and "already have" in mail["subject"] and "token" not in mail["body"]
+    assert len(db_session.scalars(select(User.id).where(User.email == "dup@example.test")).all()) == 1
 
 
 def test_weak_passwords_rejected(api):
+    api.post("/api/v1/auth/register", {"email": "weak.user@example.test"})
+    token = api.mailed_token("weak.user@example.test")
     for pw in ("short", "passwordpassword", "aaaaaaaaaaaaaaaa", "weak.user@example.test"):
-        r = api.post("/api/v1/auth/register", {"email": "weak.user@example.test", "password": pw})
+        r = api.post("/api/v1/auth/register/confirm", {"token": token, "password": pw})
         assert r.status_code == 400 and r.get_json()["code"] == "weak_password", pw
 
 
@@ -101,14 +108,9 @@ def test_idle_and_absolute_timeouts(api, db_session):
     assert api.get("/api/v1/auth/me").get_json()["signed_in"] is False
 
 
-def test_session_cookie_flags(make_app, monkeypatch):
-    monkeypatch.setenv("MEDIBOT_SECRET_KEY", "x" * 64)
-    monkeypatch.setenv("PREVENTVITAL_DATA_KEYS", "synthetic-production-like-key-material-000000")
-    monkeypatch.setenv("PREVENTVITAL_ALLOW_SQLITE", "1")
-    from app import create_app
-    import tempfile
-    prod = create_app(db_path=tempfile.mkdtemp() + "/p.db", env="production",
-                      overrides={"AUTO_MIGRATE": True, "FORCE_HTTPS": False})
+def test_session_cookie_flags(tmp_path, monkeypatch):
+    set_env(monkeypatch)
+    prod = production_app(tmp_path / "p.db", FORCE_HTTPS=False)
     assert prod.config["SESSION_COOKIE_SECURE"] is True
     assert prod.config["SESSION_COOKIE_HTTPONLY"] is True
     assert prod.config["SESSION_COOKIE_SAMESITE"] == "Lax"
@@ -186,22 +188,22 @@ def test_registration_rate_limited(make_app):
                                 "reset_request": (5, 3600), "reset_confirm_ip": (20, 3600),
                                 "reauth_account": (10, 900)})
     api = Api(app)
-    codes = [api.post("/api/v1/auth/register", {"email": f"r{i}@example.test", "password": PASSWORD}).status_code
+    codes = [api.post("/api/v1/auth/register", {"email": f"r{i}@example.test"}).status_code
              for i in range(3)]
     assert codes[-1] == 429
 
 
 # -------------------------------------------------------------------- CSRF
 def test_csrf_required_for_state_changes(api):
-    r = api.post("/api/v1/auth/register", {"email": "csrf@example.test", "password": PASSWORD}, csrf=False)
+    r = api.post("/api/v1/auth/register", {"email": "csrf@example.test"}, csrf=False)
     assert r.status_code == 403 and r.get_json()["code"] == "csrf_failed"
-    r = api.post("/api/v1/auth/register", {"email": "csrf@example.test", "password": PASSWORD}, csrf=False,
+    r = api.post("/api/v1/auth/register", {"email": "csrf@example.test"}, csrf=False,
                  headers={"X-CSRF-Token": "forged"})
     assert r.status_code == 403
 
 
 def test_cross_origin_rejected(api):
-    r = api.post("/api/v1/auth/register", {"email": "origin@example.test", "password": PASSWORD},
+    r = api.post("/api/v1/auth/register", {"email": "origin@example.test"},
                  headers={"Origin": "https://evil.example"})
     assert r.status_code == 403 and r.get_json()["code"] == "bad_origin"
 
