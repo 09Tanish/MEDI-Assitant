@@ -1,0 +1,141 @@
+{
+ "_about": "Repository owner's decision after Phases 22, 24 and 25. A record of an owner decision, not a clinical approval, not release acceptance and not authorization to merge or deploy.",
+ "date": "2026-12-23",
+ "decided_by": "repository owner",
+ "decision": "conditional_engineering_acceptance",
+ "owner_words": "I conditionally accept Phases 22, 24 and 25 for engineering progression.",
+ "phases": {
+  "22": {
+   "pr": 25,
+   "head": "c8d7adfb81e0fc61606c2f209be1b754ef774a37",
+   "ci_runs": [
+    51242763472,
+    51242754765
+   ]
+  },
+  "24": {
+   "pr": 26,
+   "head": "ea568efe53afb64c241c13d5a15c5473fb278c27",
+   "ci_runs": [
+    51256633126,
+    51256627664
+   ]
+  },
+  "25": {
+   "pr": 27,
+   "head": "f43e736297c86193b809a980a4995d3237037f26",
+   "ci_runs": [
+    51275089077,
+    51275078697
+   ]
+  }
+ },
+ "independent_clinical_approval": false,
+ "all_requirements_met": false,
+ "milestones": {
+  "engineering_delivered": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "8B",
+   "9",
+   "9B",
+   "10",
+   "11",
+   "12",
+   "13",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25"
+  ],
+  "not_started": [
+   "14",
+   "15",
+   "16",
+   "17"
+  ],
+  "engineering_total": 24,
+  "roadmap_total": 28,
+  "reviewed_and_merged": 0,
+  "clinical_approvals": 0
+ },
+ "frozen_implementation": {
+  "commit": "f43e736297c86193b809a980a4995d3237037f26",
+  "branch": "feature/preventvital-phase25-final-integration",
+  "pr": 27,
+  "rule": "No change to code, tests, configuration, models, corpus or evaluation sets until the owner's system audit specification. This record is kept on a separate branch so that the frozen commit does not move."
+ },
+ "preserved": {
+  "weaknesses": {
+   "W01": "in_progress",
+   "W02": "in_progress",
+   "W03": "in_progress",
+   "W04": "in_progress",
+   "W05": "in_progress",
+   "W06": "in_progress",
+   "W07": "in_progress",
+   "W08": "in_progress",
+   "W09": "open",
+   "W10": "open",
+   "W11": "remediated_pending_verification",
+   "W12": "in_progress",
+   "W13": "in_progress",
+   "W14": "in_progress",
+   "W15": "remediated_pending_verification",
+   "W16": "in_progress",
+   "W17": "in_progress",
+   "W18": "in_progress",
+   "W19": "remediated_pending_verification",
+   "W20": "in_progress",
+   "W21": "open",
+   "W22": "remediated_pending_verification",
+   "W23": "open",
+   "W24": "in_progress",
+   "W25": "in_progress",
+   "W26": "open",
+   "W27": "open",
+   "W28": "open"
+  },
+  "open_hazards": 81,
+  "unmet_targets": [
+   "Hit@4 on the frozen set 93.0% (target 96.5%)",
+   "Hit@4 on the fresh hold-out, all languages, 82.8% (target 90%)",
+   "Complete laboratory results read 79.8% (target 98%), synthetic set",
+   "Whole reports read correctly 50.7% (target 90%), synthetic set",
+   "1 wrong result in 311 without a mandatory check (target 0), synthetic set",
+   "ABDM profile validation 28 errors (target 0)"
+  ],
+  "external_blockers": [
+   "Clinical reviewers and a clinical safety officer",
+   "Independent evaluation sets and evaluators",
+   "Independent security review and penetration test",
+   "Legal review of privacy",
+   "Consented real reports and phone photographs",
+   "Screen-reader and usability testers",
+   "Hindi and Telugu reviewers",
+   "SNOMED CT licence evidence",
+   "Upstream fixes for nine dependency advisories",
+   "Target load and hosting decisions"
+  ],
+  "clinical_release_gates": "unchanged; all unapproved capabilities stay disabled in production"
+ },
+ "not_authorized": [
+  "Merging or changing main",
+  "Deployment",
+  "Phases 14 to 17",
+  "New features",
+  "Activation of any clinical capability"
+ ],
+ "next": "Wait for the owner's comprehensive system audit specification"
+}
