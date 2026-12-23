@@ -215,7 +215,7 @@ class TestingConfig(BaseConfig):
     ARGON2_TIME_COST = 1
     ARGON2_MEMORY_COST = 1024
     ARGON2_PARALLELISM = 1
-    EMERGENCY_MODEL = "off"              # tests that need the layer attach a model or a fake themselves
+    EMERGENCY_MODEL = "with-retrieval"   # on when a real retrieval model is configured; see emergency_semantic.attach
     # Deterministic, offline embeddings for the test suite (not semantic; see knowledge/embeddings.py).
     KNOWLEDGE_EMBEDDING_BACKEND = "hashing"
     KNOWLEDGE_ALLOW_UNREVIEWED = False   # tests opt in explicitly

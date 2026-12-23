@@ -6,7 +6,7 @@
   "preventvital/knowledge/safety.py": "df9271f59a9c76d5c36c675500e71090dbca4a97207fc18ee2855c9dcd0764d5",
   "preventvital/knowledge/emergency.py": "a508f6a3a5f7ea9b6d57c5f1851267731820121b0ef16e00b6712b5b7ff14d31",
   "preventvital/knowledge/regional_cues.py": "a5a2f35bf734c019907f3fb53ce1cde65f80c4be8222c6208f8ead25e83da376",
-  "preventvital/knowledge/emergency_semantic.py": "22d9e9dfb49026984060b41ade67855f5eca7c423c0a7e259757025d23405906",
+  "preventvital/knowledge/emergency_semantic.py": "114dfbb622c833048037f326eef267a338f35a11865b56a269f054d94916c2a3",
   "preventvital/knowledge/emergency_examples.json": "2756d3c5400ad4619f71d4dc9c461171b988e155674ba83d416cf2deb538f500",
   "preventvital/knowledge/emergency_model.py": "b1fb4519aa5550d5746be2b12692b9637b84be7eef634eb7be4988894211fbac",
   "preventvital/knowledge/emergency_model.json": "726e4e46ecfad9a057d0161cb8eb77808e1ecaff8b760e849a26702fa9e41eec",
@@ -21,7 +21,7 @@
   "preventvital/knowledge/cardiac_arrest.py": "b4897554b493060e2d5f7c89c0055aafcc4f6948a63249ce107283110cdea259",
   "preventvital/knowledge/retrieval.py": "4d7cc662e0dc270fb36144931d65b6348579a0b1855e0e9f2e527cd017ed4e19",
   "preventvital/knowledge/embeddings.py": "ea3f7268e57963e18e54e4fc1e9b9148c417f45cfbee0177d642d293d8881db5",
-  "preventvital/config.py": "c4ab2e6563c9fdb3c2ae2a6ad64c2f14beb9b35afb285d84206414d18f6151b6",
+  "preventvital/config.py": "98afd158368676a702643988de051f650872aaadbe33dc52404ee9cec3c2309e",
   "preventvital/labs/parser.py": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078",
   "preventvital/labs/normalize.py": "8b342030b539d8f5e6ee5270aed1529b29e2709c22e65c14af52ef81dce8a2d0",
   "preventvital/labs/catalogue.py": "406a05bd77bccc03a836778bd43dd2b7eb602c038dba72ad6251a21109018d57",
@@ -1482,6 +1482,32 @@
     "governance/hazards.json": {
      "previous": "628ca2886e94637a5d0ece37d257250056658beee22579ca3ec9aa3fab1ab446",
      "new": "91ce837d97e02d6cc3184e774004c3c9f169eb8d5a586b7818b6738a64af4524"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-032",
+   "date": "2026-12-23",
+   "summary": "The emergency model also runs in evaluations that use a real retrieval model; unit tests on the hashing backend stay without it",
+   "rationale": "The first version of package 1 switched the model off in every testing configuration, so the evaluation tools measured the patterns alone",
+   "regression_evidence": [
+    "tests/test_emergency_package1.py",
+    "docs/evaluation/EMERGENCY_SAFETY_PACKAGE1.md"
+   ],
+   "hazards": [
+    "HAZ-070",
+    "HAZ-071"
+   ],
+   "artifacts": {
+    "preventvital/knowledge/emergency_semantic.py": {
+     "previous": "22d9e9dfb49026984060b41ade67855f5eca7c423c0a7e259757025d23405906",
+     "new": "114dfbb622c833048037f326eef267a338f35a11865b56a269f054d94916c2a3"
+    },
+    "preventvital/config.py": {
+     "previous": "c4ab2e6563c9fdb3c2ae2a6ad64c2f14beb9b35afb285d84206414d18f6151b6",
+     "new": "98afd158368676a702643988de051f650872aaadbe33dc52404ee9cec3c2309e"
     }
    },
    "approval_status": "pending_review",

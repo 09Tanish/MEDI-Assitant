@@ -179,6 +179,17 @@ def test_a_missing_or_changed_model_is_refused(tmp_path):
     assert SemanticEmergency(lambda: emergency_model.OnnxEmbedder(tmp_path)).ready() is False
 
 
+@pytest.mark.parametrize("mode,backend,expected", [("with-retrieval", "hashing", False), ("with-retrieval", "sentence-transformers", True),
+                                                   ("off", "sentence-transformers", False), ("onnx", "hashing", True)])
+def test_evaluations_with_a_real_retrieval_model_also_run_the_emergency_model(mode, backend, expected):
+    from types import SimpleNamespace
+
+    from preventvital.knowledge.emergency_semantic import attach
+    bot = SimpleNamespace(semantic_emergency=None)
+    attach(None, bot, {"EMERGENCY_MODEL": mode, "KNOWLEDGE_EMBEDDING_BACKEND": backend})
+    assert (bot.semantic_emergency is not None) is expected
+
+
 def test_the_container_checks_the_model_before_the_web_server():
     entry = (ROOT / "deploy/entrypoint.sh").read_text()
     assert entry.index("fetch_emergency_model.py --check") < entry.index("exec gunicorn")

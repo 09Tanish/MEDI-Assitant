@@ -95,13 +95,17 @@ def general_question(text: str) -> bool:
 
 
 def attach(app, bot, cfg: dict) -> None:
-    """Gives the chatbot its semantic layer (AUD-00-007). EMERGENCY_MODEL: auto | onnx | off.
+    """Gives the chatbot its semantic layer (AUD-00-007). EMERGENCY_MODEL: auto | onnx | with-retrieval | off.
 
     auto = the pinned ONNX model if it is installed, else the retrieval model when that is a sentence-transformers one.
+    with-retrieval (testing default) = like auto, but only when a real retrieval model is configured. Unit tests on the
+    hashing backend stay independent of installed files, and the evaluation tools measure with the layer switched on.
     """
     from .emergency_model import DEFAULT_DIR, OnnxEmbedder
 
     mode, folder = cfg["EMERGENCY_MODEL"], Path(cfg.get("EMERGENCY_MODEL_DIR") or DEFAULT_DIR)
+    if mode == "with-retrieval":
+        mode = "auto" if cfg["KNOWLEDGE_EMBEDDING_BACKEND"] == "sentence-transformers" else "off"
     if mode == "onnx" or (mode == "auto" and (folder / "model.onnx").is_file()):
         embedder = OnnxEmbedder(folder)
         bot.semantic_emergency = SemanticEmergency(lambda: embedder)

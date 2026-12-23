@@ -30,6 +30,7 @@ clinically labelled.
 | VITA sets of Phases 10 and 11 ("8/8", "4/4") | patterns | 2026-12-17 | first run and rerun | too few to generalise | |
 | `phase24_redteam.json` ("emergency hidden" cases, 6) | patterns | 2026-12-23 | developer-written attack cases | too few to generalise | |
 | Audit messages (`docs/audit/results/`) | patterns / with model | 2026-12-23 | 0 | 35/60 / 51/60 | see `docs/audit/AUD-00_BASELINE.md` |
+| Audit messages, after package 1 | release image configuration | 2026-12-23 | 1 (the audit) | 59/60 | 3/30 |
 | Package 1 hold-outs v1, v2, v3, first runs | release image with model | 2026-12-23 | 0 each | 73/74, 40/45, **44/48** | 7/64, 11/90, **9/83** |
 
 Dates of older rows are the dates on which the result file was committed. False alarms count ordinary messages that raised an alarm.

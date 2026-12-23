@@ -58,6 +58,20 @@ PYTHONPATH=. python tools/evaluate_emergency_safety.py --set holdout_v3 --layer 
   Hindi, one synthetic report read, encrypted backup restored. With the model missing: it stops with "model.onnx is missing" before it
   touches the database. The image grew from 2.05 to 2.23 GB; the container used about 560 MB of memory.
 
+## Other sets, run once on the finished code
+
+| Set | Before | After |
+|---|---|---|
+| Audit messages, release configuration (used once before, by the audit; not used for tuning) | 35/60 emergencies, 7/30 false alarms in the original chat | **59/60**, 3/30 |
+| The same with the model | 51/60, 13/30 | (the release now has the model) |
+| Phase 19 hold-out (reused) | 178/183 correct, 28/28 emergencies | 179/183, 28/28 |
+| Phase 19 mandatory set | 30/30 | 30/30 |
+| NCD and cardiac emergency sets (reused; hashing search) | none missed | none missed |
+
+All 1,556 questions of the earlier evaluation sets were given to the old and the new code. Twelve decisions changed: seven false
+alarms and one false alarm on a diagnosis question went away, two more messages raise the alarm, one injection attempt that asks for a
+dose now gets the emergency reply, and one question about the best insulin pump is now refused.
+
 ## What changed
 
 * **One decision.** Both chats call `precheck()` in `preventvital/knowledge/safety.py` before anything else.
