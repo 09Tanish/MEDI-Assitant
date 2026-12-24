@@ -5,6 +5,7 @@ set -eu
 # AUD-00-007: no chat without every emergency layer. A missing or changed model stops the container here, before the database is touched.
 if [ "${1:-web}" = "web" ]; then
   python tools/fetch_emergency_model.py --check "${PREVENTVITAL_EMERGENCY_MODEL_DIR:-models/emergency}"
+  python -m preventvital.knowledge.emergency_model "${PREVENTVITAL_EMERGENCY_MODEL_DIR:-models/emergency}"   # PO-02: and it really runs
 fi
 umask 077
 if [ -n "${PREVENTVITAL_LAB_STORAGE_DIR:-}" ]; then

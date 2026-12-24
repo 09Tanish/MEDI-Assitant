@@ -289,3 +289,43 @@ def test_content_is_not_logged(confirmed, caplog):
     with caplog.at_level("DEBUG"):
         api.get(f"{LABS}/reports/{rid}/cards")
     assert "104" not in caplog.text and "70 - 100" not in caplog.text
+
+
+@pytest.mark.parametrize("value,unit,printed,state,edges", [
+    ("129.9", "mg/dL", "< 130", "within_reference_range", (None, "130", True, False)),
+    ("130", "mg/dL", "< 130", "above_reference_range", (None, "130", True, False)),
+    ("130", "mg/dL", "<= 130", "within_reference_range", (None, "130", True, True)),
+    ("130.1", "mg/dL", "<= 130", "above_reference_range", (None, "130", True, True)),
+    ("40", "mg/dL", "> 40", "below_reference_range", ("40", None, False, True)),
+    ("40", "mg/dL", ">= 40", "within_reference_range", ("40", None, True, True)),
+    ("70", "mg/dL", "70 - 100", "within_reference_range", ("70", "100", True, True)),
+    ("100", "mg/dL", "70 - 100", "within_reference_range", ("70", "100", True, True)),
+    ("69.9", "mg/dL", "70 - 100", "below_reference_range", ("70", "100", True, True)),
+])
+def test_trend_point_places_the_value_like_the_card(value, unit, printed, state, edges):
+    """PO-01: the chart's band and table use the comparison of the report card, limit by limit."""
+    from preventvital.interpretation import engine
+    from preventvital.interpretation.service import _plotted_range
+    out = _plotted_range({"value_as_reported": value, "unit_as_reported": unit, "comparator": None, "reported_range": printed, "transformation": None})
+    card = engine.reference_comparison({"value": value, "unit": unit, "comparator": None, "reference_range_text": printed})
+    assert out["range_comparison"] == state == card["state"]
+    u = out["range_used"]
+    assert (u["low"], u["high"], u["low_inclusive"], u["high_inclusive"]) == edges and u == card["range_used"]
+    assert out["range_in_other_unit"] is False
+
+
+def test_trend_point_never_hands_out_limits_in_another_unit():
+    """PO-01: a converted value keeps its comparison; the limits in the old unit are not offered for drawing."""
+    from preventvital.interpretation.service import _plotted_range
+    p = {"value_as_reported": "135", "unit_as_reported": "g/L", "comparator": None, "reported_range": "120 - 160"}
+    out = _plotted_range({**p, "transformation": {"from": "g/L", "to": "g/dL"}})
+    assert out == {"range_comparison": "within_reference_range", "range_used": None, "range_in_other_unit": True}
+    for printed in (None, "Male: 120 - 160", "negative"):
+        none = _plotted_range({**p, "reported_range": printed, "transformation": None})
+        assert none["range_used"] is None and none["range_in_other_unit"] is False
+
+
+def test_trend_api_gives_each_report_its_own_range(patient):
+    confirm_report(patient)
+    t = patient.get(f"{LABS}/trends/glucose_fasting").get_json()
+    assert t["points"][0]["range_used"]["high"] == "100" and t["points"][0]["range_comparison"] == "above_reference_range"

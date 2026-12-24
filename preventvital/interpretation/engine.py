@@ -180,7 +180,7 @@ def _apply_rule(rule: dict, obs: dict, population: dict) -> dict:
     return out
 
 
-def _reference_comparison(obs: dict) -> dict:
+def reference_comparison(obs: dict) -> dict:
     value, unit = obs.get("value"), obs.get("unit")
     parsed = parse_reference(obs.get("reference_range_text"), unit)
     res = {
@@ -237,7 +237,7 @@ def _reference_comparison(obs: dict) -> dict:
 def interpret(obs: dict, rules: list[dict], population: dict) -> dict:
     """Pure and deterministic. `obs` is a confirmed observation snapshot; `rules` are approved rule snapshots."""
     limitations: list[str] = []
-    ref = _reference_comparison(obs)
+    ref = reference_comparison(obs)
     if ref["reason"]:
         limitations.append(ref["reason"])
     if ref.get("range_unit_assumed"):

@@ -98,7 +98,7 @@ Original files are **not** in the database: they are Fernet-encrypted files in `
 
 ## Revision 0004: medical knowledge registry (PR 3)
 
-Models in `preventvital/knowledge/models.py`. These tables hold reference documents, not patient data: they are not user-owned and not encrypted, and they must never contain patient information. Vectors live in Chroma (`PREVENTVITAL_KNOWLEDGE_DIR`), derived from these tables and rebuildable with `preventvital knowledge reindex`.
+Models in `preventvital/knowledge/models.py`. These tables hold reference documents, not patient data: they are not user-owned and not encrypted, and they must never contain patient information. Vectors are a table of the same database since audit package 6 (before: ChromaDB in `PREVENTVITAL_KNOWLEDGE_DIR`), derived from these tables and rebuildable with `preventvital knowledge reindex`.
 
 ### `knowledge_documents`
 * **Identity and lifecycle:** `id` PK; `doc_key` String(120), indexed, stable across versions; `version`; `status` CHECK `active`/`superseded`/`deleted`.

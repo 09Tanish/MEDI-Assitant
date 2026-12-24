@@ -43,7 +43,7 @@ function StatusTab({ admin }: { admin: boolean }) {
           <div className="grid gap-3 lg:grid-cols-3">{([["Acquisition", "sources_by_acquisition_status"], ["Licensing",
             "sources_by_licensing_status"], ["Category", "sources_by_category"]] as const).map(([t, k]) => (
             <div key={k}><h3 className="mb-1 text-sm font-semibold">{t}</h3>
-              <DataTable caption={t} head={["Status", "Count"]} rows={kvRows(d[k] as Obj)} /></div>))}</div>
+              <DataTable caption={t} head={[k === "sources_by_category" ? "Category" : "Status", "Sources"]} rows={kvRows(d[k] as Obj)} /></div>))}</div>
           {admin && <div className="flex flex-wrap items-center gap-3"><Button variant="outline" className="min-h-11"
             disabled={imp.isPending} onClick={() => imp.mutate()}>Import shipped corpus (incremental)</Button>
             <span aria-live="polite" className="text-sm">{imp.isError ? (imp.error as Error).message : imp.data

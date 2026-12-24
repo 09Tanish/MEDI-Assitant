@@ -1,0 +1,2 @@
+# Files keep their bytes on every system. Many are checked against a recorded SHA-256; Git for Windows would otherwise change the line ends.
+* -text

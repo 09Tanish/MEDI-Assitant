@@ -35,11 +35,11 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 | W05 | Hindi and Telugu terminology remains inactive | medium | Phase 19; Phase 22 | Engineering lead (developer); Native-speaker clinical reviewers (Hindi, Telugu) | in_progress |
 | W06 | No automatic retraction scheduler | medium | Phase 24; Phase 25 | Engineering lead (developer); Operations owner | in_progress |
 | W07 | SNOMED CT licensing unverified | medium | Phase 20 | Licensing / legal reviewer; Engineering lead (developer) | in_progress |
-| W08 | ChromaDB and orjson dependency advisories | high | Phase 24 | Independent security reviewer; Engineering lead (developer) | in_progress |
+| W08 | Dependency advisories without a fixed release (first ChromaDB and orjson, now Pillow) | high | Phase 24 | Independent security reviewer; Engineering lead (developer) | in_progress |
 | W09 | No clinically approved medical illustrations | medium | Phase 14; Phase 22 | Qualified clinical reviewers (verified credentials; Phase 14); Engineering lead (developer) | open |
 | W10 | No verified clinical reviewers | critical | Phase 14 | Repository owner; Qualified clinical reviewers (verified credentials; Phase 14) | open |
 | W11 | R1 baseline not formally accepted | high | Gate: before Phase 20 | Repository owner | remediated_pending_verification |
-| W12 | All 17 pull requests remain unmerged | high | Gate: before Phase 20; Phase 25 | Repository owner; Engineering lead (developer) | in_progress |
+| W12 | The stacked pull requests remain unmerged | high | Gate: before Phase 20; Phase 25 | Repository owner; Engineering lead (developer) | in_progress |
 | W13 | Unverified LOINC candidate mappings | medium | Phase 21; Phase 14 | Clinical biochemist (qualified, named); Engineering lead (developer) | in_progress |
 | W14 | Analyte-specific unit conversions unavailable | medium | Phase 23; Phase 14 | Clinical biochemist (qualified, named); Engineering lead (developer) | in_progress |
 | W15 | Laboratory measurement methods not recorded | medium | Phase 21 | Engineering lead (developer); Clinical laboratory informatics reviewer | remediated_pending_verification |
@@ -202,7 +202,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 * **Related hazards:** none
 * **Closure evidence:** none recorded
 
-### W08 — ChromaDB and orjson dependency advisories
+### W08 — Dependency advisories without a fixed release (first ChromaDB and orjson, now Pillow)
 
 * **Original finding:** pip-audit reports four ChromaDB and four orjson advisories with no fixed release (ChromaDB 1.5.9 and orjson 3.13.0 are the latest). Exposure is reduced by the embedded-only configuration, not resolved.
 * **Source evidence:** `docs/security/DEPENDENCY_ADVISORIES.md`, `docs/security/MEDICAL_SOURCE_INTEGRITY.md`
@@ -210,13 +210,13 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 * **Assigned:**
   * Phase 24: Comprehensive security assessment, including these advisories
 * **Responsible roles:** Independent security reviewer; Engineering lead (developer)
-* **Dependencies:** Upstream fixed releases or an alternative vector store
-* **Required implementation:** Re-run pip-audit at each phase; before any external exposure, investigate immediately and decide whether any advisory is an unacceptable risk; if so, block exposure until mitigated. Keep the Chroma server mode refused in production.
+* **Dependencies:** An upstream fixed release of Pillow (until audit package 6: of ChromaDB and orjson, or an alternative vector store)
+* **Required implementation:** Re-run pip-audit at each phase; before any external exposure, investigate immediately and decide whether any advisory is an unacceptable risk; if so, block exposure until mitigated. Until audit package 6 also: keep the Chroma server mode refused in production; since then ChromaDB is not installed and its settings are refused.
 * **Acceptance criteria:**
   * Each advisory fixed by upgrade, or accepted in writing by an independent security reviewer with a documented exposure analysis
   * Pre-exposure investigation recorded before any deployment
-* **Verification method:** pip-audit output; tests/foundation/test_phase10_hardening.py::test_chroma_server_mode_is_refused_in_production; security reviewer record.
-* **Current status:** `in_progress`. Assigned in V3.1. Interim control in place: Chroma server mode refused in production, embedded client only. Not deployed, so no external exposure yet. Phase 21 (2026-12-18): no new advisories from added packages (opencv-python-headless, numpy; optional rapidocr/onnxruntime) by pip-audit; PyMuPDF AGPL-3.0 obligation restated in docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md [LEGAL]. Status unchanged. Phase 24 (2026-12-23): re-audited. ChromaDB and orjson still have no fixed release; Pillow CVE-2026-137940 is new and also unfixed. None is reachable by the developer's analysis. CI now fails on an unreviewed, fixed or expired advisory. Not closed: no independent security reviewer has accepted them. Audit package 6 (2026-12-24): ChromaDB and orjson were removed, so their eight advisories no longer apply. Pillow CVE-2026-137940 remains without a fixed release. Not closed: no independent security reviewer has accepted it.
+* **Verification method:** pip-audit of requirements.lock in CI (tools/check_advisories.py); tests/foundation/test_phase10_hardening.py::test_chroma_server_mode_is_refused_in_production; security reviewer record.
+* **Current status:** `in_progress`. Assigned in V3.1. Interim control in place: Chroma server mode refused in production, embedded client only. Not deployed, so no external exposure yet. Phase 21 (2026-12-18): no new advisories from added packages (opencv-python-headless, numpy; optional rapidocr/onnxruntime) by pip-audit; PyMuPDF AGPL-3.0 obligation restated in docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md [LEGAL]. Status unchanged. Phase 24 (2026-12-23): re-audited. ChromaDB and orjson still have no fixed release; Pillow CVE-2026-137940 is new and also unfixed. None is reachable by the developer's analysis. CI now fails on an unreviewed, fixed or expired advisory. Not closed: no independent security reviewer has accepted them. Audit package 6 (2026-12-24): ChromaDB and orjson were removed, so their eight advisories no longer apply. Pillow CVE-2026-137940 remains without a fixed release. Not closed: no independent security reviewer has accepted it. Final corrections (2026-12-24): title and dependencies now name what is installed; the original finding is unchanged. Status unchanged.
 * **Residual risk:** Pillow opens uploaded pictures and has one advisory without a fix; the vulnerable function is not used.
 * **Related hazards:** HAZ-048, HAZ-012
 * **Closure evidence:** none recorded
@@ -281,7 +281,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
 * **Related hazards:** HAZ-049
 * **Closure evidence:** `docs/quality/R1_BASELINE_DECISION.md`
 
-### W12 — All 17 pull requests remain unmerged
+### W12 — The stacked pull requests remain unmerged
 
 * **Original finding:** PRs #1 to #17 are stacked, unreviewed and unmerged; main is at the original MediBot baseline.
 * **Source evidence:** `docs/architecture/MASTER_PROJECT_ROADMAP.md`, `docs/architecture/PHASE13_INTEGRATION_DEPLOYMENT.md`
@@ -297,7 +297,7 @@ Register version `weaknesses-1.0.0`, created 2026-12-18. Checked by `tools/check
   * Each merge authorized by the owner
   * Phase 25 integration verification passes on the merged main branch
 * **Verification method:** Recorded plan and authorization; CI on the integrated branch; Phase 25 verification report.
-* **Current status:** `in_progress`. Integration plan authorized with conditions by the repository owner on 2026-12-18 (docs/quality/INTEGRATION_PLAN.md §9). No merge authorized or performed; stages A-G need separate authorization; branch protection before stage A and the PR #12 CI condition before stage E. Not closable until merges complete and Phase 25 verification passes. Phase 25 (2026-12-23): the integration plan covers all pull requests (section 11); a trial merge of 25 in a scratch clone had no conflict. No merge authorized or performed.
+* **Current status:** `in_progress`. Integration plan authorized with conditions by the repository owner on 2026-12-18 (docs/quality/INTEGRATION_PLAN.md §9). No merge authorized or performed; stages A-G need separate authorization; branch protection before stage A and the PR #12 CI condition before stage E. Not closable until merges complete and Phase 25 verification passes. Phase 25 (2026-12-23): the integration plan covers all pull requests (section 11); a trial merge of 25 in a scratch clone had no conflict. No merge authorized or performed. Final corrections (2026-12-24): the title said 17, the number when this weakness was recorded; the original finding is unchanged. 35 pull requests (#1 to #35) are now open, unreviewed and unmerged. No merge authorized or performed.
 * **Residual risk:** Long unmerged stacks increase integration and review effort.
 * **Related hazards:** HAZ-049
 * **Closure evidence:** none recorded

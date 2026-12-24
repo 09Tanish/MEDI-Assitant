@@ -9,6 +9,9 @@ export interface TrendPoint {
   observation_id: string; report_id: string; sample_date: string | null; value_as_reported: string | null
   comparator: string | null; unit_as_reported: string | null; reported_range: string | null; plotted: boolean
   plot_value: string | null; change_from_previous: Change | null; excluded_reason: string | null
+  // PO-01: the server's comparison with the range printed on the same report. range_used is null when the printed
+  // limits are in another unit than the chart (range_in_other_unit). Absent for readings that have no printed range.
+  range_comparison?: string; range_used?: RangeUsed | null; range_in_other_unit?: boolean
 }
 export interface Trend {
   test_id: string; test_name: string; plot_unit: string | null; order: string; points: TrendPoint[]

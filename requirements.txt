@@ -1,3 +1,6 @@
+# Install with the tested versions of the release image:  pip install --require-hashes -r requirements.lock
+# This file only names the direct dependencies; the lock file is made from it (command in its first lines).
+
 # Core (required)
 Flask>=3.0,<4
 scikit-learn>=1.3
@@ -24,7 +27,7 @@ numpy>=1.26
 # Medical knowledge retrieval and emergency recognition: local models, index in the database, no external services.
 # Audit package 6 replaced ChromaDB, which brought these two and about 60 unused packages.
 onnxruntime>=1.20          # runs the emergency model and the search model of the image. MIT
-tokenizers>=0.20           # Apache-2.0
+tokenizers>=0.20,<1        # Apache-2.0. 1.0 removed calls the emergency model needs (PO-02)
 # Semantic search without PyTorch: PREVENTVITAL_EMBEDDING_BACKEND=onnx (files of tools/fetch_emergency_model.py; the
 # release image uses this). With PyTorch: requirements-rag.txt. Without a model, retrieval falls back to keyword search.
 

@@ -89,14 +89,24 @@ def _keys_check(ext) -> dict:
     return {"status": "ok"}
 
 
+DEMO_NOTICE = "Research demonstration: every person, report and value shown here is invented. Nothing is clinically approved."
+EMERGENCY_REDUCED = ("Emergency recognition is reduced on this server: the emergency model is missing or cannot run, so only "
+                     "known phrases are recognised. For research with synthetic data only. In an emergency call 112.")
+
+
+def emergency_layer_works(app: Flask) -> bool:
+    """Loads the model on the first call. The pages show EMERGENCY_REDUCED when this is false (PO-02)."""
+    layer = getattr(app.extensions.get("medibot"), "semantic_emergency", None)
+    return layer is not None and layer.ready()
+
+
 def _emergency_check(app: Flask) -> dict:
     """AUD-00-007: production may not serve chats without every emergency layer."""
-    layer = getattr(app.extensions.get("medibot"), "semantic_emergency", None)
-    if layer is not None and layer.ready():
+    if emergency_layer_works(app):
         return {"status": "ok"}
     if app.extensions["preventvital"].cfg["ENV_NAME"] == "production":
         return {"status": "error", "code": "emergency_model_unavailable"}
-    return {"status": "disabled", "detail": "phrase patterns only: the emergency model is not installed"}
+    return {"status": "disabled", "detail": "phrase patterns only: the emergency model is not installed or cannot run"}
 
 
 def readiness(app: Flask) -> tuple[bool, dict]:

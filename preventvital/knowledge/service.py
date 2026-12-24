@@ -498,6 +498,13 @@ class KnowledgeService:
             return dev
         return result
 
+    def source_status(self, s: Session) -> dict:
+        """What general answers on this server can quote (PO-07). Production never uses unreviewed sources."""
+        approved = s.execute(select(func.count(KnowledgeDocument.id)).where(
+            KnowledgeDocument.status == "active", KnowledgeDocument.review_status == "approved")).scalar_one()
+        return {"unreviewed_allowed": bool(self.cfg["KNOWLEDGE_ALLOW_UNREVIEWED"]) and self.cfg["ENV_NAME"] != "production",
+                "approved": int(approved)}
+
     # ------------------------------------------------------------ health
     def health(self, s: Session, *, detailed: bool = False) -> dict:
         counts = dict(

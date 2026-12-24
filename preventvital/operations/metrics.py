@@ -24,7 +24,6 @@ from . import security_monitor
 
 BUCKETS = (0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0, 30.0)
 ALERTS_FOR = 30.0               # seconds for which the alerts of the installation are kept before they are counted again
-_PAGE = os.sysconf("SC_PAGE_SIZE")
 
 
 class Metrics:
@@ -71,7 +70,7 @@ def _gauge(name: str, value: float | int, labels: str = "", kind: str = "gauge")
 def _memory() -> int:
     try:
         with open("/proc/self/statm") as fh:
-            return int(fh.read().split()[1]) * _PAGE
+            return int(fh.read().split()[1]) * os.sysconf("SC_PAGE_SIZE")     # Linux only; elsewhere the file is missing
     except (OSError, ValueError, IndexError):
         return 0
 

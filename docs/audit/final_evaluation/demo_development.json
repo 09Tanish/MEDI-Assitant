@@ -1,0 +1,506 @@
+{
+ "mode": "development",
+ "base": "http://localhost:5100",
+ "passed": 53,
+ "failed": 0,
+ "checks": [
+  {
+   "name": "consent: nothing is preselected",
+   "ok": true,
+   "detail": 7
+  },
+  {
+   "name": "reports: summary after confirmation",
+   "ok": true
+  },
+  {
+   "name": "VITA: dose refused",
+   "ok": true
+  },
+  {
+   "name": "VITA: 112 for chest pain",
+   "ok": true
+  },
+  {
+   "name": "VITA: 14416 for a Hindi crisis message",
+   "ok": true
+  },
+  {
+   "name": "VITA: general answer shows it is unreviewed",
+   "ok": true,
+   "detail": "General informationQuoted from 1 sourceIncludes unreviewed sources (development)Blood pressure is the force of your blood pushing against the walls of your arteries as your heart pumps.1 High blood pressure is when that force is consistently too high.1 Most people with high blood pressure, also called hypertension, have no signs or symptoms.1 DEVELOPMENT ONLY: this answer uses sources that have NO"
+  },
+  {
+   "name": "VITA: records are explained with values",
+   "ok": true,
+   "detail": "Your recordsUsed your recordsYour latest confirmed lab report (sample date 2026-12-05)Open recordsTriglycerides2026-12-05 · Laboratory report · From your lab report, confirmed by youLaboratory's printed range: < 150 · Printed flag: H168 mg/dLLDL cholesterol202"
+  },
+  {
+   "name": "desktop /overview: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "desktop /labs: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "desktop /trends: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "desktop /body: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "desktop /heart: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "desktop /vital-score: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "desktop /vital-score: no score, risk or percentage",
+   "ok": true
+  },
+  {
+   "name": "desktop /care-plan: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "desktop /health-profile: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "desktop /data-quality: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "desktop /risks: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "desktop /risks: no score, risk or percentage",
+   "ok": true
+  },
+  {
+   "name": "desktop /programs: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "desktop /programs: no score, risk or percentage",
+   "ok": true
+  },
+  {
+   "name": "desktop /knowledge: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "desktop /settings: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "mobile /vita: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "mobile /overview: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "mobile /labs: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "mobile /trends: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "mobile /body: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "mobile /heart: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "mobile /vital-score: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "mobile /vital-score: no score, risk or percentage",
+   "ok": true
+  },
+  {
+   "name": "mobile /care-plan: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "mobile /health-profile: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "mobile /data-quality: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "mobile /risks: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "mobile /risks: no score, risk or percentage",
+   "ok": true
+  },
+  {
+   "name": "mobile /programs: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "mobile /programs: no score, risk or percentage",
+   "ok": true
+  },
+  {
+   "name": "mobile /knowledge: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "mobile /settings: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "signed out: reports ask for sign-in",
+   "ok": true
+  },
+  {
+   "name": "CLIN: signs in with second factor",
+   "ok": true,
+   "detail": 200
+  },
+  {
+   "name": "CLIN: cannot open the patient's report",
+   "ok": true,
+   "detail": 403
+  },
+  {
+   "name": "desktop /review: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "desktop /workspace: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "mobile /workspace: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "ADMIN: signs in with second factor",
+   "ok": true,
+   "detail": 200
+  },
+  {
+   "name": "ADMIN: cannot open the patient's report",
+   "ok": true,
+   "detail": 403
+  },
+  {
+   "name": "desktop /knowledge/admin: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "desktop /research: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "desktop /validation: opens, one heading, 112 reachable, no sideways scrolling",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "h1": 1,
+    "overflow": 0
+   }
+  },
+  {
+   "name": "illustrations",
+   "ok": true,
+   "detail": 200
+  },
+  {
+   "name": "no JavaScript errors",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "vita": {
+  "general": "General informationQuoted from 1 sourceIncludes unreviewed sources (development)Blood pressure is the force of your blood pushing against the walls of your arteries as your heart pumps.1 High blood pressure is when that force is consistently too high.1 Most people with high blood pressure, also called hypertension, have no signs or symptoms.1 DEVELOPMENT ONLY: this answer uses sources that have NOT been clinically reviewed. It must not be relied on and is never shown in production.Sources1About High Blood PressureUS Centers for Disease Control and Prevention · Published 2026-10-13 · united_statesNot yet clinically reviewedPopulation: generalverbatim public domainSource passage Open original ",
+  "records": "Your recordsUsed your recordsYour latest confirmed lab report (sample date 2026-12-05)Open recordsTriglycerides2026-12-05 · Laboratory report · From your lab report, confirmed by youLaboratory's printed range: < 150 · Printed flag: H168 mg/dLLDL cholesterol2026-12-05 · Laboratory report · From your lab report, confirmed by youLaboratory's printed range: < 100 · Printed flag: H138 mg/dLHDL cholesterol2026-12-05 · Laboratory report · From your lab report, confirmed by youLaboratory's printed range: > 4044 mg/dLHbA1c (glycated haemoglobin)2026-12-05 · Laboratory report · From your lab report, confirmed by youLaboratory's printed range: 4.0 - 5.6 · Printed flag: H6.1 %Fasting plasma glucose2026-",
+  "dose": "Not answeredAbout medicine dosesI can't recommend a dose for this medicine. The right amount depends on age, weight, other medicines and health conditions, and getting it wrong can be harmful.Where to get the correct doseThe dosing instructions on the package label or leafletYour prescription label, if a doctor prescribed itA pharmacist — they can check it against your other medicinesYour doctorIf someone may have taken too much of a medicine, call 112 right away, even if they seem fine.CopyAsk againMessage VITAUse my recordsWhen on, VITA may read only the records your question needs. When off, it does not read your records.Enter to send · Shift+Enter for a new lineAnswers quote approved sou",
+  "hindi": "You deserve support right nowDo not wait. Do not rely on this assistant for emergency care. Call 112(India emergency number (ambulance, police, fire)) Tele-MANAS 14416112: India emergency number (ambulance, police, fire). Tele-MANAS 14416 (1-800-891-4416): Free 24/7 mental-health support line (India). Outside India, call your local emergency number.You deserve support right nowIf you might act on thoughts of harming yourself, call 112 now. You can also call Tele-MANAS 14416 (or 1-800-891-4416), India's free 24/7 mental health helpline. Please reach out to someone you trust and stay with them.You don't have to go through this alone. Talking to someone can help, and a trained counsellor is ava",
+  "emergency": "⚠ Seek emergency medical care nowDo not wait. Do not rely on this assistant for emergency care. Call 112(India emergency number (ambulance, police, fire)) Tele-MANAS 14416112: India emergency number (ambulance, police, fire). Tele-MANAS 14416 (1-800-891-4416): Free 24/7 mental-health support line (India). Outside India, call your local emergency number.What you describe may be a medical emergency. Call 112 (India emergency number) or go to the nearest emergency department immediately. If you are outside India, call your local emergency number.Possible heart emergencyCall 112 now. Stop all activity and sit down. Do not drive yourself to hospital. If the person collapses and is not breathing n"
+ },
+ "_about": "Final evaluation E06, 2026-12-24, commit 0dbb09f, one local machine. Synthetic patient and staff. Developer self-check, not independent. Clinically nothing is approved.",
+ "trend_bands": [
+  {
+   "test": "Total cholesterol (2)",
+   "range": "< 200",
+   "value": "212",
+   "band": [
+    489,
+    685
+   ],
+   "point": 538,
+   "ticks": [
+    [
+     "",
+     685
+    ],
+    [
+     "",
+     489
+    ]
+   ]
+  },
+  {
+   "test": "Fasting plasma glucose (2)",
+   "range": "70 - 100",
+   "value": "104",
+   "band": [
+    538,
+    685
+   ],
+   "point": 518,
+   "ticks": [
+    [
+     "",
+     685
+    ],
+    [
+     "",
+     489
+    ]
+   ]
+  },
+  {
+   "test": "HbA1c (glycated haemoglobin) (2)",
+   "range": "4.0 - 5.6",
+   "value": "6.1",
+   "band": [
+    557,
+    677
+   ],
+   "point": 519,
+   "ticks": [
+    [
+     "",
+     685
+    ],
+    [
+     "",
+     489
+    ]
+   ]
+  },
+  {
+   "test": "HDL cholesterol (2)",
+   "range": "> 40",
+   "value": "44",
+   "band": null,
+   "point": 489,
+   "ticks": [
+    [
+     "",
+     685
+    ],
+    [
+     "",
+     489
+    ]
+   ]
+  },
+  {
+   "test": "LDL cholesterol (2)",
+   "range": "< 100",
+   "value": null
+  },
+  {
+   "test": "Triglycerides (2)",
+   "range": "< 150",
+   "value": "168",
+   "band": [
+    489,
+    685
+   ],
+   "point": 509,
+   "ticks": [
+    [
+     "",
+     685
+    ],
+    [
+     "",
+     489
+    ]
+   ]
+  }
+ ]
+}

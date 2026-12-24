@@ -59,8 +59,12 @@ class OnnxEmbedder(Embedder):
             from tokenizers import Tokenizer
 
             tok = Tokenizer.from_file(str(self._dir / "tokenizer.json"))
-            tok.enable_truncation(MAX_TOKENS)
-            tok.enable_padding()
+            try:
+                tok.enable_truncation(MAX_TOKENS)
+                tok.enable_padding()
+            except AttributeError as exc:   # PO-02: tokenizers 1.0 removed these calls
+                raise EmbeddingUnavailable("emergency model: the installed tokenizers version does not fit; install the "
+                                           "versions of requirements.lock") from exc
             opts = ort.SessionOptions()
             opts.intra_op_num_threads = 1  # one short message at a time; do not compete with the web threads
             opts.log_severity_level = 3
@@ -81,3 +85,21 @@ class OnnxEmbedder(Embedder):
             v = (hidden * m).sum(axis=1) / np.clip(m.sum(axis=1), 1e-9, None)
             out.append(v / np.clip(np.linalg.norm(v, axis=1, keepdims=True), 1e-12, None))
         return np.vstack(out).astype(np.float32) if out else np.zeros((0, self.dimension), dtype=np.float32)
+
+
+def self_test(directory: str | Path) -> str | None:
+    """None if the model really runs with the installed libraries, else the reason. deploy/entrypoint.sh calls it."""
+    try:
+        v = OnnxEmbedder(directory).embed_documents(["my father has collapsed"])
+    except EmbeddingUnavailable as exc:
+        return str(exc)
+    except Exception as exc:  # noqa: BLE001 - any failure to load or run means that this layer is missing
+        return f"emergency model: cannot run ({type(exc).__name__}); install the versions of requirements.lock"
+    return None if v.shape == (1, 384) and np.isfinite(v).all() else "emergency model: unexpected output"
+
+
+if __name__ == "__main__":
+    import sys
+    bad = self_test(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_DIR)
+    print(bad or "emergency model: runs with the installed libraries")
+    raise SystemExit(1 if bad else 0)

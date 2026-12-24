@@ -18,19 +18,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { api } from "@/lib/api"
 import { PERIODS, filterTrend, vitalAsTrend } from "@/lib/trends"
 import { ReportCompare } from "@/components/health/ReportCompare"
-import type { LabReport, ConfirmedObservation, RangeUsed, Trend, VitalTrend } from "@/lib/health"
+import type { LabReport, ConfirmedObservation, Trend, VitalTrend } from "@/lib/health"
 import type { User } from "@/lib/types"
 
 const sel = "min-h-11 rounded-md border border-input bg-transparent px-3 text-sm"
-
-// A band is drawn only when every plotted report printed the same range; it comes from the server's parsed range on
-// the newest card for that test (never computed here).
-function useSharedRange(trend?: Trend): RangeUsed | null {
-  const last = trend?.points.filter((p) => p.plotted).slice(-1)[0]
-  const q = useQuery({ queryKey: ["lab-card", last?.observation_id], enabled: !!last,
-    queryFn: () => api<{ deterministic_comparison: { range_used: RangeUsed | null } }>("GET", `/labs/observations/${last!.observation_id}/card`) })
-  return q.data?.deterministic_comparison.range_used ?? null
-}
 
 function LabTrends() {
   const list = useQuery({ queryKey: ["lab-trends"], queryFn: () =>
@@ -40,7 +31,6 @@ function LabTrends() {
   const tests = list.data?.tests ?? []
   const chosen = test ?? tests[0]?.test_id ?? null
   const tr = useQuery({ queryKey: ["lab-trend", chosen], enabled: !!chosen, queryFn: () => api<Trend>("GET", `/labs/trends/${chosen}`) })
-  const range = useSharedRange(tr.data)
   const reports = useQuery({ queryKey: ["lab-reports"], queryFn: () => api<{ reports: LabReport[] }>("GET", "/labs/reports") })
   const [period, setPeriod] = React.useState("all")
   const [lab, setLab] = React.useState("")
@@ -71,7 +61,7 @@ function LabTrends() {
         </div>
         <div className={cn("grid min-w-0 gap-4 lg:items-start", chosen && illustrationFor(chosen) && "lg:grid-cols-[minmax(0,1fr)_16rem]")}>
           {tr.isLoading ? <Skeleton className="h-60" /> : shown ? (shown.points.length
-            ? <HistoricalTrendChart trend={shown} range={range} />
+            ? <HistoricalTrendChart trend={shown} />
             : <p role="status" className="text-sm text-muted-foreground">No confirmed result in this period. This does not mean anything was normal.</p>) : <div />}
           {chosen && illustrationFor(chosen) && <MedicalIllustration id={illustrationFor(chosen)!} size="md" />}
         </div>

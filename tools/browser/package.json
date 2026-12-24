@@ -2,5 +2,8 @@
   "name": "preventvital-browser-checks",
   "private": true,
   "description": "Browser checks against a test server (audit package 4). Not part of the application or its image.",
-  "dependencies": { "playwright": "1.63.0" }
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.63.0"
+  }
 }

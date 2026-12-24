@@ -24,6 +24,9 @@ exports/
 # Encrypted laboratory report files
 database/lab_files/
 
+# Data of the research demonstration (tools/demo.py)
+database/demo/
+
 # Knowledge (RAG) vector index: derived data, rebuilt with `preventvital knowledge reindex`
 database/knowledge_index/
 

@@ -26,6 +26,8 @@ import re
 import threading
 from pathlib import Path
 
+from .embeddings import EmbeddingUnavailable
+
 log = logging.getLogger("preventvital.knowledge")
 
 EXAMPLES_PATH = Path(__file__).with_name("emergency_examples.json")
@@ -84,7 +86,8 @@ class SemanticEmergency:
             return 1 / (1 + math.exp(-5 * (margin - MARGIN)))  # 0.5 at the chosen margin; a score, not a probability
         except Exception as exc:  # noqa: BLE001 - this layer may only add safety, never break the request
             self._failed = True
-            log.warning("semantic emergency check unavailable (%s); keyword patterns still apply", type(exc).__name__)
+            why = str(exc) if isinstance(exc, EmbeddingUnavailable) else type(exc).__name__
+            log.warning("semantic emergency check unavailable (%s); keyword patterns still apply", why)
             return None
 
 
@@ -112,6 +115,8 @@ def attach(app, bot, cfg: dict) -> None:
     elif mode == "auto" and cfg["KNOWLEDGE_EMBEDDING_BACKEND"] == "sentence-transformers":
         from .service import get_service
         bot.semantic_emergency = SemanticEmergency(lambda: get_service(app).embedder)
+    elif mode == "auto":
+        log.warning("emergency model not installed (python tools/fetch_emergency_model.py); keyword patterns still apply")
 
 
 def describes_someone_now(text: str) -> bool:

@@ -4,7 +4,7 @@ MediBot is an educational health-information assistant that runs **entirely on y
 
 > MediBot provides general health information and educational assistance. It is not a substitute for professional medical advice, diagnosis, or treatment.
 
-> **Project status.** This repository is being upgraded into the PreventVital preventive-health platform (VITA assistant, lab reports, Vital Score). **Phase 1** added accounts, consent, encryption, audit logging and migrations. **Phase 2 (PR 2)** adds lab report intelligence: upload, local text/OCR extraction, structural validation, user review, correction and confirmation. **Phase 3 (PR 3)** adds a medical RAG engine: a governed source registry with clinical review states, local embeddings, a Chroma vector index, hybrid retrieval, and answers in which every sentence is cited or the system abstains. **Phases 4–7 (PRs 4–7)** add governed frameworks for lab interpretation, the Vital Score, health risk rules and preventive program matching. None of them ships clinical content: no approved rules, scoring methodology, programs or thresholds exist, and no personalised medical advice is given. See `docs/architecture/PHASE0_AUDIT.md`, `PHASE1_FOUNDATION.md`, `PHASE2_LAB_INTELLIGENCE.md` and `PHASE3_MEDICAL_RAG.md`.
+> **Project status (2026-12-24): research prototype with synthetic data. Not for patients.** MediBot is being extended into the PreventVital platform: accounts and consent, lab reports, a source library with cited answers (VITA), and frameworks for lab interpretation, Vital Score, health risks and prevention programs. The work is a stack of open, unreviewed pull requests; nothing has been merged or deployed. **No clinician has reviewed any medical source, rule, score or program**, so production answers no general medical question and shows no score. Up-to-date counts: `docs/ROADMAP_STATUS.md`. What is known to be missing: `docs/quality/KNOWN_LIMITATIONS.md`.
 
 ---
 
@@ -22,11 +22,11 @@ MediBot is an educational health-information assistant that runs **entirely on y
 | **Accounts and security (new)** | Registration with a confirmed e-mail address, sign-in, password change and recovery, a mandatory second factor for staff, Argon2id password hashing, server-side revocable sessions, CSRF protection, rate limits that survive a restart, roles (patient, clinician, administrator), append-only audit log, security headers, HTTPS enforcement in production. See `docs/security/ACCOUNT_SECURITY.md`. |
 | **Lab reports (new, sign-in + consent)** | Upload a PDF or PNG report (≤ 20 MB) at **/labs**. **Photos (JPG, HEIC) are not supported since Phase 10**: OCR on simulated photos lost decimal points, so they are refused (see `docs/clinical/LAB_PHOTO_INVESTIGATION.md`). Text is extracted **on the server** (PyMuPDF text and tables; Tesseract OCR for scans); nothing is sent to external AI services. Results are mapped to a 13-test catalogue, units are recognised and converted with documented factors, and structural problems (missing values or units, unreadable numbers, duplicates, conflicts, low confidence, missing sample date) are flagged. **You** compare with the original, correct, and confirm; only confirmed results are kept as history. The lab's own printed flag is shown as printed; the app never decides whether a value is normal. Files and extracted values are encrypted. |
 | **Knowledge Q&A with sources (new, anonymous OK)** | At **/knowledge**, ask a general health question. The answer is built only from indexed reference documents, **every sentence links to its source** (document, version, section, page), and you can open the cited excerpt. If the sources don't cover the question, you get an "I won't guess" response. Emergency detection and all MediBot safety refusals run first. Only clinician-**approved** sources are used in production. Unreviewed sources (currently all of them) are used only in development, under a DEVELOPMENT ONLY label. Questions are not stored and are never combined with your profile or lab results. |
-| **Lab result explanations and trends (new, PR 4)** | On **/labs**, each confirmed result gets an explanation card: your value and original unit, the range printed by the lab, the lab's own flag, and a deterministic comparison ("above the range printed by the laboratory"). This is **arithmetic, not a diagnosis**: a value inside the range does not mean you are healthy. Borderline and critical-value interpretation run only from **clinician-approved, cited, versioned rules**. **None ship with this software**, so the page says plainly that critical-value screening is unavailable. General education about what a test measures comes from approved sources only, with citations, and never includes your values. Trends list your confirmed values over time; the change shown is arithmetic only, never "improving" or "worsening". No language model is involved. |
+| **Lab result explanations and trends (new, PR 4)** | On **/labs**, each confirmed result gets an explanation card: your value and original unit, the range printed by the lab, the lab's own flag, and a deterministic comparison ("above the range printed by the laboratory"). This is **arithmetic, not a diagnosis**: a value inside the range does not mean you are healthy. Borderline and critical-value interpretation run only from **clinician-approved, cited, versioned rules**. **None ship with this software**, so the page says plainly that critical-value screening is unavailable. General education about what a test measures comes with citations, in production from approved sources only, and never includes your values. Trends list your confirmed values over time; the change shown is arithmetic only, never "improving" or "worsening". No language model is involved. |
 | **Vital Score framework (PR 5)** | At **/vital-score**, a versioned, auditable score framework over your confirmed lab results: domains, parameter contributions, input coverage, history and a plain explanation. **No clinically approved scoring methodology ships**, so the page normally says **"Vital Score unavailable"** and shows no number. A score appears only with a configuration a clinician has approved. A synthetic formula exists for development and demonstrations only, is labelled "DEMONSTRATION ONLY — Synthetic score, not medically validated.", and is refused in production. Missing results are never counted as poor results, and a change in score is never called improvement or deterioration. |
 | **Health risk insights (PR 6)** | At **/risks**, a deterministic, explainable rule engine for eight supported categories (prediabetes risk indicators, dyslipidemia, fatty liver patterns, anemia indicators, vitamin D and B12 deficiency, kidney function changes, thyroid imbalance). Supported categories are names, not diagnoses. **No clinical risk rules ship**, so the page normally says **"Risk insights unavailable"**. A rule runs only after a clinician approves a cited, versioned configuration. Each flag shows the results used, dates, conditions met, missing information, sources, limitations and the rule's own follow-up text. A rule that does not match is never shown as "healthy", and missing data is never treated as normal. Critical lab results are shown before any risk insight. Synthetic rules are labelled "DEMONSTRATION ONLY — Synthetic risk rules, not medically validated." and are refused in production. |
 | **Preventive programs (new, PR 7)** | At **/programs**, a governed catalogue of preventive education programs (diabetes prevention, heart health, nutrition, weight management, vitamin deficiency education; more via configuration). **No clinical programs ship**, so the page normally says **"Preventive programs are not available"**. Once a clinician approves a cited, versioned program, signed-in users with lab consents see a deterministic eligibility state (eligible, not eligible, insufficient information, not applicable, or general education with no claim), the verified results and rule behind it, missing information, sources and limitations. An approved prioritization policy may mark one primary program; otherwise the list is unranked. Users join only by their own choice (never automatically), and can pause, resume, leave, track activities and goal check-ins, and delete their participation. Progress counts completed activities only, never a health improvement. Critical lab results are shown first. Synthetic programs are labelled "DEMONSTRATION ONLY — Synthetic program criteria, not medically validated." and are refused in production. |
-| **VITA AI (Phase 10, sign-in)** | At **/vita**, a new React interface. VITA answers general questions from approved sources, with citations. With your consent and the "Use my records" switch on, it shows and explains **your own records**: lab values exactly as confirmed, dated blood pressure history with simple arithmetic changes, missing profile items, and why an assessment is unavailable. It **never** says whether a value is normal, high or low, never diagnoses or advises on medication, and handles emergencies first (112; Tele-MANAS 14416). No generative model is approved, so answers are extractive. Conversations are saved only with the "Save my VITA conversations" consent: encrypted, kept for 90 days, deletable, and deleted when you withdraw consent. New **/overview** and **/settings** pages; all other pages are unchanged. |
+| **VITA AI (Phase 10, sign-in)** | At **/vita**, a new React interface. VITA answers general questions with citations: in production only from sources a clinician has approved (none so far, so it says that it cannot answer), in development also from unreviewed ones, labelled. With your consent and the "Use my records" switch on, it shows and explains **your own records**: lab values exactly as confirmed, dated blood pressure history with simple arithmetic changes, missing profile items, and why an assessment is unavailable. It **never** says whether a value is normal, high or low, never diagnoses or advises on medication, and handles emergencies first (112; Tele-MANAS 14416). No generative model is approved, so answers are extractive. Conversations are saved only with the "Save my VITA conversations" consent: encrypted, kept for 90 days, deletable, and deleted when you withdraw consent. New **/overview** and **/settings** pages; all other pages are unchanged. |
 | **Extras** | Medical FAQ, first-aid guide, medication lookup, health tips, conversation export (.txt), dark mode, voice input and read-aloud. |
 | **Optional local LLM** | Ollama can rephrase knowledge-base answers. It is off by default and safety-filtered. The app works fully without it. |
 
@@ -40,18 +40,56 @@ MediBot is an educational health-information assistant that runs **entirely on y
 
 ## Quick start
 
-Requires **Python 3.10+**.
+Needs **Python 3.12** (the version of the release image; 3.13 also works), Git and about 1 GB of disk. Scanned reports also need Tesseract. Tested on Linux and, for the demonstration, on Windows in CI; macOS was not tested. **To show it with invented data, on Windows too:** [docs/DEMONSTRATION.md](docs/DEMONSTRATION.md). **Overview of the project:** [docs/HANDOVER.md](docs/HANDOVER.md). **For research with invented data only: never enter real health data.**
+
+<!-- clean install: start -->
+```bash
+git clone -b feature/preventvital-final-corrections https://github.com/09Tanish/MEDI-Assitant.git
+```
+```bash
+cd MEDI-Assitant
+```
+```bash
+python3.12 -m venv .venv
+```
+
+Switch the environment on (Windows PowerShell: `.venv\Scripts\Activate.ps1`):
 
 ```bash
-cd medibot
-python -m venv .venv
-# Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-python setup_offline_data.py      # optional, one-time: NLTK WordNet data for better lemmatisation
+source .venv/bin/activate
+```
+
+Install exactly the tested versions. Every file is checked against its SHA-256 value. `requirements.txt` only names the direct dependencies; do not install from it.
+
+```bash
+pip install --require-hashes -r requirements.lock
+```
+
+Download the emergency model (90 MB). The command accepts only the two files with the recorded SHA-256 values (`preventvital/knowledge/emergency_model.json`):
+
+```bash
+python tools/fetch_emergency_model.py
+```
+
+Check that the files are right and that the model really runs:
+
+```bash
+python tools/fetch_emergency_model.py --check
+```
+```bash
+python -m preventvital.knowledge.emergency_model
+```
+<!-- clean install: end -->
+
+Start:
+
+```bash
 python app.py
 ```
 
-Open **http://127.0.0.1:5000**.
+Open **http://127.0.0.1:5000** (MediBot) or **http://127.0.0.1:5000/overview** (PreventVital). `python setup_offline_data.py` is optional: NLTK WordNet data for better lemmatisation.
+
+**If the emergency model is missing or cannot run**, only known emergency phrases are recognised. In development the terminal and every page then show "Emergency recognition is reduced on this server". In production the container refuses to start, and a server started another way reports "not ready". `tools/check_clean_install.py` runs the steps above in a new environment and checks all of this; CI does it for every change.
 
 `python app.py` chooses development mode by itself, on this computer only. Every other way to start, including the `flask` commands below, needs `PREVENTVITAL_ENV` (for example `export PREVENTVITAL_ENV=development`); without it the application refuses to start.
 
@@ -108,8 +146,9 @@ PYTHONPATH=. python tools/evaluate_ncd.py --sets development        # measured e
 PYTHONPATH=. python tools/build_knowledge_docs.py                   # regenerate register / licensing / coverage docs
 ```
 
-The repository ships 316 acquired documents (MedlinePlus federal text, CDC, NCI, CC BY PubMed Central articles, and
-original summaries of WHO fact sheets) from 356 investigated sources. All are **pending clinical review**; production
+The repository ships 1,086 acquired documents (MedlinePlus federal text, CDC, NCI, NHLBI, NIDDK, CC BY PubMed Central articles,
+and original summaries of WHO fact sheets) from 1,127 investigated sources (`knowledge corpus-status`; Phase 8 started with 316
+of 356). All are **pending clinical review**; production
 answers use none of them until a clinician approves each version. Cardiac arrest questions get a fixed, source-traced
 adult pathway (call 112, CPR, AED) before any retrieval. `/knowledge` adds topic navigation and diagrams;
 `/knowledge/admin` is the admin/clinician dashboard. See `docs/architecture/PHASE8_NCD_CARDIAC_KNOWLEDGE.md`,
@@ -380,9 +419,11 @@ MediBot detects spaCy automatically. Without it, MediBot uses NLTK's WordNet lem
 
 ### Deploy a live link on Render
 
+**Not released for this:** no clinician has approved the content, and the project may not be offered to patients. This section describes the technique only.
+
 1. Push the `medibot` folder to a GitHub repository (the included `.gitignore` keeps the database and secret key out).
 2. In Render, choose **New → Blueprint**, select the repository, and Render reads `render.yaml`.
-   (Or **New → Web Service** with build command `pip install -r requirements.txt && python setup_offline_data.py`
+   (Or **New → Web Service** with build command `pip install --require-hashes -r requirements.lock && python tools/fetch_emergency_model.py && python setup_offline_data.py`
    and start command `gunicorn "app:create_app()" --workers 1 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT`.)
 3. You get a URL like `https://medibot-xxxx.onrender.com`.
 

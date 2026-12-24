@@ -16,6 +16,12 @@ import { cn } from "@/lib/utils"
 interface Msg { key: string; role: "user" | "assistant"; text?: string; response?: VitaResponse; error?: string
   pending?: boolean; question?: string }
 
+// PO-07: says what this server really uses. Unreviewed sources are possible in development only.
+const sourcesText = (s?: VitaStatus["sources"]) => s?.unreviewed_allowed
+  ? "Development: answers may quote sources that no clinician has reviewed; these are labelled."
+  : s?.approved === 0 ? "No source has been clinically reviewed yet, so general questions are not answered."
+    : "Answers quote only sources that a clinician has approved."
+
 let seq = 0
 // Phase 12 contextual actions link here as /vita?ask=<question>. The text is only placed in the composer.
 const askParam = () => {
@@ -54,7 +60,8 @@ function Welcome({ status, onPick }: { status?: VitaStatus; onPick: (t: string) 
         aria-hidden="true"><Sparkles className="size-7" /></span>
       <h1 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">Ask <span className="text-brand-gradient">VITA</span></h1>
       <p className="mt-2 max-w-lg text-sm text-muted-foreground">
-        General health information quoted from reviewed sources, with citations, and explanations of your own records
+        General health information quoted from {status?.sources?.unreviewed_allowed ? "stored sources that are not yet clinically reviewed"
+          : "clinically reviewed sources"}, with citations, and explanations of your own records
         exactly as you recorded them. VITA does not diagnose, prescribe or decide whether a result is normal.</p>
       {status && !status.personal.available && (
         <p className="mt-3 flex items-start gap-2 rounded-lg bg-muted px-3 py-2 text-left text-xs text-muted-foreground">
@@ -93,14 +100,23 @@ export function VitaPage({ user }: { user: User }) {
   const [historyDrawer, setHistoryDrawer] = React.useState(false)
   const [ctxDrawer, setCtxDrawer] = React.useState(false)
   const [announce, setAnnounce] = React.useState("")
-  const endRef = React.useRef<HTMLDivElement>(null)
+  const lastRef = React.useRef<HTMLDivElement>(null)
 
   // Scroll the page itself to the newest message. Not scrollIntoView: while a drawer's scroll lock is active, mobile
   // browsers satisfy scrollIntoView by panning the visual viewport, which pushes the sticky header off-screen.
   // Runs again once the history drawer has closed and the lock is released.
   React.useEffect(() => {
-    if (historyDrawer) return
-    const id = window.setTimeout(() => window.scrollTo({ top: document.documentElement.scrollHeight }), 50)
+    if (historyDrawer || !messages.length) return      // an empty chat opens at its top
+    const last = messages[messages.length - 1]
+    // PO-03: emergency guidance is shown from its start, so "Call 112" is visible however long the text below it is.
+    const urgent = !!(last?.response?.emergency || last?.response?.emergency_banner)
+    const id = window.setTimeout(() => {
+      const start = urgent ? lastRef.current : null
+      if (!start) { window.scrollTo({ top: document.documentElement.scrollHeight }); return }
+      const header = document.querySelector("header")?.getBoundingClientRect().height ?? 0
+      window.scrollTo({ top: Math.max(0, start.getBoundingClientRect().top + window.scrollY - header - 12) })
+      if (last?.response?.emergency) start.querySelector<HTMLElement>("[data-testid=emergency-panel]")?.focus({ preventScroll: true })
+    }, 50)
     return () => window.clearTimeout(id)
   }, [messages, historyDrawer])
 
@@ -205,7 +221,7 @@ export function VitaPage({ user }: { user: User }) {
           </p>
           <div className="flex-1 px-3 py-4 sm:px-6">
             <div className="mx-auto flex max-w-3xl flex-col gap-6">
-              {messages.length === 0 ? <Welcome status={status.data} onPick={ask} /> : messages.map((m) => {
+              {messages.length === 0 ? <Welcome status={status.data} onPick={ask} /> : messages.map((m, i) => {
                 if (m.role === "user") return <UserBubble key={m.key} text={m.text ?? ""} />
                 if (m.pending) return <Thinking key={m.key} />
                 if (m.error) return (
@@ -217,19 +233,18 @@ export function VitaPage({ user }: { user: User }) {
                       Retry</Button>
                   </div>
                 )
-                return m.response ? <AssistantMessage key={m.key} r={m.response} idPrefix={m.key}
-                  onRetry={m.question ? () => retry(m.question) : undefined} /> : null
+                return m.response ? <div key={m.key} ref={i === messages.length - 1 ? lastRef : undefined}><AssistantMessage
+                  r={m.response} idPrefix={m.key} onRetry={m.question ? () => retry(m.question) : undefined} /></div> : null
               })}
-              <div ref={endRef} />
             </div>
           </div>
-          <div className="sticky bottom-16 border-t bg-background/95 px-3 pt-3 pb-3 backdrop-blur lg:bottom-0 sm:px-6">
+          <div className="sticky bottom-14 border-t bg-background/95 px-3 pt-3 pb-3 backdrop-blur lg:bottom-0 sm:px-6">
             <div className="mx-auto max-w-3xl">
               <Composer onSend={ask} busy={busy} personal={personal} setPersonal={setPersonal}
                 personalAvailable={personalAvailable} offReason={status.data?.personal.reason} initialText={askParam()} />
               <p className="mt-2 text-center text-[11px] text-muted-foreground">
                 {status.data?.generation.mode === "extractive"
-                  ? "Answers quote approved sources; no generative model writes medical text. "
+                  ? `${sourcesText(status.data.sources)} No generative model writes medical text. `
                   : ""}{memory ? "This conversation is saved (encrypted)." : "Not saved: conversation memory is off."}
               </p>
             </div>

@@ -350,7 +350,7 @@
   },
   {
    "id": "W08",
-   "title": "ChromaDB and orjson dependency advisories",
+   "title": "Dependency advisories without a fixed release (first ChromaDB and orjson, now Pillow)",
    "original_finding": "pip-audit reports four ChromaDB and four orjson advisories with no fixed release (ChromaDB 1.5.9 and orjson 3.13.0 are the latest). Exposure is reduced by the embedded-only configuration, not resolved.",
    "source_evidence": [
     "docs/security/DEPENDENCY_ADVISORIES.md",
@@ -368,21 +368,21 @@
     "Engineering lead (developer)"
    ],
    "dependencies": [
-    "Upstream fixed releases or an alternative vector store"
+    "An upstream fixed release of Pillow (until audit package 6: of ChromaDB and orjson, or an alternative vector store)"
    ],
-   "required_implementation": "Re-run pip-audit at each phase; before any external exposure, investigate immediately and decide whether any advisory is an unacceptable risk; if so, block exposure until mitigated. Keep the Chroma server mode refused in production.",
+   "required_implementation": "Re-run pip-audit at each phase; before any external exposure, investigate immediately and decide whether any advisory is an unacceptable risk; if so, block exposure until mitigated. Until audit package 6 also: keep the Chroma server mode refused in production; since then ChromaDB is not installed and its settings are refused.",
    "acceptance_criteria": [
     "Each advisory fixed by upgrade, or accepted in writing by an independent security reviewer with a documented exposure analysis",
     "Pre-exposure investigation recorded before any deployment"
    ],
-   "verification_method": "pip-audit output; tests/foundation/test_phase10_hardening.py::test_chroma_server_mode_is_refused_in_production; security reviewer record.",
+   "verification_method": "pip-audit of requirements.lock in CI (tools/check_advisories.py); tests/foundation/test_phase10_hardening.py::test_chroma_server_mode_is_refused_in_production; security reviewer record.",
    "residual_risk": "Pillow opens uploaded pictures and has one advisory without a fix; the vulnerable function is not used.",
    "related_hazards": [
     "HAZ-048",
     "HAZ-012"
    ],
    "status": "in_progress",
-   "status_note": "Assigned in V3.1. Interim control in place: Chroma server mode refused in production, embedded client only. Not deployed, so no external exposure yet. Phase 21 (2026-12-18): no new advisories from added packages (opencv-python-headless, numpy; optional rapidocr/onnxruntime) by pip-audit; PyMuPDF AGPL-3.0 obligation restated in docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md [LEGAL]. Status unchanged. Phase 24 (2026-12-23): re-audited. ChromaDB and orjson still have no fixed release; Pillow CVE-2026-137940 is new and also unfixed. None is reachable by the developer's analysis. CI now fails on an unreviewed, fixed or expired advisory. Not closed: no independent security reviewer has accepted them. Audit package 6 (2026-12-24): ChromaDB and orjson were removed, so their eight advisories no longer apply. Pillow CVE-2026-137940 remains without a fixed release. Not closed: no independent security reviewer has accepted it.",
+   "status_note": "Assigned in V3.1. Interim control in place: Chroma server mode refused in production, embedded client only. Not deployed, so no external exposure yet. Phase 21 (2026-12-18): no new advisories from added packages (opencv-python-headless, numpy; optional rapidocr/onnxruntime) by pip-audit; PyMuPDF AGPL-3.0 obligation restated in docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md [LEGAL]. Status unchanged. Phase 24 (2026-12-23): re-audited. ChromaDB and orjson still have no fixed release; Pillow CVE-2026-137940 is new and also unfixed. None is reachable by the developer's analysis. CI now fails on an unreviewed, fixed or expired advisory. Not closed: no independent security reviewer has accepted them. Audit package 6 (2026-12-24): ChromaDB and orjson were removed, so their eight advisories no longer apply. Pillow CVE-2026-137940 remains without a fixed release. Not closed: no independent security reviewer has accepted it. Final corrections (2026-12-24): title and dependencies now name what is installed; the original finding is unchanged. Status unchanged.",
    "closure_evidence": [],
    "phase24_evidence": [
     "docs/security/DEPENDENCY_ADVISORIES.md",
@@ -513,7 +513,7 @@
   },
   {
    "id": "W12",
-   "title": "All 17 pull requests remain unmerged",
+   "title": "The stacked pull requests remain unmerged",
    "original_finding": "PRs #1 to #17 are stacked, unreviewed and unmerged; main is at the original MediBot baseline.",
    "source_evidence": [
     "docs/architecture/MASTER_PROJECT_ROADMAP.md",
@@ -550,7 +550,7 @@
     "HAZ-049"
    ],
    "status": "in_progress",
-   "status_note": "Integration plan authorized with conditions by the repository owner on 2026-12-18 (docs/quality/INTEGRATION_PLAN.md §9). No merge authorized or performed; stages A-G need separate authorization; branch protection before stage A and the PR #12 CI condition before stage E. Not closable until merges complete and Phase 25 verification passes. Phase 25 (2026-12-23): the integration plan covers all pull requests (section 11); a trial merge of 25 in a scratch clone had no conflict. No merge authorized or performed.",
+   "status_note": "Integration plan authorized with conditions by the repository owner on 2026-12-18 (docs/quality/INTEGRATION_PLAN.md §9). No merge authorized or performed; stages A-G need separate authorization; branch protection before stage A and the PR #12 CI condition before stage E. Not closable until merges complete and Phase 25 verification passes. Phase 25 (2026-12-23): the integration plan covers all pull requests (section 11); a trial merge of 25 in a scratch clone had no conflict. No merge authorized or performed. Final corrections (2026-12-24): the title said 17, the number when this weakness was recorded; the original finding is unchanged. 35 pull requests (#1 to #35) are now open, unreviewed and unmerged. No merge authorized or performed.",
    "closure_evidence": [],
    "phase25_evidence": [
     "docs/architecture/PHASE25_FINAL_INTEGRATION.md"

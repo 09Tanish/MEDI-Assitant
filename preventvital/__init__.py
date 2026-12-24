@@ -89,11 +89,14 @@ def _register_pages(app: Flask) -> None:
         from flask import make_response
 
         from .core.security import CSP
+        from .ops import DEMO_NOTICE, EMERGENCY_REDUCED, emergency_layer_works
         nonce = secrets.token_urlsafe(18)
         resp = make_response(render_template("spa.html", page=page, title=title, assets=spa_assets(app),
                                              favicon=brand_favicon(app), style_nonce=nonce,
                                              photo_uploads=_photos(),
-                                             illustration_policy=policy, ui_languages=_ui_languages()))
+                                             illustration_policy=policy, ui_languages=_ui_languages(),
+                                             emergency_notice="" if emergency_layer_works(app) else EMERGENCY_REDUCED,
+                                             demo_notice=DEMO_NOTICE if app.extensions["preventvital"].cfg["DEMO"] else ""))
         # The only CSP difference from every other page: a per-response nonce for the scroll-lock <style> element
         # that the interface's dialogs and menus insert. Scripts stay 'self' only; no 'unsafe-inline' anywhere.
         resp.headers["Content-Security-Policy"] = CSP.replace("style-src 'self'", f"style-src 'self' 'nonce-{nonce}'")

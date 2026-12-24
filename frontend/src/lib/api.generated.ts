@@ -3746,6 +3746,14 @@ export interface Answers {
             candidate: number
             confirmed: number
           }
+          pending_review?: {
+            candidate: number
+            confirmed: number
+          }
+          technical_failure?: {
+            candidate: number
+            confirmed: number
+          }
         }
         since: string
         synthetic: Record<string, never>
@@ -7053,6 +7061,14 @@ export interface Answers {
       observation_id: string
       plot_value: null | string
       plotted: boolean
+      range_comparison: string
+      range_in_other_unit: boolean
+      range_used: {
+        high: null | string
+        high_inclusive: boolean
+        low: null | string
+        low_inclusive: boolean
+      }
       report_id: string
       reported_range: string
       sample_date: string
@@ -8778,6 +8794,14 @@ export interface Answers {
       observation_id: string
       plot_value: null | string
       plotted: boolean
+      range_comparison: string
+      range_in_other_unit: boolean
+      range_used: {
+        high: null | string
+        high_inclusive: boolean
+        low: null | string
+        low_inclusive: boolean
+      }
       report_id: string
       reported_range: string
       sample_date: string
@@ -9505,6 +9529,14 @@ export interface Answers {
         observation_id: string
         plot_value: null | string
         plotted: boolean
+        range_comparison: string
+        range_in_other_unit: boolean
+        range_used: {
+          high: null | string
+          high_inclusive: boolean
+          low: null | string
+          low_inclusive: boolean
+        }
         report_id: string
         reported_range: string
         sample_date: string
@@ -10783,6 +10815,14 @@ export interface Answers {
       observation_id: string
       plot_value: null | string
       plotted: boolean
+      range_comparison: string
+      range_in_other_unit: boolean
+      range_used: {
+        high: string
+        high_inclusive: boolean
+        low: null | string
+        low_inclusive: boolean
+      }
       report_id: string
       reported_range: string
       sample_date: string
@@ -12341,6 +12381,10 @@ export interface Answers {
       available: boolean
       message: null | string
       reason: null | string
+    }
+    sources: {
+      approved: number
+      unreviewed_allowed: boolean
     }
     suggestions: Array<{
       personal: boolean

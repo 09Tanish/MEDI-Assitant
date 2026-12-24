@@ -203,3 +203,21 @@ Proposed further stages, each with its own authorization and the section 5 check
 Before stage A the owner needs to protect `main`. **Security fixes sit at the top of the stack**, so do not deploy an earlier stage:
 the missed overdose wording, for example, is only fixed from #26 on. After the last stage, run the Phase 25 checks again on `main`
 (W12) and look for the first scheduled run of the weekly source check (W06).
+
+## 12. Update after the audit packages (2026-12-24)
+
+**No merge was performed or authorized by this update.** Sections 2 to 11 keep the state of their dates. `main` is still `497ef26` without
+protection. 35 pull requests are open in one line; the ones below were added after section 11. They need the owner's authorization in the same way.
+
+| Pull request | Content | Head |
+|---|---|---|
+| #28 | Audit package 1 | `b3b25e6` |
+| #29 | Audit package 2 | `403e2d3` |
+| #30 | Audit package 3 | `3067373` |
+| #31 | Audit package 4 | `a9590ea` |
+| #32 | Audit package 5 | `2162615` |
+| #33 | Audit package 6 | `32e27d3` |
+| #34 | Audit package 7 | `0dbb09f` |
+| #35 | Final corrections | see the pull request |
+
+Proposed stage L: #28 to #35 after stage K. Do not deploy an earlier stage: emergency, account and chart fixes sit at the top of the stack.

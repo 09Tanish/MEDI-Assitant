@@ -6,11 +6,11 @@
   "preventvital/knowledge/safety.py": "88a1910407c53610a3d3ce20d18882bf8860655e200efed873cea142facd52fe",
   "preventvital/knowledge/emergency.py": "a508f6a3a5f7ea9b6d57c5f1851267731820121b0ef16e00b6712b5b7ff14d31",
   "preventvital/knowledge/regional_cues.py": "a5a2f35bf734c019907f3fb53ce1cde65f80c4be8222c6208f8ead25e83da376",
-  "preventvital/knowledge/emergency_semantic.py": "369bc819d31a30cc39f1ace9d5eeb2ed5864a2f81851346a1f650594c1526a85",
+  "preventvital/knowledge/emergency_semantic.py": "b9bf98b780ecc4c842e233f5b8358d1f12cbf87d842ab886f7918c295220771c",
   "preventvital/knowledge/emergency_examples.json": "2756d3c5400ad4619f71d4dc9c461171b988e155674ba83d416cf2deb538f500",
-  "preventvital/knowledge/emergency_model.py": "b1fb4519aa5550d5746be2b12692b9637b84be7eef634eb7be4988894211fbac",
+  "preventvital/knowledge/emergency_model.py": "8e0b4819278bee6be7d74010a23f9739d9022f3b817fcaeae93f8b153f5d7bed",
   "preventvital/knowledge/emergency_model.json": "726e4e46ecfad9a057d0161cb8eb77808e1ecaff8b760e849a26702fa9e41eec",
-  "deploy/entrypoint.sh": "5570f11fbd5ebfab8305f7512f597ab166d9144d7fa1df65e5aa4a9b91308660",
+  "deploy/entrypoint.sh": "e7b931fe943a2dd36315174210b1db1a3544a40898f043eb7d632771a15612ad",
   "evaluation/emergency_safety/holdout_v1.manifest.json": "69f247538c6c47facacf0248fe1372cae37b5eafe13fdb19cdf6ad9af5f094e5",
   "evaluation/emergency_safety/holdout_v2.manifest.json": "88564c5188cca7f7c1660634352ed0ded4d136477ad4f95be08a94bf9f5146f4",
   "evaluation/emergency_safety/holdout_v3.manifest.json": "60eef7a65a84da52161a7eb0f6a82c1a3ea0c8a00aae129f7ac3f610dece1806",
@@ -21,12 +21,12 @@
   "preventvital/knowledge/cardiac_arrest.py": "b4897554b493060e2d5f7c89c0055aafcc4f6948a63249ce107283110cdea259",
   "preventvital/knowledge/retrieval.py": "4c2f506a2357bbc3af3fb26a2ed267c2b7c3a9d9c97d642d635099bc560a8139",
   "preventvital/knowledge/embeddings.py": "b670105ea1990079a64a8d5e5950269b5e00c7edc13c08ed9b2dd359ee03aa11",
-  "preventvital/config.py": "0db79bfb7c238b7c34ba2388b1d65c5d50d4bb553ff975b016ba76053a2a3368",
+  "preventvital/config.py": "5d106759570b87b7d6741e5c0c332c3ff174ee1f45e663b8815ad2b551a3222a",
   "preventvital/labs/parser.py": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078",
   "preventvital/labs/normalize.py": "80a0b4cc37da5c31557574571c79ecf59694379f5a18b3a6f8265c1cbf7fb1b9",
   "preventvital/labs/catalogue.py": "356eb1a7325cafd3c05bb24795ec03d972ea8fda644cd50f804df6ed5650b1a5",
   "preventvital/labs/service.py": "df7f2e6064e3ac685499e7afd37621350e16d6db55942ae493fe41dceacdb140",
-  "preventvital/interpretation/service.py": "c85c7fdfb78f496dcc53c13869ca310e5aad2166cb7bd6489f74312cc786a35f",
+  "preventvital/interpretation/service.py": "d6a7e738d458403a81d500c7256cdc65caf59d4ed5e3a7948735698d8637ca1c",
   "tools/illustrations.py": "5be28c7b0eb9de7b5132cd0cf36209797e43eedf2f0b135cd4051c9b7d5067bc",
   "preventvital/clinical/governance.py": "e520bee02384934a811f4c18fa1c2f987ae2523b6c54b5cafbf19ba20cb4ba93",
   "preventvital/clinical/service.py": "a44902be8cd1dfd5b69256d0b1b488654f59c8468e71cb7d3288dff8ad898951",
@@ -47,11 +47,11 @@
   "preventvital/vita/conversations.py": "831690e93a89699029c5ebbb680d2eeb5a303c74fb2db50d6712ffba60d9a96b",
   "preventvital/labs/files.py": "6278c9021bdb1cfa912f13896057095b450e9f19de0c4e3e2cb72fe1e7251d7f",
   "preventvital/labs/textract.py": "5232378d41b5526f8c9552b524e4717f8e5adce1a6a344d3e6942b1d86b31b4c",
-  "preventvital/ops.py": "e636ecb6531dd5d9fc38947220b63233f0ccba5071d29bada3e6e7cd239b3935",
+  "preventvital/ops.py": "0f796f1ad7bc5722a8908e9ed950b34e2461446ec5c69e97c5a6c5ec5db489c7",
   "tools/backup.py": "f8144857185d2b11e061f3e758202f82de840b0b156afa9a2c2ecf01175488e1",
-  "preventvital/__init__.py": "79fd94acada5b72edc639e73c370b850f2fb428a2c171d8edd29bd5b9b63c213",
+  "preventvital/__init__.py": "1f0a06e9054323166d39a6bdce56deb7c96f2a0d7335ee492ff01f4783eccde7",
   "governance/vita_generation.json": "ef19efbe112540663bc606b2fa8e1e2a7ee69860042baf53204f338c4344abb9",
-  "frontend/src/components/vita/EmergencyPanel.tsx": "9f82123817b35caef5c7b5973da50be64b14109b4544165e44437ea5285116b3",
+  "frontend/src/components/vita/EmergencyPanel.tsx": "25736fe0562ccf6c42d8ee8144923678350bd77a12dbb2477e0bae2603aebdc9",
   "preventvital/vita/tools.py": "bf2530c462d2f0e6bd00e4d5d69c8c15e0b71dd42ca9272c2094b1c88e429d88",
   "preventvital/vita/verify.py": "6de83af539153ffd00111449547590ecc57c8f503e9a9da78b546fba2ae2569a",
   "preventvital/vita/orchestrator.py": "ea6d730511b5ce995829a45eec4e8efc9dcb5b772a80c411da39c6bc8a62a1d8",
@@ -63,7 +63,7 @@
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
   "governance/hazards.json": "321d19c7ec0f35e3c5f79a2f2ca61c302a125452b13a4ed5adbaf450277ec16d",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "a3046eaf42af76f4037f36b995da987cd43d825935531bdb3dfdcc458fb5dc6c",
+  "governance/requirements.json": "2e459114e3a417feed19bcda8baededb66167cd46ce779c168d0f7254064cb44",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "1b7827c0194e4bc07a8929ca3bb66b86b057f359ace980615e5fb3e380a1c325",
@@ -74,7 +74,7 @@
   "preventvital/knowledge/integrity.py": "34a9897a1428af4c0bfb7c7997a14c9e6024a5ba100ab6082ae23c863df0dd50",
   "preventvital/knowledge/terminology_service.py": "2631b41f7806c95e3411ecf1edeb41df947c35b14aefb33993db97264f20d8ab",
   "preventvital/knowledge/retraction_monitor.py": "aab1eb4403bba263bb3de98c90c68367e2139b44ec889d77e6fcb2d77ccc1e1e",
-  "governance/weaknesses.json": "ebd8398a7104a519a14f7159a33e2fb5817a14392c6ee8e10132f3787c9e0bdd"
+  "governance/weaknesses.json": "3dc55a721252d51ab3d5b45177a0d90fbec6beceb6bb433a4843dbe6bd8d7ad0"
  },
  "records": [
   {
@@ -1925,6 +1925,109 @@
     "governance/requirements.json": {
      "previous": "c63e3941af142201f0f9bf5464dc2154aac4080eab6df6d1fa843d7927fb7b45",
      "new": "a3046eaf42af76f4037f36b995da987cd43d825935531bdb3dfdcc458fb5dc6c"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-040",
+   "date": "2026-12-24",
+   "summary": "Final corrections PO-01 to PO-05 and PO-07: range bands, installation, visible warning for a missing emergency model, emergency panel, records",
+   "rationale": "Corrects six defects of the final post-optimization evaluation. No emergency rule, threshold, model, medical source or release gate was changed; the panel and the scrolling changed, not the decision when it appears. The start script of the container now runs the emergency model once and refuses to start if it cannot run.",
+   "regression_evidence": [
+    "docs/audit/FINAL_CORRECTIONS.md: verification matrix and regression"
+   ],
+   "hazards": [
+    "HAZ-001",
+    "HAZ-028",
+    "HAZ-050",
+    "HAZ-070"
+   ],
+   "artifacts": {
+    "preventvital/knowledge/emergency_semantic.py": {
+     "previous": "369bc819d31a30cc39f1ace9d5eeb2ed5864a2f81851346a1f650594c1526a85",
+     "new": "b9bf98b780ecc4c842e233f5b8358d1f12cbf87d842ab886f7918c295220771c"
+    },
+    "preventvital/knowledge/emergency_model.py": {
+     "previous": "b1fb4519aa5550d5746be2b12692b9637b84be7eef634eb7be4988894211fbac",
+     "new": "8e0b4819278bee6be7d74010a23f9739d9022f3b817fcaeae93f8b153f5d7bed"
+    },
+    "deploy/entrypoint.sh": {
+     "previous": "5570f11fbd5ebfab8305f7512f597ab166d9144d7fa1df65e5aa4a9b91308660",
+     "new": "e7b931fe943a2dd36315174210b1db1a3544a40898f043eb7d632771a15612ad"
+    },
+    "preventvital/interpretation/service.py": {
+     "previous": "c85c7fdfb78f496dcc53c13869ca310e5aad2166cb7bd6489f74312cc786a35f",
+     "new": "d6a7e738d458403a81d500c7256cdc65caf59d4ed5e3a7948735698d8637ca1c"
+    },
+    "preventvital/ops.py": {
+     "previous": "e636ecb6531dd5d9fc38947220b63233f0ccba5071d29bada3e6e7cd239b3935",
+     "new": "89a3331fd3a8da7684d01c6253e675cce69c8190dfe25d25d1cfaab2491bce24"
+    },
+    "preventvital/__init__.py": {
+     "previous": "79fd94acada5b72edc639e73c370b850f2fb428a2c171d8edd29bd5b9b63c213",
+     "new": "e42adbd4c7e4f03858f0fd9c770130dd290527c2fea127e05edd13d79cb42291"
+    },
+    "frontend/src/components/vita/EmergencyPanel.tsx": {
+     "previous": "9f82123817b35caef5c7b5973da50be64b14109b4544165e44437ea5285116b3",
+     "new": "25736fe0562ccf6c42d8ee8144923678350bd77a12dbb2477e0bae2603aebdc9"
+    },
+    "governance/requirements.json": {
+     "previous": "a3046eaf42af76f4037f36b995da987cd43d825935531bdb3dfdcc458fb5dc6c",
+     "new": "2e459114e3a417feed19bcda8baededb66167cd46ce779c168d0f7254064cb44"
+    },
+    "governance/weaknesses.json": {
+     "previous": "ebd8398a7104a519a14f7159a33e2fb5817a14392c6ee8e10132f3787c9e0bdd",
+     "new": "3dc55a721252d51ab3d5b45177a0d90fbec6beceb6bb433a4843dbe6bd8d7ad0"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-041",
+   "date": "2026-12-24",
+   "summary": "Research demonstration baseline: label of invented data, PREVENTVITAL_DEMO refused in production; start on Windows; no clinical rule changed",
+   "rationale": "Owner authorization 2026-12-24 (governance/research_demo_baseline.json)",
+   "regression_evidence": [
+    "tests/demo/test_demo.py",
+    "tools/browser/demo_check.js 350 of 350",
+    "full suite"
+   ],
+   "hazards": [],
+   "artifacts": {
+    "preventvital/config.py": {
+     "previous": "0db79bfb7c238b7c34ba2388b1d65c5d50d4bb553ff975b016ba76053a2a3368",
+     "new": "22a2b5a45572a78371f5eaa79a0bb5e217a4a778603c60a6b4e8aa24e20fa5a5"
+    },
+    "preventvital/ops.py": {
+     "previous": "89a3331fd3a8da7684d01c6253e675cce69c8190dfe25d25d1cfaab2491bce24",
+     "new": "0f796f1ad7bc5722a8908e9ed950b34e2461446ec5c69e97c5a6c5ec5db489c7"
+    },
+    "preventvital/__init__.py": {
+     "previous": "e42adbd4c7e4f03858f0fd9c770130dd290527c2fea127e05edd13d79cb42291",
+     "new": "1f0a06e9054323166d39a6bdce56deb7c96f2a0d7335ee492ff01f4783eccde7"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-042",
+   "date": "2026-12-24",
+   "summary": "Same check, also for a configuration built without the demonstration setting",
+   "rationale": "Regression found by the full suite",
+   "regression_evidence": [
+    "tests/demo",
+    "tests/foundation",
+    "tests/vita/test_orchestrator.py"
+   ],
+   "hazards": [],
+   "artifacts": {
+    "preventvital/config.py": {
+     "previous": "22a2b5a45572a78371f5eaa79a0bb5e217a4a778603c60a6b4e8aa24e20fa5a5",
+     "new": "5d106759570b87b7d6741e5c0c332c3ff174ee1f45e663b8815ad2b551a3222a"
     }
    },
    "approval_status": "pending_review",

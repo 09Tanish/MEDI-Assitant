@@ -25,6 +25,9 @@ Prepared 2026-12-23 (Phase 25) for an independent auditor. It says where the evi
 
 ## Technical debt
 
+(State when the audit began, 2026-12-23. Since then: ChromaDB and orjson removed, rate limits shared, style checks in CI, image 1.19 GB, 35 pull
+requests. Current state: `docs/ROADMAP_STATUS.md` and `docs/audit/FINAL_POST_OPTIMIZATION_EVALUATION.md`.)
+
 * 27 stacked pull requests wait for review. Nothing has been merged.
 * One interface since audit package 6: the React app, and the original MediBot page.
 * Rate limits live in one process, so only one web instance is possible.

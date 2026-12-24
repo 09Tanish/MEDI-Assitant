@@ -43,6 +43,7 @@
 
   // ------------------------------------------------------------ rendering
   function scrollToBottom() { chatWindow.scrollTop = chatWindow.scrollHeight; }
+  function scrollToStart(n) { chatWindow.scrollTop += n.getBoundingClientRect().top - chatWindow.getBoundingClientRect().top - 12; }
 
   function addUserMessage(text) {
     welcomeEl.classList.add("d-none");
@@ -130,14 +131,14 @@
     const av = el("div", "avatar"); av.append(el("i", isEmergency ? "bi bi-exclamation-triangle-fill" : "bi bi-heart-pulse"));
     const bubble = el("div", "bubble");
     if (resp.title) bubble.append(el("h3", null, resp.title));
-    (resp.blocks || []).forEach((b) => bubble.append(renderBlock(b)));
-    if (isEmergency && resp.emergency) {
+    if (isEmergency && resp.emergency) {   // PO-03: directly under the title, before the guidance text
       const call = el("a", "call-btn", `Call ${resp.emergency.number}`);
       call.href = `tel:${resp.emergency.number}`;
       call.prepend(el("i", "bi bi-telephone-fill me-2"));
       bubble.append(call);
       showEmergencyBanner(resp.title);
     }
+    (resp.blocks || []).forEach((b) => bubble.append(renderBlock(b)));
     const actions = el("div", "msg-actions");
     const speakBtn = el("button", null);
     speakBtn.type = "button"; speakBtn.title = "Read aloud"; speakBtn.append(el("i", "bi bi-volume-up"));
@@ -151,7 +152,7 @@
     bubble.append(actions);
     wrap.append(av, bubble);
     messagesEl.append(wrap);
-    scrollToBottom();
+    if (isEmergency) scrollToStart(wrap); else scrollToBottom();
     if (speak) speakText(resp.text);
   }
 
