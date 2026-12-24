@@ -127,7 +127,7 @@
     }
     show("safety", false); show("answer", true);
     const sentences = (data.answer && data.answer.sentences) || [];
-    const p = el("p", { class: "mb-0" });
+    const p = el("p", { class: "mb-0 quoted" });
     sentences.forEach((s, i) => {
       if (i) p.appendChild(document.createTextNode(" "));
       p.appendChild(document.createTextNode(s.text));

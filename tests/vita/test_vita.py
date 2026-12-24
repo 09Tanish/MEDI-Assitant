@@ -31,7 +31,7 @@ def test_status_reports_consents_without_preselection(api):
     assert st["generation"]["mode"] == "extractive"
     assert "Qwen/Qwen2.5-1.5B-Instruct" in st["generation"]["evaluated_not_approved"]
     assert st["emergency"]["call"] == "112" and st["emergency"]["mental_health"]["number"] == "14416"
-    assert [x["text"] for x in st["suggestions"]][0] == "Explain my latest lab report"
+    assert st["suggestions"] and not any(x["personal"] for x in st["suggestions"])   # no consent given yet (AUD-05-005)
 
 
 # ----------------------------------------------------------------------------------------------- routing
@@ -116,6 +116,15 @@ def test_personal_answer_needs_personalisation_consent(app, api):
     r = ask(api, "Show my recorded blood pressure history").get_json()
     assert r["status"] == "personal_unavailable" and r["personal_refusal"] == "personalized_ai_consent_missing"
     assert "126" not in str(r)
+
+
+@pytest.mark.parametrize("personal", [False, True])
+def test_suggested_questions_are_never_turned_down(app, api, personal):
+    person(api, personal=personal)
+    offered = api.get(f"{V}/status").get_json()["suggestions"]
+    assert any(x["personal"] for x in offered) is personal      # AUD-05-005
+    for x in offered:
+        assert ask(api, x["text"]).get_json()["status"] not in ("refused", "personal_unavailable"), x["text"]
 
 
 def test_user_can_switch_personal_context_off(app, api):

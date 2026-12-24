@@ -105,7 +105,7 @@ def attach(app, bot, cfg: dict) -> None:
 
     mode, folder = cfg["EMERGENCY_MODEL"], Path(cfg.get("EMERGENCY_MODEL_DIR") or DEFAULT_DIR)
     if mode == "with-retrieval":
-        mode = "auto" if cfg["KNOWLEDGE_EMBEDDING_BACKEND"] == "sentence-transformers" else "off"
+        mode = "auto" if cfg["KNOWLEDGE_EMBEDDING_BACKEND"] in ("sentence-transformers", "onnx") else "off"
     if mode == "onnx" or (mode == "auto" and (folder / "model.onnx").is_file()):
         embedder = OnnxEmbedder(folder)
         bot.semantic_emergency = SemanticEmergency(lambda: embedder)

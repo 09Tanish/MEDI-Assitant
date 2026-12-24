@@ -22,6 +22,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
+
+import shared_embeddings  # noqa: E402
 SET_DIR = ROOT / "knowledge" / "evaluation" / "phase18"
 BASELINE_COMMIT = "121300a"
 BASELINE_FILES = SET_DIR / "baseline_corpus_files.txt"  # `git ls-tree -r --name-only 121300a knowledge/corpus`
@@ -45,7 +47,7 @@ def corpus_paths(which: str) -> list[Path]:
     return [p for p in files if p.name in keep]
 
 
-def build(workdir: Path, which: str, backend: str):
+def build(workdir: Path, which: str, backend: str, embeddings: str | None = None):
     from app import create_app
     from preventvital.knowledge.corpus_import import import_corpus, sync_register
     from preventvital.knowledge.service import get_service
@@ -54,6 +56,7 @@ def build(workdir: Path, which: str, backend: str):
                      overrides={"KNOWLEDGE_DIR": str(workdir / f"index-{which}"),
                                 "KNOWLEDGE_EMBEDDING_BACKEND": backend, "KNOWLEDGE_ALLOW_UNREVIEWED": True})
     svc = get_service(app)
+    shared_embeddings.use(svc, embeddings)
     sf = app.extensions["preventvital"].db.session_factory
     t0 = time.perf_counter()
     with sf() as s:

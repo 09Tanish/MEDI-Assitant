@@ -14,6 +14,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     HF_HUB_OFFLINE=1 \
     MEDIBOT_DB_PATH=/data/medibot_chat.db \
     PREVENTVITAL_EMERGENCY_MODEL_DIR=/opt/models/emergency \
+    PREVENTVITAL_EMBEDDING_BACKEND=onnx \
     DEBIAN_FRONTEND=noninteractive \
     PATH=/opt/venv/bin:$PATH
 

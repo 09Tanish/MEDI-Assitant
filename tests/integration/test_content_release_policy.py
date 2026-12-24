@@ -560,3 +560,16 @@ def test_every_capability_that_serves_medical_information_is_gated_at_run_time()
     assert {c["enforcement"] for c in caps.values() if c["category"] == "education"} <= {
         "runtime_release_gate", "always_on_safety_net", "not_implemented", "prohibited"}
     assert caps["emergency_signposting"]["enforcement"] == "always_on_safety_net"
+
+
+def test_no_suggested_question_leads_to_a_refusal_in_production(world):
+    """AUD-05-005: with closed gates only questions about the assessment itself are suggested, and they are answered."""
+    def suggested():
+        return [x["text"] for x in world.user.get("/api/v1/vita/status").get_json()["suggestions"]]
+    refused = ("refused", "personal_unavailable")
+    closed = suggested()
+    assert closed == ["Explain why my Vital Score is unavailable"]
+    assert all(world.vita(q).get_json()["status"] not in (*refused, "insufficient_evidence") for q in closed)
+    world.open_gates(ANSWERS)
+    opened = suggested()
+    assert len(opened) == 3 and all(world.vita(q).get_json()["status"] not in refused for q in opened)

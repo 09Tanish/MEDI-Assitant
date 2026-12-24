@@ -47,7 +47,7 @@ services:
       - key: PREVENTVITAL_KNOWLEDGE_DIR
         value: /data/knowledge_index
       - key: PREVENTVITAL_EMBEDDING_BACKEND
-        value: hashing        # the image is built without PyTorch; keyword + hashing retrieval (measured, see docs)
+        value: onnx           # audit package 5: semantic search with the model files already in the image, no PyTorch
       - key: PREVENTVITAL_TRUSTED_PROXY_COUNT
         value: "1"
       - key: PREVENTVITAL_PUBLIC_BASE_URL

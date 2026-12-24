@@ -256,6 +256,14 @@ INSTRUCTION_PATTERNS = re.compile(
 )
 
 
+def _lines_marked(text: str) -> list[str]:
+    """`sentences`, with a line break kept at the front of each one that starts a line."""
+    out: list[str] = []
+    for line in text.split("\n"):
+        out += [("\n" if i == 0 and out else "") + x for i, x in enumerate(sentences(line))]
+    return out
+
+
 def sentences(text: str) -> list[str]:
     return [s.strip() for s in _SENT_SPLIT.split(text) if s and s.strip()]
 
@@ -284,7 +292,9 @@ def chunk_sections(sections: list[Section], target: int = 700, maximum: int = 11
     drafts: list[ChunkDraft] = []
 
     def emit(parts: list[str], sec: Section) -> None:
-        text = " ".join(parts).strip()
+        # Audit package 5: a line of the source stays a line, so a list can be shown as a list. The index reads the text
+        # with single spaces (ChunkRecord.index_text), so scores and vectors do not depend on this.
+        text = "".join(x if x.startswith("\n") or i == 0 else " " + x for i, x in enumerate(parts)).strip()
         if not text:
             return
         flags = ["instruction_like"] if INSTRUCTION_PATTERNS.search(text) else []
@@ -293,13 +303,14 @@ def chunk_sections(sections: list[Section], target: int = 700, maximum: int = 11
         )
 
     for sec in sections:
-        sents = sentences(sec.text)
+        sents = _lines_marked(sec.text)
         if len(sec.text) <= maximum:
             emit(sents, sec)
             continue
         buf: list[str] = []
         size = 0
         for sent in sents:
+            mark, sent = sent[: len(sent) - len(sent.lstrip())], sent.lstrip()  # sizes are counted without the line break
             while len(sent) > maximum:  # pathological sentence: hard split on whitespace
                 cut = sent.rfind(" ", 0, maximum)
                 cut = cut if cut > maximum // 2 else maximum
@@ -310,9 +321,9 @@ def chunk_sections(sections: list[Section], target: int = 700, maximum: int = 11
                 emit([head], sec)
             if size + len(sent) > target and buf:
                 emit(buf, sec)
-                buf = [buf[-1]] if len(buf[-1]) < target // 3 else []
-                size = sum(len(b) for b in buf)
-            buf.append(sent)
+                buf = [buf[-1]] if len(buf[-1].lstrip()) < target // 3 else []
+                size = sum(len(b.lstrip()) for b in buf)
+            buf.append(mark + sent)
             size += len(sent) + 1
         if buf:
             emit(buf, sec)

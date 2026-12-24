@@ -1,4 +1,5 @@
 import { AnswerNotes, RelatedSources } from "@/components/AnswerNotes"
+import { AnswerText } from "@/components/AnswerText"
 import * as React from "react"
 import { AlertTriangle, Check, Copy, Info, Lock, RotateCcw, Sparkles } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
@@ -81,12 +82,8 @@ function BlockView({ b, idPrefix, openCite }: { b: Block; idPrefix: string; open
         <div>
           {b.title && <h3 className="mb-1 text-sm font-semibold">{b.title}</h3>}
           {b.response?.blocks && !b.sentences.length ? <MediBotBlocks blocks={b.response.blocks} /> : (
-            <p className="text-[15px] leading-relaxed">
-              {b.sentences.map((s, i) => (
-                <span key={i}>{s.text}{s.citations.map((n) => <CiteMark key={n} n={n} idPrefix={idPrefix}
-                  onOpen={openCite} />)}{" "}</span>
-              ))}
-            </p>
+            <AnswerText className="flex flex-col gap-2 text-[15px] leading-relaxed" sentences={b.sentences}
+              cite={(n) => <CiteMark n={n} idPrefix={idPrefix} onOpen={openCite} />} />
           )}
           <AnswerNotes premise={b.premise_notice} limitations={b.limitations} abstention={b.abstention} />
           {b.notice && <p className="mt-2 text-xs text-muted-foreground">{b.notice}</p>}

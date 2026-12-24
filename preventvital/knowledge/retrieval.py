@@ -25,6 +25,7 @@ from dataclasses import dataclass, field
 import numpy as np
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, TfidfVectorizer
 
+from .passages import Library
 from .spelling import canonical
 
 MODES = ("hybrid", "lexical", "semantic", "topic")  # topic = PR 8 topic-aware hybrid (see _topic_search)
@@ -76,6 +77,11 @@ def content_terms(text: str) -> list[str]:
     return [t for t in toks if len(t) > 2 and t not in ENGLISH_STOP_WORDS and t not in _QUESTION_WORDS]
 
 
+def index_text(title: str, section: str | None, text: str) -> str:
+    """What is indexed and embedded for a chunk: line breaks, kept for display, are read as spaces."""
+    return f"{title}. {section or ''}. {text.replace(chr(10), ' ')}"
+
+
 @dataclass
 class ChunkRecord:
     chunk_id: str
@@ -106,7 +112,7 @@ class ChunkRecord:
 
     @property
     def index_text(self) -> str:
-        return f"{self.title}. {self.section or ''}. {self.text}"
+        return index_text(self.title, self.section, self.text)
 
 
 class LexicalIndex:
@@ -199,7 +205,7 @@ def _minmax(values: dict[str, float]) -> dict[str, float]:
 _LIST_FILTERS = ("topics", "population", "geography")
 
 
-def _matches(r: ChunkRecord, filters: dict | None) -> bool:
+def matches_filters(r: ChunkRecord, filters: dict | None) -> bool:
     """Equality filters; list fields (topics/population/geography) match when they share any value.
 
     A document without population/geography metadata does not match a population/geography filter: absence of
@@ -237,6 +243,7 @@ class HybridRetriever:
         self.lexical = lexical
         # PR 8: stems of every word in the indexed text, to notice questions about things no source mentions
         self.vocabulary_stems = {t[:5] for r in records for t in content_terms(r.index_text)}
+        self.library = Library(records)  # audit package 5: the same eligible records, by the name of what they are about
         self.embedder = embedder
         self.store = store
         self.collection = collection
@@ -248,7 +255,7 @@ class HybridRetriever:
         out = []
         for i in order:
             r = self.lexical.records[i]
-            if scores[i] <= 0 or not _matches(r, filters):
+            if scores[i] <= 0 or not matches_filters(r, filters):
                 continue
             out.append((r.chunk_id, float(scores[i]), float(word[i]), self.lexical.coverage(query, i)))
             if len(out) >= n:
@@ -266,7 +273,7 @@ class HybridRetriever:
         post = {k: v for k, v in (filters or {}).items() if k not in ("doc_key", "organization", "category")}
         # filters Chroma cannot express (list fields) are applied here, so over-fetch to keep n candidates
         raw = self.store.query(self.collection, vec, n * 4 if post else n, where)
-        return [(cid, s) for cid, s in raw if cid in self.records and _matches(self.records[cid], post)][:n]
+        return [(cid, s) for cid, s in raw if cid in self.records and matches_filters(self.records[cid], post)][:n]
 
     def search(
         self,
@@ -367,6 +374,15 @@ def source_family(doc_key: str) -> str:
     return "/".join(parts[:depth]) if depth else doc_key
 
 
+def applicability(source: set[str], asked: set[str]) -> list[str]:
+    """What the source does not say about the groups named in the question.
+
+    A general-audience page is "not specific"; one written for another group (e.g. adults) is "not stated", so that it
+    does not pass as guidance for this one.
+    """
+    return [f"population_not_{'specific' if 'general' in source else 'stated'}:{p}" for p in sorted(asked - source)]
+
+
 def _topic_search(self, query: str, *, top_k: int | None = None, filters: dict | None = None,
                   gate: bool = True) -> RetrievalResult:
     """Abbreviation expansion + comparison decomposition + hybrid retrieval + topic-aware reranking.
@@ -414,15 +430,8 @@ def _topic_search(self, query: str, *, top_k: int | None = None, filters: dict |
             factor *= CONFUSION_PENALTY
         factor *= 1.0 + title_weight * title_match(q_stems, h.record.title)
         pops = set(h.record.population)
-        h.applicability = []
-        for p in sorted(q_pops):
-            if p in pops:
-                continue
-            if "general" in pops:  # general-audience page: not stated to apply to this group, but not excluded
-                h.applicability.append(f"population_not_specific:{p}")
-            else:  # written for another group (e.g. adults): do not let it pass as guidance for this one
-                h.applicability.append(f"population_not_stated:{p}")
-                factor *= POPULATION_PENALTY
+        h.applicability = applicability(pops, q_pops)
+        factor *= POPULATION_PENALTY ** sum(x.startswith("population_not_stated") for x in h.applicability)
         h.adjusted = (h.adjusted or 0.0) * factor
     ranked = sorted(hits.values(), key=lambda h: (-(h.adjusted or 0.0), h.record.chunk_id))
     # For comparison questions make sure each subject is represented in the evidence.

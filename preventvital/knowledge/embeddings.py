@@ -123,4 +123,7 @@ def build_embedder(cfg: dict) -> Embedder:
         return HashingEmbedder()
     if backend == "sentence-transformers":
         return SentenceTransformerEmbedder(cfg["KNOWLEDGE_EMBEDDING_MODEL"], cfg["KNOWLEDGE_EMBEDDING_DEVICE"])
+    if backend == "onnx":  # audit package 5: the same model from the files already in the release image, without PyTorch
+        from .emergency_model import DEFAULT_DIR, OnnxEmbedder
+        return OnnxEmbedder(cfg.get("EMERGENCY_MODEL_DIR") or DEFAULT_DIR)
     raise ValueError(f"Unknown KNOWLEDGE_EMBEDDING_BACKEND '{backend}'")

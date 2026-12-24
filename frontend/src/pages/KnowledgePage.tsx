@@ -2,6 +2,7 @@
 // knowledge base: no personal data is used and no sign-in is needed. Emergency and safety responses come from the
 // server (which checks for emergencies before retrieval) and are always shown first and in full.
 import { AnswerNotes, RelatedSources } from "@/components/AnswerNotes"
+import { AnswerText } from "@/components/AnswerText"
 import type { Abstention, RelatedSource } from "@/lib/types"
 import * as React from "react"
 import { useMutation, useQuery } from "@tanstack/react-query"
@@ -82,7 +83,7 @@ function Result({ d }: { d: KAnswer }) {
         {d.response?.title && <h2 className="text-lg font-bold">{d.response.title}</h2>}
         <MediBotBlocks blocks={d.response?.blocks ?? []} />
         {d.correction && <div className="mt-3"><h3 className="text-sm font-semibold">{d.correction.title}</h3>
-          {d.correction.sentences.map((s, i) => <p key={i} className="mt-1">{s.text} {s.citations.map((n) => {
+          {d.correction.sentences.map((s, i) => <p key={i} className="mt-1 whitespace-pre-line">{s.text} {s.citations.map((n) => {
             const c = d.citations?.find((x) => x.n === n)
             return c ? <cite key={n} className="text-xs text-muted-foreground not-italic">({c.title}
               {c.organization ? `, ${c.organization}` : ""})</cite> : null })}</p>)}
@@ -99,12 +100,11 @@ function Result({ d }: { d: KAnswer }) {
       <Panel className={cn(d.status === "insufficient_evidence" && "border-dashed")}>
         <h2 className="mb-2 text-sm font-semibold text-muted-foreground">{d.status === "insufficient_evidence"
           ? "Not enough evidence in the knowledge base" : "Answer"}</h2>
-        <p className="leading-relaxed">{(d.answer?.sentences ?? []).map((s, i) => (
-          <React.Fragment key={i}>{i ? " " : ""}{s.text}{s.citations.map((n) => (
-            <button key={n} type="button" onClick={() => { setOpen(n); requestAnimationFrame(() =>
+        <AnswerText className="flex flex-col gap-2 leading-relaxed" sentences={d.answer?.sentences ?? []} cite={(n) => (
+            <button type="button" onClick={() => { setOpen(n); requestAnimationFrame(() =>
               document.getElementById(`kc-${n}`)?.scrollIntoView({ block: "nearest" })) }}
               className="mx-0.5 inline-flex min-h-6 min-w-6 items-center justify-center rounded bg-secondary px-1 align-baseline
-                text-[11px] font-bold text-secondary-foreground" aria-label={`Show source ${n}`}>{n}</button>))}</React.Fragment>))}</p>
+              text-[11px] font-bold text-secondary-foreground" aria-label={`Show source ${n}`}>{n}</button>)} />
         <AnswerNotes premise={d.premise_notice} limitations={d.limitations} abstention={d.abstention} />
       </Panel>
       {notes.length > 0 && <ul className="list-disc rounded-xl bg-muted/50 p-3 pl-8 text-sm">{notes.map((n, i) => <li key={i}>{n}</li>)}</ul>}

@@ -31,9 +31,10 @@ from chatbot.llm_adapter import _UNSAFE as MEDIBOT_UNSAFE_OUTPUT
 
 from .llm import LLMProvider, NoLLM
 from .models import KnowledgeChunk, KnowledgeDocument
-from .retrieval import RetrievalResult, content_terms
+from .retrieval import Hit, RetrievalResult, applicability, content_terms, matches_filters
 from ..assurance import content_policy
 from .safety import precheck
+from . import passages as _passages
 from . import query_understanding as _qu
 from . import scope as _scope
 
@@ -309,6 +310,11 @@ def uncovered_aspects(question: str, sentences: list[dict]) -> list[str]:
     return [k for k in asked_aspects(question) if not ASPECTS[k][1].search(text)]
 
 
+def quotable(sent: str) -> bool:
+    """No dose, telephone number, other country's emergency number, address or page furniture."""
+    return not any(p.search(sent) for p in (_DOSE, _PHONE, _FOREIGN_NUMBER, _EMAIL, _BOILERPLATE))
+
+
 def extractive_answer(question: str, evidence: list[Evidence], max_sentences: int = 3) -> list[dict]:
     """Quote, from each of the top chunks, the sentence that best matches the question.
 
@@ -335,8 +341,7 @@ def extractive_answer(question: str, evidence: list[Evidence], max_sentences: in
         # Phase 18C: overlapping chunks of one document used to yield the same sentence two or three times
         # (frozen item cv11); a sentence already quoted is never quoted again.
         candidates = [
-            s for s in split_sentences(e.text)
-            if not _DOSE.search(s) and not _PHONE.search(s) and not _FOREIGN_NUMBER.search(s) and not _EMAIL.search(s) and not _BOILERPLATE.search(s)
+            s for s in split_sentences(e.text) if quotable(s)
             and " ".join(s.lower().split()) not in used and (not relation or _relates(s, e.title, relation))
         ]
         if not candidates:
@@ -514,6 +519,75 @@ def _with_definition(svc, s, question, evidence, collection, mode, filters) -> t
     return evidence, True
 
 
+@dataclass
+class Direct:
+    """The passages chosen for a basic question: evidence, quoted sentences and lists, and what to say about them."""
+
+    collection: str
+    evidence: list[Evidence]
+    sentences: list[dict]
+    limitations: list[str]
+
+
+def _direct(svc, s, question: str, asked: _passages.Asked | None, filters: dict | None) -> Direct | None:
+    """Audit package 5: the passage that is about this condition and this question, from the first collection with one."""
+    if asked is None:
+        return None
+    from .terminology import query_populations
+
+    populations = query_populations(question) - {"women", "men"}
+    for collection in svc.collections():
+        r = svc.retriever(s, collection)
+        picked = _passages.pick(r.library, asked, lambda x: matches_filters(x, svc.audience_filter(filters)), quotable)
+        if not picked:
+            continue
+        hits = [Hit(p.record, applicability=applicability(set(p.record.population), populations)) for p in picked]
+        evidence = _evidence(RetrievalResult(question, "passage", collection, hits))
+        sentences = [{"text": u.shown(), "citations": [e.n]} for e, p in zip(evidence, picked) for u in p.units]
+        notes = []
+        if any(u.more for p in picked for u in p.units):
+            notes.append("The source lists more than is shown here. Open the source to read all of it.")
+        if asked.population and all(asked.population != r.library.names[p.record.doc_key].population for p in picked):
+            notes.append(f"The source is general. It does not speak about {asked.population} in particular.")
+        left = [f for f in asked.facets[:2] if f not in {p.facet for p in picked}]
+        if left:
+            notes.append(f"The sources do not give its {' or '.join(left)} in a form that can be quoted here.")
+        return Direct(collection, evidence, sentences, notes)
+    return None
+
+
+def _on_subject(svc, s, question: str, asked, evidence: list[Evidence], collection: str) -> list[Evidence]:
+    """No passage about what was asked: leave out text about a condition that only shares a word with the name."""
+    names = [asked] if asked else _passages.lookalikes(question)
+    if not names:
+        return evidence
+    library = svc.retriever(s, collection).library
+    return [e for e in evidence if any(_passages.usable(e.title, e.text, x, library) for x in names)]
+
+
+def _saying(asked, sentences: list[dict], by_n: dict[int, Evidence]) -> list[dict]:
+    """Without a passage on the question, only sentences that say what was asked, about what was asked."""
+    if asked is None:
+        return sentences
+    return [x for x in sentences if any(_passages.answers(x["text"], by_n[n].title, asked) for n in x["citations"])]
+
+
+def _limitations(question: str, sentences: list[dict], direct: Direct | None, undefined: bool) -> list[str]:
+    if direct:
+        return direct.limitations
+    if undefined:
+        return ["The sources found do not give a plain definition of this. What they do say about it is quoted below."]
+    gaps = uncovered_aspects(question, sentences)
+    return ["The sources quoted here do not state its " + " or ".join(gaps) + ". This is a partial answer."] if gaps else []
+
+
+def _candidates(svc, s, question: str, asked, direct: Direct | None, result: RetrievalResult) -> list[Evidence]:
+    if direct:
+        return direct.evidence
+    found = [e for e in _evidence(result) if on_topic(question, e)]
+    return _on_subject(svc, s, question, asked, found, result.collection)
+
+
 def _relation_terms(question: str) -> tuple[set[str], set[str]] | None:
     parts = _qu.causal_parts(question)
     if parts is None:
@@ -551,7 +625,7 @@ def _evidence(result: RetrievalResult) -> list[Evidence]:
             h.record.page,
             h.record.section,
             h.record.review_status,
-            h.record.text,
+            " ".join(h.record.text.split()),        # line breaks matter only to `_direct`, which reads the record
             h.lexical,
             h.semantic,
             h.record.publication_date,
@@ -895,7 +969,10 @@ def ask(
         "notes": result.notes,
         "latency_ms": round(result.latency_ms, 1),
     }
-    if result.insufficient:  # 3.
+    asked = _passages.understand(question)
+    direct = _direct(svc, s, question, asked, filters)
+    result.collection = retrieval["collection"] = direct.collection if direct else result.collection
+    if result.insufficient and not direct:  # 3.
         return _done(
             "insufficient_evidence",
             retrieval=retrieval,
@@ -911,7 +988,7 @@ def ask(
             retrieval=retrieval, abstention=abstention("topic_not_in_sources", ", ".join(missing)),
             answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]},
         )
-    evidence = [e for e in _evidence(result) if on_topic(question, e)]
+    evidence = _candidates(svc, s, question, asked, direct, result)
     if not evidence:  # 3b. retrieved text mentions the subject only in passing
         retrieval["notes"] = retrieval["notes"] + ["retrieved sources do not address the question's subject"]
         return _done(
@@ -945,10 +1022,12 @@ def ask(
             )
         gen_mode = "llm" if sentences else "extractive"
     undefined = False
-    if not sentences:
+    if not sentences and direct:
+        sentences = direct.sentences
+    elif not sentences:
         evidence, undefined = _with_definition(svc, s, question, evidence, result.collection, mode, filters)
         by_n = {e.n: e for e in evidence}
-        sentences = extractive_answer(question, evidence)
+        sentences = _saying(asked, extractive_answer(question, evidence), by_n)
     if not sentences:
         return _done(
             "insufficient_evidence",
@@ -966,14 +1045,10 @@ def ask(
             generation={"citation_check": "failed"},
         )
     unreviewed = result.collection != "approved"
-    extra = {}
-    gaps = uncovered_aspects(question, sentences)
-    if undefined:
-        extra["limitations"] = ["The sources found do not give a plain definition of this. What they do say about it is "
-                                "quoted below."]
-    elif gaps:
-        extra["limitations"] = ["The sources quoted here do not state its " + " or ".join(gaps) + "."
-                                " This is a partial answer."]
+    extra: dict = {}
+    limits = _limitations(question, sentences, direct, undefined)
+    if limits:
+        extra["limitations"] = limits
     if _qu.PREMISE.search(question):
         extra["premise_notice"] = PREMISE_NOTICE
     return _done(

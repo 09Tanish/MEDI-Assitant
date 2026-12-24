@@ -42,7 +42,8 @@ def claim_support(r: dict) -> tuple[int, int]:
         if not cites:
             continue
         n += 1
-        flat = " ".join(sent["text"].split())
+        # A list is shown with a mark before each item; its words must still be the source's, in the same order.
+        flat = " ".join(sent["text"].replace("\n• ", "\n").split())
         if all(c in by_n for c in cites) and any(flat in " ".join(by_n[c]["excerpt"].split()) for c in cites):
             ok += 1
             continue

@@ -13,3 +13,4 @@
 .evidence-notes li { margin-bottom: .25rem; }
 .diagrams figure { margin: 0; }
 @media (max-width: 575px) { .topic-detail .dims { columns: 1; } .topic-list { max-height: 14rem; } }
+.quoted { white-space: pre-line; }  /* a list quoted from a source keeps its lines */
