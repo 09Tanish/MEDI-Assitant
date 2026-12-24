@@ -30,6 +30,9 @@ penetration-test certificate or a regulatory approval, and does not replace the 
 * Effort: S up to 1 day, M up to 1 week, L up to 1 month, XL longer or needs outside people. Rough judgements for one human developer.
 * Closing an audit finding never closes a weakness or a hazard.
 
+The state after the seven optimization packages is in
+[FINAL_POST_OPTIMIZATION_EVALUATION.md](FINAL_POST_OPTIMIZATION_EVALUATION.md).
+
 ## Audits
 
 | Audit | Area | Specification |
