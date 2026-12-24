@@ -1,6 +1,6 @@
 // My Reports (Phase 12, §12/§18): upload, review and correct, confirm, delete, and "Understand Your Report in
 // 2 Minutes" for confirmed reports. The upload, extraction, correction and confirmation workflow is unchanged: the
-// same API endpoints as the classic page (/classic/labs). Photo (camera) extraction stays disabled unless the
+// same API endpoints as the earlier page. Photo (camera) extraction stays disabled unless the
 // server enables it, and production never does.
 import * as React from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
@@ -132,7 +132,7 @@ function ReportList({ reports, current, onOpen }: { reports: LabReport[]; curren
 function CorrectionDialog({ o, reportId, catalogue, onClose }: { o: ReviewObservation | null; reportId: string
   catalogue: { id: string; name: string }[]; onClose: () => void }) {
   const qc = useQueryClient()
-  const cur = (f: string, fb: string | null) => ((o && f in o.corrections ? o.corrections[f] : fb) ?? "")
+  const cur = (f: "value" | "unit" | "reference_range", fb: string | null) => ((o && f in o.corrections ? o.corrections[f] : fb) ?? "")
   const [form, setForm] = React.useState({ test_id: "", value: "", unit: "", reference_range: "" })
   React.useEffect(() => {
     if (o) setForm({ test_id: o.effective.test_id ?? "", value: cur("value", o.raw.value_text),
@@ -410,7 +410,7 @@ function ConfirmedReport({ report }: { report: LabReport }) {
   return <UnderstandReport s={summary.data!} cards={cards.data?.cards} />
 }
 
-type Processing = { job_status: string; attempt: number; max_attempts: number; cancel_requested: boolean
+export type Processing = { job_status: string; attempt: number; max_attempts: number; cancel_requested: boolean
   can_cancel: boolean; can_retry: boolean } | null
 
 /** Phase 21B: cancel a report that is still being read, or try again after a failure that can be transient. */

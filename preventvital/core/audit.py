@@ -18,7 +18,7 @@ import logging
 
 from flask import current_app, g, has_request_context, request
 
-from ..models import AuditEvent
+from .models import AuditEvent
 from .db import independent_session
 
 log = logging.getLogger(__name__)

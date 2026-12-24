@@ -8,8 +8,9 @@ new account features live under /api/v1.
 from __future__ import annotations
 
 import logging
-from pathlib import Path
+from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 
 from flask import Flask
 
@@ -33,6 +34,7 @@ class PreventVital:
     mailer: Mailer
     passwords: Passwords
     tasks: AccountTasks
+    precheck: Callable          # the one emergency and refusal decision (knowledge/safety.py)
 
 
 def _data_keys(cfg: dict) -> list[str]:
@@ -45,28 +47,18 @@ def _data_keys(cfg: dict) -> list[str]:
 
 
 def _register_pages(app: Flask) -> None:
-    from flask import render_template
+    from flask import redirect, render_template
 
     def _photos() -> bool:
         return bool(app.extensions["preventvital"].cfg.get("LAB_PHOTO_UPLOADS"))
 
-    # Phase 12: every page is now part of the React interface (below). The earlier server-rendered pages stay
-    # available, unchanged, at /classic/<page> until their replacements have passed regression tests; each is a
-    # static shell whose vanilla script loads data through the same authenticated API.
-    classic = {
-        "labs": lambda: render_template("labs.html", photo_uploads=_photos()),
-        "knowledge": lambda: render_template("knowledge.html"),
-        "knowledge/admin": lambda: render_template("knowledge_admin.html"),
-        "vital-score": lambda: render_template("vital_score.html"),
-        "risks": lambda: render_template("risks.html"),
-        "programs": lambda: render_template("programs.html"),
-        "health-profile": lambda: render_template("health_profile.html"),
-        "validation": lambda: render_template("validation.html"),
-        "review": lambda: render_template("review.html"),
-    }
-    for path, view in classic.items():
-        app.add_url_rule(f"/classic/{path}", "classic_" + path.replace("/", "_").replace("-", "_"), view,
-                         methods=["GET"])
+    # Until audit package 6 (AUD-01-005) nine pages existed a second time, server-rendered, at /classic/<page>. Every
+    # function of theirs is in the React pages; old links and bookmarks lead there.
+    earlier = ("labs", "knowledge", "knowledge/admin", "vital-score", "risks", "programs", "health-profile", "validation",
+               "review")
+    for name in earlier:
+        app.add_url_rule(f"/classic/{name}", "classic_" + name.replace("/", "_").replace("-", "_"),
+                         lambda name=name: redirect(f"/{name}", 301), methods=["GET"])
 
     # Phase 10/12: the React interface (frontend/, built into static/app). Same origin; every data call goes through
     # the authenticated API with the existing session cookie and CSRF header. The bundle is loaded as external
@@ -89,7 +81,6 @@ def _register_pages(app: Flask) -> None:
         "/account/reset-password": ("reset-password", "New Password"),
         "/account/confirm": ("confirm-account", "Finish Account"),
     }
-    classic_of = {f"/{k}": f"/classic/{k}" for k in classic}
 
     def _spa(path: str, page: str, title: str):
         policy = app.extensions["preventvital"].cfg["ILLUSTRATION_POLICY"]
@@ -101,7 +92,7 @@ def _register_pages(app: Flask) -> None:
         nonce = secrets.token_urlsafe(18)
         resp = make_response(render_template("spa.html", page=page, title=title, assets=spa_assets(app),
                                              favicon=brand_favicon(app), style_nonce=nonce,
-                                             photo_uploads=_photos(), classic=classic_of.get(path),
+                                             photo_uploads=_photos(),
                                              illustration_policy=policy, ui_languages=_ui_languages()))
         # The only CSP difference from every other page: a per-response nonce for the scroll-lock <style> element
         # that the interface's dialogs and menus insert. Scripts stay 'self' only; no 'unsafe-inline' anywhere.
@@ -174,6 +165,8 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     from .dataquality import api as _dq_api  # noqa: F401  (Phase 20: data quality; deletion and erasure handlers)
     from .cardio import api as _cardio_api  # noqa: F401  (Phase 23: model registry, eligibility; no estimates)
     from .experience import api as _experience_api  # noqa: F401  (Phase 22: body explorer, care notes, export)
+    from .knowledge.safety import precheck
+    from .operations import api as _operations_api  # noqa: F401  (security status for administrators)
     from .core.security import init_security
 
     db = Database(cfg["DATABASE_URL"], cfg["DB_STATEMENT_TIMEOUT_MS"])
@@ -183,18 +176,20 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
 
     ext = PreventVital(cfg=cfg, db=db, limiter=SharedRateLimiter(db, app.config["SECRET_KEY"]),
                        chat_limiter=RateLimiter(), mailer=build_mailer(cfg["MAIL_TRANSPORT"]), passwords=Passwords(cfg),
-                       tasks=AccountTasks(app, inline=cfg["ACCOUNT_TASKS_INLINE"]))
+                       tasks=AccountTasks(app, inline=cfg["ACCOUNT_TASKS_INLINE"]), precheck=precheck)
     app.extensions["preventvital"] = ext
     app.config["PREVENTVITAL_ENV"] = cfg["ENV_NAME"]
     init_security(app, cfg)
-    from .core.anonymous import init_anonymous_protection
+    from .operations.metrics import init_metrics
+    init_metrics(app)                        # audit package 6: first, so that refused requests are counted as well
+    from .operations.anonymous import init_anonymous_protection
     init_anonymous_protection(app, cfg)      # Phase 24: limits, encryption and retention for the original chat
     from .ops import init_ops
     init_ops(app)   # Phase 13: /api/ready, safe database-failure responses, structured logs
     bot = app.extensions.get("medibot")
     if bot is not None:
         from .knowledge.emergency_semantic import attach
-        from .assurance import content_policy
+        from .knowledge import content_policy
         content_policy.attach(app, bot, cfg)   # AUD-02-003: production serves reviewed and released content only
         attach(app, bot, cfg)   # Phase 19, AUD-00-007: loads on the first message or readiness check
     app.register_blueprint(bp)

@@ -16,13 +16,13 @@ from __future__ import annotations
 
 from datetime import date, datetime
 
-from sqlalchemy import (JSON, Boolean, CheckConstraint, Date, ForeignKey, Index, Integer, String, UniqueConstraint,
-                        event, inspect)
+from sqlalchemy import (JSON, Boolean, CheckConstraint, Date, ForeignKey, Index, Integer, String, UniqueConstraint)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from ..core.crypto import EncryptedJSON
+from ..clinical.immutability import protect_reviewed
 from ..core.db import UTCDateTime, utcnow
-from ..models import Base, OwnedMixin, new_id
+from ..core.models import Base, OwnedMixin, new_id
 
 
 class RiskRuleRecord(Base):
@@ -53,21 +53,8 @@ class RiskRuleRecord(Base):
     retired_by: Mapped[str | None] = mapped_column(String(32))
 
 
-_FROZEN = ("rule_id", "version", "category", "synthetic", "config", "checksum", "effective_date", "expiry_date")
-
-
-@event.listens_for(RiskRuleRecord, "before_update")
-def _reviewed_rules_are_immutable(_mapper, _conn, target):
-    """A reviewed rule's content cannot be changed through the application; publish a new version instead."""
-    state = inspect(target)
-    status_hist = state.attrs.status.history
-    previous_status = status_hist.deleted[0] if status_hist.deleted else target.status
-    if previous_status == "draft":
-        return
-    for name in _FROZEN:
-        if state.attrs[name].history.has_changes():
-            raise PermissionError(f"risk rule {target.rule_id} v{target.version} is {previous_status}; "
-                                  "its content cannot be modified")
+protect_reviewed(RiskRuleRecord, "rule_id", ("rule_id", "version", "category", "synthetic", "config", "checksum",
+                                             "effective_date", "expiry_date"))
 
 
 class RiskEvaluation(OwnedMixin, Base):

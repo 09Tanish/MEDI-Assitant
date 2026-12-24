@@ -1,0 +1,1082 @@
+{
+ "_about": "Audit package 6: failure and load experiments of tools/operations_experiment.py. Isolated installation, synthetic people and reports, one 4-CPU test machine, load tool on the same machine. Not a real host, not independent. A few 403 answers are a consent that the synthetic people had not given (corrected in the tool afterwards).",
+ "measured_on": "2026-12-24",
+ "synthetic_only": true,
+ "independent": false,
+ "real_host": false,
+ "machine": {
+  "cpus": 4,
+  "python": "3.13.18"
+ },
+ "failures": {
+  "start_seconds": [
+   4.8,
+   5.2
+  ],
+  "journey": {
+   "report_read": true,
+   "report_status": "review_required",
+   "file_from_both": true,
+   "conversation_from_both": true,
+   "deleted_on_both": true,
+   "emergency": true,
+   "sign_in_limit_is_shared": true,
+   "instances_used": [
+    "5081",
+    "5082"
+   ]
+  },
+  "planned_stop": {
+   "instance_ended_after_s": 1.0,
+   "alert_after_s": 7.3,
+   "seconds": 18.9,
+   "requests": 120,
+   "per_second": 6.4,
+   "all": {
+    "n": 120,
+    "p50_s": 0.014,
+    "p95_s": 0.086,
+    "p99_s": 0.097,
+    "max_s": 0.102
+   },
+   "by_kind": {
+    "chat": {
+     "n": 29,
+     "p50_s": 0.028,
+     "p95_s": 0.036,
+     "p99_s": 0.062,
+     "max_s": 0.062
+    },
+    "csrf": {
+     "n": 17,
+     "p50_s": 0.004,
+     "p95_s": 0.005,
+     "p99_s": 0.005,
+     "max_s": 0.005
+    },
+    "page": {
+     "n": 24,
+     "p50_s": 0.004,
+     "p95_s": 0.007,
+     "p99_s": 0.008,
+     "max_s": 0.008
+    },
+    "read": {
+     "n": 33,
+     "p50_s": 0.013,
+     "p95_s": 0.021,
+     "p99_s": 0.062,
+     "max_s": 0.062
+    },
+    "vita": {
+     "n": 9,
+     "p50_s": 0.091,
+     "p95_s": 0.102,
+     "p99_s": 0.102,
+     "max_s": 0.102
+    },
+    "write": {
+     "n": 8,
+     "p50_s": 0.06,
+     "p95_s": 0.065,
+     "p99_s": 0.065,
+     "max_s": 0.065
+    }
+   },
+   "status": {
+    "200": 96,
+    "404": 9,
+    "400": 10,
+    "403": 5
+   },
+   "failed": 0,
+   "failed_kinds": {},
+   "served_by": {
+    "5082": 97,
+    "5081": 23
+   },
+   "all_clear_after_s": 9.6
+  },
+  "lost_instance": {
+   "alert_after_s": 9.1,
+   "seconds": 23.2,
+   "requests": 113,
+   "per_second": 4.9,
+   "all": {
+    "n": 113,
+    "p50_s": 0.015,
+    "p95_s": 0.088,
+    "p99_s": 0.18,
+    "max_s": 0.373
+   },
+   "by_kind": {
+    "chat": {
+     "n": 24,
+     "p50_s": 0.027,
+     "p95_s": 0.035,
+     "p99_s": 0.052,
+     "max_s": 0.052
+    },
+    "csrf": {
+     "n": 21,
+     "p50_s": 0.004,
+     "p95_s": 0.009,
+     "p99_s": 0.046,
+     "max_s": 0.046
+    },
+    "page": {
+     "n": 17,
+     "p50_s": 0.004,
+     "p95_s": 0.006,
+     "p99_s": 0.008,
+     "max_s": 0.008
+    },
+    "read": {
+     "n": 30,
+     "p50_s": 0.015,
+     "p95_s": 0.023,
+     "p99_s": 0.027,
+     "max_s": 0.027
+    },
+    "vita": {
+     "n": 15,
+     "p50_s": 0.086,
+     "p95_s": 0.098,
+     "p99_s": 0.373,
+     "max_s": 0.373
+    },
+    "write": {
+     "n": 6,
+     "p50_s": 0.062,
+     "p95_s": 0.18,
+     "p99_s": 0.18,
+     "max_s": 0.18
+    }
+   },
+   "status": {
+    "200": 95,
+    "403": 5,
+    "404": 3,
+    "400": 10
+   },
+   "failed": 0,
+   "failed_kinds": {},
+   "served_by": {
+    "5082": 24,
+    "5081": 89
+   },
+   "new_instance_ready_after_s": 4.6,
+   "all_clear_after_s": 7.1
+  },
+  "lost_worker": {
+   "alert_after_s_plus_120": 30.2,
+   "report_read_after_restart_s": 3.3,
+   "report_status": "review_required",
+   "all_clear_after_s": 35.4
+  },
+  "lost_database": {
+   "emergency_answer": true,
+   "emergency_answer_s": 0.0,
+   "signed_in_page_status": 503,
+   "alert_after_s": 10.0,
+   "working_again_after_s": 0.2,
+   "all_clear_after_s": 10.0
+  },
+  "alerts": {
+   "during_quiet_time": 2,
+   "codes": {
+    "maintenance_overdue firing": 1,
+    "keys_in_environment firing": 1,
+    "unreachable firing": 2,
+    "unreachable resolved": 2,
+    "worker_stopped firing": 1,
+    "worker_stopped resolved": 1,
+    "not_ready firing": 2,
+    "database_down firing": 2,
+    "many_errors firing": 2,
+    "not_ready resolved": 2,
+    "database_down resolved": 2,
+    "many_errors resolved": 2
+   },
+   "private_data_found": false
+  },
+  "log_check": {
+   "lines": 2201,
+   "private_data_found": false
+  }
+ },
+ "failures_note": "Production settings, two instances, watcher every 5 seconds (default 30). keys_in_environment and maintenance_overdue were true during the experiment.",
+ "capacity_before": {
+  "knowledge_rows": {
+   "knowledge_claims": 0,
+   "knowledge_documents": 1163,
+   "knowledge_ingestion_errors": 0,
+   "knowledge_sources": 1127,
+   "knowledge_vectors": 21715,
+   "knowledge_chunks": 21739
+  },
+  "first_search_s": 0.0,
+  "first_answer": [
+   "condition_info",
+   200
+  ],
+  "levels": [
+   {
+    "asked_per_second": 4,
+    "people": 12,
+    "instances": 1,
+    "seconds": 51.5,
+    "requests": 76,
+    "per_second": 1.5,
+    "all": {
+     "n": 76,
+     "p50_s": 0.063,
+     "p95_s": 23.175,
+     "p99_s": 31.403,
+     "max_s": 31.491
+    },
+    "by_kind": {
+     "chat": {
+      "n": 18,
+      "p50_s": 0.038,
+      "p95_s": 0.63,
+      "p99_s": 19.224,
+      "max_s": 19.224
+     },
+     "csrf": {
+      "n": 14,
+      "p50_s": 0.042,
+      "p95_s": 20.46,
+      "p99_s": 22.471,
+      "max_s": 22.471
+     },
+     "page": {
+      "n": 7,
+      "p50_s": 0.236,
+      "p95_s": 18.899,
+      "p99_s": 18.899,
+      "max_s": 18.899
+     },
+     "read": {
+      "n": 23,
+      "p50_s": 0.024,
+      "p95_s": 22.802,
+      "p99_s": 23.175,
+      "max_s": 23.175
+     },
+     "upload": {
+      "n": 3,
+      "p50_s": 0.141,
+      "p95_s": 0.828,
+      "p99_s": 0.828,
+      "max_s": 0.828
+     },
+     "vita": {
+      "n": 6,
+      "p50_s": 24.989,
+      "p95_s": 31.491,
+      "p99_s": 31.491,
+      "max_s": 31.491
+     },
+     "write": {
+      "n": 5,
+      "p50_s": 0.075,
+      "p95_s": 1.206,
+      "p99_s": 1.206,
+      "max_s": 1.206
+     }
+    },
+    "status": {
+     "200": 66,
+     "202": 3,
+     "201": 5,
+     "403": 2
+    },
+    "failed": 0,
+    "failed_kinds": {},
+    "served_by": {
+     "5081": 76
+    },
+    "web_cpu_cores": [
+     0.64
+    ],
+    "web_memory_mb": [
+     1182
+    ],
+    "database": {
+     "cpu_cores": 0.02,
+     "connections_max": 10,
+     "transactions_per_request": 11.1,
+     "cache_hit_share": 0.9995,
+     "size_mb": 83
+    },
+    "reports": {
+     "uploaded": 3,
+     "states": {
+      "succeeded": 3
+     },
+     "upload_to_result": {
+      "n": 3,
+      "p50_s": 1.24,
+      "p95_s": 3.34,
+      "p99_s": 3.34,
+      "max_s": 3.34
+     },
+     "worker_cpu_seconds": 1.7
+    }
+   },
+   {
+    "asked_per_second": 8,
+    "people": 24,
+    "instances": 1,
+    "seconds": 56.4,
+    "requests": 391,
+    "per_second": 6.9,
+    "all": {
+     "n": 391,
+     "p50_s": 0.015,
+     "p95_s": 0.199,
+     "p99_s": 0.233,
+     "max_s": 0.249
+    },
+    "by_kind": {
+     "chat": {
+      "n": 85,
+      "p50_s": 0.029,
+      "p95_s": 0.046,
+      "p99_s": 0.054,
+      "max_s": 0.056
+     },
+     "csrf": {
+      "n": 67,
+      "p50_s": 0.004,
+      "p95_s": 0.006,
+      "p99_s": 0.045,
+      "max_s": 0.046
+     },
+     "page": {
+      "n": 60,
+      "p50_s": 0.004,
+      "p95_s": 0.007,
+      "p99_s": 0.007,
+      "max_s": 0.045
+     },
+     "read": {
+      "n": 112,
+      "p50_s": 0.014,
+      "p95_s": 0.023,
+      "p99_s": 0.056,
+      "max_s": 0.059
+     },
+     "upload": {
+      "n": 6,
+      "p50_s": 0.074,
+      "p95_s": 0.107,
+      "p99_s": 0.107,
+      "max_s": 0.107
+     },
+     "vita": {
+      "n": 33,
+      "p50_s": 0.207,
+      "p95_s": 0.24,
+      "p99_s": 0.249,
+      "max_s": 0.249
+     },
+     "write": {
+      "n": 28,
+      "p50_s": 0.062,
+      "p95_s": 0.072,
+      "p99_s": 0.091,
+      "max_s": 0.091
+     }
+    },
+    "status": {
+     "200": 347,
+     "201": 28,
+     "403": 10,
+     "202": 6
+    },
+    "failed": 0,
+    "failed_kinds": {},
+    "served_by": {
+     "5081": 391
+    },
+    "web_cpu_cores": [
+     0.16
+    ],
+    "web_memory_mb": [
+     1198
+    ],
+    "database": {
+     "cpu_cores": 0.03,
+     "connections_max": 9,
+     "transactions_per_request": 6.3,
+     "cache_hit_share": 1.0,
+     "size_mb": 86
+    },
+    "reports": {
+     "uploaded": 6,
+     "states": {
+      "succeeded": 6
+     },
+     "upload_to_result": {
+      "n": 6,
+      "p50_s": 2.007,
+      "p95_s": 3.103,
+      "p99_s": 3.103,
+      "max_s": 3.103
+     },
+     "worker_cpu_seconds": 3.1
+    }
+   },
+   {
+    "asked_per_second": 20,
+    "people": 24,
+    "instances": 1,
+    "seconds": 50.2,
+    "requests": 186,
+    "per_second": 3.7,
+    "all": {
+     "n": 186,
+     "p50_s": 1.077,
+     "p95_s": 25.398,
+     "p99_s": 31.024,
+     "max_s": 33.913
+    },
+    "by_kind": {
+     "chat": {
+      "n": 38,
+      "p50_s": 2.498,
+      "p95_s": 24.733,
+      "p99_s": 25.397,
+      "max_s": 25.397
+     },
+     "csrf": {
+      "n": 38,
+      "p50_s": 0.407,
+      "p95_s": 3.665,
+      "p99_s": 25.785,
+      "max_s": 25.785
+     },
+     "page": {
+      "n": 28,
+      "p50_s": 2.06,
+      "p95_s": 24.758,
+      "p99_s": 25.222,
+      "max_s": 25.222
+     },
+     "read": {
+      "n": 44,
+      "p50_s": 0.244,
+      "p95_s": 23.485,
+      "p99_s": 25.749,
+      "max_s": 25.749
+     },
+     "upload": {
+      "n": 2,
+      "p50_s": 25.514,
+      "p95_s": 25.514,
+      "p99_s": 25.514,
+      "max_s": 25.514
+     },
+     "vita": {
+      "n": 21,
+      "p50_s": 0.268,
+      "p95_s": 31.538,
+      "p99_s": 33.913,
+      "max_s": 33.913
+     },
+     "write": {
+      "n": 15,
+      "p50_s": 0.55,
+      "p95_s": 3.556,
+      "p99_s": 24.361,
+      "max_s": 24.361
+     }
+    },
+    "status": {
+     "200": 165,
+     "201": 15,
+     "403": 4,
+     "202": 2
+    },
+    "failed": 0,
+    "failed_kinds": {},
+    "served_by": {
+     "5081": 186
+    },
+    "web_cpu_cores": [
+     -0.3
+    ],
+    "web_memory_mb": [
+     1160
+    ],
+    "database": {
+     "cpu_cores": 0.02,
+     "connections_max": 11,
+     "transactions_per_request": 6.4,
+     "cache_hit_share": 1.0,
+     "size_mb": 87
+    },
+    "reports": {
+     "uploaded": 2,
+     "states": {
+      "succeeded": 2
+     },
+     "upload_to_result": {
+      "n": 2,
+      "p50_s": 1.233,
+      "p95_s": 1.233,
+      "p99_s": 1.233,
+      "max_s": 1.233
+     },
+     "worker_cpu_seconds": 0.1
+    }
+   },
+   {
+    "asked_per_second": 20,
+    "people": 24,
+    "instances": 2,
+    "seconds": 44.3,
+    "requests": 712,
+    "per_second": 16.1,
+    "all": {
+     "n": 712,
+     "p50_s": 0.018,
+     "p95_s": 0.271,
+     "p99_s": 24.579,
+     "max_s": 29.273
+    },
+    "by_kind": {
+     "chat": {
+      "n": 154,
+      "p50_s": 0.033,
+      "p95_s": 0.09,
+      "p99_s": 2.684,
+      "max_s": 3.317
+     },
+     "csrf": {
+      "n": 125,
+      "p50_s": 0.004,
+      "p95_s": 0.055,
+      "p99_s": 2.32,
+      "max_s": 2.776
+     },
+     "page": {
+      "n": 111,
+      "p50_s": 0.004,
+      "p95_s": 0.491,
+      "p99_s": 2.15,
+      "max_s": 24.579
+     },
+     "read": {
+      "n": 197,
+      "p50_s": 0.015,
+      "p95_s": 0.055,
+      "p99_s": 1.942,
+      "max_s": 24.704
+     },
+     "upload": {
+      "n": 6,
+      "p50_s": 0.084,
+      "p95_s": 0.152,
+      "p99_s": 0.152,
+      "max_s": 0.152
+     },
+     "vita": {
+      "n": 76,
+      "p50_s": 0.218,
+      "p95_s": 25.177,
+      "p99_s": 28.698,
+      "max_s": 29.273
+     },
+     "write": {
+      "n": 43,
+      "p50_s": 0.064,
+      "p95_s": 0.959,
+      "p99_s": 2.784,
+      "max_s": 2.784
+     }
+    },
+    "status": {
+     "200": 641,
+     "403": 22,
+     "201": 43,
+     "202": 6
+    },
+    "failed": 0,
+    "failed_kinds": {},
+    "served_by": {
+     "5082": 166,
+     "5081": 546
+    },
+    "web_cpu_cores": [
+     0.32,
+     0.74
+    ],
+    "web_memory_mb": [
+     1176,
+     1173
+    ],
+    "database": {
+     "cpu_cores": 0.07,
+     "connections_max": 17,
+     "transactions_per_request": 5.2,
+     "cache_hit_share": 1.0,
+     "size_mb": 96
+    },
+    "reports": {
+     "uploaded": 6,
+     "states": {
+      "succeeded": 6
+     },
+     "upload_to_result": {
+      "n": 6,
+      "p50_s": 1.594,
+      "p95_s": 2.687,
+      "p99_s": 2.687,
+      "max_s": 2.687
+     },
+     "worker_cpu_seconds": 2.8
+    }
+   }
+  ]
+ },
+ "capacity_before_note": "Before the word index was kept on disk and loaded in advance.",
+ "capacity_after": {
+  "knowledge_rows": {
+   "knowledge_claims": 0,
+   "knowledge_documents": 1163,
+   "knowledge_ingestion_errors": 0,
+   "knowledge_sources": 1127,
+   "knowledge_vectors": 21715,
+   "knowledge_chunks": 21739
+  },
+  "first_search_s": 0.0,
+  "first_answer": [
+   "condition_info",
+   200
+  ],
+  "levels": [
+   {
+    "asked_per_second": 4,
+    "people": 12,
+    "instances": 1,
+    "seconds": 50.3,
+    "requests": 182,
+    "per_second": 3.6,
+    "all": {
+     "n": 182,
+     "p50_s": 0.017,
+     "p95_s": 0.214,
+     "p99_s": 0.239,
+     "max_s": 0.303
+    },
+    "by_kind": {
+     "chat": {
+      "n": 47,
+      "p50_s": 0.033,
+      "p95_s": 0.042,
+      "p99_s": 0.043,
+      "max_s": 0.043
+     },
+     "csrf": {
+      "n": 30,
+      "p50_s": 0.004,
+      "p95_s": 0.006,
+      "p99_s": 0.046,
+      "max_s": 0.046
+     },
+     "page": {
+      "n": 27,
+      "p50_s": 0.004,
+      "p95_s": 0.008,
+      "p99_s": 0.009,
+      "max_s": 0.009
+     },
+     "read": {
+      "n": 48,
+      "p50_s": 0.015,
+      "p95_s": 0.022,
+      "p99_s": 0.027,
+      "max_s": 0.027
+     },
+     "upload": {
+      "n": 3,
+      "p50_s": 0.082,
+      "p95_s": 0.103,
+      "p99_s": 0.103,
+      "max_s": 0.103
+     },
+     "vita": {
+      "n": 18,
+      "p50_s": 0.217,
+      "p95_s": 0.246,
+      "p99_s": 0.303,
+      "max_s": 0.303
+     },
+     "write": {
+      "n": 9,
+      "p50_s": 0.064,
+      "p95_s": 0.066,
+      "p99_s": 0.066,
+      "max_s": 0.066
+     }
+    },
+    "status": {
+     "200": 164,
+     "403": 6,
+     "202": 3,
+     "201": 9
+    },
+    "failed": 0,
+    "failed_kinds": {},
+    "served_by": {
+     "5081": 182
+    },
+    "web_cpu_cores": [
+     0.11
+    ],
+    "web_memory_mb": [
+     1150
+    ],
+    "database": {
+     "cpu_cores": 0.02,
+     "connections_max": 9,
+     "transactions_per_request": 8.2,
+     "cache_hit_share": 0.9997,
+     "size_mb": 84
+    },
+    "reports": {
+     "uploaded": 3,
+     "states": {
+      "succeeded": 3
+     },
+     "upload_to_result": {
+      "n": 3,
+      "p50_s": 1.115,
+      "p95_s": 2.283,
+      "p99_s": 2.283,
+      "max_s": 2.283
+     },
+     "worker_cpu_seconds": 1.7
+    }
+   },
+   {
+    "asked_per_second": 8,
+    "people": 24,
+    "instances": 1,
+    "seconds": 54.4,
+    "requests": 433,
+    "per_second": 8.0,
+    "all": {
+     "n": 433,
+     "p50_s": 0.018,
+     "p95_s": 0.238,
+     "p99_s": 0.281,
+     "max_s": 0.317
+    },
+    "by_kind": {
+     "chat": {
+      "n": 81,
+      "p50_s": 0.035,
+      "p95_s": 0.049,
+      "p99_s": 0.077,
+      "max_s": 0.077
+     },
+     "csrf": {
+      "n": 80,
+      "p50_s": 0.004,
+      "p95_s": 0.007,
+      "p99_s": 0.014,
+      "max_s": 0.045
+     },
+     "page": {
+      "n": 60,
+      "p50_s": 0.005,
+      "p95_s": 0.016,
+      "p99_s": 0.047,
+      "max_s": 0.048
+     },
+     "read": {
+      "n": 132,
+      "p50_s": 0.017,
+      "p95_s": 0.029,
+      "p99_s": 0.063,
+      "max_s": 0.068
+     },
+     "upload": {
+      "n": 6,
+      "p50_s": 0.092,
+      "p95_s": 0.123,
+      "p99_s": 0.123,
+      "max_s": 0.123
+     },
+     "vita": {
+      "n": 45,
+      "p50_s": 0.238,
+      "p95_s": 0.297,
+      "p99_s": 0.317,
+      "max_s": 0.317
+     },
+     "write": {
+      "n": 29,
+      "p50_s": 0.065,
+      "p95_s": 0.072,
+      "p99_s": 0.123,
+      "max_s": 0.123
+     }
+    },
+    "status": {
+     "200": 385,
+     "201": 29,
+     "403": 13,
+     "202": 6
+    },
+    "failed": 0,
+    "failed_kinds": {},
+    "served_by": {
+     "5081": 433
+    },
+    "web_cpu_cores": [
+     0.24
+    ],
+    "web_memory_mb": [
+     1164
+    ],
+    "database": {
+     "cpu_cores": 0.04,
+     "connections_max": 9,
+     "transactions_per_request": 6.1,
+     "cache_hit_share": 1.0,
+     "size_mb": 87
+    },
+    "reports": {
+     "uploaded": 6,
+     "states": {
+      "succeeded": 6
+     },
+     "upload_to_result": {
+      "n": 6,
+      "p50_s": 1.409,
+      "p95_s": 2.456,
+      "p99_s": 2.456,
+      "max_s": 2.456
+     },
+     "worker_cpu_seconds": 3.1
+    }
+   },
+   {
+    "asked_per_second": 20,
+    "people": 24,
+    "instances": 1,
+    "seconds": 44.6,
+    "requests": 996,
+    "per_second": 22.3,
+    "all": {
+     "n": 996,
+     "p50_s": 0.02,
+     "p95_s": 0.235,
+     "p99_s": 0.271,
+     "max_s": 0.317
+    },
+    "by_kind": {
+     "chat": {
+      "n": 218,
+      "p50_s": 0.038,
+      "p95_s": 0.075,
+      "p99_s": 0.092,
+      "max_s": 0.097
+     },
+     "csrf": {
+      "n": 175,
+      "p50_s": 0.004,
+      "p95_s": 0.031,
+      "p99_s": 0.048,
+      "max_s": 0.049
+     },
+     "page": {
+      "n": 167,
+      "p50_s": 0.004,
+      "p95_s": 0.047,
+      "p99_s": 0.051,
+      "max_s": 0.086
+     },
+     "read": {
+      "n": 261,
+      "p50_s": 0.017,
+      "p95_s": 0.048,
+      "p99_s": 0.057,
+      "max_s": 0.088
+     },
+     "upload": {
+      "n": 6,
+      "p50_s": 0.088,
+      "p95_s": 0.136,
+      "p99_s": 0.136,
+      "max_s": 0.136
+     },
+     "vita": {
+      "n": 102,
+      "p50_s": 0.235,
+      "p95_s": 0.287,
+      "p99_s": 0.312,
+      "max_s": 0.317
+     },
+     "write": {
+      "n": 67,
+      "p50_s": 0.067,
+      "p95_s": 0.093,
+      "p99_s": 0.105,
+      "max_s": 0.11
+     }
+    },
+    "status": {
+     "200": 901,
+     "201": 67,
+     "403": 22,
+     "202": 6
+    },
+    "failed": 0,
+    "failed_kinds": {},
+    "served_by": {
+     "5081": 996
+    },
+    "web_cpu_cores": [
+     0.59
+    ],
+    "web_memory_mb": [
+     1192
+    ],
+    "database": {
+     "cpu_cores": 0.09,
+     "connections_max": 10,
+     "transactions_per_request": 4.9,
+     "cache_hit_share": 1.0,
+     "size_mb": 101
+    },
+    "reports": {
+     "uploaded": 6,
+     "states": {
+      "succeeded": 6
+     },
+     "upload_to_result": {
+      "n": 6,
+      "p50_s": 1.846,
+      "p95_s": 2.948,
+      "p99_s": 2.948,
+      "max_s": 2.948
+     },
+     "worker_cpu_seconds": 3.7
+    }
+   },
+   {
+    "asked_per_second": 20,
+    "people": 24,
+    "instances": 2,
+    "seconds": 44.7,
+    "requests": 960,
+    "per_second": 21.5,
+    "all": {
+     "n": 960,
+     "p50_s": 0.018,
+     "p95_s": 0.216,
+     "p99_s": 0.249,
+     "max_s": 0.272
+    },
+    "by_kind": {
+     "chat": {
+      "n": 211,
+      "p50_s": 0.036,
+      "p95_s": 0.068,
+      "p99_s": 0.079,
+      "max_s": 0.084
+     },
+     "csrf": {
+      "n": 167,
+      "p50_s": 0.004,
+      "p95_s": 0.006,
+      "p99_s": 0.047,
+      "max_s": 0.048
+     },
+     "page": {
+      "n": 136,
+      "p50_s": 0.004,
+      "p95_s": 0.01,
+      "p99_s": 0.047,
+      "max_s": 0.048
+     },
+     "read": {
+      "n": 279,
+      "p50_s": 0.015,
+      "p95_s": 0.028,
+      "p99_s": 0.058,
+      "max_s": 0.063
+     },
+     "upload": {
+      "n": 6,
+      "p50_s": 0.097,
+      "p95_s": 0.114,
+      "p99_s": 0.114,
+      "max_s": 0.114
+     },
+     "vita": {
+      "n": 100,
+      "p50_s": 0.216,
+      "p95_s": 0.264,
+      "p99_s": 0.272,
+      "max_s": 0.272
+     },
+     "write": {
+      "n": 61,
+      "p50_s": 0.065,
+      "p95_s": 0.101,
+      "p99_s": 0.11,
+      "max_s": 0.113
+     }
+    },
+    "status": {
+     "200": 859,
+     "201": 61,
+     "403": 34,
+     "202": 6
+    },
+    "failed": 0,
+    "failed_kinds": {},
+    "served_by": {
+     "5082": 480,
+     "5081": 480
+    },
+    "web_cpu_cores": [
+     0.3,
+     0.28
+    ],
+    "web_memory_mb": [
+     1192,
+     1191
+    ],
+    "database": {
+     "cpu_cores": 0.09,
+     "connections_max": 14,
+     "transactions_per_request": 5.5,
+     "cache_hit_share": 1.0,
+     "size_mb": 117
+    },
+    "reports": {
+     "uploaded": 6,
+     "states": {
+      "succeeded": 6
+     },
+     "upload_to_result": {
+      "n": 6,
+      "p50_s": 1.523,
+      "p95_s": 2.472,
+      "p99_s": 2.472,
+      "max_s": 2.472
+     },
+     "worker_cpu_seconds": 2.9
+    }
+   }
+  ]
+ }
+}

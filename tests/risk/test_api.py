@@ -306,8 +306,3 @@ def test_no_llm_and_no_content_logged(patient, app, caplog, monkeypatch):
     with caplog.at_level("DEBUG"):
         assert patient.get(RISKS).status_code == 200
     assert "rule_matched" not in caplog.text and "6.05" not in caplog.text
-
-
-def test_page_served(api):
-    resp = api.client.get("/classic/risks")
-    assert resp.status_code == 200 and b"risk_insights.js" in resp.data

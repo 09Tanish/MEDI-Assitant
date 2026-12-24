@@ -74,7 +74,7 @@ class KnowledgeRetriever:
         self._word_vec = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, min_df=1)
         self._char_vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True)
         self._word_matrix = self._char_matrix = None
-        if self.documents:  # an empty view (nothing released) finds nothing; see preventvital/assurance/content_policy.py
+        if self.documents:  # an empty view (nothing released) finds nothing; see preventvital/knowledge/content_policy.py
             self._word_matrix = self._word_vec.fit_transform(corpus)
             self._char_matrix = self._char_vec.fit_transform(raw)
 

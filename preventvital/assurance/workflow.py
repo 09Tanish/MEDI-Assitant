@@ -23,7 +23,7 @@ from sqlalchemy import select
 
 from ..core.db import utcnow
 from ..core.errors import ApiError
-from ..models import ROLE_ADMIN, ROLE_CLINICIAN, User
+from ..core.models import ROLE_ADMIN, ROLE_CLINICIAN, User
 from .models import (
     REVIEW_ITEM_TYPES,
     ReviewAssignment,

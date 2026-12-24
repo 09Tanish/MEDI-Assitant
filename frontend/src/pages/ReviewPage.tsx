@@ -19,10 +19,10 @@ import { cn } from "@/lib/utils"
 
 const human = (s: string) => s.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase())
 interface Consensus { state: string; independent_decisions: number; required_reviewers: number; conflicted_decisions: number }
-interface ItemSummary { id: string; title: string; item_type: string; version: number; consensus: Consensus }
+export interface ItemSummary { id: string; title: string; item_type: string; version: number; consensus: Consensus }
 interface Decision { reviewer_name: string; qualification: string; decision: string; coi_declared: boolean
   coi_details?: string | null; comments?: string | null }
-interface Item extends ItemSummary { content_checksum: string; content: unknown; decisions: Decision[] }
+export interface Item extends ItemSummary { content_checksum: string; content: unknown; decisions: Decision[] }
 
 function DecisionForm({ item }: { item: Item }) {
   const qc = useQueryClient()
@@ -120,7 +120,6 @@ export function ReviewPage({ user }: { user: User }) {
         <PageHeader eyebrow="Clinical" title="Clinical review" description={`Independent review of clinical content and
           configurations. Signed in with roles: ${user.roles.join(", ") || "none"}.`} />
         <Portal />
-        <p className="text-xs text-muted-foreground">Prefer the previous layout? <a className="underline" href="/classic/review">Classic review portal</a></p>
       </Page>
     </AppShell>
   )

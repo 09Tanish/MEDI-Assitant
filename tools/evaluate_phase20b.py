@@ -71,9 +71,9 @@ def _view(oid, date, value, unit, test_id, method):
 
 
 def run_v2() -> dict:
-    from preventvital.dataquality import analyte as A
+    from preventvital.measures import analyte as A
     from preventvital.dataquality import compatibility as C
-    from preventvital.dataquality import units as U
+    from preventvital.measures import units as U
     cases, digest = _load(DQ / "cases_v2_regression.json", DQ / "FROZEN_v2.json")
     rows = []
     for c in cases["conversion"]:
@@ -94,9 +94,9 @@ def run_v2() -> dict:
 
 
 def run_fresh() -> dict:
-    from preventvital.dataquality import analyte as A
+    from preventvital.measures import analyte as A
     from preventvital.dataquality import detection as D
-    from preventvital.dataquality import units as U
+    from preventvital.measures import units as U
     cases, digest = _load(DQ / "independent_v1" / "cases.json", DQ / "independent_v1" / "FROZEN.json")
     conv_rows = []
     for c in cases["conversion"]:

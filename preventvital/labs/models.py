@@ -22,7 +22,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from ..core.crypto import EncryptedJSON, EncryptedText
 from ..core.db import UTCDateTime, utcnow
-from ..models import Base, OwnedMixin, new_id
+from ..core.models import Base, OwnedMixin, new_id
 
 REPORT_STATUSES = ("uploaded", "processing", "review_required", "confirmed", "failed", "deleted")
 OBSERVATION_STATUSES = ("pending", "confirmed", "rejected")

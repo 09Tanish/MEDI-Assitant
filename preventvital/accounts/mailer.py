@@ -19,7 +19,7 @@ import ssl
 import sys
 from email.message import EmailMessage
 
-from ..config import ConfigError
+from ..core.errors import ConfigError
 
 log = logging.getLogger(__name__)
 

@@ -2,8 +2,8 @@
 import os
 
 bind = f"0.0.0.0:{os.environ.get('PORT', '8000')}"
-# One worker process: anonymous MediBot chat sessions live in process memory (docs/operations/DEPLOYMENT_RUNBOOK.md).
-# Sign-in and other account limits are shared through the database since audit package 2. Threads give concurrency inside that process.
+# One worker process: each holds the emergency model and the search index in memory (about 340 MB). Conversations, limits and
+# reports are shared through the database since audit package 6, so further instances or processes can be added. Threads give concurrency inside that process.
 workers = int(os.environ.get("WEB_CONCURRENCY", "1"))
 threads = int(os.environ.get("GUNICORN_THREADS", "4"))
 # Lab extraction (OCR) runs inside the upload request in this release; 120 s covers a 20-page scanned PDF at the
@@ -11,8 +11,29 @@ threads = int(os.environ.get("GUNICORN_THREADS", "4"))
 timeout = int(os.environ.get("GUNICORN_TIMEOUT", "120"))
 graceful_timeout = 30
 keepalive = 5
-max_requests = 1000            # recycle the worker to bound memory growth
-max_requests_jitter = 100
+# A new worker now and then bounds memory growth. While it starts, this instance makes its visitors wait for some seconds.
+max_requests = int(os.environ.get("GUNICORN_MAX_REQUESTS", "10000"))
+max_requests_jitter = max_requests // 10
+WARM_SECONDS = 60
+
+
+def post_worker_init(worker):
+    """Load the knowledge search before the first visitor, not while somebody waits. A failure never stops the start: the
+    first question tries again, and the emergency check does not need it."""
+    import threading
+
+    def warm():
+        try:
+            from preventvital.knowledge.service import get_service
+            get_service(worker.app.wsgi()).warm()
+        except Exception as exc:  # noqa: BLE001
+            worker.log.warning("knowledge search not loaded in advance: %s", type(exc).__name__)
+
+    t = threading.Thread(target=warm, daemon=True)
+    t.start()
+    t.join(WARM_SECONDS)
+
+
 accesslog = None               # the application writes its own non-sensitive access log (preventvital.ops)
 errorlog = "-"
 loglevel = "info"

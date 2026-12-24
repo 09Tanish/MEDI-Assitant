@@ -26,7 +26,7 @@ Prepared 2026-12-23 (Phase 25) for an independent auditor. It says where the evi
 ## Technical debt
 
 * 27 stacked pull requests wait for review. Nothing has been merged.
-* Two interfaces exist: the original templates (`/classic/*` and MediBot) and the React app.
+* One interface since audit package 6: the React app, and the original MediBot page.
 * Rate limits live in one process, so only one web instance is possible.
 * Python packages without fixes: ChromaDB, orjson, Pillow (nine advisories).
 * The release label still says `0.13.0 R1-rc.1` from Phase 13. Builds can only be told apart by image digest and commit until the

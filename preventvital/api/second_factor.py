@@ -15,7 +15,7 @@ from ..core.authz import (current_auth_session, current_user, is_staff, login_re
                           recent_second_factor, require_user)
 from ..core.db import transaction, utcnow
 from ..core.errors import ApiError, json_body, require_str
-from ..models import User
+from ..core.models import User
 from . import bp, client_ip, forget_limits, rate_limit
 from .auth import next_step, signed_in_json
 

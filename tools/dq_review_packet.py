@@ -20,7 +20,7 @@ OUT = ROOT / "docs" / "standards" / "LOINC_REVIEW_WORKSHEET.md"
 
 def build() -> str:
     from preventvital.dataquality import loinc
-    from preventvital.dataquality.units import CONVERTED, IDENTICAL, classify_pair, get_registry
+    from preventvital.measures.units import CONVERTED, IDENTICAL, classify_pair, get_registry
     from preventvital.labs.catalogue import get_catalogue
 
     reg, cat, units = loinc.registry(), get_catalogue(), get_registry()

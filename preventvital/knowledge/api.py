@@ -11,7 +11,7 @@ Privacy
 Failure isolation
   * Any knowledge-index failure returns a 503 for these endpoints only. The
     anonymous MediBot chatbot (/api/chat) does not use this module; in production both follow the same release policy
-    (assurance/content_policy.py).
+    (knowledge/content_policy.py).
 """
 
 from __future__ import annotations
@@ -24,13 +24,14 @@ from sqlalchemy import func, select
 from werkzeug.exceptions import RequestEntityTooLarge
 
 from ..api import bp, client_ip, rate_limit
-from ..assurance import content_policy
+from . import content_policy
 from ..consent.service import has_consent
 from ..core import audit
 from ..core.authz import current_user, require_user, roles_required
 from ..core.db import get_session, transaction
 from ..core.errors import ApiError, json_body
-from ..models import ROLE_ADMIN, ROLE_CLINICIAN
+from ..core.paging import Page
+from ..core.models import ROLE_ADMIN, ROLE_CLINICIAN
 from . import answer, unanswered
 from .documents import DocumentError, load_document
 from .models import KnowledgeChunk, KnowledgeDocument
@@ -264,13 +265,14 @@ def admin_list_documents():
     status = request.args.get("review_status")
     if status and status not in ("approved", "pending_review", "rejected"):
         raise ApiError(400, "invalid_field", "Unknown review status.", fields=["review_status"])
-    docs = get_service().documents(
+    page = Page.asked_for()
+    docs = page.cut(get_service().documents(
         get_session(), review_status=status, include_inactive=request.args.get("include_inactive") == "1"
-    )
+    ))
     out = [source_json(d, admin=True) for d in docs]
     get_session().rollback()
     audit.record("knowledge.documents.list", actor_user_id=user.id, details={"count": len(out)})
-    return jsonify({"documents": out, "count": len(out)})
+    return jsonify({"documents": out, "count": len(out), **page.info()})
 
 
 @bp.get("/admin/knowledge/health")

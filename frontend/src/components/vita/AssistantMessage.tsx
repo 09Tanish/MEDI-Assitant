@@ -27,7 +27,7 @@ const MODE_LABEL: Record<string, string> = {
 export function plainText(r: VitaResponse): string {
   const out: string[] = []
   if (r.emergency) out.push(`Emergency: call ${r.emergency.call}. ${r.emergency.mental_health.name} ${r.emergency.mental_health.number}.`)
-  if (r.response?.blocks) for (const b of r.response.blocks) out.push([b.title, b.text, ...(b.items ?? [])].filter(Boolean).join("\n"))
+  if (r.response?.blocks) for (const b of r.response.blocks) out.push([b.title, b.text, ...(b.items ?? []).filter((t) => typeof t === "string")].filter(Boolean).join("\n"))
   for (const b of r.blocks) {
     if (b.type === "notice") out.push(b.text)
     else if (b.type === "answer") out.push(b.sentences.map((s) => s.text + (s.citations.length ? ` [${s.citations.join(",")}]` : "")).join(" "))

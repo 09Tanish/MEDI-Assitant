@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 
 from ..core.db import utcnow
 from ..core.errors import ApiError
-from ..models import ConsentRecord
+from ..core.models import ConsentRecord
 from .purposes import PURPOSES, dependents_of
 
 WithdrawHandler = Callable[[Session, str], dict]

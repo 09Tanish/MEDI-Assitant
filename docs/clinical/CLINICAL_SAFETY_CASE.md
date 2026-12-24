@@ -51,7 +51,7 @@ without a stated basis (`tests/assurance/test_registry.py::test_hazard_severity_
 3. Phone photos of lab reports are not supported. Phase 10 investigation (`LAB_PHOTO_INVESTIGATION.md`): a denoise
    fix doubled recall on held-out simulated photos but tripled tenfold errors (lost decimal points), so it was
    rejected and photo uploads were disabled. This is a usability gap and a release limitation.
-4. <!--count:advisories-->9<!--/count--> dependency advisories without fixes (<!--count:advisories_by_package-->chromadb 4, orjson 4, pillow 1<!--/count-->): `docs/security/DEPENDENCY_ADVISORIES.md`. The
+4. <!--count:advisories-->1<!--/count--> dependency advisories without fixes (<!--count:advisories_by_package-->pillow 1<!--/count-->): `docs/security/DEPENDENCY_ADVISORIES.md`. The
    vulnerable Chroma server mode is refused in production.
 6. (Phase 10) The new interface and VITA have had no usability or human-factors study.
 5. No penetration test, no DPDP legal review, no clinical safety officer.

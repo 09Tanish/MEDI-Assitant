@@ -21,7 +21,7 @@ from ..core import audit
 from ..core.authz import login_required, require_user, roles_required
 from ..core.db import get_session, transaction
 from ..core.errors import ApiError, json_body
-from ..models import ROLE_ADMIN, ROLE_CLINICIAN
+from ..core.models import ROLE_ADMIN, ROLE_CLINICIAN
 from . import service
 from .models import ClinicalRuleRecord
 

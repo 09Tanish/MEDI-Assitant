@@ -26,6 +26,7 @@ import hashlib
 import hmac
 import logging
 from datetime import date
+from typing import Any
 
 from flask import current_app
 from sqlalchemy import delete, func, select
@@ -33,11 +34,12 @@ from sqlalchemy.orm import Session
 
 from ..consent import service as consent
 from ..core import audit
-from ..core.db import utcnow
+from ..core.db import get_db, utcnow
 from ..core.errors import ApiError
+from ..core.filestore import DatabaseFileStore, EncryptedFileStore, StorageUnavailable, open_store
 from ..privacy.erasure import on_account_erasure
 from .catalogue import get_catalogue
-from .files import EncryptedFileStore, StorageUnavailable, UploadRejected, inspect_upload
+from .files import UploadRejected, inspect_upload
 from .models import LabExtractionJob, LabObservation, LabReport, LabRevision
 from .normalize import (
     REPORT_WARNINGS,
@@ -84,11 +86,12 @@ def _cfg() -> dict:
     return current_app.extensions["preventvital"].cfg
 
 
-def file_store(cfg: dict | None = None) -> EncryptedFileStore:
+def file_store(cfg: dict | None = None) -> EncryptedFileStore | DatabaseFileStore:
     cfg = cfg or _cfg()
-    if not cfg.get("LAB_STORAGE_DIR"):
+    store = open_store(cfg, get_db() if cfg.get("LAB_FILE_STORE") == "database" else None)
+    if store is None:
         raise ApiError(503, "labs_unavailable", "Lab report storage is not configured on this server.")
-    return EncryptedFileStore(cfg["LAB_STORAGE_DIR"], cfg.get("LAB_STORAGE_MIN_FREE_BYTES", 0))
+    return store
 
 
 def missing_consents(s: Session, user_id: str) -> list[str]:
@@ -169,7 +172,7 @@ def _audit(s: Session, action: str, outcome: str = "success", **kwargs) -> None:
     after_commit(s, lambda: audit.record(action, outcome, **kwargs))
 
 
-def _delete_files_after_commit(s: Session, keys: list[str], store: EncryptedFileStore) -> None:
+def _delete_files_after_commit(s: Session, keys: list[str], store: EncryptedFileStore | DatabaseFileStore) -> None:
     for key in keys:
         if key:
             after_commit(s, lambda k=key: store.delete(k))
@@ -454,7 +457,7 @@ def process_report(s: Session, report: LabReport, cfg: dict | None = None) -> La
     kind = "pdf" if report.file_kind == "pdf" else "image"
     error_code, result = None, None
     try:
-        data = file_store(cfg).get(report.storage_key)
+        data = file_store(cfg).get(report.storage_key or "")
         result = run_extraction(data, kind, cfg)
     except ExtractionFailed as exc:
         error_code = exc.code
@@ -775,6 +778,32 @@ _REPORT_DELETION_HOOKS: list = []
 def on_report_deletion(fn):
     _REPORT_DELETION_HOOKS.append(fn)
     return fn
+
+
+_RESULT_CHANGE_HOOKS: list = []
+
+
+def on_result_change(fn):
+    """Register fn(s, user_id, observation_ids) -> (kind, ids). It supersedes every current output of its own package
+    that read one of these results. History rows are kept."""
+    _RESULT_CHANGE_HOOKS.append(fn)
+    return fn
+
+
+def supersede_derived(s: Session, user_id: str, observation_ids: set[str]) -> dict[str, list[str]]:
+    return {kind: sorted(ids) for kind, ids in (fn(s, user_id, set(observation_ids)) for fn in _RESULT_CHANGE_HOOKS)}
+
+
+def supersede_current(s: Session, model, link, fk, user_id: str, observation_ids: set[str]) -> tuple[list[str], set[str]]:
+    """Supersede the current rows of `model` whose recorded inputs (`link`) include one of the results. Returns their ids
+    and the ids of every row that read them, current or not."""
+    derived: set[str] = set(s.scalars(select(fk).where(link.user_id == user_id, link.observation_id.in_(list(observation_ids)))
+                            .distinct()))
+    rows: Any = s.scalars(select(model).where(model.user_id == user_id, model.id.in_(derived),
+                                         model.status == "current")).all() if derived else []
+    for r in rows:
+        r.status = "superseded"
+    return [r.id for r in rows], derived
 
 
 def delete_report(s: Session, report: LabReport) -> None:

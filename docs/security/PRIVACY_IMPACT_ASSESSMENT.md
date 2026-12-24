@@ -11,7 +11,7 @@ Status key: **[VERIFIED]** implemented and tested · **[PROPOSED]** · **[PENDIN
 
 | Processing | Personal data | Basis (proposed) | Where |
 |---|---|---|---|
-| Anonymous MediBot chat | Message text, not stored by default | none needed if not stored **[LEGAL]** | In memory |
+| Anonymous MediBot chat | Message text and the optional profile, for six hours after the last use; longer only when the visitor chooses to save | To be decided, because it is stored since audit package 6 **[LEGAL]** | DB, encrypted with a key that only the browser's cookie holds; not in backups |
 | Account | Email, password hash, profile | Contract / necessary for the service requested | DB |
 | Health profile, labs, vitals, lifestyle (PR 1–9) | Health data | Separate, specific, not-preselected consents per purpose | DB, encrypted (Fernet, `pv1:` prefix) |
 | Knowledge Q&A history | Questions | Consent `conversation_memory` | DB, encrypted |

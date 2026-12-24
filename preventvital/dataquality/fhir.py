@@ -25,7 +25,7 @@ import uuid
 from datetime import datetime, timezone
 
 from . import model as M
-from . import units as U
+from ..measures import units as U
 
 FHIR_VERSION = "4.0.1"
 PROTOTYPE_VERSION = "dq-fhir-prototype-1.1.0"

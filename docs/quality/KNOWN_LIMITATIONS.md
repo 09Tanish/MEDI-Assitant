@@ -54,16 +54,15 @@ names where it is recorded in more detail.
 12. **No screen-reader testing was possible** in this environment (no NVDA, JAWS, VoiceOver or TalkBack). No
     testing by people who use assistive technology. Automated checks find only part of all accessibility problems;
     **WCAG conformance is not claimed**.
-13. The `/classic/*` pages (kept for continuity) were checked for loading only. They were not re-audited.
+13. The `/classic/*` pages were removed in audit package 6. Their addresses lead to the React pages.
 
 ## Security and privacy
 
 14. Developer self-review only; no penetration test; no independent review (`docs/security/RELEASE_SECURITY_REVIEW.md`).
 15. **No DPDP Act legal review.** Retention periods, breach notification and grievance handling are unconfirmed. **[LEGAL]**
-16. chromadb and orjson: 8 advisories without fixes (chromadb: 2 Critical, 2 High; orjson: severity not published);
-    mitigated by the embedded-only configuration, **not resolved** (`docs/security/DEPENDENCY_ADVISORIES.md`).
-17. Anonymous chats and the limits of the anonymous chat and public knowledge questions are in memory, so the release must run one
-    instance with one worker. All account limits are shared through the database since audit package 2.
+16. chromadb and orjson, with 8 advisories without fixes, were removed in audit package 6. Pillow still has one (item 95).
+17. Resolved in audit package 6: anonymous chats and all limits are shared through the database, and two instances were tested. While the database
+    is down, chats and anonymous limits fall back to the memory of each instance.
 18. The original MediBot `/api/chat` has no application rate limit (left unchanged by rule); platform limits needed.
 
 ## Operations
@@ -76,8 +75,9 @@ names where it is recorded in more detail.
     §8). Production latency and capacity are unknown. In production configuration, personal VITA answers are refused
     until gates pass, so their measured times are those of the refusal path.
 22. The semantic embedding model is not in the default image; the container uses the hashing embedder. Retrieval
-    quality figures from Phase 8 used the semantic model.
-23. The container image is 1.76 GB (Tesseract, PostgreSQL client, scientific Python stack).
+    quality figures from Phase 8 used the semantic model. (Changed: since audit package 5 the image searches with the semantic model.)
+23. The container image is 1.76 GB (Tesseract, PostgreSQL client, scientific Python stack). (Changed: 1.19 GB unpacked since
+    audit package 6, `docs/architecture/OPERATIONS_PACKAGE6.md`.)
 
 ## Process
 
@@ -109,7 +109,7 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 31. Retraction monitoring is scheduler-ready (due check, lock, failure alerts, quarantine verification; Phase 18C) but
     no deployed schedule has been recorded as seen running, so continuous monitoring is not claimed (W06).
 32. SNOMED CT is not used: its licence is unverified (W07).
-33. The ChromaDB and orjson advisories remain without fixes (W08, HAZ-048; see item 16).
+33. The ChromaDB and orjson packages were removed in audit package 6 (W08, HAZ-048; see item 16).
 34. No medical illustration is clinically approved; production serves none (W09).
 35. There are no verified clinical reviewers; 0 approvals and 353 evidence-governance review tasks pending (W10).
 35a. Owner decision 2026-12-20: Phase 18C is conditionally accepted for engineering only; Phase 18 is not complete
@@ -255,7 +255,7 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 93. No independent security review or penetration test has been done. The OWASP tables are a self-assessment.
 94. Patients sign in with a password only. Staff need a code from an authenticator app since audit package 2; it is not
     phishing-resistant (`docs/security/ACCOUNT_SECURITY.md`).
-95. Nine advisories in ChromaDB, orjson and Pillow have no fixed release. They are judged not reachable, without independent
+95. One advisory in Pillow has no fixed release (nine with ChromaDB and orjson until audit package 6). It is judged not reachable, without independent
     confirmation (W08).
 96. The weekly source and dependency checks run only after a merge to the default branch, so they have not been seen running (W06).
 97. The load test used one machine and synthetic reports. No target load has been agreed (W22).
@@ -294,7 +294,7 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 117. Three of 63 unseen test names were not recognised (target: at most one). The names come from web pages, not printed reports.
 118. The accepted input values of the cardiovascular models are partly the developer's and need a clinician. A range cannot find a wrong
      unit when the number stays inside it.
-119. Ages stored before this package have no date and are not used until the person confirms them. The classic page cannot change an age.
+119. Ages stored before this package have no date and are not used until the person confirms them.
 120. A scan with a strong shadow now counts as a photo and is refused in production.
 121. The audit measured pictures with library defaults instead of the application's settings. Package 3 measured both.
 122. No person has reviewed any of the 31 open requests, and `main` is unprotected. Package 4 prepared both; only the owner and a
@@ -317,3 +317,17 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 131. The reading grade depends on how lists are counted (7.6 or 12.4), fits English only and says nothing about understanding.
 132. A database filled before this package shows lists as running text until its sources are imported again.
 133. The question texts of the final set have no stated licence and are not in the repository. Others need the public source to repeat it.
+
+## Audit package 6, operations and architecture
+
+134. Speed was measured on one test machine for 40 seconds per level with a guessed number of users. No real host, no agreed target
+     (`docs/operations/CAPACITY.md`).
+135. Alerts were delivered to a local receiver only. Nobody is named to receive them, and no rehearsal with people took place.
+136. No key management service is connected. The interface was tested against a local imitation; the design had no outside review.
+137. Copies of the audit seals go to a directory. Whether that is outside the server depends on the hosting, which is not chosen.
+138. Unsaved chats and the anonymous profile are now stored encrypted for six hours. The notice needs a legal review **[LEGAL]**.
+139. With several instances, reports must be kept in the database, which grows with them. No object storage was built or tested.
+140. The database itself is still one server. If it stops, only emergency answers, the original chat and public pages work.
+141. If a report worker dies while reading a report, the alert and the next attempt come after up to five minutes.
+142. The description of the API is made from the answers of the test suite. An answer that no test produces is not described.
+143. The older text extractor of the laboratory reader stays, as a comparison and a way back; it is no second page.

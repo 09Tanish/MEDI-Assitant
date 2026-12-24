@@ -20,7 +20,6 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
-from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
@@ -28,8 +27,8 @@ from flask import current_app
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
-from ..clinical.governance import Registry
-from ..clinical.service import ClinicalConfigError, checksum, is_production
+from ..clinical.governance import Active, ClinicalConfigError, Registry, checksum
+from ..core.environment import is_production
 from ..consent import service as consent
 from ..core.db import utcnow
 from ..core.errors import ApiError
@@ -49,7 +48,7 @@ class ScoreConfigError(ClinicalConfigError):
 # ------------------------------------------------------------------ governance
 # Shared with the Health Risk Engine: see clinical/governance.py. At most one scoring formula is active.
 REGISTRY = Registry(model=ScoringConfigRecord, key="formula_id", error=ScoreConfigError, noun="scoring configuration",
-                    parse=parse_config, validate=ScoringConfig.model_validate, single_active=True)
+                    parse=parse_config, validate=ScoringConfig.model_validate, single_active=True, capability="vital_score")
 
 
 def create_draft(s: Session, cfg: dict, data: dict, *, actor_user_id: str | None) -> ScoringConfigRecord:
@@ -75,58 +74,14 @@ def demo_activate(s: Session, cfg: dict, formula_id: str, version: int) -> Scori
 
 
 # ------------------------------------------------------------------ selection
-@dataclass(frozen=True)
-class ActiveConfig:
-    record_id: str
-    formula_id: str
-    version: int
-    checksum: str
-    mode: str  # "approved" | "demonstration"
-    approver_name: str | None
-    approval_date: str | None
-    config: dict  # validated JSON form
-
-    @property
-    def demonstration(self) -> bool:
-        return self.mode == "demonstration"
-
-    def snapshot(self) -> dict:
-        return {"record_id": self.record_id, "formula_id": self.formula_id, "version": self.version,
-                "checksum": self.checksum, "mode": self.mode, "approver_name": self.approver_name,
-                "approval_date": self.approval_date, "config": self.config}
+ActiveConfig = Active
 
 
 def active_config(s: Session, cfg: dict, *, on: date | None = None) -> tuple[ActiveConfig | None, list[str]]:
     """The single usable configuration (approved first; synthetic demonstration only outside production)
     plus codes for stored configurations that were refused."""
-    on = on or utcnow().date()
-    from ..assurance.gates import release_problem  # Phase 9B: clinical release gates (production only)
-
-    gate = release_problem(s, cfg, "vital_score")
-    refused: list[str] = []
-    usable: list[ActiveConfig] = []
-    for rec in REGISTRY.rows(s, "approved"):
-        code = gate or REGISTRY.approved_problem(rec, on)
-        if code:
-            refused.append(code)
-            continue
-        usable.append(ActiveConfig(rec.id, rec.formula_id, rec.version, rec.checksum, "approved", rec.approver_name,
-                                   rec.approval_date.isoformat(), rec.config))
-    if len(usable) > 1:
-        return None, sorted(set(refused + ["multiple_approved_configurations"]))
-    if usable:
-        return usable[0], sorted(set(refused))
-    demos = REGISTRY.rows(s, "demo_active")
-    for rec in demos:
-        code = REGISTRY.demo_problem(cfg, rec)
-        if code:
-            refused.append(code)
-            continue
-        if len(demos) == 1:
-            return ActiveConfig(rec.id, rec.formula_id, rec.version, rec.checksum, "demonstration", None, None,
-                                rec.config), sorted(set(refused))
-        refused.append("multiple_demonstration_configurations")
-    return None, sorted(set(refused))
+    rows, _mode, refused = REGISTRY.active(s, cfg, on)
+    return (rows[0] if rows else None), refused
 
 
 # ------------------------------------------------------------------ scoring
@@ -376,6 +331,12 @@ def record_json(rec: ScoringConfigRecord, *, include_config: bool = True) -> dic
 
 
 # ------------------------------------------------------------------ deletion and erasure
+@labs.on_result_change
+def on_result_changed(s: Session, user_id: str, observation_ids: set[str]) -> tuple[str, list[str]]:
+    ids, _ = labs.supersede_current(s, VitalScoreSnapshot, VitalScoreInput, VitalScoreInput.snapshot_id, user_id, observation_ids)
+    return "vital_score_snapshots", ids
+
+
 @labs.on_report_deletion
 def on_report_deleted(s: Session, report) -> None:
     """Deleting a lab report deletes every score snapshot that read any of its results."""

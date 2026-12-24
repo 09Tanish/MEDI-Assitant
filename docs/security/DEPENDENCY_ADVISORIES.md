@@ -1,4 +1,21 @@
-# Dependency advisories: chromadb and orjson (Phase 10, §21)
+# Dependency advisories
+
+## Current state (audit package 6, 2026-12-24)
+
+| Package | Advisory | Fixed release | Can it be reached? | Remaining risk |
+|---|---|---|---|---|
+| Pillow 13.0.0 | CVE-2026-137940, ImageMath with crafted TIFF pixels | none (13.0.0 is the newest) | Judged no: ImageMath is not used, and only the PNG, JPEG and HEIF decoders are enabled (`labs/files.PILLOW_FORMATS`). Uploaded files are read in the report worker with limits on time and memory | Low by the developer's analysis, **not zero**. Pillow opens files from users |
+
+**ChromaDB and orjson are gone.** Their eight advisories (four each, two of them critical) had no fix. PreventVital used ChromaDB only to find similar vectors among about 22,000, so the vectors are
+now a table of the application database, compared exactly with NumPy (`knowledge/vectorstore.py`). 59 of 123 locked packages left with it. The answers on the frozen question sets are the same or
+one better; the search became faster (`docs/architecture/OPERATIONS_PACKAGE6.md`).
+
+`tools/check_advisories.py` still fails CI on any advisory outside the reviewed list, on an entry past its review date (2027-03-31) and when a fix appears. The list now has one entry. **It was accepted by
+engineering only; an independent security reviewer has to confirm it.** The rest of this page is the earlier history.
+
+---
+
+## Dependency advisories: chromadb and orjson (Phase 10, §21)
 
 Status on 2026-12-17. Source: `pip-audit` (recorded in `docs/security/scan_results_phase9b.json` and re-checked
 with `pip index versions` on this date). This document records the exposure analysis. **It is not a security

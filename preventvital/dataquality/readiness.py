@@ -15,7 +15,7 @@ from __future__ import annotations
 from sqlalchemy.orm import Session
 
 from ..labs.catalogue import get_catalogue
-from . import units as U
+from ..measures import units as U
 
 READINESS_VERSION = "dq-readiness-1.0.0"
 OPERATIONS = {
@@ -101,3 +101,19 @@ def annotate(s: Session, user_id: str, rows: list[dict]) -> dict[str, dict]:
             reasons.append("unit_differs_from_catalogue_unit_conversion_not_verified")
         out[oid] = {"status": "needs_review" if reasons else "no_issue_detected", "reasons": reasons}
     return out
+
+
+def analyte_conversion_status(test_id: str | None, from_text: str | None, to_text: str | None) -> dict:
+    """Status of an analyte-specific conversion. The catalogue's factors are shown as unverified references only;
+    they are never applied by this module."""
+    cat = get_catalogue()
+    test = cat.tests.get(test_id or "")
+    ref = None
+    if test:
+        a, b = cat.resolve_unit(from_text), cat.resolve_unit(to_text)
+        conv = test.units.get(a) if a and b == test.canonical_unit else None
+        if conv is not None:
+            ref = {"factor": str(conv.factor), "offset": str(conv.offset), "basis": conv.basis,
+                   "catalogue_version": cat.version, "catalogue_review_status": cat.review.get("status")}
+    return {"status": U.ANALYTE_SPECIFIC, "available_for_clinical_use": False, "catalogue_reference": ref,
+            "required_approval": "clinical biochemist verification of factor, assay and rounding [CLINICAL]"}

@@ -391,8 +391,3 @@ def test_no_values_or_notes_in_logs(user, caplog):
     text_ = caplog.text
     for secret in ("synthetic-secret-note", "Synthetic-Medicine-Zeta", "Synthetic goal title"):
         assert secret not in text_
-
-
-def test_health_profile_page_is_a_static_shell(api):
-    r = api.client.get("/classic/health-profile")
-    assert r.status_code == 200 and b"health_profile.js" in r.data and b"112" in r.data

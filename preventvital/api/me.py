@@ -13,7 +13,7 @@ from ..core.authz import AUTH_SESSION_KEY, get_owned_or_404, login_required, own
 from ..core.db import get_session, transaction, utcnow
 from ..core.errors import ApiError, json_body, require_str
 from ..accounts import profile_age as age_rules
-from ..models import AuditEvent, ConsentRecord, DataDeletionRequest, UserProfile
+from ..core.models import AuditEvent, ConsentRecord, DataDeletionRequest, UserProfile
 from ..privacy import erasure
 from . import bp, rate_limit
 

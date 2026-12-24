@@ -112,7 +112,7 @@ class MediBot:
         logger.info("MediBot ready: %d conditions, NLP backend=%s, ollama=%s",
                     len(self.kb["conditions"]), self.nlp.backend, llm_adapter.is_enabled())
 
-    # Set by the application: the clinical release state (preventvital/assurance/content_policy.py); None = no limit.
+    # Set by the application: the clinical release state (preventvital/knowledge/content_policy.py); None = no limit.
     content_release = None
 
     def restricted_to(self, entry_ids: set[int]) -> MediBot:

@@ -192,7 +192,7 @@
    "implementation": [
     "preventvital/assurance/service.py",
     "preventvital/assurance/api.py",
-    "templates/review.html"
+    "frontend/src/pages/ReviewPage.tsx"
    ],
    "verification": [
     "tests/assurance/test_review_portal.py::test_review_workflow_consensus_and_independence",
@@ -262,8 +262,7 @@
    "requirement": "The research dashboard shows only measured values from committed files and separates implemented / technically verified / clinically reviewed / clinically validated / authorised.",
    "implementation": [
     "preventvital/assurance/dashboard.py",
-    "templates/validation.html",
-    "static/js/validation.js"
+    "frontend/src/pages/ValidationPage.tsx"
    ],
    "verification": [
     "tests/assurance/test_dashboard.py::test_dashboard_reports_only_measured_values",
@@ -429,8 +428,9 @@
   {
    "id": "REQ-031",
    "source_section": "P10-§21",
-   "requirement": "Vulnerable optional Chroma server mode is refused in production.",
+   "requirement": "The vector index has no server and no separate package: it is a table of the application database (until audit package 6: the vulnerable Chroma server mode was refused in production).",
    "implementation": [
+    "preventvital/knowledge/vectorstore.py",
     "preventvital/config.py"
    ],
    "verification": [
@@ -1165,7 +1165,7 @@
    "requirement": "Normalized observation view keeps the original name, value, unit, printed range, flag, source document, date, method, specimen and correction history; every transformation records id, version, method, original, result and evidence.",
    "implementation": [
     "preventvital/dataquality/model.py",
-    "preventvital/dataquality/units.py"
+    "preventvital/measures/units.py"
    ],
    "verification": [
     "tests/dataquality/test_model.py::test_lab_view_preserves_original_and_never_claims_clinical_verification"
@@ -1177,8 +1177,8 @@
    "source_section": "Phase 20 DQ-03",
    "requirement": "Versioned UCUM-based unit registry with Decimal arithmetic and a recorded rounding policy; analyte-specific, assay-dependent and arbitrary-unit conversions stay unavailable.",
    "implementation": [
-    "preventvital/dataquality/unit_registry.json",
-    "preventvital/dataquality/units.py"
+    "preventvital/measures/unit_registry.json",
+    "preventvital/measures/units.py"
    ],
    "verification": [
     "tests/dataquality/test_units.py::test_exact_conversions",
@@ -1863,8 +1863,8 @@
    "source_section": "Phase 20B §analyte conversions",
    "requirement": "Analyte-specific conversions only from cited molar masses whose formula mass is recomputed independently; conventions and regression equations recorded but not performed; without clinical approval a conversion only annotates a conflict and never merges or plots.",
    "implementation": [
-    "preventvital/dataquality/analyte_conversions.json",
-    "preventvital/dataquality/analyte.py",
+    "preventvital/measures/analyte_conversions.json",
+    "preventvital/measures/analyte.py",
     "preventvital/dataquality/detection.py"
    ],
    "verification": [
@@ -2648,7 +2648,7 @@
    "source_section": "Phase 24 SEC-03",
    "requirement": "Saved anonymous chats are encrypted, follow key rotation and are deleted after the retention period.",
    "implementation": [
-    "preventvital/core/anonymous.py",
+    "preventvital/operations/anonymous.py",
     "chatbot/storage.py"
    ],
    "verification": [
@@ -2664,7 +2664,7 @@
    "source_section": "Phase 24 SEC-04",
    "requirement": "Due deletions and retention run regularly, and erased accounts stay erased after a restore.",
    "implementation": [
-    "preventvital/core/maintenance.py",
+    "preventvital/operations/maintenance.py",
     "preventvital/privacy/erasure.py"
    ],
    "verification": [
@@ -2751,7 +2751,7 @@
    "requirement": "Changes to the audit log are detected, and operators see counts and alerts without identities.",
    "implementation": [
     "preventvital/core/audit_seal.py",
-    "preventvital/core/security_monitor.py"
+    "preventvital/operations/security_monitor.py"
    ],
    "verification": [
     "tests/security/test_controls.py::test_audit_seals_show_changes",
@@ -2815,6 +2815,129 @@
     "tests/assurance/test_phase25_release_record.py::test_record_claims_no_validation_or_clinical_readiness",
     "tests/assurance/test_phase25_release_record.py::test_migrations_are_one_chain_with_downgrades",
     "tests/assurance/test_phase25_release_record.py::test_no_weakness_or_hazard_is_closed_without_evidence"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-192",
+   "source_section": "OPS-01 / AUD-07-002",
+   "requirement": "A new instance loads the knowledge search before it takes visitors, keeps the word index on disk, and never lets visitors queue behind a rebuild; emergency messages are answered meanwhile.",
+   "implementation": [
+    "preventvital/knowledge/lexical_cache.py",
+    "preventvital/knowledge/service.py",
+    "deploy/gunicorn.conf.py",
+    "tools/operations_experiment.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_word_index.py::test_a_loaded_index_gives_the_same_scores",
+    "tests/knowledge/test_word_index.py::test_visitors_are_not_queued_behind_a_build"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Measured on one 4-CPU test machine. No real host, no agreed number of users."
+  },
+  {
+   "id": "REQ-193",
+   "source_section": "OPS-02 / AUD-07-004",
+   "requirement": "A watcher outside the application notices a stopped instance, database, report worker or maintenance, tells a receiver, and reports the recovery. Metrics and alerts hold no personal data.",
+   "implementation": [
+    "deploy/watch.py",
+    "preventvital/operations/metrics.py",
+    "preventvital/operations/security_monitor.py"
+   ],
+   "verification": [
+    "tests/integration/test_monitoring.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Tested with a local receiver. Nobody is named to receive alerts."
+  },
+  {
+   "id": "REQ-194",
+   "source_section": "OPS-05, OPS-06 / AUD-01-011, AUD-07-003",
+   "requirement": "Anonymous conversations are kept encrypted for six hours in the database, continue after a restart and on another instance, and a deleted one never comes back, also not from a backup.",
+   "implementation": [
+    "preventvital/chatmemory/store.py",
+    "preventvital/privacy/ledger.py",
+    "preventvital/core/filestore.py"
+   ],
+   "verification": [
+    "tests/integration/test_chat_memory.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "The privacy notice for this storage needs a legal review [LEGAL]."
+  },
+  {
+   "id": "REQ-195",
+   "source_section": "OPS-07 / AUD-06-010",
+   "requirement": "Data keys can be kept wrapped by a second key outside the application, rotated without a stop, and recovered with an offline key; copies of the audit seals are compared.",
+   "implementation": [
+    "preventvital/core/keystore.py",
+    "preventvital/operations/keys.py",
+    "preventvital/core/audit_seal.py"
+   ],
+   "verification": [
+    "tests/security/test_key_management.py",
+    "tests/integration/test_key_rotation.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "No key management service is connected; the interface was tested against a local imitation."
+  },
+  {
+   "id": "REQ-196",
+   "source_section": "OPS-08 / AUD-01-005",
+   "requirement": "No page has a second implementation except the original MediBot page; earlier addresses lead to the page.",
+   "implementation": [
+    "preventvital/__init__.py",
+    "frontend/src/App.tsx"
+   ],
+   "verification": [
+    "tests/vita/test_pages.py::test_no_page_has_a_second_implementation",
+    "tests/vita/test_pages.py::test_earlier_addresses_lead_to_the_page"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-197",
+   "source_section": "OPS-09 / AUD-01-006",
+   "requirement": "No package imports another in a circle; CI fails on a new circle.",
+   "implementation": [
+    "tools/check_dependencies.py"
+   ],
+   "verification": [
+    "tests/contract/test_dependencies.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-198",
+   "source_section": "OPS-10 / AUD-01-010",
+   "requirement": "Every API route is described in one file made from the code, each successful answer in the test suite is compared with it, and the frontend types come from it.",
+   "implementation": [
+    "tools/api_contract.py",
+    "docs/api/openapi.json",
+    "preventvital/core/paging.py"
+   ],
+   "verification": [
+    "tests/contract/test_api.py::test_every_route_is_described_and_the_types_match",
+    "tests/contract/test_api.py::test_refusals_have_one_form",
+    "tests/contract/test_api.py::test_pages_of_a_list"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-199",
+   "source_section": "OPS-11 / AUD-01-008",
+   "requirement": "The rules for a clinical approval (exact content, another person, date, expiry, revocation, capability) exist once and are used by every kind of clinical configuration.",
+   "implementation": [
+    "preventvital/clinical/governance.py",
+    "preventvital/core/approvals.py",
+    "preventvital/clinical/immutability.py"
+   ],
+   "verification": [
+    "tests/assurance/test_approval_rules.py"
    ],
    "status": "implemented_technically_verified",
    "status_note": ""

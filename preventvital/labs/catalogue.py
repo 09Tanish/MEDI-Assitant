@@ -14,7 +14,7 @@ Anything else stays UNMAPPED: it is kept for review but can never be scored.
 Bare "Glucose" is deliberately not an alias (fasting vs random is unknown).
 
 Conversion factors are not stored here or in catalogue.json: they are computed when the catalogue is loaded, from the
-molar masses and the HbA1c equation in dataquality/analyte_conversions.json and from dataquality/unit_registry.json
+molar masses and the HbA1c equation in measures/analyte_conversions.json and from measures/unit_registry.json
 (audit package 3, AUD-04-006: every factor is stored once).
 """
 from __future__ import annotations
@@ -85,7 +85,7 @@ def _conversion(test_id: str, unit: str, canonical: str, spec: dict) -> UnitConv
         if Decimal(str(spec["factor"])) != 1:
             raise ValueError(f"{test_id}: a conversion factor may not be stored in the catalogue")
         return UnitConversion(Decimal(1), Decimal(0), spec.get("basis"))
-    from ..dataquality.constants import factor
+    from ..measures.constants import factor
     f = factor(test_id, unit, canonical, spec["from"])
     return UnitConversion(f.slope, f.intercept, f.basis)
 

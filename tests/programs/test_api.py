@@ -666,8 +666,3 @@ def test_no_llm_and_no_values_in_logs(app, demo, caplog, monkeypatch):
     patient.get(f"{ENROLL}/{eid}/progress")
     for needle in ("6.1", "Private goal text", "HbA1c"):
         assert needle not in caplog.text
-
-
-def test_programs_page_served(api):
-    r = api.client.get("/classic/programs")
-    assert r.status_code == 200 and b"programs.js" in r.data

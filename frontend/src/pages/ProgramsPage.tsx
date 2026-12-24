@@ -3,7 +3,7 @@
 // person can pause, resume, leave or delete at any time. No program claims a health improvement.
 import * as React from "react"
 import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query"
-import { BookOpenText, CheckCircle2, CircleHelp, ListChecks, MinusCircle, Slash, Star } from "lucide-react"
+import { BookOpenText, CheckCircle2, CircleHelp, MinusCircle, Slash, Star } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
 import {
   Bullets, CriticalNotices, DemoBanner, MissingList, References, SubLabel, SupportingTable, Unavailable,
@@ -28,7 +28,7 @@ import { cn } from "@/lib/utils"
 interface Activity { activity_id: string; kind: string; kind_label: string; title: string; repeat_interval_days?: number | null
   interval_source?: Reference | null }
 interface Eligibility { state: string; note?: string | null; matched_conditions?: string[]; matched_exclusions?: string[]
-  supporting_observations?: SupportingObservation[]; risk_evidence?: { rule_id: string; rule_version?: number
+  supporting_observations?: SupportingObservation[]; risk_evidence?: { rule_id: string; rule_version?: number | null
     risk_state?: string | null; usable: boolean }[]; missing_information?: MissingInfo[]; follow_up_guidance?: string[] }
 interface Program { program_id: string; version: number; name: string; description: string; category_label: string
   is_primary?: boolean; eligibility?: Eligibility | null; why_shown?: string; interest?: { matches_stated_interest: boolean
@@ -36,19 +36,19 @@ interface Program { program_id: string; version: number; name: string; descripti
   duration?: { weeks: number } | null; clinical_references?: Reference[]; limitations?: string[]
   review_status: { status: string; approved_by?: string | null; approval_date?: string | null }
   enrollment?: { status: string } | null }
-interface Catalogue { status: string; message?: string; note?: string; programs: Program[]; demonstration?: boolean
+export interface Catalogue { status: string; message?: string; note?: string; programs: Program[]; demonstration?: boolean
   demonstration_label?: string | null }
-interface Recs extends Catalogue { evaluated_at?: string; engine_version?: string; critical_notices?: CriticalNotice[]
+export interface Recs extends Catalogue { evaluated_at?: string; engine_version?: string; critical_notices?: CriticalNotice[]
   critical_notice_text?: string | null; selection?: { primary?: unknown; explanation: string; policy?: { title: string
     policy_id: string; version: number; tie_break_text: string } | null } | null }
-interface Enrollment { id: string; status: string; basis: string; evidence_note?: string | null; left_at?: string | null
+export interface Enrollment { id: string; status: string; basis: string; evidence_note?: string | null; left_at?: string | null
   demonstration?: boolean; demonstration_label?: string | null
   program: { name: string; category_label: string; program_id: string } }
-interface ProgressData { summary: { activities_completed: number; activities_total: number; activity_completion_percent: number }
+export interface ProgressData { summary: { activities_completed: number; activities_total: number; activity_completion_percent: number }
   note: string; goals: string[]; activities: (Activity & { completions: number; next_reminder_date?: string | null })[]
   goal_check_ins: { at: string; goal_status?: string | null; note?: string | null }[]
   lab_history?: { test_name?: string; test_id: string; comparator?: string | null; value: string; unit?: string | null
-    sample_date: string }[]; lab_history_note?: string }
+    sample_date: string }[] | null; lab_history_note?: string | null }
 
 const STATE: Record<string, { text: string; tone: Tone; icon: typeof Star }> = {
   eligible: { text: "Matches approved criteria", tone: "info", icon: CheckCircle2 },
@@ -307,8 +307,6 @@ export function ProgramsPage({ user }: { user: User }) {
         <PageHeader eyebrow="Prevention" title="Preventive programs" description="Educational programs that a clinician
           has approved. You are never enrolled automatically, and a program is not treatment." />
         <ProgramsView />
-        <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><ListChecks className="size-3.5" aria-hidden="true" />
-          Prefer the previous layout? <a className="underline" href="/classic/programs">Classic programs page</a></p>
       </Page>
     </AppShell>
   )

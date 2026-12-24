@@ -23,7 +23,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from ..core.crypto import EncryptedJSON, EncryptedText
 from ..core.db import UTCDateTime, utcnow
-from ..models import Base, new_id
+from ..core.models import Base, new_id
 
 GATE_DECISIONS = ("passed", "failed", "revoked")
 INCIDENT_CATEGORIES = ("missed_emergency", "false_emergency", "incorrect_information", "lab_extraction_error",

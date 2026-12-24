@@ -251,6 +251,8 @@ def clean_work_dir(root: Path) -> int:
 def work_dir(cfg: dict) -> Path:
     if cfg.get("LAB_WORK_DIR"):
         return Path(cfg["LAB_WORK_DIR"])
+    if cfg.get("LAB_FILE_STORE") == "database":      # nothing to share: this process alone reads its working copies
+        return Path(tempfile.gettempdir()) / "preventvital-lab-work"
     return Path(cfg["LAB_STORAGE_DIR"]) / ".work"
 
 

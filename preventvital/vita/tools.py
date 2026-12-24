@@ -341,7 +341,7 @@ def _h_trend(ctx: ToolContext, a: dict) -> dict:
 
 
 def _h_profile(ctx: ToolContext, a: dict) -> dict:
-    from ..models import UserProfile
+    from ..core.models import UserProfile
     ids = [k for k in hi.INPUTS if k.startswith(("vital.", "derived."))]
     rec = hi.own_records(ctx.s, ctx.user_id, ids)
     if rec["status"] != "ok":

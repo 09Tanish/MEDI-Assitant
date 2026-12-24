@@ -318,12 +318,12 @@ _CRUSHED = re.compile(
 
 def precheck(bot, question: str) -> SafetyDecision:
     """The one emergency and refusal decision of both assistants. In production its text is then limited to what has been
-    released (assurance.content_policy): the decision, 112 and Tele-MANAS never depend on that."""
+    released (knowledge.content_policy): the decision, 112 and Tele-MANAS never depend on that."""
     decision = _decide(bot, question)
     release = getattr(bot, "content_release", None)
     if release is None or decision.status == "ok":
         return decision
-    from ..assurance.content_policy import limit_decision
+    from .content_policy import limit_decision
     return limit_decision(decision, question, release())
 
 

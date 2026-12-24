@@ -19,9 +19,9 @@ from flask import Flask, Response, jsonify, render_template, request, session
 from chatbot.engine import MAX_MESSAGE_LENGTH, MediBot
 from chatbot.knowledge_retriever import KnowledgeBaseError
 from chatbot.response_generator import DISCLAIMER, to_plain_text
-from chatbot.storage import Database, SessionStore
+from chatbot.storage import SessionStore
 from preventvital import init_foundation
-from preventvital.assurance import content_policy
+from preventvital.knowledge import content_policy
 from preventvital.config import ENV_VAR, ConfigError, load_config, resolve_environment
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -75,8 +75,8 @@ class ChatContext:
         return self.store.get(session["sid"], owner)
 
     def get_conversation(self, sess: dict, conv_id: str | None, create: bool = True):
-        if conv_id and _ID_RE.match(conv_id) and conv_id in sess["conversations"]:
-            return sess["conversations"][conv_id]
+        if isinstance(conv_id, str) and _ID_RE.match(conv_id) and (conv := self.store.open(sess, conv_id)):
+            return conv
         return self.store.new_conversation(sess) if create else None
 
     def release(self):
@@ -115,6 +115,14 @@ def _page_routes(app: Flask, ctx: ChatContext) -> None:
     @app.errorhandler(413)
     def too_large(_):
         return bad_request("Request is too large.", 413)
+
+    @app.errorhandler(405)
+    def wrong_method(exc):
+        if not request.path.startswith("/api/"):
+            return exc.get_response()
+        resp, status = bad_request("This address does not take that method.", 405)
+        resp.headers["Allow"] = ", ".join(sorted(exc.valid_methods or ()))
+        return resp, status
 
     @app.errorhandler(404)
     def not_found(_):
@@ -247,7 +255,7 @@ def _conversation_routes(app: Flask, ctx: ChatContext) -> None:
 
 
 def _profile_routes(app: Flask, ctx: ChatContext) -> None:
-    """Profile (memory only) and settings."""
+    """Profile (for this session only) and settings."""
     store, current_session = ctx.store, ctx.current_session
 
     @app.get("/api/profile")
@@ -282,13 +290,12 @@ def _profile_routes(app: Flask, ctx: ChatContext) -> None:
             items = [str(x).strip()[:80] for x in raw if str(x).strip()][:20]
             if items:
                 profile[key] = items
-        sess = current_session()
-        sess["profile"] = profile  # kept in memory only — never written to disk
+        store.set_profile(current_session(), profile)     # kept with the session only, never with saved conversations
         return jsonify({"profile": profile})
 
     @app.delete("/api/profile")
     def clear_profile():
-        current_session()["profile"] = {}
+        store.set_profile(current_session(), {})
         return jsonify({"profile": {}})
 
     @app.post("/api/settings")
@@ -338,15 +345,11 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
     except KnowledgeBaseError as exc:
         log.error("Cannot start MediBot: %s", exc)
         raise
-    # Phase 13: containers keep the anonymous chat store on the data volume (MEDIBOT_DB_PATH), not in the image.
-    legacy_path = db_path or os.environ.get("MEDIBOT_DB_PATH")
-    store = SessionStore(Database(legacy_path) if legacy_path else Database())
     app.extensions["medibot"] = bot
-    app.extensions["medibot_store"] = store
-    # Accounts, consent, privacy and security (/api/v1). Anonymous chat below is unchanged.
+    # Accounts, consent, privacy and security (/api/v1), and the shared memory of the chat (AUD-01-011).
     init_foundation(app, db_path=db_path, env_name=env, overrides=overrides)
 
-    ctx = ChatContext(bot, store)
+    ctx = ChatContext(bot, app.extensions["medibot_store"])
     for register in (_page_routes, _chat_routes, _conversation_routes, _profile_routes, _content_routes):
         register(app, ctx)
     return app

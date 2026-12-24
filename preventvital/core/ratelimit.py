@@ -56,7 +56,7 @@ class SharedRateLimiter:
 
     def _locked_row(self, s, key_hash: str, now: int, window: int):
         """The row of this key, locked until the transaction ends (PostgreSQL: the row, SQLite: the database)."""
-        from ..models import RateLimit
+        from .models import RateLimit
         for _ in range(5):
             s.execute(self._insert(RateLimit).values(key_hash=key_hash, started_ms=now, used=0, used_before=0,
                                                      noted_until_ms=0, expires_ms=now + 2 * window)
@@ -94,7 +94,7 @@ class SharedRateLimiter:
 
     def first_block(self, key: str, window: int) -> bool:
         """True once per window for a blocked key, so one audit event is written and not one per refused request."""
-        from ..models import RateLimit
+        from .models import RateLimit
         from .db import independent_session
         now = int(self._clock() * 1000)
         with independent_session(self._db) as s:
@@ -102,7 +102,7 @@ class SharedRateLimiter:
                              .values(noted_until_ms=now + window * 1000)).rowcount == 1
 
     def reset(self, key: str | None = None) -> None:
-        from ..models import RateLimit
+        from .models import RateLimit
         from .db import independent_session
         with independent_session(self._db) as s:
             stmt = delete(RateLimit)
@@ -110,7 +110,7 @@ class SharedRateLimiter:
 
     def sweep(self, batch: int = 5000) -> int:
         """Remove expired rows. Keys come from client input, so they must not stay for ever."""
-        from ..models import RateLimit
+        from .models import RateLimit
         from .db import independent_session
         now = int(self._clock() * 1000)
         try:

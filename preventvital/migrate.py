@@ -15,6 +15,7 @@ from alembic.runtime.migration import MigrationContext
 from sqlalchemy import create_engine, inspect
 
 from .config import normalize_database_url
+from .core.db import only_one
 
 ROOT = Path(__file__).resolve().parent.parent
 LEGACY_TABLES = {"conversations", "messages"}
@@ -50,9 +51,15 @@ def _stamp_legacy_if_needed(url: str, cfg: Config) -> bool:
 
 
 def upgrade(url: str, revision: str = "head") -> None:
+    """Several instances may start at once: the first one migrates, the others wait and find nothing left to do."""
     cfg = alembic_config(url)
-    _stamp_legacy_if_needed(url, cfg)
-    command.upgrade(cfg, revision)
+    engine = create_engine(normalize_database_url(url))
+    try:
+        with only_one(engine, "migrations", wait=True):
+            _stamp_legacy_if_needed(url, cfg)
+            command.upgrade(cfg, revision)
+    finally:
+        engine.dispose()
 
 
 def downgrade(url: str, revision: str) -> None:

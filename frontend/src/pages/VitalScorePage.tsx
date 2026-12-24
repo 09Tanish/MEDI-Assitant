@@ -2,7 +2,6 @@
 // configured scale, coverage, inputs used and excluded, history and limitations. A score is never coloured good or
 // bad, and the page has no formula of its own: without an approved configuration it explains why nothing is shown.
 import { useQuery } from "@tanstack/react-query"
-import { Gauge } from "lucide-react"
 import { CartesianGrid, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis } from "recharts"
 import { AppShell } from "@/components/shell/AppShell"
 import { Bullets, DemoBanner, References, ReviewLine, SubLabel, Unavailable, type Reference } from "@/components/assessment"
@@ -20,7 +19,7 @@ interface Domain { domain_id: string; label: string; score: string | null; param
 interface Param { parameter_id: string; label: string; domain: string; used: boolean; value_used?: string | null
   unit?: string | null; parameter_score?: string | null; contribution_to_overall?: string | null
   excluded_reason?: string | null; excluded_explanation?: string | null; input?: { sample_date?: string | null } | null }
-interface Score {
+export interface Score {
   status: string; message?: string; note?: string; overall_score: string | null; scale?: Scale
   demonstration?: boolean; demonstration_label?: string | null; calculated_at?: string; as_of?: string
   coverage?: { parameters_used: number; parameters_configured: number; domains_scored: number
@@ -32,9 +31,9 @@ interface Score {
   references?: Reference[]; population?: string
 }
 interface Snapshot { as_of: string; calculated_at: string; overall_score: string | null; demonstration?: boolean
-  formula: { formula_id: string; version: number }; change_from_previous: { comparable: boolean; delta?: string
-    reason?: string } | null }
-interface History { snapshots: Snapshot[]; change_note: string }
+  formula: { formula_id: string; version: number }; change_from_previous: { comparable: boolean; delta?: string | null
+    reason?: string | null } | null }
+export interface History { snapshots: Snapshot[]; change_note: string }
 
 const REASONS: Record<string, string> = {
   missing: "no confirmed result", outside_recency_window: "result too old for this formula",
@@ -182,8 +181,6 @@ export function VitalScorePage({ user }: { user: User }) {
           a higher or lower number is not labelled better or worse." />
         <ConsentGate need={["health_data_storage", "lab_report_processing"]} what="the Vital Score"><ScoreView />
           <InputReadiness op="vital_score" tool="the Vital Score" /></ConsentGate>
-        <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><Gauge className="size-3.5" aria-hidden="true" />
-          Prefer the previous layout? <a className="underline" href="/classic/vital-score">Classic Vital Score page</a></p>
       </Page>
     </AppShell>
   )

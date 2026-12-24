@@ -1,4 +1,4 @@
-// Health Profile (Phase 12): every function of the classic page (/classic/health-profile) on the same API.
+// Health Profile (Phase 12): every function of the earlier page on the same API.
 // Values are saved as reported by the person; entry limits catch typing errors only. No targets for blood pressure,
 // heart rate or oxygen are offered (those are for a clinician), and medicines are listed for the person's own record
 // only: PreventVital never advises starting, stopping or changing them.
@@ -26,11 +26,11 @@ import type { User } from "@/lib/types"
 interface Kind { kind: string; label: string; methods: string[]; context?: Record<string, string[]>
   context_ints?: Record<string, [number, number]>
   components: { key: string; label: string; units: string[]; canonical_unit: string; entry_limits: [string, string] }[] }
-interface Catalogue { kinds: Kind[]; lifestyle: Record<string, Record<string, Spec>>; lifestyle_notice: string
+export interface Catalogue { kinds: Kind[]; lifestyle: Record<string, Record<string, Spec>>; lifestyle_notice: string
   history: Record<string, Record<string, Spec>>; history_label: string; family: Record<string, Spec>
   premature_cvd_question: string; premature_cvd_answers: string[]; goal_categories: string[]
   goal_metrics: Record<string, string>; emergency_reminder: string; entry_limits_note: string }
-interface Vital { id: string; kind: string; label: string; measured_at: string; method: string | null
+export interface Vital { id: string; kind: string; label: string; measured_at: string; method: string | null
   context: Record<string, unknown>; values: Record<string, { value: string; unit: string }>
   provenance: { status: string; confirmation: string; source_kind: string; verification: string } }
 interface Emergency { title?: string; message?: string; blocks?: { title?: string; text?: string; items?: string[] }[] }
@@ -276,9 +276,9 @@ function Lifestyle({ cat }: { cat: Catalogue }) {
   )
 }
 
-interface Goal { id: string; title: string; category: string; status: string
+export interface Goal { id: string; title: string; category: string; status: string
   progress?: { latest_value: string | null; unit: string; direction: string; target_value: string; status: string
-    remaining: string; missing: string; note: string } | null
+    remaining: string; missing?: string; note: string } | null
   checkins?: { self_assessment: string; at: string }[] }
 
 function Goals({ cat }: { cat: Catalogue }) {
@@ -370,7 +370,7 @@ function MedicalHistory({ cat }: { cat: Catalogue }) {
 
 function FamilyHistory({ cat }: { cat: Catalogue }) {
   const q = useQuery({ queryKey: ["family"], queryFn: () => api<{ entries: { id: string; entry_type: string; answer?: string
-    details: Record<string, string | number> }[] }>("GET", "/health/family-history") })
+    details?: Record<string, string | number> }[] }>("GET", "/health/family-history") })
   const { msg, run } = useSubmit()
   const current = q.data?.entries.find((e) => e.entry_type === "premature_cvd_answer")?.answer ?? ""
   return (
@@ -393,8 +393,8 @@ function FamilyHistory({ cat }: { cat: Catalogue }) {
         <p className="text-xs text-muted-foreground">Your own answer. PreventVital does not decide what counts as “young”.</p></div>
       <Notice msg={msg} />
       <ul className="flex flex-col gap-1 text-sm" id="familyList">{(q.data?.entries ?? []).filter((e) => e.entry_type === "relative_condition").map((e) => (
-        <li key={e.id} className="flex flex-wrap items-center gap-2"><span>{human(String(e.details.relative))}: {human(String(e.details.condition_other ?? e.details.condition))}
-          {e.details.age_at_onset !== undefined ? ` (age ${e.details.age_at_onset})` : ""}</span>
+        <li key={e.id} className="flex flex-wrap items-center gap-2"><span>{human(String(e.details?.relative ?? ""))}: {human(String(e.details?.condition_other ?? e.details?.condition ?? ""))}
+          {e.details?.age_at_onset !== undefined ? ` (age ${e.details.age_at_onset})` : ""}</span>
           <span className="text-xs text-muted-foreground">Reported by you</span>
           <Button variant="link" size="sm" className="h-auto min-h-11 p-0" onClick={() => run(() => api("DELETE", `/health/family-history/${e.id}`), "Deleted.")}>Delete</Button></li>))}</ul>
     </Panel>

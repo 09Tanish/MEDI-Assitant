@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from preventvital.dataquality import analyte, constants
+from preventvital.measures import analyte, constants
 from preventvital.labs import catalogue as C
 from preventvital.labs.docintel.identity import classify
 from preventvital.labs.normalize import normalize
@@ -99,7 +99,7 @@ def test_no_second_copy_of_a_factor_in_the_code():
                          r"113\.12|0\.4006(?:47)?|400\.647|2\.496|1\.3554|1\.355388|1355\.388|0\.09148)(?!\d)")
     hits = [str(p.relative_to(ROOT)) for ext in ("*.py", "*.json") for p in ROOT.rglob(ext)
             if "knowledge" not in p.parts and numbers.search(p.read_text(encoding="utf-8"))]
-    assert hits == ["dataquality/analyte_conversions.json"]
+    assert hits == ["measures/analyte_conversions.json"]
 
 
 def test_unknown_sources_and_units_are_refused():

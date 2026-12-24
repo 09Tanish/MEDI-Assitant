@@ -7,10 +7,10 @@ from decimal import Decimal
 
 import pytest
 
-from preventvital.dataquality import analyte as A
+from preventvital.measures import analyte as A
 from preventvital.dataquality import compatibility as C
 from preventvital.dataquality import detection as Det
-from preventvital.dataquality import units as U
+from preventvital.measures import units as U
 
 REG = json.loads(A.PATH.read_text(encoding="utf-8"))
 
@@ -150,6 +150,6 @@ def test_clinical_engines_do_not_import_the_analyte_module():
     from pathlib import Path
     root = Path(__file__).resolve().parents[2] / "preventvital"
     users = [str(p.relative_to(root)) for p in root.rglob("*.py")
-             if "dataquality.analyte" in p.read_text(encoding="utf-8") or
-             ("import analyte" in p.read_text(encoding="utf-8") and p.parent.name != "dataquality")]
+             if "measures.analyte" in p.read_text(encoding="utf-8") or
+             ("import analyte" in p.read_text(encoding="utf-8") and p.parent.name not in ("dataquality", "measures"))]
     assert users == []

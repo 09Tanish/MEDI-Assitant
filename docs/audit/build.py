@@ -12,6 +12,19 @@ ALWAYS = ("title", "evidence", "impact", "confidence", "affected")
 WEAK = ("exploitability", "likelihood", "root_cause", "root_cause_status", "improvement", "benefit", "acceptance", "effort")
 
 
+#: The evidence describes the audited commit. Files that a package moved since then, or removed (None).
+MOVED = {
+    "templates/labs.html": None, "static/js/labs.js": None,     # package 6: the old pages are gone (AUD-01-005)
+    "preventvital/assurance/content_policy.py": "preventvital/knowledge/content_policy.py",
+    "preventvital/dataquality/analyte_conversions.json": "preventvital/measures/analyte_conversions.json",
+    "preventvital/dataquality/constants.py": "preventvital/measures/constants.py",
+}
+
+
+def _known(path: str) -> bool:
+    return (ROOT / path).exists() or (path in MOVED and (MOVED[path] is None or (ROOT / MOVED[path]).exists()))
+
+
 def load(name, key):
     return {x["id"] for x in json.loads((ROOT / "governance" / name).read_text())[key]}
 
@@ -36,7 +49,7 @@ def problems(findings):
         if f.get("status") not in ("open", "in_progress", "remediated_pending_review") or \
                 (f["status"] != "open") != bool(f.get("remediation")):
             out.append(f"{i}: a status other than open needs a remediation record")
-        out += [f"{i}: no such file {e}" for e in f["evidence"] + f.get("remediation", {}).get("records", []) if not (ROOT / e.split("::")[0]).exists()]
+        out += [f"{i}: no such file {e}" for e in f["evidence"] + f.get("remediation", {}).get("records", []) if not _known(e.split("::")[0])]
         out += [f"{i}: unknown {x}" for x in f["weaknesses"] if x not in weak]
         out += [f"{i}: unknown {x}" for x in f["hazards"] if x not in haz]
     return out

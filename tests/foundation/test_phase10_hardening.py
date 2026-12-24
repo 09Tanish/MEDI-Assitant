@@ -12,8 +12,10 @@ from tests.production import set_env
 def test_chroma_server_mode_is_refused_in_production(monkeypatch):
     set_env(monkeypatch)
     with pytest.raises(ConfigError, match="chroma-http"):
-        validate_config(_prod(KNOWLEDGE_VECTOR_STORE="chroma-http", KNOWLEDGE_CHROMA_HOST="chroma.internal"))
-    validate_config(_prod(KNOWLEDGE_VECTOR_STORE="chroma-persistent"))
+        validate_config(_prod(KNOWLEDGE_VECTOR_STORE="chroma-http"))
+    with pytest.raises(ConfigError, match="must be database"):   # removed in audit package 6
+        validate_config(_prod(KNOWLEDGE_VECTOR_STORE="chroma-persistent"))
+    validate_config(_prod(KNOWLEDGE_VECTOR_STORE="database"))
     validate_config({**_prod(KNOWLEDGE_VECTOR_STORE="chroma-http"), "ENV_NAME": "development"})
 
 
@@ -46,7 +48,5 @@ def test_photo_uploads_are_refused_by_default_and_in_production(monkeypatch):
 
 def test_labs_page_does_not_offer_photos_when_disabled(make_app):
     app = make_app(LAB_PHOTO_UPLOADS=False)
-    html = app.test_client().get("/classic/labs").get_data(as_text=True)
-    assert ".jpg" not in html and "Photos of reports" in html
     spa = app.test_client().get("/labs").get_data(as_text=True)        # Phase 12 React page: flag passed down
     assert 'data-photo-uploads="0"' in spa and ".jpg" not in spa

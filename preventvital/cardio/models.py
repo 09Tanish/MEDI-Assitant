@@ -9,11 +9,12 @@ from __future__ import annotations
 
 from datetime import date, datetime
 
-from sqlalchemy import JSON, Boolean, CheckConstraint, Date, Integer, String, UniqueConstraint, event, inspect
+from sqlalchemy import JSON, Boolean, CheckConstraint, Date, Integer, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
+from ..clinical.immutability import protect_reviewed
 from ..core.db import UTCDateTime, utcnow
-from ..models import Base, new_id
+from ..core.models import Base, new_id
 
 
 class CardioModelApproval(Base):
@@ -42,17 +43,5 @@ class CardioModelApproval(Base):
     retired_by: Mapped[str | None] = mapped_column(String(32))
 
 
-_FROZEN = ("model_id", "version", "synthetic", "config", "checksum", "effective_date", "expiry_date")
-
-
-@event.listens_for(CardioModelApproval, "before_update")
-def _reviewed_approvals_are_immutable(_mapper, _conn, target):
-    state = inspect(target)
-    hist = state.attrs.status.history
-    previous = hist.deleted[0] if hist.deleted else target.status
-    if previous == "draft":
-        return
-    for name in _FROZEN:
-        if state.attrs[name].history.has_changes():
-            raise PermissionError(f"cardio model approval {target.model_id} v{target.version} is {previous}; "
-                                  "its content cannot be modified")
+protect_reviewed(CardioModelApproval, "model_id", ("model_id", "version", "synthetic", "config", "checksum",
+                                                  "effective_date", "expiry_date"))

@@ -10,11 +10,13 @@ the release-candidate container.
 | Asset | Where it lives | How it is backed up |
 |---|---|---|
 | Database (accounts, consents, audit, reports, observations, assurance records, VITA conversations) | PostgreSQL | `pg_dump --format=custom --no-owner --no-privileges` inside the bundle. Health columns stay encrypted with the data keys |
-| Original report files | `/data/lab_files`, encrypted with the data keys | Copied as stored (still encrypted) with the `.preventvital-store` marker |
+| Original report files | `/data/lab_files`, or the database with `PREVENTVITAL_LAB_FILE_STORE=database`; encrypted with the data keys | Copied as stored (still encrypted) with the `.preventvital-store` marker |
 | Data encryption keys (`PREVENTVITAL_DATA_KEYS`) | Hosting secret store | **Not in the bundle.** Kept offline by two named custodians. Without them, restored health data is unreadable |
 | Backup key (`PREVENTVITAL_BACKUP_KEY`) | Hosting secret store and offline | Not in the bundle. Must differ from every data key (the tool refuses otherwise) |
-| Knowledge index | `/data/knowledge_index` | Not backed up: rebuild it from the repository corpus (`knowledge import-corpus`, then review) |
-| Legacy MediBot chat history | `/data/medibot_chat.db` | Not in the bundle (anonymous, non-personal chat sessions). Copy the disk snapshot if it must be kept |
+| Knowledge index | Table of the database, and a file in `/data/knowledge_index` | The table is in the bundle; the file is made again by itself |
+| Saved MediBot chats | Database | In the bundle, encrypted. Unsaved chats (six hours) are left out |
+| Key file (`PREVENTVITAL_KEY_FILE`) | Data volume | Copy it after every change of a key. Useless without the wrapping key or the recovery key (`KEY_MANAGEMENT.md`) |
+| Deletions and copies of the audit seals | `PREVENTVITAL_SAFEKEEPING_DIR` | Copy the directory every day to other storage. It must be newer than the bundle that is restored |
 
 ## 2. Bundle format and protections
 
@@ -133,7 +135,7 @@ A backup still holds accounts that were erased after it was made. Their pseudony
 
 1. Give the newest ledger to the restore: `python tools/backup.py restore BUNDLE --database-url URL --storage-dir DIR
    --erasure-ledger /path/to/.erased-accounts`.
-2. **Before letting people in**, run `flask --app app preventvital maintenance`. It erases those accounts again and prints the number.
+2. **Before letting people in**, run `flask --app app preventvital maintenance`. It erases those accounts, and since audit package 6 also deleted conversations, again.
 3. Copy the ledger to separate storage every day. If the disk is lost, the bundle holds only the erasures up to the backup.
 
 Test: `tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup`. Audit seals are

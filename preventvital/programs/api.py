@@ -31,14 +31,14 @@ from flask import current_app, jsonify, request
 from sqlalchemy import select
 
 from ..api import bp, client_ip, rate_limit
-from ..clinical.service import is_production
+from ..core.environment import is_production
 from ..consent.service import has_consent
 from ..core import audit
 from ..core.authz import login_required, require_user, roles_required
 from ..core.db import get_session, transaction
 from ..core.errors import ApiError, json_body
 from ..labs import service as labs
-from ..models import ROLE_ADMIN, ROLE_CLINICIAN
+from ..core.models import ROLE_ADMIN, ROLE_CLINICIAN
 from . import service
 
 _KINDS = {"configs": "program", "policies": "policy"}

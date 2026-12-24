@@ -17,11 +17,11 @@ services:
   - type: web
     name: preventvital
     runtime: docker
-    # Paid: required for a persistent disk. Web server and report worker together use about 400 MB at rest and more
-    # while reading a scan (Phase 24, measured locally), so the 512 MB plan is too small.
+    # Paid: required for a persistent disk. The web process needs about 1.2 GB with the full library loaded
+    # (audit package 6, measured locally), plus the report worker: the 2 GB plan holds one of each.
     plan: standard
     dockerfilePath: ./Dockerfile
-    numInstances: 1           # one instance: the disk attaches to one instance; anonymous chats live in its memory
+    numInstances: 1           # the disk attaches to one instance; several need PREVENTVITAL_LAB_FILE_STORE=database (runbook §9)
     healthCheckPath: /api/ready   # 503 until migrations, encryption keys and report storage are all usable
     disk:
       name: preventvital-data

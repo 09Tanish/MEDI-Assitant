@@ -4,6 +4,9 @@
 .venv
 .pytest_cache
 .ruff_cache
+.mypy_cache
+.vite
+**/.DS_Store
 frontend/node_modules
 database/*.db
 database/lab_files

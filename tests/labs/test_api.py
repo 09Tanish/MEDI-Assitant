@@ -456,10 +456,10 @@ def test_key_rotation_covers_lab_rows_and_files(uploaded, app):
 
 # ------------------------------------------------------------- page & chatbot
 def test_labs_page_has_no_inline_script(app):
-    resp = app.test_client().get("/classic/labs")
+    resp = app.test_client().get("/labs")
     assert resp.status_code == 200
     html = resp.get_data(as_text=True)
-    assert '<script src="/static/js/labs.js"></script>' in html
+    assert '<script type="module" src="/static/app/' in html
     assert "<script>" not in html and "onclick" not in html
     assert "default-src 'self'" in resp.headers["Content-Security-Policy"]
 

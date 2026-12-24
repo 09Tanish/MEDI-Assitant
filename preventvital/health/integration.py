@@ -44,11 +44,13 @@ from datetime import datetime
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..clinical.service import is_production
+from ..core.environment import is_production
 from ..consent import service as consent
 from ..core import audit
 from ..core.db import utcnow
 from ..core.errors import ApiError
+from ..dataquality import model
+from ..dataquality import service as dq
 from . import service as svc
 from .models import HealthCalculation, HealthFamilyHistory, HealthHistoryEntry, HealthLifestyleRecord
 
@@ -410,7 +412,7 @@ WHO_STATUS = ("not_implemented", "No WHO risk calculation is implemented or acti
 
 def who_cvd_readiness(s: Session, user_id: str) -> dict:
     """Which inputs of the two published WHO models the user has recorded. Computes no risk."""
-    from ..models import UserProfile  # local import: foundation model
+    from ..core.models import UserProfile  # local import: foundation model
     from ..accounts.profile_age import age_input
     prof = s.get(UserProfile, user_id)
     hd = (prof.health_data or {}) if prof and consent.has_consent(s, user_id, "health_data_storage") else {}
@@ -458,3 +460,23 @@ def who_cvd_readiness(s: Session, user_id: str) -> dict:
         "non_laboratory_model_inputs_missing": [k for k in nonlab_need if items[k]["status"] not in _RECORDED],
         "notes": notes, "risk_estimate": None,
     }
+
+
+# ------------------------------------------------------------------------------- data quality summary
+@dq.on_vitals_summary
+def vitals_quality(s: Session, user_id: str) -> dict:
+    """The part of the data quality summary that describes vital signs."""
+    if not (consent.has_consent(s, user_id, "health_data_storage")
+            and consent.has_consent(s, user_id, svc.TRACKING)):
+        return {"status": "not_authorized", "missing": model.MISSING_TEXT["not_authorized"]}
+    views = [v for o in svc.list_observations(s, user_id, limit=5000) for v in model.health_view(o)]
+    by_source: dict[str, int] = {}
+    for v in views:
+        by_source[v["provenance"]["primary"]] = by_source.get(v["provenance"]["primary"], 0) + 1
+    return {"status": "ok", "total": len(views),
+            "confirmed": sum(v["confirmation"] == "confirmed" for v in views),
+            "unconfirmed": sum(v["confirmation"] != "confirmed" for v in views),
+            "unconfirmed_device_readings": sum(v["confirmation"] != "confirmed"
+                                               and v["provenance"]["primary"] == model.DEVICE_IMPORTED for v in views),
+            "by_provenance": dict(sorted(by_source.items())),
+            "validation": dq.count_values(v["validation"]["status"] for v in views)}

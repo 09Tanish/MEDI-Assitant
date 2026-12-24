@@ -27,7 +27,7 @@ from ..core.errors import ApiError
 from ..labs import service as labs
 from ..labs.catalogue import get_catalogue
 from ..labs.models import LabObservation
-from ..models import UserProfile
+from ..core.models import UserProfile
 from ..privacy.erasure import on_account_erasure
 from . import engine
 from .models import LabInterpretation
@@ -407,6 +407,16 @@ def _erase_all(s: Session, user_id: str) -> dict:
 
 # Rows also cascade at the database level with their observation and report; this is explicit erasure.
 consent.on_withdraw("lab_report_processing")(_erase_all)
+@labs.on_result_change
+def on_result_changed(s: Session, user_id: str, observation_ids: set[str]) -> tuple[str, list[str]]:
+    rows = s.scalars(select(LabInterpretation).where(LabInterpretation.user_id == user_id,
+                                                     LabInterpretation.observation_id.in_(list(observation_ids)),
+                                                     LabInterpretation.status == "current")).all()
+    for r in rows:
+        r.status = "superseded"
+    return "lab_interpretations", [r.id for r in rows]
+
+
 on_account_erasure(_erase_all)
 
 

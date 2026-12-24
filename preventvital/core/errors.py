@@ -6,6 +6,10 @@ import re
 from flask import jsonify, request
 
 
+class ConfigError(RuntimeError):
+    """Raised when required production configuration is missing or unsafe."""
+
+
 class ApiError(Exception):
     def __init__(self, status: int, code: str, message: str, headers: dict | None = None, **extra) -> None:
         super().__init__(message)

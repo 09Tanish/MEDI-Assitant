@@ -4,7 +4,7 @@ import { AccountFrame, CodeField, FormError, useSubmit } from "@/components/Acco
 import { Button } from "@/components/ui/button"
 import { api } from "@/lib/api"
 
-interface Setup { secret: string; uri: string; qr_png: string | null }
+export interface Setup { secret: string; uri: string; qr_png: string | null }
 
 export function EnterCode({ onDone, button = "Continue" }: { onDone: () => void; button?: string }) {
   const [recovery, setRecovery] = React.useState(false)

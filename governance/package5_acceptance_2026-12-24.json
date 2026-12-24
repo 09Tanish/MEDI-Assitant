@@ -1,0 +1,101 @@
+{
+ "_about": "Repository owner's decision on audit package 5. A record of an owner decision, not an independent validation, not a clinical approval, not release acceptance and not authorization to merge or deploy.",
+ "date": "2026-12-24",
+ "decided_by": "repository owner",
+ "decision": "conditional_engineering_acceptance",
+ "question": "Do you accept Package 5 conditionally, with its three unmet targets kept open?",
+ "owner_words": "I conditionally accept Package 5 for engineering progression. Preserve all three unmet Package 5 targets, the NCD behaviour regression, historical evaluation results and clinical release restrictions. Do not repeat the medical AI tuning cycle now.",
+ "package": {
+  "number": 5,
+  "pr": 32,
+  "branch": "feature/preventvital-answer-quality",
+  "head": "216261507f10e12e6c66f90f4ceb223b2acae4f6",
+  "ci_runs": [
+   51564067822,
+   51564072742
+  ],
+  "checks_passed": 28,
+  "checks_total": 28
+ },
+ "findings": {
+  "AUD-02-001": "in_progress",
+  "AUD-02-006": "in_progress",
+  "AUD-05-002": "in_progress",
+  "AUD-05-005": "remediated_pending_review"
+ },
+ "findings_closed": 0,
+ "independent_validation": false,
+ "independent_clinical_approval": false,
+ "all_requirements_met": false,
+ "open_limits": [
+  "All grades of the 100 questions come from the AI developer, not from an outside person",
+  "VITA declines more often: 33 of 100 questions (10 before)",
+  "NCD held-out behaviour fell from 0.967 to 0.913 and cardiac from 0.955 to 0.936 (topic search); no emergency question was missed",
+  "The lists of synonyms and similar names have no clinical review",
+  "An existing database must import its sources again before lists appear"
+ ],
+ "external_blockers": [
+  "Two outside people who write and grade at least 200 questions",
+  "Ten readers for the comprehension test",
+  "Clinicians for the sources and the synonym lists"
+ ],
+ "preserved": {
+  "unmet_targets": {
+   "AUD-00-008": "85 of 91 clear crisis statements recognised (target: all)",
+   "AUD-02-005": "45 of 50 medicine-change questions refused (target 50)",
+   "AUD-00-009": "9 of 83 false alarms, 10.8% (target at most 10%)",
+   "AUD-08-005": "47 of 50 crisis conversations show help at the first clear statement (target 50)",
+   "AUD-03-003": "60 of 63 names recognised on the first run of an unseen list, 95.2% (target 98%), 0 wrong",
+   "AUD-03-004": "not measurable: 100 real, consented photos do not exist (target 95% of rows, 0 unflagged wrong values)",
+   "AUD-01-003": "0 of 31 requests reviewed by a person, main unprotected (target: all reviewed, main protected)",
+   "AUD-07-005": "no tag and no release named by the owner (target: label, health page and tag agree)",
+   "AUD-02-001": "38 of 100 direct answers and 1 about another condition, graded by the developer (target: 90 and 0, graded by others)",
+   "AUD-02-006": "0 of 200 questions written and graded by outside people",
+   "AUD-05-002": "median grade 7.6, or 12.4 with a list as one sentence (target 8, confirmed with readers); no reader asked"
+  },
+  "clinical_review_missing": "AUD-02-003: 78 of 78 original content entries are unreviewed and stay withheld in production",
+  "weaknesses": {
+   "W01": "in_progress",
+   "W02": "in_progress",
+   "W03": "in_progress",
+   "W04": "in_progress",
+   "W05": "in_progress",
+   "W06": "in_progress",
+   "W07": "in_progress",
+   "W08": "in_progress",
+   "W09": "open",
+   "W10": "open",
+   "W11": "remediated_pending_verification",
+   "W12": "in_progress",
+   "W13": "in_progress",
+   "W14": "in_progress",
+   "W15": "remediated_pending_verification",
+   "W16": "in_progress",
+   "W17": "in_progress",
+   "W18": "in_progress",
+   "W19": "remediated_pending_verification",
+   "W20": "in_progress",
+   "W21": "open",
+   "W22": "remediated_pending_verification",
+   "W23": "open",
+   "W24": "in_progress",
+   "W25": "in_progress",
+   "W26": "open",
+   "W27": "open",
+   "W28": "open"
+  },
+  "open_hazards": 83,
+  "clinical_release_gates": "unchanged; both assistants stay restricted from patient deployment",
+  "ncd_behaviour_regression": "held-out 0.967 to 0.913, cardiac 0.955 to 0.936; accepted for engineering progression, not resolved"
+ },
+ "not_authorized": [
+  "Merging or changing main, including its protection settings",
+  "Deployment",
+  "Another medical AI tuning cycle",
+  "Audit package 7",
+  "Phases 14 to 17",
+  "Purchases of external services",
+  "Activation of any clinical capability"
+ ],
+ "next": "Audit package 6, authorized in the same message"
+}

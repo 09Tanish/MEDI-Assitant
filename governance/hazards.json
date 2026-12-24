@@ -114,7 +114,7 @@
     },
     {
      "control": "Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants",
-     "ref": "preventvital/assurance/content_policy.py"
+     "ref": "preventvital/knowledge/content_policy.py"
     }
    ],
    "verification": [
@@ -266,7 +266,7 @@
     },
     {
      "control": "Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants",
-     "ref": "preventvital/assurance/content_policy.py"
+     "ref": "preventvital/knowledge/content_policy.py"
     },
     {
      "control": "Package 2: staff who approve anything need a second factor, and in production a clinical review is recorded by the signed-in reviewer only",
@@ -698,7 +698,7 @@
    "existing_controls": [
     {
      "control": "Status labels distinguish implemented / verified / validated / authorised",
-     "ref": "templates/validation.html"
+     "ref": "frontend/src/pages/ValidationPage.tsx"
     }
    ],
    "verification": [
@@ -730,7 +730,7 @@
     },
     {
      "control": "Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants",
-     "ref": "preventvital/assurance/content_policy.py"
+     "ref": "preventvital/knowledge/content_policy.py"
     }
    ],
    "verification": [
@@ -788,10 +788,15 @@
     {
      "control": "Secrets from environment only; key rotation CLI",
      "ref": "preventvital/cli.py"
+    },
+    {
+     "control": "Data keys can be wrapped by a key outside the application and recovered with an offline key; production warns while they are in a variable",
+     "ref": "preventvital/core/keystore.py"
     }
    ],
    "verification": [
-    "tests/foundation"
+    "tests/foundation",
+    "tests/security/test_key_management.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -1227,13 +1232,18 @@
     {
      "control": "Render blueprint mounts a persistent disk at /data and uses /api/ready as the health check",
      "ref": "render.yaml"
+    },
+    {
+     "control": "With several instances report files can be kept encrypted in the database instead of on a disk of one instance",
+     "ref": "preventvital/core/filestore.py"
     }
    ],
    "verification": [
     "tests/integration/test_operations.py::test_readiness_fails_when_stored_files_disappear",
     "tests/integration/test_operations.py::test_readiness_detects_a_replaced_or_wiped_storage_volume",
     "tests/integration/test_operations.py::test_full_storage_refuses_upload_safely_and_saves_nothing",
-    "tests/integration/test_operations.py::test_unwritable_storage_refuses_upload_safely"
+    "tests/integration/test_operations.py::test_unwritable_storage_refuses_upload_safely",
+    "tests/integration/test_chat_memory.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -1323,11 +1333,21 @@
     {
      "control": "Database errors return a plain JSON 503 with the 112 emergency number and no technical detail; readiness reports database_unreachable; the original MediBot chat keeps working",
      "ref": "preventvital/ops.py"
+    },
+    {
+     "control": "A watcher tells a receiver when an instance or the database stops",
+     "ref": "deploy/watch.py"
+    },
+    {
+     "control": "Visitors are never queued behind a rebuild of the search; emergency messages are answered meanwhile",
+     "ref": "preventvital/knowledge/service.py"
     }
    ],
    "verification": [
     "tests/integration/test_operations.py::test_database_outage_gives_safe_json_503",
-    "tests/integration/test_release_safety.py::test_readiness_and_emergency_first_in_production"
+    "tests/integration/test_release_safety.py::test_readiness_and_emergency_first_in_production",
+    "tests/integration/test_monitoring.py",
+    "tests/knowledge/test_word_index.py::test_visitors_are_not_queued_behind_a_build"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -1591,14 +1611,18 @@
   {
    "id": "HAZ-048",
    "key": "vulnerable_dependency_exposed",
-   "hazard": "A ChromaDB or orjson advisory without a fixed release is exploited once the service is exposed externally",
-   "hazardous_situation": "An attacker reaches vulnerable library code through an exposed Chroma server or attacker-controlled input",
+   "hazard": "A dependency advisory without a fixed release is exploited once the service is exposed externally",
+   "hazardous_situation": "An attacker reaches vulnerable library code through a file they upload or another input",
    "harm": "Disclosure or alteration of health data or of the knowledge index; misinformation",
-   "causes": "Four ChromaDB and four orjson advisories with no fixed release (weakness W08)",
+   "causes": "Pillow CVE-2026-137940 has no fixed release. Until audit package 6 also four ChromaDB and four orjson advisories (weakness W08); both packages were removed",
    "capability": "knowledge_rag_answers",
    "existing_controls": [
     {
-     "control": "Embedded Chroma client only; Chroma server mode refused in production; no user text or health records sent to Chroma; investigation required before any external exposure",
+     "control": "ChromaDB and orjson are not installed any more: vectors are a table of the application database",
+     "ref": "preventvital/knowledge/vectorstore.py"
+    },
+    {
+     "control": "Pillow: ImageMath is not used and only PNG, JPEG and HEIF are opened; CI fails on an unreviewed, fixed or expired advisory",
      "ref": "docs/security/DEPENDENCY_ADVISORIES.md"
     }
    ],
@@ -1613,7 +1637,7 @@
    "owner": "unassigned",
    "open_reason": {
     "kind": "work_left",
-    "text": "No fixed release exists for the advisories in the reviewed list (W08). The vulnerable server mode is refused."
+    "text": "No fixed Pillow release exists, and no independent security reviewer has judged the exposure (W08)."
    }
   },
   {
@@ -2052,11 +2076,11 @@
    "existing_controls": [
     {
      "control": "Analyte registry clinical_use not_approved: conversion annotates a conflict only; trends exclude converted points; clinical engines do not import the analyte module; loader refuses clinical use without an approver",
-     "ref": "preventvital/dataquality/analyte.py"
+     "ref": "preventvital/measures/analyte.py"
     },
     {
      "control": "Each conversion factor is stored once",
-     "ref": "preventvital/dataquality/constants.py"
+     "ref": "preventvital/measures/constants.py"
     }
    ],
    "verification": [
@@ -2566,12 +2590,17 @@
     },
     {
      "control": "Alert when reports wait more than 30 minutes",
-     "ref": "preventvital/core/security_monitor.py"
+     "ref": "preventvital/operations/security_monitor.py"
+    },
+    {
+     "control": "Alert when a report waits two minutes and no worker is alive",
+     "ref": "preventvital/operations/security_monitor.py"
     }
    ],
    "verification": [
     "tests/security/test_worker_isolation.py",
-    "tests/security/test_controls.py::test_waiting_reports_and_unlinked_files_raise_alerts"
+    "tests/security/test_controls.py::test_waiting_reports_and_unlinked_files_raise_alerts",
+    "tests/integration/test_monitoring.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -2579,10 +2608,10 @@
    "residual_risk": "not_evaluated",
    "status": "open",
    "owner": "unassigned",
-   "engineer_note": "After a crash a report waits up to five minutes. Alerts reach nobody until connected.",
+   "engineer_note": "After a crash a report waits up to five minutes.",
    "open_reason": {
     "kind": "work_left",
-    "text": "Alerts are not connected to anyone, and nobody is named to receive them."
+    "text": "Alerts reach a receiver that the operator sets up. None is set up, and nobody is named to receive them."
    }
   },
   {
@@ -2630,11 +2659,16 @@
     {
      "control": "Chained keyed seals, checked by monitoring",
      "ref": "preventvital/core/audit_seal.py"
+    },
+    {
+     "control": "Copies of the seals outside the database are compared every hour",
+     "ref": "preventvital/core/audit_seal.py"
     }
    ],
    "verification": [
     "tests/security/test_controls.py::test_audit_seals_show_changes",
-    "tests/security/test_postgres_limits.py"
+    "tests/security/test_postgres_limits.py",
+    "tests/security/test_key_management.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -2659,7 +2693,7 @@
    "existing_controls": [
     {
      "control": "Emergency messages are always answered; the refusal names 112",
-     "ref": "preventvital/core/anonymous.py"
+     "ref": "preventvital/operations/anonymous.py"
     }
    ],
    "verification": [

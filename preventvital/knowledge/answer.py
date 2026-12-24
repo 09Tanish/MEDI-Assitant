@@ -32,7 +32,7 @@ from chatbot.llm_adapter import _UNSAFE as MEDIBOT_UNSAFE_OUTPUT
 from .llm import LLMProvider, NoLLM
 from .models import KnowledgeChunk, KnowledgeDocument
 from .retrieval import Hit, RetrievalResult, applicability, content_terms, matches_filters
-from ..assurance import content_policy
+from . import content_policy
 from .safety import precheck
 from . import passages as _passages
 from . import query_understanding as _qu

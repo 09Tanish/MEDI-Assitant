@@ -1,4 +1,4 @@
-// Renders a form from the health catalogue's field specs (enum / enums / int / decimal / text), as the classic page
+// Renders a form from the health catalogue's field specs (enum / enums / int / decimal / text), as the earlier page
 // did. Nothing is pre-selected: every select starts on "Not answered".
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"

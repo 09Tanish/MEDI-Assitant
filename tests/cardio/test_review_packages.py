@@ -28,7 +28,7 @@ def test_nothing_is_approved():
 
 
 def test_conversion_package_matches_the_cited_registry_which_stays_unapproved():
-    reg = json.loads((ROOT / "preventvital" / "dataquality" / "analyte_conversions.json").read_text())
+    reg = json.loads((ROOT / "preventvital" / "measures" / "analyte_conversions.json").read_text())
     assert reg["approval"]["approved"] is False
     by = {t: e for e in reg["entries"] for t in e["test_ids"]}
     for i in PK["conversions"]["items"]:

@@ -16,7 +16,7 @@ export function MediBotBlocks({ blocks }: { blocks: MediBotBlock[] }) {
             <div key={i}>
               {b.title && <div className="font-semibold">{b.title}</div>}
               <L className={cn("mt-1 space-y-1 pl-5", b.ordered ? "list-decimal" : "list-disc")}>
-                {(b.items ?? []).map((t, j) => <li key={j}>{t}</li>)}
+                {(b.items ?? []).filter((t) => typeof t === "string").map((t, j) => <li key={j}>{t}</li>)}
               </L>
             </div>
           )

@@ -25,7 +25,7 @@ from sqlalchemy import select
 from ..config import BASE_DIR
 from ..core import audit
 from ..core.db import independent_session
-from ..models import ROLE_CLINICIAN, User
+from ..core.models import ROLE_CLINICIAN, User
 from .documents import DocumentError, load_document
 from .service import KnowledgeError, get_service
 from .vectorstore import VectorStoreUnavailable

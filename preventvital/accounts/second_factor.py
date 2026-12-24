@@ -29,7 +29,7 @@ from sqlalchemy import delete, func, select, update
 from ..core.authz import hash_token, settings
 from ..core.db import get_session, utcnow
 from ..core.errors import ApiError
-from ..models import StaffRecoveryCode, StaffSecondFactor, User
+from ..core.models import StaffRecoveryCode, StaffSecondFactor, User
 
 STEP_SECONDS, DIGITS, DRIFT_STEPS = 30, 6, 1
 RECOVERY_CODES = 10

@@ -12,15 +12,16 @@ stay unavailable in production until their release gates are approved (`docs/qua
 
 | Component | How it runs in the release candidate |
 |---|---|
-| Flask API, original MediBot chat and server-rendered pages | One container (`Dockerfile`), gunicorn (`deploy/gunicorn.conf.py`): 1 worker, 4 threads, 120 s timeout, 30 s graceful shutdown, worker recycled after 1000 ± 100 requests |
+| Flask API and the original MediBot chat | One container (`Dockerfile`) or several (§9), gunicorn (`deploy/gunicorn.conf.py`): 1 worker, 4 threads, 120 s timeout, 30 s graceful shutdown, worker recycled after 10,000 to 11,000 requests; the knowledge search is loaded before the first visitor |
 | React frontend | Pre-built into `static/app` (CI checks the committed bundle matches the source). Served by Flask; no Node.js at run time |
 | Database | PostgreSQL 16 (managed). Migrations run at start (`deploy/entrypoint.sh` → `flask preventvital migrate`) unless `PREVENTVITAL_SKIP_MIGRATE=1` |
 | Report storage | Encrypted files on a **persistent disk** mounted at `/data` (`/data/lab_files`, mode 0700, files 0600). Never on the container's own disk |
 | Report worker | `PREVENTVITAL_EMBEDDED_WORKER=1` (set in `render.yaml`) runs it beside the web server under `deploy/supervise.py`. **Uploads are queued in production: without a worker no report is read.** Elsewhere start the same image with the argument `worker` |
 | Maintenance | Hourly in the same container (or the argument `maintenance`): due deletions, retention, erasures after a restore, audit seal, alerts |
-| Knowledge index | Embedded Chroma in `/data/knowledge_index` (`chroma-persistent`; production refuses `chroma-http`). Embeddings: `onnx`, the semantic model that is part of the image (since audit package 5). After a change of the model or of the import, import the sources again; the index of another model is not used |
+| Knowledge index | A table of the database, searched in memory; the word index is a file in `/data/knowledge_index` and is made again when missing. Embeddings: `onnx`, the semantic model that is part of the image (since audit package 5). After a change of the model or of the import, import the sources again; the index of another model is not used |
 | OCR | Tesseract 5.3.4 (`tesseract-ocr-eng`) in the image |
-| Legacy chat history | SQLite at `MEDIBOT_DB_PATH=/data/medibot_chat.db` |
+| Chats of the original MediBot | In the database: unsaved for six hours, saved for 365 days. The old SQLite file `MEDIBOT_DB_PATH` is taken over once at start |
+| Watcher | `python deploy/watch.py`, beside the web server with `PREVENTVITAL_EMBEDDED_WORKER=1`, or the argument `watch`; better on another machine (`MONITORING.md`) |
 | Language models | **None.** Production refuses every model provider other than `none`, `VITA_LLM_MODE=research` and `MEDIBOT_USE_OLLAMA=1` (`preventvital/config.py`) |
 
 ## 2. Required configuration (environment variables only)
@@ -48,7 +49,12 @@ Secrets are set in the hosting provider's secret store. **Never commit them, and
 | `PREVENTVITAL_EMERGENCY_MODEL_DIR` | no | `/opt/models/emergency` (set in the image). The image build downloads this 90 MB model from Hugging Face and checks its checksum. Without the model the container does not start, and `/api/ready` answers 503 with `emergency_model_unavailable` if it is lost later. Production cannot switch it off |
 | `PREVENTVITAL_CLINICAL_APPROVAL_MAX_AGE_DAYS` | no | `365` (default). Days until a clinical approval or a release-gate decision expires; 1 to 365, so it can be shortened only. **[CLINICAL] [SPEC]** |
 | `PREVENTVITAL_LOG_FORMAT` | no | `json` (set in the image) |
-| `WEB_CONCURRENCY`, `GUNICORN_TIMEOUT` | no | `1`, `120`. **Keep one worker**: anonymous chats are held in the memory of the process. Account limits are in the database |
+| `WEB_CONCURRENCY`, `GUNICORN_TIMEOUT` | no | `1`, `120`. Each web process needs about 1.2 GB with the full library (`CAPACITY.md`) |
+| `PREVENTVITAL_KEY_FILE`, `PREVENTVITAL_KEY_WRAPPER` | no | Wrapped data keys instead of `PREVENTVITAL_DATA_KEYS` (`KEY_MANAGEMENT.md`) |
+| `<NAME>_FILE` | no | Path of a file that holds the secret `<NAME>`, for every secret in this table |
+| `PREVENTVITAL_SAFEKEEPING_DIR` | no | Outside the database server: list of deletions and copies of the audit seals |
+| `PREVENTVITAL_LAB_FILE_STORE` | no | `disk` (default) or `database`. Several instances need `database` |
+| `PREVENTVITAL_METRICS_TOKEN`, `PREVENTVITAL_ALERT_WEBHOOK_TOKEN` | yes | `MONITORING.md` |
 
 ## 3. First deployment (Render, using `render.yaml`)
 
@@ -63,8 +69,8 @@ by the operator in Render's dashboard; they were not checked against a live acco
    at final verification: this step previously listed `MEDIBOT_SECRET_KEY` as operator-entered.)
 2. Store copies of the data keys and the backup key **outside Render** (two people, separate places). Losing the
    data keys makes every stored report unreadable; there is no recovery.
-3. Deploy. The entrypoint runs the migrations to revision `0021`, then starts the web server, the report worker and the hourly maintenance.
-4. Check: `curl https://<host>/api/ready` returns `{"status":"ready"}` with `database.revision` `0021`,
+3. Deploy. The entrypoint runs the migrations to revision `0022`, then starts the web server, the report worker and the hourly maintenance.
+4. Check: `curl https://<host>/api/ready` returns `{"status":"ready"}` with `database.revision` `0022`,
    `encryption` `ok`, `report_storage` `ok`.
 5. Check headers: `curl -I https://<host>/overview` shows `Strict-Transport-Security`, `Content-Security-Policy`
    (no `unsafe-inline` scripts), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`.
@@ -89,6 +95,8 @@ by the operator in Render's dashboard; they were not checked against a live acco
 3. Check `/api/ready`. Readiness reports `migrations_pending` if the database is behind the code.
 4. **From a version before revision `0021`:** staff cannot sign in until each has a setup code:
    `flask --app app preventvital reset-second-factor --email <staff address>`. Patients sign in once more.
+5. **From a version before revision `0022`:** run `flask --app app preventvital knowledge reindex` once. Until then search uses words only. The old folder
+   of ChromaDB in `/data/knowledge_index` is not used and can be deleted after a look at it. Everyone starts one new unsaved chat.
 
 ## 5. Health endpoints
 
@@ -136,7 +144,7 @@ public deployment.
 | An outgoing e-mail service (SMTP) with its settings | **Required since audit package 2**: registration and password recovery go by mail, and production does not start without it. `render.yaml` asks for the values | Owner (choice of service) + operator |
 | A WAF or address limits in front of the service | Phase 24 added an application limit (120 changes per minute per address); it cannot stop a distributed flood | Operator |
 | A decision on backup schedule, off-platform storage, RPO and RTO | Not agreed (`BACKUP_AND_RECOVERY.md`) | Owner |
-| Security reviewer sign-off on S13-8, S13-10 (9 unfixed dependency advisories) | Release condition | Independent security reviewer |
+| Security reviewer sign-off on S13-8, S13-10 (one unfixed dependency advisory, Pillow) | Release condition | Independent security reviewer |
 | DPDP legal review of notices, retention and breach handling | Notice wording is a draft **[LEGAL]** | Owner's legal adviser |
 | Clinical review before enabling any clinical capability or illustration | Release gates stay closed without it | Clinical safety lead and clinical reviewers |
 
@@ -187,3 +195,24 @@ service was ready 16 s after the restore began. Repeat it on the real platform w
 web service with 2 GB USD 25 per month, disk USD 0.25 per GB (10 GB: 2.50), smallest paid database USD 6 plus USD 0.30 per GB of
 storage. **About USD 34 per month**, without taxes, traffic, off-platform backups, e-mail or a firewall. No language model is used, so
 there is no cost per question. Reviewers, a penetration test and legal advice are not included and will cost far more.
+
+## 9. Two or more instances (audit package 6)
+
+Tested on one machine with two web instances, one report worker and PostgreSQL 16 (`docs/evaluation/package6_operations.json`). Not tested on a hosting platform.
+
+1. All instances get the same database, `MEDIBOT_SECRET_KEY`, audit key and data keys (or key file).
+2. `PREVENTVITAL_LAB_FILE_STORE=database`, and `PREVENTVITAL_SAFEKEEPING_DIR` on storage that is not the database server.
+3. Run the image as `web` twice or more, `worker` once or more, `maintenance` once, and `watch` on another machine. Set `PREVENTVITAL_EMBEDDED_WORKER=0`, and
+   `PREVENTVITAL_SKIP_MIGRATE=1` on all web instances except one.
+4. The load balancer asks `/api/ready` and repeats a request to another instance only when the first one could not be reached.
+5. **Update without a stop:** start a new instance, wait for `ready`, stop an old one with SIGTERM (it finishes its requests), repeat. A migration that old code cannot
+   read needs a stop.
+
+| Failure | Measured |
+|---|---|
+| One instance stopped for an update | 120 requests, 0 failed |
+| One instance killed | 113 requests, 0 failed; a new one took visitors after 4.6 s |
+| Report worker killed while reading | the report was read 3.3 s after the restart |
+| Database stopped | emergency answers and the original chat worked; signed-in pages answered 503 with 112; normal 0.2 s after its return |
+
+The database remains a single point of failure. A managed database with a standby is a decision of the owner **[SPEC]**.

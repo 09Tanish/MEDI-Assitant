@@ -56,7 +56,7 @@ def run_validation(cases):
 
 
 def run_conversion(cases):
-    from preventvital.dataquality import units as U
+    from preventvital.measures import units as U
     rows = []
     for c in cases:
         conv = U.convert(c["value"], c["from"], c["to"])

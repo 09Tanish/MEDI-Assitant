@@ -125,7 +125,7 @@ def datasets_doc() -> str:
     out = [HEAD.format(src="governance/datasets.json"), "# Medical dataset registry (Phase 9B)\n\n", LEGEND, "\n",
            "## Policy (enforced by tests/assurance/test_datasets.py)\n\n" + "".join(f"* {p}\n" for p in d["policy"]),
            "\n## Data separation\n\n| Kind | Where | Contents | Who can read |\n|---|---|---|---|\n"
-           "| Public knowledge | `knowledge/corpus`, ChromaDB index | approved public guidance and open-access "
+           "| Public knowledge | `knowledge/corpus`, vector table of the database | approved public guidance and open-access "
            "literature with licences | everyone (answers cite it) |\n"
            "| Private PHI | application database (encrypted columns) | each user's own reports, readings, history | "
            "the user; never the RAG index; never external AI services |\n"

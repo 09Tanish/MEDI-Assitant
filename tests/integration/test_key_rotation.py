@@ -123,10 +123,10 @@ def test_interrupted_database_rotation_leaves_every_value_readable_with_both_key
                 yield s
                 raise Boom("simulated failure before commit")
 
-        monkeypatch.setattr("preventvital.cli.independent_session", failing_session)
+        monkeypatch.setattr("preventvital.operations.keys.independent_session", failing_session)
         with app.app_context(), pytest.raises(Boom):
             rotate_lab_encryption()
-        monkeypatch.setattr("preventvital.cli.independent_session", real)
+        monkeypatch.setattr("preventvital.operations.keys.independent_session", real)
         assert _decrypt_everything(ext.db) > 20                     # mixed state, both keys: all readable
         store = EncryptedFileStore(ext.cfg["LAB_STORAGE_DIR"])
         with ext.db.session_factory() as s:

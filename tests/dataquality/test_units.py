@@ -6,8 +6,9 @@ from decimal import Decimal
 
 import pytest
 
-from preventvital.dataquality import units as U
+from preventvital.dataquality import readiness
 from preventvital.labs.catalogue import get_catalogue
+from preventvital.measures import units as U
 
 # (value, from, to, expected display value, expected unrounded, exact)
 EXACT = [
@@ -103,7 +104,7 @@ def test_never_equivalent_pairs_are_not_convertible():
 
 
 def test_analyte_status_shows_catalogue_factor_only_as_unverified_reference():
-    st = U.analyte_conversion_status("glucose_fasting", "mmol/L", "mg/dL")
+    st = readiness.analyte_conversion_status("glucose_fasting", "mmol/L", "mg/dL")
     assert st["available_for_clinical_use"] is False and st["status"] == U.ANALYTE_SPECIFIC
     assert st["catalogue_reference"]["catalogue_review_status"] != "APPROVED"
 

@@ -18,7 +18,7 @@ from functools import wraps
 from flask import current_app, g, session
 from sqlalchemy import select
 
-from ..models import PUBLIC_REGISTRATION_ROLE, AuthSession, User
+from .models import PUBLIC_REGISTRATION_ROLE, AuthSession, User
 from . import audit
 from .db import get_session, utcnow
 from .errors import ApiError

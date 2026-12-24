@@ -31,7 +31,7 @@ interface GroupObs { observation_id: string; report_id: string; value: string; c
   unit: string | null; confirmed_at: string | null; used_in_calculations: boolean; exclusion_reason: string | null }
 export interface Group { group_id: string; kind: string; test_id: string; sample_date: string; reasons: string[]
   review_status: string; allowed_decisions: string[]; observations: GroupObs[] }
-interface ObsRow { observation_id: string; report_id: string; test_id: string | null; test_name: string; value: string | null
+export interface ObsRow { observation_id: string; report_id: string; test_id: string | null; test_name: string; value: string | null
   comparator: string | null; unit: string | null; sample_date: string | null; confirmation: string; version: number
   validation: { status: string; reasons: string[] }; provenance: { primary: string; verification: string } }
 

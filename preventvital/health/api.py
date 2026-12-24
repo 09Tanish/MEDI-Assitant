@@ -36,6 +36,7 @@ from ..core import audit
 from ..core.authz import require_user
 from ..core.db import get_session, transaction
 from ..core.errors import ApiError
+from ..core.paging import Page
 from . import catalogue as cat
 from . import integration
 from . import service as svc
@@ -179,7 +180,7 @@ def health_cvd_readiness():
 def vitals_list():
     user = _user(svc.TRACKING)
     kind = request.args.get("kind") or None
-    days = _days()
+    days, page = _days(), Page.asked_for()
     s = get_session()
     try:
         from datetime import timedelta
@@ -187,9 +188,9 @@ def vitals_list():
         from ..core.db import utcnow
         since = utcnow() - timedelta(days=days) if days else None
         rows = svc.list_observations(s, user.id, kind=kind, include_superseded=request.args.get(
-            "include_superseded") == "1", since=since)
-        return jsonify({"observations": [svc.observation_json(o) for o in rows], "emergency_reminder":
-                        EMERGENCY_REMINDER})
+            "include_superseded") == "1", since=since, limit=100_000 if page.asked else 500)
+        return jsonify({"observations": [svc.observation_json(o) for o in page.cut(rows)], "emergency_reminder":
+                        EMERGENCY_REMINDER, **page.info()})
     finally:
         s.rollback()
 

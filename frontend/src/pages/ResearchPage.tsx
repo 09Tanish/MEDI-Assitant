@@ -19,21 +19,21 @@ import { api, ApiError } from "@/lib/api"
 import type { User } from "@/lib/types"
 
 type Counts = { complete: number; partial: number; missing: number }
-interface Coverage { conditions: { conditions: number; cells: number; totals: Counts; per_dimension: Record<string, Counts> }
+export interface Coverage { conditions: { conditions: number; cells: number; totals: Counts; per_dimension: Record<string, Counts> }
   biomarkers: Record<string, unknown> }
-interface Corpus { corpus_files: number; open_ingestion_errors: number; documents_by_review_status: Record<string, number>
+export interface Corpus { corpus_files: number; open_ingestion_errors: number; documents_by_review_status: Record<string, number>
   sources_by_acquisition_status: Record<string, number>; health: { llm_provider: string; embedding_model: string
     semantic_model: boolean; vector_store: string; vectors?: Record<string, number>; unreviewed_allowed: boolean } }
 interface EvalSet { items?: number; end_to_end?: { hybrid?: Record<string, unknown> }; retrieval?: { hybrid?: Record<string, number> } }
-interface Evaluation { available: boolean; results?: { backend: string; k: number; corpus: { documents: number; chunks: number
+export interface Evaluation { available: boolean; results?: { backend: string; k: number; corpus: { documents: number; chunks: number
   embedding_model: string }; sets: Record<string, EvalSet> } }
-interface Release { capabilities: { capability: string; name: string; all_passed: boolean; cleared_for_clinical_use: boolean
+export interface Release { capabilities: { capability: string; name: string; all_passed: boolean; cleared_for_clinical_use: boolean
   gates: { gate: string; name: string; status: string }[] }[] }
-interface Overview { evidence: { note: string; files: { path: string; sha256: string; last_committed: string | null }[] }
+export interface Overview { evidence: { note: string; files: { path: string; sha256: string; last_committed: string | null }[] }
   security: { status: string; source?: string; scanned_at?: string; summary?: string; dependency_advisories?: number
     affected_packages?: string[]; static_analysis?: Record<string, number>; medium_findings?: { file: string; line: number
       test: string; text: string }[] } }
-interface VitaStatus { assistant: { mode: string; note: string; tools: number } }
+export interface VitaStatus { assistant: { mode: string; note: string; tools: number } }
 
 const g = <T,>(path: string) => () => api<T>("GET", path)
 const num = (v: unknown) => (typeof v === "number" ? (v <= 1 ? v.toFixed(3) : String(v)) : v == null ? "–" : String(v))

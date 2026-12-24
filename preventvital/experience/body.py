@@ -36,7 +36,7 @@ def _eligible_docs(s: Session, keys: set[str]) -> dict:
     from ..knowledge.api import _visible_review_statuses
     from ..knowledge.eligibility import load_state
     from ..knowledge.models import KnowledgeDocument
-    from ..assurance.content_policy import released_documents
+    from ..knowledge.content_policy import released_documents
     from flask import current_app
     excluded = load_state().excluded
     rows = released_documents(s, current_app.extensions["preventvital"].cfg, s.scalars(select(KnowledgeDocument).where(KnowledgeDocument.doc_key.in_(keys),

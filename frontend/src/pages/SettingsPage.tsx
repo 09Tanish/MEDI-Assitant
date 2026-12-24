@@ -16,7 +16,7 @@ import { type ViewMode, usePrefs } from "@/lib/prefs"
 
 interface Purpose { purpose: string; title: string; notice: string; notice_version: string; requires: string[]
   available: boolean }
-interface MyConsents { status: Record<string, { granted: boolean; current_notice_version: string }> }
+export interface MyConsents { status: Record<string, { granted: boolean; current_notice_version: string }> }
 
 const SHOWN = ["health_data_storage", "personalized_ai", "conversation_memory", "health_tracking",
   "medical_history_storage", "lab_report_processing", "care_planning"]

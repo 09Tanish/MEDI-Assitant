@@ -82,8 +82,6 @@ const check = (name, ok, detail) => checks.push({ name, ok: !!ok, ...(detail ===
   await heading(a, "Set up your authenticator app"); await shot(a, "setup-code");
   check("staff: the password alone does not sign in", !(await me(a)).signed_in);
   check("staff: direct call to an admin route is refused", (await a.request.get(base + "/api/v1/admin/users")).status() === 401);
-  await go(a, "/classic/review");
-  check("staff: an older page shows its sign-in form", await a.locator("#authForm").isVisible());
   await go(a, "/workspace"); await a.fill("#setup-code", process.env.SETUP_CODE); await a.getByRole("button", { name: "Continue" }).click();
   await a.getByRole("img", { name: /QR code/ }).waitFor();
   check("staff: the QR code is drawn", await a.getByRole("img", { name: /QR code/ }).evaluate((i) => i.complete && i.naturalWidth > 100));

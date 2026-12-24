@@ -20,9 +20,10 @@ from datetime import date, datetime
 from sqlalchemy import JSON, Boolean, CheckConstraint, Date, ForeignKey, Index, Integer, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
+from ..clinical.immutability import protect_reviewed
 from ..core.crypto import EncryptedJSON
 from ..core.db import UTCDateTime, utcnow
-from ..models import Base, OwnedMixin, new_id
+from ..core.models import Base, OwnedMixin, new_id
 
 
 class ScoringConfigRecord(Base):
@@ -50,6 +51,10 @@ class ScoringConfigRecord(Base):
     review_note: Mapped[str | None] = mapped_column(String(1000))
     retired_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
     retired_by: Mapped[str | None] = mapped_column(String(32))
+
+
+protect_reviewed(ScoringConfigRecord, "formula_id", ("formula_id", "version", "synthetic", "config", "checksum",
+                                                    "effective_date", "expiry_date"))
 
 
 class VitalScoreSnapshot(OwnedMixin, Base):

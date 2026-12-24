@@ -21,15 +21,14 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
-from dataclasses import dataclass
 from datetime import date, timedelta
 
 from flask import current_app
 from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
-from ..clinical.governance import Registry
-from ..clinical.service import ClinicalConfigError, checksum, is_production
+from ..clinical.governance import Active, ClinicalConfigError, Registry, checksum
+from ..core.environment import is_production
 from ..consent import service as consent
 from ..core.db import utcnow
 from ..core.errors import ApiError
@@ -55,10 +54,10 @@ class ProgramConfigError(ClinicalConfigError):
 
 PROGRAMS = Registry(model=ProgramConfigRecord, key="program_id", error=ProgramConfigError, noun="program",
                     parse=parse_program, validate=ProgramConfig.model_validate, single_active=False,
-                    extra_columns=lambda conf: {"category": conf.category})
+                    extra_columns=lambda conf: {"category": conf.category}, capability="preventive_program_matching")
 POLICIES = Registry(model=PrioritizationPolicyRecord, key="policy_id", error=ProgramConfigError,
                     noun="prioritization policy", parse=parse_policy, validate=PrioritizationPolicy.model_validate,
-                    single_active=True)
+                    single_active=True, capability="preventive_program_matching")
 REGISTRIES = {"program": PROGRAMS, "policy": POLICIES}
 
 
@@ -92,56 +91,18 @@ def demo_activate(s, cfg, kind, key, version):
 
 
 # ------------------------------------------------------------------ selection
-@dataclass(frozen=True)
-class Active:
-    record_id: str
-    key: str
-    version: int
-    checksum: str
-    mode: str
-    approver_name: str | None
-    approval_date: str | None
-    config: dict
-
-    def snapshot(self, key_name: str) -> dict:
-        return {"record_id": self.record_id, key_name: self.key, "version": self.version, "checksum": self.checksum,
-                "mode": self.mode, "approver_name": self.approver_name, "approval_date": self.approval_date,
-                "config": self.config}
-
-
-def _active(rec, key: str, mode: str) -> Active:
-    approved = mode == "approved"
-    return Active(rec.id, getattr(rec, key), rec.version, rec.checksum, mode,
-                  rec.approver_name if approved else None,
-                  rec.approval_date.isoformat() if approved and rec.approval_date else None, rec.config)
-
-
-def _category_problem(rec: ProgramConfigRecord) -> str | None:
-    return None if rec.config.get("category") == rec.category else "metadata_mismatch"
-
-
 def active_programs(s: Session, cfg: dict, *, on: date | None = None) -> tuple[list[Active], str | None, list[str]]:
-    from ..assurance.gates import release_problem  # Phase 9B: clinical release gates (production only)
-
-    gate = release_problem(s, cfg, "preventive_program_matching")
-    rows, mode, refused = PROGRAMS.active_rows(s, cfg, on or utcnow().date(),
-                                               lambda rec: gate or _category_problem(rec))
-    return sorted((_active(r, "program_id", mode) for r in rows), key=lambda a: (a.key, a.version)), mode, refused
+    return PROGRAMS.active(s, cfg, on)
 
 
 def active_policy(s: Session, cfg: dict, programs_mode: str | None, *, on: date | None = None):
     """The single usable policy in the same mode as the programs, else None. Returns (policy, refused codes)."""
-    from ..assurance.gates import release_problem
-
-    gate = release_problem(s, cfg, "preventive_program_matching")
-    rows, mode, refused = POLICIES.active_rows(s, cfg, on or utcnow().date(), lambda rec: gate)
+    rows, mode, refused = POLICIES.active(s, cfg, on)
     if not rows:
         return None, refused
-    if len(rows) > 1:
-        return None, sorted(set(refused + ["multiple_active_policies"]))
     if mode != programs_mode:
-        return None, sorted(set(refused + ["policy_mode_mismatch"]))
-    return _active(rows[0], "policy_id", mode), refused
+        return None, sorted({*refused, "policy_mode_mismatch"})
+    return rows[0], refused
 
 
 # ------------------------------------------------------------------ catalogue (no personal data)
@@ -186,7 +147,7 @@ def catalogue(s: Session, cfg: dict) -> dict:
     demo = mode == "demonstration"
     return {"status": "available", "mode": mode, "demonstration": demo,
             "demonstration_label": DEMO_LABEL if demo else None, "note": GENERAL_NOTE,
-            "programs": [_program_json(p.snapshot("program_id")) for p in programs],
+            "programs": [_program_json(p.snapshot()) for p in programs],
             "refused_configuration_codes": refused, "categories": PROGRAM_CATEGORIES,
             "personalized": False}
 
@@ -255,9 +216,9 @@ def evaluate(s: Session, cfg: dict, user_id: str) -> ProgramEvaluation | None:
     pop = profile if _needs_population(programs) else {"age_years": None, "sex": None, "pregnancy": None}
     as_of = utcnow().date()
     tv = risk_service.terminology_verified()
-    snaps = [p.snapshot("program_id") for p in programs]
+    snaps = [p.snapshot() for p in programs]
     results = [engine.evaluate_program(p, inputs, risk, score, pop, as_of, tv) for p in snaps]
-    pol_snap = policy.snapshot("policy_id") if policy else None
+    pol_snap = policy.snapshot() if policy else None
     selection = engine.prioritize(pol_snap, results)
     notices = risk_service.critical_notices(s, cfg, user_id)
     fp = _fingerprint({
@@ -499,7 +460,7 @@ def enroll(s: Session, cfg: dict, user_id: str, program_id, goals, confirm) -> P
                                "about which programs suit you.")
             eligibility, evidence = _eligibility_snapshot(row, result), "recorded"
             basis = "eligible" if result["state"] == engine.ELIGIBLE else "self_selected"
-    snap = prog.snapshot("program_id")
+    snap = prog.snapshot()
     conf = snap["config"]
     now = utcnow()
     enrollment = ProgramEnrollment(
@@ -648,6 +609,15 @@ def _invalidate_evidence(s: Session, user_id: str, evaluation_ids: set[str] | No
             row.evidence_status = "invalidated"
             n += 1
     return n
+
+
+@labs.on_result_change
+def on_result_changed(s: Session, user_id: str, observation_ids: set[str]) -> tuple[str, list[str]]:
+    ids, derived = labs.supersede_current(s, ProgramEvaluation, ProgramEvaluationInput,
+                                          ProgramEvaluationInput.evaluation_id, user_id, observation_ids)
+    if derived:
+        _invalidate_evidence(s, user_id, derived)
+    return "program_evaluations", ids
 
 
 @labs.on_report_deletion

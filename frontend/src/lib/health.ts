@@ -66,7 +66,7 @@ export interface LabReport {
   id: string; status: string; original_filename?: string; sample_date?: string | null; lab_name?: string | null
   created_at: string; confirmed_at: string | null; observation_count: number; error_message: string | null
   page_count?: number | null; content_type?: string
-  metadata?: { effective: Record<string, string | number | null>; extracted: unknown; corrections: unknown }
+  metadata?: { effective: Record<string, string | number | boolean | null>; extracted: unknown; corrections: unknown }
   warnings?: { code: string; message: string; blocking: boolean }[]; blocking_warnings?: string[]
   document?: DocumentAnalysis | null
   unread_lines?: UnreadLinesState
@@ -106,7 +106,9 @@ export interface ReviewObservation {
   id: string; status: string; source_page: number; confidence: number
   raw: { printed_name: string; value_text: string | null; unit_text: string | null; reference_range_text: string | null
     flag_text: string | null; source_text: string; source?: string }
-  corrections: Record<string, string | null>
+  /** By the name of the field, what the person typed; `verified_fields` are the uncertain ones they compared with the page. */
+  corrections: Partial<Record<"test_id" | "value" | "unit" | "reference_range" | "printed_name", string | null>>
+    & { verified_fields?: string[] }
   effective: { test_id: string | null; test_name: string | null; value: string | null; unit: string | null
     comparator: string | null; printed_flag: string | null; reference_range: { text: string } | null }
   warnings: { code: string; message: string; blocking: boolean }[]; blocking_warnings: string[]
@@ -123,7 +125,7 @@ export interface VitalTrend {
   points: { id: string; measured_at: string; method: string | null; source_kind: string; values: Record<string, string> }[]
   series: Record<string, { label: string; unit: string; summary: { count: number; first: { at: string; value: string } | null
     latest: { at: string; value: string } | null; min: string | null; max: string | null; mean: string | null
-    difference_latest_minus_first: string | null; difference_note: string } }>
+    difference_latest_minus_first?: string | null; difference_note?: string } | null }>
   sources: Record<string, number>
 }
 export interface Completeness {

@@ -20,9 +20,9 @@ import type { User, VitaStatus } from "@/lib/types"
 interface Vital { id: string; kind: string; label: string; measured_at: string; values: Record<string, { value: string; unit: string }> }
 interface Goal { id: string; title: string; status: string; progress?: { latest_value: string | null; target_value: string
   unit: string; status: string } | null }
-interface Enrollment { id: string; status: string; program: { name: string } }
-interface Readiness { status: string; mode: string | null }
-interface Consents { status: Record<string, { granted: boolean }> }
+export interface Enrollment { id: string; status: string; program: { name: string } }
+export interface Readiness { status: string; mode: string | null }
+export interface Consents { status: Record<string, { granted: boolean }> }
 
 const opt = <T,>(path: string) => () => api<T>("GET", path).catch(() => null)
 const vitalText = (v: Vital) => {

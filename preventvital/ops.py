@@ -18,7 +18,7 @@ import time
 from functools import lru_cache
 
 from flask import Flask, g, jsonify, request
-from sqlalchemy import func, select, text
+from sqlalchemy import func, inspect, select, text
 from sqlalchemy.exc import SQLAlchemyError
 
 from .version import RELEASE, VERSION, commit
@@ -36,11 +36,11 @@ def head_revision() -> str:
 
 
 def _database_check(ext) -> dict:
-    from alembic.runtime.migration import MigrationContext
     try:
         with ext.db.engine.connect() as conn:
             conn.execute(text("SELECT 1"))
-            rev = MigrationContext.configure(conn).get_current_revision()
+            rev = conn.execute(text("SELECT version_num FROM alembic_version")).scalar() if inspect(conn).has_table(
+                "alembic_version") else None
     except SQLAlchemyError:
         return {"status": "error", "code": "database_unreachable"}
     expected = head_revision()
@@ -51,11 +51,11 @@ def _database_check(ext) -> dict:
 
 def _storage_check(ext) -> dict:
     cfg = ext.cfg
-    if not cfg.get("LAB_STORAGE_DIR"):
+    from .core.filestore import open_store
+    store = open_store(cfg, ext.db)
+    if store is None:
         return {"status": "disabled", "detail": "report uploads are switched off on this server"}
-    from .labs.files import EncryptedFileStore
     from .labs.models import LabReport
-    store = EncryptedFileStore(cfg["LAB_STORAGE_DIR"], cfg.get("LAB_STORAGE_MIN_FREE_BYTES", 0))
     try:
         with ext.db.engine.connect() as conn:
             stored = conn.scalar(select(func.count()).select_from(LabReport).where(LabReport.storage_key.is_not(None)))
@@ -135,10 +135,11 @@ def configure_logging(cfg: dict) -> None:
 def init_ops(app: Flask) -> None:
     cfg = app.extensions["preventvital"].cfg
     configure_logging(cfg)
-    if cfg.get("LAB_STORAGE_DIR"):
-        from .labs.files import EncryptedFileStore
+    from .core.filestore import open_store
+    store = open_store(cfg, app.extensions["preventvital"].db)
+    if store is not None:
         try:
-            if EncryptedFileStore(cfg["LAB_STORAGE_DIR"]).adopt_existing():
+            if store.adopt_existing():
                 log.info("report storage from an earlier release adopted (persistence marker created)")
         except OSError:
             log.error("report storage could not be checked at start-up")

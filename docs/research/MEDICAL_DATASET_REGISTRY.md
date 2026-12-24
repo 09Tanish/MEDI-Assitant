@@ -15,7 +15,7 @@
 
 | Kind | Where | Contents | Who can read |
 |---|---|---|---|
-| Public knowledge | `knowledge/corpus`, ChromaDB index | approved public guidance and open-access literature with licences | everyone (answers cite it) |
+| Public knowledge | `knowledge/corpus`, vector table of the database | approved public guidance and open-access literature with licences | everyone (answers cite it) |
 | Private PHI | application database (encrypted columns) | each user's own reports, readings, history | the user; never the RAG index; never external AI services |
 | Research datasets | not in this repository | listed below; none downloaded | nobody until an approved protocol and access agreement exist |
 

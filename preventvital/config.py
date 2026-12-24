@@ -14,12 +14,11 @@ import os
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .core.errors import ConfigError
+from .core.keystore import KeyFile, KeyStoreError, open_wrapper, private_text
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 ENV_VAR = "PREVENTVITAL_ENV"
-
-
-class ConfigError(RuntimeError):
-    """Raised when required production configuration is missing or unsafe."""
 
 
 class BaseConfig:
@@ -90,6 +89,8 @@ class BaseConfig:
 
     # Laboratory reports (PR 2). Engineering limits, not clinical values.
     LAB_STORAGE_DIR: str | None = None          # encrypted report files; None = labs disabled (production)
+    LAB_FILE_STORE = "disk"                     # disk | database: database when several instances share the reports
+    SAFEKEEPING_DIR: str | None = None          # deletions and copies of audit seals, on another volume than the database
     LAB_STORAGE_MIN_FREE_BYTES = 256 * 1024 * 1024   # Phase 13: refuse uploads (503) and fail readiness below this
     # Phase 13: unreviewed medical illustrations. "research_labelled" shows them with the "not clinically reviewed"
     # label (research / demonstration builds); "off" hides them. Production defaults to off.
@@ -141,10 +142,8 @@ class BaseConfig:
     EMERGENCY_MODEL_DIR: str | None = None      # None = models/emergency in the application folder
 
     # Medical knowledge retrieval (PR 3). Retrieval/engineering settings only, not clinical values.
-    KNOWLEDGE_DIR: str | None = None            # Chroma persistent store; None = knowledge disabled
-    KNOWLEDGE_VECTOR_STORE = "chroma-persistent"  # chroma-persistent | chroma-http
-    KNOWLEDGE_CHROMA_HOST: str | None = None    # for chroma-http
-    KNOWLEDGE_CHROMA_PORT = 8000
+    KNOWLEDGE_DIR: str | None = None            # set = semantic search on. The index itself is in the database.
+    KNOWLEDGE_VECTOR_STORE = "database"         # the only one: ChromaDB was removed in audit package 6
     KNOWLEDGE_EMBEDDING_BACKEND = "sentence-transformers"   # sentence-transformers | onnx (release image) | hashing (tests)
     KNOWLEDGE_EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
     KNOWLEDGE_EMBEDDING_DEVICE = "cpu"
@@ -152,7 +151,7 @@ class BaseConfig:
     # Production NEVER answers from it, whatever this says (enforced in load_config).
     KNOWLEDGE_ALLOW_UNREVIEWED = False
     # Audit package 1 (AUD-02-003): in production a content review or a release-gate decision older than this no longer
-    # counts (assurance/content_policy.py, assurance/gates.py). [CLINICAL][SPEC] an engineering default, not a reviewed
+    # counts (knowledge/content_policy.py, assurance/gates.py). [CLINICAL][SPEC] an engineering default, not a reviewed
     # interval. PREVENTVITAL_CLINICAL_APPROVAL_MAX_AGE_DAYS can shorten it; the limit itself cannot be switched off.
     CLINICAL_APPROVAL_MAX_AGE_DAYS = 365
     # PR 8: topic-aware hybrid, chosen on the development split only (end-to-end behaviour accuracy 0.982 vs 0.964;
@@ -281,6 +280,34 @@ def normalize_database_url(url: str) -> str:
     return url
 
 
+# Each of these may be given as <NAME>_FILE: a file that the platform mounts, in place of a readable variable.
+SECRETS = ("MEDIBOT_SECRET_KEY", "PREVENTVITAL_AUDIT_KEY", "PREVENTVITAL_DATA_KEYS", "PREVENTVITAL_DATABASE_URL",
+           "PREVENTVITAL_SMTP_PASSWORD", "PREVENTVITAL_METRICS_TOKEN", "PREVENTVITAL_ALERT_WEBHOOK_TOKEN")
+
+
+def _secret_files() -> None:
+    for name in SECRETS:
+        path = os.environ.get(name + "_FILE")
+        if path:
+            os.environ[name] = private_text(path, name + "_FILE")
+
+
+def data_keys(cfg: dict) -> list[str]:
+    """The keys for health data, the one that encrypts first: from the key file, else from the environment."""
+    path, listed = os.environ.get("PREVENTVITAL_KEY_FILE"), os.environ.get("PREVENTVITAL_DATA_KEYS", "")
+    if not path:
+        return [k.strip() for k in listed.split(",") if k.strip()]
+    if listed:
+        raise ConfigError("Set PREVENTVITAL_KEY_FILE or PREVENTVITAL_DATA_KEYS, not both")
+    cfg["KEY_FILE"] = path
+    try:
+        wrapper = open_wrapper(os.environ.get("PREVENTVITAL_KEY_WRAPPER", ""),
+                               os.environ.get("PREVENTVITAL_KEY_WRAPPER_TOKEN_FILE"))
+        return KeyFile(path).material(wrapper)
+    except KeyStoreError as exc:
+        raise ConfigError(f"The data keys cannot be opened: {exc}. See docs/operations/KEY_MANAGEMENT.md") from exc
+
+
 def resolve_environment(env_name: str | None = None) -> str:
     env_name = (env_name or os.environ.get(ENV_VAR) or "").strip().lower()
     if not env_name:
@@ -308,7 +335,9 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
         path = Path(db_path) if db_path else BASE_DIR / "database" / "medibot.db"
         url = f"sqlite:///{path}"
     cfg["DATABASE_URL"] = normalize_database_url(url)
-    cfg["DATA_KEYS"] = [k.strip() for k in os.environ.get("PREVENTVITAL_DATA_KEYS", "").split(",") if k.strip()]
+    _secret_files()
+    cfg["DATA_KEYS"] = data_keys(cfg)
+    cfg["METRICS_TOKEN"] = os.environ.get("PREVENTVITAL_METRICS_TOKEN") or None
     cfg["AUDIT_KEY"] = os.environ.get("PREVENTVITAL_AUDIT_KEY") or None
     cfg["DB_STATEMENT_TIMEOUT_MS"] = _env_int("PREVENTVITAL_DB_STATEMENT_TIMEOUT_MS", cfg["DB_STATEMENT_TIMEOUT_MS"])
     cfg["MAIL_TRANSPORT"] = os.environ.get("PREVENTVITAL_MAIL_TRANSPORT", cfg["MAIL_TRANSPORT"])
@@ -324,6 +353,11 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
         # Development/testing: next to the database file (git-ignored). Production must opt in explicitly.
         base = Path(db_path).parent if db_path else BASE_DIR / "database"
         cfg["LAB_STORAGE_DIR"] = str(base / "lab_files")
+    for key in ("LAB_FILE_STORE", "SAFEKEEPING_DIR"):
+        if os.environ.get("PREVENTVITAL_" + key):
+            cfg[key] = os.environ["PREVENTVITAL_" + key].strip()
+    if cfg["LAB_FILE_STORE"] not in ("disk", "database"):
+        raise ConfigError("PREVENTVITAL_LAB_FILE_STORE must be disk or database")
     cfg["LAB_STORAGE_MIN_FREE_BYTES"] = _env_int("PREVENTVITAL_LAB_STORAGE_MIN_FREE_BYTES",
                                                  cfg["LAB_STORAGE_MIN_FREE_BYTES"])
     if os.environ.get("PREVENTVITAL_UI_TRANSLATION_POLICY"):
@@ -406,7 +440,6 @@ def _knowledge_config(cfg: dict, db_path: str | None) -> None:
         base = Path(db_path).parent if db_path else BASE_DIR / "database"
         cfg["KNOWLEDGE_DIR"] = str(base / "knowledge_index")
     for key, var in (("KNOWLEDGE_VECTOR_STORE", "PREVENTVITAL_KNOWLEDGE_VECTOR_STORE"),
-                     ("KNOWLEDGE_CHROMA_HOST", "PREVENTVITAL_CHROMA_HOST"),
                      ("KNOWLEDGE_EMBEDDING_BACKEND", "PREVENTVITAL_EMBEDDING_BACKEND"),
                      ("KNOWLEDGE_EMBEDDING_MODEL", "PREVENTVITAL_EMBEDDING_MODEL"),
                      ("KNOWLEDGE_EMBEDDING_DEVICE", "PREVENTVITAL_EMBEDDING_DEVICE"),
@@ -426,7 +459,6 @@ def _knowledge_config(cfg: dict, db_path: str | None) -> None:
         cfg["VITA_RESEARCH_SYNTHETIC_DATA_ONLY"] = env("PREVENTVITAL_VITA_RESEARCH_SYNTHETIC_DATA_ONLY") == "1"
     if cfg.get("VITA_LLM_MODE", "off") not in ("off", "research", "testing"):
         raise ConfigError("PREVENTVITAL_VITA_LLM_MODE must be off, research or testing")
-    cfg["KNOWLEDGE_CHROMA_PORT"] = _env_int("PREVENTVITAL_CHROMA_PORT", cfg["KNOWLEDGE_CHROMA_PORT"])
     cfg["KNOWLEDGE_TOP_K"] = _env_int("PREVENTVITAL_KNOWLEDGE_TOP_K", cfg["KNOWLEDGE_TOP_K"])
     cfg["KNOWLEDGE_LLM_MAX_NEW_TOKENS"] = _env_int(
         "PREVENTVITAL_KNOWLEDGE_LLM_MAX_NEW_TOKENS", cfg["KNOWLEDGE_LLM_MAX_NEW_TOKENS"])
@@ -502,13 +534,21 @@ def validate_config(cfg: dict) -> None:
     if cfg.get("VITA_LLM_MODE", "off") != "off":
         # Phase 11: model-driven VITA answers are a research configuration (synthetic data, no approval).
         problems.append("PREVENTVITAL_VITA_LLM_MODE must be off in production: no model is approved for VITA")
-    if cfg.get("KNOWLEDGE_VECTOR_STORE", "chroma-persistent") != "chroma-persistent":
-        # Phase 10 (docs/security/DEPENDENCY_ADVISORIES.md): CVE-2026-45829/-45833/-45830/-45831 affect the Chroma
-        # SERVER API and have no fixed release. Only the embedded store is allowed in production.
-        problems.append("PREVENTVITAL_KNOWLEDGE_VECTOR_STORE must be chroma-persistent in production: the Chroma "
-                        "server (chroma-http) has unfixed advisories")
+    if cfg.get("KNOWLEDGE_VECTOR_STORE", "database") != "database":
+        # Phase 10 refused the Chroma server because of unfixed advisories; audit package 6 removed ChromaDB.
+        problems.append("PREVENTVITAL_KNOWLEDGE_VECTOR_STORE must be database: ChromaDB (chroma-persistent, "
+                        "chroma-http) is no longer part of PreventVital")
     if cfg.get("LAB_STORAGE_DIR") and not Path(cfg["LAB_STORAGE_DIR"]).is_absolute():
         # Phase 13: report files must live on a mounted persistent volume, never a path relative to the code.
         problems.append("PREVENTVITAL_LAB_STORAGE_DIR must be an absolute path on a persistent volume")
+    if cfg.get("LAB_FILE_STORE") == "database" and not str(cfg.get("DATABASE_URL", "")).startswith("postgresql"):
+        problems.append("PREVENTVITAL_LAB_FILE_STORE=database needs PostgreSQL")
+    if cfg.get("SAFEKEEPING_DIR") and not Path(cfg["SAFEKEEPING_DIR"]).is_absolute():
+        problems.append("PREVENTVITAL_SAFEKEEPING_DIR must be an absolute path outside the database server")
+    if cfg.get("LAB_FILE_STORE") == "database" and not cfg.get("SAFEKEEPING_DIR"):
+        problems.append("PREVENTVITAL_SAFEKEEPING_DIR must be set when reports are kept in the database: deletions are "
+                        "recorded there, so that a restored backup does not bring them back")
+    if cfg.get("METRICS_TOKEN") and _guessable(cfg["METRICS_TOKEN"]):
+        problems.append("PREVENTVITAL_METRICS_TOKEN must be a random value of at least 32 characters")
     if problems:
         raise ConfigError("Unsafe production configuration: " + "; ".join(problems))

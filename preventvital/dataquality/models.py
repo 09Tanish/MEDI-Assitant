@@ -22,7 +22,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from ..core.crypto import EncryptedJSON, EncryptedText
 from ..core.db import UTCDateTime, utcnow
-from ..models import Base, OwnedMixin, new_id
+from ..core.models import Base, OwnedMixin, new_id
 
 REVIEW_KINDS = ("duplicate_upload", "duplicate_candidate", "conflict")
 REVIEW_STATUSES = ("open", "resolved")
