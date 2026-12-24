@@ -92,7 +92,7 @@ It was written with the help of an AI developer; all checks so far come from tha
 * `functions.csv`: for each function, `medical_device` (`yes`, `no`, `cannot_say_yet`), `class` (`A`, `B`, `C`, `D` or `none`) and the `basis`:
   the rule or the section of the guidance. If another wording or another limit would change the answer, write it in the last column.
 * Judge against the final guidance on medical device software of the CDSCO, reported to be dated 21 July 2026. The project knows it from
-  summaries only. The project's own preliminary view is in `docs/regulatory/REGULATORY_CLASSIFICATION.md`; please form yours first.
+  summaries only and could not open it (see the points marked unverified there). The project's own preliminary view is in `docs/regulatory/REGULATORY_CLASSIFICATION.md`; please form yours first.
 * Functions marked `prohibited` or `not implemented` are in the list so that nobody has to guess.
 
 ## Cardiologist and biostatistician: `cardiology_statistics`
@@ -221,7 +221,8 @@ It was written with the help of an AI developer; all checks so far come from tha
 **Who:** somebody who has connected a service to the Ayushman Bharat Digital Mission. Finding AUD-07-006.
 
 * **Facts.** The export passes the general FHIR R4 check with 0 errors and the Indian profiles with 28. Licences for SNOMED CT and LOINC are not
-  settled. Nothing is connected. The owner may also decide to leave this out of the first release; then this person is not needed now.
+  settled. Nothing is connected. The owner may want to leave this out of the first release. Ask the regulatory professional first: the guidance of
+  July 2026 is reported to connect medical software with ABDM.
 * Please answer in `questions.csv`.
 
 ### Health record exchange

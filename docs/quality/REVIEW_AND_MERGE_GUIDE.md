@@ -1,6 +1,6 @@
 # Review and merge guide (audit package 4, AUD-01-003)
 
-State on 2026-12-24: 33 pull requests are open, each built on the one before. **No person has reviewed any of them.** `main` is not
+State on 2026-12-24: 34 pull requests are open, each built on the one before. **No person has reviewed any of them.** `main` is not
 protected. This guide prepares the work; it does not replace it. Neither a review nor a merge has taken place.
 
 ## Who
@@ -10,7 +10,7 @@ rules as well. An automated review by the system that wrote the code does not co
 
 ## How to review: by subsystem, on the last branch
 
-Reading 33 differences in order means reading code that later requests replaced. Review the final state in the groups below, on the
+Reading 34 differences in order means reading code that later requests replaced. Review the final state in the groups below, on the
 branch of the last request, and record every finding with file and line. Lines are source lines of the final state without medical
 content, evaluation data and the built front end.
 

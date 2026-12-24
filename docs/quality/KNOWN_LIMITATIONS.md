@@ -331,3 +331,12 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 141. If a report worker dies while reading a report, the alert and the next attempt come after up to five minutes.
 142. The description of the API is made from the answers of the test suite. An answer that no test produces is not described.
 143. The older text extractor of the laboratory reader stays, as a comparison and a way back; it is no second page.
+
+## Audit package 7, outside people
+
+144. No outside person has been named, asked or appointed for any of the 13 roles. The letters and forms are preparation, not review.
+145. The emergency texts exist in English only. Hindi and Telugu messages are partly recognised, but the answer is in English.
+146. The order in which sources are proposed for review comes from the developer's questions, not from use by people.
+147. The published heart equations give a lower risk for a worse value in some cases: for the 2013 equations mostly cholesterol and HDL in women.
+     The audit had named only age and smoking.
+148. The CDSCO guidance of July 2026 was read in summaries only. Its server does not answer from the development environment.

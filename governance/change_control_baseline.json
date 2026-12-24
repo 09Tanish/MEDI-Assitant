@@ -63,7 +63,7 @@
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
   "governance/hazards.json": "321d19c7ec0f35e3c5f79a2f2ca61c302a125452b13a4ed5adbaf450277ec16d",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "c63e3941af142201f0f9bf5464dc2154aac4080eab6df6d1fa843d7927fb7b45",
+  "governance/requirements.json": "a3046eaf42af76f4037f36b995da987cd43d825935531bdb3dfdcc458fb5dc6c",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "1b7827c0194e4bc07a8929ca3bb66b86b057f359ace980615e5fb3e380a1c325",
@@ -1907,6 +1907,24 @@
     "governance/weaknesses.json": {
      "previous": "308cd86a738900600cdd21ffe75fc2d1041ffea88cb6b1fd45dfdbce17a3b8fd",
      "new": "ebd8398a7104a519a14f7159a33e2fb5817a14392c6ee8e10132f3787c9e0bdd"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-039",
+   "date": "2026-12-24",
+   "summary": "Requirements REQ-200 and REQ-201 for audit package 7",
+   "rationale": "Forms for outside reviewers refuse incomplete or outdated returns; model cards name the unexpected directions of the published equations (AUD-04-003)",
+   "regression_evidence": [
+    "tests/assurance/test_review_kit.py, tests/cardio/test_model_direction.py, full suite in CI on the pull request"
+   ],
+   "hazards": [],
+   "artifacts": {
+    "governance/requirements.json": {
+     "previous": "c63e3941af142201f0f9bf5464dc2154aac4080eab6df6d1fa843d7927fb7b45",
+     "new": "a3046eaf42af76f4037f36b995da987cd43d825935531bdb3dfdcc458fb5dc6c"
     }
    },
    "approval_status": "pending_review",

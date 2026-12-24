@@ -1,0 +1,26 @@
+{
+ "_about": "Repository owner's authorization of audit package 7. A record of an owner decision, not a clinical approval, not release acceptance and not authorization to merge or deploy.",
+ "date": "2026-12-24",
+ "decided_by": "repository owner",
+ "question": "Do you want me to start Package 7?",
+ "owner_words": "Start Package 7",
+ "scope": "Audit package 7, outside people: preparation of the material for AUD-08-001, 02-003, 02-002, 08-003, 07-008, 06-008, 03-005, 05-001, 04-005, 05-004, 02-008, 04-003, 01-007 and 07-006",
+ "conditions": [
+  "Standing rules stay in force: no invented reviewer, approval, score or legal opinion",
+  "No purchase and no contact with outside people by the developer",
+  "All clinical release gates, unmet targets and hazards stay as they are"
+ ],
+ "base": {
+  "branch": "feature/preventvital-operations-architecture",
+  "head": "32e27d3fb3110aa8f25a3e5af8fcb1a66ea20803"
+ },
+ "branch": "feature/preventvital-outside-review",
+ "not_authorized": [
+  "Merging or changing main, including its protection settings",
+  "Deployment",
+  "Another cycle of medical AI optimization",
+  "Phases 14 to 17",
+  "Approval of any medical source or activation of any clinical capability"
+ ],
+ "next": "Stop after package 7 and wait for the owner"
+}

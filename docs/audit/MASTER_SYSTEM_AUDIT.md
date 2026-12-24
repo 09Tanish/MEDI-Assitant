@@ -237,6 +237,10 @@ Two do not: 07-002 needs the owner's expected use and a real host, 07-004 needs 
 
 ### Package 7: Outside people. Start now, long lead times
 
+**Status 2026-12-24: prepared, waiting for people.** Letters, forms and a completeness check exist for 13 roles
+(`docs/review/OUTSIDE_REVIEW_PACKAGE7.md`). One of the findings (04-003) meets its acceptance in a developer's test. The others need a person;
+nobody is named, asked or appointed, and no judgement was filled in.
+
 | Finding | Pri. | Who is needed | Accepted when |
 |---|---|---|---|
 | 08-001 | P1 | Clinical safety officer, clinicians | Named reviewers; every hazard scored |
