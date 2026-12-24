@@ -304,5 +304,5 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 124. The reasons why hazards are open and the wording of HAZ-082 and HAZ-083 come from the engineer. No risk committee has read them.
 125. The browser journey in CI uses one browser, one text report and synthetic data. It is no test with patients.
 126. The release label still reads 0.13.0 R1-rc.1. The health page now names the commit when the build passes it.
-127. The vector search is approximate: in about 7% of the questions it misses at least one of the 20 best texts, and each build of the
-     index misses others. Answers can differ slightly between two builds, and evaluation figures move by about one question.
+127. The vector search is approximate: in about 7% of the questions it misses at least one of the 20 best texts. Answers can differ slightly
+     between two builds of the same index: two CI runs of one commit differed in one of 165 answers.

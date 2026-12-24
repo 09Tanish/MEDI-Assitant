@@ -929,7 +929,7 @@
     "package": 4,
     "date": "2026-12-24",
     "acceptance": "met",
-    "measured": "@@CI@@",
+    "measured": "Both journeys run on each change (66 and 21 checks); longest job 11.9 minutes (54.6 before)",
     "records": [
      "docs/evaluation/ENGINEERING_PACKAGE4.md",
      ".github/workflows/tests.yml",

@@ -595,7 +595,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Accepted when:** Journey runs on each change; longest job at most 20 minutes
 * **Affected:** test architecture
 * **Evidence:** `.github/workflows/tests.yml`, `tools/browser/patient_journey.js`
-* **After package 4 (2026-12-24), remediated pending review. Acceptance met:** @@CI@@. See `docs/evaluation/ENGINEERING_PACKAGE4.md`, `.github/workflows/tests.yml`, `tools/shared_embeddings.py`, `tests/assurance/test_ci_workflow.py`
+* **After package 4 (2026-12-24), remediated pending review. Acceptance met:** Both journeys run on each change (66 and 21 checks); longest job 11.9 minutes (54.6 before). See `docs/evaluation/ENGINEERING_PACKAGE4.md`, `.github/workflows/tests.yml`, `tools/shared_embeddings.py`, `tests/assurance/test_ci_workflow.py`
 
 ## AUD-02-005: The original chat misses the refusal for some questions about taking, starting or skipping medicine
 
