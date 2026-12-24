@@ -1,0 +1,97 @@
+{
+ "_about": "Repository owner's decision on audit package 3. A record of an owner decision, not an independent validation, not a clinical approval, not release acceptance and not authorization to merge or deploy.",
+ "date": "2026-12-24",
+ "decided_by": "repository owner",
+ "decision": "conditional_engineering_acceptance",
+ "question": "Do you conditionally accept Package 3 for engineering progression?",
+ "owner_words": "Accept Package 3",
+ "package": {
+  "number": 3,
+  "pr": 30,
+  "branch": "feature/preventvital-lab-reports-inputs",
+  "head": "3067373bd8c0ecc96ae79355b842d822ecc7b319",
+  "ci_runs": [
+   51444824642,
+   51444830978
+  ],
+  "checks_passed": 12,
+  "checks_total": 12
+ },
+ "findings": {
+  "AUD-03-001": "remediated_pending_review",
+  "AUD-03-003": "in_progress",
+  "AUD-03-004": "in_progress",
+  "AUD-04-002": "remediated_pending_review",
+  "AUD-04-004": "remediated_pending_review",
+  "AUD-04-006": "remediated_pending_review"
+ },
+ "findings_closed": 0,
+ "independent_validation": false,
+ "independent_clinical_approval": false,
+ "all_requirements_met": false,
+ "open_limits": [
+  "All measurements used synthetic reports and photos made by the developer",
+  "The reader still reads only 97 of 210 results on unfamiliar page designs; the others are shown and must be typed in",
+  "A line that text recognition does not find at all cannot be listed",
+  "Photos of reports stay off in production; a scan with a strong shadow counts as a photo",
+  "Ages stored before the package are not used until the person confirms them"
+ ],
+ "external_blockers": [
+  "Real, consented and de-identified reports and photos from several laboratories",
+  "Clinical review of the accepted input values of the cardiovascular models",
+  "Privacy review of the stored age date",
+  "A list of test names collected and checked by somebody else"
+ ],
+ "preserved": {
+  "unmet_targets": {
+   "AUD-00-008": "85 of 91 clear crisis statements recognised (target: all)",
+   "AUD-02-005": "45 of 50 medicine-change questions refused (target 50)",
+   "AUD-00-009": "9 of 83 false alarms, 10.8% (target at most 10%)",
+   "AUD-08-005": "47 of 50 crisis conversations show help at the first clear statement (target 50)",
+   "AUD-03-003": "60 of 63 names recognised on the first run of an unseen list, 95.2% (target 98%), 0 wrong",
+   "AUD-03-004": "not measurable: 100 real, consented photos do not exist (target 95% of rows, 0 unflagged wrong values)"
+  },
+  "clinical_review_missing": "AUD-02-003: 78 of 78 original content entries are unreviewed and stay withheld in production",
+  "weaknesses": {
+   "W01": "in_progress",
+   "W02": "in_progress",
+   "W03": "in_progress",
+   "W04": "in_progress",
+   "W05": "in_progress",
+   "W06": "in_progress",
+   "W07": "in_progress",
+   "W08": "in_progress",
+   "W09": "open",
+   "W10": "open",
+   "W11": "remediated_pending_verification",
+   "W12": "in_progress",
+   "W13": "in_progress",
+   "W14": "in_progress",
+   "W15": "remediated_pending_verification",
+   "W16": "in_progress",
+   "W17": "in_progress",
+   "W18": "in_progress",
+   "W19": "remediated_pending_verification",
+   "W20": "in_progress",
+   "W21": "open",
+   "W22": "remediated_pending_verification",
+   "W23": "open",
+   "W24": "in_progress",
+   "W25": "in_progress",
+   "W26": "open",
+   "W27": "open",
+   "W28": "open"
+  },
+  "open_hazards": 81,
+  "clinical_release_gates": "unchanged; both assistants stay restricted from patient deployment"
+ },
+ "not_authorized": [
+  "Merging or changing main",
+  "Deployment",
+  "Audit packages 4 to 7",
+  "Phases 14 to 17",
+  "Photos of reports in production",
+  "Activation of any clinical capability"
+ ],
+ "next": "Wait for the owner's authorization of audit package 4"
+}
