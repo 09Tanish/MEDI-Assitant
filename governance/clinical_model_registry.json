@@ -62,7 +62,8 @@
     "One small rural Indian validation only",
     "Uses single recorded values where studies used protocol-based averages",
     "The package publishes no numeric example for the office version; it is verified against the authors' R code instead",
-    "Does not use diabetes or cholesterol"
+    "Does not use diabetes or cholesterol",
+    "The published model can move against the expected direction (AUD-04-003): in 15 of 372 comparisons of the audit, all in men, a worse value gave a lower risk. Smoking at age 80 (9), a higher age of a smoker (6). No comparison of the kind 'your risk if you stopped smoking' may be offered without a clinician's decision"
    ]
   },
   {
@@ -118,7 +119,8 @@
     "India rates are modelled, not observed in a cohort",
     "One small rural Indian validation only",
     "Uses single recorded values where studies used protocol-based averages",
-    "Needs cholesterol in mmol/L; most Indian reports use mg/dL and that conversion is not clinically approved (W14)"
+    "Needs cholesterol in mmol/L; most Indian reports use mg/dL and that conversion is not clinically approved (W14)",
+    "The published model can move against the expected direction (AUD-04-003): in 46 of 888 comparisons of the audit a worse value gave a lower risk. Smoking at age 80 in men (18), a higher age (28). No comparison of the kind 'your risk if you stopped smoking' may be offered without a clinician's decision"
    ]
   },
   {
@@ -179,7 +181,8 @@
     "US-derived; not calibrated for India",
     "Overestimation reported in some contemporary US cohorts",
     "Race-based equations",
-    "Published example uses rounded logarithms (exact computation 5.4% vs published 5.3% for White men)"
+    "Published example uses rounded logarithms (exact computation 5.4% vs published 5.3% for White men)",
+    "The published equations can move against the expected direction (AUD-04-003): in 756 of 16,416 comparisons of the audit a worse value gave a lower risk. HDL 432 and total cholesterol 144 (women), age 72 (women), smoking 108 (White men aged 79). No comparison of the kind 'your risk if you stopped smoking' may be offered without a clinician's decision"
    ]
   },
   {

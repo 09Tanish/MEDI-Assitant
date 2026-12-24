@@ -183,6 +183,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Evidence:** `docs/operations/DEPLOYMENT_RUNBOOK.md`, `preventvital/knowledge/answer.py`, `docs/quality/SYSTEM_AUDIT_READINESS.md`
 * **Depends on:** Clinical reviewers
 * **Outside review needed:** Clinicians for each subject area
+* **After package 7 (2026-12-24), in progress. Acceptance not met:** Letter and forms ready (clinician_content: 216 sources in a proposed order). The answers to 352 basic questions of the developer rest on 216 of 1,163 sources; the first 50 cover 140 of 319 answers. 0 sources reviewed. See `docs/review/OUTSIDE_REVIEW_PACKAGE7.md`, `tools/review_kit.py`, `tools/priority_sources.py`, `knowledge/review/priority_sources.json`
 
 ## AUD-02-003: The original chat gives medical content in production although its own release status is "not eligible"
 
@@ -258,6 +259,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Evidence:** `docs/quality/SYSTEM_AUDIT_READINESS.md`, `docs/clinical/LAB_ANALYTICAL_VALIDATION_PLAN.md`
 * **Depends on:** Ethics and privacy approval; Partner laboratory
 * **Outside review needed:** Laboratory medicine specialist; Ethics committee
+* **After package 7 (2026-12-24), in progress. Acceptance not met:** Letter and forms ready (laboratory: 8 decisions before the study). No real report exists. See `docs/review/OUTSIDE_REVIEW_PACKAGE7.md`, `tools/review_kit.py`, `docs/clinical/LAB_ANALYTICAL_VALIDATION_PLAN.md`
 
 ## AUD-04-005: No score, rule, limit or risk model has clinical approval or validation in Indian patients
 
@@ -273,6 +275,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Evidence:** `docs/architecture/PHASE23_CLINICAL_RESEARCH_METHODOLOGY.md`, `governance/capabilities.json`
 * **Depends on:** AUD-08-001
 * **Outside review needed:** Cardiologist; Biostatistician
+* **After package 7 (2026-12-24), in progress. Acceptance not met:** Letter and forms ready (cardiology_statistics: 19 methods, first question whether each is needed). No owner, approval or validation for any method. See `docs/review/OUTSIDE_REVIEW_PACKAGE7.md`, `tools/review_kit.py`
 
 ## AUD-05-001: No patient has ever used the product in a study
 
@@ -289,6 +292,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Depends on:** Participants; Ethics decision
 * **Research:** https://www.fda.gov/downloads/medicaldevices/deviceregulationandguidance/guidancedocuments/UCM259760.pdf
 * **Outside review needed:** Usability specialist
+* **After package 7 (2026-12-24), in progress. Acceptance not met:** Letter and forms ready (usability: 9 critical tasks, a form for each participant). 0 participants. See `docs/review/OUTSIDE_REVIEW_PACKAGE7.md`, `tools/review_kit.py`, `docs/design/PATIENT_USABILITY_PROTOCOL.md`
 
 ## AUD-06-002: A person who forgets the password cannot get back in: the reset link leads to a page that does not exist
 
@@ -350,6 +354,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Depends on:** AUD-06-002; AUD-06-003; AUD-06-004; Budget
 * **Research:** https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf; https://www.legal500.com/firms/237811-saga-legal/c-india/news-and-developments/the-privacy-timer-starts-now-analysing-the-dpdp-rules-and-its-18-month-countdown
 * **Outside review needed:** Penetration tester; Indian data-protection lawyer
+* **After package 7 (2026-12-24), in progress. Acceptance not met:** Letter and forms ready (penetration_tester, privacy_lawyer: 5 and 8 questions). No test and no opinion exist. See `docs/review/OUTSIDE_REVIEW_PACKAGE7.md`, `tools/review_kit.py`, `docs/security/SECURITY_VALIDATION_PLAN.md`
 
 ## AUD-07-002: Capacity is unknown: no expected number of users is agreed and no real host was measured
 
@@ -395,6 +400,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Evidence:** `docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md`, `frontend/package.json`
 * **Depends on:** Lawyer; Owner
 * **Outside review needed:** Software-licence lawyer
+* **After package 7 (2026-12-24), in progress. Acceptance not met:** Letter and forms ready (licence_lawyer: facts, three ways out, 5 questions). No decision, no licence file. See `docs/review/OUTSIDE_REVIEW_PACKAGE7.md`, `tools/review_kit.py`
 
 ## AUD-08-001: No verified clinician takes part, so all 81 hazards are open and unscored
 
@@ -410,6 +416,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Evidence:** `governance/hazards.json`, `docs/clinical/CLINICAL_SAFETY_CASE.md`
 * **Depends on:** Owner: people and budget
 * **Outside review needed:** Clinical safety officer; Clinicians
+* **After package 7 (2026-12-24), in progress. Acceptance not met:** Letter and forms ready (clinical_safety: 83 hazards, scale). No person is named; 0 of 83 hazards scored. See `docs/review/OUTSIDE_REVIEW_PACKAGE7.md`, `tools/review_kit.py`
 
 ## AUD-08-002: Emergency figures in the records are far better than on fresh wording
 
@@ -442,6 +449,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Depends on:** Regulatory professional
 * **Research:** https://www.cdsco.gov.in/opencms/export/sites/CDSCO_WEB/Pdf-documents/Guidance-document-on-Medical-Device-Software-under-MDR-2017.pdf; https://www.nishithdesai.com/research-and-articles/hotline/pharma-healthcare-update/from-code-to-compliance-decoding-indias-medical-device-software-guidance-15623
 * **Outside review needed:** Indian medical-device regulatory professional
+* **After package 7 (2026-12-24), in progress. Acceptance not met:** Letter and forms ready (regulatory: 17 functions). The final guidance could not be opened from the development environment (its server drops the connection); summaries of it are recorded as unverified. 0 of 17 functions classified. See `docs/review/OUTSIDE_REVIEW_PACKAGE7.md`, `tools/review_kit.py`, `docs/regulatory/REGULATORY_CLASSIFICATION.md`
 
 ## AUD-00-002: Figures copied by hand are out of date: the safety case says 40 hazards (81 exist) and eight advisories (nine exist)
 
@@ -546,6 +554,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Evidence:** `preventvital/health/integration.py`, `preventvital/score/service.py`, `preventvital/risk/service.py`
 * **Depends on:** AUD-08-001
 * **Outside review needed:** Clinician
+* **After package 7 (2026-12-24), in progress. Acceptance not met:** Letter and forms ready (cardiology_statistics: may a method read each of 23 health inputs). The connection is not built, because the finding asks for a clinical definition first. See `docs/review/OUTSIDE_REVIEW_PACKAGE7.md`, `tools/review_kit.py`
 
 ## AUD-01-009: No style, complexity or Python type check runs in CI; two functions are far too complex
 
@@ -634,6 +643,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Evidence:** `docs/quality/SYSTEM_AUDIT_READINESS.md`, `preventvital/knowledge/multilingual.py`
 * **Depends on:** AUD-00-008; Reviewers
 * **Outside review needed:** Hindi and Telugu medical reviewers
+* **After package 7 (2026-12-24), in progress. Acceptance not met:** Letter and forms ready (language_hindi, language_telugu: 73 safety texts, which exist in English only; no draft is given). 0 texts translated or approved. See `docs/review/OUTSIDE_REVIEW_PACKAGE7.md`, `tools/review_kit.py`
 
 ## AUD-03-003: Common printed names are not recognised: "Glycosylated Haemoglobin (HbA1c)" and "25-OH Vitamin D (Total)"
 
@@ -693,6 +703,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** cardiovascular_model_estimate
 * **Evidence:** `docs/audit/results/calculators.json`, `preventvital/cardio/globorisk.py`
 * **Outside review needed:** Cardiologist or epidemiologist
+* **After package 7 (2026-12-24), remediated pending review. Acceptance met; the wording needs a cardiologist or epidemiologist:** The three model cards name the behaviour with its counts, and a test repeats all 17,676 comparisons and compares them with the cards. Correction of the finding: 576 of the 756 cases concern cholesterol and HDL in women, not age or smoking. No what-if comparison exists. See `governance/clinical_model_registry.json`, `tests/cardio/test_model_direction.py`, `docs/review/OUTSIDE_REVIEW_PACKAGE7.md`
 
 ## AUD-04-004: Age is stored as a number without a date and never grows
 
@@ -740,6 +751,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Evidence:** `docs/evaluation/phase20b_accessibility.json`, `docs/quality/SYSTEM_AUDIT_READINESS.md`
 * **Depends on:** Testers
 * **Outside review needed:** Accessibility specialist and users
+* **After package 7 (2026-12-24), in progress. Acceptance not met:** Letter and forms ready (screen_reader: the same 9 tasks). 0 of 3 users. See `docs/review/OUTSIDE_REVIEW_PACKAGE7.md`, `tools/review_kit.py`
 
 ## AUD-06-005: If the environment setting is missing, the application starts in development mode
 
@@ -844,6 +856,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Evidence:** `docs/evaluation/phase20b_fhir_validation.json`
 * **Depends on:** Licences
 * **Outside review needed:** ABDM integration specialist
+* **After package 7 (2026-12-24), in progress. Acceptance not met:** Letter and forms ready (abdm_specialist: 4 questions). No decision to join or to leave it out. See `docs/review/OUTSIDE_REVIEW_PACKAGE7.md`, `tools/review_kit.py`
 
 ## AUD-08-005: No evaluation set measures how a person in crisis is treated over several messages
 

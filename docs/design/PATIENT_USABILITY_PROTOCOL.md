@@ -4,6 +4,9 @@ No usability sessions have been conducted. This protocol defines how to test whe
 report pages before any claim about comprehension is made. Running it needs ethics or institutional approval where
 required, informed consent, and a clinician available to answer questions after the session. [CLINICAL] [LEGAL]
 
+> Audit package 7 (AUD-05-001) asks for at least 15 people in each group and adds nine critical tasks. Letter and form:
+> `docs/review/OUTSIDE_REVIEW_PACKAGE7.md`, role `usability`. Where the numbers differ, that page counts.
+
 ## Questions
 
 1. After about 2 minutes with "Understand Your Report in 2 Minutes", can participants say correctly, for a synthetic

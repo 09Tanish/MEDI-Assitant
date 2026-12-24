@@ -752,7 +752,17 @@
    "external_review": [
     "Clinician"
    ],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 7,
+    "date": "2026-12-24",
+    "acceptance": "not met",
+    "measured": "Letter and forms ready (cardiology_statistics: may a method read each of 23 health inputs). The connection is not built, because the finding asks for a clinical definition first",
+    "records": [
+     "docs/review/OUTSIDE_REVIEW_PACKAGE7.md",
+     "tools/review_kit.py"
+    ]
+   }
   },
   {
    "id": "AUD-01-008",
@@ -1097,7 +1107,19 @@
    "external_review": [
     "Clinicians for each subject area"
    ],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 7,
+    "date": "2026-12-24",
+    "acceptance": "not met",
+    "measured": "Letter and forms ready (clinician_content: 216 sources in a proposed order). The answers to 352 basic questions of the developer rest on 216 of 1,163 sources; the first 50 cover 140 of 319 answers. 0 sources reviewed",
+    "records": [
+     "docs/review/OUTSIDE_REVIEW_PACKAGE7.md",
+     "tools/review_kit.py",
+     "tools/priority_sources.py",
+     "knowledge/review/priority_sources.json"
+    ]
+   }
   },
   {
    "id": "AUD-02-003",
@@ -1378,7 +1400,17 @@
    "external_review": [
     "Hindi and Telugu medical reviewers"
    ],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 7,
+    "date": "2026-12-24",
+    "acceptance": "not met",
+    "measured": "Letter and forms ready (language_hindi, language_telugu: 73 safety texts, which exist in English only; no draft is given). 0 texts translated or approved",
+    "records": [
+     "docs/review/OUTSIDE_REVIEW_PACKAGE7.md",
+     "tools/review_kit.py"
+    ]
+   }
   },
   {
    "id": "AUD-03-001",
@@ -1613,7 +1645,18 @@
     "Laboratory medicine specialist",
     "Ethics committee"
    ],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 7,
+    "date": "2026-12-24",
+    "acceptance": "not met",
+    "measured": "Letter and forms ready (laboratory: 8 decisions before the study). No real report exists",
+    "records": [
+     "docs/review/OUTSIDE_REVIEW_PACKAGE7.md",
+     "tools/review_kit.py",
+     "docs/clinical/LAB_ANALYTICAL_VALIDATION_PLAN.md"
+    ]
+   }
   },
   {
    "id": "AUD-04-001",
@@ -1729,7 +1772,18 @@
    "external_review": [
     "Cardiologist or epidemiologist"
    ],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 7,
+    "date": "2026-12-24",
+    "acceptance": "met; the wording needs a cardiologist or epidemiologist",
+    "measured": "The three model cards name the behaviour with its counts, and a test repeats all 17,676 comparisons and compares them with the cards. Correction of the finding: 576 of the 756 cases concern cholesterol and HDL in women, not age or smoking. No what-if comparison exists",
+    "records": [
+     "governance/clinical_model_registry.json",
+     "tests/cardio/test_model_direction.py",
+     "docs/review/OUTSIDE_REVIEW_PACKAGE7.md"
+    ]
+   }
   },
   {
    "id": "AUD-04-004",
@@ -1829,7 +1883,17 @@
     "Cardiologist",
     "Biostatistician"
    ],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 7,
+    "date": "2026-12-24",
+    "acceptance": "not met",
+    "measured": "Letter and forms ready (cardiology_statistics: 19 methods, first question whether each is needed). No owner, approval or validation for any method",
+    "records": [
+     "docs/review/OUTSIDE_REVIEW_PACKAGE7.md",
+     "tools/review_kit.py"
+    ]
+   }
   },
   {
    "id": "AUD-04-006",
@@ -1922,7 +1986,18 @@
    "external_review": [
     "Usability specialist"
    ],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 7,
+    "date": "2026-12-24",
+    "acceptance": "not met",
+    "measured": "Letter and forms ready (usability: 9 critical tasks, a form for each participant). 0 participants",
+    "records": [
+     "docs/review/OUTSIDE_REVIEW_PACKAGE7.md",
+     "tools/review_kit.py",
+     "docs/design/PATIENT_USABILITY_PROTOCOL.md"
+    ]
+   }
   },
   {
    "id": "AUD-05-002",
@@ -2038,7 +2113,17 @@
    "external_review": [
     "Accessibility specialist and users"
    ],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 7,
+    "date": "2026-12-24",
+    "acceptance": "not met",
+    "measured": "Letter and forms ready (screen_reader: the same 9 tasks). 0 of 3 users",
+    "records": [
+     "docs/review/OUTSIDE_REVIEW_PACKAGE7.md",
+     "tools/review_kit.py"
+    ]
+   }
   },
   {
    "id": "AUD-05-005",
@@ -2465,7 +2550,18 @@
     "Penetration tester",
     "Indian data-protection lawyer"
    ],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 7,
+    "date": "2026-12-24",
+    "acceptance": "not met",
+    "measured": "Letter and forms ready (penetration_tester, privacy_lawyer: 5 and 8 questions). No test and no opinion exist",
+    "records": [
+     "docs/review/OUTSIDE_REVIEW_PACKAGE7.md",
+     "tools/review_kit.py",
+     "docs/security/SECURITY_VALIDATION_PLAN.md"
+    ]
+   }
   },
   {
    "id": "AUD-06-009",
@@ -2864,7 +2960,17 @@
    "external_review": [
     "ABDM integration specialist"
    ],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 7,
+    "date": "2026-12-24",
+    "acceptance": "not met",
+    "measured": "Letter and forms ready (abdm_specialist: 4 questions). No decision to join or to leave it out",
+    "records": [
+     "docs/review/OUTSIDE_REVIEW_PACKAGE7.md",
+     "tools/review_kit.py"
+    ]
+   }
   },
   {
    "id": "AUD-07-007",
@@ -2927,7 +3033,17 @@
    "external_review": [
     "Software-licence lawyer"
    ],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 7,
+    "date": "2026-12-24",
+    "acceptance": "not met",
+    "measured": "Letter and forms ready (licence_lawyer: facts, three ways out, 5 questions). No decision, no licence file",
+    "records": [
+     "docs/review/OUTSIDE_REVIEW_PACKAGE7.md",
+     "tools/review_kit.py"
+    ]
+   }
   },
   {
    "id": "AUD-08-001",
@@ -2973,7 +3089,17 @@
     "Clinical safety officer",
     "Clinicians"
    ],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 7,
+    "date": "2026-12-24",
+    "acceptance": "not met",
+    "measured": "Letter and forms ready (clinical_safety: 83 hazards, scale). No person is named; 0 of 83 hazards scored",
+    "records": [
+     "docs/review/OUTSIDE_REVIEW_PACKAGE7.md",
+     "tools/review_kit.py"
+    ]
+   }
   },
   {
    "id": "AUD-08-002",
@@ -3073,7 +3199,18 @@
    "external_review": [
     "Indian medical-device regulatory professional"
    ],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 7,
+    "date": "2026-12-24",
+    "acceptance": "not met",
+    "measured": "Letter and forms ready (regulatory: 17 functions). The final guidance could not be opened from the development environment (its server drops the connection); summaries of it are recorded as unverified. 0 of 17 functions classified",
+    "records": [
+     "docs/review/OUTSIDE_REVIEW_PACKAGE7.md",
+     "tools/review_kit.py",
+     "docs/regulatory/REGULATORY_CLASSIFICATION.md"
+    ]
+   }
   },
   {
    "id": "AUD-08-004",

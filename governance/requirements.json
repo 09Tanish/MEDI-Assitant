@@ -2941,6 +2941,33 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": ""
+  },
+  {
+   "id": "REQ-200",
+   "source_section": "Audit package 7 / AUD-08-001, AUD-02-002, AUD-08-003",
+   "requirement": "Outside reviewers receive forms with the application's present texts and no proposed judgement; a form that is incomplete, unnamed or outdated is refused, and no form approves anything by itself.",
+   "implementation": [
+    "tools/review_kit.py",
+    "docs/review/OUTSIDE_REVIEW_PACKAGE7.md"
+   ],
+   "verification": [
+    "tests/assurance/test_review_kit.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "No form has been filled in by anybody."
+  },
+  {
+   "id": "REQ-201",
+   "source_section": "Audit package 7 / AUD-04-003",
+   "requirement": "Each model card names where the published equations move against the expected direction, and a test compares the numbers with the calculators.",
+   "implementation": [
+    "governance/clinical_model_registry.json"
+   ],
+   "verification": [
+    "tests/cardio/test_model_direction.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
   }
  ]
 }

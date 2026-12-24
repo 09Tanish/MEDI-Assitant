@@ -21,6 +21,24 @@ International reference points the analysis may draw on: the IMDRF Software as a
 which categorises SaMD by the significance of the information (treat or diagnose / drive clinical management /
 inform clinical management) and the state of the healthcare situation (critical / serious / non-serious).
 
+### Final guidance of July 2026, from summaries [UNVERIFIED, LEGAL]
+
+The CDSCO published a guidance document on medical device software, number CDSCO/MD/GD/MDSW/01/2026, reported to be dated 21 July 2026
+([document](https://www.cdsco.gov.in/opencms/export/sites/CDSCO_WEB/Pdf-documents/Guidance-document-on-Medical-Device-Software-under-MDR-2017.pdf)).
+Its server dropped every connection from the development environment on 2026-12-24, so **the text has not been read**. Law firms and
+consultants ([Nishith Desai](https://www.nishithdesai.com/research-and-articles/hotline/pharma-healthcare-update/from-code-to-compliance-decoding-indias-medical-device-software-guidance-15623),
+[LexCounsel](https://lexcounsel.in/newsletters/cdsco-publishes-guidance-on-medical-device-software-under-mdr-2017/),
+[Mondaq](https://www.mondaq.com/india/healthcare/1826286/cdsco-publishes-guidance-on-medical-device-software-under-mdr-2017)) report the points
+below. They are leads for the professional, not findings.
+
+| Reported point | Why it matters here |
+|---|---|
+| "General wellness software" is outside, if its stated purpose names no disease and it does not screen, monitor, alert or manage disease | Vital Score, prevention programs and heart risk name diseases. One claim in an advertisement may be enough |
+| Software that only stores or transfers patient information is generally outside | Storing reports may be outside; explaining results may not |
+| Software of one's own is classed A to D by the condition and the weight of its result for a decision | Every function in the register needs its own answer |
+| A list of all software parts is required | The project has pinned versions but produces no such list |
+| The guidance is said to connect to the national health records (ABDM) | Leaving ABDM out may not be the owner's choice alone (AUD-07-006) |
+
 ## 2. Function-by-function analysis [PROPOSED]
 
 Using the draft intended use (`docs/clinical/INTENDED_USE.md`) and the claim register
@@ -54,6 +72,9 @@ Using the draft intended use (`docs/clinical/INTENDED_USE.md`) and the claim reg
 3. Which class would lab interpretation, CVD risk and program matching most likely fall into?
 4. Does the DPDP Act 2023 or any health-data rule impose requirements beyond those in the PIA?
 5. What clinical-investigation requirements apply to studies P-01 to P-10?
+6. Do the five reported points of the final guidance hold, and what follows for each function?
+
+The form for the answers is made by `tools/review_kit.py` (role `regulatory`).
 
 ## 5. Consequences for the January 2027 MVP [PROPOSED]
 
