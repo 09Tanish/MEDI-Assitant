@@ -39,6 +39,9 @@ def test_a_table_of_counts_may_have_another_name():
     table = contract.schema(contract.shape({"no_source": 1, "retracted": 2}))
     assert contract.problems({"no_source": 1, "retracted": 2, "pending_review": 3}, table) == []
     assert contract.problems({"no_source": 1, "retracted": 2, "name": "x"}, table) == ["$.name is not described"]
+    groups = contract.schema(contract.shape({"no_source": {"open": 1, "done": 0}}))
+    assert contract.problems({"no_source": {"open": 1, "done": 0}, "retracted": {"open": 2, "done": 1}}, groups) == []
+    assert contract.problems({"no_source": {"open": 1, "done": 0}, "x": {"open": 2}}, groups) == ["$.x is not described"]
 
 
 def test_a_wrong_method_is_refused_as_json(app):  # noqa: F811

@@ -113,6 +113,17 @@ def schema(s: dict) -> dict:
     return out
 
 
+def _entry_of_a_table(properties: dict) -> dict | None:
+    """The form of each entry when an object is a table of counts by name, else None. Which names occur depends on what the
+    process has seen, so another name is no change of the form. {} = no entry was ever seen, so nothing is known."""
+    forms = list(properties.values())
+    if not forms:
+        return {}
+    counts = forms[0].get("type") == "integer" or (forms[0].get("type") == "object" and forms[0].get("properties") and all(
+        p.get("type") == "integer" for p in forms[0]["properties"].values()))
+    return forms[0] if counts and all(f == forms[0] for f in forms) else None
+
+
 def problems(value, sch: dict, where: str = "$") -> list[str]:
     """What in the value the description does not allow. Fields that were always there must still be there."""
     if not sch:
@@ -129,9 +140,9 @@ def problems(value, sch: dict, where: str = "$") -> list[str]:
         for v in value.values():
             out += problems(v, sch["additionalProperties"], f"{where}.*")
     elif have == "object":
-        counts = {json.dumps(p.get("type")) for p in sch["properties"].values()} == {'"integer"'}   # a table of counts by name:
-        out += [f"{where}.{k} is not described" for k, v in value.items()       # which names occur depends on the data
-                if k not in sch["properties"] and not (counts and type(v) is int)]
+        entry = _entry_of_a_table(sch["properties"])
+        out += [f"{where}.{k} is not described" for k, v in value.items()
+                if k not in sch["properties"] and (entry is None or problems(v, entry))]
         out += [f"{where}.{k} is missing" for k in set(sch.get("required", ())) - value.keys()]
         for k in value.keys() & sch["properties"].keys():
             out += problems(value[k], sch["properties"][k], f"{where}.{k}")
