@@ -18,13 +18,13 @@ from __future__ import annotations
 from flask import current_app, jsonify, request
 
 from ..api import bp, rate_limit
-from ..clinical.service import is_production
+from ..core.environment import is_production
 from ..core import audit
 from ..core.authz import require_user
 from ..core.db import get_session, transaction
 from ..core.errors import ApiError
 from . import service
-from . import units as U
+from ..measures import units as U
 
 
 def _user():
@@ -88,16 +88,6 @@ def dq_decide(group_id: str):
     return jsonify(out), 201
 
 
-@bp.get("/data-quality/trends/<test_id>")
-def dq_trend(test_id: str):
-    user = _user()
-    s = get_session()
-    if not service.lab_consented(s, user.id):
-        raise ApiError(403, "consent_required", "Consent is required.", missing_consents=list(service.LAB_CONSENTS))
-    from ..interpretation import service as interp
-    return jsonify(interp.trend(s, user.id, test_id))
-
-
 @bp.get("/data-quality/units")
 def dq_units():
     _user()
@@ -125,7 +115,8 @@ def dq_references():
     """Phase 20B reference data (no personal data): evidence-cited analyte conversions (not clinically approved) and
     freshness research references (no expiry is assigned)."""
     _user()
-    from . import analyte, freshness
+    from ..measures import analyte
+    from . import freshness
     reg = analyte.registry()
     tests = sorted({t for e in reg["entries"] for t in e["test_ids"]} | set(freshness.policy()["tests"]))
     return jsonify({

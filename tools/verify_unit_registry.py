@@ -1,4 +1,4 @@
-"""Check preventvital/dataquality/unit_registry.json against the official UCUM essence file (Phase 20, DQ-03).
+"""Check preventvital/measures/unit_registry.json against the official UCUM essence file (Phase 20, DQ-03).
 
     python -I tools/verify_unit_registry.py /path/to/ucum-essence.xml
 
@@ -22,7 +22,7 @@ from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTRY = ROOT / "preventvital" / "dataquality" / "unit_registry.json"
+REGISTRY = ROOT / "preventvital" / "measures" / "unit_registry.json"
 
 PREFIXES = {"k": "1e3", "d": "1e-1", "c": "1e-2", "m": "1e-3", "u": "1e-6", "n": "1e-9", "p": "1e-12"}
 # unit code in the essence file -> (value, unit) as printed there

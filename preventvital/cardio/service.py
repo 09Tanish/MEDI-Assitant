@@ -18,9 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..clinical.governance import Registry
-from ..clinical.service import ClinicalConfigError
-from ..core.db import utcnow
+from ..clinical.governance import Active, ClinicalConfigError, Registry
 from . import registry
 from .models import CardioModelApproval
 
@@ -66,11 +64,6 @@ def parse_config(data: dict) -> CardioApprovalConfig:
     return CardioApprovalConfig.model_validate(data)
 
 
-REGISTRY = Registry(model=CardioModelApproval, key="model_id", error=CardioConfigError,
-                    noun="cardiovascular model approval", parse=parse_config,
-                    validate=CardioApprovalConfig.model_validate, single_active=False)
-
-
 def _extra_problem(rec: CardioModelApproval) -> str | None:
     m = registry.models().get(rec.model_id)
     if m is None:
@@ -84,6 +77,10 @@ def _extra_problem(rec: CardioModelApproval) -> str | None:
 
 
 CAPABILITY = "cardiovascular_model_estimate"
+REGISTRY = Registry(model=CardioModelApproval, key="model_id", error=CardioConfigError,
+                    noun="cardiovascular model approval", parse=parse_config,
+                    validate=CardioApprovalConfig.model_validate, single_active=False,
+                    capability=CAPABILITY, extra_problem=_extra_problem, demonstrations=False)
 
 
 def capability_gate_problem(s: Session, cfg: dict) -> str | None:
@@ -92,15 +89,10 @@ def capability_gate_problem(s: Session, cfg: dict) -> str | None:
     return release_problem(s, cfg, CAPABILITY)
 
 
-def approved_models(s: Session, cfg: dict, on: date | None = None) -> tuple[dict[str, CardioModelApproval], list[str]]:
+def approved_models(s: Session, cfg: dict, on: date | None = None) -> tuple[dict[str, Active], list[str]]:
     """model_id -> usable approved row. Demonstration rows are never used for cardiovascular models."""
-    rows, mode, refused = REGISTRY.active_rows(s, cfg, on or utcnow().date(), _extra_problem)
-    if mode != "approved":
-        return {}, refused
-    gate = capability_gate_problem(s, cfg)
-    if gate:
-        return {}, sorted(set(refused + [gate]))
-    return {r.model_id: r for r in rows}, refused
+    rows, _mode, refused = REGISTRY.active(s, cfg, on)
+    return {r.key: r for r in rows}, refused
 
 
 def create_draft(s: Session, cfg: dict, data: dict, *, actor_user_id: str | None) -> CardioModelApproval:

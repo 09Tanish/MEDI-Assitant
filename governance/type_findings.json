@@ -19,12 +19,6 @@
    "attr-defined": 2,
    "union-attr": 2
   },
-  "preventvital/assurance/content_policy.py": {
-   "arg-type": 3,
-   "attr-defined": 4,
-   "return-value": 1,
-   "union-attr": 5
-  },
   "preventvital/assurance/dashboard.py": {
    "dict-item": 2,
    "var-annotated": 4
@@ -71,17 +65,6 @@
   "preventvital/core/security.py": {
    "method-assign": 1
   },
-  "preventvital/core/security_monitor.py": {
-   "operator": 1
-  },
-  "preventvital/dataquality/analyte.py": {
-   "arg-type": 2,
-   "assignment": 1,
-   "index": 1,
-   "operator": 2,
-   "union-attr": 3,
-   "var-annotated": 1
-  },
   "preventvital/dataquality/compatibility.py": {
    "union-attr": 1
   },
@@ -98,11 +81,6 @@
   "preventvital/dataquality/service.py": {
    "arg-type": 1,
    "attr-defined": 5
-  },
-  "preventvital/dataquality/units.py": {
-   "arg-type": 1,
-   "operator": 6,
-   "union-attr": 5
   },
   "preventvital/experience/care.py": {
    "attr-defined": 1,
@@ -153,6 +131,12 @@
   },
   "preventvital/knowledge/conflicts.py": {
    "var-annotated": 1
+  },
+  "preventvital/knowledge/content_policy.py": {
+   "arg-type": 3,
+   "attr-defined": 4,
+   "return-value": 1,
+   "union-attr": 5
   },
   "preventvital/knowledge/corpus.py": {
    "arg-type": 6,
@@ -264,6 +248,22 @@
   },
   "preventvital/labs/textract.py": {
    "index": 1
+  },
+  "preventvital/measures/analyte.py": {
+   "arg-type": 2,
+   "assignment": 1,
+   "index": 1,
+   "operator": 2,
+   "union-attr": 3,
+   "var-annotated": 1
+  },
+  "preventvital/measures/units.py": {
+   "arg-type": 1,
+   "operator": 6,
+   "union-attr": 5
+  },
+  "preventvital/operations/security_monitor.py": {
+   "operator": 1
   },
   "preventvital/ops.py": {
    "assignment": 1,

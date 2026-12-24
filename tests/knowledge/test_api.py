@@ -197,7 +197,7 @@ def test_index_failure_degrades_and_never_touches_medibot(kapi, monkeypatch):
 
     svc._store = None
     svc._retrievers.clear()
-    monkeypatch.setattr("preventvital.knowledge.service.ChromaVectorStore", outage)
+    monkeypatch.setattr("preventvital.knowledge.service.DatabaseVectorStore", outage)
     body = kapi.post("/api/v1/knowledge/ask", {"question": Q}).get_json()
     assert body["status"] == "answered" and body["retrieval"]["semantic_available"] is False
 

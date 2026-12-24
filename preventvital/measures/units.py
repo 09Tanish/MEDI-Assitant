@@ -233,20 +233,3 @@ def convert(value, from_text: str | None, to_text: str | None) -> Conversion:
         shown = unrounded.quantize(Decimal(1).scaleb(exp), rounding=ROUND_HALF_EVEN)
     return Conversion(CONVERTED, a.code, b.code, original, value=_fixed(shown), unrounded=_plain(unrounded),
                       exact=exact, factor=factor, rounding="dq-round-1:significant_digits_plus_one:ROUND_HALF_EVEN")
-
-
-def analyte_conversion_status(test_id: str | None, from_text: str | None, to_text: str | None) -> dict:
-    """Status of an analyte-specific conversion. The catalogue's factors are shown as unverified references only;
-    they are never applied by this module."""
-    from ..labs.catalogue import get_catalogue
-    cat = get_catalogue()
-    test = cat.tests.get(test_id or "")
-    ref = None
-    if test:
-        a, b = cat.resolve_unit(from_text), cat.resolve_unit(to_text)
-        conv = test.units.get(a) if b == test.canonical_unit else None
-        if conv is not None:
-            ref = {"factor": str(conv.factor), "offset": str(conv.offset), "basis": conv.basis,
-                   "catalogue_version": cat.version, "catalogue_review_status": cat.review.get("status")}
-    return {"status": ANALYTE_SPECIFIC, "available_for_clinical_use": False, "catalogue_reference": ref,
-            "required_approval": "clinical biochemist verification of factor, assay and rounding [CLINICAL]"}

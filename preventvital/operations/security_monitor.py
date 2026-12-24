@@ -6,13 +6,14 @@ the caller and logged by `maintenance` with a stable event name; this module sen
 """
 from __future__ import annotations
 
+import os
 from datetime import timedelta
 
 from sqlalchemy import func, select
 
-from ..models import PUBLIC_REGISTRATION_ROLE, AuditEvent, DataDeletionRequest, Role, StaffSecondFactor, UserRole
-from . import audit_seal
-from .db import utcnow
+from ..core.models import PUBLIC_REGISTRATION_ROLE, AuditEvent, DataDeletionRequest, Role, StaffSecondFactor, UserRole
+from ..core import audit_seal
+from ..core.db import utcnow
 
 WATCHED = {
     "failed_sign_ins": ("auth.login", "failure"),
@@ -30,6 +31,7 @@ MAX_CROSS_USER = 10
 MAX_FAILED_SECOND_FACTOR = 10
 MAX_MAIL_FAILURES = 3
 MAX_QUEUE_AGE = timedelta(minutes=30)
+WORKER_IDLE = timedelta(minutes=2)       # a waiting report is normally started within seconds
 MAINTENANCE_OVERDUE = timedelta(hours=26)
 
 
@@ -38,7 +40,7 @@ def _iso(t):
 
 
 def status(s, ext, *, hours: int = 24, verify_audit: bool = True) -> dict:
-    from ..labs.files import EncryptedFileStore
+    from ..core.filestore import open_store
     from ..labs.models import LabExtractionJob, LabReport
     now = utcnow()
     since = now - timedelta(hours=hours)
@@ -75,6 +77,9 @@ def status(s, ext, *, hours: int = 24, verify_audit: bool = True) -> dict:
              "workers_lost": s.scalar(select(func.count()).select_from(LabExtractionJob).where(
                  LabExtractionJob.error_code == "worker_lost", LabExtractionJob.finished_at >= since)) or 0,
              "oldest_queued_minutes": int((now - oldest).total_seconds() // 60) if oldest else None}
+    if oldest and now - oldest > WORKER_IDLE and not s.scalar(select(func.count()).select_from(LabExtractionJob).where(
+            LabExtractionJob.status == "running", LabExtractionJob.lease_expires_at > now)):
+        alert("error", "worker_stopped", "A report is waiting and no worker is reading reports.")
     if oldest and now - oldest > MAX_QUEUE_AGE:
         alert("error", "reports_waiting", "Reports have waited too long to be read. Check that a worker is running.")
     if queue["workers_lost"] >= 3:
@@ -93,19 +98,29 @@ def status(s, ext, *, hours: int = 24, verify_audit: bool = True) -> dict:
         alert("warning", "retraction_check_overdue", "Medical sources were not checked for retractions recently.")
 
     unlinked = None
-    if ext.cfg.get("LAB_STORAGE_DIR"):
+    store = open_store(ext.cfg, ext.db)
+    if store is not None:
         known = set(s.scalars(select(LabReport.storage_key).where(LabReport.storage_key.is_not(None))))
         try:
-            unlinked = len(set(EncryptedFileStore(ext.cfg["LAB_STORAGE_DIR"]).keys()) - known)
+            unlinked = len(set(store.keys()) - known)
         except OSError:
             alert("error", "report_storage", "Report storage could not be read.")
     if unlinked:
         # Never deleted automatically: after a restore of an older database these may be valid, newer reports.
         alert("warning", "unlinked_files", "Encrypted report files exist that no record refers to. Review them.")
 
+    if not os.environ.get("PREVENTVITAL_KEY_FILE") and ext.cfg["ENV_NAME"] == "production":
+        alert("warning", "keys_in_environment", "The data keys are readable in the settings of the server. "
+                                                "Move them to a key file (docs/operations/KEY_MANAGEMENT.md).")
     seal = audit_seal.verify(s) if verify_audit else {"status": "not_checked"}
+    copies = audit_seal.compare_copies(s, ext.cfg)
+    if copies["status"] in ("changed", "missing"):
+        alert("error", "audit_seals_differ", "The seals of the audit log differ from their copies outside the database. "
+                                             "Start the incident procedure, unless an older backup was just restored.")
+    elif copies["status"] == "unreadable":
+        alert("error", "audit_seal_copies", "The copies of the audit seals cannot be read or written.")
     if seal["status"] == "broken":
         alert("error", "audit_log_changed", "The audit log does not match its seals. Start the incident procedure.")
     return {"window_hours": hours, "generated_at": _iso(now), "counts": counts, "report_queue": queue,
             "deletions_overdue": overdue, "last_maintenance": _iso(last), "unlinked_report_files": unlinked,
-            "audit_log": seal, "alerts": alerts}
+            "audit_log": seal, "audit_seal_copies": copies["status"], "alerts": alerts}

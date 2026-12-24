@@ -21,24 +21,36 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 # apt verifies every package against Ubuntu's signing keys, so the default mirrors are used as they are. Builds
 # behind an inspecting HTTPS-only proxy pass the proxy's CA as the BuildKit secret "build_ca": apt then switches to
 # HTTPS and trusts that CA for this step only; the CA is never written into the image.
+# Audit package 6: only pg_dump and pg_restore are taken from the PostgreSQL client package (apt still verifies it); the
+# package itself would bring Perl. They are not in the package list of the image: rebuild it for PostgreSQL updates.
 RUN --mount=type=secret,id=build_ca,required=false \
     if [ -f /run/secrets/build_ca ]; then sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources \
       && install -m 0644 /run/secrets/build_ca /tmp/build_ca.pem \
       && echo 'Acquire::https::CAInfo "/tmp/build_ca.pem";' > /etc/apt/apt.conf.d/99build-ca; fi \
  && apt-get update \
  && apt-get install -y --no-install-recommends python3.12 python3.12-venv ca-certificates \
-      tesseract-ocr tesseract-ocr-eng postgresql-client-16 \
+      tesseract-ocr tesseract-ocr-eng libpq5 liblz4-1 libzstd1 zlib1g \
+ && cd /tmp && apt-get download postgresql-client-16 && dpkg-deb -x postgresql-client-16_*.deb pg \
+ && install -m 0755 pg/usr/lib/postgresql/16/bin/pg_dump pg/usr/lib/postgresql/16/bin/pg_restore /usr/local/bin/ \
+ && rm -rf /tmp/pg /tmp/postgresql-client-16_*.deb && cd / \
  && rm -f /etc/apt/apt.conf.d/99build-ca /tmp/build_ca.pem && rm -rf /var/lib/apt/lists/* \
  && python3.12 -m venv /opt/venv
 
 WORKDIR /app
+# Audit package 6: test files, C headers, the test tool and pip are removed in the same step, so they are in no layer. The
+# last line fails the build if one of them was needed. Compiled Python files stay: without them the start takes twice as long.
 COPY requirements.txt requirements.lock requirements-rag.txt ./
 RUN --mount=type=secret,id=build_ca,required=false \
     if [ -f /run/secrets/build_ca ]; then export PIP_CERT=/run/secrets/build_ca; fi \
- && pip install --upgrade pip && pip install --require-hashes -r requirements.lock \
+ && pip install --require-hashes -r requirements.lock \
  && if [ "$WITH_SEMANTIC_EMBEDDINGS" = "1" ]; then \
       pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements-rag.txt; \
-    fi
+    fi \
+ && pip uninstall -y -q pytest pygments iniconfig pluggy hf-xet \
+ && find /opt/venv/lib/python3.12/site-packages -type d -name tests -prune -exec rm -rf {} + \
+ && rm -rf /opt/venv/lib/python3.12/site-packages/pymupdf/mupdf-devel \
+      /opt/venv/lib/python3.12/site-packages/pip* \
+ && python -c "import pymupdf, cv2, sklearn, scipy.sparse, onnxruntime, tokenizers; pymupdf.open().new_page().find_tables()"
 
 # AUD-00-007: the emergency model (90 MB, no PyTorch) is part of every image; the build fails if a checksum differs.
 COPY preventvital/knowledge/emergency_model.json preventvital/knowledge/
@@ -52,7 +64,8 @@ RUN --mount=type=secret,id=build_ca,required=false \
     if [ -f /run/secrets/build_ca ]; then export SSL_CERT_FILE=/run/secrets/build_ca; fi \
  && (python setup_offline_data.py || echo "NLTK data not downloaded: MediBot uses its built-in normaliser") \
  && useradd --system --uid 10001 --home /app preventvital \
- && mkdir -p /data && chown preventvital /data && chmod 700 /data
+ && mkdir -p /data && chown preventvital /data && chmod 700 /data \
+ && python -m compileall -q app.py preventvital chatbot migrations
 
 USER preventvital
 EXPOSE 8000

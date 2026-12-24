@@ -1,7 +1,7 @@
 """
 Knowledge registry (PR 3): the source of truth for indexed medical reference documents.
 
-The vector store (Chroma) only holds embeddings plus a few filter fields; the
+The vector index (KnowledgeVector) only holds embeddings plus a few filter fields; the
 text, provenance and clinical review state live here, so the index can always
 be rebuilt from this registry and a vector hit can always be traced back to a
 document, version and page.
@@ -14,11 +14,23 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import JSON, Boolean, CheckConstraint, ForeignKey, Index, Integer, String, Text, UniqueConstraint
+from sqlalchemy import (
+    JSON,
+    BigInteger,
+    Boolean,
+    CheckConstraint,
+    ForeignKey,
+    Index,
+    Integer,
+    LargeBinary,
+    String,
+    Text,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from ..core.db import UTCDateTime, utcnow
-from ..models import Base, new_id
+from ..core.models import Base, new_id
 
 REVIEW_STATUSES = ("pending_review", "approved", "rejected")
 DOC_STATUSES = ("active", "superseded", "deleted")
@@ -84,6 +96,27 @@ class KnowledgeChunk(Base):
     flags: Mapped[list | None] = mapped_column(JSON)  # e.g. ["instruction_like"]
 
     document: Mapped[KnowledgeDocument] = relationship(back_populates="chunks")
+
+
+class KnowledgeVector(Base):
+    """Audit package 6: the search index, derived from the chunks (knowledge/vectorstore.py). No text, no patient data.
+
+    No foreign key on purpose: the index can be rebuilt, and `reindex` removes rows without a chunk."""
+
+    __tablename__ = "knowledge_vectors"
+    __table_args__ = (
+        Index("ix_knowledge_vectors_stamp", "space", "collection", "stamp"),
+        Index("ix_knowledge_vectors_doc_key", "doc_key"),
+    )
+
+    space: Mapped[str] = mapped_column(String(80), primary_key=True)        # fingerprint of the embedding model
+    collection: Mapped[str] = mapped_column(String(24), primary_key=True)
+    chunk_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    doc_key: Mapped[str] = mapped_column(String(120), nullable=False)
+    organization: Mapped[str] = mapped_column(String(120), nullable=False)
+    category: Mapped[str] = mapped_column(String(64), nullable=False)
+    stamp: Mapped[int] = mapped_column(BigInteger, nullable=False)          # time of writing in ns; shows a change
+    vector: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)      # little-endian float32, normalised
 
 
 # ---------------------------------------------------------------------------------------------- PR 8: evidence register

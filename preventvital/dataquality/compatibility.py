@@ -14,7 +14,7 @@ result (each point keeps the range printed on its own report); a label of improv
 from __future__ import annotations
 
 from . import model as M
-from . import units as U
+from ..measures import units as U
 
 COMPATIBLE = "compatible"
 COMPATIBLE_CONVERTED = "compatible_after_verified_conversion"
@@ -130,7 +130,7 @@ def _method_exclusion(v: dict, reference: dict, required: tuple[str, ...]) -> st
 def _analyte_status(test_id: str | None) -> str:
     """Phase 20B detail: whether a cited molar-mass conversion exists. Even when it does, the point stays out of the
     trend (and the pair stays `uncertain`) until the analyte registry is clinically approved [CLINICAL]."""
-    from . import analyte as A
+    from ..measures import analyte as A
     e = A.entry(test_id)
     if e is None:
         return "no_cited_conversion"

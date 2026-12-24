@@ -11,7 +11,7 @@ Privacy
 Failure isolation
   * Any knowledge-index failure returns a 503 for these endpoints only. The
     anonymous MediBot chatbot (/api/chat) does not use this module; in production both follow the same release policy
-    (assurance/content_policy.py).
+    (knowledge/content_policy.py).
 """
 
 from __future__ import annotations
@@ -24,13 +24,13 @@ from sqlalchemy import func, select
 from werkzeug.exceptions import RequestEntityTooLarge
 
 from ..api import bp, client_ip, rate_limit
-from ..assurance import content_policy
+from . import content_policy
 from ..consent.service import has_consent
 from ..core import audit
 from ..core.authz import current_user, require_user, roles_required
 from ..core.db import get_session, transaction
 from ..core.errors import ApiError, json_body
-from ..models import ROLE_ADMIN, ROLE_CLINICIAN
+from ..core.models import ROLE_ADMIN, ROLE_CLINICIAN
 from . import answer, unanswered
 from .documents import DocumentError, load_document
 from .models import KnowledgeChunk, KnowledgeDocument

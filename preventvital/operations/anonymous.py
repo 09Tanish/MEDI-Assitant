@@ -13,8 +13,8 @@ import logging
 
 from flask import Flask, jsonify, request
 
-from .crypto import PREFIX, EncryptionError, get_keyring
-from .ratelimit import network_key
+from ..core.crypto import PREFIX, EncryptionError, get_keyring
+from ..core.ratelimit import network_key
 
 log = logging.getLogger(__name__)
 UNREADABLE = "[This saved text can no longer be opened.]"
@@ -48,9 +48,8 @@ def _is_emergency(app: Flask) -> bool:
 
 
 def init_anonymous_protection(app: Flask, cfg: dict) -> None:
-    store = app.extensions.get("medibot_store")
-    if store is not None:
-        store.db.codec = ChatCodec()
+    from ..chatmemory.store import SharedSessionStore
+    app.extensions["medibot_store"] = SharedSessionStore(app.extensions["preventvital"].db, ChatCodec())
 
     @app.before_request
     def _limit_anonymous_writes():
@@ -64,7 +63,7 @@ def init_anonymous_protection(app: Flask, cfg: dict) -> None:
         if allowed or _is_emergency(app):
             return None
         if ext.chat_limiter.first_block(key, window):
-            from . import audit
+            from ..core import audit
             audit.record("security.rate_limited", "denied", details={"kind": "medibot_write"})
         resp = jsonify({"error": "Too many messages. Please wait a moment and try again. If this is an emergency, "
                                  "call 112 now.", "code": "rate_limited"})

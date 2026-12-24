@@ -1,6 +1,7 @@
 """
-Shared clinical-configuration governance (PR 6), used by the Vital Score (PR 5) and the
-Health Risk Engine (PR 6). PR 4 clinical rules keep their original implementation.
+The approval rules for every clinical configuration, in one place (PR 6; complete since audit package 6, AUD-01-008): lab
+interpretation rules, Vital Score, health risk rules, preventive programs and their policy, cardiovascular models.
+A rule added here applies to all of them. Medical texts are released by knowledge/content_policy.py with the same gates.
 
 A `Registry` wraps one SQLAlchemy model that has the governance columns
 (<key>, version, synthetic, config, checksum, effective_date, expiry_date, status,
@@ -15,13 +16,16 @@ retired_at, retired_by) and enforces the same rules everywhere:
   `single_active` is set), so old versions stay stored and auditable;
 * at use time an approved row is refused if it is synthetic, its approval record is incomplete
   or self-approved, it is not yet effective or has expired, its checksum or metadata do not match,
-  or it no longer validates.
+  or it no longer validates;
+* in production nothing runs before every release gate of its capability has passed (assurance.gates).
 
 Stored configurations are never edited in place: a change is a new version.
 """
 
 from __future__ import annotations
 
+import hashlib
+import json
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
@@ -31,7 +35,64 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..core.db import utcnow
-from .service import ClinicalConfigError, _first_error, checksum, is_production
+from ..core.environment import is_production
+
+
+class ClinicalConfigError(Exception):
+    def __init__(self, code: str, message: str, status: int = 400) -> None:
+        super().__init__(message)
+        self.code, self.message, self.status = code, message, status
+
+
+def checksum(config: dict) -> str:
+    return hashlib.sha256(json.dumps(config, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def _first_error(exc: Exception) -> str:
+    errors = getattr(exc, "errors", None)
+    if callable(errors):
+        try:
+            e = errors()[0]
+            loc = ".".join(str(x) for x in e.get("loc", ()))
+            return f"{loc}: {e.get('msg')}"[:300] if loc else str(e.get("msg"))[:300]
+        except Exception:  # noqa: BLE001
+            pass
+    return str(exc)[:300]
+
+
+@dataclass(frozen=True)
+class Active:
+    """One configuration that may run now, with the record of its approval."""
+    record_id: str
+    key_name: str
+    key: str
+    version: int
+    checksum: str
+    mode: str                   # approved | demonstration
+    approver_name: str | None
+    approval_date: str | None
+    config: dict                # validated JSON form
+
+    @property
+    def rule_id(self) -> str:
+        return self.key
+
+    @property
+    def formula_id(self) -> str:
+        return self.key
+
+    @property
+    def demonstration(self) -> bool:
+        return self.mode == "demonstration"
+
+    def snapshot(self) -> dict:
+        return {"record_id": self.record_id, self.key_name: self.key, "version": self.version, "checksum": self.checksum,
+                "mode": self.mode, "approver_name": self.approver_name, "approval_date": self.approval_date,
+                "config": self.config}
+
+
+def _expiry(x) -> date | None:
+    return getattr(x, "expiry_date", None)      # lab interpretation rules have no date of expiry
 
 
 @dataclass(frozen=True)
@@ -43,7 +104,13 @@ class Registry:
     parse: Callable[[dict], Any]    # import parser (rejects approval fields)
     validate: Callable[[dict], Any]  # stored-config validator (pydantic model_validate)
     single_active: bool = False     # True: at most one approved / demo row in the whole registry
-    extra_columns: Callable[[Any], dict] | None = None  # parsed config -> additional column values
+    extra_columns: Callable[[Any], dict] | None = None  # parsed config -> additional column values; compared at every use
+    capability: str | None = None   # the release gates that must have passed in production
+    extra_problem: Callable[[Any], str | None] | None = None    # further reasons to refuse a row
+    demonstrations: bool = True     # False: demonstration rows are never offered
+    # Lab interpretation rules only: a synthetic rule may pass the review outside production, so that the workflow can be
+    # shown and tested. Production refuses it when it is submitted, reviewed and used.
+    synthetic_review: bool = False
 
     # ------------------------------------------------------------------ helpers
     def _col(self):
@@ -65,8 +132,10 @@ class Registry:
         if (getattr(conf, self.key), conf.version, conf.synthetic) != (getattr(rec, self.key), rec.version,
                                                                          rec.synthetic):
             raise self.error("metadata_mismatch", "Stored columns do not match the stored configuration.", 409)
-        if conf.effective_date != rec.effective_date or conf.expiry_date != rec.expiry_date:
+        if (conf.effective_date, _expiry(conf)) != (rec.effective_date, _expiry(rec)):
             raise self.error("metadata_mismatch", "Stored dates do not match the stored configuration.", 409)
+        if self.extra_columns and any(getattr(rec, k) != v for k, v in self.extra_columns(conf).items()):
+            raise self.error("metadata_mismatch", "Stored columns do not match the stored configuration.", 409)
         return conf
 
     def _peers(self, s: Session, rec, status: str):
@@ -90,7 +159,8 @@ class Registry:
         stored = conf.model_dump(mode="json")
         rec = self.model(**{self.key: key}, version=conf.version, synthetic=conf.synthetic, config=stored,
                          checksum=checksum(stored), effective_date=conf.effective_date,
-                         expiry_date=conf.expiry_date, status="draft", created_by=actor_user_id,
+                         status="draft", created_by=actor_user_id,
+                         **({"expiry_date": conf.expiry_date} if hasattr(self.model, "expiry_date") else {}),
                          **(self.extra_columns(conf) if self.extra_columns else {}))
         s.add(rec)
         s.flush()
@@ -111,12 +181,15 @@ class Registry:
         if not approver_name or not approver_name.strip():
             raise self.error("approver_name_required", "Enter your name and qualification as the reviewer.")
         if decision == "approved":
-            if rec.synthetic:
+            if rec.synthetic and is_production(cfg):
+                raise self.error("synthetic_rejected", f"Synthetic {self.noun}s cannot be approved in production.")
+            if rec.synthetic and not self.synthetic_review:
                 raise self.error("synthetic_cannot_be_approved",
                                  f"Synthetic {self.noun}s are for demonstrations and tests only and can never be "
                                  "clinically approved.")
             conf = self.validated(rec)
-            if conf.expiry_date is not None and conf.expiry_date <= utcnow().date():
+            expiry = _expiry(conf)
+            if expiry is not None and expiry <= utcnow().date():
                 raise self.error("configuration_expired", "This configuration has already expired.", 409)
             for prev in self._peers(s, rec, "approved"):
                 prev.status, prev.retired_at, prev.retired_by = "retired", utcnow(), approver_user_id
@@ -153,11 +226,13 @@ class Registry:
         return rec
 
     # ------------------------------------------------------------------ use-time checks
-    def approved_problem(self, rec, on: date) -> str | None:
+    def approved_problem(self, cfg: dict, rec, on: date) -> str | None:
         """None if an approved row may run on `on`; otherwise the refusal code."""
         if rec.status != "approved":
             return "not_approved"
-        if rec.synthetic:
+        if rec.synthetic and is_production(cfg):
+            return "synthetic_configuration_refused_in_production"
+        if rec.synthetic and not self.synthetic_review:
             return "synthetic_configuration_refused"  # synthetic can never be approved; the row was altered
         if not rec.approver_user_id or not rec.approver_name or rec.approval_date is None:
             return "approval_record_incomplete"
@@ -165,7 +240,8 @@ class Registry:
             return "self_approval_refused"
         if rec.effective_date > on:
             return "configuration_not_yet_effective"
-        if rec.expiry_date is not None and rec.expiry_date <= on:
+        expiry = _expiry(rec)
+        if expiry is not None and expiry <= on:
             return "configuration_expired"
         try:
             self.validated(rec)
@@ -184,34 +260,51 @@ class Registry:
             return exc.code
         return None
 
-    def rows(self, s: Session, status: str):
-        return s.scalars(select(self.model).where(self.model.status == status)
+    def rows(self, s: Session, status: str, *where):
+        return s.scalars(select(self.model).where(self.model.status == status, *where)
                          .order_by(self._col(), self.model.version)).all()
 
-    def active_rows(self, s: Session, cfg: dict, on: date, extra_problem: Callable[[Any], str | None] | None = None):
-        """(rows, mode, refused): every usable approved row (one version per key); if there are none, every usable
-        demonstration row outside production. Mode is "approved", "demonstration" or None."""
+    def gate(self, s: Session, cfg: dict) -> str | None:
+        """Clinical release gates (Phase 9B), production only. A registry without a capability never opens there."""
+        from ..assurance.gates import release_problem
+        if self.capability is None:
+            return "unknown_capability" if is_production(cfg) else None
+        return release_problem(s, cfg, self.capability)
+
+    def _active(self, rec, mode: str) -> Active:
+        approved = mode == "approved"
+        return Active(rec.id, self.key, getattr(rec, self.key), rec.version, rec.checksum, mode,
+                      rec.approver_name if approved else None, rec.approval_date.isoformat() if approved else None,
+                      rec.config)
+
+    def active(self, s: Session, cfg: dict, on: date | None = None, *where) -> tuple[list[Active], str | None, list[str]]:
+        """(configurations, mode, refused): the only way for a clinical engine to get a configuration. Every usable approved
+        row; when there are none, every usable demonstration row outside production. One version per key, and one row in
+        all when `single_active` is set: two can only exist after somebody edited the database, and then none is used."""
+        on = on or utcnow().date()
+        gate = self.gate(s, cfg)
         refused: list[str] = []
-        by_key: dict[str, list] = {}
-        for rec in self.rows(s, "approved"):
-            code = self.approved_problem(rec, on) or (extra_problem(rec) if extra_problem else None)
-            if code:
-                refused.append(code)
-                continue
-            by_key.setdefault(getattr(rec, self.key), []).append(rec)
-        usable = []
-        for versions in by_key.values():
-            if len(versions) > 1:
-                refused.append("multiple_approved_versions")  # only possible by editing the database
-                continue
-            usable.extend(versions)
-        if usable:
-            return usable, "approved", sorted(set(refused))
-        demos = []
-        for rec in self.rows(s, "demo_active"):
-            code = self.demo_problem(cfg, rec) or (extra_problem(rec) if extra_problem else None)
-            if code:
-                refused.append(code)
-                continue
-            demos.append(rec)
-        return demos, ("demonstration" if demos else None), sorted(set(refused))
+
+        def usable(status: str, problem: Callable[[Any], str | None]) -> list:
+            out = []
+            for rec in self.rows(s, status, *where):
+                code = problem(rec) or (self.extra_problem(rec) if self.extra_problem else None) or gate
+                if code:
+                    refused.append(code)
+                else:
+                    out.append(rec)
+            return out
+
+        approved = usable("approved", lambda rec: self.approved_problem(cfg, rec, on))
+        if self.single_active and len(approved) > 1:
+            return [], None, sorted({*refused, "multiple_approved_configurations"})
+        keys = [getattr(r, self.key) for r in approved]
+        if len(set(keys)) < len(keys):
+            refused.append("multiple_approved_versions")
+            approved = [r for r in approved if keys.count(getattr(r, self.key)) == 1]
+        if approved:
+            return [self._active(r, "approved") for r in approved], "approved", sorted(set(refused))
+        demos = usable("demo_active", lambda rec: self.demo_problem(cfg, rec)) if self.demonstrations else []
+        if self.single_active and len(demos) > 1:
+            return [], None, sorted({*refused, "multiple_demonstration_configurations"})
+        return [self._active(r, "demonstration") for r in demos], ("demonstration" if demos else None), sorted(set(refused))

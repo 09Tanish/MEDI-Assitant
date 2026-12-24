@@ -1,6 +1,6 @@
 # Unit conversion registry (Phase 20, DQ-03)
 
-Files: `preventvital/dataquality/unit_registry.json` (v1.0.0, status `engineering_registry_not_clinically_approved`),
+Files: `preventvital/measures/unit_registry.json` (v1.0.0, status `engineering_registry_not_clinically_approved`),
 `preventvital/dataquality/units.py`, verifier `tools/verify_unit_registry.py`.
 
 ## Source
@@ -42,5 +42,5 @@ base (a fraction) and its derivation. Both the display spelling (`mmHg`, `lb`) a
 ## Where the analyte factors live (audit package 3)
 
 The analyte factors (for example cholesterol 38.6664 mg/dL per mmol/L) are stored once, in
-`preventvital/dataquality/analyte_conversions.json`, and read through `preventvital/dataquality/constants.py`. A test
+`preventvital/measures/analyte_conversions.json`, and read through `preventvital/dataquality/constants.py`. A test
 (`tests/labs/test_names_and_factors.py`) fails when a second copy appears in the code. They are still unapproved **[CLINICAL]**.

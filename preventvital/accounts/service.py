@@ -14,7 +14,7 @@ from ..core.authz import AUTH_SESSION_KEY, current_auth_session, forget_resolved
 from ..core.db import get_session, transaction, utcnow
 from ..core.errors import ApiError, clean_email
 from ..core.security import rotate_csrf_token
-from ..models import PUBLIC_REGISTRATION_ROLE, AuthSession, PasswordResetToken, Role, User
+from ..core.models import PUBLIC_REGISTRATION_ROLE, AuthSession, PasswordResetToken, Role, User
 from . import second_factor
 
 IF_NOT_YOU = ("If this was not you, choose a new password at once: {base}/account/forgot-password\n"

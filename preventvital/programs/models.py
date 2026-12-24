@@ -24,7 +24,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from ..clinical.immutability import protect_reviewed
 from ..core.crypto import EncryptedJSON
 from ..core.db import UTCDateTime, utcnow
-from ..models import Base, OwnedMixin, new_id
+from ..core.models import Base, OwnedMixin, new_id
 
 
 class _GovernedColumns:

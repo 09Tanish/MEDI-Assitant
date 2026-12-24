@@ -27,13 +27,11 @@ Nothing in the code base records a gate decision automatically; tests passing ne
 
 from __future__ import annotations
 
-from datetime import timedelta
-
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..clinical.service import is_production
-from ..core.db import utcnow
+from ..core.approvals import time_problem
+from ..core.environment import is_production
 from . import registry as reg
 from .models import ReleaseGateDecision
 
@@ -41,18 +39,12 @@ REFUSED_ALWAYS = {"prohibited": "capability_prohibited_by_intended_use",
                   "not_implemented": "capability_not_implemented"}
 
 
-DEFAULT_MAX_AGE_DAYS = 365  # [CLINICAL][SPEC] an engineering default; the review interval needs a clinical decision
-
-
 def _validity(d: ReleaseGateDecision, gate: dict, cfg: dict | None) -> str:
     """passed | invalid | expired for a decision that says `passed`."""
-    complete = d.attested and d.decided_by and all(
-        (v or "").strip() for v in (d.evidence_ref, d.rationale, d.decider_name)) and d.created_at
-    now = utcnow()
-    if not complete or d.decider_role != gate.get("decider_role") or d.created_at > now + timedelta(minutes=5):
+    complete = d.attested and d.decided_by and all((v or "").strip() for v in (d.evidence_ref, d.rationale, d.decider_name))
+    if not complete or d.decider_role != gate.get("decider_role"):
         return "invalid"
-    max_age = int((cfg or {}).get("CLINICAL_APPROVAL_MAX_AGE_DAYS", DEFAULT_MAX_AGE_DAYS))
-    return "expired" if now - d.created_at > timedelta(days=max_age) else "passed"
+    return time_problem(d.created_at, cfg) or "passed"
 
 
 def _latest(s: Session, capability_id: str) -> dict[str, ReleaseGateDecision]:

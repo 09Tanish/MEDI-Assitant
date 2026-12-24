@@ -15,6 +15,7 @@ What a bundle contains
 * The database: PostgreSQL via `pg_dump --format=custom` (password passed in the environment, never on the command
   line); SQLite via the online backup API. Health columns stay encrypted with the data keys inside the dump.
 * The report files exactly as stored: still encrypted with the data keys. Nothing is decrypted to make a backup.
+* The key file (core/keystore.py) when one is used: the data keys, wrapped. Never a readable key.
 * manifest.json: migration revision, row count per table, SHA-256 of every member. No personal data.
 The whole bundle is then encrypted with the backup key in 8 MiB Fernet frames (bounded memory) and a SHA-256 of the
 ciphertext is written next to it (`BUNDLE.sha256`) so integrity can be checked without the key.
@@ -53,7 +54,11 @@ FORMAT = 1
 MAGIC = b"PVBK1\n"
 FRAME = 8 * 1024 * 1024
 STORAGE_KEY_LEN = 32
-ERASURE_LEDGER = ".erased-accounts"      # preventvital/privacy/erasure.LEDGER_NAME (Phase 24)
+ERASURE_LEDGER = ".erased-accounts"      # preventvital/privacy/ledger.LEDGER_NAME (Phase 24)
+KEY_FILE = ".preventvital-keys"
+LEDGER_LINE = r"^(?:(?:chat|vita):)?[0-9a-f]{32}$"
+# What an anonymous visitor said and did not choose to save ends within hours. A backup would keep it for years.
+NOT_IN_A_BACKUP = ("chat_session_conversations", "chat_sessions")
 
 
 class BackupError(RuntimeError):
@@ -74,12 +79,21 @@ def _normalize(url: str) -> str:
     return normalize_database_url(url)
 
 
+def _data_keys() -> list[str]:
+    """From the key file or from PREVENTVITAL_DATA_KEYS, as the application reads them."""
+    from preventvital.config import data_keys
+    from preventvital.core.errors import ConfigError
+    try:
+        return data_keys({})
+    except ConfigError as exc:
+        raise BackupError(str(exc)) from exc
+
+
 def _backup_fernet(key: str | None) -> Fernet:
     key = key or os.environ.get("PREVENTVITAL_BACKUP_KEY")
     if not key:
         raise BackupError("PREVENTVITAL_BACKUP_KEY is not set")
-    data_keys = [k.strip() for k in os.environ.get("PREVENTVITAL_DATA_KEYS", "").split(",") if k.strip()]
-    if key in data_keys:
+    if key in _data_keys():
         raise BackupError("the backup key must not be one of the data keys")
     try:
         return Fernet(key.encode())
@@ -158,6 +172,18 @@ def _revision(url: str) -> str | None:
     return current_revision(url)
 
 
+def _keys_in_database(url: str) -> set[str]:
+    """Report files that are kept in the database itself (PREVENTVITAL_LAB_FILE_STORE=database)."""
+    engine = create_engine(_normalize(url))
+    try:
+        with engine.connect() as conn:
+            if "stored_files" not in inspect(conn).get_table_names():
+                return set()
+            return {k for (k,) in conn.execute(text("SELECT key FROM stored_files"))}
+    finally:
+        engine.dispose()
+
+
 def _storage_keys(url: str) -> list[str]:
     engine = create_engine(_normalize(url))
     try:
@@ -215,11 +241,18 @@ def create_backup(database_url: str, storage_dir: str | None, out_dir: str, back
             with dst:
                 src.backup(dst)
             src.close()
+            tables = {n for (n,) in dst.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            for table in NOT_IN_A_BACKUP:
+                if table in tables:
+                    dst.execute(f'DELETE FROM "{table}"')  # nosec B608 - fixed names
+            dst.commit()
+            dst.execute("VACUUM")
             dst.close()
         elif dialect == "postgresql":
             dump = work / "database.pgdump"
             args, env = _pg_args(url)
-            _run_pg([_pg_tool("pg_dump", url), "--format=custom", "--no-owner", "--no-privileges", *args,
+            _run_pg([_pg_tool("pg_dump", url), "--format=custom", "--no-owner", "--no-privileges",
+                     *(f"--exclude-table-data={t}" for t in NOT_IN_A_BACKUP), *args,
                      "--file", str(dump)], env, "pg_dump")
         else:
             raise BackupError(f"unsupported database: {dialect}")
@@ -231,13 +264,18 @@ def create_backup(database_url: str, storage_dir: str | None, out_dir: str, back
                 if p.is_file() and (len(p.name) == STORAGE_KEY_LEN or p.name in (".preventvital-store", ERASURE_LEDGER)):
                     shutil.copy2(p, files_dir / p.name)
                     file_hashes[p.name] = _sha256(files_dir / p.name)
-        referenced = _storage_keys(url)
+        key_file = os.environ.get("PREVENTVITAL_KEY_FILE")
+        if key_file:        # every key in it is wrapped; only the wrapping key or the recovery key opens it
+            shutil.copy2(key_file, files_dir / KEY_FILE)
+            file_hashes[KEY_FILE] = _sha256(files_dir / KEY_FILE)
+        referenced = set(_storage_keys(url)) - _keys_in_database(url)
+        counts = {t: 0 if t in NOT_IN_A_BACKUP else n for t, n in _row_counts(url).items()}
         manifest = {
             "format": FORMAT, "created_at": stamp, "dialect": dialect, "revision": _revision(url),
-            "row_counts": _row_counts(url), "database_file": dump.name, "database_sha256": _sha256(dump),
+            "row_counts": counts, "database_file": dump.name, "database_sha256": _sha256(dump),
             "files": file_hashes, "referenced_files": len(referenced),
-            "missing_referenced_files": len(set(referenced) - set(file_hashes)),
-            "unreferenced_files": len({k for k in file_hashes if len(k) == STORAGE_KEY_LEN} - set(referenced)),
+            "missing_referenced_files": len(referenced - set(file_hashes)),
+            "unreferenced_files": len({k for k in file_hashes if len(k) == STORAGE_KEY_LEN} - referenced),
         }
         (work / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True))
         plain = work / "bundle.tar"
@@ -291,7 +329,7 @@ def restore_backup(bundle: str, database_url: str, storage_dir: str, backup_key:
                    erasure_ledger: str | None = None) -> dict:
     """erasure_ledger: the current `.erased-accounts` file. Accounts erased after the backup was made come back with
     the database; `flask preventvital maintenance` erases them again when their ids are in the restored ledger."""
-    ledger_ids = set(re.findall(r"^[0-9a-f]{32}$", Path(erasure_ledger).read_text(), re.M)) if erasure_ledger else set()
+    ledger_ids = set(re.findall(LEDGER_LINE, Path(erasure_ledger).read_text(), re.M)) if erasure_ledger else set()
     fernet = _backup_fernet(backup_key)
     url = _normalize(database_url)
     target_files = Path(storage_dir)
@@ -343,23 +381,24 @@ def validate_restore(manifest: dict, database_url: str, storage_dir: str) -> dic
     if counts != manifest["row_counts"]:
         problems.append("row counts differ: " + ", ".join(sorted(k for k in set(counts) | set(manifest["row_counts"])
                                                                   if counts.get(k) != manifest["row_counts"].get(k))))
-    keys = _storage_keys(database_url)
+    inside = _keys_in_database(database_url)
+    keys = [k for k in _storage_keys(database_url) if k not in inside]
     missing = [k for k in keys if not (Path(storage_dir) / k).is_file()]
     if missing:
         problems.append(f"{len(missing)} referenced report file(s) missing")
     decrypted = None
-    if os.environ.get("PREVENTVITAL_DATA_KEYS"):
+    if _data_keys():
         decrypted = _check_data_keys(database_url, storage_dir, keys)
         if decrypted.get("failed"):
-            problems.append(f"{decrypted['failed']} item(s) could not be decrypted with PREVENTVITAL_DATA_KEYS")
+            problems.append(f"{decrypted['failed']} item(s) could not be decrypted with the data keys")
     return {"status": "ok" if not problems else "failed", "problems": problems, "revision": manifest["revision"],
-            "tables": len(counts), "rows": sum(counts.values()), "report_files": len(keys),
-            "data_key_check": decrypted or "skipped (PREVENTVITAL_DATA_KEYS not set)"}
+            "tables": len(counts), "rows": sum(counts.values()), "report_files": len(keys) + len(inside),
+            "data_key_check": decrypted or "skipped (no data keys set)"}
 
 
 def _check_data_keys(database_url: str, storage_dir: str, keys: list[str]) -> dict:
     from preventvital.core.crypto import KeyRing
-    ring = KeyRing([k.strip() for k in os.environ["PREVENTVITAL_DATA_KEYS"].split(",") if k.strip()])
+    ring = KeyRing(_data_keys())
     ok = failed = 0
     for k in keys:
         try:
@@ -367,6 +406,18 @@ def _check_data_keys(database_url: str, storage_dir: str, keys: list[str]) -> di
             ok += 1
         except Exception:  # noqa: BLE001 - counted, never printed
             failed += 1
+    engine = create_engine(_normalize(database_url))
+    try:
+        with engine.connect() as conn:
+            for name in sorted(_keys_in_database(database_url)):
+                blob = conn.execute(text("SELECT content FROM stored_files WHERE key = :k"), {"k": name}).scalar_one()
+                try:
+                    ring.decrypt_bytes(bytes(blob))
+                    ok += 1
+                except Exception:  # noqa: BLE001 - counted, never printed
+                    failed += 1
+    finally:
+        engine.dispose()
     from preventvital.cli import rotation_targets  # every encrypted column, the same list key rotation uses
     columns = sorted({(m.__table__.name, a) for m, attrs in rotation_targets().items() for a in attrs})
     engine = create_engine(_normalize(database_url))
@@ -393,8 +444,8 @@ def rehearse(database_url: str, storage_dir: str | None, out_dir: str, backup_ke
     """Create a bundle, restore it into a throw-away SQLite file or a new PostgreSQL database, validate, clean up.
 
     A rehearsal must prove the restored data is readable, so the data keys are required."""
-    if not os.environ.get("PREVENTVITAL_DATA_KEYS"):
-        raise BackupError("PREVENTVITAL_DATA_KEYS must be set for a rehearsal: it proves restored data can be read")
+    if not _data_keys():
+        raise BackupError("PREVENTVITAL_KEY_FILE or PREVENTVITAL_DATA_KEYS must be set for a rehearsal: it proves restored data can be read")
     bundle = create_backup(database_url, storage_dir, out_dir, backup_key)
     verified = verify_backup(str(bundle), backup_key)
     url = _normalize(database_url)

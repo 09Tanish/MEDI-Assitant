@@ -138,7 +138,7 @@ def test_many_different_keys_do_not_pile_up(app, db_session):
 
 
 def test_maintenance_removes_expired_limits(app, db_session):
-    from preventvital.core.maintenance import run
+    from preventvital.operations.maintenance import run
     lim = SharedRateLimiter(_ext(app).db, "s", clock=lambda: 0.0)
     lim.hit("old", 1, 1)
     with app.app_context():

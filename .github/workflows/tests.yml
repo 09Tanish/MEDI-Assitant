@@ -172,7 +172,7 @@ jobs:
       - name: Check readiness, headers and production safety settings
         run: |
           curl -sf -H 'X-Forwarded-Proto: https' localhost:8000/api/ready | tee ready.json
-          python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0021' and d['checks']['emergency_recognition']['status']=='ok', d"
+          python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0022' and d['checks']['emergency_recognition']['status']=='ok', d"
           python3 tools/check_release_identity.py --image preventvital:ci --ready ready.json --commit "$GITHUB_SHA"
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-Proto: https' localhost:8000/static/illustrations/heart.webp)" = 404
           # audit package 5: the search for answers uses the semantic model of the image, not the test stand-in

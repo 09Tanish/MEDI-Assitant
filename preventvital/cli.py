@@ -12,6 +12,7 @@ Operator commands:  flask --app app preventvital <command>
   lab-worker          Phase 21B asynchronous extraction worker (leases, retries, cancellation)
   maintenance         deletions, retention, erasures after a restore, audit seal, security alerts (schedule hourly)
   security-status     counts and alerts for operators; exit code 1 on an error-level alert
+  keys ...            state, rotation and recovery of the data keys (see operations/keys.py)
   generate-key        print a new random data encryption key
   enqueue-review-package  load knowledge/review/packages/<name>.json tasks into the assurance review queue
                       (idempotent; content changes retire the stale open version; approves nothing)
@@ -24,21 +25,24 @@ Operator commands:  flask --app app preventvital <command>
 from __future__ import annotations
 
 import logging
+import os
 
 import click
 from flask import current_app
 from flask.cli import AppGroup
 from sqlalchemy import select
-from sqlalchemy.orm.attributes import flag_modified
 
 from . import migrate as migrations
 from .accounts import second_factor
 from .accounts import service as accounts
+from .chatmemory.store import move_saved_file
 from .core import audit, crypto
 from .core.authz import is_staff
 from .core.db import independent_session, transaction, utcnow
 from .core.errors import ApiError, clean_email
-from .models import ROLE_ADMIN, Role, StaffSecondFactor, User, UserProfile
+from .operations.keys import group as keys_group
+from .operations.keys import rotate_encryption, rotate_lab_encryption, rotation_targets  # noqa: F401
+from .core.models import ROLE_ADMIN, Role, User
 
 log = logging.getLogger(__name__)
 group = AppGroup("preventvital", help="PreventVital operator commands.")
@@ -52,6 +56,11 @@ def _ext():
 def migrate_cmd():
     """Upgrade the database to the latest schema."""
     migrations.upgrade(_ext().cfg["DATABASE_URL"])
+    saved = current_app.extensions["medibot_store"].db
+    old_file = os.environ.get("MEDIBOT_DB_PATH")
+    moved = move_saved_file(old_file, saved) if old_file and not saved.db.url.endswith(old_file) else 0
+    if moved:
+        click.echo(f"Moved {moved} saved anonymous chat(s) from the earlier file into the database.")
     click.echo(f"Database is at revision {migrations.current_revision(_ext().cfg['DATABASE_URL'])}.")
 
 
@@ -165,76 +174,6 @@ def purge_vita_conversations():
     click.echo(f"Deleted {n} expired VITA conversation(s).")
 
 
-def rotate_encryption() -> int:
-    """Re-encrypt every encrypted column with the current primary key."""
-    count = 0
-    with independent_session() as s:
-        for profile in s.scalars(select(UserProfile)):
-            for attr in ("display_name", "health_data"):
-                if getattr(profile, attr) is not None:
-                    flag_modified(profile, attr)
-            count += 1
-    audit.record("security.key_rotation", details={"rotated": count})
-    return count
-
-
-_LAB_ENCRYPTED = {
-    "LabReport": ("original_filename", "metadata_raw", "metadata_user", "metadata_confirmed", "analysis"),
-    "LabObservation": ("raw", "normalized", "user_values", "confirmed", "evidence"),
-    "LabRevision": ("changes", "reason"),
-}
-
-
-def rotation_targets() -> dict:
-    """Every model and encrypted column that `rotate-encryption` re-encrypts. A test compares this with every
-    EncryptedText/EncryptedJSON column in the schema, so a new encrypted column cannot be left on an old key."""
-    from .assurance.models import ENCRYPTED_COLUMNS as ASSURANCE_ENCRYPTED  # Phase 9B: incident reports
-    from .health.models import ENCRYPTED_COLUMNS as HEALTH_ENCRYPTED  # PR 9: vital signs, lifestyle, history, goals
-    from .interpretation.models import LabInterpretation
-    from .labs import models as lab_models
-    from .programs.models import ProgramActivityRecord, ProgramEnrollment, ProgramEvaluation
-    from .risk.models import RiskEvaluation
-    from .score.models import VitalScoreSnapshot
-    from .vita.models import ENCRYPTED_COLUMNS as VITA_ENCRYPTED  # Phase 10: conversations
-    from .dataquality.models import ENCRYPTED_COLUMNS as DQ_ENCRYPTED  # Phase 20: amendments, review decisions
-    from .experience.models import CareItem  # Phase 22: care notes
-    targets = {UserProfile: ("display_name", "health_data"), StaffSecondFactor: ("secret", "pending_secret")}
-    targets.update({getattr(lab_models, name): attrs for name, attrs in _LAB_ENCRYPTED.items()})
-    targets.update({m: ("record",) for m in (LabInterpretation, VitalScoreSnapshot, RiskEvaluation, ProgramEvaluation,
-                                             ProgramEnrollment, ProgramActivityRecord)})
-    targets.update({**HEALTH_ENCRYPTED, **ASSURANCE_ENCRYPTED, **VITA_ENCRYPTED, **DQ_ENCRYPTED, CareItem: ("record",)})
-    return targets
-
-
-def rotate_lab_encryption() -> dict:
-    """Re-encrypt lab report columns and stored files with the current primary key."""
-    from .labs import models as lab_models
-    from .labs.files import EncryptedFileStore
-    counts = {"rows": 0, "files": 0}
-    store_dir = _ext().cfg.get("LAB_STORAGE_DIR")
-    store = EncryptedFileStore(store_dir) if store_dir else None
-    with independent_session() as s:
-        for name, attrs in _LAB_ENCRYPTED.items():
-            for row in s.scalars(select(getattr(lab_models, name))):
-                for attr in attrs:
-                    if getattr(row, attr) is not None:
-                        flag_modified(row, attr)
-                counts["rows"] += 1
-                if name == "LabReport" and row.storage_key and store is not None and store.exists(row.storage_key):
-                    store.rotate(row.storage_key)
-                    counts["files"] += 1
-        for model, attrs in rotation_targets().items():
-            if model.__name__ in _LAB_ENCRYPTED or model.__name__ == "UserProfile":
-                continue  # lab tables done above (with their files); profiles by rotate_encryption()
-            for row in s.scalars(select(model)):
-                for attr in attrs:
-                    if getattr(row, attr) is not None:
-                        flag_modified(row, attr)
-                counts["rows"] += 1
-    audit.record("security.key_rotation", details={"rotated": counts["rows"] + counts["files"], "scope": "labs"})
-    return counts
-
-
 @group.command("rotate-encryption")
 def rotate_encryption_cmd():
     click.echo(f"Re-encrypted {rotate_encryption()} profile(s) with the primary key.")
@@ -246,7 +185,7 @@ def rotate_encryption_cmd():
 @group.command("maintenance")
 def maintenance_cmd():
     """Phase 24: due deletions, retention, erasures after a restore, audit seal, and a security status check."""
-    from .core import maintenance
+    from .operations import maintenance
     out = maintenance.run()
     click.echo("Maintenance: " + ", ".join(f"{k}={v}" for k, v in out["counts"].items()))
     for a in out["alerts"]:
@@ -259,7 +198,7 @@ def security_status_cmd():
     """Counts and alerts only, never identities. Exit code 1 when an error-level alert is open."""
     import json
 
-    from .core import security_monitor
+    from .operations import security_monitor
     with independent_session() as s:
         out = security_monitor.status(s, _ext())
     click.echo(json.dumps(out, indent=1))
@@ -313,6 +252,8 @@ def lab_worker_cmd(max_jobs, idle_exit, poll_seconds, hard_deadline):
 def generate_key_cmd():
     click.echo(crypto.generate_key())
 
+
+group.add_command(keys_group)
 
 from .knowledge.cli import knowledge_group  # noqa: E402
 

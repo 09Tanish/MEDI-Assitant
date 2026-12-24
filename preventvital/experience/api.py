@@ -21,7 +21,7 @@ from ..core.db import get_session, transaction
 from ..core.errors import ApiError
 from ..health.api import _body, _respond
 from ..labs.models import LabObservation, LabReport
-from ..models import ROLE_ADMIN, ROLE_CLINICIAN
+from ..core.models import ROLE_ADMIN, ROLE_CLINICIAN
 from . import body, care, compare, export, le8_readiness, workspace
 
 

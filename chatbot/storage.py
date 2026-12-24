@@ -1,10 +1,14 @@
 """
 Conversation memory.
 
-Conversations always live in server memory for the duration of a browser
-session. They are written to the local SQLite database ONLY when the user
-explicitly turns on "Save conversations on this device". Profile data
-(age, allergies, conditions, medications) is never written to disk.
+The conversations and the profile of a browser session end six hours after the
+last use. A conversation is kept longer ONLY when the user explicitly turns on
+"Save conversations on this device"; profile data (age, allergies, conditions,
+medications) never is.
+
+`SessionStore` keeps a session in the memory of this process. The application uses
+`preventvital.chatmemory.store`, which adds shared, encrypted storage behind the
+same operations and falls back to this class while its database is unavailable.
 """
 from __future__ import annotations
 
@@ -174,8 +178,13 @@ class SessionStore:
                     self.db.save_conversation(sess["owner"], conv)
 
     # ----------------------------------------------------- conversations
-    @staticmethod
-    def new_conversation(sess: dict) -> dict:
+    def open(self, sess: dict, conv_id: str) -> dict | None:
+        return sess["conversations"].get(conv_id)
+
+    def set_profile(self, sess: dict, profile: dict) -> None:
+        sess["profile"] = profile
+
+    def new_conversation(self, sess: dict) -> dict:
         now = time.time()
         conv = {"id": uuid.uuid4().hex, "title": "New chat", "created_at": now, "updated_at": now,
                 "messages": [], "state": {"symptoms": [], "last_topic": None}}
@@ -184,7 +193,8 @@ class SessionStore:
         sess["conversations"][conv["id"]] = conv
         return conv
 
-    def add_exchange(self, sess: dict, conv: dict, user_text: str, response: dict) -> None:
+    @staticmethod
+    def _append(conv: dict, user_text: str, response: dict) -> None:
         now = time.time()
         if not conv["messages"]:
             conv["title"] = (user_text[:40] + "…") if len(user_text) > 40 else user_text
@@ -193,6 +203,9 @@ class SessionStore:
                                  "refs": response.get("content_refs")})
         del conv["messages"][:-MAX_MESSAGES]
         conv["updated_at"] = now
+
+    def add_exchange(self, sess: dict, conv: dict, user_text: str, response: dict) -> None:
+        self._append(conv, user_text, response)
         if sess["persist"]:
             self.db.save_conversation(sess["owner"], conv)
 

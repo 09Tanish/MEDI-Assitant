@@ -1,7 +1,7 @@
 """
 Field-level encryption for sensitive health information.
 
-* Keys come from PREVENTVITAL_DATA_KEYS (comma-separated). The FIRST key encrypts;
+* Keys come from the key file (core/keystore.py) or from PREVENTVITAL_DATA_KEYS (comma-separated). The FIRST key encrypts;
   every key can decrypt. To rotate: put a new key first, keep the old ones,
   run `flask --app app preventvital rotate-encryption`, then remove old keys.
 * A key may be a Fernet key (urlsafe base64 of 32 bytes) or any secret of at
@@ -54,7 +54,8 @@ class KeyRing:
     def __init__(self, keys: list[str]) -> None:
         if not keys:
             raise EncryptionError("At least one data encryption key is required")
-        self._fernet = MultiFernet([Fernet(to_fernet_key(k)) for k in keys])
+        fernets = [Fernet(to_fernet_key(k)) for k in keys]
+        self._active, self._fernet = fernets[0], MultiFernet(fernets)
 
     def encrypt(self, plaintext: str) -> str:
         return PREFIX + self._fernet.encrypt(plaintext.encode("utf-8")).decode("ascii")
@@ -66,6 +67,15 @@ class KeyRing:
             return self._fernet.decrypt(ciphertext[len(PREFIX):].encode("ascii")).decode("utf-8")
         except InvalidToken as exc:
             raise EncryptionError("Cannot decrypt value: wrong or missing key") from exc
+
+    def is_current(self, value: str | bytes) -> bool:
+        """Encrypted with the active key, so that no older key is needed for it."""
+        token = value.encode() if isinstance(value, str) else value
+        try:
+            self._active.decrypt(token.removeprefix(PREFIX.encode()))
+        except InvalidToken:
+            return False
+        return True
 
     def rotate(self, ciphertext: str) -> str:
         return PREFIX + self._fernet.rotate(ciphertext[len(PREFIX):].encode("ascii")).decode("ascii")

@@ -14,7 +14,8 @@ from sqlalchemy import JSON, Boolean, CheckConstraint, Date, Index, Integer, Str
 from sqlalchemy.orm import Mapped, mapped_column
 
 from ..core.db import UTCDateTime, utcnow
-from ..models import Base, new_id
+from ..core.models import Base, new_id
+from .immutability import protect_reviewed
 
 
 class ClinicalRuleRecord(Base):
@@ -45,3 +46,7 @@ class ClinicalRuleRecord(Base):
     review_note: Mapped[str | None] = mapped_column(String(1000))
     retired_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
     retired_by: Mapped[str | None] = mapped_column(String(32))
+
+
+protect_reviewed(ClinicalRuleRecord, "rule_id", ("rule_id", "version", "kind", "test_id", "unit", "synthetic", "config",
+                                                 "checksum", "effective_date"))

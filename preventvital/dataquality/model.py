@@ -13,7 +13,7 @@ import re
 from datetime import date, datetime, timedelta, timezone
 
 from ..labs.numbers import NumberError, parse_number
-from . import units as U
+from ..measures import units as U
 
 MODEL_VERSION = "dq-model-1.0.0"
 

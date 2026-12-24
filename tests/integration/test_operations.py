@@ -148,7 +148,7 @@ def test_backup_verify_and_isolated_restore_round_trip(app, api, tmp_path, backu
     assert b"Sunrise" not in raw and b"%PDF" not in raw and b"example.test" not in raw   # encrypted bundle
     v = backup.verify_backup(str(bundle))
     assert v["status"] == "ok" and v["files"] == 3   # two report files and the store marker
-    assert v["revision"] == "0021"
+    assert v["revision"] == "0022"
 
     # restore into a NEW database and directory, proving the data keys still decrypt everything
     from preventvital import _data_keys
@@ -222,7 +222,7 @@ def test_postgresql_backup_rehearsal(tmp_path, backup_key, monkeypatch):
         migrate.upgrade(src)
         out = backup.rehearse(src, None, str(tmp_path / "b"))
         assert out["verify"]["status"] == "ok" and out["restore"]["status"] == "ok", out
-        assert out["restore"]["revision"] == "0021"
+        assert out["restore"]["revision"] == "0022"
     finally:
         with admin.connect() as conn:
             conn.execute(text(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)'))
@@ -372,10 +372,10 @@ def test_readiness_reports_unreadable_storage_by_code_only(app, api, monkeypatch
 def test_an_erased_account_stays_erased_after_restoring_an_older_backup(app, api, tmp_path, backup_key, monkeypatch):
     """Phase 24: the backup still holds the account; the ledger beside the report files lets maintenance erase it."""
     from app import create_app
-    from preventvital.core import maintenance
+    from preventvital.operations import maintenance
     from preventvital.core.db import independent_session
     from preventvital.models import User
-    from preventvital.privacy.erasure import LEDGER_NAME
+    from preventvital.privacy.ledger import LEDGER_NAME
     from tests.foundation.conftest import PASSWORD
 
     uid = consented(api)["id"]

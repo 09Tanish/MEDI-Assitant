@@ -34,7 +34,7 @@ from ..labs.schemas import ConfirmedObservation, RawObservation
 from ..privacy.erasure import on_account_erasure
 from . import detection as D
 from . import model as M
-from . import units as U
+from ..measures import units as U
 from .models import DataQualityDecision, DataQualityReviewItem, LabAmendment
 
 log = logging.getLogger(__name__)
@@ -165,7 +165,7 @@ def decide(s: Session, user_id: str, group_id: str, decision: str, *, kept_obser
                               reason=(reason or "").strip() or None))
     item.status = "open" if decision == "reopened" else "resolved"
     item.resolved_at = None if decision == "reopened" else utcnow()
-    _invalidate(s, user_id, set(g["observation_ids"]))
+    labs.supersede_derived(s, user_id, set(g["observation_ids"]))
     try:
         s.flush()
     except IntegrityError as exc:
@@ -269,7 +269,7 @@ def amend(s: Session, user_id: str, observation_id: str, data: dict) -> dict:
         unit=n.unit, reference_range_text=(new["reference_range_text"] or "").strip() or None,
         printed_flag=before.get("printed_flag"), canonical_value=n.canonical_value, canonical_unit=n.canonical_unit,
         sample_date=sample, scorable=scorable).model_dump(mode="json")
-    invalidated = _invalidate(s, user_id, {obs.id})
+    invalidated = labs.supersede_derived(s, user_id, {obs.id})
     s.add(LabAmendment(user_id=user_id, report_id=rep.id, observation_id=obs.id, sequence=current_version + 1,
                        actor_user_id=user_id, reason=reason.strip(),
                        record={"before": before, "after": after, "fields": sorted(changes), "changes": changes,
@@ -286,36 +286,6 @@ def amend(s: Session, user_id: str, observation_id: str, data: dict) -> dict:
                                                        "invalidated": {k: len(v) for k, v in invalidated.items()}}))
     return {"observation_id": obs.id, "version": current_version + 1, "fields": sorted(changes),
             "invalidated": {k: len(v) for k, v in invalidated.items()}}
-
-
-def _invalidate(s: Session, user_id: str, observation_ids: set[str]) -> dict[str, list[str]]:
-    """Supersede every CURRENT derived output that read these observations. History rows are kept (superseded)."""
-    from ..interpretation.models import LabInterpretation
-    from ..programs import service as programs
-    from ..programs.models import ProgramEvaluation, ProgramEvaluationInput
-    from ..risk.models import RiskEvaluation, RiskEvaluationInput
-    from ..score.models import VitalScoreInput, VitalScoreSnapshot
-    out: dict[str, list[str]] = {}
-    ids = list(observation_ids)
-    for name, model, link, fk in (
-            ("vital_score_snapshots", VitalScoreSnapshot, VitalScoreInput, VitalScoreInput.snapshot_id),
-            ("risk_evaluations", RiskEvaluation, RiskEvaluationInput, RiskEvaluationInput.evaluation_id),
-            ("program_evaluations", ProgramEvaluation, ProgramEvaluationInput, ProgramEvaluationInput.evaluation_id)):
-        derived = set(s.scalars(select(fk).where(link.user_id == user_id, link.observation_id.in_(ids)).distinct()))
-        rows = s.scalars(select(model).where(model.user_id == user_id, model.id.in_(derived),
-                                             model.status == "current")).all() if derived else []
-        for r in rows:
-            r.status = "superseded"
-        out[name] = sorted(r.id for r in rows)
-        if name == "program_evaluations" and derived:
-            programs._invalidate_evidence(s, user_id, derived)
-    interp = s.scalars(select(LabInterpretation).where(LabInterpretation.user_id == user_id,
-                                                       LabInterpretation.observation_id.in_(ids),
-                                                       LabInterpretation.status == "current")).all()
-    for r in interp:
-        r.status = "superseded"
-    out["lab_interpretations"] = sorted(r.id for r in interp)
-    return out
 
 
 def observation_history(s: Session, user_id: str, observation_id: str) -> dict:
@@ -369,25 +339,16 @@ on_account_erasure(_erase_all)
 
 
 # --------------------------------------------------------------------------------------------- summary (DQ-16)
-def _health_section(s: Session, user_id: str) -> dict:
-    from ..health import service as hsvc
-    if not (consent.has_consent(s, user_id, "health_data_storage")
-            and consent.has_consent(s, user_id, hsvc.TRACKING)):
-        return {"status": "not_authorized", "missing": M.MISSING_TEXT["not_authorized"]}
-    views = [v for o in hsvc.list_observations(s, user_id, limit=5000) for v in M.health_view(o)]
-    by_source: dict[str, int] = {}
-    for v in views:
-        by_source[v["provenance"]["primary"]] = by_source.get(v["provenance"]["primary"], 0) + 1
-    return {"status": "ok", "total": len(views),
-            "confirmed": sum(v["confirmation"] == "confirmed" for v in views),
-            "unconfirmed": sum(v["confirmation"] != "confirmed" for v in views),
-            "unconfirmed_device_readings": sum(v["confirmation"] != "confirmed"
-                                               and v["provenance"]["primary"] == M.DEVICE_IMPORTED for v in views),
-            "by_provenance": dict(sorted(by_source.items())),
-            "validation": _count(v["validation"]["status"] for v in views)}
+_VITALS_SECTION: list = []
 
 
-def _count(values) -> dict:
+def on_vitals_summary(fn):
+    """The health record package registers fn(s, user_id) -> dict here; this package does not depend on it."""
+    _VITALS_SECTION[:] = [fn]
+    return fn
+
+
+def count_values(values) -> dict:
     out: dict[str, int] = {}
     for v in values:
         out[v] = out.get(v, 0) + 1
@@ -402,7 +363,7 @@ def summary(s: Session, user_id: str) -> dict:
                  "unit_registry_version": U.get_registry().version, "readiness_version": R.READINESS_VERSION,
                  "notice": "Data quality describes how complete, consistent and confirmed your records are. It is "
                            "not a health score and says nothing about whether a result is good or bad.",
-                 "vitals": _health_section(s, user_id)}
+                 "vitals": _VITALS_SECTION[0](s, user_id)}
     if not lab_consented(s, user_id):
         out["laboratory"] = {"status": "not_authorized", "missing": M.MISSING_TEXT["not_authorized"]}
         return out
@@ -412,7 +373,7 @@ def summary(s: Session, user_id: str) -> dict:
     incompatible_tests = []
     for tid in sorted({v["identity"]["test_id"] for v in confirmed if v["identity"]["test_id"]}):
         ser = C.series([v for v in confirmed if v["identity"]["test_id"] == tid], exclusions=exclusions)
-        reasons = _count(p["excluded_reason"] for p in ser["points"]
+        reasons = count_values(p["excluded_reason"] for p in ser["points"]
                          if p["excluded_reason"] in ("unit_conversion_not_verified", "unit_not_comparable",
                                                      "unit_unknown"))
         if reasons:
@@ -423,7 +384,7 @@ def summary(s: Session, user_id: str) -> dict:
     for op in ("vital_score", "health_risk", "preventive_programs", "trend_chart", "patient_analytics"):
         kept, rep = R.filter_rows(s, user_id, rows, op)
         readiness[op] = {"considered": rep["considered"], "eligible": rep["eligible"],
-                         "excluded_by_reason": _count(r for e in rep["excluded"] for r in e["reasons"])}
+                         "excluded_by_reason": count_values(r for e in rep["excluded"] for r in e["reasons"])}
     corrected = sum(1 for v in views if M.PATIENT_CORRECTED in v["provenance"]["sources"])
     out["laboratory"] = {
         "status": "ok",
@@ -434,9 +395,9 @@ def summary(s: Session, user_id: str) -> dict:
         "excluded_at_review": sum(v["confirmation"] == "excluded" for v in views),
         "needing_correction": sum(v["confirmation"] == "confirmed" and v["validation"]["status"] != M.VALID
                                   for v in views),
-        "validation": _count(v["validation"]["status"] for v in views),
-        "validation_reasons": _count(r for v in views for r in v["validation"]["reasons"]),
-        "by_provenance": _count(v["provenance"]["primary"] for v in views),
+        "validation": count_values(v["validation"]["status"] for v in views),
+        "validation_reasons": count_values(r for v in views for r in v["validation"]["reasons"]),
+        "by_provenance": count_values(v["provenance"]["primary"] for v in views),
         "corrected_records": corrected,
         "amended_after_confirmation": sum(any(c["kind"] == "amendment" for c in v["correction_history"])
                                           for v in views),
@@ -446,7 +407,7 @@ def summary(s: Session, user_id: str) -> dict:
         "conflict_groups_needing_review": sum(g["kind"] == "conflict" and not g["decision"] for g in groups),
         "incompatible_histories": incompatible_tests,
         "readiness": readiness,
-        "categories": _count((v["identity"]["test_id"] or "unmapped") for v in confirmed),
+        "categories": count_values((v["identity"]["test_id"] or "unmapped") for v in confirmed),
     }
     return out
 

@@ -21,8 +21,10 @@ pydantic>=2.6              # strict schemas for raw / normalised / confirmed lab
 opencv-python-headless>=4.9
 numpy>=1.26
 
-# PR 3: medical knowledge retrieval (RAG). Local vector store; no external services.
-chromadb>=1.0,<2           # persistent (or client/server) vector index. Apache-2.0
+# Medical knowledge retrieval and emergency recognition: local models, index in the database, no external services.
+# Audit package 6 replaced ChromaDB, which brought these two and about 60 unused packages.
+onnxruntime>=1.20          # runs the emergency model and the search model of the image. MIT
+tokenizers>=0.20           # Apache-2.0
 # Semantic search without PyTorch: PREVENTVITAL_EMBEDDING_BACKEND=onnx (files of tools/fetch_emergency_model.py; the
 # release image uses this). With PyTorch: requirements-rag.txt. Without a model, retrieval falls back to keyword search.
 

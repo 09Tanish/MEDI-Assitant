@@ -24,7 +24,6 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
-from dataclasses import dataclass
 from datetime import date
 
 from flask import current_app
@@ -32,8 +31,8 @@ from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
 from ..clinical import service as clinical
-from ..clinical.governance import Registry
-from ..clinical.service import ClinicalConfigError, checksum, is_production
+from ..clinical.governance import Active, ClinicalConfigError, Registry, checksum
+from ..core.environment import is_production
 from ..consent import service as consent
 from ..core.db import utcnow
 from ..core.errors import ApiError
@@ -56,7 +55,7 @@ class RiskConfigError(ClinicalConfigError):
 
 REGISTRY = Registry(model=RiskRuleRecord, key="rule_id", error=RiskConfigError, noun="risk rule",
                     parse=parse_config, validate=RiskRuleConfig.model_validate, single_active=False,
-                    extra_columns=lambda conf: {"category": conf.category})
+                    extra_columns=lambda conf: {"category": conf.category}, capability="health_risk_rules")
 
 
 def _invalidate_current(s: Session) -> None:
@@ -89,61 +88,12 @@ def demo_activate(s, cfg, rule_id, version):
 
 
 # ------------------------------------------------------------------ selection
-@dataclass(frozen=True)
-class ActiveRule:
-    record_id: str
-    rule_id: str
-    version: int
-    checksum: str
-    mode: str  # approved | demonstration
-    approver_name: str | None
-    approval_date: str | None
-    config: dict
-
-    def snapshot(self) -> dict:
-        return {"record_id": self.record_id, "rule_id": self.rule_id, "version": self.version,
-                "checksum": self.checksum, "mode": self.mode, "approver_name": self.approver_name,
-                "approval_date": self.approval_date, "config": self.config}
-
-
-def _category_problem(rec: RiskRuleRecord) -> str | None:
-    return None if rec.config.get("category") == rec.category else "metadata_mismatch"
+ActiveRule = Active
 
 
 def active_rules(s: Session, cfg: dict, *, on: date | None = None) -> tuple[list[ActiveRule], list[str], str | None]:
-    on = on or utcnow().date()
-    from ..assurance.gates import release_problem  # Phase 9B: clinical release gates (production only)
-
-    gate = release_problem(s, cfg, "health_risk_rules")
-    refused: list[str] = []
-    approved: dict[str, list[ActiveRule]] = {}
-    for rec in REGISTRY.rows(s, "approved"):
-        code = gate or REGISTRY.approved_problem(rec, on) or _category_problem(rec)
-        if code:
-            refused.append(code)
-            continue
-        approved.setdefault(rec.rule_id, []).append(
-            ActiveRule(rec.id, rec.rule_id, rec.version, rec.checksum, "approved", rec.approver_name,
-                       rec.approval_date.isoformat(), rec.config))
-    usable = []
-    for versions in approved.values():
-        if len(versions) > 1:
-            refused.append("multiple_approved_versions")  # only possible by editing the database
-            continue
-        usable.extend(versions)
-    if usable:
-        return usable, sorted(set(refused)), "approved"
-    demos = []
-    for rec in REGISTRY.rows(s, "demo_active"):
-        code = REGISTRY.demo_problem(cfg, rec) or _category_problem(rec)
-        if code:
-            refused.append(code)
-            continue
-        demos.append(ActiveRule(rec.id, rec.rule_id, rec.version, rec.checksum, "demonstration", None, None,
-                                rec.config))
-    if demos:
-        return demos, sorted(set(refused)), "demonstration"
-    return [], sorted(set(refused)), None
+    rows, mode, refused = REGISTRY.active(s, cfg, on)
+    return rows, refused, mode
 
 
 def terminology_verified() -> bool:
@@ -403,6 +353,12 @@ def record_json(rec: RiskRuleRecord) -> dict:
 
 
 # ------------------------------------------------------------------ deletion and erasure
+@labs.on_result_change
+def on_result_changed(s: Session, user_id: str, observation_ids: set[str]) -> tuple[str, list[str]]:
+    ids, _ = labs.supersede_current(s, RiskEvaluation, RiskEvaluationInput, RiskEvaluationInput.evaluation_id, user_id, observation_ids)
+    return "risk_evaluations", ids
+
+
 @labs.on_report_deletion
 def on_report_deleted(s: Session, report) -> None:
     """Deleting a lab report deletes every risk evaluation that read any of its results."""

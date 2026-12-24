@@ -16,7 +16,7 @@ from ..accounts import service as accounts
 from ..core.authz import is_staff, recent_second_factor, require_user, roles_required
 from ..core.db import get_session, transaction
 from ..core.errors import ApiError
-from ..models import ALL_ROLES, ROLE_ADMIN, AuditEvent, Role, User
+from ..core.models import ALL_ROLES, ROLE_ADMIN, AuditEvent, Role, User
 from . import bp
 
 
@@ -104,18 +104,6 @@ def revoke_role(user_id, role_name):
     audit.record("admin.role.revoke", actor_user_id=admin.id, target_type="user", target_id=target.id,
                  details={"role": role_name})
     return jsonify({"user": _admin_user_json(target)})
-
-
-@bp.get("/admin/security/status")
-@roles_required(ROLE_ADMIN)
-def security_status():
-    from flask import current_app
-
-    from ..core import security_monitor
-    admin = require_user()
-    out = security_monitor.status(get_session(), current_app.extensions["preventvital"])
-    audit.record("admin.security.status", actor_user_id=admin.id)
-    return jsonify(out)
 
 
 @bp.get("/admin/audit-events")

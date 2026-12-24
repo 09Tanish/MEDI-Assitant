@@ -15,7 +15,7 @@ from sqlalchemy import delete, select, update
 
 from chatbot.emergency_detector import RULES
 from chatbot.knowledge_retriever import DEFAULT_KB_PATH, load_knowledge_base
-from preventvital.assurance import content_policy as policy
+from preventvital.knowledge import content_policy as policy
 from preventvital.assurance import registry
 from preventvital.assurance.models import ReleaseGateDecision
 from preventvital.config import ConfigError, load_config

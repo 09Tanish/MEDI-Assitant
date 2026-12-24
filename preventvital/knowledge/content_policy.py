@@ -30,7 +30,6 @@ import json
 import logging
 import threading
 from dataclasses import dataclass, field
-from datetime import timedelta
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -38,15 +37,14 @@ from sqlalchemy.orm import Session
 from chatbot import response_generator as rg
 from chatbot.emergency_detector import EMERGENCY_NUMBER_INDIA, RULES
 
-from ..clinical.service import is_production
-from ..core.db import utcnow
-from .gates import release_problem
+from ..core.approvals import time_problem
+from ..core.environment import is_production
+from ..assurance.gates import release_problem
 
 log = logging.getLogger(__name__)
 
 CHAT, ANSWERS, PERSONAL = "medibot_general_chat", "knowledge_rag_answers", "vita_personalization"
 PATHWAY_REF = "arrest-pathway"
-CLOCK_TOLERANCE = timedelta(minutes=5)
 
 # Section of the MediBot knowledge base -> kind used in the review record key (knowledge.importers).
 SECTIONS = {"conditions": "condition", "medications": "medication", "first_aid": "first_aid", "glossary": "glossary",
@@ -79,12 +77,11 @@ def approval_problem(row, cfg: dict) -> str | None:
         return "not_approved"
     if not (row.reviewer_user_id and (row.reviewer_name or "").strip() and row.reviewed_at):
         return "approval_incomplete"
-    now, recorded = utcnow(), getattr(row, "ingested_at", None) or getattr(row, "created_at", None)
-    if row.reviewed_at > now + CLOCK_TOLERANCE or (recorded and row.reviewed_at < recorded - CLOCK_TOLERANCE):
-        return "approval_date_invalid"
-    if now - row.reviewed_at > timedelta(days=int(cfg["CLINICAL_APPROVAL_MAX_AGE_DAYS"])):
-        return "approval_expired"
-    from ..knowledge.eligibility import load_state
+    recorded = getattr(row, "ingested_at", None) or getattr(row, "created_at", None)
+    late = time_problem(row.reviewed_at, cfg, not_before=recorded)
+    if late:
+        return "approval_date_invalid" if late == "invalid" else "approval_expired"
+    from .eligibility import load_state
     if getattr(row, "doc_key", None) and not load_state().eligible((row.extra or {}).get("source_id")):
         return "source_not_eligible"
     return None
@@ -136,14 +133,14 @@ def entry_keys(kb: dict) -> dict[str, tuple[str, dict]]:
 
 
 def pathway_digest() -> str:
-    from ..knowledge.cardiac_arrest import STEPS
+    from .cardiac_arrest import STEPS
     return hashlib.sha256("\n".join(f"{x.key}:{x.text}" for x in STEPS).encode()).hexdigest()
 
 
 def _pathway_problem(s: Session, cfg: dict) -> str | None:
     """The CPR steps are shown together or not at all: every step needs its own approval of the current wording."""
-    from ..knowledge.cardiac_arrest import STEPS
-    from ..knowledge.models import KnowledgeClaim
+    from .cardiac_arrest import STEPS
+    from .models import KnowledgeClaim
     rows = {c.claim_key: c for c in s.scalars(select(KnowledgeClaim).where(
         KnowledgeClaim.claim_key.in_([f"arrest_pathway/{x.key}" for x in STEPS])))}
     for x in STEPS:
@@ -182,7 +179,7 @@ def _restricted(bot, released: dict[str, str]):
 
 
 def _read_release(s: Session, cfg: dict, bot) -> tuple[dict[str, str], str | None]:
-    from ..knowledge.models import KnowledgeDocument
+    from .models import KnowledgeDocument
     released: dict[str, str] = {}
     problem = capability_problem(s, cfg, CHAT)
     if problem is None:
@@ -411,7 +408,7 @@ def stored_message(m: dict, view: ChatRelease | None) -> dict:
 
 
 def _citations_current(s: Session, cfg: dict, citations: list[dict]) -> bool:
-    from ..knowledge.models import KnowledgeDocument
+    from .models import KnowledgeDocument
     if capability_problem(s, cfg, ANSWERS):
         return False
     for c in citations:

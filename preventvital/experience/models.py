@@ -12,7 +12,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from ..core.crypto import EncryptedJSON
 from ..core.db import UTCDateTime, utcnow
-from ..models import Base, OwnedMixin, new_id
+from ..core.models import Base, OwnedMixin, new_id
 
 KINDS = ("appointment", "reminder", "question")
 STATUSES = ("planned", "done", "cancelled")

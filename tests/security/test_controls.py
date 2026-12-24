@@ -12,12 +12,13 @@ from PIL import Image
 from sqlalchemy import text
 
 from chatbot import storage
-from preventvital.core import audit, audit_seal, crypto, maintenance, security_monitor
+from preventvital.core import audit, audit_seal, crypto
 from preventvital.core.db import independent_session, utcnow
 from preventvital.core.ratelimit import RateLimiter
 from preventvital.labs.files import UploadRejected, open_image
 from preventvital.models import AuthSession, User
-from preventvital.privacy import erasure
+from preventvital.operations import maintenance, security_monitor
+from preventvital.privacy import ledger
 from tests.foundation.conftest import PASSWORD
 from tests.interpretation.conftest import confirm_report, staff
 from tests.labs.conftest import consented
@@ -77,7 +78,7 @@ def _save_chat(app, words="SYNTHETIC-PRIVATE-WORDS"):
 
 def test_saved_chats_are_encrypted_and_old_plain_ones_still_open(app):
     client, db = _save_chat(app)
-    raw = sqlite3.connect(db.path)
+    raw = sqlite3.connect(db.db.url.removeprefix("sqlite:///"))
     stored = str(raw.execute("SELECT title FROM conversations").fetchall()
                  + raw.execute("SELECT content FROM messages").fetchall())
     assert "SYNTHETIC-PRIVATE-WORDS" not in stored
@@ -93,7 +94,7 @@ def test_saved_chats_are_encrypted_and_old_plain_ones_still_open(app):
 def test_saved_chats_follow_key_rotation(app, monkeypatch):
     _, db = _save_chat(app)
     old, new = "testing-only-key-never-use-for-real-data-0000", Fernet.generate_key().decode()
-    owner = sqlite3.connect(db.path).execute("SELECT owner FROM conversations").fetchone()[0]
+    owner = sqlite3.connect(db.db.url.removeprefix("sqlite:///")).execute("SELECT owner FROM conversations").fetchone()[0]
     try:
         crypto.set_keyring(crypto.KeyRing([new, old]))
         assert "1 saved anonymous chat" in app.test_cli_runner().invoke(args=["preventvital", "rotate-encryption"]).output
@@ -148,8 +149,8 @@ def test_maintenance_erases_an_account_again_after_a_restore(app, api, db_sessio
     r = api.post("/api/v1/me/deletion-requests", {"password": PASSWORD, "confirm": "DELETE MY ACCOUNT"})
     assert r.status_code in (200, 201, 202), r.get_json()
     with app.app_context():
-        assert erasure.ledger_ids() == [user["id"]]
-        assert erasure.ledger_path().stat().st_mode & 0o777 == 0o600
+        assert ledger.ids("account") == [user["id"]]
+        assert ledger.path().stat().st_mode & 0o777 == 0o600
         with independent_session() as s:            # what restoring an older backup would bring back
             u = s.get(User, user["id"])
             u.status, u.email, u.password_hash, u.deleted_at = "active", "restored@example.test", "x", None
@@ -175,7 +176,7 @@ def test_maintenance_removes_old_sign_in_records_only(app, api):
 def test_one_failing_step_does_not_stop_the_others(app, monkeypatch):
     def boom(s, cfg):
         raise RuntimeError("synthetic")
-    monkeypatch.setattr(maintenance, "STEPS", (("vita_conversations", boom),) + maintenance.STEPS[-1:])
+    monkeypatch.setattr(maintenance, "STEPS", (("vita_conversations", boom),) + maintenance.STEPS[-2:])
     with app.app_context():
         out = maintenance.run()
     assert out["failed"] == ["vita_conversations"] and "audit_events_sealed" in out["counts"]

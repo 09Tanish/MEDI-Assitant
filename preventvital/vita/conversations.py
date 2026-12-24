@@ -15,13 +15,15 @@ VITA conversation memory (Phase 10).
 from __future__ import annotations
 
 from datetime import timedelta
+from typing import Any
 
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from ..consent import service as consent
-from ..core.db import utcnow
+from ..core.db import delete_rows, utcnow
 from ..core.errors import ApiError
+from ..privacy import ledger
 from ..privacy.erasure import on_account_erasure
 from .models import VitaConversation, VitaMessage
 
@@ -86,7 +88,7 @@ def list_for(s: Session, user_id: str) -> list[dict]:
 
 
 def conversation_json(c: VitaConversation, n: int | None = None) -> dict:
-    out = {"id": c.id, "title": c.title, "created_at": c.created_at.isoformat(), "updated_at": c.updated_at.isoformat(),
+    out: dict[str, Any] = {"id": c.id, "title": c.title, "created_at": c.created_at.isoformat(), "updated_at": c.updated_at.isoformat(),
            "expires_at": c.expires_at.isoformat()}
     if n is not None:
         out["message_count"] = n
@@ -124,12 +126,24 @@ def delete_one(s: Session, user_id: str, conv_id: str) -> None:
     conv = get(s, user_id, conv_id)
     s.execute(delete(VitaMessage).where(VitaMessage.conversation_id == conv.id))
     s.delete(conv)
+    ledger.record_after_commit(s, "vita", [conv.id])
 
 
 def delete_all(s: Session, user_id: str) -> int:
-    n = s.scalar(select(func.count()).select_from(VitaConversation).where(VitaConversation.user_id == user_id)) or 0
+    ids = list(s.scalars(select(VitaConversation.id).where(VitaConversation.user_id == user_id)))
     s.execute(delete(VitaMessage).where(VitaMessage.user_id == user_id))
     s.execute(delete(VitaConversation).where(VitaConversation.user_id == user_id))
+    ledger.record_after_commit(s, "vita", ids)
+    return len(ids)
+
+
+def reapply_deletions(s: Session) -> int:
+    """After a backup was restored: delete again what was deleted after the backup was made (privacy/ledger.py)."""
+    gone, n = ledger.ids("vita"), 0
+    for i in range(0, len(gone), 500):
+        part = gone[i:i + 500]
+        s.execute(delete(VitaMessage).where(VitaMessage.conversation_id.in_(part)))
+        n += delete_rows(s, delete(VitaConversation).where(VitaConversation.id.in_(part)))
     return n
 
 

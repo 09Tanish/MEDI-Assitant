@@ -115,7 +115,7 @@ def test_date_only_sample_is_not_in_the_future_while_it_is_today_somewhere():
 
 def test_official_ucum_codes_resolve_to_the_same_units():
     """Phase 20 benchmark C07/C08/C19/C22: UCUM codes such as [lb_av], [in_i], [ft_i] and mm[Hg] resolve."""
-    from preventvital.dataquality import units as U
+    from preventvital.measures import units as U
     assert U.convert("5", "[ft_i]", "[in_i]").unrounded == "60"
     assert U.convert("154", "[lb_av]", "kg").unrounded.startswith("69.85322498")
     assert U.convert("120", "mm[Hg]", "kPa").unrounded == "15.99864"

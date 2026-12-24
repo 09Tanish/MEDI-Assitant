@@ -2,7 +2,7 @@
 Knowledge registry and index operations.
 
 The database registry (KnowledgeDocument / KnowledgeChunk) is the source of
-truth; Chroma and the in-memory lexical index are derived from it and can be
+truth; the vector index and the in-memory lexical index are derived from it and can be
 rebuilt at any time with `reindex`.
 
 Review gating
@@ -19,7 +19,7 @@ Versioning
   an approval never carries over to content the reviewer has not seen.
 
 Failure isolation
-  If Chroma or the embedding model is unavailable, registry operations still
+  If the vector index or the embedding model is unavailable, registry operations still
   succeed (indexed_at stays empty, health reports it) and retrieval degrades
   to lexical-only. Nothing here is imported by the anonymous MediBot chatbot.
 
@@ -33,6 +33,7 @@ import logging
 import threading
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -43,7 +44,7 @@ from .embeddings import Embedder, EmbeddingUnavailable, build_embedder
 from .models import KnowledgeChunk, KnowledgeDocument
 from .eligibility import load_state as load_eligibility
 from .retrieval import ChunkRecord, HybridRetriever, LexicalIndex, RetrievalResult, index_text
-from .vectorstore import COLLECTIONS, ChromaVectorStore, VectorStoreUnavailable
+from .vectorstore import COLLECTIONS, DatabaseVectorStore, VectorStoreUnavailable
 
 log = logging.getLogger(__name__)
 
@@ -80,11 +81,12 @@ def _provenance(d: KnowledgeDocument) -> dict:
 
 
 class KnowledgeService:
-    def __init__(self, cfg: dict) -> None:
+    def __init__(self, cfg: dict, session_factory) -> None:
         self.cfg = cfg
+        self._sessions = session_factory
         self._lock = threading.RLock()
         self._embedder: Embedder | None = None
-        self._store: ChromaVectorStore | None = None
+        self._store: DatabaseVectorStore | None = None
         self._store_error: str | None = None
         self._retrievers: dict[str, tuple[tuple, HybridRetriever]] = {}
         self._provider = None
@@ -92,7 +94,7 @@ class KnowledgeService:
     # ------------------------------------------------------------ components
     @property
     def enabled(self) -> bool:
-        return bool(self.cfg.get("KNOWLEDGE_DIR")) or self.cfg["KNOWLEDGE_VECTOR_STORE"] == "chroma-http"
+        return bool(self.cfg.get("KNOWLEDGE_DIR"))
 
     @property
     def embedder(self) -> Embedder:
@@ -108,12 +110,14 @@ class KnowledgeService:
             self._provider = build_provider(self.cfg)
         return self._provider
 
-    def store(self) -> ChromaVectorStore:
+    def store(self) -> DatabaseVectorStore:
         """The vector store, opened on first use. Raises VectorStoreUnavailable."""
         with self._lock:
             if self._store is None:
                 try:
-                    self._store = ChromaVectorStore(self.cfg, self.embedder.fingerprint)
+                    if not self.enabled:
+                        raise VectorStoreUnavailable("PREVENTVITAL_KNOWLEDGE_DIR is not set")
+                    self._store = DatabaseVectorStore(self._sessions, self.embedder.fingerprint)
                     self._store_error = None
                 except (VectorStoreUnavailable, EmbeddingUnavailable) as exc:
                     self._store_error = str(exc)
@@ -140,32 +144,23 @@ class KnowledgeService:
         return s.scalars(q).all()
 
     # ------------------------------------------------------------ indexing
-    def _metadata(self, doc: KnowledgeDocument) -> dict:
-        return {
-            "doc_key": doc.doc_key,
-            "version": doc.version,
-            "organization": doc.organization,
-            "category": doc.category or "",
-            "review_status": doc.review_status,
-            # PR 8: provenance carried into the vector store (Chroma metadata must be scalar)
-            "publication_date": doc.publication_date or "",
-            "content_kind": str((doc.extra or {}).get("content_kind") or ""),
-            "geography": ",".join((doc.extra or {}).get("geography") or []),
-        }
+    @staticmethod
+    def _metadata(doc: KnowledgeDocument) -> dict:
+        return {"doc_key": doc.doc_key, "organization": doc.organization, "category": doc.category or ""}
 
-    def _index_document(self, doc: KnowledgeDocument) -> tuple[bool, str | None]:
+    def _index_document(self, s: Session, doc: KnowledgeDocument) -> tuple[bool, str | None]:
         """Put a document's usable chunks into its collection. Returns (indexed, error)."""
         collection = collection_for(doc)
         try:
             store = self.store()
-            store.delete_document(doc.doc_key)
+            store.delete_document(doc.doc_key, s)
             if collection is None:
                 doc.indexed_at = None
                 return True, None
             chunks = [c for c in doc.chunks if FLAG_INSTRUCTION not in (c.flags or [])]
             if chunks:
                 vectors = self.embedder.embed_documents([index_text(doc.title, c.section, c.text) for c in chunks])
-                store.upsert(collection, [c.id for c in chunks], vectors, [self._metadata(doc) for _ in chunks])
+                store.upsert(collection, [c.id for c in chunks], vectors, [self._metadata(doc) for _ in chunks], s)
             doc.embedding_model = self.embedder.name
             doc.indexed_at = utcnow()
             return True, None
@@ -225,7 +220,7 @@ class KnowledgeService:
             ]
             s.add(doc)
             s.flush()
-            indexed, err = self._index_document(doc)
+            indexed, err = self._index_document(s, doc)
             return IngestOutcome(doc, outcome, indexed, err)
 
     def review(
@@ -253,7 +248,7 @@ class KnowledgeService:
             doc.reviewer_name = reviewer_name
             doc.reviewed_at = utcnow()
             doc.review_note = note
-            indexed, err = self._index_document(doc)
+            indexed, err = self._index_document(s, doc)
             return doc, indexed, err
 
     def delete(self, s: Session, doc_key: str) -> KnowledgeDocument:
@@ -264,7 +259,7 @@ class KnowledgeService:
                 raise KnowledgeError("not_found", "Not found.", 404)
             doc.status = "deleted"
             try:
-                self.store().delete_document(doc_key)
+                self.store().delete_document(doc_key, s)
             except VectorStoreUnavailable:
                 pass  # no store, so nothing indexed; reindex also prunes stray ids
             for old in s.scalars(select(KnowledgeDocument).where(KnowledgeDocument.doc_key == doc_key)).all():
@@ -287,27 +282,27 @@ class KnowledgeService:
                 col = collection_for(doc)
                 if col:
                     expected[col].update(c.id for c in doc.chunks if FLAG_INSTRUCTION not in (c.flags or []))
-            present = {c: store.ids(c) for c in COLLECTIONS}
+            present = {c: store.ids(c, s) for c in COLLECTIONS}
             for doc in docs:
                 col = collection_for(doc)
                 ids = {c.id for c in doc.chunks if FLAG_INSTRUCTION not in (c.flags or [])}
                 if missing_only and col and ids <= present[col] and doc.indexed_at is not None:
                     continue
                 if col or doc.indexed_at:
-                    self._index_document(doc)
+                    self._index_document(s, doc)
                     done += 1
             stray = 0
             for c in COLLECTIONS:
-                extra = sorted(store.ids(c) - expected[c])
+                extra = sorted(store.ids(c, s) - expected[c])
                 if extra:
-                    store.collection(c).delete(ids=extra)
+                    store.delete_ids(c, extra, s)
                     stray += len(extra)
             self._invalidate()
             return {
                 "documents_indexed": done,
                 "stray_vectors_removed": stray,
-                "approved_vectors": store.count("approved"),
-                "unreviewed_vectors": store.count("unreviewed_dev"),
+                "approved_vectors": store.count("approved", s),
+                "unreviewed_vectors": store.count("unreviewed_dev", s),
             }
 
     def rollback(self, s: Session, doc_key: str, to_version: int) -> KnowledgeDocument:
@@ -334,7 +329,7 @@ class KnowledgeService:
             target.review_status = "pending_review"
             target.reviewer_user_id = target.reviewer_name = target.reviewed_at = target.review_note = None
             s.flush()
-            self._index_document(target)
+            self._index_document(s, target)
             return target
 
     def retire_sources(self, s: Session, source_ids: set[str]) -> list[str]:
@@ -373,7 +368,7 @@ class KnowledgeService:
 
     def _released(self, s: Session) -> frozenset[str] | None:
         """Ids of the approved documents that may be used now; None = no limit (development, testing)."""
-        from ..assurance import content_policy
+        from . import content_policy
         if not content_policy.enforced(self.cfg):
             return None
         docs = s.scalars(select(KnowledgeDocument).where(KnowledgeDocument.status == "active",
@@ -394,7 +389,7 @@ class KnowledgeService:
             if FLAG_INSTRUCTION in (c.flags or []):
                 continue
             if released is not None and d.id not in released:
-                continue  # production: capability gate, complete and current approval (assurance.content_policy)
+                continue  # production: capability gate, complete and current approval (knowledge.content_policy)
             if not state.eligible((d.extra or {}).get("source_id")):
                 continue  # Phase 18B: retired, quarantined, withdrawn/superseded guideline, or no permitted use
             out.append(
@@ -428,7 +423,7 @@ class KnowledgeService:
                 return cached[1]
             records = self._records(s, review_status)
             try:
-                store = self.store()
+                store: Any = self.store()
             except VectorStoreUnavailable:
                 store = _UnavailableStore(self._store_error)
             r = HybridRetriever(
@@ -501,8 +496,8 @@ class KnowledgeService:
         }
         try:
             store = self.store()
-            vec = {c: store.count(c) for c in COLLECTIONS}
-            out["vector_store_ok"] = store.heartbeat()
+            vec = {c: store.count(c, s) for c in COLLECTIONS}
+            out["vector_store_ok"] = store.heartbeat(s)
             out["vectors"] = vec
             usable = s.execute(
                 select(func.count(KnowledgeChunk.id))
@@ -547,6 +542,7 @@ def get_service(app=None) -> KnowledgeService:
     app = app or current_app
     svc = app.extensions.get("preventvital_knowledge")
     if svc is None:
-        svc = KnowledgeService(app.extensions["preventvital"].cfg)
+        ext = app.extensions["preventvital"]
+        svc = KnowledgeService(ext.cfg, ext.db.session_factory)
         app.extensions["preventvital_knowledge"] = svc
     return svc

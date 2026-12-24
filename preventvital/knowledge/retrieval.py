@@ -5,7 +5,7 @@ Hybrid retrieval: lexical TF-IDF + semantic vectors, fused with reciprocal rank 
   word (1-2 gram) and character (3-5 gram) TF-IDF, weighted 0.65 / 0.35, cosine
   similarity, but over chunks and without lemmatisation, so exact terms and
   abbreviations (HbA1c, LDL, 25-OH, ORS) are matched as written (case-folded).
-* Semantic: the configured embedder + Chroma.
+* Semantic: the configured embedder + the vector index in the database.
 * Fusion: reciprocal rank fusion (k = KNOWLEDGE_RRF_K) over the two ranked lists.
   Raw scores are also reported, min-max normalised per list.
 * Evidence gate: a chunk is usable evidence only if (a) its lexical score reaches
@@ -265,13 +265,10 @@ class HybridRetriever:
     def _semantic(self, query: str, filters: dict | None, n: int) -> list[tuple[str, float]]:
         where = None
         if filters:
-            clauses = [
-                {k: v} for k, v in filters.items() if v is not None and k in ("doc_key", "organization", "category")
-            ]
-            where = clauses[0] if len(clauses) == 1 else ({"$and": clauses} if clauses else None)
+            where = {k: v for k, v in filters.items() if v is not None and k in ("doc_key", "organization", "category")}
         vec = self.embedder.embed_query(query)
         post = {k: v for k, v in (filters or {}).items() if k not in ("doc_key", "organization", "category")}
-        # filters Chroma cannot express (list fields) are applied here, so over-fetch to keep n candidates
+        # filters the index does not hold (list fields) are applied here, so over-fetch to keep n candidates
         raw = self.store.query(self.collection, vec, n * 4 if post else n, where)
         return [(cid, s) for cid, s in raw if cid in self.records and matches_filters(self.records[cid], post)][:n]
 

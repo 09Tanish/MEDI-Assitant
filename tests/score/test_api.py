@@ -181,7 +181,7 @@ def test_config_content_tamper_refused(patient, app, new_api):
         rec = s.scalars(select(ScoringConfigRecord)).one()
         changed = dict(rec.config)
         changed["domains"] = [{**d, "weight": "9"} for d in changed["domains"]]
-        rec.config = changed
+        s.execute(update(ScoringConfigRecord).values(config=changed))      # past the application, in the database
         s.commit()
     body = patient.get(SCORE).get_json()
     assert "checksum_mismatch" in body["refused_configuration_codes"] and body["overall_score"] is None

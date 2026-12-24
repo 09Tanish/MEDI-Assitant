@@ -22,6 +22,7 @@ from ..core import audit
 from ..core.authz import get_owned_or_404, require_user
 from ..core.db import get_session, transaction
 from ..core.errors import ApiError
+from ..dataquality import service as dq
 from ..labs import service as labs
 from ..labs.models import LabObservation, LabReport
 from . import service
@@ -140,3 +141,13 @@ def lab_report_summary(report_id: str):
         details={"count": out["totals"]["observations"]},
     )
     return jsonify(out)
+
+
+@bp.get("/data-quality/trends/<test_id>")
+def dq_trend(test_id: str):
+    """The same trend for the data quality page, which needs the reading consents only."""
+    user = _user()
+    s = get_session()
+    if not dq.lab_consented(s, user.id):
+        raise ApiError(403, "consent_required", "Consent is required.", missing_consents=list(dq.LAB_CONSENTS))
+    return jsonify(service.trend(s, user.id, test_id))

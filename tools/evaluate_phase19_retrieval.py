@@ -35,7 +35,7 @@ def query_sets() -> dict[str, list[dict]]:
 
 
 class ArrayStore:
-    """Exact cosine search over cached vectors, with the ChromaVectorStore.query interface."""
+    """Exact cosine search over cached vectors, with the DatabaseVectorStore.query interface."""
 
     def __init__(self, ids, matrix):
         self.ids, self.m = ids, matrix

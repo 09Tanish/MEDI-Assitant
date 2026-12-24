@@ -17,7 +17,7 @@ from __future__ import annotations
 from collections import defaultdict
 from decimal import Decimal
 
-from . import units as U
+from ..measures import units as U
 
 DETECTOR_VERSION = "dq-detect-1.1.0"
 
@@ -50,7 +50,7 @@ def _same_result(a: dict, b: dict) -> tuple[bool, str | None]:
     if conv.status == U.CONVERTED and conv.exact and Decimal(conv.unrounded) == vb:
         return True, "equal_after_exact_unit_conversion"
     if conv.status == U.ANALYTE_SPECIFIC:
-        from . import analyte as A  # Phase 20B: cited molar mass; a hint for the user's review only
+        from ..measures import analyte as A  # Phase 20B: cited molar mass; a hint for the user's review only
         chk = A.consistent_within_reported_precision((a.get("identity") or {}).get("test_id"), ca.get("value"),
                                                      ua.code, cb.get("value"), ub.code)
         if chk["status"] == A.PERFORMED:

@@ -99,7 +99,7 @@ def collect_inputs(s: Session, user_id: str) -> dict:
     from ..health import integration as hi
     from ..health import service as hsvc
     from ..accounts.profile_age import age_input
-    from ..models import UserProfile
+    from ..core.models import UserProfile
     now = utcnow()
     prof = s.get(UserProfile, user_id)
     hd = (prof.health_data or {}) if prof and consent.has_consent(s, user_id, "health_data_storage") else {}
@@ -234,7 +234,7 @@ def assess_user(s: Session, cfg: dict, user_id: str) -> dict:
                 estimate = {"risk_percent_1dp": r.risk_percent_1dp, "horizon_years": m["horizon_years"],
                             "outcome": m["predicted_outcome"], "model_version": m["version"],
                             "coefficients_sha256": r.coefficients_sha256,
-                            "approval_id": approved[mid].id, "confidence_interval": None,
+                            "approval_id": approved[mid].record_id, "confidence_interval": None,
                             "confidence_interval_note": "The published model gives a point estimate only."}
             except equations.NotApplicable as exc:
                 state = "not_applicable"

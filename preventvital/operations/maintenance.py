@@ -12,9 +12,10 @@ from datetime import timedelta
 from flask import current_app
 from sqlalchemy import delete, or_
 
-from ..models import AuthSession, PasswordResetToken
-from . import audit, audit_seal, security_monitor
-from .db import independent_session, utcnow
+from ..core.models import AuthSession, PasswordResetToken
+from ..core import audit, audit_seal
+from ..core.db import independent_session, only_one, utcnow
+from . import security_monitor
 
 log = logging.getLogger("preventvital.security")
 EVENT = "security.alert"
@@ -66,19 +67,43 @@ def _saved_chats(s, cfg):
     return db.purge_older_than(time.time() - cfg["MEDIBOT_SAVED_CHAT_DAYS"] * 86400)
 
 
+def _chat_sessions(s, cfg):
+    from ..chatmemory.store import purge_expired_sessions
+    return purge_expired_sessions(s)
+
+
+def _deleted_again(s, cfg):
+    from ..chatmemory.store import reapply_deletions
+    from ..vita.conversations import reapply_deletions as vita_deletions
+    return reapply_deletions(s) + vita_deletions(s)
+
+
 def _seal(s, cfg):
     row = audit_seal.seal(s)
     return row.event_count if row else 0
 
 
+def _seal_copies(s, cfg):
+    return audit_seal.copy_new(s, cfg)
+
+
 STEPS = (("accounts_erased", _deletions), ("erased_again_after_restore", _reapply),
          ("vita_conversations", _vita), ("ended_sessions", _auth_records), ("saved_chats", _saved_chats),
+         ("chat_sessions", _chat_sessions), ("conversations_deleted_again_after_restore", _deleted_again),
          ("rate_limits", _rate_limits),
-         ("audit_events_sealed", _seal))
+         ("audit_events_sealed", _seal), ("audit_seals_copied", _seal_copies))
 
 
 def run() -> dict:
     ext = current_app.extensions["preventvital"]
+    with only_one(ext.db.engine, "maintenance") as mine:
+        if not mine:
+            log.info("maintenance is already running on another instance")
+            return {"counts": {}, "failed": [], "alerts": [], "skipped": "running_elsewhere"}
+        return _run(ext)
+
+
+def _run(ext) -> dict:
     counts, failed = {}, []
     for name, step in STEPS:
         try:

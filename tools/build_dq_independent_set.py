@@ -4,7 +4,7 @@ Build the Phase 20B fresh data-quality evaluation set (evaluation/data_quality/i
 Expected outcomes do NOT come from PreventVital code:
   * numeric conversions: computed by `pint` (an independent units library) from unit expressions written here;
   * analyte conversions: pint with the ChEBI molar masses read on 2026-12-20 (copied below as literals, not read
-    from preventvital/dataquality/analyte_conversions.json);
+    from preventvital/measures/analyte_conversions.json);
   * refusals: the written DQ policy (cross-dimension never converted, conventions not performed), stated per case;
   * same-day pairs: an independent re-implementation of the "consistent within printed precision" rule using pint.
 

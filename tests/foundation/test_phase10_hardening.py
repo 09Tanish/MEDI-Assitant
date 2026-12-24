@@ -12,8 +12,10 @@ from tests.production import set_env
 def test_chroma_server_mode_is_refused_in_production(monkeypatch):
     set_env(monkeypatch)
     with pytest.raises(ConfigError, match="chroma-http"):
-        validate_config(_prod(KNOWLEDGE_VECTOR_STORE="chroma-http", KNOWLEDGE_CHROMA_HOST="chroma.internal"))
-    validate_config(_prod(KNOWLEDGE_VECTOR_STORE="chroma-persistent"))
+        validate_config(_prod(KNOWLEDGE_VECTOR_STORE="chroma-http"))
+    with pytest.raises(ConfigError, match="must be database"):   # removed in audit package 6
+        validate_config(_prod(KNOWLEDGE_VECTOR_STORE="chroma-persistent"))
+    validate_config(_prod(KNOWLEDGE_VECTOR_STORE="database"))
     validate_config({**_prod(KNOWLEDGE_VECTOR_STORE="chroma-http"), "ENV_NAME": "development"})
 
 

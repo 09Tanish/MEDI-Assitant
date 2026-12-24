@@ -5,7 +5,7 @@ import json
 from datetime import date, timedelta
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import select, update
 
 from preventvital.clinical import service as clinical
 from preventvital.clinical.models import ClinicalRuleRecord
@@ -121,13 +121,13 @@ def test_tampered_or_incomplete_approved_rows_are_refused(app):
         clinical.create_draft(s, DEV, rule(SYNTHETIC_CRITICAL), actor_user_id="a")
         rec = clinical.review(s, DEV, SYNTHETIC_CRITICAL["rule_id"], 1, "approved", approver_user_id="d",
                               approver_name="Dr S")
-        rec.config = {**rec.config, "critical_high": "1"}                 # edited outside the workflow
-        s.flush()
+        def edit(**values):                                               # edited outside the workflow
+            s.execute(update(ClinicalRuleRecord).values(**values).execution_options(synchronize_session=False))
+            s.expire_all()
+        edit(config={**rec.config, "critical_high": "1"})
         rules, refused = clinical.active_rules(s, DEV, "glucose_fasting")
         assert rules == [] and refused == ["checksum_mismatch"]
-        rec.config = parse_config(rule(SYNTHETIC_CRITICAL)).model_dump(mode="json")
-        rec.approver_name = None                                          # approval identity missing
-        s.flush()
+        edit(config=parse_config(rule(SYNTHETIC_CRITICAL)).model_dump(mode="json"), approver_name=None)     # no name
         assert clinical.active_rules(s, DEV, "glucose_fasting") == ([], ["approval_record_incomplete"])
 
 

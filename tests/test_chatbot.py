@@ -153,7 +153,7 @@ def test_api_validation(client):
     assert client.post("/api/settings", json={"persist": "yes"}).status_code == 400
 
 
-def test_persistence_only_when_enabled(tmp_path):
+def test_saved_only_when_enabled(tmp_path):
     import sqlite3
     db = tmp_path / "p.db"
     app = create_app(db_path=str(db))

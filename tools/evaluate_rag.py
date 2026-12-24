@@ -9,7 +9,7 @@ What is compared (same corpus, same questions):
   medibot_tfidf  the existing MediBot retriever (chatbot/knowledge_retriever.py), entry level,
                  including its alias boost and its own 0.12 score floor
   lexical        PR 3 chunk-level TF-IDF (words + character n-grams)
-  semantic       PR 3 embeddings + Chroma
+  semantic       PR 3 embeddings + vector index
   hybrid         PR 3 reciprocal-rank fusion of lexical and semantic
 
 Metrics

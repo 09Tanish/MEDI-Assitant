@@ -1,15 +1,16 @@
-"""Embeddings, Chroma storage, registry versioning, review gating, reindex and delete."""
+"""Embeddings, vector index, registry versioning, review gating, reindex and delete."""
 
 from __future__ import annotations
 
 import numpy as np
 import pytest
 from sqlalchemy import select
+from sqlalchemy.exc import OperationalError
 
 from preventvital.knowledge.embeddings import HashingEmbedder, SentenceTransformerEmbedder, build_embedder
 from preventvital.knowledge.models import KnowledgeChunk, KnowledgeDocument
 from preventvital.knowledge.service import KnowledgeError, get_service
-from preventvital.knowledge.vectorstore import ChromaVectorStore, VectorStoreUnavailable
+from preventvital.knowledge.vectorstore import DatabaseVectorStore, VectorStoreUnavailable
 
 from .conftest import INJECTION, KB_PATH, MARROW, QUELLIN, ingest, session
 
@@ -38,11 +39,14 @@ def test_build_embedder_rejects_unknown_backend():
         build_embedder({"KNOWLEDGE_EMBEDDING_BACKEND": "magic"})
 
 
-def test_chroma_store_roundtrip_and_persistence(tmp_path):
-    cfg = {"KNOWLEDGE_VECTOR_STORE": "chroma-persistent", "KNOWLEDGE_DIR": str(tmp_path)}
+def _store(app, space):
+    return DatabaseVectorStore(app.extensions["preventvital"].db.session_factory, space)
+
+
+def test_vector_store_roundtrip_persistence_and_filters(kapp):
     e = HashingEmbedder()
     vecs = e.embed_documents(["alpha QX-7", "beta marrowfern", "gamma QX-7 sample"])
-    store = ChromaVectorStore(cfg, e.fingerprint)
+    store = _store(kapp, e.fingerprint)
     store.upsert(
         "approved",
         ["a", "b", "c"],
@@ -51,18 +55,48 @@ def test_chroma_store_roundtrip_and_persistence(tmp_path):
     )
     hits = store.query("approved", e.embed_query("QX-7"), 3)
     assert hits[0][0] in {"a", "c"} and all(-1.01 <= s <= 1.01 for _, s in hits)
+    assert hits == sorted(hits, key=lambda h: -h[1])
     assert [h[0] for h in store.query("approved", vecs[1], 3, {"category": "y"})] == ["b"]
-    assert store.count("unreviewed_dev") == 0
+    assert store.query("approved", vecs[1], 3, {"category": "y", "doc_key": "k/1"}) == []
+    assert store.count("unreviewed_dev") == 0 and store.query("unreviewed_dev", vecs[1], 3) == []
     store.delete_document("k/1")
-    assert ChromaVectorStore(cfg, e.fingerprint).ids("approved") == {"b"}  # persisted on disk
-    assert ChromaVectorStore(cfg, "otherspace").count("approved") == 0  # different model never mixes
+    assert _store(kapp, e.fingerprint).ids("approved") == {"b"}  # kept in the database
+    assert [h[0] for h in store.query("approved", vecs[0], 3)] == ["b"]  # the copy in memory is replaced
+    assert _store(kapp, "otherspace").count("approved") == 0  # different model never mixes
+    assert _store(kapp, "otherspace").drop_other_spaces() == 1 and store.count("approved") == 0
+    with pytest.raises(ValueError):
+        store.count("rejected")
 
 
-def test_vector_store_misconfiguration_is_reported():
+def test_two_instances_see_the_same_index_at_once(kapp):
+    """AUD-07-003: a document that one instance removes is not found by the other one either."""
+    e = HashingEmbedder()
+    one, two = _store(kapp, e.fingerprint), _store(kapp, e.fingerprint)
+    v = e.embed_documents(["alpha QX-7", "beta marrowfern"])
+    one.upsert("approved", ["a", "b"], v, [{"doc_key": "k/1"}, {"doc_key": "k/2"}])
+    assert len(two.query("approved", v[0], 5)) == 2
+    one.delete_document("k/1")
+    assert [h[0] for h in two.query("approved", v[0], 5)] == ["b"]
+
+
+def test_vectors_follow_the_transaction_of_their_document(kapp):
+    svc = get_service(kapp)
+    key = ingest(kapp, QUELLIN, approve=True)
+    with session(kapp) as s:
+        svc.delete(s, key)
+        s.rollback()
+    assert svc.store().count("approved") == 2
+
+
+def test_vector_store_without_a_database_is_reported(make_app, tmp_path):
+    class Down:
+        def __call__(self):
+            raise OperationalError("x", {}, Exception("synthetic outage"))
+
+    store = DatabaseVectorStore(Down(), "x")
     with pytest.raises(VectorStoreUnavailable):
-        ChromaVectorStore({"KNOWLEDGE_VECTOR_STORE": "chroma-http", "KNOWLEDGE_CHROMA_HOST": None}, "x")
-    with pytest.raises(VectorStoreUnavailable):
-        ChromaVectorStore({"KNOWLEDGE_VECTOR_STORE": "chroma-persistent", "KNOWLEDGE_DIR": None}, "x")
+        store.count("approved")
+    assert store.heartbeat() is False
 
 
 def test_ingest_is_idempotent_and_versions_new_content(kapp):
@@ -127,7 +161,7 @@ def test_reindex_rebuilds_from_registry_and_prunes_strays(kapp):
     ingest(kapp, QUELLIN, approve=True)
     ingest(kapp, MARROW)
     store = svc.store()
-    store.collection("approved").delete(ids=sorted(store.ids("approved")))  # simulate a lost index
+    store.delete_ids("approved", sorted(store.ids("approved")))  # simulate a lost index
     store.upsert("approved", ["stray"], svc.embedder.embed_documents(["stray"]), [{"doc_key": "gone"}])
     with session(kapp) as s:
         result = svc.reindex(s)
@@ -156,7 +190,7 @@ def test_registry_survives_vector_store_failure(make_app, tmp_path, monkeypatch)
     def broken(*_a, **_k):
         raise VectorStoreUnavailable("synthetic outage")
 
-    monkeypatch.setattr("preventvital.knowledge.service.ChromaVectorStore", broken)
+    monkeypatch.setattr("preventvital.knowledge.service.DatabaseVectorStore", broken)
     with session(app) as s:
         out = svc.ingest(s, __import__("tests.knowledge.conftest", fromlist=["loaded"]).loaded(QUELLIN))
         s.commit()

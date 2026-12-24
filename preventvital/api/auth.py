@@ -10,7 +10,7 @@ from ..core.authz import current_auth_session, current_user, is_staff, login_req
 from ..core.db import transaction
 from ..core.errors import ApiError, clean_email, json_body, require_str
 from ..core.security import csrf_token
-from ..models import User
+from ..core.models import User
 from . import bp, client_ip, forget_limits, rate_limit
 
 GENERIC_LOGIN_ERROR = "Invalid email or password."

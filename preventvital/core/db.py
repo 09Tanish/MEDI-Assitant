@@ -10,11 +10,13 @@ All queries go through the ORM or bound parameters (never string formatting).
 """
 from __future__ import annotations
 
+import hashlib
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from typing import Any
 
 from flask import current_app, g
-from sqlalchemy import DateTime, create_engine, event
+from sqlalchemy import DateTime, create_engine, event, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.types import TypeDecorator
@@ -42,16 +44,22 @@ class UTCDateTime(TypeDecorator):
         return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
 
 
+CONNECT_TIMEOUT = 5      # seconds; an answer to an emergency may wait for a lost database server only this long
+
+
 class Database:
     def __init__(self, url: str, statement_timeout_ms: int = 0) -> None:
         self.url = url
         kwargs: dict = {"pool_pre_ping": True}
         if url.startswith("sqlite"):
             kwargs["connect_args"] = {"check_same_thread": False}
-        elif statement_timeout_ms:      # Phase 24: one slow or stuck query cannot hold a connection or a lock forever
-            ms = int(statement_timeout_ms)
-            kwargs["connect_args"] = {"options": f"-c statement_timeout={ms} -c lock_timeout={ms // 3} "
-                                                 f"-c idle_in_transaction_session_timeout={ms * 4}"}
+        else:
+            args: dict = {"connect_timeout": CONNECT_TIMEOUT}
+            if statement_timeout_ms:    # Phase 24: one slow or stuck query cannot hold a connection or a lock forever
+                ms = int(statement_timeout_ms)
+                args["options"] = (f"-c statement_timeout={ms} -c lock_timeout={ms // 3} "
+                                   f"-c idle_in_transaction_session_timeout={ms * 4}")
+            kwargs["connect_args"] = args
         self.engine: Engine = create_engine(url, **kwargs)
         if url.startswith("sqlite"):
             event.listen(self.engine, "connect", _sqlite_pragmas)
@@ -109,3 +117,30 @@ def independent_session(db: Database | None = None):
         raise
     finally:
         s.close()
+
+
+@contextmanager
+def only_one(engine: Engine, name: str, *, wait: bool = False):
+    """Let one instance at a time do a piece of work. Yields False when another one is doing it and `wait` is off.
+
+    PostgreSQL holds the lock for the connection, so it ends by itself when the instance dies. A SQLite database serves
+    a single instance and needs no lock."""
+    if engine.dialect.name != "postgresql":
+        yield True
+        return
+    key = int.from_bytes(hashlib.sha256(b"preventvital:" + name.encode()).digest()[:8], "big", signed=True)
+    with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as conn:
+        if wait:
+            conn.execute(text("SELECT pg_advisory_lock(:k)"), {"k": key})
+        mine = wait or bool(conn.scalar(text("SELECT pg_try_advisory_lock(:k)"), {"k": key}))
+        try:
+            yield mine
+        finally:
+            if mine:
+                conn.execute(text("SELECT pg_advisory_unlock(:k)"), {"k": key})
+
+
+def delete_rows(s: Session, statement) -> int:
+    """Run a bulk delete. Returns how many rows it removed."""
+    result: Any = s.execute(statement)
+    return result.rowcount

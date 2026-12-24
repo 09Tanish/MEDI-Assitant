@@ -8,8 +8,9 @@ new account features live under /api/v1.
 from __future__ import annotations
 
 import logging
-from pathlib import Path
+from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 
 from flask import Flask
 
@@ -33,6 +34,7 @@ class PreventVital:
     mailer: Mailer
     passwords: Passwords
     tasks: AccountTasks
+    precheck: Callable          # the one emergency and refusal decision (knowledge/safety.py)
 
 
 def _data_keys(cfg: dict) -> list[str]:
@@ -174,6 +176,8 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     from .dataquality import api as _dq_api  # noqa: F401  (Phase 20: data quality; deletion and erasure handlers)
     from .cardio import api as _cardio_api  # noqa: F401  (Phase 23: model registry, eligibility; no estimates)
     from .experience import api as _experience_api  # noqa: F401  (Phase 22: body explorer, care notes, export)
+    from .knowledge.safety import precheck
+    from .operations import api as _operations_api  # noqa: F401  (security status for administrators)
     from .core.security import init_security
 
     db = Database(cfg["DATABASE_URL"], cfg["DB_STATEMENT_TIMEOUT_MS"])
@@ -183,18 +187,20 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
 
     ext = PreventVital(cfg=cfg, db=db, limiter=SharedRateLimiter(db, app.config["SECRET_KEY"]),
                        chat_limiter=RateLimiter(), mailer=build_mailer(cfg["MAIL_TRANSPORT"]), passwords=Passwords(cfg),
-                       tasks=AccountTasks(app, inline=cfg["ACCOUNT_TASKS_INLINE"]))
+                       tasks=AccountTasks(app, inline=cfg["ACCOUNT_TASKS_INLINE"]), precheck=precheck)
     app.extensions["preventvital"] = ext
     app.config["PREVENTVITAL_ENV"] = cfg["ENV_NAME"]
     init_security(app, cfg)
-    from .core.anonymous import init_anonymous_protection
+    from .operations.metrics import init_metrics
+    init_metrics(app)                        # audit package 6: first, so that refused requests are counted as well
+    from .operations.anonymous import init_anonymous_protection
     init_anonymous_protection(app, cfg)      # Phase 24: limits, encryption and retention for the original chat
     from .ops import init_ops
     init_ops(app)   # Phase 13: /api/ready, safe database-failure responses, structured logs
     bot = app.extensions.get("medibot")
     if bot is not None:
         from .knowledge.emergency_semantic import attach
-        from .assurance import content_policy
+        from .knowledge import content_policy
         content_policy.attach(app, bot, cfg)   # AUD-02-003: production serves reviewed and released content only
         attach(app, bot, cfg)   # Phase 19, AUD-00-007: loads on the first message or readiness check
     app.register_blueprint(bp)

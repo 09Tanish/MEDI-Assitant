@@ -85,7 +85,7 @@ def _conversion(test_id: str, unit: str, canonical: str, spec: dict) -> UnitConv
         if Decimal(str(spec["factor"])) != 1:
             raise ValueError(f"{test_id}: a conversion factor may not be stored in the catalogue")
         return UnitConversion(Decimal(1), Decimal(0), spec.get("basis"))
-    from ..dataquality.constants import factor
+    from ..measures.constants import factor
     f = factor(test_id, unit, canonical, spec["from"])
     return UnitConversion(f.slope, f.intercept, f.basis)
 

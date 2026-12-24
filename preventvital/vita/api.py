@@ -24,7 +24,7 @@ import logging
 from flask import current_app, jsonify
 
 from ..api import bp, rate_limit
-from ..assurance.content_policy import stored_vita_messages
+from ..knowledge.content_policy import stored_vita_messages
 from ..consent import service as consent
 from ..core import audit
 from ..core.authz import require_user
