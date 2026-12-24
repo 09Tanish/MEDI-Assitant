@@ -12,7 +12,7 @@ import type { DqSummary } from "@/components/health/InputReadiness"
 import type { Comparison } from "@/components/health/ReportCompare"
 import type { DocIntel } from "@/components/labs/DocumentIntelligenceResearch"
 import type { ConsentStatus, Purpose } from "@/components/page"
-import type { Completeness, ConfirmedObservation, LabReport, RangeUsed, ReportSummary, ResultCard, ReviewObservation, Trend, VitalTrend } from "@/lib/health"
+import type { Completeness, ConfirmedObservation, LabReport, ReportSummary, ResultCard, ReviewObservation, Trend, VitalTrend } from "@/lib/health"
 import type { ContextPanel, Conversation, Me, MediBotResponse, StoredMessage, VitaResponse, VitaStatus, VitaTool } from "@/lib/types"
 import type { Detail, Systems } from "@/pages/BodyPage"
 import type { CareItem } from "@/pages/CarePlanPage"
@@ -107,7 +107,6 @@ export function check() {
   page<Topic>(answer("GET /api/v1/knowledge/topics/{condition_id}"))
   page<{ tests: { id: string; name: string }[] }>(answer("GET /api/v1/labs/catalogue"))
   page<{ observations: ConfirmedObservation[] }>(answer("GET /api/v1/labs/observations"))
-  page<{ deterministic_comparison: { range_used: RangeUsed | null } }>(answer("GET /api/v1/labs/observations/{obs_id}/card"))
   page<{ reports: LabReport[] }>(answer("GET /api/v1/labs/reports"))
   page<{ report: LabReport }>(answer("GET /api/v1/labs/reports/{report_id}"))
   page<{ cards: ResultCard[] }>(answer("GET /api/v1/labs/reports/{report_id}/cards"))

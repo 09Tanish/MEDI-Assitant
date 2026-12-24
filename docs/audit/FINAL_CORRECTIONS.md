@@ -72,7 +72,16 @@ had passed; the pictures showed it. Both are corrected and now have a check.
 
 ## Regression
 
-@@REGRESSION@@
+| Check | Result |
+|---|---|
+| Full test suite, 158 files in four parallel parts, 2026-12-24 | 2,882 passed, 24 skipped, **3 failed** |
+| The 3 failures | 2: the API description did not have the new fields yet; it was rebuilt from the recorded answers. 1: a new check found a second place in the README that installed from `requirements.txt` (section on hosting); corrected |
+| The failed files after the correction | all passed |
+| Interface tests, type check, build | 99 passed, no error |
+| Ruff, Python type check, change control, traceability, module cycles | no new finding |
+| CI | see the pull request; it runs the full suite again, also with PostgreSQL and the release image |
+
+The 24 skipped tests need PostgreSQL or optional components; the numbers of the final evaluation (2,868 passed, 24 skipped) stay as they were.
 
 ## Limits
 

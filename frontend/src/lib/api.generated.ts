@@ -824,7 +824,7 @@ export interface Answers {
   "GET /api/v1/admin/assurance/research-overview": {
     evidence: {
       files: Array<{
-        last_committed: null | string
+        last_committed: string
         path: string
         sha256: string
       }>
@@ -3746,6 +3746,14 @@ export interface Answers {
             candidate: number
             confirmed: number
           }
+          pending_review: {
+            candidate: number
+            confirmed: number
+          }
+          technical_failure: {
+            candidate: number
+            confirmed: number
+          }
         }
         since: string
         synthetic: Record<string, never>
@@ -4990,37 +4998,12 @@ export interface Answers {
           version: null
         }>
         description?: string
-        duration?: null | {
-          source: {
-            organization: string
-            publication_date: null
-            section: null
-            title: string
-            url: null
-            version: null
-          }
-          weeks: number
-        }
+        duration?: null
         educational_goals?: Array<string>
         effective_date: string
         eligibility?: {
           criteria: {
-            all: Array<{
-              all: null
-              any: null
-              between: null
-              compare: null | {
-                obs: string
-                op: string
-                value: string
-              }
-              interpretation: null
-              repeated: null
-              risk_flag: null | {
-                ref: string
-              }
-              vital_score: null
-            }> | null
+            all: null
             any: Array<{
               all: null
               any: null
@@ -5036,7 +5019,7 @@ export interface Answers {
                 ref: string
               }
               vital_score: null
-            }> | null
+            }>
             between: null
             compare: null
             interpretation: null
@@ -5044,20 +5027,7 @@ export interface Answers {
             risk_flag: null
             vital_score: null
           }
-          exclusions: null | {
-            all: null
-            any: null
-            between: null
-            compare: {
-              obs: string
-              op: string
-              value: string
-            }
-            interpretation: null
-            repeated: null
-            risk_flag: null
-            vital_score: null
-          }
+          exclusions: null
           missing_data: {
             policy: string
           }
@@ -7053,6 +7023,14 @@ export interface Answers {
       observation_id: string
       plot_value: null | string
       plotted: boolean
+      range_comparison: string
+      range_in_other_unit: boolean
+      range_used: {
+        high: null | string
+        high_inclusive: boolean
+        low: null | string
+        low_inclusive: boolean
+      }
       report_id: string
       reported_range: string
       sample_date: string
@@ -8778,6 +8756,14 @@ export interface Answers {
       observation_id: string
       plot_value: null | string
       plotted: boolean
+      range_comparison: string
+      range_in_other_unit: boolean
+      range_used: {
+        high: null | string
+        high_inclusive: boolean
+        low: null | string
+        low_inclusive: boolean
+      }
       report_id: string
       reported_range: string
       sample_date: string
@@ -9505,6 +9491,14 @@ export interface Answers {
         observation_id: string
         plot_value: null | string
         plotted: boolean
+        range_comparison: string
+        range_in_other_unit: boolean
+        range_used: {
+          high: null | string
+          high_inclusive: boolean
+          low: null | string
+          low_inclusive: boolean
+        }
         report_id: string
         reported_range: string
         sample_date: string
@@ -10783,6 +10777,14 @@ export interface Answers {
       observation_id: string
       plot_value: null | string
       plotted: boolean
+      range_comparison: string
+      range_in_other_unit: boolean
+      range_used: {
+        high: string
+        high_inclusive: boolean
+        low: null | string
+        low_inclusive: boolean
+      }
       report_id: string
       reported_range: string
       sample_date: string
@@ -12341,6 +12343,10 @@ export interface Answers {
       available: boolean
       message: null | string
       reason: null | string
+    }
+    sources: {
+      approved: number
+      unreviewed_allowed: boolean
     }
     suggestions: Array<{
       personal: boolean

@@ -419,9 +419,11 @@ MediBot detects spaCy automatically. Without it, MediBot uses NLTK's WordNet lem
 
 ### Deploy a live link on Render
 
+**Not released for this:** no clinician has approved the content, and the project may not be offered to patients. This section describes the technique only.
+
 1. Push the `medibot` folder to a GitHub repository (the included `.gitignore` keeps the database and secret key out).
 2. In Render, choose **New → Blueprint**, select the repository, and Render reads `render.yaml`.
-   (Or **New → Web Service** with build command `pip install -r requirements.txt && python setup_offline_data.py`
+   (Or **New → Web Service** with build command `pip install --require-hashes -r requirements.lock && python tools/fetch_emergency_model.py && python setup_offline_data.py`
    and start command `gunicorn "app:create_app()" --workers 1 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT`.)
 3. You get a URL like `https://medibot-xxxx.onrender.com`.
 

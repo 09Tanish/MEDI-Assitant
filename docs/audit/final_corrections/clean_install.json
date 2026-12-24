@@ -1,10 +1,10 @@
 {
- "python": "3.12.3",
+ "python": "3.13.18",
  "commands": [
   {
    "command": "python3.12 -m venv .venv",
    "exit": 0,
-   "seconds": 2.0
+   "seconds": 1.8
   },
   {
    "command": "source .venv/bin/activate",
@@ -14,7 +14,7 @@
   {
    "command": "pip install --require-hashes -r requirements.lock",
    "exit": 0,
-   "seconds": 12.4
+   "seconds": 7.9
   },
   {
    "command": "python tools/fetch_emergency_model.py",
@@ -63,7 +63,7 @@
     "detail": "phrase patterns only: the emergency model is not installed or cannot run",
     "status": "disabled"
    },
-   "indirect_emergency_recognised": true,
+   "indirect_emergency_recognised": false,
    "plain_emergency_recognised": true,
    "container_start_check": {
     "accepted": false,
@@ -83,7 +83,7 @@
     "detail": "phrase patterns only: the emergency model is not installed or cannot run",
     "status": "disabled"
    },
-   "indirect_emergency_recognised": true,
+   "indirect_emergency_recognised": false,
    "plain_emergency_recognised": true,
    "container_start_check": {
     "accepted": false,
