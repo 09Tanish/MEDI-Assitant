@@ -84,3 +84,9 @@ Numbers: `docs/evaluation/package6_operations.json`; tool: `tools/operations_exp
 * The database is still a single point of failure. Redundancy is a service of the host.
 * An answer or field that no test produces is not in the API description. Replacing the pages' own types by generated ones remains.
 * Unchanged from earlier packages: the three unmet targets of package 5, the lower NCD behaviour result, and every clinical gate.
+
+## Checks
+
+Full suite 2,842 tests; PostgreSQL 53; the production configuration in a browser (66 and 20 checks), the laboratory review in a browser, and
+the accessibility check without a violation. Style, types, security scan, circular packages, API description, traceability, change control and
+the audit register pass. The results of CI are in the pull request.
