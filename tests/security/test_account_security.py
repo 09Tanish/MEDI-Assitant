@@ -670,9 +670,11 @@ def test_secrets_are_encrypted_and_in_no_log_or_audit_event(app, db_session, cap
         assert word not in raw and word not in events and word not in caplog.text
 
 
-def test_the_picture_for_the_phone_holds_the_same_key(app, db_session):
+def test_the_picture_for_the_phone_holds_the_same_key(app, db_session, monkeypatch):
+    """A fixed key: OpenCV's own reader cannot read about 6 of 100 random codes; zxing failed on 1 of 2,103."""
     cv2 = pytest.importorskip("cv2")
     import numpy as np
+    monkeypatch.setattr(sf.secrets, "token_bytes", lambda n: bytes(range(n)))
     a = _waiting(app, "qr@example.test", False)
     uid = db_session.scalar(select(User.id).where(User.email == "qr@example.test"))
     with app.app_context(), transaction():
