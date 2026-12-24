@@ -62,6 +62,11 @@ TRACKED = [
     "tools/illustrations.py",                  # Phase 12: illustration licence rules and SVG sanitizer (HAZ-036)
     "preventvital/clinical/governance.py",
     "preventvital/clinical/service.py",
+    "preventvital/clinical/immutability.py",
+    "preventvital/core/approvals.py",           # Audit package 6: one rule for the age of an approval
+    "preventvital/core/keystore.py",
+    "preventvital/chatmemory/store.py",
+    "preventvital/privacy/ledger.py",
     "preventvital/assurance/gates.py",
     "preventvital/assurance/registry.py",
     "preventvital/health/catalogue.py",

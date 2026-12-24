@@ -116,6 +116,14 @@ def _page_routes(app: Flask, ctx: ChatContext) -> None:
     def too_large(_):
         return bad_request("Request is too large.", 413)
 
+    @app.errorhandler(405)
+    def wrong_method(exc):
+        if not request.path.startswith("/api/"):
+            return exc.get_response()
+        resp, status = bad_request("This address does not take that method.", 405)
+        resp.headers["Allow"] = ", ".join(sorted(exc.valid_methods or ()))
+        return resp, status
+
     @app.errorhandler(404)
     def not_found(_):
         if request.path.startswith("/api/"):

@@ -14,8 +14,8 @@ import type { User } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
 interface Sys { id: string; name: string; system: string; map_region: string }
-interface Systems { notice: string; review_note: string; systems: Sys[] }
-interface Detail { id: string; name: string; system: string; function_status: string
+export interface Systems { notice: string; review_note: string; systems: Sys[] }
+export interface Detail { id: string; name: string; system: string; function_status: string
   function: { quote: string; source: { title: string; organization: string; url: string | null; review_status: string
     publication_date: string | null; license: string | null } }[]
   conditions: { condition_id: string; name: string; sources: number; prevention_sections: number }[]

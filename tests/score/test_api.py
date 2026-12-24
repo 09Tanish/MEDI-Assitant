@@ -326,8 +326,3 @@ def test_score_content_not_logged_and_no_llm(patient, app, caplog, monkeypatch):
     with caplog.at_level("DEBUG"):
         assert patient.get(SCORE).status_code == 200
     assert "54.3" not in caplog.text and "61.0" not in caplog.text
-
-
-def test_page_served(api):
-    resp = api.client.get("/classic/vital-score")
-    assert resp.status_code == 200 and b"vital_score.js" in resp.data

@@ -5,7 +5,7 @@
  "conversions": {
   "weakness": "W14",
   "reviewer_role": "Clinical biochemist",
-  "evidence": "preventvital/dataquality/analyte_conversions.json (Phase 20B: ChEBI molar masses, recomputed from IUPAC weights)",
+  "evidence": "preventvital/measures/analyte_conversions.json (Phase 20B: ChEBI molar masses, recomputed from IUPAC weights)",
   "items": [
    {
     "analyte": "glucose",

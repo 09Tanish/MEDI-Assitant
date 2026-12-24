@@ -20,6 +20,7 @@ from ..core import audit
 from ..core.authz import get_owned_or_404, login_required, owned_query, require_user
 from ..core.db import get_session, transaction
 from ..core.errors import ApiError, json_body
+from ..core.paging import Page
 from . import jobs, service
 from .catalogue import get_catalogue
 from .models import LabObservation, LabReport
@@ -130,12 +131,12 @@ def _idempotency_key() -> str | None:
 @bp.get("/labs/reports")
 @login_required
 def list_reports():
-    user = _consented_user()
+    user, page = _consented_user(), Page.asked_for()
     s = get_session()
     reports = s.scalars(owned_query(LabReport).where(LabReport.status != "deleted")
                         .order_by(LabReport.created_at.desc())).all()   # consume before auditing (SQLite locks)
     audit.record("lab.report.list", actor_user_id=user.id)
-    return jsonify({"reports": [service.report_json(r) for r in reports]})
+    return jsonify({"reports": [service.report_json(r) for r in page.cut(reports)], **page.info()})
 
 
 @bp.get("/labs/reports/<report_id>")
@@ -394,6 +395,7 @@ def confirmed_observations():
     test_id = request.args.get("test_id") or None
     if test_id is not None and test_id not in get_catalogue().tests:
         raise ApiError(400, "unknown_test", "Unknown catalogue test id.")
-    items = service.confirmed_history(get_session(), user.id, test_id)
+    page = Page.asked_for()
+    items = page.cut(service.confirmed_history(get_session(), user.id, test_id))
     audit.record("lab.history.read", actor_user_id=user.id, details={"observations": len(items)})
-    return jsonify({"observations": items})
+    return jsonify({"observations": items, **page.info()})

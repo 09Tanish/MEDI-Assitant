@@ -212,8 +212,8 @@ def test_index_failure_degrades_and_never_touches_medibot(kapi, monkeypatch):
 
 
 def test_demo_page_and_chat_link(kapi):
-    page = kapi.client.get("/classic/knowledge")
-    assert page.status_code == 200 and b"knowledge.js" in page.data and b"112" in page.data
+    page = kapi.client.get("/knowledge")
+    assert page.status_code == 200 and b'id="root"' in page.data and b"112" in page.data
     assert b'href="/knowledge"' in kapi.client.get("/").data
 
 

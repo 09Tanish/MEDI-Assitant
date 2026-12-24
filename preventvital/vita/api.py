@@ -30,6 +30,7 @@ from ..core import audit
 from ..core.authz import require_user
 from ..core.db import get_session, transaction
 from ..core.errors import ApiError, json_body
+from ..core.paging import Page
 from ..knowledge.service import get_service
 from . import context as vctx
 from . import conversations as conv
@@ -138,11 +139,11 @@ def vita_message():
 
 @bp.get("/vita/conversations")
 def vita_conversations():
-    user = _user()
+    user, page = _user(), Page.asked_for()
     with transaction() as s:
         allowed = conv.memory_allowed(s, user.id)
-        rows = conv.list_for(s, user.id) if allowed else []
-    return jsonify({"memory_enabled": allowed, "conversations": rows})
+        rows = page.cut(conv.list_for(s, user.id) if allowed else [])
+    return jsonify({"memory_enabled": allowed, "conversations": rows, **page.info()})
 
 
 @bp.post("/vita/conversations")

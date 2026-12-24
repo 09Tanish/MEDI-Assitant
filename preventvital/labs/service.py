@@ -88,7 +88,7 @@ def _cfg() -> dict:
 
 def file_store(cfg: dict | None = None) -> EncryptedFileStore | DatabaseFileStore:
     cfg = cfg or _cfg()
-    store = open_store(cfg, get_db())
+    store = open_store(cfg, get_db() if cfg.get("LAB_FILE_STORE") == "database" else None)
     if store is None:
         raise ApiError(503, "labs_unavailable", "Lab report storage is not configured on this server.")
     return store

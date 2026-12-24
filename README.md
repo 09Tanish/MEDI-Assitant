@@ -16,7 +16,7 @@ MediBot is an educational health-information assistant that runs **entirely on y
 | **Symptom checker** | Extracts symptoms from free text (with synonyms, negation like "no fever" and typo tolerance) or from a pick-list. It shows knowledge-base conditions that commonly include those symptoms, with **no probabilities and no diagnosis**, and always recommends medical evaluation. |
 | **Emergency detection** | Rule-based red-flag detection runs **before anything else** on every message: chest pain, severe breathing difficulty, choking, stroke signs, loss of consciousness, anaphylaxis, uncontrolled bleeding, seizures, poisoning and mental-health crisis. It shows a red banner and **112** at once, with no follow-up questions, plus first-aid steps where relevant. |
 | **Conversation memory** | Remembers symptoms across a conversation ("I also have a headache"), handles follow-ups ("how is it treated?") and lets you clear symptoms or the whole history. |
-| **Privacy: anonymous chat (unchanged)** | No account is needed. Chats are kept in memory only, and are written to the database **only** if you switch on *Save chats on this device*. The anonymous health profile is **never** written to disk. Deleting chats also deletes any saved copies. |
+| **Privacy: anonymous chat** | No account is needed. Chats and the anonymous health profile are kept for six hours after the last use, encrypted with a key that only this browser holds, so that a chat survives a restart; they are not part of a backup. Chats are kept longer **only** if you switch on *Save chats on this device*. Deleting chats also deletes any saved copies. |
 | **Privacy: accounts (new, opt-in)** | If you create an account, health information is stored **only after you give explicit consent** for that purpose (nothing is pre-selected). It is **encrypted** in the database. You can withdraw consent at any time (the covered data is then deleted) or delete your whole account. |
 | **User profile** | Optional: age, sex, allergies, conditions and medications. These are used only for general notes, such as an allergy warning on a medicine page or a note that older adults are at higher risk from flu. |
 | **Accounts and security (new)** | Registration with a confirmed e-mail address, sign-in, password change and recovery, a mandatory second factor for staff, Argon2id password hashing, server-side revocable sessions, CSRF protection, rate limits that survive a restart, roles (patient, clinician, administrator), append-only audit log, security headers, HTTPS enforcement in production. See `docs/security/ACCOUNT_SECURITY.md`. |
@@ -91,7 +91,7 @@ flask --app app preventvital knowledge search "query" --mode hybrid
 python tools/evaluate_rag.py --markdown      # retrieval and safety evaluation (add --embedding-backend sentence-transformers)
 ```
 
-Sources must be licensed for this use, and become usable for production answers only after a clinician approves the exact version. See `docs/knowledge/SOURCE_GOVERNANCE.md`. Without `sentence-transformers` installed, retrieval falls back to keyword search. The vector index lives in `database/knowledge_index/` in development, and production uses `PREVENTVITAL_KNOWLEDGE_DIR` or a Chroma server.
+Sources must be licensed for this use, and become usable for production answers only after a clinician approves the exact version. See `docs/knowledge/SOURCE_GOVERNANCE.md`. Without `sentence-transformers` installed, retrieval falls back to keyword search. The vector index is a table of the application database; after an update from a version with ChromaDB run `knowledge reindex` once.
 
 `rotate-encryption` also re-encrypts lab report columns and stored lab files.
 
@@ -326,7 +326,7 @@ PREVENTVITAL_TEST_POSTGRES_URL=postgresql://user:pass@localhost:5432/scratch pyt
 PREVENTVITAL_TEST_REAL_EMBEDDINGS=1 python -m pytest -q tests/knowledge/test_evaluation.py
 ```
 
-Knowledge tests use the offline hashing embedder, temporary Chroma directories, and synthetic documents about fictional terms.
+Knowledge tests use the offline hashing embedder, and synthetic documents about fictional terms.
 
 Tests use synthetic data only.
 
@@ -344,8 +344,11 @@ Tests use synthetic data only.
 | `PREVENTVITAL_TRUSTED_PROXY_COUNT` | `0` (prod: `1`) | Reverse proxies trusted for `X-Forwarded-*` |
 | `PREVENTVITAL_DELETION_GRACE_SECONDS` | `0` | Delay before account erasure |
 | `PREVENTVITAL_LAB_STORAGE_DIR` | dev/test: `database/lab_files`; prod: unset (labs off) | Encrypted lab report files |
-| `PREVENTVITAL_KNOWLEDGE_DIR` | dev/test: `database/knowledge_index`; prod: unset (keyword retrieval only) | Chroma vector index directory |
-| `PREVENTVITAL_KNOWLEDGE_VECTOR_STORE` | `chroma-persistent` | or `chroma-http` with `PREVENTVITAL_CHROMA_HOST` / `_PORT` (development only: **refused in production**, see `docs/security/DEPENDENCY_ADVISORIES.md`) |
+| `PREVENTVITAL_KNOWLEDGE_DIR` | dev/test: `database/knowledge_index`; prod: unset (keyword retrieval only) | Set = semantic search on. Holds the word index, which is made again when it is missing |
+| `PREVENTVITAL_LAB_FILE_STORE` | `disk` | `database` (PostgreSQL) when several instances share the reports |
+| `PREVENTVITAL_SAFEKEEPING_DIR` | unset | List of deletions and copies of the audit seals, outside the database server |
+| `PREVENTVITAL_KEY_FILE`, `PREVENTVITAL_KEY_WRAPPER` | unset | Wrapped data keys instead of `PREVENTVITAL_DATA_KEYS` (`docs/operations/KEY_MANAGEMENT.md`). Any secret can also come from a file: `<NAME>_FILE` |
+| `PREVENTVITAL_METRICS_TOKEN` | unset (no metrics) | Access to `/api/metrics`; settings of the watcher: `docs/operations/MONITORING.md` |
 | `PREVENTVITAL_LAB_PHOTO_UPLOADS` | `0` | `1` accepts JPG/HEIC photos for evaluation outside production. **Always off in production** |
 | `PREVENTVITAL_EMBEDDING_BACKEND` / `_MODEL` | `sentence-transformers` / `all-MiniLM-L6-v2` (release image: `onnx`, the same model without PyTorch; tests: `hashing`) | Local embedding model |
 | `PREVENTVITAL_KNOWLEDGE_DEFAULT_MODE` | `topic` | Retrieval mode for `/knowledge/ask`: `topic`, `hybrid`, `lexical`, `semantic` |
@@ -383,7 +386,7 @@ MediBot detects spaCy automatically. Without it, MediBot uses NLTK's WordNet lem
    and start command `gunicorn "app:create_app()" --workers 1 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT`.)
 3. You get a URL like `https://medibot-xxxx.onrender.com`.
 
-Keep **one worker**: anonymous chat sessions live in server memory, so all requests must reach the same process.
+Several processes or instances may run since audit package 6: chats, limits and sessions are in the database. Reports need `PREVENTVITAL_LAB_FILE_STORE=database` for more than one instance (`docs/operations/DEPLOYMENT_RUNBOOK.md`).
 
 Render asks for a mail service (`PREVENTVITAL_SMTP_*`) and the public `https://` address. The server does not start without them, because nobody could register or recover an account.
 
@@ -440,9 +443,8 @@ medibot/
 │   ├── labs/                   lab reports: files, textract (PDF/OCR), parser, catalogue, normalize, service, api
 │   ├── knowledge/              RAG: documents, importers, embeddings, vectorstore, retrieval, safety, llm, answer, service, api, cli
 │   └── api/                    /api/v1 endpoints
-├── templates/labs.html, static/js/labs.js   minimal lab review page (/labs)
-├── templates/knowledge.html, static/js/knowledge.js   cited Q&A demo (/knowledge)
-├── templates/knowledge_admin.html, static/js/knowledge_admin.js   knowledge admin/clinician dashboard (/knowledge/admin)
+├── templates/spa.html, frontend/   every other page (React; built into static/app)
+├── docs/api/openapi.json           description of the API (tools/api_contract.py)
 ├── knowledge/                  PR 8/8B evidence register (manifests/), acquired corpus (corpus/), evaluation sets
 │                               (evaluation/), gap backlog (backlog/), clinical review packages (review/)
 ├── static/diagrams/            original heart diagrams (CC0, pending clinical review)
@@ -548,7 +550,7 @@ To add a condition, append an object to `conditions` with the same fields (`id`,
 ## Notes and limitations
 - **Voice input** uses the browser's Web Speech API. In Chrome this sends audio to Google's speech service, so it needs a connection. The button is disabled where the API is unavailable. Typed chat is always fully offline.
 - **Read-aloud** uses the browser's speech synthesis and prefers on-device voices (`localService`), so it works offline on most systems.
-- Sessions are held in server memory and reset when the server restarts, unless saving is enabled.
+- An unsaved chat ends six hours after the last use. While the database cannot be reached, a chat lives in the memory of one process and ends with it.
 - The account foundation adds authentication, rate limiting, HTTPS enforcement and security headers, but it has **not** had an independent security review, penetration test or DPDP legal review. Do not describe it as production-grade or DPDP-compliant until those are done. Known gaps are listed in `docs/security/THREAT_MODEL.md`.
 - Lab extraction has been measured **only on synthetic reports**. There is no evidence yet for its accuracy on real reports; it needs a representative, consented evaluation set. Users must check every value against the original before confirming.
 - PyMuPDF is licensed under **AGPL-3.0** (or a commercial licence from Artifex). Offering it as a network service has licence obligations; get a licensing decision before production use. [LEGAL]

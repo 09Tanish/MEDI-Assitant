@@ -26,6 +26,7 @@ import sys
 import tempfile
 import threading
 import time
+from datetime import datetime, timedelta, timezone
 from collections import Counter, defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -285,7 +286,7 @@ class Person:
                       {"token": mailed_token(self.mail, self.email), "password": PASSWORD})
         assert r is not None and r.ok, r and r.text[:300]
         for p in self.call("GET", "/api/v1/consents/purposes", "read").json()["purposes"]:
-            if p["purpose"] in ("health_data_storage", "lab_report_processing", "health_tracking", "personalized_ai",
+            if p["purpose"] in ("health_data_storage", "lab_report_processing", "health_tracking", "personalized_ai", "care_planning",
                                 "conversation_memory", "medical_history_storage"):
                 self.post("/api/v1/me/consents", "account",
                           {"purpose": p["purpose"], "notice_version": p["notice_version"], "granted": True})
@@ -300,10 +301,10 @@ class Person:
         """One step of a visit. The weights are assumptions, see docs/operations/CAPACITY.md [SPEC]."""
         x = random.random()   # nosec B311 - simulated behaviour
         if x < .20:
-            self.call("GET", random.choice(["/overview", "/reports", "/", "/vita"]), "page")   # nosec B311
+            self.call("GET", random.choice(["/overview", "/labs", "/", "/vita"]), "page")   # nosec B311
         elif x < .55:
             self.call("GET", random.choice(["/api/v1/labs/reports", "/api/v1/labs/observations", "/api/v1/auth/me",   # nosec B311
-                                            "/api/v1/health/vitals", "/api/v1/health/trends", "/api/v1/vital-score",
+                                            "/api/v1/health/vitals", "/api/v1/health/trends?kind=blood_pressure", "/api/v1/vital-score",
                                             "/api/v1/programs", "/api/v1/experience/care", "/api/conversations"]), "read")
         elif x < .80:
             r = self.call("POST", "/api/chat", "chat", json={"message": random.choice(QUESTIONS),   # nosec B311
@@ -312,8 +313,11 @@ class Person:
         elif x < .92:
             self.post("/api/v1/vita/messages", "vita", {"message": random.choice(QUESTIONS)})   # nosec B311
         else:
-            self.post("/api/v1/health/vitals", "write", {"kind": "blood_pressure", "values": {
-                "systolic": random.randint(105, 135), "diastolic": random.randint(65, 85)}})   # nosec B311
+            self.post("/api/v1/health/vitals", "write", {
+                "kind": "blood_pressure", "unit": "mmHg", "method": "automated_upper_arm",
+                "values": {"systolic": random.randint(105, 135), "diastolic": random.randint(65, 85)},   # nosec B311
+                "measured_at": (datetime.now(timezone.utc) - timedelta(seconds=random.randint(60, 10**6))).isoformat(),   # nosec
+                "context": {"position": "sitting", "arm": "left", "rested_minutes": 5, "setting": "home"}})
 
 
 class Load:
@@ -405,7 +409,7 @@ def say(what: str) -> None:
     print(time.strftime("%H:%M:%S"), what, file=sys.stderr, flush=True)
 
 
-def failures(url: str, tmp: Path) -> dict:
+def failures(url: str, tmp: Path, steps: str = "stop,loss,worker,database") -> dict:
     inst, ports = Installation(url, tmp, "production"), [5081, 5082]
     out: dict = {}
     bal = Balancer(ports)
@@ -425,48 +429,52 @@ def failures(url: str, tmp: Path) -> dict:
         time.sleep(12)                                  # two quiet rounds
         before = len(inst.receiver.got)
 
-        say("planned stop")
-        with Load(crowd, 6) as load:                    # 1. planned stop, as in every update
-            time.sleep(6)
-            t = time.monotonic()
-            took = inst.stop("web5081")
-            time.sleep(8)
-        out["planned_stop"] = {"instance_ended_after_s": took, "alert_after_s": inst.receiver.wait("unreachable", "firing", t),
-                               **load.result()}
-        t = time.monotonic()
-        inst.web(5081)
-        out["planned_stop"]["all_clear_after_s"] = inst.receiver.wait("unreachable", "resolved", t)
-
-        say("lost instance")
-        with Load(crowd, 6) as load:                    # 2. an instance is lost without warning
-            time.sleep(6)
-            t = time.monotonic()
-            inst.stop("web5082", signal.SIGKILL)
-            time.sleep(8)
-        out["lost_instance"] = {"alert_after_s": inst.receiver.wait("unreachable", "firing", t), **load.result()}
-        t = time.monotonic()
-        out["lost_instance"]["new_instance_ready_after_s"] = inst.web(5082)
-        out["lost_instance"]["all_clear_after_s"] = inst.receiver.wait("unreachable", "resolved", t)
-
-        say("lost worker")
-        inst.stop("worker", signal.SIGKILL)             # 3. the report worker is lost
         owner = crowd[0]
-        rid = owner.upload()
+        rid = None
         engine = create_engine(url.replace("postgresql:", "postgresql+psycopg:", 1))
-        with engine.begin() as c:                       # two minutes of waiting, without waiting
-            c.execute(text("UPDATE lab_extraction_jobs SET created_at = created_at - interval '2 minutes' WHERE status = 'queued'"))
-        t = time.monotonic()
-        out["lost_worker"] = {"alert_after_s_plus_120": inst.receiver.wait("worker_stopped", "firing", t, 90)}
-        inst.worker()
-        t, status = time.monotonic(), None
-        while time.monotonic() - t < 60 and status in (None, *WAITING):
-            status = owner.call("GET", f"/api/v1/labs/reports/{rid}", "read").json()["report"]["status"]
-            time.sleep(0.5)
-        out["lost_worker"] |= {"report_read_after_restart_s": round(time.monotonic() - t, 1), "report_status": status,
-                               "all_clear_after_s": inst.receiver.wait("worker_stopped", "resolved", t, 90)}
+        if "stop" in steps:
+            say("planned stop")
+            with Load(crowd, 6) as load:                    # 1. planned stop, as in every update
+                time.sleep(6)
+                t = time.monotonic()
+                took = inst.stop("web5081")
+                time.sleep(8)
+            out["planned_stop"] = {"instance_ended_after_s": took, "alert_after_s": inst.receiver.wait("unreachable", "firing", t),
+                                   **load.result()}
+            t = time.monotonic()
+            inst.web(5081)
+            out["planned_stop"]["all_clear_after_s"] = inst.receiver.wait("unreachable", "resolved", t)
+
+        if "loss" in steps:
+            say("lost instance")
+            with Load(crowd, 6) as load:                    # 2. an instance is lost without warning
+                time.sleep(6)
+                t = time.monotonic()
+                inst.stop("web5082", signal.SIGKILL)
+                time.sleep(8)
+            out["lost_instance"] = {"alert_after_s": inst.receiver.wait("unreachable", "firing", t), **load.result()}
+            t = time.monotonic()
+            out["lost_instance"]["new_instance_ready_after_s"] = inst.web(5082)
+            out["lost_instance"]["all_clear_after_s"] = inst.receiver.wait("unreachable", "resolved", t)
+
+        if "worker" in steps:
+            say("lost worker")
+            inst.stop("worker", signal.SIGKILL)             # 3. the report worker is lost
+            rid = owner.upload()
+            with engine.begin() as c:                       # two minutes of waiting, without waiting
+                c.execute(text("UPDATE lab_extraction_jobs SET created_at = created_at - interval '2 minutes' WHERE status = 'queued'"))
+            t = time.monotonic()
+            out["lost_worker"] = {"alert_after_s_plus_120": inst.receiver.wait("worker_stopped", "firing", t, 90)}
+            inst.worker()
+            t, status = time.monotonic(), None
+            while time.monotonic() - t < 60 and status in (None, *WAITING):
+                status = owner.call("GET", f"/api/v1/labs/reports/{rid}", "read").json()["report"]["status"]
+                time.sleep(0.5)
+            out["lost_worker"] |= {"report_read_after_restart_s": round(time.monotonic() - t, 1), "report_status": status,
+                                   "all_clear_after_s": inst.receiver.wait("worker_stopped", "resolved", t, 90)}
 
         data = subprocess.run(["psql", url, "-Atc", "SHOW data_directory"], capture_output=True, text=True).stdout.strip()  # nosec
-        if data and os.environ.get("PV_PG_CTL"):        # 4. the database is lost for a while
+        if "database" in steps and data and os.environ.get("PV_PG_CTL"):        # 4. the database is lost for a while
             ctl = [*os.environ["PV_PG_CTL"].split(), "-D", data]
             say("lost database")
             t = time.monotonic()
@@ -490,7 +498,7 @@ def failures(url: str, tmp: Path) -> dict:
         engine.dispose()
         found = [a for _t, a in inst.receiver.got]
         out["alerts"] = {"during_quiet_time": before, "codes": dict(Counter(f"{a['code']} {a['status']}" for a in found))}
-        private = [p.email for p in crowd] + ["example.test", rid]
+        private = [p.email for p in crowd] + ["example.test"] + ([rid] if rid else [])
         out["alerts"]["private_data_found"] = any(x in json.dumps(found) for x in private)
         inst.log.flush()
         log = (tmp / "servers.log").read_text(errors="replace")
@@ -623,6 +631,7 @@ def main() -> int:
     ap.add_argument("--out")
     ap.add_argument("--knowledge")
     ap.add_argument("--seconds", type=int, default=45, help="length of each load level")
+    ap.add_argument("--steps", default="stop,loss,worker,database", help="which failures to try")
     a = ap.parse_args()
     server = os.environ["PREVENTVITAL_TEST_POSTGRES_URL"]
     if urlsplit(server).hostname not in ("127.0.0.1", "localhost"):
@@ -641,7 +650,7 @@ def main() -> int:
         url, tmp = urlunsplit((p.scheme, p.netloc, "/" + name, p.query, "")), Path(tempfile.mkdtemp(prefix="pv-ops-"))
         print(part, "logs:", tmp, file=sys.stderr)
         try:
-            out[part] = failures(url, tmp) if part == "failures" else capacity(url, tmp, a.knowledge, a.seconds)
+            out[part] = failures(url, tmp, a.steps) if part == "failures" else capacity(url, tmp, a.knowledge, a.seconds)
         finally:
             admin.dispose()
             with admin.connect() as c:

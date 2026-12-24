@@ -108,7 +108,7 @@ export function SourceRegion({ reportId, o }: { reportId: string; o: ReviewObser
 }
 
 function fieldValue(o: ReviewObservation, f: VerifiableField): { read: string; current: string; corrected: boolean } {
-  const map: Record<string, [string, string | null]> = {
+  const map: Record<string, ["printed_name" | "value" | "unit" | "reference_range" | "", string | null]> = {
     test: ["printed_name", o.raw.printed_name], value: ["value", o.raw.value_text], unit: ["unit", o.raw.unit_text],
     reference_range: ["reference_range", o.raw.reference_range_text], row: ["", o.raw.source_text],
   }

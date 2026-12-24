@@ -12,8 +12,8 @@
 | Session and reset tokens | Secret | Browser cookie or email; DB stores SHA-256 only |
 | Consent records | Legal evidence | `consent_records` |
 | Audit trail | Integrity-critical | `audit_events` (append-only) |
-| Encryption keys, session signing key | Critical secrets | Environment variables (`PREVENTVITAL_DATA_KEYS`, `MEDIBOT_SECRET_KEY`) |
-| Anonymous chats | Personal data (may contain health info) | Server memory; SQLite only if the user opts in (unchanged behaviour) |
+| Encryption keys, session signing key | Critical secrets | Files or environment variables; data keys preferably wrapped in a key file (`docs/operations/KEY_MANAGEMENT.md`) |
+| Anonymous chats | Personal data (may contain health info) | Database, six hours, encrypted with a key derived from the session cookie; with the data keys and for longer only if the user opts in (audit package 6) |
 
 ## 2. Trust boundaries
 

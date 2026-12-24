@@ -7,11 +7,13 @@
 | | Anonymous chat (existing MediBot) | Account (new, opt-in) |
 |---|---|---|
 | Account needed | No | Yes (email + password) |
-| Health profile | Held in server memory for the browser session only; **never written to disk** | Stored **only with `health_data_storage` consent**, encrypted |
-| Chats | Memory only, unless "Save chats on this device" is switched on | Same as anonymous for now (chats are not yet linked to accounts) |
+| Health profile | Since audit package 6 in the database, kept for six hours after the last use, encrypted with a key that only the session cookie of the browser holds; not in backups **[LEGAL]** | Stored **only with `health_data_storage` consent**, encrypted |
+| Chats | The same six hours, unless "Save chats on this device" is switched on (365 days, encrypted with the data keys) | Same as anonymous for now (chats are not yet linked to accounts) |
 | Emergency detection and safety refusals | Always on | Always on (same chatbot) |
 
-Nothing about anonymous use changed in this phase.
+Until audit package 6 (2026-12-24) unsaved chats and the anonymous profile were in the memory of the server only and were lost at every restart. They are now stored for
+up to six hours, readable only with the cookie of the browser. A deletion removes them at once, and `privacy/ledger.py` keeps deleted saved chats deleted after a backup is restored. Whether
+this needs another notice is a legal question **[LEGAL]**.
 
 ## 2. Personal data inventory (account mode)
 

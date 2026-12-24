@@ -72,8 +72,8 @@ export function ErrorState({ error, what }: { error: unknown; what: string }) {
   )
 }
 
-interface Purpose { purpose: string; title: string; notice: string; notice_version: string; requires?: string[] }
-interface ConsentStatus { status: Record<string, { granted: boolean; current_notice_version: string }> }
+export interface Purpose { purpose: string; title: string; notice: string; notice_version: string; requires?: string[] }
+export interface ConsentStatus { status: Record<string, { granted: boolean; current_notice_version: string }> }
 
 export function useConsents() {
   return useQuery({ queryKey: ["consents"], queryFn: () => api<ConsentStatus>("GET", "/me/consents") })

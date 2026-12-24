@@ -9,8 +9,7 @@ export interface NavItem {
 }
 export interface NavGroup { key: string; label: string | null; items: NavItem[]; roles?: string[] }
 
-// Phase 12 information architecture (§10). Every page is part of this React application; the earlier Flask pages
-// remain available at /classic/<page> until their replacements have passed regression tests.
+// Phase 12 information architecture (§10). Every page is part of this React application.
 // Phase 22 added My Body, Heart Health, Care Plan and Staff Workspace. My Journey and My Doctor stay unbuilt and are not shown.
 export const GROUPS: NavGroup[] = [
   { key: "me", label: null, items: [

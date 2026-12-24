@@ -304,7 +304,7 @@
    "closure_evidence": [],
    "phase24_evidence": [
     ".github/workflows/scheduled-checks.yml",
-    "preventvital/core/security_monitor.py"
+    "preventvital/operations/security_monitor.py"
    ],
    "phase25_evidence": [
     "docs/architecture/PHASE25_FINAL_INTEGRATION.md"
@@ -376,13 +376,13 @@
     "Pre-exposure investigation recorded before any deployment"
    ],
    "verification_method": "pip-audit output; tests/foundation/test_phase10_hardening.py::test_chroma_server_mode_is_refused_in_production; security reviewer record.",
-   "residual_risk": "Unpatched library code remains in the process; orjson is reachable only through ChromaDB.",
+   "residual_risk": "Pillow opens uploaded pictures and has one advisory without a fix; the vulnerable function is not used.",
    "related_hazards": [
     "HAZ-048",
     "HAZ-012"
    ],
    "status": "in_progress",
-   "status_note": "Assigned in V3.1. Interim control in place: Chroma server mode refused in production, embedded client only. Not deployed, so no external exposure yet. Phase 21 (2026-12-18): no new advisories from added packages (opencv-python-headless, numpy; optional rapidocr/onnxruntime) by pip-audit; PyMuPDF AGPL-3.0 obligation restated in docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md [LEGAL]. Status unchanged. Phase 24 (2026-12-23): re-audited. ChromaDB and orjson still have no fixed release; Pillow CVE-2026-137940 is new and also unfixed. None is reachable by the developer's analysis. CI now fails on an unreviewed, fixed or expired advisory. Not closed: no independent security reviewer has accepted them.",
+   "status_note": "Assigned in V3.1. Interim control in place: Chroma server mode refused in production, embedded client only. Not deployed, so no external exposure yet. Phase 21 (2026-12-18): no new advisories from added packages (opencv-python-headless, numpy; optional rapidocr/onnxruntime) by pip-audit; PyMuPDF AGPL-3.0 obligation restated in docs/operations/OCR_DEPLOYMENT_REQUIREMENTS.md [LEGAL]. Status unchanged. Phase 24 (2026-12-23): re-audited. ChromaDB and orjson still have no fixed release; Pillow CVE-2026-137940 is new and also unfixed. None is reachable by the developer's analysis. CI now fails on an unreviewed, fixed or expired advisory. Not closed: no independent security reviewer has accepted them. Audit package 6 (2026-12-24): ChromaDB and orjson were removed, so their eight advisories no longer apply. Pillow CVE-2026-137940 remains without a fixed release. Not closed: no independent security reviewer has accepted it.",
    "closure_evidence": [],
    "phase24_evidence": [
     "docs/security/DEPENDENCY_ADVISORIES.md",
@@ -607,7 +607,7 @@
    "title": "Analyte-specific unit conversions unavailable",
    "original_finding": "Conversions that depend on the analyte (glucose, cholesterol, triglycerides, creatinine, HbA1c, vitamin D, B12) are refused by the Phase 20 engine; values in those units are excluded from scoring and trends.",
    "source_evidence": [
-    "preventvital/dataquality/units.py",
+    "preventvital/measures/units.py",
     "docs/data/UNIT_CONVERSION_REGISTRY.md",
     "docs/standards/LOINC_REVIEW_WORKSHEET.md"
    ],
@@ -643,8 +643,8 @@
    "status_note": "Recorded 2026-12-18 from the Phase 20 review findings; verified against the Phase 20 implementation at ab00afc. Phase 20B (2026-12-20/22): analyte conversion registry with cited molar masses (ChEBI via EBI OLS4, IUPAC atomic weights; formula masses recomputed independently) for glucose, cholesterol fractions and creatinine; triglyceride, 25-OH vitamin D and B12 recorded as conventions not performed; HbA1c IFCC-NGSP equation cited (PMID 14709644), not performed. Registry clinical_use not_approved: conversions only annotate, never merge or plot. Not closed: no reviewer has approved any factor. 2026-12-22 Phase 23: biochemist review package prepared for glucose, cholesterol and creatinine. Cholesterol matters most: it is the only unit barrier for the Globorisk laboratory model. No factor approved.",
    "closure_evidence": [],
    "phase20b_evidence": [
-    "preventvital/dataquality/analyte_conversions.json",
-    "preventvital/dataquality/analyte.py",
+    "preventvital/measures/analyte_conversions.json",
+    "preventvital/measures/analyte.py",
     "tests/dataquality/test_phase20b_analyte.py"
    ],
    "phase23_evidence": [
@@ -1025,7 +1025,7 @@
     "HAZ-061"
    ],
    "status": "remediated_pending_verification",
-   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B (2026-12-22): bounded queued worker implemented; uploads return 202 without reading the document (p95 about 13 ms in tests). Load test at release volumes still outstanding. Phase 24 (2026-12-23): load test on one machine: 76 of 76 synthetic reports read; upload to result p95 8.0 s (1 worker, 8 people) and 6.3 s (3 workers, 12 people); limits, cancellation, retry and kill -9 recovery work. The production blueprint had no worker and now has one. Not closed: no target concurrency is agreed and nothing was measured on release infrastructure. Phase 25 (2026-12-23): 8 people uploading and browsing on the release image: result ready within 2.1 s (95th percentile), reads 117 ms. No target concurrency is agreed, so it is not closed.",
+   "status_note": "Recorded 2026-12-18 during Phase 21 from measured synthetic benchmark results. Phase 21B (2026-12-22): bounded queued worker implemented; uploads return 202 without reading the document (p95 about 13 ms in tests). Load test at release volumes still outstanding. Phase 24 (2026-12-23): load test on one machine: 76 of 76 synthetic reports read; upload to result p95 8.0 s (1 worker, 8 people) and 6.3 s (3 workers, 12 people); limits, cancellation, retry and kill -9 recovery work. The production blueprint had no worker and now has one. Not closed: no target concurrency is agreed and nothing was measured on release infrastructure. Phase 25 (2026-12-23): 8 people uploading and browsing on the release image: result ready within 2.1 s (95th percentile), reads 117 ms. No target concurrency is agreed, so it is not closed. Audit package 6 (2026-12-24): 24 synthetic people at 20 requests per second on one 4-CPU machine: 95% of answers within 0.24 s, no error. Still no agreed number of users and no real host.",
    "closure_evidence": [
     {
      "path": "preventvital/labs/jobs.py",

@@ -39,6 +39,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ..core.db import utcnow
+from ..core.errors import ApiError
 from .documents import LoadedDocument, chunk_id, chunk_sections
 from .embeddings import Embedder, EmbeddingUnavailable, build_embedder
 from .models import KnowledgeChunk, KnowledgeDocument
@@ -55,6 +56,9 @@ class KnowledgeError(Exception):
     def __init__(self, code: str, message: str, status: int = 400) -> None:
         super().__init__(message)
         self.code, self.message, self.status = code, message, status
+
+
+WAIT_FOR_INDEX = 3.0     # seconds
 
 
 def collection_for(doc: KnowledgeDocument) -> str | None:
@@ -85,6 +89,7 @@ class KnowledgeService:
         self.cfg = cfg
         self._sessions = session_factory
         self._lock = threading.RLock()
+        self._building = threading.RLock()
         self._embedder: Embedder | None = None
         self._store: DatabaseVectorStore | None = None
         self._store_error: str | None = None
@@ -417,7 +422,15 @@ class KnowledgeService:
     def retriever(self, s: Session, collection: str) -> HybridRetriever:
         review_status = "approved" if collection == "approved" else "pending_review"
         sig = self._signature(s, review_status)
-        with self._lock:
+        cached = self._retrievers.get(collection)
+        if cached and cached[0] == sig:
+            return cached[1]
+        # One request makes the new index. The others do not wait for it with every thread of the server: an emergency
+        # message must always find a free one (audit package 6).
+        if not self._building.acquire(timeout=WAIT_FOR_INDEX):
+            raise ApiError(503, "knowledge_loading", "The knowledge search is being prepared. Please try again in a minute.",
+                           headers={"Retry-After": "30"})
+        try:
             cached = self._retrievers.get(collection)
             if cached and cached[0] == sig:
                 return cached[1]
@@ -428,7 +441,7 @@ class KnowledgeService:
                 store = _UnavailableStore(self._store_error)
             r = HybridRetriever(
                 records=records,
-                lexical=LexicalIndex(records),
+                lexical=LexicalIndex(records, self.cfg.get("KNOWLEDGE_DIR")),
                 embedder=self.embedder,
                 store=store,
                 collection=collection,
@@ -436,6 +449,16 @@ class KnowledgeService:
             )
             self._retrievers[collection] = (sig, r)
             return r
+        finally:
+            self._building.release()
+
+    def warm(self) -> None:
+        """Load what the first question would load. Called before a new process takes visitors (deploy/gunicorn.conf.py)."""
+        if not self.enabled:
+            return
+        with self._sessions() as s:
+            for collection in self.collections():
+                self.retriever(s, collection).search("health")
 
     def collections(self, allow_unreviewed: bool | None = None) -> list[str]:
         """Approved sources first; unreviewed ones only where development allows them, never in production."""

@@ -31,7 +31,7 @@ def test_spa_pages_are_served_with_the_unchanged_csp(api, path, page):
     # no inline scripts, inline event handlers or inline style attributes
     assert not re.search(r"<script(?![^>]*\bsrc=)[^>]*>", html)
     assert not re.search(r"\son[a-z]+=", html) and "style=" not in html
-    assert api.get("/classic/labs").headers["Content-Security-Policy"] == CSP  # other pages unchanged
+    assert api.get("/").headers["Content-Security-Policy"] == CSP  # the original MediBot page is unchanged
 
 
 def test_spa_bundle_is_built_and_linked(api):
@@ -57,23 +57,23 @@ def test_existing_pages_still_work(api, path):
     assert api.get(path).status_code == 200
 
 
-# Phase 12: the earlier server-rendered pages stay available, unchanged, while the React replacements are adopted.
-CLASSIC = {"labs": "labs.js", "knowledge": "knowledge.js", "knowledge/admin": "knowledge_admin.js",
-           "vital-score": "vital_score.js", "risks": "risk_insights.js", "programs": "programs.js",
-           "health-profile": "health_profile.js", "validation": "validation.js", "review": "review.js"}
+# Audit package 6: the earlier second version of nine pages is gone; its addresses lead to the same page of the interface.
+EARLIER = ["labs", "knowledge", "knowledge/admin", "vital-score", "risks", "programs", "health-profile", "validation", "review"]
 
 
-@pytest.mark.parametrize("name,script", sorted(CLASSIC.items()))
-def test_classic_pages_are_kept(api, name, script):
+@pytest.mark.parametrize("name", EARLIER)
+def test_earlier_addresses_lead_to_the_page(api, name):
     r = api.get(f"/classic/{name}")
-    assert r.status_code == 200 and script in r.get_data(as_text=True)
-    assert r.headers["Content-Security-Policy"] == CSP
+    assert r.status_code == 301 and r.headers["Location"] == f"/{name}"
+    page = api.get(f"/{name}").get_data(as_text=True)
+    assert 'id="root"' in page and "112" in page and "/classic" not in page
 
 
-@pytest.mark.parametrize("path", ["/labs", "/knowledge", "/vital-score", "/health-profile", "/review"])
-def test_spa_pages_link_to_the_classic_page_without_javascript(api, path):
-    html = api.get(path).get_data(as_text=True)
-    assert f'href="/classic{path}"' in html and "112" in html
+def test_no_page_has_a_second_implementation():
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    assert sorted(p.name for p in (root / "templates").glob("*.html")) == ["index.html", "spa.html"]
+    assert sorted(p.name for p in (root / "static" / "js").glob("*.js")) == ["chat.js"]     # the original MediBot page
 
 
 def test_spa_pages_expose_no_personal_data_before_sign_in(api):

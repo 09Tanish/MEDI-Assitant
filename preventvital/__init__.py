@@ -47,28 +47,18 @@ def _data_keys(cfg: dict) -> list[str]:
 
 
 def _register_pages(app: Flask) -> None:
-    from flask import render_template
+    from flask import redirect, render_template
 
     def _photos() -> bool:
         return bool(app.extensions["preventvital"].cfg.get("LAB_PHOTO_UPLOADS"))
 
-    # Phase 12: every page is now part of the React interface (below). The earlier server-rendered pages stay
-    # available, unchanged, at /classic/<page> until their replacements have passed regression tests; each is a
-    # static shell whose vanilla script loads data through the same authenticated API.
-    classic = {
-        "labs": lambda: render_template("labs.html", photo_uploads=_photos()),
-        "knowledge": lambda: render_template("knowledge.html"),
-        "knowledge/admin": lambda: render_template("knowledge_admin.html"),
-        "vital-score": lambda: render_template("vital_score.html"),
-        "risks": lambda: render_template("risks.html"),
-        "programs": lambda: render_template("programs.html"),
-        "health-profile": lambda: render_template("health_profile.html"),
-        "validation": lambda: render_template("validation.html"),
-        "review": lambda: render_template("review.html"),
-    }
-    for path, view in classic.items():
-        app.add_url_rule(f"/classic/{path}", "classic_" + path.replace("/", "_").replace("-", "_"), view,
-                         methods=["GET"])
+    # Until audit package 6 (AUD-01-005) nine pages existed a second time, server-rendered, at /classic/<page>. Every
+    # function of theirs is in the React pages; old links and bookmarks lead there.
+    earlier = ("labs", "knowledge", "knowledge/admin", "vital-score", "risks", "programs", "health-profile", "validation",
+               "review")
+    for name in earlier:
+        app.add_url_rule(f"/classic/{name}", "classic_" + name.replace("/", "_").replace("-", "_"),
+                         lambda name=name: redirect(f"/{name}", 301), methods=["GET"])
 
     # Phase 10/12: the React interface (frontend/, built into static/app). Same origin; every data call goes through
     # the authenticated API with the existing session cookie and CSRF header. The bundle is loaded as external
@@ -91,7 +81,6 @@ def _register_pages(app: Flask) -> None:
         "/account/reset-password": ("reset-password", "New Password"),
         "/account/confirm": ("confirm-account", "Finish Account"),
     }
-    classic_of = {f"/{k}": f"/classic/{k}" for k in classic}
 
     def _spa(path: str, page: str, title: str):
         policy = app.extensions["preventvital"].cfg["ILLUSTRATION_POLICY"]
@@ -103,7 +92,7 @@ def _register_pages(app: Flask) -> None:
         nonce = secrets.token_urlsafe(18)
         resp = make_response(render_template("spa.html", page=page, title=title, assets=spa_assets(app),
                                              favicon=brand_favicon(app), style_nonce=nonce,
-                                             photo_uploads=_photos(), classic=classic_of.get(path),
+                                             photo_uploads=_photos(),
                                              illustration_policy=policy, ui_languages=_ui_languages()))
         # The only CSP difference from every other page: a per-response nonce for the scroll-lock <style> element
         # that the interface's dialogs and menus insert. Scripts stay 'self' only; no 'unsafe-inline' anywhere.

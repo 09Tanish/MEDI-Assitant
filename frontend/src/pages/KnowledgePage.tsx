@@ -22,22 +22,22 @@ import { cn } from "@/lib/utils"
 
 interface KCitation { n: number; chunk_id: string; title: string; organization?: string | null; publication_date?: string | null
   section?: string | null; page?: number | null; geography?: string[]; population?: string[]; review_status: string }
-interface KAnswer { status: string; answer?: { sentences: { text: string; citations: number[] }[] }; citations?: KCitation[]
+export interface KAnswer { status: string; answer?: { sentences: { text: string; citations: number[] }[] } | null; citations?: KCitation[]
   emergency_banner?: string | null; response?: MediBotResponse; topic_notices?: string[]; evidence_notes?: string[]
   premise_notice?: string | null; limitations?: string[]; abstention?: Abstention | null
   correction?: { title: string; sentences: { text: string; citations: number[] }[] }
   related_sources?: RelatedSource[]; related_sources_note?: string | null
   unreviewed?: boolean; notice?: string | null; disclaimer?: string; retrieval?: { mode?: string; embedding_model?: string
     semantic_available?: boolean }; generation?: { mode?: string } }
-interface Chunk { source: { title: string; organization?: string; publication_date?: string | null; guideline_version?: string | null
-  version: number; review_status: string; source_url?: string | null; license: string; cited_sources?: { title: string; url?: string | null }[] }
+export interface Chunk { source: { title: string; organization?: string; publication_date?: string | null; guideline_version?: string | null
+  version: number; review_status: string; source_url?: string | null; license: string; cited_sources?: { title: string; url?: string | null }[] | null }
   chunk: { text: string; section?: string | null; page?: number | null } }
-interface Topics { categories: { category: string; conditions: { condition_id: string; name: string; sources: number }[] }[] }
-interface Topic { name: string; applicability_note?: string | null; counts?: Record<string, number>; missing_note?: string
+export interface Topics { categories: { category: string; conditions: { condition_id: string; name: string; sources: number }[] }[] }
+export interface Topic { name: string; applicability_note?: string | null; counts?: Record<string, number>; missing_note?: string
   dimensions?: Record<string, { status: string }>; sources?: { title: string; source_url?: string | null; organization?: string
     publication_date?: string | null; retrieval_date?: string | null; geography?: string[]; population?: string[]
     review_status: string; limitations?: string[] }[] }
-interface Health { ready: boolean; documents?: { approved?: number; pending_review?: number }; unreviewed_allowed?: boolean
+export interface Health { ready: boolean; documents?: { approved?: number; pending_review?: number }; unreviewed_allowed?: boolean
   semantic_model?: boolean }
 
 const safeUrl = (u?: string | null) => (u && /^https?:\/\//i.test(u) ? u : null)
@@ -226,8 +226,6 @@ export function KnowledgePage({ user }: { user: User | null }) {
         <div aria-live="polite">{ask.isError ? <ErrorState error={ask.error} what="The answer" /> : ask.data && <Result d={ask.data} />}</div>
         <section aria-labelledby="topics-title" className="flex flex-col gap-3">
           <h2 id="topics-title" className="text-lg font-semibold">Browse topics</h2><Topics /></section>
-        <p className="text-xs text-muted-foreground">Prefer the previous layout? <a className="underline" href="/classic/knowledge">
-          Classic knowledge page</a></p>
       </Page>
     </AppShell>
   )

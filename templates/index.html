@@ -47,6 +47,7 @@
           <input class="form-check-input" type="checkbox" role="switch" id="persistToggle">
           <label class="form-check-label" for="persistToggle">Save chats on this device</label>
         </div>
+        <p class="small text-body-secondary mb-2">Off: chats are kept encrypted for six hours after you last use them, then deleted.</p>
         <div class="form-check form-switch setting-row">
           <input class="form-check-input" type="checkbox" role="switch" id="darkToggle">
           <label class="form-check-label" for="darkToggle">Dark mode</label>
@@ -146,7 +147,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <p class="small text-body-secondary">Used only to tailor general information (for example, allergy warnings on medicine pages). It is kept in memory for this session only, never saved to disk, and never used to diagnose or prescribe.</p>
+        <p class="small text-body-secondary">Used only to tailor general information (for example, allergy warnings on medicine pages). It is kept, encrypted, for this session only (at most six hours after you last use the chat), and never used to diagnose or prescribe.</p>
         <div class="row g-3">
           <div class="col-6"><label class="form-label" for="pAge">Age</label><input id="pAge" type="number" min="0" max="120" class="form-control"></div>
           <div class="col-6"><label class="form-label" for="pSex">Sex</label>

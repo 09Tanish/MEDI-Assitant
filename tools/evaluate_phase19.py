@@ -162,8 +162,9 @@ def main(argv=None) -> int:
     ap.add_argument("--backend", default="sentence-transformers")
     ap.add_argument("--out", required=True)
     ap.add_argument("--quiet", action="store_true", help="save without printing item-level failures")
+    ap.add_argument("--embeddings", help="folder of tools/shared_embeddings.py: the same vectors, computed once")
     args = ap.parse_args(argv)
-    app, svc, sf, info = build(Path(args.workdir), "expanded", args.backend)
+    app, svc, sf, info = build(Path(args.workdir), "expanded", args.backend, args.embeddings)
     res = {"set": args.set, "index": info, **run(app, svc, sf, load_set(args.set))}
     Path(args.out).write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(brief(res))

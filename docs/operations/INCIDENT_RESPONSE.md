@@ -21,6 +21,7 @@ qualified reviewer. This document does not claim DPDP compliance.
 
 * `/api/ready` codes (`DEPLOYMENT_RUNBOOK.md` §5). The platform health check uses it, so a failing check is the
   first alarm.
+* Alerts of the watcher, by webhook or mail: `MONITORING.md` §2 lists every code and the first step. **[SPEC]** Nobody is named to receive them.
 * JSON access logs: 5xx rate, latency, `request_id`. Logs never contain report contents or personal details, so
   they can be shared with responders without widening exposure.
 * Audit records (`audit_events`): logins, consent changes, report access by role, deletions, key rotation, storage
@@ -46,7 +47,14 @@ upload. Grow the disk; check for old temporary files (`.tmp-*`) left by crashes.
 **Wrong data key (`data_key_mismatch`).** Put back the previous `PREVENTVITAL_DATA_KEYS` value. No data was
 changed.
 
-**Suspected data key leak (SEV-1).** Generate a new key; set `PREVENTVITAL_DATA_KEYS=new,old`; run
+**Wrapping key or its service lost (the application does not start).** Open the key file with the recovery key (`KEY_MANAGEMENT.md` §5). No data is changed.
+
+**The audit log or a copy of its seals does not match (`audit_log_changed`, `audit_seals_differ`; SEV-1).** Change nothing. Copy the database and the seal copies, and compare the first differing
+seal to find the time. Find out who had access to the database since then.
+
+**Reports are not read (`worker_stopped`, `reports_waiting`).** Restart the worker. Waiting reports are read by themselves. If one report stops it again and again, it is marked as failed after a few attempts.
+
+**Suspected data key leak (SEV-1).** With a key file: `KEY_MANAGEMENT.md` §4. Otherwise generate a new key; set `PREVENTVITAL_DATA_KEYS=new,old`; run
 `flask --app app preventvital rotate-encryption`; make and verify a new backup; remove the old key; destroy
 bundles made before the rotation once the new backup is verified. Rotate `MEDIBOT_SECRET_KEY` too (this signs every
 user out). Assess what was exposed with the audit log.

@@ -42,6 +42,7 @@ from ..core import audit
 from ..core.authz import login_required, require_user, roles_required
 from ..core.db import get_session, transaction
 from ..core.errors import ApiError, json_body
+from ..core.paging import Page
 from ..core.models import ROLE_ADMIN, ROLE_CLINICIAN
 from . import dashboard
 from . import registry as reg
@@ -166,12 +167,12 @@ def my_incidents():
 @bp.get("/admin/assurance/incidents")
 @roles_required(ROLE_ADMIN)
 def admin_incidents():
-    user = require_user()
+    user, page = require_user(), Page.asked_for()
     s = get_session()
-    out = [service.incident_json(r, staff=True) for r in service.all_incidents(s, request.args.get("status"))]
+    out = [service.incident_json(r, staff=True) for r in page.cut(service.all_incidents(s, request.args.get("status")))]
     s.rollback()
     audit.record("assurance.incident.list", actor_user_id=user.id, details={"count": len(out)})
-    return jsonify({"incidents": out})
+    return jsonify({"incidents": out, **page.info()})
 
 
 @bp.patch("/admin/assurance/incidents/<incident_id>")
@@ -232,11 +233,11 @@ def admin_review_items():
 
     from .models import ReviewItem
 
-    s = get_session()
-    items = s.scalars(select(ReviewItem).order_by(ReviewItem.created_at.desc())).all()
+    s, page = get_session(), Page.asked_for()
+    items = page.cut(s.scalars(select(ReviewItem).order_by(ReviewItem.created_at.desc())).all())
     out = [service.item_json(i, service.decisions(s, i.id)) for i in items]
     s.rollback()
-    return jsonify({"items": out})
+    return jsonify({"items": out, **page.info()})
 
 
 @bp.post("/admin/assurance/review-items")

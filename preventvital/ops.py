@@ -18,7 +18,7 @@ import time
 from functools import lru_cache
 
 from flask import Flask, g, jsonify, request
-from sqlalchemy import func, select, text
+from sqlalchemy import func, inspect, select, text
 from sqlalchemy.exc import SQLAlchemyError
 
 from .version import RELEASE, VERSION, commit
@@ -36,11 +36,11 @@ def head_revision() -> str:
 
 
 def _database_check(ext) -> dict:
-    from alembic.runtime.migration import MigrationContext
     try:
         with ext.db.engine.connect() as conn:
             conn.execute(text("SELECT 1"))
-            rev = MigrationContext.configure(conn).get_current_revision()
+            rev = conn.execute(text("SELECT version_num FROM alembic_version")).scalar() if inspect(conn).has_table(
+                "alembic_version") else None
     except SQLAlchemyError:
         return {"status": "error", "code": "database_unreachable"}
     expected = head_revision()

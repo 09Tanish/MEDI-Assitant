@@ -30,6 +30,7 @@ from ..core import audit
 from ..core.authz import current_user, require_user, roles_required
 from ..core.db import get_session, transaction
 from ..core.errors import ApiError, json_body
+from ..core.paging import Page
 from ..core.models import ROLE_ADMIN, ROLE_CLINICIAN
 from . import answer, unanswered
 from .documents import DocumentError, load_document
@@ -264,13 +265,14 @@ def admin_list_documents():
     status = request.args.get("review_status")
     if status and status not in ("approved", "pending_review", "rejected"):
         raise ApiError(400, "invalid_field", "Unknown review status.", fields=["review_status"])
-    docs = get_service().documents(
+    page = Page.asked_for()
+    docs = page.cut(get_service().documents(
         get_session(), review_status=status, include_inactive=request.args.get("include_inactive") == "1"
-    )
+    ))
     out = [source_json(d, admin=True) for d in docs]
     get_session().rollback()
     audit.record("knowledge.documents.list", actor_user_id=user.id, details={"count": len(out)})
-    return jsonify({"documents": out, "count": len(out)})
+    return jsonify({"documents": out, "count": len(out), **page.info()})
 
 
 @bp.get("/admin/knowledge/health")

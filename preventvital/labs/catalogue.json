@@ -4,7 +4,7 @@
     "status": "PENDING_REVIEW",
     "loinc": "LOINC codes were entered from the author's knowledge of the LOINC table and have NOT yet been checked against an official LOINC release. A terminology reviewer must verify each code (https://loinc.org) and record the release version before production use.",
     "names": "Names are matched by exact alias, by OCR variant, by a complete cover of the printed words (word_groups and the per-test words/also lists below), and last by close spelling. The word lists are engineering work and need review by a laboratory professional.",
-    "conversions": "No factor is stored in this file (audit package 3, AUD-04-006). 'molar_mass' and 'equation' are read from preventvital/dataquality/analyte_conversions.json and 'unit_registry' from preventvital/dataquality/unit_registry.json, the only places a number is kept. A clinical biochemist must verify them before converted values are shown to users or used by any engine.",
+    "conversions": "No factor is stored in this file (audit package 3, AUD-04-006). 'molar_mass' and 'equation' are read from preventvital/measures/analyte_conversions.json and 'unit_registry' from preventvital/measures/unit_registry.json, the only places a number is kept. A clinical biochemist must verify them before converted values are shown to users or used by any engine.",
     "thresholds": "This catalogue contains NO reference ranges, clinical bands or critical values. Interpretation is out of scope until clinically approved rules exist."
   },
   "units": {

@@ -14,7 +14,7 @@ Anything else stays UNMAPPED: it is kept for review but can never be scored.
 Bare "Glucose" is deliberately not an alias (fasting vs random is unknown).
 
 Conversion factors are not stored here or in catalogue.json: they are computed when the catalogue is loaded, from the
-molar masses and the HbA1c equation in dataquality/analyte_conversions.json and from dataquality/unit_registry.json
+molar masses and the HbA1c equation in measures/analyte_conversions.json and from measures/unit_registry.json
 (audit package 3, AUD-04-006: every factor is stored once).
 """
 from __future__ import annotations

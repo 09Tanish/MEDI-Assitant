@@ -23,7 +23,7 @@ export interface Change { component: string; from: string; to: string; differenc
   from_date: string | null; to_date: string | null }
 export type Block =
   | { type: "notice"; tone: "info" | "warning"; text: string }
-  | { type: "answer"; title: string | null; question: string; status: string; sentences: Sentence[]
+  | { type: "answer"; title?: string | null; question: string; status: string; sentences: Sentence[]
       evidence_notes: string[]; topic_notices: unknown[]; notice: string | null; response: MediBotResponse | null
       query_class?: string | null; limitations?: string[]; premise_notice?: string | null; abstention?: Abstention | null }
   | { type: "personal_values"; title: string; group: string; items: PersonalItem[]; link: string }
@@ -50,7 +50,8 @@ export interface AssistantInfo { mode: string; reason: string; provider?: string
 export interface VitaTool { name: string; title: string; description: string; personal: boolean; group: string
   authorized: boolean; reason: string | null; capability: string }
 
-export interface MediBotBlock { kind: string; title?: string; text?: string; items?: string[]; ordered?: boolean
+/** Items are texts; the kinds "sources" and "conditions" have objects, which the shared pages do not show. */
+export interface MediBotBlock { kind: string; title?: string; text?: string; items?: (string | object)[]; ordered?: boolean
   level?: string }
 export interface MediBotResponse { type?: string; title?: string; blocks?: MediBotBlock[] }
 

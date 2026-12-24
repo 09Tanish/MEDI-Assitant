@@ -21,10 +21,12 @@ from __future__ import annotations
 import re
 import time
 from dataclasses import dataclass, field
+from typing import Any
 
 import numpy as np
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, TfidfVectorizer
 
+from . import lexical_cache, spelling
 from .passages import Library
 from .spelling import canonical
 
@@ -116,22 +118,37 @@ class ChunkRecord:
 
 
 class LexicalIndex:
-    def __init__(self, records: list[ChunkRecord]) -> None:
+    def __init__(self, records: list[ChunkRecord], folder: str | None = None) -> None:
+        """`folder`: where a finished index is kept (lexical_cache). It gives the same scores as a new one."""
         self.records = records
         self._word = self._char = None
-        if records:
-            texts = [r.index_text for r in records]
-            self._word = TfidfVectorizer(
-                ngram_range=(1, 2), sublinear_tf=True, token_pattern=TOKEN_PATTERN, stop_words="english",
-                preprocessor=canonical,
-            )
-            self._char = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True, preprocessor=canonical)
+        if not records:
+            return
+        texts = [r.index_text for r in records]
+        word: dict[str, Any] = {"ngram_range": (1, 2), "sublinear_tf": True, "token_pattern": TOKEN_PATTERN,
+                                "stop_words": "english", "preprocessor": canonical}
+        char: dict[str, Any] = {"analyzer": "char_wb", "ngram_range": (3, 5), "sublinear_tf": True, "preprocessor": canonical}
+        name = lexical_cache.key([TOKEN_PATTERN, repr(word["ngram_range"]), repr(char["ngram_range"]),
+                                  *sorted(_QUESTION_WORDS), *texts], LexicalIndex, spelling, content_terms, _stem) if folder else ""
+        kept = lexical_cache.load(folder, name) if folder else None
+        if kept:
+            self._word = TfidfVectorizer(**word, vocabulary={t: i for i, t in enumerate(kept["word_terms"])})
+            self._char = TfidfVectorizer(**char, vocabulary={t: i for i, t in enumerate(kept["char_terms"])})
+            self._word.idf_, self._char.idf_ = kept["word_idf"], kept["char_idf"]
+            self._wm, self._cm = kept["word"], kept["char"]
+            self._stems = [set(x.split()) for x in kept["stems"]]
+        else:
+            self._word, self._char = TfidfVectorizer(**word), TfidfVectorizer(**char)
             self._wm = self._word.fit_transform(texts).tocsr()
             self._cm = self._char.fit_transform(texts).tocsr()
-            vocab = self._word.vocabulary_
-            self._idf = {term: float(self._word.idf_[i]) for term, i in vocab.items() if " " not in term}
-            self._max_idf = float(self._word.idf_.max())
             self._stems = [{_stem(t) for t in content_terms(x)} for x in texts]
+            if folder:
+                lexical_cache.save(folder, name, word=self._wm, char=self._cm, word_idf=self._word.idf_, char_idf=self._char.idf_,
+                                   word_terms=self._word.get_feature_names_out().tolist(),
+                                   char_terms=self._char.get_feature_names_out().tolist(),
+                                   stems=[" ".join(sorted(x)) for x in self._stems])
+        self._idf = {term: float(self._word.idf_[i]) for term, i in self._word.vocabulary_.items() if " " not in term}
+        self._max_idf = float(self._word.idf_.max())
 
     def coverage(self, query: str, index: int) -> float:
         """IDF-weighted share of the question's content terms found in a chunk (prefix-stemmed).

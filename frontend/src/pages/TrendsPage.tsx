@@ -127,7 +127,7 @@ function VitalTrends() {
           <caption className="sr-only">Summary of recorded readings</caption>
           <thead className="bg-muted/60 text-left text-xs text-muted-foreground"><tr>{["", "Readings", "First", "Latest", "Lowest–highest", "Mean", "Latest − first"].map((h) =>
             <th key={h} scope="col" className="px-3 py-2 font-semibold">{h}</th>)}</tr></thead>
-          <tbody>{keys.map((k) => { const s = d.series[k].summary as unknown as Record<string, unknown>
+          <tbody>{keys.filter((k) => d.series[k].summary).map((k) => { const s = d.series[k].summary as unknown as Record<string, unknown>
             const v = (x: unknown) => (x && typeof x === "object" ? (x as { value: string }).value : (x as string)) ?? "—"
             return <tr key={k} className="border-t"><th scope="row" className="px-3 py-2 text-left">{d.series[k].label} ({d.series[k].unit})</th>
               <td className="px-3 py-2">{String(s.count)}</td><td className="px-3 py-2">{v(s.first)}</td><td className="px-3 py-2">{v(s.latest)}</td>
@@ -135,7 +135,7 @@ function VitalTrends() {
               <td className="px-3 py-2">{v(s.difference_latest_minus_first) ?? "—"}</td></tr> })}</tbody>
         </table></div>
       )}
-      {d && <p className="text-xs text-muted-foreground">{d.note} {(Object.values(d.series)[0]?.summary.difference_note) ?? ""}</p>}
+      {d && <p className="text-xs text-muted-foreground">{d.note} {(Object.values(d.series)[0]?.summary?.difference_note) ?? ""}</p>}
     </Panel>
   )
 }

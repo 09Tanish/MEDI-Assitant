@@ -1,7 +1,7 @@
 // Risk Insights (Phase 12 redesign of the PR 6 page). Shows each approved rule's server-side evaluation. There is no
 // green state: a rule that did not match is "conditions not met", explicitly not an all-clear (Phase 12, §20).
 import { useQuery } from "@tanstack/react-query"
-import { CircleHelp, Flag, HeartPulse, MinusCircle, Slash } from "lucide-react"
+import { CircleHelp, Flag, MinusCircle, Slash } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
 import {
   Bullets, CriticalNotices, DemoBanner, MissingList, References, ReviewLine, SubLabel, SupportingTable, Unavailable,
@@ -21,7 +21,7 @@ interface Rule { rule_id: string; version: number; state: string; title?: string
   missing_information?: MissingInfo[]; follow_up_guidance?: string[]; clinical_references?: Reference[]
   limitations?: string[]; mode?: string; approver_name?: string | null; approval_date?: string | null }
 interface Category { category: string; label: string; message: string | null; rules: Rule[]; catalogue_gaps?: string[] }
-interface Risks { status: string; message?: string; note?: string; demonstration?: boolean; demonstration_label?: string
+export interface Risks { status: string; message?: string; note?: string; demonstration?: boolean; demonstration_label?: string | null
   critical_notices?: CriticalNotice[]; critical_notice_text?: string | null; evaluated_at?: string; engine_version?: string
   categories: Category[] }
 
@@ -104,8 +104,6 @@ export function RisksPage({ user }: { user: User }) {
           mean you have no health risk." />
         <ConsentGate need={["health_data_storage", "lab_report_processing"]} what="risk insights"><RiskView />
           <InputReadiness op="health_risk" tool="Risk Insights" /></ConsentGate>
-        <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><HeartPulse className="size-3.5" aria-hidden="true" />
-          Prefer the previous layout? <a className="underline" href="/classic/risks">Classic risk insights page</a></p>
       </Page>
     </AppShell>
   )

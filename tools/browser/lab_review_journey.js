@@ -88,17 +88,7 @@ async function apiSend(p, method, path, data) {
   check("the typed result is in the list and marked", await p.getByRole("list", { name: "Results read from the report" })
     .locator("li", { hasText: "Potassium" }).getByText("Typed by you").count() === 1);
 
-  // ------------------------------------------------------------ the classic page shows the same open lines
-  const classic = await ctx.newPage();
-  classic.on("pageerror", (e) => errors.push(String(e).slice(0, 160)));
-  await go(classic, "/classic/labs");
-  await classic.locator("#reportList button").first().click(); await settle(classic);
-  const openNow = (await apiGet(p, `/labs/reports/${id}`)).report.unread_lines.open;
-  check("classic page: the open lines are listed", openNow > 0 && await classic.locator("#unreadBox").isVisible()
-    && (await classic.locator("#unreadList").getByRole("button", { name: /Not a result/ }).count()) === openNow, openNow);
-  await classic.locator("#unreadList").getByRole("button", { name: /Not a result/ }).first().click(); await settle(classic);
-  check("classic page: a line can be settled there", (await apiGet(p, `/labs/reports/${id}`)).report.unread_lines.open === openNow - 1);
-  await classic.close(); await p.reload({ waitUntil: "load" }); await settle(p);
+  await p.reload({ waitUntil: "load" }); await settle(p);
   await p.locator("button", { hasText: "Needs your review" }).first().click().catch(() => {}); await settle(p);
 
   for (let i = 0; i < 40; i++) {

@@ -2,7 +2,6 @@
 // the engineering-versus-clinical distinction stated up front. Signed-in users can report a safety concern.
 import * as React from "react"
 import { useMutation, useQuery } from "@tanstack/react-query"
-import { ShieldCheck } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
 import { ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
 import { ClaimsTable, DataTable, EmergencyTable, LabTable, StatusLevelsTable, human, type Dashboard } from "@/components/evidence"
@@ -77,8 +76,6 @@ export function ValidationPage({ user }: { user: User | null }) {
           <Panel>{user ? <IncidentForm /> : <p className="text-sm">Sign in to report a concern. <a className="font-medium text-primary
             underline" href="/overview">Sign in</a></p>}</Panel>
         </Section>
-        <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><ShieldCheck className="size-3.5" aria-hidden="true" />
-          Prefer the previous layout? <a className="underline" href="/classic/validation">Classic validation page</a></p>
       </Page>
     </AppShell>
   )

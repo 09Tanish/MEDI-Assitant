@@ -17,7 +17,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { api, ApiError } from "@/lib/api"
 import type { User } from "@/lib/types"
 
-type Obj = Record<string, unknown>
+export type Obj = Record<string, unknown>
 const safeUrl = (u?: unknown) => (typeof u === "string" && /^https?:\/\//i.test(u) ? u : null)
 const kvRows = (o?: Record<string, unknown> | null) => Object.entries(o ?? {}).map(([k, v]) => [human(k), String(v)])
 
@@ -208,7 +208,7 @@ export function KnowledgeAdminPage({ user }: { user: User }) {
             <TabsContent value="submit"><SubmitTab admin={admin} /></TabsContent>
           </Tabs>)}
         <p className="text-xs text-muted-foreground">Evaluation results are on the <a className="underline" href="/research">Research
-          dashboard</a>. Prefer the previous layout? <a className="underline" href="/classic/knowledge/admin">Classic knowledge admin</a></p>
+          dashboard</a>.</p>
       </Page>
     </AppShell>
   )

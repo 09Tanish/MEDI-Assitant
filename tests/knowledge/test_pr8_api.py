@@ -163,12 +163,9 @@ def test_corpus_import_is_admin_only_and_lands_pending(setup):
 
 def test_pages_render(setup):
     _app, _a, _c, _u, anon = setup
-    # Phase 12: the React page is served at the original path; the earlier page stays at /classic/<path>.
     for path in ("/knowledge", "/knowledge/admin"):
         r = anon.client.get(path)
         assert r.status_code == 200 and b'id="root"' in r.data
-        r = anon.client.get("/classic" + path)
-        assert r.status_code == 200 and b"<main" in r.data
 
 
 def test_default_mode_env_is_validated(monkeypatch):

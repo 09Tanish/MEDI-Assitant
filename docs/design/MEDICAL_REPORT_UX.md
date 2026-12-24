@@ -1,6 +1,6 @@
 # Medical report experience (Phase 12, §12–§13)
 
-Page: `/labs` (`frontend/src/pages/LabsPage.tsx`). The earlier page stays at `/classic/labs`.
+Page: `/labs` (`frontend/src/pages/LabsPage.tsx`). The earlier page was removed in audit package 6.
 
 ## Workflow preserved
 
