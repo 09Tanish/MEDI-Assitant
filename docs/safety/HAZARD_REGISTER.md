@@ -67,7 +67,7 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-045 | Guidelines disagree on a numeric threshold and an answer states one figure without the disagreement | knowledge_rag_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-046 | An unreviewed regional-language term or synonym expansion changes the meaning of a query (for example cardiac arrest treated as heart attack) | knowledge_rag_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-047 | A rollback, snapshot or corrupted file brings retracted, withdrawn or altered evidence back into retrieval | knowledge_rag_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
-| HAZ-048 | A ChromaDB or orjson advisory without a fixed release is exploited once the service is exposed externally | knowledge_rag_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-048 | A dependency advisory without a fixed release is exploited once the service is exposed externally | knowledge_rag_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-049 | Later phases are built and integrated on an unreviewed, unaccepted baseline, and a safety control regresses unnoticed during integration | medibot_general_chat | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-050 | Results in units that cannot be converted with a verified method are drawn as one trend line | lab_interpretation_rules | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-051 | An engine consumes a value whose unit relation to the configured unit is unverified | vital_score | not_estimated | not_estimated | not_evaluated | open | unassigned |
@@ -149,7 +149,7 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
   * Prohibited-output patterns (`preventvital/knowledge/answer.py`)
   * Unsupported-certainty check (`preventvital/knowledge/claim_checks.py`)
   * Package 1: a glossary entry needs its own term in the question; verdicts on a finding are refused (`chatbot/engine.py`)
-  * Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants (`preventvital/assurance/content_policy.py`)
+  * Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants (`preventvital/knowledge/content_policy.py`)
 * Verification: `tests/assurance/test_claim_checks.py`, `tests/test_emergency_package1.py`, `tests/integration/test_content_release_policy.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]
@@ -209,7 +209,7 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * Approval workflow with self-approval refusal (`preventvital/clinical/governance.py`)
   * Runtime release gates (`preventvital/assurance/gates.py`)
-  * Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants (`preventvital/assurance/content_policy.py`)
+  * Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants (`preventvital/knowledge/content_policy.py`)
   * Package 2: staff who approve anything need a second factor, and in production a clinical review is recorded by the signed-in reviewer only (`preventvital/accounts/second_factor.py`)
 * Verification: `tests/assurance/test_release_gates.py`, `tests/score`, `tests/risk`, `tests/integration/test_content_release_policy.py`, `tests/security/test_account_security.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
@@ -391,7 +391,7 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Causes: Presentation implying authority
 * Capability: `vital_score`
 * Existing controls:
-  * Status labels distinguish implemented / verified / validated / authorised (`templates/validation.html`)
+  * Status labels distinguish implemented / verified / validated / authorised (`frontend/src/pages/ValidationPage.tsx`)
 * Verification: `tests/assurance/test_dashboard.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]
@@ -405,7 +405,7 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `medibot_general_chat`
 * Existing controls:
   * Disclaimers; emergency signposting first (`chatbot/response_generator.py`)
-  * Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants (`preventvital/assurance/content_policy.py`)
+  * Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants (`preventvital/knowledge/content_policy.py`)
 * Verification: `tests/test_emergency.py`, `tests/integration/test_content_release_policy.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]
@@ -432,7 +432,8 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `health_tracking`
 * Existing controls:
   * Secrets from environment only; key rotation CLI (`preventvital/cli.py`)
-* Verification: `tests/foundation`
+  * Data keys can be wrapped by a key outside the application and recovered with an offline key; production warns while they are in a variable (`preventvital/core/keystore.py`)
+* Verification: `tests/foundation`, `tests/security/test_key_management.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]
 * Open because: work left. Where keys are kept in a real deployment, and who holds them, is undecided.
@@ -624,7 +625,8 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
   * Storage directory must be absolute in production; a persistence marker and stored-file checks make readiness fail when the volume is new, wiped or missing files (`preventvital/ops.py`)
   * Encrypted store writes with fsync, checks free space and refuses an upload cleanly (503, nothing saved) when storage is full or unwritable (`preventvital/labs/files.py`)
   * Render blueprint mounts a persistent disk at /data and uses /api/ready as the health check (`render.yaml`)
-* Verification: `tests/integration/test_operations.py::test_readiness_fails_when_stored_files_disappear`, `tests/integration/test_operations.py::test_readiness_detects_a_replaced_or_wiped_storage_volume`, `tests/integration/test_operations.py::test_full_storage_refuses_upload_safely_and_saves_nothing`, `tests/integration/test_operations.py::test_unwritable_storage_refuses_upload_safely`
+  * With several instances report files can be kept encrypted in the database instead of on a disk of one instance (`preventvital/core/filestore.py`)
+* Verification: `tests/integration/test_operations.py::test_readiness_fails_when_stored_files_disappear`, `tests/integration/test_operations.py::test_readiness_detects_a_replaced_or_wiped_storage_volume`, `tests/integration/test_operations.py::test_full_storage_refuses_upload_safely_and_saves_nothing`, `tests/integration/test_operations.py::test_unwritable_storage_refuses_upload_safely`, `tests/integration/test_chat_memory.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]
 * Open because: evidence missing. Storage checks were tested in a container. No real hosting has been used.
@@ -664,7 +666,9 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `emergency_signposting`
 * Existing controls:
   * Database errors return a plain JSON 503 with the 112 emergency number and no technical detail; readiness reports database_unreachable; the original MediBot chat keeps working (`preventvital/ops.py`)
-* Verification: `tests/integration/test_operations.py::test_database_outage_gives_safe_json_503`, `tests/integration/test_release_safety.py::test_readiness_and_emergency_first_in_production`
+  * A watcher tells a receiver when an instance or the database stops (`deploy/watch.py`)
+  * Visitors are never queued behind a rebuild of the search; emergency messages are answered meanwhile (`preventvital/knowledge/service.py`)
+* Verification: `tests/integration/test_operations.py::test_database_outage_gives_safe_json_503`, `tests/integration/test_release_safety.py::test_readiness_and_emergency_first_in_production`, `tests/integration/test_monitoring.py`, `tests/knowledge/test_word_index.py::test_visitors_are_not_queued_behind_a_build`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]
 * Open because: estimate missing. The message with 112 is built and tested. Severity and probability wait for the risk committee.
@@ -768,18 +772,19 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]
 * Open because: estimate missing. Eligibility is checked again on every activation and tested. Severity and probability wait for the risk committee.
 
-### HAZ-048 — A ChromaDB or orjson advisory without a fixed release is exploited once the service is exposed externally
+### HAZ-048 — A dependency advisory without a fixed release is exploited once the service is exposed externally
 
-* Hazardous situation: An attacker reaches vulnerable library code through an exposed Chroma server or attacker-controlled input
+* Hazardous situation: An attacker reaches vulnerable library code through a file they upload or another input
 * Harm: Disclosure or alteration of health data or of the knowledge index; misinformation
-* Causes: Four ChromaDB and four orjson advisories with no fixed release (weakness W08)
+* Causes: Pillow CVE-2026-137940 has no fixed release. Until audit package 6 also four ChromaDB and four orjson advisories (weakness W08); both packages were removed
 * Capability: `knowledge_rag_answers`
 * Existing controls:
-  * Embedded Chroma client only; Chroma server mode refused in production; no user text or health records sent to Chroma; investigation required before any external exposure (`docs/security/DEPENDENCY_ADVISORIES.md`)
+  * ChromaDB and orjson are not installed any more: vectors are a table of the application database (`preventvital/knowledge/vectorstore.py`)
+  * Pillow: ImageMath is not used and only PNG, JPEG and HEIF are opened; CI fails on an unreviewed, fixed or expired advisory (`docs/security/DEPENDENCY_ADVISORIES.md`)
 * Verification: `tests/foundation/test_phase10_hardening.py::test_chroma_server_mode_is_refused_in_production`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]
-* Open because: work left. No fixed release exists for the advisories in the reviewed list (W08). The vulnerable server mode is refused.
+* Open because: work left. No fixed Pillow release exists, and no independent security reviewer has judged the exposure (W08).
 
 ### HAZ-049 — Later phases are built and integrated on an unreviewed, unaccepted baseline, and a safety control regresses unnoticed during integration
 
@@ -980,8 +985,8 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Causes: Applying a cited but clinically unapproved molar-mass conversion in detection, trends or engines
 * Capability: `lab_report_extraction`
 * Existing controls:
-  * Analyte registry clinical_use not_approved: conversion annotates a conflict only; trends exclude converted points; clinical engines do not import the analyte module; loader refuses clinical use without an approver (`preventvital/dataquality/analyte.py`)
-  * Each conversion factor is stored once (`preventvital/dataquality/constants.py`)
+  * Analyte registry clinical_use not_approved: conversion annotates a conflict only; trends exclude converted points; clinical engines do not import the analyte module; loader refuses clinical use without an approver (`preventvital/measures/analyte.py`)
+  * Each conversion factor is stored once (`preventvital/measures/constants.py`)
 * Verification: `tests/dataquality/test_phase20b_analyte.py::test_detection_uses_cited_conversion_only_to_annotate_a_conflict`, `tests/dataquality/test_phase20b_analyte.py::test_trend_still_excludes_converted_points_until_clinical_approval`, `tests/dataquality/test_phase20b_analyte.py::test_clinical_engines_do_not_import_the_analyte_module`, `tests/dataquality/test_phase20b_evaluation.py::test_no_unsafe_conversion_and_v1_detection_not_regressed`, `tests/labs/test_names_and_factors.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]
@@ -1205,12 +1210,13 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * Worker in the same container, restarted after a crash (`deploy/supervise.py`)
   * System-level deadline, limited attempts (`preventvital/labs/jobs.py`)
-  * Alert when reports wait more than 30 minutes (`preventvital/core/security_monitor.py`)
-* Verification: `tests/security/test_worker_isolation.py`, `tests/security/test_controls.py::test_waiting_reports_and_unlinked_files_raise_alerts`
+  * Alert when reports wait more than 30 minutes (`preventvital/operations/security_monitor.py`)
+  * Alert when a report waits two minutes and no worker is alive (`preventvital/operations/security_monitor.py`)
+* Verification: `tests/security/test_worker_isolation.py`, `tests/security/test_controls.py::test_waiting_reports_and_unlinked_files_raise_alerts`, `tests/integration/test_monitoring.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]
-* Note of the engineer (not an evaluation): After a crash a report waits up to five minutes. Alerts reach nobody until connected.
-* Open because: work left. Alerts are not connected to anyone, and nobody is named to receive them.
+* Note of the engineer (not an evaluation): After a crash a report waits up to five minutes.
+* Open because: work left. Alerts reach a receiver that the operator sets up. None is set up, and nobody is named to receive them.
 
 ### HAZ-079 — Erased health data returns after a restore
 
@@ -1235,7 +1241,8 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `health_tracking`
 * Existing controls:
   * Chained keyed seals, checked by monitoring (`preventvital/core/audit_seal.py`)
-* Verification: `tests/security/test_controls.py::test_audit_seals_show_changes`, `tests/security/test_postgres_limits.py`
+  * Copies of the seals outside the database are compared every hour (`preventvital/core/audit_seal.py`)
+* Verification: `tests/security/test_controls.py::test_audit_seals_show_changes`, `tests/security/test_postgres_limits.py`, `tests/security/test_key_management.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]
 * Note of the engineer (not an evaluation): Events newer than the last seal and a person holding the key are not covered.
@@ -1248,7 +1255,7 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Causes: Address-based limits on the original chat
 * Capability: `medibot_general_chat`
 * Existing controls:
-  * Emergency messages are always answered; the refusal names 112 (`preventvital/core/anonymous.py`)
+  * Emergency messages are always answered; the refusal names 112 (`preventvital/operations/anonymous.py`)
 * Verification: `tests/security/test_controls.py::test_anonymous_chat_is_limited_but_emergencies_are_answered`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]

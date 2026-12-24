@@ -75,8 +75,9 @@ names where it is recorded in more detail.
     §8). Production latency and capacity are unknown. In production configuration, personal VITA answers are refused
     until gates pass, so their measured times are those of the refusal path.
 22. The semantic embedding model is not in the default image; the container uses the hashing embedder. Retrieval
-    quality figures from Phase 8 used the semantic model.
-23. The container image is 1.76 GB (Tesseract, PostgreSQL client, scientific Python stack).
+    quality figures from Phase 8 used the semantic model. (Changed: since audit package 5 the image searches with the semantic model.)
+23. The container image is 1.76 GB (Tesseract, PostgreSQL client, scientific Python stack). (Changed: 1.19 GB unpacked since
+    audit package 6, `docs/architecture/OPERATIONS_PACKAGE6.md`.)
 
 ## Process
 

@@ -1,6 +1,6 @@
 # Review and merge guide (audit package 4, AUD-01-003)
 
-State on 2026-12-24: 31 pull requests are open, each built on the one before. **No person has reviewed any of them.** `main` is not
+State on 2026-12-24: 33 pull requests are open, each built on the one before. **No person has reviewed any of them.** `main` is not
 protected. This guide prepares the work; it does not replace it. Neither a review nor a merge has taken place.
 
 ## Who
@@ -10,19 +10,19 @@ rules as well. An automated review by the system that wrote the code does not co
 
 ## How to review: by subsystem, on the last branch
 
-Reading 31 differences in order means reading code that later requests replaced. Review the final state in the groups below, on the
+Reading 33 differences in order means reading code that later requests replaced. Review the final state in the groups below, on the
 branch of the last request, and record every finding with file and line. Lines are source lines of the final state without medical
 content, evaluation data and the built front end.
 
 | Order | Group | Folders | Lines | Look for |
 |---:|---|---|---:|---|
-| 1 | Accounts, consent, privacy, base | `app.py`, `preventvital/accounts`, `core`, `consent`, `privacy`, `api`, the files directly in `preventvital`, `migrations` | 6,914 | Access to another person's data, sessions, second factor, deletion, keys |
-| 2 | Emergency and refusal [CLINICAL] | `preventvital/knowledge/safety.py`, `emergency*.py`, `answer.py`, `chatbot` | part of 13,429 | A missed emergency, a wrong refusal, order of the checks |
-| 3 | Release gates and clinical rules [CLINICAL] | `preventvital/assurance`, `clinical`, `interpretation`, `risk`, `programs`, `score`, `cardio` | 10,506 | A way around an approval, a missing value read as normal |
-| 4 | Laboratory reports and data quality | `preventvital/labs`, `dataquality` | 8,066 | A changed or invented value, a skipped confirmation |
+| 1 | Accounts, consent, privacy, base | `app.py`, `preventvital/accounts`, `core`, `consent`, `privacy`, `api`, `chatmemory`, `operations`, the files directly in `preventvital`, `migrations` | 8,666 | Access to another person's data, sessions, second factor, deletion, keys |
+| 2 | Emergency and refusal [CLINICAL] | `preventvital/knowledge/safety.py`, `emergency*.py`, `answer.py`, `chatbot` | part of 14,760 | A missed emergency, a wrong refusal, order of the checks |
+| 3 | Release gates and clinical rules [CLINICAL] | `preventvital/assurance`, `clinical`, `interpretation`, `risk`, `programs`, `score`, `cardio` | 9,875 | A way around an approval, a missing value read as normal |
+| 4 | Laboratory reports and data quality | `preventvital/labs`, `dataquality`, `measures` | 7,892 | A changed or invented value, a skipped confirmation |
 | 5 | Knowledge and answers [CLINICAL] | rest of `preventvital/knowledge` | with group 2 | Retracted or unreviewed sources in an answer |
-| 6 | VITA, health data, patient pages | `preventvital/vita`, `health`, `experience`, `frontend`, `static`, `templates` | 22,138 | Judging words, personal data in logs, accessibility |
-| 7 | Operation | `.github`, `Dockerfile`, `deploy`, `tools`, `render.yaml` | 15,401 | Secrets, unpinned actions, a check that cannot fail |
+| 6 | VITA, health data, patient pages | `preventvital/vita`, `health`, `experience`, `frontend`, `static`, `templates` | 19,791 | Judging words, personal data in logs, accessibility |
+| 7 | Operation | `.github`, `Dockerfile`, `deploy`, `tools`, `render.yaml` | 17,403 | Secrets, unpinned actions, a check that cannot fail |
 
 Start each group with its tests (`tests/<folder>`) and its hazards in `docs/safety/HAZARD_REGISTER.md`.
 

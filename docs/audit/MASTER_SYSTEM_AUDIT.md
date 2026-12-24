@@ -230,6 +230,11 @@ Report: [LAB_REPORTS_PACKAGE3.md](../evaluation/LAB_REPORTS_PACKAGE3.md).
 | 01-010 | P2 | L | All routes described; types generated |
 | 01-008 | P3 | L | Approval rules exist once |
 
+**Status 2026-12-24: worked on, not released.** Six of eleven findings meet their acceptance in the developer's own tests on one test
+machine: 07-001 (by the size of the unpacked layers), 01-011, 07-003, 01-005, 01-006 and 01-008. Three meet it partly: 06-007, 06-010 and 01-010.
+Two do not: 07-002 needs the owner's expected use and a real host, 07-004 needs people on duty and a destination for alerts. Measurements:
+[`OPERATIONS_PACKAGE6.md`](../architecture/OPERATIONS_PACKAGE6.md). The text of this audit describes the state before the packages.
+
 ### Package 7: Outside people. Start now, long lead times
 
 | Finding | Pri. | Who is needed | Accepted when |

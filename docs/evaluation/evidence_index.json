@@ -101,9 +101,14 @@
    "sha256": "bce95025b4c2d491d5e85cace4ba8d80d266f63574b63bbfe9db8fdf71d3ab22"
   },
   {
-   "last_committed": null,
+   "last_committed": "2026-12-24",
    "path": "docs/evaluation/package5_final_results.json",
    "sha256": "a4cc1cde19e993b8217584340f1cc5cf7b5523f005448f31749a5ecab818e56e"
+  },
+  {
+   "last_committed": "2026-12-24",
+   "path": "docs/evaluation/package6_operations.json",
+   "sha256": "844be7c0d3fe0347991ba6bb5a19fe363c5f2a137cc584add37b3fc3e0f08253"
   },
   {
    "last_committed": "2026-12-17",

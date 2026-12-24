@@ -364,6 +364,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** deployment
 * **Evidence:** `docs/evaluation/phase24_load_test.json`, `docs/architecture/PHASE24_SAFETY_SECURITY.md`
 * **Depends on:** Owner: expected use; Staging host
+* **After package 6 (2026-12-24), in progress. Acceptance not met:** Test machine with 4 CPUs, synthetic people, 40 s per level: at 20 requests per second 95% within 0.24 s, slowest 0.32 s, no failure; reports 95% within 2.9 s (before the fix of the word index: 25.4 s and 33.9 s). The peak is an assumption of the developer. No real host was measured. See `docs/architecture/OPERATIONS_PACKAGE6.md`, `docs/operations/CAPACITY.md`, `docs/evaluation/package6_operations.json`, `tools/operations_experiment.py`
 
 ## AUD-07-004: Nobody would notice a fault: alerts are only written to a log, and no on-call or incident roles exist
 
@@ -378,6 +379,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** deployment, incident handling
 * **Evidence:** `docs/operations/DEPLOYMENT_RUNBOOK.md`, `docs/operations/INCIDENT_RESPONSE.md`
 * **Depends on:** Owner: named people
+* **After package 6 (2026-12-24), in progress. Acceptance not met:** Alert at a local receiver 7.3 s after a stopped instance, 9.1 s after a killed one, 10 s after a lost database, 30 s after a report worker was away for its limit of 2 minutes. No person on duty, real destination or rehearsal exists. See `docs/architecture/OPERATIONS_PACKAGE6.md`, `docs/operations/MONITORING.md`, `deploy/watch.py`, `docs/evaluation/package6_operations.json`
 
 ## AUD-07-008: The PDF library is under AGPL while the repository has no licence and the interface says "UNLICENSED"
 
@@ -513,6 +515,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** user interface
 * **Evidence:** `templates/labs.html`, `static/js/labs.js`, `frontend/src/pages/LabsPage.tsx`, `docs/quality/SYSTEM_AUDIT_READINESS.md`
 * **Depends on:** Owner decision
+* **After package 6 (2026-12-24), remediated pending review. Acceptance met:** 0 pages with two implementations (before 9), original MediBot excepted. Old addresses lead to the new pages. The older extractor for report photos stays for comparison tests. See `docs/architecture/OPERATIONS_PACKAGE6.md`, `preventvital/__init__.py`, `frontend/src/pages/LabsPage.tsx`
 
 ## AUD-01-006: Packages depend on each other in circles: 26 pairs import each other, partly hidden by late imports
 
@@ -527,6 +530,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** architecture
 * **Evidence:** `preventvital/__init__.py`, `preventvital/models.py`, `preventvital/dataquality/service.py`
 * **Depends on:** AUD-01-003
+* **After package 6 (2026-12-24), remediated pending review. Acceptance met:** 0 circular groups among 25 packages and modules (before 26 circular pairs); CI fails when one appears. See `docs/architecture/OPERATIONS_PACKAGE6.md`, `tools/check_dependencies.py`, `tests/contract/test_dependencies.py`
 
 ## AUD-01-007: Vital Score, risk rules and program matching read laboratory values only; blood pressure, lifestyle and history never reach them
 
@@ -570,6 +574,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Accepted when:** 100% of v1 routes described; 0 hand-written response types
 * **Affected:** API
 * **Evidence:** `preventvital/api/__init__.py`, `docs/audit/scripts/structure.py`, `frontend/src/lib/types.ts`
+* **After package 6 (2026-12-24), in progress. Acceptance partly met:** All 229 operations described with a recorded successful answer; every test compares its answers with the description. The pages still have their own types; the build compares each of the 93 typed uses with the description, so the second half (0 hand-written types) is not met. See `docs/architecture/OPERATIONS_PACKAGE6.md`, `docs/api/openapi.json`, `tools/api_contract.py`, `frontend/src/lib/api.contract.ts`, `tests/contract/test_api.py`
 
 ## AUD-01-011: An anonymous conversation ends when the web process recycles, after about 1,000 requests from all users together
 
@@ -584,6 +589,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** medibot_general_chat
 * **Evidence:** `docs/audit/scripts/recycle.py`, `docs/audit/results/recycle.json`, `deploy/gunicorn.conf.py`, `app.py`
 * **Depends on:** AUD-06-003
+* **After package 6 (2026-12-24), remediated pending review. Acceptance met:** An unsaved conversation continues after a restart and on a second instance, encrypted, for six hours after the last message; deleted conversations stay deleted, also after a backup is restored. Developer tests. See `docs/architecture/OPERATIONS_PACKAGE6.md`, `preventvital/chatmemory/store.py`, `preventvital/privacy/ledger.py`, `tests/integration/test_chat_memory.py`
 
 ## AUD-01-012: The browser journey is not part of CI, and one CI job takes 32 to 52 minutes
 
@@ -777,6 +783,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** lab_report_extraction, knowledge_rag_answers
 * **Evidence:** `governance/security/accepted_advisories.json`, `docs/security/DEPENDENCY_ADVISORIES.md`, `preventvital/labs/files.py`
 * **Outside review needed:** Security reviewer
+* **After package 6 (2026-12-24), in progress. Acceptance partly met:** One advisory in one package (Pillow, CVE-2026-137940, no fixed version exists) instead of nine in three; ChromaDB and orjson were removed. Reviewed by the developer until 2027-03-31, not by an independent person. See `docs/architecture/OPERATIONS_PACKAGE6.md`, `docs/security/DEPENDENCY_ADVISORIES.md`, `requirements.lock`
 
 ## AUD-06-010: Keys, audit log and backups depend on the same operator and place
 
@@ -791,6 +798,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** personal data
 * **Evidence:** `docs/architecture/PHASE24_SAFETY_SECURITY.md`, `docs/security/THREAT_MODEL.md`
 * **Depends on:** Hosting decision
+* **After package 6 (2026-12-24), in progress. Acceptance partly met:** Wrapped key file, key rotation, recovery key, secrets from files and a copy of the audit seal are built and tested with synthetic data. The connection to a key service was tested against a local imitation only. No service, second place or holder of the recovery key has been chosen. See `docs/architecture/OPERATIONS_PACKAGE6.md`, `docs/operations/KEY_MANAGEMENT.md`, `preventvital/core/keystore.py`, `tests/security/test_key_management.py`
 
 ## AUD-07-001: The container image is 2.05 GB, much of it unused
 
@@ -805,6 +813,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** deployment
 * **Evidence:** `Dockerfile`, `docs/quality/SYSTEM_AUDIT_READINESS.md`
 * **Depends on:** AUD-06-007; AUD-00-007
+* **After package 6 (2026-12-24), remediated pending review. Acceptance met:** 1.19 GB as the sum of the unpacked layers with the semantic and the emergency model (package 5: 1.65 GB); CI fails above 1.5 GB. `docker images`, the measure of the audit, counts packed and unpacked data together and says 1.66 GB (before 2.23 GB). See `docs/architecture/OPERATIONS_PACKAGE6.md`, `Dockerfile`, `.github/workflows/tests.yml`
 
 ## AUD-07-003: One instance runs everything, so a fault or an update stops the service
 
@@ -819,6 +828,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** deployment
 * **Evidence:** `deploy/entrypoint.sh`, `render.yaml`, `deploy/gunicorn.conf.py`
 * **Depends on:** AUD-06-003; AUD-01-011; Hosting decision
+* **After package 6 (2026-12-24), remediated pending review. Acceptance met:** Report, file, conversation, deletion, emergency answer and sign-in limit work across two instances. One instance stopped in order: 0 of 120 requests failed; killed: 0 of 113. One test machine, a small balancer that repeats reading requests. See `docs/architecture/OPERATIONS_PACKAGE6.md`, `docs/evaluation/package6_operations.json`, `tools/operations_experiment.py`, `docs/operations/DEPLOYMENT_RUNBOOK.md`
 
 ## AUD-07-006: Health data export passes basic FHIR checks but not the Indian profiles
 
@@ -879,6 +889,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** release gates
 * **Evidence:** `preventvital/score/service.py`, `preventvital/risk/service.py`, `preventvital/programs/service.py`, `preventvital/cardio/service.py`, `preventvital/interpretation/service.py`
 * **Depends on:** AUD-01-003
+* **After package 6 (2026-12-24), remediated pending review. Acceptance met:** Exact content, expiry, retirement and capability level are decided in one module, the workflow of proposal and approval in another; five engines use both. Every place that shows medical content is tested against them. See `docs/architecture/OPERATIONS_PACKAGE6.md`, `preventvital/core/approvals.py`, `preventvital/clinical/governance.py`, `tests/assurance/test_approval_rules.py`
 
 ## AUD-04-006: Conversion factors stand in two files with slightly different numbers
 

@@ -650,7 +650,18 @@
    "hazards": [],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 6,
+    "date": "2026-12-24",
+    "acceptance": "met",
+    "measured": "0 pages with two implementations (before 9), original MediBot excepted. Old addresses lead to the new pages. The older extractor for report photos stays for comparison tests",
+    "records": [
+     "docs/architecture/OPERATIONS_PACKAGE6.md",
+     "preventvital/__init__.py",
+     "frontend/src/pages/LabsPage.tsx"
+    ]
+   }
   },
   {
    "id": "AUD-01-006",
@@ -686,7 +697,18 @@
    "hazards": [],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 6,
+    "date": "2026-12-24",
+    "acceptance": "met",
+    "measured": "0 circular groups among 25 packages and modules (before 26 circular pairs); CI fails when one appears",
+    "records": [
+     "docs/architecture/OPERATIONS_PACKAGE6.md",
+     "tools/check_dependencies.py",
+     "tests/contract/test_dependencies.py"
+    ]
+   }
   },
   {
    "id": "AUD-01-007",
@@ -768,7 +790,19 @@
    "hazards": [],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 6,
+    "date": "2026-12-24",
+    "acceptance": "met",
+    "measured": "Exact content, expiry, retirement and capability level are decided in one module, the workflow of proposal and approval in another; five engines use both. Every place that shows medical content is tested against them",
+    "records": [
+     "docs/architecture/OPERATIONS_PACKAGE6.md",
+     "preventvital/core/approvals.py",
+     "preventvital/clinical/governance.py",
+     "tests/assurance/test_approval_rules.py"
+    ]
+   }
   },
   {
    "id": "AUD-01-009",
@@ -852,7 +886,20 @@
    "hazards": [],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 6,
+    "date": "2026-12-24",
+    "acceptance": "partly met",
+    "measured": "All 229 operations described with a recorded successful answer; every test compares its answers with the description. The pages still have their own types; the build compares each of the 93 typed uses with the description, so the second half (0 hand-written types) is not met",
+    "records": [
+     "docs/architecture/OPERATIONS_PACKAGE6.md",
+     "docs/api/openapi.json",
+     "tools/api_contract.py",
+     "frontend/src/lib/api.contract.ts",
+     "tests/contract/test_api.py"
+    ]
+   }
   },
   {
    "id": "AUD-01-011",
@@ -890,7 +937,19 @@
    "hazards": [],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 6,
+    "date": "2026-12-24",
+    "acceptance": "met",
+    "measured": "An unsaved conversation continues after a restart and on a second instance, encrypted, for six hours after the last message; deleted conversations stay deleted, also after a backup is restored. Developer tests",
+    "records": [
+     "docs/architecture/OPERATIONS_PACKAGE6.md",
+     "preventvital/chatmemory/store.py",
+     "preventvital/privacy/ledger.py",
+     "tests/integration/test_chat_memory.py"
+    ]
+   }
   },
   {
    "id": "AUD-01-012",
@@ -2349,7 +2408,18 @@
    "external_review": [
     "Security reviewer"
    ],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 6,
+    "date": "2026-12-24",
+    "acceptance": "partly met",
+    "measured": "One advisory in one package (Pillow, CVE-2026-137940, no fixed version exists) instead of nine in three; ChromaDB and orjson were removed. Reviewed by the developer until 2027-03-31, not by an independent person",
+    "records": [
+     "docs/architecture/OPERATIONS_PACKAGE6.md",
+     "docs/security/DEPENDENCY_ADVISORIES.md",
+     "requirements.lock"
+    ]
+   }
   },
   {
    "id": "AUD-06-008",
@@ -2482,7 +2552,19 @@
    ],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 6,
+    "date": "2026-12-24",
+    "acceptance": "partly met",
+    "measured": "Wrapped key file, key rotation, recovery key, secrets from files and a copy of the audit seal are built and tested with synthetic data. The connection to a key service was tested against a local imitation only. No service, second place or holder of the recovery key has been chosen",
+    "records": [
+     "docs/architecture/OPERATIONS_PACKAGE6.md",
+     "docs/operations/KEY_MANAGEMENT.md",
+     "preventvital/core/keystore.py",
+     "tests/security/test_key_management.py"
+    ]
+   }
   },
   {
    "id": "AUD-07-001",
@@ -2519,7 +2601,18 @@
    "hazards": [],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 6,
+    "date": "2026-12-24",
+    "acceptance": "met",
+    "measured": "1.19 GB as the sum of the unpacked layers with the semantic and the emergency model (package 5: 1.65 GB); CI fails above 1.5 GB. `docker images`, the measure of the audit, counts packed and unpacked data together and says 1.66 GB (before 2.23 GB)",
+    "records": [
+     "docs/architecture/OPERATIONS_PACKAGE6.md",
+     "Dockerfile",
+     ".github/workflows/tests.yml"
+    ]
+   }
   },
   {
    "id": "AUD-07-002",
@@ -2561,7 +2654,19 @@
    ],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 6,
+    "date": "2026-12-24",
+    "acceptance": "not met",
+    "measured": "Test machine with 4 CPUs, synthetic people, 40 s per level: at 20 requests per second 95% within 0.24 s, slowest 0.32 s, no failure; reports 95% within 2.9 s (before the fix of the word index: 25.4 s and 33.9 s). The peak is an assumption of the developer. No real host was measured",
+    "records": [
+     "docs/architecture/OPERATIONS_PACKAGE6.md",
+     "docs/operations/CAPACITY.md",
+     "docs/evaluation/package6_operations.json",
+     "tools/operations_experiment.py"
+    ]
+   }
   },
   {
    "id": "AUD-07-003",
@@ -2603,7 +2708,19 @@
    ],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 6,
+    "date": "2026-12-24",
+    "acceptance": "met",
+    "measured": "Report, file, conversation, deletion, emergency answer and sign-in limit work across two instances. One instance stopped in order: 0 of 120 requests failed; killed: 0 of 113. One test machine, a small balancer that repeats reading requests",
+    "records": [
+     "docs/architecture/OPERATIONS_PACKAGE6.md",
+     "docs/evaluation/package6_operations.json",
+     "tools/operations_experiment.py",
+     "docs/operations/DEPLOYMENT_RUNBOOK.md"
+    ]
+   }
   },
   {
    "id": "AUD-07-004",
@@ -2646,7 +2763,19 @@
    ],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 6,
+    "date": "2026-12-24",
+    "acceptance": "not met",
+    "measured": "Alert at a local receiver 7.3 s after a stopped instance, 9.1 s after a killed one, 10 s after a lost database, 30 s after a report worker was away for its limit of 2 minutes. No person on duty, real destination or rehearsal exists",
+    "records": [
+     "docs/architecture/OPERATIONS_PACKAGE6.md",
+     "docs/operations/MONITORING.md",
+     "deploy/watch.py",
+     "docs/evaluation/package6_operations.json"
+    ]
+   }
   },
   {
    "id": "AUD-07-005",
