@@ -21,7 +21,7 @@
   "preventvital/knowledge/cardiac_arrest.py": "b4897554b493060e2d5f7c89c0055aafcc4f6948a63249ce107283110cdea259",
   "preventvital/knowledge/retrieval.py": "4c2f506a2357bbc3af3fb26a2ed267c2b7c3a9d9c97d642d635099bc560a8139",
   "preventvital/knowledge/embeddings.py": "b670105ea1990079a64a8d5e5950269b5e00c7edc13c08ed9b2dd359ee03aa11",
-  "preventvital/config.py": "0db79bfb7c238b7c34ba2388b1d65c5d50d4bb553ff975b016ba76053a2a3368",
+  "preventvital/config.py": "22a2b5a45572a78371f5eaa79a0bb5e217a4a778603c60a6b4e8aa24e20fa5a5",
   "preventvital/labs/parser.py": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078",
   "preventvital/labs/normalize.py": "80a0b4cc37da5c31557574571c79ecf59694379f5a18b3a6f8265c1cbf7fb1b9",
   "preventvital/labs/catalogue.py": "356eb1a7325cafd3c05bb24795ec03d972ea8fda644cd50f804df6ed5650b1a5",
@@ -47,9 +47,9 @@
   "preventvital/vita/conversations.py": "831690e93a89699029c5ebbb680d2eeb5a303c74fb2db50d6712ffba60d9a96b",
   "preventvital/labs/files.py": "6278c9021bdb1cfa912f13896057095b450e9f19de0c4e3e2cb72fe1e7251d7f",
   "preventvital/labs/textract.py": "5232378d41b5526f8c9552b524e4717f8e5adce1a6a344d3e6942b1d86b31b4c",
-  "preventvital/ops.py": "89a3331fd3a8da7684d01c6253e675cce69c8190dfe25d25d1cfaab2491bce24",
+  "preventvital/ops.py": "0f796f1ad7bc5722a8908e9ed950b34e2461446ec5c69e97c5a6c5ec5db489c7",
   "tools/backup.py": "f8144857185d2b11e061f3e758202f82de840b0b156afa9a2c2ecf01175488e1",
-  "preventvital/__init__.py": "e42adbd4c7e4f03858f0fd9c770130dd290527c2fea127e05edd13d79cb42291",
+  "preventvital/__init__.py": "1f0a06e9054323166d39a6bdce56deb7c96f2a0d7335ee492ff01f4783eccde7",
   "governance/vita_generation.json": "ef19efbe112540663bc606b2fa8e1e2a7ee69860042baf53204f338c4344abb9",
   "frontend/src/components/vita/EmergencyPanel.tsx": "25736fe0562ccf6c42d8ee8144923678350bd77a12dbb2477e0bae2603aebdc9",
   "preventvital/vita/tools.py": "bf2530c462d2f0e6bd00e4d5d69c8c15e0b71dd42ca9272c2094b1c88e429d88",
@@ -1980,6 +1980,34 @@
     "governance/weaknesses.json": {
      "previous": "ebd8398a7104a519a14f7159a33e2fb5817a14392c6ee8e10132f3787c9e0bdd",
      "new": "3dc55a721252d51ab3d5b45177a0d90fbec6beceb6bb433a4843dbe6bd8d7ad0"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-041",
+   "date": "2026-12-24",
+   "summary": "Research demonstration baseline: label of invented data, PREVENTVITAL_DEMO refused in production; start on Windows; no clinical rule changed",
+   "rationale": "Owner authorization 2026-12-24 (governance/research_demo_baseline.json)",
+   "regression_evidence": [
+    "tests/demo/test_demo.py",
+    "tools/browser/demo_check.js 350 of 350",
+    "full suite"
+   ],
+   "hazards": [],
+   "artifacts": {
+    "preventvital/config.py": {
+     "previous": "0db79bfb7c238b7c34ba2388b1d65c5d50d4bb553ff975b016ba76053a2a3368",
+     "new": "22a2b5a45572a78371f5eaa79a0bb5e217a4a778603c60a6b4e8aa24e20fa5a5"
+    },
+    "preventvital/ops.py": {
+     "previous": "89a3331fd3a8da7684d01c6253e675cce69c8190dfe25d25d1cfaab2491bce24",
+     "new": "0f796f1ad7bc5722a8908e9ed950b34e2461446ec5c69e97c5a6c5ec5db489c7"
+    },
+    "preventvital/__init__.py": {
+     "previous": "e42adbd4c7e4f03858f0fd9c770130dd290527c2fea127e05edd13d79cb42291",
+     "new": "1f0a06e9054323166d39a6bdce56deb7c96f2a0d7335ee492ff01f4783eccde7"
     }
    },
    "approval_status": "pending_review",

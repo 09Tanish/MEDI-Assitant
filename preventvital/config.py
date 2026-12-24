@@ -337,6 +337,7 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
     cfg["DATABASE_URL"] = normalize_database_url(url)
     _secret_files()
     cfg["DATA_KEYS"] = data_keys(cfg)
+    cfg["DEMO"] = os.environ.get("PREVENTVITAL_DEMO") == "1"      # tools/demo.py: every page says that the data is invented
     cfg["METRICS_TOKEN"] = os.environ.get("PREVENTVITAL_METRICS_TOKEN") or None
     cfg["AUDIT_KEY"] = os.environ.get("PREVENTVITAL_AUDIT_KEY") or None
     cfg["DB_STATEMENT_TIMEOUT_MS"] = _env_int("PREVENTVITAL_DB_STATEMENT_TIMEOUT_MS", cfg["DB_STATEMENT_TIMEOUT_MS"])
@@ -496,6 +497,8 @@ def _account_security_problems(cfg: dict) -> list[str]:
     for name, value in keys:
         if value and seen.setdefault(value, name) != name:
             problems.append(f"{name} and {seen[value]} must be different keys")
+    if cfg["DEMO"]:
+        problems.append("PREVENTVITAL_DEMO is for the local research demonstration only")
     if cfg["MAIL_TRANSPORT"] != "smtp":
         problems.append("PREVENTVITAL_MAIL_TRANSPORT must be smtp: without mail nobody can register or recover an account")
     else:

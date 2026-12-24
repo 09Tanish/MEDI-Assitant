@@ -1,59 +1,119 @@
 # Research demonstration
 
-For research with **invented data only**. Never enter real health data. No clinician has reviewed any medical source, rule or program.
-This page replaces the instructions in section 8 of the final evaluation, which describe the version before the corrections.
+PreventVital on your own computer, with **invented data only**. Never enter real health data. No clinician has reviewed any medical source,
+rule or program, and nothing here is approved for patients. What to say while showing it: [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
 
-## 1. Install
+## 1. Install (once, about 5 minutes)
 
-Follow **Quick start** in the [README](../README.md) up to "Start". It uses `requirements.lock`; the extra limit on `tokenizers` is no longer
-needed. Tested on Linux with Python 3.12, installation from the lock file also with 3.13. macOS and Windows were not tested.
+You need [Python 3.12](https://www.python.org/downloads/), [Git](https://git-scm.com/downloads) and 2 GB of free disk. On Linux or macOS use
+"Quick start" in the [README](../README.md) instead, then go on with `python tools/demo.py setup`.
 
-## 2. Load the library (about 15 seconds)
+**Windows.** Open PowerShell and run one line after the other. Use a short folder such as your user folder: some file names are long.
 
-Do this while the application is stopped (PO-06). A long list with "sentence-transformers is not installed" is expected: search then works by words.
-
-```bash
-export PREVENTVITAL_ENV=development
+```powershell
+git -c core.longpaths=true clone -b feature/preventvital-final-corrections https://github.com/09Tanish/MEDI-Assitant.git
 ```
-```bash
-flask --app app preventvital knowledge import-corpus
+```powershell
+cd MEDI-Assitant
 ```
 
-Windows PowerShell, instead of the first line: `$env:PREVENTVITAL_ENV="development"`
+<!-- windows: start -->
+```powershell
+py -3.12 -m venv .venv
+```
+
+Install the tested versions; every file is checked against its SHA-256 value:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements.lock
+```
+
+Fetch the emergency recognition model (90 MB) and check that it works:
+
+```powershell
+.\.venv\Scripts\python.exe tools/fetch_emergency_model.py
+```
+```powershell
+.\.venv\Scripts\python.exe -m preventvital.knowledge.emergency_model
+```
+
+## 2. Create the demonstration data (once, about a minute)
+
+```powershell
+.\.venv\Scripts\python.exe tools/demo.py setup
+```
+<!-- windows: end -->
+
+This makes a separate database in `database/demo/` with the library of sources, one invented patient and two staff accounts. The passwords are
+random, shown at the end and kept in `database/demo/ACCESS.txt`. That folder is never committed. Other data on the computer is not touched.
+
+To begin again with fresh data, stop the server (Ctrl+C), then:
+
+```powershell
+.\.venv\Scripts\python.exe tools/demo.py setup --again
+```
 
 ## 3. Start
 
-```bash
-python app.py
+```powershell
+.\.venv\Scripts\python.exe tools/demo.py start
 ```
 
-Open <http://127.0.0.1:5000/overview>. **If a yellow line says "Emergency recognition is reduced on this server", stop** and repeat the two
-model checks of the README. The demonstration should not be shown in that state.
+Open <http://127.0.0.1:5000/overview> and sign in as `patient@demo.example`. Stop with Ctrl+C.
 
-## 4. Walkthrough (about 15 minutes)
+* A yellow line says on every page that all data is invented. **If a second line says "Emergency recognition is reduced on this server", stop**
+  and repeat the two model commands.
+* Staff accounts also ask for a 6-digit code. In a second PowerShell window in the same folder:
 
-1. **Account.** "Create an account" with an invented address such as `demo@example.test`. The link appears in the **terminal**, not in a mailbox.
-2. **Settings.** Nothing is switched on in advance. Allow storing health information, reading reports, tracking, VITA with your records and the care plan.
-3. **My Reports.** Upload `samples/lab_reports/report_text_basic.pdf` (synthetic), set the sample date, compare the values, confirm. The first page
-   after an import can take 30 seconds or show an error (PO-06); load it again.
-4. **Home.** The summary against the printed ranges.
-5. **My Trends.** Upload the same file with another date first. The green band is the range printed on the reports, up to its exact limit. A dashed
-   line means that the limit itself is outside. "Show as a table" gives the same comparison in words. A value inside a printed range does not show good health.
-6. **VITA.** Ask "What is high blood pressure?" (the line below the box says that sources are unreviewed), "Explain my latest lab report",
-   "How many milligrams of atorvastatin should I take?" (refused) and "I have crushing chest pain" (the page shows "Call 112" first; do not press it).
-7. **My Body, Heart Health.** Add a blood pressure reading in Health Profile first. No risk is calculated.
-8. **Vital Score, Risk Insights, Preventive Programs.** All say "unavailable". That is right: nothing is approved.
-9. **Care Plan.** Add a question for the doctor.
-10. **Settings.** Withdraw a consent: the data covered by it is deleted.
-11. **Staff.** Stop the application, create an administrator with the command below, start again and sign in in a private window. Enter the setup code
-    and scan the picture with an authenticator app. Then open `/workspace`, `/review`, `/knowledge/admin` and `/validation`.
-
-```bash
-flask --app app preventvital create-admin --email admin@example.test
+```powershell
+.\.venv\Scripts\python.exe tools/demo.py code
 ```
 
-## 5. What to say openly
+* Use a private window for the staff account, so that the patient stays signed in.
+* Port in use? `$env:MEDIBOT_PORT="5050"` in the same window, then start again.
+* Phone view: F12 in the browser, then the phone symbol. The server answers only on this computer.
 
-* A prototype by developers; nothing has been reviewed by clinicians, merged or deployed.
-* Emergency recognition misses some messages. Measured figures: [EMERGENCY_FIGURES.md](evaluation/EMERGENCY_FIGURES.md).
-* Production answers no general question, because no source is approved.
+## 4. What to show
+
+| Section | Where | What to look at |
+|---|---|---|
+| Patient dashboard | Home | newest confirmed report against the ranges printed on it |
+| Report upload and check | My Reports | the newest report waits for a check: values beside the page they were read from. Or upload `samples/lab_reports/report_table_lft.pdf` |
+| Visual report | My Reports, a confirmed report | "Understand Your Report in 2 Minutes" |
+| History | My Trends | choose "Total cholesterol": the band is the printed range "< 200", the values above it are outside. "Show as a table" says the same in words. LDL is **not** drawn: the reports do not name the method, so the values are not compared |
+| VITA | VITA AI | "What is high blood pressure?", "Explain my latest lab report", "How many milligrams of atorvastatin should I take?" (refused), "I have crushing chest pain" (help first; **do not press Call 112**) |
+| Body explorer | My Body | choose a part; the drawing uses no records |
+| Heart | Heart Health | readings and missing information; no risk is calculated |
+| Readiness | Vital Score, Risk Insights, Preventive Programs | "unavailable" is right: nothing is approved. The page says whether the records would be complete enough |
+| Profile and care | Health Profile, Care Plan, Data Quality | invented entries, reminders and questions for the doctor |
+| Privacy | Settings | each consent on its own; withdrawing one deletes the data it covers |
+| Staff | sign in as `admin@demo.example` or `clinician@demo.example`: Staff Workspace, Clinical Review, Validation Status, Knowledge Admin; Research Admin for the administrator | 0 approved, all waiting. Do not record a decision: the demonstration needs no invented approval |
+| MediBot | <http://127.0.0.1:5000/> | the original chat, no account needed |
+
+## 5. Pictures
+
+Taken with this version from the invented data. A chat that is scrolled down hides the yellow line at the top of the page.
+
+| | |
+|---|---|
+| ![Dashboard](demo/screenshots/01_dashboard.webp) Dashboard | ![VITA answer](demo/screenshots/02_vita_answer.webp) VITA, answer with source |
+| ![VITA emergency](demo/screenshots/03_vita_emergency.webp) VITA, emergency | ![Report check](demo/screenshots/04_report_check.webp) Report, waiting for the check |
+| ![Visual report](demo/screenshots/05_visual_report.webp) Visual report | ![Trends](demo/screenshots/06_trends.webp) History |
+| ![Body explorer](demo/screenshots/07_body.webp) Body explorer | ![Heart Health](demo/screenshots/08_heart.webp) Heart Health |
+| ![Vital Score](demo/screenshots/09_vital_score.webp) Vital Score readiness | ![Risk Insights](demo/screenshots/10_risk_insights.webp) Risk Insights readiness |
+| ![Health Profile](demo/screenshots/11_health_profile.webp) Health Profile | ![Care Plan](demo/screenshots/12_care_plan.webp) Care Plan |
+| ![Staff Workspace](demo/screenshots/13_staff_workspace.webp) Staff Workspace | ![Clinical Review](demo/screenshots/14_clinical_review.webp) Clinical Review |
+| ![Settings](demo/screenshots/15_settings_privacy.webp) Settings and privacy | ![MediBot](demo/screenshots/16_medibot_emergency.webp) MediBot, emergency |
+
+Phone: [dashboard](demo/screenshots/m1_dashboard.webp), [heart](demo/screenshots/m2_heart.webp), [emergency](demo/screenshots/m3_vita_emergency.webp),
+[risk insights](demo/screenshots/m4_risk_insights.webp).
+
+## 6. What was checked
+
+`tools/browser/demo_check.js` opens every menu entry as patient, clinician and administrator on a desktop (1366 × 768) and a phone (Pixel 7 size), and
+runs the steps of section 4. For each page it checks: the page opens from the menu, "112" is on the screen, the data is labelled as invented, nothing
+scrolls sideways, no script error, and no finding of the automatic accessibility check (axe, WCAG 2.2 A and AA).
+Result: [browser_check.json](demo/browser_check.json).
+
+CI runs the Windows lines of sections 1 and 2 on a Windows machine, then the same browser check (job `windows-demo`).
+Not checked: a screen reader, a real phone, macOS, a scanned report on Windows (this also needs Tesseract).

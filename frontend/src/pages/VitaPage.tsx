@@ -106,7 +106,7 @@ export function VitaPage({ user }: { user: User }) {
   // browsers satisfy scrollIntoView by panning the visual viewport, which pushes the sticky header off-screen.
   // Runs again once the history drawer has closed and the lock is released.
   React.useEffect(() => {
-    if (historyDrawer) return
+    if (historyDrawer || !messages.length) return      // an empty chat opens at its top
     const last = messages[messages.length - 1]
     // PO-03: emergency guidance is shown from its start, so "Call 112" is visible however long the text below it is.
     const urgent = !!(last?.response?.emergency || last?.response?.emergency_banner)

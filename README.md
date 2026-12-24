@@ -40,7 +40,7 @@ MediBot is an educational health-information assistant that runs **entirely on y
 
 ## Quick start
 
-Needs **Python 3.12** (the version of the release image; 3.13 also works), Git and about 1 GB of disk. Scanned reports also need Tesseract. Tested on Linux; the lock file also holds the packages for macOS and Windows, but nobody has tested them there. **For research with invented data only: never enter real health data.**
+Needs **Python 3.12** (the version of the release image; 3.13 also works), Git and about 1 GB of disk. Scanned reports also need Tesseract. Tested on Linux and, for the demonstration, on Windows in CI; macOS was not tested. **To show it with invented data, on Windows too:** [docs/DEMONSTRATION.md](docs/DEMONSTRATION.md). **Overview of the project:** [docs/HANDOVER.md](docs/HANDOVER.md). **For research with invented data only: never enter real health data.**
 
 <!-- clean install: start -->
 ```bash

@@ -89,6 +89,7 @@ def _keys_check(ext) -> dict:
     return {"status": "ok"}
 
 
+DEMO_NOTICE = "Research demonstration: every person, report and value shown here is invented. Nothing is clinically approved."
 EMERGENCY_REDUCED = ("Emergency recognition is reduced on this server: the emergency model is missing or cannot run, so only "
                      "known phrases are recognised. For research with synthetic data only. In an emergency call 112.")
 

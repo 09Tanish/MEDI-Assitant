@@ -1,0 +1,72 @@
+{
+ "_about": "Versioned research demonstration baseline. An engineering record of the repository owner's decision: not a clinical approval, not release acceptance and not authorization to merge or deploy.",
+ "version": "research-demo-1.0.0",
+ "date": "2026-12-24",
+ "decided_by": "repository owner",
+ "owner_words": "I authorize conditional engineering acceptance of the correction package once these conditions are satisfied. Preserve PO-06, all unmet research targets, unresolved safety findings, weaknesses, hazards and clinical release restrictions.",
+ "gate": {
+  "condition": "Six corrections pass mandatory regression and both CI workflows",
+  "met": true,
+  "verified_commit": "0c1e67473acff3f51b09394a1a6521b64a182a98",
+  "pull_request": 35,
+  "ci": "30 of 30 checks passed",
+  "runs": [
+   51673667482,
+   51673673487
+  ]
+ },
+ "accepted_conditionally": [
+  "PO-01",
+  "PO-02",
+  "PO-03",
+  "PO-04",
+  "PO-05",
+  "PO-07"
+ ],
+ "baseline": {
+  "branch": "feature/preventvital-final-corrections",
+  "pull_request": 35,
+  "commit": "The last commit of the branch at the freeze. A commit cannot name itself; it is named in the description of pull request 35.",
+  "added_after_the_verified_commit": [
+   "tools/demo.py and the label of invented data (refused in production)",
+   "start on Windows (memory figure read only where it exists)",
+   "line ends kept on every system",
+   "an empty VITA chat opens at its top",
+   "CI job windows-demo",
+   "docs/HANDOVER.md, docs/DEMONSTRATION.md, docs/DEMO_SCRIPT.md"
+  ]
+ },
+ "historical_evidence_git_trees": {
+  "commit": "0c1e67473acff3f51b09394a1a6521b64a182a98",
+  "docs/audit": "b442144d5ed3f77122665759aa18bd3990fdc91b",
+  "docs/evaluation": "9e15379fb5c7d95182f10eef807ecd40de79b83f",
+  "docs/research": "616fe9d74c26c82b82e8ce197c9786ab853c1d47",
+  "evaluation": "8db89f537dd82ea7f6f3947117935a387bd438ee"
+ },
+ "still_open": {
+  "deferred": [
+   "PO-06"
+  ],
+  "audit_problems": {
+   "total": 58,
+   "target_met": 30,
+   "partly": 4,
+   "not_met": 24,
+   "formally_closed": 0,
+   "block_a_release": 24
+  },
+  "hazards_open": 83,
+  "hazards_scored": 0,
+  "weaknesses_open": 28,
+  "medical_documents_approved": 0,
+  "clinical_configurations_approved": 0
+ },
+ "not_authorized": [
+  "Merging or changing main",
+  "Deployment",
+  "Another optimization cycle",
+  "Approval of medical content or activation of an unapproved capability",
+  "Clinical trials and phases 14 to 17"
+ ],
+ "next": "Stop after the research demonstration and handover"
+}

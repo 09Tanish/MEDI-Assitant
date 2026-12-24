@@ -24,7 +24,7 @@ from chatbot.storage import SessionStore
 from preventvital import init_foundation
 from preventvital.knowledge import content_policy
 from preventvital.config import ENV_VAR, ConfigError, load_config, resolve_environment
-from preventvital.ops import EMERGENCY_REDUCED, emergency_layer_works
+from preventvital.ops import DEMO_NOTICE, EMERGENCY_REDUCED, emergency_layer_works
 
 BASE_DIR = Path(__file__).resolve().parent
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -90,6 +90,10 @@ class ChatContext:
         return [content_policy.stored_message(m, view) for m in messages]
 
 
+def _notices(app: Flask) -> dict[str, str]:
+    return {"emergency_notice": _emergency_notice(app), "demo_notice": DEMO_NOTICE if app.extensions["preventvital"].cfg["DEMO"] else ""}
+
+
 def _emergency_notice(app: Flask) -> str:
     """Text for people when the emergency model is missing or cannot run; empty when every layer works (PO-02)."""
     return "" if emergency_layer_works(app) else EMERGENCY_REDUCED
@@ -101,7 +105,7 @@ def _page_routes(app: Flask, ctx: ChatContext) -> None:
 
     @app.get("/")
     def index():
-        return render_template("index.html", disclaimer=DISCLAIMER, emergency_notice=_emergency_notice(app))
+        return render_template("index.html", disclaimer=DISCLAIMER, **_notices(app))
 
     @app.get("/api/health")
     def health():
@@ -135,7 +139,7 @@ def _page_routes(app: Flask, ctx: ChatContext) -> None:
     def not_found(_):
         if request.path.startswith("/api/"):
             return bad_request("Not found.", 404)
-        return render_template("index.html", disclaimer=DISCLAIMER, emergency_notice=_emergency_notice(app)), 404
+        return render_template("index.html", disclaimer=DISCLAIMER, **_notices(app)), 404
 
 
 def _chat_routes(app: Flask, ctx: ChatContext) -> None:
