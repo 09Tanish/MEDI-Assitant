@@ -59,11 +59,10 @@ RUN --mount=type=secret,id=build_ca,required=false \
     if [ -f /run/secrets/build_ca ]; then export SSL_CERT_FILE=/run/secrets/build_ca; fi \
  && python tools/fetch_emergency_model.py /opt/models/emergency
 
+# The NLTK word lists are no longer downloaded: they lay in the home folder of root, where the application cannot read, so
+# MediBot has always used its built-in normaliser here (audit package 6; about 170 MB).
 COPY . .
-RUN --mount=type=secret,id=build_ca,required=false \
-    if [ -f /run/secrets/build_ca ]; then export SSL_CERT_FILE=/run/secrets/build_ca; fi \
- && (python setup_offline_data.py || echo "NLTK data not downloaded: MediBot uses its built-in normaliser") \
- && useradd --system --uid 10001 --home /app preventvital \
+RUN useradd --system --uid 10001 --home /app preventvital \
  && mkdir -p /data && chown preventvital /data && chmod 700 /data \
  && python -m compileall -q app.py preventvital chatbot migrations
 

@@ -58,7 +58,9 @@ gate, clinical text or emergency rule was changed. Everything was measured on on
 | Python packages | 123 | 64 |
 
 **Which size counts.** The audit wrote 2.05 GB, the figure of `docker images`, which adds the packed and the unpacked copy. By that figure the
-image is 1.66 GB, above 1.5. CI checks the unpacked layers, which is the space that the image takes when it runs. Nothing that serves safety
+image is 1.66 GB, above 1.5. CI checks the unpacked layers, which is the space that the image takes when it runs. The first CI
+build of this package was 1.36 GB: with an open network the build also fetched word lists (about 170 MB) that the application could not read.
+They are no longer fetched; the figures above were measured without them, before and after. Nothing that serves safety
 was removed: the emergency model, the search model, the text recognition and all checks are in the image.
 
 ## Failures that were tried
@@ -87,6 +89,6 @@ Numbers: `docs/evaluation/package6_operations.json`; tool: `tools/operations_exp
 
 ## Checks
 
-Full suite 2,842 tests; PostgreSQL 53; the production configuration in a browser (66 and 20 checks), the laboratory review in a browser, and
+Full suite 2,843 tests; PostgreSQL 53; the production configuration in a browser (66 and 20 checks), the laboratory review in a browser, and
 the accessibility check without a violation. Style, types, security scan, circular packages, API description, traceability, change control and
 the audit register pass. The results of CI are in the pull request.

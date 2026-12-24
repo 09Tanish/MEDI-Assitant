@@ -129,7 +129,9 @@ def problems(value, sch: dict, where: str = "$") -> list[str]:
         for v in value.values():
             out += problems(v, sch["additionalProperties"], f"{where}.*")
     elif have == "object":
-        out += [f"{where}.{k} is not described" for k in value.keys() - sch["properties"].keys()]
+        counts = {json.dumps(p.get("type")) for p in sch["properties"].values()} == {'"integer"'}   # a table of counts by name:
+        out += [f"{where}.{k} is not described" for k, v in value.items()       # which names occur depends on the data
+                if k not in sch["properties"] and not (counts and type(v) is int)]
         out += [f"{where}.{k} is missing" for k in set(sch.get("required", ())) - value.keys()]
         for k in value.keys() & sch["properties"].keys():
             out += problems(value[k], sch["properties"][k], f"{where}.{k}")

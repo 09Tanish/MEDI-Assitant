@@ -35,6 +35,12 @@ def test_a_changed_answer_is_noticed(value, problem):
     assert (found == []) if problem is None else found[0].startswith(problem)
 
 
+def test_a_table_of_counts_may_have_another_name():
+    table = contract.schema(contract.shape({"no_source": 1, "retracted": 2}))
+    assert contract.problems({"no_source": 1, "retracted": 2, "pending_review": 3}, table) == []
+    assert contract.problems({"no_source": 1, "retracted": 2, "name": "x"}, table) == ["$.name is not described"]
+
+
 def test_a_wrong_method_is_refused_as_json(app):  # noqa: F811
     c = app.test_client()
     for path in ("/api/health", "/api/chat", "/api/v1/auth/login", "/api/v1/labs/reports"):
