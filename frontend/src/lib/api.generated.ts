@@ -824,7 +824,7 @@ export interface Answers {
   "GET /api/v1/admin/assurance/research-overview": {
     evidence: {
       files: Array<{
-        last_committed: string
+        last_committed: null | string
         path: string
         sha256: string
       }>
@@ -3746,11 +3746,11 @@ export interface Answers {
             candidate: number
             confirmed: number
           }
-          pending_review: {
+          pending_review?: {
             candidate: number
             confirmed: number
           }
-          technical_failure: {
+          technical_failure?: {
             candidate: number
             confirmed: number
           }
@@ -4998,12 +4998,37 @@ export interface Answers {
           version: null
         }>
         description?: string
-        duration?: null
+        duration?: null | {
+          source: {
+            organization: string
+            publication_date: null
+            section: null
+            title: string
+            url: null
+            version: null
+          }
+          weeks: number
+        }
         educational_goals?: Array<string>
         effective_date: string
         eligibility?: {
           criteria: {
-            all: null
+            all: Array<{
+              all: null
+              any: null
+              between: null
+              compare: null | {
+                obs: string
+                op: string
+                value: string
+              }
+              interpretation: null
+              repeated: null
+              risk_flag: null | {
+                ref: string
+              }
+              vital_score: null
+            }> | null
             any: Array<{
               all: null
               any: null
@@ -5019,7 +5044,7 @@ export interface Answers {
                 ref: string
               }
               vital_score: null
-            }>
+            }> | null
             between: null
             compare: null
             interpretation: null
@@ -5027,7 +5052,20 @@ export interface Answers {
             risk_flag: null
             vital_score: null
           }
-          exclusions: null
+          exclusions: null | {
+            all: null
+            any: null
+            between: null
+            compare: {
+              obs: string
+              op: string
+              value: string
+            }
+            interpretation: null
+            repeated: null
+            risk_flag: null
+            vital_score: null
+          }
           missing_data: {
             policy: string
           }

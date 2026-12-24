@@ -77,6 +77,8 @@ had passed; the pictures showed it. Both are corrected and now have a check.
 | Full test suite, 158 files in four parallel parts, 2026-12-24 | 2,882 passed, 24 skipped, **3 failed** |
 | The 3 failures | 2: the API description did not have the new fields yet; it was rebuilt from the recorded answers. 1: a new check found a second place in the README that installed from `requirements.txt` (section on hosting); corrected |
 | The failed files after the correction | all passed |
+| First CI run of the pull request (`e338f81`) | one part failed twice: the rebuilt API description had become too narrow, because an answer with counters depends on the order of the tests. The old description was kept and only the new fields were added |
+| Full suite again | 2,861 passed, 24 skipped, 20 failed or stopped because the test machine had no disk space left ("report could not be stored"). With free space the three files concerned passed completely (116 tests) |
 | Interface tests, type check, build | 99 passed, no error |
 | Ruff, Python type check, change control, traceability, module cycles | no new finding |
 | CI | see the pull request; it runs the full suite again, also with PostgreSQL and the release image |

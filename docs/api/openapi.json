@@ -4173,7 +4173,10 @@
               "type": "object",
               "properties": {
                "last_committed": {
-                "type": "string"
+                "type": [
+                 "null",
+                 "string"
+                ]
                },
                "path": {
                 "type": "string"
@@ -17954,9 +17957,7 @@
                 }
                },
                "required": [
-                "missing_evidence",
-                "pending_review",
-                "technical_failure"
+                "missing_evidence"
                ]
               },
               "since": {
@@ -24142,7 +24143,50 @@
                "type": "string"
               },
               "duration": {
-               "type": "null"
+               "type": [
+                "null",
+                "object"
+               ],
+               "properties": {
+                "source": {
+                 "type": "object",
+                 "properties": {
+                  "organization": {
+                   "type": "string"
+                  },
+                  "publication_date": {
+                   "type": "null"
+                  },
+                  "section": {
+                   "type": "null"
+                  },
+                  "title": {
+                   "type": "string"
+                  },
+                  "url": {
+                   "type": "null"
+                  },
+                  "version": {
+                   "type": "null"
+                  }
+                 },
+                 "required": [
+                  "organization",
+                  "publication_date",
+                  "section",
+                  "title",
+                  "url",
+                  "version"
+                 ]
+                },
+                "weeks": {
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "source",
+                "weeks"
+               ]
               },
               "educational_goals": {
                "type": "array",
@@ -24160,10 +24204,85 @@
                  "type": "object",
                  "properties": {
                   "all": {
-                   "type": "null"
+                   "type": [
+                    "array",
+                    "null"
+                   ],
+                   "items": {
+                    "type": "object",
+                    "properties": {
+                     "all": {
+                      "type": "null"
+                     },
+                     "any": {
+                      "type": "null"
+                     },
+                     "between": {
+                      "type": "null"
+                     },
+                     "compare": {
+                      "type": [
+                       "null",
+                       "object"
+                      ],
+                      "properties": {
+                       "obs": {
+                        "type": "string"
+                       },
+                       "op": {
+                        "type": "string"
+                       },
+                       "value": {
+                        "type": "string"
+                       }
+                      },
+                      "required": [
+                       "obs",
+                       "op",
+                       "value"
+                      ]
+                     },
+                     "interpretation": {
+                      "type": "null"
+                     },
+                     "repeated": {
+                      "type": "null"
+                     },
+                     "risk_flag": {
+                      "type": [
+                       "null",
+                       "object"
+                      ],
+                      "properties": {
+                       "ref": {
+                        "type": "string"
+                       }
+                      },
+                      "required": [
+                       "ref"
+                      ]
+                     },
+                     "vital_score": {
+                      "type": "null"
+                     }
+                    },
+                    "required": [
+                     "all",
+                     "any",
+                     "between",
+                     "compare",
+                     "interpretation",
+                     "repeated",
+                     "risk_flag",
+                     "vital_score"
+                    ]
+                   }
                   },
                   "any": {
-                   "type": "array",
+                   "type": [
+                    "array",
+                    "null"
+                   ],
                    "items": {
                     "type": "object",
                     "properties": {
@@ -24265,7 +24384,62 @@
                  ]
                 },
                 "exclusions": {
-                 "type": "null"
+                 "type": [
+                  "null",
+                  "object"
+                 ],
+                 "properties": {
+                  "all": {
+                   "type": "null"
+                  },
+                  "any": {
+                   "type": "null"
+                  },
+                  "between": {
+                   "type": "null"
+                  },
+                  "compare": {
+                   "type": "object",
+                   "properties": {
+                    "obs": {
+                     "type": "string"
+                    },
+                    "op": {
+                     "type": "string"
+                    },
+                    "value": {
+                     "type": "string"
+                    }
+                   },
+                   "required": [
+                    "obs",
+                    "op",
+                    "value"
+                   ]
+                  },
+                  "interpretation": {
+                   "type": "null"
+                  },
+                  "repeated": {
+                   "type": "null"
+                  },
+                  "risk_flag": {
+                   "type": "null"
+                  },
+                  "vital_score": {
+                   "type": "null"
+                  }
+                 },
+                 "required": [
+                  "all",
+                  "any",
+                  "between",
+                  "compare",
+                  "interpretation",
+                  "repeated",
+                  "risk_flag",
+                  "vital_score"
+                 ]
                 },
                 "missing_data": {
                  "type": "object",
