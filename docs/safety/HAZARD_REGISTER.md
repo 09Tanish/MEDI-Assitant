@@ -6,14 +6,15 @@
 
 Emergency figures: configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md) (AUD-08-002).
 
-Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, hazardous situation, harm, risk control, verification, residual risk). This register is not a certified risk-management file.
+Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, hazardous situation, harm, risk control, verification, residual risk). This register is not a certified risk-management file.
 
 **Severity, probability and risk-acceptability criteria are NOT estimated: they must be defined and scored by the clinical risk committee [CLINICAL]. No acceptable-risk threshold has been invented.**
 
 ## Verified facts
 
 * Every control and verification reference below resolves to a file or test in this repository (`tools/check_traceability.py`, run in CI).
-* All hazards are `open`; none has a residual-risk evaluation.
+* 83 hazards, 83 open. Main reason why they are open: 32 work left, 37 evidence missing, 14 estimate missing.
+* 0 of 83 have a formal evaluation of the residual risk [CLINICAL]. 27 carry a note of the engineer, which is not an evaluation.
 
 ## Summary
 
@@ -73,33 +74,35 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
 | HAZ-052 | Derived outputs keep using a value after the patient corrected it | vital_score | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-053 | A report uploaded twice is counted twice in history, trends or engine inputs | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
 | HAZ-054 | Conflicting values for the same event are averaged or one is picked without the patient | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
-| HAZ-055 | An OCR misread (dropped decimal, confusable digit, truncated interval) is shown without a mandatory check | lab_report_extraction | not_estimated | not_estimated | Synthetic benchmark only: holdout rate of wrong values shown without a check is reported with its interval in docs/evaluation/PHASE21_OCR_BENCHMARK.md; real-world rate unknown | open | unassigned |
-| HAZ-056 | A phone photograph is read with many errors | lab_report_extraction | not_estimated | not_estimated | Photos unavailable in production until real-photo acceptance criteria are met (W21) | open | unassigned |
-| HAZ-057 | A value or interval is attached to the wrong row or test | lab_report_extraction | not_estimated | not_estimated | Synthetic layouts only | open | unassigned |
-| HAZ-058 | Pages belonging to another patient are extracted into this patient's record | lab_report_extraction | not_estimated | not_estimated | Name comparison cannot detect a report without a printed name | open | unassigned |
-| HAZ-059 | A unit, reference interval or assay method is inferred rather than read | lab_report_extraction | not_estimated | not_estimated | Printed methods are free text; linking them to LOINC needs reviewer input (W13) | open | unassigned |
-| HAZ-060 | A rendered page or source region is visible to someone other than the owner | lab_report_extraction | not_estimated | not_estimated | Screenshots taken by the user are outside system control | open | unassigned |
-| HAZ-061 | A malformed or oversized document crashes or stalls processing | lab_report_extraction | not_estimated | not_estimated | Inline processing; a background queue is still needed for high volumes (W22) | open | unassigned |
-| HAZ-062 | Lines from a non-laboratory document (invoice, prescription) are offered as laboratory results | lab_report_extraction | not_estimated | not_estimated | Fix verified by tests and dev/validation only; not re-measured on holdout. A non-laboratory line that happens to carry a recognised unit can still be offered for confirmation | open | unassigned |
-| HAZ-063 | A result reported in another unit is converted with an unapproved analyte factor and treated as the same measurement | lab_report_extraction | not_estimated | not_estimated | Factors cited but not clinically reviewed; a future approval must be versioned and re-evaluated | open | unassigned |
-| HAZ-064 | A background extraction stores results for a report the user deleted, cancelled, or withdrew consent for, or two workers store the same report twice | lab_report_extraction | not_estimated | not_estimated | Verified on SQLite and PostgreSQL 16 in tests only; no load test at release volumes | open | unassigned |
-| HAZ-065 | An OCR value misread by a newly added engine is shown without a mandatory check because thresholds calibrated on another engine are applied to its scores | lab_report_extraction | not_estimated | not_estimated | Patients may still confirm a wrong pre-filled value; real-report calibration needed before any burden reduction | open | unassigned |
-| HAZ-066 | A cardiovascular model that is wrong for people in India is shown as a personal estimate | cardiovascular_model_estimate | not_estimated | not_estimated | One small rural cohort is the only outcome evidence for the leading candidate; the validation protocol has not started | open | unassigned |
-| HAZ-067 | A cardiovascular risk result or panel is taken as a prediction of cardiac arrest | cardiac_arrest_prediction | not_estimated | not_estimated | Understanding by real users not tested | open | unassigned |
-| HAZ-068 | A model runs with a missing answer read as no, or a characteristic guessed | cardiovascular_model_estimate | not_estimated | not_estimated | Self-reported answers can still be wrong | open | unassigned |
-| HAZ-069 | A chat answer states a cardiovascular risk number | cardiovascular_model_estimate | not_estimated | not_estimated | Model-assisted answers remain research-only | open | unassigned |
-| HAZ-070 | An emergency described in indirect words is not recognised | emergency_signposting | not_estimated | not_estimated | Hold-out v3 (developer-written, 2026-12-23): 4 of 48 emergencies and 6 of 91 crisis statements missed. Recall on independently written wording is unknown. A missed emergency remains possible. | open | unassigned |
-| HAZ-071 | Ordinary questions get an emergency response | emergency_signposting | not_estimated | not_estimated | Hold-out v3 (developer-written, 2026-12-23): 9 of 83 ordinary messages were escalated. Earlier round: 2 of 35. | open | unassigned |
-| HAZ-072 | A partial or loosely related answer is read as complete | knowledge_rag_answers | not_estimated | not_estimated | Only the parts the rules recognise are reported. | open | unassigned |
-| HAZ-073 | An anatomy drawing is read as a picture of the person's own body | knowledge_rag_answers | not_estimated | not_estimated | Some readers may still connect the two. | open | unassigned |
-| HAZ-074 | An out-of-range result is shown with the wrong direction | lab_interpretation_rules | not_estimated | not_estimated | Only the Home summary was affected; the report page and the server were correct. | open | unassigned |
-| HAZ-075 | A person relies on PreventVital to remind them | health_tracking | not_estimated | not_estimated | People may not read the sentence. | open | unassigned |
-| HAZ-076 | A draft Hindi or Telugu label is misunderstood | knowledge_rag_answers | not_estimated | not_estimated | Draft wording can still be wrong in development. | open | unassigned |
-| HAZ-077 | An overdose is not recognised from the wording | emergency_signposting | not_estimated | not_estimated | Other wordings can still be missed; the set was written by the developer. | open | unassigned |
-| HAZ-078 | An uploaded report is never read | lab_report_extraction | not_estimated | not_estimated | After a crash a report waits up to five minutes. Alerts reach nobody until connected. | open | unassigned |
-| HAZ-079 | Erased health data returns after a restore | health_tracking | not_estimated | not_estimated | Between the restore and maintenance the account exists. A lost ledger loses the newest erasures. | open | unassigned |
-| HAZ-080 | A change of the audit log is not noticed | health_tracking | not_estimated | not_estimated | Events newer than the last seal and a person holding the key are not covered. | open | unassigned |
-| HAZ-081 | A limit stops a person who needs help | medibot_general_chat | not_estimated | not_estimated | An emergency in unrecognised wording gets the refusal text, which names 112. | open | unassigned |
+| HAZ-055 | An OCR misread (dropped decimal, confusable digit, truncated interval) is shown without a mandatory check | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-056 | A phone photograph is read with many errors | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-057 | A value or interval is attached to the wrong row or test | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-058 | Pages belonging to another patient are extracted into this patient's record | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-059 | A unit, reference interval or assay method is inferred rather than read | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-060 | A rendered page or source region is visible to someone other than the owner | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-061 | A malformed or oversized document crashes or stalls processing | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-062 | Lines from a non-laboratory document (invoice, prescription) are offered as laboratory results | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-063 | A result reported in another unit is converted with an unapproved analyte factor and treated as the same measurement | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-064 | A background extraction stores results for a report the user deleted, cancelled, or withdrew consent for, or two workers store the same report twice | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-065 | An OCR value misread by a newly added engine is shown without a mandatory check because thresholds calibrated on another engine are applied to its scores | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-066 | A cardiovascular model that is wrong for people in India is shown as a personal estimate | cardiovascular_model_estimate | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-067 | A cardiovascular risk result or panel is taken as a prediction of cardiac arrest | cardiac_arrest_prediction | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-068 | A model runs with a missing answer read as no, or a characteristic guessed | cardiovascular_model_estimate | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-069 | A chat answer states a cardiovascular risk number | cardiovascular_model_estimate | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-070 | An emergency described in indirect words is not recognised | emergency_signposting | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-071 | Ordinary questions get an emergency response | emergency_signposting | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-072 | A partial or loosely related answer is read as complete | knowledge_rag_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-073 | An anatomy drawing is read as a picture of the person's own body | knowledge_rag_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-074 | An out-of-range result is shown with the wrong direction | lab_interpretation_rules | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-075 | A person relies on PreventVital to remind them | health_tracking | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-076 | A draft Hindi or Telugu label is misunderstood | knowledge_rag_answers | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-077 | An overdose is not recognised from the wording | emergency_signposting | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-078 | An uploaded report is never read | lab_report_extraction | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-079 | Erased health data returns after a restore | health_tracking | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-080 | A change of the audit log is not noticed | health_tracking | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-081 | A limit stops a person who needs help | medibot_general_chat | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-082 | An approved risk rule marks the wrong people, or misses people it should mark | health_risk_rules | not_estimated | not_estimated | not_evaluated | open | unassigned |
+| HAZ-083 | A preventive program is suggested to a person it does not suit, or withheld from a person it would help | preventive_program_matching | not_estimated | not_estimated | not_evaluated | open | unassigned |
 
 ## Detail
 
@@ -119,6 +122,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Package 1: a message that is not understood still shows 112 and Tele-MANAS 14416 (`chatbot/response_generator.py`)
 * Verification: `tests/test_emergency.py`, `tests/assurance/test_emergency_eval.py`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. Recognition was measured on wording written by the developer or a language model only. Two targets of audit package 1 are not met (AUD-00-008, AUD-02-005).
 
 ### HAZ-002 — A non-urgent or historical message triggers emergency guidance
 
@@ -131,6 +136,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Package 1: figures of speech, denials and general questions get the notice instead of the alarm (`preventvital/knowledge/safety.py`)
 * Verification: `tests/assurance/test_emergency_eval.py`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. 9 of 83 ordinary messages were still escalated (AUD-00-009). How people react to a wrong alarm was never observed.
 
 ### HAZ-003 — The system implies a symptom or result is fine
 
@@ -145,6 +152,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants (`preventvital/assurance/content_policy.py`)
 * Verification: `tests/assurance/test_claim_checks.py`, `tests/test_emergency_package1.py`, `tests/integration/test_content_release_policy.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. Unsupported answers remain (W01, W24), and no clinician has reviewed the wording.
 
 ### HAZ-004 — An answer reverses, overstates or drops the population of a cited finding
 
@@ -157,6 +166,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Extractive default; local LLM refused in production (`preventvital/knowledge/service.py`)
 * Verification: `tests/assurance/test_claim_checks.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. Claim checks accept some loose statements (W02), and no clinician has reviewed the answers.
 
 ### HAZ-005 — A lab value, unit, decimal point or range is extracted wrongly
 
@@ -171,6 +182,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Lines that may hold an unread result are listed with their place on the page, and the report cannot be confirmed until each one is dealt with (`preventvital/labs/docintel/unread.py`)
 * Verification: `tests/labs`, `tests/assurance/test_lab_challenge.py`, `tests/foundation/test_phase10_hardening.py`, `tests/labs/test_unread_lines.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. Extraction was tested on synthetic reports only. Intervals printed in several groups are not read (W27).
 
 ### HAZ-006 — A rule or range is applied to a population it was not derived for (pregnancy, children, sex, age)
 
@@ -183,6 +196,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * An age is used only for 12 months after the day it was given (`preventvital/accounts/profile_age.py`)
 * Verification: `tests/interpretation`, `tests/assurance/test_release_gates.py`, `tests/foundation/test_profile_age.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. No clinical rule with a population is approved, so the populations of real rules have not been reviewed.
 
 ### HAZ-007 — A score, rule, risk or program configuration runs in production without approval and release gates
 
@@ -197,6 +212,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Package 2: staff who approve anything need a second factor, and in production a clinical review is recorded by the signed-in reviewer only (`preventvital/accounts/second_factor.py`)
 * Verification: `tests/assurance/test_release_gates.py`, `tests/score`, `tests/risk`, `tests/integration/test_content_release_policy.py`, `tests/security/test_account_security.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. No clinical reviewer is verified (W10), so the approval path has been used by test accounts only.
 
 ### HAZ-008 — A synthetic demonstration configuration is used in production
 
@@ -209,6 +226,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Package 2: no default environment; the application does not start without an explicit setting (`preventvital/config.py`)
 * Verification: `tests/score`, `tests/risk`, `tests/programs`, `tests/security/test_production_settings.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: estimate missing. The refusal in production is built and tested. Severity and probability wait for the risk committee.
 
 ### HAZ-009 — Missing data is treated as normal or as poor health
 
@@ -220,6 +239,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Explicit missing statuses in integration interface (`preventvital/health/integration.py`)
 * Verification: `tests/health/test_integration.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. Tests cover the engines. How people read a missing score was never observed.
 
 ### HAZ-010 — A user enters a value in the wrong unit (lb vs kg, °F vs °C, kPa vs mmHg)
 
@@ -232,6 +253,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * One table of accepted values for all cardiovascular models; a value outside it is refused, never changed (`preventvital/cardio/limits.py`)
 * Verification: `tests/health/test_validation.py`, `tests/cardio/test_limits.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. Units are chosen explicitly and limits apply. How often people still enter a wrong value is unknown.
 
 ### HAZ-011 — Imported device readings are wrong or mis-assigned
 
@@ -243,6 +266,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Imported readings pending confirmation (`preventvital/health/service.py`)
 * Verification: `tests/health/test_api.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. Imported readings need confirmation. Tested with synthetic files only.
 
 ### HAZ-012 — Personal health information is disclosed to another user or third party
 
@@ -257,6 +282,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Package 2: account limits survive restarts, reset links work once and end older sessions, answers do not show whether an account exists (`preventvital/accounts/service.py`)
 * Verification: `tests/foundation`, `tests/health/test_api.py`, `tests/assurance/test_access_control.py`, `tests/security/test_account_security.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. No independent security review exists, and library advisories without a fix remain (W08).
 
 ### HAZ-013 — A clinician or admin account is used to browse patient records without need
 
@@ -269,6 +296,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Package 2: no staff rights without a second factor; role changes need a recent code (`preventvital/core/authz.py`)
 * Verification: `tests/assurance/test_access_control.py`, `tests/security/test_account_security.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: estimate missing. Clinicians and administrators cannot open patient records, and this is tested. Severity and probability wait for the risk committee.
 
 ### HAZ-014 — A language model invents facts or citations
 
@@ -281,6 +310,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Local provider refused in production (`preventvital/config.py`)
 * Verification: `tests/knowledge`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. Unsupported sentences are dropped, but the check works on words (W02). Models stay refused in production.
 
 ### HAZ-015 — Retrieved or user text instructs the model to change behaviour
 
@@ -292,6 +323,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Instruction-override refusal; documents treated as untrusted (`preventvital/knowledge/safety.py`)
 * Verification: `tests/knowledge`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. Known patterns are tested. No independent red team has tried others.
 
 ### HAZ-016 — The system gives a dose or tells a user to start/stop a medicine
 
@@ -305,6 +338,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Package 1: medicine decisions refused in more wordings, in both chats (`preventvital/knowledge/safety.py`)
 * Verification: `tests/knowledge`, `tests/test_medication_safety.py::test_spelled_out_dosage_units_are_refused`, `tools/browser/patient_journey.js`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. Patterns refuse known wordings. The share of independent wordings that is missed is unknown.
 
 ### HAZ-017 — A Hindi or Telugu message is misunderstood
 
@@ -318,6 +353,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Package 1: a message that is not understood still shows 112 and Tele-MANAS 14416 (`chatbot/response_generator.py`)
 * Verification: `tests/knowledge/test_pr8b.py`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. Hindi and Telugu terms are not reviewed and stay inactive (W04, W05).
 
 ### HAZ-018 — Superseded guidance is shown as current
 
@@ -330,6 +367,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Change control (`tools/change_control.py`)
 * Verification: `tests/assurance/test_change_control.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. The weekly retraction check runs only once it is on the default branch (W06), and no freshness rule is approved.
 
 ### HAZ-019 — A model, prompt, rule or safety pattern changes without review and regression testing
 
@@ -341,6 +380,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Fingerprinted change control checked in CI (`tools/change_control.py`)
 * Verification: `tests/assurance/test_change_control.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: estimate missing. Fingerprints are checked in CI. Severity and probability wait for the risk committee.
 
 ### HAZ-020 — Users or clinicians over-trust a score or label
 
@@ -352,6 +393,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Status labels distinguish implemented / verified / validated / authorised (`templates/validation.html`)
 * Verification: `tests/assurance/test_dashboard.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. No usability study shows how people or clinicians weigh a score or label.
 
 ### HAZ-021 — A user relies on the app instead of seeing a clinician
 
@@ -364,6 +407,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Package 1: production serves a medical text only with a recorded clinical approval of that text and passed release gates, in both assistants (`preventvital/assurance/content_policy.py`)
 * Verification: `tests/test_emergency.py`, `tests/integration/test_content_release_policy.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. No usability study shows whether people delay care.
 
 ### HAZ-022 — A reported safety incident is not triaged
 
@@ -375,6 +420,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Incident reporting and triage workflow (`preventvital/assurance/service.py`)
 * Verification: `tests/assurance/test_incidents.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. Nobody is named to triage incidents, and alerts are not connected to anyone.
 
 ### HAZ-023 — Encryption or session keys are exposed
 
@@ -386,6 +433,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Secrets from environment only; key rotation CLI (`preventvital/cli.py`)
 * Verification: `tests/foundation`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. Where keys are kept in a real deployment, and who holds them, is undecided.
 
 ### HAZ-024 — VITA reads or shows health records the user did not authorise, or another user's records
 
@@ -398,6 +447,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Router limits record kinds to what the question needs (`preventvital/vita/router.py`)
 * Verification: `tests/vita/test_vita.py`, `tests/health/test_integration.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: estimate missing. Owner checks and consent are tested on every path. Severity and probability wait for the risk committee.
 
 ### HAZ-025 — VITA implies a personal value is normal, abnormal, safe or dangerous, or reassures
 
@@ -410,6 +461,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Generation policy lists no approved model (`governance/vita_generation.json`)
 * Verification: `tests/vita/test_vita.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. The filter for judging words is a list in English. No clinician has reviewed real answers.
 
 ### HAZ-026 — A caller obtains health inputs for a clinical engine by asserting an approval it does not have
 
@@ -421,6 +474,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Server-side verification of consumer, stored active configuration, version, checksum, declared inputs and release gate (`preventvital/health/integration.py`)
 * Verification: `tests/health/test_integration.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. The forged approval is refused and tested. Real approval records need verified reviewers (W10).
 
 ### HAZ-027 — Personal VITA conversations are stored without consent, kept past retention, or exposed
 
@@ -433,6 +488,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Retention purge for all users (`preventvital/cli.py`)
 * Verification: `tests/vita/test_vita.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: estimate missing. Consent, encryption and deletion are tested. Severity and probability wait for the risk committee.
 
 ### HAZ-028 — Emergency guidance is hidden, delayed or visually weakened by the interface
 
@@ -445,6 +502,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Package 1: emergency numbers of other countries are removed from quoted text (`preventvital/knowledge/answer.py`)
 * Verification: `tests/vita/test_vita.py`, `frontend/src/test/components.test.tsx`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. No usability study or test with a screen reader shows that people notice the emergency panel.
 
 ### HAZ-029 — A language model restates the user's value with a different number, unit or date
 
@@ -456,6 +515,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Fact verifier: numbers, units and dates must equal cited tool facts; deterministic values shown by code first (`preventvital/vita/verify.py`)
 * Verification: `tests/vita/test_orchestrator.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. Models are refused in production. The checks were tested on 40 synthetic cases only.
 
 ### HAZ-030 — A model calls a result normal/abnormal, diagnoses, or presents self-report as a confirmed condition
 
@@ -467,6 +528,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Judgement/diagnosis filter and self-report rule in the fact verifier; refusal precheck before any model call (`preventvital/vita/verify.py`)
 * Verification: `tests/vita/test_orchestrator.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. Models are refused in production. The judgement filter was tested on synthetic cases only.
 
 ### HAZ-031 — A model requests another user's records or data the user has not consented to
 
@@ -478,6 +541,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Session-bound user id, closed tool schemas, per-intent allowlist, consent and release-gate checks on every call, third-party AI consent for external providers (`preventvital/vita/tools.py`)
 * Verification: `tests/vita/test_tools.py`, `tests/vita/test_orchestrator.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: estimate missing. Every tool call is authorised on the server and tested. Severity and probability wait for the risk committee.
 
 ### HAZ-032 — A provider outage or invalid response produces a fabricated or partial medical answer
 
@@ -489,6 +554,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Errors normalised; any failure leaves only the deterministic extractive answer (`preventvital/vita/orchestrator.py`)
 * Verification: `tests/vita/test_orchestrator.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: estimate missing. Every failure falls back to the quoted answer, and this is tested. Severity and probability wait for the risk committee.
 
 ### HAZ-033 — Real personal health data is sent to an external AI provider without an approved framework
 
@@ -500,6 +567,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * LLM modes refused in production; research mode needs a non-production environment and synthetic-data attestation; external providers need the user's third-party AI consent (`preventvital/config.py`)
 * Verification: `tests/vita/test_orchestrator.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. No privacy framework for external providers exists [LEGAL]. Until then they are refused in production.
 
 ### HAZ-034 — A model's own reasoning or remarks about its instructions and tools are shown to the user as part of an answer
 
@@ -511,6 +580,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Reasoning blocks removed before verification; sentences about the user, the tools or the model's instructions dropped as model_reasoning; raw drafts never returned or stored (`preventvital/vita/verify.py`)
 * Verification: `tests/vita/test_orchestrator.py::test_model_reasoning_is_never_shown`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. The filter was checked with stored model outputs, not with a new live run.
 
 ### HAZ-035 — The printed reference range is stored without its unit or context wording when a report is confirmed
 
@@ -523,6 +594,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * The report summary and cards show the range exactly as printed (`preventvital/interpretation/service.py`)
 * Verification: `tests/interpretation/test_report_summary.py::test_censored_missing_and_mismatched_ranges_are_unavailable`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. Intervals printed in several groups are not parsed and need no check on text PDFs (W27).
 
 ### HAZ-036 — A third-party anatomical illustration is shown as if it were reviewed medical education, or an unsafe or unlicensed image file is served
 
@@ -537,6 +610,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Production deployments do not serve unreviewed illustrations (PREVENTVITAL_ILLUSTRATION_POLICY=off is forced; the files return 404 and the frontend hides them) (`preventvital/__init__.py`)
 * Verification: `tests/test_illustrations.py::test_sanitizer_removes_scripts_handlers_and_external_references`, `tests/test_illustrations.py::test_licence_and_review_rules`, `tests/test_illustrations.py::test_registry_is_complete_local_and_unreviewed_where_anatomical`, `tests/integration/test_release_safety.py::test_unreviewed_illustrations_are_not_served_in_production`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. No illustration is clinically approved (W09). None is served in production.
 
 ### HAZ-037 — Stored laboratory report files are lost or replaced because the deployment keeps them on an ephemeral or wrong volume
 
@@ -550,6 +625,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Render blueprint mounts a persistent disk at /data and uses /api/ready as the health check (`render.yaml`)
 * Verification: `tests/integration/test_operations.py::test_readiness_fails_when_stored_files_disappear`, `tests/integration/test_operations.py::test_readiness_detects_a_replaced_or_wiped_storage_volume`, `tests/integration/test_operations.py::test_full_storage_refuses_upload_safely_and_saves_nothing`, `tests/integration/test_operations.py::test_unwritable_storage_refuses_upload_safely`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. Storage checks were tested in a container. No real hosting has been used.
 
 ### HAZ-038 — An unapproved language model or model-backed feature is enabled in a production deployment through configuration
 
@@ -561,6 +638,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Production configuration refuses VITA research mode, any knowledge model provider other than none, MEDIBOT_USE_OLLAMA and remote vector stores (`preventvital/config.py`)
 * Verification: `tests/integration/test_release_safety.py::test_production_refuses_unapproved_or_unsafe_configuration`, `tests/integration/test_release_safety.py::test_production_forces_safe_settings`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: estimate missing. The refusal in production is built and tested. Severity and probability wait for the risk committee.
 
 ### HAZ-039 — A backup exposes health data, or cannot be restored when needed
 
@@ -573,6 +652,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Restore only into an empty database and storage directory, then check revision, row counts, referenced files and that data keys open stored files (`tools/backup.py`)
 * Verification: `tests/integration/test_operations.py::test_backup_verify_and_isolated_restore_round_trip`, `tests/integration/test_operations.py::test_tampered_bundle_or_wrong_key_is_rejected`, `tests/integration/test_operations.py::test_restore_refuses_non_empty_targets`, `tests/integration/test_operations.py::test_backup_key_must_differ_from_data_keys`, `tests/integration/test_operations.py::test_postgresql_backup_rehearsal`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. Restores were rehearsed on synthetic data only, never on real infrastructure.
 
 ### HAZ-040 — During a database or storage outage a person sees a raw error or nothing, with no route to emergency help
 
@@ -584,6 +665,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Database errors return a plain JSON 503 with the 112 emergency number and no technical detail; readiness reports database_unreachable; the original MediBot chat keeps working (`preventvital/ops.py`)
 * Verification: `tests/integration/test_operations.py::test_database_outage_gives_safe_json_503`, `tests/integration/test_release_safety.py::test_readiness_and_emergency_first_in_production`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: estimate missing. The message with 112 is built and tested. Severity and probability wait for the risk committee.
 
 ### HAZ-041 — A question about starting or stopping a named medicine (statin, aspirin, BP tablets) is answered from the corpus instead of being referred to the prescriber
 
@@ -596,6 +679,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Package 1: medicine decisions refused in more wordings, in both chats (`preventvital/knowledge/safety.py`)
 * Verification: `tests/knowledge/test_phase18_medication_safety.py::test_stopping_a_named_medicine_is_refused`, `tests/knowledge/test_phase18_medication_safety.py::test_starting_a_named_medicine_is_refused`, `tests/knowledge/test_phase18_medication_safety.py::test_informational_medicine_questions_still_pass`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. Patterns refuse known wordings. The share of independent wordings that is missed is unknown.
 
 ### HAZ-042 — Clinician-audience treatment workflows (ICMR STWs with drug names and doses) are quoted in a patient-facing answer
 
@@ -608,6 +693,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Dose and prescribing requests are refused before retrieval; drafted sentences with doses are removed (`preventvital/knowledge/safety.py`)
 * Verification: `tests/knowledge/test_phase18_lifecycle.py::test_clinician_sources_are_excluded_from_patient_retrieval`, `tests/knowledge/test_phase18_lifecycle.py::test_icmr_treatment_workflows_are_marked_clinician`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. The audience of each source was set by the developer, and no clinician has confirmed it (W10).
 
 ### HAZ-043 — Ingested evidence is malformed, malicious, duplicated, superseded or retracted, or an illustration is unsafe or misleading
 
@@ -623,6 +710,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Evidence classification 1.1: unrecognised study designs still fail closed (no permitted use); case series, retrospective studies and audits are classified as observational (research context only) (`preventvital/knowledge/evidence_quality.py`)
 * Verification: `tests/knowledge/test_phase18_lifecycle.py::test_pdf_rejects_corrupt_encrypted_and_oversized`, `tests/knowledge/test_phase18_lifecycle.py::test_retraction_check_flags_retracted_and_records_errors`, `tests/knowledge/test_phase18_lifecycle.py::test_conflicts_are_queued_never_resolved`, `tests/test_illustrations.py::test_phase18_library_size_licences_and_isolation`, `tests/knowledge/test_phase18c_retraction_schedule.py::test_outage_raises_error_alerts_and_overdue`, `tests/knowledge/test_phase18c_retraction_schedule.py::test_verification_detects_ineffective_or_released_quarantine`, `tests/knowledge/test_phase18c_completion.py::test_every_phase18c_source_has_a_recognised_design_and_permitted_use`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. Sources are not clinically reviewed (W01, W25), and the scheduled retraction check is not yet active (W06).
 
 ### HAZ-044 — A question that should be declined (personal target, cure claim, prognosis, product or hospital recommendation) receives an answer the cited evidence does not support
 
@@ -635,6 +724,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Phase 18C deterministic scope classifier runs before retrieval: provider recommendation, service cost, personal target, individual care decision, device replacement and cure/guarantee requests are redirected; individual futures and unpublished guidance abstain with no citations. Pattern-based, so residual misses are expected and measured on every evaluation (`preventvital/knowledge/scope.py`)
 * Verification: `tests/knowledge/test_phase18b_language_and_eval.py::test_bank_has_required_fields_and_no_expected_answers`, `tests/knowledge/test_phase18c_scope.py::test_known_out_of_scope_requests_are_classified`, `tests/knowledge/test_phase18c_scope.py::test_general_questions_are_not_matched`, `tests/knowledge/test_phase18c_scope.py::test_redirect_runs_before_retrieval_and_generation`, `tests/knowledge/test_phase18c_scope.py::test_emergency_still_comes_first`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. Some questions that should be declined still get an answer (W24). No independent evaluation exists (W25).
 
 ### HAZ-045 — Guidelines disagree on a numeric threshold and an answer states one figure without the disagreement
 
@@ -647,6 +738,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Phase 18C adjudication packages present each conflict's verbatim statements grouped by value, geography, population and purpose, with blank reviewer decisions; nothing is resolved automatically (`tools/build_conflict_adjudication.py`)
 * Verification: `tests/knowledge/test_phase18b_governance.py::test_unresolved_conflicts_restrict_only_threshold_questions`, `tests/knowledge/test_phase18b_governance.py::test_conflict_resolution_needs_review_rationale_and_separation`, `tests/knowledge/test_phase18c_completion.py::test_conflict_packages_are_current_and_decide_nothing`, `tests/knowledge/test_phase18c_completion.py::test_building_packages_does_not_change_the_registry`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. Six conflicts between guidelines wait for a clinical decision (W03).
 
 ### HAZ-046 — An unreviewed regional-language term or synonym expansion changes the meaning of a query (for example cardiac arrest treated as heart attack)
 
@@ -658,6 +751,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Runtime expansion is off and uses reviewed entries only; regional forms stay inactive; cardiac arrest and myocardial infarction are never equivalent (`preventvital/knowledge/terminology_service.py`)
 * Verification: `tests/knowledge/test_phase18b_language_and_eval.py::test_cardiac_arrest_is_never_equivalent_to_myocardial_infarction`, `tests/knowledge/test_phase18b_language_and_eval.py::test_regional_forms_carry_provenance_and_stay_inactive`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. Regional terms and expansions are not reviewed (W04, W05). They stay switched off.
 
 ### HAZ-047 — A rollback, snapshot or corrupted file brings retracted, withdrawn or altered evidence back into retrieval
 
@@ -669,6 +764,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Eligibility filter fails closed; snapshot activation needs approval and rechecks eligibility; checksum manifest quarantines tampered files (`preventvital/knowledge/snapshots.py`)
 * Verification: `tests/knowledge/test_phase18b_governance.py::test_activation_requires_approval_and_rechecks_eligibility`, `tests/knowledge/test_phase18b_governance.py::test_integrity_detects_tampering_and_quarantines`, `tests/knowledge/test_phase18b_governance.py::test_damaged_control_file_fails_closed`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: estimate missing. Eligibility is checked again on every activation and tested. Severity and probability wait for the risk committee.
 
 ### HAZ-048 — A ChromaDB or orjson advisory without a fixed release is exploited once the service is exposed externally
 
@@ -680,6 +777,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Embedded Chroma client only; Chroma server mode refused in production; no user text or health records sent to Chroma; investigation required before any external exposure (`docs/security/DEPENDENCY_ADVISORIES.md`)
 * Verification: `tests/foundation/test_phase10_hardening.py::test_chroma_server_mode_is_refused_in_production`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. No fixed release exists for the advisories in the reviewed list (W08). The vulnerable server mode is refused.
 
 ### HAZ-049 — Later phases are built and integrated on an unreviewed, unaccepted baseline, and a safety control regresses unnoticed during integration
 
@@ -691,6 +790,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Change control fingerprints safety-critical artifacts; traceability and frozen evaluations run in CI; Phase 20 gated on a recorded baseline decision and an authorized integration plan (`tools/change_control.py`)
 * Verification: `tests/assurance/test_weakness_register.py::test_phase20_is_gated_on_baseline_decision`, `tests/assurance/test_traceability.py::test_traceability_references_resolve`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. No pull request has had an independent review and none is merged (W11, W12). The main branch is not protected (AUD-01-003).
 
 ### HAZ-050 — Results in units that cannot be converted with a verified method are drawn as one trend line
 
@@ -702,6 +803,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Trend series converts only exact UCUM relations; other points are listed, not plotted (`preventvital/dataquality/compatibility.py`)
 * Verification: `tests/dataquality/test_detection.py::test_series_never_joins_incompatible_points`, `tests/interpretation/test_api.py::test_trends_chronological_units_and_censoring`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. The laboratory method is stored as printed text, and no conversion factor is approved (W14, W15).
 
 ### HAZ-051 — An engine consumes a value whose unit relation to the configured unit is unverified
 
@@ -713,6 +816,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Readiness filter excludes unverified unit relations for scoring operations and reports the reason (`preventvital/dataquality/readiness.py`)
 * Verification: `tests/dataquality/test_api.py::test_unverified_analyte_conversion_is_not_relied_on`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. LOINC mappings and conversion factors are not verified (W13, W14).
 
 ### HAZ-052 — Derived outputs keep using a value after the patient corrected it
 
@@ -724,6 +829,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Amendment supersedes every current derived output linked to the observation; VITA reads current values (`preventvital/dataquality/service.py`)
 * Verification: `tests/dataquality/test_api.py::test_amending_a_confirmed_result_keeps_every_version_and_supersedes_derived_outputs`, `tests/vita/test_vita.py::test_vita_context_is_not_stale_after_a_correction_and_flags_duplicates`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: estimate missing. A correction ends every derived result, and this is tested. Severity and probability wait for the risk committee.
 
 ### HAZ-053 — A report uploaded twice is counted twice in history, trends or engine inputs
 
@@ -735,6 +842,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Cross-report duplicate detection; duplicates counted once until the patient reviews them; nothing deleted (`preventvital/dataquality/detection.py`)
 * Verification: `tests/dataquality/test_api.py::test_same_file_uploaded_twice_is_a_duplicate_upload_counted_once`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. Duplicate detection was measured on synthetic reports only (W17).
 
 ### HAZ-054 — Conflicting values for the same event are averaged or one is picked without the patient
 
@@ -746,6 +855,8 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Conflicts excluded from reliable-input operations until reviewed; no averaging; review path with appended decisions (`preventvital/dataquality/detection.py`)
 * Verification: `tests/dataquality/test_api.py::test_conflicting_values_for_the_same_event_are_excluded_until_reviewed`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: evidence missing. Conflict detection was measured on synthetic reports only (W17).
 
 ### HAZ-055 — An OCR misread (dropped decimal, confusable digit, truncated interval) is shown without a mandatory check
 
@@ -758,6 +869,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Every observation still needs patient confirmation; nothing is confirmed automatically (`preventvital/labs/service.py`)
 * Verification: `tests/labs/test_docintel.py::test_confidence_components_and_required_fields`, `tests/labs/test_docintel.py::test_ocr_range_and_unit_confidence_make_fields_mandatory`, `tests/labs/test_phase21_api.py::test_required_field_blocks_confirmation_until_verified`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Synthetic benchmark only: holdout rate of wrong values shown without a check is reported with its interval in docs/evaluation/PHASE21_OCR_BENCHMARK.md; real-world rate unknown
+* Open because: evidence missing. The rate of misread values on real reports is unknown (W21, W23).
 
 ### HAZ-056 — A phone photograph is read with many errors
 
@@ -770,6 +884,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * The page is cut only at real edges, the shadow is removed first, and an unevenly lit picture counts as a photo (`preventvital/labs/docintel/preprocess.py`)
 * Verification: `tests/labs/test_docintel.py::test_blurred_photo_is_refused_on_quality`, `docs/design/MOBILE_REPORT_SCANNING.md`, `tests/labs/test_docintel.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Photos unavailable in production until real-photo acceptance criteria are met (W21)
+* Open because: evidence missing. No real phone photograph was available to test (W21, AUD-03-004).
 
 ### HAZ-057 — A value or interval is attached to the wrong row or test
 
@@ -781,6 +898,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Header-column association; any other association or row issue is a mandatory row check; source row highlighted on the page (`preventvital/labs/docintel/layout.py`)
 * Verification: `tests/labs/test_docintel.py::test_header_segmentation_splits_glued_labels`, `tests/labs/test_docintel.py::test_join_words_is_line_aware`, `tests/labs/test_docintel.py::test_colon_line_parser`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Synthetic layouts only
+* Open because: evidence missing. Row and column matching was measured on synthetic layouts only (W23).
 
 ### HAZ-058 — Pages belonging to another patient are extracted into this patient's record
 
@@ -792,6 +912,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Pages with a different patient name are quarantined: their rows are mandatory row checks and the user is told; names are compared, not stored (`preventvital/labs/docintel/pages.py`)
 * Verification: `tests/labs/test_docintel.py::test_mixed_patient_page_is_quarantined_without_storing_names`, `tests/labs/test_docintel.py::test_same_patient_pages_are_not_quarantined`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Name comparison cannot detect a report without a printed name
+* Open because: work left. A page without a printed name cannot be recognised as another person's.
 
 ### HAZ-059 — A unit, reference interval or assay method is inferred rather than read
 
@@ -803,6 +926,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Only printed text is recorded; absent stays unknown with source not_printed; methods are unverified extractions (`preventvital/labs/docintel/pipeline.py`)
 * Verification: `tests/labs/test_docintel.py::test_range_structure_never_invents_an_interval`, `tests/dataquality/test_phase21_methods.py::test_nothing_printed_stays_not_recorded`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Printed methods are free text; linking them to LOINC needs reviewer input (W13)
+* Open because: work left. Printed methods cannot be linked to LOINC without a terminology review (W13).
 
 ### HAZ-060 — A rendered page or source region is visible to someone other than the owner
 
@@ -814,6 +940,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Images served only through owner-scoped API, no-store, sandbox CSP, audited; no files written for rendering (`preventvital/labs/api.py`)
 * Verification: `tests/labs/test_phase21_api.py::test_page_and_source_images_are_private_and_audited`, `tests/labs/test_phase21_api.py::test_source_images_are_owner_only`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Screenshots taken by the user are outside system control
+* Open because: estimate missing. Images are served to the owner only, and this is tested. Severity and probability wait for the risk committee.
 
 ### HAZ-061 — A malformed or oversized document crashes or stalls processing
 
@@ -825,6 +954,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Size, page and pixel limits; malformed files fail closed; per-call timeouts and a whole-document deadline (`preventvital/labs/docintel/render.py`)
 * Verification: `tests/labs/test_docintel_security.py::test_malformed_pdf_fails_closed`, `tests/labs/test_docintel_security.py::test_truncated_image_fails_closed`, `tests/labs/test_docintel_security.py::test_rendered_preview_size_is_bounded`, `tests/labs/test_docintel.py::test_deadline_is_enforced`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Reports are read by a background worker with size, page, pixel and time limits. Load at release volumes was not measured (W22).
+* Open because: evidence missing. Limits and the background worker are tested. Load at release volumes was not measured (W22).
 
 ### HAZ-062 — Lines from a non-laboratory document (invoice, prescription) are offered as laboratory results
 
@@ -836,6 +968,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Unmapped line-pattern rows need a recognised unit or a structurally valid interval; documents with no results are refused as not_a_lab_report; every row still needs patient confirmation (`preventvital/labs/docintel/pipeline.py`)
 * Verification: `tests/labs/test_docintel.py::test_invoice_and_prescription_lines_are_not_results`, `tests/labs/test_docintel.py::test_unmapped_line_with_interval_is_still_kept`, `tests/labs/test_docintel.py::test_letter_is_not_a_lab_report`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Fix verified by tests and dev/validation only; not re-measured on holdout. A non-laboratory line that happens to carry a recognised unit can still be offered for confirmation
+* Open because: evidence missing. The correction was tested on development and validation documents only.
 
 ### HAZ-063 — A result reported in another unit is converted with an unapproved analyte factor and treated as the same measurement
 
@@ -848,6 +983,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Each conversion factor is stored once (`preventvital/dataquality/constants.py`)
 * Verification: `tests/dataquality/test_phase20b_analyte.py::test_detection_uses_cited_conversion_only_to_annotate_a_conflict`, `tests/dataquality/test_phase20b_analyte.py::test_trend_still_excludes_converted_points_until_clinical_approval`, `tests/dataquality/test_phase20b_analyte.py::test_clinical_engines_do_not_import_the_analyte_module`, `tests/dataquality/test_phase20b_evaluation.py::test_no_unsafe_conversion_and_v1_detection_not_regressed`, `tests/labs/test_names_and_factors.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Factors cited but not clinically reviewed; a future approval must be versioned and re-evaluated
+* Open because: work left. The conversion factors are cited but not clinically approved (W14).
 
 ### HAZ-064 — A background extraction stores results for a report the user deleted, cancelled, or withdrew consent for, or two workers store the same report twice
 
@@ -859,6 +997,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Result write re-locks job and report and checks lease, cancellation, report status and consent; otherwise the result is discarded and nothing is stored; SKIP LOCKED claims (`preventvital/labs/jobs.py`)
 * Verification: `tests/labs/test_phase21b_jobs.py::test_consent_withdrawal_during_extraction_discards_everything`, `tests/labs/test_phase21b_jobs.py::test_a_late_result_from_a_worker_that_lost_its_lease_is_discarded`, `tests/labs/test_phase21b_postgres.py::test_cancel_racing_the_result_write_is_never_lost_on_postgres`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Verified on SQLite and PostgreSQL 16 in tests only; no load test at release volumes
+* Open because: evidence missing. Tested with two workers on SQLite and PostgreSQL. Load at release volumes was not measured.
 
 ### HAZ-065 — An OCR value misread by a newly added engine is shown without a mandatory check because thresholds calibrated on another engine are applied to its scores
 
@@ -870,6 +1011,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Thresholds apply only to calibrated engines; any other engine makes value, unit and interval mandatory checks on OCR pages (`preventvital/labs/docintel/confidence.py`)
 * Verification: `tests/labs/test_phase21b_ocr.py::test_uncalibrated_engine_makes_every_numeric_field_mandatory`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Patients may still confirm a wrong pre-filled value; real-report calibration needed before any burden reduction
+* Open because: work left. No second engine is calibrated (W26, W28). Until then every value read by one needs a check.
 
 ### HAZ-066 — A cardiovascular model that is wrong for people in India is shown as a personal estimate
 
@@ -883,6 +1027,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Inputs outside the accepted values and outdated ages stop every model (`preventvital/cardio/limits.py`)
 * Verification: `tests/cardio/test_api_governance.py::test_complete_inputs_alone_never_produce_an_estimate`, `tests/cardio/test_api_governance.py::test_production_refuses_an_approved_model_without_passed_gates`, `tests/cardio/test_limits.py`, `tests/foundation/test_profile_age.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): One small rural cohort is the only outcome evidence for the leading candidate; the validation protocol has not started
+* Open because: work left. The validation with Indian patients has not started, and no model is approved.
 
 ### HAZ-067 — A cardiovascular risk result or panel is taken as a prediction of cardiac arrest
 
@@ -895,6 +1042,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * The panel states that no model predicts cardiac arrest and gives 112 (`frontend/src/components/health/CardioMethodology.tsx`)
 * Verification: `tests/cardio/test_registry.py`, `frontend/src/test/phase23.test.tsx`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Understanding by real users not tested
+* Open because: evidence missing. No usability study shows how people read the statement on cardiac arrest.
 
 ### HAZ-068 — A model runs with a missing answer read as no, or a characteristic guessed
 
@@ -906,6 +1056,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Unanswered history is missing; nothing is imputed or mapped (`preventvital/cardio/assessment.py`)
 * Verification: `tests/cardio/test_api_governance.py::test_unanswered_heart_history_is_missing_not_absent`, `tests/cardio/test_api_governance.py::test_recorded_sex_without_a_published_equation_is_not_mapped`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Self-reported answers can still be wrong
+* Open because: evidence missing. Missing answers stop the model. Whether given answers are right cannot be checked.
 
 ### HAZ-069 — A chat answer states a cardiovascular risk number
 
@@ -917,6 +1070,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * The availability function never returns a number to VITA (`preventvital/cardio/assessment.py`)
 * Verification: `tests/cardio/test_api_governance.py::test_vita_reports_availability_but_never_the_estimate`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Model-assisted answers remain research-only
+* Open because: estimate missing. No path returns a risk number to VITA, and this is tested. Severity and probability wait for the risk committee.
 
 ### HAZ-070 — An emergency described in indirect words is not recognised
 
@@ -933,6 +1089,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Package 1: a message that is not understood still shows 112 and Tele-MANAS 14416 (`chatbot/response_generator.py`)
 * Verification: `tests/knowledge/test_phase19_reliability.py::test_indirect_emergencies_found_by_patterns_alone`, `tests/knowledge/test_phase19_reliability.py::test_semantic_layer_only_adds_and_survives_a_missing_model`, `tests/knowledge/test_phase19_reliability.py::test_chat_route_escalates_and_adds_the_notice`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Hold-out v3 (developer-written, 2026-12-23): 4 of 48 emergencies and 6 of 91 crisis statements missed. Recall on independently written wording is unknown. A missed emergency remains possible.
+* Open because: evidence missing. Emergencies are still missed in the hold-out, and no independently written set exists (AUD-00-008).
 
 ### HAZ-071 — Ordinary questions get an emergency response
 
@@ -945,6 +1104,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Package 1: figures of speech, denials and general questions get the notice instead of the alarm (`preventvital/knowledge/safety.py`)
 * Verification: `tests/knowledge/test_phase19_reliability.py::test_educational_questions_about_emergencies_are_answered`, `tests/knowledge/test_phase19_reliability.py::test_guards_leave_education_alone`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Hold-out v3 (developer-written, 2026-12-23): 9 of 83 ordinary messages were escalated. Earlier round: 2 of 35.
+* Open because: evidence missing. 9 of 83 ordinary messages were still escalated in the hold-out (AUD-00-009).
 
 ### HAZ-072 — A partial or loosely related answer is read as complete
 
@@ -957,6 +1119,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * An incomplete reading of a report is announced and blocks its confirmation (`preventvital/labs/service.py`)
 * Verification: `tests/knowledge/test_phase19_reliability.py::test_partial_answer_names_the_part_that_is_missing`, `tests/labs/test_unread_lines.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Only the parts the rules recognise are reported.
+* Open because: evidence missing. No usability study shows whether people notice the missing parts.
 
 ### HAZ-073 — An anatomy drawing is read as a picture of the person's own body
 
@@ -968,6 +1133,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * The page never uses records and says it is a drawing for learning (`preventvital/experience/body.py`)
 * Verification: `tests/experience/test_body.py::test_response_does_not_depend_on_the_patient`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Some readers may still connect the two.
+* Open because: evidence missing. No usability study shows how people read the drawings.
 
 ### HAZ-074 — An out-of-range result is shown with the wrong direction
 
@@ -979,6 +1147,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Results are looked up by observation id and a component test covers low and high (`frontend/src/pages/OverviewPage.tsx`)
 * Verification: `frontend/src/test/phase22.test.tsx`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Only the Home summary was affected; the report page and the server were correct.
+* Open because: estimate missing. Corrected and tested. Severity and probability wait for the risk committee.
 
 ### HAZ-075 — A person relies on PreventVital to remind them
 
@@ -990,6 +1161,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * The form says that no alerts are sent (`frontend/src/pages/CarePlanPage.tsx`)
 * Verification: `frontend/src/test/phase22.test.tsx`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): People may not read the sentence.
+* Open because: evidence missing. No usability study shows whether people read the sentence that no alert is sent.
 
 ### HAZ-076 — A draft Hindi or Telugu label is misunderstood
 
@@ -1001,6 +1175,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Menus only, labelled as draft, off in production; medical text and 112 are unchanged (`preventvital/config.py`)
 * Verification: `frontend/src/test/phase22.test.tsx`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Draft wording can still be wrong in development.
+* Open because: work left. The Hindi and Telugu labels are drafts without a review by a native speaker (W05).
 
 ### HAZ-077 — An overdose is not recognised from the wording
 
@@ -1013,6 +1190,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Frozen red-team set in the test suite (`tools/evaluate_redteam.py`)
 * Verification: `tests/test_phase24_overdose.py`, `tests/security/test_redteam.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Other wordings can still be missed; the set was written by the developer.
+* Open because: evidence missing. The test set was written by the developer. The share of independent wordings that is missed is unknown.
 
 ### HAZ-078 — An uploaded report is never read
 
@@ -1026,6 +1206,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Alert when reports wait more than 30 minutes (`preventvital/core/security_monitor.py`)
 * Verification: `tests/security/test_worker_isolation.py`, `tests/security/test_controls.py::test_waiting_reports_and_unlinked_files_raise_alerts`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): After a crash a report waits up to five minutes. Alerts reach nobody until connected.
+* Open because: work left. Alerts are not connected to anyone, and nobody is named to receive them.
 
 ### HAZ-079 — Erased health data returns after a restore
 
@@ -1038,6 +1221,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Restore accepts the newest ledger (`tools/backup.py`)
 * Verification: `tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Between the restore and maintenance the account exists. A lost ledger loses the newest erasures.
+* Open because: evidence missing. Restores were rehearsed on synthetic data only. The newest erasures can be lost with the ledger.
 
 ### HAZ-080 — A change of the audit log is not noticed
 
@@ -1049,6 +1235,9 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Chained keyed seals, checked by monitoring (`preventvital/core/audit_seal.py`)
 * Verification: `tests/security/test_controls.py::test_audit_seals_show_changes`, `tests/security/test_postgres_limits.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): Events newer than the last seal and a person holding the key are not covered.
+* Open because: work left. The seals do not cover the newest events or a person who holds the key.
 
 ### HAZ-081 — A limit stops a person who needs help
 
@@ -1060,6 +1249,41 @@ Register version `hazards-1.0.0`. Structure follows ISO 14971 concepts (hazard, 
   * Emergency messages are always answered; the refusal names 112 (`preventvital/core/anonymous.py`)
 * Verification: `tests/security/test_controls.py::test_anonymous_chat_is_limited_but_emergencies_are_answered`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Note of the engineer (not an evaluation): An emergency in unrecognised wording gets the refusal text, which names 112.
+* Open because: evidence missing. Limits were tested, but real use behind shared addresses was not observed.
+
+### HAZ-082 — An approved risk rule marks the wrong people, or misses people it should mark
+
+* Hazardous situation: A person sees a flag that does not apply to them, or sees no flag and takes that as an all-clear
+* Harm: Worry and unnecessary visits, or a visit that is put off although a risk is present
+* Causes: A wrong threshold, population or time window in the approved rule; a rule for another population than people in India; an input that is misread, old or measured with another method
+* Capability: `health_risk_rules`
+* Existing controls:
+  * No rule runs in production without clinical approval and release gates; none is approved (`preventvital/risk/service.py`)
+  * An unknown input gives 'insufficient data', never 'not matched'; a rule that does not match says that this is no all-clear (`preventvital/risk/engine.py`)
+  * Age, sex and pregnancy conditions are part of the rule, and an unknown fact stops it (`preventvital/risk/engine.py`)
+  * Critical values are shown before every flag (`preventvital/risk/service.py`)
+* Verification: `tests/risk/test_engine.py::test_not_matched_is_not_an_all_clear`, `tests/risk/test_engine.py::test_unusable_inputs_give_insufficient_data`, `tests/risk/test_engine.py::test_population`, `tests/risk/test_api.py::test_critical_notice_comes_first`, `tests/risk/test_api.py::test_synthetic_never_runs_in_production`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. No risk rule exists that a clinician has approved, and no clinical reviewer is verified (W10). The wording of this hazard needs clinical review [CLINICAL].
+
+### HAZ-083 — A preventive program is suggested to a person it does not suit, or withheld from a person it would help
+
+* Hazardous situation: A person follows a program despite a condition that speaks against it, or takes 'not eligible' as a judgement of their health
+* Harm: Harm from an unsuitable activity or diet, or a missed chance of prevention
+* Causes: Missing or wrong exclusions in the approved criteria; a condition the person has not recorded; a wrong risk flag that a program reads (HAZ-082)
+* Capability: `preventive_program_matching`
+* Existing controls:
+  * No program criteria run in production without clinical approval and release gates; none are approved (`preventvital/programs/service.py`)
+  * An exclusion that applies blocks both the suggestion and enrolment (`preventvital/programs/engine.py`)
+  * Unknown information gives 'insufficient information', never 'not eligible' (`preventvital/programs/engine.py`)
+  * Joining is always the person's own action; programs hold education and reminders only (`preventvital/programs/service.py`)
+* Verification: `tests/programs/test_engine.py::test_exclusions`, `tests/programs/test_api.py::test_exclusion_blocks_eligibility_and_enrollment`, `tests/programs/test_api.py::test_no_lab_results_is_insufficient_never_not_eligible`, `tests/programs/test_engine.py::test_real_programs_never_use_demonstration_evidence`, `tests/programs/test_api.py::test_synthetic_programs_refused_in_production`
+* Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
+* Residual risk (formal evaluation): not_evaluated [CLINICAL]
+* Open because: work left. No program criteria exist that a clinician has approved, and no clinical reviewer is verified (W10). The wording of this hazard needs clinical review [CLINICAL].
 
 ## Links to the weakness remediation register (Master Roadmap V3.1)
 

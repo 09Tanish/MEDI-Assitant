@@ -1,0 +1,22 @@
+{
+ "_about": "Repository owner's authorization of audit package 4. A record of an owner decision, not a clinical approval, not a code review, not release acceptance and not authorization to merge or deploy.",
+ "date": "2026-12-24",
+ "decided_by": "repository owner",
+ "owner_words": "Start Package 4",
+ "scope": "Audit package 4, review, merge and engineering checks, as described in docs/audit/MASTER_SYSTEM_AUDIT.md: AUD-01-003, AUD-01-009, AUD-01-012, AUD-00-002, AUD-00-003, AUD-00-004, AUD-00-005, AUD-07-005",
+ "base": {
+  "branch": "feature/preventvital-lab-reports-inputs",
+  "head": "3067373bd8c0ecc96ae79355b842d822ecc7b319"
+ },
+ "branch": "feature/preventvital-engineering-checks",
+ "not_authorized": [
+  "Merging or changing main, including its protection settings",
+  "A review of the requests in the name of a person",
+  "Naming a release",
+  "Deployment",
+  "Audit packages 5 to 7",
+  "Phases 14 to 17",
+  "Activation of any clinical capability"
+ ],
+ "next": "Stop after package 4 and wait for the owner"
+}

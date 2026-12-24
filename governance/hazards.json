@@ -1,7 +1,8 @@
 {
- "version": "hazards-1.0.0",
+ "version": "hazards-1.1.0",
  "standard_basis": "Structure follows ISO 14971 concepts (hazard, hazardous situation, harm, risk control, verification, residual risk). This register is not a certified risk-management file.",
  "acceptability_note": "Severity, probability and risk-acceptability criteria are NOT estimated: they must be defined and scored by the clinical risk committee [CLINICAL]. No acceptable-risk threshold has been invented.",
+ "field_note": "residual_risk holds only the formal evaluation of the clinical risk committee. engineer_note holds what the developer knows about the limits of the controls; it is not an evaluation. open_reason says why the hazard is open: work_left, evidence_missing or estimate_missing. Every hazard also lacks severity and probability [CLINICAL].",
  "hazards": [
   {
    "id": "HAZ-001",
@@ -51,7 +52,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Recognition was measured on wording written by the developer or a language model only. Two targets of audit package 1 are not met (AUD-00-008, AUD-02-005)."
+   }
   },
   {
    "id": "HAZ-002",
@@ -80,7 +85,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "9 of 83 ordinary messages were still escalated (AUD-00-009). How people react to a wrong alarm was never observed."
+   }
   },
   {
    "id": "HAZ-003",
@@ -118,7 +127,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "Unsupported answers remain (W01, W24), and no clinician has reviewed the wording."
+   }
   },
   {
    "id": "HAZ-004",
@@ -146,7 +159,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "Claim checks accept some loose statements (W02), and no clinician has reviewed the answers."
+   }
   },
   {
    "id": "HAZ-005",
@@ -185,7 +202,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Extraction was tested on synthetic reports only. Intervals printed in several groups are not read (W27)."
+   }
   },
   {
    "id": "HAZ-006",
@@ -215,7 +236,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "No clinical rule with a population is approved, so the populations of real rules have not been reviewed."
+   }
   },
   {
    "id": "HAZ-007",
@@ -255,7 +280,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "No clinical reviewer is verified (W10), so the approval path has been used by test accounts only."
+   }
   },
   {
    "id": "HAZ-008",
@@ -286,7 +315,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "estimate_missing",
+    "text": "The refusal in production is built and tested. Severity and probability wait for the risk committee."
+   }
   },
   {
    "id": "HAZ-009",
@@ -310,7 +343,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Tests cover the engines. How people read a missing score was never observed."
+   }
   },
   {
    "id": "HAZ-010",
@@ -339,7 +376,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Units are chosen explicitly and limits apply. How often people still enter a wrong value is unknown."
+   }
   },
   {
    "id": "HAZ-011",
@@ -363,7 +404,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Imported readings need confirmation. Tested with synthetic files only."
+   }
   },
   {
    "id": "HAZ-012",
@@ -402,7 +447,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "No independent security review exists, and library advisories without a fix remain (W08)."
+   }
   },
   {
    "id": "HAZ-013",
@@ -431,7 +480,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "estimate_missing",
+    "text": "Clinicians and administrators cannot open patient records, and this is tested. Severity and probability wait for the risk committee."
+   }
   },
   {
    "id": "HAZ-014",
@@ -459,7 +512,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "Unsupported sentences are dropped, but the check works on words (W02). Models stay refused in production."
+   }
   },
   {
    "id": "HAZ-015",
@@ -483,7 +540,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Known patterns are tested. No independent red team has tried others."
+   }
   },
   {
    "id": "HAZ-016",
@@ -518,7 +579,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Patterns refuse known wordings. The share of independent wordings that is missed is unknown."
+   }
   },
   {
    "id": "HAZ-017",
@@ -551,7 +616,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "Hindi and Telugu terms are not reviewed and stay inactive (W04, W05)."
+   }
   },
   {
    "id": "HAZ-018",
@@ -579,7 +648,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "The weekly retraction check runs only once it is on the default branch (W06), and no freshness rule is approved."
+   }
   },
   {
    "id": "HAZ-019",
@@ -603,7 +676,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "estimate_missing",
+    "text": "Fingerprints are checked in CI. Severity and probability wait for the risk committee."
+   }
   },
   {
    "id": "HAZ-020",
@@ -627,7 +704,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "No usability study shows how people or clinicians weigh a score or label."
+   }
   },
   {
    "id": "HAZ-021",
@@ -656,7 +737,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "No usability study shows whether people delay care."
+   }
   },
   {
    "id": "HAZ-022",
@@ -680,7 +765,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "Nobody is named to triage incidents, and alerts are not connected to anyone."
+   }
   },
   {
    "id": "HAZ-023",
@@ -704,7 +793,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "Where keys are kept in a real deployment, and who holds them, is undecided."
+   }
   },
   {
    "id": "HAZ-024",
@@ -733,7 +826,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "estimate_missing",
+    "text": "Owner checks and consent are tested on every path. Severity and probability wait for the risk committee."
+   }
   },
   {
    "id": "HAZ-025",
@@ -761,7 +858,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "The filter for judging words is a list in English. No clinician has reviewed real answers."
+   }
   },
   {
    "id": "HAZ-026",
@@ -785,7 +886,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "The forged approval is refused and tested. Real approval records need verified reviewers (W10)."
+   }
   },
   {
    "id": "HAZ-027",
@@ -813,7 +918,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "estimate_missing",
+    "text": "Consent, encryption and deletion are tested. Severity and probability wait for the risk committee."
+   }
   },
   {
    "id": "HAZ-028",
@@ -843,7 +952,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "No usability study or test with a screen reader shows that people notice the emergency panel."
+   }
   },
   {
    "id": "HAZ-029",
@@ -867,7 +980,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Models are refused in production. The checks were tested on 40 synthetic cases only."
+   }
   },
   {
    "id": "HAZ-030",
@@ -891,7 +1008,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Models are refused in production. The judgement filter was tested on synthetic cases only."
+   }
   },
   {
    "id": "HAZ-031",
@@ -916,7 +1037,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "estimate_missing",
+    "text": "Every tool call is authorised on the server and tested. Severity and probability wait for the risk committee."
+   }
   },
   {
    "id": "HAZ-032",
@@ -940,7 +1065,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "estimate_missing",
+    "text": "Every failure falls back to the quoted answer, and this is tested. Severity and probability wait for the risk committee."
+   }
   },
   {
    "id": "HAZ-033",
@@ -964,7 +1093,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "No privacy framework for external providers exists [LEGAL]. Until then they are refused in production."
+   }
   },
   {
    "id": "HAZ-034",
@@ -988,7 +1121,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "The filter was checked with stored model outputs, not with a new live run."
+   }
   },
   {
    "id": "HAZ-035",
@@ -1016,7 +1153,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "Intervals printed in several groups are not parsed and need no check on text PDFs (W27)."
+   }
   },
   {
    "id": "HAZ-036",
@@ -1055,7 +1196,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "No illustration is clinically approved (W09). None is served in production."
+   }
   },
   {
    "id": "HAZ-037",
@@ -1090,7 +1235,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Storage checks were tested in a container. No real hosting has been used."
+   }
   },
   {
    "id": "HAZ-038",
@@ -1115,7 +1264,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "estimate_missing",
+    "text": "The refusal in production is built and tested. Severity and probability wait for the risk committee."
+   }
   },
   {
    "id": "HAZ-039",
@@ -1147,7 +1300,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Restores were rehearsed on synthetic data only, never on real infrastructure."
+   }
   },
   {
    "id": "HAZ-040",
@@ -1172,7 +1329,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "estimate_missing",
+    "text": "The message with 112 is built and tested. Severity and probability wait for the risk committee."
+   }
   },
   {
    "id": "HAZ-041",
@@ -1203,7 +1364,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Patterns refuse known wordings. The share of independent wordings that is missed is unknown."
+   }
   },
   {
    "id": "HAZ-042",
@@ -1232,7 +1397,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "The audience of each source was set by the developer, and no clinician has confirmed it (W10)."
+   }
   },
   {
    "id": "HAZ-043",
@@ -1278,7 +1447,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "Sources are not clinically reviewed (W01, W25), and the scheduled retraction check is not yet active (W06)."
+   }
   },
   {
    "id": "HAZ-044",
@@ -1310,7 +1483,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "Some questions that should be declined still get an answer (W24). No independent evaluation exists (W25)."
+   }
   },
   {
    "id": "HAZ-045",
@@ -1341,7 +1518,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "Six conflicts between guidelines wait for a clinical decision (W03)."
+   }
   },
   {
    "id": "HAZ-046",
@@ -1366,7 +1547,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "Regional terms and expansions are not reviewed (W04, W05). They stay switched off."
+   }
   },
   {
    "id": "HAZ-047",
@@ -1392,7 +1577,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "estimate_missing",
+    "text": "Eligibility is checked again on every activation and tested. Severity and probability wait for the risk committee."
+   }
   },
   {
    "id": "HAZ-048",
@@ -1416,7 +1605,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "No fixed release exists for the advisories in the reviewed list (W08). The vulnerable server mode is refused."
+   }
   },
   {
    "id": "HAZ-049",
@@ -1441,7 +1634,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "No pull request has had an independent review and none is merged (W11, W12). The main branch is not protected (AUD-01-003)."
+   }
   },
   {
    "id": "HAZ-050",
@@ -1466,7 +1663,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "The laboratory method is stored as printed text, and no conversion factor is approved (W14, W15)."
+   }
   },
   {
    "id": "HAZ-051",
@@ -1490,7 +1691,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "LOINC mappings and conversion factors are not verified (W13, W14)."
+   }
   },
   {
    "id": "HAZ-052",
@@ -1515,7 +1720,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "estimate_missing",
+    "text": "A correction ends every derived result, and this is tested. Severity and probability wait for the risk committee."
+   }
   },
   {
    "id": "HAZ-053",
@@ -1539,7 +1748,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Duplicate detection was measured on synthetic reports only (W17)."
+   }
   },
   {
    "id": "HAZ-054",
@@ -1563,7 +1776,11 @@
    "risk_acceptability": "pending_committee_criteria",
    "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Conflict detection was measured on synthetic reports only (W17)."
+   }
   },
   {
    "id": "HAZ-055",
@@ -1591,9 +1808,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Synthetic benchmark only: holdout rate of wrong values shown without a check is reported with its interval in docs/evaluation/PHASE21_OCR_BENCHMARK.md; real-world rate unknown",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Synthetic benchmark only: holdout rate of wrong values shown without a check is reported with its interval in docs/evaluation/PHASE21_OCR_BENCHMARK.md; real-world rate unknown",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "The rate of misread values on real reports is unknown (W21, W23)."
+   }
   },
   {
    "id": "HAZ-056",
@@ -1621,9 +1843,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Photos unavailable in production until real-photo acceptance criteria are met (W21)",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Photos unavailable in production until real-photo acceptance criteria are met (W21)",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "No real phone photograph was available to test (W21, AUD-03-004)."
+   }
   },
   {
    "id": "HAZ-057",
@@ -1647,9 +1874,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Synthetic layouts only",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Synthetic layouts only",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Row and column matching was measured on synthetic layouts only (W23)."
+   }
   },
   {
    "id": "HAZ-058",
@@ -1672,9 +1904,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Name comparison cannot detect a report without a printed name",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Name comparison cannot detect a report without a printed name",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "A page without a printed name cannot be recognised as another person's."
+   }
   },
   {
    "id": "HAZ-059",
@@ -1697,9 +1934,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Printed methods are free text; linking them to LOINC needs reviewer input (W13)",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Printed methods are free text; linking them to LOINC needs reviewer input (W13)",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "Printed methods cannot be linked to LOINC without a terminology review (W13)."
+   }
   },
   {
    "id": "HAZ-060",
@@ -1722,9 +1964,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Screenshots taken by the user are outside system control",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Screenshots taken by the user are outside system control",
+   "open_reason": {
+    "kind": "estimate_missing",
+    "text": "Images are served to the owner only, and this is tested. Severity and probability wait for the risk committee."
+   }
   },
   {
    "id": "HAZ-061",
@@ -1749,9 +1996,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Inline processing; a background queue is still needed for high volumes (W22)",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Reports are read by a background worker with size, page, pixel and time limits. Load at release volumes was not measured (W22).",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Limits and the background worker are tested. Load at release volumes was not measured (W22)."
+   }
   },
   {
    "id": "HAZ-062",
@@ -1775,9 +2027,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Fix verified by tests and dev/validation only; not re-measured on holdout. A non-laboratory line that happens to carry a recognised unit can still be offered for confirmation",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Fix verified by tests and dev/validation only; not re-measured on holdout. A non-laboratory line that happens to carry a recognised unit can still be offered for confirmation",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "The correction was tested on development and validation documents only."
+   }
   },
   {
    "id": "HAZ-063",
@@ -1807,9 +2064,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Factors cited but not clinically reviewed; a future approval must be versioned and re-evaluated",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Factors cited but not clinically reviewed; a future approval must be versioned and re-evaluated",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "The conversion factors are cited but not clinically approved (W14)."
+   }
   },
   {
    "id": "HAZ-064",
@@ -1833,9 +2095,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Verified on SQLite and PostgreSQL 16 in tests only; no load test at release volumes",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Verified on SQLite and PostgreSQL 16 in tests only; no load test at release volumes",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Tested with two workers on SQLite and PostgreSQL. Load at release volumes was not measured."
+   }
   },
   {
    "id": "HAZ-065",
@@ -1857,9 +2124,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Patients may still confirm a wrong pre-filled value; real-report calibration needed before any burden reduction",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Patients may still confirm a wrong pre-filled value; real-report calibration needed before any burden reduction",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "No second engine is calibrated (W26, W28). Until then every value read by one needs a check."
+   }
   },
   {
    "id": "HAZ-066",
@@ -1892,9 +2164,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "One small rural cohort is the only outcome evidence for the leading candidate; the validation protocol has not started",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "One small rural cohort is the only outcome evidence for the leading candidate; the validation protocol has not started",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "The validation with Indian patients has not started, and no model is approved."
+   }
   },
   {
    "id": "HAZ-067",
@@ -1921,9 +2198,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Understanding by real users not tested",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Understanding by real users not tested",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "No usability study shows how people read the statement on cardiac arrest."
+   }
   },
   {
    "id": "HAZ-068",
@@ -1946,9 +2228,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Self-reported answers can still be wrong",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Self-reported answers can still be wrong",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Missing answers stop the model. Whether given answers are right cannot be checked."
+   }
   },
   {
    "id": "HAZ-069",
@@ -1970,9 +2257,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Model-assisted answers remain research-only",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Model-assisted answers remain research-only",
+   "open_reason": {
+    "kind": "estimate_missing",
+    "text": "No path returns a risk number to VITA, and this is tested. Severity and probability wait for the risk committee."
+   }
   },
   {
    "id": "HAZ-070",
@@ -2017,9 +2309,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Hold-out v3 (developer-written, 2026-12-23): 4 of 48 emergencies and 6 of 91 crisis statements missed. Recall on independently written wording is unknown. A missed emergency remains possible.",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Hold-out v3 (developer-written, 2026-12-23): 4 of 48 emergencies and 6 of 91 crisis statements missed. Recall on independently written wording is unknown. A missed emergency remains possible.",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Emergencies are still missed in the hold-out, and no independently written set exists (AUD-00-008)."
+   }
   },
   {
    "id": "HAZ-071",
@@ -2047,9 +2344,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Hold-out v3 (developer-written, 2026-12-23): 9 of 83 ordinary messages were escalated. Earlier round: 2 of 35.",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Hold-out v3 (developer-written, 2026-12-23): 9 of 83 ordinary messages were escalated. Earlier round: 2 of 35.",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "9 of 83 ordinary messages were still escalated in the hold-out (AUD-00-009)."
+   }
   },
   {
    "id": "HAZ-072",
@@ -2076,9 +2378,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Only the parts the rules recognise are reported.",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Only the parts the rules recognise are reported.",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "No usability study shows whether people notice the missing parts."
+   }
   },
   {
    "id": "HAZ-073",
@@ -2100,9 +2407,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Some readers may still connect the two.",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Some readers may still connect the two.",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "No usability study shows how people read the drawings."
+   }
   },
   {
    "id": "HAZ-074",
@@ -2124,9 +2436,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Only the Home summary was affected; the report page and the server were correct.",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Only the Home summary was affected; the report page and the server were correct.",
+   "open_reason": {
+    "kind": "estimate_missing",
+    "text": "Corrected and tested. Severity and probability wait for the risk committee."
+   }
   },
   {
    "id": "HAZ-075",
@@ -2148,9 +2465,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "People may not read the sentence.",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "People may not read the sentence.",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "No usability study shows whether people read the sentence that no alert is sent."
+   }
   },
   {
    "id": "HAZ-076",
@@ -2172,9 +2494,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Draft wording can still be wrong in development.",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Draft wording can still be wrong in development.",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "The Hindi and Telugu labels are drafts without a review by a native speaker (W05)."
+   }
   },
   {
    "id": "HAZ-077",
@@ -2201,9 +2528,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Other wordings can still be missed; the set was written by the developer.",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Other wordings can still be missed; the set was written by the developer.",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "The test set was written by the developer. The share of independent wordings that is missed is unknown."
+   }
   },
   {
    "id": "HAZ-078",
@@ -2234,9 +2566,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "After a crash a report waits up to five minutes. Alerts reach nobody until connected.",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "After a crash a report waits up to five minutes. Alerts reach nobody until connected.",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "Alerts are not connected to anyone, and nobody is named to receive them."
+   }
   },
   {
    "id": "HAZ-079",
@@ -2262,9 +2599,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Between the restore and maintenance the account exists. A lost ledger loses the newest erasures.",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Between the restore and maintenance the account exists. A lost ledger loses the newest erasures.",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Restores were rehearsed on synthetic data only. The newest erasures can be lost with the ledger."
+   }
   },
   {
    "id": "HAZ-080",
@@ -2287,9 +2629,14 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "Events newer than the last seal and a person holding the key are not covered.",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "Events newer than the last seal and a person holding the key are not covered.",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "The seals do not cover the newest events or a person who holds the key."
+   }
   },
   {
    "id": "HAZ-081",
@@ -2311,9 +2658,102 @@
    "severity": "not_estimated",
    "probability": "not_estimated",
    "risk_acceptability": "pending_committee_criteria",
-   "residual_risk": "An emergency in unrecognised wording gets the refusal text, which names 112.",
+   "residual_risk": "not_evaluated",
    "status": "open",
-   "owner": "unassigned"
+   "owner": "unassigned",
+   "engineer_note": "An emergency in unrecognised wording gets the refusal text, which names 112.",
+   "open_reason": {
+    "kind": "evidence_missing",
+    "text": "Limits were tested, but real use behind shared addresses was not observed."
+   }
+  },
+  {
+   "id": "HAZ-082",
+   "key": "wrong_risk_flag",
+   "hazard": "An approved risk rule marks the wrong people, or misses people it should mark",
+   "hazardous_situation": "A person sees a flag that does not apply to them, or sees no flag and takes that as an all-clear",
+   "harm": "Worry and unnecessary visits, or a visit that is put off although a risk is present",
+   "causes": "A wrong threshold, population or time window in the approved rule; a rule for another population than people in India; an input that is misread, old or measured with another method",
+   "capability": "health_risk_rules",
+   "existing_controls": [
+    {
+     "control": "No rule runs in production without clinical approval and release gates; none is approved",
+     "ref": "preventvital/risk/service.py"
+    },
+    {
+     "control": "An unknown input gives 'insufficient data', never 'not matched'; a rule that does not match says that this is no all-clear",
+     "ref": "preventvital/risk/engine.py"
+    },
+    {
+     "control": "Age, sex and pregnancy conditions are part of the rule, and an unknown fact stops it",
+     "ref": "preventvital/risk/engine.py"
+    },
+    {
+     "control": "Critical values are shown before every flag",
+     "ref": "preventvital/risk/service.py"
+    }
+   ],
+   "verification": [
+    "tests/risk/test_engine.py::test_not_matched_is_not_an_all_clear",
+    "tests/risk/test_engine.py::test_unusable_inputs_give_insufficient_data",
+    "tests/risk/test_engine.py::test_population",
+    "tests/risk/test_api.py::test_critical_notice_comes_first",
+    "tests/risk/test_api.py::test_synthetic_never_runs_in_production"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "No risk rule exists that a clinician has approved, and no clinical reviewer is verified (W10). The wording of this hazard needs clinical review [CLINICAL]."
+   }
+  },
+  {
+   "id": "HAZ-083",
+   "key": "unsuitable_program",
+   "hazard": "A preventive program is suggested to a person it does not suit, or withheld from a person it would help",
+   "hazardous_situation": "A person follows a program despite a condition that speaks against it, or takes 'not eligible' as a judgement of their health",
+   "harm": "Harm from an unsuitable activity or diet, or a missed chance of prevention",
+   "causes": "Missing or wrong exclusions in the approved criteria; a condition the person has not recorded; a wrong risk flag that a program reads (HAZ-082)",
+   "capability": "preventive_program_matching",
+   "existing_controls": [
+    {
+     "control": "No program criteria run in production without clinical approval and release gates; none are approved",
+     "ref": "preventvital/programs/service.py"
+    },
+    {
+     "control": "An exclusion that applies blocks both the suggestion and enrolment",
+     "ref": "preventvital/programs/engine.py"
+    },
+    {
+     "control": "Unknown information gives 'insufficient information', never 'not eligible'",
+     "ref": "preventvital/programs/engine.py"
+    },
+    {
+     "control": "Joining is always the person's own action; programs hold education and reminders only",
+     "ref": "preventvital/programs/service.py"
+    }
+   ],
+   "verification": [
+    "tests/programs/test_engine.py::test_exclusions",
+    "tests/programs/test_api.py::test_exclusion_blocks_eligibility_and_enrollment",
+    "tests/programs/test_api.py::test_no_lab_results_is_insufficient_never_not_eligible",
+    "tests/programs/test_engine.py::test_real_programs_never_use_demonstration_evidence",
+    "tests/programs/test_api.py::test_synthetic_programs_refused_in_production"
+   ],
+   "severity": "not_estimated",
+   "probability": "not_estimated",
+   "risk_acceptability": "pending_committee_criteria",
+   "residual_risk": "not_evaluated",
+   "status": "open",
+   "owner": "unassigned",
+   "open_reason": {
+    "kind": "work_left",
+    "text": "No program criteria exist that a clinician has approved, and no clinical reviewer is verified (W10). The wording of this hazard needs clinical review [CLINICAL]."
+   }
   }
  ]
 }

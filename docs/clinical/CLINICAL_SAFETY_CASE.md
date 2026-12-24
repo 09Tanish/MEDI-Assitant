@@ -1,4 +1,4 @@
-# Clinical safety case (Phase 9B, draft; updated in Phases 10, 11, 13, 20, 21 and 23)
+# Clinical safety case (Phase 9B, draft; updated in Phases 10, 11, 13, 18 to 21, 23 and 24, and in audit package 4)
 
 > **Emergency figures on this page:** configuration, date and earlier uses are in [EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md). Older
 > figures came from reused sets and are regression checks, not evidence of real-world recognition (AUD-08-002).
@@ -36,8 +36,10 @@ unacceptable clinical risk, and functions whose risk is not yet assessed cannot 
 
 ## 3. Hazards [VERIFIED register; estimates UNAVAILABLE]
 
-40 hazards in `governance/hazards.json` (HAZ-024 to HAZ-028 added in Phase 10, HAZ-029 to HAZ-034 in Phase 11, HAZ-035 and HAZ-036 in Phase 12, HAZ-037 to HAZ-040 in Phase 13), rendered in `docs/safety/HAZARD_REGISTER.md`. Each has causes, controls,
-verification and a capability. **Severity, probability and residual risk are recorded as `not_estimated` /
+<!--count:hazards-->83<!--/count--> hazards in `governance/hazards.json` (HAZ-001 to <!--count:hazards_last-->HAZ-083<!--/count-->), rendered in `docs/safety/HAZARD_REGISTER.md`. <!--count:hazards_open-->83<!--/count--> are open and
+<!--count:hazards_evaluated-->0<!--/count--> have a formal evaluation of the residual risk. Each has causes, controls, verification, a capability and the reason why it is
+open. The numbers in this section, in item 4 below and in item 18 are written by `tools/build_assurance_docs.py` and checked in CI (AUD-00-002).
+Numbers in the dated items describe the date of the item. **Severity, probability and residual risk are recorded as `not_estimated` /
 `not_evaluated`** because no clinician has estimated them; the registry validator rejects a numeric severity
 without a stated basis (`tests/assurance/test_registry.py::test_hazard_severity_cannot_be_invented_without_a_basis`).
 
@@ -49,7 +51,7 @@ without a stated basis (`tests/assurance/test_registry.py::test_hazard_severity_
 3. Phone photos of lab reports are not supported. Phase 10 investigation (`LAB_PHOTO_INVESTIGATION.md`): a denoise
    fix doubled recall on held-out simulated photos but tripled tenfold errors (lost decimal points), so it was
    rejected and photo uploads were disabled. This is a usability gap and a release limitation.
-4. Eight dependency advisories without fixes (chromadb 4, orjson 4): `docs/security/DEPENDENCY_ADVISORIES.md`. The
+4. <!--count:advisories-->9<!--/count--> dependency advisories without fixes (<!--count:advisories_by_package-->chromadb 4, orjson 4, pillow 1<!--/count-->): `docs/security/DEPENDENCY_ADVISORIES.md`. The
    vulnerable Chroma server mode is refused in production.
 6. (Phase 10) The new interface and VITA have had no usability or human-factors study.
 5. No penetration test, no DPDP legal review, no clinical safety officer.
@@ -120,6 +122,10 @@ without a stated basis (`tests/assurance/test_registry.py::test_hazard_severity_
    fixed and tested (HAZ-077). New hazards: a report that is never read (HAZ-078), erased data returning from a backup (HAZ-079),
    an unnoticed change of the audit log (HAZ-080) and limits that delay a person in need (HAZ-081). No independent security
    review exists. No argument or gate in this case is changed.
+18. (Audit package 4, 2026-12-24) The register now keeps the formal evaluation apart from the notes of the engineer: 27 notes stood
+   in the field of the evaluation. New hazards: a wrong risk flag (HAZ-082) and an unsuitable program (HAZ-083). Both functions are
+   closed in production. A clinician must review the wording [CLINICAL]. <!--count:weaknesses-->28<!--/count--> weaknesses are recorded, <!--count:weaknesses_closed-->0<!--/count--> are closed.
+   No argument or gate in this case is changed.
 
 ## 5. Conclusion today
 

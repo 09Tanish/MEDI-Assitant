@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,14 +67,28 @@ def claims_doc() -> str:
             "## Unavailable evidence\n\n* Clinical validation for any claim; clinician review of the claim wording.\n")
 
 
+REASON = {"work_left": "Work left", "evidence_missing": "Evidence missing", "estimate_missing": "Estimate missing"}
+
+
+def _hazard_facts(hazards: list) -> str:
+    """AUD-00-003: counted, never written by hand."""
+    n = len(hazards)
+    open_, rated = sum(h["status"] == "open" for h in hazards), sum(h["residual_risk"] != "not_evaluated" for h in hazards)
+    why = ", ".join(f"{sum(h['status'] == 'open' and h['open_reason']['kind'] == k for h in hazards)} {v.lower()}"
+                    for k, v in REASON.items())
+    return (f"* {n} hazards, {open_} open. Main reason why they are open: {why}.\n"
+            f"* {rated} of {n} have a formal evaluation of the residual risk [CLINICAL]. "
+            f"{sum('engineer_note' in h for h in hazards)} carry a note of the engineer, which is not an evaluation.\n")
+
+
 def hazards_doc() -> str:
     d = _j("hazards.json")
     out = [HEAD.format(src="governance/hazards.json"), "# Hazard register (Phase 9B)\n\n", LEGEND, "\nEmergency figures: configuration, date and earlier uses are in "
            "[EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md) (AUD-08-002).\n", "\n",
            f"Register version `{d['version']}`. {d['standard_basis']}\n\n**{d['acceptability_note']}**\n\n",
            "## Verified facts\n\n* Every control and verification reference below resolves to a file or test in this "
-           "repository (`tools/check_traceability.py`, run in CI).\n* All hazards are `open`; none has a residual-risk "
-           "evaluation.\n\n## Summary\n\n| ID | Hazard | Capability | Severity | Probability | Residual risk | "
+           "repository (`tools/check_traceability.py`, run in CI).\n" + _hazard_facts(d["hazards"]) +
+           "\n## Summary\n\n| ID | Hazard | Capability | Severity | Probability | Residual risk | "
            "Status | Owner |\n|---|---|---|---|---|---|---|---|\n"]
     for h in d["hazards"]:
         out.append("| " + " | ".join(_cell(h[k]) for k in ("id", "hazard", "capability", "severity", "probability",
@@ -85,7 +101,11 @@ def hazards_doc() -> str:
                                                       for c in h["existing_controls"]) +
                    "* Verification: " + ", ".join(f"`{v}`" for v in h["verification"]) + "\n"
                    f"* Severity / probability / acceptability: {h['severity']} / {h['probability']} / "
-                   f"{h['risk_acceptability']} [CLINICAL]\n")
+                   f"{h['risk_acceptability']} [CLINICAL]\n"
+                   f"* Residual risk (formal evaluation): {h['residual_risk']} [CLINICAL]\n" +
+                   (f"* Note of the engineer (not an evaluation): {h['engineer_note']}\n" if "engineer_note" in h else "") +
+                   (f"* Open because: {REASON[h['open_reason']['kind']].lower()}. {h['open_reason']['text']}\n"
+                    if h["status"] == "open" else ""))
     links = {}
     for w in _j("weaknesses.json")["weaknesses"]:
         for hid in w.get("related_hazards", []):
@@ -186,7 +206,29 @@ def weaknesses_doc() -> str:
     return "".join(out)
 
 
+def safety_case_doc() -> str:
+    """AUD-00-002: the safety case is written by hand, except the counts between `<!--count:NAME-->` marks."""
+    text = (ROOT / SAFETY_CASE).read_text(encoding="utf-8")
+    hazards = _j("hazards.json")["hazards"]
+    advisories = Counter(a["package"] for a in _j("security/accepted_advisories.json")["advisories"])
+    weaknesses = _j("weaknesses.json")["weaknesses"]
+    counts = {
+        "hazards": str(len(hazards)), "hazards_last": hazards[-1]["id"],
+        "hazards_open": str(sum(h["status"] == "open" for h in hazards)),
+        "hazards_evaluated": str(sum(h["residual_risk"] != "not_evaluated" for h in hazards)),
+        "advisories": str(advisories.total()),
+        "advisories_by_package": ", ".join(f"{k} {v}" for k, v in sorted(advisories.items())),
+        "weaknesses": str(len(weaknesses)), "weaknesses_closed": str(sum(w["status"] == "closed" for w in weaknesses)),
+    }
+    used = set(re.findall(r"<!--count:(\w+)-->", text))
+    if used != set(counts):
+        raise SystemExit(f"{SAFETY_CASE}: count marks differ from the known counts: {sorted(used ^ set(counts))}")
+    return re.sub(r"<!--count:(\w+)-->.*?<!--/count-->", lambda m: f"<!--count:{m[1]}-->{counts[m[1]]}<!--/count-->", text)
+
+
+SAFETY_CASE = "docs/clinical/CLINICAL_SAFETY_CASE.md"
 DOCS = {
+    SAFETY_CASE: safety_case_doc,
     "docs/quality/WEAKNESS_REMEDIATION_REGISTER.md": weaknesses_doc,
     "docs/clinical/CLINICAL_CLAIMS_REGISTER.md": claims_doc,
     "docs/safety/HAZARD_REGISTER.md": hazards_doc,

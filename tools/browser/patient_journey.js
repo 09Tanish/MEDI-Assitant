@@ -10,6 +10,8 @@ const fs = require("fs");
 const base = process.env.BASE || "http://127.0.0.1:5000", out = process.env.OUT || ".";
 const email = `journey.${Date.now()}@example.test`, password = "Synthetic-Journey-Pass-2026!";
 const checks = []; let mandatory = 0;
+// Behind plain HTTP a proxy that ends HTTPS is imitated with this header (production mode).
+const proxied = process.env.FORWARDED_PROTO ? { extraHTTPHeaders: { "X-Forwarded-Proto": process.env.FORWARDED_PROTO } } : {};
 const check = (name, ok, detail) => { checks.push({ name, ok: !!ok, ...(detail === undefined ? {} : { detail }) }); };
 
 async function settle(p) { await p.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {}); await p.waitForTimeout(400); }
@@ -63,7 +65,7 @@ async function uploadAndConfirm(p, file, date, correctLdl) {
 (async () => {
   const b = await chromium.launch();
   const errors = [];
-  const ctx = await b.newContext({ viewport: { width: 1366, height: 900 }, ignoreHTTPSErrors: true });
+  const ctx = await b.newContext({ viewport: { width: 1366, height: 900 }, ignoreHTTPSErrors: true, ...proxied });
   ctx.on("page", (pg) => { pg.on("pageerror", (e) => errors.push(String(e).slice(0, 160))); });
   const p = await ctx.newPage();
   p.on("pageerror", (e) => errors.push(String(e).slice(0, 160)));
@@ -209,7 +211,7 @@ async function uploadAndConfirm(p, file, date, correctLdl) {
   check("release gates: illustrations are not served", (await p.request.get(base + "/static/illustrations/heart.webp")).status() === 404 || process.env.ALLOW_SCORES === "1");
 
   // ------------------------------------------------------------ clinician and administrator views
-  const staffCtx = await b.newContext({ viewport: { width: 1366, height: 900 }, ignoreHTTPSErrors: true });
+  const staffCtx = await b.newContext({ viewport: { width: 1366, height: 900 }, ignoreHTTPSErrors: true, ...proxied });
   const clin = await login(staffCtx, process.env.CLIN, process.env.CLIN_PW, process.env.CLIN_TOTP);
   check("clinician: signs in", clin.status === 200);
   check("clinician: cannot open the patient's report", [403, 404].includes((await apiGet(clin.p, `/labs/reports/${rid}`)).status));
@@ -243,7 +245,7 @@ async function uploadAndConfirm(p, file, date, correctLdl) {
   const del = await apiPost(p, "/me/deletion-requests", { password, confirm: "DELETE MY ACCOUNT" });
   const erased = del.body?.deletion_request?.status;   // production waits for the grace period first
   check("deletion: accepted", del.status === 202 && ["completed", "scheduled"].includes(erased), [del.status, erased]);
-  const ctx2 = await b.newContext({ ignoreHTTPSErrors: true });
+  const ctx2 = await b.newContext({ ignoreHTTPSErrors: true, ...proxied });
   const again = await login(ctx2, email, password);
   if (erased === "completed") check("deletion: the account can no longer sign in", again.status === 401, again.status);
   chat = await again.p.request.post(base + "/api/chat", { data: { message: "hello" } });
@@ -253,4 +255,5 @@ async function uploadAndConfirm(p, file, date, correctLdl) {
   await b.close();
   const passed = checks.filter((c) => c.ok).length;
   console.log(JSON.stringify({ base, passed, failed: checks.length - passed, checks }, null, 1));
+  if (passed < checks.length) process.exitCode = 1;
 })().catch((e) => { console.log(JSON.stringify({ crashed: String(e).slice(0, 400), checks }, null, 1)); process.exit(1); });

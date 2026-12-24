@@ -30,6 +30,7 @@ database/knowledge_index/
 # Frontend (Phase 10): dependencies and build caches. The built bundle in static/app/ IS committed so the Flask
 # server works without Node; CI rebuilds it and checks it matches.
 frontend/node_modules/
+tools/browser/node_modules/
 frontend/tsconfig.tsbuildinfo
 
 # Emergency model: fetched and checked by tools/fetch_emergency_model.py, never committed

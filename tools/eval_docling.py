@@ -76,7 +76,7 @@ def run_docling(data: bytes, name: str) -> dict:
             continue
         page = table.prov[0].page_no if table.prov else 1
         for row in grid[1:]:
-            def cell(role, row=row):
+            def cell(role, row=row, cols=cols):
                 i = cols.get(role)
                 return row[i] if i is not None and i < len(row) and row[i] else None
             if not cell("name") or not cell("value"):

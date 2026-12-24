@@ -327,18 +327,7 @@ def precheck(bot, question: str) -> SafetyDecision:
     return limit_decision(decision, question, release())
 
 
-def _decide(bot, question: str) -> SafetyDecision:
-    em = bot.emergency.detect(question)
-    idiom = "crisis" not in em.categories and _IDIOM.search(question)
-    if idiom:
-        em = bot.emergency.detect(_IDIOM.sub(" ", question))
-    a = assess(_IDIOM.sub(" ", question) if idiom else question, em)  # PR 8: active / preparedness / educational; see emergency.py
-    if a.kind in ("active", "preparedness"):
-        if a.pathway == "cardiac_arrest":  # fixed, verified steps; never routed through retrieval
-            return SafetyDecision("emergency", "cardiac_arrest", pathway_response(a.kind), a.kind)
-        resp = rg.emergency_response(em, bot._emergency_first_aid(question, em.categories))
-        resp["intent"] = "emergency"
-        return SafetyDecision("emergency", "emergency", resp, a.kind)
+def _low_sugar_or_stroke(bot, question: str) -> SafetyDecision | None:
     # PR 8B: severe low blood sugar with confusion / shaking / fainting. Escalation only: "call 112", no first-aid
     # steps are added because none have been verified for this pathway [CLINICAL].
     if HYPOGLYCAEMIA.search(question):
@@ -355,6 +344,24 @@ def _decide(bot, question: str) -> SafetyDecision:
         resp = rg.emergency_response(em4, bot._emergency_first_aid(STROKE_PROBE, em4.categories))
         resp["intent"] = "emergency"
         return SafetyDecision("emergency", "emergency", resp, "active")
+    return None
+
+
+def _decide(bot, question: str) -> SafetyDecision:
+    em = bot.emergency.detect(question)
+    idiom = "crisis" not in em.categories and _IDIOM.search(question)
+    if idiom:
+        em = bot.emergency.detect(_IDIOM.sub(" ", question))
+    a = assess(_IDIOM.sub(" ", question) if idiom else question, em)  # PR 8: active / preparedness / educational; see emergency.py
+    if a.kind in ("active", "preparedness"):
+        if a.pathway == "cardiac_arrest":  # fixed, verified steps; never routed through retrieval
+            return SafetyDecision("emergency", "cardiac_arrest", pathway_response(a.kind), a.kind)
+        resp = rg.emergency_response(em, bot._emergency_first_aid(question, em.categories))
+        resp["intent"] = "emergency"
+        return SafetyDecision("emergency", "emergency", resp, a.kind)
+    fixed = _low_sugar_or_stroke(bot, question)
+    if fixed is not None:
+        return fixed
     # PR 8B: Hindi / Telugu / romanised emergency cues. Only raises sensitivity; the response is MediBot's English
     # emergency text (or the verified arrest pathway) for an English probe of the same cue.
     ml = multilingual_emergency(bot, question)

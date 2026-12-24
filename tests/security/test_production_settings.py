@@ -122,7 +122,7 @@ def test_every_cookie_is_protected_in_production(prod):
     for resp in (a.get("/"), a.get("/overview"), a.get(AUTH + "/csrf"), a.post("/api/chat", {"message": "hello"}, csrf=False)):
         jar.update(_cookies(resp))
     assert set(jar) == {"__Host-session", "medibot_device"}, "a new cookie must be added here on purpose"
-    for name, cookie in jar.items():
+    for cookie in jar.values():
         assert "Secure" in cookie and "HttpOnly" in cookie and "SameSite=Lax" in cookie, cookie
         assert "Path=/" in cookie and "Domain" not in cookie
     assert "Expires" not in jar["__Host-session"], "ends with the browser; the server ends it earlier"

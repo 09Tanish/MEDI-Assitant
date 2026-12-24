@@ -1,0 +1,3 @@
+# Checks run by the CI job "style" (audit package 4, AUD-01-009). Not part of the application or its image.
+ruff==0.17.8
+mypy==1.20.2

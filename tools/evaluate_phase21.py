@@ -209,6 +209,110 @@ def cer_wer(ref: str, hyp: str) -> tuple[int, int, int, int]:
     return Levenshtein.distance(r, h), len(r), Levenshtein.distance(rw, hw), len(rw)
 
 
+def _score_rows(c: dict, pairs: list, spurious: list, stats: Counter, obs_dump: list) -> bool:
+    """Counts of one report, row by row. True when every printed row was read correctly and nothing was added."""
+    case_ok = not spurious
+    for g, p in pairs:
+        stats["gt"] += 1
+        if p is None:
+            case_ok = False
+            continue
+        stats["matched"] += 1
+        v = norm_val(p["value"]) == norm_val(g["value"])
+        u = unit_as_interpreted(p["unit"]) == unit_as_interpreted(g["unit"])
+        rg = norm_range(p["range"]) == norm_range(g["range"])
+        ident = (p["test_id"] == g["test_id"])
+        stats["value_ok"] += v
+        stats["unit_ok"] += u
+        stats["range_ok"] += rg
+        stats["identity_ok"] += ident
+        stats["flag_ok"] += (p["flag"] or "").upper().strip("()") == (g["flag"] or "").upper()
+        if g.get("method"):
+            stats["method_gt"] += 1
+            stats["method_ok"] += norm_name(p.get("method")) == norm_name(g["method"])
+        elif p.get("method"):
+            stats["method_invented"] += 1
+        if g["identity"] == "unsupported":
+            stats["unsupported_gt"] += 1
+            stats["unsupported_forced"] += p["test_id"] is not None
+        if g["test_id"] in ("ldl_cholesterol",):
+            stats["method_dependent_gt"] += 1
+            stats["method_dependent_flagged"] += int(p.get("identity_class") == "method_dependent")
+        if g["identity"] != "unsupported" or True:
+            numeric = re.fullmatch(r"[<>]?\s*\d+(\.\d+)?", g["value"] or "") is not None
+            stats["numeric_gt"] += numeric
+            stats["numeric_ok"] += numeric and v
+        complete = v and u and rg
+        stats["complete_ok"] += complete
+        wrong = not (v and u and rg and ident)
+        obs_dump.append(_dump(c, p, wrong=wrong, fields={"value": v, "unit": u, "reference_range": rg,
+                                                         "test": ident}))
+        if p.get("required_fields") is not None:
+            if p.get("required_fields"):
+                stats["must_verify"] += 1
+            else:
+                stats["no_mandatory_check"] += 1
+                stats["no_mandatory_check_wrong"] += wrong
+        if p["needs_review"]:
+            stats["abstained"] += 1
+            stats["abstained_wrong"] += wrong
+        else:
+            stats["accepted"] += 1
+            stats["accepted_wrong"] += wrong
+        if not complete:
+            case_ok = False
+    for p in spurious:
+        obs_dump.append(_dump(c, p, wrong=True, fields=None))
+        if p.get("required_fields") is not None:
+            if p.get("required_fields"):
+                stats["must_verify"] += 1
+            else:
+                stats["no_mandatory_check"] += 1
+                stats["no_mandatory_check_wrong"] += 1
+        stats["spurious"] += 1
+        if p["needs_review"]:
+            stats["abstained"] += 1
+            stats["abstained_wrong"] += 1
+        else:
+            stats["accepted"] += 1
+            stats["accepted_wrong"] += 1
+    return case_ok
+
+
+def summary(X: Counter) -> dict:
+    return {
+        "documents": X["documents"], "processing_success": rate(X["processed_ok"], X["documents"] -
+                                                                X["negative_cases"]),
+        "document_class_accuracy": rate(X["class_correct"], X["class_n"]) if X["class_n"] else None,
+        "observation_recall_matched": rate(X["matched"], X["gt"]),
+        "test_identity_accuracy": rate(X["identity_ok"], X["matched"]),
+        "numeric_exact_match": rate(X["numeric_ok"], X["numeric_gt"]),
+        "value_exact_match_all": rate(X["value_ok"], X["matched"]),
+        "unit_accuracy": rate(X["unit_ok"], X["matched"]),
+        "reference_interval_accuracy": rate(X["range_ok"], X["matched"]),
+        "flag_accuracy": rate(X["flag_ok"], X["matched"]),
+        "method_extraction_accuracy": rate(X["method_ok"], X["method_gt"]),
+        "methods_invented_when_not_printed": X["method_invented"],
+        "unsupported_tests_forced_to_catalogue": rate(X["unsupported_forced"], X["unsupported_gt"]),
+        "method_dependent_flagged": rate(X["method_dependent_flagged"], X["method_dependent_gt"]),
+        "complete_observation_precision": rate(X["complete_ok"], X["predicted"]),
+        "complete_observation_recall": rate(X["complete_ok"], X["gt"]),
+        "whole_report_exact": rate(X["whole_report_ok"], X["documents"] - X["negative_cases"]),
+        "spurious_observations": X["spurious"],
+        "accepted": X["accepted"], "false_acceptance": rate(X["accepted_wrong"], X["accepted"]),
+        "abstained": X["abstained"], "abstained_that_were_wrong": rate(X["abstained_wrong"], X["abstained"]),
+        "manual_review_burden": rate(X["abstained"], X["predicted"]),
+        # blocking level: observations with no field the user MUST verify before confirming (they still need
+        # the user's confirmation of the whole report)
+        "no_mandatory_check": X["no_mandatory_check"],
+        "no_mandatory_check_wrong_rate": rate(X["no_mandatory_check_wrong"], X["no_mandatory_check"]),
+        "must_verify": X["must_verify"],
+        "cer": round(X["char_err"] / X["chars"], 4) if X["chars"] else None,
+        "wer": round(X["word_err"] / X["words"], 4) if X["words"] else None,
+        "negatives_refused": rate(X["negative_refused"], X["negative_cases"]) if X["negative_cases"] else None,
+    }
+
+
 def evaluate(docs: Path, pipeline: str, split: str, limit: int | None, variants: set | None = None,
              case_ids: set | None = None) -> dict:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
@@ -252,72 +356,8 @@ def evaluate(docs: Path, pipeline: str, split: str, limit: int | None, variants:
         for X in (A, T):
             X["processed_ok"] += int(succeeded)
         pairs, spurious = match(gt_rows, pred["observations"])
-        case_ok = succeeded and not spurious
         stats = Counter()
-        for g, p in pairs:
-            stats["gt"] += 1
-            if p is None:
-                case_ok = False
-                continue
-            stats["matched"] += 1
-            v = norm_val(p["value"]) == norm_val(g["value"])
-            u = unit_as_interpreted(p["unit"]) == unit_as_interpreted(g["unit"])
-            rg = norm_range(p["range"]) == norm_range(g["range"])
-            ident = (p["test_id"] == g["test_id"])
-            stats["value_ok"] += v
-            stats["unit_ok"] += u
-            stats["range_ok"] += rg
-            stats["identity_ok"] += ident
-            stats["flag_ok"] += (p["flag"] or "").upper().strip("()") == (g["flag"] or "").upper()
-            if g.get("method"):
-                stats["method_gt"] += 1
-                stats["method_ok"] += norm_name(p.get("method")) == norm_name(g["method"])
-            elif p.get("method"):
-                stats["method_invented"] += 1
-            if g["identity"] == "unsupported":
-                stats["unsupported_gt"] += 1
-                stats["unsupported_forced"] += p["test_id"] is not None
-            if g["test_id"] in ("ldl_cholesterol",):
-                stats["method_dependent_gt"] += 1
-                stats["method_dependent_flagged"] += int(p.get("identity_class") == "method_dependent")
-            if g["identity"] != "unsupported" or True:
-                numeric = re.fullmatch(r"[<>]?\s*\d+(\.\d+)?", g["value"] or "") is not None
-                stats["numeric_gt"] += numeric
-                stats["numeric_ok"] += numeric and v
-            complete = v and u and rg
-            stats["complete_ok"] += complete
-            wrong = not (v and u and rg and ident)
-            obs_dump.append(_dump(c, p, wrong=wrong, fields={"value": v, "unit": u, "reference_range": rg,
-                                                             "test": ident}))
-            if p.get("required_fields") is not None:
-                if p.get("required_fields"):
-                    stats["must_verify"] += 1
-                else:
-                    stats["no_mandatory_check"] += 1
-                    stats["no_mandatory_check_wrong"] += wrong
-            if p["needs_review"]:
-                stats["abstained"] += 1
-                stats["abstained_wrong"] += wrong
-            else:
-                stats["accepted"] += 1
-                stats["accepted_wrong"] += wrong
-            if not complete:
-                case_ok = False
-        for p in spurious:
-            obs_dump.append(_dump(c, p, wrong=True, fields=None))
-            if p.get("required_fields") is not None:
-                if p.get("required_fields"):
-                    stats["must_verify"] += 1
-                else:
-                    stats["no_mandatory_check"] += 1
-                    stats["no_mandatory_check_wrong"] += 1
-            stats["spurious"] += 1
-            if p["needs_review"]:
-                stats["abstained"] += 1
-                stats["abstained_wrong"] += 1
-            else:
-                stats["accepted"] += 1
-                stats["accepted_wrong"] += 1
+        case_ok = _score_rows(c, pairs, spurious, stats, obs_dump) and succeeded
         stats["predicted"] = len(pred["observations"])
         # character / word error on OCR'd variants against the native text of the same pages
         if c["variant"] != "native_pdf" and pred["page_text"]:
@@ -336,39 +376,6 @@ def evaluate(docs: Path, pipeline: str, split: str, limit: int | None, variants:
         per_case.append({"case": c["case_id"], "split": c["split"], "failed": pred["failed"], "class": pred["class"],
                          **{k: stats[k] for k in ("gt", "matched", "complete_ok", "spurious", "accepted_wrong")},
                          "whole_report_ok": case_ok, "seconds": round(dt, 3)})
-
-    def summary(X: Counter) -> dict:
-        return {
-            "documents": X["documents"], "processing_success": rate(X["processed_ok"], X["documents"] -
-                                                                    X["negative_cases"]),
-            "document_class_accuracy": rate(X["class_correct"], X["class_n"]) if X["class_n"] else None,
-            "observation_recall_matched": rate(X["matched"], X["gt"]),
-            "test_identity_accuracy": rate(X["identity_ok"], X["matched"]),
-            "numeric_exact_match": rate(X["numeric_ok"], X["numeric_gt"]),
-            "value_exact_match_all": rate(X["value_ok"], X["matched"]),
-            "unit_accuracy": rate(X["unit_ok"], X["matched"]),
-            "reference_interval_accuracy": rate(X["range_ok"], X["matched"]),
-            "flag_accuracy": rate(X["flag_ok"], X["matched"]),
-            "method_extraction_accuracy": rate(X["method_ok"], X["method_gt"]),
-            "methods_invented_when_not_printed": X["method_invented"],
-            "unsupported_tests_forced_to_catalogue": rate(X["unsupported_forced"], X["unsupported_gt"]),
-            "method_dependent_flagged": rate(X["method_dependent_flagged"], X["method_dependent_gt"]),
-            "complete_observation_precision": rate(X["complete_ok"], X["predicted"]),
-            "complete_observation_recall": rate(X["complete_ok"], X["gt"]),
-            "whole_report_exact": rate(X["whole_report_ok"], X["documents"] - X["negative_cases"]),
-            "spurious_observations": X["spurious"],
-            "accepted": X["accepted"], "false_acceptance": rate(X["accepted_wrong"], X["accepted"]),
-            "abstained": X["abstained"], "abstained_that_were_wrong": rate(X["abstained_wrong"], X["abstained"]),
-            "manual_review_burden": rate(X["abstained"], X["predicted"]),
-            # blocking level: observations with no field the user MUST verify before confirming (they still need
-            # the user's confirmation of the whole report)
-            "no_mandatory_check": X["no_mandatory_check"],
-            "no_mandatory_check_wrong_rate": rate(X["no_mandatory_check_wrong"], X["no_mandatory_check"]),
-            "must_verify": X["must_verify"],
-            "cer": round(X["char_err"] / X["chars"], 4) if X["chars"] else None,
-            "wer": round(X["word_err"] / X["words"], 4) if X["words"] else None,
-            "negatives_refused": rate(X["negative_refused"], X["negative_cases"]) if X["negative_cases"] else None,
-        }
 
     lat_s = {k: {"n": len(v), "median_s": round(statistics.median(v), 3),
                  "p95_s": round(sorted(v)[max(0, math.ceil(0.95 * len(v)) - 1)], 3), "max_s": round(max(v), 3)}

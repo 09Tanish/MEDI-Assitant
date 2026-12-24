@@ -297,3 +297,12 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 119. Ages stored before this package have no date and are not used until the person confirms them. The classic page cannot change an age.
 120. A scan with a strong shadow now counts as a photo and is refused in production.
 121. The audit measured pictures with library defaults instead of the application's settings. Package 3 measured both.
+122. No person has reviewed any of the 31 open requests, and `main` is unprotected. Package 4 prepared both; only the owner and a
+     reviewer can do them.
+123. The type check stops new findings only. 339 existing ones are recorded in `governance/type_findings.json` and not fixed. Most of the
+     code has no type annotations inside its functions, so the check sees little of it.
+124. The reasons why hazards are open and the wording of HAZ-082 and HAZ-083 come from the engineer. No risk committee has read them.
+125. The browser journey in CI uses one browser, one text report and synthetic data. It is no test with patients.
+126. The release label still reads 0.13.0 R1-rc.1. The health page now names the commit when the build passes it.
+127. The vector search is approximate: in about 7% of the questions it misses at least one of the 20 best texts. Answers can differ slightly
+     between two builds of the same index: two CI runs of one commit differed in one of 165 answers.

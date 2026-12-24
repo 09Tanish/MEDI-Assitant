@@ -808,6 +808,25 @@ def _base(status: str, started: float, **extra) -> dict:
     return out
 
 
+def _model_sentences(provider: LLMProvider, question: str, evidence: list, by_n: dict) -> tuple[list[dict], dict, str | None]:
+    """Sentences of a language model that the evidence supports, why others were dropped, and why none may be left.
+    `INSUFFICIENT_TOKEN` as the reason means that the model itself abstained."""
+    sentences: list[dict] = []
+    dropped: dict[str, int] = {}
+    gen = provider.generate(SYSTEM_PROMPT, build_prompt(question, evidence))
+    if not gen.text:
+        return sentences, dropped, gen.error or "empty_generation"
+    if gen.text.strip() == INSUFFICIENT_TOKEN:
+        return sentences, dropped, INSUFFICIENT_TOKEN
+    for sent in split_sentences(gen.text)[: MAX_ANSWER_SENTENCES * 2]:  # 5.
+        v = verify_sentence(sent, by_n)
+        if v.ok:
+            sentences.append({"text": strip_markers(sent), "citations": v.citations})
+        else:
+            dropped[v.reason] = dropped.get(v.reason, 0) + 1
+    return sentences[:MAX_ANSWER_SENTENCES], dropped, None if sentences else "no_supported_sentences"
+
+
 def ask(
     svc,
     s,
@@ -916,27 +935,15 @@ def ask(
     dropped: dict[str, int] = {}
     gen_mode = "extractive"
     if not isinstance(provider, NoLLM):  # 4.
-        gen = provider.generate(SYSTEM_PROMPT, build_prompt(question, evidence))
-        if gen.text and gen.text.strip() == INSUFFICIENT_TOKEN:
+        sentences, dropped, fallback_reason = _model_sentences(provider, question, evidence, by_n)
+        if fallback_reason == INSUFFICIENT_TOKEN:
             return _done(
                 "insufficient_evidence",
                 retrieval=retrieval,
                 generation={"provider": provider.name, "mode": "llm", "model_abstained": True},
                 answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]},
             )
-        if gen.text:
-            for sent in split_sentences(gen.text)[: MAX_ANSWER_SENTENCES * 2]:  # 5.
-                v = verify_sentence(sent, by_n)
-                if v.ok:
-                    sentences.append({"text": strip_markers(sent), "citations": v.citations})
-                else:
-                    dropped[v.reason] = dropped.get(v.reason, 0) + 1
-            sentences = sentences[:MAX_ANSWER_SENTENCES]
-            gen_mode = "llm" if sentences else "extractive"
-            if not sentences:
-                fallback_reason = "no_supported_sentences"
-        else:
-            fallback_reason = gen.error or "empty_generation"
+        gen_mode = "llm" if sentences else "extractive"
     undefined = False
     if not sentences:
         evidence, undefined = _with_definition(svc, s, question, evidence, result.collection, mode, filters)

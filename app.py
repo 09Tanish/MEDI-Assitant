@@ -49,35 +49,22 @@ def _load_secret_key(env_name: str) -> str:
     return key
 
 
-def create_app(db_path: str | None = None, kb_path: str | None = None, *,
-               env: str | None = None, overrides: dict | None = None) -> Flask:
-    """Build the app. `env` selects development | testing | production (else PREVENTVITAL_ENV; there is no default)."""
-    env = resolve_environment(env)
-    load_config(env, db_path=db_path, overrides=overrides)      # an unsafe configuration stops here, before anything runs
-    app = Flask(__name__)
-    app.config.update(
-        SECRET_KEY=_load_secret_key(env),
-        SESSION_COOKIE_HTTPONLY=True,
-        SESSION_COOKIE_SAMESITE="Lax",
-        SESSION_COOKIE_SECURE=bool(os.environ.get("RENDER")),  # HTTPS-only cookies when hosted on Render
-        MAX_CONTENT_LENGTH=64 * 1024,
-        JSON_SORT_KEYS=False,
-    )
-    try:
-        bot = MediBot(kb_path)
-    except KnowledgeBaseError as exc:
-        log.error("Cannot start MediBot: %s", exc)
-        raise
-    # Phase 13: containers keep the anonymous chat store on the data volume (MEDIBOT_DB_PATH), not in the image.
-    legacy_path = db_path or os.environ.get("MEDIBOT_DB_PATH")
-    store = SessionStore(Database(legacy_path) if legacy_path else Database())
-    app.extensions["medibot"] = bot
-    app.extensions["medibot_store"] = store
-    # Accounts, consent, privacy and security (/api/v1). Anonymous chat below is unchanged.
-    init_foundation(app, db_path=db_path, env_name=env, overrides=overrides)
+def bad_request(msg: str, code: int = 400):
+    return jsonify({"error": msg}), code
 
-    # ------------------------------------------------------------ helpers
-    def current_session() -> dict:
+
+def summary(conv: dict) -> dict:
+    return {"id": conv["id"], "title": conv["title"], "updated_at": conv["updated_at"],
+            "message_count": len(conv["messages"])}
+
+
+class ChatContext:
+    """What every MediBot route needs: the bot, the session store and the person's own session."""
+
+    def __init__(self, bot: MediBot, store: SessionStore) -> None:
+        self.bot, self.store = bot, store
+
+    def current_session(self) -> dict:
         if "sid" not in session:
             session["sid"] = uuid.uuid4().hex
             session.permanent = False
@@ -85,7 +72,35 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
         if not owner or not _ID_RE.match(owner):
             owner = uuid.uuid4().hex
             request.environ["medibot.new_device"] = owner
-        return store.get(session["sid"], owner)
+        return self.store.get(session["sid"], owner)
+
+    def get_conversation(self, sess: dict, conv_id: str | None, create: bool = True):
+        if conv_id and _ID_RE.match(conv_id) and conv_id in sess["conversations"]:
+            return sess["conversations"][conv_id]
+        return self.store.new_conversation(sess) if create else None
+
+    def release(self):
+        """Production: which medical entries are reviewed and released right now (AUD-02-003). Elsewhere None."""
+        return self.bot.content_release() if self.bot.content_release else None
+
+    def shown(self, messages: list[dict]) -> list[dict]:
+        view = self.release()
+        return [content_policy.stored_message(m, view) for m in messages]
+
+
+def _page_routes(app: Flask, ctx: ChatContext) -> None:
+    """Start page, health, answers to errors and the headers of every response."""
+    bot = ctx.bot
+
+    @app.get("/")
+    def index():
+        return render_template("index.html", disclaimer=DISCLAIMER)
+
+    @app.get("/api/health")
+    def health():
+        from chatbot import llm_adapter
+        return jsonify({"status": "ok", "nlp_backend": bot.nlp.backend, "ollama_enabled": llm_adapter.is_enabled(),
+                        "conditions": len(bot.kb["conditions"])})
 
     @app.after_request
     def set_device_cookie(resp):
@@ -97,38 +112,21 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
         resp.headers.setdefault("Referrer-Policy", "no-referrer")
         return resp
 
-    def bad_request(msg: str, code: int = 400):
-        return jsonify({"error": msg}), code
+    @app.errorhandler(413)
+    def too_large(_):
+        return bad_request("Request is too large.", 413)
 
-    def get_conversation(sess: dict, conv_id: str | None, create: bool = True):
-        if conv_id and _ID_RE.match(conv_id) and conv_id in sess["conversations"]:
-            return sess["conversations"][conv_id]
-        return store.new_conversation(sess) if create else None
+    @app.errorhandler(404)
+    def not_found(_):
+        if request.path.startswith("/api/"):
+            return bad_request("Not found.", 404)
+        return render_template("index.html", disclaimer=DISCLAIMER), 404
 
-    def release():
-        """Production: which medical entries are reviewed and released right now (AUD-02-003). Elsewhere None."""
-        return bot.content_release() if bot.content_release else None
 
-    def shown(messages: list[dict]) -> list[dict]:
-        view = release()
-        return [content_policy.stored_message(m, view) for m in messages]
+def _chat_routes(app: Flask, ctx: ChatContext) -> None:
+    """Chat and the symptom checker."""
+    bot, store, current_session, get_conversation, release = ctx.bot, ctx.store, ctx.current_session, ctx.get_conversation, ctx.release
 
-    def summary(conv: dict) -> dict:
-        return {"id": conv["id"], "title": conv["title"], "updated_at": conv["updated_at"],
-                "message_count": len(conv["messages"])}
-
-    # ------------------------------------------------------------- pages
-    @app.get("/")
-    def index():
-        return render_template("index.html", disclaimer=DISCLAIMER)
-
-    @app.get("/api/health")
-    def health():
-        from chatbot import llm_adapter
-        return jsonify({"status": "ok", "nlp_backend": bot.nlp.backend, "ollama_enabled": llm_adapter.is_enabled(),
-                        "conditions": len(bot.kb["conditions"])})
-
-    # -------------------------------------------------------------- chat
     @app.post("/api/chat")
     def chat():
         data = request.get_json(silent=True) or {}
@@ -192,7 +190,11 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
         return jsonify({"conversation": summary(conv), "response": response,
                         "remembered_symptoms": [bot.checker.label(s) for s in conv["state"]["symptoms"]]})
 
-    # ------------------------------------------------------ conversations
+
+def _conversation_routes(app: Flask, ctx: ChatContext) -> None:
+    """The person's own conversations."""
+    bot, store, current_session, get_conversation, shown = ctx.bot, ctx.store, ctx.current_session, ctx.get_conversation, ctx.shown
+
     @app.get("/api/conversations")
     def list_conversations():
         sess = current_session()
@@ -243,7 +245,11 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
         return Response("\n".join(lines), mimetype="text/plain",
                         headers={"Content-Disposition": f'attachment; filename="{name}"'})
 
-    # ------------------------------------------------- profile & settings
+
+def _profile_routes(app: Flask, ctx: ChatContext) -> None:
+    """Profile (memory only) and settings."""
+    store, current_session = ctx.store, ctx.current_session
+
     @app.get("/api/profile")
     def get_profile():
         sess = current_session()
@@ -294,7 +300,11 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
         store.set_persist(sess, data["persist"])
         return jsonify({"persist": sess["persist"]})
 
-    # --------------------------------------------------- reference content
+
+def _content_routes(app: Flask, ctx: ChatContext) -> None:
+    """Reference content."""
+    bot, release = ctx.bot, ctx.release
+
     @app.get("/api/content/<section>")
     def content(section):
         name = {"faq": "faqs", "first-aid": "first_aid", "tips": "health_tips", "medications": "medications",
@@ -308,16 +318,37 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
                      for c in items]
         return jsonify(content_policy.content_section(view, section, items) if view else {"items": items})
 
-    @app.errorhandler(413)
-    def too_large(_):
-        return bad_request("Request is too large.", 413)
 
-    @app.errorhandler(404)
-    def not_found(_):
-        if request.path.startswith("/api/"):
-            return bad_request("Not found.", 404)
-        return render_template("index.html", disclaimer=DISCLAIMER), 404
+def create_app(db_path: str | None = None, kb_path: str | None = None, *,
+               env: str | None = None, overrides: dict | None = None) -> Flask:
+    """Build the app. `env` selects development | testing | production (else PREVENTVITAL_ENV; there is no default)."""
+    env = resolve_environment(env)
+    load_config(env, db_path=db_path, overrides=overrides)      # an unsafe configuration stops here, before anything runs
+    app = Flask(__name__)
+    app.config.update(
+        SECRET_KEY=_load_secret_key(env),
+        SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SAMESITE="Lax",
+        SESSION_COOKIE_SECURE=bool(os.environ.get("RENDER")),  # HTTPS-only cookies when hosted on Render
+        MAX_CONTENT_LENGTH=64 * 1024,
+        JSON_SORT_KEYS=False,
+    )
+    try:
+        bot = MediBot(kb_path)
+    except KnowledgeBaseError as exc:
+        log.error("Cannot start MediBot: %s", exc)
+        raise
+    # Phase 13: containers keep the anonymous chat store on the data volume (MEDIBOT_DB_PATH), not in the image.
+    legacy_path = db_path or os.environ.get("MEDIBOT_DB_PATH")
+    store = SessionStore(Database(legacy_path) if legacy_path else Database())
+    app.extensions["medibot"] = bot
+    app.extensions["medibot_store"] = store
+    # Accounts, consent, privacy and security (/api/v1). Anonymous chat below is unchanged.
+    init_foundation(app, db_path=db_path, env_name=env, overrides=overrides)
 
+    ctx = ChatContext(bot, store)
+    for register in (_page_routes, _chat_routes, _conversation_routes, _profile_routes, _content_routes):
+        register(app, ctx)
     return app
 
 

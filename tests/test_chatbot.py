@@ -159,7 +159,10 @@ def test_persistence_only_when_enabled(tmp_path):
     app = create_app(db_path=str(db))
     c = app.test_client()
     c.post("/api/chat", json={"message": "what is asthma"})
-    count = lambda: sqlite3.connect(db).execute("SELECT COUNT(*) FROM messages").fetchone()[0]
+
+    def count():
+        return sqlite3.connect(db).execute("SELECT COUNT(*) FROM messages").fetchone()[0]
+
     assert count() == 0, "nothing stored until the user opts in"
     c.post("/api/settings", json={"persist": True})
     assert count() == 2

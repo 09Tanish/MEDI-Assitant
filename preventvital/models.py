@@ -68,7 +68,7 @@ class User(Base):
     password_changed_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
     deleted_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
 
-    roles: Mapped[list["Role"]] = relationship(secondary="user_roles", lazy="selectin")
+    roles: Mapped[list[Role]] = relationship(secondary="user_roles", lazy="selectin")
 
     @property
     def role_names(self) -> set[str]:

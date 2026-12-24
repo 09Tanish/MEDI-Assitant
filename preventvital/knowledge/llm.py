@@ -27,7 +27,7 @@ import re
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
-from typing import Callable
+from collections.abc import Callable
 
 log = logging.getLogger(__name__)
 

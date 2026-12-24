@@ -111,7 +111,7 @@ class NLPProcessor:
     def tokenize(text: str) -> list[str]:
         return _TOKEN_RE.findall(text)
 
-    @lru_cache(maxsize=4096)
+    @lru_cache(maxsize=4096)  # noqa: B019 - one processor per application, kept for its whole life
     def lemma(self, token: str) -> str:
         if self._lemmatizer:
             return self._lemmatizer.lemmatize(self._lemmatizer.lemmatize(token), "v")

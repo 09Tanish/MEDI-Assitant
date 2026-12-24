@@ -58,4 +58,9 @@ EXPOSE 8000
 VOLUME ["/data"]
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
   CMD python -c "import urllib.request,os; urllib.request.urlopen('http://127.0.0.1:%s/api/health' % os.environ.get('PORT','8000'), timeout=4)"
+# AUD-07-005: which commit this image was built from (docker build --build-arg GIT_COMMIT=$(git rev-parse HEAD) .).
+# Last, so that a new commit does not rebuild the layers above.
+ARG GIT_COMMIT=unknown
+ENV PREVENTVITAL_COMMIT=$GIT_COMMIT
+LABEL org.opencontainers.image.revision=$GIT_COMMIT
 ENTRYPOINT ["deploy/entrypoint.sh"]
