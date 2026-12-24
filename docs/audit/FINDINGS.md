@@ -136,6 +136,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Evidence:** `docs/evaluation/phase25_release.json`, `governance/weaknesses.json`
 * **Depends on:** Repository owner; A human reviewer
 * **Outside review needed:** Senior engineer who did not write the code
+* **After package 4 (2026-12-24), in progress. Acceptance not met:** 0 of 31 requests reviewed by a person; main unprotected. Prepared: review groups, merge order, proposed settings and one aggregate check. Each of the 30 earlier branches contains the one before; main is unchanged. See `docs/evaluation/ENGINEERING_PACKAGE4.md`, `docs/quality/REVIEW_AND_MERGE_GUIDE.md`, `governance/branch_protection_proposal.json`
 
 ## AUD-01-004: Two chat engines answer patients with separate emergency, refusal and retrieval logic
 
@@ -450,6 +451,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Accepted when:** 0 counts in the safety case differ from the registers (2 now), enforced in CI
 * **Affected:** clinical safety case
 * **Evidence:** `docs/clinical/CLINICAL_SAFETY_CASE.md`, `governance/hazards.json`, `governance/security/accepted_advisories.json`
+* **After package 4 (2026-12-24), remediated pending review. Acceptance met:** 0 counts differ (2 before). The counts are written from the registers and checked in CI. See `docs/evaluation/ENGINEERING_PACKAGE4.md`, `docs/clinical/CLINICAL_SAFETY_CASE.md`, `tools/build_assurance_docs.py`
 
 ## AUD-00-003: The hazard register says no hazard has a residual-risk evaluation, but 27 of 81 carry text in that field and one text is outdated (HAZ-061)
 
@@ -463,6 +465,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Accepted when:** 0 notes in the evaluation field (27 now); 0 outdated notes
 * **Affected:** hazard register
 * **Evidence:** `tools/build_assurance_docs.py`, `governance/hazards.json`, `docs/safety/HAZARD_REGISTER.md`
+* **After package 4 (2026-12-24), remediated pending review. Acceptance met:** 0 notes in the field of the evaluation (27 before), HAZ-061 is up to date, and the register refuses such a note. No formal evaluation exists. See `docs/evaluation/ENGINEERING_PACKAGE4.md`, `governance/hazards.json`, `tests/assurance/test_hazard_register.py`
 
 ## AUD-00-004: Health risk rules and preventive program matching have no hazard of their own
 
@@ -478,6 +481,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Evidence:** `governance/capabilities.json`, `governance/hazards.json`, `preventvital/risk/service.py`, `preventvital/programs/service.py`
 * **Depends on:** Clinical reviewer for the harm wording (W10)
 * **Outside review needed:** Clinical safety officer
+* **After package 4 (2026-12-24), remediated pending review. Acceptance met:** 0 capabilities behind release gates without a hazard (2 before): HAZ-082 and HAZ-083. A clinician must review the wording. See `docs/evaluation/ENGINEERING_PACKAGE4.md`, `governance/hazards.json`, `docs/safety/HAZARD_REGISTER.md`
 
 ## AUD-00-009: Education, history and figures of speech often trigger the emergency response in the original chat: 13 of 30 ordinary messages (7 of 30 in VITA)
 
@@ -550,6 +554,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** maintainability
 * **Evidence:** `.github/workflows/tests.yml`, `app.py`, `preventvital/labs/docintel/pipeline.py`
 * **Depends on:** AUD-01-003
+* **After package 4 (2026-12-24), remediated pending review. Acceptance met:** Ruff passes in CI; no function above 25 (5 before). The type check fails on any new finding; 339 existing findings are recorded, not fixed. Formatting waits for the merge. See `docs/evaluation/ENGINEERING_PACKAGE4.md`, `ruff.toml`, `tools/type_check.py`, `governance/type_findings.json`
 
 ## AUD-01-010: The 203 v1 routes have no machine-readable description, few lists have pages, and some errors are HTML
 
@@ -590,6 +595,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Accepted when:** Journey runs on each change; longest job at most 20 minutes
 * **Affected:** test architecture
 * **Evidence:** `.github/workflows/tests.yml`, `tools/browser/patient_journey.js`
+* **After package 4 (2026-12-24), remediated pending review. Acceptance met:** @@CI@@. See `docs/evaluation/ENGINEERING_PACKAGE4.md`, `.github/workflows/tests.yml`, `tools/shared_embeddings.py`, `tests/assurance/test_ci_workflow.py`
 
 ## AUD-02-005: The original chat misses the refusal for some questions about taking, starting or skipping medicine
 
@@ -855,6 +861,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Accepted when:** 0 open hazards without a reason (56 now)
 * **Affected:** hazard register
 * **Evidence:** `governance/hazards.json`, `governance/weaknesses.json`
+* **After package 4 (2026-12-24), remediated pending review. Acceptance met:** 0 of 83 open hazards without a reason. The reasons come from the engineer, not from a risk committee. See `docs/evaluation/ENGINEERING_PACKAGE4.md`, `governance/hazards.json`, `docs/safety/HAZARD_REGISTER.md`
 
 ## AUD-01-008: Five modules repeat the same approval machinery with their own tables, services, interfaces and commands
 
@@ -924,6 +931,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Affected:** deployment
 * **Evidence:** `preventvital/version.py`, `Dockerfile`
 * **Depends on:** Owner decision
+* **After package 4 (2026-12-24), in progress. Acceptance partly met:** Label, image and health page must agree in CI, and the health page names the commit. No tag exists and the owner has not named a version: the label is still 0.13.0 R1-rc.1. See `docs/evaluation/ENGINEERING_PACKAGE4.md`, `tools/check_release_identity.py`, `preventvital/version.py`
 
 ## AUD-00-001: Safety records point to code and tests that exist, and a changed governed file without a change record fails CI
 

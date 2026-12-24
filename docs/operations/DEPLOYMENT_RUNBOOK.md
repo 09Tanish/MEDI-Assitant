@@ -159,7 +159,15 @@ output, header check, a backup with `verify`, a restore rehearsal into a separat
 **Not deployed.** These steps were run on local containers only.
 
 **Release.** Build the image from a merged commit and record the commit, image digest and database revision. The version label still
-reads `0.13.0 R1-rc.1`, so it cannot tell builds apart until the owner names a release. Then follow sections 3 to 5.
+reads `0.13.0 R1-rc.1` until the owner names a release. The commit tells builds apart: pass it when building, and `/api/ready` shows
+it as `commit` (Render sets it by itself). `null` there means the build did not name it.
+
+```bash
+docker build --build-arg GIT_COMMIT=$(git rev-parse HEAD) -t preventvital:release .
+```
+
+`python tools/check_release_identity.py` compares the label of the image, the health page, the commit and a tag on it. Then follow
+sections 3 to 5.
 
 **Rollback.**
 

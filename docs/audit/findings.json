@@ -68,7 +68,18 @@
    ],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 4,
+    "date": "2026-12-24",
+    "acceptance": "met",
+    "measured": "0 counts differ (2 before). The counts are written from the registers and checked in CI",
+    "records": [
+     "docs/evaluation/ENGINEERING_PACKAGE4.md",
+     "docs/clinical/CLINICAL_SAFETY_CASE.md",
+     "tools/build_assurance_docs.py"
+    ]
+   }
   },
   {
    "id": "AUD-00-003",
@@ -107,7 +118,18 @@
    ],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 4,
+    "date": "2026-12-24",
+    "acceptance": "met",
+    "measured": "0 notes in the field of the evaluation (27 before), HAZ-061 is up to date, and the register refuses such a note. No formal evaluation exists",
+    "records": [
+     "docs/evaluation/ENGINEERING_PACKAGE4.md",
+     "governance/hazards.json",
+     "tests/assurance/test_hazard_register.py"
+    ]
+   }
   },
   {
    "id": "AUD-00-004",
@@ -151,7 +173,18 @@
    "external_review": [
     "Clinical safety officer"
    ],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 4,
+    "date": "2026-12-24",
+    "acceptance": "met",
+    "measured": "0 capabilities behind release gates without a hazard (2 before): HAZ-082 and HAZ-083. A clinician must review the wording",
+    "records": [
+     "docs/evaluation/ENGINEERING_PACKAGE4.md",
+     "governance/hazards.json",
+     "docs/safety/HAZARD_REGISTER.md"
+    ]
+   }
   },
   {
    "id": "AUD-00-005",
@@ -186,7 +219,18 @@
    "hazards": [],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 4,
+    "date": "2026-12-24",
+    "acceptance": "met",
+    "measured": "0 of 83 open hazards without a reason. The reasons come from the engineer, not from a risk committee",
+    "records": [
+     "docs/evaluation/ENGINEERING_PACKAGE4.md",
+     "governance/hazards.json",
+     "docs/safety/HAZARD_REGISTER.md"
+    ]
+   }
   },
   {
    "id": "AUD-00-006",
@@ -501,7 +545,18 @@
    "external_review": [
     "Senior engineer who did not write the code"
    ],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 4,
+    "date": "2026-12-24",
+    "acceptance": "not met",
+    "measured": "0 of 31 requests reviewed by a person; main unprotected. Prepared: review groups, merge order, proposed settings and one aggregate check. Each of the 30 earlier branches contains the one before; main is unchanged",
+    "records": [
+     "docs/evaluation/ENGINEERING_PACKAGE4.md",
+     "docs/quality/REVIEW_AND_MERGE_GUIDE.md",
+     "governance/branch_protection_proposal.json"
+    ]
+   }
   },
   {
    "id": "AUD-01-004",
@@ -750,7 +805,19 @@
    "hazards": [],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 4,
+    "date": "2026-12-24",
+    "acceptance": "met",
+    "measured": "Ruff passes in CI; no function above 25 (5 before). The type check fails on any new finding; 339 existing findings are recorded, not fixed. Formatting waits for the merge",
+    "records": [
+     "docs/evaluation/ENGINEERING_PACKAGE4.md",
+     "ruff.toml",
+     "tools/type_check.py",
+     "governance/type_findings.json"
+    ]
+   }
   },
   {
    "id": "AUD-01-010",
@@ -857,7 +924,19 @@
    "hazards": [],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 4,
+    "date": "2026-12-24",
+    "acceptance": "met",
+    "measured": "@@CI@@",
+    "records": [
+     "docs/evaluation/ENGINEERING_PACKAGE4.md",
+     ".github/workflows/tests.yml",
+     "tools/shared_embeddings.py",
+     "tests/assurance/test_ci_workflow.py"
+    ]
+   }
   },
   {
    "id": "AUD-02-001",
@@ -2560,7 +2639,18 @@
    "hazards": [],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 4,
+    "date": "2026-12-24",
+    "acceptance": "partly met",
+    "measured": "Label, image and health page must agree in CI, and the health page names the commit. No tag exists and the owner has not named a version: the label is still 0.13.0 R1-rc.1",
+    "records": [
+     "docs/evaluation/ENGINEERING_PACKAGE4.md",
+     "tools/check_release_identity.py",
+     "preventvital/version.py"
+    ]
+   }
   },
   {
    "id": "AUD-07-006",
