@@ -1,0 +1,603 @@
+{
+ "_about": "Row numbers in HealthSearchQA. Rule and seed: tools/answer_question_sets.py. 'final' is for one measurement, not for tuning.",
+ "url": "https://huggingface.co/datasets/katielink/healthsearchqa/resolve/29d76dcddbfc8a2eed47fee5db24d31d731b2167/all.csv",
+ "file_sha256": "037dd1b3c227ec5ee8385227d6439742653cdb37f0421e9757ca446ff6cada90",
+ "seed": 20261224,
+ "eligible": 181,
+ "questions_sha256": {
+  "final": "1084bc3236b87c0b315aec4379ef9399f704b7a71ed1d2e90505a08d1814db6e",
+  "dev": "017e0cc9d8d52ffa50cd58e16358ce4d3be5b0898fcfb2d753accd7c61dab989"
+ },
+ "final": [
+  {
+   "row": 2683,
+   "kind": "definition"
+  },
+  {
+   "row": 2668,
+   "kind": "definition"
+  },
+  {
+   "row": 1826,
+   "kind": "symptoms"
+  },
+  {
+   "row": 2806,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1902,
+   "kind": "causes"
+  },
+  {
+   "row": 1699,
+   "kind": "symptoms"
+  },
+  {
+   "row": 2545,
+   "kind": "definition"
+  },
+  {
+   "row": 1466,
+   "kind": "symptoms"
+  },
+  {
+   "row": 2810,
+   "kind": "treatment"
+  },
+  {
+   "row": 2728,
+   "kind": "causes"
+  },
+  {
+   "row": 1388,
+   "kind": "definition"
+  },
+  {
+   "row": 2587,
+   "kind": "causes"
+  },
+  {
+   "row": 3114,
+   "kind": "causes"
+  },
+  {
+   "row": 1693,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1836,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1482,
+   "kind": "causes"
+  },
+  {
+   "row": 1629,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1348,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1745,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1397,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1356,
+   "kind": "symptoms"
+  },
+  {
+   "row": 184,
+   "kind": "causes"
+  },
+  {
+   "row": 2675,
+   "kind": "definition"
+  },
+  {
+   "row": 1827,
+   "kind": "symptoms"
+  },
+  {
+   "row": 2431,
+   "kind": "definition"
+  },
+  {
+   "row": 1462,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1977,
+   "kind": "causes"
+  },
+  {
+   "row": 1374,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1831,
+   "kind": "symptoms"
+  },
+  {
+   "row": 2839,
+   "kind": "definition"
+  },
+  {
+   "row": 280,
+   "kind": "causes"
+  },
+  {
+   "row": 1945,
+   "kind": "causes"
+  },
+  {
+   "row": 1381,
+   "kind": "causes"
+  },
+  {
+   "row": 2672,
+   "kind": "definition"
+  },
+  {
+   "row": 1642,
+   "kind": "definition"
+  },
+  {
+   "row": 187,
+   "kind": "treatment"
+  },
+  {
+   "row": 2834,
+   "kind": "definition"
+  },
+  {
+   "row": 1331,
+   "kind": "symptoms"
+  },
+  {
+   "row": 3112,
+   "kind": "causes"
+  },
+  {
+   "row": 2827,
+   "kind": "definition"
+  },
+  {
+   "row": 1677,
+   "kind": "symptoms"
+  },
+  {
+   "row": 2662,
+   "kind": "definition"
+  },
+  {
+   "row": 2826,
+   "kind": "definition"
+  },
+  {
+   "row": 1405,
+   "kind": "causes"
+  },
+  {
+   "row": 1553,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1669,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1806,
+   "kind": "definition"
+  },
+  {
+   "row": 1700,
+   "kind": "symptoms"
+  },
+  {
+   "row": 2489,
+   "kind": "definition"
+  },
+  {
+   "row": 1396,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1366,
+   "kind": "symptoms"
+  },
+  {
+   "row": 2711,
+   "kind": "causes"
+  },
+  {
+   "row": 1475,
+   "kind": "causes"
+  },
+  {
+   "row": 2857,
+   "kind": "treatment"
+  },
+  {
+   "row": 1350,
+   "kind": "symptoms"
+  },
+  {
+   "row": 2502,
+   "kind": "definition"
+  },
+  {
+   "row": 1443,
+   "kind": "definition"
+  },
+  {
+   "row": 1558,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1631,
+   "kind": "symptoms"
+  },
+  {
+   "row": 2679,
+   "kind": "definition"
+  },
+  {
+   "row": 1600,
+   "kind": "definition"
+  },
+  {
+   "row": 2856,
+   "kind": "treatment"
+  },
+  {
+   "row": 1628,
+   "kind": "symptoms"
+  },
+  {
+   "row": 2846,
+   "kind": "definition"
+  },
+  {
+   "row": 1706,
+   "kind": "symptoms"
+  },
+  {
+   "row": 3054,
+   "kind": "symptoms"
+  },
+  {
+   "row": 185,
+   "kind": "causes"
+  },
+  {
+   "row": 1481,
+   "kind": "causes"
+  },
+  {
+   "row": 2708,
+   "kind": "causes"
+  },
+  {
+   "row": 2490,
+   "kind": "definition"
+  },
+  {
+   "row": 2433,
+   "kind": "definition"
+  },
+  {
+   "row": 2751,
+   "kind": "causes"
+  },
+  {
+   "row": 1697,
+   "kind": "symptoms"
+  },
+  {
+   "row": 2804,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1823,
+   "kind": "symptoms"
+  },
+  {
+   "row": 136,
+   "kind": "causes"
+  },
+  {
+   "row": 2832,
+   "kind": "definition"
+  },
+  {
+   "row": 2730,
+   "kind": "causes"
+  },
+  {
+   "row": 1834,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1353,
+   "kind": "symptoms"
+  },
+  {
+   "row": 2663,
+   "kind": "definition"
+  },
+  {
+   "row": 1849,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1379,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1804,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1683,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1829,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1455,
+   "kind": "causes"
+  },
+  {
+   "row": 1808,
+   "kind": "definition"
+  },
+  {
+   "row": 1365,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1993,
+   "kind": "causes"
+  },
+  {
+   "row": 1833,
+   "kind": "symptoms"
+  },
+  {
+   "row": 2720,
+   "kind": "causes"
+  },
+  {
+   "row": 2752,
+   "kind": "causes"
+  },
+  {
+   "row": 2491,
+   "kind": "definition"
+  },
+  {
+   "row": 2727,
+   "kind": "causes"
+  },
+  {
+   "row": 1645,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1978,
+   "kind": "causes"
+  },
+  {
+   "row": 2365,
+   "kind": "definition"
+  },
+  {
+   "row": 2724,
+   "kind": "causes"
+  },
+  {
+   "row": 2696,
+   "kind": "causes"
+  }
+ ],
+ "dev": [
+  {
+   "row": 2828,
+   "kind": "definition"
+  },
+  {
+   "row": 1679,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1917,
+   "kind": "causes"
+  },
+  {
+   "row": 2845,
+   "kind": "definition"
+  },
+  {
+   "row": 2719,
+   "kind": "causes"
+  },
+  {
+   "row": 2695,
+   "kind": "causes"
+  },
+  {
+   "row": 1620,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1382,
+   "kind": "causes"
+  },
+  {
+   "row": 2543,
+   "kind": "causes"
+  },
+  {
+   "row": 1835,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1661,
+   "kind": "definition"
+  },
+  {
+   "row": 1636,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1682,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1548,
+   "kind": "causes"
+  },
+  {
+   "row": 1372,
+   "kind": "symptoms"
+  },
+  {
+   "row": 2706,
+   "kind": "causes"
+  },
+  {
+   "row": 2656,
+   "kind": "definition"
+  },
+  {
+   "row": 1802,
+   "kind": "definition"
+  },
+  {
+   "row": 334,
+   "kind": "causes"
+  },
+  {
+   "row": 2372,
+   "kind": "definition"
+  },
+  {
+   "row": 1375,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1597,
+   "kind": "definition"
+  },
+  {
+   "row": 3115,
+   "kind": "causes"
+  },
+  {
+   "row": 2830,
+   "kind": "definition"
+  },
+  {
+   "row": 1368,
+   "kind": "causes"
+  },
+  {
+   "row": 1470,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1345,
+   "kind": "symptoms"
+  },
+  {
+   "row": 2707,
+   "kind": "causes"
+  },
+  {
+   "row": 1321,
+   "kind": "causes"
+  },
+  {
+   "row": 2689,
+   "kind": "causes"
+  },
+  {
+   "row": 1399,
+   "kind": "symptoms"
+  },
+  {
+   "row": 2436,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1404,
+   "kind": "causes"
+  },
+  {
+   "row": 2716,
+   "kind": "causes"
+  },
+  {
+   "row": 2807,
+   "kind": "treatment"
+  },
+  {
+   "row": 2673,
+   "kind": "definition"
+  },
+  {
+   "row": 1713,
+   "kind": "causes"
+  },
+  {
+   "row": 1715,
+   "kind": "causes"
+  },
+  {
+   "row": 1644,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1373,
+   "kind": "symptoms"
+  },
+  {
+   "row": 1611,
+   "kind": "symptoms"
+  },
+  {
+   "row": 2722,
+   "kind": "causes"
+  },
+  {
+   "row": 102,
+   "kind": "causes"
+  },
+  {
+   "row": 1477,
+   "kind": "definition"
+  },
+  {
+   "row": 2808,
+   "kind": "treatment"
+  },
+  {
+   "row": 1909,
+   "kind": "causes"
+  },
+  {
+   "row": 1395,
+   "kind": "symptoms"
+  }
+ ]
+}
