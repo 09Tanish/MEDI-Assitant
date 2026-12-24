@@ -1,0 +1,39 @@
+{
+ "_about": "Repository owner's authorization of the post-optimization correction package. A record of an owner decision, not a clinical approval, not release acceptance and not authorization to merge or deploy.",
+ "date": "2026-12-24",
+ "decided_by": "repository owner",
+ "accepted": "The final post-optimization evaluation, as an internal engineering assessment",
+ "owner_words": "I authorize correction of PO-01, PO-02, PO-03, PO-04, PO-05 and PO-07. Defer PO-06 and preserve it in the performance backlog.",
+ "scope": [
+  "PO-01",
+  "PO-02",
+  "PO-03",
+  "PO-04",
+  "PO-05",
+  "PO-07"
+ ],
+ "deferred": {
+  "PO-06": "docs/audit/PERFORMANCE_BACKLOG.md"
+ },
+ "conditions": [
+  "Do not modify clinical emergency rules",
+  "Preserve accurate backend counts",
+  "Preserve historical evidence rather than rewriting it",
+  "Preserve all unresolved audit findings, weaknesses, hazards and clinical release restrictions",
+  "Do not claim clinical approval"
+ ],
+ "base": {
+  "branch": "feature/preventvital-outside-review",
+  "head": "0dbb09f599eeb1ebf73f8e0277c8d7d1257190df"
+ },
+ "branch": "feature/preventvital-final-corrections",
+ "not_authorized": [
+  "Merging or changing main",
+  "Deployment",
+  "Another development cycle",
+  "Correction of PO-06",
+  "Phases 14 to 17",
+  "Approval of any medical source or activation of any clinical capability"
+ ],
+ "next": "Stop after the correction package passes CI"
+}

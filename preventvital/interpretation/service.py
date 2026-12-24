@@ -345,6 +345,18 @@ def percent_change(prev, cur, unit: str | None) -> dict:
     return {"value": str(((c - p) / p * 100).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)), "reason": None}
 
 
+def _plotted_range(point: dict) -> dict:
+    """The printed range of one trend point and the value's place in it, by the same comparison as the report card
+    (PO-01). `range_used` has numbers only when they are in the unit of the chart: a value that was converted for the
+    chart keeps its comparison, but its printed limits are in another unit and may not be drawn."""
+    ref = engine.reference_comparison({"value": point["value_as_reported"], "unit": point["unit_as_reported"],
+                                       "comparator": point["comparator"], "reference_range_text": point["reported_range"]})
+    used = ref["range_used"] if ref["range_used"] and "qualitative" not in ref["range_used"] else None
+    converted = point.get("transformation") is not None
+    return {"range_comparison": ref["state"], "range_used": None if converted else used,
+            "range_in_other_unit": bool(used and converted)}
+
+
 def trend(s: Session, user_id: str, test_id: str, *, limit: int | None = None) -> dict:
     """Confirmed results of one test, oldest first. Phase 20 (DQ-09): points are plotted in one unit only, a point
     in another unit only after an exact UCUM-derived conversion (never the catalogue's unverified analyte factors),
@@ -366,6 +378,7 @@ def trend(s: Session, user_id: str, test_id: str, *, limit: int | None = None) -
                                "unit_as_reported", "reported_range", "plotted", "plot_value", "excluded_reason",
                                "compatibility", "transformation")}
         p["change_from_previous"] = None
+        p.update(_plotted_range(q))
         if p["plotted"]:
             val = Decimal(p["plot_value"])
             if prev is not None:

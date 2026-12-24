@@ -81,7 +81,8 @@ names where it is recorded in more detail.
 
 ## Process
 
-24. None of PRs #1–#17 has been reviewed or merged. The candidate is a stack of unreviewed changes (W12). On 2026-12-18
+24. None of the 35 pull requests (#1 to #35, 2026-12-24) has been reviewed or merged. The candidate is a stack of unreviewed
+    changes (W12). On 2026-12-18, with 17 pull requests,
     the owner recorded a conditional engineering baseline (`ac7b82e`) for Phase 20 research engineering only. This is not
     R1 release acceptance, deployment, clinical release or merge authorization (`docs/quality/R1_BASELINE_DECISION.md`).
 25. Phases 14–25 are named and, since Master Roadmap V3.1, sequenced (20 → 21 → 23 → 19 → 22 → 24 → 25 → 14 → 15 →
@@ -340,3 +341,11 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 147. The published heart equations give a lower risk for a worse value in some cases: for the 2013 equations mostly cholesterol and HDL in women.
      The audit had named only age and smoking.
 148. The CDSCO guidance of July 2026 was read in summaries only. Its server does not answer from the development environment.
+
+## Final corrections (2026-12-24)
+
+149. Importing the library with the search model shows no progress and keeps a SQLite database locked until it ends (PO-06, deferred by the owner;
+     `docs/audit/PERFORMANCE_BACKLOG.md`).
+150. The installation by the README is tested on Linux with Python 3.12 and 3.13 only. The lock file also covers macOS and Windows, untested.
+151. On a tall axis a value directly next to a printed limit cannot be told apart by eye. The words and the table give the exact comparison.
+152. The browser checks of the corrections were written by the developer. No patient, clinician or accessibility expert has looked at the result.

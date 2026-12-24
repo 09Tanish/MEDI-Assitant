@@ -30,6 +30,9 @@ def test_every_requirement_is_locked_with_hashes():
 def test_image_and_ci_install_only_the_locked_versions():
     assert "--require-hashes -r requirements.lock" in (ROOT / "Dockerfile").read_text()
     assert "--require-hashes -r requirements.lock" in (ROOT / ".github/workflows/tests.yml").read_text()
+    # PO-02: the README installs the same versions, never from requirements.txt
+    readme = (ROOT / "README.md").read_text()
+    assert "pip install --require-hashes -r requirements.lock" in readme and "pip install -r requirements.txt" not in readme
     assert re.search(r"^USER preventvital$", (ROOT / "Dockerfile").read_text(), re.M)
 
 

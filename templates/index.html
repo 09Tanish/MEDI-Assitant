@@ -72,6 +72,7 @@
       </div>
     </header>
 
+    {% if emergency_notice %}<p class="reduced-notice" role="note" id="emergencyReduced">{{ emergency_notice }}</p>{% endif %}
     <div id="emergencyBanner" class="emergency-banner d-none" role="alert" aria-live="assertive">
       <i class="bi bi-exclamation-triangle-fill fs-3"></i>
       <div class="flex-grow-1">

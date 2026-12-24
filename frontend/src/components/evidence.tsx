@@ -39,7 +39,8 @@ export function DataTable({ head, rows, caption, className }: { head: string[]; 
   return (
     // Focusable so keyboard users can scroll a wide table (WCAG 2.1.1); named by the table caption.
     <div className={cn("overflow-x-auto rounded-xl border", className)} tabIndex={0} role="region" aria-label={caption}>
-      <table className="w-full min-w-[36rem] text-left text-sm">
+      {/* PO-05: a table with a name and a number fits every width; only wider tables scroll sideways. */}
+      <table className={cn("w-full text-left text-sm", head.length > 2 && "min-w-[36rem]")}>
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-muted/50"><tr>{head.map((h) => <th key={h} scope="col" className="px-3 py-2 text-xs font-semibold text-muted-foreground">{h}</th>)}</tr></thead>
         <tbody>{rows.map((r, i) => <tr key={i} className="border-t align-top">{r.map((c, j) => <td key={j} className="px-3 py-2">{c}</td>)}</tr>)}</tbody>

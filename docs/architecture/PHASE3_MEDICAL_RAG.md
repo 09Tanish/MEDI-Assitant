@@ -3,6 +3,10 @@
 Status: implemented on branch `feature/preventvital-phase3-rag`, stacked on PR 2 (`feature/preventvital-phase2-labs`), which is stacked on PR 1.
 The "VITA & Vital Score AI Upgrades Implementation Plan" was not available, so spec-dependent items are marked **[SPEC]** and legal items **[LEGAL]**.
 
+> **Note of 2026-12-24.** This page describes the state of its phase. ChromaDB was replaced by an index file of the application in audit
+> package 6; the present dependencies are in `requirements.txt` and `requirements.lock`, the present operation in
+> `docs/operations/DEPLOYMENT_RUNBOOK.md`.
+
 ## 1. Scope
 
 **Does:**

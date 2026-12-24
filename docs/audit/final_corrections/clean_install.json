@@ -1,0 +1,114 @@
+{
+ "python": "3.12.3",
+ "commands": [
+  {
+   "command": "python3.12 -m venv .venv",
+   "exit": 0,
+   "seconds": 2.0
+  },
+  {
+   "command": "source .venv/bin/activate",
+   "exit": 0,
+   "seconds": 0.0
+  },
+  {
+   "command": "pip install --require-hashes -r requirements.lock",
+   "exit": 0,
+   "seconds": 12.4
+  },
+  {
+   "command": "python tools/fetch_emergency_model.py",
+   "exit": 0,
+   "seconds": 0.2
+  },
+  {
+   "command": "python tools/fetch_emergency_model.py --check",
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "command": "python -m preventvital.knowledge.emergency_model",
+   "exit": 0,
+   "seconds": 1.6
+  }
+ ],
+ "states": {
+  "complete": {
+   "warning_on_pages": {
+    "/": false,
+    "/vita": false,
+    "/overview": false
+   },
+   "warning_in_terminal": false,
+   "readiness": {
+    "status": "ok"
+   },
+   "indirect_emergency_recognised": true,
+   "plain_emergency_recognised": true,
+   "container_start_check": {
+    "accepted": true,
+    "message": [
+     "emergency model: runs with the installed libraries"
+    ]
+   }
+  },
+  "missing": {
+   "warning_on_pages": {
+    "/": true,
+    "/vita": true,
+    "/overview": true
+   },
+   "warning_in_terminal": true,
+   "readiness": {
+    "detail": "phrase patterns only: the emergency model is not installed or cannot run",
+    "status": "disabled"
+   },
+   "indirect_emergency_recognised": true,
+   "plain_emergency_recognised": true,
+   "container_start_check": {
+    "accepted": false,
+    "message": [
+     "emergency model: model.onnx is missing (<repository>/models/emergency)"
+    ]
+   }
+  },
+  "incompatible": {
+   "warning_on_pages": {
+    "/": true,
+    "/vita": true,
+    "/overview": true
+   },
+   "warning_in_terminal": true,
+   "readiness": {
+    "detail": "phrase patterns only: the emergency model is not installed or cannot run",
+    "status": "disabled"
+   },
+   "indirect_emergency_recognised": true,
+   "plain_emergency_recognised": true,
+   "container_start_check": {
+    "accepted": false,
+    "message": [
+     "emergency model: the installed tokenizers version does not fit; install the versions of requirements.lock"
+    ]
+   }
+  }
+ },
+ "model_from": "local folder; checksum verified by the command of the README",
+ "versions": {
+  "numpy": "2.5.5",
+  "onnxruntime": "1.32.0",
+  "scikit-learn": "1.10.0",
+  "tokenizers": "0.23.3"
+ },
+ "incompatible_installed": true,
+ "checks": {
+  "complete: no warning, the model answers and the container would start": true,
+  "missing: warning on every page and in the terminal": true,
+  "missing: the container refuses to start": true,
+  "missing: plain emergency wording is still recognised": true,
+  "incompatible: warning on every page and in the terminal": true,
+  "incompatible: the container refuses to start": true,
+  "incompatible: plain emergency wording is still recognised": true,
+  "the incompatible version was really installed": true
+ }
+}

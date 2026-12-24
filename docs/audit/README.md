@@ -31,7 +31,8 @@ penetration-test certificate or a regulatory approval, and does not replace the 
 * Closing an audit finding never closes a weakness or a hazard.
 
 The state after the seven optimization packages is in
-[FINAL_POST_OPTIMIZATION_EVALUATION.md](FINAL_POST_OPTIMIZATION_EVALUATION.md).
+[FINAL_POST_OPTIMIZATION_EVALUATION.md](FINAL_POST_OPTIMIZATION_EVALUATION.md). Its defects PO-01 to PO-05 and PO-07 are corrected in
+[FINAL_CORRECTIONS.md](FINAL_CORRECTIONS.md); PO-06 is in [PERFORMANCE_BACKLOG.md](PERFORMANCE_BACKLOG.md).
 
 ## Audits
 

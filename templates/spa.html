@@ -11,7 +11,7 @@
   {% if assets.js %}<script type="module" src="{{ url_for('static', filename='app/' + assets.js) }}"></script>{% endif %}
 </head>
 <body>
-  <div id="root" data-page="{{ page }}" data-style-nonce="{{ style_nonce }}" data-photo-uploads="{{ 1 if photo_uploads else 0 }}" data-illustrations="{{ illustration_policy }}" data-ui-languages="{{ ui_languages }}">
+  <div id="root" data-page="{{ page }}" data-style-nonce="{{ style_nonce }}" data-photo-uploads="{{ 1 if photo_uploads else 0 }}" data-illustrations="{{ illustration_policy }}" data-ui-languages="{{ ui_languages }}" data-emergency-notice="{{ emergency_notice }}">
     {% if not assets.js %}
     <main>
       <h1>{{ title }}</h1>

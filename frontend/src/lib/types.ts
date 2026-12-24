@@ -81,6 +81,7 @@ export interface VitaStatus {
   suggestions: { text: string; personal: boolean }[]
   emergency: EmergencyInfo; disclaimer: string
   assistant?: { mode: string; tools: number; note: string }
+  sources?: { unreviewed_allowed: boolean; approved: number }
 }
 export interface ContextPanel {
   status: "ok" | "unavailable"; reason?: string; message?: string; consents: Record<string, boolean>

@@ -2968,6 +2968,57 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": ""
+  },
+  {
+   "id": "REQ-202",
+   "source_section": "Final corrections / PO-01",
+   "requirement": "A trend chart draws the printed range on the right side and up to the exact limit, or gives the reason why it draws none; picture, labels, table and spoken description agree, and none calls a value inside the range good health.",
+   "implementation": [
+    "frontend/src/lib/rangeBand.ts",
+    "frontend/src/components/health/HistoricalTrendChart.tsx",
+    "preventvital/interpretation/service.py"
+   ],
+   "verification": [
+    "tests/interpretation/test_api.py::test_trend_point_places_the_value_like_the_card",
+    "frontend/src/test/rangeBand.test.tsx",
+    "tools/browser/corrections_check.js"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-203",
+   "source_section": "Final corrections / PO-02",
+   "requirement": "The installation in the README gives the tested versions; a missing or incompatible emergency model shows a warning in development and stops the start in production.",
+   "implementation": [
+    "requirements.lock",
+    "README.md",
+    "preventvital/knowledge/emergency_model.py",
+    "deploy/entrypoint.sh",
+    "preventvital/ops.py"
+   ],
+   "verification": [
+    "tools/check_clean_install.py",
+    "tests/knowledge/test_emergency_model_missing.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
+  },
+  {
+   "id": "REQ-204",
+   "source_section": "Final corrections / PO-03, PO-04, PO-05",
+   "requirement": "Emergency guidance starts on the screen with Call 112 visible and one Tab away; the MediBot page meets WCAG AA contrast in both themes; staff counts are readable without sideways scrolling.",
+   "implementation": [
+    "frontend/src/pages/VitaPage.tsx",
+    "static/js/chat.js",
+    "static/css/style.css",
+    "frontend/src/components/evidence.tsx"
+   ],
+   "verification": [
+    "tools/browser/corrections_check.js"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
   }
  ]
 }

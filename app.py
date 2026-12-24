@@ -9,6 +9,7 @@ import logging
 import os
 import re
 import secrets
+import sys
 import time
 import uuid
 from datetime import datetime
@@ -23,6 +24,7 @@ from chatbot.storage import SessionStore
 from preventvital import init_foundation
 from preventvital.knowledge import content_policy
 from preventvital.config import ENV_VAR, ConfigError, load_config, resolve_environment
+from preventvital.ops import EMERGENCY_REDUCED, emergency_layer_works
 
 BASE_DIR = Path(__file__).resolve().parent
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -88,13 +90,18 @@ class ChatContext:
         return [content_policy.stored_message(m, view) for m in messages]
 
 
+def _emergency_notice(app: Flask) -> str:
+    """Text for people when the emergency model is missing or cannot run; empty when every layer works (PO-02)."""
+    return "" if emergency_layer_works(app) else EMERGENCY_REDUCED
+
+
 def _page_routes(app: Flask, ctx: ChatContext) -> None:
     """Start page, health, answers to errors and the headers of every response."""
     bot = ctx.bot
 
     @app.get("/")
     def index():
-        return render_template("index.html", disclaimer=DISCLAIMER)
+        return render_template("index.html", disclaimer=DISCLAIMER, emergency_notice=_emergency_notice(app))
 
     @app.get("/api/health")
     def health():
@@ -128,7 +135,7 @@ def _page_routes(app: Flask, ctx: ChatContext) -> None:
     def not_found(_):
         if request.path.startswith("/api/"):
             return bad_request("Not found.", 404)
-        return render_template("index.html", disclaimer=DISCLAIMER), 404
+        return render_template("index.html", disclaimer=DISCLAIMER, emergency_notice=_emergency_notice(app)), 404
 
 
 def _chat_routes(app: Flask, ctx: ChatContext) -> None:
@@ -360,4 +367,7 @@ if __name__ == "__main__":
     port = int(os.environ.get("MEDIBOT_PORT", "5000"))
     # Development is chosen by itself only while nobody else can reach the server (AUD-06-005).
     local = "development" if host in ("127.0.0.1", "localhost", "::1") and not os.environ.get(ENV_VAR) else None
-    create_app(env=local).run(host=host, port=port, debug=os.environ.get("MEDIBOT_DEBUG") == "1")
+    application = create_app(env=local)
+    if notice := _emergency_notice(application):
+        print(f"\n{'!' * 78}\n{notice}\nHow to install it: README.md, Quick start.\n{'!' * 78}\n", file=sys.stderr, flush=True)
+    application.run(host=host, port=port, debug=os.environ.get("MEDIBOT_DEBUG") == "1")

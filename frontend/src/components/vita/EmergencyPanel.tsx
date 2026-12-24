@@ -1,3 +1,4 @@
+import * as React from "react"
 import { Phone, Siren } from "lucide-react"
 import type { EmergencyInfo, MediBotResponse } from "@/lib/types"
 import { MediBotBlocks } from "./MediBotBlocks"
@@ -5,25 +6,28 @@ import { MediBotBlocks } from "./MediBotBlocks"
 /** Emergency response. Always rendered expanded, at the top of the message, with no animation, in the page flow
  *  (never a toast, accordion or secondary tab). Announced to screen readers with role="alert". */
 export function EmergencyPanel({ info, response }: { info: EmergencyInfo; response?: MediBotResponse | null }) {
+  const title = React.useId()   // a conversation can hold several of these panels
   const crisis = info.pathway === "emergency" && (response?.title ?? "").toLowerCase().includes("crisis")
   return (
-    <section role="alert" aria-labelledby="em-title" data-testid="emergency-panel"
-      className="rounded-xl border-2 border-emergency-strong bg-emergency-soft p-4 text-foreground sm:p-5">
+    // scroll-mt: below the sticky header when the page scrolls to it. tabIndex: VitaPage moves the focus here, so that the
+    // next Tab reaches "Call 112" and nothing can be dialled by accident (PO-03).
+    <section role="alert" aria-labelledby={title} data-testid="emergency-panel" tabIndex={-1}
+      className="scroll-mt-20 rounded-xl border-2 border-emergency-strong bg-emergency-soft p-4 text-foreground sm:p-5">
       <div className="flex items-start gap-3">
         <Siren className="mt-0.5 size-6 shrink-0 text-emergency-strong" aria-hidden="true" />
         <div className="min-w-0 flex-1">
-          <h2 id="em-title" className="text-lg font-bold text-emergency-strong">
+          <h2 id={title} className="text-lg font-bold text-emergency-strong">
             {response?.title || "This may be an emergency"}
           </h2>
           <p className="mt-1 text-sm">Do not wait. Do not rely on this assistant for emergency care.</p>
-          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+          <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
             <a href={`tel:${info.call}`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg
-              bg-emergency px-4 text-base font-bold text-emergency-foreground ring-1 ring-emergency-strong">
+              whitespace-nowrap bg-emergency px-4 text-base font-bold text-emergency-foreground ring-1 ring-emergency-strong">
               <Phone className="size-5" aria-hidden="true" /> Call {info.call}
               <span className="sr-only">({info.call_label})</span>
             </a>
             <a href={`tel:${info.mental_health.number}`} className="inline-flex min-h-12 items-center justify-center
-              gap-2 rounded-lg border-2 border-emergency-strong bg-card px-4 text-sm font-semibold text-emergency-strong">
+              gap-2 whitespace-nowrap rounded-lg border-2 border-emergency-strong bg-card px-4 text-sm font-semibold text-emergency-strong">
               <Phone className="size-4" aria-hidden="true" /> {info.mental_health.name} {info.mental_health.number}
             </a>
           </div>
