@@ -53,7 +53,7 @@ SUGGESTED = [
     {"text": "What does LDL cholesterol measure?", "personal": False},
     {"text": "What is the difference between a heart attack and cardiac arrest?", "personal": False},
     {"text": "Show my recorded blood pressure history", "personal": True},
-    {"text": "Explain why my Vital Score is unavailable", "personal": False},
+    {"text": "Explain why my Vital Score is unavailable", "personal": False, "status": True},
     {"text": "What information is missing from my health profile?", "personal": True},
 ]
 
@@ -72,6 +72,15 @@ def personal_permission(s: Session, cfg: dict, user_id: str | None, use_personal
     if not consent.has_consent(s, user_id, "personalized_ai"):
         return "personalized_ai_consent_missing"
     return None if use_personal else "personal_context_switched_off"
+
+
+def suggestions(s: Session, cfg: dict, user_id: str | None) -> list[dict]:
+    """Only questions VITA can answer for this person now (AUD-05-005): none that a release gate, a missing consent or
+    unreleased content would turn down."""
+    from ..assurance import content_policy
+    personal = personal_permission(s, cfg, user_id, True) is None
+    general = content_policy.capability_problem(s, cfg, content_policy.ANSWERS) is None
+    return [x for x in SUGGESTED if (personal if x["personal"] else general or x.get("status"))]
 
 
 PERMISSION_TEXT = {

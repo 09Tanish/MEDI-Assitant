@@ -149,10 +149,15 @@
     {
      "control": "Extractive default; local LLM refused in production",
      "ref": "preventvital/knowledge/service.py"
+    },
+    {
+     "control": "Lists of the source are quoted as lists, not run together into sentences",
+     "ref": "preventvital/knowledge/passages.py"
     }
    ],
    "verification": [
-    "tests/assurance/test_claim_checks.py"
+    "tests/assurance/test_claim_checks.py",
+    "tests/knowledge/test_package5_answer_quality.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -2369,11 +2374,16 @@
     {
      "control": "An incomplete reading of a report is announced and blocks its confirmation",
      "ref": "preventvital/labs/service.py"
+    },
+    {
+     "control": "A simple question about a condition or test is answered only from a passage about that condition and that question; a condition with a similar name is never used",
+     "ref": "preventvital/knowledge/passages.py"
     }
    ],
    "verification": [
     "tests/knowledge/test_phase19_reliability.py::test_partial_answer_names_the_part_that_is_missing",
-    "tests/labs/test_unread_lines.py"
+    "tests/labs/test_unread_lines.py",
+    "tests/knowledge/test_package5_answer_quality.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -2384,7 +2394,7 @@
    "engineer_note": "Only the parts the rules recognise are reported.",
    "open_reason": {
     "kind": "evidence_missing",
-    "text": "No usability study shows whether people notice the missing parts."
+    "text": "No usability study shows whether people notice the missing parts. On 100 questions by others, the developer still graded 25 answers as partly or not answering and 1 as about another condition."
    }
   },
   {

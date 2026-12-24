@@ -164,7 +164,8 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * Semantic claim checks (`preventvital/knowledge/claim_checks.py`)
   * Extractive default; local LLM refused in production (`preventvital/knowledge/service.py`)
-* Verification: `tests/assurance/test_claim_checks.py`
+  * Lists of the source are quoted as lists, not run together into sentences (`preventvital/knowledge/passages.py`)
+* Verification: `tests/assurance/test_claim_checks.py`, `tests/knowledge/test_package5_answer_quality.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]
 * Open because: work left. Claim checks accept some loose statements (W02), and no clinician has reviewed the answers.
@@ -1117,11 +1118,12 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * Missing parts and missing definitions are named in the answer (`preventvital/knowledge/answer.py`)
   * An incomplete reading of a report is announced and blocks its confirmation (`preventvital/labs/service.py`)
-* Verification: `tests/knowledge/test_phase19_reliability.py::test_partial_answer_names_the_part_that_is_missing`, `tests/labs/test_unread_lines.py`
+  * A simple question about a condition or test is answered only from a passage about that condition and that question; a condition with a similar name is never used (`preventvital/knowledge/passages.py`)
+* Verification: `tests/knowledge/test_phase19_reliability.py::test_partial_answer_names_the_part_that_is_missing`, `tests/labs/test_unread_lines.py`, `tests/knowledge/test_package5_answer_quality.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]
 * Note of the engineer (not an evaluation): Only the parts the rules recognise are reported.
-* Open because: evidence missing. No usability study shows whether people notice the missing parts.
+* Open because: evidence missing. No usability study shows whether people notice the missing parts. On 100 questions by others, the developer still graded 25 answers as partly or not answering and 1 as about another condition.
 
 ### HAZ-073 — An anatomy drawing is read as a picture of the person's own body
 

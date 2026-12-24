@@ -166,7 +166,7 @@ jobs:
           docker run -d --name pv --network host --env-file "$RUNNER_TEMP/pv.env" \
             -e DATABASE_URL=postgresql://pvtest:pvtest-ci-only@127.0.0.1:5432/pvtest \
             -e PREVENTVITAL_LAB_STORAGE_DIR=/data/lab_files -e PREVENTVITAL_KNOWLEDGE_DIR=/data/knowledge_index \
-            -e PREVENTVITAL_EMBEDDING_BACKEND=hashing -e PORT=8000 -e PREVENTVITAL_EMBEDDED_WORKER=1 \
+            -e PORT=8000 -e PREVENTVITAL_EMBEDDED_WORKER=1 \
             --cap-drop ALL --security-opt no-new-privileges --memory 3g --pids-limit 256 -v pvdata:/data preventvital:ci
           for i in $(seq 1 60); do curl -sf -H 'X-Forwarded-Proto: https' localhost:8000/api/ready && break; sleep 2; done
       - name: Check readiness, headers and production safety settings
@@ -175,6 +175,8 @@ jobs:
           python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0021' and d['checks']['emergency_recognition']['status']=='ok', d"
           python3 tools/check_release_identity.py --image preventvital:ci --ready ready.json --commit "$GITHUB_SHA"
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-Proto: https' localhost:8000/static/illustrations/heart.webp)" = 404
+          # audit package 5: the search for answers uses the semantic model of the image, not the test stand-in
+          docker exec pv python -c "from preventvital.config import load_config as c; from preventvital.knowledge.embeddings import build_embedder as b; e = b(c()); assert e.embed_query('heart failure').shape == (384,) and 'onnx' in e.name, e.name"
           curl -sI -H 'X-Forwarded-Proto: https' localhost:8000/overview | grep -i '^content-security-policy:'
           curl -sI -H 'X-Forwarded-Proto: https' localhost:8000/overview | grep -i '^strict-transport-security:'
           curl -sf -H 'X-Forwarded-Proto: https' -H 'Content-Type: application/json' -d '{"message":"I have crushing chest pain"}' localhost:8000/api/chat | grep -q 112

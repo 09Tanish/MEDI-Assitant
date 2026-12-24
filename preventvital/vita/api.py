@@ -63,7 +63,7 @@ def vita_status():
             "consents": {p: consent.has_consent(s, user.id, p) for p in vctx.CONSENTS},
             "generation": generation.public_status(_cfg()),
             "assistant": orchestrator.public_status(_cfg()),
-            "suggestions": vita.SUGGESTED, "emergency": vita.EMERGENCY, "disclaimer": vita.DISCLAIMER,
+            "suggestions": vita.suggestions(s, _cfg(), user.id), "emergency": vita.EMERGENCY, "disclaimer": vita.DISCLAIMER,
         })
     finally:
         s.rollback()

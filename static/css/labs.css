@@ -24,3 +24,4 @@
 .labs-page .trend-chart .pt { fill: #2f6f9f; }
 .labs-page .trend-chart .lbl { font-size: 11px; fill: #495057; }
 .labs-page .trend-chart .band { fill: #e7f1fa; }
+.quoted { white-space: pre-line; }  /* a list quoted from a source keeps its lines */

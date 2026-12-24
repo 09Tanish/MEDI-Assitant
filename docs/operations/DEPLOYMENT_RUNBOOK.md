@@ -18,7 +18,7 @@ stay unavailable in production until their release gates are approved (`docs/qua
 | Report storage | Encrypted files on a **persistent disk** mounted at `/data` (`/data/lab_files`, mode 0700, files 0600). Never on the container's own disk |
 | Report worker | `PREVENTVITAL_EMBEDDED_WORKER=1` (set in `render.yaml`) runs it beside the web server under `deploy/supervise.py`. **Uploads are queued in production: without a worker no report is read.** Elsewhere start the same image with the argument `worker` |
 | Maintenance | Hourly in the same container (or the argument `maintenance`): due deletions, retention, erasures after a restore, audit seal, alerts |
-| Knowledge index | Embedded Chroma in `/data/knowledge_index` (`chroma-persistent`; production refuses `chroma-http`). Default embeddings: `hashing` (the semantic model is not in the image unless built with `WITH_SEMANTIC_EMBEDDINGS=1`) |
+| Knowledge index | Embedded Chroma in `/data/knowledge_index` (`chroma-persistent`; production refuses `chroma-http`). Embeddings: `onnx`, the semantic model that is part of the image (since audit package 5). After a change of the model or of the import, import the sources again; the index of another model is not used |
 | OCR | Tesseract 5.3.4 (`tesseract-ocr-eng`) in the image |
 | Legacy chat history | SQLite at `MEDIBOT_DB_PATH=/data/medibot_chat.db` |
 | Language models | **None.** Production refuses every model provider other than `none`, `VITA_LLM_MODE=research` and `MEDIBOT_USE_OLLAMA=1` (`preventvital/config.py`) |

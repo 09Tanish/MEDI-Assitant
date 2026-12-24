@@ -42,7 +42,7 @@ from .documents import LoadedDocument, chunk_id, chunk_sections
 from .embeddings import Embedder, EmbeddingUnavailable, build_embedder
 from .models import KnowledgeChunk, KnowledgeDocument
 from .eligibility import load_state as load_eligibility
-from .retrieval import ChunkRecord, HybridRetriever, LexicalIndex, RetrievalResult
+from .retrieval import ChunkRecord, HybridRetriever, LexicalIndex, RetrievalResult, index_text
 from .vectorstore import COLLECTIONS, ChromaVectorStore, VectorStoreUnavailable
 
 log = logging.getLogger(__name__)
@@ -164,7 +164,7 @@ class KnowledgeService:
                 return True, None
             chunks = [c for c in doc.chunks if FLAG_INSTRUCTION not in (c.flags or [])]
             if chunks:
-                vectors = self.embedder.embed_documents([f"{doc.title}. {c.section or ''}. {c.text}" for c in chunks])
+                vectors = self.embedder.embed_documents([index_text(doc.title, c.section, c.text) for c in chunks])
                 store.upsert(collection, [c.id for c in chunks], vectors, [self._metadata(doc) for _ in chunks])
             doc.embedding_model = self.embedder.name
             doc.indexed_at = utcnow()
@@ -442,6 +442,18 @@ class KnowledgeService:
             self._retrievers[collection] = (sig, r)
             return r
 
+    def collections(self, allow_unreviewed: bool | None = None) -> list[str]:
+        """Approved sources first; unreviewed ones only where development allows them, never in production."""
+        if allow_unreviewed is None:
+            allow_unreviewed = self.cfg["KNOWLEDGE_ALLOW_UNREVIEWED"]
+        return ["approved", "unreviewed_dev"] if allow_unreviewed and self.cfg["ENV_NAME"] != "production" else ["approved"]
+
+    @staticmethod
+    def audience_filter(filters: dict | None, audience: str = "patient") -> dict | None:
+        if audience not in ("patient", "clinician"):
+            raise ValueError("audience must be patient or clinician")
+        return {**(filters or {}), "exclude_audience": "clinician"} if audience == "patient" else filters
+
     def search(
         self,
         s: Session,
@@ -458,14 +470,8 @@ class KnowledgeService:
         Phase 18: retrieval is patient-facing by default, so sources marked for a clinician audience (treatment
         workflows that name medicines and doses) are excluded unless a caller asks for `audience="clinician"`.
         """
-        if audience not in ("patient", "clinician"):
-            raise ValueError("audience must be patient or clinician")
-        if audience == "patient":
-            filters = {**(filters or {}), "exclude_audience": "clinician"}
-        if allow_unreviewed is None:
-            allow_unreviewed = self.cfg["KNOWLEDGE_ALLOW_UNREVIEWED"]
-        if self.cfg["ENV_NAME"] == "production":
-            allow_unreviewed = False
+        filters = self.audience_filter(filters, audience)
+        allow_unreviewed = "unreviewed_dev" in self.collections(allow_unreviewed)
         result = self.retriever(s, "approved").search(query, mode=mode, top_k=top_k, filters=filters)
         if result.insufficient and allow_unreviewed:
             dev = self.retriever(s, "unreviewed_dev").search(query, mode=mode, top_k=top_k, filters=filters)

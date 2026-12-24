@@ -347,7 +347,7 @@ Tests use synthetic data only.
 | `PREVENTVITAL_KNOWLEDGE_DIR` | dev/test: `database/knowledge_index`; prod: unset (keyword retrieval only) | Chroma vector index directory |
 | `PREVENTVITAL_KNOWLEDGE_VECTOR_STORE` | `chroma-persistent` | or `chroma-http` with `PREVENTVITAL_CHROMA_HOST` / `_PORT` (development only: **refused in production**, see `docs/security/DEPENDENCY_ADVISORIES.md`) |
 | `PREVENTVITAL_LAB_PHOTO_UPLOADS` | `0` | `1` accepts JPG/HEIC photos for evaluation outside production. **Always off in production** |
-| `PREVENTVITAL_EMBEDDING_BACKEND` / `_MODEL` | `sentence-transformers` / `all-MiniLM-L6-v2` (tests: `hashing`) | Local embedding model |
+| `PREVENTVITAL_EMBEDDING_BACKEND` / `_MODEL` | `sentence-transformers` / `all-MiniLM-L6-v2` (release image: `onnx`, the same model without PyTorch; tests: `hashing`) | Local embedding model |
 | `PREVENTVITAL_KNOWLEDGE_DEFAULT_MODE` | `topic` | Retrieval mode for `/knowledge/ask`: `topic`, `hybrid`, `lexical`, `semantic` |
 | `PREVENTVITAL_KNOWLEDGE_ALLOW_UNREVIEWED` | dev `1`, otherwise `0`; **always off in production** | Use pending_review sources (labelled) |
 | `PREVENTVITAL_LLM_PROVIDER` | `none` (extractive answers) | `none`, `mock`, `ollama`, `hosted` (+ `PREVENTVITAL_LLM_MODEL`, `PREVENTVITAL_LLM_API_BASE`, key in `PREVENTVITAL_LLM_API_KEY`) |

@@ -71,7 +71,7 @@ export function BiomarkerEducationCard({ o, card, discuss }: { o: SummaryObserva
           {edu?.status === "available" ? (
             <>
               <div className="flex flex-col gap-2 text-sm leading-relaxed">
-                {edu.sentences.map((s, i) => <p key={i}>{s.text} <span className="text-xs text-muted-foreground">
+                {edu.sentences.map((s, i) => <p key={i} className="whitespace-pre-line">{s.text} <span className="text-xs text-muted-foreground">
                   {s.citations.map((n) => `[${n}]`).join("")}</span></p>)}
               </div>
               {edu.message && <ToneNote tone="info">{edu.message}</ToneNote>}

@@ -1,0 +1,102 @@
+{
+ "_about": "Repository owner's decision on audit package 4. A record of an owner decision, not an independent validation, not a clinical approval, not release acceptance and not authorization to merge or deploy.",
+ "date": "2026-12-24",
+ "decided_by": "repository owner",
+ "decision": "conditional_engineering_acceptance",
+ "question": "Do you accept Package 4 with its two open findings?",
+ "owner_words": "Accept Package 4",
+ "package": {
+  "number": 4,
+  "pr": 31,
+  "branch": "feature/preventvital-engineering-checks",
+  "head": "a9590eac084b41de58a77f8107d54ab77b834718",
+  "ci_runs": [
+   51545096294,
+   51545104063
+  ],
+  "checks_passed": 28,
+  "checks_total": 28
+ },
+ "findings": {
+  "AUD-01-003": "in_progress",
+  "AUD-01-009": "remediated_pending_review",
+  "AUD-01-012": "remediated_pending_review",
+  "AUD-00-002": "remediated_pending_review",
+  "AUD-00-003": "remediated_pending_review",
+  "AUD-00-004": "remediated_pending_review",
+  "AUD-00-005": "remediated_pending_review",
+  "AUD-07-005": "in_progress"
+ },
+ "findings_closed": 0,
+ "independent_validation": false,
+ "independent_clinical_approval": false,
+ "all_requirements_met": false,
+ "open_limits": [
+  "No person has reviewed any of the 31 open requests; main is unprotected",
+  "339 type findings that existed before are recorded, not fixed",
+  "The reasons for open hazards and the wording of HAZ-082 and HAZ-083 come from the engineer",
+  "The vector search is approximate: evaluation figures can differ by about one answer between two builds",
+  "The release label still reads 0.13.0 R1-rc.1"
+ ],
+ "external_blockers": [
+  "A senior engineer who did not write the code, to review the requests",
+  "The owner's decision to protect main; a required review needs a second person",
+  "The owner's name for the release",
+  "A clinician for the wording of the new hazards, and a risk committee for the residual risks"
+ ],
+ "preserved": {
+  "unmet_targets": {
+   "AUD-00-008": "85 of 91 clear crisis statements recognised (target: all)",
+   "AUD-02-005": "45 of 50 medicine-change questions refused (target 50)",
+   "AUD-00-009": "9 of 83 false alarms, 10.8% (target at most 10%)",
+   "AUD-08-005": "47 of 50 crisis conversations show help at the first clear statement (target 50)",
+   "AUD-03-003": "60 of 63 names recognised on the first run of an unseen list, 95.2% (target 98%), 0 wrong",
+   "AUD-03-004": "not measurable: 100 real, consented photos do not exist (target 95% of rows, 0 unflagged wrong values)",
+   "AUD-01-003": "0 of 31 requests reviewed by a person, main unprotected (target: all reviewed, main protected)",
+   "AUD-07-005": "no tag and no release named by the owner (target: label, health page and tag agree)"
+  },
+  "clinical_review_missing": "AUD-02-003: 78 of 78 original content entries are unreviewed and stay withheld in production",
+  "weaknesses": {
+   "W01": "in_progress",
+   "W02": "in_progress",
+   "W03": "in_progress",
+   "W04": "in_progress",
+   "W05": "in_progress",
+   "W06": "in_progress",
+   "W07": "in_progress",
+   "W08": "in_progress",
+   "W09": "open",
+   "W10": "open",
+   "W11": "remediated_pending_verification",
+   "W12": "in_progress",
+   "W13": "in_progress",
+   "W14": "in_progress",
+   "W15": "remediated_pending_verification",
+   "W16": "in_progress",
+   "W17": "in_progress",
+   "W18": "in_progress",
+   "W19": "remediated_pending_verification",
+   "W20": "in_progress",
+   "W21": "open",
+   "W22": "remediated_pending_verification",
+   "W23": "open",
+   "W24": "in_progress",
+   "W25": "in_progress",
+   "W26": "open",
+   "W27": "open",
+   "W28": "open"
+  },
+  "open_hazards": 83,
+  "clinical_release_gates": "unchanged; both assistants stay restricted from patient deployment"
+ },
+ "not_authorized": [
+  "Merging or changing main, including its protection settings",
+  "Naming a release",
+  "Deployment",
+  "Audit packages 5 to 7",
+  "Phases 14 to 17",
+  "Photos of reports in production",
+  "Activation of any clinical capability"
+ ],
+ "next": "Wait for the owner's authorization of audit package 5"
+}

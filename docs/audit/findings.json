@@ -982,7 +982,18 @@
    "external_review": [
     "Clinician graders"
    ],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 5,
+    "date": "2026-12-24",
+    "acceptance": "not met",
+    "measured": "On 100 questions written by others, asked once: 38 direct answers and 1 about another condition (release configuration before: 15 and 10). Graded by the AI developer, not by somebody else, so it does not count for acceptance",
+    "records": [
+     "docs/evaluation/ANSWER_QUALITY_PACKAGE5.md",
+     "preventvital/knowledge/passages.py",
+     "docs/evaluation/package5_final_results.json"
+    ]
+   }
   },
   {
    "id": "AUD-02-002",
@@ -1226,7 +1237,19 @@
     "Clinicians",
     "Evaluation specialist"
    ],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 5,
+    "date": "2026-12-24",
+    "acceptance": "not met",
+    "measured": "No outside author or grader exists. Relevance and wrong-condition grades are now part of the evaluation. Blind forms, a guide and an agreement calculation are ready",
+    "records": [
+     "docs/evaluation/ANSWER_QUALITY_PACKAGE5.md",
+     "tools/grading_kit.py",
+     "docs/evaluation/GRADING_GUIDE.md",
+     "tools/evaluate_answers.py"
+    ]
+   }
   },
   {
    "id": "AUD-02-007",
@@ -1882,7 +1905,17 @@
    "external_review": [
     "Plain-language editor"
    ],
-   "status": "open"
+   "status": "in_progress",
+   "remediation": {
+    "package": 5,
+    "date": "2026-12-24",
+    "acceptance": "not met",
+    "measured": "Median grade 7.6 on the 64 answers to 100 questions when each list item counts as a sentence (release before: 10.8), 12.4 when a list counts as one sentence. No reader has been asked",
+    "records": [
+     "docs/evaluation/ANSWER_QUALITY_PACKAGE5.md",
+     "docs/evaluation/package5_final_results.json"
+    ]
+   }
   },
   {
    "id": "AUD-05-003",
@@ -1980,7 +2013,18 @@
    "hazards": [],
    "sources": [],
    "external_review": [],
-   "status": "open"
+   "status": "remediated_pending_review",
+   "remediation": {
+    "package": 5,
+    "date": "2026-12-24",
+    "acceptance": "met",
+    "measured": "0 of the suggested questions lead to a refusal in production; checked by a test for each suggestion",
+    "records": [
+     "docs/evaluation/ANSWER_QUALITY_PACKAGE5.md",
+     "preventvital/vita/service.py",
+     "tests/integration/test_content_release_policy.py"
+    ]
+   }
   },
   {
    "id": "AUD-06-001",

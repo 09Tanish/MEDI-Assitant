@@ -352,7 +352,7 @@
         "Educational interpretation is unavailable. Your verified result is shown above." });
     }
     const kids = [el("div", { class: "label", text: "What this test measures (general information)" })];
-    edu.sentences.forEach((s) => kids.push(el("p", { class: "small mb-1",
+    edu.sentences.forEach((s) => kids.push(el("p", { class: "small mb-1 quoted",
       text: s.text + " " + s.citations.map((n) => "[" + n + "]").join("") })));
     if (edu.message) kids.push(el("p", { class: "small text-warning-emphasis mb-1", text: edu.message }));
     kids.push(el("ol", { class: "citations" }, edu.citations.map((c) => {
