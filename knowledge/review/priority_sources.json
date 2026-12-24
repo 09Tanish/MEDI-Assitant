@@ -1,0 +1,1091 @@
+{
+ "_about": "Sources behind the answers to basic questions, in the order proposed for clinical review. Made by tools/priority_sources.py from the developer's own questions (four for each condition), not from use by people. An order of work: it judges no source and approves nothing.",
+ "questions": 352,
+ "by_status": {
+  "answered": 319,
+  "insufficient_evidence": 33
+ },
+ "answered_with_sources": 319,
+ "sources": [
+  {
+   "doc_key": "medlineplus/topic/steatoticliverdisease",
+   "answers_that_use_it": 7,
+   "answers_fully_covered_so_far": 4
+  },
+  {
+   "doc_key": "medlineplus/topic/breastcancer",
+   "answers_that_use_it": 4,
+   "answers_fully_covered_so_far": 8
+  },
+  {
+   "doc_key": "medlineplus/topic/cervicalcancer",
+   "answers_that_use_it": 4,
+   "answers_fully_covered_so_far": 12
+  },
+  {
+   "doc_key": "medlineplus/topic/depression",
+   "answers_that_use_it": 4,
+   "answers_fully_covered_so_far": 16
+  },
+  {
+   "doc_key": "medlineplus/topic/heartfailure",
+   "answers_that_use_it": 4,
+   "answers_fully_covered_so_far": 20
+  },
+  {
+   "doc_key": "medlineplus/topic/malnutrition",
+   "answers_that_use_it": 4,
+   "answers_fully_covered_so_far": 24
+  },
+  {
+   "doc_key": "medlineplus/topic/osteoporosis",
+   "answers_that_use_it": 4,
+   "answers_fully_covered_so_far": 28
+  },
+  {
+   "doc_key": "medlineplus/topic/polycysticovarysyndrome",
+   "answers_that_use_it": 4,
+   "answers_fully_covered_so_far": 32
+  },
+  {
+   "doc_key": "medlineplus/topic/prediabetes",
+   "answers_that_use_it": 4,
+   "answers_fully_covered_so_far": 36
+  },
+  {
+   "doc_key": "medlineplus/topic/prostatecancer",
+   "answers_that_use_it": 4,
+   "answers_fully_covered_so_far": 40
+  },
+  {
+   "doc_key": "cdc/diabetes-about-gestational-diabetes",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 43
+  },
+  {
+   "doc_key": "cdc/heart-disease-about-peripheral-arterial-disease",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 46
+  },
+  {
+   "doc_key": "medlineplus/topic/anxiety",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 49
+  },
+  {
+   "doc_key": "medlineplus/topic/arrhythmia",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 52
+  },
+  {
+   "doc_key": "medlineplus/topic/atrialfibrillation",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 55
+  },
+  {
+   "doc_key": "medlineplus/topic/colorectalcancer",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 58
+  },
+  {
+   "doc_key": "medlineplus/topic/diabetestype2",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 61
+  },
+  {
+   "doc_key": "medlineplus/topic/gout",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 64
+  },
+  {
+   "doc_key": "medlineplus/topic/lupus",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 67
+  },
+  {
+   "doc_key": "medlineplus/topic/migraine",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 70
+  },
+  {
+   "doc_key": "medlineplus/topic/multiplesclerosis",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 73
+  },
+  {
+   "doc_key": "medlineplus/topic/osteoarthritis",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 76
+  },
+  {
+   "doc_key": "medlineplus/topic/ovariancancer",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 79
+  },
+  {
+   "doc_key": "medlineplus/topic/psoriasis",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 82
+  },
+  {
+   "doc_key": "medlineplus/topic/rheumatoidarthritis",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 85
+  },
+  {
+   "doc_key": "medlineplus/topic/tuberculosis",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 88
+  },
+  {
+   "doc_key": "medlineplus/topic/uterinecancer",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 91
+  },
+  {
+   "doc_key": "nci/pdq-kidney-patient-kidney-treatment-pdq",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 94
+  },
+  {
+   "doc_key": "nhlbi/low-blood-pressure",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 97
+  },
+  {
+   "doc_key": "nhlbi/conduction-disorders",
+   "answers_that_use_it": 4,
+   "answers_fully_covered_so_far": 99
+  },
+  {
+   "doc_key": "medlineplus/topic/liverdiseases",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 101
+  },
+  {
+   "doc_key": "niddk/liver-disease/cirrhosis/symptoms-causes",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 104
+  },
+  {
+   "doc_key": "cdc/copd-about",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 106
+  },
+  {
+   "doc_key": "cdc/diabetes-about-low-blood-sugar-hypoglycemia",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 108
+  },
+  {
+   "doc_key": "cdc/heart-disease-about-coronary-artery-disease",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 110
+  },
+  {
+   "doc_key": "cdc/high-blood-pressure-about",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 112
+  },
+  {
+   "doc_key": "medlineplus/genetics/progressive-familial-heart-block",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 114
+  },
+  {
+   "doc_key": "medlineplus/topic/asthma",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 116
+  },
+  {
+   "doc_key": "medlineplus/topic/congenitalheartdefects",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 118
+  },
+  {
+   "doc_key": "medlineplus/topic/copd",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 120
+  },
+  {
+   "doc_key": "medlineplus/topic/diabetes",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 122
+  },
+  {
+   "doc_key": "medlineplus/topic/diabetestype1",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 124
+  },
+  {
+   "doc_key": "medlineplus/topic/epilepsy",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 126
+  },
+  {
+   "doc_key": "medlineplus/topic/heartattack",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 128
+  },
+  {
+   "doc_key": "medlineplus/topic/heartvalvediseases",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 130
+  },
+  {
+   "doc_key": "medlineplus/topic/hyperthyroidism",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 132
+  },
+  {
+   "doc_key": "medlineplus/topic/hypoglycemia",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 134
+  },
+  {
+   "doc_key": "medlineplus/topic/hypothyroidism",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 136
+  },
+  {
+   "doc_key": "medlineplus/topic/lungcancer",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 138
+  },
+  {
+   "doc_key": "medlineplus/topic/metabolicsyndrome",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 140
+  },
+  {
+   "doc_key": "medlineplus/topic/multiplemyeloma",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 142
+  },
+  {
+   "doc_key": "medlineplus/topic/parkinsonsdisease",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 144
+  },
+  {
+   "doc_key": "medlineplus/topic/suddencardiacarrest",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 146
+  },
+  {
+   "doc_key": "medlineplus/topic/thyroidcancer",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 148
+  },
+  {
+   "doc_key": "nci/types-esophageal-causes-risks-prevention",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 150
+  },
+  {
+   "doc_key": "nci/types-liver-what-is-liver-cancer",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 152
+  },
+  {
+   "doc_key": "nci/types-liver-what-is-liver-cancer-causes-risk-factors",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 154
+  },
+  {
+   "doc_key": "nci/types-pancreatic-causes-risk-factors",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 156
+  },
+  {
+   "doc_key": "nci/types-stomach-causes-risk-factors",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 158
+  },
+  {
+   "doc_key": "nhlbi/bronchiectasis/causes",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 160
+  },
+  {
+   "doc_key": "nhlbi/heart-inflammation/pericarditis",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 162
+  },
+  {
+   "doc_key": "nhlbi/heart-valve-diseases/causes",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 164
+  },
+  {
+   "doc_key": "nhlbi/sleep-apnea/causes-and-risk-factors",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 166
+  },
+  {
+   "doc_key": "niddk/digestive-diseases/pancreatitis/symptoms-causes",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 168
+  },
+  {
+   "doc_key": "niddk/liver-disease/cirrhosis/definition-facts",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 170
+  },
+  {
+   "doc_key": "niddk/urologic-diseases/kidney-stones/symptoms-causes",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 172
+  },
+  {
+   "doc_key": "pmc/pmc8261778",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 174
+  },
+  {
+   "doc_key": "niddk/liver-disease/viral-hepatitis/what-is-viral-hepatitis",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 175
+  },
+  {
+   "doc_key": "medlineplus/topic/hepatitisb",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 177
+  },
+  {
+   "doc_key": "medlineplus/genetics/familial-hypercholesterolemia",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 178
+  },
+  {
+   "doc_key": "nhlbi/venous-thromboembolism",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 179
+  },
+  {
+   "doc_key": "pmc/pmc13455772",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 180
+  },
+  {
+   "doc_key": "cdc/arthritis-gout",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 181
+  },
+  {
+   "doc_key": "cdc/arthritis-osteoarthritis",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 182
+  },
+  {
+   "doc_key": "cdc/arthritis-rheumatoid-arthritis",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 183
+  },
+  {
+   "doc_key": "cdc/diabetes-about-about-type-1-diabetes",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 184
+  },
+  {
+   "doc_key": "cdc/diabetes-prevention-type-2-prediabetes-prevent-type-2",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 185
+  },
+  {
+   "doc_key": "cdc/epilepsy-prevention",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 186
+  },
+  {
+   "doc_key": "cdc/heart-defects-about",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 187
+  },
+  {
+   "doc_key": "cdc/heart-disease-about-cardiomyopathy",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 188
+  },
+  {
+   "doc_key": "cdc/heart-disease-about-heart-attack",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 189
+  },
+  {
+   "doc_key": "cdc/kidney-disease-about",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 190
+  },
+  {
+   "doc_key": "cdc/skin-cancer-about",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 191
+  },
+  {
+   "doc_key": "medibot-kb/condition/anemia",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 192
+  },
+  {
+   "doc_key": "medibot-kb/condition/asthma",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 193
+  },
+  {
+   "doc_key": "medibot-kb/condition/diabetes",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 194
+  },
+  {
+   "doc_key": "medibot-kb/condition/hypertension",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 195
+  },
+  {
+   "doc_key": "medibot-kb/condition/migraine",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 196
+  },
+  {
+   "doc_key": "medlineplus/test/skin-cancer-screening",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 197
+  },
+  {
+   "doc_key": "medlineplus/test/tuberculosis-screening",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 198
+  },
+  {
+   "doc_key": "medlineplus/topic/adrenalglanddisorders",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 199
+  },
+  {
+   "doc_key": "medlineplus/topic/backpain",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 200
+  },
+  {
+   "doc_key": "medlineplus/topic/bladdercancer",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 201
+  },
+  {
+   "doc_key": "medlineplus/topic/celiacdisease",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 202
+  },
+  {
+   "doc_key": "medlineplus/topic/chronickidneydisease",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 203
+  },
+  {
+   "doc_key": "medlineplus/topic/coronaryarterydisease",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 204
+  },
+  {
+   "doc_key": "medlineplus/topic/diabetescomplications",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 205
+  },
+  {
+   "doc_key": "medlineplus/topic/howtopreventhighbloodpressure",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 206
+  },
+  {
+   "doc_key": "medlineplus/topic/lowbloodpressure",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 207
+  },
+  {
+   "doc_key": "medlineplus/topic/pancreaticcancer",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 208
+  },
+  {
+   "doc_key": "medlineplus/topic/peripheralarterialdisease",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 209
+  },
+  {
+   "doc_key": "medlineplus/topic/pituitarydisorders",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 210
+  },
+  {
+   "doc_key": "medlineplus/topic/pulmonaryhypertension",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 211
+  },
+  {
+   "doc_key": "medlineplus/topic/skincancer",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 212
+  },
+  {
+   "doc_key": "medlineplus/topic/stroke",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 213
+  },
+  {
+   "doc_key": "nci/pdq-colorectal-patient-colorectal-prevention-pdq",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 214
+  },
+  {
+   "doc_key": "nci/pdq-lung-patient-lung-prevention-pdq",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 215
+  },
+  {
+   "doc_key": "nci/pdq-myeloma-patient-myeloma-treatment-pdq",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 216
+  },
+  {
+   "doc_key": "nci/pdq-thyroid-treatment",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 217
+  },
+  {
+   "doc_key": "nci/types-bladder",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 218
+  },
+  {
+   "doc_key": "nci/types-bladder-causes-risk-factors",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 219
+  },
+  {
+   "doc_key": "nci/types-bladder-symptoms",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 220
+  },
+  {
+   "doc_key": "nci/types-esophageal-symptoms",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 221
+  },
+  {
+   "doc_key": "nci/types-esophageal-what-is-esophageal-cancer",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 222
+  },
+  {
+   "doc_key": "nci/types-kidney-patient-kidney-genetics-pdq",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 223
+  },
+  {
+   "doc_key": "nci/types-lung-patient-lung-screening-pdq",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 224
+  },
+  {
+   "doc_key": "nci/types-ovarian-causes-risk-prevention",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 225
+  },
+  {
+   "doc_key": "nci/types-pancreatic-symptoms",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 226
+  },
+  {
+   "doc_key": "nci/types-skin-patient-skin-prevention-pdq",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 227
+  },
+  {
+   "doc_key": "nci/types-stomach",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 228
+  },
+  {
+   "doc_key": "nci/types-stomach-symptoms",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 229
+  },
+  {
+   "doc_key": "nci/types-uterine-endometrial-causes-risks-prevention",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 230
+  },
+  {
+   "doc_key": "nhlbi/anemia",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 231
+  },
+  {
+   "doc_key": "nhlbi/anemia/causes",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 232
+  },
+  {
+   "doc_key": "nhlbi/anemia/symptoms",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 233
+  },
+  {
+   "doc_key": "nhlbi/asthma/symptoms",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 234
+  },
+  {
+   "doc_key": "nhlbi/atrial-fibrillation/causes",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 235
+  },
+  {
+   "doc_key": "nhlbi/bronchiectasis",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 236
+  },
+  {
+   "doc_key": "nhlbi/bronchiectasis/symptoms",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 237
+  },
+  {
+   "doc_key": "nhlbi/cardiac-arrest/causes",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 238
+  },
+  {
+   "doc_key": "nhlbi/cardiac-arrest/symptoms",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 239
+  },
+  {
+   "doc_key": "nhlbi/cardiomyopathy",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 240
+  },
+  {
+   "doc_key": "nhlbi/cardiomyopathy/causes",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 241
+  },
+  {
+   "doc_key": "nhlbi/cardiomyopathy/symptoms",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 242
+  },
+  {
+   "doc_key": "nhlbi/congenital-heart-defects/screening",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 243
+  },
+  {
+   "doc_key": "nhlbi/coronary-heart-disease/causes",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 244
+  },
+  {
+   "doc_key": "nhlbi/heart-attack/causes",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 245
+  },
+  {
+   "doc_key": "nhlbi/interstitial-lung-diseases",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 246
+  },
+  {
+   "doc_key": "nhlbi/interstitial-lung-diseases/causes",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 247
+  },
+  {
+   "doc_key": "nhlbi/interstitial-lung-diseases/symptoms",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 248
+  },
+  {
+   "doc_key": "nhlbi/interstitial-lung-diseases/treatment",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 249
+  },
+  {
+   "doc_key": "nhlbi/long-qt-syndrome",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 250
+  },
+  {
+   "doc_key": "nhlbi/metabolic-syndrome/causes",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 251
+  },
+  {
+   "doc_key": "nhlbi/metabolic-syndrome/symptoms",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 252
+  },
+  {
+   "doc_key": "nhlbi/pulmonary-embolism",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 253
+  },
+  {
+   "doc_key": "nhlbi/pulmonary-hypertension",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 254
+  },
+  {
+   "doc_key": "nhlbi/pulmonary-hypertension/causes",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 255
+  },
+  {
+   "doc_key": "nhlbi/pulmonary-hypertension/symptoms",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 256
+  },
+  {
+   "doc_key": "nhlbi/sleep-apnea",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 257
+  },
+  {
+   "doc_key": "nhlbi/sleep-apnea/symptoms",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 258
+  },
+  {
+   "doc_key": "nhlbi/stroke",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 259
+  },
+  {
+   "doc_key": "nhlbi/stroke/causes",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 260
+  },
+  {
+   "doc_key": "nhlbi/stroke/symptoms",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 261
+  },
+  {
+   "doc_key": "nhlbi/venous-thromboembolism/causes",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 262
+  },
+  {
+   "doc_key": "nhlbi/venous-thromboembolism/preventing-blood-clots",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 263
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/what-is-diabetes/gestational/definition-facts",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 264
+  },
+  {
+   "doc_key": "niddk/diabetes/overview/what-is-diabetes/type-1-diabetes",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 265
+  },
+  {
+   "doc_key": "niddk/digestive-diseases/celiac-disease/definition-facts",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 266
+  },
+  {
+   "doc_key": "niddk/digestive-diseases/celiac-disease/symptoms-causes",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 267
+  },
+  {
+   "doc_key": "niddk/digestive-diseases/pancreatitis/definition-facts",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 268
+  },
+  {
+   "doc_key": "niddk/digestive-diseases/pancreatitis/treatment",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 269
+  },
+  {
+   "doc_key": "niddk/endocrine-diseases/hyperthyroidism",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 270
+  },
+  {
+   "doc_key": "niddk/endocrine-diseases/hypothyroidism",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 271
+  },
+  {
+   "doc_key": "niddk/kidney-disease/chronic-kidney-disease-ckd/causes",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 272
+  },
+  {
+   "doc_key": "niddk/kidney-disease/chronic-kidney-disease-ckd/prevention",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 273
+  },
+  {
+   "doc_key": "niddk/liver-disease/nafld-nash/definition-facts",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 274
+  },
+  {
+   "doc_key": "niddk/urologic-diseases/kidney-stones/definition-facts",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 275
+  },
+  {
+   "doc_key": "niddk/urologic-diseases/kidney-stones/treatment",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 276
+  },
+  {
+   "doc_key": "pmc/pmc4406747",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 277
+  },
+  {
+   "doc_key": "pmc/pmc9217679",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 278
+  },
+  {
+   "doc_key": "pmc/pmc9344778",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 279
+  },
+  {
+   "doc_key": "cdc/alzheimers-dementia-about-alzheimers",
+   "answers_that_use_it": 4,
+   "answers_fully_covered_so_far": 279
+  },
+  {
+   "doc_key": "medlineplus/topic/alzheimersdisease",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 282
+  },
+  {
+   "doc_key": "cdc/alzheimers-dementia-signs-symptoms-alzheimers",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 283
+  },
+  {
+   "doc_key": "medlineplus/topic/bipolardisorder",
+   "answers_that_use_it": 4,
+   "answers_fully_covered_so_far": 283
+  },
+  {
+   "doc_key": "nimh/health-publications-bipolar-disorder",
+   "answers_that_use_it": 4,
+   "answers_fully_covered_so_far": 286
+  },
+  {
+   "doc_key": "nimh/health-statistics-bipolar-disorder",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 287
+  },
+  {
+   "doc_key": "medlineplus/topic/headandneckcancer",
+   "answers_that_use_it": 4,
+   "answers_fully_covered_so_far": 287
+  },
+  {
+   "doc_key": "nci/types-head-and-neck-head-neck-fact-sheet",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 288
+  },
+  {
+   "doc_key": "nci/pdq-head-and-neck-patient-oral-prevention-pdq",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 290
+  },
+  {
+   "doc_key": "nci/types-head-and-neck",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 291
+  },
+  {
+   "doc_key": "medlineplus/topic/insomnia",
+   "answers_that_use_it": 4,
+   "answers_fully_covered_so_far": 291
+  },
+  {
+   "doc_key": "medlineplus/topic/sleepdisorders",
+   "answers_that_use_it": 4,
+   "answers_fully_covered_so_far": 291
+  },
+  {
+   "doc_key": "cdc/sleep-about",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 293
+  },
+  {
+   "doc_key": "pmc/pmc11960366",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 295
+  },
+  {
+   "doc_key": "nhlbi/overweight-and-obesity",
+   "answers_that_use_it": 4,
+   "answers_fully_covered_so_far": 295
+  },
+  {
+   "doc_key": "nhlbi/overweight-and-obesity/causes",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 296
+  },
+  {
+   "doc_key": "nhlbi/overweight-and-obesity/symptoms",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 297
+  },
+  {
+   "doc_key": "niddk/weight-management/adult-overweight-obesity/definition-facts",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 298
+  },
+  {
+   "doc_key": "niddk/weight-management/adult-overweight-obesity/treatment",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 299
+  },
+  {
+   "doc_key": "pmc/pmc9213429",
+   "answers_that_use_it": 4,
+   "answers_fully_covered_so_far": 299
+  },
+  {
+   "doc_key": "pmc/pmc4016101",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 300
+  },
+  {
+   "doc_key": "cdc/cholesterol-prevention",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 301
+  },
+  {
+   "doc_key": "medlineplus/topic/cholesterol",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 302
+  },
+  {
+   "doc_key": "nhlbi/blood-cholesterol/symptoms",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 303
+  },
+  {
+   "doc_key": "cdc/heart-disease-about-aortic-aneurysm",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 303
+  },
+  {
+   "doc_key": "nhlbi/aortic-aneurysm",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 304
+  },
+  {
+   "doc_key": "medlineplus/topic/aorticaneurysm",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 306
+  },
+  {
+   "doc_key": "medlineplus/topic/lymphoma",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 306
+  },
+  {
+   "doc_key": "nci/pdq-lymphoma-patient-adult-hodgkin-treatment-pdq",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 307
+  },
+  {
+   "doc_key": "nci/types-lymphoma-patient-child-hodgkin-treatment-pdq",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 308
+  },
+  {
+   "doc_key": "medlineplus/topic/leukemia",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 309
+  },
+  {
+   "doc_key": "nci/pdq-leukemia-patient-adult-aml-treatment-pdq",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 310
+  },
+  {
+   "doc_key": "nhlbi/sickle-cell-disease/causes",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 310
+  },
+  {
+   "doc_key": "nhlbi/sickle-cell-disease/health-effects",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 311
+  },
+  {
+   "doc_key": "nhlbi/sickle-cell-disease/treatment",
+   "answers_that_use_it": 2,
+   "answers_fully_covered_so_far": 312
+  },
+  {
+   "doc_key": "nhlbi/sickle-cell-disease",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 313
+  },
+  {
+   "doc_key": "nhlbi/sickle-cell-disease/symptoms",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 314
+  },
+  {
+   "doc_key": "pmc/pmc9144089",
+   "answers_that_use_it": 3,
+   "answers_fully_covered_so_far": 314
+  },
+  {
+   "doc_key": "nhlbi/heart-inflammation/causes",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 315
+  },
+  {
+   "doc_key": "nhlbi/heart-inflammation/myocarditis",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 316
+  },
+  {
+   "doc_key": "pmc/pmc7751746",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 317
+  },
+  {
+   "doc_key": "nhlbi/aortic-aneurysm/living-with",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 317
+  },
+  {
+   "doc_key": "nhlbi/aortic-aneurysm/symptoms",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 318
+  },
+  {
+   "doc_key": "pmc/pmc8555809",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 318
+  },
+  {
+   "doc_key": "pmc/pmc9794947",
+   "answers_that_use_it": 1,
+   "answers_fully_covered_so_far": 319
+  }
+ ]
+}
