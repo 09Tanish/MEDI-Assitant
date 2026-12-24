@@ -9,7 +9,7 @@ Future modules register their own handlers with `on_withdraw`.
 from __future__ import annotations
 
 from collections import defaultdict
-from typing import Callable
+from collections.abc import Callable
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session

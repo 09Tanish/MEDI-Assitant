@@ -119,7 +119,9 @@ def acceptable(expected: str, got: str) -> bool:
     )
 
 
-def evaluate(backend: str, set_names: list[str]) -> dict:
+def evaluate(backend: str, set_names: list[str], embeddings: str | None = None) -> dict:
+    import shared_embeddings
+
     from preventvital.knowledge.corpus_import import import_corpus, sync_register
     from preventvital.knowledge.service import get_service
     from preventvital.knowledge.terminology import query_topics
@@ -131,6 +133,7 @@ def evaluate(backend: str, set_names: list[str]) -> dict:
         # ---- PR 3 corpus (MediBot KB only): baselines
         app3 = build_app(tmp, backend, "pr3")
         svc3, bot = get_service(app3), app3.extensions["medibot"]
+        shared_embeddings.use(svc3, embeddings)
         sf3 = app3.extensions["preventvital"].db.session_factory
         with sf3() as s:
             svc3.import_medibot(s, KB_PATH)
@@ -138,6 +141,8 @@ def evaluate(backend: str, set_names: list[str]) -> dict:
         # ---- PR 8 corpus
         app8 = build_app(tmp, backend, "pr8")
         svc8 = get_service(app8)
+        if embeddings:
+            svc8._embedder = svc3.embedder
         sf8 = app8.extensions["preventvital"].db.session_factory
         t0 = time.perf_counter()
         with sf8() as s:
@@ -362,8 +367,9 @@ def main(argv=None) -> int:
     ap.add_argument("--sets", default="development,validation,heldout,emergency")
     ap.add_argument("--out")
     ap.add_argument("--markdown")
+    ap.add_argument("--embeddings", help="folder of tools/shared_embeddings.py (CI); the same vectors, computed once")
     args = ap.parse_args(argv)
-    res = evaluate(args.backend, [s for s in args.sets.split(",") if s])
+    res = evaluate(args.backend, [s for s in args.sets.split(",") if s], args.embeddings)
     blob = json.dumps(res, indent=1)
     if args.out:
         Path(args.out).write_text(blob + "\n")

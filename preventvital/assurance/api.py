@@ -75,7 +75,8 @@ def assurance_registry():
            "capabilities": list(r.capabilities.values()), "gates": list(r.gates.values()),
            "claims": _effective_claims(s),
            "hazards": [{k: h[k] for k in ("id", "hazard", "capability", "status", "severity", "probability",
-                                          "residual_risk")} for h in r.hazards]}
+                                          "residual_risk", "engineer_note", "open_reason") if k in h}
+                       for h in r.hazards]}
     s.rollback()
     return jsonify(out)
 

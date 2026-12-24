@@ -110,7 +110,7 @@ class Mailbox:
                 raise TimeoutError(f"{len(self.messages)} of {count} messages arrived")
             return list(self.messages)
 
-    def __enter__(self) -> "Mailbox":
+    def __enter__(self) -> Mailbox:
         threading.Thread(target=self._server.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True).start()
         return self
 

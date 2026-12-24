@@ -479,7 +479,7 @@ def _compatible_previous(s: Session, user_id: str, test_id: str | None, observat
     }
 
 
-def report_summary(s: Session, cfg: dict, user_id: str, report: "labs.LabReport") -> dict:
+def report_summary(s: Session, cfg: dict, user_id: str, report: labs.LabReport) -> dict:
     """'Understand your report' summary: counts and lists built ONLY from the existing deterministic cards.
 
     Every number is a count of this report's confirmed observations; each observation is counted once

@@ -18,7 +18,7 @@ import os
 import re
 from datetime import timedelta
 from pathlib import Path
-from typing import Callable
+from collections.abc import Callable
 
 from flask import current_app, has_app_context
 from sqlalchemy import delete, event, select

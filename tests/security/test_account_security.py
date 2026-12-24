@@ -235,7 +235,7 @@ def test_known_unknown_and_disabled_addresses_get_the_same_answer_for_the_same_w
     for who in ("known", "unknown", "disabled"):
         a = new_api()
         a.refresh_csrf()
-        resp, seen = _statements(app, lambda: a.post(AUTH + path, {"email": f"{who}@example.test", **extra}))
+        resp, seen = _statements(app, lambda a=a, who=who: a.post(AUTH + path, {"email": f"{who}@example.test", **extra}))
         results[who] = (resp.status_code, resp.get_json(), sorted(k for k, _ in resp.headers), seen)
     assert results["known"] == results["unknown"] == results["disabled"]
     if path != "/login":

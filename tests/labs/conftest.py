@@ -4,7 +4,7 @@ from __future__ import annotations
 import io
 import shutil
 import sys
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 
 import pytest
@@ -18,7 +18,7 @@ HAS_TESSERACT = shutil.which("tesseract") is not None
 needs_ocr = pytest.mark.skipif(not HAS_TESSERACT, reason="tesseract-ocr is not installed")
 
 
-@lru_cache(maxsize=None)
+@cache
 def sample(name: str) -> tuple[bytes, str]:
     return lab_samples.sample(name)
 

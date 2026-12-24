@@ -1,0 +1,332 @@
+{
+ "version": "type-findings-1.0.0",
+ "introduced": "2026-12-24",
+ "tool": "mypy 1.20.2, mypy.ini",
+ "note": "Findings that existed when the check was introduced (AUD-01-009). Not reviewed one by one. The number may only go down.",
+ "findings": {
+  "preventvital/__init__.py": {
+   "arg-type": 2
+  },
+  "preventvital/accounts/profile_age.py": {
+   "index": 3
+  },
+  "preventvital/accounts/second_factor.py": {
+   "attr-defined": 1,
+   "union-attr": 11
+  },
+  "preventvital/accounts/service.py": {
+   "arg-type": 1,
+   "attr-defined": 2,
+   "union-attr": 2
+  },
+  "preventvital/assurance/content_policy.py": {
+   "arg-type": 3,
+   "attr-defined": 4,
+   "return-value": 1,
+   "union-attr": 5
+  },
+  "preventvital/assurance/dashboard.py": {
+   "dict-item": 2,
+   "var-annotated": 4
+  },
+  "preventvital/assurance/service.py": {
+   "assignment": 2,
+   "return-value": 3
+  },
+  "preventvital/assurance/workflow.py": {
+   "arg-type": 1
+  },
+  "preventvital/cardio/api.py": {
+   "arg-type": 1
+  },
+  "preventvital/cardio/assessment.py": {
+   "arg-type": 2
+  },
+  "preventvital/cardio/globorisk.py": {
+   "arg-type": 2,
+   "operator": 1
+  },
+  "preventvital/cardio/le8.py": {
+   "misc": 1
+  },
+  "preventvital/cardio/reference.py": {
+   "arg-type": 2
+  },
+  "preventvital/cli.py": {
+   "dict-item": 5,
+   "misc": 2
+  },
+  "preventvital/clinical/api.py": {
+   "arg-type": 1
+  },
+  "preventvital/config.py": {
+   "arg-type": 1
+  },
+  "preventvital/core/authz.py": {
+   "union-attr": 1
+  },
+  "preventvital/core/errors.py": {
+   "assignment": 1
+  },
+  "preventvital/core/security.py": {
+   "method-assign": 1
+  },
+  "preventvital/core/security_monitor.py": {
+   "operator": 1
+  },
+  "preventvital/dataquality/analyte.py": {
+   "arg-type": 2,
+   "assignment": 1,
+   "index": 1,
+   "operator": 2,
+   "union-attr": 3,
+   "var-annotated": 1
+  },
+  "preventvital/dataquality/compatibility.py": {
+   "union-attr": 1
+  },
+  "preventvital/dataquality/detection.py": {
+   "arg-type": 1,
+   "var-annotated": 1
+  },
+  "preventvital/dataquality/fhir.py": {
+   "arg-type": 1
+  },
+  "preventvital/dataquality/readiness.py": {
+   "return-value": 1
+  },
+  "preventvital/dataquality/service.py": {
+   "arg-type": 1,
+   "attr-defined": 5
+  },
+  "preventvital/dataquality/units.py": {
+   "arg-type": 1,
+   "operator": 6,
+   "union-attr": 5
+  },
+  "preventvital/experience/care.py": {
+   "attr-defined": 1,
+   "operator": 1
+  },
+  "preventvital/experience/compare.py": {
+   "index": 1
+  },
+  "preventvital/health/integration.py": {
+   "index": 2,
+   "operator": 1,
+   "var-annotated": 1
+  },
+  "preventvital/health/service.py": {
+   "arg-type": 1,
+   "assignment": 2,
+   "attr-defined": 7,
+   "var-annotated": 3
+  },
+  "preventvital/health/validation.py": {
+   "arg-type": 1
+  },
+  "preventvital/interpretation/engine.py": {
+   "arg-type": 3,
+   "union-attr": 1
+  },
+  "preventvital/interpretation/service.py": {
+   "attr-defined": 1,
+   "index": 1,
+   "union-attr": 2,
+   "var-annotated": 1
+  },
+  "preventvital/knowledge/acquisition.py": {
+   "arg-type": 1,
+   "attr-defined": 6,
+   "no-redef": 1
+  },
+  "preventvital/knowledge/answer.py": {
+   "arg-type": 5,
+   "assignment": 2,
+   "func-returns-value": 2,
+   "index": 1,
+   "union-attr": 1,
+   "var-annotated": 2
+  },
+  "preventvital/knowledge/claim_checks.py": {
+   "var-annotated": 1
+  },
+  "preventvital/knowledge/conflicts.py": {
+   "var-annotated": 1
+  },
+  "preventvital/knowledge/corpus.py": {
+   "arg-type": 6,
+   "attr-defined": 3,
+   "dict-item": 3,
+   "union-attr": 1
+  },
+  "preventvital/knowledge/corpus_import.py": {
+   "list-item": 1
+  },
+  "preventvital/knowledge/documents.py": {
+   "var-annotated": 1
+  },
+  "preventvital/knowledge/emergency_model.py": {
+   "assignment": 1,
+   "attr-defined": 2
+  },
+  "preventvital/knowledge/emergency_semantic.py": {
+   "attr-defined": 1
+  },
+  "preventvital/knowledge/evidence_dashboard.py": {
+   "assignment": 3,
+   "misc": 2,
+   "type-var": 1
+  },
+  "preventvital/knowledge/evidence_quality.py": {
+   "arg-type": 2
+  },
+  "preventvital/knowledge/guidelines.py": {
+   "index": 2
+  },
+  "preventvital/knowledge/integrity.py": {
+   "var-annotated": 2
+  },
+  "preventvital/knowledge/lifecycle.py": {
+   "arg-type": 1,
+   "index": 1,
+   "return-value": 1
+  },
+  "preventvital/knowledge/llm.py": {
+   "attr-defined": 5
+  },
+  "preventvital/knowledge/query_understanding.py": {
+   "union-attr": 1
+  },
+  "preventvital/knowledge/retraction_monitor.py": {
+   "attr-defined": 1,
+   "dict-item": 2,
+   "operator": 6,
+   "union-attr": 1
+  },
+  "preventvital/knowledge/retrieval.py": {
+   "assignment": 1,
+   "attr-defined": 2,
+   "type-var": 1,
+   "union-attr": 2,
+   "var-annotated": 1
+  },
+  "preventvital/knowledge/safety.py": {
+   "misc": 1
+  },
+  "preventvital/knowledge/service.py": {
+   "assignment": 1
+  },
+  "preventvital/knowledge/vectorstore.py": {
+   "var-annotated": 1
+  },
+  "preventvital/labs/catalogue.py": {
+   "arg-type": 1
+  },
+  "preventvital/labs/docintel/confidence.py": {
+   "assignment": 2
+  },
+  "preventvital/labs/docintel/engines.py": {
+   "call-overload": 1
+  },
+  "preventvital/labs/docintel/layout.py": {
+   "operator": 1
+  },
+  "preventvital/labs/docintel/pages.py": {
+   "assignment": 1,
+   "operator": 1,
+   "type-var": 2
+  },
+  "preventvital/labs/docintel/pipeline.py": {
+   "arg-type": 1,
+   "assignment": 1,
+   "attr-defined": 1
+  },
+  "preventvital/labs/docintel/unread.py": {
+   "return-value": 1
+  },
+  "preventvital/labs/docintel/values.py": {
+   "assignment": 9,
+   "union-attr": 8,
+   "var-annotated": 1
+  },
+  "preventvital/labs/normalize.py": {
+   "arg-type": 3
+  },
+  "preventvital/labs/parser.py": {
+   "arg-type": 1,
+   "var-annotated": 1
+  },
+  "preventvital/labs/service.py": {
+   "arg-type": 5,
+   "attr-defined": 4,
+   "dict-item": 1
+  },
+  "preventvital/labs/textract.py": {
+   "index": 1
+  },
+  "preventvital/ops.py": {
+   "assignment": 1,
+   "return-value": 1
+  },
+  "preventvital/privacy/erasure.py": {
+   "attr-defined": 5
+  },
+  "preventvital/programs/api.py": {
+   "var-annotated": 1
+  },
+  "preventvital/programs/config.py": {
+   "return-value": 1
+  },
+  "preventvital/programs/service.py": {
+   "arg-type": 2,
+   "attr-defined": 4,
+   "misc": 2
+  },
+  "preventvital/risk/engine.py": {
+   "operator": 2,
+   "union-attr": 2
+  },
+  "preventvital/risk/service.py": {
+   "arg-type": 1,
+   "attr-defined": 1,
+   "index": 3,
+   "var-annotated": 1
+  },
+  "preventvital/score/api.py": {
+   "arg-type": 1
+  },
+  "preventvital/score/engine.py": {
+   "assignment": 1,
+   "operator": 3
+  },
+  "preventvital/score/service.py": {
+   "attr-defined": 1,
+   "var-annotated": 1
+  },
+  "preventvital/vita/api.py": {
+   "arg-type": 1
+  },
+  "preventvital/vita/conversations.py": {
+   "assignment": 1
+  },
+  "preventvital/vita/orchestrator.py": {
+   "arg-type": 2,
+   "dict-item": 7,
+   "union-attr": 3
+  },
+  "preventvital/vita/providers.py": {
+   "assignment": 1,
+   "var-annotated": 1
+  },
+  "preventvital/vita/service.py": {
+   "arg-type": 4,
+   "var-annotated": 2
+  },
+  "preventvital/vita/tools.py": {
+   "arg-type": 14,
+   "assignment": 5,
+   "no-redef": 2
+  }
+ }
+}

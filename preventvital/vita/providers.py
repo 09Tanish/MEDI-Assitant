@@ -22,13 +22,13 @@ from __future__ import annotations
 import json
 import logging
 import os
-import socket
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any
+from collections.abc import Callable
 
 log = logging.getLogger(__name__)
 
@@ -134,7 +134,7 @@ class OpenAICompatibleChat(ChatProvider):
                     err = "quota_exhausted"
             log.info("VITA provider %s HTTP %s", self.name, code)
             return ChatTurn(error=err, latency_ms=int((time.perf_counter() - started) * 1000))
-        except (TimeoutError, socket.timeout):
+        except TimeoutError:
             return ChatTurn(error="provider_timeout", latency_ms=int((time.perf_counter() - started) * 1000))
         except (urllib.error.URLError, OSError, ValueError) as exc:
             log.info("VITA provider %s unavailable (%s)", self.name, type(exc).__name__)

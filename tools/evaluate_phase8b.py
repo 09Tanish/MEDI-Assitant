@@ -295,17 +295,21 @@ def main(argv=None) -> int:
     ap.add_argument("--llm-sets", default="heldout")
     ap.add_argument("--mode", default="topic")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--embeddings", help="folder of tools/shared_embeddings.py (CI); the same vectors, computed once")
     ap.add_argument("--fail-on-emergency-miss", action="store_true", help="exit 1 if any emergency item is missed")
     ap.add_argument("--summary", help="also write a compact summary without per-item rows (for the dashboard)")
     args = ap.parse_args(argv)
     workdir = Path(args.workdir)
     workdir.mkdir(parents=True, exist_ok=True)
 
+    import shared_embeddings
+
     from preventvital.knowledge import answer as ans
     from preventvital.knowledge.service import get_service
 
     app = build_app(workdir, args.backend)
     svc = get_service(app)
+    shared_embeddings.use(svc, args.embeddings)
     bot = app.extensions["medibot"]
     out: dict = {"mode": args.mode, "k": K, "corpus": ensure_index(app, svc), "sets": {}, "generated": {}}
     sets = load(args.sets.split(","))

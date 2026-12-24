@@ -21,7 +21,7 @@ from flask import Flask, g, jsonify, request
 from sqlalchemy import func, select, text
 from sqlalchemy.exc import SQLAlchemyError
 
-from .version import RELEASE, VERSION
+from .version import RELEASE, VERSION, commit
 
 log = logging.getLogger("preventvital.ops")
 access_log = logging.getLogger("preventvital.access")
@@ -105,7 +105,7 @@ def readiness(app: Flask) -> tuple[bool, dict]:
               "database": _database_check(ext), "encryption": _keys_check(ext), "report_storage": _storage_check(ext)}
     ready = all(c["status"] in ("ok", "disabled") for c in checks.values())
     return ready, {"status": "ready" if ready else "not_ready", "environment": ext.cfg["ENV_NAME"],
-                   "version": VERSION, "release": RELEASE, "checks": checks}
+                   "version": VERSION, "release": RELEASE, "commit": commit(), "checks": checks}
 
 
 class JsonFormatter(logging.Formatter):

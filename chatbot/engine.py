@@ -115,7 +115,7 @@ class MediBot:
     # Set by the application: the clinical release state (preventvital/assurance/content_policy.py); None = no limit.
     content_release = None
 
-    def restricted_to(self, entry_ids: set[int]) -> "MediBot":
+    def restricted_to(self, entry_ids: set[int]) -> MediBot:
         """The same chatbot over a part of its knowledge base (the given entry objects). Emergency detection, intent
         and symptom vocabulary are shared with the full chatbot; text of the other entries cannot be reached."""
         view = copy.copy(self)
