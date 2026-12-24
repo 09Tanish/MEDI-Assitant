@@ -145,7 +145,7 @@ class BaseConfig:
     KNOWLEDGE_VECTOR_STORE = "chroma-persistent"  # chroma-persistent | chroma-http
     KNOWLEDGE_CHROMA_HOST: str | None = None    # for chroma-http
     KNOWLEDGE_CHROMA_PORT = 8000
-    KNOWLEDGE_EMBEDDING_BACKEND = "sentence-transformers"   # sentence-transformers | hashing (tests/offline)
+    KNOWLEDGE_EMBEDDING_BACKEND = "sentence-transformers"   # sentence-transformers | onnx (release image) | hashing (tests)
     KNOWLEDGE_EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
     KNOWLEDGE_EMBEDDING_DEVICE = "cpu"
     # Unreviewed (pending_review) documents live in a separate development-only collection.

@@ -167,6 +167,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Evidence:** `docs/audit/scripts/readability.py`, `docs/audit/results/readability.json`, `docs/audit/results/readability_semantic.json`, `docs/audit/results/relevance_grades.json`
 * **Depends on:** AUD-00-007
 * **Outside review needed:** Clinician graders
+* **After package 5 (2026-12-24), in progress. Acceptance not met:** On 100 questions written by others, asked once: 38 direct answers and 1 about another condition (release configuration before: 15 and 10). Graded by the AI developer, not by somebody else, so it does not count for acceptance. See `docs/evaluation/ANSWER_QUALITY_PACKAGE5.md`, `preventvital/knowledge/passages.py`, `docs/evaluation/package5_final_results.json`
 
 ## AUD-02-002: No medical source has been reviewed by a clinician, so production knowledge answers are empty
 
@@ -227,6 +228,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Evidence:** `docs/evaluation/PHASE19_EVALUATION.md`, `docs/audit/results/phase19_holdout_release_hashing.json`, `docs/audit/results/relevance_grades.json`
 * **Depends on:** Independent authors and graders
 * **Outside review needed:** Clinicians; Evaluation specialist
+* **After package 5 (2026-12-24), in progress. Acceptance not met:** No outside author or grader exists. Relevance and wrong-condition grades are now part of the evaluation. Blind forms, a guide and an agreement calculation are ready. See `docs/evaluation/ANSWER_QUALITY_PACKAGE5.md`, `tools/grading_kit.py`, `docs/evaluation/GRADING_GUIDE.md`, `tools/evaluate_answers.py`
 
 ## AUD-03-001: Results can be missing from a read report without any warning
 
@@ -716,6 +718,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Depends on:** AUD-02-001
 * **Research:** https://pmc.ncbi.nlm.nih.gov/articles/PMC8205335
 * **Outside review needed:** Plain-language editor
+* **After package 5 (2026-12-24), in progress. Acceptance not met:** Median grade 7.6 on the 64 answers to 100 questions when each list item counts as a sentence (release before: 10.8), 12.4 when a list counts as one sentence. No reader has been asked. See `docs/evaluation/ANSWER_QUALITY_PACKAGE5.md`, `docs/evaluation/package5_final_results.json`
 
 ## AUD-05-004: No person who uses a screen reader has tried the application
 
@@ -903,6 +906,7 @@ Baseline `f43e736297c86193b809a980a4995d3237037f26`. Priorities are engineering 
 * **Accepted when:** 0 suggestions that lead to a refusal
 * **Affected:** vita_personalization
 * **Evidence:** `docs/audit/results/production_probe.json`, `preventvital/vita/api.py`
+* **After package 5 (2026-12-24), remediated pending review. Acceptance met:** 0 of the suggested questions lead to a refusal in production; checked by a test for each suggestion. See `docs/evaluation/ANSWER_QUALITY_PACKAGE5.md`, `preventvital/vita/service.py`, `tests/integration/test_content_release_policy.py`
 
 ## AUD-06-009: The one-year chat cookie is marked Secure only on Render
 

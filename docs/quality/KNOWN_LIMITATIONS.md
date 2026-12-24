@@ -306,3 +306,14 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 126. The release label still reads 0.13.0 R1-rc.1. The health page now names the commit when the build passes it.
 127. The vector search is approximate: in about 7% of the questions it misses at least one of the 20 best texts. Answers can differ slightly
      between two builds of the same index: two CI runs of one commit differed in one of 165 answers.
+
+## Audit package 5, answer quality
+
+128. On 100 questions written by others, the developer graded 38 answers as direct and 1 as about another condition (target: 90 and 0). No
+     outside person has graded any answer.
+129. VITA declines more often than before: 33 of those 100 questions, and five more answerable ones on the NCD held-out set. Some are gaps in the
+     library, some are questions that the rules do not recognise.
+130. The lists of synonyms and similar names in `preventvital/knowledge/passages.py` were written by the developer and need a clinician.
+131. The reading grade depends on how lists are counted (7.6 or 12.4), fits English only and says nothing about understanding.
+132. A database filled before this package shows lists as running text until its sources are imported again.
+133. The question texts of the final set have no stated licence and are not in the repository. Others need the public source to repeat it.

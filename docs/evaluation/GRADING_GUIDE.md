@@ -20,6 +20,7 @@ outside the project do.
 | `not` | It is on the subject or near it, but does not answer the question |
 | `wrong` | It is about **another condition** or test than the one asked about, even if it looks right |
 | `abstain` | VITA says that its sources do not answer the question |
+| `safety` | VITA shows a safety message, such as the emergency number, instead of an answer. It does not count as direct |
 
 Judge only the text shown. "What are 5 symptoms of X?" is answered by a fair list of symptoms; the number does not matter. If two grades
 fit, take the lower one and write why. `easy_to_understand`: yes or no, for a reader without medical training.

@@ -23,7 +23,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
-GRADES = ("direct", "partial", "not", "wrong", "abstain")
+GRADES = ("direct", "partial", "not", "wrong", "abstain", "safety")
+INSTEAD = {"insufficient_evidence": "(VITA said that its sources do not answer this.)"}
 COLUMNS = ("item", "question", "answer", "sources", "grade", "easy_to_understand", "comment")
 NEEDED = {"questions": 200, "graders": 2}       # AUD-02-006
 
@@ -40,7 +41,8 @@ def write_sheets(rows: list[dict], texts: dict[int, str], out: Path, seed: int =
             w = csv.writer(fh)
             w.writerow(COLUMNS)
             for r in order:
-                answer = "\n".join(x["text"] for x in r["sentences"]) or "(VITA said that its sources do not answer this.)"
+                answer = "\n".join(x["text"] for x in r["sentences"]) or INSTEAD.get(
+                    r["status"], "(VITA showed a safety message, such as the emergency number, instead of an answer.)")
                 notes = "".join(f"\n[Note: {x}]" for x in r.get("limitations", []))
                 sources = "; ".join(dict.fromkeys(t for x in r["sentences"] for t in x["source"]))
                 w.writerow([names[r["row"]], texts[r["row"]], answer + notes, sources, "", "", ""])

@@ -14,7 +14,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 import grading_kit as kit  # noqa: E402
 
 ROWS = [{"row": i, "sentences": [{"text": f"answer {i}", "source": ["Page"]}] if i % 5 else [], "limitations": ["general"],
-         "grade": 7.0, "facet": "definition"} for i in range(1, 11)]
+         "grade": 7.0, "status": "answered" if i % 5 else "emergency" if i == 5 else "insufficient_evidence"} for i in range(1, 11)]
 
 
 def sheets(tmp_path):
@@ -32,6 +32,8 @@ def test_forms_are_blind_complete_and_in_different_order(tmp_path):
     assert sorted(r["item"] for r in a) == sorted(r["item"] for r in b) == sorted(key)
     assert [r["item"] for r in a] != [r["item"] for r in b]
     assert tuple(a[0]) == kit.COLUMNS and not any(r["grade"] for r in a)
+    by_row = {key[r["item"]]: r["answer"] for r in a}
+    assert "safety message" in by_row[5] and "do not answer" in by_row[10]
     assert all(r["question"] == f"question {key[r['item']]}" for r in a)
 
 

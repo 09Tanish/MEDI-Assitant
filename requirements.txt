@@ -23,8 +23,8 @@ numpy>=1.26
 
 # PR 3: medical knowledge retrieval (RAG). Local vector store; no external services.
 chromadb>=1.0,<2           # persistent (or client/server) vector index. Apache-2.0
-# The semantic embedding model is optional and large (PyTorch): see requirements-rag.txt.
-# Without it, set PREVENTVITAL_EMBEDDING_BACKEND=hashing or retrieval falls back to keyword search.
+# Semantic search without PyTorch: PREVENTVITAL_EMBEDDING_BACKEND=onnx (files of tools/fetch_emergency_model.py; the
+# release image uses this). With PyTorch: requirements-rag.txt. Without a model, retrieval falls back to keyword search.
 
 # Testing
 pytest>=7.4
