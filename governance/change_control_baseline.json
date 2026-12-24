@@ -21,7 +21,7 @@
   "preventvital/knowledge/cardiac_arrest.py": "b4897554b493060e2d5f7c89c0055aafcc4f6948a63249ce107283110cdea259",
   "preventvital/knowledge/retrieval.py": "4c2f506a2357bbc3af3fb26a2ed267c2b7c3a9d9c97d642d635099bc560a8139",
   "preventvital/knowledge/embeddings.py": "b670105ea1990079a64a8d5e5950269b5e00c7edc13c08ed9b2dd359ee03aa11",
-  "preventvital/config.py": "22a2b5a45572a78371f5eaa79a0bb5e217a4a778603c60a6b4e8aa24e20fa5a5",
+  "preventvital/config.py": "5d106759570b87b7d6741e5c0c332c3ff174ee1f45e663b8815ad2b551a3222a",
   "preventvital/labs/parser.py": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078",
   "preventvital/labs/normalize.py": "80a0b4cc37da5c31557574571c79ecf59694379f5a18b3a6f8265c1cbf7fb1b9",
   "preventvital/labs/catalogue.py": "356eb1a7325cafd3c05bb24795ec03d972ea8fda644cd50f804df6ed5650b1a5",
@@ -2008,6 +2008,26 @@
     "preventvital/__init__.py": {
      "previous": "e42adbd4c7e4f03858f0fd9c770130dd290527c2fea127e05edd13d79cb42291",
      "new": "1f0a06e9054323166d39a6bdce56deb7c96f2a0d7335ee492ff01f4783eccde7"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-042",
+   "date": "2026-12-24",
+   "summary": "Same check, also for a configuration built without the demonstration setting",
+   "rationale": "Regression found by the full suite",
+   "regression_evidence": [
+    "tests/demo",
+    "tests/foundation",
+    "tests/vita/test_orchestrator.py"
+   ],
+   "hazards": [],
+   "artifacts": {
+    "preventvital/config.py": {
+     "previous": "22a2b5a45572a78371f5eaa79a0bb5e217a4a778603c60a6b4e8aa24e20fa5a5",
+     "new": "5d106759570b87b7d6741e5c0c332c3ff174ee1f45e663b8815ad2b551a3222a"
     }
    },
    "approval_status": "pending_review",

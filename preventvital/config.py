@@ -497,7 +497,7 @@ def _account_security_problems(cfg: dict) -> list[str]:
     for name, value in keys:
         if value and seen.setdefault(value, name) != name:
             problems.append(f"{name} and {seen[value]} must be different keys")
-    if cfg["DEMO"]:
+    if cfg.get("DEMO"):
         problems.append("PREVENTVITAL_DEMO is for the local research demonstration only")
     if cfg["MAIL_TRANSPORT"] != "smtp":
         problems.append("PREVENTVITAL_MAIL_TRANSPORT must be smtp: without mail nobody can register or recover an account")

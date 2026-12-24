@@ -65,6 +65,7 @@ messages. Then we checked ourselves: 58 problems."
 | Behaviour on long-term diseases | 0.967 | 0.913 | no loss: **worse** |
 
 "Four emergencies in 48 are still missed, and one result became worse. We show both."
+Where the emergency figures come from: [EMERGENCY_FIGURES.md](evaluation/EMERGENCY_FIGURES.md).
 
 ## 7. Safety restrictions (1:00)
 

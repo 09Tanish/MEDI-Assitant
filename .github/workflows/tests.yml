@@ -94,7 +94,7 @@ jobs:
   windows-demo:
     # The research demonstration on Windows: the PowerShell lines of docs/DEMONSTRATION.md, as written, then every section in the browser.
     runs-on: windows-latest
-    timeout-minutes: 25
+    timeout-minutes: 20
     steps:
       - run: git config --global core.longpaths true
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
