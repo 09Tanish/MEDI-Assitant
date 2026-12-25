@@ -567,7 +567,7 @@ Emergency figures quoted below come from the developer's own messages: configura
 
 * **Situation:** An older backup is restored
 * **Possible harm:** Loss of privacy after a person asked for deletion
-* **Controls today:** Erasure ledger outside the database, applied by maintenance; Restore accepts the newest ledger
+* **Controls today:** List of every deletion and withdrawn consent outside the database, applied again by maintenance; Restore accepts the newest ledger
 * **What remains:** Restores were rehearsed on synthetic data only. The newest erasures can be lost with the ledger.
 * **Evidence needed:** Rehearsal: erased data stays erased after a restore (R-4, R-5)
 * **Reviewer:** severity ____ · probability ____ · acceptable yes / no ____ · what is missing ____ · name, date ____
