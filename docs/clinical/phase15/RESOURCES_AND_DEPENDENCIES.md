@@ -92,7 +92,7 @@ Phase 16 is **not authorized**. Everything here is a question for the regulatory
 | 1 | Written opinion for each function: medical device or not, which class, which rule | Draft of the developer; the CDSCO guidance of July 2026 was not read |
 | 2 | One intended use, the same in software, papers and advertising | Draft |
 | 3 | Closed report of Phase 14, and of the pilot with **all** events | None |
-| 4 | Whether data of this pilot count at all, if no permission for a clinical investigation was asked for. **To be settled before S5** | Open |
+| 4 | Whether data of this pilot count at all without permission for a clinical investigation. The rules exclude data of studies done without permission from an application for a licence (page 34). **To be settled before S5** | Open |
 | 5 | Quality management with a responsible person (ISO 13485 or what the rules ask for) | Change control only |
 | 6 | Risk file with signed judgement of the remaining risk (ISO 14971) | 83 hazards, none judged |
 | 7 | Software life cycle, safety class, usability file (IEC 62304, IEC 62366-1) | Parts; no assessment |

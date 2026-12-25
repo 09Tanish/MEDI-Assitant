@@ -3,8 +3,7 @@
 > **Preparation only.** Nobody was recruited, no study was begun, nothing is approved. Every size, limit and deadline marked **proposed** comes from the
 > developer. A clinician, a statistician, an ethics committee and a lawyer must check, change or reject it first.
 
-Joins [reporting and triage](../../safety/INCIDENT_RESPONSE.md) and the [technical runbook](../../operations/INCIDENT_RESPONSE.md). Legal deadlines are **not** quoted as facts: the rule texts
-could not be opened from the development environment. [LEGAL]
+Joins [reporting and triage](../../safety/INCIDENT_RESPONSE.md) and the [technical runbook](../../operations/INCIDENT_RESPONSE.md). Deadlines from the rules were read by the developer, not by a lawyer. [LEGAL]
 
 ## 1. Release blockers
 
@@ -47,9 +46,18 @@ officer finds this insufficient.
 
 Every event is recorded, connected or not, **also illness that has nothing to do with the service**. Relation is judged later by two clinicians, never by the developer.
 
-**To authorities.** One secondary copy of the Seventh Schedule of the Medical Devices Rules 2017 says that the sponsor sends an analysed report of a serious event within 14 days. Whether these
-rules apply, and every deadline for investigator, committee, breach of data and cyber incidents, is to be written here by the regulatory and privacy professionals **before S5**. Until then: the
-shortest internal deadline above.
+**To authorities, if S5 is a clinical investigation of a device.** Read in a copy of the [Medical Devices Rules 2017](https://www.iitm.ac.in/sites/default/files/Others/medicaldevicesrules2017.pdf) on the site of an Indian institute (pages 35 and 136 to 138;
+later amendments were **not** checked) [LEGAL]:
+
+| Who | What | When |
+|---|---|---|
+| Investigator | Every serious adverse event → licensing authority, sponsor, ethics committee | Within **48 hours** of the event |
+| Investigator | Analysed report → ethics committee, authority, head of the institution | Within 14 calendar days of the event |
+| Sponsor | Analysed report → the same | Within 14 calendar days of knowing |
+| Ethics committee | Its report → authority, head of the institution | Within 14 calendar days of knowing |
+
+The rules count death, danger to life, lasting impairment, a stay in hospital or its prolongation, among others, as serious. "Of the event", not "of hearing about it": daily contact is
+therefore part of the plan, and the internal limit stays 24 hours. **Leak of data:** persons are told without delay (official summary of the DPDP Rules); the deadline for the Board and for CERT-In is still to be written here by a professional. If the opinion says that the rules do not apply, the limits above are kept anyway (proposed).
 
 ## 5. Emergency and crisis
 

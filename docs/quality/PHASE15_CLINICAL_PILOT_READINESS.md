@@ -95,8 +95,14 @@ earlier than one year after the first signed contract. Of 18 outside dependencie
 
 ## 8. Law and guidance: what is certain
 
-Read in the original: the ICMR guideline on AI, 2023; its checklist orders the ethics kit. **Not opened** (blocked or not found): Medical Devices Rules, clinical trials rules, DPDP Rules, the CDSCO guidance of July 2026. Statements about
-them rest on summaries, carry [LEGAL] and give no deadline as certain. No compliance is claimed.
+Read by the developer, not by a lawyer: the ICMR guideline on AI, 2023 (its checklist orders the ethics kit); the pages on clinical investigations in a copy of the Medical Devices Rules 2017; an extract of
+the clinical trials rules; the official summary of the DPDP Rules. Three points matter most **if** PreventVital is a medical device [LEGAL]:
+
+* The investigator reports a serious event within **48 hours of the event**, with an analysis within 14 days.
+* Registration with the Clinical Trials Registry comes before the first participant.
+* The exemption for academic studies speaks of *licensed* devices. PreventVital has no licence, so permission would probably be needed.
+
+**Not checked:** later amendments, the DPDP Rules themselves, the CDSCO guidance of July 2026, how long study records are kept. No compliance is claimed.
 
 ## 9. Not changed
 

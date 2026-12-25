@@ -40,7 +40,7 @@ Not allowed: "free health check", "AI doctor", "find your risk", "approved by", 
 | Will it help me? | Perhaps not. |
 | What else can I do? | Ask your doctor or laboratory to explain the report. You need not do anything. |
 | Who sees my data? | You. The coordinator sees name and phone. Others see a number, not your name. If you allow it, a study doctor can read your chats. If your life is in danger we may tell emergency services. |
-| What if data are lost or seen by others? | Someone could learn about your health. We tell you [deadline, LEGAL] and help you. |
+| What if data are lost or seen by others? | Someone could learn about your health. We tell you without delay and help you. |
 | How long are data kept? | Your records: until you delete them, at most 30 days after the end. Study data without name: [years, LEGAL]. |
 | Can I stop? | Always, without a reason. You choose whether your records are deleted. Results already counted without name stay. |
 | Does it cost me anything? Am I paid? | No cost. Travel: [amount approved by the committee]. |
