@@ -1,0 +1,1211 @@
+{
+ "_about": "Regulatory readiness register of Phase 16. Views are the developer's, for a professional to correct. No entry states compliance. Pages are written from this file by tools/build_regulatory_docs.py.",
+ "version": "regulatory-readiness-1.0.0",
+ "date": "2026-12-25",
+ "requirements": [
+  {
+   "id": "RR-01",
+   "area": "Medical device",
+   "requirement": "Decide for each function whether it is a medical device, and its class A to D",
+   "source": "Medical Devices Rules 2017, rules 3 and 4, First Schedule; notification S.O. 648(E) of 11 Feb 2020 (text not read)",
+   "kind": "binding",
+   "text_read": "copy_amendments_not_checked",
+   "applicability": "undecided",
+   "existing_evidence": [
+    "docs/regulatory/phase16/INTENDED_USE_AND_CLASSIFICATION.md",
+    "governance/capabilities.json"
+   ],
+   "missing_evidence": "Written opinion for each function",
+   "specialist": "regulatory professional",
+   "priority": "P0",
+   "release_impact": "any public use",
+   "engineering": "prepared",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-02",
+   "area": "Medical device",
+   "requirement": "Apply the final guidance on medical device software",
+   "source": "CDSCO/MD/GD/MDSW/01/2026, 21 Jul 2026",
+   "kind": "guidance",
+   "text_read": "not_readable",
+   "applicability": "undecided",
+   "existing_evidence": [
+    "docs/regulatory/phase16/INTENDED_USE_AND_CLASSIFICATION.md"
+   ],
+   "missing_evidence": "The text itself; its answer for each function",
+   "specialist": "regulatory professional",
+   "priority": "P0",
+   "release_impact": "any public use",
+   "engineering": "missing",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-03",
+   "area": "Medical device",
+   "requirement": "Licence or registration before a device is made available",
+   "source": "Medical Devices Rules 2017, Chapters III, IIIA and IV",
+   "kind": "binding",
+   "text_read": "copy_amendments_not_checked",
+   "applicability": "undecided",
+   "existing_evidence": [],
+   "missing_evidence": "Legal manufacturer, application, authority's decision",
+   "specialist": "regulatory professional",
+   "priority": "P1",
+   "release_impact": "if a function is a device",
+   "engineering": "missing",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-04",
+   "area": "Medical device",
+   "requirement": "Permission before a clinical investigation",
+   "source": "Medical Devices Rules 2017, rules 49 to 52 (forms MD-22, MD-23)",
+   "kind": "binding",
+   "text_read": "copy_amendments_not_checked",
+   "applicability": "undecided",
+   "existing_evidence": [
+    "docs/clinical/phase15/ETHICS_KIT.md"
+   ],
+   "missing_evidence": "Opinion whether the pilot is one; permission if so",
+   "specialist": "regulatory professional",
+   "priority": "P0",
+   "release_impact": "pilot",
+   "engineering": "prepared",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-05",
+   "area": "Medical device",
+   "requirement": "Ethics approval, trial registration before the first participant, care and compensation for injury",
+   "source": "Medical Devices Rules 2017, rule 53",
+   "kind": "binding",
+   "text_read": "copy_amendments_not_checked",
+   "applicability": "undecided",
+   "existing_evidence": [
+    "docs/clinical/phase15/ETHICS_KIT.md",
+    "docs/clinical/phase15/CONSENT_TEMPLATES.md"
+   ],
+   "missing_evidence": "Approval, registration, insurance",
+   "specialist": "ethics committee",
+   "priority": "P0",
+   "release_impact": "pilot",
+   "engineering": "prepared",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-06",
+   "area": "Medical device",
+   "requirement": "Report serious adverse events: 48 hours after the event in an investigation; 15 days for a licence holder",
+   "source": "Medical Devices Rules 2017, conditions of permission and licence",
+   "kind": "binding",
+   "text_read": "copy_amendments_not_checked",
+   "applicability": "undecided",
+   "existing_evidence": [
+    "docs/clinical/phase15/SAFETY_PLAN.md",
+    "docs/safety/INCIDENT_RESPONSE.md"
+   ],
+   "missing_evidence": "Named people, rehearsal, confirmed deadlines",
+   "specialist": "regulatory professional",
+   "priority": "P1",
+   "release_impact": "pilot",
+   "engineering": "prepared",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-07",
+   "area": "Medical device",
+   "requirement": "Quality management system of the manufacturer",
+   "source": "Medical Devices Rules 2017, Fifth Schedule",
+   "kind": "binding",
+   "text_read": "copy_amendments_not_checked",
+   "applicability": "undecided",
+   "existing_evidence": [
+    "docs/quality/QUALITY_MANAGEMENT_PLAN.md",
+    "docs/quality/CHANGE_CONTROL.md"
+   ],
+   "missing_evidence": "Responsible person, supplier control, audits, management review",
+   "specialist": "quality-management specialist",
+   "priority": "P1",
+   "release_impact": "if a function is a device",
+   "engineering": "partial",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-08",
+   "area": "Medical device",
+   "requirement": "Device file with software verification and validation",
+   "source": "Medical Devices Rules 2017, Fourth Schedule",
+   "kind": "binding",
+   "text_read": "copy_amendments_not_checked",
+   "applicability": "undecided",
+   "existing_evidence": [
+    "docs/regulatory/phase16/TECHNICAL_DOCUMENTATION_INDEX.md"
+   ],
+   "missing_evidence": "Clinical evidence, risk judgement, label, manufacturer",
+   "specialist": "regulatory professional",
+   "priority": "P1",
+   "release_impact": "if a function is a device",
+   "engineering": "partial",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-09",
+   "area": "Medical device",
+   "requirement": "Intended use is the same in software, papers and advertising",
+   "source": "Medical Devices Rules 2017, rule 3(v)",
+   "kind": "binding",
+   "text_read": "copy_amendments_not_checked",
+   "applicability": "undecided",
+   "existing_evidence": [
+    "governance/intended_use.json",
+    "governance/claims.json",
+    "tests/assurance/test_registry.py"
+   ],
+   "missing_evidence": "Approved wording; check of every advertisement",
+   "specialist": "regulatory professional",
+   "priority": "P0",
+   "release_impact": "any public use",
+   "engineering": "partial",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-10",
+   "area": "Medical device",
+   "requirement": "Watch after release, periodic reports, recall",
+   "source": "Medical Devices Rules 2017, rules on licence holders and rules 64 and 65",
+   "kind": "binding",
+   "text_read": "copy_amendments_not_checked",
+   "applicability": "undecided",
+   "existing_evidence": [
+    "docs/safety/INCIDENT_RESPONSE.md",
+    "docs/operations/MONITORING.md"
+   ],
+   "missing_evidence": "Plan approved by a responsible person; recall path",
+   "specialist": "quality-management specialist",
+   "priority": "P2",
+   "release_impact": "if a function is a device",
+   "engineering": "partial",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-11",
+   "area": "Research ethics",
+   "requirement": "Ethics review and informed consent for research with people",
+   "source": "ICMR National Ethical Guidelines 2017",
+   "kind": "guidance",
+   "text_read": "list_only",
+   "applicability": "applies_to_studies",
+   "existing_evidence": [
+    "docs/clinical/phase15/ETHICS_KIT.md",
+    "docs/research/RESEARCH_ETHICS_PLAN.md"
+   ],
+   "missing_evidence": "Committee, investigator, approval",
+   "specialist": "ethics committee",
+   "priority": "P0",
+   "release_impact": "pilot",
+   "engineering": "prepared",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-12",
+   "area": "Research ethics",
+   "requirement": "Responsible use of AI: validation, human oversight, responsibility, fairness",
+   "source": "ICMR AI guidelines 2023",
+   "kind": "guidance",
+   "text_read": "original",
+   "applicability": "applies_to_studies",
+   "existing_evidence": [
+    "docs/clinical/phase14/MASTER_PROTOCOL.md",
+    "docs/clinical/phase15/SAFETY_PLAN.md"
+   ],
+   "missing_evidence": "Independent validation; study in the people who would use it",
+   "specialist": "ethics committee",
+   "priority": "P1",
+   "release_impact": "pilot",
+   "engineering": "prepared",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-13",
+   "area": "Research ethics",
+   "requirement": "One ethics review for studies at several sites",
+   "source": "ICMR operational guidelines 2026",
+   "kind": "guidance",
+   "text_read": "list_only",
+   "applicability": "applies_to_studies",
+   "existing_evidence": [],
+   "missing_evidence": "Reading by the investigator; choice of the reviewing committee",
+   "specialist": "ethics committee",
+   "priority": "P2",
+   "release_impact": "pilot",
+   "engineering": "missing",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-14",
+   "area": "Data protection",
+   "requirement": "Separate notice: data item by item, purposes, how to withdraw, use rights and complain; in English or a listed language",
+   "source": "DPDP Act 2023 s.5; DPDP Rules 2025 rule 3",
+   "kind": "binding_from_2027_05",
+   "text_read": "original",
+   "applicability": "applies",
+   "existing_evidence": [
+    "preventvital/consent/purposes.py",
+    "docs/security/DATA_PRIVACY.md"
+   ],
+   "missing_evidence": "Itemised notices, complaint link, languages, legal review",
+   "specialist": "data-protection lawyer",
+   "priority": "P0",
+   "release_impact": "any public use",
+   "engineering": "partial",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-15",
+   "area": "Data protection",
+   "requirement": "Consent: free, specific, informed, unconditional, clear act, only what is necessary; withdrawal as easy",
+   "source": "DPDP Act 2023 s.4, s.6",
+   "kind": "binding_from_2027_05",
+   "text_read": "original",
+   "applicability": "applies",
+   "existing_evidence": [
+    "preventvital/consent/service.py",
+    "docs/security/DATA_PRIVACY.md"
+   ],
+   "missing_evidence": "Legal basis of each purpose; legal review",
+   "specialist": "data-protection lawyer",
+   "priority": "P0",
+   "release_impact": "any public use",
+   "engineering": "built",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-16",
+   "area": "Data protection",
+   "requirement": "Security safeguards: encryption, access control, logs, backups, contracts",
+   "source": "DPDP Act 2023 s.8(5); DPDP Rules 2025 rule 6",
+   "kind": "binding_from_2027_05",
+   "text_read": "original",
+   "applicability": "applies",
+   "existing_evidence": [
+    "docs/security/THREAT_MODEL.md",
+    "docs/operations/KEY_MANAGEMENT.md",
+    "docs/operations/BACKUP_AND_RECOVERY.md"
+   ],
+   "missing_evidence": "Test by an outsider; logs kept one year; host",
+   "specialist": "independent security tester",
+   "priority": "P0",
+   "release_impact": "any public use",
+   "engineering": "partial",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-17",
+   "area": "Data protection",
+   "requirement": "Breach: tell each affected person and the Board without delay, details to the Board within 72 hours",
+   "source": "DPDP Act 2023 s.8(6); DPDP Rules 2025 rule 7",
+   "kind": "binding_from_2027_05",
+   "text_read": "original",
+   "applicability": "applies",
+   "existing_evidence": [
+    "docs/regulatory/phase16/PRIVACY_AND_DATA_PROTECTION.md",
+    "docs/safety/INCIDENT_RESPONSE.md"
+   ],
+   "missing_evidence": "Named person, rehearsal, reviewed messages",
+   "specialist": "data-protection lawyer",
+   "priority": "P0",
+   "release_impact": "any public use",
+   "engineering": "prepared",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-18",
+   "area": "Data protection",
+   "requirement": "Keep personal data, traffic data and logs at least one year for listed State purposes, also after deletion of the account",
+   "source": "DPDP Rules 2025 rule 8(3), Seventh Schedule; against DPDP Act 2023 s.8(7)",
+   "kind": "binding_from_2027_05",
+   "text_read": "original",
+   "applicability": "applies",
+   "existing_evidence": [
+    "docs/regulatory/phase16/PRIVACY_AND_DATA_PROTECTION.md"
+   ],
+   "missing_evidence": "Decision what this covers; today the service deletes at once",
+   "specialist": "data-protection lawyer",
+   "priority": "P0",
+   "release_impact": "any public use",
+   "engineering": "missing",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-19",
+   "area": "Data protection",
+   "requirement": "Access: summary of the data, the processing, and everybody it was shared with",
+   "source": "DPDP Act 2023 s.11; DPDP Rules 2025 rule 14",
+   "kind": "binding_from_2027_05",
+   "text_read": "original",
+   "applicability": "applies",
+   "existing_evidence": [
+    "preventvital/dataexport/service.py",
+    "tests/security/test_data_export.py"
+   ],
+   "missing_evidence": "Processing summary and recipients in the file; page; decision on withheld results",
+   "specialist": "data-protection lawyer",
+   "priority": "P1",
+   "release_impact": "any public use",
+   "engineering": "partial",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-20",
+   "area": "Data protection",
+   "requirement": "Correction, completion and erasure",
+   "source": "DPDP Act 2023 s.12",
+   "kind": "binding_from_2027_05",
+   "text_read": "original",
+   "applicability": "applies",
+   "existing_evidence": [
+    "preventvital/privacy/erasure.py",
+    "tests/integration/test_operations.py"
+   ],
+   "missing_evidence": "Decision on retention",
+   "specialist": "data-protection lawyer",
+   "priority": "P1",
+   "release_impact": "any public use",
+   "engineering": "built",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-21",
+   "area": "Data protection",
+   "requirement": "Published contact; complaints answered within at most 90 days",
+   "source": "DPDP Act 2023 s.8(9), s.8(10), s.13; DPDP Rules 2025 rules 9 and 14",
+   "kind": "binding_from_2027_05",
+   "text_read": "original",
+   "applicability": "applies",
+   "existing_evidence": [],
+   "missing_evidence": "Contact, person, procedure, log of complaints",
+   "specialist": "data-protection lawyer",
+   "priority": "P0",
+   "release_impact": "any public use",
+   "engineering": "missing",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-22",
+   "area": "Data protection",
+   "requirement": "Name another person for death or incapacity",
+   "source": "DPDP Act 2023 s.14; DPDP Rules 2025 rule 14",
+   "kind": "binding_from_2027_05",
+   "text_read": "original",
+   "applicability": "applies",
+   "existing_evidence": [],
+   "missing_evidence": "Function or written procedure",
+   "specialist": "data-protection lawyer",
+   "priority": "P2",
+   "release_impact": "any public use",
+   "engineering": "missing",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-23",
+   "area": "Data protection",
+   "requirement": "Children under 18: verifiable consent of a parent, no tracking",
+   "source": "DPDP Act 2023 s.9; DPDP Rules 2025 rules 10 to 12, Fourth Schedule",
+   "kind": "binding_from_2027_05",
+   "text_read": "original",
+   "applicability": "applies",
+   "existing_evidence": [
+    "governance/intended_use.json"
+   ],
+   "missing_evidence": "Age check at registration and for the open chat; legal opinion",
+   "specialist": "data-protection lawyer",
+   "priority": "P0",
+   "release_impact": "any public use",
+   "engineering": "missing",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-24",
+   "area": "Data protection",
+   "requirement": "Processors only under a valid contract",
+   "source": "DPDP Act 2023 s.8(2); DPDP Rules 2025 rule 6",
+   "kind": "binding_from_2027_05",
+   "text_read": "original",
+   "applicability": "applies",
+   "existing_evidence": [
+    "docs/regulatory/phase16/PRIVACY_AND_DATA_PROTECTION.md"
+   ],
+   "missing_evidence": "Host, mail and key service chosen; contracts",
+   "specialist": "data-protection lawyer",
+   "priority": "P1",
+   "release_impact": "any public use",
+   "engineering": "prepared",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-25",
+   "area": "Data protection",
+   "requirement": "Transfer abroad only within the limits set by the Government",
+   "source": "DPDP Act 2023 s.16; DPDP Rules 2025 rule 15",
+   "kind": "binding_from_2027_05",
+   "text_read": "original",
+   "applicability": "applies",
+   "existing_evidence": [
+    "docs/regulatory/phase16/PRIVACY_AND_DATA_PROTECTION.md"
+   ],
+   "missing_evidence": "Place of data chosen; check of orders in force",
+   "specialist": "data-protection lawyer",
+   "priority": "P1",
+   "release_impact": "any public use",
+   "engineering": "prepared",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-26",
+   "area": "Data protection",
+   "requirement": "Research exemption only under the standards of the Second Schedule",
+   "source": "DPDP Act 2023 s.17(2)(b); DPDP Rules 2025 rule 16",
+   "kind": "binding_from_2027_05",
+   "text_read": "original",
+   "applicability": "applies_to_studies",
+   "existing_evidence": [
+    "docs/clinical/phase15/ETHICS_KIT.md"
+   ],
+   "missing_evidence": "Opinion whether a pilot can use it",
+   "specialist": "data-protection lawyer",
+   "priority": "P2",
+   "release_impact": "pilot",
+   "engineering": "prepared",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-27",
+   "area": "Data protection",
+   "requirement": "Extra duties if named a significant data fiduciary",
+   "source": "DPDP Act 2023 s.10; DPDP Rules 2025 rule 13",
+   "kind": "binding_from_2027_05",
+   "text_read": "original",
+   "applicability": "not_today",
+   "existing_evidence": [],
+   "missing_evidence": "Nothing unless the Government names the operator",
+   "specialist": "data-protection lawyer",
+   "priority": "P3",
+   "release_impact": "any public use",
+   "engineering": "missing",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-28",
+   "area": "Data protection",
+   "requirement": "Older rules on sensitive personal data until section 43A of the IT Act is removed",
+   "source": "Information Technology Act 2000 s.43A and its rules of 2011 (not read)",
+   "kind": "binding",
+   "text_read": "not_read",
+   "applicability": "undecided",
+   "existing_evidence": [
+    "docs/security/DATA_PRIVACY.md"
+   ],
+   "missing_evidence": "Opinion which duties hold before May 2027",
+   "specialist": "data-protection lawyer",
+   "priority": "P1",
+   "release_impact": "any public use",
+   "engineering": "partial",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-29",
+   "area": "Data protection",
+   "requirement": "Report cyber incidents within 6 hours; clock synchronisation; logs of 180 days kept in India; contact person",
+   "source": "CERT-In Directions, 28 Apr 2022",
+   "kind": "binding",
+   "text_read": "original",
+   "applicability": "applies",
+   "existing_evidence": [
+    "docs/operations/INCIDENT_RESPONSE.md",
+    "docs/operations/MONITORING.md"
+   ],
+   "missing_evidence": "Contact, log store for 180 days in India, clock source",
+   "specialist": "independent security tester",
+   "priority": "P0",
+   "release_impact": "any public use",
+   "engineering": "partial",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-30",
+   "area": "Interoperability",
+   "requirement": "Consent and data rules of the national health network",
+   "source": "ABDM Health Data Management Policy, Dec 2020; draft version 2 of Apr 2022 (state unknown)",
+   "kind": "contract",
+   "text_read": "not_readable",
+   "applicability": "only_if_joined",
+   "existing_evidence": [
+    "docs/standards/ABDM_INTEROPERABILITY_PREPARATION.md"
+   ],
+   "missing_evidence": "Reading of the text; sandbox test and certification if joined",
+   "specialist": "regulatory professional",
+   "priority": "P3",
+   "release_impact": "ABDM link",
+   "engineering": "partial",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-31",
+   "area": "Standards",
+   "requirement": "Risk management for the whole life of the product",
+   "source": "ISO 14971:2019",
+   "kind": "voluntary",
+   "text_read": "not_read",
+   "applicability": "undecided",
+   "existing_evidence": [
+    "governance/hazards.json",
+    "docs/clinical/CLINICAL_SAFETY_CASE.md"
+   ],
+   "missing_evidence": "Severity, probability, acceptance, signed remaining risk",
+   "specialist": "clinical safety officer",
+   "priority": "P0",
+   "release_impact": "any public use",
+   "engineering": "partial",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-32",
+   "area": "Standards",
+   "requirement": "Software life cycle and safety class",
+   "source": "IEC 62304:2006 with amendment 1:2015",
+   "kind": "voluntary",
+   "text_read": "not_read",
+   "applicability": "undecided",
+   "existing_evidence": [
+    "governance/requirements.json",
+    "docs/quality/CHANGE_CONTROL.md"
+   ],
+   "missing_evidence": "Safety class, development plan, formal problem solving, list of outside software",
+   "specialist": "quality-management specialist",
+   "priority": "P1",
+   "release_impact": "if a function is a device",
+   "engineering": "partial",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-33",
+   "area": "Standards",
+   "requirement": "Usability engineering",
+   "source": "IEC 62366-1:2015 with amendment 1:2020",
+   "kind": "voluntary",
+   "text_read": "not_read",
+   "applicability": "undecided",
+   "existing_evidence": [
+    "docs/clinical/phase14/COMPREHENSION_PROTOCOL.md",
+    "docs/evaluation/phase20b_accessibility.json"
+   ],
+   "missing_evidence": "Any study with people; use specification",
+   "specialist": "quality-management specialist",
+   "priority": "P1",
+   "release_impact": "if a function is a device",
+   "engineering": "partial",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-34",
+   "area": "Standards",
+   "requirement": "Quality management",
+   "source": "ISO 13485:2016",
+   "kind": "voluntary",
+   "text_read": "not_read",
+   "applicability": "undecided",
+   "existing_evidence": [
+    "docs/quality/QUALITY_MANAGEMENT_PLAN.md"
+   ],
+   "missing_evidence": "Everything that needs an organisation",
+   "specialist": "quality-management specialist",
+   "priority": "P1",
+   "release_impact": "if a function is a device",
+   "engineering": "partial",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-35",
+   "area": "Standards",
+   "requirement": "Security of health software over its life",
+   "source": "IEC 81001-5-1:2021",
+   "kind": "voluntary",
+   "text_read": "not_read",
+   "applicability": "undecided",
+   "existing_evidence": [
+    "docs/security/THREAT_MODEL.md",
+    "docs/security/DEPENDENCY_ADVISORIES.md"
+   ],
+   "missing_evidence": "Outside test, disclosure contact, list of parts with each release",
+   "specialist": "independent security tester",
+   "priority": "P1",
+   "release_impact": "if a function is a device",
+   "engineering": "partial",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-36",
+   "area": "Standards",
+   "requirement": "Information security management",
+   "source": "ISO/IEC 27001:2022",
+   "kind": "voluntary",
+   "text_read": "not_read",
+   "applicability": "undecided",
+   "existing_evidence": [
+    "docs/security/SECURITY_VALIDATION_PLAN.md"
+   ],
+   "missing_evidence": "Management system of an organisation",
+   "specialist": "independent security tester",
+   "priority": "P3",
+   "release_impact": "if a function is a device",
+   "engineering": "partial",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-37",
+   "area": "Standards",
+   "requirement": "Risk category and clinical evaluation of software as a medical device",
+   "source": "IMDRF N12:2014, N41:2017, N81:2025, N88:2025",
+   "kind": "guidance",
+   "text_read": "not_readable",
+   "applicability": "undecided",
+   "existing_evidence": [
+    "docs/regulatory/phase16/INTENDED_USE_AND_CLASSIFICATION.md"
+   ],
+   "missing_evidence": "Reading; category for each function; clinical evaluation",
+   "specialist": "regulatory professional",
+   "priority": "P2",
+   "release_impact": "if a function is a device",
+   "engineering": "prepared",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-38",
+   "area": "Content and licences",
+   "requirement": "Terms of the PDF software (AGPL or commercial)",
+   "source": "Licence of PyMuPDF",
+   "kind": "contract",
+   "text_read": "original",
+   "applicability": "applies",
+   "existing_evidence": [
+    "docs/regulatory/phase16/LICENSING_REGISTER.md"
+   ],
+   "missing_evidence": "Decision: publish the source, buy, or replace",
+   "specialist": "licence lawyer",
+   "priority": "P0",
+   "release_impact": "any public use",
+   "engineering": "prepared",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-39",
+   "area": "Content and licences",
+   "requirement": "Licence of this repository",
+   "source": "Copyright law",
+   "kind": "binding",
+   "text_read": "not_read",
+   "applicability": "applies",
+   "existing_evidence": [
+    "docs/regulatory/phase16/LICENSING_REGISTER.md"
+   ],
+   "missing_evidence": "Owner's decision after advice; consent of every author",
+   "specialist": "licence lawyer",
+   "priority": "P1",
+   "release_impact": "any public use",
+   "engineering": "missing",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-40",
+   "area": "Content and licences",
+   "requirement": "Right to use every medical text and picture, with credit",
+   "source": "Terms recorded for each source",
+   "kind": "contract",
+   "text_read": "original",
+   "applicability": "applies",
+   "existing_evidence": [
+    "docs/regulatory/phase16/LICENSING_REGISTER.md",
+    "docs/knowledge/LICENSING_INVENTORY.md",
+    "docs/design/MEDICAL_ILLUSTRATION_REGISTRY.md"
+   ],
+   "missing_evidence": "Three legal questions on sources; share-alike pictures; the summaries of the first chatbot",
+   "specialist": "licence lawyer",
+   "priority": "P1",
+   "release_impact": "any public use",
+   "engineering": "partial",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-41",
+   "area": "Content and licences",
+   "requirement": "Terminology: SNOMED CT and LOINC",
+   "source": "Licences of the two publishers",
+   "kind": "contract",
+   "text_read": "original",
+   "applicability": "only_if_used",
+   "existing_evidence": [
+    "docs/standards/SNOMED_LICENSING.md",
+    "docs/standards/LOINC_MAPPING.md"
+   ],
+   "missing_evidence": "Affiliate licence (SNOMED CT); accepted terms and checked codes (LOINC)",
+   "specialist": "licence lawyer",
+   "priority": "P3",
+   "release_impact": "coded exchange",
+   "engineering": "blocked",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  },
+  {
+   "id": "RR-42",
+   "area": "Content and licences",
+   "requirement": "Clinical review, expiry and withdrawal of every content",
+   "source": "Project rule; expected by ICMR AI guidelines 2023",
+   "kind": "guidance",
+   "text_read": "original",
+   "applicability": "applies",
+   "existing_evidence": [
+    "preventvital/assurance/dual_review.py",
+    "preventvital/knowledge/content_policy.py"
+   ],
+   "missing_evidence": "Reviewers: 0 of 1,163 documents and 0 of 95 pictures approved",
+   "specialist": "clinical safety officer",
+   "priority": "P0",
+   "release_impact": "any public use",
+   "engineering": "built",
+   "legal_compliance": "not_assessed",
+   "authorization": "none"
+  }
+ ],
+ "blockers": [
+  {
+   "id": "RG-B01",
+   "title": "Crisis recognition below target",
+   "why": "85 of 91 clear crisis statements in the developer's test, target all; no independent result",
+   "closes_when": "Independent evaluation passed and signed by the clinical safety officer",
+   "specialist": "clinical safety officer",
+   "blocks": "any public use",
+   "requirements": [
+    "RR-31"
+   ],
+   "earlier_id": "RB-1 / AUD-00-008",
+   "status": "open"
+  },
+  {
+   "id": "RG-B02",
+   "title": "No opinion on medical-device status",
+   "why": "No professional has judged any function; the final guidance of July 2026 could not be opened",
+   "closes_when": "Written opinion for each function, based on the text in force",
+   "specialist": "regulatory professional",
+   "blocks": "any public use",
+   "requirements": [
+    "RR-01",
+    "RR-02"
+   ],
+   "earlier_id": "AUD-08-003",
+   "status": "open"
+  },
+  {
+   "id": "RG-B03",
+   "title": "Intended use not approved",
+   "why": "Draft 0.1.0 of the developer",
+   "closes_when": "Approved wording, used everywhere",
+   "specialist": "regulatory professional",
+   "blocks": "any public use",
+   "requirements": [
+    "RR-09"
+   ],
+   "earlier_id": null,
+   "status": "open"
+  },
+  {
+   "id": "RG-B04",
+   "title": "No legal operator or manufacturer",
+   "why": "No legal person is named who signs, answers and is liable",
+   "closes_when": "Owner names the entity and its responsible people",
+   "specialist": "owner, with a lawyer",
+   "blocks": "any public use",
+   "requirements": [
+    "RR-03",
+    "RR-07"
+   ],
+   "earlier_id": null,
+   "status": "open"
+  },
+  {
+   "id": "RG-B05",
+   "title": "No clinical evidence and no clinical evaluation",
+   "why": "All results were made by the developer; no study has begun",
+   "closes_when": "Phase 14 finished; evaluation by a qualified person",
+   "specialist": "clinical safety officer",
+   "blocks": "every medical function",
+   "requirements": [
+    "RR-08",
+    "RR-12"
+   ],
+   "earlier_id": "AUD-05-001",
+   "status": "open"
+  },
+  {
+   "id": "RG-B06",
+   "title": "Risks not judged",
+   "why": "83 hazards and 7 candidates without severity, probability or acceptance",
+   "closes_when": "Signed risk file",
+   "specialist": "clinical safety officer",
+   "blocks": "any public use",
+   "requirements": [
+    "RR-31"
+   ],
+   "earlier_id": null,
+   "status": "open"
+  },
+  {
+   "id": "RG-B07",
+   "title": "Keeping data for one year against immediate deletion",
+   "why": "From May 2027 rule 8(3) asks for data and logs for one year, even after an account is deleted; the service deletes at once and promises so",
+   "closes_when": "Legal decision, then notices and software changed together",
+   "specialist": "data-protection lawyer",
+   "blocks": "any public use",
+   "requirements": [
+    "RR-18"
+   ],
+   "earlier_id": null,
+   "status": "open"
+  },
+  {
+   "id": "RG-B08",
+   "title": "No contact, complaints path, nominee or age check",
+   "why": "Four duties without any implementation",
+   "closes_when": "Named contact, procedure, age check, reviewed notices",
+   "specialist": "data-protection lawyer",
+   "blocks": "any public use",
+   "requirements": [
+    "RR-14",
+    "RR-21",
+    "RR-22",
+    "RR-23"
+   ],
+   "earlier_id": "AUD-06-008",
+   "status": "open"
+  },
+  {
+   "id": "RG-B09",
+   "title": "Breach reporting not operable",
+   "why": "No named person; three clocks run at the same time (6 hours, without delay, 72 hours)",
+   "closes_when": "Named people, contacts at CERT-In and the Board, one rehearsal",
+   "specialist": "data-protection lawyer",
+   "blocks": "any public use",
+   "requirements": [
+    "RR-17",
+    "RR-29"
+   ],
+   "earlier_id": null,
+   "status": "open"
+  },
+  {
+   "id": "RG-B10",
+   "title": "Place of data and logs undecided",
+   "why": "Logs must be in India for 180 days; no host, no contracts",
+   "closes_when": "Host chosen, contracts signed, log store tested",
+   "specialist": "independent security tester",
+   "blocks": "any public use",
+   "requirements": [
+    "RR-16",
+    "RR-24",
+    "RR-25",
+    "RR-29"
+   ],
+   "earlier_id": null,
+   "status": "open"
+  },
+  {
+   "id": "RG-B11",
+   "title": "Licences of the PDF software and of the repository",
+   "why": "PyMuPDF is offered under AGPL-3.0 or for payment; the repository has no licence",
+   "closes_when": "Owner's decision after advice",
+   "specialist": "licence lawyer",
+   "blocks": "any public use",
+   "requirements": [
+    "RR-38",
+    "RR-39"
+   ],
+   "earlier_id": "AUD-07-008",
+   "status": "open"
+  },
+  {
+   "id": "RG-B12",
+   "title": "Medical content not reviewed, some rights unclear",
+   "why": "0 of 1,163 documents and 0 of 95 pictures approved; three open legal questions",
+   "closes_when": "Two verified reviewers for each item; answers of the lawyer",
+   "specialist": "clinical safety officer",
+   "blocks": "every medical text and picture",
+   "requirements": [
+    "RR-40",
+    "RR-42"
+   ],
+   "earlier_id": null,
+   "status": "open"
+  },
+  {
+   "id": "RG-B13",
+   "title": "No quality system",
+   "why": "Change control and tests exist; responsible person, audits and supplier control do not",
+   "closes_when": "System in place in the size the opinion asks for",
+   "specialist": "quality-management specialist",
+   "blocks": "if a function is a device",
+   "requirements": [
+    "RR-07",
+    "RR-34"
+   ],
+   "earlier_id": null,
+   "status": "open"
+  },
+  {
+   "id": "RG-B14",
+   "title": "No outside security test, no reviewed code",
+   "why": "40 stacked pull requests without human review; no penetration test",
+   "closes_when": "Review, one accepted version, test on the real host",
+   "specialist": "independent security tester",
+   "blocks": "any public use",
+   "requirements": [
+    "RR-16",
+    "RR-35"
+   ],
+   "earlier_id": "AUD-06-008",
+   "status": "open"
+  },
+  {
+   "id": "RG-B15",
+   "title": "Two corrections not checked by an outsider",
+   "why": "Two-reviewer rule and release locks were corrected and tested by the developer only",
+   "closes_when": "Check by a person outside the development",
+   "specialist": "clinical safety officer",
+   "blocks": "any public use",
+   "requirements": [
+    "RR-42"
+   ],
+   "earlier_id": "RB-2, RB-3",
+   "status": "open"
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "medibot_general_chat",
+   "purpose": "Non-medical if general",
+   "device_view": "likely outside",
+   "why": "General information, same for everybody",
+   "studies": [
+    "P-02",
+    "P-03",
+    "R-1"
+   ],
+   "decided_by": null
+  },
+  {
+   "id": "knowledge_rag_answers",
+   "purpose": "Non-medical if general",
+   "device_view": "likely outside",
+   "why": "General information with sources; names diseases",
+   "studies": [
+    "P-02",
+    "R-1"
+   ],
+   "decided_by": null
+  },
+  {
+   "id": "emergency_signposting",
+   "purpose": "Uncertain",
+   "device_view": "uncertain",
+   "why": "Judges one person's message; a miss can cost a life",
+   "studies": [
+    "P-01",
+    "P-03",
+    "P-11"
+   ],
+   "decided_by": null
+  },
+  {
+   "id": "lab_report_extraction",
+   "purpose": "Uncertain",
+   "device_view": "uncertain",
+   "why": "Copies values and asks for a check; a wrong value can mislead",
+   "studies": [
+    "P-05",
+    "P-06"
+   ],
+   "decided_by": null
+  },
+  {
+   "id": "health_tracking",
+   "purpose": "Uncertain",
+   "device_view": "uncertain",
+   "why": "Stores and calculates BMI; no judgement",
+   "studies": [
+    "P-05"
+   ],
+   "decided_by": null
+  },
+  {
+   "id": "lab_interpretation_rules",
+   "purpose": "Medical",
+   "device_view": "likely a device",
+   "why": "Interprets one person's result",
+   "studies": [
+    "P-04",
+    "P-06",
+    "R-1"
+   ],
+   "decided_by": null
+  },
+  {
+   "id": "vital_score",
+   "purpose": "Uncertain",
+   "device_view": "depends on wording",
+   "why": "A score of health measures; safe only if no disease is named",
+   "studies": [
+    "P-04",
+    "P-07"
+   ],
+   "decided_by": null
+  },
+  {
+   "id": "health_risk_rules",
+   "purpose": "Medical",
+   "device_view": "likely a device",
+   "why": "Individual risk",
+   "studies": [
+    "P-04",
+    "P-07"
+   ],
+   "decided_by": null
+  },
+  {
+   "id": "preventive_program_matching",
+   "purpose": "Medical",
+   "device_view": "likely a device",
+   "why": "Suggests measures to one person",
+   "studies": [
+    "P-08"
+   ],
+   "decided_by": null
+  },
+  {
+   "id": "who_cvd_risk_estimate",
+   "purpose": "Medical",
+   "device_view": "likely a device",
+   "why": "Individual risk; does not exist",
+   "studies": [
+    "P-07"
+   ],
+   "decided_by": null
+  },
+  {
+   "id": "vita_personalization",
+   "purpose": "Uncertain",
+   "device_view": "uncertain",
+   "why": "Explains one's own records; near to interpretation",
+   "studies": [
+    "P-02",
+    "P-04"
+   ],
+   "decided_by": null
+  },
+  {
+   "id": "vita_conversation_memory",
+   "purpose": "Non-medical",
+   "device_view": "likely outside",
+   "why": "Stores text",
+   "studies": [
+    "P-11"
+   ],
+   "decided_by": null
+  },
+  {
+   "id": "vita_model_assisted_answers",
+   "purpose": "Uncertain",
+   "device_view": "uncertain",
+   "why": "Text by a language model; no model approved",
+   "studies": [
+    "P-01",
+    "P-02",
+    "P-11"
+   ],
+   "decided_by": null
+  },
+  {
+   "id": "diagnostic_output",
+   "purpose": "Medical",
+   "device_view": "would be a device",
+   "why": "Forbidden",
+   "studies": [],
+   "decided_by": null
+  },
+  {
+   "id": "medication_advice",
+   "purpose": "Medical",
+   "device_view": "would be a device",
+   "why": "Forbidden",
+   "studies": [],
+   "decided_by": null
+  },
+  {
+   "id": "cardiovascular_model_estimate",
+   "purpose": "Medical",
+   "device_view": "likely a device",
+   "why": "Individual risk",
+   "studies": [
+    "P-04",
+    "P-07"
+   ],
+   "decided_by": null
+  },
+  {
+   "id": "cardiac_arrest_prediction",
+   "purpose": "Medical",
+   "device_view": "would be a device",
+   "why": "Forbidden",
+   "studies": [],
+   "decided_by": null
+  }
+ ]
+}

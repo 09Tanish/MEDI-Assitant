@@ -6,6 +6,8 @@ Status key: **[VERIFIED]** checked here · **[PROPOSED]** · **[PENDING]** · **
 > texts (ISO, IEC) are copyrighted and were not obtained; the descriptions are high-level summaries of their
 > purpose only. Using a standard's structure is not conformity with it.
 
+> **Newer gap assessment:** [Phase 16](phase16/STANDARDS_GAP.md), 2026-12-25; sources read since then: [Indian rules](phase16/INDIAN_REQUIREMENTS.md).
+
 ## 1. Quality and lifecycle standards
 
 | Standard | Purpose | Applicability (preliminary) | What exists today [VERIFIED] | Gap |

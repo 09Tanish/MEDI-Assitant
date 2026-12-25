@@ -379,3 +379,8 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
      commit passed in the parallel run, and more than 260 page loads under load did not repeat it. **Cause unknown.** The check now records what the page showed.
 171. A request can use two database connections (the person's session and the request limiter or audit log). A development server without a limit on simultaneous
      requests can run out of its 15 connections and answers 503 after 30 seconds. The release server handles 4 requests at once and cannot reach this limit.
+172. A restored backup brings back single deleted reports and readings and withdrawn consents. Only deleted accounts and conversations are deleted again
+     (`preventvital/privacy/ledger.py`; found by reading the code in Phase 16, not corrected). Until then: check by hand after every restore.
+173. The regulatory papers of Phase 16 were written without the CDSCO guidance of July 2026, the changes of the device rules after 2017, the IMDRF papers, the ABDM policy and the
+     text of the ISO and IEC standards ([report](PHASE16_REGULATORY_READINESS.md), section 4).
+174. From about 13 May 2027 the data protection rules ask for data and logs to be kept for one year; the service deletes at once and gives no end for its list of actions. **Undecided [LEGAL].**

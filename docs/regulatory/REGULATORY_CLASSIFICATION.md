@@ -8,6 +8,9 @@ Status key: **[VERIFIED]** checked here · **[PROPOSED]** · **[PENDING]** · **
 > before any decision; the CDSCO website was not consulted from the development environment, so no section,
 > notification or date is quoted here **[LEGAL]**.
 
+> **Continued on 2026-12-25** in the [Phase 16 papers](phase16/INTENDED_USE_AND_CLASSIFICATION.md), which are newer. The column "Live?" below describes phase 9B; since the
+> [governance correction](../quality/CLINICAL_GOVERNANCE_CORRECTION.md) every medical function except the emergency help is locked in production.
+
 ## 1. Framework [PROPOSED summary, to be confirmed]
 
 In India, medical devices — including software intended for a medical purpose — are regulated under the Medical
