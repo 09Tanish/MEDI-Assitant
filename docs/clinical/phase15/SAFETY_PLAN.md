@@ -10,8 +10,8 @@ Joins [reporting and triage](../../safety/INCIDENT_RESPONSE.md) and the [technic
 | | Finding | Until it is closed |
 |---|---|---|
 | **RB-1** | Crisis recognition below target: 85 of 91 clear statements, 47 of 50 conversations, developer's messages ([figures](../../evaluation/EMERGENCY_FIGURES.md)) | **No S5.** No waiver, no lower limit, no "warning text instead" |
-| **RB-2** | One clinician can approve content alone | No content review counts for S4 or S5 |
-| **RB-3** | Reading of reports, health records and saved conversations are not locked by the release gates in production | No S5; no public server |
+| **RB-2** | One clinician could approve content alone. Corrected in code 2026-12-25, not independently checked | No content review counts for S4 or S5 |
+| **RB-3** | Reading of reports, health records and saved conversations were not locked by the release gates in production. Corrected in code 2026-12-25, not independently checked | No S5; no public server |
 
 Closing one needs evidence and the signature of the clinical safety officer, not of the developer.
 

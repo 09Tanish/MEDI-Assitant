@@ -20,7 +20,7 @@ or how quickly a breach must be reported in detail) were **not verified** and mu
 | Notice | Versioned notice per purpose | Draft wording; not translated; not reviewed |
 | Consent | Separate, never preselected, easy to withdraw; withdrawal stops use and removes derived records | Consent managers not supported |
 | Children | Personalised output excludes minors | **No age check and no verifiable parental consent** |
-| Access and correction | View, correct, PDF of a report | No full export of all data |
+| Access and correction | View, correct, PDF of a report | Full export exists in the API since 2026-12-25; no page; legal check open |
 | Erasure | Grace period, then erasure; survives a restore since Phase 24 | Retention periods are developer proposals |
 | Grievances and nomination | None | **Contact, process and nomination are missing** |
 | Security safeguards | Encryption, access control, logs, backups, monitoring counts | No independent test; database host encryption and log storage depend on the operator |

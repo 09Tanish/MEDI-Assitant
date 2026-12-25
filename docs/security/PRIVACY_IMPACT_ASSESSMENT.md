@@ -42,7 +42,9 @@ Likelihood and impact are left blank on purpose: estimating them is the data-pro
 ## 3. Data-principal rights [VERIFIED where implemented]
 
 Access, correction, consent withdrawal, erasure of reports/profile/account are implemented (`DATA_PRIVACY.md` §4).
-**Not implemented:** grievance redressal contact and process, nomination, data export **[PENDING]**.
+**Not implemented:** grievance redressal contact and process, nomination **[PENDING]**. Data export: in the API since 2026-12-25, legal check open.
+
+**Pilot records (off):** an invitation keeps a digest of the address and of the code; a participant is a study number, state and versions. Answers to screening questions are never stored.
 
 ## 4. Actions before production [PENDING]
 

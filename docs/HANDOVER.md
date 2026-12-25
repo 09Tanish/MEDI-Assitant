@@ -15,7 +15,8 @@ detail and stay the reference.
 
 **After the baseline:** the [VITA remediation](quality/VITA_REMEDIATION.md) (#36) corrects the assistant and protects the development server. The
 [Phase 14 papers](quality/PHASE14_CLINICAL_VALIDATION_READINESS.md) (#37) and
-[Phase 15 papers](quality/PHASE15_CLINICAL_PILOT_READINESS.md) (#38) prepare validation and a pilot; no study has begun. This page describes the
+[Phase 15 papers](quality/PHASE15_CLINICAL_PILOT_READINESS.md) (#38) prepare validation and a pilot; no study has begun.
+The [governance correction](quality/CLINICAL_GOVERNANCE_CORRECTION.md) (#39) makes the server ask for two reviewers and locks every function that is not released. This page describes the
 frozen baseline, whose commit does not move.
 
 ## 1. Objectives

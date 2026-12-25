@@ -40,10 +40,11 @@ def get_csrf():
 @bp.post("/auth/register")
 def register():
     """Asks for an account. The answer never says whether the address has one (accounts/service.py)."""
-    data = json_body({"email"}, {"email"})
+    data = json_body({"email", "invitation_code"}, {"email"})
     email = clean_email(data["email"])
     rate_limit("register_ip", client_ip())
     rate_limit("register_address", email)
+    accounts.check_registration(email, data.get("invitation_code"))
     audit.record("auth.register.request")
     current_app.extensions["preventvital"].tasks.submit(accounts.mail_registration, email)
     return jsonify({"message": GENERIC_REGISTER_MESSAGE}), 202

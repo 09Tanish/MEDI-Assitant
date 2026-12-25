@@ -4,6 +4,7 @@
 The entries come from the project's own records and from the demonstration. No patient, clinician or designer has been asked, so the
 order is a developer's opinion. On 2026-12-25 the owner accepted the present interface as the research prototype baseline and kept all
 entries here; none was implemented during the [Phase 14 preparation](PHASE14_CLINICAL_VALIDATION_READINESS.md). The owner can add proposals of their own as new rows.
+Ideas for a later version 2.0, grouped in twelve packages: [PreventVital 2.0 research backlog](../product/PREVENTVITAL_2_UI_UX_RESEARCH.md).
 
 | ID | Proposal | Why (source) | Needs first |
 |---|---|---|---|

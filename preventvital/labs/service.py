@@ -33,7 +33,7 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from ..consent import service as consent
-from ..core import audit
+from ..core import audit, release
 from ..core.db import get_db, utcnow
 from ..core.errors import ApiError
 from ..core.filestore import DatabaseFileStore, EncryptedFileStore, StorageUnavailable, open_store
@@ -444,6 +444,8 @@ def process_report(s: Session, report: LabReport, cfg: dict | None = None) -> La
     if report.status not in ("uploaded", "processing"):
         return report
     if missing_consents(s, report.user_id):   # consent may have been withdrawn while queued
+        return report
+    if release.capability_problem(s, cfg, release.LABS):      # RB-3: also for the command line and any other caller
         return report
     job = s.scalar(select(LabExtractionJob).where(LabExtractionJob.report_id == report.id,
                                                   LabExtractionJob.status.in_(("queued", "running")))

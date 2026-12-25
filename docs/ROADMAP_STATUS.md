@@ -57,7 +57,8 @@ order or wording.
 | Research demonstration `research-demo-1.0.0` (not a roadmap phase) | #35 | **Prepared, frozen** (2026-12-24). Invented data by one command, every section checked in the browser, handover and script: `docs/HANDOVER.md`. No clinical approval, no merge, no deployment. PO-06 and all unmet targets stay open |
 | VITA remediation and development-server protection (not a roadmap phase) | #36 (stacked on #35) | **Conditionally accepted for engineering progression** (owner, 2026-12-25; the present interface is the research prototype baseline; authorized in `governance/vita_remediation_authorization_2026-12-25.json`). Greetings, answers about the condition asked, one entry for each source, visual answers and context, development server only on this computer (IR-06). The frozen baseline stays at `b7dc8fb`. No emergency rule changed, no weakness or hazard closed, no approval | `docs/quality/VITA_REMEDIATION.md` |
 | Phase 14 preparation (R02) | #37 (stacked on #36) | **Prepared; conditionally accepted for engineering progression only; no study begun** (2026-12-25; `governance/phase15_preparation_authorization_2026-12-25.json`). Documents, reviewer forms and proposed limits; no change of the service. [Report](quality/PHASE14_CLINICAL_VALIDATION_READINESS.md) |
-| Phase 15 preparation (R03) | #38 (stacked on #37) | **Prepared, awaiting review; no pilot begun** (2026-12-25; `governance/phase15_preparation_authorization_2026-12-25.json`). Protocol, ethics, consent, safety and operations papers; 0 of 12 prerequisites met, three release blockers; no change of the service. [Report](quality/PHASE15_CLINICAL_PILOT_READINESS.md) |
+| Phase 15 preparation (R03) | #38 (stacked on #37) | **Prepared; conditionally accepted for engineering progression only; no pilot begun** (2026-12-25; `governance/governance_correction_authorization_2026-12-25.json`). Protocol, ethics, consent, safety and operations papers; 0 of 12 prerequisites met, three release blockers; no change of the service. [Report](quality/PHASE15_CLINICAL_PILOT_READINESS.md) |
+| Governance and release enforcement correction | #39 (stacked on #38) | **Delivered, awaiting review** (2026-12-25; `CHG-2026-046`). Two verified reviewers for every content, one lock before every API route, pilot controls that are off. RB-2 and RB-3 corrected in code, not independently checked; **RB-1 open**; no approval, no pilot. [Report](quality/CLINICAL_GOVERNANCE_CORRECTION.md) |
 
 Milestone counts (denominator of 28 preserved; each measure is separate):
 
@@ -65,8 +66,8 @@ Milestone counts (denominator of 28 preserved; each measure is separate):
 |---|---|
 | Engineering phases delivered | original **16 / 16**, expanded **24 / 24**, long-term **24 / 28** (engineering only; Phase 21 had been left out of this count since 2026-12-18, corrected here) |
 | Conditionally accepted for engineering progression | **8 / 28** (Phases 18 to 25, each with unresolved requirements; `governance/phase22_24_25_acceptance_2026-12-23.json`) |
-| Implementation freeze | **Frozen at `f43e736`** (PR #27). The only authorized changes above it are audit packages 1 to 7, the final corrections, the VITA remediation and the Phase 14 and 15 papers, on their own branches |
-| Reviewed and merged | **0 / 28** (38 pull requests open) |
+| Implementation freeze | **Frozen at `f43e736`** (PR #27). The only authorized changes above it are audit packages 1 to 7, the final corrections, the VITA remediation the Phase 14 and 15 papers and the governance correction, on their own branches |
+| Reviewed and merged | **0 / 28** (39 pull requests open) |
 | Baseline decision before Phase 20 | **Recorded 2026-12-18**: conditional engineering baseline `ac7b82e` for Phase 20 research engineering only (W11 pending owner confirmation; not R1 release acceptance) |
 | Clinical approvals | **0** |
 | Deployment | **Not deployed** |

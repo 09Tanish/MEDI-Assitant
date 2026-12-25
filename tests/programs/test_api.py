@@ -237,6 +237,8 @@ def test_synthetic_programs_refused_in_production(app, demo, monkeypatch):
     patient.get(RECS)
     assert _enroll(patient).status_code == 201
     set_production(app, monkeypatch)
+    from tests.assurance.helpers import pass_all_gates
+    pass_all_gates(app, "preventive_program_matching")      # SYNTHETIC: the outer lock is open, so the test meets the check inside
     assert patient.get(PROGRAMS).get_json()["status"] == "configuration_unavailable"
     body = patient.get(RECS).get_json()
     assert body["status"] == "configuration_unavailable"

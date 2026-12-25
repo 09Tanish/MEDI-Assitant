@@ -12,6 +12,7 @@ from sqlalchemy import select
 from preventvital.assurance import workflow
 from preventvital.models import User
 from tests.assurance.conftest import ADMIN
+from tests.assurance.helpers import credential_body, number_for
 from tests.interpretation.conftest import staff
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -25,9 +26,7 @@ def _uid(app, email):
 
 
 def _cred(adm, app, email, scope=("document",), **kw):
-    body = {"user_id": _uid(app, email), "qualification": "SYNTHETIC MBBS, MD",
-            "registration_body": "SYNTHETIC council",
-            "verification_ref": "synthetic-register/entry-1", "scope": list(scope), **kw}
+    body = credential_body(_uid(app, email), number_for(email), full_name=f"Synthetic {email}", scope=list(scope), **kw)
     return adm.post(f"{ADMIN}/reviewer-credentials", body)
 
 
@@ -53,9 +52,7 @@ def test_credentials_need_another_admin_and_a_clinician(app, new_api):
     adm = staff(app, new_api, "admin", "wf-adm@example.test")
     staff(app, new_api, "clinician", "wf-doc@example.test")
     staff(app, new_api, "admin", "wf-adm2@example.test")
-    r = adm.post(f"{ADMIN}/reviewer-credentials", {"user_id": _uid(app, "wf-adm@example.test"),
-                                                     "qualification": "x", "registration_body": "x",
-                                                     "verification_ref": "x"})
+    r = _cred(adm, app, "wf-adm@example.test")
     assert r.status_code == 403 and r.get_json()["code"] == "self_verification_forbidden"
     r = _cred(adm, app, "wf-adm2@example.test")
     assert r.status_code == 400 and r.get_json()["code"] == "not_a_clinician"
@@ -63,8 +60,10 @@ def test_credentials_need_another_admin_and_a_clinician(app, new_api):
     r = _cred(adm, app, "wf-doc@example.test")
     assert r.status_code == 201 and r.get_json()["credential"]["status"] == "verified"
     doc = staff(app, new_api, "clinician", "wf-doc-self@example.test")
-    assert doc.post(f"{ADMIN}/reviewer-credentials", {"user_id": "x", "qualification": "x", "registration_body": "x",
-                                                      "verification_ref": "x"}).status_code == 403
+    assert doc.post(f"{ADMIN}/reviewer-credentials", credential_body("x", 1)).status_code == 403
+    for missing in ("full_name", "registration_number", "expires_on", "scope"):       # an incomplete qualification is none
+        body = {k: v for k, v in credential_body(_uid(app, "wf-doc-self@example.test"), 2).items() if k != missing}
+        assert adm.post(f"{ADMIN}/reviewer-credentials", body).status_code == 400, missing
 
 
 def test_assignment_restricts_decisions_and_states_progress(app, new_api):
@@ -126,6 +125,8 @@ def test_rejection_and_revision_states(app, new_api):
     adm = staff(app, new_api, "admin", "wf4-adm@example.test")
     a = staff(app, new_api, "clinician", "wf4-a@example.test")
     b = staff(app, new_api, "clinician", "wf4-b@example.test")
+    for email in ("wf4-a@example.test", "wf4-b@example.test"):
+        assert _cred(adm, app, email).status_code == 201
     item = adm.post(f"{ADMIN}/review-items", {**ITEM, "ref": "synthetic/doc-5"}).get_json()["item"]
     _decide(a, item, "changes_requested")
     _decide(b, item, "changes_requested")

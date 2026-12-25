@@ -115,3 +115,14 @@ security-reviewer sign-off; no independent security review has been done.
 
 Changes to earlier rows: T6 now has seals; D2 now uses a queue and a separate process; the scheduled deletions of section 5 are
 applied by `maintenance`; dependency findings now fail CI unless reviewed.
+
+## 10. Approval and release (2026-12-25, `CHG-2026-046`)
+
+| Threat | Control | Left over |
+|---|---|---|
+| One person approves alone, twice or with two accounts | Two counted places, one registration for one account, checked at every use | Convincing false identities; the check against the register is human |
+| Administrator skips the review | No role, field or setting skips it; the administrator is no reviewer | Direct access to the database |
+| Content changes after approval | Digest compared at every use | – |
+| Closed function called directly | One lock before every API route, unlisted routes refused; checks in engine and worker behind it | Development servers are not locked |
+| Stop is lifted by the person who caused it | Another administrator is needed | Two administrators who agree; the server setting |
+| Everything is copied with a stolen session | The export asks for the password and is limited and logged | Password and session both stolen |

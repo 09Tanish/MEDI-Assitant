@@ -9,6 +9,9 @@ The workflow extends the Phase 9B assurance package (`preventvital/assurance/`):
 consensus, audit events and release gates. Phase 18B adds reviewer credentials, assignments, workflow states,
 retirement, package loading and staleness detection (`preventvital/assurance/workflow.py`, migration 0014).
 
+**Since 2026-12-25 (`CHG-2026-046`):** production accepts a content only with a finished review by two verified, independent people for exactly that content. A qualification needs
+full name, register number, subjects and an end date; every decision needs one. Rules: [governance correction](../quality/CLINICAL_GOVERNANCE_CORRECTION.md), section 2.
+
 ## States
 
 `pending → assigned → under_review → approved | revision_required | rejected`, and `retired` (superseded content).

@@ -48,7 +48,8 @@ class ScoreConfigError(ClinicalConfigError):
 # ------------------------------------------------------------------ governance
 # Shared with the Health Risk Engine: see clinical/governance.py. At most one scoring formula is active.
 REGISTRY = Registry(model=ScoringConfigRecord, key="formula_id", error=ScoreConfigError, noun="scoring configuration",
-                    parse=parse_config, validate=ScoringConfig.model_validate, single_active=True, capability="vital_score")
+                    parse=parse_config, validate=ScoringConfig.model_validate, single_active=True, capability="vital_score",
+                    kind="score_config", item_type="score")
 
 
 def create_draft(s: Session, cfg: dict, data: dict, *, actor_user_id: str | None) -> ScoringConfigRecord:

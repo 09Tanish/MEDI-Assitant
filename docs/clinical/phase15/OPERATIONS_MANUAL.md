@@ -22,10 +22,10 @@ Says only what a pilot needs **in addition** to the manuals that exist. **No pil
 | Own server and database, apart from demonstration and development; no synthetic persons beside real ones | None |
 | Production mode, all gates active, version fixed and named | Release image exists; no accepted version |
 | Place of the data and contract with the host decided by the privacy professional | Undecided; the template names no approved place |
-| Registration for invited persons only | **Missing (SG-6)** |
-| Age asked and checked by the coordinator | **Missing in the software (SG-7)** |
-| One switch that leaves only emergency help | **Missing (SG-8)** |
-| Reading of reports, health records and saved conversations obey the gates | **Missing (SG-5)** |
+| Registration for invited persons only | Built (SG-6), off; only invented people possible |
+| Age asked and checked by the coordinator | Built (SG-7), with the criteria of the protocol as a proposal |
+| One switch that leaves only emergency help | Built (SG-8); needs two administrators |
+| Reading of reports, health records and saved conversations obey the gates | Built (SG-5); independent check open |
 | Photos of reports refused | Exists, stays on |
 | Data keys outside the machine; encrypted database disk | Keys: tested with a local stand-in only (AUD-06-010) |
 | Twice the expected peak for 30 minutes on this host | Not measured (AUD-07-002). Expected peak of 180 people: at most 20 at the same time (assumption) |

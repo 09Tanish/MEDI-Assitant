@@ -8,6 +8,7 @@ from __future__ import annotations
 import pytest
 
 from preventvital.config import ConfigError, load_config
+from tests.assurance.helpers import pass_all_gates
 from tests.foundation.conftest import Api
 from tests.production import production_app, set_env
 
@@ -110,6 +111,10 @@ def test_unapproved_clinical_configurations_stay_unavailable_in_production(prod)
     c.register("prod.patient@example.test")
     for p in ("health_data_storage", "lab_report_processing", "health_tracking"):
         assert c.grant(p).status_code == 201
+    for path in (f"{SCORE}/readiness", RISKS, PROGRAMS):
+        assert c.get(path).get_json()["code"] == "capability_not_released"
+    for cap in ("vital_score", "health_risk_rules", "preventive_program_matching"):     # SYNTHETIC: and behind the outer lock
+        pass_all_gates(prod, cap)
     assert c.get(f"{SCORE}/readiness").get_json()["status"] == "scoring_configuration_unavailable"
     risk = c.get(RISKS).get_json()
     assert risk["status"] == "clinical_configuration_unavailable"
@@ -131,5 +136,7 @@ def test_photo_upload_is_refused_in_production(prod):
     c.grant("health_data_storage")
     c.grant("lab_report_processing")
     data, _ = lab_samples.sample("report_image_jpeg")
+    assert upload(c, data, "photo.jpg").get_json()["code"] == "capability_not_released"
+    pass_all_gates(prod, "lab_report_extraction")               # SYNTHETIC: and behind the outer lock
     r = upload(c, data, "photo.jpg")
     assert r.status_code == 415 and r.get_json()["code"] == "photo_not_supported"

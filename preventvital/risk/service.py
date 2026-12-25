@@ -55,7 +55,8 @@ class RiskConfigError(ClinicalConfigError):
 
 REGISTRY = Registry(model=RiskRuleRecord, key="rule_id", error=RiskConfigError, noun="risk rule",
                     parse=parse_config, validate=RiskRuleConfig.model_validate, single_active=False,
-                    extra_columns=lambda conf: {"category": conf.category}, capability="health_risk_rules")
+                    extra_columns=lambda conf: {"category": conf.category}, capability="health_risk_rules",
+                    kind="risk_rule", item_type="risk_model")
 
 
 def _invalidate_current(s: Session) -> None:

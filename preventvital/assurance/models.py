@@ -98,13 +98,24 @@ class ReviewItem(Base):
     status: Mapped[str] = mapped_column(String(16), nullable=False, default="open")
     created_by: Mapped[str | None] = mapped_column(String(32))
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+    # Set by the server when the item reviews one stored content (assurance/dual_review.py). NULL: approves nothing.
+    subject_kind: Mapped[str | None] = mapped_column(String(32))
+    subject_key: Mapped[str | None] = mapped_column(String(160))
+    subject_version: Mapped[int | None] = mapped_column(Integer)
+    subject_digest: Mapped[str | None] = mapped_column(String(64))
+    subject_authors: Mapped[list | None] = mapped_column(JSON)
+    revoked_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    revoked_by: Mapped[str | None] = mapped_column(String(32))
 
 
 class ReviewDecision(Base):
     __tablename__ = "review_decisions"
     __table_args__ = (
         CheckConstraint(_in("decision", REVIEW_DECISIONS), name="decision"),
+        CheckConstraint("kind IN ('review','adjudication')", name="kind"),
         UniqueConstraint("item_id", "reviewer_user_id", name="uq_review_decisions_item_id"),
+        UniqueConstraint("item_id", "slot", name="uq_review_decisions_item_slot"),
+        UniqueConstraint("item_id", "identity_key", name="uq_review_decisions_item_identity"),
     )
 
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
@@ -119,13 +130,19 @@ class ReviewDecision(Base):
     coi_details: Mapped[str | None] = mapped_column(Text)
     content_checksum: Mapped[str] = mapped_column(String(64), nullable=False)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+    # Who the reviewer was, from the verified qualification. `slot`: the place among the counted decisions; NULL: not counted.
+    kind: Mapped[str] = mapped_column(String(16), nullable=False, default="review")
+    slot: Mapped[int | None] = mapped_column(Integer)
+    credential_id: Mapped[str | None] = mapped_column(String(32))
+    identity_key: Mapped[str | None] = mapped_column(String(64))
 
 
 ENCRYPTED_COLUMNS = {IncidentReport: ("description", "triage")}
 
 
 # ------------------------------------------------------------------ Phase 18B: clinical evidence review workflow
-REVIEW_EVENTS = ("assigned", "unassigned", "retired", "closed", "reopened_as_new_version")
+REVIEW_EVENTS = ("assigned", "unassigned", "retired", "closed", "reopened_as_new_version", "submitted", "decided",
+                 "disputed", "superseded", "revoked")
 CREDENTIAL_STATUSES = ("verified", "revoked")
 
 
@@ -149,6 +166,10 @@ class ReviewerCredential(Base):
     verified_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
     expires_on: Mapped[str | None] = mapped_column(String(10))
     revoked_reason: Mapped[str | None] = mapped_column(String(300))
+    # The person, not the account. NULL on records from before: such a qualification has to be verified again.
+    full_name: Mapped[str | None] = mapped_column(String(200))
+    identity_key: Mapped[str | None] = mapped_column(String(64), index=True)    # digest of council and number
+    number_key: Mapped[str | None] = mapped_column(String(64))                  # digest of the number alone
 
 
 class ReviewAssignment(Base):
@@ -176,4 +197,17 @@ class ReviewItemEvent(Base):
     event: Mapped[str] = mapped_column(String(32), nullable=False)
     actor_user_id: Mapped[str] = mapped_column(String(32), nullable=False)
     detail: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+
+
+class ServiceControl(Base):
+    """Append-only history of the emergency stop. The newest row says whether the service is suspended."""
+
+    __tablename__ = "service_controls"
+    __table_args__ = (CheckConstraint("action IN ('suspended','resumed')", name="action"),)
+
+    seq: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    action: Mapped[str] = mapped_column(String(16), nullable=False)
+    reason: Mapped[str] = mapped_column(String(500), nullable=False)
+    actor_user_id: Mapped[str] = mapped_column(String(32), nullable=False)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)

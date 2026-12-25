@@ -76,7 +76,7 @@ the intended failure mode, but phone photos of reports are **not supported** tod
 
 ## 5. Release gate [VERIFIED]
 
-`lab_report_extraction` is a `release_checklist` capability (`governance/capabilities.json`). It is live because it
-only copies printed values for the user to confirm; it may not be described as clinically validated. Any parser
+`lab_report_extraction` is a `runtime_release_gate` capability since 2026-12-25 (`governance/capabilities.json`, `CHG-2026-046`; before: a
+checklist only). Production reads no report until its gates have passed. It may not be described as clinically validated. Any parser
 change is a tracked change (`tools/change_control.py`) and must re-run `tools/evaluate_lab_challenge.py` and
 `tests/labs` before merge.

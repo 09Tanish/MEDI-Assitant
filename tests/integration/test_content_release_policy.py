@@ -17,15 +17,15 @@ from chatbot.emergency_detector import RULES
 from chatbot.knowledge_retriever import DEFAULT_KB_PATH, load_knowledge_base
 from preventvital.knowledge import content_policy as policy
 from preventvital.assurance import registry
-from preventvital.assurance.models import ReleaseGateDecision
+from preventvital.assurance.models import ReleaseGateDecision, ReviewDecision, ReviewItem, ReviewItemEvent
 from preventvital.config import ConfigError, load_config
 from preventvital.core.db import utcnow
 from preventvital.knowledge.models import KnowledgeChunk, KnowledgeClaim, KnowledgeDocument
-from tests.assurance.helpers import pass_all_gates
+from tests.assurance.helpers import dual_approve, pass_all_gates, synthetic_reviewers
 from tests.foundation.conftest import Api
 from tests.production import ENV, production_app
 
-CHAT, ANSWERS = policy.CHAT, policy.ANSWERS
+CHAT, ANSWERS, MEMORY = policy.CHAT, policy.ANSWERS, "vita_conversation_memory"
 KB = load_knowledge_base()
 ASTHMA = "medibot-kb/condition/asthma"
 SECTIONS = {"faq": "faqs", "first-aid": "first_aid", "tips": "health_tips", "medications": "medications",
@@ -84,6 +84,8 @@ class World:
     def reset(self):
         with self.db() as s:
             s.execute(delete(ReleaseGateDecision))
+            for model in (ReviewItemEvent, ReviewDecision, ReviewItem):
+                s.execute(delete(model))
             s.execute(update(KnowledgeDocument).values(review_status="pending_review", reviewer_user_id=None,
                                                        reviewer_name=None, reviewed_at=None))
             s.execute(update(KnowledgeClaim).values(review_status="pending_review", reviewer_user_id=None,
@@ -93,17 +95,25 @@ class World:
         self.app.extensions["preventvital"].chat_limiter.reset()
 
     def approve(self, *keys, **changes):
-        """SYNTHETIC approval through the service that a clinician's review uses."""
+        """SYNTHETIC dual review, then the mark on the document through the service that a clinician uses."""
+        dual_approve(self.app, "document", *keys)
         from preventvital.core.db import transaction
         from preventvital.knowledge.service import get_service
         with self.app.app_context(), transaction() as s:
             for key in keys:
-                doc, _i, _e = get_service().review(s, key, "approved", reviewer_user_id="synthetic-reviewer",
+                doc, _i, _e = get_service().review(s, key, "approved", reviewer_user_id=self.publisher,
                                                    reviewer_name="Synthetic Reviewer (test record)")
                 for k, v in changes.items():
                     setattr(doc, k, v)
 
+    @property
+    def publisher(self):
+        return synthetic_reviewers(self.app)["reviewers"][2]
+
     def approve_all(self):
+        with self.db() as s:
+            keys = s.scalars(select(KnowledgeDocument.doc_key).where(KnowledgeDocument.status == "active")).all()
+        dual_approve(self.app, "document", *keys)
         with self.db() as s:
             self._approve_rows(s, KnowledgeDocument)
 
@@ -113,6 +123,9 @@ class World:
         s.commit()
 
     def approve_pathway(self):
+        with self.db() as s:
+            keys = s.scalars(select(KnowledgeClaim.claim_key)).all()
+        dual_approve(self.app, "claim", *keys)
         with self.db() as s:
             self._approve_rows(s, KnowledgeClaim)
 
@@ -457,6 +470,7 @@ def test_saved_medibot_replies_are_checked_again(world):
     world.approve(ASTHMA)
     world.open_gates(CHAT, ANSWERS)
     c = world.browser()
+    world.open_gates(MEMORY)                                       # SYNTHETIC: saving is released, so that there is something to check
     conv = world.chat("What is asthma?", c).get_json()["conversation"]["id"]
     for text in ("my father is choking", "hello"):
         c.client.post("/api/chat", json={"message": text, "conversation_id": conv})
@@ -474,7 +488,8 @@ def test_saved_medibot_replies_are_checked_again(world):
     device = next(x for x in c.client._cookies.values() if x.key == "medibot_device").value
     d = world.browser()
     d.client.set_cookie("medibot_device", device)
-    d.client.post("/api/settings", json={"persist": True})
+    world.decide(MEMORY, "authorization", "revoked")               # what was saved stays readable without release
+    assert d.client.post("/api/settings", json={"persist": True}).status_code == 200
     assert not leaked(d.get(pages[0])) and not leaked(d.get(pages[1]))
     world.open_gates(CHAT)                                        # renewed: the saved reply is shown again
     assert leaked(d.get(pages[0])) == {ASTHMA} and leaked(d.get(pages[1])) == {ASTHMA}
@@ -499,6 +514,7 @@ def test_replies_without_a_release_record_are_withheld(world):
 def test_saved_vita_answers_are_checked_again(world):
     world.approve(ASTHMA)
     world.open_gates(CHAT, ANSWERS)
+    world.open_gates(MEMORY)
     r = world.vita("What are the symptoms of asthma?").get_json()
     url = f"/api/v1/vita/conversations/{r['conversation']['id']}"
     emergency = world.vita("my father is choking").get_json()["conversation"]["id"]

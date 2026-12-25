@@ -53,7 +53,8 @@
    "text": "One signed-in clinician can approve a document alone; no check of a second reviewer, qualification or conflict of interest",
    "blocks": "Content review for S4 and S5",
    "can_be_waived": false,
-   "status": "open"
+   "status": "corrected_in_code_awaiting_independent_check",
+   "corrected_by": "CHG-2026-046"
   },
   {
    "id": "RB-3",
@@ -61,7 +62,8 @@
    "text": "Reading of reports, health records and saved conversations are not locked by the release gates in production",
    "blocks": "S5",
    "can_be_waived": false,
-   "status": "open"
+   "status": "corrected_in_code_awaiting_independent_check",
+   "corrected_by": "CHG-2026-046"
   }
  ],
  "software_gaps": [
@@ -70,56 +72,56 @@
    "gap": "No enforced link between two agreeing reviewers and the approval of a document",
    "needed_before": "content review",
    "known_limitation": 161,
-   "status": "open"
+   "status": "corrected_in_code_awaiting_independent_check"
   },
   {
    "id": "SG-2",
    "gap": "The approval of a document or gate does not ask for a verified, unexpired qualification in the subject",
    "needed_before": "content review",
    "known_limitation": 161,
-   "status": "open"
+   "status": "corrected_in_code_awaiting_independent_check"
   },
   {
    "id": "SG-3",
    "gap": "The approval of a document asks for no conflict-of-interest declaration",
    "needed_before": "content review",
    "known_limitation": 161,
-   "status": "open"
+   "status": "corrected_in_code_awaiting_independent_check"
   },
   {
    "id": "SG-4",
    "gap": "The person who settles a disagreement cannot be recorded",
    "needed_before": "content review",
    "known_limitation": 162,
-   "status": "open"
+   "status": "corrected_in_code_awaiting_independent_check"
   },
   {
    "id": "SG-5",
    "gap": "Reading of reports, health records and saved conversations work in production whatever the gates say",
    "needed_before": "S5",
    "known_limitation": 164,
-   "status": "open"
+   "status": "corrected_in_code_awaiting_independent_check"
   },
   {
    "id": "SG-6",
    "gap": "Registration cannot be limited to invited people",
    "needed_before": "S5",
    "known_limitation": 165,
-   "status": "open"
+   "status": "corrected_in_code_awaiting_independent_check"
   },
   {
    "id": "SG-7",
    "gap": "No age check at registration",
    "needed_before": "S5",
    "known_limitation": 165,
-   "status": "open"
+   "status": "corrected_in_code_awaiting_independent_check"
   },
   {
    "id": "SG-8",
    "gap": "No single switch that stops everything except emergency help",
    "needed_before": "S5",
    "known_limitation": 165,
-   "status": "open"
+   "status": "corrected_in_code_awaiting_independent_check"
   },
   {
    "id": "SG-9",
@@ -133,7 +135,7 @@
    "gap": "No export of all data of one person",
    "needed_before": "S5",
    "known_limitation": 165,
-   "status": "open"
+   "status": "corrected_in_code_awaiting_independent_check"
   },
   {
    "id": "SG-11",

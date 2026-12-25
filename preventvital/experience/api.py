@@ -15,6 +15,7 @@ from __future__ import annotations
 from flask import current_app, jsonify, make_response, request
 
 from ..api import bp, client_ip, rate_limit
+from ..assurance import access
 from ..core import audit
 from ..core.authz import get_owned_or_404, require_user, roles_required
 from ..core.db import get_session, transaction
@@ -98,7 +99,8 @@ def export_report(report_id: str):
                     k in o.user_values for k in ("value", "unit", "reference_range", "test_id", "printed_name")))}
                 for o in s.scalars(select(LabObservation).where(LabObservation.report_id == report_id,
                                                                 LabObservation.user_id == user.id))}
-    data = export.pdf(summary, provenance=prov)
+        interpreted = access.interpretation_allowed(s, _cfg())
+    data = export.pdf(summary, provenance=prov, interpreted=interpreted)
     audit.record("lab.report.export", actor_user_id=user.id, target_type="lab_report", target_id=report_id,
                  details={"count": summary["totals"]["observations"]})
     resp = make_response(data)

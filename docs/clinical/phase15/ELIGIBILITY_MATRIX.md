@@ -11,10 +11,10 @@ A test compares this page with `governance/phase15_pilot_plan.json`, `governance
 
 | Function | Capabilities in the register | Locked by the release gates in production | Gates open | Highest stage proposed | Eligible now |
 |---|---|:-:|:-:|:-:|:-:|
-| Medical records | `lab_report_extraction`, `health_tracking` | **No (RB-3)** | 0 of 5, 0 of 6 | S5 | No |
+| Medical records | `lab_report_extraction`, `health_tracking` | Yes (since `CHG-2026-046`) | 0 of 5, 0 of 6 | S5 | No |
 | Laboratory report interpretation | `lab_interpretation_rules` | Yes | 0 of 11 | S3 | No |
-| Medical trends | `health_tracking`, `lab_report_extraction` | **No (RB-3)** | 0 of 6, 0 of 5 | S5 | No |
-| VITA AI | `knowledge_rag_answers`, `vita_personalization`, `vita_conversation_memory`, `vita_model_assisted_answers` | Yes, except memory (**RB-3**) | 0 of 7, 0 of 8, 0 of 5, 0 of 11 | S5, approved general information only | No |
+| Medical trends | `health_tracking`, `lab_report_extraction` | Yes (since `CHG-2026-046`) | 0 of 6, 0 of 5 | S5 | No |
+| VITA AI | `knowledge_rag_answers`, `vita_personalization`, `vita_conversation_memory`, `vita_model_assisted_answers` | Yes (memory since `CHG-2026-046`) | 0 of 7, 0 of 8, 0 of 5, 0 of 11 | S5, approved general information only | No |
 | MediBot | `medibot_general_chat` | Yes | 0 of 4 | S5 | No |
 | Cardiovascular information | `cardiovascular_model_estimate`, `who_cvd_risk_estimate`, `health_risk_rules`, `vital_score` | Yes; WHO estimate not built | 0 of 11 each | S3 | No |
 | Preventive care | `preventive_program_matching` | Yes | 0 of 11 | S3 | No |
@@ -29,10 +29,10 @@ A test compares this page with `governance/phase15_pilot_plan.json`, `governance
 
 | Function | Studies before S5 | Also | Scope if eligible | Stays restricted |
 |---|---|---|---|---|
-| Medical records | P-06, P-05 | RB-3 closed; privacy opinion; tested deletion | PDF only; every value confirmed by the person against the paper | Photos |
+| Medical records | P-06, P-05 | Independent check of the lock (RB-3) and signature; privacy opinion; tested deletion | PDF only; every value confirmed by the person against the paper | Photos |
 | Laboratory interpretation | R-1, P-06, P-04 | Two clinicians for each rule; opinion on the class of device | S3: seen by clinicians only | High, low, normal or cause shown to patients. Only the printed range and the person's own value |
 | Trends | P-04, P-06 | Unit, method and laboratory must match; gaps visible | Line of own values, no judgement | "Better", "worse", forecasts |
-| VITA | R-1, P-02, P-04, P-11 | Reading level proven by readers; six guideline conflicts settled | Approved documents with sources, English | Personal answers, outside models, saved chats without RB-3 |
+| VITA | R-1, P-02, P-04, P-11 | Reading level proven by readers; six guideline conflicts settled | Approved documents with sources, English | Personal answers, outside models, saved chats until the check of RB-3 is signed |
 | MediBot | R-1, P-02, P-11 | 78 of 78 entries decided | Approved entries | Everything else gets "I do not know" |
 | Cardiovascular information | General texts: R-1, P-02. Figures: P-07 | Indian cohort for any figure | General texts through VITA; figures S3 only | Every score, percentage, age of the heart |
 | Preventive care | General texts: R-1. Programs: P-08 | Owner of each program | General texts; programs S3 only | Suggestions for one person |
@@ -96,4 +96,4 @@ From the [Phase 14 report](../../quality/PHASE14_CLINICAL_VALIDATION_READINESS.m
 | 9 | Pull requests reviewed by people, one accepted version, `main` protected | Integration plan | 0 merged | No |
 | 10 | People on duty, alarms that reach them, rehearsals | [Manual](OPERATIONS_MANUAL.md) | Nobody named | No |
 | 11 | Pilot protocol signed by the investigator | [Draft](PILOT_PROTOCOL.md) | No investigator | No |
-| 12 | A named person who can switch every function off | Safety plan | Nobody named; switch missing (SG-8) | No |
+| 12 | A named person who can switch every function off | Safety plan | Nobody named; the switch exists (SG-8) | No |

@@ -271,6 +271,66 @@ export interface Answers {
       type: string
     }
   }
+  "POST /api/v1/admin/assurance/content-reviews": {
+    item: {
+      approves_content: boolean
+      consensus: {
+        adjudicated: boolean
+        conflicted_decisions: number
+        counts: {
+          approve: number
+          changes_requested: number
+          reject: number
+        }
+        independent_decisions: number
+        note: string
+        percent_agreement: null
+        required_reviewers: number
+        state: string
+      }
+      content: {
+        guideline_version: null
+        language: string
+        license: string
+        organization: string
+        passages: Array<{
+          page: null
+          section: string
+          text: string
+        }>
+        publication_date: null
+        source_checksum: string
+        source_url: string
+        title: string
+      }
+      content_checksum: string
+      created_at: string
+      decisions: Array<unknown>
+      decisions_hidden: boolean
+      id: string
+      item_type: string
+      ref: string
+      required_reviewers: number
+      status: string
+      title: string
+      version: number
+    }
+  }
+  "GET /api/v1/admin/assurance/content-reviews": {
+    approved: boolean
+    digest: string
+    key: string
+    kind: string
+    problem: string
+    reviews: Array<{
+      id: string
+      same_content: boolean
+      status: string
+      subject_version: number
+      version: number
+    }>
+    version: number
+  }
   "GET /api/v1/admin/assurance/document-intelligence": {
     operational: {
       failures_by_code: Record<string, never>
@@ -824,7 +884,7 @@ export interface Answers {
   "GET /api/v1/admin/assurance/research-overview": {
     evidence: {
       files: Array<{
-        last_committed: null | string
+        last_committed: string
         path: string
         sha256: string
       }>
@@ -853,7 +913,9 @@ export interface Answers {
   }
   "GET /api/v1/admin/assurance/review-items": {
     items: Array<{
+      approves_content: boolean
       consensus: {
+        adjudicated: boolean
         conflicted_decisions: number
         counts: {
           approve: number
@@ -882,7 +944,9 @@ export interface Answers {
   }
   "POST /api/v1/admin/assurance/review-items": {
     item: {
+      approves_content: boolean
       consensus: {
+        adjudicated: boolean
         conflicted_decisions: number
         counts: {
           approve: number
@@ -902,6 +966,7 @@ export interface Answers {
       content_checksum: string
       created_at: string
       decisions: Array<unknown>
+      decisions_hidden: boolean
       id: string
       item_type: string
       ref: string
@@ -913,7 +978,9 @@ export interface Answers {
   }
   "GET /api/v1/admin/assurance/review-items/{item_id}": {
     item: {
+      approves_content: boolean
       consensus: {
+        adjudicated: boolean
         conflicted_decisions: number
         counts: {
           approve: number
@@ -922,7 +989,7 @@ export interface Answers {
         }
         independent_decisions: number
         note: string
-        percent_agreement: number
+        percent_agreement: null | number
         required_reviewers: number
         state: string
       }
@@ -937,9 +1004,11 @@ export interface Answers {
         coi_details: null | string
         comments: null | string
         decision: string
+        kind: string
         qualification: string
         reviewer_name: string
       }>
+      decisions_hidden: boolean
       id: string
       item_type: string
       ref: string
@@ -955,12 +1024,28 @@ export interface Answers {
   "POST /api/v1/admin/assurance/review-items/{item_id}/decisions": {
     decision: {
       coi_declared: boolean
+      counted: boolean
       decision: string
       id: string
+      kind: string
     }
+  }
+  "GET /api/v1/admin/assurance/review-items/{item_id}/history": {
+    events: Array<{
+      actor_user_id: string
+      at: string
+      detail: {
+        subject_digest: string
+        subject_version: number
+      }
+      event: string
+    }>
   }
   "POST /api/v1/admin/assurance/review-items/{item_id}/retire": {
     retired: boolean
+  }
+  "POST /api/v1/admin/assurance/review-items/{item_id}/revoke": {
+    revoked: boolean
   }
   "GET /api/v1/admin/assurance/review-queue": {
     by_state: {
@@ -3746,11 +3831,11 @@ export interface Answers {
             candidate: number
             confirmed: number
           }
-          pending_review?: {
+          pending_review: {
             candidate: number
             confirmed: number
           }
-          technical_failure?: {
+          technical_failure: {
             candidate: number
             confirmed: number
           }
@@ -4787,6 +4872,35 @@ export interface Answers {
     note: string
     source_id: string
   }
+  "GET /api/v1/admin/pilot": {
+    capabilities: Array<string>
+    invitations: {
+      open: number
+      revoked: number
+      used: number
+    }
+    mode: string
+    participants: {
+      enrolled: number
+      excluded: number
+      withdrawn: number
+    }
+    real_participants_possible: boolean
+  }
+  "POST /api/v1/admin/pilot/invitations": {
+    invitation: {
+      code: string
+      expires_at: string
+      id: string
+      study_number: string
+    }
+  }
+  "POST /api/v1/admin/pilot/invitations/{invitation_id}/revoke": {
+    revoked: boolean
+  }
+  "POST /api/v1/admin/pilot/participants/{study_number}/exclude": {
+    participation: string
+  }
   "GET /api/v1/admin/programs/{kind}": {
     configs?: Array<{
       approval_date: string
@@ -4998,37 +5112,12 @@ export interface Answers {
           version: null
         }>
         description?: string
-        duration?: null | {
-          source?: {
-            organization: string
-            publication_date: null
-            section: null
-            title: string
-            url: null
-            version: null
-          }
-          weeks?: number
-        }
+        duration?: null
         educational_goals?: Array<string>
         effective_date: string
         eligibility?: {
           criteria: {
-            all: Array<{
-              all: null
-              any: null
-              between: null
-              compare: null | {
-                obs: string
-                op: string
-                value: string
-              }
-              interpretation: null
-              repeated: null
-              risk_flag: null | {
-                ref: string
-              }
-              vital_score: null
-            }> | null
+            all: null
             any: Array<{
               all: null
               any: null
@@ -5044,7 +5133,7 @@ export interface Answers {
                 ref: string
               }
               vital_score: null
-            }> | null
+            }>
             between: null
             compare: null
             interpretation: null
@@ -5052,20 +5141,7 @@ export interface Answers {
             risk_flag: null
             vital_score: null
           }
-          exclusions: null | {
-            all?: null
-            any?: null
-            between?: null
-            compare?: {
-              obs: string
-              op: string
-              value: string
-            }
-            interpretation?: null
-            repeated?: null
-            risk_flag?: null
-            vital_score?: null
-          }
+          exclusions: null
           missing_data: {
             policy: string
           }
@@ -5990,6 +6066,26 @@ export interface Answers {
     }
     unlinked_report_files: number
     window_hours: number
+  }
+  "GET /api/v1/admin/service/suspension": {
+    by_server_setting: boolean
+    last: {
+      action: string
+      actor_user_id: string
+      at: string
+      reason: string
+    }
+    suspended: boolean
+  }
+  "POST /api/v1/admin/service/suspension": {
+    by_server_setting: boolean
+    last: {
+      action: string
+      actor_user_id: string
+      at: string
+      reason: string
+    }
+    suspended: boolean
   }
   "GET /api/v1/admin/users": {
     page: number
@@ -7163,12 +7259,12 @@ export interface Answers {
   "GET /api/v1/experience/care": {
     items: Array<{
       created_at: string
-      due_at: string
+      due_at: null | string
       id: string
       kind: string
-      notes: string
+      notes: null | string
       past_due: boolean
-      place: string
+      place: null | string
       recorded_by: string
       status: string
       title: string
@@ -10972,6 +11068,538 @@ export interface Answers {
       status: string
     }
   }
+  "POST /api/v1/me/export": {
+    account: {
+      created_at: string
+      email: string
+      id: string
+    }
+    account_events: Array<{
+      action: string
+      at: string
+      outcome: string
+    }>
+    computed_by_the_service: {
+      health_calculations: Array<unknown>
+      lab_extraction_jobs: Array<{
+        created_at: string
+        extractor_version: string
+        finished_at: string
+        id: string
+        report_id: string
+        status: string
+      }>
+      lab_interpretations: Array<{
+        calculated_at: string
+        engine_version: string
+        id: string
+        observation_id: string
+        report_id: string
+        status: string
+      }>
+      program_evaluations: Array<unknown>
+      risk_evaluations: Array<unknown>
+      vital_score_snapshots: Array<unknown>
+    }
+    export_version: string
+    made_at: string
+    notes: Array<string>
+    original_files: Array<{
+      address: string
+      file_name: string
+      report_id: string
+    }>
+    records: {
+      care_items: Array<unknown>
+      consent_records: Array<{
+        granted_at: string
+        id: string
+        notice_version: string
+        purpose: string
+        status: string
+        withdrawal_reason: null
+        withdrawn_at: null
+      }>
+      data_deletion_requests: Array<unknown>
+      dq_review_decisions: Array<{
+        created_at: string
+        decision: string
+        id: string
+        item_id: string
+        reason: string
+        record: {
+          kept: null
+          observation_ids: Array<string>
+        }
+        sequence: number
+      }>
+      dq_review_items: Array<{
+        created_at: string
+        fingerprint: string
+        id: string
+        kind: string
+        record: {
+          detector: string
+          observation_ids: Array<string>
+          reasons: Array<string>
+          report_ids: Array<string>
+        }
+        resolved_at: string
+        status: string
+      }>
+      health_family_history: Array<unknown>
+      health_goal_checkins: Array<unknown>
+      health_goals: Array<unknown>
+      health_history_entries: Array<unknown>
+      health_lifestyle_records: Array<unknown>
+      health_observations: Array<{
+        confirmation: string
+        created_at: string
+        id: string
+        kind: string
+        measured_at: string
+        record: {
+          catalogue_version: string
+          components: {
+            diastolic: {
+              unit: string
+              value: string
+            }
+            systolic: {
+              unit: string
+              value: string
+            }
+          }
+          context: {
+            arm: string
+            position: string
+            rested_minutes: number
+            setting: string
+          }
+          entered: {
+            diastolic: {
+              unit: string
+              value: string
+            }
+            systolic: {
+              unit: string
+              value: string
+            }
+          }
+          kind: string
+          method: string
+          note: null
+        }
+        source_kind: string
+        status: string
+        supersedes_id: null
+      }>
+      health_provenance_events: Array<{
+        action: string
+        at: string
+        channel: string
+        details: null
+        id: string
+        observation_id: string
+      }>
+      incident_reports: Array<{
+        capability_id: null
+        category: string
+        created_at: string
+        description: string
+        id: string
+        reported_severity: string
+        status: string
+        updated_at: string
+      }>
+      lab_amendments: Array<{
+        created_at: string
+        id: string
+        observation_id: string
+        reason: string
+        record: {
+          after: {
+            canonical_unit: string
+            canonical_value: string
+            comparator: null
+            loinc: string
+            printed_flag: string
+            reference_range_text: string
+            sample_date: string
+            scorable: boolean
+            test_id: string
+            test_name: string
+            unit: string
+            value: string
+          }
+          before: {
+            canonical_unit: string
+            canonical_value: string
+            comparator: null
+            loinc: string
+            printed_flag: string
+            reference_range_text: string
+            sample_date: string
+            scorable: boolean
+            test_id: string
+            test_name: string
+            unit: string
+            value: string
+          }
+          changes: {
+            value: {
+              from: string
+              to: string
+            }
+          }
+          fields: Array<string>
+          invalidated: {
+            lab_interpretations: Array<unknown>
+            program_evaluations: Array<unknown>
+            risk_evaluations: Array<unknown>
+            vital_score_snapshots: Array<unknown>
+          }
+          service_version: string
+        }
+        report_id: string
+        sequence: number
+      }>
+      lab_observations: Array<{
+        confidence: number
+        confirmed: {
+          canonical_unit: string
+          canonical_value: string
+          comparator: null
+          loinc: null | string
+          printed_flag: null | string
+          reference_range_text: string
+          sample_date: string
+          scorable: boolean
+          test_id: string
+          test_name: string
+          unit: string
+          value: string
+        }
+        confirmed_at: string
+        created_at: string
+        evidence: {
+          association: string
+          bbox: Array<number>
+          calibrated: boolean
+          cells: {
+            flag?: {
+              bbox: Array<number>
+              text: string
+            }
+            name: {
+              bbox: Array<number>
+              text: string
+            }
+            range: {
+              bbox: Array<number>
+              text: string
+            }
+            result: {
+              bbox: Array<number>
+              text: string
+            }
+            unit: {
+              bbox: Array<number>
+              text: string
+            }
+          }
+          components: {
+            identity: number
+            numeric: number
+            reference_interval: number
+            table_association: number
+            text_recognition: number
+            unit: number
+          }
+          coordinate_space: string
+          engine: string
+          engine_version: string
+          extracted_at: string
+          field_warnings: Record<string, never>
+          identity: {
+            class: string
+            method_qualifier?: null
+            reason: string
+            test_id: string
+          }
+          method: {
+            source: string
+            text: null
+          }
+          needs_review: boolean
+          page: number
+          page_size: Array<number>
+          preprocess: null
+          range_structure: {
+            high_inclusive: boolean
+            labelled: boolean
+            low_inclusive: boolean
+            structure: string
+            usable_for_comparison: boolean
+          }
+          required_fields: Array<unknown>
+          route: string
+          row_issues: Array<unknown>
+          section: null
+          specimen: {
+            source: string
+            text: null
+          }
+          thresholds_calibrated_for_engine: boolean
+          uncertain_fields: Array<string>
+          unit_hint: null
+          version: string
+        }
+        id: string
+        normalized: {
+          canonical_reference_range: {
+            high: null | string
+            high_inclusive: boolean
+            low: null | string
+            low_inclusive: boolean
+            text: string
+          }
+          canonical_unit: string
+          canonical_value: string
+          comparator: null
+          conversion_basis: null
+          loinc: null | string
+          mapping_confidence: number
+          mapping_method: string
+          printed_flag: null | string
+          reference_range: {
+            high: null | string
+            high_inclusive: boolean
+            low: null | string
+            low_inclusive: boolean
+            text: string
+          }
+          test_id: string
+          test_name: string
+          unit: string
+          value: string
+        }
+        position: number
+        raw: {
+          flag_text: null | string
+          line_confidence: number
+          page: number
+          printed_name: string
+          reference_range_text: string
+          source: string
+          source_text: string
+          unit_text: string
+          value_text: string
+        }
+        report_id: string
+        scorable: boolean
+        source_page: number
+        status: string
+        updated_at: string
+        user_values: null
+        warnings: Array<string>
+      }>
+      lab_reports: Array<{
+        analysis: {
+          collection_time: {
+            source: string
+            text: null
+          }
+          coordinate_space: string
+          document: {
+            class: string
+            pdf_kind: string
+          }
+          elapsed_seconds: number
+          engine: null
+          engine_version: null
+          fasting: {
+            source: string
+            text: null
+          }
+          page_analysis: {
+            findings: Array<unknown>
+            missing_printed_pages: Array<unknown>
+            page_count: number
+            pages: Array<{
+              page: number
+              patient_fingerprint: string
+              sample_date: string
+              sample_date_text_present: boolean
+            }>
+            quarantined_pages: Array<unknown>
+          }
+          pages: Record<string, {
+            route: string
+            size: Array<number>
+          }>
+          quality_issues: Array<unknown>
+          report_warnings: Array<unknown>
+          unread_lines: {
+            lines: Array<unknown>
+            pictures: Array<unknown>
+            total: number
+            version: string
+          }
+          version: string
+        }
+        confirmed_at: string
+        content_type: string
+        created_at: string
+        deleted_at: null
+        error_code: null
+        extractor_version: string
+        file_kind: string
+        id: string
+        metadata_confirmed: {
+          lab_name: string
+          sample_date: string
+        }
+        metadata_raw: {
+          lab_name: string
+          patient_age: number
+          patient_name: string
+          patient_names_differ: boolean
+          patient_sex: string
+          sample_date: string
+          sample_date_assumed_day_first: boolean
+          sample_date_text: string
+        }
+        metadata_user: {
+          sample_date: string
+        }
+        original_filename: string
+        page_count: number
+        processed_at: string
+        size_bytes: number
+        stats: {
+          document_class: string
+          elapsed_seconds: number
+          engine: null
+          extractor_version: string
+          lines: number
+          mean_ocr_confidence: null
+          needs_review: number
+          observations: number
+          ocr_pages: number
+          pages: number
+          table_rows: number
+          text_pages: number
+          unread_lines: number
+        }
+        status: string
+        updated_at: string
+        warnings: Array<unknown>
+      }>
+      lab_revisions: Array<{
+        changes: {
+          sample_date: {
+            from: string
+            to: string
+          }
+        }
+        created_at: string
+        id: string
+        kind: string
+        observation_id: null
+        reason: null
+        report_id: string
+        sequence: number
+      }>
+      pilot_participants: Array<{
+        consent_version: string
+        criteria_version: string
+        ended_at: string
+        ended_by: string
+        enrolled_at: string
+        status: string
+        study_number: string
+      }>
+      program_activity_records: Array<unknown>
+      program_enrollments: Array<unknown>
+      reviewer_credentials: Array<unknown>
+      user_profiles: Array<unknown>
+      user_roles: Array<{
+        granted_at: string
+        role_id: number
+      }>
+      vita_conversations: Array<{
+        created_at: string
+        expires_at: string
+        id: string
+        title: string
+        updated_at: string
+      }>
+      vita_messages: Array<{
+        content: {
+          open_it_at?: string
+          response?: {
+            assistant: {
+              mode: string
+              reason: string
+            }
+            blocks: Array<{
+              group?: string
+              items?: Array<{
+                comparator: null
+                date: string
+                label: string
+                limitations: Array<string>
+                printed_flag_text: null | string
+                reference_range_text: string
+                report_id: string
+                source: string
+                test_id: string
+                unit: string
+                value: string
+                verification_status: string
+              }>
+              link?: string
+              text?: string
+              title?: string
+              tone?: string
+              type: string
+            }>
+            citations: Array<unknown>
+            conversation: {
+              created_at: string
+              expires_at: string
+              id: string
+              title: string
+              updated_at: string
+            }
+            disclaimer: string
+            generation: {
+              mode: string
+            }
+            mode: string
+            personal_context_used: boolean
+            records_used: Array<{
+              count: number
+              group: string
+              label: string
+              latest_date: string
+              link: string
+            }>
+            status: string
+            stored: boolean
+            tools_used: Array<unknown>
+          }
+          text?: string
+          withheld?: string
+        }
+        conversation_id: string
+        created_at: string
+        id: string
+        role: string
+      }>
+    }
+  }
   "GET /api/v1/me/profile": {
     profile: {
       age_status?: string
@@ -11009,6 +11637,20 @@ export interface Answers {
       health: null
       language: null
     }
+  }
+  "POST /api/v1/pilot/enrolment": {
+    participation: string
+    study_number: string
+  }
+  "GET /api/v1/pilot/status": {
+    eligibility: null
+    mode: string
+    participation: null
+    study_number: null
+  }
+  "POST /api/v1/pilot/withdrawal": {
+    message: string
+    participation: string
   }
   "GET /api/v1/programs": {
     categories: {
@@ -12248,6 +12890,7 @@ export interface Answers {
       subject?: null | string
       suggestions?: Array<{
         personal: boolean
+        status?: boolean
         text: string
       }>
       text?: string

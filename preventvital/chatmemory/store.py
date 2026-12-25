@@ -305,10 +305,11 @@ class SharedSessionStore(storage.SessionStore):
     def set_persist(self, sess: dict, enabled: bool) -> None:
         self._refuse_in_outage(sess)
         sess["persist"] = bool(enabled)
+        save = enabled and self.may_save()      # without release: saved chats can be opened, nothing new is saved
         with self.database.session_factory.begin() as s:
             row = self._locked(s, sess)
             row.content = self._settings(sess)
-            if enabled:
+            if save:
                 for cid in list(s.scalars(select(ChatSessionConversation.conversation_id).where(
                         ChatSessionConversation.key_hash == row.key_hash))):
                     conv = self._load(s, sess, cid)
@@ -360,7 +361,7 @@ class SharedSessionStore(storage.SessionStore):
                     current["state"] = state
                     conv.update(current)
                 self._write(s, sess, row, conv)
-                if sess["persist"]:
+                if sess["persist"] and self.may_save():
                     self.db.save_conversation(sess["owner"], conv, s)
         except SQLAlchemyError as exc:
             self._outage(exc)

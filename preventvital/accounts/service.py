@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import secrets
+from collections.abc import Callable
 from datetime import timedelta
 
 from flask import current_app, request, session
@@ -71,6 +72,20 @@ def mail_registration(email: str) -> None:
     _ext().tasks.deliver(email, subject, body)
 
 
+_registration_rules: list[tuple[Callable, Callable]] = []
+
+
+def on_registration(check: Callable, claim: Callable) -> None:
+    """check(s, cfg, email, code) before the mail; claim(s, cfg, email, user_id) in the transaction that makes the account."""
+    if (check, claim) not in _registration_rules:
+        _registration_rules.append((check, claim))
+
+
+def check_registration(email: str, code) -> None:
+    for check, _claim in _registration_rules:
+        check(get_session(), settings(), email, code)
+
+
 def create_confirmed_account(token: str, password: str) -> User:
     """Create a patient account for the address in a registration link. Roles can never be chosen by the registrant."""
     refused = ApiError(400, "invalid_token", "This link is invalid, too old or was already used. "
@@ -90,6 +105,8 @@ def create_confirmed_account(token: str, password: str) -> User:
         s.flush()       # assigns the id now; two uses of the link at the same moment end here (unique address)
     except IntegrityError as exc:
         raise refused from exc
+    for _check, claim in _registration_rules:       # pilot/service.py: uses the invitation up, or refuses the account
+        claim(s, settings(), email, user.id)
     return user
 
 

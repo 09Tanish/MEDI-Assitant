@@ -56,7 +56,7 @@ this needs another notice is a legal question **[LEGAL]**.
 | Erase the health profile | `DELETE /api/v1/me/profile`, or withdraw `health_data_storage` |
 | Erase the account | `POST /api/v1/me/deletion-requests` (password + typed confirmation) |
 | Grievance redressal / nominee | **Not implemented.** Needs a process and contact point **[LEGAL]** |
-| Data export (portability) | Not implemented yet (planned with the privacy phase) |
+| Data export (portability) | `POST /api/v1/me/export` with password (since 2026-12-25): all own records as JSON; computed results named without their text; no page yet. Whether it meets the law is undecided [LEGAL] |
 
 ## 5. What account deletion keeps
 

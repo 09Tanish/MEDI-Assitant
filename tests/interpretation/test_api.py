@@ -199,7 +199,11 @@ def test_production_never_uses_unreviewed_evidence(kpatient, monkeypatch):
     from preventvital.knowledge.service import get_service
     monkeypatch.setitem(get_service(flask_app).cfg, "KNOWLEDGE_ALLOW_UNREVIEWED", True)
     monkeypatch.setitem(get_service(flask_app).cfg, "ENV_NAME", "production")
-    edu = api.get(f"{LABS}/observations/{ids['glucose_fasting']}/card").get_json()["education"]
+    path = f"{LABS}/observations/{ids['glucose_fasting']}/card"
+    assert api.get(path).get_json()["code"] == "capability_not_released"
+    from tests.assurance.helpers import pass_all_gates
+    pass_all_gates(flask_app, "lab_interpretation_rules")       # SYNTHETIC: behind the outer lock the text stays withheld as well
+    edu = api.get(path).get_json()["education"]
     assert edu["status"] == "unavailable"
 
 

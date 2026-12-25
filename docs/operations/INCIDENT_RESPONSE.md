@@ -37,6 +37,10 @@ restart repeatedly against a database in recovery. If the data is lost, restore 
 **Migrations pending (`migrations_pending`).** The code is newer than the database. Run
 `flask --app app preventvital migrate` from one instance; do not let several instances race.
 
+**Something harmful is shown, or nobody knows how far a fault reaches: stop the service first.** An administrator or clinician sends
+`POST /api/v1/admin/service/suspension` with `{"action": "suspend", "reason": "…"}`. If that is impossible, set `PREVENTVITAL_SERVICE_SUSPENDED=1` and restart. Emergency help, accounts and
+own records stay. Another administrator than the one who stopped it starts it again. Write no health information into the reason.
+
 **Report storage missing, wiped or replaced (`storage_marker_missing`, `stored_files_missing`).** Stop traffic
 (the health check already fails). Do **not** create a new marker by hand: that would hide the data loss. Find the
 correct disk or restore the files from the latest bundle, then confirm readiness.

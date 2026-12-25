@@ -17,6 +17,8 @@ retired_at, retired_by) and enforces the same rules everywhere:
 * at use time an approved row is refused if it is synthetic, its approval record is incomplete
   or self-approved, it is not yet effective or has expired, its checksum or metadata do not match,
   or it no longer validates;
+* in production one reviewer is never enough: two independent, verified reviewers must have approved exactly this version
+  (assurance/dual_review.py), when it is marked as approved and at every use;
 * in production nothing runs before every release gate of its capability has passed (assurance.gates).
 
 Stored configurations are never edited in place: a change is a new version.
@@ -32,7 +34,7 @@ from datetime import date
 from typing import Any
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, object_session
 
 from ..core.db import utcnow
 from ..core.environment import is_production
@@ -111,6 +113,31 @@ class Registry:
     # Lab interpretation rules only: a synthetic rule may pass the review outside production, so that the workflow can be
     # shown and tested. Production refuses it when it is submitted, reviewed and used.
     synthetic_review: bool = False
+    kind: str | None = None         # name for the two independent reviews (assurance/dual_review.py); without it: never in production
+    item_type: str = "clinical_rule"    # the subject area that a reviewer's qualification must cover
+
+    def __post_init__(self) -> None:
+        if self.kind:
+            from ..assurance import dual_review
+            dual_review.register(self.kind, self.item_type, self.subject)
+
+    def subject(self, s: Session, key: str, version: int | None):
+        """One stored version, as two reviewers get to see it."""
+        from ..assurance.dual_review import Subject
+        q = select(self.model).where(self._col() == key)
+        q = q.where(self.model.version == version) if version is not None else q.order_by(self.model.version.desc())
+        rec = s.scalars(q.limit(1)).first()
+        if rec is None or rec.synthetic:        # invented configurations are for tests; no clinician is asked about them
+            return None
+        return Subject(self.kind, key, rec.version, checksum(rec.config), f"{self.noun}: {key} v{rec.version}",
+                       {"configuration": rec.config}, (rec.created_by,) if rec.created_by else ())
+
+    def dual_problem(self, s: Session | None, cfg: dict, rec) -> str | None:
+        """Production: two verified, independent reviewers approved exactly this configuration. One is never enough."""
+        if not is_production(cfg):
+            return None
+        from ..assurance import dual_review
+        return dual_review.problem(s, cfg, self.kind or "", getattr(rec, self.key), rec.version, checksum(rec.config))
 
     # ------------------------------------------------------------------ helpers
     def _col(self):
@@ -191,6 +218,11 @@ class Registry:
             expiry = _expiry(conf)
             if expiry is not None and expiry <= utcnow().date():
                 raise self.error("configuration_expired", "This configuration has already expired.", 409)
+            if why := self.dual_problem(s, cfg, rec):
+                raise self.error(why, "Two independent, verified reviewers have to approve exactly this version first.", 409)
+            if is_production(cfg):
+                from ..assurance import dual_review
+                approver_name = dual_review.publisher_name(s, cfg, approver_user_id, self.item_type, approver_name)
             for prev in self._peers(s, rec, "approved"):
                 prev.status, prev.retired_at, prev.retired_by = "retired", utcnow(), approver_user_id
         rec.status = decision
@@ -247,7 +279,7 @@ class Registry:
             self.validated(rec)
         except ClinicalConfigError as exc:
             return exc.code
-        return None
+        return self.dual_problem(object_session(rec), cfg, rec)
 
     def demo_problem(self, cfg: dict, rec) -> str | None:
         if is_production(cfg):

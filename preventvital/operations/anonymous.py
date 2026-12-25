@@ -49,7 +49,18 @@ def _is_emergency(app: Flask) -> bool:
 
 def init_anonymous_protection(app: Flask, cfg: dict) -> None:
     from ..chatmemory.store import SharedSessionStore
-    app.extensions["medibot_store"] = SharedSessionStore(app.extensions["preventvital"].db, ChatCodec())
+    store = app.extensions["medibot_store"] = SharedSessionStore(app.extensions["preventvital"].db, ChatCodec())
+
+    def may_save() -> bool | None:
+        """Lasting storage of chats is a capability of its own, behind release gates in production (RB-3)."""
+        from ..assurance import access
+        try:
+            with app.extensions["preventvital"].db.session_factory() as s:
+                return access.capability_problem(s, cfg, access.MEMORY) is None
+        except Exception as exc:  # noqa: BLE001 - never stop an answer because it cannot be saved
+            log.error("the release state of saved chats could not be read (%s): not saved", type(exc).__name__)
+            return None
+    store.may_save = may_save
 
     @app.before_request
     def _limit_anonymous_writes():

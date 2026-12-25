@@ -263,8 +263,12 @@ def run_one(session_factory, worker_id: str, cfg: dict) -> str | None:
     from .pipeline import run_extraction
     from .textract import ExtractionFailed
 
+    from ..core import release
+
     with session_factory() as s:
         recover_expired(s, cfg)
+        if release.capability_problem(s, cfg, release.LABS):      # RB-3: nothing is read; the jobs wait
+            return None
         job_id = claim(s, worker_id, cfg)
         if job_id is None:
             return None
@@ -279,7 +283,7 @@ def run_one(session_factory, worker_id: str, cfg: dict) -> str | None:
     else:
         def stop() -> bool:
             with session_factory() as probe:
-                return not _still_wanted(probe, job_id, worker_id)
+                return not _still_wanted(probe, job_id, worker_id) or release.capability_problem(probe, cfg, release.LABS) is not None
 
         run_cfg = dict(cfg, LAB_STOP_CHECK=stop)
         _hard_deadline(cfg, on=True)

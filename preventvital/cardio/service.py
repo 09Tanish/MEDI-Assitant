@@ -80,7 +80,8 @@ CAPABILITY = "cardiovascular_model_estimate"
 REGISTRY = Registry(model=CardioModelApproval, key="model_id", error=CardioConfigError,
                     noun="cardiovascular model approval", parse=parse_config,
                     validate=CardioApprovalConfig.model_validate, single_active=False,
-                    capability=CAPABILITY, extra_problem=_extra_problem, demonstrations=False)
+                    capability=CAPABILITY, extra_problem=_extra_problem, demonstrations=False,
+                    kind="cardio_model", item_type="risk_model")
 
 
 def capability_gate_problem(s: Session, cfg: dict) -> str | None:

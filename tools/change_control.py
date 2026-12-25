@@ -71,6 +71,13 @@ TRACKED = [
     "preventvital/chatmemory/store.py",
     "preventvital/privacy/ledger.py",
     "preventvital/assurance/gates.py",
+    "preventvital/assurance/dual_review.py",    # RB-2: two independent, verified reviewers for one exact content
+    "preventvital/assurance/access.py",         # RB-3: the class of every API route
+    "preventvital/assurance/suspension.py",     # the emergency stop
+    "preventvital/knowledge/content_policy.py",
+    "preventvital/core/release.py",
+    "preventvital/pilot/service.py",
+    "governance/pilot_eligibility.json",
     "preventvital/assurance/registry.py",
     "preventvital/health/catalogue.py",
     "preventvital/health/calculations.py",
