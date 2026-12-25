@@ -170,6 +170,8 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     from .cardio import api as _cardio_api  # noqa: F401  (Phase 23: model registry, eligibility; no estimates)
     from .experience import api as _experience_api  # noqa: F401  (Phase 22: body explorer, care notes, export)
     from .knowledge.safety import precheck
+    from .dataexport import api as _dataexport_api  # noqa: F401  (everything about one person, for that person)
+    from .pilot import api as _pilot_api  # noqa: F401  (invitations, enrolment, withdrawal, emergency stop; off by default)
     from .operations import api as _operations_api  # noqa: F401  (security status for administrators)
     from .core.security import init_security
 
@@ -189,6 +191,8 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     init_metrics(app)                        # audit package 6: first, so that refused requests are counted as well
     from .operations.anonymous import init_anonymous_protection
     init_anonymous_protection(app, cfg)      # Phase 24: limits, encryption and retention for the original chat
+    from .assurance.access import init_access
+    init_access(app)                         # RB-3: every API route is locked by the release gates of its capability
     from .ops import init_ops
     init_ops(app)   # Phase 13: /api/ready, safe database-failure responses, structured logs
     bot = app.extensions.get("medibot")

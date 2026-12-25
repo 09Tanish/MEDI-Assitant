@@ -8,7 +8,7 @@ import pytest
 
 from preventvital.assurance import gates, registry
 from tests.assurance.conftest import ADMIN, A, gate_body
-from tests.assurance.helpers import pass_all_gates
+from tests.assurance.helpers import dual_approve, pass_all_gates
 from tests.interpretation.conftest import staff
 from tests.score.conftest import real_like, recent, store_config
 
@@ -18,6 +18,15 @@ def _approved_score(flask_app):
                  approver_name="Synthetic Approver", approval_date=__import__("preventvital.core.db",
                                                                             fromlist=["utcnow"]).utcnow(),
                  created_by="synthetic-b")
+
+
+def _two_reviews(flask_app):
+    from sqlalchemy import select
+
+    from preventvital.score.models import ScoringConfigRecord
+    with flask_app.extensions["preventvital"].db.session_factory() as s:
+        key = s.scalar(select(ScoringConfigRecord.formula_id))
+    dual_approve(flask_app, "score_config", key)
 
 
 def _active(flask_app):
@@ -33,6 +42,9 @@ def test_production_refuses_approved_score_until_every_gate_passes(app, monkeypa
     assert active is not None and active.mode == "approved"  # development: governed by approval only
     monkeypatch.setitem(app.extensions["preventvital"].cfg, "ENV_NAME", "production")
     active, refused = _active(app)
+    assert active is None and "dual_approval_missing" in refused        # RB-2: one approver is not enough
+    _two_reviews(app)
+    active, refused = _active(app)
     assert active is None and "release_gate_not_passed" in refused
     pass_all_gates(app, "vital_score")
     active, refused = _active(app)
@@ -42,6 +54,7 @@ def test_production_refuses_approved_score_until_every_gate_passes(app, monkeypa
 def test_one_missing_gate_keeps_the_capability_refused(app, monkeypatch):
     from preventvital.assurance.models import ReleaseGateDecision
     _approved_score(app)
+    _two_reviews(app)
     pass_all_gates(app, "vital_score")
     ext = app.extensions["preventvital"]
     with ext.db.session_factory() as s:
@@ -56,6 +69,7 @@ def test_one_missing_gate_keeps_the_capability_refused(app, monkeypatch):
 
 def test_decisions_for_an_older_capability_definition_are_stale(app, monkeypatch):
     _approved_score(app)
+    _two_reviews(app)
     pass_all_gates(app, "vital_score")
     ext = app.extensions["preventvital"]
     monkeypatch.setitem(ext.cfg, "ENV_NAME", "production")

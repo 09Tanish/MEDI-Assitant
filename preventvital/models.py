@@ -16,6 +16,7 @@ from .health import models as _health_models  # noqa: F401
 from .interpretation import models as _interpretation_models  # noqa: F401
 from .knowledge import models as _knowledge_models  # noqa: F401
 from .labs import models as _lab_models  # noqa: F401
+from .pilot import models as _pilot_models  # noqa: F401
 from .programs import models as _program_models  # noqa: F401
 from .risk import models as _risk_models  # noqa: F401
 from .score import models as _score_models  # noqa: F401

@@ -225,10 +225,22 @@ jobs:
             -e PORT=8000 -e PREVENTVITAL_EMBEDDED_WORKER=1 \
             --cap-drop ALL --security-opt no-new-privileges --memory 3g --pids-limit 256 -v pvdata:/data preventvital:ci
           for i in $(seq 1 60); do curl -sf -H 'X-Forwarded-Proto: https' localhost:8000/api/ready && break; sleep 2; done
+          # The same image again, as a development server with its own database and folder. Production refuses to read reports
+          # without an approval (RB-3), so the complete journeys with invented data run here, and production proves the refusal.
+          docker exec "${{ job.services.postgres.id }}" createdb -U pvtest pvdev
+          docker volume create pvdevdata
+          docker run -d --name pvdev --network host --env-file "$RUNNER_TEMP/pv.env" -e PREVENTVITAL_ENV=development \
+            -e PREVENTVITAL_PUBLIC_BASE_URL=http://localhost:8001 -e PREVENTVITAL_MAIL_TRANSPORT=smtp \
+            -e PREVENTVITAL_LAB_PROCESS_INLINE=0 -e PREVENTVITAL_ILLUSTRATION_POLICY=off \
+            -e DATABASE_URL=postgresql://pvtest:pvtest-ci-only@127.0.0.1:5432/pvdev \
+            -e PREVENTVITAL_LAB_STORAGE_DIR=/data/lab_files -e PREVENTVITAL_KNOWLEDGE_DIR=/data/knowledge_index \
+            -e PORT=8001 -e PREVENTVITAL_EMBEDDED_WORKER=1 \
+            --cap-drop ALL --security-opt no-new-privileges --memory 3g --pids-limit 256 -v pvdevdata:/data preventvital:ci
+          for i in $(seq 1 60); do curl -sf localhost:8001/api/ready && break; sleep 2; done
       - name: Check readiness, headers and production safety settings
         run: |
           curl -sf -H 'X-Forwarded-Proto: https' localhost:8000/api/ready | tee ready.json
-          python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0022' and d['checks']['emergency_recognition']['status']=='ok', d"
+          python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0023' and d['checks']['emergency_recognition']['status']=='ok', d"
           python3 tools/check_release_identity.py --image preventvital:ci --ready ready.json --commit "$GITHUB_SHA"
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-Proto: https' localhost:8000/static/illustrations/heart.webp)" = 404
           # audit package 5: the search for answers uses the semantic model of the image, not the test stand-in
@@ -252,9 +264,11 @@ jobs:
           if docker run --rm -e MEDIBOT_SECRET_KEY=sentinel-value preventvital:ci > incomplete.log 2>&1; then exit 1; fi
           grep 'PREVENTVITAL_SMTP_HOST must be set' incomplete.log
           if grep sentinel-value incomplete.log; then exit 1; fi
-      - name: An uploaded synthetic report is read by the worker in the same container; maintenance runs
+      - name: An uploaded synthetic report is refused in production and read by the worker of the development container; maintenance runs
         run: |
-          python3 tools/container_smoke.py http://localhost:8000 "$RUNNER_TEMP/mail"
+          python3 tools/container_smoke.py http://localhost:8000 "$RUNNER_TEMP/mail" --locked
+          python3 tools/container_smoke.py http://localhost:8001 "$RUNNER_TEMP/mail"
+          docker exec pvdev flask --app app preventvital maintenance
           docker exec pv flask --app app preventvital maintenance
           docker exec pv flask --app app preventvital security-status
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4
@@ -263,28 +277,28 @@ jobs:
       - name: Install the browser
         working-directory: tools/browser
         run: npm ci && npx playwright install --with-deps chromium
-      - name: Patient and account journeys in the browser, against this container (AUD-01-012; synthetic data)
+      - name: Patient, locked and account journeys in the browser, against these containers (AUD-01-012, RB-3; synthetic data)
         env:
           BASE: http://localhost:8000
           FORWARDED_PROTO: https
           REPORT: samples/lab_reports/report_text_basic.pdf
         run: |
           mkdir -p journey && export OUT=journey MAILBOX_DIR="$RUNNER_TEMP/mail"
-          docker exec -i pv python - < tools/browser/seed_staff.py 2> "$RUNNER_TEMP/seed.log" | grep '^export ' > "$RUNNER_TEMP/staff.sh"
+          docker exec -i pvdev python - < tools/browser/seed_staff.py 2> "$RUNNER_TEMP/seed.log" | grep '^export ' > "$RUNNER_TEMP/staff.sh"
           . "$RUNNER_TEMP/staff.sh"
-          node tools/browser/patient_journey.js > journey/patient.json || { cat journey/patient.json; exit 1; }
+          BASE=http://localhost:8001 FORWARDED_PROTO= node tools/browser/patient_journey.js > journey/patient.json || { cat journey/patient.json; exit 1; }
+          node tools/browser/locked_journey.js > journey/locked.json || { cat journey/locked.json; exit 1; }
           export ADMIN=admin@example.test ADMIN_PW="$(python3 -c 'import secrets;print(secrets.token_urlsafe(18))')"
           export SETUP_CODE="$(printf '%s\n%s\n' "$ADMIN_PW" "$ADMIN_PW" | docker exec -i pv flask --app app preventvital create-admin --email "$ADMIN" 2>&1 | grep -oE '([A-Z2-9]{4}-){5}[A-Z2-9]{4}')"
           node tools/browser/account_journey.js > journey/account.json || { cat journey/account.json; exit 1; }
-          python3 -c "import json;[print(n,json.load(open(f'journey/{n}.json'))['passed'],'checks passed') for n in ('patient','account')]" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 -c "import json;[print(n,json.load(open(f'journey/{n}.json'))['passed'],'checks passed') for n in ('patient','locked','account')]" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Chart geometry, emergency view, contrast and staff counts in the browser (PO-01, 03, 04, 05; synthetic data)
         env:
-          BASE: http://localhost:8000
-          FORWARDED_PROTO: https
+          BASE: http://localhost:8001
           OUT: journey
         run: |
-          docker exec -i pv python - < tools/browser/seed_staff.py 2>> "$RUNNER_TEMP/seed.log" | grep '^export ' > "$RUNNER_TEMP/checks.sh"
-          docker exec -i pv python - < tools/browser/seed_charts.py 2>> "$RUNNER_TEMP/seed.log" | grep '^export ' >> "$RUNNER_TEMP/checks.sh"
+          docker exec -i pvdev python - < tools/browser/seed_staff.py 2>> "$RUNNER_TEMP/seed.log" | grep '^export ' > "$RUNNER_TEMP/checks.sh"
+          docker exec -i pvdev python - < tools/browser/seed_charts.py 2>> "$RUNNER_TEMP/seed.log" | grep '^export ' >> "$RUNNER_TEMP/checks.sh"
           . "$RUNNER_TEMP/checks.sh"
           node tools/browser/corrections_check.js > journey/corrections.json || { head -c 6000 journey/corrections.json; exit 1; }
           python3 -c "import json;print('corrections',json.load(open('journey/corrections.json'))['passed'],'checks passed')" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -295,10 +309,14 @@ jobs:
           path: journey
           if-no-files-found: ignore
       - name: Backup and restore rehearsal inside the container
-        run: docker exec pv python tools/backup.py rehearse --out /data/backups
+        run: |
+          docker exec pv python tools/backup.py rehearse --out /data/backups
+          docker exec pvdev python tools/backup.py rehearse --out /data/backups   # with reports and their files
       - name: Container logs
         if: always()
-        run: docker logs pv 2>&1 | tail -50
+        run: |
+          docker logs pv 2>&1 | tail -50
+          docker logs pvdev 2>&1 | grep -v 'DEVELOPMENT EMAIL' | tail -30
 
   rag-eval:
     # Measures retrieval with the real local embedding model. Reports numbers; asserts only safety expectations.

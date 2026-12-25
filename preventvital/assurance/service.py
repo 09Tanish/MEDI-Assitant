@@ -8,8 +8,8 @@ There is no automatic retraining anywhere in PreventVital.
 Review portal: administrators or clinicians open review items (governance content only: documents, claims,
 emergency guidance, mappings, rules, scores, risk models, programs, illustrations, evaluation cases); clinicians
 record independent decisions with a conflict-of-interest declaration. The item creator cannot review it; one decision
-per reviewer per item version; conflicted decisions are kept but excluded from consensus. A consensus is a record for
-the owning workflow, never an approval by itself.
+per reviewer per item version; conflicted decisions are kept but excluded from consensus. Every decision needs a verified
+qualification. Which consensus approves stored content is decided in assurance/dual_review.py.
 """
 
 from __future__ import annotations
@@ -25,9 +25,10 @@ from sqlalchemy.orm import Session
 from ..core.db import utcnow
 from ..core.errors import ApiError
 from ..privacy.erasure import on_account_erasure
+from . import dual_review
 from . import registry as reg
 from .models import (INCIDENT_CATEGORIES, INCIDENT_SEVERITIES, INCIDENT_STATUSES, REVIEW_DECISIONS, REVIEW_ITEM_TYPES,
-                     IncidentReport, ReviewDecision, ReviewItem)
+                     IncidentReport, ReviewDecision, ReviewItem, ReviewItemEvent)
 from .stats import cohen_kappa
 
 ERASED_TEXT = "[description erased with the reporter's account]"
@@ -43,6 +44,10 @@ def _text(value, field: str, limit: int, required: bool = True) -> str | None:
     if not isinstance(value, str) or not value.strip() or len(value) > limit:
         raise ApiError(400, "invalid_field", f"{field} is required (at most {limit} characters).", fields=[field])
     return value.strip()
+
+
+def required_text(value, field: str, limit: int) -> str:
+    return _text(value, field, limit) or ""
 
 
 def _choice(value, field: str, allowed: tuple[str, ...]) -> str:
@@ -176,53 +181,56 @@ def decisions(s: Session, item_id: str) -> list[ReviewDecision]:
 
 
 def consensus(item: ReviewItem, rows: list[ReviewDecision]) -> dict:
-    independent = [r for r in rows if not r.coi_declared and r.content_checksum == item.content_checksum]
-    counts = {d: sum(1 for r in independent if r.decision == d) for d in REVIEW_DECISIONS}
-    n = len(independent)
-    if n < item.required_reviewers:
-        state = "awaiting_reviews"
-    elif counts["approve"] == n:
-        state = "agreed_approve"
-    elif counts["reject"] == n:
-        state = "agreed_reject"
-    elif counts["changes_requested"] == n:
-        state = "agreed_changes_requested"
-    else:
-        state = "disagreement_needs_adjudication"
-    return {"state": state, "independent_decisions": n, "conflicted_decisions": len(rows) - n,
+    independent = dual_review._counted(rows, item)
+    reviews = [r for r in independent if r.kind == "review"]
+    counts = {d: sum(1 for r in reviews if r.decision == d) for d in REVIEW_DECISIONS}
+    n = len(reviews)
+    result = dual_review.state(item, rows)
+    st = {"needs_adjudication": "disagreement_needs_adjudication", "awaiting_reviews": "awaiting_reviews",
+          "withdrawn": "withdrawn"}.get(result, f"agreed_{result}")
+    return {"state": st, "independent_decisions": n, "conflicted_decisions": len(rows) - len(independent),
+            "adjudicated": len(independent) > n,
             "required_reviewers": item.required_reviewers, "counts": counts,
             "percent_agreement": round(max(counts.values()) / n, 4) if n else None,
-            "note": "A consensus is a record for the owning approval workflow; it approves nothing by itself."}
+            "note": "A consensus is a record for the owning approval workflow; it releases nothing by itself."}
 
 
-def item_json(item: ReviewItem, rows: list[ReviewDecision] | None = None, *, full: bool = False) -> dict:
+def item_json(item: ReviewItem, rows: list[ReviewDecision] | None = None, *, full: bool = False,
+              viewer: str | None = None) -> dict:
+    """Until the reviews are complete, nobody sees what a reviewer decided: only how many have (independent reviews).
+    Afterwards the person who settles a disagreement needs to see both."""
     out = {"id": item.id, "item_type": item.item_type, "ref": item.ref, "version": item.version, "title": item.title,
-           "status": item.status, "content_checksum": item.content_checksum,
+           "status": item.status, "content_checksum": item.content_checksum, "approves_content": item.subject_kind is not None,
            "required_reviewers": item.required_reviewers, "created_at": item.created_at.isoformat()}
+    hidden = bool(rows) and item.status == "open" and dual_review.state(item, rows or []) == "awaiting_reviews"
     if rows is not None:
-        out["consensus"] = consensus(item, rows)
+        agreed = out["consensus"] = consensus(item, rows)
+        if hidden:
+            agreed |= {"counts": {d: 0 for d in REVIEW_DECISIONS}, "percent_agreement": None}
     if full:
         out["content"] = item.content
+        out["decisions_hidden"] = hidden
         out["decisions"] = [{"reviewer_name": r.reviewer_name, "qualification": r.qualification,
                              "decision": r.decision, "comments": r.comments, "coi_declared": r.coi_declared,
-                             "coi_details": r.coi_details, "at": r.created_at.isoformat()} for r in (rows or [])]
+                             "coi_details": r.coi_details, "at": r.created_at.isoformat(), "kind": r.kind}
+                            for r in (rows or []) if not hidden or r.reviewer_user_id == viewer]
     return out
 
 
 def decide(s: Session, item_id: str, user_id: str, data: dict) -> ReviewDecision:
-    item = s.get(ReviewItem, item_id)
-    if item is None:
-        raise ApiError(404, "not_found", "Not found.")
+    """One decision of one person. Name and qualification come from the verified qualification, never from the form."""
+    item = dual_review.lock_item(s, item_id)
     if item.status != "open":
         raise ApiError(409, "item_closed", "This review item is closed.")
     if item.created_by == user_id:
         raise ApiError(403, "self_review_forbidden", "You cannot review an item you submitted.")
-    from .workflow import check_decision_allowed  # Phase 18B: assignments restrict who may decide
+    from .workflow import check_assignment  # Phase 18B: assignments restrict who may decide
 
-    check_decision_allowed(s, item, user_id)
-    if s.scalar(select(ReviewDecision).where(ReviewDecision.item_id == item_id,
-                                             ReviewDecision.reviewer_user_id == user_id)) is not None:
+    check_assignment(s, item, user_id)
+    rows = decisions(s, item_id)
+    if any(r.reviewer_user_id == user_id for r in rows):
         raise ApiError(409, "already_reviewed", "You have already recorded a decision for this item version.")
+    cred = dual_review.reviewer_for(s, item, user_id, rows)
     coi = data.get("coi_declared")
     if not isinstance(coi, bool):
         raise ApiError(400, "coi_declaration_required", "Declare whether you have a conflict of interest.",
@@ -230,22 +238,26 @@ def decide(s: Session, item_id: str, user_id: str, data: dict) -> ReviewDecision
     details = _text(data.get("coi_details"), "coi_details", 2000, required=coi)
     if data.get("content_checksum") != item.content_checksum:
         raise ApiError(409, "content_changed", "The item content you reviewed is not the current content.")
-    row = ReviewDecision(item_id=item_id, reviewer_user_id=user_id,
-                         reviewer_name=_text(data.get("reviewer_name"), "reviewer_name", 200),
-                         qualification=_text(data.get("qualification"), "qualification", 200),
-                         decision=_choice(data.get("decision"), "decision", REVIEW_DECISIONS),
-                         comments=_text(data.get("comments"), "comments", 5000,
-                                       required=data.get("decision") != "approve"),
-                         coi_declared=coi, coi_details=details, content_checksum=item.content_checksum)
+    decision = _choice(data.get("decision"), "decision", REVIEW_DECISIONS)
+    kind, slot = dual_review.prepare(s, item, rows, coi=coi)
+    # The reason is also needed for a yes when the decision can release something, and always to settle a disagreement.
+    reasoned = decision != "approve" or item.subject_kind is not None or kind == "adjudication"
+    row = ReviewDecision(item_id=item_id, reviewer_user_id=user_id, reviewer_name=cred.full_name,
+                         qualification=cred.qualification, decision=decision,
+                         comments=_text(data.get("comments"), "comments", 5000, required=reasoned),
+                         coi_declared=coi, coi_details=details, content_checksum=item.content_checksum,
+                         kind=kind, slot=slot, credential_id=cred.id, identity_key=cred.identity_key)
     s.add(row)
-    s.flush()
+    s.add(ReviewItemEvent(item_id=item_id, event="decided", actor_user_id=user_id, detail={"kind": kind, "counted": slot is not None}))
+    dual_review._flush(s)
+    dual_review.after_decision(s, item, [*rows, row], user_id)
     return row
 
 
 def reviewer_agreement(s: Session, min_shared: int = 5) -> dict:
     """Pairwise raw agreement and Cohen's kappa for reviewer pairs with at least `min_shared` common items
     (non-conflicted decisions only). Reports only what was measured."""
-    rows = s.scalars(select(ReviewDecision).where(ReviewDecision.coi_declared.is_(False))).all()
+    rows = s.scalars(select(ReviewDecision).where(ReviewDecision.coi_declared.is_(False), ReviewDecision.kind == "review")).all()
     by_reviewer: dict[str, dict[str, str]] = {}
     for r in rows:
         by_reviewer.setdefault(r.reviewer_user_id, {})[r.item_id] = r.decision

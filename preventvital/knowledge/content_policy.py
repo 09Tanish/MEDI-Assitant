@@ -10,10 +10,12 @@ of its own:
   * the clinical review of one exact entry  (`KnowledgeDocument`, one per MediBot entry since PR 8)
   * the clinical review of one exact statement of the cardiac arrest pathway (`KnowledgeClaim`)
 
-In production a text is released only when BOTH are true:
+In production a text is released only when ALL are true:
   1. every required gate of the capability that owns it has a current `passed` decision, and
   2. the entry itself is active and approved by a named reviewer, the approval is complete, belongs to exactly this
-     wording (checksum), and is not older than CLINICAL_APPROVAL_MAX_AGE_DAYS.
+     wording (checksum), and is not older than CLINICAL_APPROVAL_MAX_AGE_DAYS, and
+  3. two independent reviewers with a verified qualification approved exactly this content (assurance/dual_review.py). An
+     approval that one clinician recorded alone, also from before, releases nothing.
 Approval of a source never opens a gate and an open gate never approves a source. Anything missing, invalid, expired or
 revoked, and any error while reading these records, means "not released".
 
@@ -32,13 +34,15 @@ import threading
 from dataclasses import dataclass, field
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, object_session
 
 from chatbot import response_generator as rg
 from chatbot.emergency_detector import EMERGENCY_NUMBER_INDIA, RULES
 
 from ..core.approvals import time_problem
 from ..core.environment import is_production
+from ..core.errors import ApiError
+from ..assurance import dual_review
 from ..assurance.gates import release_problem
 
 log = logging.getLogger(__name__)
@@ -84,7 +88,87 @@ def approval_problem(row, cfg: dict) -> str | None:
     from .eligibility import load_state
     if getattr(row, "doc_key", None) and not load_state().eligible((row.extra or {}).get("source_id")):
         return "source_not_eligible"
-    return None
+    return dual_problem(row, cfg)
+
+
+def _chunk_ids(s: Session, doc) -> list[str]:
+    """The passages of a document in order. An id contains the digest of its passage. Read once per request for all."""
+    from .models import KnowledgeChunk, KnowledgeDocument
+    known = s.info.setdefault("pv_passages", {})
+    if doc.id not in known:
+        q = select(KnowledgeChunk.document_id, KnowledgeChunk.id).join(
+            KnowledgeDocument, KnowledgeDocument.id == KnowledgeChunk.document_id).where(
+            (KnowledgeDocument.id == doc.id) | ((KnowledgeDocument.status == "active") & (KnowledgeDocument.review_status == "approved")))
+        known[doc.id] = []
+        fresh: dict[str, list[str]] = {}
+        for did, cid in s.execute(q.order_by(KnowledgeChunk.document_id, KnowledgeChunk.seq)):
+            fresh.setdefault(did, []).append(cid)
+        known.update(fresh)
+    return known[doc.id]
+
+
+def document_digest(s: Session, doc) -> str:
+    """What two reviewers approve: the source file, everything a reader is told about it, and every passage."""
+    return dual_review.digest_of({
+        "source": doc.checksum, "title": doc.title, "organization": doc.organization, "url": doc.source_url,
+        "published": doc.publication_date, "guideline_version": doc.guideline_version, "license": doc.license,
+        "category": doc.category, "language": doc.language, "extra": doc.extra, "passages": _chunk_ids(s, doc)})
+
+
+def claim_digest(claim) -> str:
+    return dual_review.digest_of({"key": claim.claim_key, "statement": claim.statement, "source": claim.source_id,
+                                  "location": claim.location, "type": claim.claim_type})
+
+
+def dual_problem(row, cfg: dict) -> str | None:
+    """RB-2: in production two independent, verified reviewers must have approved exactly this content."""
+    if not enforced(cfg):
+        return None
+    s = object_session(row)
+    if s is None:
+        return "dual_approval_unreadable"
+    if getattr(row, "doc_key", None):
+        return dual_review.problem(s, cfg, "document", row.doc_key, row.version, document_digest(s, row))
+    return dual_review.problem(s, cfg, "claim", row.claim_key, 1, claim_digest(row))
+
+
+def require_dual(row, cfg: dict) -> None:
+    """Before a review workflow marks a text as approved in production."""
+    if (s := object_session(row)) is not None:
+        s.info.pop("pv_passages", None)
+        dual_review.forget(s)
+    if why := dual_problem(row, cfg):
+        raise ApiError(409, why, "Two independent, verified reviewers have to approve exactly this content first.")
+
+
+def _document_subject(s: Session, key: str, version: int | None):
+    from .models import KnowledgeDocument
+    q = select(KnowledgeDocument).where(KnowledgeDocument.doc_key == key, KnowledgeDocument.status == "active")
+    doc = s.scalars(q if version is None else q.where(KnowledgeDocument.version == version)).first()
+    if doc is None:
+        return None
+    s.info.pop("pv_passages", None)
+    if any(hashlib.sha256(c.text.encode()).hexdigest() != c.text_sha for c in doc.chunks):
+        log.error("a passage of a knowledge document does not match its digest: it cannot be reviewed")
+        return None
+    return dual_review.Subject("document", key, doc.version, document_digest(s, doc), doc.title, {
+        "title": doc.title, "organization": doc.organization, "source_url": doc.source_url, "license": doc.license,
+        "publication_date": doc.publication_date, "guideline_version": doc.guideline_version, "language": doc.language,
+        "source_checksum": doc.checksum, "passages": [{"section": c.section, "page": c.page, "text": c.text} for c in doc.chunks]},
+        (doc.ingested_by,) if doc.ingested_by else ())
+
+
+def _claim_subject(s: Session, key: str, version: int | None):
+    from .models import KnowledgeClaim
+    c = s.scalar(select(KnowledgeClaim).where(KnowledgeClaim.claim_key == key))
+    if c is None or version not in (None, 1):
+        return None
+    return dual_review.Subject("claim", key, 1, claim_digest(c), f"Statement {key}", {
+        "statement": c.statement, "source_id": c.source_id, "location": c.location, "topic": c.topic, "type": c.claim_type})
+
+
+dual_review.register("document", "document", _document_subject)
+dual_review.register("claim", "claim", _claim_subject)
 
 
 def capability_problem(s: Session, cfg: dict, capability: str) -> str | None:

@@ -315,6 +315,9 @@ def _profile_routes(app: Flask, ctx: ChatContext) -> None:
         if "persist" not in data or not isinstance(data["persist"], bool):
             return bad_request("'persist' must be true or false.")
         sess = current_session()
+        if data["persist"] and store.may_save() is False and not store.has_saved(sess):
+            return bad_request("Saving chats is not available: it has not been approved for use yet. Your chat stays until you "
+                               "close it, and chats you saved before can still be read, exported and deleted.", 403)
         store.set_persist(sess, data["persist"])
         return jsonify({"persist": sess["persist"]})
 

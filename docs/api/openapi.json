@@ -282,6 +282,9 @@
      "400": {
       "$ref": "#/components/responses/Error"
      },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
      "429": {
       "$ref": "#/components/responses/Error"
      }
@@ -1248,6 +1251,9 @@
      },
      "400": {
       "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
      }
     }
    }
@@ -1529,6 +1535,358 @@
       }
      },
      "400": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/v1/admin/assurance/content-reviews": {
+   "post": {
+    "operationId": "post_admin_open_content_review",
+    "summary": "Admin open content review.",
+    "x-access": {
+     "signed_in": true,
+     "roles": [
+      "ROLE_ADMIN, ROLE_CLINICIAN"
+     ]
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "key": {},
+         "kind": {},
+         "version": {}
+        },
+        "required": [
+         "key",
+         "kind"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "item": {
+           "type": "object",
+           "properties": {
+            "approves_content": {
+             "type": "boolean"
+            },
+            "consensus": {
+             "type": "object",
+             "properties": {
+              "adjudicated": {
+               "type": "boolean"
+              },
+              "conflicted_decisions": {
+               "type": "integer"
+              },
+              "counts": {
+               "type": "object",
+               "properties": {
+                "approve": {
+                 "type": "integer"
+                },
+                "changes_requested": {
+                 "type": "integer"
+                },
+                "reject": {
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "approve",
+                "changes_requested",
+                "reject"
+               ]
+              },
+              "independent_decisions": {
+               "type": "integer"
+              },
+              "note": {
+               "type": "string"
+              },
+              "percent_agreement": {
+               "type": "null"
+              },
+              "required_reviewers": {
+               "type": "integer"
+              },
+              "state": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "adjudicated",
+              "conflicted_decisions",
+              "counts",
+              "independent_decisions",
+              "note",
+              "percent_agreement",
+              "required_reviewers",
+              "state"
+             ]
+            },
+            "content": {
+             "type": "object",
+             "properties": {
+              "guideline_version": {
+               "type": "null"
+              },
+              "language": {
+               "type": "string"
+              },
+              "license": {
+               "type": "string"
+              },
+              "organization": {
+               "type": "string"
+              },
+              "passages": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "page": {
+                  "type": "null"
+                 },
+                 "section": {
+                  "type": "string"
+                 },
+                 "text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "page",
+                 "section",
+                 "text"
+                ]
+               }
+              },
+              "publication_date": {
+               "type": "null"
+              },
+              "source_checksum": {
+               "type": "string"
+              },
+              "source_url": {
+               "type": "string"
+              },
+              "title": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "guideline_version",
+              "language",
+              "license",
+              "organization",
+              "passages",
+              "publication_date",
+              "source_checksum",
+              "source_url",
+              "title"
+             ]
+            },
+            "content_checksum": {
+             "type": "string"
+            },
+            "created_at": {
+             "type": "string"
+            },
+            "decisions": {
+             "type": "array",
+             "items": {}
+            },
+            "decisions_hidden": {
+             "type": "boolean"
+            },
+            "id": {
+             "type": "string"
+            },
+            "item_type": {
+             "type": "string"
+            },
+            "ref": {
+             "type": "string"
+            },
+            "required_reviewers": {
+             "type": "integer"
+            },
+            "status": {
+             "type": "string"
+            },
+            "title": {
+             "type": "string"
+            },
+            "version": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "approves_content",
+            "consensus",
+            "content",
+            "content_checksum",
+            "created_at",
+            "decisions",
+            "decisions_hidden",
+            "id",
+            "item_type",
+            "ref",
+            "required_reviewers",
+            "status",
+            "title",
+            "version"
+           ]
+          }
+         },
+         "required": [
+          "item"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   },
+   "get": {
+    "operationId": "get_admin_content_review_status",
+    "summary": "Admin content review status.",
+    "x-access": {
+     "signed_in": true,
+     "roles": [
+      "ROLE_ADMIN, ROLE_CLINICIAN"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "key",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "kind",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "version",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "approved": {
+           "type": "boolean"
+          },
+          "digest": {
+           "type": "string"
+          },
+          "key": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "problem": {
+           "type": "string"
+          },
+          "reviews": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "same_content": {
+              "type": "boolean"
+             },
+             "status": {
+              "type": "string"
+             },
+             "subject_version": {
+              "type": "integer"
+             },
+             "version": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "same_content",
+             "status",
+             "subject_version",
+             "version"
+            ]
+           }
+          },
+          "version": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "approved",
+          "digest",
+          "key",
+          "kind",
+          "problem",
+          "reviews",
+          "version"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
       "$ref": "#/components/responses/Error"
      }
     }
@@ -4179,10 +4537,7 @@
               "type": "object",
               "properties": {
                "last_committed": {
-                "type": [
-                 "null",
-                 "string"
-                ]
+                "type": "string"
                },
                "path": {
                 "type": "string"
@@ -4336,9 +4691,15 @@
            "items": {
             "type": "object",
             "properties": {
+             "approves_content": {
+              "type": "boolean"
+             },
              "consensus": {
               "type": "object",
               "properties": {
+               "adjudicated": {
+                "type": "boolean"
+               },
                "conflicted_decisions": {
                 "type": "integer"
                },
@@ -4378,6 +4739,7 @@
                }
               },
               "required": [
+               "adjudicated",
                "conflicted_decisions",
                "counts",
                "independent_decisions",
@@ -4416,6 +4778,7 @@
              }
             },
             "required": [
+             "approves_content",
              "consensus",
              "content_checksum",
              "created_at",
@@ -4498,9 +4861,15 @@
           "item": {
            "type": "object",
            "properties": {
+            "approves_content": {
+             "type": "boolean"
+            },
             "consensus": {
              "type": "object",
              "properties": {
+              "adjudicated": {
+               "type": "boolean"
+              },
               "conflicted_decisions": {
                "type": "integer"
               },
@@ -4540,6 +4909,7 @@
               }
              },
              "required": [
+              "adjudicated",
               "conflicted_decisions",
               "counts",
               "independent_decisions",
@@ -4573,6 +4943,9 @@
              "type": "array",
              "items": {}
             },
+            "decisions_hidden": {
+             "type": "boolean"
+            },
             "id": {
              "type": "string"
             },
@@ -4596,11 +4969,13 @@
             }
            },
            "required": [
+            "approves_content",
             "consensus",
             "content",
             "content_checksum",
             "created_at",
             "decisions",
+            "decisions_hidden",
             "id",
             "item_type",
             "ref",
@@ -4661,9 +5036,15 @@
           "item": {
            "type": "object",
            "properties": {
+            "approves_content": {
+             "type": "boolean"
+            },
             "consensus": {
              "type": "object",
              "properties": {
+              "adjudicated": {
+               "type": "boolean"
+              },
               "conflicted_decisions": {
                "type": "integer"
               },
@@ -4693,7 +5074,10 @@
                "type": "string"
               },
               "percent_agreement": {
-               "type": "number"
+               "type": [
+                "null",
+                "number"
+               ]
               },
               "required_reviewers": {
                "type": "integer"
@@ -4703,6 +5087,7 @@
               }
              },
              "required": [
+              "adjudicated",
               "conflicted_decisions",
               "counts",
               "independent_decisions",
@@ -4758,6 +5143,9 @@
                "decision": {
                 "type": "string"
                },
+               "kind": {
+                "type": "string"
+               },
                "qualification": {
                 "type": "string"
                },
@@ -4771,10 +5159,14 @@
                "coi_details",
                "comments",
                "decision",
+               "kind",
                "qualification",
                "reviewer_name"
               ]
              }
+            },
+            "decisions_hidden": {
+             "type": "boolean"
             },
             "id": {
              "type": "string"
@@ -4799,11 +5191,13 @@
             }
            },
            "required": [
+            "approves_content",
             "consensus",
             "content",
             "content_checksum",
             "created_at",
             "decisions",
+            "decisions_hidden",
             "id",
             "item_type",
             "ref",
@@ -4939,9 +5333,7 @@
         },
         "required": [
          "content_checksum",
-         "decision",
-         "qualification",
-         "reviewer_name"
+         "decision"
         ]
        }
       }
@@ -4961,17 +5353,25 @@
             "coi_declared": {
              "type": "boolean"
             },
+            "counted": {
+             "type": "boolean"
+            },
             "decision": {
              "type": "string"
             },
             "id": {
              "type": "string"
+            },
+            "kind": {
+             "type": "string"
             }
            },
            "required": [
             "coi_declared",
+            "counted",
             "decision",
-            "id"
+            "id",
+            "kind"
            ]
           }
          },
@@ -4992,6 +5392,89 @@
       "$ref": "#/components/responses/Error"
      },
      "409": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/v1/admin/assurance/review-items/{item_id}/history": {
+   "get": {
+    "operationId": "get_admin_review_history",
+    "summary": "Admin review history.",
+    "x-access": {
+     "signed_in": true,
+     "roles": [
+      "ROLE_ADMIN, ROLE_CLINICIAN"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "item_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "events": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "actor_user_id": {
+              "type": "string"
+             },
+             "at": {
+              "type": "string"
+             },
+             "detail": {
+              "type": "object",
+              "properties": {
+               "subject_digest": {
+                "type": "string"
+               },
+               "subject_version": {
+                "type": "integer"
+               }
+              },
+              "required": [
+               "subject_digest",
+               "subject_version"
+              ]
+             },
+             "event": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "actor_user_id",
+             "at",
+             "detail",
+             "event"
+            ]
+           }
+          }
+         },
+         "required": [
+          "events"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
       "$ref": "#/components/responses/Error"
      }
     }
@@ -5048,6 +5531,71 @@
          },
          "required": [
           "retired"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/v1/admin/assurance/review-items/{item_id}/revoke": {
+   "post": {
+    "operationId": "post_admin_revoke_review",
+    "summary": "Admin revoke review.",
+    "x-access": {
+     "signed_in": true,
+     "roles": [
+      "ROLE_ADMIN, ROLE_CLINICIAN"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "item_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "reason": {}
+        },
+        "required": [
+         "reason"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "revoked": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "revoked"
          ]
         }
        }
@@ -5267,26 +5815,11 @@
      ]
     },
     "requestBody": {
-     "required": true,
+     "required": false,
      "content": {
       "application/json": {
        "schema": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-         "expires_on": {},
-         "qualification": {},
-         "registration_body": {},
-         "scope": {},
-         "user_id": {},
-         "verification_ref": {}
-        },
-        "required": [
-         "qualification",
-         "registration_body",
-         "user_id",
-         "verification_ref"
-        ]
+        "type": "object"
        }
       }
      }
@@ -17963,7 +18496,9 @@
                 }
                },
                "required": [
-                "missing_evidence"
+                "missing_evidence",
+                "pending_review",
+                "technical_failure"
                ]
               },
               "since": {
@@ -23172,6 +23707,294 @@
     }
    }
   },
+  "/api/v1/admin/pilot": {
+   "get": {
+    "operationId": "get_admin_pilot",
+    "summary": "Admin pilot.",
+    "x-access": {
+     "signed_in": true,
+     "roles": [
+      "ROLE_ADMIN, ROLE_CLINICIAN"
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "capabilities": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "invitations": {
+           "type": "object",
+           "properties": {
+            "open": {
+             "type": "integer"
+            },
+            "revoked": {
+             "type": "integer"
+            },
+            "used": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "open",
+            "revoked",
+            "used"
+           ]
+          },
+          "mode": {
+           "type": "string"
+          },
+          "participants": {
+           "type": "object",
+           "properties": {
+            "enrolled": {
+             "type": "integer"
+            },
+            "excluded": {
+             "type": "integer"
+            },
+            "withdrawn": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "enrolled",
+            "excluded",
+            "withdrawn"
+           ]
+          },
+          "real_participants_possible": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "capabilities",
+          "invitations",
+          "mode",
+          "participants",
+          "real_participants_possible"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/v1/admin/pilot/invitations": {
+   "post": {
+    "operationId": "post_admin_pilot_invite",
+    "summary": "Admin pilot invite.",
+    "x-access": {
+     "signed_in": true,
+     "roles": [
+      "ROLE_CLINICIAN"
+     ]
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "email": {},
+         "screened": {}
+        },
+        "required": [
+         "email",
+         "screened"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "invitation": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "expires_at": {
+             "type": "string"
+            },
+            "id": {
+             "type": "string"
+            },
+            "study_number": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "code",
+            "expires_at",
+            "id",
+            "study_number"
+           ]
+          }
+         },
+         "required": [
+          "invitation"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/v1/admin/pilot/invitations/{invitation_id}/revoke": {
+   "post": {
+    "operationId": "post_admin_pilot_revoke_invitation",
+    "summary": "Admin pilot revoke invitation.",
+    "x-access": {
+     "signed_in": true,
+     "roles": [
+      "ROLE_ADMIN, ROLE_CLINICIAN"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "invitation_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "revoked": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "revoked"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/v1/admin/pilot/participants/{study_number}/exclude": {
+   "post": {
+    "operationId": "post_admin_pilot_exclude",
+    "summary": "Admin pilot exclude.",
+    "x-access": {
+     "signed_in": true,
+     "roles": [
+      "ROLE_ADMIN, ROLE_CLINICIAN"
+     ]
+    },
+    "parameters": [
+     {
+      "name": "study_number",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "reason": {}
+        },
+        "required": [
+         "reason"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "participation": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "participation"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
   "/api/v1/admin/programs/{kind}": {
    "get": {
     "operationId": "get_admin_list_programs",
@@ -24149,46 +24972,7 @@
                "type": "string"
               },
               "duration": {
-               "type": [
-                "null",
-                "object"
-               ],
-               "properties": {
-                "source": {
-                 "type": "object",
-                 "properties": {
-                  "organization": {
-                   "type": "string"
-                  },
-                  "publication_date": {
-                   "type": "null"
-                  },
-                  "section": {
-                   "type": "null"
-                  },
-                  "title": {
-                   "type": "string"
-                  },
-                  "url": {
-                   "type": "null"
-                  },
-                  "version": {
-                   "type": "null"
-                  }
-                 },
-                 "required": [
-                  "organization",
-                  "publication_date",
-                  "section",
-                  "title",
-                  "url",
-                  "version"
-                 ]
-                },
-                "weeks": {
-                 "type": "integer"
-                }
-               }
+               "type": "null"
               },
               "educational_goals": {
                "type": "array",
@@ -24206,85 +24990,10 @@
                  "type": "object",
                  "properties": {
                   "all": {
-                   "type": [
-                    "array",
-                    "null"
-                   ],
-                   "items": {
-                    "type": "object",
-                    "properties": {
-                     "all": {
-                      "type": "null"
-                     },
-                     "any": {
-                      "type": "null"
-                     },
-                     "between": {
-                      "type": "null"
-                     },
-                     "compare": {
-                      "type": [
-                       "null",
-                       "object"
-                      ],
-                      "properties": {
-                       "obs": {
-                        "type": "string"
-                       },
-                       "op": {
-                        "type": "string"
-                       },
-                       "value": {
-                        "type": "string"
-                       }
-                      },
-                      "required": [
-                       "obs",
-                       "op",
-                       "value"
-                      ]
-                     },
-                     "interpretation": {
-                      "type": "null"
-                     },
-                     "repeated": {
-                      "type": "null"
-                     },
-                     "risk_flag": {
-                      "type": [
-                       "null",
-                       "object"
-                      ],
-                      "properties": {
-                       "ref": {
-                        "type": "string"
-                       }
-                      },
-                      "required": [
-                       "ref"
-                      ]
-                     },
-                     "vital_score": {
-                      "type": "null"
-                     }
-                    },
-                    "required": [
-                     "all",
-                     "any",
-                     "between",
-                     "compare",
-                     "interpretation",
-                     "repeated",
-                     "risk_flag",
-                     "vital_score"
-                    ]
-                   }
+                   "type": "null"
                   },
                   "any": {
-                   "type": [
-                    "array",
-                    "null"
-                   ],
+                   "type": "array",
                    "items": {
                     "type": "object",
                     "properties": {
@@ -24386,52 +25095,7 @@
                  ]
                 },
                 "exclusions": {
-                 "type": [
-                  "null",
-                  "object"
-                 ],
-                 "properties": {
-                  "all": {
-                   "type": "null"
-                  },
-                  "any": {
-                   "type": "null"
-                  },
-                  "between": {
-                   "type": "null"
-                  },
-                  "compare": {
-                   "type": "object",
-                   "properties": {
-                    "obs": {
-                     "type": "string"
-                    },
-                    "op": {
-                     "type": "string"
-                    },
-                    "value": {
-                     "type": "string"
-                    }
-                   },
-                   "required": [
-                    "obs",
-                    "op",
-                    "value"
-                   ]
-                  },
-                  "interpretation": {
-                   "type": "null"
-                  },
-                  "repeated": {
-                   "type": "null"
-                  },
-                  "risk_flag": {
-                   "type": "null"
-                  },
-                  "vital_score": {
-                   "type": "null"
-                  }
-                 }
+                 "type": "null"
                 },
                 "missing_data": {
                  "type": "object",
@@ -28906,6 +29570,161 @@
     }
    }
   },
+  "/api/v1/admin/service/suspension": {
+   "get": {
+    "operationId": "get_service_suspension",
+    "summary": "Service suspension.",
+    "x-access": {
+     "signed_in": true,
+     "roles": [
+      "ROLE_ADMIN, ROLE_CLINICIAN"
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "by_server_setting": {
+           "type": "boolean"
+          },
+          "last": {
+           "type": "object",
+           "properties": {
+            "action": {
+             "type": "string"
+            },
+            "actor_user_id": {
+             "type": "string"
+            },
+            "at": {
+             "type": "string"
+            },
+            "reason": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "action",
+            "actor_user_id",
+            "at",
+            "reason"
+           ]
+          },
+          "suspended": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "by_server_setting",
+          "last",
+          "suspended"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   },
+   "post": {
+    "operationId": "post_change_service_suspension",
+    "summary": "Change service suspension.",
+    "x-access": {
+     "signed_in": true,
+     "roles": [
+      "ROLE_ADMIN, ROLE_CLINICIAN"
+     ]
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "action": {},
+         "reason": {}
+        },
+        "required": [
+         "action",
+         "reason"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "by_server_setting": {
+           "type": "boolean"
+          },
+          "last": {
+           "type": "object",
+           "properties": {
+            "action": {
+             "type": "string"
+            },
+            "actor_user_id": {
+             "type": "string"
+            },
+            "at": {
+             "type": "string"
+            },
+            "reason": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "action",
+            "actor_user_id",
+            "at",
+            "reason"
+           ]
+          },
+          "suspended": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "by_server_setting",
+          "last",
+          "suspended"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
   "/api/v1/admin/users": {
    "get": {
     "operationId": "get_list_users",
@@ -31861,7 +32680,8 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
-         "email": {}
+         "email": {},
+         "invitation_code": {}
         },
         "required": [
          "email"
@@ -32765,6 +33585,9 @@
       }
      },
      "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
       "$ref": "#/components/responses/Error"
      }
     }
@@ -34764,6 +35587,9 @@
      "401": {
       "$ref": "#/components/responses/Error"
      },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
      "404": {
       "$ref": "#/components/responses/Error"
      }
@@ -35207,7 +36033,10 @@
               "type": "string"
              },
              "due_at": {
-              "type": "string"
+              "type": [
+               "null",
+               "string"
+              ]
              },
              "id": {
               "type": "string"
@@ -35216,13 +36045,19 @@
               "type": "string"
              },
              "notes": {
-              "type": "string"
+              "type": [
+               "null",
+               "string"
+              ]
              },
              "past_due": {
               "type": "boolean"
              },
              "place": {
-              "type": "string"
+              "type": [
+               "null",
+               "string"
+              ]
              },
              "recorded_by": {
               "type": "string"
@@ -35733,6 +36568,9 @@
       }
      },
      "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
       "$ref": "#/components/responses/Error"
      }
     }
@@ -37556,6 +38394,9 @@
      },
      "401": {
       "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
      }
     }
    }
@@ -37771,6 +38612,9 @@
       }
      },
      "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
       "$ref": "#/components/responses/Error"
      }
     }
@@ -44213,6 +45057,9 @@
      "401": {
       "$ref": "#/components/responses/Error"
      },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
      "404": {
       "$ref": "#/components/responses/Error"
      },
@@ -44931,6 +45778,9 @@
      "401": {
       "$ref": "#/components/responses/Error"
      },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
      "404": {
       "$ref": "#/components/responses/Error"
      },
@@ -45619,6 +46469,9 @@
      "401": {
       "$ref": "#/components/responses/Error"
      },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
      "404": {
       "$ref": "#/components/responses/Error"
      }
@@ -45682,6 +46535,9 @@
       }
      },
      "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
       "$ref": "#/components/responses/Error"
      },
      "404": {
@@ -47894,6 +48750,9 @@
       }
      },
      "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
       "$ref": "#/components/responses/Error"
      },
      "404": {
@@ -53439,6 +54298,9 @@
      "401": {
       "$ref": "#/components/responses/Error"
      },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
      "404": {
       "$ref": "#/components/responses/Error"
      },
@@ -54220,6 +55082,9 @@
       }
      },
      "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
       "$ref": "#/components/responses/Error"
      },
      "404": {
@@ -55118,6 +55983,2345 @@
     }
    }
   },
+  "/api/v1/me/export": {
+   "post": {
+    "operationId": "post_export_my_data",
+    "summary": "Everything about this person in one file. Asks for the password, because it is everything at once.",
+    "x-access": {
+     "signed_in": true
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "password": {}
+        },
+        "required": [
+         "password"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "account": {
+           "type": "object",
+           "properties": {
+            "created_at": {
+             "type": "string"
+            },
+            "email": {
+             "type": "string"
+            },
+            "id": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "created_at",
+            "email",
+            "id"
+           ]
+          },
+          "account_events": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "action": {
+              "type": "string"
+             },
+             "at": {
+              "type": "string"
+             },
+             "outcome": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "action",
+             "at",
+             "outcome"
+            ]
+           }
+          },
+          "computed_by_the_service": {
+           "type": "object",
+           "properties": {
+            "health_calculations": {
+             "type": "array",
+             "items": {}
+            },
+            "lab_extraction_jobs": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "created_at": {
+                "type": "string"
+               },
+               "extractor_version": {
+                "type": "string"
+               },
+               "finished_at": {
+                "type": "string"
+               },
+               "id": {
+                "type": "string"
+               },
+               "report_id": {
+                "type": "string"
+               },
+               "status": {
+                "type": "string"
+               }
+              },
+              "required": [
+               "created_at",
+               "extractor_version",
+               "finished_at",
+               "id",
+               "report_id",
+               "status"
+              ]
+             }
+            },
+            "lab_interpretations": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "calculated_at": {
+                "type": "string"
+               },
+               "engine_version": {
+                "type": "string"
+               },
+               "id": {
+                "type": "string"
+               },
+               "observation_id": {
+                "type": "string"
+               },
+               "report_id": {
+                "type": "string"
+               },
+               "status": {
+                "type": "string"
+               }
+              },
+              "required": [
+               "calculated_at",
+               "engine_version",
+               "id",
+               "observation_id",
+               "report_id",
+               "status"
+              ]
+             }
+            },
+            "program_evaluations": {
+             "type": "array",
+             "items": {}
+            },
+            "risk_evaluations": {
+             "type": "array",
+             "items": {}
+            },
+            "vital_score_snapshots": {
+             "type": "array",
+             "items": {}
+            }
+           },
+           "required": [
+            "health_calculations",
+            "lab_extraction_jobs",
+            "lab_interpretations",
+            "program_evaluations",
+            "risk_evaluations",
+            "vital_score_snapshots"
+           ]
+          },
+          "export_version": {
+           "type": "string"
+          },
+          "made_at": {
+           "type": "string"
+          },
+          "notes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "original_files": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "address": {
+              "type": "string"
+             },
+             "file_name": {
+              "type": "string"
+             },
+             "report_id": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "address",
+             "file_name",
+             "report_id"
+            ]
+           }
+          },
+          "records": {
+           "type": "object",
+           "properties": {
+            "care_items": {
+             "type": "array",
+             "items": {}
+            },
+            "consent_records": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "granted_at": {
+                "type": "string"
+               },
+               "id": {
+                "type": "string"
+               },
+               "notice_version": {
+                "type": "string"
+               },
+               "purpose": {
+                "type": "string"
+               },
+               "status": {
+                "type": "string"
+               },
+               "withdrawal_reason": {
+                "type": "null"
+               },
+               "withdrawn_at": {
+                "type": "null"
+               }
+              },
+              "required": [
+               "granted_at",
+               "id",
+               "notice_version",
+               "purpose",
+               "status",
+               "withdrawal_reason",
+               "withdrawn_at"
+              ]
+             }
+            },
+            "data_deletion_requests": {
+             "type": "array",
+             "items": {}
+            },
+            "dq_review_decisions": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "created_at": {
+                "type": "string"
+               },
+               "decision": {
+                "type": "string"
+               },
+               "id": {
+                "type": "string"
+               },
+               "item_id": {
+                "type": "string"
+               },
+               "reason": {
+                "type": "string"
+               },
+               "record": {
+                "type": "object",
+                "properties": {
+                 "kept": {
+                  "type": "null"
+                 },
+                 "observation_ids": {
+                  "type": "array",
+                  "items": {
+                   "type": "string"
+                  }
+                 }
+                },
+                "required": [
+                 "kept",
+                 "observation_ids"
+                ]
+               },
+               "sequence": {
+                "type": "integer"
+               }
+              },
+              "required": [
+               "created_at",
+               "decision",
+               "id",
+               "item_id",
+               "reason",
+               "record",
+               "sequence"
+              ]
+             }
+            },
+            "dq_review_items": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "created_at": {
+                "type": "string"
+               },
+               "fingerprint": {
+                "type": "string"
+               },
+               "id": {
+                "type": "string"
+               },
+               "kind": {
+                "type": "string"
+               },
+               "record": {
+                "type": "object",
+                "properties": {
+                 "detector": {
+                  "type": "string"
+                 },
+                 "observation_ids": {
+                  "type": "array",
+                  "items": {
+                   "type": "string"
+                  }
+                 },
+                 "reasons": {
+                  "type": "array",
+                  "items": {
+                   "type": "string"
+                  }
+                 },
+                 "report_ids": {
+                  "type": "array",
+                  "items": {
+                   "type": "string"
+                  }
+                 }
+                },
+                "required": [
+                 "detector",
+                 "observation_ids",
+                 "reasons",
+                 "report_ids"
+                ]
+               },
+               "resolved_at": {
+                "type": "string"
+               },
+               "status": {
+                "type": "string"
+               }
+              },
+              "required": [
+               "created_at",
+               "fingerprint",
+               "id",
+               "kind",
+               "record",
+               "resolved_at",
+               "status"
+              ]
+             }
+            },
+            "health_family_history": {
+             "type": "array",
+             "items": {}
+            },
+            "health_goal_checkins": {
+             "type": "array",
+             "items": {}
+            },
+            "health_goals": {
+             "type": "array",
+             "items": {}
+            },
+            "health_history_entries": {
+             "type": "array",
+             "items": {}
+            },
+            "health_lifestyle_records": {
+             "type": "array",
+             "items": {}
+            },
+            "health_observations": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "confirmation": {
+                "type": "string"
+               },
+               "created_at": {
+                "type": "string"
+               },
+               "id": {
+                "type": "string"
+               },
+               "kind": {
+                "type": "string"
+               },
+               "measured_at": {
+                "type": "string"
+               },
+               "record": {
+                "type": "object",
+                "properties": {
+                 "catalogue_version": {
+                  "type": "string"
+                 },
+                 "components": {
+                  "type": "object",
+                  "properties": {
+                   "diastolic": {
+                    "type": "object",
+                    "properties": {
+                     "unit": {
+                      "type": "string"
+                     },
+                     "value": {
+                      "type": "string"
+                     }
+                    },
+                    "required": [
+                     "unit",
+                     "value"
+                    ]
+                   },
+                   "systolic": {
+                    "type": "object",
+                    "properties": {
+                     "unit": {
+                      "type": "string"
+                     },
+                     "value": {
+                      "type": "string"
+                     }
+                    },
+                    "required": [
+                     "unit",
+                     "value"
+                    ]
+                   }
+                  },
+                  "required": [
+                   "diastolic",
+                   "systolic"
+                  ]
+                 },
+                 "context": {
+                  "type": "object",
+                  "properties": {
+                   "arm": {
+                    "type": "string"
+                   },
+                   "position": {
+                    "type": "string"
+                   },
+                   "rested_minutes": {
+                    "type": "integer"
+                   },
+                   "setting": {
+                    "type": "string"
+                   }
+                  },
+                  "required": [
+                   "arm",
+                   "position",
+                   "rested_minutes",
+                   "setting"
+                  ]
+                 },
+                 "entered": {
+                  "type": "object",
+                  "properties": {
+                   "diastolic": {
+                    "type": "object",
+                    "properties": {
+                     "unit": {
+                      "type": "string"
+                     },
+                     "value": {
+                      "type": "string"
+                     }
+                    },
+                    "required": [
+                     "unit",
+                     "value"
+                    ]
+                   },
+                   "systolic": {
+                    "type": "object",
+                    "properties": {
+                     "unit": {
+                      "type": "string"
+                     },
+                     "value": {
+                      "type": "string"
+                     }
+                    },
+                    "required": [
+                     "unit",
+                     "value"
+                    ]
+                   }
+                  },
+                  "required": [
+                   "diastolic",
+                   "systolic"
+                  ]
+                 },
+                 "kind": {
+                  "type": "string"
+                 },
+                 "method": {
+                  "type": "string"
+                 },
+                 "note": {
+                  "type": "null"
+                 }
+                },
+                "required": [
+                 "catalogue_version",
+                 "components",
+                 "context",
+                 "entered",
+                 "kind",
+                 "method",
+                 "note"
+                ]
+               },
+               "source_kind": {
+                "type": "string"
+               },
+               "status": {
+                "type": "string"
+               },
+               "supersedes_id": {
+                "type": "null"
+               }
+              },
+              "required": [
+               "confirmation",
+               "created_at",
+               "id",
+               "kind",
+               "measured_at",
+               "record",
+               "source_kind",
+               "status",
+               "supersedes_id"
+              ]
+             }
+            },
+            "health_provenance_events": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "action": {
+                "type": "string"
+               },
+               "at": {
+                "type": "string"
+               },
+               "channel": {
+                "type": "string"
+               },
+               "details": {
+                "type": "null"
+               },
+               "id": {
+                "type": "string"
+               },
+               "observation_id": {
+                "type": "string"
+               }
+              },
+              "required": [
+               "action",
+               "at",
+               "channel",
+               "details",
+               "id",
+               "observation_id"
+              ]
+             }
+            },
+            "incident_reports": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "capability_id": {
+                "type": "null"
+               },
+               "category": {
+                "type": "string"
+               },
+               "created_at": {
+                "type": "string"
+               },
+               "description": {
+                "type": "string"
+               },
+               "id": {
+                "type": "string"
+               },
+               "reported_severity": {
+                "type": "string"
+               },
+               "status": {
+                "type": "string"
+               },
+               "updated_at": {
+                "type": "string"
+               }
+              },
+              "required": [
+               "capability_id",
+               "category",
+               "created_at",
+               "description",
+               "id",
+               "reported_severity",
+               "status",
+               "updated_at"
+              ]
+             }
+            },
+            "lab_amendments": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "created_at": {
+                "type": "string"
+               },
+               "id": {
+                "type": "string"
+               },
+               "observation_id": {
+                "type": "string"
+               },
+               "reason": {
+                "type": "string"
+               },
+               "record": {
+                "type": "object",
+                "properties": {
+                 "after": {
+                  "type": "object",
+                  "properties": {
+                   "canonical_unit": {
+                    "type": "string"
+                   },
+                   "canonical_value": {
+                    "type": "string"
+                   },
+                   "comparator": {
+                    "type": "null"
+                   },
+                   "loinc": {
+                    "type": "string"
+                   },
+                   "printed_flag": {
+                    "type": "string"
+                   },
+                   "reference_range_text": {
+                    "type": "string"
+                   },
+                   "sample_date": {
+                    "type": "string"
+                   },
+                   "scorable": {
+                    "type": "boolean"
+                   },
+                   "test_id": {
+                    "type": "string"
+                   },
+                   "test_name": {
+                    "type": "string"
+                   },
+                   "unit": {
+                    "type": "string"
+                   },
+                   "value": {
+                    "type": "string"
+                   }
+                  },
+                  "required": [
+                   "canonical_unit",
+                   "canonical_value",
+                   "comparator",
+                   "loinc",
+                   "printed_flag",
+                   "reference_range_text",
+                   "sample_date",
+                   "scorable",
+                   "test_id",
+                   "test_name",
+                   "unit",
+                   "value"
+                  ]
+                 },
+                 "before": {
+                  "type": "object",
+                  "properties": {
+                   "canonical_unit": {
+                    "type": "string"
+                   },
+                   "canonical_value": {
+                    "type": "string"
+                   },
+                   "comparator": {
+                    "type": "null"
+                   },
+                   "loinc": {
+                    "type": "string"
+                   },
+                   "printed_flag": {
+                    "type": "string"
+                   },
+                   "reference_range_text": {
+                    "type": "string"
+                   },
+                   "sample_date": {
+                    "type": "string"
+                   },
+                   "scorable": {
+                    "type": "boolean"
+                   },
+                   "test_id": {
+                    "type": "string"
+                   },
+                   "test_name": {
+                    "type": "string"
+                   },
+                   "unit": {
+                    "type": "string"
+                   },
+                   "value": {
+                    "type": "string"
+                   }
+                  },
+                  "required": [
+                   "canonical_unit",
+                   "canonical_value",
+                   "comparator",
+                   "loinc",
+                   "printed_flag",
+                   "reference_range_text",
+                   "sample_date",
+                   "scorable",
+                   "test_id",
+                   "test_name",
+                   "unit",
+                   "value"
+                  ]
+                 },
+                 "changes": {
+                  "type": "object",
+                  "properties": {
+                   "value": {
+                    "type": "object",
+                    "properties": {
+                     "from": {
+                      "type": "string"
+                     },
+                     "to": {
+                      "type": "string"
+                     }
+                    },
+                    "required": [
+                     "from",
+                     "to"
+                    ]
+                   }
+                  },
+                  "required": [
+                   "value"
+                  ]
+                 },
+                 "fields": {
+                  "type": "array",
+                  "items": {
+                   "type": "string"
+                  }
+                 },
+                 "invalidated": {
+                  "type": "object",
+                  "properties": {
+                   "lab_interpretations": {
+                    "type": "array",
+                    "items": {}
+                   },
+                   "program_evaluations": {
+                    "type": "array",
+                    "items": {}
+                   },
+                   "risk_evaluations": {
+                    "type": "array",
+                    "items": {}
+                   },
+                   "vital_score_snapshots": {
+                    "type": "array",
+                    "items": {}
+                   }
+                  },
+                  "required": [
+                   "lab_interpretations",
+                   "program_evaluations",
+                   "risk_evaluations",
+                   "vital_score_snapshots"
+                  ]
+                 },
+                 "service_version": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "after",
+                 "before",
+                 "changes",
+                 "fields",
+                 "invalidated",
+                 "service_version"
+                ]
+               },
+               "report_id": {
+                "type": "string"
+               },
+               "sequence": {
+                "type": "integer"
+               }
+              },
+              "required": [
+               "created_at",
+               "id",
+               "observation_id",
+               "reason",
+               "record",
+               "report_id",
+               "sequence"
+              ]
+             }
+            },
+            "lab_observations": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "confidence": {
+                "type": "number"
+               },
+               "confirmed": {
+                "type": "object",
+                "properties": {
+                 "canonical_unit": {
+                  "type": "string"
+                 },
+                 "canonical_value": {
+                  "type": "string"
+                 },
+                 "comparator": {
+                  "type": "null"
+                 },
+                 "loinc": {
+                  "type": [
+                   "null",
+                   "string"
+                  ]
+                 },
+                 "printed_flag": {
+                  "type": [
+                   "null",
+                   "string"
+                  ]
+                 },
+                 "reference_range_text": {
+                  "type": "string"
+                 },
+                 "sample_date": {
+                  "type": "string"
+                 },
+                 "scorable": {
+                  "type": "boolean"
+                 },
+                 "test_id": {
+                  "type": "string"
+                 },
+                 "test_name": {
+                  "type": "string"
+                 },
+                 "unit": {
+                  "type": "string"
+                 },
+                 "value": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "canonical_unit",
+                 "canonical_value",
+                 "comparator",
+                 "loinc",
+                 "printed_flag",
+                 "reference_range_text",
+                 "sample_date",
+                 "scorable",
+                 "test_id",
+                 "test_name",
+                 "unit",
+                 "value"
+                ]
+               },
+               "confirmed_at": {
+                "type": "string"
+               },
+               "created_at": {
+                "type": "string"
+               },
+               "evidence": {
+                "type": "object",
+                "properties": {
+                 "association": {
+                  "type": "string"
+                 },
+                 "bbox": {
+                  "type": "array",
+                  "items": {
+                   "type": "number"
+                  }
+                 },
+                 "calibrated": {
+                  "type": "boolean"
+                 },
+                 "cells": {
+                  "type": "object",
+                  "properties": {
+                   "flag": {
+                    "type": "object",
+                    "properties": {
+                     "bbox": {
+                      "type": "array",
+                      "items": {
+                       "type": "number"
+                      }
+                     },
+                     "text": {
+                      "type": "string"
+                     }
+                    },
+                    "required": [
+                     "bbox",
+                     "text"
+                    ]
+                   },
+                   "name": {
+                    "type": "object",
+                    "properties": {
+                     "bbox": {
+                      "type": "array",
+                      "items": {
+                       "type": "number"
+                      }
+                     },
+                     "text": {
+                      "type": "string"
+                     }
+                    },
+                    "required": [
+                     "bbox",
+                     "text"
+                    ]
+                   },
+                   "range": {
+                    "type": "object",
+                    "properties": {
+                     "bbox": {
+                      "type": "array",
+                      "items": {
+                       "type": "number"
+                      }
+                     },
+                     "text": {
+                      "type": "string"
+                     }
+                    },
+                    "required": [
+                     "bbox",
+                     "text"
+                    ]
+                   },
+                   "result": {
+                    "type": "object",
+                    "properties": {
+                     "bbox": {
+                      "type": "array",
+                      "items": {
+                       "type": "number"
+                      }
+                     },
+                     "text": {
+                      "type": "string"
+                     }
+                    },
+                    "required": [
+                     "bbox",
+                     "text"
+                    ]
+                   },
+                   "unit": {
+                    "type": "object",
+                    "properties": {
+                     "bbox": {
+                      "type": "array",
+                      "items": {
+                       "type": "number"
+                      }
+                     },
+                     "text": {
+                      "type": "string"
+                     }
+                    },
+                    "required": [
+                     "bbox",
+                     "text"
+                    ]
+                   }
+                  },
+                  "required": [
+                   "name",
+                   "range",
+                   "result",
+                   "unit"
+                  ]
+                 },
+                 "components": {
+                  "type": "object",
+                  "properties": {
+                   "identity": {
+                    "type": "number"
+                   },
+                   "numeric": {
+                    "type": "number"
+                   },
+                   "reference_interval": {
+                    "type": "number"
+                   },
+                   "table_association": {
+                    "type": "number"
+                   },
+                   "text_recognition": {
+                    "type": "number"
+                   },
+                   "unit": {
+                    "type": "number"
+                   }
+                  },
+                  "required": [
+                   "identity",
+                   "numeric",
+                   "reference_interval",
+                   "table_association",
+                   "text_recognition",
+                   "unit"
+                  ]
+                 },
+                 "coordinate_space": {
+                  "type": "string"
+                 },
+                 "engine": {
+                  "type": "string"
+                 },
+                 "engine_version": {
+                  "type": "string"
+                 },
+                 "extracted_at": {
+                  "type": "string"
+                 },
+                 "field_warnings": {
+                  "type": "object",
+                  "properties": {}
+                 },
+                 "identity": {
+                  "type": "object",
+                  "properties": {
+                   "class": {
+                    "type": "string"
+                   },
+                   "method_qualifier": {
+                    "type": "null"
+                   },
+                   "reason": {
+                    "type": "string"
+                   },
+                   "test_id": {
+                    "type": "string"
+                   }
+                  },
+                  "required": [
+                   "class",
+                   "reason",
+                   "test_id"
+                  ]
+                 },
+                 "method": {
+                  "type": "object",
+                  "properties": {
+                   "source": {
+                    "type": "string"
+                   },
+                   "text": {
+                    "type": "null"
+                   }
+                  },
+                  "required": [
+                   "source",
+                   "text"
+                  ]
+                 },
+                 "needs_review": {
+                  "type": "boolean"
+                 },
+                 "page": {
+                  "type": "integer"
+                 },
+                 "page_size": {
+                  "type": "array",
+                  "items": {
+                   "type": "number"
+                  }
+                 },
+                 "preprocess": {
+                  "type": "null"
+                 },
+                 "range_structure": {
+                  "type": "object",
+                  "properties": {
+                   "high_inclusive": {
+                    "type": "boolean"
+                   },
+                   "labelled": {
+                    "type": "boolean"
+                   },
+                   "low_inclusive": {
+                    "type": "boolean"
+                   },
+                   "structure": {
+                    "type": "string"
+                   },
+                   "usable_for_comparison": {
+                    "type": "boolean"
+                   }
+                  },
+                  "required": [
+                   "high_inclusive",
+                   "labelled",
+                   "low_inclusive",
+                   "structure",
+                   "usable_for_comparison"
+                  ]
+                 },
+                 "required_fields": {
+                  "type": "array",
+                  "items": {}
+                 },
+                 "route": {
+                  "type": "string"
+                 },
+                 "row_issues": {
+                  "type": "array",
+                  "items": {}
+                 },
+                 "section": {
+                  "type": "null"
+                 },
+                 "specimen": {
+                  "type": "object",
+                  "properties": {
+                   "source": {
+                    "type": "string"
+                   },
+                   "text": {
+                    "type": "null"
+                   }
+                  },
+                  "required": [
+                   "source",
+                   "text"
+                  ]
+                 },
+                 "thresholds_calibrated_for_engine": {
+                  "type": "boolean"
+                 },
+                 "uncertain_fields": {
+                  "type": "array",
+                  "items": {
+                   "type": "string"
+                  }
+                 },
+                 "unit_hint": {
+                  "type": "null"
+                 },
+                 "version": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "association",
+                 "bbox",
+                 "calibrated",
+                 "cells",
+                 "components",
+                 "coordinate_space",
+                 "engine",
+                 "engine_version",
+                 "extracted_at",
+                 "field_warnings",
+                 "identity",
+                 "method",
+                 "needs_review",
+                 "page",
+                 "page_size",
+                 "preprocess",
+                 "range_structure",
+                 "required_fields",
+                 "route",
+                 "row_issues",
+                 "section",
+                 "specimen",
+                 "thresholds_calibrated_for_engine",
+                 "uncertain_fields",
+                 "unit_hint",
+                 "version"
+                ]
+               },
+               "id": {
+                "type": "string"
+               },
+               "normalized": {
+                "type": "object",
+                "properties": {
+                 "canonical_reference_range": {
+                  "type": "object",
+                  "properties": {
+                   "high": {
+                    "type": [
+                     "null",
+                     "string"
+                    ]
+                   },
+                   "high_inclusive": {
+                    "type": "boolean"
+                   },
+                   "low": {
+                    "type": [
+                     "null",
+                     "string"
+                    ]
+                   },
+                   "low_inclusive": {
+                    "type": "boolean"
+                   },
+                   "text": {
+                    "type": "string"
+                   }
+                  },
+                  "required": [
+                   "high",
+                   "high_inclusive",
+                   "low",
+                   "low_inclusive",
+                   "text"
+                  ]
+                 },
+                 "canonical_unit": {
+                  "type": "string"
+                 },
+                 "canonical_value": {
+                  "type": "string"
+                 },
+                 "comparator": {
+                  "type": "null"
+                 },
+                 "conversion_basis": {
+                  "type": "null"
+                 },
+                 "loinc": {
+                  "type": [
+                   "null",
+                   "string"
+                  ]
+                 },
+                 "mapping_confidence": {
+                  "type": "number"
+                 },
+                 "mapping_method": {
+                  "type": "string"
+                 },
+                 "printed_flag": {
+                  "type": [
+                   "null",
+                   "string"
+                  ]
+                 },
+                 "reference_range": {
+                  "type": "object",
+                  "properties": {
+                   "high": {
+                    "type": [
+                     "null",
+                     "string"
+                    ]
+                   },
+                   "high_inclusive": {
+                    "type": "boolean"
+                   },
+                   "low": {
+                    "type": [
+                     "null",
+                     "string"
+                    ]
+                   },
+                   "low_inclusive": {
+                    "type": "boolean"
+                   },
+                   "text": {
+                    "type": "string"
+                   }
+                  },
+                  "required": [
+                   "high",
+                   "high_inclusive",
+                   "low",
+                   "low_inclusive",
+                   "text"
+                  ]
+                 },
+                 "test_id": {
+                  "type": "string"
+                 },
+                 "test_name": {
+                  "type": "string"
+                 },
+                 "unit": {
+                  "type": "string"
+                 },
+                 "value": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "canonical_reference_range",
+                 "canonical_unit",
+                 "canonical_value",
+                 "comparator",
+                 "conversion_basis",
+                 "loinc",
+                 "mapping_confidence",
+                 "mapping_method",
+                 "printed_flag",
+                 "reference_range",
+                 "test_id",
+                 "test_name",
+                 "unit",
+                 "value"
+                ]
+               },
+               "position": {
+                "type": "integer"
+               },
+               "raw": {
+                "type": "object",
+                "properties": {
+                 "flag_text": {
+                  "type": [
+                   "null",
+                   "string"
+                  ]
+                 },
+                 "line_confidence": {
+                  "type": "number"
+                 },
+                 "page": {
+                  "type": "integer"
+                 },
+                 "printed_name": {
+                  "type": "string"
+                 },
+                 "reference_range_text": {
+                  "type": "string"
+                 },
+                 "source": {
+                  "type": "string"
+                 },
+                 "source_text": {
+                  "type": "string"
+                 },
+                 "unit_text": {
+                  "type": "string"
+                 },
+                 "value_text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "flag_text",
+                 "line_confidence",
+                 "page",
+                 "printed_name",
+                 "reference_range_text",
+                 "source",
+                 "source_text",
+                 "unit_text",
+                 "value_text"
+                ]
+               },
+               "report_id": {
+                "type": "string"
+               },
+               "scorable": {
+                "type": "boolean"
+               },
+               "source_page": {
+                "type": "integer"
+               },
+               "status": {
+                "type": "string"
+               },
+               "updated_at": {
+                "type": "string"
+               },
+               "user_values": {
+                "type": "null"
+               },
+               "warnings": {
+                "type": "array",
+                "items": {
+                 "type": "string"
+                }
+               }
+              },
+              "required": [
+               "confidence",
+               "confirmed",
+               "confirmed_at",
+               "created_at",
+               "evidence",
+               "id",
+               "normalized",
+               "position",
+               "raw",
+               "report_id",
+               "scorable",
+               "source_page",
+               "status",
+               "updated_at",
+               "user_values",
+               "warnings"
+              ]
+             }
+            },
+            "lab_reports": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "analysis": {
+                "type": "object",
+                "properties": {
+                 "collection_time": {
+                  "type": "object",
+                  "properties": {
+                   "source": {
+                    "type": "string"
+                   },
+                   "text": {
+                    "type": "null"
+                   }
+                  },
+                  "required": [
+                   "source",
+                   "text"
+                  ]
+                 },
+                 "coordinate_space": {
+                  "type": "string"
+                 },
+                 "document": {
+                  "type": "object",
+                  "properties": {
+                   "class": {
+                    "type": "string"
+                   },
+                   "pdf_kind": {
+                    "type": "string"
+                   }
+                  },
+                  "required": [
+                   "class",
+                   "pdf_kind"
+                  ]
+                 },
+                 "elapsed_seconds": {
+                  "type": "number"
+                 },
+                 "engine": {
+                  "type": "null"
+                 },
+                 "engine_version": {
+                  "type": "null"
+                 },
+                 "fasting": {
+                  "type": "object",
+                  "properties": {
+                   "source": {
+                    "type": "string"
+                   },
+                   "text": {
+                    "type": "null"
+                   }
+                  },
+                  "required": [
+                   "source",
+                   "text"
+                  ]
+                 },
+                 "page_analysis": {
+                  "type": "object",
+                  "properties": {
+                   "findings": {
+                    "type": "array",
+                    "items": {}
+                   },
+                   "missing_printed_pages": {
+                    "type": "array",
+                    "items": {}
+                   },
+                   "page_count": {
+                    "type": "integer"
+                   },
+                   "pages": {
+                    "type": "array",
+                    "items": {
+                     "type": "object",
+                     "properties": {
+                      "page": {
+                       "type": "integer"
+                      },
+                      "patient_fingerprint": {
+                       "type": "string"
+                      },
+                      "sample_date": {
+                       "type": "string"
+                      },
+                      "sample_date_text_present": {
+                       "type": "boolean"
+                      }
+                     },
+                     "required": [
+                      "page",
+                      "patient_fingerprint",
+                      "sample_date",
+                      "sample_date_text_present"
+                     ]
+                    }
+                   },
+                   "quarantined_pages": {
+                    "type": "array",
+                    "items": {}
+                   }
+                  },
+                  "required": [
+                   "findings",
+                   "missing_printed_pages",
+                   "page_count",
+                   "pages",
+                   "quarantined_pages"
+                  ]
+                 },
+                 "pages": {
+                  "type": "object",
+                  "additionalProperties": {
+                   "type": "object",
+                   "properties": {
+                    "route": {
+                     "type": "string"
+                    },
+                    "size": {
+                     "type": "array",
+                     "items": {
+                      "type": "number"
+                     }
+                    }
+                   },
+                   "required": [
+                    "route",
+                    "size"
+                   ]
+                  }
+                 },
+                 "quality_issues": {
+                  "type": "array",
+                  "items": {}
+                 },
+                 "report_warnings": {
+                  "type": "array",
+                  "items": {}
+                 },
+                 "unread_lines": {
+                  "type": "object",
+                  "properties": {
+                   "lines": {
+                    "type": "array",
+                    "items": {}
+                   },
+                   "pictures": {
+                    "type": "array",
+                    "items": {}
+                   },
+                   "total": {
+                    "type": "integer"
+                   },
+                   "version": {
+                    "type": "string"
+                   }
+                  },
+                  "required": [
+                   "lines",
+                   "pictures",
+                   "total",
+                   "version"
+                  ]
+                 },
+                 "version": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "collection_time",
+                 "coordinate_space",
+                 "document",
+                 "elapsed_seconds",
+                 "engine",
+                 "engine_version",
+                 "fasting",
+                 "page_analysis",
+                 "pages",
+                 "quality_issues",
+                 "report_warnings",
+                 "unread_lines",
+                 "version"
+                ]
+               },
+               "confirmed_at": {
+                "type": "string"
+               },
+               "content_type": {
+                "type": "string"
+               },
+               "created_at": {
+                "type": "string"
+               },
+               "deleted_at": {
+                "type": "null"
+               },
+               "error_code": {
+                "type": "null"
+               },
+               "extractor_version": {
+                "type": "string"
+               },
+               "file_kind": {
+                "type": "string"
+               },
+               "id": {
+                "type": "string"
+               },
+               "metadata_confirmed": {
+                "type": "object",
+                "properties": {
+                 "lab_name": {
+                  "type": "string"
+                 },
+                 "sample_date": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "lab_name",
+                 "sample_date"
+                ]
+               },
+               "metadata_raw": {
+                "type": "object",
+                "properties": {
+                 "lab_name": {
+                  "type": "string"
+                 },
+                 "patient_age": {
+                  "type": "integer"
+                 },
+                 "patient_name": {
+                  "type": "string"
+                 },
+                 "patient_names_differ": {
+                  "type": "boolean"
+                 },
+                 "patient_sex": {
+                  "type": "string"
+                 },
+                 "sample_date": {
+                  "type": "string"
+                 },
+                 "sample_date_assumed_day_first": {
+                  "type": "boolean"
+                 },
+                 "sample_date_text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "lab_name",
+                 "patient_age",
+                 "patient_name",
+                 "patient_names_differ",
+                 "patient_sex",
+                 "sample_date",
+                 "sample_date_assumed_day_first",
+                 "sample_date_text"
+                ]
+               },
+               "metadata_user": {
+                "type": "object",
+                "properties": {
+                 "sample_date": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "sample_date"
+                ]
+               },
+               "original_filename": {
+                "type": "string"
+               },
+               "page_count": {
+                "type": "integer"
+               },
+               "processed_at": {
+                "type": "string"
+               },
+               "size_bytes": {
+                "type": "integer"
+               },
+               "stats": {
+                "type": "object",
+                "properties": {
+                 "document_class": {
+                  "type": "string"
+                 },
+                 "elapsed_seconds": {
+                  "type": "number"
+                 },
+                 "engine": {
+                  "type": "null"
+                 },
+                 "extractor_version": {
+                  "type": "string"
+                 },
+                 "lines": {
+                  "type": "integer"
+                 },
+                 "mean_ocr_confidence": {
+                  "type": "null"
+                 },
+                 "needs_review": {
+                  "type": "integer"
+                 },
+                 "observations": {
+                  "type": "integer"
+                 },
+                 "ocr_pages": {
+                  "type": "integer"
+                 },
+                 "pages": {
+                  "type": "integer"
+                 },
+                 "table_rows": {
+                  "type": "integer"
+                 },
+                 "text_pages": {
+                  "type": "integer"
+                 },
+                 "unread_lines": {
+                  "type": "integer"
+                 }
+                },
+                "required": [
+                 "document_class",
+                 "elapsed_seconds",
+                 "engine",
+                 "extractor_version",
+                 "lines",
+                 "mean_ocr_confidence",
+                 "needs_review",
+                 "observations",
+                 "ocr_pages",
+                 "pages",
+                 "table_rows",
+                 "text_pages",
+                 "unread_lines"
+                ]
+               },
+               "status": {
+                "type": "string"
+               },
+               "updated_at": {
+                "type": "string"
+               },
+               "warnings": {
+                "type": "array",
+                "items": {}
+               }
+              },
+              "required": [
+               "analysis",
+               "confirmed_at",
+               "content_type",
+               "created_at",
+               "deleted_at",
+               "error_code",
+               "extractor_version",
+               "file_kind",
+               "id",
+               "metadata_confirmed",
+               "metadata_raw",
+               "metadata_user",
+               "original_filename",
+               "page_count",
+               "processed_at",
+               "size_bytes",
+               "stats",
+               "status",
+               "updated_at",
+               "warnings"
+              ]
+             }
+            },
+            "lab_revisions": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "changes": {
+                "type": "object",
+                "properties": {
+                 "sample_date": {
+                  "type": "object",
+                  "properties": {
+                   "from": {
+                    "type": "string"
+                   },
+                   "to": {
+                    "type": "string"
+                   }
+                  },
+                  "required": [
+                   "from",
+                   "to"
+                  ]
+                 }
+                },
+                "required": [
+                 "sample_date"
+                ]
+               },
+               "created_at": {
+                "type": "string"
+               },
+               "id": {
+                "type": "string"
+               },
+               "kind": {
+                "type": "string"
+               },
+               "observation_id": {
+                "type": "null"
+               },
+               "reason": {
+                "type": "null"
+               },
+               "report_id": {
+                "type": "string"
+               },
+               "sequence": {
+                "type": "integer"
+               }
+              },
+              "required": [
+               "changes",
+               "created_at",
+               "id",
+               "kind",
+               "observation_id",
+               "reason",
+               "report_id",
+               "sequence"
+              ]
+             }
+            },
+            "pilot_participants": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "consent_version": {
+                "type": "string"
+               },
+               "criteria_version": {
+                "type": "string"
+               },
+               "ended_at": {
+                "type": "string"
+               },
+               "ended_by": {
+                "type": "string"
+               },
+               "enrolled_at": {
+                "type": "string"
+               },
+               "status": {
+                "type": "string"
+               },
+               "study_number": {
+                "type": "string"
+               }
+              },
+              "required": [
+               "consent_version",
+               "criteria_version",
+               "ended_at",
+               "ended_by",
+               "enrolled_at",
+               "status",
+               "study_number"
+              ]
+             }
+            },
+            "program_activity_records": {
+             "type": "array",
+             "items": {}
+            },
+            "program_enrollments": {
+             "type": "array",
+             "items": {}
+            },
+            "reviewer_credentials": {
+             "type": "array",
+             "items": {}
+            },
+            "user_profiles": {
+             "type": "array",
+             "items": {}
+            },
+            "user_roles": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "granted_at": {
+                "type": "string"
+               },
+               "role_id": {
+                "type": "integer"
+               }
+              },
+              "required": [
+               "granted_at",
+               "role_id"
+              ]
+             }
+            },
+            "vita_conversations": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "created_at": {
+                "type": "string"
+               },
+               "expires_at": {
+                "type": "string"
+               },
+               "id": {
+                "type": "string"
+               },
+               "title": {
+                "type": "string"
+               },
+               "updated_at": {
+                "type": "string"
+               }
+              },
+              "required": [
+               "created_at",
+               "expires_at",
+               "id",
+               "title",
+               "updated_at"
+              ]
+             }
+            },
+            "vita_messages": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "content": {
+                "type": "object",
+                "properties": {
+                 "open_it_at": {
+                  "type": "string"
+                 },
+                 "response": {
+                  "type": "object",
+                  "properties": {
+                   "assistant": {
+                    "type": "object",
+                    "properties": {
+                     "mode": {
+                      "type": "string"
+                     },
+                     "reason": {
+                      "type": "string"
+                     }
+                    },
+                    "required": [
+                     "mode",
+                     "reason"
+                    ]
+                   },
+                   "blocks": {
+                    "type": "array",
+                    "items": {
+                     "type": "object",
+                     "properties": {
+                      "group": {
+                       "type": "string"
+                      },
+                      "items": {
+                       "type": "array",
+                       "items": {
+                        "type": "object",
+                        "properties": {
+                         "comparator": {
+                          "type": "null"
+                         },
+                         "date": {
+                          "type": "string"
+                         },
+                         "label": {
+                          "type": "string"
+                         },
+                         "limitations": {
+                          "type": "array",
+                          "items": {
+                           "type": "string"
+                          }
+                         },
+                         "printed_flag_text": {
+                          "type": [
+                           "null",
+                           "string"
+                          ]
+                         },
+                         "reference_range_text": {
+                          "type": "string"
+                         },
+                         "report_id": {
+                          "type": "string"
+                         },
+                         "source": {
+                          "type": "string"
+                         },
+                         "test_id": {
+                          "type": "string"
+                         },
+                         "unit": {
+                          "type": "string"
+                         },
+                         "value": {
+                          "type": "string"
+                         },
+                         "verification_status": {
+                          "type": "string"
+                         }
+                        },
+                        "required": [
+                         "comparator",
+                         "date",
+                         "label",
+                         "limitations",
+                         "printed_flag_text",
+                         "reference_range_text",
+                         "report_id",
+                         "source",
+                         "test_id",
+                         "unit",
+                         "value",
+                         "verification_status"
+                        ]
+                       }
+                      },
+                      "link": {
+                       "type": "string"
+                      },
+                      "text": {
+                       "type": "string"
+                      },
+                      "title": {
+                       "type": "string"
+                      },
+                      "tone": {
+                       "type": "string"
+                      },
+                      "type": {
+                       "type": "string"
+                      }
+                     },
+                     "required": [
+                      "type"
+                     ]
+                    }
+                   },
+                   "citations": {
+                    "type": "array",
+                    "items": {}
+                   },
+                   "conversation": {
+                    "type": "object",
+                    "properties": {
+                     "created_at": {
+                      "type": "string"
+                     },
+                     "expires_at": {
+                      "type": "string"
+                     },
+                     "id": {
+                      "type": "string"
+                     },
+                     "title": {
+                      "type": "string"
+                     },
+                     "updated_at": {
+                      "type": "string"
+                     }
+                    },
+                    "required": [
+                     "created_at",
+                     "expires_at",
+                     "id",
+                     "title",
+                     "updated_at"
+                    ]
+                   },
+                   "disclaimer": {
+                    "type": "string"
+                   },
+                   "generation": {
+                    "type": "object",
+                    "properties": {
+                     "mode": {
+                      "type": "string"
+                     }
+                    },
+                    "required": [
+                     "mode"
+                    ]
+                   },
+                   "mode": {
+                    "type": "string"
+                   },
+                   "personal_context_used": {
+                    "type": "boolean"
+                   },
+                   "records_used": {
+                    "type": "array",
+                    "items": {
+                     "type": "object",
+                     "properties": {
+                      "count": {
+                       "type": "integer"
+                      },
+                      "group": {
+                       "type": "string"
+                      },
+                      "label": {
+                       "type": "string"
+                      },
+                      "latest_date": {
+                       "type": "string"
+                      },
+                      "link": {
+                       "type": "string"
+                      }
+                     },
+                     "required": [
+                      "count",
+                      "group",
+                      "label",
+                      "latest_date",
+                      "link"
+                     ]
+                    }
+                   },
+                   "status": {
+                    "type": "string"
+                   },
+                   "stored": {
+                    "type": "boolean"
+                   },
+                   "tools_used": {
+                    "type": "array",
+                    "items": {}
+                   }
+                  },
+                  "required": [
+                   "assistant",
+                   "blocks",
+                   "citations",
+                   "conversation",
+                   "disclaimer",
+                   "generation",
+                   "mode",
+                   "personal_context_used",
+                   "records_used",
+                   "status",
+                   "stored",
+                   "tools_used"
+                  ]
+                 },
+                 "text": {
+                  "type": "string"
+                 },
+                 "withheld": {
+                  "type": "string"
+                 }
+                }
+               },
+               "conversation_id": {
+                "type": "string"
+               },
+               "created_at": {
+                "type": "string"
+               },
+               "id": {
+                "type": "string"
+               },
+               "role": {
+                "type": "string"
+               }
+              },
+              "required": [
+               "content",
+               "conversation_id",
+               "created_at",
+               "id",
+               "role"
+              ]
+             }
+            }
+           },
+           "required": [
+            "care_items",
+            "consent_records",
+            "data_deletion_requests",
+            "dq_review_decisions",
+            "dq_review_items",
+            "health_family_history",
+            "health_goal_checkins",
+            "health_goals",
+            "health_history_entries",
+            "health_lifestyle_records",
+            "health_observations",
+            "health_provenance_events",
+            "incident_reports",
+            "lab_amendments",
+            "lab_observations",
+            "lab_reports",
+            "lab_revisions",
+            "pilot_participants",
+            "program_activity_records",
+            "program_enrollments",
+            "reviewer_credentials",
+            "user_profiles",
+            "user_roles",
+            "vita_conversations",
+            "vita_messages"
+           ]
+          }
+         },
+         "required": [
+          "account",
+          "account_events",
+          "computed_by_the_service",
+          "export_version",
+          "made_at",
+          "notes",
+          "original_files",
+          "records"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
   "/api/v1/me/profile": {
    "get": {
     "operationId": "get_get_profile",
@@ -55366,6 +58570,157 @@
          },
          "required": [
           "profile"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/v1/pilot/enrolment": {
+   "post": {
+    "operationId": "post_pilot_enrol",
+    "summary": "Pilot enrol.",
+    "x-access": {
+     "signed_in": true
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "age": {},
+         "answers": {},
+         "consent": {},
+         "consent_version": {}
+        },
+        "required": [
+         "age",
+         "answers",
+         "consent",
+         "consent_version"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "participation": {
+           "type": "string"
+          },
+          "study_number": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "participation",
+          "study_number"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/v1/pilot/status": {
+   "get": {
+    "operationId": "get_pilot_status",
+    "summary": "Pilot status.",
+    "x-access": {
+     "signed_in": true
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "eligibility": {
+           "type": "null"
+          },
+          "mode": {
+           "type": "string"
+          },
+          "participation": {
+           "type": "null"
+          },
+          "study_number": {
+           "type": "null"
+          }
+         },
+         "required": [
+          "eligibility",
+          "mode",
+          "participation",
+          "study_number"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/v1/pilot/withdrawal": {
+   "post": {
+    "operationId": "post_pilot_withdraw",
+    "summary": "Pilot withdraw.",
+    "x-access": {
+     "signed_in": true
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "message": {
+           "type": "string"
+          },
+          "participation": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "message",
+          "participation"
          ]
         }
        }
@@ -55784,6 +59139,9 @@
         }
        }
       }
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
      }
     }
    }
@@ -57257,6 +60615,9 @@
      "401": {
       "$ref": "#/components/responses/Error"
      },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
      "404": {
       "$ref": "#/components/responses/Error"
      }
@@ -57343,6 +60704,9 @@
       }
      },
      "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
       "$ref": "#/components/responses/Error"
      }
     }
@@ -59670,6 +63034,9 @@
      "401": {
       "$ref": "#/components/responses/Error"
      },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
      "404": {
       "$ref": "#/components/responses/Error"
      }
@@ -59729,6 +63096,9 @@
       }
      },
      "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
       "$ref": "#/components/responses/Error"
      },
      "404": {
@@ -59975,6 +63345,9 @@
       }
      },
      "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
       "$ref": "#/components/responses/Error"
      }
     }
@@ -61533,6 +64906,9 @@
                "type": "object",
                "properties": {
                 "personal": {
+                 "type": "boolean"
+                },
+                "status": {
                  "type": "boolean"
                 },
                 "text": {
@@ -63845,6 +67221,9 @@
      },
      "401": {
       "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
      }
     }
    }
@@ -63902,6 +67281,9 @@
       }
      },
      "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
       "$ref": "#/components/responses/Error"
      },
      "404": {

@@ -96,6 +96,7 @@ catalogue test, whether critical-value screening and borderline interpretation a
 |---|---|
 | Critical-value lists per test, unit, population and method | Laboratories and hospitals set these locally. None was provided, and inventing them is prohibited. |
 | Borderline / risk bands (e.g. for HbA1c, fasting glucose, lipids, vitamin D) | They depend on the chosen guideline (e.g. ICMR / RSSDI / ADA / ESC) and the target population. The VITA specification was not provided. |
+| Two independent reviewers for every configuration (needed by production since 2026-12-25, [rules](../quality/CLINICAL_GOVERNANCE_CORRECTION.md)) | None exists |
 | The approving clinicians and their qualifications | An organisational decision; accounts with the clinician role must be created by an administrator |
 | Pregnancy status capture and its consent wording | No profile field or consent purpose exists. **[LEGAL]** |
 | Laboratory method capture | Reports rarely print it, and extraction does not read it |

@@ -34,6 +34,7 @@ CARDIO_TABLES = {"cardio_model_approvals"}                                      
 CARE_TABLES = {"care_items"}                                                                           # migration 0019
 AUDIT_SEAL_TABLES = {"audit_seals"}                                                                    # migration 0020
 OPERATIONS_TABLES = {"knowledge_vectors", "stored_files", "chat_sessions", "chat_session_conversations"}   # migration 0022
+GOVERNANCE_TABLES = {"service_controls", "pilot_invitations", "pilot_participants"}                     # migration 0023
 ACCOUNT_SECURITY_TABLES = {"rate_limits", "staff_second_factors", "staff_recovery_codes"}               # migration 0021
 
 
@@ -55,11 +56,11 @@ def _columns(url, table):
 
 def _check_upgrade_downgrade_cycle(url):
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0022"
+    assert migrate.current_revision(url) == "0023"
     expected = (FOUNDATION_TABLES | LAB_TABLES | KNOWLEDGE_TABLES | INTERP_TABLES | SCORE_TABLES | RISK_TABLES
                 | PROGRAM_TABLES | EVIDENCE_TABLES | HEALTH_TABLES | ASSURANCE_TABLES | VITA_TABLES
                 | REVIEW_WORKFLOW_TABLES | DATA_QUALITY_TABLES | CARDIO_TABLES | CARE_TABLES | AUDIT_SEAL_TABLES
-                | ACCOUNT_SECURITY_TABLES | OPERATIONS_TABLES)
+                | ACCOUNT_SECURITY_TABLES | OPERATIONS_TABLES | GOVERNANCE_TABLES)
     assert expected | {"conversations", "messages"} <= _tables(url)
     engine = create_engine(url)
     with engine.connect() as conn:
@@ -108,7 +109,7 @@ def _check_upgrade_downgrade_cycle(url):
     assert not (FOUNDATION_TABLES & _tables(url))
     assert {"conversations", "messages"} <= _tables(url)
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0022"
+    assert migrate.current_revision(url) == "0023"
 
 
 def test_fresh_sqlite_upgrade_downgrade(tmp_path):
@@ -125,7 +126,7 @@ def test_legacy_medibot_database_is_preserved(tmp_path):
 
     url = f"sqlite:///{path}"
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0022"
+    assert migrate.current_revision(url) == "0023"
     con = sqlite3.connect(path)
     assert con.execute("SELECT title FROM conversations").fetchall() == [("Saved chat",)]
     assert con.execute("SELECT COUNT(*) FROM messages").fetchone() == (2,)
@@ -147,7 +148,7 @@ def test_migration_is_idempotent(tmp_path):
     url = f"sqlite:///{tmp_path / 'twice.db'}"
     migrate.upgrade(url)
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0022"
+    assert migrate.current_revision(url) == "0023"
 
 
 POSTGRES_URL = os.environ.get("PREVENTVITAL_TEST_POSTGRES_URL")
@@ -224,5 +225,74 @@ def test_upgrade_preserves_existing_records_across_the_latest_migrations(tmp_pat
     migrate.downgrade(url, "0009")       # the state of a Phase 8B-era installation
     assert snapshot() == before
     migrate.upgrade(url)
-    assert migrate.current_revision(url) == "0022" and snapshot() == before
+    assert migrate.current_revision(url) == "0023" and snapshot() == before
     assert all(v is None for vs in added_values().values() for v in vs)
+
+
+@pytest.fixture(params=["sqlite", "postgresql"])
+def empty_url(request, tmp_path):
+    """An empty database of each kind; PostgreSQL in an isolated schema of the (disposable, synthetic) test database."""
+    if request.param == "sqlite":
+        yield f"sqlite:///{tmp_path / 'pv.db'}"
+        return
+    if not POSTGRES_URL:
+        pytest.skip("set PREVENTVITAL_TEST_POSTGRES_URL to run PostgreSQL migration tests")
+    from preventvital.config import normalize_database_url
+    base, schema = normalize_database_url(POSTGRES_URL), "pv_test_" + uuid.uuid4().hex[:8]
+    admin = create_engine(base)
+    with admin.begin() as conn:
+        conn.execute(text(f'CREATE SCHEMA "{schema}"'))
+    yield f"{base}{'&' if '?' in base else '?'}options=-csearch_path%3D{schema}"
+    with admin.begin() as conn:
+        conn.execute(text(f'DROP SCHEMA "{schema}" CASCADE'))
+    admin.dispose()
+
+
+def test_approvals_from_before_0023_survive_and_count_for_nothing(empty_url):
+    """RB-2: an item with one approval and one with two, recorded under the old rule. SYNTHETIC rows."""
+    from sqlalchemy.orm import Session
+
+    from preventvital.assurance import dual_review
+    from preventvital.knowledge import content_policy  # noqa: F401  (registers the kind "document")
+    now, checksum = "2026-12-01 10:00:00+00:00", "a" * 64
+    migrate.upgrade(empty_url, "0022")
+    engine = create_engine(empty_url)
+    old = {
+        "review_items": [{"id": f"i{n}", "item_type": "document", "ref": f"SYN-{n}", "version": 1, "title": "SYNTHETIC",
+                          "content": "{}", "content_checksum": checksum, "required_reviewers": n, "status": "closed",
+                          "created_by": "u0", "created_at": now} for n in (1, 2)],
+        "review_decisions": [{"id": f"d{i}{u}", "item_id": f"i{i}", "reviewer_user_id": f"u{u}", "reviewer_name": "SYNTHETIC",
+                              "qualification": "SYNTHETIC", "decision": "approve", "coi_declared": False,
+                              "content_checksum": checksum, "created_at": now} for i, u in ((1, 1), (2, 1), (2, 2))],
+        "reviewer_credentials": [{"id": f"c{u}", "user_id": f"u{u}", "qualification": "SYNTHETIC", "registration_body": "SYNTHETIC",
+                                  "verification_ref": "SYNTHETIC", "scope": '["document"]', "status": "verified",
+                                  "verified_by": "u9", "verified_at": now} for u in (1, 2)],
+        "review_item_events": [{"id": "e1", "item_id": "i1", "event": "closed", "actor_user_id": "u9", "detail": "{}",
+                                "created_at": now}],
+    }
+    with engine.begin() as conn:
+        for t, rows in old.items():
+            names = list(rows[0])
+            conn.execute(text(f"INSERT INTO {t} ({', '.join(names)}) VALUES ({', '.join(':' + c for c in names)})"), rows)  # nosec B608
+
+    def kept():
+        with engine.connect() as conn:
+            return {t: [dict(r) for r in conn.execute(text(f"SELECT {', '.join(rows[0])} FROM {t} ORDER BY id")).mappings()]  # nosec B608
+                    for t, rows in old.items()}
+    before = kept()
+    migrate.upgrade(empty_url)
+    assert kept() == before
+    with Session(engine) as s:
+        for ref in ("SYN-1", "SYN-2"):
+            assert dual_review.problem(s, {}, "document", ref, 1, checksum) == "dual_approval_missing"
+        assert dual_review.usable_credential(s, "u1", "document") is None      # has to be verified again
+    # Somebody writes the link into the database afterwards: still no approval, the decisions have no counted place.
+    with engine.begin() as conn:
+        conn.execute(text("UPDATE review_items SET subject_kind='document', subject_key=ref, subject_version=1, "
+                          "subject_digest=content_checksum"))
+    with Session(engine) as s:
+        for ref in ("SYN-1", "SYN-2"):
+            assert dual_review.problem(s, {}, "document", ref, 1, checksum) is not None
+    migrate.downgrade(empty_url, "0022")
+    assert kept() == before
+    engine.dispose()

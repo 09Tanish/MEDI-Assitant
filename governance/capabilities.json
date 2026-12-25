@@ -1,9 +1,9 @@
 {
- "version": "capabilities-1.0.0",
+ "version": "capabilities-1.1.0",
  "enforcement_modes": {
   "runtime_release_gate": "In production the capability returns nothing (refusal code release_gate_not_passed) until every required gate has a current recorded 'passed' decision. A decision is current if it is complete, made for this definition of the capability, not revoked and not expired. Medical content also needs its own clinical review (preventvital/knowledge/content_policy.py).",
   "always_on_safety_net": "Never switched off for missing gates, because switching it off would increase harm. Its claims are restricted to signposting, and its gates are tracked and reported.",
-  "release_checklist": "Record keeping. Gates are tracked and reported, and runtime is not blocked. Existing controls still apply. A capability that serves medical information is never in this mode (audit package 1, AUD-02-003).",
+  "release_checklist": "Record keeping. Gates are tracked and reported, and runtime is not blocked. No capability is in this mode since the release enforcement correction (RB-3): reading of reports, health tracking and saved conversations moved to runtime_release_gate.",
   "prohibited": "Outside the intended use. Always refused; no gate decision can enable it.",
   "not_implemented": "Does not exist in this release. Refused if requested."
  },
@@ -70,7 +70,7 @@
    "id": "lab_report_extraction",
    "name": "Laboratory report extraction and organisation",
    "category": "phi_organization",
-   "enforcement": "release_checklist",
+   "enforcement": "runtime_release_gate",
    "required_gates": [
     "analytical_validation",
     "safety_assessment",
@@ -87,7 +87,7 @@
    "id": "health_tracking",
    "name": "Vital signs, lifestyle, history, BMI and goals",
    "category": "phi_organization",
-   "enforcement": "release_checklist",
+   "enforcement": "runtime_release_gate",
    "required_gates": [
     "analytical_validation",
     "safety_assessment",
@@ -235,9 +235,9 @@
   },
   {
    "id": "vita_conversation_memory",
-   "name": "VITA conversation history (consent-gated, encrypted)",
+   "name": "Saved conversations of VITA and MediBot (consent-gated, encrypted)",
    "category": "phi_organization",
-   "enforcement": "release_checklist",
+   "enforcement": "runtime_release_gate",
    "required_gates": [
     "safety_assessment",
     "privacy_review",

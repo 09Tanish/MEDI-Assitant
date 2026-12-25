@@ -55,7 +55,16 @@ const inView = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 
 
 /** The steps of the demonstration that need typing (docs/DEMONSTRATION.md). Adds one report and one conversation. */
 async function steps(b, view) {
-  const c = await b.newContext({ ...VIEWS[view], storageState: await signedIn(b, "patient") }), p = await c.newPage(), tag = `steps ${view}`;
+  const c = await b.newContext({ ...VIEWS[view], storageState: await signedIn(b, "patient") }), p = await c.newPage(), tag = `steps ${view}`, trouble = [];
+  // A step that never finds its element says what the page showed and which requests were refused (invented data only).
+  p.on("response", (r) => r.status() >= 400 && trouble.push(`${r.status()} ${r.url().replace(base, "")}`));
+  p.on("requestfailed", (r) => trouble.push(`failed ${r.url().replace(base, "")} ${r.failure()?.errorText}`)); p.on("pageerror", (e) => trouble.push(e.message));
+  try { await walk(); } catch (e) {
+    const seen = await p.locator("main").innerText({ timeout: 2000 }).catch(() => "no main element");
+    throw new Error(`${tag}: ${e.message.split("\n").slice(0, 3).join(" ")} | at ${p.url()} | requests: ${trouble.slice(-6).join("; ") || "none refused"} | page: ${seen.slice(0, 500)}`);
+  }
+  await c.close();
+  async function walk() {
   const shot = (n) => out && p.screenshot({ path: `${out}/step-${view}-${n}.png` });
   await p.goto(base + "/vita"); await p.locator("textarea").first().waitFor();
   const ask = async (q) => { const done = p.waitForResponse((r) => r.url().endsWith("/vita/messages") && r.request().method() === "POST");
@@ -94,7 +103,7 @@ async function steps(b, view) {
   }
   await p.goto(base + "/"); await p.fill("#messageInput", "I have crushing chest pain"); await p.keyboard.press("Enter"); await p.locator(".msg.emergency").last().waitFor(); await p.waitForTimeout(900);
   check(`${tag}: MediBot shows Call 112 on the screen`, await p.locator('.msg.emergency a[href="tel:112"]').last().evaluate(inView)); await shot("medibot-emergency");
-  await c.close();
+  }
 }
 async function review(b) {              // looks only: no decision is made, and none would count without a verified reviewer
   const c = await b.newContext({ ...VIEWS.desktop, storageState: await signedIn(b, "clinician") }), p = await c.newPage();
@@ -113,7 +122,7 @@ function signedIn(b, who) {           // one sign-in each: a staff code works on
 (async () => {
   const b = await chromium.launch();
   await Promise.all(RUNS.flatMap(([who, pages]) => Object.keys(VIEWS).map((v) => visit(b, who, pages, v))));
-  await Promise.all([...Object.keys(VIEWS).map((v) => steps(b, v)), review(b)].map((x) => x.catch((e) => check("steps ran to the end", false, e.message.slice(0, 400)))));
+  await Promise.all([...Object.keys(VIEWS).map((v) => steps(b, v)), review(b)].map((x) => x.catch((e) => check("steps ran to the end", false, e.message.slice(0, 1400)))));
   await b.close();
   const failed = checks.filter((x) => !x.ok);
   console.log(JSON.stringify({ passed: checks.length - failed.length, total: checks.length, failed }, null, 1));

@@ -248,6 +248,11 @@ class KnowledgeService:
             if version is not None and version != doc.version:
                 # The reviewer must have reviewed the version that is live now.
                 raise KnowledgeError("version_mismatch", "The document has a newer version; review it first.", 409)
+            if decision == "approved":
+                from ..assurance import dual_review
+                from .content_policy import require_dual
+                require_dual(doc, self.cfg)     # production: never on the word of one person (RB-2)
+                reviewer_name = dual_review.publisher_name(s, self.cfg, reviewer_user_id, "document", reviewer_name)
             doc.review_status = decision
             doc.reviewer_user_id = reviewer_user_id
             doc.reviewer_name = reviewer_name

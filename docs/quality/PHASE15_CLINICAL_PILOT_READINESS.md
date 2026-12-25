@@ -6,6 +6,9 @@ Plan for machines: `governance/phase15_pilot_plan.json`.
 > **No. The pilot cannot begin.** 0 of 12 prerequisites are met, 0 of 9 functions are eligible, three release blockers are open and nobody outside the project has been engaged.
 > What exists now are the papers with which an investigator, an officer, a committee and a lawyer can begin their work. **No clinician, statistician, lawyer or ethics committee has read them.**
 
+> **Added later on 2026-12-25:** SG-1 to SG-8 and SG-10 were built and tested by the developer ([correction package](CLINICAL_GOVERNANCE_CORRECTION.md)). RB-2 and RB-3 wait for an independent
+> check and the officer's signature; RB-1, SG-9 and SG-11 are open. The text below is the state before.
+
 ## 1. What was prepared
 
 | | Asked for | Where |

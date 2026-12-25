@@ -49,7 +49,7 @@ def _previous(o: dict) -> str:
             + (f" ({'' if pct.startswith('-') else '+'}{pct}%)" if pct else ""))
 
 
-def html(summary: dict, *, provenance: dict[str, dict], generated_at: str) -> str:
+def html(summary: dict, *, provenance: dict[str, dict], generated_at: str, interpreted: bool = True) -> str:
     e = lambda v: escape(str(v if v not in (None, "") else "not recorded"))  # noqa: E731
     r, t = summary["report"], summary["totals"]
     out = ["<h1>Laboratory report summary</h1>",
@@ -62,6 +62,17 @@ def html(summary: dict, *, provenance: dict[str, dict], generated_at: str) -> st
         names = ", ".join(e(by_id[i]["name"]) for i in summary["lab_critical"])
         out.append(f"<p class='critical'>The laboratory marked as critical: {names}. Contact your doctor or the laboratory "
                    "promptly. If you feel unwell, call 112.</p>")
+    if not interpreted:         # the person's own values without any comparison or question made from them (RB-3)
+        out.append(f"<p><b>{t['observations']}</b> results, exactly as you confirmed them. No comparison is shown: this function "
+                   "has not been approved for use yet.</p>")
+        out.append("<h2>Results</h2><table width='100%'><tr><th>Test</th><th>Your value</th><th>Range printed by the "
+                   "laboratory</th><th>Laboratory flag</th></tr>")
+        for o in summary["observations"]:
+            out.append(f"<tr><td><span class='name'>{e(o['name_on_report'] or o['name'])}</span></td><td>{e(_val(o))}</td>"
+                       f"<td>{e(o['reported_range'] or 'none printed')}</td>"
+                       f"<td>{e(o['printed_flag_text'] or o['printed_flag'] or 'none printed')}</td></tr>")
+        out.append(f"</table><p class='small'>Made {e(generated_at)} UTC. Export version {VERSION}. In an emergency call 112.</p>")
+        return f"<html><body>{''.join(out)}</body></html>"
     outside = t["below"] + t["above"] + t["outside_expected"]
     out.append(f"<p><b>{t['observations']}</b> results: <b>{t['within']}</b> inside the printed range, <b>{outside}</b> "
                f"outside it, <b>{t['unavailable']}</b> not compared because information is missing or not comparable.</p>")
@@ -92,10 +103,10 @@ def html(summary: dict, *, provenance: dict[str, dict], generated_at: str) -> st
     return f"<html><body>{''.join(out)}</body></html>"
 
 
-def pdf(summary: dict, *, provenance: dict[str, dict]) -> bytes:
+def pdf(summary: dict, *, provenance: dict[str, dict], interpreted: bool = True) -> bytes:
     import pymupdf as fitz
     stamp = utcnow().strftime("%Y-%m-%d %H:%M")
-    story = fitz.Story(html=html(summary, provenance=provenance, generated_at=stamp), user_css=CSS)
+    story = fitz.Story(html=html(summary, provenance=provenance, generated_at=stamp, interpreted=interpreted), user_css=CSS)
     buf = io.BytesIO()
     writer = fitz.DocumentWriter(buf)
     page = fitz.paper_rect("a4-l")

@@ -48,7 +48,7 @@ Each capability has an enforcement class:
 
 | Class | Meaning | Capabilities |
 |---|---|---|
-| `release_checklist` | Live; gates are documentation of readiness, not a runtime switch | MediBot chat, knowledge answers, lab extraction, health tracking |
+| `release_checklist` | Live; gates are documentation of readiness, not a runtime switch | MediBot chat, knowledge answers, lab extraction, health tracking. **No longer used:** all moved to a runtime gate (audit package 1; `CHG-2026-046`, 2026-12-25) |
 | `always_on_safety_net` | Live and cannot be switched off by a gate | emergency signposting |
 | `runtime_release_gate` | **Refused in production** unless every required gate's latest decision is `passed`, by the right role, independent where required, and not stale | lab interpretation rules, Vital Score, risk rules, program matching |
 | `not_implemented` | Always refused | WHO CVD risk, VITA personalisation |

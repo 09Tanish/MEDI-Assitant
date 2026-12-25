@@ -54,10 +54,12 @@ class ProgramConfigError(ClinicalConfigError):
 
 PROGRAMS = Registry(model=ProgramConfigRecord, key="program_id", error=ProgramConfigError, noun="program",
                     parse=parse_program, validate=ProgramConfig.model_validate, single_active=False,
-                    extra_columns=lambda conf: {"category": conf.category}, capability="preventive_program_matching")
+                    extra_columns=lambda conf: {"category": conf.category}, capability="preventive_program_matching",
+                    kind="program", item_type="program")
 POLICIES = Registry(model=PrioritizationPolicyRecord, key="policy_id", error=ProgramConfigError,
                     noun="prioritization policy", parse=parse_policy, validate=PrioritizationPolicy.model_validate,
-                    single_active=True, capability="preventive_program_matching")
+                    single_active=True, capability="preventive_program_matching",
+                    kind="program_policy", item_type="program")
 REGISTRIES = {"program": PROGRAMS, "policy": POLICIES}
 
 

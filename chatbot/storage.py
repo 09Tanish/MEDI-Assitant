@@ -17,6 +17,7 @@ import sqlite3
 import threading
 import time
 import uuid
+from collections.abc import Callable
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -143,6 +144,9 @@ class Database:
 class SessionStore:
     """In-memory per-browser session data with optional SQLite persistence."""
 
+    # Whether a chat may be stored beyond this session. None: not known now. Set by operations/anonymous.py.
+    may_save: Callable[[], bool | None] = staticmethod(lambda: True)
+
     def __init__(self, db: Database) -> None:
         self.db = db
         self._sessions: dict[str, dict] = {}
@@ -168,11 +172,16 @@ class SessionStore:
             del self._sessions[sid]
 
     # ------------------------------------------------------- persistence
+    def has_saved(self, sess: dict) -> bool:
+        """Chats of this device from earlier. They stay open to the person even when no new chat may be saved."""
+        return bool(self.db.load_conversations(sess["owner"]))
+
     def set_persist(self, sess: dict, enabled: bool) -> None:
         sess["persist"] = bool(enabled)
         if enabled:
             for conv in self.db.load_conversations(sess["owner"]):
                 sess["conversations"].setdefault(conv["id"], conv)
+        if enabled and self.may_save():
             for conv in sess["conversations"].values():
                 if conv["messages"]:
                     self.db.save_conversation(sess["owner"], conv)

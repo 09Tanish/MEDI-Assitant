@@ -32,6 +32,12 @@ TITLE_MAX = 80
 
 
 def memory_allowed(s: Session, user_id: str) -> bool:
+    """New storage only: reading, exporting and deleting what is stored never asks this."""
+    from flask import current_app
+
+    from ..assurance import access
+    if access.capability_problem(s, current_app.extensions["preventvital"].cfg, access.MEMORY):
+        return False
     return consent.has_consent(s, user_id, PURPOSE) and consent.has_consent(s, user_id, "health_data_storage")
 
 

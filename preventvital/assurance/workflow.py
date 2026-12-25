@@ -5,25 +5,27 @@ The review portal (review_items / review_decisions) stays the single place where
 module adds what an evidence review queue needs around it, without a second approval mechanism:
 
   reviewer credentials  a clinician's qualification, verified by a *different* administrator account, with scope
-                        (which item types) and optional expiry; revocable
+                        (which item types), an end date and the entry in the professional register; revocable. Without
+                        one nobody decides on anything
   assignments           an administrator assigns open items to credentialed reviewers (never to the submitter);
-                        once an item has assignments, only its assigned, credentialed reviewers may decide on it
+                        once an item has assignments, only its assigned reviewers may decide on it
   events                append-only history (assigned, unassigned, retired, closed)
   workflow state        derived, never stored: Pending, Assigned, Under review, Approved, Revision required,
                         Rejected, Retired. "Approved" means the item's independent reviewers all approved the exact
-                        content version (checksum); it is a record for the owning workflow, not a release decision:
+                        content version (checksum); assurance/dual_review.py says whether it approves stored content:
                         release gates (assurance.gates) are still required for any capability release.
 """
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 
 from sqlalchemy import select
 
 from ..core.db import utcnow
 from ..core.errors import ApiError
 from ..core.models import ROLE_ADMIN, ROLE_CLINICIAN, User
+from .dual_review import forget, identity_key, same_person, usable_credential
 from .models import (
     REVIEW_ITEM_TYPES,
     ReviewAssignment,
@@ -32,7 +34,7 @@ from .models import (
     ReviewItem,
     ReviewItemEvent,
 )
-from .service import _text, consensus, decisions
+from .service import _text, consensus, decisions, required_text
 
 WORKFLOW_STATES = ("pending", "assigned", "under_review", "approved", "revision_required", "rejected", "retired")
 
@@ -44,17 +46,8 @@ def _user(s, user_id: str) -> User:
     return u
 
 
-def active_credential(s, user_id: str, item_type: str | None = None, *, today: str | None = None):
-    today = today or date.today().isoformat()
-    rows = s.scalars(select(ReviewerCredential).where(ReviewerCredential.user_id == user_id,
-                                                      ReviewerCredential.status == "verified")).all()
-    for c in rows:
-        if c.expires_on and c.expires_on < today:
-            continue
-        if item_type and c.scope and item_type not in c.scope:
-            continue
-        return c
-    return None
+active_credential = usable_credential       # one rule: assurance/dual_review.py
+MAX_VALID_DAYS = 366    # [CLINICAL][SPEC] an engineering limit: a qualification is looked up again at least once a year
 
 
 def verify_credential(s, admin_user_id: str, data: dict) -> ReviewerCredential:
@@ -66,19 +59,35 @@ def verify_credential(s, admin_user_id: str, data: dict) -> ReviewerCredential:
         raise ApiError(403, "forbidden", "Only administrators verify reviewer qualifications.")
     if ROLE_CLINICIAN not in _user(s, reviewer_id).role_names:
         raise ApiError(400, "not_a_clinician", "Only clinician accounts can hold reviewer credentials.")
-    scope = data.get("scope") or []
-    if not isinstance(scope, list) or any(t not in REVIEW_ITEM_TYPES for t in scope):
-        raise ApiError(400, "invalid_field", "scope must list review item types.", fields=["scope"])
-    expires = data.get("expires_on")
-    if expires is not None and (not isinstance(expires, str) or len(expires) != 10):
-        raise ApiError(400, "invalid_field", "expires_on must be YYYY-MM-DD.", fields=["expires_on"])
+    scope = data.get("scope")
+    if not isinstance(scope, list) or not scope or any(t not in REVIEW_ITEM_TYPES for t in scope):
+        raise ApiError(400, "invalid_field", "scope must list the review item types that the qualification covers.",
+                       fields=["scope"])
+    today = utcnow().date()
+    try:
+        expires = date.fromisoformat(data.get("expires_on") or "")
+    except (TypeError, ValueError):
+        expires = None
+    if expires is None or not today < expires <= today + timedelta(days=MAX_VALID_DAYS):
+        raise ApiError(400, "invalid_field", "expires_on is required: YYYY-MM-DD, after today and within one year.",
+                       fields=["expires_on"])
+    body = required_text(data.get("registration_body"), "registration_body", 200)
+    number = required_text(data.get("registration_number"), "registration_number", 100)
+    if not any(ch.isdigit() for ch in number):
+        raise ApiError(400, "invalid_field", "registration_number must be the number in the professional register.",
+                       fields=["registration_number"])
     row = ReviewerCredential(user_id=reviewer_id, qualification=_text(data.get("qualification"), "qualification", 200),
-                             registration_body=_text(data.get("registration_body"), "registration_body", 200),
-                             verification_ref=_text(data.get("verification_ref"), "verification_ref", 300),
+                             registration_body=body, verification_ref=_text(data.get("verification_ref"), "verification_ref", 300),
                              scope=sorted(set(scope)), status="verified", verified_by=admin_user_id,
-                             expires_on=expires)
+                             expires_on=expires.isoformat(), full_name=_text(data.get("full_name"), "full_name", 200),
+                             identity_key=identity_key(body, number), number_key=identity_key("", number))
+    for other in s.scalars(select(ReviewerCredential).where(ReviewerCredential.user_id != reviewer_id)):
+        if same_person(row, other):
+            raise ApiError(409, "identity_already_registered", "This professional registration belongs to another account. "
+                                                               "One person reviews with one account.")
     s.add(row)
     s.flush()
+    forget(s)
     return row
 
 
@@ -88,6 +97,7 @@ def revoke_credential(s, admin_user_id: str, credential_id: str, reason: str) ->
         raise ApiError(404, "not_found", "Not found.")
     row.status, row.revoked_reason = "revoked", _text(reason, "reason", 300)
     s.flush()
+    forget(s)
     return row
 
 
@@ -134,20 +144,19 @@ def retire(s, actor_user_id: str, item_id: str, reason: str) -> ReviewItem:
     if item is None:
         raise ApiError(404, "not_found", "Not found.")
     item.status = "closed"
+    if item.subject_kind is not None and item.revoked_at is None:       # a retired review no longer approves anything
+        item.revoked_at, item.revoked_by = utcnow(), actor_user_id
+        forget(s)
     _event(s, item_id, "retired", actor_user_id, {"reason": _text(reason, "reason", 500), "at": utcnow().isoformat()})
     return item
 
 
-def check_decision_allowed(s, item: ReviewItem, user_id: str) -> None:
-    """Called by service.decide: once an item has assignments, only its assigned credentialed reviewers decide."""
+def check_assignment(s, item: ReviewItem, user_id: str) -> None:
+    """Called by service.decide: once an item has assignments, only its assigned reviewers decide."""
     assigned = s.scalars(select(ReviewAssignment).where(ReviewAssignment.item_id == item.id,
                                                         ReviewAssignment.active.is_(True))).all()
-    if not assigned:
-        return
-    if user_id not in {a.reviewer_user_id for a in assigned}:
+    if assigned and user_id not in {a.reviewer_user_id for a in assigned}:
         raise ApiError(403, "not_assigned", "This item is assigned to other reviewers.")
-    if active_credential(s, user_id, item.item_type) is None:
-        raise ApiError(403, "credential_required", "Your reviewer qualification is not verified for this item type.")
 
 
 def workflow_state(s, item: ReviewItem, rows: list[ReviewDecision] | None = None) -> str:
@@ -156,6 +165,8 @@ def workflow_state(s, item: ReviewItem, rows: list[ReviewDecision] | None = None
         return "retired"
     rows = rows if rows is not None else decisions(s, item.id)
     c = consensus(item, rows)["state"]
+    if item.revoked_at is not None:
+        return "retired"
     if c == "agreed_approve":
         return "approved"
     if c == "agreed_reject":
@@ -180,7 +191,7 @@ def approved_review(s, item_type: str, ref: str) -> dict:
         return {"approved": False, "review_ref": None, "reason": "no review item"}
     rows = decisions(s, item.id)
     state = workflow_state(s, item, rows)
-    verified = [r for r in rows if r.decision == "approve" and not r.coi_declared
+    verified = [r for r in rows if r.decision == "approve" and not r.coi_declared and r.identity_key
                 and active_credential(s, r.reviewer_user_id, item.item_type) is not None]
     ok = state == "approved" and len(verified) >= item.required_reviewers
     return {"approved": ok, "review_ref": f"{item.item_type}:{item.ref}:v{item.version}",

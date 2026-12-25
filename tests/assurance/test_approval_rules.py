@@ -83,6 +83,8 @@ def test_an_approved_configuration_runs_with_its_approval(case):
 def test_production_needs_the_release_gates_as_well(case, monkeypatch):
     reg, conf, s = case
     approved(reg, conf, s)
+    assert codes(reg, s, PROD) == ["dual_approval_missing"]                 # RB-2: the approval of one person is not enough
+    monkeypatch.setattr("preventvital.assurance.dual_review.problem", lambda *a: None)
     assert codes(reg, s, PROD) == ["release_gate_not_passed"]
     asked = []
     monkeypatch.setattr("preventvital.assurance.gates.release_problem", lambda s, cfg, cap: asked.append(cap))

@@ -210,6 +210,11 @@ class BaseConfig:
     VITA_LLM_TURN_BUDGET_SECONDS = 60
     VITA_RESEARCH_SYNTHETIC_DATA_ONLY = False  # operator attestation required for research mode [LEGAL]
 
+    # Pilot controls (preventvital/pilot/service.py): off | synthetic. There is no value for real participants.
+    PILOT_MODE = "off"
+    PILOT_CAPABILITIES: tuple[str, ...] = ()    # what a pilot may use; it never opens a release gate
+    SERVICE_SUSPENDED = False       # the emergency stop at the server itself; only emergency help and own records stay
+
     # Mail transport for account messages: none | console | memory | smtp (production: smtp)
     MAIL_TRANSPORT = "none"
     ACCOUNT_TASKS_INLINE = False    # True (tests): account mail inside the request, so its answer time shows an account
@@ -386,6 +391,11 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
     cfg["LAB_PADDLE_DET_MAX_SIDE"] = _env_int("PREVENTVITAL_LAB_PADDLE_DET_MAX_SIDE", cfg["LAB_PADDLE_DET_MAX_SIDE"])
     if os.environ.get("PREVENTVITAL_LAB_PHOTO_UPLOADS") in ("0", "1"):
         cfg["LAB_PHOTO_UPLOADS"] = os.environ["PREVENTVITAL_LAB_PHOTO_UPLOADS"] == "1"
+    cfg["PILOT_MODE"] = (os.environ.get("PREVENTVITAL_PILOT_MODE") or cfg["PILOT_MODE"]).strip()
+    listed = os.environ.get("PREVENTVITAL_PILOT_CAPABILITIES", "")
+    cfg["PILOT_CAPABILITIES"] = tuple(c.strip() for c in listed.split(",") if c.strip()) or cfg["PILOT_CAPABILITIES"]
+    # Anything that is not a clear "no" stops the service: a typing error must not leave it running.
+    cfg["SERVICE_SUSPENDED"] = os.environ.get("PREVENTVITAL_SERVICE_SUSPENDED", "0").strip().lower() not in ("", "0", "false", "no")
     _knowledge_config(cfg, db_path)
     if overrides:
         overrides = dict(overrides)
@@ -396,12 +406,28 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
         cfg["KNOWLEDGE_ALLOW_UNREVIEWED"] = False   # unreviewed content never reaches production answers
         cfg["KNOWLEDGE_REGIONAL_SOURCES"] = False   # reads the unreviewed term list (W05)
         cfg["UI_TRANSLATION_POLICY"] = "off"        # unreviewed interface translations (W05)
+        cfg["ILLUSTRATION_POLICY"] = "off"          # no illustration has a clinical review; no setting may show one (RB-3)
         cfg["LAB_PHOTO_UPLOADS"] = False            # photo extraction is a documented release limitation
     if not 1 <= int(cfg["CLINICAL_APPROVAL_MAX_AGE_DAYS"]) <= 365:
         raise ConfigError("PREVENTVITAL_CLINICAL_APPROVAL_MAX_AGE_DAYS must be between 1 and 365")
+    _validate_pilot(cfg)
     _validate_lab_extraction(cfg)
     validate_config(cfg)
     return cfg
+
+
+def _validate_pilot(cfg: dict) -> None:
+    """A pilot with real people needs approvals that do not exist; no setting can stand in for them."""
+    if cfg["PILOT_MODE"] not in ("off", "synthetic"):
+        raise ConfigError("PREVENTVITAL_PILOT_MODE must be off or synthetic. A pilot with real participants is not available in "
+                          "this release (docs/clinical/phase15/ELIGIBILITY_MATRIX.md)")
+    if cfg["ENV_NAME"] == "production" and cfg["PILOT_MODE"] != "off":
+        raise ConfigError("PREVENTVITAL_PILOT_MODE must be off in production")
+    from .assurance.registry import get
+    caps = get().capabilities
+    for c in cfg["PILOT_CAPABILITIES"]:
+        if c not in caps or caps[c]["enforcement"] != "runtime_release_gate":
+            raise ConfigError(f"PREVENTVITAL_PILOT_CAPABILITIES: {c} is unknown, prohibited or not part of a pilot")
 
 
 LAB_ENGINES = ("tesseract", "tesseract_psm4", "rapidocr", "paddleocr")

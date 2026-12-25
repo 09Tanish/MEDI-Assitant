@@ -83,3 +83,5 @@ def patient(api):  # noqa: F811
 
 def set_production(flask_app, monkeypatch):
     monkeypatch.setitem(flask_app.extensions["preventvital"].cfg, "ENV_NAME", "production")
+    from tests.assurance.helpers import pass_all_gates
+    pass_all_gates(flask_app, "vital_score")          # SYNTHETIC: the outer lock is open, so the test meets the check inside

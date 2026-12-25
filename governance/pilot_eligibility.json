@@ -1,0 +1,23 @@
+{
+  "_about": "What the software asks before somebody can take part in the proposed pilot. Same limits as section 4 of docs/clinical/phase15/PILOT_PROTOCOL.md. A proposal by the engineering team: no ethics committee, clinician or lawyer has approved it. It is used with invented people only.",
+  "status": "proposed_not_approved",
+  "version": "eligibility-0.1-draft",
+  "consent_version": "pilot-consent-0.1-draft",
+  "age": {"min": 18, "max": 75},
+  "self_declared": [
+    {"id": "reads_english", "text": "I can read English well enough for the study texts.", "required_answer": true},
+    {"id": "own_device", "text": "I have my own phone or computer with internet.", "required_answer": true},
+    {"id": "has_report", "text": "I have a laboratory report as PDF from the last 12 months.", "required_answer": true},
+    {"id": "has_doctor", "text": "I have a doctor or clinic I can go to.", "required_answer": true},
+    {"id": "reachable", "text": "The study team can call me by phone.", "required_answer": true},
+    {"id": "pregnant_or_recent_birth", "text": "I am pregnant, or I gave birth in the last 6 weeks.", "required_answer": false},
+    {"id": "recent_hospital", "text": "I had an emergency or a hospital stay in the last 30 days.", "required_answer": false},
+    {"id": "project_staff", "text": "I work for the project, or I depend on one of the investigators.", "required_answer": false},
+    {"id": "other_study", "text": "I take part in another study that this one could disturb.", "required_answer": false}
+  ],
+  "asked_by_staff_in_person": [
+    "Able to consent alone",
+    "Unstable illness, by the judgement of the study doctor",
+    "Suicidal thoughts now, or treatment for a crisis in the last 12 months: asked with care by a trained person; a yes leads to help. The software never asks this and never stores it."
+  ]
+}

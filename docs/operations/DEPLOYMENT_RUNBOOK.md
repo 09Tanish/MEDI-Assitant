@@ -45,6 +45,8 @@ Secrets are set in the hosting provider's secret store. **Never commit them, and
 | `MEDIBOT_DB_PATH` | no | `/data/medibot_chat.db` (set in the image) |
 | `PREVENTVITAL_TRUSTED_PROXY_COUNT` | no | `1` behind one HTTPS-terminating proxy (Render), so client IPs and HTTPS are read correctly |
 | `PREVENTVITAL_ILLUSTRATION_POLICY` | no | `off` (forced in production: the 9 illustrations are not clinically reviewed) |
+| `PREVENTVITAL_SERVICE_SUSPENDED` | no | Emergency stop at the server: anything but `0` or `no` leaves only emergency help, accounts and own records |
+| `PREVENTVITAL_PILOT_MODE` | no | `off`. Production accepts nothing else; `synthetic` is for tests with invented people |
 | `PREVENTVITAL_UI_TRANSLATION_POLICY` | no | `off` (forced in production: the Hindi and Telugu menu text is a draft without a qualified review) |
 | `PREVENTVITAL_EMERGENCY_MODEL_DIR` | no | `/opt/models/emergency` (set in the image). The image build downloads this 90 MB model from Hugging Face and checks its checksum. Without the model the container does not start, and `/api/ready` answers 503 with `emergency_model_unavailable` if it is lost later. Production cannot switch it off |
 | `PREVENTVITAL_CLINICAL_APPROVAL_MAX_AGE_DAYS` | no | `365` (default). Days until a clinical approval or a release-gate decision expires; 1 to 365, so it can be shortened only. **[CLINICAL] [SPEC]** |
@@ -69,8 +71,8 @@ by the operator in Render's dashboard; they were not checked against a live acco
    at final verification: this step previously listed `MEDIBOT_SECRET_KEY` as operator-entered.)
 2. Store copies of the data keys and the backup key **outside Render** (two people, separate places). Losing the
    data keys makes every stored report unreadable; there is no recovery.
-3. Deploy. The entrypoint runs the migrations to revision `0022`, then starts the web server, the report worker and the hourly maintenance.
-4. Check: `curl https://<host>/api/ready` returns `{"status":"ready"}` with `database.revision` `0022`,
+3. Deploy. The entrypoint runs the migrations to revision `0023`, then starts the web server, the report worker and the hourly maintenance.
+4. Check: `curl https://<host>/api/ready` returns `{"status":"ready"}` with `database.revision` `0023`,
    `encryption` `ok`, `report_storage` `ok`.
 5. Check headers: `curl -I https://<host>/overview` shows `Strict-Transport-Security`, `Content-Security-Policy`
    (no `unsafe-inline` scripts), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`.
@@ -95,7 +97,9 @@ by the operator in Render's dashboard; they were not checked against a live acco
 3. Check `/api/ready`. Readiness reports `migrations_pending` if the database is behind the code.
 4. **From a version before revision `0021`:** staff cannot sign in until each has a setup code:
    `flask --app app preventvital reset-second-factor --email <staff address>`. Patients sign in once more.
-5. **From a version before revision `0022`:** run `flask --app app preventvital knowledge reindex` once. Until then search uses words only. The old folder
+5. **From a version before revision `0023`:** reading of reports, health tracking and saving of chats are closed until their release gates have passed, and reviewers have to be verified again
+   ([governance correction](../quality/CLINICAL_GOVERNANCE_CORRECTION.md), section 7).
+6. **From a version before revision `0022`:** run `flask --app app preventvital knowledge reindex` once. Until then search uses words only. The old folder
    of ChromaDB in `/data/knowledge_index` is not used and can be deleted after a look at it. Everyone starts one new unsaved chat.
 
 ## 5. Health endpoints

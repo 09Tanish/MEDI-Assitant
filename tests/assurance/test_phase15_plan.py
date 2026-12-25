@@ -43,11 +43,14 @@ def test_matrix_agrees_with_the_capability_register():
 
 def test_blockers_stages_and_candidates_stay_open():
     assert {b["finding"] for b in PLAN["release_blockers"]} == {"AUD-00-008", "KL-161", "KL-164"}
-    assert all(b["status"] == "open" and not b["can_be_waived"] for b in PLAN["release_blockers"])
+    # The developer corrects; only the officer closes. RB-1 has not even been corrected.
+    corrected = "corrected_in_code_awaiting_independent_check"
+    assert {b["id"]: b["status"] for b in PLAN["release_blockers"]} == {"RB-1": "open", "RB-2": corrected, "RB-3": corrected}
+    assert not any(b["can_be_waived"] for b in PLAN["release_blockers"])
     assert all(s["status"] == "not_started" for s in PLAN["stages"])
     report = (ROOT / "docs/quality/PHASE15_CLINICAL_PILOT_READINESS.md").read_text(encoding="utf-8")
     for g in PLAN["software_gaps"]:
-        assert g["status"] == "open" and (g["id"] in report or g["id"] in ("SG-2", "SG-3"))
+        assert g["status"] == ("open" if g["id"] in ("SG-9", "SG-11") else corrected) and (g["id"] in report or g["id"] in ("SG-2", "SG-3"))
     for c in _load("phase14_validation_plan.json")["hazard_candidates"]:
         assert c["id"] in report and c["status"] == "candidate_for_clinical_safety_officer"
 

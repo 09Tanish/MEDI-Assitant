@@ -24,6 +24,7 @@ from sqlalchemy import func, select
 from werkzeug.exceptions import RequestEntityTooLarge
 
 from ..api import bp, client_ip, rate_limit
+from ..assurance import dual_review
 from . import content_policy
 from ..consent.service import has_consent
 from ..core import audit
@@ -668,6 +669,9 @@ def admin_review_claim(claim_key):
             raise ApiError(404, "not_found", "Not found.")
         if claim.statement_sha != data["statement_sha"]:
             raise ApiError(409, "statement_changed", "The statement changed since it was shown; review it again.")
+        if data["decision"] == "approved":
+            content_policy.require_dual(claim, _cfg())      # production: never on the word of one person (RB-2)
+            name = dual_review.publisher_name(s, _cfg(), user.id, "claim", name)
         claim.review_status = data["decision"]
         claim.reviewer_user_id, claim.reviewer_name = user.id, name.strip()
         claim.reviewed_at = utcnow()

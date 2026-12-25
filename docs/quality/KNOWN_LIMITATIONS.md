@@ -361,11 +361,21 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 158. A sentence from a pop-up definition of a source can still appear beside the main point ("Proteins make up the structure of a cell" under cholesterol).
 159. The drawing "Where in the body" is a schematic for 9 groups of organs. Conditions outside the page My Body have none.
 160. Outside production the server refuses other computers. A forwarding program on the same computer that hides itself completely cannot be recognised.
-161. A single signed-in clinician can set a document to "approved". The software does not check that two reviewers agreed in the portal, that the clinician's
+161. **Corrected in code 2026-12-25, independent check open** ([report](CLINICAL_GOVERNANCE_CORRECTION.md)). Before: A single signed-in clinician can set a document to "approved". The software does not check that two reviewers agreed in the portal, that the clinician's
      qualification was verified, or that a conflict of interest was declared. Release gates still keep the content closed ([Phase 14 readiness](PHASE14_CLINICAL_VALIDATION_READINESS.md)).
-162. After a disagreement of reviewers the portal cannot record who settled it.
+162. **Corrected in code 2026-12-25.** Before: After a disagreement of reviewers the portal cannot record who settled it.
 163. The Phase 14 protocols and their limits are drafts of the developer. No clinician, statistician or ethics committee has read them.
-164. Reading of reports, health records and saved conversations are not refused in production when their release gates are closed
+164. **Corrected in code 2026-12-25, independent check open.** Before: Reading of reports, health records and saved conversations are not refused in production when their release gates are closed
      (`release_checklist`: reported only). A pilot needs a real lock or a version without them (RB-3, `PHASE15_CLINICAL_PILOT_READINESS.md`).
-165. A pilot needs functions that do not exist: registration by invitation, age check, one switch that leaves only emergency help, study
+165. **Partly corrected 2026-12-25: SG-9 and SG-11 are still missing.** Before: A pilot needs functions that do not exist: registration by invitation, age check, one switch that leaves only emergency help, study
      fields in incident reports, download of all data of a person, a signal to a doctor on duty (SG-6 to SG-11).
+166. Whether a reviewer's qualification is genuine is checked by a person, not by the software. Several convincing false identities, or direct access to the
+     database, defeat the rule of two reviewers ([report](CLINICAL_GOVERNANCE_CORRECTION.md), section 5).
+167. Each release gate is still decided by one accountable person; only content and configurations need two reviewers.
+168. Pilot, emergency stop, reviews of content and the export of all data have no pages yet; they work through the API. The registration page has no field for an
+     invitation code.
+169. The export of all data names computed results without their text, because that is unapproved interpretation. Whether this satisfies the right of access is undecided [LEGAL].
+170. The browser check of the demonstration on Windows failed once in CI (commit `a329a8b`): the page My Trends did not show its list within 30 seconds. The same
+     commit passed in the parallel run, and more than 260 page loads under load did not repeat it. **Cause unknown.** The check now records what the page showed.
+171. A request can use two database connections (the person's session and the request limiter or audit log). A development server without a limit on simultaneous
+     requests can run out of its 15 connections and answers 503 after 30 seconds. The release server handles 4 requests at once and cannot reach this limit.

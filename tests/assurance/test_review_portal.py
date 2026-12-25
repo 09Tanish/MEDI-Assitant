@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from tests.assurance.conftest import ADMIN
+from tests.assurance.helpers import verified_reviewer
 from tests.interpretation.conftest import staff
 
 ITEM = {"item_type": "emergency_guidance", "ref": "emergency/cardiac_arrest_pathway", "title": "Arrest pathway text",
@@ -27,6 +28,9 @@ def test_review_workflow_consensus_and_independence(app, new_api):
     d1 = staff(app, new_api, "clinician", "d1@example.test")
     d2 = staff(app, new_api, "clinician", "d2@example.test")
     d3 = staff(app, new_api, "clinician", "d3@example.test")
+    assert _decide(d1, item).get_json()["code"] == "credential_required"      # a role alone is no qualification
+    for n in (1, 2, 3):
+        verified_reviewer(app, f"d{n}@example.test", "emergency_guidance")
     assert _decide(d1, item).status_code == 201
     assert _decide(d1, item).status_code == 409  # one decision per reviewer
     assert _decide(d3, item, coi=True).status_code == 201  # kept, excluded from consensus
@@ -44,6 +48,7 @@ def test_creator_cannot_review_admin_cannot_decide_and_coi_is_required(app, new_
     adm = staff(app, new_api, "admin", "adm-x@example.test")
     assert _decide(adm, item).status_code == 403
     other = staff(app, new_api, "clinician", "other@example.test")
+    verified_reviewer(app, "other@example.test", "emergency_guidance")
     r = _decide(other, item, coi=None)
     assert r.status_code == 400 and r.get_json()["code"] == "coi_declaration_required"
     assert _decide(other, item, decision="reject", comments=None).status_code == 400  # reasons required

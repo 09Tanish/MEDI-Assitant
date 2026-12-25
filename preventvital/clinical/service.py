@@ -30,6 +30,7 @@ __all__ = ["ClinicalConfigError", "checksum"]
 
 REGISTRY = Registry(model=ClinicalRuleRecord, key="rule_id", error=ClinicalConfigError, noun="test configuration",
                     parse=parse_config, validate=ClinicalRuleConfig.model_validate, capability="lab_interpretation_rules",
+                    kind="clinical_rule", item_type="clinical_rule",
                     extra_columns=lambda conf: {"kind": conf.kind, "test_id": conf.test_id, "unit": conf.unit},
                     demonstrations=False, synthetic_review=True)
 

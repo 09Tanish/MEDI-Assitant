@@ -23,14 +23,21 @@ GET  /api/v1/admin/assurance/review-items/<id>  item, content, decisions
 GET  /api/v1/admin/assurance/reviewer-agreement pairwise agreement / Cohen's kappa
 Phase 18B review workflow (administrator unless stated):
 GET  /api/v1/admin/assurance/review-queue        workflow-state counts (clinician or administrator)
-POST /api/v1/admin/assurance/reviewer-credentials {"user_id","qualification","registration_body","verification_ref",
-                                                  "scope"?,"expires_on"?}  (verifier must be another admin)
+POST /api/v1/admin/assurance/reviewer-credentials {"user_id","full_name","qualification","registration_body",
+                                                  "registration_number","verification_ref","scope","expires_on"}
+                                                  (verifier must be another admin)
 POST /api/v1/admin/assurance/reviewer-credentials/<id>/revoke {"reason"}
 POST /api/v1/admin/assurance/review-items/<id>/assignments {"reviewer_user_id"}
 POST /api/v1/admin/assurance/review-items/<id>/retire {"reason"}
 Clinician:
 POST /api/v1/admin/assurance/review-items/<id>/decisions
-     {"decision", "reviewer_name", "qualification", "comments"?, "coi_declared", "coi_details"?, "content_checksum"}
+     {"decision", "comments"?, "coi_declared", "coi_details"?, "content_checksum"}  (name and qualification come from the
+     verified qualification; "reviewer_name" and "qualification" are accepted from older pages and ignored)
+Two independent reviews of stored content (assurance/dual_review.py; clinician or administrator):
+POST /api/v1/admin/assurance/content-reviews                 {"kind", "key", "version"?} the server reads the content
+GET  /api/v1/admin/assurance/content-reviews?kind=&key=&version=   does a finished dual review of it count now, else why not
+POST /api/v1/admin/assurance/review-items/<id>/revoke        {"reason"}
+GET  /api/v1/admin/assurance/review-items/<id>/history       every step with person and time
 """
 
 from __future__ import annotations
@@ -44,7 +51,7 @@ from ..core.db import get_session, transaction
 from ..core.errors import ApiError, json_body
 from ..core.paging import Page
 from ..core.models import ROLE_ADMIN, ROLE_CLINICIAN
-from . import dashboard
+from . import dashboard, dual_review
 from . import registry as reg
 from . import service
 from .gates import capability_status, record_decision
@@ -264,7 +271,7 @@ def admin_review_item(item_id: str):
     item = s.get(ReviewItem, item_id)
     if item is None:
         raise ApiError(404, "not_found", "Not found.")
-    out = service.item_json(item, service.decisions(s, item_id), full=True)
+    out = service.item_json(item, service.decisions(s, item_id), full=True, viewer=require_user().id)
     s.rollback()
     return jsonify({"item": out})
 
@@ -275,10 +282,16 @@ def admin_review_decide(item_id: str):
     user = require_user()
     rate_limit("clinical_admin", user.id)
     data = json_body({"decision", "reviewer_name", "qualification", "comments", "coi_declared", "coi_details",
-                      "content_checksum"}, {"decision", "reviewer_name", "qualification", "content_checksum"})
-    with transaction() as s:
-        row = service.decide(s, item_id, user.id, data)
-        out = {"id": row.id, "decision": row.decision, "coi_declared": row.coi_declared}
+                      "content_checksum"}, {"decision", "content_checksum"})
+    try:
+        with transaction() as s:
+            row = service.decide(s, item_id, user.id, data)
+            out = {"id": row.id, "decision": row.decision, "coi_declared": row.coi_declared, "kind": row.kind,
+                   "counted": row.slot is not None}
+    except ApiError as exc:
+        audit.record("assurance.review.decision", "denied" if exc.status == 403 else "failure", actor_user_id=user.id,
+                     target_type="review_item", target_id=item_id[:32], details={"error_code": exc.code})
+        raise
     audit.record("assurance.review.decision", actor_user_id=user.id, target_type="review_item", target_id=item_id,
                  details={"decision": out["decision"]})
     return jsonify({"decision": out}), 201
@@ -316,8 +329,9 @@ def admin_verify_credential():
 
     user = require_user()
     rate_limit("clinical_admin", user.id)
-    data = json_body({"user_id", "qualification", "registration_body", "verification_ref", "scope", "expires_on"},
-                     {"user_id", "qualification", "registration_body", "verification_ref"})
+    required = {"user_id", "full_name", "qualification", "registration_body", "registration_number", "verification_ref", "scope",
+                "expires_on"}
+    data = json_body(required, required)
     with transaction() as s:
         row = workflow.verify_credential(s, user.id, data)
         out = {"id": row.id, "user_id": row.user_id, "status": row.status, "scope": row.scope}
@@ -365,3 +379,55 @@ def admin_retire_review(item_id: str):
         workflow.retire(s, user.id, item_id, data["reason"])
     audit.record("assurance.review.retire", actor_user_id=user.id, target_type="review_item", target_id=item_id)
     return jsonify({"retired": True})
+
+
+# ------------------------------------------------------------------ two independent reviews of stored content
+@bp.post("/admin/assurance/content-reviews")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_open_content_review():
+    user = require_user()
+    rate_limit("clinical_admin", user.id)
+    data = json_body({"kind", "key", "version"}, {"kind", "key"})
+    with transaction() as s:
+        item = dual_review.open_review(s, user.id, data["kind"], data["key"], data.get("version"))
+        out = service.item_json(item, [], full=True)
+    audit.record("assurance.content_review.open", actor_user_id=user.id, target_type="review_item", target_id=out["id"],
+                 details={"kind": data["kind"], "version": out["version"]})
+    return jsonify({"item": out}), 201
+
+
+@bp.get("/admin/assurance/content-reviews")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_content_review_status():
+    raw = request.args.get("version")
+    if raw is not None and not raw.isdigit():
+        raise ApiError(400, "invalid_field", "version must be a whole number.", fields=["version"])
+    s = get_session()
+    try:
+        out = dual_review.subject_status(s, _cfg(), request.args.get("kind"), request.args.get("key"), int(raw) if raw else None)
+    finally:
+        s.rollback()
+    return jsonify(out)
+
+
+@bp.post("/admin/assurance/review-items/<item_id>/revoke")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_revoke_review(item_id: str):
+    user = require_user()
+    rate_limit("clinical_admin", user.id)
+    data = json_body({"reason"}, {"reason"})
+    with transaction() as s:
+        dual_review.revoke(s, user, item_id, service.required_text(data["reason"], "reason", 500))
+    audit.record("assurance.review.revoke", actor_user_id=user.id, target_type="review_item", target_id=item_id)
+    return jsonify({"revoked": True})
+
+
+@bp.get("/admin/assurance/review-items/<item_id>/history")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_review_history(item_id: str):
+    s = get_session()
+    out = dual_review.history(s, item_id)
+    s.rollback()
+    if not out:
+        raise ApiError(404, "not_found", "Not found.")
+    return jsonify({"events": out})
