@@ -61,6 +61,9 @@ cases ask about stroke and show emergency help.
 **This is a real cost:** two questions of each older set are no longer answered, among them one about the outlook after a deep vein thrombosis. The stricter choice declines more.
 Data: [`evaluation/vita_remediation/`](../../evaluation/vita_remediation/). Repeat: `python tools/evaluate_vita_relevance.py --split dev` (needs the demonstration data).
 
+**Checks of the final code:** 2,978 tests passed, 24 skipped, 0 failed; 104 tests of the pages passed; browser check 362 of 362 in a fresh copy with new
+demonstration data (menu, steps, width, automatic accessibility check). A trial merge into `main` had no conflict and gave exactly this branch. CI: see #36.
+
 ## 3. Development server (IR-06)
 
 | Situation | Before | Now |
