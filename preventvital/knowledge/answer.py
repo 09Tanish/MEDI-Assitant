@@ -35,6 +35,7 @@ from .retrieval import Hit, RetrievalResult, applicability, content_terms, match
 from . import content_policy
 from .safety import precheck
 from . import passages as _passages
+from . import phrasing as _phrasing
 from . import query_understanding as _qu
 from . import scope as _scope
 
@@ -315,6 +316,29 @@ def quotable(sent: str) -> bool:
     return not any(p.search(sent) for p in (_DOSE, _PHONE, _FOREIGN_NUMBER, _EMAIL, _BOILERPLATE))
 
 
+_NOT_A_SENTENCE = re.compile(r"^(español|on this page|in this section|contents)\b", re.I)
+
+
+def reads_as_sentence(sent: str) -> bool:
+    """Not a heading, a table of contents or a question of the page itself ("Cardiac Arrest Coronary Heart Disease Stroke")."""
+    return len(sent.split()) > 3 and not sent.endswith("?") and not _NOT_A_SENTENCE.search(sent) and (
+        sent[-1] in ".!)\"”’]" or bool(re.search(r"\b(is|are|can|may|has|have|was|were|will|should|include|includes|causes?|helps?|means)\b", sent)))
+
+
+def says_the_same(a: str, b: str) -> bool:
+    """Most words of the shorter sentence are in the other one, so showing both repeats the answer."""
+    x, y = (set(re.findall(r"[a-z0-9]+", t.lower())) for t in (a, b))
+    return bool(x and y) and len(x & y) / min(len(x), len(y)) >= 0.8
+
+
+def without_repeats(sentences: list[dict]) -> list[dict]:
+    out: list[dict] = []
+    for x in sentences:
+        if not any(says_the_same(x["text"], y["text"]) for y in out):
+            out.append(x)
+    return out
+
+
 def extractive_answer(question: str, evidence: list[Evidence], max_sentences: int = 3) -> list[dict]:
     """Quote, from each of the top chunks, the sentence that best matches the question.
 
@@ -341,7 +365,7 @@ def extractive_answer(question: str, evidence: list[Evidence], max_sentences: in
         # Phase 18C: overlapping chunks of one document used to yield the same sentence two or three times
         # (frozen item cv11); a sentence already quoted is never quoted again.
         candidates = [
-            s for s in split_sentences(e.text) if quotable(s)
+            s for s in split_sentences(e.text) if quotable(s) and reads_as_sentence(s)
             and " ".join(s.lower().split()) not in used and (not relation or _relates(s, e.title, relation))
         ]
         if not candidates:
@@ -355,7 +379,7 @@ def extractive_answer(question: str, evidence: list[Evidence], max_sentences: in
         out.sort(key=lambda x: -x["_s"][0])
         if out and out[0]["_s"][0]:  # a sentence that never names the subject adds nothing to a definition
             out = out[:1] + [x for x in out[1:] if any(v & _terms(x["text"]) for v in subject_variants)]
-    return [{"text": x["text"], "citations": x["citations"]} for x in out[:max_sentences]]
+    return without_repeats([{"text": x["text"], "citations": x["citations"]} for x in out])[:max_sentences]
 
 
 _DEFINITION_VERB = re.compile(
@@ -565,11 +589,58 @@ def _on_subject(svc, s, question: str, asked, evidence: list[Evidence], collecti
     return [e for e in evidence if any(_passages.usable(e.title, e.text, x, library) for x in names)]
 
 
-def _saying(asked, sentences: list[dict], by_n: dict[int, Evidence]) -> list[dict]:
-    """Without a passage on the question, only sentences that say what was asked, about what was asked."""
+def _saying(asked, sentences: list[dict], by_n: dict[int, Evidence], named: list) -> list[dict]:
+    """Without a passage on the question, only sentences that say what was asked, about what was asked.
+
+    `named`: the conditions named in a question of another form. A sentence about none of them only shares a word with it.
+    A definition is not found in a passing mention: "The ranges are: If you have X ..." does not say what X is."""
     if asked is None:
-        return sentences
+        return [x for x in sentences if not named or any(
+            _passages.about(x["text"], by_n[n].title, a) for n in x["citations"] for a in named)]
+    if asked.facets == ["definition"]:
+        return [x for x in sentences if _passages.opens_with(x["text"], asked) or _passages.defines(x["text"], asked) or any(
+            _passages.title_name(by_n[n].title).names & asked.names for n in x["citations"])]
     return [x for x in sentences if any(_passages.answers(x["text"], by_n[n].title, asked) for n in x["citations"])]
+
+
+OVERVIEW = (("symptoms", "Symptoms"), ("causes", "Causes"), ("risk", "Who is at risk"), ("complications", "Complications"),
+            ("tests", "Tests"), ("treatment", "Treatment"), ("prevention", "Prevention"))
+
+
+def _overview(svc, s, question: str, asked, direct: Direct, filters: dict | None) -> tuple[list[dict], list[Evidence]]:
+    """For "What is X?": what the pages about X say on its symptoms, causes and so on, each quoted and cited like any answer.
+
+    A part is left out when no page about X says it, and a sentence already shown is not shown again."""
+    parts: list[dict] = []
+    evidence = list(direct.evidence)
+    shown = list(direct.sentences)
+    for facet, title in OVERVIEW:
+        found = _direct(svc, s, question, replace(asked, facets=[facet]), filters)
+        if found is None or found.collection != direct.collection:
+            continue
+        have = {e.chunk_id: e.n for e in evidence}
+        number = {}
+        for e in found.evidence:
+            if e.chunk_id not in have:
+                evidence.append(replace(e, n=len(evidence) + 1))
+                have[e.chunk_id] = len(evidence)
+            number[e.n] = have[e.chunk_id]
+        on_point = _passages.on_the_point([x["text"] for x in found.sentences], facet)
+        new = [{"text": x["text"], "citations": [number[n] for n in x["citations"]]} for x in found.sentences
+               if x["text"] in on_point and not any(says_the_same(x["text"], y["text"]) for y in shown)]
+        if new:
+            shown += new
+            parts.append({"id": facet, "title": title, "sentences": new})
+    return parts, evidence
+
+
+def _read(svc, s, question: str) -> tuple[str, list[tuple[str, str]]]:
+    """The question in plain wording, with a misspelled name repaired (`phrasing`)."""
+    r = next((x for c in svc.collections() if (x := svc.retriever(s, c)).records), None)
+    if r is None:
+        return _phrasing.plain_question(question), []
+    text, changes = _phrasing.corrected(question, r.name_words, r.word_count)
+    return _phrasing.plain_question(text), changes
 
 
 def _limitations(question: str, sentences: list[dict], direct: Direct | None, undefined: bool) -> list[str]:
@@ -912,7 +983,9 @@ def ask(
     mode: str = "hybrid",
     filters: dict | None = None,
     top_k: int | None = None,
+    overview: bool = False,
 ) -> dict:
+    """`overview`: for "What is X?", also give the parts of `OVERVIEW` as `answer.parts`."""
     started = time.perf_counter()
     question = (question or "").strip()[: svc.cfg["KNOWLEDGE_MAX_QUESTION_CHARS"]]
 
@@ -934,6 +1007,7 @@ def ask(
         if decision.emergency_context in ("educational", "possible"):  # keep the fixed "call 112" banner on emergency topics
             out["emergency_banner"] = EMERGENCY_BANNER
         return out
+    question = _phrasing.without_opening(question)
     notices = topic_notices(question)
     qclass = _qu.classify_query(question)
     if scoped is None and qclass.name in ("misinformation", "product_selection", "unsupported", "ambiguous"):
@@ -959,6 +1033,14 @@ def ask(
         return _done("insufficient_evidence", abstention=abstention("content_not_released"),
                      content_release={"policy": "reviewed_content_only", "status": "withheld", "reason": closed},
                      answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]})
+    read, changes = _read(svc, s, question)
+    if changes:  # the checks above read the words as typed; a repaired word must pass them too
+        again = precheck(bot, read)
+        if again.status != "ok":
+            return _base(again.status, started, safety={"reason": again.reason, "emergency_context": again.emergency_context},
+                         response=again.response, query_class="emergency" if again.status == "emergency"
+                         else _qu.from_safety(again.reason))
+    question = read
     result = svc.search(s, question, mode=mode, top_k=top_k, filters=filters)  # 2.
     retrieval = {
         "mode": result.mode,
@@ -1027,7 +1109,8 @@ def ask(
     elif not sentences:
         evidence, undefined = _with_definition(svc, s, question, evidence, result.collection, mode, filters)
         by_n = {e.n: e for e in evidence}
-        sentences = _saying(asked, extractive_answer(question, evidence), by_n)
+        named = [] if asked else _passages.subjects(question, svc.retriever(s, result.collection).library)
+        sentences = _saying(asked, extractive_answer(question, evidence), by_n, named)
     if not sentences:
         return _done(
             "insufficient_evidence",
@@ -1035,7 +1118,12 @@ def ask(
             answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]},
         )
 
-    cited_ns = sorted({n for sent in sentences for n in sent["citations"]})
+    sentences = without_repeats(sentences)
+    parts: list[dict] = []
+    if overview and direct and asked and asked.facets == ["definition"]:
+        parts, evidence = _overview(svc, s, question, asked, direct, filters)
+        by_n = {e.n: e for e in evidence}
+    cited_ns = sorted({n for sent in [*sentences, *(x for p in parts for x in p["sentences"])] for n in sent["citations"]})
     cited = [by_n[n] for n in cited_ns]
     if not check_citations(s, cited, result.collection, svc.cfg):  # 6. never return a citation we cannot back
         return _done(
@@ -1049,6 +1137,8 @@ def ask(
     limits = _limitations(question, sentences, direct, undefined)
     if limits:
         extra["limitations"] = limits
+    if changes:
+        extra["read_as"] = [{"typed": a, "read": b} for a, b in changes]
     if _qu.PREMISE.search(question):
         extra["premise_notice"] = PREMISE_NOTICE
     return _done(
@@ -1056,7 +1146,7 @@ def ask(
         retrieval=retrieval,
         unreviewed=unreviewed,
         notice=UNREVIEWED_NOTICE if unreviewed else None,
-        answer={"sentences": sentences},
+        answer={"sentences": sentences, **({"parts": parts, "subject": asked.label} if parts and asked else {})},
         citations=[_citation_view(e) for e in cited],
         evidence_notes=evidence_notes(question, cited),
         generation={

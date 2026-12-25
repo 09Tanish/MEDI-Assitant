@@ -18,6 +18,7 @@ Hybrid retrieval: lexical TF-IDF + semantic vectors, fused with reciprocal rank 
 
 from __future__ import annotations
 
+import math
 import re
 import time
 from dataclasses import dataclass, field
@@ -27,7 +28,7 @@ import numpy as np
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, TfidfVectorizer
 
 from . import lexical_cache, spelling
-from .passages import Library
+from .passages import Library, words
 from .spelling import canonical
 
 MODES = ("hybrid", "lexical", "semantic", "topic")  # topic = PR 8 topic-aware hybrid (see _topic_search)
@@ -122,6 +123,7 @@ class LexicalIndex:
         """`folder`: where a finished index is kept (lexical_cache). It gives the same scores as a new one."""
         self.records = records
         self._word = self._char = None
+        self._idf: dict[str, float] = {}
         if not records:
             return
         texts = [r.index_text for r in records]
@@ -149,6 +151,10 @@ class LexicalIndex:
                                    stems=[" ".join(sorted(x)) for x in self._stems])
         self._idf = {term: float(self._word.idf_[i]) for term, i in self._word.vocabulary_.items() if " " not in term}
         self._max_idf = float(self._word.idf_.max())
+
+    def passages_with(self, word: str) -> int:
+        idf = self._idf.get(word)
+        return 0 if idf is None else round((1 + len(self.records)) / math.exp(idf - 1)) - 1
 
     def coverage(self, query: str, index: int) -> float:
         """IDF-weighted share of the question's content terms found in a chunk (prefix-stemmed).
@@ -261,10 +267,20 @@ class HybridRetriever:
         # PR 8: stems of every word in the indexed text, to notice questions about things no source mentions
         self.vocabulary_stems = {t[:5] for r in records for t in content_terms(r.index_text)}
         self.library = Library(records)  # audit package 5: the same eligible records, by the name of what they are about
+        in_names = {w for n in self.library.names.values() for x in n.names for w in x}
+        titles = {r.title for r in records}
+        self.name_words = {w for t in titles for w in re.findall(r"[a-z]+", canonical(t)) if in_names & set(words(w))}
         self.embedder = embedder
         self.store = store
         self.collection = collection
         self.cfg = cfg
+
+    def word_count(self, word: str) -> int:
+        """How many passages hold the word or its singular (0 = the library does not know it)."""
+        w = canonical(word)
+        if w in ENGLISH_STOP_WORDS:
+            return len(self.records)
+        return max(self.lexical.passages_with(w), self.lexical.passages_with(w.rstrip("s")))
 
     def _lexical(self, query: str, filters: dict | None, n: int) -> list[tuple[str, float, float, float]]:
         scores, word = self.lexical.scores(query)

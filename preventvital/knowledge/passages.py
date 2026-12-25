@@ -53,6 +53,8 @@ FACETS: dict[str, tuple[re.Pattern, re.Pattern, re.Pattern]] = {k: tuple(re.comp
                    r"\b(prevent\w*|avoid\w*|lower\w*|reduc\w*|protect\w*|quit\w*|healthy)\b"),
     "action": (r"\b(first aid|things? to do|what (should|can|do) (i|you|we) do|what to do)\b", r"\b(first aid|what (should|can|do) (i|you) do|emergency|treat\w*)\b",
                r"\b(call|get|go to|help|treat\w*|hospital)\b"),
+    "complications": (r"\bcomplications?\b", r"\b(complications?|other health problems|problems can .* cause)\b",
+                      r"\b(complications?|leads? to|can (cause|damage|increase|raise|result)|may cause)\b"),
     "tests": (r"\b(diagnos\w+|tested|detect\w*|screening)\b", r"\b(diagnos\w+|tests?|tested|screening)\b", r"\b(diagnos\w+|tests?|exam\w*|scan|check)\b"),
     "types": (r"\b(types|what type|kinds?|categories|components|forms|stages)\b", r"\b(types|kinds|forms|stages)\b",
               r"\b(types|kinds|categories|forms|stages)\b"),
@@ -185,6 +187,32 @@ LOOKALIKE = tuple(frozenset(words(x)) for x in (
     "pulmonary fibrosis", "pulmonary edema", "sickle cell anemia",
     "aplastic anemia", "pernicious anemia", "kidney infection", "kidney cancer", "kidney stone", "liver cancer", "heart block",
     "viral hepatitis", "psoriatic arthritis", "rheumatoid arthritis", "septic arthritis", "septic shock", "anaphylactic shock"))
+
+
+def subjects(question: str, library: Library) -> list[Asked]:
+    """The conditions and tests of the library that the question names; the longest name where one holds another."""
+    w = words(question)
+    spans = [(i, i + k) for k in range(5, 0, -1) for i in range(len(w) - k + 1)
+             if frozenset(w[i:i + k]) in library.known and (k > 1 or w[i] not in _FACET_WORDS | _NOISE)]
+    kept: list[tuple[int, int]] = []
+    for a, b in spans:
+        if not any(x <= a and b <= y for x, y in kept):
+            kept.append((a, b))
+    if any(b - a > 1 for a, b in kept):
+        kept = [(a, b) for a, b in kept if b - a > 1 or len(w[a]) > 6]
+    return [Asked(variants(w[a:b]), " ".join(w[a:b]), [], None, False) for a, b in kept]
+
+
+def opens_with(sentence: str, asked: Asked) -> bool:
+    """"Gum disease, also called ..., is the most common mouth problem ...": the subject starts the sentence."""
+    w = words(_outside(sentence))
+    w = w[1:] if w[:1] in (["the"], ["a"], ["an"]) else w
+    return any(frozenset(w[:len(n)]) == n for n in asked.names)
+
+
+def about(sentence: str, title: str, asked: Asked) -> bool:
+    """The sentence names the subject, or stands on a page that is named after it."""
+    return mentions(sentence, asked) or bool(title_name(title).names & asked.names)
 
 
 def lookalikes(question: str) -> list[Asked]:
@@ -431,7 +459,17 @@ def answers(sentence: str, title: str, asked: Asked) -> bool:
     return any(_says(f, sentence) for f in asked.facets) and (mentions(sentence, asked) or bool(title_name(title).names & asked.names))
 
 
-_LISTED = {"symptoms", "causes", "treatment", "prevention", "types", "risk", "action"}
+def on_the_point(units: list[str], facet: str) -> list[str]:
+    """The sentences of a passage that say what was asked; one that leans on the sentence before it stays with it."""
+    out: list[str] = []
+    before = False
+    for i, u in enumerate(units):
+        before = i == 0 or _says(facet, u) or (before and bool(_LEANS_BACK.match(u)))
+        out += [u] if before else []
+    return out
+
+
+_LISTED = {"complications", "symptoms", "causes", "treatment", "prevention", "types", "risk", "action"}
 
 
 def pick(library: Library, asked: Asked, eligible, allowed) -> list[Picked]:
@@ -513,6 +551,8 @@ def _fit(r, name: Name, facet: str, named: bool, library: Library) -> int:
         return 2 if first and not _asks_other(name.facet_text, facet, name.is_test) else 0
     if name.is_test and facet != "tests":
         return 0
+    if facet == "tests" and re.search(r"\b(harms?|benefits?|risks?)\b", section, re.I):
+        return 0                                  # what screening may harm is not how the condition is found
     if FACETS[facet][1].search(section):
         return 3
     if _asks_other(section, facet):
@@ -528,8 +568,8 @@ def _clean(units: list[Unit], allowed) -> list[Unit]:
         if _FURNITURE.search(u.text) or not allowed(u.text):
             continue
         items = [x for x in u.items if allowed(x) and not _FURNITURE.search(x)]
-        if u.items and not items:
-            continue
+        if u.items and (not items or len(u.items) == 1):
+            continue                              # a list cut off after its first item says too little
         out.append(Unit(u.text, items, u.more or len(items) < len(u.items)))
     return out
 

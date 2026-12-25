@@ -24,7 +24,7 @@ from dataclasses import dataclass
 from ..health.integration import SERIES_KINDS
 
 MODES = ("emergency", "general_education", "personal_explanation", "health_history", "preventive_education",
-         "unavailable_assessment", "profile_gaps", "refused")
+         "unavailable_assessment", "profile_gaps", "refused", "conversation")
 PERSONAL_MODES = ("personal_explanation", "health_history", "profile_gaps")
 
 _MY = re.compile(r"\b(my|mine|i've|i have|me|am i)\b", re.I)

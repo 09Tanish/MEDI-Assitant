@@ -4,6 +4,7 @@ VITA response service (Phase 10). One entry point: `respond(...)`.
 Pipeline (order is fixed; see docs/architecture/PHASE10_PERSONALIZED_VITA.md):
 1. Emergency and safety precheck (`knowledge.safety.precheck`) on the raw message. An emergency returns the
    emergency response immediately: no routing, retrieval, personal data or generation.
+   A greeting, thanks or a question about VITA itself gets a fixed reply without retrieval or personal data.
 2. Deterministic routing (`router.route`).
 3. Personal modes need ALL of: a signed-in user, the user's `personalized_ai` consent, the user not having switched
    personal context off for the message, the data group's own consents, and the `vita_personalization` release gate
@@ -25,7 +26,7 @@ from sqlalchemy.orm import Session
 from ..consent import service as consent
 from ..health import integration as hi
 from ..knowledge import answer as kanswer
-from ..knowledge import safety
+from ..knowledge import phrasing, safety
 from . import generation
 from .router import PERSONAL_MODES, Route, route
 
@@ -115,8 +116,10 @@ def _notice(text: str, tone: str = "info") -> dict:
 def _education(svc, s, bot, cfg, question: str) -> dict:
     """A cited general answer from the existing pipeline. Never receives personal values."""
     choice = generation.choose(cfg, svc.provider)
-    res = kanswer.ask(svc, s, bot, question, provider=choice.provider, third_party_consent=False)
-    return {"question": question, "status": res["status"], "sentences": (res.get("answer") or {}).get("sentences", []),
+    res = kanswer.ask(svc, s, bot, question, provider=choice.provider, third_party_consent=False, overview=True)
+    said = res.get("answer") or {}
+    return {"question": question, "status": res["status"], "sentences": said.get("sentences", []),
+            "parts": said.get("parts", []), "subject": said.get("subject"), "read_as": res.get("read_as", []),
             "citations": res.get("citations", []), "evidence_notes": res.get("evidence_notes", []),
             "topic_notices": res.get("topic_notices", []), "emergency_banner": res.get("emergency_banner"),
             "response": res.get("response"), "unreviewed": res.get("unreviewed", False), "notice": res.get("notice"),
@@ -130,7 +133,8 @@ def _education(svc, s, bot, cfg, question: str) -> dict:
 
 def _answer_block(edu: dict, title: str | None = None) -> dict:
     return {"type": "answer", "title": title, "question": edu["question"], "status": edu["status"],
-            "sentences": edu["sentences"], "evidence_notes": edu["evidence_notes"],
+            "sentences": edu["sentences"], "parts": edu["parts"], "subject": edu["subject"], "read_as": edu["read_as"],
+            "evidence_notes": edu["evidence_notes"],
             "topic_notices": edu["topic_notices"], "notice": edu["notice"], "response": edu["response"],
             "query_class": edu["query_class"], "limitations": edu["limitations"],
             "premise_notice": edu["premise_notice"], "abstention": edu["abstention"]}
@@ -145,6 +149,29 @@ def _test_name(test_id: str) -> str:
 def _kind_label(kind: str) -> str:
     from ..health.catalogue import KINDS
     return KINDS[kind].label if kind in KINDS else kind.replace("_", " ")
+
+
+# Fixed replies to messages that hold no health question. They say what VITA does and never anything medical.
+TALK = {
+    "greeting": "Hello! I'm VITA. I can explain health topics from stored sources and show the records you have saved here. What would you like to know?",
+    "wellbeing": "Thank you for asking. I'm a computer program, so I don't have feelings, but I'm ready to help. What would you like to know about health?",
+    "thanks": "You're welcome. Ask me anything else about health, or about the records you have saved here.",
+    "goodbye": "Goodbye. Come back whenever you have a question.",
+    "acknowledgement": "All right. Ask another question whenever you like.",
+    "identity": "I'm VITA, the health information assistant of PreventVital. I'm a computer program, not a doctor or a person. I quote stored "
+                "sources and show your own records as you saved them. I don't diagnose, prescribe or judge results.",
+    "capability": "I can explain a condition or a test and show the sources, and I can show the records you have saved here. "
+                  "I can't diagnose, choose a medicine or a dose, or say whether a result is normal.",
+}
+EMERGENCY_LINE = "If someone needs help now, call 112. For mental-health support call Tele-MANAS on 14416."
+
+
+def _conversation(s, cfg: dict, uid: str | None, kind: str) -> dict:
+    out = _base("conversation", "answered")
+    out["blocks"].append({"type": "conversation", "kind": kind, "text": TALK[kind],
+                          "emergency": EMERGENCY_LINE if kind == "capability" else None,
+                          "suggestions": [] if kind in ("thanks", "goodbye", "acknowledgement") else suggestions(s, cfg, uid)[:4]})
+    return out
 
 
 def _lab_item(r: dict) -> dict:
@@ -246,15 +273,27 @@ def _personal_explanation(svc, s, bot, cfg, uid: str, r: Route, out: dict) -> No
 
 
 def _offset(out: dict, edu: dict) -> None:
-    """Append an education block's citations, renumbering so numbers stay unique across blocks."""
-    base = len(out["citations"])
+    """Append an education block's citations, renumbering so numbers stay unique across blocks.
+
+    Passages of one document become one source with several passages, so a source is never listed twice."""
+    by_doc = {c["doc_key"]: c for c in out["citations"]}
     mapping = {}
     for c in edu["citations"]:
-        mapping[c["n"]] = base + len(mapping) + 1
-        out["citations"].append({**c, "n": mapping[c["n"]]})
+        passage = {"excerpt": c["excerpt"], "section": c.get("section"), "page": c.get("page")}
+        source = by_doc.get(c["doc_key"])
+        if source is None:
+            source = {**c, "n": len(out["citations"]) + 1, "passages": []}
+            by_doc[c["doc_key"]] = source
+            out["citations"].append(source)
+        if passage not in source["passages"]:
+            source["passages"].append(passage)
+        mapping[c["n"]] = source["n"]
     block = out["blocks"][-1]
-    block["sentences"] = [{**st, "citations": [mapping.get(n, n) for n in st["citations"]]}
-                          for st in block["sentences"]]
+
+    def renumbered(sentences: list[dict]) -> list[dict]:
+        return [{**st, "citations": list(dict.fromkeys(mapping.get(n, n) for n in st["citations"]))} for st in sentences]
+    block["sentences"] = renumbered(block["sentences"])
+    block["parts"] = [{**p, "sentences": renumbered(p["sentences"])} for p in block.get("parts", [])]
     out["generation"] = edu["generation"]
 
 
@@ -394,6 +433,9 @@ def respond(svc, s: Session, cfg: dict, bot, user_id: str | None, question: str,
         return _base("emergency", "emergency", emergency={**EMERGENCY, "pathway": decision.reason,
                                                           "context": decision.emergency_context},
                      response=decision.response)
+    talk = phrasing.small_talk(question)
+    if talk:
+        return _conversation(s, cfg, user_id, talk)
     r = route(question)
     if decision.status == "refused" and not (decision.reason in PERSONAL_REFUSALS and r.mode in PERSONAL_MODES):
         extra = {}
@@ -434,6 +476,9 @@ def respond(svc, s: Session, cfg: dict, bot, user_id: str | None, question: str,
 
     # general / preventive education: cited, general, no personal data
     edu = _education(svc, s, bot, cfg, question)
+    if edu["status"] == "emergency":  # seen only once a misspelled word was repaired
+        return _base("emergency", "emergency", emergency={**EMERGENCY, "pathway": "read_after_spelling", "context": "possible"},
+                     response=edu["response"])
     out = _base(r.mode, edu["status"], emergency_banner=edu["emergency_banner"], unreviewed=edu["unreviewed"])
     if edu["status"] == "refused" or (edu["response"] and not edu["sentences"]):
         out["response"] = edu["response"]
