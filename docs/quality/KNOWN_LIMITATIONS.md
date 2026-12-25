@@ -365,3 +365,7 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
      qualification was verified, or that a conflict of interest was declared. Release gates still keep the content closed ([Phase 14 readiness](PHASE14_CLINICAL_VALIDATION_READINESS.md)).
 162. After a disagreement of reviewers the portal cannot record who settled it.
 163. The Phase 14 protocols and their limits are drafts of the developer. No clinician, statistician or ethics committee has read them.
+164. Reading of reports, health records and saved conversations are not refused in production when their release gates are closed
+     (`release_checklist`: reported only). A pilot needs a real lock or a version without them (RB-3, `PHASE15_CLINICAL_PILOT_READINESS.md`).
+165. A pilot needs functions that do not exist: registration by invitation, age check, one switch that leaves only emergency help, study
+     fields in incident reports, download of all data of a person, a signal to a doctor on duty (SG-6 to SG-11).

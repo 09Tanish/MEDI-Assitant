@@ -1,0 +1,320 @@
+{
+ "_about": "Phase 15 preparation: stages, release blockers, software gaps and prerequisites of a possible pilot. Written by the developer as a proposal. No stage has begun, no prerequisite is met, nothing is approved.",
+ "status": "preparation_only",
+ "stages": [
+  {
+   "id": "S1",
+   "name": "Demonstration with synthetic data",
+   "phase": "14 (preparation)",
+   "people": "staff only",
+   "status": "not_started"
+  },
+  {
+   "id": "S2",
+   "name": "Retrospective evaluation with authorized de-identified data",
+   "phase": "14",
+   "people": "none take part; their old data are used",
+   "status": "not_started"
+  },
+  {
+   "id": "S3",
+   "name": "Evaluation supervised by clinicians",
+   "phase": "14",
+   "people": "clinicians",
+   "status": "not_started"
+  },
+  {
+   "id": "S4",
+   "name": "Controlled usability study",
+   "phase": "14",
+   "people": "volunteers, synthetic records",
+   "status": "not_started"
+  },
+  {
+   "id": "S5",
+   "name": "Prospective clinical pilot",
+   "phase": "15",
+   "people": "adult volunteers, own records",
+   "status": "not_started"
+  }
+ ],
+ "release_blockers": [
+  {
+   "id": "RB-1",
+   "finding": "AUD-00-008",
+   "text": "Crisis recognition: 85 of 91 clear crisis statements in the developer's test, target all; no independent result",
+   "blocks": "S5 as a whole",
+   "can_be_waived": false,
+   "status": "open"
+  },
+  {
+   "id": "RB-2",
+   "finding": "KL-161",
+   "text": "One signed-in clinician can approve a document alone; no check of a second reviewer, qualification or conflict of interest",
+   "blocks": "Content review for S4 and S5",
+   "can_be_waived": false,
+   "status": "open"
+  },
+  {
+   "id": "RB-3",
+   "finding": "KL-164",
+   "text": "Reading of reports, health records and saved conversations are not locked by the release gates in production",
+   "blocks": "S5",
+   "can_be_waived": false,
+   "status": "open"
+  }
+ ],
+ "software_gaps": [
+  {
+   "id": "SG-1",
+   "gap": "No enforced link between two agreeing reviewers and the approval of a document",
+   "needed_before": "content review",
+   "known_limitation": 161,
+   "status": "open"
+  },
+  {
+   "id": "SG-2",
+   "gap": "The approval of a document or gate does not ask for a verified, unexpired qualification in the subject",
+   "needed_before": "content review",
+   "known_limitation": 161,
+   "status": "open"
+  },
+  {
+   "id": "SG-3",
+   "gap": "The approval of a document asks for no conflict-of-interest declaration",
+   "needed_before": "content review",
+   "known_limitation": 161,
+   "status": "open"
+  },
+  {
+   "id": "SG-4",
+   "gap": "The person who settles a disagreement cannot be recorded",
+   "needed_before": "content review",
+   "known_limitation": 162,
+   "status": "open"
+  },
+  {
+   "id": "SG-5",
+   "gap": "Reading of reports, health records and saved conversations work in production whatever the gates say",
+   "needed_before": "S5",
+   "known_limitation": 164,
+   "status": "open"
+  },
+  {
+   "id": "SG-6",
+   "gap": "Registration cannot be limited to invited people",
+   "needed_before": "S5",
+   "known_limitation": 165,
+   "status": "open"
+  },
+  {
+   "id": "SG-7",
+   "gap": "No age check at registration",
+   "needed_before": "S5",
+   "known_limitation": 165,
+   "status": "open"
+  },
+  {
+   "id": "SG-8",
+   "gap": "No single switch that stops everything except emergency help",
+   "needed_before": "S5",
+   "known_limitation": 165,
+   "status": "open"
+  },
+  {
+   "id": "SG-9",
+   "gap": "An incident report has no field for study number, seriousness, relation to the service or deadline",
+   "needed_before": "S5",
+   "known_limitation": 165,
+   "status": "open"
+  },
+  {
+   "id": "SG-10",
+   "gap": "No export of all data of one person",
+   "needed_before": "S5",
+   "known_limitation": 165,
+   "status": "open"
+  },
+  {
+   "id": "SG-11",
+   "gap": "No signal to a doctor on duty when somebody writes a crisis or emergency, and no logged way for a study clinician to read chats with separate consent",
+   "needed_before": "S5",
+   "known_limitation": 165,
+   "status": "open"
+  }
+ ],
+ "pilot_capabilities": [
+  {
+   "id": "medical_records",
+   "name": "Medical records",
+   "capabilities": [
+    "lab_report_extraction",
+    "health_tracking"
+   ],
+   "highest_stage_proposed": "S5",
+   "evidence": "P-05, P-06",
+   "eligible_now": false
+  },
+  {
+   "id": "lab_interpretation",
+   "name": "Laboratory report interpretation",
+   "capabilities": [
+    "lab_interpretation_rules"
+   ],
+   "highest_stage_proposed": "S3",
+   "evidence": "R-1, P-06, P-04",
+   "eligible_now": false
+  },
+  {
+   "id": "medical_trends",
+   "name": "Medical trends",
+   "capabilities": [
+    "health_tracking",
+    "lab_report_extraction"
+   ],
+   "highest_stage_proposed": "S5",
+   "evidence": "P-04, P-06",
+   "eligible_now": false
+  },
+  {
+   "id": "vita",
+   "name": "VITA AI",
+   "capabilities": [
+    "knowledge_rag_answers",
+    "vita_personalization",
+    "vita_conversation_memory",
+    "vita_model_assisted_answers"
+   ],
+   "highest_stage_proposed": "S5",
+   "evidence": "R-1, P-02, P-04, P-11",
+   "eligible_now": false
+  },
+  {
+   "id": "medibot",
+   "name": "MediBot",
+   "capabilities": [
+    "medibot_general_chat"
+   ],
+   "highest_stage_proposed": "S5",
+   "evidence": "R-1, P-02, P-11",
+   "eligible_now": false
+  },
+  {
+   "id": "cardiovascular",
+   "name": "Cardiovascular information",
+   "capabilities": [
+    "cardiovascular_model_estimate",
+    "who_cvd_risk_estimate",
+    "health_risk_rules",
+    "vital_score"
+   ],
+   "highest_stage_proposed": "S3",
+   "evidence": "R-1, P-07, P-04",
+   "eligible_now": false
+  },
+  {
+   "id": "preventive_care",
+   "name": "Preventive care",
+   "capabilities": [
+    "preventive_program_matching"
+   ],
+   "highest_stage_proposed": "S3",
+   "evidence": "R-1, P-08",
+   "eligible_now": false
+  },
+  {
+   "id": "illustrations",
+   "name": "Medical illustrations",
+   "capabilities": [
+    "knowledge_rag_answers"
+   ],
+   "highest_stage_proposed": "S5",
+   "evidence": "R-1, P-04",
+   "eligible_now": false
+  },
+  {
+   "id": "multilingual",
+   "name": "Multilingual interfaces",
+   "capabilities": [
+    "emergency_signposting"
+   ],
+   "highest_stage_proposed": "S4",
+   "evidence": "R-3, P-01, P-11, P-03",
+   "eligible_now": false
+  }
+ ],
+ "prerequisites": [
+  {
+   "n": 1,
+   "text": "Phase 14 finished for every function in the pilot",
+   "met": false,
+   "evidence": null
+  },
+  {
+   "n": 2,
+   "text": "No hazard of these functions judged not acceptable; signed statement on what remains",
+   "met": false,
+   "evidence": null
+  },
+  {
+   "n": 3,
+   "text": "Limits for crises and emergencies kept in every language offered",
+   "met": false,
+   "evidence": null
+  },
+  {
+   "n": 4,
+   "text": "Every text and picture shown approved for its exact version",
+   "met": false,
+   "evidence": null
+  },
+  {
+   "n": 5,
+   "text": "Regulatory opinion on whether the pilot is a clinical investigation",
+   "met": false,
+   "evidence": null
+  },
+  {
+   "n": 6,
+   "text": "Ethics approval, insurance or indemnity, registration",
+   "met": false,
+   "evidence": null
+  },
+  {
+   "n": 7,
+   "text": "Privacy opinion, consent texts, complaints contact, tested deletion",
+   "met": false,
+   "evidence": null
+  },
+  {
+   "n": 8,
+   "text": "Independent security test on the host that will be used",
+   "met": false,
+   "evidence": null
+  },
+  {
+   "n": 9,
+   "text": "Pull requests reviewed by people, one accepted version, main protected",
+   "met": false,
+   "evidence": null
+  },
+  {
+   "n": 10,
+   "text": "People on duty, alarms that reach them, rehearsals",
+   "met": false,
+   "evidence": null
+  },
+  {
+   "n": 11,
+   "text": "Pilot protocol signed by the investigator",
+   "met": false,
+   "evidence": null
+  },
+  {
+   "n": 12,
+   "text": "A named person who can switch every function off",
+   "met": false,
+   "evidence": null
+  }
+ ]
+}
