@@ -111,6 +111,7 @@ Developer's checks, invented data only.
 
 **Changed in CI:** the container test uploaded a report in production, which is now refused. Production has to prove the refusal; the same image also runs as a development server, where all earlier journeys still run in full.
 Tests that relied on the open functions now approve invented content with two invented reviewers. No expected safety result was relaxed. CI results: pull request [#39](https://github.com/09Tanish/MEDI-Assitant/pull/39).
+One CI run of the Windows demonstration failed once without a known cause ([known limitations](KNOWN_LIMITATIONS.md), 170).
 
 ## 7. Handover for Phase 16
 

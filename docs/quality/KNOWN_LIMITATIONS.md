@@ -375,3 +375,7 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 168. Pilot, emergency stop, reviews of content and the export of all data have no pages yet; they work through the API. The registration page has no field for an
      invitation code.
 169. The export of all data names computed results without their text, because that is unapproved interpretation. Whether this satisfies the right of access is undecided [LEGAL].
+170. The browser check of the demonstration on Windows failed once in CI (commit `a329a8b`): the page My Trends did not show its list within 30 seconds. The same
+     commit passed in the parallel run, and more than 260 page loads under load did not repeat it. **Cause unknown.** The check now records what the page showed.
+171. A request can use two database connections (the person's session and the request limiter or audit log). A development server without a limit on simultaneous
+     requests can run out of its 15 connections and answers 503 after 30 seconds. The release server handles 4 requests at once and cannot reach this limit.
