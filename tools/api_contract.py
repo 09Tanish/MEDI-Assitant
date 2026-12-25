@@ -35,6 +35,9 @@ from tools import page_contract  # noqa: E402
 SPEC = ROOT / "docs" / "api" / "openapi.json"
 TYPES = ROOT / "frontend" / "src" / "lib" / "api.generated.ts"
 MAX_FIELDS = 60     # an object with more different names than this is a table with names as keys
+# Counters named by what the process has seen since its start. Which names occur depends on the tests that ran before in the same
+# process, so no name is `required`; the form of every entry is still compared.
+TABLES = {"GET /api/v1/admin/knowledge/evidence-intelligence 200": [("unanswered", "live", "real")]}
 NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 
@@ -122,6 +125,21 @@ def _entry_of_a_table(properties: dict) -> dict | None:
     counts = forms[0].get("type") == "integer" or (forms[0].get("type") == "object" and forms[0].get("properties") and all(
         p.get("type") == "integer" for p in forms[0]["properties"].values()))
     return forms[0] if counts and all(f == forms[0] for f in forms) else None
+
+
+def open_tables(sch: dict, places: list[tuple[str, ...]]) -> dict:
+    """The object at each place becomes a table: any name, but every entry has the one form that was recorded."""
+    for place in places:
+        *above, last = place
+        node = sch
+        for name in above:
+            node = node["properties"][name]
+        if "properties" in node["properties"][last]:
+            entry = _entry_of_a_table(node["properties"][last]["properties"])
+            if not entry:
+                raise SystemExit(f"{'.'.join(place)} is no table of counts any more: see TABLES")
+            node["properties"][last] = {"type": "object", "additionalProperties": entry}
+    return sch
 
 
 def problems(value, sch: dict, where: str = "$") -> list[str]:
@@ -267,7 +285,7 @@ def specification(app, shapes: dict[str, dict]) -> dict:
                 if int(status) >= 400 and s["type"] == "application/json" and "error" in s["shape"].get("p", {}):
                     responses[status] = {"$ref": "#/components/responses/Error"}
                     continue
-                content = {"schema": schema(s["shape"])} if s["type"] == "application/json" else {}
+                content = {"schema": open_tables(schema(s["shape"]), TABLES.get(key, []))} if s["type"] == "application/json" else {}
                 responses[status] = {"description": "Success" if int(status) < 400 else "Refused",
                                      **({"content": {s["type"]: content}} if s["type"] else {})}
             op["responses"] = responses or {"default": {"description": "Not produced by any test, so not described."}}

@@ -99,6 +99,7 @@ double review, invitations and emergency suspension in UX-10; withdrawal, export
 | New comparison of papers and registers: `tests/assurance/test_phase16_plan.py`, `tools/build_regulatory_docs.py --check` | 9 tests pass; pages current |
 | Full regression with PostgreSQL | 3,120 tests pass, 4 skipped, no failure (2026-12-25) |
 | Both CI workflows | See the pull request |
+| Failure in the first CI run (`244467f`) | One of 32 checks. The API description demanded the names of live counters that exist only if certain tests ran before in the same process; the new test file changed the division of the tests. Corrected in `tools/api_contract.py`: any name, every entry still compared, own test. The service is unchanged |
 | Safety files | None changed; no change record needed |
 
 ## 9. Next decision of the owner
