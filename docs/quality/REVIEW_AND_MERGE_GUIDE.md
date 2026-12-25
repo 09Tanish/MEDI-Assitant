@@ -1,5 +1,8 @@
 # Review and merge guide (audit package 4, AUD-01-003)
 
+**All 35 pull requests, trial merge and rollback (2026-12-25): [INTEGRATION_PLAN.md](INTEGRATION_PLAN.md), section 13, and
+[FINAL_INTEGRATION_READINESS.md](FINAL_INTEGRATION_READINESS.md).** The text below is the state of its date.
+
 State on 2026-12-24: 34 pull requests are open, each built on the one before. **No person has reviewed any of them.** `main` is not
 protected. This guide prepares the work; it does not replace it. Neither a review nor a merge has taken place.
 
@@ -47,7 +50,8 @@ All 30 earlier branches contain the complete branch before them (checked with `g
 changed since the start. There is nothing to conflict. Two ways:
 
 1. **One merge (suggested).** Change the base of the last request to `main` and merge it with a merge commit after all groups are
-   approved. GitHub then marks the others as merged. The approved state is exactly the tested state.
+   approved. GitHub marks only requests with the base `main` as merged; close the others by hand
+   (corrected 2026-12-25). The approved state is exactly the tested state.
 2. **One by one**, 1 to 31, always with a merge commit. A squash merge breaks the stack. The states in between were tested once by the
    CI of their time and are not releases.
 
