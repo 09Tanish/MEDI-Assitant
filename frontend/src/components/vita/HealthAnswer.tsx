@@ -74,7 +74,7 @@ export function HealthAnswer({ title, sentences, parts = [], body, readAs = [], 
       {parts.length > 0 && (
         <div className="border-t p-4">
           <p className="mb-2 text-xs font-medium text-muted-foreground">Choose a topic to read what the sources say</p>
-          <ul className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-2">
+          <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(10.5rem,45%),1fr))] gap-2">
             {parts.map((p) => {
               const Icon = ICON[p.id] ?? Activity, on = p.id === open, n = pointCount(p.sentences)
               return (

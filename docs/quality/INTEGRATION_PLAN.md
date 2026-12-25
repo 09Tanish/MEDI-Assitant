@@ -317,3 +317,17 @@ Do not reset or force-push `main`.
 | Batch | Reviewed by / date | Findings | Owner's authorization | Merge commit | Checks |
 |---|---|---|---|---|---|
 | A to L | — | — | — | — | not started |
+
+## 14. Update for the VITA remediation, #36 (2026-12-25)
+
+**The owner approved the strategy: human review in 12 batches, then one merge commit into `main`. Nothing is merged yet, and the merge needs its own
+authorization.** Section 13 stays valid with these changes:
+
+* Batch L becomes #28 to **#36**. #36 stands directly on the frozen commit `b7dc8fb`; no earlier branch moved.
+* The one merge is the merge of **#36** instead of #35. After it, `git diff <head of #36> main` must show nothing, and `git diff b7dc8fb <head of #36>` is exactly this package.
+* No new migration (still `0001` to `0022`), no new package, no changed production setting.
+* The frozen baseline is not what would reach `main`; it stays reachable as `b7dc8fb`. The optional tag still belongs on `b7dc8fb`.
+* `demo_check.js` now makes 362 checks instead of 350.
+* Extra questions for the reviewers of batch L: can a greeting hide an emergency (`preventvital/knowledge/phrasing.py`)? Is spelling repair acceptable for names of
+  conditions? May tiles count quotations? Can a development server be reached from outside (`preventvital/local_only.py`)?
+* IR-06 is corrected in #36, awaiting review. IR-01 to IR-05, IR-07 and IR-08 are unchanged.

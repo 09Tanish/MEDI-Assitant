@@ -15,13 +15,16 @@
   "evaluation/emergency_safety/holdout_v2.manifest.json": "88564c5188cca7f7c1660634352ed0ded4d136477ad4f95be08a94bf9f5146f4",
   "evaluation/emergency_safety/holdout_v3.manifest.json": "60eef7a65a84da52161a7eb0f6a82c1a3ea0c8a00aae129f7ac3f610dece1806",
   "preventvital/knowledge/multilingual.py": "2e4cfec2a8d13c04dbf65f35e7f1fb9533b5987d7a1e4f41372ea97b6a6efa11",
-  "preventvital/knowledge/answer.py": "63d903762297bbf206e3a08af35a3ba4f199a19e3ff5e54bd7b26203094b25cd",
+  "preventvital/knowledge/answer.py": "efcc02c41bcfbe9f67a8596e91603707ee222e9da34343b73bcc19d7b5733a39",
   "preventvital/knowledge/claim_checks.py": "b715585fd88574e4a1d1db1985d9ff3ce740f587762e0bbd525d9e11ff2c61ac",
+  "preventvital/knowledge/passages.py": "f287b821a28b14a9cb3df621fff8c610fd0ff487d64f1e2ebec54c7940909adf",
+  "preventvital/knowledge/phrasing.py": "0638f6ad64ba3c63f88b668e6ab6fb16496d2be1e168b52ef8b9a565a0a70739",
+  "preventvital/local_only.py": "fb652539319643738cbc875c7ba862ad75e2c5169cfca12f0e5eeadb25d15dd2",
   "preventvital/knowledge/llm.py": "8833dffad1cb7f737f2594cd80186fc8e8e7358d85c42e4d25db2ae659874801",
   "preventvital/knowledge/cardiac_arrest.py": "b4897554b493060e2d5f7c89c0055aafcc4f6948a63249ce107283110cdea259",
-  "preventvital/knowledge/retrieval.py": "4c2f506a2357bbc3af3fb26a2ed267c2b7c3a9d9c97d642d635099bc560a8139",
+  "preventvital/knowledge/retrieval.py": "3d51bd3cc7e042d976af9e8734c4ee6e52e7c708ddd66865635a2e6c3bf83f39",
   "preventvital/knowledge/embeddings.py": "b670105ea1990079a64a8d5e5950269b5e00c7edc13c08ed9b2dd359ee03aa11",
-  "preventvital/config.py": "5d106759570b87b7d6741e5c0c332c3ff174ee1f45e663b8815ad2b551a3222a",
+  "preventvital/config.py": "993a262316045d5d774c49cda7d6b9ca916423f7b8b820196c3015e9802a8c71",
   "preventvital/labs/parser.py": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078",
   "preventvital/labs/normalize.py": "80a0b4cc37da5c31557574571c79ecf59694379f5a18b3a6f8265c1cbf7fb1b9",
   "preventvital/labs/catalogue.py": "356eb1a7325cafd3c05bb24795ec03d972ea8fda644cd50f804df6ed5650b1a5",
@@ -40,8 +43,8 @@
   "preventvital/health/catalogue.py": "a6780df816ed37a3e912d9cda262b3c8ba4bcff15754f15d80d11d04bf27429b",
   "preventvital/health/calculations.py": "32239e186487e5c4f9dac59ac7957471af0ce3b6ce97be3fa0378ae2f76e44b0",
   "preventvital/health/integration.py": "d63cd1ae402fb8a7b87a07e1fe95b92242c800d0a75a0e03989514e09670a3db",
-  "preventvital/vita/service.py": "aa74f5f30e2c24ee5cf54ed2c98ecf78e1ca97e9c96872285a55e4d34f256b19",
-  "preventvital/vita/router.py": "332226ae919abb3075fc71e99c5728cf0a1d307197835f0f1a48483f286bf398",
+  "preventvital/vita/service.py": "30a19cb5055caa07e1faf4f6dfabd5dba7fd5d95b1a4fbdeb1bb33437f5b247f",
+  "preventvital/vita/router.py": "dc34ded9e3d61475e6d0df6defa588a41a5b0b11fef879a51f0ad7dc3ac41600",
   "preventvital/vita/generation.py": "f781eee32094121ecb8b683dd899b206734f1d91a0e5267aa964e01bbc476ac4",
   "preventvital/vita/context.py": "b7f6c114b4e30f71e92cefd9f95c841a95dca79db09d21b76323209dc67badd8",
   "preventvital/vita/conversations.py": "831690e93a89699029c5ebbb680d2eeb5a303c74fb2db50d6712ffba60d9a96b",
@@ -49,7 +52,7 @@
   "preventvital/labs/textract.py": "5232378d41b5526f8c9552b524e4717f8e5adce1a6a344d3e6942b1d86b31b4c",
   "preventvital/ops.py": "0f796f1ad7bc5722a8908e9ed950b34e2461446ec5c69e97c5a6c5ec5db489c7",
   "tools/backup.py": "f8144857185d2b11e061f3e758202f82de840b0b156afa9a2c2ecf01175488e1",
-  "preventvital/__init__.py": "1f0a06e9054323166d39a6bdce56deb7c96f2a0d7335ee492ff01f4783eccde7",
+  "preventvital/__init__.py": "c88b94148a25ed70a6e40aa4fec753fcf751df88c80d312800365e8cafcaba54",
   "governance/vita_generation.json": "ef19efbe112540663bc606b2fa8e1e2a7ee69860042baf53204f338c4344abb9",
   "frontend/src/components/vita/EmergencyPanel.tsx": "25736fe0562ccf6c42d8ee8144923678350bd77a12dbb2477e0bae2603aebdc9",
   "preventvital/vita/tools.py": "bf2530c462d2f0e6bd00e4d5d69c8c15e0b71dd42ca9272c2094b1c88e429d88",
@@ -2028,6 +2031,80 @@
     "preventvital/config.py": {
      "previous": "22a2b5a45572a78371f5eaa79a0bb5e217a4a778603c60a6b4e8aa24e20fa5a5",
      "new": "5d106759570b87b7d6741e5c0c332c3ff174ee1f45e663b8815ad2b551a3222a"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-043",
+   "date": "2026-12-25",
+   "summary": "VITA remediation: greetings, answers only about the condition asked, no repeated sentences, spelling repair checked again for safety, topics of a condition; development server only on this computer",
+   "rationale": "Defects reported by the repository owner and IR-06 (governance/vita_remediation_authorization_2026-12-25.json). No emergency rule, refusal or release gate changed",
+   "regression_evidence": [
+    "tests/vita/test_remediation.py",
+    "tests/security/test_local_only.py",
+    "docs/quality/VITA_REMEDIATION.md"
+   ],
+   "hazards": [
+    "HAZ-001",
+    "HAZ-014"
+   ],
+   "artifacts": {
+    "preventvital/knowledge/answer.py": {
+     "previous": "63d903762297bbf206e3a08af35a3ba4f199a19e3ff5e54bd7b26203094b25cd",
+     "new": "efcc02c41bcfbe9f67a8596e91603707ee222e9da34343b73bcc19d7b5733a39"
+    },
+    "preventvital/knowledge/retrieval.py": {
+     "previous": "4c2f506a2357bbc3af3fb26a2ed267c2b7c3a9d9c97d642d635099bc560a8139",
+     "new": "3d51bd3cc7e042d976af9e8734c4ee6e52e7c708ddd66865635a2e6c3bf83f39"
+    },
+    "preventvital/config.py": {
+     "previous": "5d106759570b87b7d6741e5c0c332c3ff174ee1f45e663b8815ad2b551a3222a",
+     "new": "993a262316045d5d774c49cda7d6b9ca916423f7b8b820196c3015e9802a8c71"
+    },
+    "preventvital/vita/service.py": {
+     "previous": "aa74f5f30e2c24ee5cf54ed2c98ecf78e1ca97e9c96872285a55e4d34f256b19",
+     "new": "30a19cb5055caa07e1faf4f6dfabd5dba7fd5d95b1a4fbdeb1bb33437f5b247f"
+    },
+    "preventvital/vita/router.py": {
+     "previous": "332226ae919abb3075fc71e99c5728cf0a1d307197835f0f1a48483f286bf398",
+     "new": "dc34ded9e3d61475e6d0df6defa588a41a5b0b11fef879a51f0ad7dc3ac41600"
+    },
+    "preventvital/__init__.py": {
+     "previous": "1f0a06e9054323166d39a6bdce56deb7c96f2a0d7335ee492ff01f4783eccde7",
+     "new": "c88b94148a25ed70a6e40aa4fec753fcf751df88c80d312800365e8cafcaba54"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-044",
+   "date": "2026-12-25",
+   "summary": "Three files are now under change control: choice of the passage, wording and spelling, protection of the development server",
+   "rationale": "They decide what is answered and who can reach an ungated server",
+   "regression_evidence": [
+    "tests/vita/test_remediation.py",
+    "tests/security/test_local_only.py",
+    "tests/assurance"
+   ],
+   "hazards": [
+    "HAZ-001",
+    "HAZ-014"
+   ],
+   "artifacts": {
+    "preventvital/knowledge/passages.py": {
+     "previous": null,
+     "new": "f287b821a28b14a9cb3df621fff8c610fd0ff487d64f1e2ebec54c7940909adf"
+    },
+    "preventvital/knowledge/phrasing.py": {
+     "previous": null,
+     "new": "0638f6ad64ba3c63f88b668e6ab6fb16496d2be1e168b52ef8b9a565a0a70739"
+    },
+    "preventvital/local_only.py": {
+     "previous": null,
+     "new": "fb652539319643738cbc875c7ba862ad75e2c5169cfca12f0e5eeadb25d15dd2"
     }
    },
    "approval_status": "pending_review",

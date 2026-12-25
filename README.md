@@ -393,9 +393,9 @@ Tests use synthetic data only.
 | `PREVENTVITAL_KNOWLEDGE_DEFAULT_MODE` | `topic` | Retrieval mode for `/knowledge/ask`: `topic`, `hybrid`, `lexical`, `semantic` |
 | `PREVENTVITAL_KNOWLEDGE_ALLOW_UNREVIEWED` | dev `1`, otherwise `0`; **always off in production** | Use pending_review sources (labelled) |
 | `PREVENTVITAL_LLM_PROVIDER` | `none` (extractive answers) | `none`, `mock`, `ollama`, `hosted` (+ `PREVENTVITAL_LLM_MODEL`, `PREVENTVITAL_LLM_API_BASE`, key in `PREVENTVITAL_LLM_API_KEY`) |
-| `MEDIBOT_HOST` / `MEDIBOT_PORT` | `127.0.0.1` / `5000` | Server address |
+| `MEDIBOT_HOST` / `MEDIBOT_PORT` | `127.0.0.1` / `5000` | Server address. Outside production only this computer is accepted: another address stops the start |
 | `MEDIBOT_SECRET_KEY` | auto-generated in `database/.secret_key` | Flask session signing key (required in production) |
-| `MEDIBOT_DEBUG` | `0` | Set to `1` for Flask debug mode (development only) |
+| `MEDIBOT_DEBUG` | `0` | Set to `1` for automatic restarts and error pages; accepted only with `PREVENTVITAL_ENV=development` and never in the demonstration. The console that runs code in the browser is always off |
 | `MEDIBOT_USE_OLLAMA` | `0` | Set to `1` to enable the optional local LLM |
 | `MEDIBOT_OLLAMA_MODEL` | `llama3.2:3b` | Any model you have pulled in Ollama |
 | `MEDIBOT_OLLAMA_URL` | `http://localhost:11434` | Ollama endpoint |

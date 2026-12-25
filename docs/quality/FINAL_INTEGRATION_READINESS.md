@@ -7,6 +7,9 @@ switched on. This page is on the branch `records/integration-readiness`, so that
 > **The review in section 3 is an internal review by the AI system that also wrote the code. It is not an independent review, not a
 > human approval and not a penetration test.** No person has reviewed any of the 35 pull requests.
 
+> **Later on the same day:** the owner accepted this report conditionally and approved the strategy of section 1, without a merge now. The report describes the 35
+> requests up to `b7dc8fb` and is not rewritten. What [#36](VITA_REMEDIATION.md) changes: [plan, section 14](INTEGRATION_PLAN.md).
+
 ## 1. Result
 
 | Question | Answer |
