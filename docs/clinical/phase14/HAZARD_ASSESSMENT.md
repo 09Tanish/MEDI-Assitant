@@ -8,6 +8,9 @@ works with them: [REVIEWER_KIT.md](REVIEWER_KIT.md), section 5.
 hazard. "Evidence needed" is the developer's proposal, and the officer may ask for more. The remaining risk of every hazard is
 **not evaluated**.
 
+Emergency figures quoted below come from the developer's own messages: configuration, date and earlier uses are in
+[EMERGENCY_FIGURES.md](../../evaluation/EMERGENCY_FIGURES.md).
+
 ## emergency signposting
 
 ### HAZ-001: A message describing a current emergency is not recognised

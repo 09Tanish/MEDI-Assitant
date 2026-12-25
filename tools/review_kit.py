@@ -357,7 +357,9 @@ def hazard_page() -> str:
            "works with them: [REVIEWER_KIT.md](REVIEWER_KIT.md), section 5.", "",
            "**No severity, no probability and no acceptance is proposed.** The fields for them are empty because no qualified person has judged a",
            "hazard. \"Evidence needed\" is the developer's proposal, and the officer may ask for more. The remaining risk of every hazard is",
-           "**not evaluated**.", ""]
+           "**not evaluated**.", "",
+           "Emergency figures quoted below come from the developer's own messages: configuration, date and earlier uses are in",
+           "[EMERGENCY_FIGURES.md](../../evaluation/EMERGENCY_FIGURES.md).", ""]
     hs = _json("governance/hazards.json")["hazards"]
     for cap in dict.fromkeys(h["capability"] for h in hs):
         out += [f"## {cap.replace('_', ' ')}", ""]
