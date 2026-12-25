@@ -44,7 +44,9 @@ It was written with the help of an AI developer; all checks so far come from tha
 * `hazards.csv`: for each hazard, `severity_1_to_5`, `probability_1_to_5`, and whether the remaining risk is `acceptable` (`yes` or `no`).
   With `no`, write `what_is_missing`. A second clinician should score the same list alone, before you compare.
 * The probability is that of harm to a person, with today's controls. There are no figures from use, because nobody has used the service.
+  `evidence_needed` is the developer's proposal of what would have to be shown first; ask for more where you need it.
   Known weak results are in `docs/quality/KNOWN_LIMITATIONS.md`, for example 85 of 91 clear crisis statements recognised.
+* `hazard_candidates.csv`: possible hazards that are not in the register. Should each become one? With `no`, write the `reason`.
 
 ### Scale
 1. What does each severity number from 1 to 5 mean?
@@ -66,6 +68,17 @@ It was written with the help of an AI developer; all checks so far come from tha
 * The order comes from 352 basic questions of the developer, not from use by people. All answers rest on 216 of 1,163 sources; the first 25
   cover 85 of the 319 answers completely, the first 50 cover 140, the first 100 cover 208.
 * Record each decision in the service, signed in as clinician. It is tied to the exact wording and expires. Until then production shows nothing.
+
+## Specialists for the medical library: `medical_library`
+
+**Who:** registered specialists, each for the subjects of their field; a second specialist for tier 1. Findings AUD-02-002 and W09.
+
+* `documents.csv`: all 1,163 documents in the order of safety: tier 1 emergency, crisis, first aid and medicines; tier 2 the documents behind
+  basic answers; tier 3 subjects with limits and risk figures; tier 4 the rest. `approve`, `reject`, `not_my_field` or `not_read_yet`;
+  for all but `approve`, write the reason or who should read it next. The order follows words in the title, so report a wrong place.
+* `right_to_use_confirmed` is for the licence reviewer; a doctor writes `not_my_field`.
+* `illustrations.csv`: 95 pictures. Is the picture right, is its text for blind readers right, could somebody take it for an instruction?
+* What to check in each document: `docs/clinical/phase14/CONTENT_REVIEW.md`.
 
 ## Hindi reviewer: `language_hindi`
 

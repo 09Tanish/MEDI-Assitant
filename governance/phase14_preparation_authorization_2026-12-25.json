@@ -1,0 +1,36 @@
+{
+ "_about": "Repository owner's conditional acceptance of the VITA remediation and authorization to PREPARE Phase 14. A record of an owner decision, not a clinical approval, not a start of any study and not authorization to merge or deploy.",
+ "date": "2026-12-25",
+ "decided_by": "repository owner",
+ "decision": "conditional_engineering_acceptance",
+ "owner_words": "I conditionally accept VITA remediation PR #36 for engineering progression and accept the current UI as the research prototype baseline.",
+ "accepted": {
+  "pr": 36,
+  "branch": "feature/preventvital-vita-remediation",
+  "head": "d130ef5b64160511a8f8e3067b872ef5f4e287b2",
+  "checks_passed": 32,
+  "checks_total": 32
+ },
+ "authorized": "Preparation of the Phase 14 clinical validation framework, CV-01 to CV-10",
+ "base": {
+  "branch": "feature/preventvital-vita-remediation",
+  "head": "d130ef5b64160511a8f8e3067b872ef5f4e287b2"
+ },
+ "branch": "feature/preventvital-phase14-readiness",
+ "preserved": {
+  "deferred_backlog": "docs/quality/DEFERRED_PRODUCT_BACKLOG.md, nothing implemented",
+  "weaknesses": 28,
+  "open_hazards": 83,
+  "clinical_approvals": 0,
+  "frozen_prototype": "b7dc8fb54c57049c6935254d36535acd1ec99edf"
+ },
+ "not_authorized": [
+  "Running any Phase 14 study, recruiting anybody or collecting data",
+  "Phases 15 to 17",
+  "Merging or changing main",
+  "Deployment",
+  "New functions or changes of the interface",
+  "Activation or approval of any medical capability"
+ ],
+ "next": "Stop after the readiness report"
+}

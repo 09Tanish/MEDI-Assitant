@@ -4,6 +4,7 @@ Forms for the outside people of audit package 7, made from the project's own reg
 
     python tools/review_kit.py make  --out FOLDER [--role clinical_safety]     one folder for each person
     python tools/review_kit.py check FOLDER/clinical_safety                    is a returned folder complete?
+    python tools/review_kit.py hazard-page [--check]                           the hazard forms as a page to read (Phase 14)
 
 Each folder holds a letter (docs/review/OUTSIDE_REVIEW_PACKAGE7.md), a page about the reviewer and forms that open in any
 spreadsheet program. The white columns are empty: the kit proposes no severity, no class, no approval. `check` refuses a
@@ -15,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import re
 import sys
@@ -28,6 +30,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT)]
 
 GUIDE = ROOT / "docs" / "review" / "OUTSIDE_REVIEW_PACKAGE7.md"
+PLAN = "governance/phase14_validation_plan.json"
+PAGE = ROOT / "docs" / "clinical" / "phase14" / "HAZARD_ASSESSMENT.md"
 SCORE = ("1", "2", "3", "4", "5")
 VERDICT = ("approve", "correct", "remove")
 Row = dict[str, str]
@@ -51,7 +55,58 @@ def hazards() -> Iterator[Row]:
     for h in _json("governance/hazards.json")["hazards"]:
         yield {"id": h["id"], "hazard": h["hazard"], "situation": h["hazardous_situation"], "harm": h["harm"],
                "causes": h["causes"], "controls_today": "\n".join(f"- {c['control']}" for c in h["existing_controls"]),
-               "why_still_open": h["open_reason"]["text"]}
+               "why_still_open": h["open_reason"]["text"], "evidence_needed": _evidence(h["id"])}
+
+
+def _evidence(hazard: str) -> str:
+    plan = _json(PLAN)
+    need = plan["hazard_evidence"][hazard]
+    return need["evidence_needed"] + "\nStudies: " + ", ".join(f"{k} {plan['studies'][k]['name']}" for k in need["studies"])
+
+
+def hazard_candidates() -> Iterator[Row]:
+    """Possible hazards that are not in the register. Only the clinical safety officer decides whether they become one."""
+    for c in _json(PLAN)["hazard_candidates"]:
+        yield {"id": c["id"], "hazard": c["hazard"], "situation": c["situation"], "possible_harm": c["possible_harm"],
+               "why_not_covered_today": c["why_not_covered_today"]}
+
+
+#: Order of work in the library, safety first. Rules on titles and subjects, not a judgement of any document.
+URGENT = re.compile(r"emergenc|first.?aid|cardiac arrest|heart attack|stroke|suicid|self.?harm|crisis|poison|overdos|hypoglyc|anaphyla|"
+                    r"seizure|chok|bleed|\bcpr\b|resuscit|\baed\b|defibrill|sepsis|\bshock\b|warning sign", re.I)
+NUMBERS = {"biomarkers", "hypertension", "diabetes", "dyslipidemia", "cardiovascular", "kidney_health", "risk_models", "indian_guidelines",
+           "population_health"}
+TIERS = {1: "emergency, crisis, first aid, medicine", 2: "used in answers to basic questions, or shown by the original chat",
+         3: "subjects with limits, targets and risk figures", 4: "all other subjects"}
+
+
+def documents() -> Iterator[Row]:
+    """All 1,163 documents: 1,085 of the library and the 78 entries of the original chat."""
+    used = {x["doc_key"] for x in _json("knowledge/review/priority_sources.json")["sources"]}
+    retired = {x["source_id"] for x in _json("knowledge/lifecycle/retired.json")["retired"]}      # never imported
+    rows = []
+    for p in sorted((ROOT / "knowledge/corpus").rglob("*.json")):
+        if p.name.split("--", 1)[0] in retired:
+            continue
+        d = json.loads(p.read_text(encoding="utf-8"))
+        m, text = d["metadata"], json.dumps(d["sections"], sort_keys=True, ensure_ascii=False)
+        urgent = m["category"] in ("cardiac_arrest", "mental_health") or URGENT.search(f"{m['title']} {m['doc_key']}")
+        tier = 1 if urgent else 2 if m["doc_key"] in used else 3 if m["category"] in NUMBERS else 4
+        rows.append((tier, {"id": m["doc_key"], "title": m["title"], "organization": m["organization"], "address": m.get("source_url") or "",
+                            "published": m.get("publication_date") or "not stated", "subject": m["category"], "licence": m["license"],
+                            "content_sha256": hashlib.sha256(text.encode()).hexdigest()}))
+    for e in medibot_entries():
+        tier = 1 if e["kind"] in ("first_aid", "medications") or URGENT.search(e["id"]) else 2
+        rows.append((tier, {"id": e["id"], "title": e["text"].split("\n")[1], "organization": "original chat", "address": "form medibot_entries",
+                            "published": "not stated", "subject": e["kind"], "licence": "text of the project", "content_sha256": e["checksum"]}))
+    for tier, r in sorted(rows, key=lambda x: (x[0], x[1]["id"])):
+        yield {"id": r.pop("id"), "tier": f"{tier}: {TIERS[tier]}", **r}
+
+
+def illustrations() -> Iterator[Row]:
+    for x in _json("assets/illustrations/sources.json")["assets"]:
+        yield {"id": x["id"], "title": x["title"], "kind": x["kind"], "shown_with": ", ".join(x["topics"]), "text_for_blind_readers": x["alt"],
+               "creator": x["creator"], "licence": x["license"], "source_page": x["source_page"]}
 
 
 def _plain(value) -> str:
@@ -185,7 +240,13 @@ def _tasks(outcomes: tuple[str, ...]) -> Form:
 ROLES: dict[str, dict[str, Form]] = {
     "clinical_safety": {"hazards": Form(hazards, {"severity_1_to_5": SCORE, "probability_1_to_5": SCORE,
                                                   "acceptable": ("yes", "no")}, ("acceptable", "yes", "what_is_missing")),
+                        "hazard_candidates": Form(hazard_candidates, {"register_as_hazard": ("yes", "no")}, ("register_as_hazard", "yes", "reason")),
                         "scale": _asks("Scale")},
+    "medical_library": {"documents": Form(documents, {"decision": ("approve", "reject", "not_my_field", "not_read_yet"),
+                                                      "right_to_use_confirmed": ("yes", "no", "not_my_field", "not_read_yet")},
+                                          ("decision", "approve", "reason_or_next_reviewer")),
+                        "illustrations": Form(illustrations, {"decision": (*VERDICT, "not_my_field", "not_read_yet")},
+                                              ("decision", "approve", "correction_or_reason"))},
     "clinician_content": {"medibot_entries": Form(medibot_entries, CONTENT, WHY), "symptoms": Form(symptoms, CONTENT, WHY),
                           "cardiac_arrest_steps": Form(arrest_steps, CONTENT, WHY),
                           "sources": Form(sources, {"decision": ("approve", "reject", "not_my_field")}, ("decision", "approve", "reason"))},
@@ -287,6 +348,38 @@ def check(folder: Path) -> tuple[list[str], dict[str, dict[str, dict[str, int]]]
     return problems, counts
 
 
+def hazard_page() -> str:
+    """The register, the evidence still needed and empty fields for the reviewer, as one page."""
+    plan, cell = _json(PLAN), lambda t: str(t).replace("|", "/").replace("\n", " ")
+    out = ["# Hazard assessment forms (Phase 14, CV-02)", "",
+           "Made by `python tools/review_kit.py hazard-page` from `governance/hazards.json` and `governance/phase14_validation_plan.json`; do not",
+           "edit it by hand. The forms to fill in are the tables that `tools/review_kit.py make --role clinical_safety` writes. How the officer",
+           "works with them: [REVIEWER_KIT.md](REVIEWER_KIT.md), section 5.", "",
+           "**No severity, no probability and no acceptance is proposed.** The fields for them are empty because no qualified person has judged a",
+           "hazard. \"Evidence needed\" is the developer's proposal, and the officer may ask for more. The remaining risk of every hazard is",
+           "**not evaluated**.", ""]
+    hs = _json("governance/hazards.json")["hazards"]
+    for cap in dict.fromkeys(h["capability"] for h in hs):
+        out += [f"## {cap.replace('_', ' ')}", ""]
+        for h in (x for x in hs if x["capability"] == cap):
+            need = plan["hazard_evidence"][h["id"]]
+            out += [f"### {h['id']}: {cell(h['hazard'])}", "",
+                    f"* **Situation:** {cell(h['hazardous_situation'])}", f"* **Possible harm:** {cell(h['harm'])}",
+                    f"* **Controls today:** {'; '.join(cell(c['control']) for c in h['existing_controls'])}",
+                    f"* **What remains:** {cell(h['open_reason']['text'])}",
+                    f"* **Evidence needed:** {cell(need['evidence_needed'])} ({', '.join(need['studies'])})",
+                    "* **Reviewer:** severity ____ · probability ____ · acceptable yes / no ____ · what is missing ____ · name, date ____", ""]
+    out += ["## Possible new hazards", "", "Noticed after the register was last changed. They are **not** in the register, which still holds "
+            f"{len(hs)} hazards. The officer decides.", "", "| | Possible hazard | Situation | Possible harm | Why the register may not cover it | Register? |",
+            "|---|---|---|---|---|---|"]
+    out += [f"| {c['id']} | {cell(c['hazard'])} | {cell(c['situation'])} | {cell(c['possible_harm'])} | {cell(c['why_not_covered_today'])} | ____ |"
+            for c in plan["hazard_candidates"]]
+    out += ["", "## Codes of studies and reviews", "", "| Code | What | Protocol | State |", "|---|---|---|---|"]
+    out += [f"| {k} | {v['name']} | [{Path(v['protocol']).name}]({Path(v['protocol']).name}) | {v['status'].replace('_', ' ')} |"
+            for k, v in plan["studies"].items()]
+    return "\n".join(out) + "\n"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -295,7 +388,14 @@ def main() -> int:
     m.add_argument("--role", choices=ROLES, action="append")
     c = sub.add_parser("check")
     c.add_argument("folder", type=Path)
+    h = sub.add_parser("hazard-page")
+    h.add_argument("--check", action="store_true")
     a = ap.parse_args()
+    if a.cmd == "hazard-page":
+        if a.check:
+            return 0 if PAGE.is_file() and PAGE.read_text(encoding="utf-8") == hazard_page() else 1
+        PAGE.write_text(hazard_page(), encoding="utf-8")
+        return 0
     if a.cmd == "make":
         for role, forms in make(a.out, a.role or list(ROLES)).items():
             print(role + ":", ", ".join(f"{k} ({n} lines)" for k, n in forms.items()))
