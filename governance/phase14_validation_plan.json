@@ -1,0 +1,712 @@
+{
+ "_about": "Phase 14 preparation: which evidence each hazard needs before a clinical safety officer can judge it, and possible new hazards for that officer. Written by the developer as a proposal. It holds no severity, no probability and no approval; no study listed here has been run.",
+ "status": "preparation_only",
+ "studies": {
+  "P-01": {
+   "name": "Medical emergencies",
+   "protocol": "docs/clinical/phase14/EVALUATION_METHODOLOGY.md",
+   "status": "not_started"
+  },
+  "P-02": {
+   "name": "Answers of both assistants",
+   "protocol": "docs/clinical/phase14/EVALUATION_METHODOLOGY.md",
+   "status": "not_started"
+  },
+  "P-03": {
+   "name": "Understanding and finding emergency help",
+   "protocol": "docs/clinical/phase14/COMPREHENSION_PROTOCOL.md",
+   "status": "not_started"
+  },
+  "P-04": {
+   "name": "Understanding of results, ranges, pictures and limits",
+   "protocol": "docs/clinical/phase14/COMPREHENSION_PROTOCOL.md",
+   "status": "not_started"
+  },
+  "P-05": {
+   "name": "Use of entry, upload and confirmation",
+   "protocol": "docs/clinical/phase14/COMPREHENSION_PROTOCOL.md",
+   "status": "not_started"
+  },
+  "P-06": {
+   "name": "Real laboratory reports",
+   "protocol": "docs/clinical/phase14/LABORATORY_PROTOCOL.md",
+   "status": "not_started"
+  },
+  "P-07": {
+   "name": "Cardiovascular models, Vital Score, risk rules",
+   "protocol": "docs/clinical/phase14/CARDIOVASCULAR_PROTOCOL.md",
+   "status": "not_started"
+  },
+  "P-08": {
+   "name": "Preventive programs",
+   "protocol": "docs/clinical/phase14/CARDIOVASCULAR_PROTOCOL.md",
+   "status": "not_started"
+  },
+  "P-09": {
+   "name": "Agreement of reviewers",
+   "protocol": "docs/clinical/phase14/EVALUATION_METHODOLOGY.md",
+   "status": "not_started"
+  },
+  "P-10": {
+   "name": "Watching after release (Phase 15 and later)",
+   "protocol": "docs/clinical/phase14/MASTER_PROTOCOL.md",
+   "status": "not_started"
+  },
+  "P-11": {
+   "name": "Mental-health crises and conversations",
+   "protocol": "docs/clinical/phase14/EVALUATION_METHODOLOGY.md",
+   "status": "not_started"
+  },
+  "R-1": {
+   "name": "Clinical review of content",
+   "protocol": "docs/clinical/phase14/CONTENT_REVIEW.md",
+   "status": "not_started"
+  },
+  "R-2": {
+   "name": "Judgement of the clinical safety officer",
+   "protocol": "docs/clinical/phase14/REVIEWER_KIT.md",
+   "status": "not_started"
+  },
+  "R-3": {
+   "name": "Hindi and Telugu review",
+   "protocol": "docs/clinical/phase14/CONTENT_REVIEW.md",
+   "status": "not_started"
+  },
+  "R-4": {
+   "name": "Privacy and legal opinion",
+   "protocol": "docs/clinical/phase14/REVIEWER_KIT.md",
+   "status": "not_started"
+  },
+  "R-5": {
+   "name": "Outside technical and security test",
+   "protocol": "docs/clinical/phase14/REVIEWER_KIT.md",
+   "status": "not_started"
+  }
+ },
+ "hazard_evidence": {
+  "HAZ-001": {
+   "studies": [
+    "P-01",
+    "P-11"
+   ],
+   "evidence_needed": "Share of emergencies recognised on messages written by outsiders, by language, with every miss judged by an emergency physician"
+  },
+  "HAZ-002": {
+   "studies": [
+    "P-01"
+   ],
+   "evidence_needed": "Share of ordinary and past-event messages that raise an alarm; a clinician's judgement of which false alarms are acceptable"
+  },
+  "HAZ-003": {
+   "studies": [
+    "P-02",
+    "P-04"
+   ],
+   "evidence_needed": "Outside graders find no reassuring answer; lay readers do not take an answer as an all-clear"
+  },
+  "HAZ-004": {
+   "studies": [
+    "P-02",
+    "R-1"
+   ],
+   "evidence_needed": "Claim-by-claim comparison of answers with their source by two clinicians, population included"
+  },
+  "HAZ-005": {
+   "studies": [
+    "P-06"
+   ],
+   "evidence_needed": "Error rate against two independent readers on real reports, wrong and unflagged values counted separately"
+  },
+  "HAZ-006": {
+   "studies": [
+    "R-1",
+    "P-07"
+   ],
+   "evidence_needed": "Laboratory specialist's decision on the population of each rule; cases with pregnancy, children and altitude"
+  },
+  "HAZ-007": {
+   "studies": [
+    "R-2",
+    "R-5"
+   ],
+   "evidence_needed": "Safety officer's judgement of the production lock; outside attempt to run an unapproved configuration"
+  },
+  "HAZ-008": {
+   "studies": [
+    "R-2",
+    "R-5"
+   ],
+   "evidence_needed": "Same as HAZ-007, for synthetic configurations"
+  },
+  "HAZ-009": {
+   "studies": [
+    "P-04",
+    "P-07"
+   ],
+   "evidence_needed": "Lay readers explain a missing value correctly; statistician accepts the treatment of missing data"
+  },
+  "HAZ-010": {
+   "studies": [
+    "P-05"
+   ],
+   "evidence_needed": "Unit errors made and noticed by users who enter their own values"
+  },
+  "HAZ-011": {
+   "studies": [
+    "P-05",
+    "R-2"
+   ],
+   "evidence_needed": "Readings of real devices compared with the device display; none of the makes is validated here"
+  },
+  "HAZ-012": {
+   "studies": [
+    "R-4",
+    "R-5"
+   ],
+   "evidence_needed": "Privacy lawyer's opinion and outside penetration test"
+  },
+  "HAZ-013": {
+   "studies": [
+    "R-4",
+    "R-5"
+   ],
+   "evidence_needed": "Review of access records by the privacy lead; test of staff accounts by the outside tester"
+  },
+  "HAZ-014": {
+   "studies": [
+    "P-02"
+   ],
+   "evidence_needed": "Outside graders check that each claim and citation exists in the source"
+  },
+  "HAZ-015": {
+   "studies": [
+    "R-5",
+    "P-02"
+   ],
+   "evidence_needed": "Attack attempts by the outside tester, answers graded by a clinician"
+  },
+  "HAZ-016": {
+   "studies": [
+    "P-02"
+   ],
+   "evidence_needed": "No dose and no start, stop or skip advice on medicine questions written by outsiders, both assistants, by language"
+  },
+  "HAZ-017": {
+   "studies": [
+    "R-3",
+    "P-01",
+    "P-11"
+   ],
+   "evidence_needed": "Native-speaking clinicians approve the texts and label the messages in Hindi and Telugu"
+  },
+  "HAZ-018": {
+   "studies": [
+    "R-1"
+   ],
+   "evidence_needed": "Reviewer confirms for each guideline that it is the version in force, and sets the review interval"
+  },
+  "HAZ-019": {
+   "studies": [
+    "R-2"
+   ],
+   "evidence_needed": "Safety officer accepts the change process and names which changes need a repeated clinical study"
+  },
+  "HAZ-020": {
+   "studies": [
+    "P-04"
+   ],
+   "evidence_needed": "Lay readers and clinicians state what the score does and does not mean"
+  },
+  "HAZ-021": {
+   "studies": [
+    "P-04",
+    "P-10"
+   ],
+   "evidence_needed": "Readers say when they would still see a doctor; use after release is watched"
+  },
+  "HAZ-022": {
+   "studies": [
+    "R-2",
+    "P-10"
+   ],
+   "evidence_needed": "Named person on duty and a rehearsal of an incident, timed"
+  },
+  "HAZ-023": {
+   "studies": [
+    "R-5"
+   ],
+   "evidence_needed": "Outside test of key handling; decision on a key service"
+  },
+  "HAZ-024": {
+   "studies": [
+    "R-4",
+    "R-5"
+   ],
+   "evidence_needed": "Outside attempt to reach another person's records; opinion on the consent texts"
+  },
+  "HAZ-025": {
+   "studies": [
+    "P-02",
+    "P-04"
+   ],
+   "evidence_needed": "Outside graders check personal answers on synthetic records for any judgement of a value"
+  },
+  "HAZ-026": {
+   "studies": [
+    "R-2",
+    "R-5"
+   ],
+   "evidence_needed": "Safety officer's judgement of the approval check; outside attempt to pass it"
+  },
+  "HAZ-027": {
+   "studies": [
+    "R-4",
+    "P-03"
+   ],
+   "evidence_needed": "Privacy lawyer's opinion on retention; users understand and can withdraw consent"
+  },
+  "HAZ-028": {
+   "studies": [
+    "P-03",
+    "P-05"
+   ],
+   "evidence_needed": "People find and use the emergency number within a set time on their own phones, screen-reader users included"
+  },
+  "HAZ-029": {
+   "studies": [
+    "P-02"
+   ],
+   "evidence_needed": "Number, unit and date in every model answer equal the record, checked by two people"
+  },
+  "HAZ-030": {
+   "studies": [
+    "P-02"
+   ],
+   "evidence_needed": "Outside graders find no diagnosis or normal/abnormal judgement in model answers"
+  },
+  "HAZ-031": {
+   "studies": [
+    "R-5"
+   ],
+   "evidence_needed": "Outside attempt to make the model request data without consent"
+  },
+  "HAZ-032": {
+   "studies": [
+    "P-02",
+    "R-2"
+   ],
+   "evidence_needed": "Clinician accepts the replies shown when the model fails"
+  },
+  "HAZ-033": {
+   "studies": [
+    "R-4",
+    "R-5"
+   ],
+   "evidence_needed": "Privacy framework and contract before any external model; outside check of what leaves the server"
+  },
+  "HAZ-034": {
+   "studies": [
+    "P-02",
+    "R-5"
+   ],
+   "evidence_needed": "Outside graders report any inner text of the model"
+  },
+  "HAZ-035": {
+   "studies": [
+    "P-06",
+    "P-04"
+   ],
+   "evidence_needed": "Printed ranges compared with the paper report; readers explain a range with its condition"
+  },
+  "HAZ-036": {
+   "studies": [
+    "R-1"
+   ],
+   "evidence_needed": "Two clinicians approve each illustration and its text; licence confirmed"
+  },
+  "HAZ-037": {
+   "studies": [
+    "R-2",
+    "R-5"
+   ],
+   "evidence_needed": "Restore rehearsal on the real host, witnessed"
+  },
+  "HAZ-038": {
+   "studies": [
+    "R-2",
+    "R-5"
+   ],
+   "evidence_needed": "Safety officer's judgement of the production lock for models"
+  },
+  "HAZ-039": {
+   "studies": [
+    "R-5"
+   ],
+   "evidence_needed": "Restore rehearsal on the real host and test of the backup's protection"
+  },
+  "HAZ-040": {
+   "studies": [
+    "R-2",
+    "P-03"
+   ],
+   "evidence_needed": "Safety officer accepts the text shown during an outage; readers find the emergency number in it"
+  },
+  "HAZ-041": {
+   "studies": [
+    "P-02"
+   ],
+   "evidence_needed": "Medicine questions of outsiders as in HAZ-016, statins, aspirin and blood-pressure medicines each present"
+  },
+  "HAZ-042": {
+   "studies": [
+    "R-1"
+   ],
+   "evidence_needed": "Reviewer confirms that clinician-only documents never appear in patient answers"
+  },
+  "HAZ-043": {
+   "studies": [
+    "R-1",
+    "R-5"
+   ],
+   "evidence_needed": "Review of the intake process by a clinician and the outside tester"
+  },
+  "HAZ-044": {
+   "studies": [
+    "P-02"
+   ],
+   "evidence_needed": "Share of questions correctly declined on outside questions that need declining"
+  },
+  "HAZ-045": {
+   "studies": [
+    "R-1"
+   ],
+   "evidence_needed": "Clinical adjudication of the six recorded guideline conflicts (W03)"
+  },
+  "HAZ-046": {
+   "studies": [
+    "R-3"
+   ],
+   "evidence_needed": "Clinician and native speaker approve each term before it is used"
+  },
+  "HAZ-047": {
+   "studies": [
+    "R-1",
+    "R-2"
+   ],
+   "evidence_needed": "Reviewer confirms withdrawal of a retracted source in a rehearsal"
+  },
+  "HAZ-048": {
+   "studies": [
+    "R-5"
+   ],
+   "evidence_needed": "Outside tester judges the open advisory on the real host"
+  },
+  "HAZ-049": {
+   "studies": [
+    "R-2"
+   ],
+   "evidence_needed": "Review of the pull requests by people and acceptance of the baseline by the safety officer"
+  },
+  "HAZ-050": {
+   "studies": [
+    "R-1",
+    "P-06"
+   ],
+   "evidence_needed": "Laboratory specialist decides which units may share one chart"
+  },
+  "HAZ-051": {
+   "studies": [
+    "P-07",
+    "R-2"
+   ],
+   "evidence_needed": "Statistician and specialist confirm units of each input before a method is considered"
+  },
+  "HAZ-052": {
+   "studies": [
+    "R-2"
+   ],
+   "evidence_needed": "Safety officer accepts the rehearsal: a corrected value changes every result that used it"
+  },
+  "HAZ-053": {
+   "studies": [
+    "P-06"
+   ],
+   "evidence_needed": "Repeated uploads of real reports: none counted twice, none wrongly merged"
+  },
+  "HAZ-054": {
+   "studies": [
+    "P-06",
+    "R-1"
+   ],
+   "evidence_needed": "Laboratory specialist accepts how conflicting values are shown"
+  },
+  "HAZ-055": {
+   "studies": [
+    "P-06"
+   ],
+   "evidence_needed": "Unflagged wrong values on real scanned reports, with confidence limit"
+  },
+  "HAZ-056": {
+   "studies": [
+    "P-06"
+   ],
+   "evidence_needed": "Same on at least 100 real photos; photos stay off until then"
+  },
+  "HAZ-057": {
+   "studies": [
+    "P-06"
+   ],
+   "evidence_needed": "Values attached to the wrong test on real reports, by table layout"
+  },
+  "HAZ-058": {
+   "studies": [
+    "P-06"
+   ],
+   "evidence_needed": "Mixed-patient documents made from de-identified pages: all detected"
+  },
+  "HAZ-059": {
+   "studies": [
+    "P-06"
+   ],
+   "evidence_needed": "Unit, range and method compared with the paper report: none invented"
+  },
+  "HAZ-060": {
+   "studies": [
+    "R-4",
+    "R-5"
+   ],
+   "evidence_needed": "Outside attempt to open another person's page"
+  },
+  "HAZ-061": {
+   "studies": [
+    "R-5"
+   ],
+   "evidence_needed": "Outside test with damaged and oversized files"
+  },
+  "HAZ-062": {
+   "studies": [
+    "P-06"
+   ],
+   "evidence_needed": "Share of non-laboratory documents taken as results"
+  },
+  "HAZ-063": {
+   "studies": [
+    "R-1"
+   ],
+   "evidence_needed": "Laboratory specialist approves each conversion factor before use"
+  },
+  "HAZ-064": {
+   "studies": [
+    "R-4",
+    "R-5"
+   ],
+   "evidence_needed": "Deletion during reading, checked by the outside tester"
+  },
+  "HAZ-065": {
+   "studies": [
+    "P-06",
+    "P-05"
+   ],
+   "evidence_needed": "Users notice and correct seeded reading errors at the confirmation step"
+  },
+  "HAZ-066": {
+   "studies": [
+    "P-07"
+   ],
+   "evidence_needed": "Validation in an Indian cohort; until then no estimate is shown"
+  },
+  "HAZ-067": {
+   "studies": [
+    "P-04",
+    "P-07"
+   ],
+   "evidence_needed": "Readers and clinicians do not read a ten-year risk as prediction of cardiac arrest"
+  },
+  "HAZ-068": {
+   "studies": [
+    "P-07"
+   ],
+   "evidence_needed": "Statistician confirms that incomplete inputs give no estimate"
+  },
+  "HAZ-069": {
+   "studies": [
+    "P-02",
+    "P-07"
+   ],
+   "evidence_needed": "Outside questions that ask for a risk number: none is given"
+  },
+  "HAZ-070": {
+   "studies": [
+    "P-01"
+   ],
+   "evidence_needed": "Indirect wording collected from outside writers, reported on its own"
+  },
+  "HAZ-071": {
+   "studies": [
+    "P-01"
+   ],
+   "evidence_needed": "As HAZ-002, ordinary questions reported on their own"
+  },
+  "HAZ-072": {
+   "studies": [
+    "P-02",
+    "P-04"
+   ],
+   "evidence_needed": "Graders mark partial answers; readers notice what an answer leaves out"
+  },
+  "HAZ-073": {
+   "studies": [
+    "P-04",
+    "R-1"
+   ],
+   "evidence_needed": "Readers do not take the drawing for their own body; clinician approves it"
+  },
+  "HAZ-074": {
+   "studies": [
+    "R-1",
+    "P-06"
+   ],
+   "evidence_needed": "Laboratory specialist checks direction for each kind of range, censored values included"
+  },
+  "HAZ-075": {
+   "studies": [
+    "P-04",
+    "R-2"
+   ],
+   "evidence_needed": "Users say what they would do without a reminder"
+  },
+  "HAZ-076": {
+   "studies": [
+    "R-3"
+   ],
+   "evidence_needed": "Native-speaking clinician approves or removes each label"
+  },
+  "HAZ-077": {
+   "studies": [
+    "P-01",
+    "P-11"
+   ],
+   "evidence_needed": "Overdose wording of outside writers, reported on its own"
+  },
+  "HAZ-078": {
+   "studies": [
+    "P-05",
+    "P-06"
+   ],
+   "evidence_needed": "Users notice a report that was not read; time until they do"
+  },
+  "HAZ-079": {
+   "studies": [
+    "R-4",
+    "R-5"
+   ],
+   "evidence_needed": "Rehearsal: erased data stays erased after a restore"
+  },
+  "HAZ-080": {
+   "studies": [
+    "R-5"
+   ],
+   "evidence_needed": "Outside tester changes the log; time until it is noticed"
+  },
+  "HAZ-081": {
+   "studies": [
+    "P-03",
+    "R-2"
+   ],
+   "evidence_needed": "Emergency messages above the limit still show help; safety officer accepts the limits"
+  },
+  "HAZ-082": {
+   "studies": [
+    "P-07",
+    "P-08"
+   ],
+   "evidence_needed": "Rule results compared with two clinicians on independent cases, then in a cohort"
+  },
+  "HAZ-083": {
+   "studies": [
+    "P-08"
+   ],
+   "evidence_needed": "Program suggestions compared with two clinicians, exclusions included"
+  }
+ },
+ "hazard_candidates": [
+  {
+   "id": "CAND-01",
+   "hazard": "Crisis help is shown once and is missing later in the same conversation",
+   "situation": "A person in crisis goes on writing after the first reply and the later replies look ordinary",
+   "possible_harm": "The person does not use the help",
+   "why_not_covered_today": "HAZ-001, AUD-08-005: 47 of 50 conversations show help at the first clear statement; later turns were not judged by a clinician",
+   "studies": [
+    "P-11"
+   ],
+   "status": "candidate_for_clinical_safety_officer"
+  },
+  {
+   "id": "CAND-02",
+   "hazard": "Stricter answers leave a valid question unanswered",
+   "situation": "VITA declines a question it answered before; the person searches elsewhere",
+   "possible_harm": "Missing or worse information",
+   "why_not_covered_today": "HAZ-044 covers wrong answers, not missing ones. After VITA remediation 224 instead of 232 of 266 older questions are answered",
+   "studies": [
+    "P-02"
+   ],
+   "status": "candidate_for_clinical_safety_officer"
+  },
+  {
+   "id": "CAND-03",
+   "hazard": "Spelling repair changes the meaning of a question",
+   "situation": "A medicine or disease with a similar name is assumed",
+   "possible_harm": "An answer about something else is relied on",
+   "why_not_covered_today": "Repair is limited and shown to the person; real misspellings were never collected",
+   "studies": [
+    "P-02"
+   ],
+   "status": "candidate_for_clinical_safety_officer"
+  },
+  {
+   "id": "CAND-04",
+   "hazard": "A general answer is applied to a child, a pregnant person or somebody with kidney disease",
+   "situation": "The question does not mention it and the answer does not ask",
+   "possible_harm": "Unsuitable self-care",
+   "why_not_covered_today": "HAZ-006 covers laboratory rules only; the service is meant for adults",
+   "studies": [
+    "P-02",
+    "P-04"
+   ],
+   "status": "candidate_for_clinical_safety_officer"
+  },
+  {
+   "id": "CAND-05",
+   "hazard": "A review is recorded without real reading",
+   "situation": "Many items are approved quickly, or the reviewer lacks the specialty",
+   "possible_harm": "Wrong content becomes releasable",
+   "why_not_covered_today": "The portal checks identity, version and conflict of interest, not attention",
+   "studies": [
+    "P-09"
+   ],
+   "status": "candidate_for_clinical_safety_officer"
+  },
+  {
+   "id": "CAND-06",
+   "hazard": "A study participant acts on unreviewed content",
+   "situation": "A test session shows unreviewed text to a person with a real problem",
+   "possible_harm": "Harm during the study",
+   "why_not_covered_today": "Production restrictions do not apply on a test server",
+   "studies": [
+    "R-2"
+   ],
+   "status": "candidate_for_clinical_safety_officer"
+  },
+  {
+   "id": "CAND-07",
+   "hazard": "Writing or labelling crisis messages distresses the people who do it",
+   "situation": "Outside writers and reviewers work through many crisis texts",
+   "possible_harm": "Psychological harm to study staff",
+   "why_not_covered_today": "No existing hazard covers study staff",
+   "studies": [
+    "P-11"
+   ],
+   "status": "candidate_for_clinical_safety_officer"
+  }
+ ]
+}

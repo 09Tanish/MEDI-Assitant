@@ -115,3 +115,44 @@ def test_order_of_the_sources():
         priority_sources.merge(parts[1:])
     kept = json.loads(priority_sources.OUT.read_text())
     assert kept["questions"] == len(qs) and kept["sources"][-1]["answers_fully_covered_so_far"] == kept["answered_with_sources"]
+
+
+# ---------------------------------------------------------------------------------- Phase 14 preparation
+
+PHASE14 = ROOT / "docs" / "clinical" / "phase14"
+
+
+def test_phase14_library_form_holds_every_document_and_puts_safety_first(folders):
+    lines = rows(folders[0] / "medical_library" / "documents.csv")
+    assert len(lines) == len({x["id"] for x in lines}) == 1163
+    tier = {x["id"]: x["tier"][0] for x in lines}
+    assert [x["tier"][0] for x in lines] == sorted(tier.values())
+    text = (PHASE14 / "CONTENT_REVIEW.md").read_text(encoding="utf-8")
+    for t in "1234":
+        assert f"| {sum(v == t for v in tier.values())} |" in next(x for x in text.splitlines() if x.startswith(f"| {t} | "))
+    first = {r["id"] for r in rows(folders[0] / "clinician_content" / "sources.csv")}
+    assert len(first) == 216 and {tier[k] for k in first} == {"1", "2"}
+    assert len(rows(folders[0] / "medical_library" / "illustrations.csv")) == 95
+
+
+def test_phase14_plan_covers_every_hazard_and_judges_none():
+    plan = json.loads((ROOT / kit.PLAN).read_text(encoding="utf-8"))
+    hazards = json.loads((ROOT / "governance/hazards.json").read_text(encoding="utf-8"))["hazards"]
+    assert set(plan["hazard_evidence"]) == {h["id"] for h in hazards}
+    for need in (*plan["hazard_evidence"].values(), *plan["hazard_candidates"]):
+        assert need["studies"] and set(need["studies"]) <= set(plan["studies"])
+        assert not {"severity", "probability", "acceptable"} & set(need)
+    assert {x["status"] for x in plan["studies"].values()} == {"not_started"}
+    assert all((ROOT / x["protocol"]).is_file() for x in plan["studies"].values())
+    assert kit.PAGE.read_text(encoding="utf-8") == kit.hazard_page()
+
+
+def test_phase14_matrix_agrees_with_the_release_gates():
+    gates = [g["id"] for g in json.loads((ROOT / "governance/gates.json").read_text(encoding="utf-8"))["gates"]]
+    caps = json.loads((ROOT / "governance/capabilities.json").read_text(encoding="utf-8"))["capabilities"]
+    text = (PHASE14 / "ACCEPTANCE_MATRIX.md").read_text(encoding="utf-8")
+    table = text.split("| Function | Use |")[1].split("\n\n")[0].splitlines()[2:]
+    found = {(c := [x.strip() for x in line.strip("|").split("|")])[0].strip("`"): c[1:] for line in table}
+    assert set(found) == {c["id"] for c in caps}
+    for c in caps:
+        assert found[c["id"]][:-1] == ["needed" if g in c["required_gates"] else "–" for g in gates]

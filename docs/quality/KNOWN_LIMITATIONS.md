@@ -361,3 +361,7 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 158. A sentence from a pop-up definition of a source can still appear beside the main point ("Proteins make up the structure of a cell" under cholesterol).
 159. The drawing "Where in the body" is a schematic for 9 groups of organs. Conditions outside the page My Body have none.
 160. Outside production the server refuses other computers. A forwarding program on the same computer that hides itself completely cannot be recognised.
+161. A single signed-in clinician can set a document to "approved". The software does not check that two reviewers agreed in the portal, that the clinician's
+     qualification was verified, or that a conflict of interest was declared. Release gates still keep the content closed ([Phase 14 readiness](PHASE14_CLINICAL_VALIDATION_READINESS.md)).
+162. After a disagreement of reviewers the portal cannot record who settled it.
+163. The Phase 14 protocols and their limits are drafts of the developer. No clinician, statistician or ethics committee has read them.

@@ -13,7 +13,8 @@ detail and stay the reference.
 | judge it | [final evaluation](audit/FINAL_POST_OPTIMIZATION_EVALUATION.md), then the [corrections made after it](audit/FINAL_CORRECTIONS.md) |
 | review or merge it | [REVIEW_AND_MERGE_GUIDE.md](quality/REVIEW_AND_MERGE_GUIDE.md) |
 
-**After the baseline:** the [VITA remediation](quality/VITA_REMEDIATION.md) (#36) corrects the assistant and protects the development server. This page describes the
+**After the baseline:** the [VITA remediation](quality/VITA_REMEDIATION.md) (#36) corrects the assistant and protects the development server. The
+[Phase 14 papers](quality/PHASE14_CLINICAL_VALIDATION_READINESS.md) (#37) prepare clinical validation; no study has begun. This page describes the
 frozen baseline, whose commit does not move.
 
 ## 1. Objectives
