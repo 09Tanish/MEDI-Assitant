@@ -115,9 +115,7 @@ def put_profile():
 def delete_profile():
     user = require_user()
     with transaction() as s:
-        profile = s.get(UserProfile, user.id)
-        if profile is not None:
-            s.delete(profile)
+        erasure.delete_profile(s, user.id)
     audit.record("profile.delete", actor_user_id=user.id, target_type="user_profile", target_id=user.id)
     return jsonify({"profile": _profile_json(None)})
 

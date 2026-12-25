@@ -35,7 +35,7 @@
 
 ## Software work that can be foreseen, not authorized
 
-* Deletions of single items and withdrawn consents also survive a restore (P-1).
+* ~~Deletions of single items and withdrawn consents also survive a restore (P-1).~~ Done on 2026-12-25; remainder in known limitation 172.
 * Age check; contact and complaint path; nominee; purposes, recipients and staff actions in the export; page for export.
 * Notices item by item, languages, link to the Board.
 * Keeping of logs: one year, 180 days of it in India; keeping of data as the lawyer decides.

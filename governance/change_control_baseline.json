@@ -28,7 +28,7 @@
   "preventvital/labs/parser.py": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078",
   "preventvital/labs/normalize.py": "80a0b4cc37da5c31557574571c79ecf59694379f5a18b3a6f8265c1cbf7fb1b9",
   "preventvital/labs/catalogue.py": "356eb1a7325cafd3c05bb24795ec03d972ea8fda644cd50f804df6ed5650b1a5",
-  "preventvital/labs/service.py": "641b20e93bf1faea75b901b4d2c65b80a3c42df78acccd60933a83bbd9d02cca",
+  "preventvital/labs/service.py": "b70c66c39ad4d66a0829f154011c8f0c5fe9418d9d66d8ef8424fdc3b6e595aa",
   "preventvital/interpretation/service.py": "d6a7e738d458403a81d500c7256cdc65caf59d4ed5e3a7948735698d8637ca1c",
   "tools/illustrations.py": "5be28c7b0eb9de7b5132cd0cf36209797e43eedf2f0b135cd4051c9b7d5067bc",
   "preventvital/clinical/governance.py": "a18bed8afd89deef8373a4d622bdd3b1653fb57cf40c618c660e73f2ce0243df",
@@ -37,14 +37,14 @@
   "preventvital/core/approvals.py": "e1a258a402233b63c915613ebaeb94a795aff7bf512a3fd470fba2b927adc84a",
   "preventvital/core/keystore.py": "9edf71349cf121bddfaf81d15a16da5c74d2ac44df3b1e6c391c2a59762df896",
   "preventvital/chatmemory/store.py": "2f963bf5487b03c65a214df230b5060721f3e42cac72100248a05f4771bf298d",
-  "preventvital/privacy/ledger.py": "590db2dedac7d77af68297d7fb1ecb81ff8f65e29028c5247a6b3fba678ba7f9",
+  "preventvital/privacy/ledger.py": "32d8761bfcb125110dc94c52cd64ba5f9d1424481b327940d09156731846f185",
   "preventvital/assurance/gates.py": "bfd300d10b86cac884ff4b7da76f07c5be08c9199edb1362ca173bd125cbb3e9",
   "preventvital/assurance/dual_review.py": "e9ad8ebdeafb10616cd6242132a5a8a05a81f2004b9a4067c6640ec29ebb69c4",
   "preventvital/assurance/access.py": "1aad280acd00c1d02855979bbaea67bc1b2b666e2bcc881a377f0b3b15e5f703",
   "preventvital/assurance/suspension.py": "7554703f79ff7d376943922b4055893151b1a2ec062e2cf1d71b42d154daec82",
   "preventvital/knowledge/content_policy.py": "e5e2c99568607e977aa67900d00d8b92c501dd4dff22ff25e249d1d218474d63",
   "preventvital/core/release.py": "a2f3850ed5a6cafaad958d0a025431bdf0f0aa30605eb24ca21a05fe09b1d7cd",
-  "preventvital/pilot/service.py": "a8e182ba1a1b7b8e96d6d745ff58e06c0f911e169e8072134972c59bed322fab",
+  "preventvital/pilot/service.py": "4d77be222f3beaed08ecc94f97c858b69f68f95abd9f45e01725e4102e794909",
   "governance/pilot_eligibility.json": "62aeadc7961bb02417542bab1f96e2aed86b388a45481656d84abb2599897fd7",
   "preventvital/assurance/registry.py": "dbec2a36d440fa7f65e4797a5eb2ef4388a92a8cc484af52d13ce195d160b5ed",
   "preventvital/health/catalogue.py": "a6780df816ed37a3e912d9cda262b3c8ba4bcff15754f15d80d11d04bf27429b",
@@ -58,7 +58,7 @@
   "preventvital/labs/files.py": "6278c9021bdb1cfa912f13896057095b450e9f19de0c4e3e2cb72fe1e7251d7f",
   "preventvital/labs/textract.py": "5232378d41b5526f8c9552b524e4717f8e5adce1a6a344d3e6942b1d86b31b4c",
   "preventvital/ops.py": "0f796f1ad7bc5722a8908e9ed950b34e2461446ec5c69e97c5a6c5ec5db489c7",
-  "tools/backup.py": "f8144857185d2b11e061f3e758202f82de840b0b156afa9a2c2ecf01175488e1",
+  "tools/backup.py": "9251b7de044ae1fd4dcac5e42108e0f55851f4dcb2f18985344d3ea08512e881",
   "preventvital/__init__.py": "b8f5d05fd0b1ae866ae5fc6ed3e0b7b90a04665d3b88711a380f503eab74400f",
   "governance/vita_generation.json": "ef19efbe112540663bc606b2fa8e1e2a7ee69860042baf53204f338c4344abb9",
   "frontend/src/components/vita/EmergencyPanel.tsx": "25736fe0562ccf6c42d8ee8144923678350bd77a12dbb2477e0bae2603aebdc9",
@@ -71,9 +71,9 @@
   "governance/gates.json": "9a5acf2dafca16ef8996d593dd19e407f8345e183ad0e7d37486f5d912f974d6",
   "governance/capabilities.json": "70b106429f6d6ac478d67c511778dc258bfcd35ef00b8ca1f98460cdd6574fe1",
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
-  "governance/hazards.json": "321d19c7ec0f35e3c5f79a2f2ca61c302a125452b13a4ed5adbaf450277ec16d",
+  "governance/hazards.json": "bbd596feba12a7f50c5c8a5ce267904446b167168ab9eca3642f0e581248d598",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "2e459114e3a417feed19bcda8baededb66167cd46ce779c168d0f7254064cb44",
+  "governance/requirements.json": "56bffff3a380f6baf352f55eebd9533ef4648b0a645e8c396ddafbfc98e1efb8",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "1b7827c0194e4bc07a8929ca3bb66b86b057f359ace980615e5fb3e380a1c325",
@@ -2217,6 +2217,49 @@
     "governance/capabilities.json": {
      "previous": "28f1372d64a5844c9919cb88b8ab38bfd134d62476e0c09ff7b0dc27d80749bc",
      "new": "70b106429f6d6ac478d67c511778dc258bfcd35ef00b8ca1f98460cdd6574fe1"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-047",
+   "date": "2026-12-25",
+   "summary": "After a restore, every deletion and withdrawn consent of a person is applied again, not only accounts and conversations",
+   "rationale": "Phase 16 finding P-1, known limitation 172, HAZ-079; owner decision 2026-12-25",
+   "regression_evidence": [
+    "tests/integration/test_deletions_after_restore.py",
+    "tests/integration/test_operations.py",
+    "tests/security/test_controls.py",
+    "docs/quality/RESTORE_DELETIONS_CORRECTION.md"
+   ],
+   "hazards": [
+    "HAZ-079"
+   ],
+   "artifacts": {
+    "preventvital/labs/service.py": {
+     "previous": "641b20e93bf1faea75b901b4d2c65b80a3c42df78acccd60933a83bbd9d02cca",
+     "new": "b70c66c39ad4d66a0829f154011c8f0c5fe9418d9d66d8ef8424fdc3b6e595aa"
+    },
+    "preventvital/privacy/ledger.py": {
+     "previous": "590db2dedac7d77af68297d7fb1ecb81ff8f65e29028c5247a6b3fba678ba7f9",
+     "new": "32d8761bfcb125110dc94c52cd64ba5f9d1424481b327940d09156731846f185"
+    },
+    "preventvital/pilot/service.py": {
+     "previous": "a8e182ba1a1b7b8e96d6d745ff58e06c0f911e169e8072134972c59bed322fab",
+     "new": "4d77be222f3beaed08ecc94f97c858b69f68f95abd9f45e01725e4102e794909"
+    },
+    "tools/backup.py": {
+     "previous": "f8144857185d2b11e061f3e758202f82de840b0b156afa9a2c2ecf01175488e1",
+     "new": "9251b7de044ae1fd4dcac5e42108e0f55851f4dcb2f18985344d3ea08512e881"
+    },
+    "governance/hazards.json": {
+     "previous": "321d19c7ec0f35e3c5f79a2f2ca61c302a125452b13a4ed5adbaf450277ec16d",
+     "new": "bbd596feba12a7f50c5c8a5ce267904446b167168ab9eca3642f0e581248d598"
+    },
+    "governance/requirements.json": {
+     "previous": "2e459114e3a417feed19bcda8baededb66167cd46ce779c168d0f7254064cb44",
+     "new": "56bffff3a380f6baf352f55eebd9533ef4648b0a645e8c396ddafbfc98e1efb8"
     }
    },
    "approval_status": "pending_review",

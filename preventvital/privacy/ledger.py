@@ -1,27 +1,34 @@
 """
-What was deleted stays deleted after a backup is restored (Phase 24, extended in audit package 6).
+What was deleted stays deleted after a backup is restored (Phase 24, extended in audit package 6 and for limitation 172).
 
-A backup taken before a deletion still holds the data. The random numbers of erased accounts and deleted conversations are
-therefore kept in a small file outside the database, and `maintenance` deletes them again after a restore. A number says
+A backup taken before a deletion still holds the data. The random numbers of everything that a person deleted or withdrew
+are therefore kept in a small file outside the database, and `maintenance` deletes it again after a restore. A number says
 nothing about a person. The file lies in SAFEKEEPING_DIR, or next to the stored reports when that is not set.
 
-One entry per line: `<32 digits>` for an account, `chat:<32 digits>` or `vita:<32 digits>` for a conversation.
+One entry per line: `<32 digits>` for an account, `<kind>:<32 digits>` for the other KINDS. A profile has the number of its
+account and can be made again, so its entry ends with the time of the deletion: `profile:<32 digits>@<microseconds>`.
 """
 from __future__ import annotations
 
 import logging
 import os
 import re
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
+from datetime import datetime, timezone
 from pathlib import Path
 
 from flask import current_app, has_app_context
-from sqlalchemy import event
+from sqlalchemy import event, select
 from sqlalchemy.orm import Session
 
 log = logging.getLogger(__name__)
 LEDGER_NAME = ".erased-accounts"
-KINDS = ("account", "chat", "vita")
+# In the order of deleting again: a withdrawn consent takes most of the rest with it.
+KINDS = ("account", "chat", "vita", "consent", "pilot", "report", "reading", "lifestyle", "goal", "history", "family",
+         "care", "enrollment", "profile")
+Again = Callable[[Session, list[str]], int]
+_again: dict[str, Again] = {}
+_QUEUE = "deletions_to_record"
 
 
 def path() -> Path | None:
@@ -43,12 +50,8 @@ def _append(target: Path, lines: list[str]) -> None:
         os.fsync(fh.fileno())
 
 
-def record_after_commit(s: Session, kind: str, numbers: Iterable[str]) -> None:
-    target, lines = path(), [_entry(kind, n) for n in numbers]
-    if target is None or not lines:
-        return
-
-    def _write(_s):
+def _write(s: Session) -> None:
+    for target, kind, lines in s.info.pop(_QUEUE, ()):
         try:
             if kind == "account" and target.parent == Path(
                     current_app.extensions["preventvital"].cfg.get("LAB_STORAGE_DIR") or "/"):
@@ -58,7 +61,22 @@ def record_after_commit(s: Session, kind: str, numbers: Iterable[str]) -> None:
         except OSError:
             log.error("a deletion could not be written to the ledger of deletions")
 
-    event.listen(s, "after_commit", _write, once=True)
+
+def _forget(s: Session, previous) -> None:
+    if previous.parent is None:                 # the whole transaction was undone, so nothing was deleted
+        s.info.pop(_QUEUE, None)
+
+
+def record_after_commit(s: Session, kind: str, numbers: Iterable[str]) -> None:
+    if kind not in KINDS:
+        raise ValueError(f"unknown kind of deletion: {kind}")
+    target, lines = path(), [_entry(kind, n) for n in numbers]
+    if target is None or not lines:
+        return
+    s.info.setdefault(_QUEUE, []).append((target, kind, lines))
+    if not event.contains(s, "after_commit", _write):
+        event.listen(s, "after_commit", _write)
+        event.listen(s, "after_soft_rollback", _forget)
 
 
 def ids(kind: str) -> list[str]:
@@ -67,3 +85,55 @@ def ids(kind: str) -> list[str]:
         return []
     prefix = "" if kind == "account" else f"{kind}:"
     return sorted({m.group(1) for m in re.finditer(rf"^{prefix}([0-9a-f]{{32}})$", target.read_text(), re.M)})
+
+
+# ------------------------------------------------------------------------------- a record that can be made again
+def at_this_moment(number: str, when: datetime) -> str:
+    return f"{number}@{int(when.timestamp() * 1_000_000)}"
+
+
+def last_deleted(kind: str) -> dict[str, datetime]:
+    """number -> time of the newest deletion. Only what is older than that may be deleted again."""
+    target = path()
+    out: dict[str, int] = {}
+    if target is not None and target.exists():
+        for m in re.finditer(rf"^{kind}:([0-9a-f]{{32}})@(\d{{1,18}})$", target.read_text(), re.M):
+            out[m[1]] = max(int(m[2]), out.get(m[1], 0))
+    return {n: datetime.fromtimestamp(us / 1_000_000, timezone.utc) for n, us in out.items()}
+
+
+# --------------------------------------------------------------------------------------------- deleting again
+def after_restore(kind: str) -> Callable[[Again], Again]:
+    """Register fn(s, numbers) -> how many were there and were deleted again. The module that owns the records does it."""
+    def register(fn: Again) -> Again:
+        _again[kind] = fn
+        return fn
+    return register
+
+
+def present(s: Session, column, numbers: list[str]) -> list:
+    """The rows of the list that are in the database. Normally none."""
+    found: list = []
+    for i in range(0, len(numbers), 500):
+        found += s.scalars(select(column.class_).where(column.in_(numbers[i:i + 500])))
+    return found
+
+
+def simple(kind: str, model) -> None:
+    """A record without anything that depends on it, or whose dependents the database deletes with it."""
+    @after_restore(kind)
+    def _delete(s: Session, numbers: list[str]) -> int:
+        rows = present(s, model.id, numbers)
+        for row in rows:
+            s.delete(row)
+        return len(rows)
+
+
+def reapply(s: Session, kinds: Iterable[str]) -> int:
+    n = 0
+    for kind in kinds:
+        numbers = sorted(last_deleted(kind)) if kind == "profile" else ids(kind)
+        if numbers:
+            n += _again[kind](s, numbers)
+            s.flush()
+    return n

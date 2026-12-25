@@ -2624,8 +2624,8 @@
    "capability": "health_tracking",
    "existing_controls": [
     {
-     "control": "Erasure ledger outside the database, applied by maintenance",
-     "ref": "preventvital/privacy/erasure.py"
+     "control": "List of every deletion and withdrawn consent outside the database, applied again by maintenance",
+     "ref": "preventvital/privacy/ledger.py"
     },
     {
      "control": "Restore accepts the newest ledger",
@@ -2633,7 +2633,8 @@
     }
    ],
    "verification": [
-    "tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup"
+    "tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup",
+    "tests/integration/test_deletions_after_restore.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -2641,7 +2642,7 @@
    "residual_risk": "not_evaluated",
    "status": "open",
    "owner": "unassigned",
-   "engineer_note": "Between the restore and maintenance the account exists. A lost ledger loses the newest erasures.",
+   "engineer_note": "Between the restore and maintenance the data exists. A lost list loses the newest deletions.",
    "open_reason": {
     "kind": "evidence_missing",
     "text": "Restores were rehearsed on synthetic data only. The newest erasures can be lost with the ledger."

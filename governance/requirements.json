@@ -3019,6 +3019,22 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": ""
+  },
+  {
+   "id": "REQ-205",
+   "source_section": "Phase 16 finding P-1 / HAZ-079",
+   "requirement": "After an older backup is restored, everything a person deleted or withdrew since then is deleted or withdrawn again, and nothing else.",
+   "implementation": [
+    "preventvital/privacy/ledger.py",
+    "preventvital/privacy/erasure.py",
+    "preventvital/operations/maintenance.py",
+    "tools/backup.py"
+   ],
+   "verification": [
+    "tests/integration/test_deletions_after_restore.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Remainder: known limitation 172. Rehearsed on synthetic data only."
   }
  ]
 }

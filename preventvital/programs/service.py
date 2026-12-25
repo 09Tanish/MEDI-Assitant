@@ -34,6 +34,7 @@ from ..core.db import utcnow
 from ..core.errors import ApiError
 from ..interpretation.service import population as profile_population
 from ..labs import service as labs
+from ..privacy import ledger
 from ..privacy.erasure import on_account_erasure
 from ..risk import service as risk_service
 from ..risk.models import RiskEvaluationInput
@@ -516,11 +517,23 @@ def update_enrollment(s: Session, cfg: dict, user_id: str, enrollment_id: str, a
 
 
 def delete_enrollment(s: Session, cfg: dict, user_id: str, enrollment_id: str) -> int:
-    row = _owned_enrollment(s, cfg, user_id, enrollment_id)
+    return _delete_enrollment(s, _owned_enrollment(s, cfg, user_id, enrollment_id))
+
+
+def _delete_enrollment(s: Session, row: ProgramEnrollment) -> int:
     n = s.execute(delete(ProgramActivityRecord).where(ProgramActivityRecord.enrollment_id == row.id)).rowcount
+    ledger.record_after_commit(s, "enrollment", [row.id])
     s.delete(row)
     s.flush()
     return n
+
+
+@ledger.after_restore("enrollment")
+def _delete_again(s: Session, numbers: list[str]) -> int:
+    back = ledger.present(s, ProgramEnrollment.id, numbers)
+    for row in back:
+        _delete_enrollment(s, row)
+    return len(back)
 
 
 def log_activity(s: Session, cfg: dict, user_id: str, enrollment_id: str, activity_id, note,

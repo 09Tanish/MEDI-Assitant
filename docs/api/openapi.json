@@ -58313,7 +58313,10 @@
              ]
             },
             "display_name": {
-             "type": "null"
+             "type": [
+              "null",
+              "string"
+             ]
             },
             "health": {
              "type": [

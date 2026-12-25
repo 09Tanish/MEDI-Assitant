@@ -78,6 +78,16 @@ def _deleted_again(s, cfg):
     return reapply_deletions(s) + vita_deletions(s)
 
 
+def _withdrawn_again(s, cfg):
+    from ..privacy import ledger
+    return ledger.reapply(s, ("consent", "pilot"))
+
+
+def _items_again(s, cfg):
+    from ..privacy import ledger
+    return ledger.reapply(s, ledger.KINDS[ledger.KINDS.index("pilot") + 1:])
+
+
 def _seal(s, cfg):
     row = audit_seal.seal(s)
     return row.event_count if row else 0
@@ -90,6 +100,7 @@ def _seal_copies(s, cfg):
 STEPS = (("accounts_erased", _deletions), ("erased_again_after_restore", _reapply),
          ("vita_conversations", _vita), ("ended_sessions", _auth_records), ("saved_chats", _saved_chats),
          ("chat_sessions", _chat_sessions), ("conversations_deleted_again_after_restore", _deleted_again),
+         ("consents_withdrawn_again_after_restore", _withdrawn_again), ("items_deleted_again_after_restore", _items_again),
          ("rate_limits", _rate_limits),
          ("audit_events_sealed", _seal), ("audit_seals_copied", _seal_copies))
 

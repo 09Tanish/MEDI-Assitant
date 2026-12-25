@@ -10,6 +10,7 @@ from ..consent import service as consent
 from ..core.db import utcnow
 from ..core.errors import ApiError
 from ..health.validation import bad, text
+from ..privacy import ledger
 from ..privacy.erasure import on_account_erasure
 from .models import KINDS, STATUSES, CareItem
 
@@ -118,7 +119,12 @@ def update(s: Session, user_id: str, item_id: str, data: dict) -> CareItem:
 
 
 def remove(s: Session, user_id: str, item_id: str) -> None:
-    s.delete(_get(s, user_id, item_id))
+    item = _get(s, user_id, item_id)
+    s.delete(item)
+    ledger.record_after_commit(s, "care", [item.id])
+
+
+ledger.simple("care", CareItem)
 
 
 def listing(s: Session, user_id: str) -> list[CareItem]:

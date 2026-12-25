@@ -186,8 +186,8 @@ sections 3 to 5.
 1. Stop the service. Keep the database and disk as they are.
 2. If the new version wrote no data, start the previous image. It reports `migrations_pending` when the database is newer than the code.
 3. Otherwise restore the backup taken before the upgrade into a **new** database and a new disk, and start the previous image there.
-4. Copy the current `.erased-accounts` file and pass it with `--erasure-ledger`, then run `maintenance`. Without it, accounts erased
-   since the backup return.
+4. Copy the current `.erased-accounts` file and pass it with `--erasure-ledger`, then run `maintenance`. Without it, everything deleted
+   and every consent withdrawn since the backup returns.
 5. Data entered after that backup is lost. Tell the people affected.
 
 Migrating down to `0014` and back worked with synthetic data, but a downgrade deletes the tables that later phases added.

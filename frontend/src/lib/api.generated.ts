@@ -11594,7 +11594,7 @@ export interface Answers {
     profile: {
       age_status?: string
       age_status_text?: null | string
-      display_name: null
+      display_name: null | string
       health: null | {
         age?: number
         age_recorded_on?: string
