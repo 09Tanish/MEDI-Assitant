@@ -14,7 +14,8 @@ detail and stay the reference.
 | review or merge it | [REVIEW_AND_MERGE_GUIDE.md](quality/REVIEW_AND_MERGE_GUIDE.md) |
 
 **After the baseline:** the [VITA remediation](quality/VITA_REMEDIATION.md) (#36) corrects the assistant and protects the development server. The
-[Phase 14 papers](quality/PHASE14_CLINICAL_VALIDATION_READINESS.md) (#37) prepare clinical validation; no study has begun. This page describes the
+[Phase 14 papers](quality/PHASE14_CLINICAL_VALIDATION_READINESS.md) (#37) and
+[Phase 15 papers](quality/PHASE15_CLINICAL_PILOT_READINESS.md) (#38) prepare validation and a pilot; no study has begun. This page describes the
 frozen baseline, whose commit does not move.
 
 ## 1. Objectives
