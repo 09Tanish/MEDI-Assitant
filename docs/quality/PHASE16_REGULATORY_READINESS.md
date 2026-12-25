@@ -46,7 +46,7 @@ Matrix, blockers and evidence map are written from [one register](../../governan
 
 1. **Deleting at once may break a coming rule.** From about 13 May 2027 rule 8(3) of the data protection rules asks for data and logs to be kept for one year, also after an account is deleted. PreventVital deletes at once and says so. A lawyer has to decide
    before notices or software change (RG-B07).
-2. **A restored backup brings single deletions back.** Deleted accounts and conversations stay deleted. Single deleted reports or readings and withdrawn consents would return. Found by reading the code, recorded as limitation 172, **not corrected**: this phase allows no change of the software.
+2. **A restored backup brings single deletions back.** Deleted accounts and conversations stay deleted. Single deleted reports or readings and withdrawn consents would return. Found by reading the code, recorded as limitation 172. Not corrected in Phase 16; corrected afterwards in [a package of its own](RESTORE_DELETIONS_CORRECTION.md).
 3. **Three reporting clocks run together** after a leak: 6 hours to CERT-In (already binding), without delay to each person, 72 hours in detail to the Board (from May 2027). The plan and draft messages exist; nobody is named.
 4. **The export is not a full answer to a request of access.** It lacks purposes, recipients and actions of staff, and withholds unreviewed results.
 5. **Advertising is part of the intended use.** One sentence can turn a function into a medical device.

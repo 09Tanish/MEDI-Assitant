@@ -23,6 +23,7 @@ from sqlalchemy.orm import Session
 from ..consent import service as consent
 from ..core.db import utcnow
 from ..core.errors import ApiError
+from ..privacy import ledger
 from ..privacy.erasure import on_account_erasure
 from . import calculations as calc
 from . import catalogue as cat
@@ -190,16 +191,28 @@ def _chain(s: Session, user_id: str, obs: HealthObservation) -> list[HealthObser
 
 def delete_observation(s: Session, user_id: str, obs_id: str) -> int:
     require_consent(s, user_id, TRACKING)
-    obs = _get_obs(s, user_id, obs_id)
-    chain = _chain(s, user_id, obs)
+    return _delete_chain(s, user_id, _get_obs(s, user_id, obs_id))
+
+
+def _delete_chain(s: Session, user_id: str, obs: HealthObservation) -> int:
+    kind, chain = obs.kind, _chain(s, user_id, obs)
     ids = [o.id for o in chain]
     _delete_calculations_using(s, user_id, ids)
     s.execute(delete(HealthProvenanceEvent).where(HealthProvenanceEvent.observation_id.in_(ids)))
     for o in reversed(chain):  # newest first, so no row is left pointing at a deleted one
         s.delete(o)
         s.flush()
-    _after_change(s, user_id, {obs.kind})
+    ledger.record_after_commit(s, "reading", ids)
+    _after_change(s, user_id, {kind})
     return len(ids)
+
+
+@ledger.after_restore("reading")
+def _delete_again(s: Session, numbers: list[str]) -> int:
+    n = 0
+    while found := ledger.present(s, HealthObservation.id, numbers):
+        n += _delete_chain(s, found[0].user_id, found[0])
+    return n
 
 
 def provenance(s: Session, user_id: str, obs_id: str) -> dict:
@@ -487,6 +500,13 @@ def list_family(s: Session, user_id: str) -> list[HealthFamilyHistory]:
 def delete_owned(s: Session, model, user_id: str, obj_id: str, purpose: str) -> None:
     require_consent(s, user_id, purpose)
     s.delete(_get(s, model, user_id, obj_id))
+    ledger.record_after_commit(s, OWNED[model], [obj_id])
+
+
+OWNED = {HealthLifestyleRecord: "lifestyle", HealthGoal: "goal", HealthHistoryEntry: "history",
+         HealthFamilyHistory: "family"}
+for _model, _kind in OWNED.items():
+    ledger.simple(_kind, _model)
 
 
 # ----------------------------------------------------------------------------------------------------- goals

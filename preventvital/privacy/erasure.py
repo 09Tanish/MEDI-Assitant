@@ -22,7 +22,7 @@ from sqlalchemy.orm import Session
 
 from ..consent import service as consent
 from ..core.db import utcnow
-from ..core.models import (AuthSession, DataDeletionRequest, PasswordResetToken, StaffRecoveryCode, StaffSecondFactor, User,
+from ..core.models import (AuthSession, ConsentRecord, DataDeletionRequest, PasswordResetToken, StaffRecoveryCode, StaffSecondFactor, User,
                            UserProfile, UserRole)
 from . import ledger
 
@@ -45,6 +45,39 @@ def erase_health_profile(s: Session, user_id: str) -> dict:
         return {"health_profile": 0}
     profile.health_data = None
     return {"health_profile": 1}
+
+
+@consent.after_withdrawal
+def _remember_withdrawal(s: Session, user_id: str, purposes: list[str]) -> None:
+    """Every earlier version as well: in a backup the version that was replaced since then is still the granted one."""
+    ledger.record_after_commit(s, "consent", s.scalars(select(ConsentRecord.id).where(
+        ConsentRecord.user_id == user_id, ConsentRecord.purpose.in_(purposes))).all())
+
+
+@ledger.after_restore("consent")
+def _withdraw_again(s: Session, numbers: list[str]) -> int:
+    """After a backup was restored: what was withdrawn since then is withdrawn again, with the data it covered."""
+    n = 0
+    for rec in ledger.present(s, ConsentRecord.id, numbers):
+        if rec.status == "granted":
+            n += len(consent.withdraw(s, rec.user_id, rec.purpose, "withdrawn_before_restore")["withdrawn_purposes"])
+    return n
+
+
+def delete_profile(s: Session, user_id: str) -> None:
+    profile = s.get(UserProfile, user_id)
+    if profile is not None:
+        s.delete(profile)
+        ledger.record_after_commit(s, "profile", [ledger.at_this_moment(user_id, utcnow())])
+
+
+@ledger.after_restore("profile")
+def _delete_profile_again(s: Session, numbers: list[str]) -> int:
+    when = ledger.last_deleted("profile")
+    back = [p for p in ledger.present(s, UserProfile.user_id, numbers) if p.created_at <= when[p.user_id]]
+    for p in back:          # a profile made after the deletion is newer and stays
+        s.delete(p)
+    return len(back)
 
 
 @on_account_erasure

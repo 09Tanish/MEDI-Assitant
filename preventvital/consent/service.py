@@ -21,6 +21,7 @@ from .purposes import PURPOSES, dependents_of
 
 WithdrawHandler = Callable[[Session, str], dict]
 _handlers: dict[str, list[WithdrawHandler]] = defaultdict(list)
+_notes: list[Callable[[Session, str, list[str]], None]] = []        # told after each withdrawal: (s, user, purposes)
 
 
 def on_withdraw(purpose: str):
@@ -29,6 +30,11 @@ def on_withdraw(purpose: str):
             _handlers[purpose].append(fn)
         return fn
     return register
+
+
+def after_withdrawal(fn: Callable[[Session, str, list[str]], None]):
+    _notes.append(fn)
+    return fn
 
 
 def active_records(s: Session, user_id: str) -> dict[str, ConsentRecord]:
@@ -84,6 +90,8 @@ def withdraw(s: Session, user_id: str, purpose_key: str, reason: str = "user_wit
         withdrawn.append(key)
         for handler in _handlers.get(key, []):
             erased.update(handler(s, user_id) or {})
+    for note in _notes:
+        note(s, user_id, withdrawn)
     return {"withdrawn_purposes": withdrawn, "erased": erased}
 
 

@@ -42,10 +42,10 @@ Only invented data exists today. "Act" and "rules" are the DPDP Act 2023 and the
 | Withdraw one consent | Its data and what depends on it gone at once |
 | Delete the account | Password and typed confirmation; at once (a delay can be set). Remains: a number without a person, consent records, list of actions |
 | Withdraw from the pilot | Participation ends at once, in every state of the service. **The records of the account stay** until the person deletes them; the consent text must say so |
-| Backup restored later | Accounts and conversations are deleted again from a separate list. **Single reports, readings and withdrawn consents are not on that list and would come back** |
+| Backup restored later | Everything a person deleted or withdrew is deleted or withdrawn again from a separate list, when `maintenance` runs |
 
-**Finding P-1 (new, read in the code `preventvital/privacy/ledger.py`):** the last line. It is an example of the known hazard "erased health data returns after a restore" and was not written down so clearly before. Until it is corrected, a restore needs
-a check by hand of everything deleted since the backup. Recorded as known limitation 172; no code was changed in this phase.
+**Finding P-1 (new, read in the code `preventvital/privacy/ledger.py`):** the last line. It is an example of the known hazard "erased health data returns after a restore" and was not written down so clearly before. **Corrected on 2026-12-25 in a package of its own**, after
+the owner's decision: the list now covers every kind of deletion and withdrawal. What remains is in known limitation 172. The hazard stays open.
 
 ## 3. The one-year question
 
@@ -116,7 +116,7 @@ Likelihood and effect stay empty for the privacy professional, as in the [earlie
 
 | | Risk | Control today | Open |
 |---|---|---|---|
-| P13 | Deleted data comes back after a restore | List for accounts and conversations | Finding P-1 |
+| P13 | Deleted data comes back after a restore | List of every deletion and withdrawal, applied again by `maintenance` | Remainder of limitation 172 |
 | P14 | Deletion at once breaks the one-year rule, or keeping breaks the promise | None | Legal decision |
 | P15 | A child uses the open chat or registers | Personal output excludes minors by stated use only | Age check, legal opinion |
 | P16 | Family history is data of people who were not asked | Notice asks for no names | Basis |

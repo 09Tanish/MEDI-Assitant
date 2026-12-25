@@ -30,6 +30,7 @@ from ..assurance.access import on_access
 from ..core.authz import current_user
 from ..core.db import utcnow
 from ..core.errors import ApiError
+from ..privacy import ledger
 from ..privacy.erasure import on_account_erasure
 from .models import PilotInvitation, PilotParticipant
 
@@ -160,7 +161,17 @@ def end(s: Session, row: PilotParticipant | None, status: str, by: str) -> Pilot
         raise ApiError(404, "not_found", "There is no participation to end.")
     if row.status == "enrolled":
         row.status, row.ended_at, row.ended_by = status, utcnow(), by
+        if status == "withdrawn" and row.user_id:
+            ledger.record_after_commit(s, "pilot", [row.user_id])       # one participation per account, for ever
     return row
+
+
+@ledger.after_restore("pilot")
+def _end_again(s: Session, numbers: list[str]) -> int:
+    back = [r for r in ledger.present(s, PilotParticipant.user_id, numbers) if r.status == "enrolled"]
+    for row in back:
+        end(s, row, "withdrawn", "participant")
+    return len(back)
 
 
 @on_access

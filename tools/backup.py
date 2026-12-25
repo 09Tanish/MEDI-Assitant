@@ -56,7 +56,7 @@ FRAME = 8 * 1024 * 1024
 STORAGE_KEY_LEN = 32
 ERASURE_LEDGER = ".erased-accounts"      # preventvital/privacy/ledger.LEDGER_NAME (Phase 24)
 KEY_FILE = ".preventvital-keys"
-LEDGER_LINE = r"^(?:(?:chat|vita):)?[0-9a-f]{32}$"
+LEDGER_LINE = r"^(?:[a-z]+:)?[0-9a-f]{32}(?:@\d{1,18})?$"      # every kind, also one that is newer than this tool
 # What an anonymous visitor said and did not choose to save ends within hours. A backup would keep it for years.
 NOT_IN_A_BACKUP = ("chat_session_conversations", "chat_sessions")
 

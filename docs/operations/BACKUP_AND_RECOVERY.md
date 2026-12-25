@@ -128,19 +128,23 @@ still use the old one; with both keys configured, everything stays readable.
 **Not tested:** restoring a production-sized database, restoring across PostgreSQL major versions, the hosting
 provider's own snapshots or point-in-time recovery, and the time a full recovery takes on real infrastructure.
 
-### Erased accounts after a restore (Phase 24)
+### Deletions after a restore (Phase 24, extended for limitation 172)
 
-A backup still holds accounts that were erased after it was made. Their pseudonymous ids are kept in
-`<report storage>/.erased-accounts`, outside the database, and every backup contains that file.
+A backup still holds what people deleted or withdrew after it was made. The numbers of these records are kept in
+`PREVENTVITAL_SAFEKEEPING_DIR/.erased-accounts` (without that setting: beside the report files), outside the database: accounts, conversations, reports,
+readings, lifestyle entries, goals, own and family history, care notes, program enrolments, the profile, withdrawn consents and leaving a pilot. Never names or values.
 
 1. Give the newest ledger to the restore: `python tools/backup.py restore BUNDLE --database-url URL --storage-dir DIR
    --erasure-ledger /path/to/.erased-accounts`.
-2. **Before letting people in**, run `flask --app app preventvital maintenance`. It erases those accounts, and since audit package 6 also deleted conversations, again.
+2. **Before letting people in**, run `flask --app app preventvital maintenance`. It deletes all of this again and withdraws the consents again, with the data they covered. The counts
+   `erased_again_after_restore`, `conversations_deleted_again_after_restore`, `consents_withdrawn_again_after_restore` and `items_deleted_again_after_restore` say how much came back. `failed` must be empty.
 3. Copy the ledger to separate storage every day. If the disk is lost, the bundle holds only the erasures up to the backup.
 
-**Not covered:** single deleted reports and readings and withdrawn consents. After a restore they are back and have to be deleted by hand (known limitation 172).
+**Not covered** (known limitation 172): deletions made before this list existed for their kind; deletions after the last copy of the list, if the list is lost; corrections, which go back to the state of the backup; decisions of staff (roles, blocked accounts,
+exclusion from a pilot) and changed passwords. Check the last two by hand. Between the restore and `maintenance` the data is there.
 
-Test: `tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup`. Audit seals are
+Tests: `tests/integration/test_deletions_after_restore.py` (SQLite and PostgreSQL) and
+`tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup`. Audit seals are
 part of the database: after a restore, compare the newest seal with the copy in the platform log.
 
 ## 6. Disaster scenarios

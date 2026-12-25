@@ -37,6 +37,7 @@ from ..core import audit, release
 from ..core.db import get_db, utcnow
 from ..core.errors import ApiError
 from ..core.filestore import DatabaseFileStore, EncryptedFileStore, StorageUnavailable, open_store
+from ..privacy import ledger
 from ..privacy.erasure import on_account_erasure
 from .catalogue import get_catalogue
 from .files import UploadRejected, inspect_upload
@@ -824,8 +825,17 @@ def delete_report(s: Session, report: LabReport) -> None:
     report.storage_key = report.content_hmac = None
     report.warnings = report.stats = None
     report.status, report.deleted_at = "deleted", utcnow()
+    ledger.record_after_commit(s, "report", [report.id])
     _delete_files_after_commit(s, keys, file_store())
     _audit(s, "lab.report.delete", actor_user_id=report.user_id, target_type="lab_report", target_id=report.id)
+
+
+@ledger.after_restore("report")
+def _delete_again(s: Session, numbers: list[str]) -> int:
+    back = [r for r in ledger.present(s, LabReport.id, numbers) if r.status != "deleted"]
+    for report in back:
+        delete_report(s, report)
+    return len(back)
 
 
 def _erase_all(s: Session, user_id: str) -> dict:
