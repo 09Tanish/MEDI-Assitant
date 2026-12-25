@@ -138,6 +138,8 @@ A backup still holds accounts that were erased after it was made. Their pseudony
 2. **Before letting people in**, run `flask --app app preventvital maintenance`. It erases those accounts, and since audit package 6 also deleted conversations, again.
 3. Copy the ledger to separate storage every day. If the disk is lost, the bundle holds only the erasures up to the backup.
 
+**Not covered:** single deleted reports and readings and withdrawn consents. After a restore they are back and have to be deleted by hand (known limitation 172).
+
 Test: `tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup`. Audit seals are
 part of the database: after a restore, compare the newest seal with the copy in the platform log.
 

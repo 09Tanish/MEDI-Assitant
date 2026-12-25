@@ -7,6 +7,8 @@ Status key: **[VERIFIED]** implemented and tested · **[PROPOSED]** · **[PENDIN
 > assessment organises the facts a data-protection professional needs **[LEGAL: review required]**. The data
 > inventory and consent model are in `docs/security/DATA_PRIVACY.md`; this document assesses risk across them.
 
+> **Continued on 2026-12-25** in the [Phase 16 privacy papers](../regulatory/phase16/PRIVACY_AND_DATA_PROTECTION.md): keeping, breach plan, processors, transfer, risks P13 to P19.
+
 ## 1. Processing overview [VERIFIED]
 
 | Processing | Personal data | Basis (proposed) | Where |

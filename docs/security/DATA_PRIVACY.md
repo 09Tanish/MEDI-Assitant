@@ -2,6 +2,8 @@
 
 **Status:** designed with India's Digital Personal Data Protection Act 2023 (DPDP) in mind, but **not legally reviewed**. Items marked **[LEGAL]** need a qualified lawyer's decision before production. This document does not claim DPDP compliance.
 
+Review of export and withdrawal, breach plan and the one-year question: [Phase 16](../regulatory/phase16/PRIVACY_AND_DATA_PROTECTION.md).
+
 ## 1. Two modes of use
 
 | | Anonymous chat (existing MediBot) | Account (new, opt-in) |

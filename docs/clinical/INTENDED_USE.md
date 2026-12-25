@@ -35,11 +35,11 @@ It does **not** diagnose, treat, prescribe, triage, or replace a clinician.
 
 | Capability | Claim category | Enforcement | Status in production |
 |---|---|---|---|
-| MediBot general chat | education | release checklist | live (pre-existing) |
-| Knowledge answers with citations | education | release checklist | live, approved sources only |
+| MediBot general chat | education | runtime release gate | **refused** until all gates pass; emergency help stays |
+| Knowledge answers with citations | education | runtime release gate | **refused**; no source approved |
 | Emergency signposting | emergency recognition | always-on safety net | live; cannot be switched off |
-| Lab report extraction | PHI organisation | release checklist | live; user confirms every value |
-| Vitals and lifestyle tracking | PHI organisation | release checklist | live; no interpretation |
+| Lab report extraction | PHI organisation | runtime release gate | **refused** |
+| Vitals and lifestyle tracking | PHI organisation | runtime release gate | **refused** |
 | Lab interpretation rules | CDS | runtime release gate | **refused** until all gates pass |
 | Vital Score | wellness | runtime release gate | **refused** |
 | Health risk rules | risk prediction | runtime release gate | **refused** |
@@ -47,11 +47,13 @@ It does **not** diagnose, treat, prescribe, triage, or replace a clinician.
 | WHO CVD risk estimate | risk prediction | not implemented | refused |
 | Cardiovascular model estimate (Phase 23) | risk prediction | clinician approval and runtime release gate | **refused** |
 | Cardiac arrest prediction | — | prohibited | always refused |
-| VITA personalisation | — | not implemented | refused (not started) |
+| VITA personalisation, saved conversations, model-assisted answers | education, PHI organisation | runtime release gate | **refused** |
 | Diagnostic output | diagnostic | prohibited | always refused |
 | Medication advice | CDS | prohibited | always refused |
 
 Every capability's live state, missing gates and reasons are reported by `GET /api/v1/assurance/release-status`.
+
+Table brought up to date on 2026-12-25 (capabilities 1.1.0). Classification of each function: [Phase 16](../regulatory/phase16/INTENDED_USE_AND_CLASSIFICATION.md).
 
 ## 4. Not intended for [PROPOSED]
 

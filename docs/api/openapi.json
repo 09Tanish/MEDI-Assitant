@@ -18448,58 +18448,21 @@
               },
               "real": {
                "type": "object",
-               "properties": {
-                "missing_evidence": {
-                 "type": "object",
-                 "properties": {
-                  "candidate": {
-                   "type": "integer"
-                  },
-                  "confirmed": {
-                   "type": "integer"
-                  }
+               "additionalProperties": {
+                "type": "object",
+                "properties": {
+                 "candidate": {
+                  "type": "integer"
                  },
-                 "required": [
-                  "candidate",
-                  "confirmed"
-                 ]
+                 "confirmed": {
+                  "type": "integer"
+                 }
                 },
-                "pending_review": {
-                 "type": "object",
-                 "properties": {
-                  "candidate": {
-                   "type": "integer"
-                  },
-                  "confirmed": {
-                   "type": "integer"
-                  }
-                 },
-                 "required": [
-                  "candidate",
-                  "confirmed"
-                 ]
-                },
-                "technical_failure": {
-                 "type": "object",
-                 "properties": {
-                  "candidate": {
-                   "type": "integer"
-                  },
-                  "confirmed": {
-                   "type": "integer"
-                  }
-                 },
-                 "required": [
-                  "candidate",
-                  "confirmed"
-                 ]
-                }
-               },
-               "required": [
-                "missing_evidence",
-                "pending_review",
-                "technical_failure"
-               ]
+                "required": [
+                 "candidate",
+                 "confirmed"
+                ]
+               }
               },
               "since": {
                "type": "string"

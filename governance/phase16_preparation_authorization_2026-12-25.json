@@ -1,0 +1,39 @@
+{
+ "_about": "Repository owner's conditional acceptance of the governance correction and authorization to prepare Phase 16. A record of an owner decision, not a clinical, legal or regulatory approval, not permission for a study and not authorization to merge or deploy.",
+ "date": "2026-12-25",
+ "decided_by": "repository owner",
+ "decision": "conditional_engineering_acceptance",
+ "owner_words": "I conditionally accept the clinical governance correction package in PR #39, commit 5e90d27, for engineering progression.",
+ "accepted": {
+  "pr": 39,
+  "branch": "feature/preventvital-governance-enforcement",
+  "head": "5e90d27d7e5a1d89c5d2894d0edd4e83151354cb",
+  "checks_passed": 32,
+  "checks_total": 32
+ },
+ "authorized": "Phase 16 regulatory readiness preparation: RG-01 to RG-10",
+ "branch": "feature/preventvital-phase16-readiness",
+ "release_blockers": {
+  "RB-1": "open",
+  "RB-2": "corrected in code, subject to independent verification and clinical approval",
+  "RB-3": "corrected in code, subject to independent verification and clinical approval"
+ },
+ "preserved": {
+  "weaknesses": 28,
+  "open_hazards": 83,
+  "candidate_hazards": 7,
+  "clinical_approvals": 0,
+  "frozen_prototype": "b7dc8fb54c57049c6935254d36535acd1ec99edf"
+ },
+ "backlog": "The owner supplied the authoritative names of UX-01 to UX-12; they replace the reconstruction in docs/product/PREVENTVITAL_2_UI_UX_RESEARCH.md",
+ "not_authorized": [
+  "Merging or changing main",
+  "Deployment",
+  "Activation or approval of any medical capability",
+  "Claims of approval, certification or compliance",
+  "Recruiting patients",
+  "Installing components or beginning the redesign",
+  "Phase 17"
+ ],
+ "next": "Stop after the Phase 16 readiness report"
+}

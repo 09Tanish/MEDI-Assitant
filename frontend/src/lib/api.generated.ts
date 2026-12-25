@@ -3826,20 +3826,10 @@ export interface Answers {
       }>
       live: {
         note: string
-        real: {
-          missing_evidence: {
-            candidate: number
-            confirmed: number
-          }
-          pending_review: {
-            candidate: number
-            confirmed: number
-          }
-          technical_failure: {
-            candidate: number
-            confirmed: number
-          }
-        }
+        real: Record<string, {
+          candidate: number
+          confirmed: number
+        }>
         since: string
         synthetic: Record<string, never>
       }

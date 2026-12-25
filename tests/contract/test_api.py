@@ -44,6 +44,19 @@ def test_a_table_of_counts_may_have_another_name():
     assert contract.problems({"no_source": {"open": 1, "done": 0}, "x": {"open": 2}}, groups) == ["$.x is not described"]
 
 
+def test_live_counters_need_no_name_but_every_entry_is_compared():
+    """Which counters exist depends on the tests that ran before in the same process (CI, 2026-12-25)."""
+    key, places = next(iter(contract.TABLES.items()))
+    method, path, status = key.split()
+    sch = json.loads(contract.SPEC.read_text())["paths"][path][method.lower()]["responses"][status]["content"]["application/json"]["schema"]
+    for name in places[0]:
+        sch = sch["properties"][name]
+    assert contract.problems({}, sch) == []
+    assert contract.problems({"missing_evidence": {"candidate": 1, "confirmed": 0}}, sch) == []
+    assert contract.problems({"missing_evidence": {"candidate": 1}}, sch) == ["$.*.confirmed is missing"]
+    assert contract.problems({"missing_evidence": {"candidate": "1", "confirmed": 0}}, sch)
+
+
 def test_a_wrong_method_is_refused_as_json(app):  # noqa: F811
     c = app.test_client()
     for path in ("/api/health", "/api/chat", "/api/v1/auth/login", "/api/v1/labs/reports"):

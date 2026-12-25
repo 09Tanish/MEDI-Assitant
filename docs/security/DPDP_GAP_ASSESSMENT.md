@@ -3,6 +3,9 @@
 **Written by the developer on 2026-12-23. This is not legal advice and PreventVital does not claim compliance.** Every line needs a
 data-protection lawyer **[LEGAL]**. It continues `PRIVACY_IMPACT_ASSESSMENT.md`.
 
+> **2026-12-25: the act and the rules have now been read in the original.** Result, breach times, one-year question and a correction (90 days is the limit for answering complaints):
+> [Phase 16 privacy papers](../regulatory/phase16/PRIVACY_AND_DATA_PROTECTION.md).
+
 ## Dates
 
 The government notified the Digital Personal Data Protection Rules, 2025 on 14 November 2025 (some law firms give the gazette
