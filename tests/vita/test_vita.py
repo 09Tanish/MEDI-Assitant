@@ -52,6 +52,13 @@ def test_status_reports_consents_without_preselection(api):
     ("What should I add to my profile?", "profile_gaps"),
     ("What is my risk score?", "unavailable_assessment"),
     ("Am I at risk of heart disease if my LDL is 160?", "personal_explanation"),
+    # VITA remediation: "me" in "tell me" is not a request for the person's own records
+    ("Tell me about high blood pressure", "general_education"),
+    ("hi, can you explain to me what cholesterol is?", "general_education"),
+    ("Help me understand diabetes", "general_education"),
+    ("Tell me about my blood pressure", "personal_explanation"),
+    ("Tell me my latest LDL", "personal_explanation"),
+    ("Show me my blood pressure history", "health_history"),
 ])
 def test_router_modes(q, mode):
     assert router.route(q).mode == mode

@@ -957,6 +957,12 @@
         }
        }
       }
+     },
+     "403": {
+      "description": "Refused",
+      "content": {
+       "text/plain": {}
+      }
      }
     }
    }
@@ -24182,11 +24188,7 @@
                 "weeks": {
                  "type": "integer"
                 }
-               },
-               "required": [
-                "source",
-                "weeks"
-               ]
+               }
               },
               "educational_goals": {
                "type": "array",
@@ -24429,17 +24431,7 @@
                   "vital_score": {
                    "type": "null"
                   }
-                 },
-                 "required": [
-                  "all",
-                  "any",
-                  "between",
-                  "compare",
-                  "interpretation",
-                  "repeated",
-                  "risk_flag",
-                  "vital_score"
-                 ]
+                 }
                 },
                 "missing_data": {
                  "type": "object",
@@ -60470,6 +60462,9 @@
                   "abstention": {
                    "type": "null"
                   },
+                  "body": {
+                   "type": "null"
+                  },
                   "changes": {
                    "type": "array",
                    "items": {}
@@ -60540,6 +60535,10 @@
                   "notice": {
                    "type": "null"
                   },
+                  "parts": {
+                   "type": "array",
+                   "items": {}
+                  },
                   "pending_confirmation": {
                    "type": "integer"
                   },
@@ -60551,6 +60550,10 @@
                   },
                   "question": {
                    "type": "string"
+                  },
+                  "read_as": {
+                   "type": "array",
+                   "items": {}
                   },
                   "response": {
                    "type": "null"
@@ -60578,6 +60581,9 @@
                   },
                   "status": {
                    "type": "string"
+                  },
+                  "subject": {
+                   "type": "null"
                   },
                   "text": {
                    "type": "string"
@@ -60644,6 +60650,28 @@
                   "page": {
                    "type": "null"
                   },
+                  "passages": {
+                   "type": "array",
+                   "items": {
+                    "type": "object",
+                    "properties": {
+                     "excerpt": {
+                      "type": "string"
+                     },
+                     "page": {
+                      "type": "null"
+                     },
+                     "section": {
+                      "type": "string"
+                     }
+                    },
+                    "required": [
+                     "excerpt",
+                     "page",
+                     "section"
+                    ]
+                   }
+                  },
                   "population": {
                    "type": "array",
                    "items": {}
@@ -60680,6 +60708,7 @@
                   "n",
                   "organization",
                   "page",
+                  "passages",
                   "population",
                   "publication_date",
                   "review_status",
@@ -61250,6 +61279,9 @@
              "assessment": {
               "type": "string"
              },
+             "body": {
+              "type": "null"
+             },
              "changes": {
               "type": "array",
               "items": {
@@ -61291,6 +61323,12 @@
              "consents_missing": {
               "type": "array",
               "items": {}
+             },
+             "emergency": {
+              "type": [
+               "null",
+               "string"
+              ]
              },
              "evidence_notes": {
               "type": "array",
@@ -61383,6 +61421,46 @@
              "notice": {
               "type": "null"
              },
+             "parts": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "string"
+                },
+                "sentences": {
+                 "type": "array",
+                 "items": {
+                  "type": "object",
+                  "properties": {
+                   "citations": {
+                    "type": "array",
+                    "items": {
+                     "type": "integer"
+                    }
+                   },
+                   "text": {
+                    "type": "string"
+                   }
+                  },
+                  "required": [
+                   "citations",
+                   "text"
+                  ]
+                 }
+                },
+                "title": {
+                 "type": "string"
+                }
+               },
+               "required": [
+                "id",
+                "sentences",
+                "title"
+               ]
+              }
+             },
              "pending_confirmation": {
               "type": "integer"
              },
@@ -61394,6 +61472,24 @@
              },
              "question": {
               "type": "string"
+             },
+             "read_as": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "read": {
+                 "type": "string"
+                },
+                "typed": {
+                 "type": "string"
+                }
+               },
+               "required": [
+                "read",
+                "typed"
+               ]
+              }
              },
              "recorded_count": {
               "type": "integer"
@@ -61424,6 +61520,30 @@
              },
              "status": {
               "type": "string"
+             },
+             "subject": {
+              "type": [
+               "null",
+               "string"
+              ]
+             },
+             "suggestions": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "personal": {
+                 "type": "boolean"
+                },
+                "text": {
+                 "type": "string"
+                }
+               },
+               "required": [
+                "personal",
+                "text"
+               ]
+              }
              },
              "text": {
               "type": "string"
@@ -61492,6 +61612,28 @@
              "page": {
               "type": "null"
              },
+             "passages": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "excerpt": {
+                 "type": "string"
+                },
+                "page": {
+                 "type": "null"
+                },
+                "section": {
+                 "type": "string"
+                }
+               },
+               "required": [
+                "excerpt",
+                "page",
+                "section"
+               ]
+              }
+             },
              "population": {
               "type": "array",
               "items": {}
@@ -61528,6 +61670,7 @@
              "n",
              "organization",
              "page",
+             "passages",
              "population",
              "publication_date",
              "review_status",
@@ -62172,6 +62315,12 @@
      },
      "401": {
       "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "description": "Refused",
+      "content": {
+       "text/plain": {}
+      }
      }
     }
    }

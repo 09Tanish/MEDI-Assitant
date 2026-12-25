@@ -1,0 +1,33 @@
+{
+ "_about": "Repository owner's authorization of the VITA remediation and development-server hardening. A record of an owner decision, not a clinical approval, not release acceptance and not authorization to merge or deploy.",
+ "date": "2026-12-25",
+ "decided_by": "repository owner",
+ "accepted": "The integration readiness report (R01), conditionally on successful CI of its records branch",
+ "condition_result": "b34f6f0: all checks green after one job (windows-demo) was repeated; its first run ended with a network error of the test machine, no file was changed",
+ "approved_strategy": "Human review in 12 batches, then a single controlled merge commit into main. Not to be executed now",
+ "owner_words": "Implement only the authorized VITA corrections and development security hardening during this package.",
+ "scope": [
+  "Greetings answered with medical clarification",
+  "Duplicated answers",
+  "Answers about another condition",
+  "Unrelated citations",
+  "Health context too long",
+  "No interactive visual explanation",
+  "Visual summaries with clickable details",
+  "Development server open to a network (IR-06)"
+ ],
+ "not_received": "The four earlier VITA correction prompts named in the authorization were not available to the developer. The work follows the defects listed in the authorization itself",
+ "base": {
+  "branch": "feature/preventvital-final-corrections",
+  "head": "b7dc8fb54c57049c6935254d36535acd1ec99edf"
+ },
+ "branch": "feature/preventvital-vita-remediation",
+ "not_authorized": [
+  "Merging or changing main",
+  "Deployment",
+  "Publishing a release or pushing a tag",
+  "Any other entry of the deferred product backlog",
+  "Approval of any medical source or activation of any clinical capability"
+ ],
+ "next": "Stop after the package passes CI"
+}

@@ -516,6 +516,10 @@ def _account_security_problems(cfg: dict) -> list[str]:
 
 def validate_config(cfg: dict) -> None:
     if cfg["ENV_NAME"] != "production":
+        from . import local_only
+        if unsafe := local_only.serving_problems(cfg["ENV_NAME"], local_only.addresses_asked_for(), local_only.debug_asked_for(),
+                                                 bool(cfg.get("DEMO"))):
+            raise ConfigError("Unsafe development configuration: " + "; ".join(unsafe))
         return
     problems = _account_security_problems(cfg)
     if cfg["DATABASE_URL"].startswith("sqlite") and not cfg["ALLOW_SQLITE"]:

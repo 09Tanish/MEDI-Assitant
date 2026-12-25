@@ -53,6 +53,8 @@ FACETS: dict[str, tuple[re.Pattern, re.Pattern, re.Pattern]] = {k: tuple(re.comp
                    r"\b(prevent\w*|avoid\w*|lower\w*|reduc\w*|protect\w*|quit\w*|healthy)\b"),
     "action": (r"\b(first aid|things? to do|what (should|can|do) (i|you|we) do|what to do)\b", r"\b(first aid|what (should|can|do) (i|you) do|emergency|treat\w*)\b",
                r"\b(call|get|go to|help|treat\w*|hospital)\b"),
+    "complications": (r"\bcomplications?\b", r"\b(complications?|other health problems|problems can .* cause)\b",
+                      r"\b(complications?|leads? to|can (cause|damage|increase|raise|result)|may cause)\b"),
     "tests": (r"\b(diagnos\w+|tested|detect\w*|screening)\b", r"\b(diagnos\w+|tests?|tested|screening)\b", r"\b(diagnos\w+|tests?|exam\w*|scan|check)\b"),
     "types": (r"\b(types|what type|kinds?|categories|components|forms|stages)\b", r"\b(types|kinds|forms|stages)\b",
               r"\b(types|kinds|categories|forms|stages)\b"),
@@ -187,6 +189,32 @@ LOOKALIKE = tuple(frozenset(words(x)) for x in (
     "viral hepatitis", "psoriatic arthritis", "rheumatoid arthritis", "septic arthritis", "septic shock", "anaphylactic shock"))
 
 
+def subjects(question: str, library: Library) -> list[Asked]:
+    """The conditions and tests of the library that the question names; the longest name where one holds another."""
+    w = words(question)
+    spans = [(i, i + k) for k in range(5, 0, -1) for i in range(len(w) - k + 1)
+             if frozenset(w[i:i + k]) in library.known and (k > 1 or w[i] not in _FACET_WORDS | _NOISE)]
+    kept: list[tuple[int, int]] = []
+    for a, b in spans:
+        if not any(x <= a and b <= y for x, y in kept):
+            kept.append((a, b))
+    if any(b - a > 1 for a, b in kept):
+        kept = [(a, b) for a, b in kept if b - a > 1 or len(w[a]) > 6]
+    return [Asked(variants(w[a:b]), " ".join(w[a:b]), [], None, False) for a, b in kept]
+
+
+def opens_with(sentence: str, asked: Asked) -> bool:
+    """"Gum disease, also called ..., is the most common mouth problem ...": the subject starts the sentence."""
+    w = words(_outside(sentence))
+    w = w[1:] if w[:1] in (["the"], ["a"], ["an"]) else w
+    return any(frozenset(w[:len(n)]) == n for n in asked.names)
+
+
+def about(sentence: str, title: str, asked: Asked) -> bool:
+    """The sentence names the subject, or stands on a page that is named after it."""
+    return mentions(sentence, asked) or bool(title_name(title).names & asked.names)
+
+
 def lookalikes(question: str) -> list[Asked]:
     w = words(question)
     found = {n for n in LOOKALIKE for i in range(len(w) - len(n) + 1) if frozenset(w[i:i + len(n)]) == n}
@@ -261,7 +289,8 @@ _AFTER_LIST = re.compile(r"(if|talk|call|tell|these|this|to|ask|see|when|other|o
 _LEANS_BACK = re.compile(r"(they|this|these|it|however|also|another|others?|but|instead|such)\b", re.I)
 _SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(“])")
 _FURNITURE = re.compile(r"\b(learn (more )?about|click|this (page|section|summary|fact sheet)|for more information|see (the|our)|"
-                        r"visit|questions about|home page|transcript|video|clinical trials?|read more|figure|table \d|et al|enlarge)\b|\[ ?\]|\[ , ?\]", re.I)
+                        r"visit|questions about|additional information|home page|transcript|video|clinical trials?|read more|figure|table \d|et al|enlarge)\b|\[ ?\]|\[ , ?\]", re.I)
+_SEVERAL = re.compile(r"\b(two|three|four|five|six|several|options|steps|types)\b", re.I)
 MAX_ITEMS = 10
 MAX_WORDS = 95
 
@@ -415,6 +444,21 @@ def defines(sentence: str, asked: Asked) -> bool:
     return False
 
 
+_CALLED = re.compile(r"\b(?:is|are) (?:also |sometimes |often |commonly )*(?:called|known as) (?:an? |the )?(?P<x>[^.,;:()]{3,60})", re.I)
+_SHORT_NAME = re.compile(r"^[^.,;:()]{3,80}\((?P<x>[^()]{2,40})\)")
+
+
+def gives_name(sentence: str, asked: Asked) -> bool:
+    """The name comes last or in brackets: "Nerve damage from diabetes is called diabetic neuropathy", "Polycystic ovary syndrome (PCOS) is ..."."""
+    called = any(frozenset(words(m["x"])) in asked.names for m in _CALLED.finditer(sentence))
+    short = _SHORT_NAME.match(sentence)
+    return called or bool(short and frozenset(words(short["x"])) in asked.names and _IS.search(sentence, short.end()))
+
+
+def leans_back(sentence: str) -> bool:
+    return bool(_LEANS_BACK.match(sentence))
+
+
 def _part_of_name(sentence: str, asked: Asked) -> bool:
     """ "Fat is a type of nutrient" opens the page "Dietary Fats"."""
     m = _IS.search(sentence)
@@ -431,7 +475,17 @@ def answers(sentence: str, title: str, asked: Asked) -> bool:
     return any(_says(f, sentence) for f in asked.facets) and (mentions(sentence, asked) or bool(title_name(title).names & asked.names))
 
 
-_LISTED = {"symptoms", "causes", "treatment", "prevention", "types", "risk", "action"}
+def on_the_point(units: list[str], facet: str) -> list[str]:
+    """The sentences of a passage that say what was asked; one that leans on the sentence before it stays with it."""
+    out: list[str] = []
+    before = False
+    for i, u in enumerate(units):
+        before = i == 0 or _says(facet, u) or (before and bool(_LEANS_BACK.match(u)))
+        out += [u] if before else []
+    return out
+
+
+_LISTED = {"complications", "symptoms", "causes", "treatment", "prevention", "types", "risk", "action"}
 
 
 def pick(library: Library, asked: Asked, eligible, allowed) -> list[Picked]:
@@ -513,6 +567,8 @@ def _fit(r, name: Name, facet: str, named: bool, library: Library) -> int:
         return 2 if first and not _asks_other(name.facet_text, facet, name.is_test) else 0
     if name.is_test and facet != "tests":
         return 0
+    if facet == "tests" and re.search(r"\b(harms?|benefits?|risks?)\b", section, re.I):
+        return 0                                  # what screening may harm is not how the condition is found
     if FACETS[facet][1].search(section):
         return 3
     if _asks_other(section, facet):
@@ -528,8 +584,8 @@ def _clean(units: list[Unit], allowed) -> list[Unit]:
         if _FURNITURE.search(u.text) or not allowed(u.text):
             continue
         items = [x for x in u.items if allowed(x) and not _FURNITURE.search(x)]
-        if u.items and not items:
-            continue
+        if u.items and (not items or len(u.items) == 1 and _SEVERAL.search(u.text)):
+            continue                              # "one of three options: hemodialysis": the list was cut off
         out.append(Unit(u.text, items, u.more or len(items) < len(u.items)))
     return out
 
@@ -543,6 +599,8 @@ def _lead(units: list[Unit], facet: str, asked: Asked, allowed, fit: int, known,
         says = [i for i, u in enumerate(units) if defines(u.text, asked)]
         if not says and named and units and (heading or _BARE.match(units[0].text) or _part_of_name(units[0].text, asked)):
             says = [0]                                # under its title: "An infection in any part of the urinary system."
+        elif not says and named:                      # no definition: what the page of that name first says of it
+            says = [i for i, u in enumerate(units) if mentions(u.text, asked, known)][:1]
     elif facet == "importance":
         says = [i for i in says if mentions(units[i].text, asked, known)] or says
     elif fit == 1:

@@ -55,6 +55,7 @@ order or wording.
 | Audit package 7, outside people (not a roadmap phase) | #34 (stacked on #33) | **Conditionally accepted for engineering progression** (owner, 2026-12-24; `governance/package7_acceptance_2026-12-24.json`), not complete: prepared, waiting for people. Letters, forms and a completeness check for 13 roles; the sources behind the basic answers put in an order for review (216 of 1,163); the odd directions of the published heart equations named in the model cards. One of 14 findings meets its acceptance (04-003), one is met by withholding since package 1 (02-003). **Not met: 12 findings that need a person; nobody is named** | `docs/review/OUTSIDE_REVIEW_PACKAGE7.md` |
 | Final corrections PO-01 to PO-05 and PO-07 (not a roadmap phase) | #35 (stacked on #34) | **Conditionally accepted for engineering progression** (owner, `governance/research_demo_baseline.json`), awaiting review (2026-12-24; authorized in `governance/final_corrections_authorization_2026-12-24.json`). Range bands of trend charts, installation from the lock file with visible warnings about the emergency model, emergency view, contrast, staff tables, outdated records. PO-06 stays in the backlog. No clinical rule changed, no weakness or hazard closed, no approval | `docs/audit/FINAL_CORRECTIONS.md` |
 | Research demonstration `research-demo-1.0.0` (not a roadmap phase) | #35 | **Prepared, frozen** (2026-12-24). Invented data by one command, every section checked in the browser, handover and script: `docs/HANDOVER.md`. No clinical approval, no merge, no deployment. PO-06 and all unmet targets stay open |
+| VITA remediation and development-server protection (not a roadmap phase) | #36 (stacked on #35) | **Awaiting review** (2026-12-25; authorized in `governance/vita_remediation_authorization_2026-12-25.json`). Greetings, answers about the condition asked, one entry for each source, visual answers and context, development server only on this computer (IR-06). The frozen baseline stays at `b7dc8fb`. No emergency rule changed, no weakness or hazard closed, no approval | `docs/quality/VITA_REMEDIATION.md` |
 
 Milestone counts (denominator of 28 preserved; each measure is separate):
 
@@ -62,8 +63,8 @@ Milestone counts (denominator of 28 preserved; each measure is separate):
 |---|---|
 | Engineering phases delivered | original **16 / 16**, expanded **24 / 24**, long-term **24 / 28** (engineering only; Phase 21 had been left out of this count since 2026-12-18, corrected here) |
 | Conditionally accepted for engineering progression | **8 / 28** (Phases 18 to 25, each with unresolved requirements; `governance/phase22_24_25_acceptance_2026-12-23.json`) |
-| Implementation freeze | **Frozen at `f43e736`** (PR #27). The only authorized changes above it are audit packages 1 to 7 and the final corrections, on their own branches |
-| Reviewed and merged | **0 / 28** (35 pull requests open) |
+| Implementation freeze | **Frozen at `f43e736`** (PR #27). The only authorized changes above it are audit packages 1 to 7, the final corrections and the VITA remediation, on their own branches |
+| Reviewed and merged | **0 / 28** (36 pull requests open) |
 | Baseline decision before Phase 20 | **Recorded 2026-12-18**: conditional engineering baseline `ac7b82e` for Phase 20 research engineering only (W11 pending owner confirmation; not R1 release acceptance) |
 | Clinical approvals | **0** |
 | Deployment | **Not deployed** |

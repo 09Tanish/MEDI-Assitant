@@ -24,10 +24,12 @@ from dataclasses import dataclass
 from ..health.integration import SERIES_KINDS
 
 MODES = ("emergency", "general_education", "personal_explanation", "health_history", "preventive_education",
-         "unavailable_assessment", "profile_gaps", "refused")
+         "unavailable_assessment", "profile_gaps", "refused", "conversation")
 PERSONAL_MODES = ("personal_explanation", "health_history", "profile_gaps")
 
 _MY = re.compile(r"\b(my|mine|i've|i have|me|am i)\b", re.I)
+# "Tell me about cholesterol": this "me" asks to be told, not for the person's own records (VITA remediation).
+_TELL_ME = re.compile(r"\b(tell|teach|explain(?: it)? to|give|help)\s+me\b|\bi have (a|another|one|some) questions?\b", re.I)
 _HISTORY = re.compile(r"\b(history|histories|trend|trends|over time|changed?|changes|previous|past|earlier|recorded|"
                       r"readings|log|logged|show)\b", re.I)
 _REPORT = re.compile(r"\b(lab(oratory)?\s*(reports?|results?|tests?)?|reports?|blood\s*tests?|test results?)\b", re.I)
@@ -104,7 +106,7 @@ def vital_kind(question: str) -> str | None:
 
 def route(question: str) -> Route:
     q = question.strip()
-    mine = bool(_MY.search(q))
+    mine = bool(_MY.search(_TELL_ME.sub(" ", q)))
     # "How can I lower my risk of type 2 diabetes?" is prevention education, not a request for an assessment.
     if _PREVENT.search(q) and not (_SCORE.search(q) or _ASSESSMENT_WORDS.search(q)):
         return Route("preventive_education")

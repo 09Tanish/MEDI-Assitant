@@ -49,6 +49,9 @@ TRACKED = [
     "preventvital/knowledge/multilingual.py",
     "preventvital/knowledge/answer.py",
     "preventvital/knowledge/claim_checks.py",
+    "preventvital/knowledge/passages.py",            # VITA remediation: which passage may answer a question
+    "preventvital/knowledge/phrasing.py",            # greetings and spelling repair; must never hide an emergency (HAZ-001)
+    "preventvital/local_only.py",                    # IR-06: a development server answers only on its own computer
     "preventvital/knowledge/llm.py",
     "preventvital/knowledge/cardiac_arrest.py",
     "preventvital/knowledge/retrieval.py",

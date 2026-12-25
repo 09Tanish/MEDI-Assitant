@@ -221,3 +221,113 @@ protection. 35 pull requests are open in one line; the ones below were added aft
 | #35 | Final corrections | see the pull request |
 
 Proposed stage L: #28 to #35 after stage K. Do not deploy an earlier stage: emergency, account and chart fixes sit at the top of the stack.
+
+## 13. Controlled integration of all 35 pull requests (2026-12-25)
+
+**Prepared, not authorized. Nothing was merged and `main` was not changed.** This section extends sections 2 to 12 and keeps them as
+dated history. Where it differs from them, the owner decides. Evidence, matrix and trial results:
+[FINAL_INTEGRATION_READINESS.md](FINAL_INTEGRATION_READINESS.md).
+
+### 13.1 Order and batches
+
+The order is fixed by the content: #1, #2, … #35. Each branch contains the one before it, and each migration needs the previous one.
+The stages of sections 3, 11 and 12 become the batches; none was moved.
+
+| Batch | Pull requests | Migrations at the end | Main question for the reviewer | Reviewer |
+|---|---|---|---|---|
+| A | #1–#4 | 0005 | Accounts, consent, roles, encryption; the original chat stays free to use | Engineer, security |
+| B | #5–#7 | 0008 | Can an unapproved score, rule or program run? | Engineer, clinician |
+| C | #8–#9 | 0009 | Permission to use each source | Engineer, legal, clinician |
+| D | #10–#11 | 0011 | Missing values; release gates | Engineer, clinician |
+| E | #12–#14 | 0012 | Whose records can the assistant read? | Engineer, security |
+| F | #15 | 0012 | Production settings, backup | Engineer, security |
+| G | #16–#17 | 0014 | Source quality, retractions | Engineer, clinician |
+| H | #18–#19 | 0016 | Are original values ever changed? | Engineer, laboratory |
+| I | #20–#22 | 0017 | Uncertain readings; background work | Engineer, laboratory |
+| J | #23–#24 | 0018 | Estimates stay off; emergencies come first | Engineer, clinician |
+| K | #25–#27 | 0020 | Patient pages, limits, sealed audit log | Engineer, security |
+| L | #28–#35 | 0022 | Emergencies, sign-in, reports, operation, corrections | All of the above |
+
+### 13.2 How to merge: a decision for the owner
+
+| | Way 1: one merge of #35 (**recommended**) | Way 2: one merge per batch | Way 3: one merge per pull request |
+|---|---|---|---|
+| Merges into `main` | 1 | 12 | 35 |
+| Result | identical to `b7dc8fb` | identical at the end | identical at the end |
+| States of `main` that must not be used | none | 11, without the later safety corrections | 34, the same |
+| Works with the proposed protection | yes | **no** | **no** |
+| Commit history | complete | complete | complete |
+
+Ways 2 and 3 clash with the proposed protection twice. The check `required` exists only from #31 on. The rule "up to date with `main`"
+would also force a new commit onto every remaining branch after each merge, which would move frozen commits. They are possible only
+with a weaker protection until batch L. The plan authorized on 2026-12-18 (section 9) is way 3 for #1–#17, so **way 1 needs a new decision
+by the owner**. In way 1 the batches are the units of review: all twelve are approved before the one merge.
+
+**Always "Create a merge commit".** Squash and rebase would replace 148 commits whose identifiers are cited in the evidence.
+
+**The other 34 requests.** GitHub marks a request as merged when its commits reach *its own* base branch. #1 has `main` as base and is
+marked. #2 to #34 have other bases and stay open. Close them by hand with a link to the merge. Their pages and differences stay readable.
+Do not delete their branches.
+
+### 13.3 Checks after each batch
+
+For each batch approval (way 1) or batch merge (ways 2 and 3):
+
+1. The tree of the batch end equals the last pull request of the batch (`git rev-parse <commit>^{tree}`).
+2. CI of that commit is green. For #12 use the green run of #13, which holds the correction of the unreliable test; the owner confirms
+   that this meets the condition of section 9.
+3. Upgrade from empty to the migration in the table, one step back, and up again, on PostgreSQL 16.
+4. The original chat answers without an account, and emergency wording gets 112 or 14416.
+5. From batch D: `tools/change_control.py --check` and `tools/check_traceability.py`.
+6. The reviewer's name, date and findings are entered in section 13.7.
+
+A finding is corrected on a new branch on top of #35, never in an earlier branch.
+
+### 13.4 Final release verification, on `main` after the last merge
+
+* `git diff b7dc8fb54c57049c6935254d36535acd1ec99edf main` shows nothing.
+* All 16 CI checks green on the merge commit, including `required`, the container job with backup and restore, and `windows-demo`.
+* `python tools/demo.py setup --again`, `start`, then `tools/browser/demo_check.js`: 350 of 350.
+* The five governance checks, and the four evidence hashes in `governance/research_demo_baseline.json`.
+* Production settings: every clinical gate closed, emergency help open.
+* First weekly run of `scheduled-checks.yml` (W06). It starts to run by itself once it is on `main` and contacts the sources' websites.
+* W12 is closed by the owner, not by the developer.
+
+This verifies the integration. **It is no release, no clinical approval and no permission to deploy.**
+
+### 13.5 Migrations
+
+One chain, `0001` to `0022`, no branch in it and no migration changed by a later pull request. Going down keeps the original chats and
+accounts of the kept tables but **deletes every table that the later step added**. `messages.refs` stays after `0022` on purpose.
+With real data, go back by restoring a backup ([runbook](../operations/DEPLOYMENT_RUNBOOK.md), section 9), never by going down.
+
+### 13.6 Rollback of the code
+
+| Situation | Step |
+|---|---|
+| Before a merge | Nothing to undo |
+| After a merge | `git revert -m 1 <merge commit>` on a new branch, then a pull request. Several merges: newest first |
+| Database already upgraded | Stop the service and restore the backup taken before the upgrade |
+| **Bring the work back after a revert** | **Revert the revert.** Merging #35 a second time brings nothing back: Git counts it as merged |
+
+Do not reset or force-push `main`.
+
+### 13.7 Batch record
+
+| Batch | Reviewed by / date | Findings | Owner's authorization | Merge commit | Checks |
+|---|---|---|---|---|---|
+| A to L | — | — | — | — | not started |
+
+## 14. Update for the VITA remediation, #36 (2026-12-25)
+
+**The owner approved the strategy: human review in 12 batches, then one merge commit into `main`. Nothing is merged yet, and the merge needs its own
+authorization.** Section 13 stays valid with these changes:
+
+* Batch L becomes #28 to **#36**. #36 stands directly on the frozen commit `b7dc8fb`; no earlier branch moved.
+* The one merge is the merge of **#36** instead of #35. After it, `git diff <head of #36> main` must show nothing, and `git diff b7dc8fb <head of #36>` is exactly this package.
+* No new migration (still `0001` to `0022`), no new package, no changed production setting.
+* The frozen baseline is not what would reach `main`; it stays reachable as `b7dc8fb`. The optional tag still belongs on `b7dc8fb`.
+* `demo_check.js` now makes 362 checks instead of 350.
+* Extra questions for the reviewers of batch L: can a greeting hide an emergency (`preventvital/knowledge/phrasing.py`)? Is spelling repair acceptable for names of
+  conditions? May tiles count quotations? Can a development server be reached from outside (`preventvital/local_only.py`)?
+* IR-06 is corrected in #36, awaiting review. IR-01 to IR-05, IR-07 and IR-08 are unchanged.

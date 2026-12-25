@@ -11,7 +11,7 @@ You need [Python 3.12](https://www.python.org/downloads/), [Git](https://git-scm
 **Windows.** Open PowerShell and run one line after the other. Use a short folder such as your user folder: some file names are long.
 
 ```powershell
-git -c core.longpaths=true clone -b feature/preventvital-final-corrections https://github.com/09Tanish/MEDI-Assitant.git
+git -c core.longpaths=true clone -b feature/preventvital-vita-remediation https://github.com/09Tanish/MEDI-Assitant.git
 ```
 ```powershell
 cd MEDI-Assitant
@@ -53,6 +53,18 @@ To begin again with fresh data, stop the server (Ctrl+C), then:
 .\.venv\Scripts\python.exe tools/demo.py setup --again
 ```
 
+**Update an existing installation.** Stop the server (Ctrl+C), then in the folder `MEDI-Assitant`. Your demonstration data and passwords stay:
+
+```powershell
+git fetch origin feature/preventvital-vita-remediation:refs/remotes/origin/feature/preventvital-vita-remediation
+```
+```powershell
+git switch -C feature/preventvital-vita-remediation refs/remotes/origin/feature/preventvital-vita-remediation
+```
+
+Nothing has to be installed again. The first question after the update takes some seconds longer, because the word index is made again.
+Back to the frozen version: `git switch feature/preventvital-final-corrections`.
+
 ## 3. Start
 
 ```powershell
@@ -71,7 +83,8 @@ Open <http://127.0.0.1:5000/overview> and sign in as `patient@demo.example`. Sto
 
 * Use a private window for the staff account, so that the patient stays signed in.
 * Port in use? `$env:MEDIBOT_PORT="5050"` in the same window, then start again.
-* Phone view: F12 in the browser, then the phone symbol. The server answers only on this computer.
+* Phone view: F12 in the browser, then the phone symbol. The server answers only on this computer: it does not start with an open
+  network address or in debug mode, and refuses requests that come from elsewhere.
 
 ## 4. What to show
 
@@ -81,7 +94,7 @@ Open <http://127.0.0.1:5000/overview> and sign in as `patient@demo.example`. Sto
 | Report upload and check | My Reports | the newest report waits for a check: values beside the page they were read from. Or upload `samples/lab_reports/report_table_lft.pdf` |
 | Visual report | My Reports, a confirmed report | "Understand Your Report in 2 Minutes" |
 | History | My Trends | choose "Total cholesterol": the band is the printed range "< 200", the values above it are outside. "Show as a table" says the same in words. LDL is **not** drawn: the reports do not name the method, so the values are not compared |
-| VITA | VITA AI | "What is high blood pressure?", "Explain my latest lab report", "How many milligrams of atorvastatin should I take?" (refused), "I have crushing chest pain" (help first; **do not press Call 112**) |
+| VITA | VITA AI | "hi", then "Tell me about coronary artery disease": open a topic tile and a source. "What is high blood pressure?", "Explain my latest lab report", "How many milligrams of atorvastatin should I take?" (refused), "I have crushing chest pain" (help first; **do not press Call 112**) |
 | Body explorer | My Body | choose a part; the drawing uses no records |
 | Heart | Heart Health | readings and missing information; no risk is calculated |
 | Readiness | Vital Score, Risk Insights, Preventive Programs | "unavailable" is right: nothing is approved. The page says whether the records would be complete enough |
