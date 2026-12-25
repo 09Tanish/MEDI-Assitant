@@ -24,6 +24,7 @@ from decimal import Decimal, InvalidOperation
 from sqlalchemy.orm import Session
 
 from ..consent import service as consent
+from ..experience import body
 from ..health import integration as hi
 from ..knowledge import answer as kanswer
 from ..knowledge import phrasing, safety
@@ -134,6 +135,7 @@ def _education(svc, s, bot, cfg, question: str) -> dict:
 def _answer_block(edu: dict, title: str | None = None) -> dict:
     return {"type": "answer", "title": title, "question": edu["question"], "status": edu["status"],
             "sentences": edu["sentences"], "parts": edu["parts"], "subject": edu["subject"], "read_as": edu["read_as"],
+            "body": body.system_of(edu["subject"]),
             "evidence_notes": edu["evidence_notes"],
             "topic_notices": edu["topic_notices"], "notice": edu["notice"], "response": edu["response"],
             "query_class": edu["query_class"], "limitations": edu["limitations"],

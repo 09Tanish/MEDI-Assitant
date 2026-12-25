@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query"
 import { BookOpenText, FlaskConical, HeartPulse, MessageCircleQuestion } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
 import { ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
+import { BodyMap, type Sys } from "@/components/health/BodyMap"
 import { MedicalIllustration } from "@/components/health/MedicalIllustration"
 import { vitaHref } from "@/components/health/AskVitaActions"
 import { ToneNote } from "@/components/health/status"
@@ -13,7 +14,6 @@ import { api } from "@/lib/api"
 import type { User } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
-interface Sys { id: string; name: string; system: string; map_region: string }
 export interface Systems { notice: string; review_note: string; systems: Sys[] }
 export interface Detail { id: string; name: string; system: string; function_status: string
   function: { quote: string; source: { title: string; organization: string; url: string | null; review_status: string
@@ -21,34 +21,6 @@ export interface Detail { id: string; name: string; system: string; function_sta
   conditions: { condition_id: string; name: string; sources: number; prevention_sections: number }[]
   lab_tests: { test_id: string; name: string }[]; measurements: { kind: string; label: string }[]
   illustrations: string[]; vita_questions: string[] }
-
-// Marker positions on the schematic (viewBox 0 0 200 420). Positions show roughly where to look; sizes mean nothing.
-const POS: Record<string, [number, number]> = { brain: [100, 32], endocrine: [100, 84], lungs: [78, 122], heart: [112, 134],
-  liver: [82, 168], pancreas: [112, 180], kidneys: [128, 198], digestive: [98, 214], musculoskeletal: [80, 310] }
-
-export function BodyMap({ systems, current, onPick }: { systems: Sys[]; current: string; onPick: (id: string) => void }) {
-  return (
-    // The list beside this drawing offers the same choices to keyboard and screen-reader users.
-    <svg viewBox="0 0 200 420" className="mx-auto h-80 w-auto lg:h-[26rem]" aria-hidden="true" focusable="false">
-      <g fill="var(--brand-lavender)" stroke="var(--primary)" strokeOpacity="0.45" strokeWidth="1.5" strokeLinejoin="round">
-        <path d="M58 98 Q42 102 38 124 L26 208 Q24 220 32 221 Q39 222 41 210 L58 140 Z" />
-        <path d="M142 98 Q158 102 162 124 L174 208 Q176 220 168 221 Q161 222 159 210 L142 140 Z" />
-        <path d="M64 226 L70 392 Q71 404 82 404 Q92 404 92 392 L98 246 L102 246 L108 392 Q108 404 118 404 Q129 404 130 392 L136 226 Z" />
-        <path d="M88 60 L88 84 Q62 92 57 104 Q64 160 62 190 Q62 216 64 232 Q100 256 136 232 Q138 216 138 190 Q136 160 143 104 Q138 92 112 84 L112 60 Z" />
-        <ellipse cx="100" cy="38" rx="25" ry="31" />
-      </g>
-      {systems.map((s) => {
-        const [x, y] = POS[s.map_region] ?? [100, 210]
-        const on = s.id === current
-        return (
-          <g key={s.id} onClick={() => onPick(s.id)} className="cursor-pointer">
-            <circle cx={x} cy={y} r="13" fill="transparent" />
-            <circle cx={x} cy={y} r={on ? 9 : 6} fill={on ? "var(--primary)" : "var(--card)"} stroke="var(--primary)" strokeWidth="2.5" />
-          </g>)
-      })}
-    </svg>
-  )
-}
 
 export function SystemDetail({ d }: { d: Detail }) {
   return (

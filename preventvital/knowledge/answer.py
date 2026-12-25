@@ -589,18 +589,37 @@ def _on_subject(svc, s, question: str, asked, evidence: list[Evidence], collecti
     return [e for e in evidence if any(_passages.usable(e.title, e.text, x, library) for x in names)]
 
 
-def _saying(asked, sentences: list[dict], by_n: dict[int, Evidence], named: list) -> list[dict]:
+def _covers(question: str, sentence: str, title: str) -> bool:
+    """The sentence and its title hold the words of the question: all of up to three, else three out of four.
+
+    For a question that names no condition the library knows ("foot and mouth disease"), one shared word is not enough."""
+    asked = question_terms(question) - _generic_terms()
+    found = len(asked & (_terms(sentence) | _terms(title)))
+    return not asked or found >= (len(asked) if len(asked) <= 3 else 0.75 * len(asked))
+
+
+def _saying(asked, sentences: list[dict], by_n: dict[int, Evidence], named: list, question: str) -> list[dict]:
     """Without a passage on the question, only sentences that say what was asked, about what was asked.
 
     `named`: the conditions named in a question of another form. A sentence about none of them only shares a word with it.
     A definition is not found in a passing mention: "The ranges are: If you have X ..." does not say what X is."""
     if asked is None:
-        return [x for x in sentences if not named or any(
-            _passages.about(x["text"], by_n[n].title, a) for n in x["citations"] for a in named)]
+        return [x for x in sentences if any(
+            any(_passages.about(x["text"], by_n[n].title, a) for a in named) if named else _covers(question, x["text"], by_n[n].title)
+            for n in x["citations"])]
     if asked.facets == ["definition"]:
         return [x for x in sentences if _passages.opens_with(x["text"], asked) or _passages.defines(x["text"], asked) or any(
             _passages.title_name(by_n[n].title).names & asked.names for n in x["citations"])]
     return [x for x in sentences if any(_passages.answers(x["text"], by_n[n].title, asked) for n in x["citations"])]
+
+
+_WHAT_IS = re.compile(r"^what(?:'s|s)?\s+(?:(?:is|are)\s+)?(?:an?\s+|the\s+)?(?P<x>.+?)\s*\??$", re.I)
+
+
+def _named_in(question: str) -> str | None:
+    """The subject in the reader's own words, as a title."""
+    m = _WHAT_IS.match(question.strip())
+    return m.group("x")[:1].upper() + m.group("x")[1:] if m else None
 
 
 OVERVIEW = (("symptoms", "Symptoms"), ("causes", "Causes"), ("risk", "Who is at risk"), ("complications", "Complications"),
@@ -626,8 +645,8 @@ def _overview(svc, s, question: str, asked, direct: Direct, filters: dict | None
                 have[e.chunk_id] = len(evidence)
             number[e.n] = have[e.chunk_id]
         on_point = _passages.on_the_point([x["text"] for x in found.sentences], facet)
-        new = [{"text": x["text"], "citations": [number[n] for n in x["citations"]]} for x in found.sentences
-               if x["text"] in on_point and not any(says_the_same(x["text"], y["text"]) for y in shown)]
+        new = without_repeats([{"text": x["text"], "citations": [number[n] for n in x["citations"]]} for x in found.sentences
+                               if x["text"] in on_point and not any(says_the_same(x["text"], y["text"]) for y in shown)])
         if new:
             shown += new
             parts.append({"id": facet, "title": title, "sentences": new})
@@ -972,6 +991,27 @@ def _model_sentences(provider: LLMProvider, question: str, evidence: list, by_n:
     return sentences[:MAX_ANSWER_SENTENCES], dropped, None if sentences else "no_supported_sentences"
 
 
+def _read_safely(svc, s, bot, question: str, started: float) -> tuple[str, list[tuple[str, str]], dict | None]:
+    """The question with repaired spelling. The first checks read the words as typed; a repaired word must pass them too."""
+    read, changes = _read(svc, s, question)
+    again = precheck(bot, read) if changes else None
+    if again is None or again.status == "ok":
+        return read, changes, None
+    return read, changes, _base(again.status, started, safety={"reason": again.reason, "emergency_context": again.emergency_context},
+                                response=again.response, query_class="emergency" if again.status == "emergency"
+                                else _qu.from_safety(again.reason))
+
+
+def _remarks(question: str, limits: list[str], changes: list[tuple[str, str]]) -> dict:
+    """What the reader should know beside the answer; only what applies."""
+    out: dict = {"limitations": limits} if limits else {}
+    if changes:
+        out["read_as"] = [{"typed": a, "read": b} for a, b in changes]
+    if _qu.PREMISE.search(question):
+        out["premise_notice"] = PREMISE_NOTICE
+    return out
+
+
 def ask(
     svc,
     s,
@@ -1033,14 +1073,9 @@ def ask(
         return _done("insufficient_evidence", abstention=abstention("content_not_released"),
                      content_release={"policy": "reviewed_content_only", "status": "withheld", "reason": closed},
                      answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]})
-    read, changes = _read(svc, s, question)
-    if changes:  # the checks above read the words as typed; a repaired word must pass them too
-        again = precheck(bot, read)
-        if again.status != "ok":
-            return _base(again.status, started, safety={"reason": again.reason, "emergency_context": again.emergency_context},
-                         response=again.response, query_class="emergency" if again.status == "emergency"
-                         else _qu.from_safety(again.reason))
-    question = read
+    question, changes, stopped = _read_safely(svc, s, bot, question, started)
+    if stopped:
+        return stopped
     result = svc.search(s, question, mode=mode, top_k=top_k, filters=filters)  # 2.
     retrieval = {
         "mode": result.mode,
@@ -1110,7 +1145,7 @@ def ask(
         evidence, undefined = _with_definition(svc, s, question, evidence, result.collection, mode, filters)
         by_n = {e.n: e for e in evidence}
         named = [] if asked else _passages.subjects(question, svc.retriever(s, result.collection).library)
-        sentences = _saying(asked, extractive_answer(question, evidence), by_n, named)
+        sentences = _saying(asked, extractive_answer(question, evidence), by_n, named, question)
     if not sentences:
         return _done(
             "insufficient_evidence",
@@ -1133,20 +1168,12 @@ def ask(
             generation={"citation_check": "failed"},
         )
     unreviewed = result.collection != "approved"
-    extra: dict = {}
-    limits = _limitations(question, sentences, direct, undefined)
-    if limits:
-        extra["limitations"] = limits
-    if changes:
-        extra["read_as"] = [{"typed": a, "read": b} for a, b in changes]
-    if _qu.PREMISE.search(question):
-        extra["premise_notice"] = PREMISE_NOTICE
     return _done(
-        "answered", **extra,
+        "answered", **_remarks(question, _limitations(question, sentences, direct, undefined), changes),
         retrieval=retrieval,
         unreviewed=unreviewed,
         notice=UNREVIEWED_NOTICE if unreviewed else None,
-        answer={"sentences": sentences, **({"parts": parts, "subject": asked.label} if parts and asked else {})},
+        answer={"sentences": sentences, **({"parts": parts, "subject": _named_in(question)} if parts else {})},
         citations=[_citation_view(e) for e in cited],
         evidence_notes=evidence_notes(question, cited),
         generation={

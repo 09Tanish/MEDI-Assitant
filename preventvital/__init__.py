@@ -17,6 +17,7 @@ from flask import Flask
 from .accounts.mailer import Mailer, build_mailer
 from .accounts.passwords import Passwords
 from .accounts.tasks import AccountTasks
+from . import local_only
 from .config import BASE_DIR, load_config
 from .core import crypto, logredact
 from .core.db import Database, close_session
@@ -182,6 +183,7 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
                        tasks=AccountTasks(app, inline=cfg["ACCOUNT_TASKS_INLINE"]), precheck=precheck)
     app.extensions["preventvital"] = ext
     app.config["PREVENTVITAL_ENV"] = cfg["ENV_NAME"]
+    local_only.install(app, cfg["ENV_NAME"])     # IR-06: outside production, only this computer is answered
     init_security(app, cfg)
     from .operations.metrics import init_metrics
     init_metrics(app)                        # audit package 6: first, so that refused requests are counted as well

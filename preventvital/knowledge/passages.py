@@ -289,7 +289,8 @@ _AFTER_LIST = re.compile(r"(if|talk|call|tell|these|this|to|ask|see|when|other|o
 _LEANS_BACK = re.compile(r"(they|this|these|it|however|also|another|others?|but|instead|such)\b", re.I)
 _SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(“])")
 _FURNITURE = re.compile(r"\b(learn (more )?about|click|this (page|section|summary|fact sheet)|for more information|see (the|our)|"
-                        r"visit|questions about|home page|transcript|video|clinical trials?|read more|figure|table \d|et al|enlarge)\b|\[ ?\]|\[ , ?\]", re.I)
+                        r"visit|questions about|additional information|home page|transcript|video|clinical trials?|read more|figure|table \d|et al|enlarge)\b|\[ ?\]|\[ , ?\]", re.I)
+_SEVERAL = re.compile(r"\b(two|three|four|five|six|several|options|steps|types)\b", re.I)
 MAX_ITEMS = 10
 MAX_WORDS = 95
 
@@ -568,8 +569,8 @@ def _clean(units: list[Unit], allowed) -> list[Unit]:
         if _FURNITURE.search(u.text) or not allowed(u.text):
             continue
         items = [x for x in u.items if allowed(x) and not _FURNITURE.search(x)]
-        if u.items and (not items or len(u.items) == 1):
-            continue                              # a list cut off after its first item says too little
+        if u.items and (not items or len(u.items) == 1 and _SEVERAL.search(u.text)):
+            continue                              # "one of three options: hemodialysis": the list was cut off
         out.append(Unit(u.text, items, u.more or len(items) < len(u.items)))
     return out
 
@@ -583,6 +584,8 @@ def _lead(units: list[Unit], facet: str, asked: Asked, allowed, fit: int, known,
         says = [i for i, u in enumerate(units) if defines(u.text, asked)]
         if not says and named and units and (heading or _BARE.match(units[0].text) or _part_of_name(units[0].text, asked)):
             says = [0]                                # under its title: "An infection in any part of the urinary system."
+        elif not says and named:                      # no definition: what the page of that name first says of it
+            says = [i for i, u in enumerate(units) if mentions(u.text, asked, known)][:1]
     elif facet == "importance":
         says = [i for i in says if mentions(units[i].text, asked, known)] or says
     elif fit == 1:

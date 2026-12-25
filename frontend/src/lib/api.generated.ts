@@ -4999,7 +4999,7 @@ export interface Answers {
         }>
         description?: string
         duration?: null | {
-          source: {
+          source?: {
             organization: string
             publication_date: null
             section: null
@@ -5007,7 +5007,7 @@ export interface Answers {
             url: null
             version: null
           }
-          weeks: number
+          weeks?: number
         }
         educational_goals?: Array<string>
         effective_date: string
@@ -5053,18 +5053,18 @@ export interface Answers {
             vital_score: null
           }
           exclusions: null | {
-            all: null
-            any: null
-            between: null
-            compare: {
+            all?: null
+            any?: null
+            between?: null
+            compare?: {
               obs: string
               op: string
               value: string
             }
-            interpretation: null
-            repeated: null
-            risk_flag: null
-            vital_score: null
+            interpretation?: null
+            repeated?: null
+            risk_flag?: null
+            vital_score?: null
           }
           missing_data: {
             policy: string
@@ -12018,6 +12018,7 @@ export interface Answers {
         }
         blocks: Array<{
           abstention?: null
+          body?: null
           changes?: Array<unknown>
           evidence_notes?: Array<unknown>
           items?: Array<{
@@ -12035,16 +12036,19 @@ export interface Answers {
           limitations?: Array<unknown>
           link?: string
           notice?: null
+          parts?: Array<unknown>
           pending_confirmation?: number
           premise_notice?: null
           query_class?: string
           question?: string
+          read_as?: Array<unknown>
           response?: null
           sentences?: Array<{
             citations: Array<number>
             text: string
           }>
           status?: string
+          subject?: null
           text?: string
           title?: null | string
           tone?: string
@@ -12063,6 +12067,11 @@ export interface Answers {
           n: number
           organization: string
           page: null
+          passages: Array<{
+            excerpt: string
+            page: null
+            section: string
+          }>
           population: Array<unknown>
           publication_date: null | string
           review_status: string
@@ -12175,6 +12184,7 @@ export interface Answers {
         reason: string
       }
       assessment?: string
+      body?: null
       changes?: Array<{
         component: string
         difference: string
@@ -12185,6 +12195,7 @@ export interface Answers {
         unit: string
       }>
       consents_missing?: Array<unknown>
+      emergency?: null | string
       evidence_notes?: Array<unknown>
       group?: string
       item_count?: number
@@ -12211,10 +12222,22 @@ export interface Answers {
       link?: string
       note?: string
       notice?: null
+      parts?: Array<{
+        id: string
+        sentences: Array<{
+          citations: Array<number>
+          text: string
+        }>
+        title: string
+      }>
       pending_confirmation?: number
       premise_notice?: null
       query_class?: string
       question?: string
+      read_as?: Array<{
+        read: string
+        typed: string
+      }>
       recorded_count?: number
       response?: null
       sentences?: Array<{
@@ -12222,6 +12245,11 @@ export interface Answers {
         text: string
       }>
       status?: string
+      subject?: null | string
+      suggestions?: Array<{
+        personal: boolean
+        text: string
+      }>
       text?: string
       title?: null | string
       tone?: string
@@ -12240,6 +12268,11 @@ export interface Answers {
       n: number
       organization: string
       page: null
+      passages: Array<{
+        excerpt: string
+        page: null
+        section: string
+      }>
       population: Array<unknown>
       publication_date: null | string
       review_status: string

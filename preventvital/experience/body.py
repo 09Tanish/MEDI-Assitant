@@ -28,6 +28,16 @@ def load() -> dict:
     return json.loads(PATH.read_text(encoding="utf-8"))
 
 
+def system_of(subject: str | None) -> dict | None:
+    """The body system under which the page My Body lists this condition; navigation only, like the page itself."""
+    from ..knowledge.passages import variants, words
+    names = variants(words(subject)) if subject else set()
+    for x in load()["systems"]:
+        if any(frozenset(words(c.replace("_", " "))) in names for c in x["conditions"]):
+            return {"id": x["id"], "name": x["name"], "map_region": x["map_region"], "illustrations": x["illustrations"][:1]}
+    return None
+
+
 def _norm(t: str) -> str:
     return " ".join(t.split())
 

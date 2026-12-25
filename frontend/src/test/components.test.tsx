@@ -34,7 +34,7 @@ const CITATION: Citation = {
 describe("CitationCard", () => {
   it("shows provenance and never a similarity or confidence figure", () => {
     const withScore = { ...CITATION, score: 0.93, similarity: 0.93 } as unknown as Citation
-    const { container } = render(<ul><CitationCard c={withScore} idPrefix="t" /></ul>)
+    const { container } = render(<ul><CitationCard c={withScore} idPrefix="t" open /></ul>)
     const text = container.textContent ?? ""
     expect(text).toContain("Synthetic source")
     expect(text).toContain("Synthetic Org")

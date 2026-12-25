@@ -137,6 +137,7 @@ export function VitaPage({ user }: { user: User }) {
     onError: (e, q) => {
       const msg = e instanceof ApiError && e.status === 429 ? "Too many messages. Please wait a moment."
         : e instanceof ApiError && e.status === 401 ? "Your session has ended. Please sign in again."
+        : e instanceof ApiError && e.code === "knowledge_loading" ? "VITA is preparing its library. Try again in a minute. In an emergency call 112."
         : "VITA could not answer just now. In an emergency call 112."
       setMessages((m) => m.map((x) => x.key === q.pendingKey ? { key: x.key, role: "assistant", error: msg,
         question: q.text } : x))
@@ -234,7 +235,8 @@ export function VitaPage({ user }: { user: User }) {
                   </div>
                 )
                 return m.response ? <div key={m.key} ref={i === messages.length - 1 ? lastRef : undefined}><AssistantMessage
-                  r={m.response} idPrefix={m.key} onRetry={m.question ? () => retry(m.question) : undefined} /></div> : null
+                  r={m.response} idPrefix={m.key} onRetry={m.question ? () => retry(m.question) : undefined}
+                  onAsk={busy ? undefined : ask} /></div> : null
               })}
             </div>
           </div>

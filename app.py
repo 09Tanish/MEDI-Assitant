@@ -21,7 +21,7 @@ from chatbot.engine import MAX_MESSAGE_LENGTH, MediBot
 from chatbot.knowledge_retriever import KnowledgeBaseError
 from chatbot.response_generator import DISCLAIMER, to_plain_text
 from chatbot.storage import SessionStore
-from preventvital import init_foundation
+from preventvital import init_foundation, local_only
 from preventvital.knowledge import content_policy
 from preventvital.config import ENV_VAR, ConfigError, load_config, resolve_environment
 from preventvital.ops import DEMO_NOTICE, EMERGENCY_REDUCED, emergency_layer_works
@@ -367,11 +367,15 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
 
 
 if __name__ == "__main__":
-    host = os.environ.get("MEDIBOT_HOST", "127.0.0.1")
+    host = os.environ.get("MEDIBOT_HOST") or "127.0.0.1"
     port = int(os.environ.get("MEDIBOT_PORT", "5000"))
     # Development is chosen by itself only while nobody else can reach the server (AUD-06-005).
-    local = "development" if host in ("127.0.0.1", "localhost", "::1") and not os.environ.get(ENV_VAR) else None
+    local = "development" if local_only.is_local(host) and not os.environ.get(ENV_VAR) else None
+    if problems := local_only.serving_problems(resolve_environment(local), [host], local_only.debug_asked_for(),
+                                               os.environ.get("PREVENTVITAL_DEMO") == "1"):
+        raise SystemExit("Not started: " + "; ".join(problems))
     application = create_app(env=local)
     if notice := _emergency_notice(application):
         print(f"\n{'!' * 78}\n{notice}\nHow to install it: README.md, Quick start.\n{'!' * 78}\n", file=sys.stderr, flush=True)
-    application.run(host=host, port=port, debug=os.environ.get("MEDIBOT_DEBUG") == "1")
+    # Never a console in the browser: the debugger may show an error, not run code (IR-06).
+    application.run(host=host, port=port, debug=os.environ.get("MEDIBOT_DEBUG") == "1", **local_only.DEBUGGER)

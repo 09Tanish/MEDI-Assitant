@@ -8,8 +8,13 @@ export interface Citation {
   source_url: string | null; page?: number | null; section?: string | null; review_status: string
   excerpt: string; publication_date: string | null; geography?: string | null; population?: string | null
   content_kind?: string | null; applicability?: string | string[] | null
+  passages?: { excerpt: string; section?: string | null; page?: number | null }[]
 }
 export interface Sentence { text: string; citations: number[] }
+/** One side of a condition ("Symptoms"), quoted from sources; shown when the reader opens it. */
+export interface AnswerPart { id: string; title: string; sentences: Sentence[] }
+export interface BodyPlace { id: string; name: string; map_region: string; illustrations: string[] }
+export interface Suggestion { text: string; personal?: boolean; status?: boolean }
 /** Phase 19: why no answer (or only part of one) is given, and sources named for a question in another language. */
 export interface Abstention { reason: string; explanation: string; next_steps: string[] }
 export interface RelatedSource { title: string; organization: string | null; source_url: string | null
@@ -25,7 +30,9 @@ export type Block =
   | { type: "notice"; tone: "info" | "warning"; text: string }
   | { type: "answer"; title?: string | null; question: string; status: string; sentences: Sentence[]
       evidence_notes: string[]; topic_notices: unknown[]; notice: string | null; response: MediBotResponse | null
-      query_class?: string | null; limitations?: string[]; premise_notice?: string | null; abstention?: Abstention | null }
+      query_class?: string | null; limitations?: string[]; premise_notice?: string | null; abstention?: Abstention | null
+      parts?: AnswerPart[]; subject?: string | null; read_as?: { typed: string; read: string }[]; body?: BodyPlace | null }
+  | { type: "conversation"; kind: string; text: string; emergency: string | null; suggestions: Suggestion[] }
   | { type: "personal_values"; title: string; group: string; items: PersonalItem[]; link: string }
   | { type: "history"; title: string; unit: string | null; items: PersonalItem[]; changes: Change[]
       total_confirmed: number; pending_confirmation?: number; link: string }

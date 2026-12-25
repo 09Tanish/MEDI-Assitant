@@ -1,26 +1,45 @@
-import { FileText, ShieldCheck } from "lucide-react"
+// What VITA could use from the person's own records, at a glance (VITA remediation): one tile for each group with how much of it
+// is recorded, and the details on request. It counts entries. It never says whether a value or an amount is good.
+import * as React from "react"
+import { Activity, ChevronDown, ClipboardList, Dumbbell, FileText, ListPlus, Lock, ShieldCheck } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
 import type { ContextPanel as Ctx, VitaTool } from "@/lib/types"
+import { cn } from "@/lib/utils"
 import { ToolAccessList } from "./RecordsUsed"
 
 const VERIFY: Record<string, string> = {
   not_verified: "not verified", user_reported_not_a_confirmed_diagnosis: "reported by you",
   copied_from_report_confirmed_by_user: "confirmed by you", clinician_recorded: "clinician recorded",
 }
+const VITAL_KINDS = 6         // the measurements the server looks for (vita/context.py PANEL_KINDS)
+const EMPTY = new Set(["missing", "no_consent"])
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+/** Filled marks for what is recorded. The number beside it says the same to screen readers. */
+function Marks({ done, of }: { done: number; of: number }) {
+  return <span className="flex gap-1" aria-hidden="true">{Array.from({ length: of }, (_x, i) => (
+    <span key={i} className={cn("h-1.5 flex-1 rounded-full", i < done ? "bg-primary" : "bg-muted-foreground/25")} />))}</span>
+}
+
+function Row({ label, value }: { label: string; value: React.ReactNode }) {
+  return <li className="flex items-baseline justify-between gap-2"><span className="min-w-0">{label}</span>
+    <span className="shrink-0 text-right text-xs text-muted-foreground">{value}</span></li>
+}
+
+function More({ icon: Icon, title, children }: { icon: typeof Lock; title: string; children: React.ReactNode }) {
   return (
-    <section className="border-b px-4 py-3 last:border-b-0">
-      <h3 className="mb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{title}</h3>
-      {children}
-    </section>
+    <details className="group rounded-xl border bg-card px-3">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-medium [&::-webkit-details-marker]:hidden">
+        <Icon className="size-4 shrink-0 text-primary" aria-hidden="true" /><span className="flex-1">{title}</span>
+        <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" /></summary>
+      <div className="pb-3">{children}</div>
+    </details>
   )
 }
 
-/** What VITA could use from the user's own records, and what is missing. Shows statuses and dates rather than
- *  every value: values appear only in answers the user asks for and on the records pages. */
 export function ContextPanel({ data, loading, tools }: { data?: Ctx; loading: boolean; tools?: VitaTool[] }) {
+  const id = React.useId()
+  const [open, setOpen] = React.useState<string | null>(null)
   if (loading) return <div className="flex flex-col gap-2 p-4">{[1, 2, 3].map((k) => <Skeleton key={k} className="h-16" />)}</div>
   if (!data) return <p className="p-4 text-sm text-muted-foreground">Context is unavailable.</p>
   if (data.status !== "ok")
@@ -31,72 +50,60 @@ export function ContextPanel({ data, loading, tools }: { data?: Ctx; loading: bo
           Review privacy settings</a>
       </div>
     )
+  const vitals = data.vitals ?? [], reports = data.lab_reports ?? [], history = data.history ?? [], lifestyle = data.lifestyle ?? []
+  const missing = data.missing ?? []
+  const filled = (rows: { state: string }[]) => rows.filter((x) => !EMPTY.has(x.state)).length
+  const latest = (dates: (string | null | undefined)[]) => dates.filter(Boolean).map((x) => x!.slice(0, 10)).sort().at(-1)
+  const lastVital = latest(vitals.map((v) => v.date)), lastReport = latest(reports.map((r) => r.sample_date))
+  const groups = [
+    { id: "vitals", icon: Activity, title: "Vital signs", done: vitals.length, of: VITAL_KINDS, note: lastVital && `latest ${lastVital}`,
+      detail: vitals.map((v, k) => <Row key={k} label={v.label} value={`${v.date?.slice(0, 10) ?? "no date"} · ${VERIFY[v.verification_status]
+        ?? v.verification_status}`} />), none: "No confirmed readings." },
+    { id: "labs", icon: FileText, title: "Lab reports", done: reports.length, of: 0, note: lastReport && `latest ${lastReport}`,
+      detail: reports.map((r) => <Row key={r.report_id} label={r.sample_date ?? "Date not printed"} value={`${r.confirmed_results} results`} />),
+      none: "No confirmed lab report." },
+    { id: "history", icon: ClipboardList, title: "History", done: filled(history), of: history.length, note: "reported by you",
+      detail: history.map((h) => <Row key={h.id} label={h.label} value={h.state_text} />), none: "Nothing recorded." },
+    { id: "lifestyle", icon: Dumbbell, title: "Lifestyle", done: filled(lifestyle), of: lifestyle.length, note: "reported by you",
+      detail: lifestyle.map((h) => <Row key={h.id} label={h.label} value={h.value ? String(h.value).replace(/_/g, " ") : h.state_text} />),
+      none: "Nothing recorded." },
+  ]
+  const shown = groups.find((g) => g.id === open)
   return (
-    <div className="text-sm">
-      <Section title="Vital signs (latest)">
-        {data.vitals?.length ? (
-          <ul className="flex flex-col gap-1.5">
-            {data.vitals.map((v, k) => (
-              <li key={k} className="flex items-baseline justify-between gap-2">
-                <span className="min-w-0 truncate">{v.label}</span>
-                <span className="shrink-0 text-xs text-muted-foreground">{v.date?.slice(0, 10)} · {VERIFY[v.verification_status]
-                  ?? v.verification_status}</span>
-              </li>
-            ))}
-          </ul>
-        ) : <p className="text-xs text-muted-foreground">No confirmed readings.</p>}
-      </Section>
-      <Section title="Lab reports">
-        {data.lab_reports?.length ? (
-          <ul className="flex flex-col gap-1.5">
-            {data.lab_reports.map((r) => (
-              <li key={r.report_id} className="flex items-center gap-2">
-                <FileText className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                <span className="min-w-0 flex-1 truncate">Sample date {r.sample_date ?? "not printed"}</span>
-                <span className="shrink-0 text-xs text-muted-foreground">{r.confirmed_results} results</span>
-              </li>
-            ))}
-          </ul>
-        ) : <p className="text-xs text-muted-foreground">No confirmed lab report.</p>}
-      </Section>
-      <Section title="History (reported by you)">
-        <ul className="flex flex-col gap-1.5">
-          {data.history?.map((h) => (
-            <li key={h.id} className="flex items-baseline justify-between gap-2">
-              <span className="min-w-0 truncate">{h.label}</span>
-              <span className="shrink-0 text-xs text-muted-foreground">{h.state_text}</span>
-            </li>
-          ))}
-        </ul>
-      </Section>
-      <Section title="Lifestyle">
-        <ul className="flex flex-col gap-1.5">
-          {data.lifestyle?.map((h) => (
-            <li key={h.id} className="flex items-baseline justify-between gap-2">
-              <span className="min-w-0 truncate">{h.label}</span>
-              <span className="shrink-0 text-xs text-muted-foreground">{h.value ? String(h.value).replace(/_/g, " ")
-                : h.state_text}</span>
-            </li>
-          ))}
-        </ul>
-      </Section>
-      <Section title="Missing information">
-        {data.missing?.length ? (
-          <ul className="flex flex-wrap gap-1.5">{data.missing.map((m, k) => <li key={k}><Badge variant="outline">
-            {m.label}{m.state === "no_consent" ? " (no consent)" : ""}</Badge></li>)}</ul>
-        ) : <p className="text-xs text-muted-foreground">Nothing listed as missing.</p>}
+    <div className="flex flex-col gap-3 p-3 text-sm" data-testid="context-panel">
+      <ul className="grid grid-cols-2 gap-2">
+        {groups.map((g) => (
+          <li key={g.id}>
+            <button type="button" aria-expanded={g.id === open} aria-controls={`${id}-detail`} onClick={() => setOpen(g.id === open ? null : g.id)}
+              className={cn("flex h-full min-h-28 w-full flex-col gap-1.5 rounded-xl border p-3 text-left hover:border-primary/60",
+                g.id === open ? "border-primary bg-accent text-accent-foreground" : "bg-card")}>
+              <span className="flex items-center justify-between"><g.icon className="size-5 text-primary" aria-hidden="true" />
+                <ChevronDown className={cn("size-4 transition-transform", g.id === open && "rotate-180")} aria-hidden="true" /></span>
+              <span className="font-semibold">{g.title}</span>
+              <span className="text-xs text-muted-foreground">{g.of ? `${g.done} of ${g.of} recorded` : `${g.done} confirmed`}</span>
+              {g.of > 0 && <Marks done={g.done} of={g.of} />}
+              {g.note && g.done > 0 && <span className="text-xs text-muted-foreground">{g.note}</span>}
+            </button>
+          </li>))}
+      </ul>
+      <div id={`${id}-detail`} role="region" aria-live="polite" aria-label={shown ? shown.title : "Details"}
+        className={cn(shown && "rounded-xl border bg-card p-3")}>
+        {shown && (shown.detail.length ? <ul className="flex flex-col gap-2">{shown.detail}</ul>
+          : <p className="text-xs text-muted-foreground">{shown.none}</p>)}
+      </div>
+      <More icon={ListPlus} title={missing.length ? `${missing.length} not recorded` : "Nothing listed as missing"}>
+        {missing.length > 0 && <ul className="flex flex-wrap gap-1.5">{missing.map((m, k) => <li key={k}><Badge variant="outline">
+          {m.label}{m.state === "no_consent" ? " (no consent)" : ""}</Badge></li>)}</ul>}
         <a href="/health-profile" className="mt-2 inline-flex min-h-9 items-center text-xs font-medium text-primary underline">
           Update your health profile</a>
-      </Section>
-      {tools?.length ? <Section title="What VITA can access">
-        <ToolAccessList tools={tools} />
-      </Section> : null}
-      <Section title="Privacy">
-        <ul className="flex flex-col gap-1.5 text-xs text-muted-foreground">
+      </More>
+      <More icon={Lock} title="Privacy and access">
+        <ul className="mb-3 flex flex-col gap-1.5 text-xs text-muted-foreground">
           {data.notes?.map((n, k) => <li key={k} className="flex gap-1.5"><ShieldCheck className="size-3.5 shrink-0
             text-primary" aria-hidden="true" />{n}</li>)}
         </ul>
-      </Section>
+        {tools?.length ? <><h4 className="mb-1.5 text-xs font-semibold">What VITA can access</h4><ToolAccessList tools={tools} /></> : null}
+      </More>
     </div>
   )
 }

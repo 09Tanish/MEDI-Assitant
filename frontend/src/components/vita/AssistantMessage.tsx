@@ -1,5 +1,4 @@
 import { AnswerNotes, RelatedSources } from "@/components/AnswerNotes"
-import { AnswerText } from "@/components/AnswerText"
 import * as React from "react"
 import { AlertTriangle, Check, Copy, Info, Lock, RotateCcw, Sparkles } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
@@ -7,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import type { Block, PersonalItem, VitaResponse } from "@/lib/types"
 import { cn } from "@/lib/utils"
 import { CiteMark, CitationList } from "./Citations"
+import { HealthAnswer } from "./HealthAnswer"
 import { EmergencyPanel } from "./EmergencyPanel"
 import { HistoryChart } from "./HistoryChart"
 import { MediBotBlocks } from "./MediBotBlocks"
@@ -30,7 +30,11 @@ export function plainText(r: VitaResponse): string {
   if (r.response?.blocks) for (const b of r.response.blocks) out.push([b.title, b.text, ...(b.items ?? []).filter((t) => typeof t === "string")].filter(Boolean).join("\n"))
   for (const b of r.blocks) {
     if (b.type === "notice") out.push(b.text)
-    else if (b.type === "answer") out.push(b.sentences.map((s) => s.text + (s.citations.length ? ` [${s.citations.join(",")}]` : "")).join(" "))
+    else if (b.type === "answer") {
+      const said = (x: { text: string; citations: number[] }[]) => x.map((s) => s.text + (s.citations.length ? ` [${s.citations.join(",")}]` : "")).join(" ")
+      out.push(said(b.sentences), ...(b.parts ?? []).map((p) => `${p.title}\n${said(p.sentences)}`))
+    }
+    else if (b.type === "conversation") out.push([b.text, b.emergency].filter(Boolean).join("\n"))
     else if (b.type === "personal_values" || b.type === "history")
       out.push(b.title + "\n" + b.items.map((i) => `${i.label}: ${i.value ?? "—"} ${i.unit ?? ""} (${i.date ?? "no date"})`).join("\n"))
     else if (b.type === "assessment_status") out.push(`${b.title}: ${b.text}`)
@@ -73,8 +77,20 @@ function ValueRow({ i }: { i: PersonalItem }) {
   )
 }
 
-function BlockView({ b, idPrefix, openCite }: { b: Block; idPrefix: string; openCite: (n: number) => void }) {
+function BlockView({ b, idPrefix, openCite, onAsk }: { b: Block; idPrefix: string; openCite: (n: number) => void
+  onAsk?: (text: string) => void }) {
   switch (b.type) {
+    case "conversation":
+      return (
+        <div className="flex flex-col gap-3">
+          <p className="text-[15px] leading-relaxed">{b.text}</p>
+          {b.emergency && <Notice tone="warning" text={b.emergency} />}
+          {onAsk && b.suggestions.length > 0 && <ul className="flex flex-wrap gap-2" aria-label="Questions you can ask">
+            {b.suggestions.map((x) => <li key={x.text}><button type="button" onClick={() => onAsk(x.text)} className="inline-flex min-h-11
+              items-center gap-1.5 rounded-full border bg-card px-4 text-left text-sm font-medium hover:border-primary/50">
+              {x.personal && <Lock className="size-3.5 shrink-0 text-primary" aria-label="Uses your records" />}{x.text}</button></li>)}</ul>}
+        </div>
+      )
     case "notice":
       return <Notice tone={b.tone} text={b.text} />
     case "answer":
@@ -82,7 +98,7 @@ function BlockView({ b, idPrefix, openCite }: { b: Block; idPrefix: string; open
         <div>
           {b.title && <h3 className="mb-1 text-sm font-semibold">{b.title}</h3>}
           {b.response?.blocks && !b.sentences.length ? <MediBotBlocks blocks={b.response.blocks} /> : (
-            <AnswerText className="flex flex-col gap-2 text-[15px] leading-relaxed" sentences={b.sentences}
+            <HealthAnswer title={b.subject} sentences={b.sentences} parts={b.parts} body={b.body} readAs={b.read_as}
               cite={(n) => <CiteMark n={n} idPrefix={idPrefix} onOpen={openCite} />} />
           )}
           <AnswerNotes premise={b.premise_notice} limitations={b.limitations} abstention={b.abstention} />
@@ -188,7 +204,8 @@ function BlockView({ b, idPrefix, openCite }: { b: Block; idPrefix: string; open
   }
 }
 
-export function AssistantMessage({ r, idPrefix, onRetry }: { r: VitaResponse; idPrefix: string; onRetry?: () => void }) {
+export function AssistantMessage({ r, idPrefix, onRetry, onAsk }: { r: VitaResponse; idPrefix: string; onRetry?: () => void
+  onAsk?: (text: string) => void }) {
   const [openN, setOpenN] = React.useState<number | null>(null)
   const [copied, setCopied] = React.useState(false)
   const copy = async () => {
@@ -204,7 +221,7 @@ export function AssistantMessage({ r, idPrefix, onRetry }: { r: VitaResponse; id
         sm:flex" aria-hidden="true"><Sparkles className="size-4" /></span>
       <div className="min-w-0 flex-1">
         {r.emergency && <EmergencyPanel info={r.emergency} response={r.response} />}
-        {!r.emergency && (
+        {!r.emergency && r.mode !== "conversation" && (
           <div className="mb-2 flex flex-wrap items-center gap-1.5">
             <Badge variant="secondary">{MODE_LABEL[r.mode] ?? r.mode}</Badge>
             {r.personal_context_used && <Badge variant="outline" className="gap-1"><Lock className="size-3"
@@ -222,16 +239,16 @@ export function AssistantMessage({ r, idPrefix, onRetry }: { r: VitaResponse; id
           </div>
         )}
         <div className="flex flex-col gap-3">
-          {r.blocks.map((b, i) => <BlockView key={i} b={b} idPrefix={idPrefix} openCite={setOpenN} />)}
+          {r.blocks.map((b, i) => <BlockView key={i} b={b} idPrefix={idPrefix} openCite={setOpenN} onAsk={onAsk} />)}
         </div>
         <RelatedSources items={r.related_sources} note={r.related_sources_note} />
         <CitationList citations={r.citations} idPrefix={idPrefix} openN={openN} setOpenN={setOpenN} />
-        {!r.emergency && <RecordsUsed records={r.records_used} tools={r.tools_used} />}
+        {!r.emergency && r.mode !== "conversation" && <RecordsUsed records={r.records_used} tools={r.tools_used} />}
         <div className="mt-2 flex items-center gap-1 text-muted-foreground">
           <Button variant="ghost" size="sm" className="min-h-9" onClick={copy} aria-label="Copy response">
             {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}{copied ? "Copied" : "Copy"}
           </Button>
-          {onRetry && <Button variant="ghost" size="sm" className="min-h-9" onClick={onRetry}>
+          {onRetry && r.mode !== "conversation" && <Button variant="ghost" size="sm" className="min-h-9" onClick={onRetry}>
             <RotateCcw aria-hidden="true" />Ask again</Button>}
         </div>
       </div>

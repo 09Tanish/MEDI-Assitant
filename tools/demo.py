@@ -45,11 +45,14 @@ REPORT_DAYS = (330, 210, 90, 6)          # days ago; the newest report waits for
 
 
 def environment() -> dict[str, str]:
-    env = {k: v for k, v in os.environ.items() if not k.startswith(("PREVENTVITAL_", "DATABASE_URL"))}
+    # The demonstration listens on this computer only and never with a debugger, whatever the caller has set (IR-06).
+    env = {k: v for k, v in os.environ.items()
+           if not k.startswith(("PREVENTVITAL_", "DATABASE_URL", "FLASK_", "MEDIBOT_HOST", "MEDIBOT_DEBUG"))}
     for k in ("PREVENTVITAL_EMERGENCY_MODEL_DIR",):
         if k in os.environ:
             env[k] = os.environ[k]
-    return env | {"PYTHONUTF8": "1", "PREVENTVITAL_ENV": "development", "PREVENTVITAL_DEMO": "1", "MEDIBOT_PORT": PORT,
+    return env | {"PYTHONUTF8": "1", "PREVENTVITAL_ENV": "development", "PREVENTVITAL_DEMO": "1", "MEDIBOT_HOST": "127.0.0.1",
+                  "MEDIBOT_PORT": PORT,
                   "PREVENTVITAL_DATABASE_URL": f"sqlite:///{(HOME / 'demo.db').as_posix()}?timeout=30",
                   "PREVENTVITAL_LAB_STORAGE_DIR": str(HOME / "lab_files"),
                   "PREVENTVITAL_KNOWLEDGE_DIR": str(HOME / "knowledge_index"),
