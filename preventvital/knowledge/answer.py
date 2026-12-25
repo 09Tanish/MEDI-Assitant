@@ -332,10 +332,14 @@ def says_the_same(a: str, b: str) -> bool:
 
 
 def without_repeats(sentences: list[dict]) -> list[dict]:
+    """Of two that say the same, the first one; or the other, when the first leans on a sentence that is not shown ("This damage is ...")."""
     out: list[dict] = []
     for x in sentences:
-        if not any(says_the_same(x["text"], y["text"]) for y in out):
+        same = next((i for i, y in enumerate(out) if says_the_same(x["text"], y["text"])), None)
+        if same is None:
             out.append(x)
+        elif _passages.leans_back(out[same]["text"]) and not _passages.leans_back(x["text"]):
+            out[same] = x
     return out
 
 
@@ -608,7 +612,8 @@ def _saying(asked, sentences: list[dict], by_n: dict[int, Evidence], named: list
             any(_passages.about(x["text"], by_n[n].title, a) for a in named) if named else _covers(question, x["text"], by_n[n].title)
             for n in x["citations"])]
     if asked.facets == ["definition"]:
-        return [x for x in sentences if _passages.opens_with(x["text"], asked) or _passages.defines(x["text"], asked) or any(
+        return [x for x in sentences if _passages.opens_with(x["text"], asked) or _passages.defines(x["text"], asked)
+                or _passages.gives_name(x["text"], asked) or any(
             _passages.title_name(by_n[n].title).names & asked.names for n in x["citations"])]
     return [x for x in sentences if any(_passages.answers(x["text"], by_n[n].title, asked) for n in x["citations"])]
 

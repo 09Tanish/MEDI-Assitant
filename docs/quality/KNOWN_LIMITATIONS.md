@@ -356,7 +356,8 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 154. The 98 questions, their labels and the automatic measure were written by the developer. A sentence counts as on topic when it names the condition.
 155. "Stroke" and "stroke warning signs" show emergency help, not an explanation. The emergency rules were not changed.
 156. Spelling repair changes one letter in names of conditions and tests, in English only. The page always says what was read.
-157. Two answers of the older sets that were given before are now declined (Phase 19 hold-out 49 to 47 of 58, Phase 8B 79 to 77 answered).
+157. Two answers of the older sets that were given before are now declined, and 8 of 266 older questions in balance
+     (Phase 19 hold-out 49 to 47 of 58, Phase 8B 79 to 77 answered; `docs/quality/VITA_REMEDIATION.md`, section 2).
 158. A sentence from a pop-up definition of a source can still appear beside the main point ("Proteins make up the structure of a cell" under cholesterol).
 159. The drawing "Where in the body" is a schematic for 9 groups of organs. Conditions outside the page My Body have none.
 160. Outside production the server refuses other computers. A forwarding program on the same computer that hides itself completely cannot be recognised.

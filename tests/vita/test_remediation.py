@@ -129,3 +129,24 @@ def test_the_place_in_the_body_comes_from_the_page_my_body():
 def test_the_question_set_is_unchanged():
     raw = (Path(__file__).parents[2] / "evaluation/vita_remediation/questions_v1.json").read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(raw).hexdigest() == "8f1cd670dd9d55682c46bea3b07dc0c61681abe7f41e69a714bf58d0edf8fe4f"
+
+
+@pytest.mark.parametrize("question, sentence, says", [
+    ("What is diabetic neuropathy?", "Nerve damage from diabetes is called diabetic neuropathy.", True),
+    ("What is bad cholesterol?", 'One type of lipoprotein, LDL, is sometimes called the "bad" cholesterol.', True),
+    ("What is PCOS?", "Polycystic ovary syndrome (PCOS), also known as PMOS, is the name of a hormonal disorder.", True),
+    ("What is gum disease?", "Nerve damage from diabetes is called diabetic neuropathy.", False),
+    ("What is an implantable cardioverter defibrillator?", "You may need a pacemaker or an implantable cardioverter defibrillator (ICD).", False),
+    ("What is an oral glucose tolerance test?", "You will usually need an oral glucose tolerance test to confirm it.", False),
+])
+def test_a_sentence_that_gives_the_name_explains_it_and_a_passing_mention_does_not(question, sentence, says):
+    from preventvital.knowledge import passages
+
+    assert passages.gives_name(sentence, passages.understand(question)) is says
+
+
+def test_of_two_equal_sentences_the_one_that_stands_alone_is_kept():
+    from preventvital.knowledge.answer import without_repeats
+
+    a, b = {"text": "This damage is called diabetic neuropathy."}, {"text": "Nerve damage from diabetes is called diabetic neuropathy."}
+    assert without_repeats([a, b]) == [b] and without_repeats([b, a]) == [b]

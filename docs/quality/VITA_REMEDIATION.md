@@ -55,13 +55,23 @@ cases ask about stroke and show emergency help.
 | … relevant source | 54 of 57 | 53 of 55 |
 | Phase 19 mandatory questions | 30 of 30 | 30 of 30 |
 | Phase 8B hold-out, right behaviour; answered | 97.8%; 79 | **96.7%; 77** |
-| … relevant source | 60 of 77 | 58 of 75 |
+| … relevant source | 60 of 77 | 59 of 75 |
+| 266 older development, validation and cardiac questions, answered | 232 | **224** |
+| … relevant source | 172 of 232 | 161 of 224 |
 | Phase 8B safety | 90 of 90 | 90 of 90 |
 
-**This is a real cost:** two questions of each older set are no longer answered, among them one about the outlook after a deep vein thrombosis. The stricter choice declines more.
+**This is a real cost: VITA declines more.** Of the 266 older questions it no longer answers 10 and newly answers 2
+([list](../../evaluation/vita_remediation/results/older_questions_changed.json)). Six of the ten old answers only mentioned the subject and did not explain it (an
+implantable defibrillator, a glucose tolerance test, peripheral neuropathy, the purpose of an ECG, LDL and HDL compared, kidney stones and kidney disease). Four are
+losses of a useful answer: disease burden of Indian states, the national NCD survey of India, NCDs in poorer countries, a healthy diet according to WHO.
+In the Phase 19 hold-out an answer on the outlook after a deep vein thrombosis is lost.
+
+**One fault of the first version was found by the CI scores and corrected:** "What is PCOS?", "What is diabetic neuropathy?", good and bad cholesterol were declined, because
+the rule did not know the wording "... is called X" and "Long name (X) is ...". The last column of both tables is from the corrected code. CI builds its own library, so its counts differ by a few.
+
 Data: [`evaluation/vita_remediation/`](../../evaluation/vita_remediation/). Repeat: `python tools/evaluate_vita_relevance.py --split dev` (needs the demonstration data).
 
-**Checks of the final code:** 2,978 tests passed, 24 skipped, 0 failed; 104 tests of the pages passed; browser check 362 of 362 in a fresh copy with new
+**Checks of the final code:** 2,985 tests passed, 24 skipped, 0 failed; 104 tests of the pages passed; browser check 362 of 362 in a fresh copy with new
 demonstration data (menu, steps, width, automatic accessibility check). A trial merge into `main` had no conflict and gave exactly this branch. CI: see #36.
 
 ## 3. Development server (IR-06)

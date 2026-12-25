@@ -444,6 +444,21 @@ def defines(sentence: str, asked: Asked) -> bool:
     return False
 
 
+_CALLED = re.compile(r"\b(?:is|are) (?:also |sometimes |often |commonly )*(?:called|known as) (?:an? |the )?(?P<x>[^.,;:()]{3,60})", re.I)
+_SHORT_NAME = re.compile(r"^[^.,;:()]{3,80}\((?P<x>[^()]{2,40})\)")
+
+
+def gives_name(sentence: str, asked: Asked) -> bool:
+    """The name comes last or in brackets: "Nerve damage from diabetes is called diabetic neuropathy", "Polycystic ovary syndrome (PCOS) is ..."."""
+    called = any(frozenset(words(m["x"])) in asked.names for m in _CALLED.finditer(sentence))
+    short = _SHORT_NAME.match(sentence)
+    return called or bool(short and frozenset(words(short["x"])) in asked.names and _IS.search(sentence, short.end()))
+
+
+def leans_back(sentence: str) -> bool:
+    return bool(_LEANS_BACK.match(sentence))
+
+
 def _part_of_name(sentence: str, asked: Asked) -> bool:
     """ "Fat is a type of nutrient" opens the page "Dietary Fats"."""
     m = _IS.search(sentence)

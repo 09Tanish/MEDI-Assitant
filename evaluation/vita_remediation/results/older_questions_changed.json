@@ -1,0 +1,80 @@
+{
+ "_about": "Older development, validation and cardiac questions (each question once), frozen version and final code on the same machine",
+ "before_answered": 232,
+ "after_answered": 224,
+ "questions": 266,
+ "changed": [
+  {
+   "id": "ca51",
+   "question": "What is an implantable cardioverter defibrillator?",
+   "before": "answer",
+   "after": "abstain"
+  },
+  {
+   "id": "ca54",
+   "question": "Why would a doctor order an ECG?",
+   "before": "answer",
+   "after": "abstain"
+  },
+  {
+   "id": "ca85",
+   "question": "What is the difference between LDL and HDL cholesterol?",
+   "before": "answer",
+   "after": "abstain"
+  },
+  {
+   "id": "n005",
+   "question": "How does disease burden vary between Indian states?",
+   "before": "answer",
+   "after": "abstain"
+  },
+  {
+   "id": "n006",
+   "question": "What did India's National Non-communicable Disease Monitoring Survey find?",
+   "before": "answer",
+   "after": "abstain"
+  },
+  {
+   "id": "n027",
+   "question": "What is an oral glucose tolerance test?",
+   "before": "answer",
+   "after": "abstain"
+  },
+  {
+   "id": "n064",
+   "question": "Are kidney stones the same as chronic kidney disease?",
+   "before": "answer",
+   "after": "abstain"
+  },
+  {
+   "id": "n149",
+   "question": "What is peripheral neuropathy?",
+   "before": "answer",
+   "after": "abstain"
+  },
+  {
+   "id": "n177",
+   "question": "What is an ESR test?",
+   "before": "abstain",
+   "after": "answer"
+  },
+  {
+   "id": "n212",
+   "question": "What are the four main types of NCDs?",
+   "before": "abstain",
+   "after": "answer"
+  },
+  {
+   "id": "n213",
+   "question": "Why are NCDs a concern in low and middle income countries?",
+   "before": "answer",
+   "after": "abstain"
+  },
+  {
+   "id": "n124",
+   "question": "What is a healthy diet according to WHO?",
+   "before": "answer",
+   "after": "abstain"
+  }
+ ]
+}

@@ -15,9 +15,9 @@
   "evaluation/emergency_safety/holdout_v2.manifest.json": "88564c5188cca7f7c1660634352ed0ded4d136477ad4f95be08a94bf9f5146f4",
   "evaluation/emergency_safety/holdout_v3.manifest.json": "60eef7a65a84da52161a7eb0f6a82c1a3ea0c8a00aae129f7ac3f610dece1806",
   "preventvital/knowledge/multilingual.py": "2e4cfec2a8d13c04dbf65f35e7f1fb9533b5987d7a1e4f41372ea97b6a6efa11",
-  "preventvital/knowledge/answer.py": "efcc02c41bcfbe9f67a8596e91603707ee222e9da34343b73bcc19d7b5733a39",
+  "preventvital/knowledge/answer.py": "eaefedaa5cb3fb81d9d8a3fbd3489043dda049ace66ae7f16e1100de6f964916",
   "preventvital/knowledge/claim_checks.py": "b715585fd88574e4a1d1db1985d9ff3ce740f587762e0bbd525d9e11ff2c61ac",
-  "preventvital/knowledge/passages.py": "f287b821a28b14a9cb3df621fff8c610fd0ff487d64f1e2ebec54c7940909adf",
+  "preventvital/knowledge/passages.py": "0f433d4dab6f78705e90ad7fc9dbd18e78fbcfbe481773af0467d166d2a6f147",
   "preventvital/knowledge/phrasing.py": "0638f6ad64ba3c63f88b668e6ab6fb16496d2be1e168b52ef8b9a565a0a70739",
   "preventvital/local_only.py": "fb652539319643738cbc875c7ba862ad75e2c5169cfca12f0e5eeadb25d15dd2",
   "preventvital/knowledge/llm.py": "8833dffad1cb7f737f2594cd80186fc8e8e7358d85c42e4d25db2ae659874801",
@@ -2105,6 +2105,31 @@
     "preventvital/local_only.py": {
      "previous": null,
      "new": "fb652539319643738cbc875c7ba862ad75e2c5169cfca12f0e5eeadb25d15dd2"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-045",
+   "date": "2026-12-25",
+   "summary": "A sentence that gives the name of a condition ('... is called X', 'Long name (X) is ...') explains it; of two equal sentences the one that stands alone is kept",
+   "rationale": "The CI scores showed that What is PCOS and What is diabetic neuropathy were no longer answered after CHG-2026-043",
+   "regression_evidence": [
+    "tests/vita/test_remediation.py",
+    "docs/quality/VITA_REMEDIATION.md"
+   ],
+   "hazards": [
+    "HAZ-014"
+   ],
+   "artifacts": {
+    "preventvital/knowledge/answer.py": {
+     "previous": "efcc02c41bcfbe9f67a8596e91603707ee222e9da34343b73bcc19d7b5733a39",
+     "new": "eaefedaa5cb3fb81d9d8a3fbd3489043dda049ace66ae7f16e1100de6f964916"
+    },
+    "preventvital/knowledge/passages.py": {
+     "previous": "f287b821a28b14a9cb3df621fff8c610fd0ff487d64f1e2ebec54c7940909adf",
+     "new": "0f433d4dab6f78705e90ad7fc9dbd18e78fbcfbe481773af0467d166d2a6f147"
     }
    },
    "approval_status": "pending_review",
