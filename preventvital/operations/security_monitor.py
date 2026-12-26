@@ -6,12 +6,15 @@ the caller and logged by `maintenance` with a stable event name; this module sen
 """
 from __future__ import annotations
 
+import json
 import os
-from datetime import timedelta
+from datetime import datetime, timedelta
+from pathlib import Path
 
 from sqlalchemy import func, select
 
 from ..core.models import PUBLIC_REGISTRATION_ROLE, AuditEvent, DataDeletionRequest, Role, StaffSecondFactor, UserRole
+from ..assurance.models import IncidentReport
 from ..core import audit_seal
 from ..core.db import utcnow
 
@@ -33,10 +36,44 @@ MAX_MAIL_FAILURES = 3
 MAX_QUEUE_AGE = timedelta(minutes=30)
 WORKER_IDLE = timedelta(minutes=2)       # a waiting report is normally started within seconds
 MAINTENANCE_OVERDUE = timedelta(hours=26)
+MAX_BACKUP_AGE = timedelta(hours=26)
+MAX_INCIDENT_AGE = timedelta(hours=1)
+MAX_REHEARSAL_AGE = timedelta(days=35)
+BACKUP_STATE = "backup-state.json"
 
 
 def _iso(t):
     return t.isoformat(timespec="seconds") if t else None
+
+
+def _recovery_alerts(s, cfg, now, alert) -> None:
+    """Phase 17: a locked database, a lost list of deletions, backups that were not made or not tried."""
+    from ..core import recovery
+    from ..privacy import ledger
+    if recovery.open_lock(s) is not None:
+        alert("error", "recovery_open", "The database was restored and is locked until the recovery is finished.")
+    if ledger.lost(s):
+        alert("error", "ledger_missing", "The list of deletions is gone. A restore could bring deleted data back.")
+    if cfg["ENV_NAME"] != "production":
+        return
+    done = backup_state(cfg)
+    for name, code, limit, text in (
+            ("backup", "backup_overdue", MAX_BACKUP_AGE, "No backup was made in the last day."),
+            ("verified", "backup_not_verified", MAX_BACKUP_AGE, "No backup was read again and checked in the last day."),
+            ("ledger_copy", "ledger_copy_overdue", MAX_BACKUP_AGE, "The list of deletions was not copied in the last day."),
+            ("rehearsal", "restore_not_rehearsed", MAX_REHEARSAL_AGE, "No restore was tried in the last month.")):
+        if name not in done or now - done[name] > limit:
+            alert("error" if name in ("backup", "ledger_copy") else "warning", code, text)
+
+
+def backup_state(cfg) -> dict:
+    """What tools/backup.py wrote down: name -> time of the last success."""
+    directory = cfg.get("SAFEKEEPING_DIR") or cfg.get("LAB_STORAGE_DIR")
+    try:
+        raw = json.loads((Path(directory) / BACKUP_STATE).read_text())
+        return {k: datetime.fromisoformat(v) for k, v in raw.items()}
+    except (OSError, ValueError, TypeError, AttributeError):
+        return {}
 
 
 def status(s, ext, *, hours: int = 24, verify_audit: bool = True) -> dict:
@@ -93,6 +130,10 @@ def status(s, ext, *, hours: int = 24, verify_audit: bool = True) -> dict:
     if last is None or now - last > MAINTENANCE_OVERDUE:
         alert("warning", "maintenance_overdue", "Maintenance has not run in the last day.")
 
+    _recovery_alerts(s, ext.cfg, now, alert)
+    waiting = s.scalar(select(func.min(IncidentReport.created_at)).where(IncidentReport.status == "new"))
+    if waiting and now - waiting > MAX_INCIDENT_AGE:
+        alert("error", "safety_incident_waiting", "A person reported a safety incident and nobody has looked at it.")
     from ..knowledge import retraction_schedule
     if retraction_schedule.status()["overdue"]:
         alert("warning", "retraction_check_overdue", "Medical sources were not checked for retractions recently.")

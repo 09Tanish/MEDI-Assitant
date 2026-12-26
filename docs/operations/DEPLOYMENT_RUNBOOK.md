@@ -35,6 +35,7 @@ Secrets are set in the hosting provider's secret store. **Never commit them, and
 | `MEDIBOT_SECRET_KEY` | yes | 64+ random characters; fewer than 32 are refused (`python -c "import secrets;print(secrets.token_urlsafe(64))"`) |
 | `PREVENTVITAL_DATA_KEYS` | yes | Comma-separated Fernet keys, newest first (`python -c "from cryptography.fernet import Fernet;print(Fernet.generate_key().decode())"`) |
 | `PREVENTVITAL_BACKUP_KEY` | yes | A **different** Fernet key, kept somewhere other than the data keys (see `BACKUP_AND_RECOVERY.md`) |
+| `PREVENTVITAL_LEDGER_KEY` | yes | A third Fernet key for the encrypted copies of the list of deletions ([recovery](DISASTER_RECOVERY_RUNBOOK.md)) |
 | `PREVENTVITAL_AUDIT_KEY` | yes | Random text that seals the audit log. Keep a copy away from the database. Without it the key comes from `MEDIBOT_SECRET_KEY`, and older seals cannot be checked after that is changed |
 | `PREVENTVITAL_PUBLIC_BASE_URL` | no | The public `https://` address without a path. Links in account mail start with it. Required |
 | `PREVENTVITAL_SMTP_HOST`, `_PORT`, `_FROM` | no | Mail service, port (`587`) and sender address. Host and sender are required: without mail nobody can register or recover an account |
@@ -168,7 +169,8 @@ output, header check, a backup with `verify`, a restore rehearsal into a separat
 
 ## 9. Release, rollback and cost (Phase 25)
 
-**Not deployed.** These steps were run on local containers only.
+**Not deployed.** These steps were run on local containers only. Costs, hosts, release files and gates in newer form: [Phase 17](phase17/HOSTING_AND_COSTS.md),
+[strategy](phase17/INTEGRATION_AND_RELEASE.md). **Rebuild the image at least monthly** for the updates of the system.
 
 **Release.** Build the image from a merged commit and record the commit, image digest and database revision. The version label still
 reads `0.13.0 R1-rc.1` until the owner names a release. The commit tells builds apart: pass it when building, and `/api/ready` shows
@@ -186,8 +188,8 @@ sections 3 to 5.
 1. Stop the service. Keep the database and disk as they are.
 2. If the new version wrote no data, start the previous image. It reports `migrations_pending` when the database is newer than the code.
 3. Otherwise restore the backup taken before the upgrade into a **new** database and a new disk, and start the previous image there.
-4. Copy the current `.erased-accounts` file and pass it with `--erasure-ledger`, then run `maintenance`. Without it, everything deleted
-   and every consent withdrawn since the backup returns.
+4. **A restored database is closed** until the steps of the [recovery runbook](DISASTER_RECOVERY_RUNBOOK.md) are done. An image from before Phase 17 does not know this
+   lock: keep the network closed and finish the recovery with the current version first.
 5. Data entered after that backup is lost. Tell the people affected.
 
 Migrating down to `0014` and back worked with synthetic data, but a downgrade deletes the tables that later phases added.

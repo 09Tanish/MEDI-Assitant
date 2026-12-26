@@ -19,7 +19,7 @@ from preventvital.health.models import (HealthCalculation, HealthFamilyHistory, 
 from preventvital.labs.models import LabObservation, LabReport
 from preventvital.operations import maintenance
 from preventvital.pilot.models import PilotParticipant
-from preventvital.privacy import ledger
+from preventvital.privacy import ledger, ledger_copy
 from preventvital.programs.models import ProgramActivityRecord, ProgramEnrollment
 from tests.foundation.conftest import Api, make_app  # noqa: F401
 from tests.health.conftest import H, bp, single
@@ -221,4 +221,4 @@ def test_the_restore_keeps_every_kind_of_line():
     import re
     number = "0123456789abcdef" * 2
     lines = [number, *(f"{k}:{number}" for k in ledger.KINDS[1:]), f"profile:{number}@1798000000000000"]
-    assert re.findall(backup.LEDGER_LINE, "\n".join([*lines, "somebody@example.test", "goal:short"]), re.M) == lines
+    assert re.findall(ledger_copy.LINE, "\n".join([*lines, "somebody@example.test", "goal:short"]), re.M) == lines

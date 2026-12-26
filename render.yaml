@@ -38,6 +38,8 @@ services:
         sync: false           # entered by the operator; never generated into a place without escrow
       - key: PREVENTVITAL_BACKUP_KEY
         sync: false           # different from every data key
+      - key: PREVENTVITAL_LEDGER_KEY
+        sync: false           # encrypted copies of the list of deletions; different from both keys above (Phase 17)
       - key: DATABASE_URL
         fromDatabase:
           name: preventvital-db

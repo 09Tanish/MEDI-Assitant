@@ -1,0 +1,528 @@
+{
+ "_about": "Phase 17 measurements, 2026-12-26. One test machine with 4 CPUs that also ran the database and the load tool; invented people. Not a real host, not independent.",
+ "synthetic_only": true,
+ "real_host": false,
+ "independent": false,
+ "connections": {
+  "what": "Each person sends 3 requests at the same moment as all others, inside one process, PostgreSQL 16. Wrong passwords and request limits (403, 429) are expected answers.",
+  "before": [
+   {
+    "people": 4,
+    "answers_503": 0,
+    "slowest_s": 0.04,
+    "connections": 8
+   },
+   {
+    "people": 8,
+    "answers_503": 0,
+    "slowest_s": 0.09,
+    "connections": 14
+   },
+   {
+    "people": 16,
+    "answers_503": 12,
+    "slowest_s": 30.12,
+    "connections": 15
+   },
+   {
+    "people": 30,
+    "answers_503": 19,
+    "slowest_s": 30.43,
+    "connections": 15
+   }
+  ],
+  "after": [
+   {
+    "people": 4,
+    "answers_503": 0,
+    "slowest_s": 0.05,
+    "connections": 8
+   },
+   {
+    "people": 16,
+    "answers_503": 0,
+    "slowest_s": 0.39,
+    "connections": 13
+   },
+   {
+    "people": 30,
+    "answers_503": 0,
+    "slowest_s": 0.76,
+    "connections": 13
+   }
+  ]
+ },
+ "recovery_drill": {
+  "measured_on": "2026-12-26",
+  "synthetic_only": true,
+  "independent": false,
+  "real_host": false,
+  "machine": {
+   "cpus": 4,
+   "python": "3.12.3"
+  },
+  "knowledge_rows": {
+   "knowledge_claims": 0,
+   "knowledge_documents": 1163,
+   "knowledge_ingestion_errors": 0,
+   "knowledge_sources": 1127,
+   "knowledge_vectors": 21715,
+   "knowledge_chunks": 21739
+  },
+  "people": 20,
+  "bytes_per_person": 233958,
+  "backup_bytes": 57959014,
+  "database_bytes": 86670359,
+  "while_locked": {
+   "emergency": 200,
+   "emergency_names_112": true,
+   "ordinary_question": 503,
+   "sign_in_token": 200,
+   "own_records": 503,
+   "ready": 503,
+   "alive": 200
+  },
+  "opening_too_early_refused": true,
+  "again": [
+   "erased_again_after_restore: 0",
+   "conversations_deleted_again_after_restore: 0",
+   "consents_withdrawn_again_after_restore: 1",
+   "items_deleted_again_after_restore: 1",
+   "old_sign_in_data_removed_after_restore: 0",
+   ""
+  ],
+  "loss_to_open_seconds": 55.0,
+  "after_opening": {
+   "emergency": 200,
+   "emergency_names_112": true,
+   "ordinary_question": 503,
+   "sign_in_token": 200,
+   "own_records": 401,
+   "ready": 200,
+   "alive": 200
+  },
+  "deleted_report_is_back": false,
+  "old_sessions_that_work": 0,
+  "seconds": {
+   "start_of_the_service": 31.4,
+   "backup": 5.0,
+   "check_of_the_backup": 0.6,
+   "copy_of_the_ledger": 0.4,
+   "restore": 2.8,
+   "start_locked": 28.2,
+   "reconcile": 2.5,
+   "check_of_all_conditions": 4.3,
+   "open": 4.3
+  }
+ },
+ "container": {
+  "what": "Release image with a memory limit of 2 GB, PostgreSQL 16 on the same machine",
+  "empty_database_ready_s": 29.7,
+  "full_library_new_volume_ready_s": 14.4,
+  "full_library_later_start_ready_s": 13.5,
+  "memory_at_rest_mb": [
+   863,
+   653,
+   657
+  ],
+  "first_two_answers_s": [
+   0.03,
+   0.021
+  ]
+ },
+ "capacity": {
+  "seconds_per_level": 30,
+  "levels": [
+   {
+    "asked_per_second": 4,
+    "people": 12,
+    "instances": 1,
+    "requests": 154,
+    "failed": 0,
+    "all": {
+     "n": 154,
+     "p50_s": 0.018,
+     "p95_s": 0.207,
+     "p99_s": 0.238,
+     "max_s": 0.288
+    },
+    "vita": {
+     "n": 14,
+     "p50_s": 0.227,
+     "p95_s": 0.262,
+     "p99_s": 0.288,
+     "max_s": 0.288
+    },
+    "chat": {
+     "n": 42,
+     "p50_s": 0.031,
+     "p95_s": 0.037,
+     "p99_s": 0.045,
+     "max_s": 0.045
+    },
+    "web_memory_mb": [
+     1174
+    ],
+    "web_cpu_cores": [
+     0.11
+    ],
+    "database": {
+     "cpu_cores": 0.02,
+     "connections_max": 9,
+     "transactions_per_request": 12.1,
+     "cache_hit_share": 0.9996,
+     "size_mb": 84
+    },
+    "report_result_s": {
+     "n": 3,
+     "p50_s": 1.578,
+     "p95_s": 2.495,
+     "p99_s": 2.495,
+     "max_s": 2.495
+    }
+   },
+   {
+    "asked_per_second": 8,
+    "people": 24,
+    "instances": 1,
+    "requests": 306,
+    "failed": 0,
+    "all": {
+     "n": 306,
+     "p50_s": 0.015,
+     "p95_s": 0.189,
+     "p99_s": 0.223,
+     "max_s": 0.259
+    },
+    "vita": {
+     "n": 32,
+     "p50_s": 0.189,
+     "p95_s": 0.244,
+     "p99_s": 0.259,
+     "max_s": 0.259
+    },
+    "chat": {
+     "n": 62,
+     "p50_s": 0.026,
+     "p95_s": 0.042,
+     "p99_s": 0.046,
+     "max_s": 0.047
+    },
+    "web_memory_mb": [
+     1202
+    ],
+    "web_cpu_cores": [
+     0.16
+    ],
+    "database": {
+     "cpu_cores": 0.03,
+     "connections_max": 9,
+     "transactions_per_request": 8.9,
+     "cache_hit_share": 1.0,
+     "size_mb": 87
+    },
+    "report_result_s": {
+     "n": 6,
+     "p50_s": 1.622,
+     "p95_s": 2.43,
+     "p99_s": 2.43,
+     "max_s": 2.43
+    }
+   },
+   {
+    "asked_per_second": 20,
+    "people": 24,
+    "instances": 1,
+    "requests": 743,
+    "failed": 0,
+    "all": {
+     "n": 743,
+     "p50_s": 0.016,
+     "p95_s": 0.211,
+     "p99_s": 0.292,
+     "max_s": 0.383
+    },
+    "vita": {
+     "n": 79,
+     "p50_s": 0.204,
+     "p95_s": 0.341,
+     "p99_s": 0.379,
+     "max_s": 0.383
+    },
+    "chat": {
+     "n": 156,
+     "p50_s": 0.028,
+     "p95_s": 0.111,
+     "p99_s": 0.199,
+     "max_s": 0.285
+    },
+    "web_memory_mb": [
+     1202
+    ],
+    "web_cpu_cores": [
+     0.49
+    ],
+    "database": {
+     "cpu_cores": 0.07,
+     "connections_max": 10,
+     "transactions_per_request": 7.2,
+     "cache_hit_share": 1.0,
+     "size_mb": 95
+    },
+    "report_result_s": {
+     "n": 6,
+     "p50_s": 1.163,
+     "p95_s": 2.879,
+     "p99_s": 2.879,
+     "max_s": 2.879
+    }
+   },
+   {
+    "asked_per_second": 20,
+    "people": 24,
+    "instances": 2,
+    "requests": 737,
+    "failed": 0,
+    "all": {
+     "n": 737,
+     "p50_s": 0.017,
+     "p95_s": 0.199,
+     "p99_s": 0.262,
+     "max_s": 0.346
+    },
+    "vita": {
+     "n": 66,
+     "p50_s": 0.203,
+     "p95_s": 0.29,
+     "p99_s": 0.31,
+     "max_s": 0.346
+    },
+    "chat": {
+     "n": 140,
+     "p50_s": 0.033,
+     "p95_s": 0.063,
+     "p99_s": 0.085,
+     "max_s": 0.199
+    },
+    "web_memory_mb": [
+     1203,
+     1138
+    ],
+    "web_cpu_cores": [
+     0.24,
+     0.26
+    ],
+    "database": {
+     "cpu_cores": 0.09,
+     "connections_max": 13,
+     "transactions_per_request": 7.8,
+     "cache_hit_share": 1.0,
+     "size_mb": 101
+    },
+    "report_result_s": {
+     "n": 6,
+     "p50_s": 1.656,
+     "p95_s": 2.549,
+     "p99_s": 2.549,
+     "max_s": 2.549
+    }
+   }
+  ],
+  "earlier_run_while_tests_ran_beside_it": [
+   {
+    "asked_per_second": 4,
+    "people": 12,
+    "instances": 1,
+    "requests": 142,
+    "failed": 0,
+    "all": {
+     "n": 142,
+     "p50_s": 0.013,
+     "p95_s": 0.18,
+     "p99_s": 0.223,
+     "max_s": 0.237
+    },
+    "vita": {
+     "n": 11,
+     "p50_s": 0.188,
+     "p95_s": 0.237,
+     "p99_s": 0.237,
+     "max_s": 0.237
+    },
+    "chat": {
+     "n": 37,
+     "p50_s": 0.024,
+     "p95_s": 0.031,
+     "p99_s": 0.076,
+     "max_s": 0.076
+    },
+    "web_memory_mb": [
+     1154
+    ],
+    "web_cpu_cores": [
+     0.09
+    ],
+    "database": {
+     "cpu_cores": 0.01,
+     "connections_max": 8,
+     "transactions_per_request": 11.5,
+     "cache_hit_share": 0.9988,
+     "size_mb": 84
+    },
+    "report_result_s": {
+     "n": 3,
+     "p50_s": 1.716,
+     "p95_s": 2.554,
+     "p99_s": 2.554,
+     "max_s": 2.554
+    }
+   },
+   {
+    "asked_per_second": 8,
+    "people": 24,
+    "instances": 1,
+    "requests": 325,
+    "failed": 0,
+    "all": {
+     "n": 325,
+     "p50_s": 0.013,
+     "p95_s": 0.175,
+     "p99_s": 0.229,
+     "max_s": 0.244
+    },
+    "vita": {
+     "n": 25,
+     "p50_s": 0.18,
+     "p95_s": 0.238,
+     "p99_s": 0.244,
+     "max_s": 0.244
+    },
+    "chat": {
+     "n": 68,
+     "p50_s": 0.024,
+     "p95_s": 0.046,
+     "p99_s": 0.06,
+     "max_s": 0.066
+    },
+    "web_memory_mb": [
+     1169
+    ],
+    "web_cpu_cores": [
+     0.13
+    ],
+    "database": {
+     "cpu_cores": 0.02,
+     "connections_max": 9,
+     "transactions_per_request": 8.8,
+     "cache_hit_share": 1.0,
+     "size_mb": 86
+    },
+    "report_result_s": {
+     "n": 6,
+     "p50_s": 1.435,
+     "p95_s": 2.213,
+     "p99_s": 2.213,
+     "max_s": 2.213
+    }
+   },
+   {
+    "asked_per_second": 20,
+    "people": 24,
+    "instances": 1,
+    "requests": 724,
+    "failed": 0,
+    "all": {
+     "n": 724,
+     "p50_s": 0.015,
+     "p95_s": 0.182,
+     "p99_s": 0.22,
+     "max_s": 0.249
+    },
+    "vita": {
+     "n": 71,
+     "p50_s": 0.182,
+     "p95_s": 0.231,
+     "p99_s": 0.241,
+     "max_s": 0.249
+    },
+    "chat": {
+     "n": 161,
+     "p50_s": 0.026,
+     "p95_s": 0.061,
+     "p99_s": 0.09,
+     "max_s": 0.157
+    },
+    "web_memory_mb": [
+     1196
+    ],
+    "web_cpu_cores": [
+     0.43
+    ],
+    "database": {
+     "cpu_cores": 0.06,
+     "connections_max": 9,
+     "transactions_per_request": 7.3,
+     "cache_hit_share": 1.0,
+     "size_mb": 93
+    },
+    "report_result_s": {
+     "n": 6,
+     "p50_s": 1.848,
+     "p95_s": 2.06,
+     "p99_s": 2.06,
+     "max_s": 2.06
+    }
+   },
+   {
+    "asked_per_second": 20,
+    "people": 24,
+    "instances": 2,
+    "requests": 692,
+    "failed": 0,
+    "all": {
+     "n": 692,
+     "p50_s": 0.014,
+     "p95_s": 0.188,
+     "p99_s": 0.239,
+     "max_s": 0.269
+    },
+    "vita": {
+     "n": 53,
+     "p50_s": 0.201,
+     "p95_s": 0.248,
+     "p99_s": 0.257,
+     "max_s": 0.269
+    },
+    "chat": {
+     "n": 144,
+     "p50_s": 0.028,
+     "p95_s": 0.046,
+     "p99_s": 0.081,
+     "max_s": 0.191
+    },
+    "web_memory_mb": [
+     1197,
+     1164
+    ],
+    "web_cpu_cores": [
+     0.22,
+     0.18
+    ],
+    "database": {
+     "cpu_cores": 0.07,
+     "connections_max": 14,
+     "transactions_per_request": 7.9,
+     "cache_hit_share": 1.0,
+     "size_mb": 105
+    },
+    "report_result_s": {
+     "n": 6,
+     "p50_s": 1.292,
+     "p95_s": 2.246,
+     "p99_s": 2.246,
+     "max_s": 2.246
+    }
+   }
+  ]
+ }
+}

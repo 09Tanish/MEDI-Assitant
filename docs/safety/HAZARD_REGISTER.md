@@ -1227,10 +1227,12 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * List of every deletion and withdrawn consent outside the database, applied again by maintenance (`preventvital/privacy/ledger.py`)
   * Restore accepts the newest ledger (`tools/backup.py`)
-* Verification: `tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup`, `tests/integration/test_deletions_after_restore.py`
+  * A restored database answers only emergencies until deletions, withdrawals, integrity, staff rights, sessions and release state are checked and a second person opens it (`preventvital/operations/recovery.py`)
+  * Encrypted copies of the list with a key of their own (`preventvital/privacy/ledger_copy.py`)
+* Verification: `tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup`, `tests/integration/test_deletions_after_restore.py`, `tests/integration/test_recovery_lock.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]
-* Note of the engineer (not an evaluation): Between the restore and maintenance the data exists. A lost list loses the newest deletions.
+* Note of the engineer (not an evaluation): Older versions of the program do not know the lock. A lost list loses the newest deletions; then the server stays closed.
 * Open because: evidence missing. Restores were rehearsed on synthetic data only. The newest erasures can be lost with the ledger.
 
 ### HAZ-080 — A change of the audit log is not noticed

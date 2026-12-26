@@ -22,8 +22,8 @@ from sqlalchemy.orm import Session
 
 from ..consent import service as consent
 from ..core.db import utcnow
-from ..core.models import (AuthSession, ConsentRecord, DataDeletionRequest, PasswordResetToken, StaffRecoveryCode, StaffSecondFactor, User,
-                           UserProfile, UserRole)
+from ..core.models import (PUBLIC_REGISTRATION_ROLE, AuthSession, ConsentRecord, DataDeletionRequest, PasswordResetToken, Role,
+                           StaffRecoveryCode, StaffSecondFactor, User, UserProfile, UserRole)
 from . import ledger
 
 log = logging.getLogger(__name__)
@@ -141,5 +141,52 @@ def reapply_ledger(s: Session) -> int:
         user = s.get(User, uid)
         if user is not None and user.status != "deleted":
             erase_account(s, user)
+            n += 1
+    return n
+
+
+# --------------------------------------------------------------------------- old sign-in data in a backup (Phase 17)
+# The entry is written at the moment of the change itself. Only what is clearly older than the entry is the old one.
+CLEARLY = timedelta(seconds=1)
+
+
+def _older(kind: str, number: str, when) -> bool:
+    entry = ledger.last_deleted(kind).get(number)
+    return entry is not None and when is not None and when < entry - CLEARLY
+
+
+@ledger.after_restore("password")
+def _old_passwords(s: Session, numbers: list[str]) -> int:
+    """The password that a person replaced must not work again. They get a new one by "Forgot password"."""
+    n = 0
+    for user in ledger.present(s, User.id, numbers):
+        if user.password_hash is not None and _older("password", user.id, user.password_changed_at or user.created_at):
+            user.password_hash = None
+            s.execute(delete(AuthSession).where(AuthSession.user_id == user.id))
+            n += 1
+    return n
+
+
+@ledger.after_restore("factor")
+def _old_authenticators(s: Session, numbers: list[str]) -> int:
+    """A replaced or lost authenticator app must not work again. An administrator hands out a new setup code."""
+    n = 0
+    for row in ledger.present(s, StaffSecondFactor.user_id, numbers):
+        if _older("factor", row.user_id, row.confirmed_at):
+            row.secret = row.pending_secret = row.confirmed_at = row.setup_code_hash = row.setup_expires_at = None
+            s.execute(delete(StaffRecoveryCode).where(StaffRecoveryCode.user_id == row.user_id))
+            s.execute(delete(AuthSession).where(AuthSession.user_id == row.user_id))
+            n += 1
+    return n
+
+
+@ledger.after_restore("role")
+def _old_roles(s: Session, numbers: list[str]) -> int:
+    n, wanted = 0, set(numbers)
+    for row, name in s.execute(select(UserRole, Role.name).join(Role, Role.id == UserRole.role_id)
+                               .where(Role.name != PUBLIC_REGISTRATION_ROLE)).all():
+        number = ledger.role_number(row.user_id, name)
+        if number in wanted and _older("role", number, row.granted_at):
+            s.delete(row)
             n += 1
     return n

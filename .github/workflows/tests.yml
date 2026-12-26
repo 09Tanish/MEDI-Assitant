@@ -202,6 +202,13 @@ jobs:
           B=$(docker history --no-trunc --human=false --format '{{.Size}}' preventvital:ci | awk '{s+=$1} END {printf "%.0f", s}')
           echo "Image: $((B / 1000000)) MB unpacked (all layers), limit 1500 MB" | tee -a "$GITHUB_STEP_SUMMARY"
           test "$B" -le 1500000000
+      - name: No security update of the operating system is missing in the image (Phase 17)
+        # Flaws without an update, and the two PostgreSQL programs copied by hand, are not found by this:
+        # docs/operations/phase17/SECURITY_READINESS.md.
+        run: |
+          docker run --rm --user 0 --entrypoint sh preventvital:ci -c 'apt-get update -qq && apt-get -s upgrade' > updates.txt
+          grep -c '^Inst' updates.txt || true
+          if grep '^Inst.*-security' updates.txt; then exit 1; fi
       - name: Run in production mode
         run: |
           # Account mail goes to a mailbox on this machine that delivers nothing (audit package 2).
@@ -240,7 +247,7 @@ jobs:
       - name: Check readiness, headers and production safety settings
         run: |
           curl -sf -H 'X-Forwarded-Proto: https' localhost:8000/api/ready | tee ready.json
-          python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0023' and d['checks']['emergency_recognition']['status']=='ok', d"
+          python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0024' and d['checks']['emergency_recognition']['status']=='ok', d"
           python3 tools/check_release_identity.py --image preventvital:ci --ready ready.json --commit "$GITHUB_SHA"
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-Proto: https' localhost:8000/static/illustrations/heart.webp)" = 404
           # audit package 5: the search for answers uses the semantic model of the image, not the test stand-in

@@ -112,12 +112,24 @@ def copy_new(s: Session, cfg: dict) -> int:
     known = _copies(path)
     rows = [r for r in s.scalars(select(AuditSeal).where(AuditSeal.id > max(known, default=0)).order_by(AuditSeal.id))]
     if rows:
+        path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
         fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
         with os.fdopen(fd, "a") as fh:
             fh.write("".join(json.dumps({"seal": r.id, "digest": r.digest}) + "\n" for r in rows))
             fh.flush()
             os.fsync(fh.fileno())
     return len(rows)
+
+
+def set_aside(s: Session, cfg: dict, number: int) -> bool:
+    """After a recovery: the copies belong to a database that no longer exists. They are kept under another name, and the
+    copies of this database start anew."""
+    path = _copies_path(cfg)
+    if path is None or compare_copies(s, cfg)["status"] not in ("missing", "changed"):
+        return False
+    kept = path.with_name(f"audit-seals-before-recovery-{utcnow():%Y%m%dT%H%M%S}-{number}.jsonl")
+    path.rename(kept)
+    return True
 
 
 def compare_copies(s: Session, cfg: dict) -> dict:

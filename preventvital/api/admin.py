@@ -14,9 +14,10 @@ from ..core import audit
 from ..accounts import second_factor
 from ..accounts import service as accounts
 from ..core.authz import is_staff, recent_second_factor, require_user, roles_required
-from ..core.db import get_session, transaction
+from ..core.db import get_session, transaction, utcnow
 from ..core.errors import ApiError
 from ..core.models import ALL_ROLES, ROLE_ADMIN, AuditEvent, Role, User
+from ..privacy import ledger
 from . import bp
 
 
@@ -101,6 +102,8 @@ def revoke_role(user_id, role_name):
         target, role = _target_and_role(user_id, role_name)
         if role in target.roles:
             target.roles.remove(role)
+            ledger.record_after_commit(get_session(), "role", [ledger.at_this_moment(
+                ledger.role_number(target.id, role_name), utcnow())])
     audit.record("admin.role.revoke", actor_user_id=admin.id, target_type="user", target_id=target.id,
                  details={"role": role_name})
     return jsonify({"user": _admin_user_json(target)})

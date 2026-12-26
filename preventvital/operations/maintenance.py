@@ -13,7 +13,7 @@ from flask import current_app
 from sqlalchemy import delete, or_
 
 from ..core.models import AuthSession, PasswordResetToken
-from ..core import audit, audit_seal
+from ..core import audit, audit_seal, recovery
 from ..core.db import independent_session, only_one, utcnow
 from . import security_monitor
 
@@ -85,7 +85,23 @@ def _withdrawn_again(s, cfg):
 
 def _items_again(s, cfg):
     from ..privacy import ledger
-    return ledger.reapply(s, ledger.KINDS[ledger.KINDS.index("pilot") + 1:])
+    return ledger.reapply(s, [k for k in ledger.KINDS[ledger.KINDS.index("pilot") + 1:] if k not in ledger.SECURITY])
+
+
+def _sign_in_again(s, cfg):
+    from ..privacy import ledger
+    return ledger.reapply(s, ledger.SECURITY)
+
+
+def _ledger_seen(s, cfg):
+    from ..privacy import ledger
+    if recovery.open_lock(s) is None:       # in a restored database the list may be the old one of the backup
+        ledger.note_seen(s)
+    return 0
+
+
+def _old_database(s, cfg):
+    return int(recovery.detect(s, cfg))
 
 
 def _seal(s, cfg):
@@ -97,12 +113,16 @@ def _seal_copies(s, cfg):
     return audit_seal.copy_new(s, cfg)
 
 
-STEPS = (("accounts_erased", _deletions), ("erased_again_after_restore", _reapply),
+# The look at the age of the database comes before anything that writes new seals.
+STEPS = (("older_database_locked", _old_database), ("accounts_erased", _deletions), ("erased_again_after_restore", _reapply),
          ("vita_conversations", _vita), ("ended_sessions", _auth_records), ("saved_chats", _saved_chats),
          ("chat_sessions", _chat_sessions), ("conversations_deleted_again_after_restore", _deleted_again),
          ("consents_withdrawn_again_after_restore", _withdrawn_again), ("items_deleted_again_after_restore", _items_again),
+         ("old_sign_in_data_removed_after_restore", _sign_in_again),
          ("rate_limits", _rate_limits),
-         ("audit_events_sealed", _seal), ("audit_seals_copied", _seal_copies))
+         ("audit_events_sealed", _seal), ("audit_seals_copied", _seal_copies), ("ledger_seen", _ledger_seen))
+
+STEP = dict(STEPS)
 
 
 def run() -> dict:

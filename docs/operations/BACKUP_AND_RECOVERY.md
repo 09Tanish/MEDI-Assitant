@@ -59,7 +59,7 @@ Recovery into a new environment (new empty PostgreSQL database and a new empty d
 python tools/backup.py restore BUNDLE --database-url postgresql://.../pv_recovered --storage-dir /data/lab_files
 ```
 
-Then deploy the image against the recovered database with the **same data keys**, and check `/api/ready`.
+Then deploy the image against the recovered database with the **same data keys** and follow [DISASTER_RECOVERY_RUNBOOK.md](DISASTER_RECOVERY_RUNBOOK.md): the database is closed.
 
 Recommended schedule **[SPEC: to be set by the operator]**: daily `create` + `verify`, copied off-platform; a
 monthly `rehearse`; managed-database point-in-time recovery enabled as a second layer. The recovery point objective
@@ -134,14 +134,11 @@ A backup still holds what people deleted or withdrew after it was made. The numb
 `PREVENTVITAL_SAFEKEEPING_DIR/.erased-accounts` (without that setting: beside the report files), outside the database: accounts, conversations, reports,
 readings, lifestyle entries, goals, own and family history, care notes, program enrolments, the profile, withdrawn consents and leaving a pilot. Never names or values.
 
-1. Give the newest ledger to the restore: `python tools/backup.py restore BUNDLE --database-url URL --storage-dir DIR
-   --erasure-ledger /path/to/.erased-accounts`.
-2. **Before letting people in**, run `flask --app app preventvital maintenance`. It deletes all of this again and withdraws the consents again, with the data they covered. The counts
-   `erased_again_after_restore`, `conversations_deleted_again_after_restore`, `consents_withdrawn_again_after_restore` and `items_deleted_again_after_restore` say how much came back. `failed` must be empty.
-3. Copy the ledger to separate storage every day. If the disk is lost, the bundle holds only the erasures up to the backup.
+**Since Phase 17 a restored database is closed** until these are done again and people looked at the result:
+[DISASTER_RECOVERY_RUNBOOK.md](DISASTER_RECOVERY_RUNBOOK.md) has the steps. Encrypted copies of the list for another place: `tools/backup.py ledger-copy`.
 
-**Not covered** (known limitation 172): deletions made before this list existed for their kind; deletions after the last copy of the list, if the list is lost; corrections, which go back to the state of the backup; decisions of staff (roles, blocked accounts,
-exclusion from a pilot) and changed passwords. Check the last two by hand. Between the restore and `maintenance` the data is there.
+**Not covered** (known limitation 172): deletions made before this list existed for their kind; deletions after the last copy of the list, if the list is lost; corrections, which go back to the state of the backup; blocked accounts and exclusion from a pilot. Changed passwords,
+removed second factors and removed roles are on the list since Phase 17: an older password no longer works after a restore.
 
 Tests: `tests/integration/test_deletions_after_restore.py` (SQLite and PostgreSQL) and
 `tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup`. Audit seals are

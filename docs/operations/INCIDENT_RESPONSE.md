@@ -34,6 +34,11 @@ qualified reviewer. This document does not claim DPDP compliance.
 original MediBot chat keeps working (tested). Check the managed database status and connection limits. Do not
 restart repeatedly against a database in recovery. If the data is lost, restore (`BACKUP_AND_RECOVERY.md`).
 
+**Restored database (`recovery_in_progress`, `recovery_open`).** The server is closed on purpose and answers emergencies only. Follow the
+[recovery runbook](DISASTER_RECOVERY_RUNBOOK.md); two people are needed. If nobody restored anything, treat it as SEV-1: somebody exchanged the database.
+
+**Busy (`busy`, 503).** All places for requests were taken for 10 seconds. Nothing was changed and emergency messages go on. Look at load and slow requests (`CAPACITY.md`).
+
 **Migrations pending (`migrations_pending`).** The code is newer than the database. Run
 `flask --app app preventvital migrate` from one instance; do not let several instances race.
 

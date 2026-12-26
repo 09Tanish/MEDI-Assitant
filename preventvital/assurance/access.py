@@ -22,9 +22,10 @@ import logging
 from collections.abc import Callable
 
 from flask import Flask, current_app, jsonify, request
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from ..core import release
+from ..core import recovery, release
 from ..core.environment import is_production
 from . import suspension
 from .gates import release_problem
@@ -96,8 +97,10 @@ def classify(endpoint: str) -> str | None:
 
 @release.answered_by
 def capability_problem(s, cfg: dict, capability: str) -> str | None:
-    """Suspension, then the release gates. Unreadable records count as closed in production."""
+    """A recovery, suspension, then the release gates. Unreadable records count as closed in production."""
     try:
+        if recovery.open_lock(s) is not None:       # the report worker asks here too
+            return recovery.CODE
         if suspension.suspended(s, cfg):
             return "service_suspended"
         return release_problem(s, cfg, capability)
@@ -142,8 +145,8 @@ def _emergency(app: Flask) -> dict | None:
 
 
 def _refuse(app: Flask, code: str, capability: str | None):
-    status = 503 if code in ("service_suspended", "release_status_unavailable") else 403
-    out: dict = {"error": SUSPENDED if code == "service_suspended" else NOT_RELEASED, "code":
+    status = 503 if code in ("service_suspended", "release_status_unavailable", recovery.CODE) else 403
+    out: dict = {"error": {"service_suspended": SUSPENDED, recovery.CODE: recovery.TEXT}.get(code, NOT_RELEASED), "code":
            "capability_not_released" if status == 403 and code != "pilot_participants_only" else code,
            "reason": code, "capability": capability}
     if request.method in ("POST", "PUT", "PATCH"):
@@ -170,12 +173,37 @@ def _rule_problem(s: Session, cfg: dict, capability: str, participant: bool) -> 
     return next((why for rule in _rules if (why := rule(s, cfg, capability, participant))), None)
 
 
+IN_RECOVERY = ("health", "ready", "get_csrf", "_metrics")            # everything else is closed; ANONYMOUS answers emergencies only
+ANONYMOUS = ("chat", "symptom_check")
+
+
+def _recovery(app: Flask, name: str):
+    """The refusal while a restored database is being checked (core/recovery.py), else None."""
+    from ..core.db import get_session
+    s = get_session()
+    try:
+        closed = recovery.locked(app, s)
+        s.rollback()
+    except SQLAlchemyError as exc:
+        if not recovery.database_answers(s):
+            return None         # no database: nothing can be shown from it, and the emergency answers need none
+        log.error("the state of the recovery could not be read (%s): the service is closed", type(exc).__name__)
+        closed = True
+    if not closed or (name in ANONYMOUS and _emergency(app) is not None):
+        return None
+    return _refuse(app, recovery.CODE, None)
+
+
 def check_request(app: Flask):
     """None when the request may go on, else the refusal."""
     if not request.path.startswith("/api/") or request.endpoint is None or request.method == "OPTIONS":
         return None
     from ..core.db import get_session
     cfg, name = app.extensions["preventvital"].cfg, request.endpoint.removeprefix(PREFIX)
+    if name not in IN_RECOVERY:
+        refused = _recovery(app, name)
+        if refused is not None:
+            return refused
     cls = classify(request.endpoint)
     if cls in OPEN_CLASSES:
         return None

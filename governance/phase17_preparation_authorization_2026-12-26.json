@@ -1,0 +1,41 @@
+{
+ "_about": "Repository owner's conditional acceptance of the Phase 16 papers and the restore correction, and authorization to prepare Phase 17. A record of an owner decision, not a clinical, legal or regulatory approval and not authorization to merge or deploy.",
+ "date": "2026-12-26",
+ "decided_by": "repository owner",
+ "decision": "conditional_engineering_acceptance",
+ "owner_words": "I conditionally accept Phase 16 regulatory preparation and the backup restoration correction in PR #41, commit a77a8d8, for engineering progression.",
+ "accepted": {
+  "pr": 41,
+  "branch": "feature/preventvital-restore-deletions",
+  "head": "a77a8d8261cee04ada4956f2f16af7f8b71d76ce",
+  "checks_passed": 32,
+  "checks_total": 32
+ },
+ "authorized": "Phase 17 deployment readiness preparation: DR-01 to DR-10. Preparation and isolated technical verification only",
+ "branch": "feature/preventvital-phase17-deployment",
+ "release_blockers": {
+  "RB-1": "open",
+  "RB-2": "corrected in code, subject to independent verification and clinical approval",
+  "RB-3": "corrected in code, subject to independent verification and clinical approval"
+ },
+ "preserved": {
+  "weaknesses": 28,
+  "open_hazards": 83,
+  "candidate_hazards": 7,
+  "clinical_approvals": 0,
+  "frozen_prototype": "b7dc8fb54c57049c6935254d36535acd1ec99edf"
+ },
+ "backlog": "The original 12 PreventVital 2.0 packages and the component research stay in docs/product/PREVENTVITAL_2_UI_UX_RESEARCH.md",
+ "not_authorized": [
+  "Merging or changing main",
+  "Public deployment",
+  "Buying infrastructure or services",
+  "Publishing a release or pushing a tag",
+  "Recruiting patients",
+  "Activating restricted medical capabilities",
+  "Claims of clinical or regulatory approval",
+  "Beginning the redesign",
+  "R06"
+ ],
+ "next": "Stop after the verified Phase 17 readiness report"
+}

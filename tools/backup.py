@@ -5,6 +5,8 @@ Encrypted backup, verification and isolated restore for PreventVital (Phase 13).
     python tools/backup.py verify  BUNDLE                    # decrypt, check every checksum and the manifest
     python tools/backup.py restore BUNDLE --database-url URL --storage-dir DIR
     python tools/backup.py rehearse --out DIR                # create, restore into a throw-away copy, validate
+    python tools/backup.py ledger-copy --out OTHER_DIR       # encrypted copy of the list of deletions (Phase 17)
+    python tools/backup.py ledger-verify COPY
 
 Configuration comes from the same environment variables as the application (PREVENTVITAL_DATABASE_URL or
 DATABASE_URL, PREVENTVITAL_LAB_STORAGE_DIR) plus PREVENTVITAL_BACKUP_KEY: a Fernet key used ONLY for backups
@@ -25,6 +27,9 @@ for recovery into a new, isolated environment, never for overwriting a database 
 After restoring it validates the migration revision, the row counts, that every stored report file referenced by
 the database exists, and, when PREVENTVITAL_DATA_KEYS is set, that the data keys decrypt every file and a sample
 of encrypted columns (proving the keys were recovered too).
+
+A restored database is locked (Phase 17): the application answers nobody except in an emergency until
+`flask --app app preventvital recovery` was finished (docs/operations/DISASTER_RECOVERY_RUNBOOK.md).
 """
 from __future__ import annotations
 
@@ -49,6 +54,7 @@ from sqlalchemy.engine import make_url
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from preventvital.privacy import ledger_copy  # noqa: E402
 
 FORMAT = 1
 MAGIC = b"PVBK1\n"
@@ -56,13 +62,73 @@ FRAME = 8 * 1024 * 1024
 STORAGE_KEY_LEN = 32
 ERASURE_LEDGER = ".erased-accounts"      # preventvital/privacy/ledger.LEDGER_NAME (Phase 24)
 KEY_FILE = ".preventvital-keys"
-LEDGER_LINE = r"^(?:[a-z]+:)?[0-9a-f]{32}(?:@\d{1,18})?$"      # every kind, also one that is newer than this tool
 # What an anonymous visitor said and did not choose to save ends within hours. A backup would keep it for years.
 NOT_IN_A_BACKUP = ("chat_session_conversations", "chat_sessions")
 
 
+LOCK_TABLE = "recovery_locks"             # Phase 17: never copied; every restore writes a new, closed one
+STATE = "backup-state.json"               # preventvital/operations/security_monitor.BACKUP_STATE
+
+
 class BackupError(RuntimeError):
     pass
+
+
+def _now() -> str:
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+
+def _safekeeping() -> Path | None:
+    d = os.environ.get("PREVENTVITAL_SAFEKEEPING_DIR") or os.environ.get("PREVENTVITAL_LAB_STORAGE_DIR")
+    return Path(d) if d else None
+
+
+def _note(*names: str) -> None:
+    """Write down what succeeded, so that the monitoring can report a backup that was not made or not checked."""
+    d = _safekeeping()
+    if d is None or not d.is_dir():
+        return
+    f = d / STATE
+    try:
+        state = json.loads(f.read_text())
+    except (OSError, ValueError):
+        state = {}
+    state.update({n: _now() for n in names})
+    fresh = d / f".{STATE}.{os.getpid()}"
+    fresh.write_text(json.dumps(state, sort_keys=True))
+    os.chmod(fresh, 0o600)
+    fresh.replace(f)
+
+
+# ----------------------------------------------------------------- separate copy of the list of deletions
+def copy_ledger(directory: str, out_dir: str, key: str | None = None) -> Path:
+    target = ledger_copy.copy_ledger(directory, out_dir, key, _data_keys())
+    _note("ledger_copy")
+    return target
+
+
+# ----------------------------------------------------------------- the lock of a restored database
+def _lock(url: str, details: dict) -> None:
+    from preventvital.core.models import RecoveryLock
+    engine = create_engine(url)
+    try:
+        table = RecoveryLock.__table__
+        table.create(engine, checkfirst=True)
+        with engine.begin() as conn:
+            conn.execute(table.delete())
+            conn.execute(table.insert().values(source="restore", opened_at=dt.datetime.now(dt.timezone.utc), details=details))
+    finally:
+        engine.dispose()
+
+
+def _lock_details(url: str, details: dict) -> None:
+    from preventvital.core.models import RecoveryLock
+    engine = create_engine(url)
+    try:
+        with engine.begin() as conn:
+            conn.execute(RecoveryLock.__table__.update().values(details=details))
+    finally:
+        engine.dispose()
 
 
 # ----------------------------------------------------------------- helpers
@@ -90,7 +156,8 @@ def _data_keys() -> list[str]:
 
 
 def _backup_fernet(key: str | None) -> Fernet:
-    key = key or os.environ.get("PREVENTVITAL_BACKUP_KEY")
+    from preventvital.core.keystore import secret
+    key = key or secret("PREVENTVITAL_BACKUP_KEY")
     if not key:
         raise BackupError("PREVENTVITAL_BACKUP_KEY is not set")
     if key in _data_keys():
@@ -161,7 +228,7 @@ def _row_counts(url: str) -> dict[str, int]:
     engine = create_engine(_normalize(url))
     try:
         with engine.connect() as conn:
-            names = sorted(inspect(conn).get_table_names())
+            names = sorted(set(inspect(conn).get_table_names()) - {LOCK_TABLE})
             return {t: conn.execute(text(f'SELECT COUNT(*) FROM "{t}"')).scalar_one() for t in names}  # nosec B608
     finally:
         engine.dispose()
@@ -245,6 +312,7 @@ def create_backup(database_url: str, storage_dir: str | None, out_dir: str, back
             for table in NOT_IN_A_BACKUP:
                 if table in tables:
                     dst.execute(f'DELETE FROM "{table}"')  # nosec B608 - fixed names
+            dst.execute(f'DROP TABLE IF EXISTS "{LOCK_TABLE}"')
             dst.commit()
             dst.execute("VACUUM")
             dst.close()
@@ -252,7 +320,7 @@ def create_backup(database_url: str, storage_dir: str | None, out_dir: str, back
             dump = work / "database.pgdump"
             args, env = _pg_args(url)
             _run_pg([_pg_tool("pg_dump", url), "--format=custom", "--no-owner", "--no-privileges",
-                     *(f"--exclude-table-data={t}" for t in NOT_IN_A_BACKUP), *args,
+                     *(f"--exclude-table-data={t}" for t in NOT_IN_A_BACKUP), f"--exclude-table={LOCK_TABLE}*", *args,
                      "--file", str(dump)], env, "pg_dump")
         else:
             raise BackupError(f"unsupported database: {dialect}")
@@ -288,6 +356,7 @@ def create_backup(database_url: str, storage_dir: str | None, out_dir: str, back
     side = bundle.with_suffix(".pvbak.sha256")
     side.write_text(f"{_sha256(bundle)}  {bundle.name}\n")
     os.chmod(side, 0o600)
+    _note("backup")
     return bundle
 
 
@@ -320,6 +389,7 @@ def verify_backup(bundle: str, backup_key: str | None = None) -> dict:
     fernet = _backup_fernet(backup_key)
     with tempfile.TemporaryDirectory(prefix="pvbak-verify-") as tmp:
         m = _unpack(Path(bundle), fernet, Path(tmp))
+    _note("verified")
     return {"status": "ok", "revision": m["revision"], "dialect": m["dialect"], "tables": len(m["row_counts"]),
             "rows": sum(m["row_counts"].values()), "files": len(m["files"]), "created_at": m["created_at"]}
 
@@ -327,9 +397,13 @@ def verify_backup(bundle: str, backup_key: str | None = None) -> dict:
 # ----------------------------------------------------------------- restore
 def restore_backup(bundle: str, database_url: str, storage_dir: str, backup_key: str | None = None,
                    erasure_ledger: str | None = None) -> dict:
-    """erasure_ledger: the current `.erased-accounts` file. Accounts erased after the backup was made come back with
-    the database; `flask preventvital maintenance` erases them again when their ids are in the restored ledger."""
-    ledger_ids = set(re.findall(LEDGER_LINE, Path(erasure_ledger).read_text(), re.M)) if erasure_ledger else set()
+    """The restored database is locked (preventvital/core/recovery.py) from before its data is there, also when this
+    stops half way. `flask preventvital recovery` shows and does what opens it.
+
+    erasure_ledger: the current `.erased-accounts` file or an encrypted copy of it. What was deleted after the backup was
+    made comes back with the database and is deleted again when it is in the ledger."""
+    given = ledger_copy.read_ledger(erasure_ledger) if erasure_ledger else None
+    ledger_ids = set(given["ledger"]) if given else set()
     fernet = _backup_fernet(backup_key)
     url = _normalize(database_url)
     target_files = Path(storage_dir)
@@ -348,7 +422,11 @@ def restore_backup(bundle: str, database_url: str, storage_dir: str, backup_key:
         dialect = make_url(url).get_backend_name()
         if dialect != m["dialect"]:
             raise BackupError(f"bundle holds a {m['dialect']} database; target is {dialect}")
+        made = dt.datetime.strptime(m["created_at"], "%Y%m%dT%H%M%SZ").replace(tzinfo=dt.timezone.utc)
+        lock = {"restored": False, "backup_created_at": made.isoformat(), "backup_revision": m["revision"],
+                "ledger": {"complete_until": given["complete_until"], "entries": len(ledger_ids)} if given else None}
         if dialect == "sqlite":
+            _lock(f"sqlite:///{work / m['database_file']}", lock)      # copied together with the data
             dst = Path(make_url(url).database)
             src = sqlite3.connect(work / m["database_file"])
             out = sqlite3.connect(dst)
@@ -357,6 +435,7 @@ def restore_backup(bundle: str, database_url: str, storage_dir: str, backup_key:
             src.close()
             out.close()
         else:
+            _lock(url, lock)                                           # first the lock, then the data
             args, env = _pg_args(url)
             _run_pg([_pg_tool("pg_restore", url), "--no-owner", "--no-privileges", "--exit-on-error",
                      *args, str(work / m["database_file"])], env, "pg_restore")
@@ -370,7 +449,9 @@ def restore_backup(bundle: str, database_url: str, storage_dir: str, backup_key:
             old = set(ledger.read_text().split()) if ledger.exists() else set()
             ledger.write_text("".join(f"{x}\n" for x in sorted(old | ledger_ids)))
             os.chmod(ledger, 0o600)
-    return validate_restore(m, url, storage_dir)
+    result = validate_restore(m, url, storage_dir)
+    _lock_details(url, {**lock, "restored": result["status"] == "ok", "restore": result, "restore_ended_at": _now()})
+    return result | {"locked": True}
 
 
 def validate_restore(manifest: dict, database_url: str, storage_dir: str) -> dict:
@@ -466,6 +547,8 @@ def rehearse(database_url: str, storage_dir: str | None, out_dir: str, backup_ke
                 with admin.connect() as conn:
                     conn.execute(text(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)'))
                 admin.dispose()
+    if result["status"] == "ok":
+        _note("rehearsal")
     return {"bundle": bundle.name, "verify": verified, "restore": result}
 
 
@@ -481,7 +564,11 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("bundle")
     r.add_argument("--database-url", required=True)
     r.add_argument("--storage-dir", required=True)
-    r.add_argument("--erasure-ledger", help="the current .erased-accounts file; run maintenance after the restore")
+    r.add_argument("--erasure-ledger", help="the current .erased-accounts file or the newest .pvledger copy")
+    lc = sub.add_parser("ledger-copy", help="encrypted copy of the list of deletions, for another place than the backups")
+    lc.add_argument("--out", required=True)
+    lv = sub.add_parser("ledger-verify")
+    lv.add_argument("copy")
     a = ap.parse_args(argv)
     db = os.environ.get("PREVENTVITAL_DATABASE_URL") or os.environ.get("DATABASE_URL")
     store = os.environ.get("PREVENTVITAL_LAB_STORAGE_DIR")
@@ -490,14 +577,23 @@ def main(argv: list[str] | None = None) -> int:
             raise BackupError("set PREVENTVITAL_DATABASE_URL or DATABASE_URL")
         if a.cmd == "create":
             out = {"bundle": str(create_backup(db, store, a.out))}
+        elif a.cmd == "ledger-copy":
+            home = _safekeeping()
+            if home is None:
+                raise BackupError("set PREVENTVITAL_SAFEKEEPING_DIR or PREVENTVITAL_LAB_STORAGE_DIR")
+            out = {"copy": str(copy_ledger(str(home), a.out))}
+        elif a.cmd == "ledger-verify":
+            found = ledger_copy.read_ledger(a.copy)
+            out = {"status": "ok", "complete_until": found["complete_until"], "entries": len(found["ledger"]),
+                   "seals": len(found["seals"])}
         elif a.cmd == "verify":
             out = verify_backup(a.bundle)
         elif a.cmd == "restore":
             out = restore_backup(a.bundle, a.database_url, a.storage_dir, erasure_ledger=a.erasure_ledger)
         else:
             out = rehearse(db, store, a.out)
-    except (BackupError, subprocess.CalledProcessError) as exc:
-        msg = str(exc) if isinstance(exc, BackupError) else f"{exc.cmd[0]} failed (exit {exc.returncode})"
+    except (BackupError, ledger_copy.LedgerCopyError, subprocess.CalledProcessError) as exc:
+        msg = str(exc) if isinstance(exc, (BackupError, ledger_copy.LedgerCopyError)) else f"{exc.cmd[0]} failed (exit {exc.returncode})"
         print(json.dumps({"status": "error", "error": msg}))
         return 1
     print(json.dumps(out, indent=2, default=str))

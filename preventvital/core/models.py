@@ -222,6 +222,20 @@ class AuditSeal(Base):
     digest: Mapped[str] = mapped_column(String(64), nullable=False)
 
 
+class RecoveryLock(Base):
+    """An open row (`released_at` is empty) keeps a restored database closed (core/recovery.py). `details`: what was
+    checked, by whom and when. No health data."""
+    __tablename__ = "recovery_locks"
+    __table_args__ = (CheckConstraint("source IN ('restore','detected')", name="source"),)
+
+    seq: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    source: Mapped[str] = mapped_column(String(16), nullable=False)
+    opened_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+    details: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
+    released_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    released_by: Mapped[str | None] = mapped_column(String(120))
+
+
 class DataDeletionRequest(Base):
     __tablename__ = "data_deletion_requests"
     __table_args__ = (

@@ -205,6 +205,9 @@ export interface Answers {
       encryption: {
         status: string
       }
+      recovery: {
+        status: string
+      }
       report_storage: {
         initialized?: boolean
         sampled_missing?: number
