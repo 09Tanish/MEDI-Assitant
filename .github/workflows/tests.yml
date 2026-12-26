@@ -126,7 +126,7 @@ jobs:
           node demo_check.js; $code = $LASTEXITCODE
           Pop-Location
           taskkill /T /F /PID $p.Id | Out-Null
-          if ($code -ne 0) { Get-Content "$env:RUNNER_TEMP\err.log" -Tail 60; exit 1 }
+          if ($code -ne 0) { Select-String -Path "$env:RUNNER_TEMP\err.log" -Pattern '" 50\d ','WARNING','ERROR' | Select-Object -First 60 | ForEach-Object Line; Get-Content "$env:RUNNER_TEMP\err.log" -Tail 60; exit 1 }
 
   frontend:
     # Phase 10: React/TypeScript interface. Typecheck, component tests, colour-contrast check, production build, and
