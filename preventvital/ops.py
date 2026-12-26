@@ -109,10 +109,20 @@ def _emergency_check(app: Flask) -> dict:
     return {"status": "disabled", "detail": "phrase patterns only: the emergency model is not installed or cannot run"}
 
 
+def _recovery_check(app: Flask) -> dict:
+    """Phase 17: a restored database is not ready before its recovery is finished."""
+    from .core import recovery
+    try:
+        with app.extensions["preventvital"].db.session_factory() as s:
+            return {"status": "error", "code": recovery.CODE} if recovery.locked(app, s) else {"status": "ok"}
+    except SQLAlchemyError:
+        return {"status": "error", "code": "recovery_state_unknown"}
+
+
 def readiness(app: Flask) -> tuple[bool, dict]:
     ext = app.extensions["preventvital"]
     checks = {"emergency_recognition": _emergency_check(app),
-              "database": _database_check(ext), "encryption": _keys_check(ext), "report_storage": _storage_check(ext)}
+              "database": _database_check(ext), "recovery": _recovery_check(app), "encryption": _keys_check(ext), "report_storage": _storage_check(ext)}
     ready = all(c["status"] in ("ok", "disabled") for c in checks.values())
     return ready, {"status": "ready" if ready else "not_ready", "environment": ext.cfg["ENV_NAME"],
                    "version": VERSION, "release": RELEASE, "commit": commit(), "checks": checks}

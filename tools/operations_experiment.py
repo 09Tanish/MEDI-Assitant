@@ -62,8 +62,9 @@ class Balancer:
     """Round robin over the instances that answer. Like common balancers it sends a request to another instance when the
     first one refuses the connection, or when the connection breaks and the request only reads (GET)."""
 
-    def __init__(self, ports: list[int]) -> None:
+    def __init__(self, ports: list[int], development: bool = False) -> None:
         self.ports, self.up, self.n, self.stopped, self.moved = ports, set(ports), 0, False, 0
+        self.development = development
         outer = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -98,11 +99,15 @@ class Balancer:
         body = h.rfile.read(int(h.headers.get("Content-Length") or 0))
         headers = {k: v for k, v in h.headers.items() if k.lower() not in ("connection", "host")}
         headers |= {"Host": "localhost", "X-Forwarded-Proto": "https", "Connection": "close"}
+        source = None
+        if self.development:        # such a server refuses forwarded requests (local_only.py): one local address per person instead
+            person = headers.pop("X-Forwarded-For", "10.0.0.1")
+            source = ("127" + person[person.index("."):], 0)
         self.n += 1
         ports = [p for p in self.ports if p in self.up] or list(self.ports)
         ports = ports[self.n % len(ports):] + ports[:self.n % len(ports)]
         for port in ports:
-            conn = http.client.HTTPConnection("127.0.0.1", port, timeout=60)
+            conn = http.client.HTTPConnection("127.0.0.1", port, timeout=60, source_address=source)
             try:
                 try:
                     conn.connect()
@@ -601,7 +606,7 @@ def capacity(url: str, tmp: Path, knowledge: str | None, seconds: int) -> dict:
     inst, ports = Installation(url, tmp, "development", 3600), [5081, 5082]
     engine = create_engine(url.replace("postgresql:", "postgresql+psycopg:", 1), isolation_level="AUTOCOMMIT")
     out: dict = {"knowledge_rows": copy_knowledge(knowledge, url) if knowledge else {}}
-    bal = Balancer(ports[:1])
+    bal = Balancer(ports[:1], development=True)
     try:
         inst.web(ports[0])
         inst.worker()

@@ -59,7 +59,9 @@ order or wording.
 | Phase 14 preparation (R02) | #37 (stacked on #36) | **Prepared; conditionally accepted for engineering progression only; no study begun** (2026-12-25; `governance/phase15_preparation_authorization_2026-12-25.json`). Documents, reviewer forms and proposed limits; no change of the service. [Report](quality/PHASE14_CLINICAL_VALIDATION_READINESS.md) |
 | Phase 15 preparation (R03) | #38 (stacked on #37) | **Prepared; conditionally accepted for engineering progression only; no pilot begun** (2026-12-25; `governance/governance_correction_authorization_2026-12-25.json`). Protocol, ethics, consent, safety and operations papers; 0 of 12 prerequisites met, three release blockers; no change of the service. [Report](quality/PHASE15_CLINICAL_PILOT_READINESS.md) |
 | Governance and release enforcement correction | #39 (stacked on #38) | **Conditionally accepted for engineering progression only** (owner, 2026-12-25; `governance/phase16_preparation_authorization_2026-12-25.json`; `CHG-2026-046`). Two verified reviewers for every content, one lock before every API route, pilot controls that are off. RB-2 and RB-3 corrected in code, not independently checked; **RB-1 open**; no approval, no pilot. [Report](quality/CLINICAL_GOVERNANCE_CORRECTION.md) |
-| Phase 16 preparation (R04) | #40 (stacked on #39) | **Prepared, awaiting review; nothing approved, no compliance claimed** (2026-12-25). Classification, Indian rules, standards, privacy, licences, evidence map; 42 requirements, 15 blockers, all open; no change of the service. [Report](quality/PHASE16_REGULATORY_READINESS.md) |
+| Phase 16 preparation (R04) | #40 (stacked on #39) | **Conditionally accepted for engineering progression only; nothing approved, no compliance claimed** (owner, 2026-12-26; `governance/phase17_preparation_authorization_2026-12-26.json`). Classification, Indian rules, standards, privacy, licences, evidence map; 42 requirements, 15 blockers, all open; no change of the service. [Report](quality/PHASE16_REGULATORY_READINESS.md) |
+| Deletions after a restore | #41 (stacked on #40) | **Conditionally accepted for engineering progression only** (owner, 2026-12-26). Every deletion and withdrawal is done again after a restore. [Record](quality/RESTORE_DELETIONS_CORRECTION.md) |
+| Phase 17 preparation (R05) | #42 (stacked on #41) | **Prepared, awaiting review; not deployed, nothing bought, not ready for patients** (2026-12-26; `CHG-2026-048`). A restored database stays closed until checked; connection fault corrected; hosts, costs, runbook, monitoring, release strategy, matrix. [Report](quality/PHASE17_DEPLOYMENT_READINESS.md) |
 
 Milestone counts (denominator of 28 preserved; each measure is separate):
 
@@ -67,8 +69,8 @@ Milestone counts (denominator of 28 preserved; each measure is separate):
 |---|---|
 | Engineering phases delivered | original **16 / 16**, expanded **24 / 24**, long-term **24 / 28** (engineering only; Phase 21 had been left out of this count since 2026-12-18, corrected here) |
 | Conditionally accepted for engineering progression | **8 / 28** (Phases 18 to 25, each with unresolved requirements; `governance/phase22_24_25_acceptance_2026-12-23.json`) |
-| Implementation freeze | **Frozen at `f43e736`** (PR #27). The only authorized changes above it are audit packages 1 to 7, the final corrections, the VITA remediation the Phase 14, 15 and 16 papers and the governance correction, on their own branches |
-| Reviewed and merged | **0 / 28** (40 pull requests open) |
+| Implementation freeze | **Frozen at `f43e736`** (PR #27). The only authorized changes above it are audit packages 1 to 7, the final corrections, the VITA remediation, the Phase 14 to 17 papers and the corrections of #39, #41 and #42, on their own branches |
+| Reviewed and merged | **0 / 28** (42 pull requests open) |
 | Baseline decision before Phase 20 | **Recorded 2026-12-18**: conditional engineering baseline `ac7b82e` for Phase 20 research engineering only (W11 pending owner confirmation; not R1 release acceptance) |
 | Clinical approvals | **0** |
 | Deployment | **Not deployed** |

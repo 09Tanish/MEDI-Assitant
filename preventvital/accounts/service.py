@@ -16,6 +16,7 @@ from ..core.db import get_session, transaction, utcnow
 from ..core.errors import ApiError, clean_email
 from ..core.security import rotate_csrf_token
 from ..core.models import PUBLIC_REGISTRATION_ROLE, AuthSession, PasswordResetToken, Role, User
+from ..privacy import ledger
 from . import second_factor
 
 IF_NOT_YOU = ("If this was not you, choose a new password at once: {base}/account/forgot-password\n"
@@ -168,6 +169,7 @@ def set_password(user: User, new_password: str) -> None:
     user.password_hash = _ext().passwords.hash(new_password)
     user.password_changed_at = utcnow()
     _close_reset_tokens(user.id)
+    ledger.record_after_commit(get_session(), "password", [ledger.at_this_moment(user.id, user.password_changed_at)])
 
 
 def _close_reset_tokens(user_id: str) -> None:

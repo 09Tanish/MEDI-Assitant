@@ -23,6 +23,7 @@ async function axeRun(p) {
 async function visit(b, who, pages, view) {
   const c = await b.newContext({ ...VIEWS[view], storageState: await signedIn(b, who) }), p = await c.newPage(), errors = [];
   p.on("pageerror", (e) => errors.push(e.message)); p.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  p.on("response", async (r) => { if (r.status() >= 500) { const list = errors, t = await r.text().catch(() => ""); list.push(`${r.status()} ${r.url().replace(base, "")} ${t.slice(0, 200)}`); } });
   await p.goto(base + "/overview"); await p.locator("h1").first().waitFor();
   for (const [path, label] of Object.entries(pages)) {
     const tag = `${who} ${view} ${label}`; errors.length = 0;

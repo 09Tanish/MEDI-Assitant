@@ -1,5 +1,7 @@
 # Monitoring and alerts
 
+People, escalation and dashboard: [plan of Phase 17](phase17/MONITORING_AND_INCIDENT_PLAN.md).
+
 Audit package 6, finding AUD-07-004. Code: `preventvital/operations/metrics.py`, `preventvital/operations/security_monitor.py`, `deploy/watch.py`. Tests:
 `tests/integration/test_monitoring.py`. Measured results: `docs/evaluation/package6_operations.json`.
 
@@ -31,6 +33,11 @@ the container and cannot report that.
 | `reports_waiting`, `worker_crashes` | Reports wait too long; the reader crashed often | Worker log, `OCR_DEPLOYMENT_REQUIREMENTS.md` |
 | `maintenance_overdue`, `deletions_overdue` | Hourly work or a promised deletion did not happen | Run `flask --app app preventvital maintenance` |
 | `audit_log_changed`, `audit_seals_differ`, `audit_seal_copies` | The audit log or a copy of its seals does not match | SEV-1: keep everything, `INCIDENT_RESPONSE.md` |
+| `recovery_open` | A restored database is locked. Emergency answers work | [Recovery runbook](DISASTER_RECOVERY_RUNBOOK.md) |
+| `ledger_missing` | The list of deletions is gone | Bring back the newest copy; same runbook |
+| `backup_overdue`, `backup_not_verified`, `ledger_copy_overdue` | No backup, check or copy of the list in 26 hours (production) | Run it; find out why the schedule failed. A new server alerts until its first backup |
+| `restore_not_rehearsed` | No restore was tried in 35 days (production) | `tools/backup.py rehearse` |
+| `safety_incident_waiting` | A person reported harm or danger more than an hour ago and nobody looked | [Safety incidents](../safety/INCIDENT_RESPONSE.md), at once |
 | `keys_in_environment` | Data keys are in a variable | `KEY_MANAGEMENT.md` §3 |
 | `sign_in_guessing`, `second_factor_guessing`, `record_probing` | Somebody tries passwords, codes or other people's records | `INCIDENT_RESPONSE.md` |
 | `account_mail_failing` | Nobody can register or recover an account | Mail service |

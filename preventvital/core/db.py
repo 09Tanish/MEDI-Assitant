@@ -17,9 +17,11 @@ from typing import Any
 
 from flask import current_app, g
 from sqlalchemy import DateTime, create_engine, event, text
-from sqlalchemy.engine import Engine
+from sqlalchemy.engine import Engine, make_url
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.types import TypeDecorator
+
+from .admission import CONNECTIONS
 
 
 def utcnow() -> datetime:
@@ -51,6 +53,8 @@ class Database:
     def __init__(self, url: str, statement_timeout_ms: int = 0) -> None:
         self.url = url
         kwargs: dict = {"pool_pre_ping": True}
+        if make_url(url).database not in (None, "", ":memory:"):
+            kwargs.update(pool_size=5, max_overflow=CONNECTIONS - 5, pool_timeout=10)       # core/admission.py keeps to it
         if url.startswith("sqlite"):
             kwargs["connect_args"] = {"check_same_thread": False}
         else:

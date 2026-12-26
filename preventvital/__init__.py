@@ -189,6 +189,8 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     init_security(app, cfg)
     from .operations.metrics import init_metrics
     init_metrics(app)                        # audit package 6: first, so that refused requests are counted as well
+    from .core.admission import init_admission
+    init_admission(app)                      # Phase 17: never more requests at once than connections can carry
     from .operations.anonymous import init_anonymous_protection
     init_anonymous_protection(app, cfg)      # Phase 24: limits, encryption and retention for the original chat
     from .assurance.access import init_access

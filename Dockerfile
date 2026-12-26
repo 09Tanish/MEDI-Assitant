@@ -23,11 +23,13 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 # HTTPS and trusts that CA for this step only; the CA is never written into the image.
 # Audit package 6: only pg_dump and pg_restore are taken from the PostgreSQL client package (apt still verifies it); the
 # package itself would bring Perl. They are not in the package list of the image: rebuild it for PostgreSQL updates.
+# Phase 17: security updates that came out after the base image are installed too; CI fails when one is missing.
 RUN --mount=type=secret,id=build_ca,required=false \
     if [ -f /run/secrets/build_ca ]; then sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources \
       && install -m 0644 /run/secrets/build_ca /tmp/build_ca.pem \
       && echo 'Acquire::https::CAInfo "/tmp/build_ca.pem";' > /etc/apt/apt.conf.d/99build-ca; fi \
  && apt-get update \
+ && apt-get upgrade -y \
  && apt-get install -y --no-install-recommends python3.12 python3.12-venv ca-certificates \
       tesseract-ocr tesseract-ocr-eng libpq5 liblz4-1 libzstd1 zlib1g \
  && cd /tmp && apt-get download postgresql-client-16 && dpkg-deb -x postgresql-client-16_*.deb pg \

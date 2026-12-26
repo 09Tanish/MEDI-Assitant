@@ -62,7 +62,7 @@ git fetch origin feature/preventvital-vita-remediation:refs/remotes/origin/featu
 git switch -C feature/preventvital-vita-remediation refs/remotes/origin/feature/preventvital-vita-remediation
 ```
 
-Nothing has to be installed again. The first question after the update takes some seconds longer, because the word index is made again.
+Nothing has to be installed again. The first start after the update takes some seconds longer, because the word index is made again.
 Back to the frozen version: `git switch feature/preventvital-final-corrections`.
 
 ## 3. Start

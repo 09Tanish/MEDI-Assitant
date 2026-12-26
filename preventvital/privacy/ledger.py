@@ -7,9 +7,15 @@ nothing about a person. The file lies in SAFEKEEPING_DIR, or next to the stored 
 
 One entry per line: `<32 digits>` for an account, `<kind>:<32 digits>` for the other KINDS. A profile has the number of its
 account and can be made again, so its entry ends with the time of the deletion: `profile:<32 digits>@<microseconds>`.
+
+Phase 17: a backup also holds old passwords, old authenticator apps and removed staff roles. A change of one of these is
+written down the same way (`password`, `factor`, `role`), so that after a restore the old one does not work again.
+`note_seen` writes beside the ledger how far it was complete at which moment; a recovery needs that.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import logging
 import os
 import re
@@ -21,11 +27,16 @@ from flask import current_app, has_app_context
 from sqlalchemy import event, select
 from sqlalchemy.orm import Session
 
+from ..core.models import ConsentRecord, DataDeletionRequest
+
 log = logging.getLogger(__name__)
 LEDGER_NAME = ".erased-accounts"
 # In the order of deleting again: a withdrawn consent takes most of the rest with it.
 KINDS = ("account", "chat", "vita", "consent", "pilot", "report", "reading", "lifestyle", "goal", "history", "family",
-         "care", "enrollment", "profile")
+         "care", "enrollment", "profile", "password", "factor", "role")
+TIMED = ("profile", "password", "factor", "role")       # can be made again: only what is older than the entry goes
+SECURITY = ("password", "factor", "role")
+SEEN_NAME = LEDGER_NAME + ".seen"
 Again = Callable[[Session, list[str]], int]
 _again: dict[str, Again] = {}
 _QUEUE = "deletions_to_record"
@@ -92,6 +103,11 @@ def at_this_moment(number: str, when: datetime) -> str:
     return f"{number}@{int(when.timestamp() * 1_000_000)}"
 
 
+def role_number(user_id: str, role_name: str) -> str:
+    """A role has no number of its own. This one is made from the account and the role and cannot be read backwards."""
+    return hashlib.sha256(f"{user_id}:{role_name}".encode()).hexdigest()[:32]
+
+
 def last_deleted(kind: str) -> dict[str, datetime]:
     """number -> time of the newest deletion. Only what is older than that may be deleted again."""
     target = path()
@@ -132,8 +148,62 @@ def simple(kind: str, model) -> None:
 def reapply(s: Session, kinds: Iterable[str]) -> int:
     n = 0
     for kind in kinds:
-        numbers = sorted(last_deleted(kind)) if kind == "profile" else ids(kind)
+        numbers = sorted(last_deleted(kind)) if kind in TIMED else ids(kind)
         if numbers:
             n += _again[kind](s, numbers)
             s.flush()
     return n
+
+
+# ------------------------------------------------------------------------------------- how far the ledger is complete
+def _state(text: str) -> dict:
+    lines = [x for x in text.splitlines() if x]
+    return {"entries": len(lines), "sha256": hashlib.sha256("\n".join(lines).encode()).hexdigest()}
+
+
+def lost(s: Session) -> bool:
+    """The file is gone although the database knows of deletions or withdrawals. A new, empty one would hide that."""
+    target = path()
+    if target is None or target.exists():
+        return False
+    return bool(s.scalar(select(DataDeletionRequest.id).where(DataDeletionRequest.status == "completed").limit(1))
+                or s.scalar(select(ConsentRecord.id).where(ConsentRecord.status == "withdrawn").limit(1)))
+
+
+def note_seen(s: Session) -> None:
+    """Written by every maintenance: until this moment, every deletion is in the ledger. Also when there was none."""
+    target = path()
+    if target is None or lost(s):
+        return
+    if not target.exists():
+        _append(target, [])
+    seen = target.with_name(SEEN_NAME)
+    fresh = seen.with_name(f"{SEEN_NAME}.{os.getpid()}")
+    at = datetime.now(timezone.utc).isoformat(timespec="seconds")       # before reading: a later line is only a line more
+    fresh.write_text(json.dumps({"at": at, **_state(target.read_text())}))
+    os.chmod(fresh, 0o600)
+    fresh.replace(seen)
+
+
+def complete_until(ledger: Path) -> datetime | None:
+    """The moment until which this file is known to be complete. None: unknown, or lines were removed or changed."""
+    try:
+        seen = json.loads(ledger.with_name(SEEN_NAME).read_text())
+        lines = [x for x in ledger.read_text().splitlines() if x]
+        if _state("\n".join(lines[:int(seen["entries"])]))["sha256"] != seen["sha256"]:
+            return None
+        return datetime.fromisoformat(seen["at"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def merge(lines: Iterable[str]) -> int:
+    """Add the lines that are not there yet. Returns how many."""
+    target = path()
+    if target is None:
+        return 0
+    have = set(target.read_text().splitlines()) if target.exists() else set()
+    new = sorted(set(lines) - have)
+    if new:
+        _append(target, new)
+    return len(new)

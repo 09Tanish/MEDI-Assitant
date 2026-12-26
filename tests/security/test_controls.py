@@ -176,7 +176,7 @@ def test_maintenance_removes_old_sign_in_records_only(app, api):
 def test_one_failing_step_does_not_stop_the_others(app, monkeypatch):
     def boom(s, cfg):
         raise RuntimeError("synthetic")
-    monkeypatch.setattr(maintenance, "STEPS", (("vita_conversations", boom),) + maintenance.STEPS[-2:])
+    monkeypatch.setattr(maintenance, "STEPS", (("vita_conversations", boom),) + maintenance.STEPS[-3:])
     with app.app_context():
         out = maintenance.run()
     assert out["failed"] == ["vita_conversations"] and "audit_events_sealed" in out["counts"]

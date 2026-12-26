@@ -12,6 +12,7 @@ Operator commands:  flask --app app preventvital <command>
   lab-worker          Phase 21B asynchronous extraction worker (leases, retries, cancellation)
   maintenance         deletions, retention, erasures after a restore, audit seal, security alerts (schedule hourly)
   security-status     counts and alerts for operators; exit code 1 on an error-level alert
+  recovery ...        check a restored database and open it again (see operations/recovery.py)
   keys ...            state, rotation and recovery of the data keys (see operations/keys.py)
   generate-key        print a new random data encryption key
   enqueue-review-package  load knowledge/review/packages/<name>.json tasks into the assurance review queue
@@ -41,6 +42,7 @@ from .core.authz import is_staff
 from .core.db import independent_session, transaction, utcnow
 from .core.errors import ApiError, clean_email
 from .operations.keys import group as keys_group
+from .operations.recovery import group as recovery_group
 from .operations.keys import rotate_encryption, rotate_lab_encryption, rotation_targets  # noqa: F401
 from .core.models import ROLE_ADMIN, Role, User
 
@@ -253,6 +255,7 @@ def generate_key_cmd():
     click.echo(crypto.generate_key())
 
 
+group.add_command(recovery_group)
 group.add_command(keys_group)
 
 from .knowledge.cli import knowledge_group  # noqa: E402

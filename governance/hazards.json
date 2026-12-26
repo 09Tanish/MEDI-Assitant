@@ -2630,11 +2630,20 @@
     {
      "control": "Restore accepts the newest ledger",
      "ref": "tools/backup.py"
+    },
+    {
+     "control": "A restored database answers only emergencies until deletions, withdrawals, integrity, staff rights, sessions and release state are checked and a second person opens it",
+     "ref": "preventvital/operations/recovery.py"
+    },
+    {
+     "control": "Encrypted copies of the list with a key of their own",
+     "ref": "preventvital/privacy/ledger_copy.py"
     }
    ],
    "verification": [
     "tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup",
-    "tests/integration/test_deletions_after_restore.py"
+    "tests/integration/test_deletions_after_restore.py",
+    "tests/integration/test_recovery_lock.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -2642,7 +2651,7 @@
    "residual_risk": "not_evaluated",
    "status": "open",
    "owner": "unassigned",
-   "engineer_note": "Between the restore and maintenance the data exists. A lost list loses the newest deletions.",
+   "engineer_note": "Older versions of the program do not know the lock. A lost list loses the newest deletions; then the server stays closed.",
    "open_reason": {
     "kind": "evidence_missing",
     "text": "Restores were rehearsed on synthetic data only. The newest erasures can be lost with the ledger."

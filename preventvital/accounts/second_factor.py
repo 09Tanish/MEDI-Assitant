@@ -30,6 +30,7 @@ from ..core.authz import hash_token, settings
 from ..core.db import get_session, utcnow
 from ..core.errors import ApiError
 from ..core.models import StaffRecoveryCode, StaffSecondFactor, User
+from ..privacy import ledger
 
 STEP_SECONDS, DIGITS, DRIFT_STEPS = 30, 6, 1
 RECOVERY_CODES = 10
@@ -101,6 +102,7 @@ def remove(user_id: str) -> None:
         secret=None, pending_secret=None, confirmed_at=None, setup_code_hash=None, setup_expires_at=None,
         updated_at=utcnow()))
     s.execute(delete(StaffRecoveryCode).where(StaffRecoveryCode.user_id == user_id))
+    ledger.record_after_commit(s, "factor", [ledger.at_this_moment(user_id, utcnow())])
 
 
 def _setup_refused() -> ApiError:
@@ -136,8 +138,10 @@ def finish_setup(user: User, setup_code: str | None, code: str) -> list[str]:
     step = _step_of(row.pending_secret, code, 0)
     if step is None:
         raise ApiError(400, "invalid_code", "This code is not right. Check the time on your phone and enter the newest code.")
-    row.secret, row.pending_secret, row.last_step, row.confirmed_at = row.pending_secret, None, step, utcnow()
+    now = utcnow()
+    row.secret, row.pending_secret, row.last_step, row.confirmed_at = row.pending_secret, None, step, now
     row.setup_code_hash = row.setup_expires_at = None
+    ledger.record_after_commit(get_session(), "factor", [ledger.at_this_moment(user.id, now)])
     return new_recovery_codes(user.id)
 
 

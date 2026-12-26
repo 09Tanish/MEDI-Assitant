@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from .core.errors import ConfigError
-from .core.keystore import KeyFile, KeyStoreError, open_wrapper, private_text
+from .core.keystore import KeyFile, KeyStoreError, open_wrapper, private_text, secret
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 ENV_VAR = "PREVENTVITAL_ENV"
@@ -517,7 +517,8 @@ def _account_security_problems(cfg: dict) -> list[str]:
         problems.append("PREVENTVITAL_DATA_KEYS must be set (encryption key for health data)")
     elif any(_guessable(k) for k in cfg["DATA_KEYS"]):
         problems.append("each key in PREVENTVITAL_DATA_KEYS must be a random value of at least 32 characters")
-    keys = [("MEDIBOT_SECRET_KEY", session_key), ("PREVENTVITAL_BACKUP_KEY", env("PREVENTVITAL_BACKUP_KEY", "")),
+    keys = [("MEDIBOT_SECRET_KEY", session_key), ("PREVENTVITAL_BACKUP_KEY", secret("PREVENTVITAL_BACKUP_KEY") or ""),
+            ("PREVENTVITAL_LEDGER_KEY", secret("PREVENTVITAL_LEDGER_KEY") or ""),
             ("PREVENTVITAL_AUDIT_KEY", cfg.get("AUDIT_KEY") or ""), *(("PREVENTVITAL_DATA_KEYS", k) for k in cfg["DATA_KEYS"])]
     seen: dict[str, str] = {}
     for name, value in keys:

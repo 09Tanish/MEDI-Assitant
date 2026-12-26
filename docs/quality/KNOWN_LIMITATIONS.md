@@ -377,10 +377,23 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 169. The export of all data names computed results without their text, because that is unapproved interpretation. Whether this satisfies the right of access is undecided [LEGAL].
 170. The browser check of the demonstration on Windows failed once in CI (commit `a329a8b`): the page My Trends did not show its list within 30 seconds. The same
      commit passed in the parallel run, and more than 260 page loads under load did not repeat it. **Cause unknown.** The check now records what the page showed.
-171. A request can use two database connections (the person's session and the request limiter or audit log). A development server without a limit on simultaneous
+171. **Corrected in Phase 17** ([measurement](../operations/phase17/PERFORMANCE.md)); each process now needs 20 connections. Earlier text: a request can use two database connections (the person's session and the request limiter or audit log). A development server without a limit on simultaneous
      requests can run out of its 15 connections and answers 503 after 30 seconds. The release server handles 4 requests at once and cannot reach this limit.
-172. **Corrected after Phase 16, remainder open.** Single deletions and withdrawn consents are now also deleted and withdrawn again after a restore. Remaining: nothing is known of single deletions made before this change; the newest entries are lost if the list is
+172. **Corrected after Phase 16, remainder open; since Phase 17 a restored database is closed until this is done, and removed roles, second factors and old passwords do not come back.** Single deletions and withdrawn consents are now also deleted and withdrawn again after a restore. Remaining: nothing is known of single deletions made before this change; the newest entries are lost if the list is
      lost; corrections, roles, blocked accounts and passwords go back to the state of the backup; until `maintenance` has run the data is there ([steps](../operations/BACKUP_AND_RECOVERY.md)).
 173. The regulatory papers of Phase 16 were written without the CDSCO guidance of July 2026, the changes of the device rules after 2017, the IMDRF papers, the ABDM policy and the
      text of the ISO and IEC standards ([report](PHASE16_REGULATORY_READINESS.md), section 4).
 174. From about 13 May 2027 the data protection rules ask for data and logs to be kept for one year; the service deletes at once and gives no end for its list of actions. **Undecided [LEGAL].**
+175. The lock of a restored database is unknown to versions before Phase 17. An older image with such a database would answer. Only a closed network protects then
+     ([runbook](../operations/DISASTER_RECOVERY_RUNBOOK.md), section 6).
+176. A snapshot or point-in-time recovery of the provider is noticed only by comparing audit seals with their copies outside the database: not when it is younger than an hour, not without a
+     separate safekeeping volume, and up to ten minutes late while the program runs.
+177. The names of the two people in a recovery are typed in and not checked. After a restore, cancelled deletion requests, changed addresses and corrections are as in the backup; approvals withdrawn since then
+     count again until a person withdraws them, so clinical functions stay stopped.
+178. No backup, copy of the list of deletions, alert or exercise runs anywhere: no host, storage, schedule or person on duty exists. Limits for lost data and time are proposals (24 and 4 hours).
+179. A rebuilt image has the newest system updates, a running one ages. Flaws without an update and the two PostgreSQL programs in the image are not listed by any check. The base image is not
+     fixed by its checksum and no image is signed.
+180. The program does not check whether the connection to the database is encrypted.
+181. Prices in the cost comparison were read through a search service; some could not be confirmed at the provider ([comparison](../operations/phase17/HOSTING_AND_COSTS.md)).
+182. **Cause not found.** In 2 of 10 runs on the Windows test machine during Phase 17 the browser could not load one file (`ERR_NO_BUFFER_SPACE`, no memory for a connection in Windows). It was not seen
+     in the runs before. The page then says that it could not be shown, names 112 and offers to load again. The check was not relaxed; a failed run has to be looked at and repeated.

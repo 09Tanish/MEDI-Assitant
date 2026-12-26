@@ -119,6 +119,12 @@ def private_text(path: str | Path, what: str) -> str:
     return text
 
 
+def secret(name: str) -> str | None:
+    """A key that only a command needs (backups), from its variable or its file."""
+    path = os.environ.get(name + "_FILE")
+    return private_text(path, name + "_FILE") if path else os.environ.get(name)
+
+
 def open_wrapper(setting: str, token_file: str | None = None) -> Wrapper:
     kind, _, where = setting.partition(":")
     if kind == "file" and where:

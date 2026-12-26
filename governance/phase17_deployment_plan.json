@@ -1,0 +1,638 @@
+{
+ "_about": "What a deployment needs, what exists and what is missing (Phase 17, DR-09). Written by the developer. No entry is an approval, a certification or a permission to deploy; `patients` is not_eligible everywhere until people outside the development decide otherwise.",
+ "date": "2026-12-26",
+ "legend": {
+  "state": [
+   "built",
+   "partial",
+   "prepared",
+   "missing",
+   "external"
+  ],
+  "research_demonstration, private_staging": [
+   "eligible",
+   "needs_external",
+   "not_needed"
+  ],
+  "patients": [
+   "not_eligible"
+  ]
+ },
+ "requirements": [
+  {
+   "id": "DA-01",
+   "area": "DR-01",
+   "requirement": "Research demonstration runs on one computer with invented people",
+   "implementation": "`tools/demo.py`; a development server answers its own computer only",
+   "state": "built",
+   "evidence": [
+    "tests/demo/test_demo.py",
+    "tests/security/test_local_only.py"
+   ],
+   "external": "None",
+   "remaining": "None for this purpose",
+   "role": "Repository owner",
+   "research_demonstration": "eligible",
+   "private_staging": "not_needed",
+   "patients": "not_eligible",
+   "release_impact": "None"
+  },
+  {
+   "id": "DA-02",
+   "area": "DR-01",
+   "requirement": "The same image runs in every environment, without root and without extra rights",
+   "implementation": "`Dockerfile`, user 10001, no capabilities, limits on memory and processes in CI",
+   "state": "built",
+   "evidence": [
+    "tests/assurance/test_ci_workflow.py",
+    ".github/workflows/tests.yml"
+   ],
+   "external": "A host",
+   "remaining": "No image was ever published or signed",
+   "role": "Operator (not named)",
+   "research_demonstration": "not_needed",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks staging"
+  },
+  {
+   "id": "DA-03",
+   "area": "DR-01",
+   "requirement": "Environments are apart: no shared database, keys or people",
+   "implementation": "Own settings for each; production refuses research settings; keys must differ",
+   "state": "built",
+   "evidence": [
+    "tests/security/test_production_settings.py",
+    "tests/security/test_key_management.py"
+   ],
+   "external": "Separate accounts at the host",
+   "remaining": "The software cannot see that two servers share a database or a key",
+   "role": "Operator (not named)",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-04",
+   "area": "DR-01",
+   "requirement": "PostgreSQL and report files survive a restart and are reachable by the service only",
+   "implementation": "`render.yaml`; readiness finds a lost or changed volume",
+   "state": "prepared",
+   "evidence": [
+    "tests/integration/test_operations.py",
+    "render.yaml"
+   ],
+   "external": "Managed PostgreSQL 16, volume, private network",
+   "remaining": "No real network was tested. The database address is not checked for an encrypted connection",
+   "role": "Operator (not named)",
+   "research_demonstration": "not_needed",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks staging"
+  },
+  {
+   "id": "DA-05",
+   "area": "DR-01",
+   "requirement": "Everything travels over HTTPS under one fixed address",
+   "implementation": "Redirect, HSTS, strict cookies, fixed base address",
+   "state": "built",
+   "evidence": [
+    "tests/foundation/test_security_and_regression.py",
+    "tests/security/test_production_settings.py"
+   ],
+   "external": "Domain, certificate",
+   "remaining": "No real certificate or proxy was tested",
+   "role": "Operator (not named)",
+   "research_demonstration": "not_needed",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks staging"
+  },
+  {
+   "id": "DA-06",
+   "area": "DR-01",
+   "requirement": "Data, logs and backups lie where the law allows",
+   "implementation": "Hosts with a region in India compared",
+   "state": "external",
+   "evidence": [
+    "docs/operations/phase17/HOSTING_AND_COSTS.md",
+    "docs/regulatory/phase16/BLOCKER_REGISTER.md"
+   ],
+   "external": "Legal decision, contract (RG-B10)",
+   "remaining": "Undecided. Render has no region in India",
+   "role": "Data-protection lawyer (not named)",
+   "research_demonstration": "not_needed",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-07",
+   "area": "DR-02",
+   "requirement": "A restored database answers nobody except in an emergency until seven conditions hold",
+   "implementation": "Lock inside the database, written before the data; seven conditions checked again at the opening",
+   "state": "built",
+   "evidence": [
+    "tests/integration/test_recovery_lock.py",
+    "tools/recovery_drill.py"
+   ],
+   "external": "Two people; a closed network",
+   "remaining": "Versions before Phase 17 do not know the lock. A provider's snapshot is noticed only through the copies of the audit seals",
+   "role": "Operator (not named)",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-08",
+   "area": "DR-02",
+   "requirement": "Deletions and withdrawn consents since the backup are done again",
+   "implementation": "List of deletions outside the database; `recovery reconcile`",
+   "state": "built",
+   "evidence": [
+    "tests/integration/test_deletions_after_restore.py",
+    "tests/integration/test_recovery_lock.py"
+   ],
+   "external": "The newest copy of the list",
+   "remaining": "Single deletions before pull request 41 are unknown. Other limits: known limitations 172 and 175 to 179",
+   "role": "Operator (not named)",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-09",
+   "area": "DR-02",
+   "requirement": "The list of deletions is copied, encrypted, to a place that holds no backup",
+   "implementation": "`tools/backup.py ledger-copy` with a key of its own; alert when older than a day",
+   "state": "built",
+   "evidence": [
+    "tests/integration/test_recovery_lock.py",
+    "preventvital/privacy/ledger_copy.py"
+   ],
+   "external": "Second storage account, key holder",
+   "remaining": "No schedule and no such storage exists",
+   "role": "Operator (not named)",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-10",
+   "area": "DR-02",
+   "requirement": "Backup and restore are encrypted, checked and tried regularly",
+   "implementation": "`tools/backup.py create, verify, restore, rehearse`; alerts when overdue",
+   "state": "built",
+   "evidence": [
+    "tests/integration/test_backup_postgres.py",
+    "tests/integration/test_operations.py"
+   ],
+   "external": "Schedule, second place, key holders",
+   "remaining": "Never tried on a real host",
+   "role": "Operator (not named)",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-11",
+   "area": "DR-02",
+   "requirement": "Agreed limits for lost data and lost time",
+   "implementation": "Proposal: 24 hours and 4 hours; measured on one test machine",
+   "state": "prepared",
+   "evidence": [
+    "docs/evaluation/phase17_operations.json",
+    "docs/operations/DISASTER_RECOVERY_RUNBOOK.md"
+   ],
+   "external": "Owner's decision",
+   "remaining": "Neither agreed nor measured on a real host",
+   "role": "Repository owner",
+   "research_demonstration": "not_needed",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-12",
+   "area": "DR-03",
+   "requirement": "Sign-in, second factor of staff, sessions and recovery of accounts",
+   "implementation": "Argon2id, TOTP for staff, revocable sessions, generic answers",
+   "state": "built",
+   "evidence": [
+    "tests/foundation/test_auth.py",
+    "tests/security/test_account_security.py"
+   ],
+   "external": "Mail service",
+   "remaining": "Patients have no second factor",
+   "role": "Independent security tester (not named)",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-13",
+   "area": "DR-03",
+   "requirement": "Rights by role and by owner of the record on every address",
+   "implementation": "Every route is swept as visitor, patient, clinician, administrator and stranger",
+   "state": "built",
+   "evidence": [
+    "tests/security/test_access_sweep.py",
+    "tests/foundation/test_authorization.py"
+   ],
+   "external": "Outside test",
+   "remaining": "Tested by the developer only",
+   "role": "Independent security tester (not named)",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-14",
+   "area": "DR-03",
+   "requirement": "Two verified reviewers for clinical content; production locks what is not released",
+   "implementation": "Dual review and release gates in the server",
+   "state": "built",
+   "evidence": [
+    "tests/assurance/test_dual_review.py",
+    "tests/assurance/test_access_control.py",
+    "tests/security/test_capability_access.py"
+   ],
+   "external": "Reviewers; outside check (RB-2, RB-3, RG-B15)",
+   "remaining": "Whether a qualification is real is checked by a person",
+   "role": "Clinical safety officer (not named)",
+   "research_demonstration": "not_needed",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-15",
+   "area": "DR-03",
+   "requirement": "Limits on requests",
+   "implementation": "Limits in the database for accounts, chats and changes; as many requests at once as connections allow",
+   "state": "built",
+   "evidence": [
+    "tests/security/test_postgres_limits.py",
+    "tests/integration/test_admission.py"
+   ],
+   "external": "Protection in front of the service",
+   "remaining": "A flood from many addresses is not stopped",
+   "role": "Operator (not named)",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-16",
+   "area": "DR-03",
+   "requirement": "Health data is encrypted and keys can be changed",
+   "implementation": "Field and file encryption, wrapped keys, rotation",
+   "state": "built",
+   "evidence": [
+    "tests/integration/test_key_rotation.py",
+    "tests/security/test_key_management.py"
+   ],
+   "external": "Key service, two key holders",
+   "remaining": "Tested with a local stand-in only",
+   "role": "Operator (not named)",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-17",
+   "area": "DR-03",
+   "requirement": "Actions are logged, sealed and compared with copies outside",
+   "implementation": "Audit log, hourly seals, copies",
+   "state": "built",
+   "evidence": [
+    "tests/foundation/test_crypto_audit_logging.py",
+    "tests/integration/test_monitoring.py"
+   ],
+   "external": "Storage that the server cannot change; logs in India for 180 days",
+   "remaining": "No such storage exists",
+   "role": "Operator (not named)",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-18",
+   "area": "DR-03",
+   "requirement": "Known flaws in packages and in the image are found before a release",
+   "implementation": "Advisory check, SBOM, static analysis; missing system updates fail CI",
+   "state": "built",
+   "evidence": [
+    "tests/security/test_supply_chain.py",
+    "tools/check_advisories.py",
+    ".github/workflows/tests.yml"
+   ],
+   "external": "Outside review of the one accepted advisory (Pillow)",
+   "remaining": "System flaws without an update are not listed. PostgreSQL programs in the image are checked by rebuilding only",
+   "role": "Independent security tester (not named)",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-19",
+   "area": "DR-03",
+   "requirement": "Independent penetration test on the real host",
+   "implementation": "Scope and entry conditions written",
+   "state": "external",
+   "evidence": [
+    "docs/operations/phase17/SECURITY_READINESS.md"
+   ],
+   "external": "Outside tester, host, budget (RG-B14)",
+   "remaining": "Not done",
+   "role": "Independent security tester (not named)",
+   "research_demonstration": "not_needed",
+   "private_staging": "not_needed",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-20",
+   "area": "DR-04",
+   "requirement": "Many requests at once do not use up the database connections",
+   "implementation": "Places for requests, half as many as connections; own places for the emergency chats",
+   "state": "built",
+   "evidence": [
+    "tests/integration/test_admission.py",
+    "docs/evaluation/phase17_operations.json"
+   ],
+   "external": "None",
+   "remaining": "Two processes or more need the sum of their connections at the database",
+   "role": "Operator (not named)",
+   "research_demonstration": "eligible",
+   "private_staging": "eligible",
+   "patients": "not_eligible",
+   "release_impact": "None on this machine"
+  },
+  {
+   "id": "DA-21",
+   "area": "DR-04",
+   "requirement": "Answers stay fast under twice the agreed peak for 30 minutes",
+   "implementation": "Load tool; short runs on one test machine",
+   "state": "partial",
+   "evidence": [
+    "docs/evaluation/phase17_operations.json",
+    "docs/operations/CAPACITY.md"
+   ],
+   "external": "Agreed number of users, real host (AUD-07-002)",
+   "remaining": "Not measured on a real host; 30 minutes never run",
+   "role": "Operator (not named)",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-22",
+   "area": "DR-04",
+   "requirement": "Import of the medical library in acceptable time (PO-06)",
+   "implementation": "None in this phase",
+   "state": "missing",
+   "evidence": [
+    "docs/audit/PERFORMANCE_BACKLOG.md"
+   ],
+   "external": "None",
+   "remaining": "**Outstanding.** With the search model the import had not ended after 19 minutes",
+   "role": "Developer, after authorization",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Slow set-up; does not touch visitors"
+  },
+  {
+   "id": "DA-23",
+   "area": "DR-05",
+   "requirement": "Faults, resources, security, backups and waiting safety reports raise an alert",
+   "implementation": "`/api/metrics`, `security_monitor.py`, `deploy/watch.py`",
+   "state": "built",
+   "evidence": [
+    "tests/integration/test_monitoring.py",
+    "tests/integration/test_recovery_lock.py"
+   ],
+   "external": "Receiver, second machine for the watcher",
+   "remaining": "Delivered to a local receiver only",
+   "role": "Operator (not named)",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-24",
+   "area": "DR-05",
+   "requirement": "A person reads alerts and answers day and night",
+   "implementation": "Rota and escalation prepared as empty roles",
+   "state": "external",
+   "evidence": [
+    "docs/operations/phase17/MONITORING_AND_INCIDENT_PLAN.md"
+   ],
+   "external": "At least two people on duty, clinical safety officer",
+   "remaining": "**Nobody is named**",
+   "role": "Repository owner",
+   "research_demonstration": "not_needed",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-25",
+   "area": "DR-06",
+   "requirement": "All pull requests reviewed by people, then one merge",
+   "implementation": "Plan for 42 requests in 13 batches",
+   "state": "prepared",
+   "evidence": [
+    "docs/quality/INTEGRATION_PLAN.md",
+    "docs/operations/phase17/INTEGRATION_AND_RELEASE.md"
+   ],
+   "external": "Second person with write access, reviewers",
+   "remaining": "0 of 42 reviewed; `main` is not protected",
+   "role": "Repository owner",
+   "research_demonstration": "not_needed",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-26",
+   "area": "DR-06",
+   "requirement": "A release can be told apart, checked, undone and rebuilt",
+   "implementation": "Commit in the image, SBOM, locked packages, checked upgrade and rollback",
+   "state": "partial",
+   "evidence": [
+    "tools/check_release_identity.py",
+    "tests/foundation/test_migrations.py",
+    "tests/security/test_supply_chain.py"
+   ],
+   "external": "Registry, signing key, release person",
+   "remaining": "Version label unchanged; no signature; the base image is not fixed by its checksum",
+   "role": "Repository owner",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-27",
+   "area": "DR-06",
+   "requirement": "Licences allow the distribution",
+   "implementation": "Register of licences",
+   "state": "external",
+   "evidence": [
+    "docs/regulatory/phase16/LICENSING_REGISTER.md"
+   ],
+   "external": "Licence lawyer (RG-B11)",
+   "remaining": "PyMuPDF is AGPL; the repository has no licence",
+   "role": "Repository owner",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-28",
+   "area": "DR-07",
+   "requirement": "Medical content without approval stays hidden and predictions stay off",
+   "implementation": "Release gates; 0 of 12 lockable functions released",
+   "state": "built",
+   "evidence": [
+    "tests/integration/test_content_release_policy.py",
+    "tests/security/test_capability_access.py",
+    "tests/score/test_api.py",
+    "tests/risk/test_api.py"
+   ],
+   "external": "Outside check (RB-3)",
+   "remaining": "Holds in production mode only; development shows it on its own computer",
+   "role": "Clinical safety officer (not named)",
+   "research_demonstration": "not_needed",
+   "private_staging": "eligible",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-29",
+   "area": "DR-07",
+   "requirement": "Nobody can join a pilot",
+   "implementation": "Production accepts only `off`",
+   "state": "built",
+   "evidence": [
+    "tests/pilot/test_pilot.py",
+    "tests/security/test_production_settings.py"
+   ],
+   "external": "Ethics approval before any change",
+   "remaining": "None",
+   "role": "Repository owner",
+   "research_demonstration": "eligible",
+   "private_staging": "eligible",
+   "patients": "not_eligible",
+   "release_impact": "None"
+  },
+  {
+   "id": "DA-30",
+   "area": "DR-07",
+   "requirement": "Emergency help answers in every state: stopped, locked, without database, overloaded",
+   "implementation": "Checked before every lock and limit; page for the time when nothing runs",
+   "state": "built",
+   "evidence": [
+    "tests/integration/test_recovery_lock.py",
+    "tests/integration/test_admission.py",
+    "tests/integration/test_release_safety.py",
+    "deploy/maintenance.html"
+   ],
+   "external": "Provider that shows the page",
+   "remaining": "**RB-1 stays open:** 6 of 91 clear crisis statements were missed",
+   "role": "Clinical safety officer (not named)",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-31",
+   "area": "DR-07",
+   "requirement": "People can see, export, correct and delete their data and withdraw consent at any time",
+   "implementation": "Never behind a release gate; not possible while a restored database is locked",
+   "state": "built",
+   "evidence": [
+    "tests/security/test_data_export.py",
+    "tests/foundation/test_deletion.py",
+    "tests/foundation/test_consent.py"
+   ],
+   "external": "Privacy contact",
+   "remaining": "No page for the export; no contact, nominee or age check (RG-B08)",
+   "role": "Data-protection lawyer (not named)",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-32",
+   "area": "DR-07",
+   "requirement": "Invented data cannot be taken for real data",
+   "implementation": "Banner of the demonstration; production refuses the demonstration and synthetic rules",
+   "state": "built",
+   "evidence": [
+    "tests/demo/test_demo.py",
+    "tests/security/test_production_settings.py"
+   ],
+   "external": "Separate databases",
+   "remaining": "A person could still type real data into a demonstration",
+   "role": "Repository owner",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "Blocks mixing"
+  },
+  {
+   "id": "DA-33",
+   "area": "DR-07",
+   "requirement": "Risks are judged and the release is signed",
+   "implementation": "83 hazards recorded, none judged",
+   "state": "external",
+   "evidence": [
+    "governance/hazards.json",
+    "governance/gates.json"
+   ],
+   "external": "Clinical safety officer, regulatory professional (RG-B02 to B06)",
+   "remaining": "0 judged, 0 approvals",
+   "role": "Clinical safety officer (not named)",
+   "research_demonstration": "not_needed",
+   "private_staging": "not_needed",
+   "patients": "not_eligible",
+   "release_impact": "Blocks any public use"
+  },
+  {
+   "id": "DA-34",
+   "area": "DR-08",
+   "requirement": "Costs are known before anything is bought",
+   "implementation": "Four settings compared",
+   "state": "prepared",
+   "evidence": [
+    "docs/operations/phase17/HOSTING_AND_COSTS.md"
+   ],
+   "external": "Quotations, owner's budget",
+   "remaining": "Prices read through a search service, some not confirmed; people and outside tests cost more than servers",
+   "role": "Repository owner",
+   "research_demonstration": "eligible",
+   "private_staging": "needs_external",
+   "patients": "not_eligible",
+   "release_impact": "None"
+  }
+ ]
+}

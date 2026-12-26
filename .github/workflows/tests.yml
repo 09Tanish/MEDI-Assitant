@@ -126,7 +126,7 @@ jobs:
           node demo_check.js; $code = $LASTEXITCODE
           Pop-Location
           taskkill /T /F /PID $p.Id | Out-Null
-          if ($code -ne 0) { Get-Content "$env:RUNNER_TEMP\err.log" -Tail 60; exit 1 }
+          if ($code -ne 0) { Select-String -Path "$env:RUNNER_TEMP\err.log" -Pattern '" 50\d ','WARNING','ERROR' | Select-Object -First 60 | ForEach-Object Line; Get-Content "$env:RUNNER_TEMP\err.log" -Tail 60; exit 1 }
 
   frontend:
     # Phase 10: React/TypeScript interface. Typecheck, component tests, colour-contrast check, production build, and
@@ -202,6 +202,13 @@ jobs:
           B=$(docker history --no-trunc --human=false --format '{{.Size}}' preventvital:ci | awk '{s+=$1} END {printf "%.0f", s}')
           echo "Image: $((B / 1000000)) MB unpacked (all layers), limit 1500 MB" | tee -a "$GITHUB_STEP_SUMMARY"
           test "$B" -le 1500000000
+      - name: No security update of the operating system is missing in the image (Phase 17)
+        # Flaws without an update, and the two PostgreSQL programs copied by hand, are not found by this:
+        # docs/operations/phase17/SECURITY_READINESS.md.
+        run: |
+          docker run --rm --user 0 --entrypoint sh preventvital:ci -c 'apt-get update -qq && apt-get -s upgrade' > updates.txt
+          grep -c '^Inst' updates.txt || true
+          if grep '^Inst.*-security' updates.txt; then exit 1; fi
       - name: Run in production mode
         run: |
           # Account mail goes to a mailbox on this machine that delivers nothing (audit package 2).
@@ -212,6 +219,7 @@ jobs:
             echo "MEDIBOT_SECRET_KEY=$(python3 -c 'import secrets;print(secrets.token_urlsafe(64))')"
             echo "PREVENTVITAL_DATA_KEYS=$(gen)"
             echo "PREVENTVITAL_BACKUP_KEY=$(gen)"
+            echo "PREVENTVITAL_LEDGER_KEY=$(gen)"
             echo "PREVENTVITAL_PUBLIC_BASE_URL=https://localhost:8000"
             echo "PREVENTVITAL_SMTP_HOST=127.0.0.1"
             echo "PREVENTVITAL_SMTP_PORT=2525"
@@ -240,7 +248,7 @@ jobs:
       - name: Check readiness, headers and production safety settings
         run: |
           curl -sf -H 'X-Forwarded-Proto: https' localhost:8000/api/ready | tee ready.json
-          python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0023' and d['checks']['emergency_recognition']['status']=='ok', d"
+          python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0024' and d['checks']['emergency_recognition']['status']=='ok', d"
           python3 tools/check_release_identity.py --image preventvital:ci --ready ready.json --commit "$GITHUB_SHA"
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-Proto: https' localhost:8000/static/illustrations/heart.webp)" = 404
           # audit package 5: the search for answers uses the semantic model of the image, not the test stand-in
@@ -270,7 +278,9 @@ jobs:
           python3 tools/container_smoke.py http://localhost:8001 "$RUNNER_TEMP/mail"
           docker exec pvdev flask --app app preventvital maintenance
           docker exec pv flask --app app preventvital maintenance
-          docker exec pv flask --app app preventvital security-status
+          # A new server has no backup yet, and must say so (Phase 17). The last step makes one and expects silence.
+          if docker exec pv flask --app app preventvital security-status > alerts.json; then cat alerts.json; exit 1; fi
+          python3 -c "import json;a={x['code'] for x in json.load(open('alerts.json'))['alerts'] if x['severity']=='error'};assert a=={'backup_overdue','ledger_copy_overdue'}, a"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4
         with:
           node-version: "22"
@@ -311,6 +321,9 @@ jobs:
       - name: Backup and restore rehearsal inside the container
         run: |
           docker exec pv python tools/backup.py rehearse --out /data/backups
+          docker exec pv python tools/backup.py ledger-copy --out /data/ledger-copies
+          docker exec pv flask --app app preventvital security-status > alerts.json || { cat alerts.json; exit 1; }
+          python3 -c "import json;a={x['code'] for x in json.load(open('alerts.json'))['alerts']};assert a<={'keys_in_environment'}, a"
           docker exec pvdev python tools/backup.py rehearse --out /data/backups   # with reports and their files
       - name: Container logs
         if: always()

@@ -36,7 +36,7 @@ def _ready(client):
 def test_readiness_reports_components_without_sensitive_details(app, api):
     code, body = _ready(api.client)
     assert code == 200 and body["status"] == "ready"
-    assert set(body["checks"]) == {"database", "encryption", "report_storage", "emergency_recognition"}
+    assert set(body["checks"]) == {"database", "encryption", "report_storage", "emergency_recognition", "recovery"}
     assert body["version"] == "0.13.0" and body["release"] == "R1-rc.1"
     text = json.dumps(body)
     for leak in (str(_store_dir(app)), "sqlite:", "@", "Traceback"):
@@ -148,7 +148,7 @@ def test_backup_verify_and_isolated_restore_round_trip(app, api, tmp_path, backu
     assert b"Sunrise" not in raw and b"%PDF" not in raw and b"example.test" not in raw   # encrypted bundle
     v = backup.verify_backup(str(bundle))
     assert v["status"] == "ok" and v["files"] == 3   # two report files and the store marker
-    assert v["revision"] == "0023"
+    assert v["revision"] == "0024"
 
     # restore into a NEW database and directory, proving the data keys still decrypt everything
     from preventvital import _data_keys
@@ -222,7 +222,7 @@ def test_postgresql_backup_rehearsal(tmp_path, backup_key, monkeypatch):
         migrate.upgrade(src)
         out = backup.rehearse(src, None, str(tmp_path / "b"))
         assert out["verify"]["status"] == "ok" and out["restore"]["status"] == "ok", out
-        assert out["restore"]["revision"] == "0023"
+        assert out["restore"]["revision"] == "0024"
     finally:
         with admin.connect() as conn:
             conn.execute(text(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)'))

@@ -331,3 +331,13 @@ authorization.** Section 13 stays valid with these changes:
 * Extra questions for the reviewers of batch L: can a greeting hide an emergency (`preventvital/knowledge/phrasing.py`)? Is spelling repair acceptable for names of
   conditions? May tiles count quotations? Can a development server be reached from outside (`preventvital/local_only.py`)?
 * IR-06 is corrected in #36, awaiting review. IR-01 to IR-05, IR-07 and IR-08 are unchanged.
+
+## 15. Update for #37 to #42 (2026-12-26)
+
+**Proposal, not yet approved by the owner. Nothing is merged.** Sections 13 and 14 stay valid with these changes; details in the
+[Phase 17 strategy](../operations/phase17/INTEGRATION_AND_RELEASE.md):
+
+* A 13th batch **M**: #37 to **#42**. The one merge becomes the merge of **#42**; afterwards `git diff <head of #42> main` must show nothing.
+* Migrations `0001` to `0024` (`0023` in #39, `0024` in #42). Rehearse them on a copy with invented data first.
+* The frozen baseline stays `b7dc8fb`; no earlier branch moved.
+* IR-01 to IR-05, IR-07 and IR-08 are unchanged: no protection of `main`, no second person, unknown hosts that follow `main`.
