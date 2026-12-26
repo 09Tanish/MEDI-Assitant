@@ -395,3 +395,5 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
      fixed by its checksum and no image is signed.
 180. The program does not check whether the connection to the database is encrypted.
 181. Prices in the cost comparison were read through a search service; some could not be confirmed at the provider ([comparison](../operations/phase17/HOSTING_AND_COSTS.md)).
+182. **Cause not found.** In 2 of 10 runs on the Windows test machine during Phase 17 the browser could not load one file (`ERR_NO_BUFFER_SPACE`, no memory for a connection in Windows). It was not seen
+     in the runs before. The page then says that it could not be shown, names 112 and offers to load again. The check was not relaxed; a failed run has to be looked at and repeated.

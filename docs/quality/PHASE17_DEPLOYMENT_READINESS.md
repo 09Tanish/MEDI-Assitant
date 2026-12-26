@@ -63,7 +63,7 @@ No medical text, emergency rule, threshold or release gate was changed. No new p
 ## 5. What stays open
 
 * All 28 weaknesses, 83 hazards, 7 candidates, every unmet research target, PO-06 and all 15 regulatory blockers: **unchanged**.
-* New known limitations 175 to 181. The most important: a version from before this phase does not know the lock; the names in a recovery are not checked; a provider's snapshot is not always noticed.
+* New known limitations 175 to 182. The most important: a version from before this phase does not know the lock; the names in a recovery are not checked; a provider's snapshot is not always noticed.
 * Single deletions made before #41 are unknown after a restore. How long data and lists are kept is undecided **[LEGAL]**.
 * Prices were read through a search service; the pages of the hosts could not be opened from here.
 * The 12 packages of PreventVital 2.0 and the component research are kept in the [backlog](../product/PREVENTVITAL_2_UI_UX_RESEARCH.md) and were not begun.
@@ -91,6 +91,6 @@ No medical text, emergency rule, threshold or release gate was changed. No new p
 | Traceability, change control (`CHG-2026-048`), registers, API description, review folders | Current |
 | Recovery drill, load, container start | [Measurements](../evaluation/phase17_operations.json). The load test was repeated because tests had run beside the first one; both are kept |
 | Both CI workflows | On the page of the pull request. The first run failed in the job `container`: a new server without a backup now raises an alarm, and the old step expected none. The alarm is right; CI now demands it, makes the backup and the copy, and demands that it ends. A freshly built image lacked no security update |
-| Demonstration on Windows | Failed in CI in most runs after the new limit for requests: the first visitor built the word index and held up everybody. Reproduced here with a cold index and a slowed server, corrected, 362 of 362 checks afterwards ([details](../operations/phase17/PERFORMANCE.md)) |
+| Demonstration on Windows | Failed in CI in most runs after the new limit for requests: the first visitor built the word index and held up everybody. Reproduced here with a cold index and a slowed server, corrected, 362 of 362 checks afterwards. A second, rare fault of the browser on that machine has no known cause (known limitation 182) ([details](../operations/phase17/PERFORMANCE.md)) |
 
 Not checked: a real host, a provider's database or snapshot, a real mail or alert receiver, a phone, a person who follows the runbook.
