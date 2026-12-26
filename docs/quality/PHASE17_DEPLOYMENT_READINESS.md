@@ -85,7 +85,7 @@ No medical text, emergency rule, threshold or release gate was changed. No new p
 
 | Check | Result |
 |---|---|
-| Full regression, SQLite and PostgreSQL 16 | 3,159 passed, 4 skipped; one failed and two stopped with an error in the full run. Cause: a new test with too few settings, and a new evidence file that was not committed yet. Corrected, and these three passed when run again after the commit |
+| Full regression, SQLite and PostgreSQL 16 | 3,159 passed, 4 skipped; one failed and two stopped with an error in the full run. Cause: a new test with too few settings, and an index without the commit date of a new evidence file. Corrected, and these three passed when run again |
 | New tests | Recovery lock, admission of requests, register and papers of this phase |
 | Style, types, web interface types, circular imports | No finding |
 | Traceability, change control (`CHG-2026-048`), registers, API description, review folders | Current |
