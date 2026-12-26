@@ -37,7 +37,7 @@ def test_thirty_requests_at_once_all_get_an_answer(app):  # noqa: F811
     assert pool.checkedout() == 0
 
 
-def test_who_finds_no_place_is_told_so_and_an_emergency_is_still_answered(make_app, monkeypatch):  # noqa: F811
+def test_who_finds_no_place_is_told_so_and_an_emergency_is_still_answered(make_app, monkeypatch, caplog):  # noqa: F811
     monkeypatch.setattr(admission, "PLACES", 1)
     monkeypatch.setattr(admission, "CHAT_PLACES", 1)
     monkeypatch.setattr(admission, "WAIT_SECONDS", 0.05)
@@ -75,4 +75,6 @@ def test_who_finds_no_place_is_told_so_and_an_emergency_is_still_answered(make_a
     leave.set()
     t.join()
     assert busy.status_code == 503 and busy.get_json()["code"] == "busy" and "112" in busy.get_json()["error"]
+    said = next(r.getMessage() for r in caplog.records if "no place for" in r.getMessage())
+    assert "held by preventvital_api.me " in said and " s at " in said          # the operator sees who was slow, and no data
     assert service.test_client().get("/api/v1/auth/me").status_code == 200      # the place came back

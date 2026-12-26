@@ -9,7 +9,9 @@ try again". The two chats that recognise emergencies have places of their own an
 from __future__ import annotations
 
 import logging
+import sys
 import threading
+import time
 
 from flask import Flask, g, jsonify, request
 
@@ -22,8 +24,22 @@ WITHOUT = ("health", "ready", "_metrics")
 BUSY = "The service is busy. Nothing was changed. Please try again in a moment. If this is an emergency, call 112 now."
 
 
+def _who(holders: dict) -> str:
+    """Who has a place, since when, and where in this program it is. Names of functions only, no data of a person."""
+    frames, now, out = sys._current_frames(), time.monotonic(), []
+    for thread, (endpoint, since) in sorted(holders.copy().items(), key=lambda x: x[1][1]):
+        at, frame = "?", frames.get(thread)
+        while frame is not None and "preventvital" not in frame.f_code.co_filename:
+            frame = frame.f_back
+        if frame is not None:
+            at = f"{frame.f_globals.get('__name__')}:{frame.f_lineno}"
+        out.append(f"{endpoint} {now - since:.1f} s at {at}")
+    return "; ".join(out)
+
+
 def init_admission(app: Flask) -> None:
     places, chats = threading.BoundedSemaphore(PLACES), threading.BoundedSemaphore(CHAT_PLACES)
+    holders: dict = {}
 
     @app.before_request
     def _take_a_place():
@@ -33,8 +49,9 @@ def init_admission(app: Flask) -> None:
         room = chats if chat else places
         if room.acquire(timeout=WAIT_SECONDS):
             g.pv_place = room
+            holders[threading.get_ident()] = (request.endpoint, time.monotonic())
         elif not chat:
-            log.warning("no place for a request within %s seconds: %s", WAIT_SECONDS, request.endpoint)
+            log.warning("no place for %s within %s seconds; held by %s", request.endpoint, WAIT_SECONDS, _who(holders))
             resp = jsonify({"error": BUSY, "code": "busy"})
             resp.status_code = 503
             resp.headers["Retry-After"], resp.headers["Cache-Control"] = "5", "no-store"
@@ -45,4 +62,5 @@ def init_admission(app: Flask) -> None:
     def _give_it_back(_exc):
         room = g.pop("pv_place", None)
         if room is not None:
+            holders.pop(threading.get_ident(), None)
             room.release()
