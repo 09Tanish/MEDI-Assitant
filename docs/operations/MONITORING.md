@@ -35,7 +35,7 @@ the container and cannot report that.
 | `audit_log_changed`, `audit_seals_differ`, `audit_seal_copies` | The audit log or a copy of its seals does not match | SEV-1: keep everything, `INCIDENT_RESPONSE.md` |
 | `recovery_open` | A restored database is locked. Emergency answers work | [Recovery runbook](DISASTER_RECOVERY_RUNBOOK.md) |
 | `ledger_missing` | The list of deletions is gone | Bring back the newest copy; same runbook |
-| `backup_overdue`, `backup_not_verified`, `ledger_copy_overdue` | No backup, check or copy of the list in 26 hours (production) | Run it; find out why the schedule failed |
+| `backup_overdue`, `backup_not_verified`, `ledger_copy_overdue` | No backup, check or copy of the list in 26 hours (production) | Run it; find out why the schedule failed. A new server alerts until its first backup |
 | `restore_not_rehearsed` | No restore was tried in 35 days (production) | `tools/backup.py rehearse` |
 | `safety_incident_waiting` | A person reported harm or danger more than an hour ago and nobody looked | [Safety incidents](../safety/INCIDENT_RESPONSE.md), at once |
 | `keys_in_environment` | Data keys are in a variable | `KEY_MANAGEMENT.md` §3 |

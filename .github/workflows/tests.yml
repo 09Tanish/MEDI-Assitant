@@ -219,6 +219,7 @@ jobs:
             echo "MEDIBOT_SECRET_KEY=$(python3 -c 'import secrets;print(secrets.token_urlsafe(64))')"
             echo "PREVENTVITAL_DATA_KEYS=$(gen)"
             echo "PREVENTVITAL_BACKUP_KEY=$(gen)"
+            echo "PREVENTVITAL_LEDGER_KEY=$(gen)"
             echo "PREVENTVITAL_PUBLIC_BASE_URL=https://localhost:8000"
             echo "PREVENTVITAL_SMTP_HOST=127.0.0.1"
             echo "PREVENTVITAL_SMTP_PORT=2525"
@@ -277,7 +278,9 @@ jobs:
           python3 tools/container_smoke.py http://localhost:8001 "$RUNNER_TEMP/mail"
           docker exec pvdev flask --app app preventvital maintenance
           docker exec pv flask --app app preventvital maintenance
-          docker exec pv flask --app app preventvital security-status
+          # A new server has no backup yet, and must say so (Phase 17). The last step makes one and expects silence.
+          if docker exec pv flask --app app preventvital security-status > alerts.json; then cat alerts.json; exit 1; fi
+          python3 -c "import json;a={x['code'] for x in json.load(open('alerts.json'))['alerts'] if x['severity']=='error'};assert a=={'backup_overdue','ledger_copy_overdue'}, a"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4
         with:
           node-version: "22"
@@ -318,6 +321,9 @@ jobs:
       - name: Backup and restore rehearsal inside the container
         run: |
           docker exec pv python tools/backup.py rehearse --out /data/backups
+          docker exec pv python tools/backup.py ledger-copy --out /data/ledger-copies
+          docker exec pv flask --app app preventvital security-status > alerts.json || { cat alerts.json; exit 1; }
+          python3 -c "import json;a={x['code'] for x in json.load(open('alerts.json'))['alerts']};assert a<={'keys_in_environment'}, a"
           docker exec pvdev python tools/backup.py rehearse --out /data/backups   # with reports and their files
       - name: Container logs
         if: always()

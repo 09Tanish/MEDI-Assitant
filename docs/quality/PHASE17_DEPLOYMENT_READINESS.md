@@ -90,6 +90,6 @@ No medical text, emergency rule, threshold or release gate was changed. No new p
 | Style, types, web interface types, circular imports | No finding |
 | Traceability, change control (`CHG-2026-048`), registers, API description, review folders | Current |
 | Recovery drill, load, container start | [Measurements](../evaluation/phase17_operations.json). The load test was repeated because tests had run beside the first one; both are kept |
-| Both CI workflows | On the page of the pull request. The security updates of the system are checked there for the first time on a fresh image |
+| Both CI workflows | On the page of the pull request. The first run failed in the job `container`: a new server without a backup now raises an alarm, and the old step expected none. The alarm is right; CI now demands it, makes the backup and the copy, and demands that it ends. A freshly built image lacked no security update |
 
 Not checked: a real host, a provider's database or snapshot, a real mail or alert receiver, a phone, a person who follows the runbook.
