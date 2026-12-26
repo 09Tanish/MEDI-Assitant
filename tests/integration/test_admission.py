@@ -78,3 +78,19 @@ def test_who_finds_no_place_is_told_so_and_an_emergency_is_still_answered(make_a
     said = next(r.getMessage() for r in caplog.records if "no place for" in r.getMessage())
     assert "held by preventvital_api.me " in said and " s at " in said          # the operator sees who was slow, and no data
     assert service.test_client().get("/api/v1/auth/me").status_code == 200      # the place came back
+
+
+def test_the_demonstration_loads_the_search_before_it_opens_and_opens_also_without_it(app, monkeypatch, capsys):  # noqa: F811
+    import app as server
+    from preventvital.knowledge import service
+    loaded = []
+    monkeypatch.setattr(service.KnowledgeService, "warm", lambda self: loaded.append(1))
+    server._load_search(app)
+    assert loaded == [1]
+
+    def broken(self):
+        raise RuntimeError("private detail")
+    monkeypatch.setattr(service.KnowledgeService, "warm", broken)
+    server._load_search(app)
+    said = capsys.readouterr()
+    assert "RuntimeError" in said.err and "private detail" not in said.err

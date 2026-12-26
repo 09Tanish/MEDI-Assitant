@@ -369,6 +369,17 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
     return app
 
 
+def _load_search(application) -> None:
+    """The first start after the setup builds the word index of the library. Do it before the first visitor, as
+    deploy/gunicorn.conf.py does: a visitor who waits for it keeps everybody else from writing to SQLite."""
+    from preventvital.knowledge.service import get_service
+    print("Loading the medical library ...", flush=True)
+    try:
+        get_service(application).warm()
+    except Exception as exc:  # noqa: BLE001 - the emergency check does not need it, and the first question tries again
+        print(f"Not loaded in advance: {type(exc).__name__}", file=sys.stderr, flush=True)
+
+
 if __name__ == "__main__":
     host = os.environ.get("MEDIBOT_HOST") or "127.0.0.1"
     port = int(os.environ.get("MEDIBOT_PORT", "5000"))
@@ -380,5 +391,7 @@ if __name__ == "__main__":
     application = create_app(env=local)
     if notice := _emergency_notice(application):
         print(f"\n{'!' * 78}\n{notice}\nHow to install it: README.md, Quick start.\n{'!' * 78}\n", file=sys.stderr, flush=True)
+    if os.environ.get("PREVENTVITAL_DEMO") == "1":
+        _load_search(application)
     # Never a console in the browser: the debugger may show an error, not run code (IR-06).
     application.run(host=host, port=port, debug=os.environ.get("MEDIBOT_DEBUG") == "1", **local_only.DEBUGGER)

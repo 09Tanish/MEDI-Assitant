@@ -23,6 +23,11 @@
 two each and a reserve. Who finds no place within 10 seconds gets "The service is busy" with 112, and nothing was changed. An emergency message goes on
 even without a place. Tests: `tests/integration/test_admission.py`.
 
+**What the limit showed in CI.** On the slow Windows machine the demonstration refused requests. The first visitor after the setup built the word index of the library,
+about 10 seconds, with a database transaction open. SQLite has one writer, so other requests waited and filled all places. The demonstration now loads the search before it
+opens, as the release server does already. A refusal now writes a log line with the requests that hold the places. On SQLite one slow writer can still hold up everybody; PostgreSQL
+is required on a server.
+
 The release server with 4 threads could not reach this fault; a development server or `GUNICORN_THREADS` above 7 could. **Each process needs 20 connections of its
 own**: two instances 40, plus worker and commands. A small managed database may allow fewer than 100.
 
