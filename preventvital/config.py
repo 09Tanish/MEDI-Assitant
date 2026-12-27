@@ -4,12 +4,13 @@ Environment-based configuration for the PreventVital foundation.
 Select a configuration with PREVENTVITAL_ENV = development | testing | production.
 There is no default: development opens unreviewed content for demonstration, so a
 forgotten setting stops the start instead of choosing it (audit finding AUD-06-005).
-`python app.py` on this computer selects development by itself. Secrets are only ever
+The start commands on this computer select development by themselves. Secrets are only ever
 read from environment variables in production; development may fall back to locally
 generated, git-ignored key files.
 """
 from __future__ import annotations
 
+import logging
 import os
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -19,6 +20,8 @@ from .core.keystore import KeyFile, KeyStoreError, open_wrapper, private_text, s
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 ENV_VAR = "PREVENTVITAL_ENV"
+BOTH, PREVENTVITAL, MEDIBOT = "both", "preventvital", "medibot"      # which application a server runs (server.py)
+log = logging.getLogger(__name__)
 
 
 class BaseConfig:
@@ -286,22 +289,40 @@ def normalize_database_url(url: str) -> str:
 
 
 # Each of these may be given as <NAME>_FILE: a file that the platform mounts, in place of a readable variable.
-SECRETS = ("MEDIBOT_SECRET_KEY", "PREVENTVITAL_AUDIT_KEY", "PREVENTVITAL_DATA_KEYS", "PREVENTVITAL_DATABASE_URL",
+SECRETS = ("MEDIBOT_SECRET_KEY", "MEDIBOT_DATA_KEYS", "MEDIBOT_DATABASE_URL",
+           "MEDIBOT_METRICS_TOKEN", "PREVENTVITAL_SECRET_KEY", "PREVENTVITAL_AUDIT_KEY", "PREVENTVITAL_DATA_KEYS", "PREVENTVITAL_DATABASE_URL",
            "PREVENTVITAL_SMTP_PASSWORD", "PREVENTVITAL_METRICS_TOKEN", "PREVENTVITAL_ALERT_WEBHOOK_TOKEN")
 
 
-def _secret_files() -> None:
+def read_secret_files() -> None:
     for name in SECRETS:
         path = os.environ.get(name + "_FILE")
         if path:
             os.environ[name] = private_text(path, name + "_FILE")
 
 
+def signing_key(application: str = BOTH) -> tuple[str, str]:
+    """(name, value) of the key that signs the session cookie. MEDIBOT_SECRET_KEY was the name for both applications before
+    SEP-3; it stays valid for PreventVital, whose stored fingerprints depend on the value, until its own name is set."""
+    own = os.environ.get("PREVENTVITAL_SECRET_KEY", "")
+    if application != MEDIBOT and own:
+        return "PREVENTVITAL_SECRET_KEY", own
+    earlier = os.environ.get("MEDIBOT_SECRET_KEY", "")
+    if application == PREVENTVITAL and earlier:
+        log.warning("MEDIBOT_SECRET_KEY is the earlier name: give PreventVital the same value as PREVENTVITAL_SECRET_KEY, "
+                    "and MediBot a new one")
+    return "MEDIBOT_SECRET_KEY", earlier
+
+
+def listed_keys(name: str) -> list[str]:
+    return [k.strip() for k in os.environ.get(name, "").split(",") if k.strip()]
+
+
 def data_keys(cfg: dict) -> list[str]:
     """The keys for health data, the one that encrypts first: from the key file, else from the environment."""
     path, listed = os.environ.get("PREVENTVITAL_KEY_FILE"), os.environ.get("PREVENTVITAL_DATA_KEYS", "")
     if not path:
-        return [k.strip() for k in listed.split(",") if k.strip()]
+        return listed_keys("PREVENTVITAL_DATA_KEYS")
     if listed:
         raise ConfigError("Set PREVENTVITAL_KEY_FILE or PREVENTVITAL_DATA_KEYS, not both")
     cfg["KEY_FILE"] = path
@@ -324,8 +345,8 @@ def resolve_environment(env_name: str | None = None) -> str:
 
 
 def load_config(env_name: str | None = None, db_path: str | None = None,
-                overrides: dict | None = None) -> dict:
-    """Build the PreventVital settings dict for the chosen environment.
+                overrides: dict | None = None, *, application: str = BOTH) -> dict:
+    """Build the settings of PreventVital, or of both applications in one server. MediBot alone: medibot_settings.py.
 
     `db_path` is the legacy MediBot SQLite path passed to create_app(); when no
     DATABASE_URL is configured the foundation tables live in that same file, so
@@ -334,14 +355,17 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
     cls = CONFIGS[resolve_environment(env_name)]
     cfg = {k: getattr(cls, k) for k in dir(cls) if k.isupper()}
     cfg["RATE_LIMITS"] = dict(cfg["RATE_LIMITS"])
+    cfg["APPLICATION"] = application
 
     url = os.environ.get("PREVENTVITAL_DATABASE_URL") or os.environ.get("DATABASE_URL")
     if not url:
         path = Path(db_path) if db_path else BASE_DIR / "database" / "medibot.db"
         url = f"sqlite:///{path}"
     cfg["DATABASE_URL"] = normalize_database_url(url)
-    _secret_files()
+    read_secret_files()
     cfg["DATA_KEYS"] = data_keys(cfg)
+    # The way back: chats that MediBot encrypted on its own stay readable when both run in one server again.
+    cfg["READ_KEYS"] = [k for k in listed_keys("MEDIBOT_DATA_KEYS") if k not in cfg["DATA_KEYS"]] if application == BOTH else []
     cfg["DEMO"] = os.environ.get("PREVENTVITAL_DEMO") == "1"      # tools/demo.py: every page says that the data is invented
     cfg["METRICS_TOKEN"] = os.environ.get("PREVENTVITAL_METRICS_TOKEN") or None
     cfg["AUDIT_KEY"] = os.environ.get("PREVENTVITAL_AUDIT_KEY") or None
@@ -402,18 +426,23 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
         if "RATE_LIMITS" in overrides:  # merge, so tests can override one limit
             cfg["RATE_LIMITS"].update(overrides.pop("RATE_LIMITS"))
         cfg.update(overrides)
-    if cfg["ENV_NAME"] == "production":
-        cfg["KNOWLEDGE_ALLOW_UNREVIEWED"] = False   # unreviewed content never reaches production answers
-        cfg["KNOWLEDGE_REGIONAL_SOURCES"] = False   # reads the unreviewed term list (W05)
-        cfg["UI_TRANSLATION_POLICY"] = "off"        # unreviewed interface translations (W05)
-        cfg["ILLUSTRATION_POLICY"] = "off"          # no illustration has a clinical review; no setting may show one (RB-3)
-        cfg["LAB_PHOTO_UPLOADS"] = False            # photo extraction is a documented release limitation
+    production_limits(cfg)
     if not 1 <= int(cfg["CLINICAL_APPROVAL_MAX_AGE_DAYS"]) <= 365:
         raise ConfigError("PREVENTVITAL_CLINICAL_APPROVAL_MAX_AGE_DAYS must be between 1 and 365")
     _validate_pilot(cfg)
     _validate_lab_extraction(cfg)
     validate_config(cfg)
     return cfg
+
+
+def production_limits(cfg: dict) -> None:
+    """What no setting can switch on in production, for either application."""
+    if cfg["ENV_NAME"] == "production":
+        cfg["KNOWLEDGE_ALLOW_UNREVIEWED"] = False   # unreviewed content never reaches production answers
+        cfg["KNOWLEDGE_REGIONAL_SOURCES"] = False   # reads the unreviewed term list (W05)
+        cfg["UI_TRANSLATION_POLICY"] = "off"        # unreviewed interface translations (W05)
+        cfg["ILLUSTRATION_POLICY"] = "off"          # no illustration has a clinical review; no setting may show one (RB-3)
+        cfg["LAB_PHOTO_UPLOADS"] = False            # photo extraction is a documented release limitation
 
 
 def _validate_pilot(cfg: dict) -> None:
@@ -472,7 +501,8 @@ def _knowledge_config(cfg: dict, db_path: str | None) -> None:
                      ("KNOWLEDGE_EMBEDDING_DEVICE", "PREVENTVITAL_EMBEDDING_DEVICE"),
                      ("KNOWLEDGE_LLM_PROVIDER", "PREVENTVITAL_LLM_PROVIDER"),
                      ("KNOWLEDGE_LLM_MODEL", "PREVENTVITAL_LLM_MODEL"),
-                     ("KNOWLEDGE_OLLAMA_URL", "MEDIBOT_OLLAMA_URL"),
+                     ("KNOWLEDGE_OLLAMA_URL", "MEDIBOT_OLLAMA_URL"),      # the earlier name
+                     ("KNOWLEDGE_OLLAMA_URL", "PREVENTVITAL_OLLAMA_URL"),
                      ("KNOWLEDGE_HOSTED_API_BASE", "PREVENTVITAL_LLM_API_BASE")):
         if env(var):
             cfg[key] = env(var)
@@ -500,7 +530,7 @@ def _knowledge_config(cfg: dict, db_path: str | None) -> None:
         cfg["KNOWLEDGE_ALLOW_UNREVIEWED"] = env("PREVENTVITAL_KNOWLEDGE_ALLOW_UNREVIEWED") == "1"
 
 
-def _guessable(secret: str) -> bool:
+def guessable(secret: str) -> bool:
     return len(secret) < 32 or len(set(secret)) < 8
 
 
@@ -508,22 +538,13 @@ def _account_security_problems(cfg: dict) -> list[str]:
     """Settings that sign-in, recovery and encryption depend on. Messages name a setting and never show its value."""
     from .accounts.mailer import smtp_problems
     env, problems = os.environ.get, []
-    session_key = env("MEDIBOT_SECRET_KEY", "")
-    if not session_key:
-        problems.append("MEDIBOT_SECRET_KEY must be set (session signing key)")
-    elif _guessable(session_key):
-        problems.append("MEDIBOT_SECRET_KEY must be a random value of at least 32 characters")
-    if not cfg["DATA_KEYS"]:
-        problems.append("PREVENTVITAL_DATA_KEYS must be set (encryption key for health data)")
-    elif any(_guessable(k) for k in cfg["DATA_KEYS"]):
-        problems.append("each key in PREVENTVITAL_DATA_KEYS must be a random value of at least 32 characters")
-    keys = [("MEDIBOT_SECRET_KEY", session_key), ("PREVENTVITAL_BACKUP_KEY", secret("PREVENTVITAL_BACKUP_KEY") or ""),
+    name, session_key = signing_key(cfg.get("APPLICATION", BOTH))
+    problems += key_problems(name, [session_key] if session_key else [], "session signing key")
+    problems += key_problems("PREVENTVITAL_DATA_KEYS", cfg["DATA_KEYS"], "encryption key for health data")
+    keys = [(name, session_key), ("MEDIBOT_SECRET_KEY", env("MEDIBOT_SECRET_KEY", "")), ("PREVENTVITAL_BACKUP_KEY", secret("PREVENTVITAL_BACKUP_KEY") or ""),
             ("PREVENTVITAL_LEDGER_KEY", secret("PREVENTVITAL_LEDGER_KEY") or ""),
             ("PREVENTVITAL_AUDIT_KEY", cfg.get("AUDIT_KEY") or ""), *(("PREVENTVITAL_DATA_KEYS", k) for k in cfg["DATA_KEYS"])]
-    seen: dict[str, str] = {}
-    for name, value in keys:
-        if value and seen.setdefault(value, name) != name:
-            problems.append(f"{name} and {seen[value]} must be different keys")
+    problems += equal_keys(keys)
     if cfg.get("DEMO"):
         problems.append("PREVENTVITAL_DEMO is for the local research demonstration only")
     if cfg["MAIL_TRANSPORT"] != "smtp":
@@ -534,10 +555,41 @@ def _account_security_problems(cfg: dict) -> list[str]:
     if url.scheme != "https" or not url.hostname or url.path or url.query or url.username:
         problems.append("PREVENTVITAL_PUBLIC_BASE_URL must be the public https:// address without a path; links in account "
                         "mail start with it")
+    return problems
+
+
+def key_problems(name: str, keys: list[str], purpose: str) -> list[str]:
+    if not keys:
+        return [f"{name} must be set ({purpose})"]
+    return [f"{name}: every key must be a random value of at least 32 characters"] if any(guessable(k) for k in keys) else []
+
+
+def equal_keys(keys: list[tuple[str, str]]) -> list[str]:
+    """One secret must not do the work of two. `keys`: (name of the setting, value)."""
+    seen: dict[str, str] = {}
+    return [f"{name} and {seen[value]} must be different keys" for name, value in keys
+            if value and seen.setdefault(value, name) != name]
+
+
+def server_problems(cfg: dict) -> list[str]:
+    """What stops a production server of either application."""
+    problems = []
+    if cfg["DATABASE_URL"].startswith("sqlite") and not cfg["ALLOW_SQLITE"]:
+        problems.append("DATABASE_URL must point to PostgreSQL in production "
+                        "(set PREVENTVITAL_ALLOW_SQLITE=1 only for a single-machine trial)")
+    if cfg.get("EMERGENCY_MODEL", "onnx") != "onnx":
+        problems.append("EMERGENCY_MODEL must be onnx in production: the emergency layers may not be switched off")
+    if os.environ.get("MEDIBOT_USE_OLLAMA", "0") == "1":
+        # Phase 13: the original chatbot's optional rephrasing model is not reviewed either.
+        problems.append("MEDIBOT_USE_OLLAMA must be off in production: the rephrasing model is not approved")
     if not 0 <= cfg["TRUSTED_PROXY_COUNT"] <= 5:
         problems.append("PREVENTVITAL_TRUSTED_PROXY_COUNT must be the number of proxies in front of this server (0 to 5)")
-    if "1" in (env("MEDIBOT_DEBUG"), env("FLASK_DEBUG")):
-        problems.append("MEDIBOT_DEBUG and FLASK_DEBUG must be off: the debugger runs code sent by visitors")
+    if "1" in [os.environ.get(k) for k in ("MEDIBOT_DEBUG", "PREVENTVITAL_DEBUG", "FLASK_DEBUG")]:
+        problems.append("MEDIBOT_DEBUG, PREVENTVITAL_DEBUG and FLASK_DEBUG must be off: the debugger runs code sent by visitors")
+    if cfg.get("SAFEKEEPING_DIR") and not Path(cfg["SAFEKEEPING_DIR"]).is_absolute():
+        problems.append("PREVENTVITAL_SAFEKEEPING_DIR must be an absolute path outside the database server")
+    if cfg.get("METRICS_TOKEN") and guessable(cfg["METRICS_TOKEN"]):
+        problems.append("PREVENTVITAL_METRICS_TOKEN must be a random value of at least 32 characters")
     return problems
 
 
@@ -548,12 +600,7 @@ def validate_config(cfg: dict) -> None:
                                                  bool(cfg.get("DEMO"))):
             raise ConfigError("Unsafe development configuration: " + "; ".join(unsafe))
         return
-    problems = _account_security_problems(cfg)
-    if cfg["DATABASE_URL"].startswith("sqlite") and not cfg["ALLOW_SQLITE"]:
-        problems.append("DATABASE_URL must point to PostgreSQL in production "
-                        "(set PREVENTVITAL_ALLOW_SQLITE=1 only for a single-machine trial)")
-    if cfg.get("EMERGENCY_MODEL", "onnx") != "onnx":
-        problems.append("EMERGENCY_MODEL must be onnx in production: the emergency layers may not be switched off")
+    problems = _account_security_problems(cfg) + server_problems(cfg)
     if cfg.get("KNOWLEDGE_LLM_PROVIDER") == "local":
         # PR 8B: measured on the frozen sets, small local models produced mostly unsupported drafts and at least one
         # wrong claim that passed lexical verification. Evaluation/development only until a model is reviewed.
@@ -562,9 +609,6 @@ def validate_config(cfg: dict) -> None:
         # Phase 13 release review: no generative model is approved for knowledge answers either (hosted, ollama and
         # mock were still accepted). Production answers stay extractive until a model passes review.
         problems.append("PREVENTVITAL_LLM_PROVIDER must be none in production: no model is approved")
-    if os.environ.get("MEDIBOT_USE_OLLAMA", "0") == "1":
-        # Phase 13: the original chatbot's optional rephrasing model is not reviewed either.
-        problems.append("MEDIBOT_USE_OLLAMA must be off in production: the rephrasing model is not approved")
     if cfg.get("VITA_LLM_MODE", "off") != "off":
         # Phase 11: model-driven VITA answers are a research configuration (synthetic data, no approval).
         problems.append("PREVENTVITAL_VITA_LLM_MODE must be off in production: no model is approved for VITA")
@@ -577,12 +621,8 @@ def validate_config(cfg: dict) -> None:
         problems.append("PREVENTVITAL_LAB_STORAGE_DIR must be an absolute path on a persistent volume")
     if cfg.get("LAB_FILE_STORE") == "database" and not str(cfg.get("DATABASE_URL", "")).startswith("postgresql"):
         problems.append("PREVENTVITAL_LAB_FILE_STORE=database needs PostgreSQL")
-    if cfg.get("SAFEKEEPING_DIR") and not Path(cfg["SAFEKEEPING_DIR"]).is_absolute():
-        problems.append("PREVENTVITAL_SAFEKEEPING_DIR must be an absolute path outside the database server")
     if cfg.get("LAB_FILE_STORE") == "database" and not cfg.get("SAFEKEEPING_DIR"):
         problems.append("PREVENTVITAL_SAFEKEEPING_DIR must be set when reports are kept in the database: deletions are "
                         "recorded there, so that a restored backup does not bring them back")
-    if cfg.get("METRICS_TOKEN") and _guessable(cfg["METRICS_TOKEN"]):
-        problems.append("PREVENTVITAL_METRICS_TOKEN must be a random value of at least 32 characters")
     if problems:
         raise ConfigError("Unsafe production configuration: " + "; ".join(problems))

@@ -12,6 +12,7 @@ the release-candidate container.
 | Database (accounts, consents, audit, reports, observations, assurance records, VITA conversations) | PostgreSQL | `pg_dump --format=custom --no-owner --no-privileges` inside the bundle. Health columns stay encrypted with the data keys |
 | Original report files | `/data/lab_files`, or the database with `PREVENTVITAL_LAB_FILE_STORE=database`; encrypted with the data keys | Copied as stored (still encrypted) with the `.preventvital-store` marker |
 | Data encryption keys (`PREVENTVITAL_DATA_KEYS`) | Hosting secret store | **Not in the bundle.** Kept offline by two named custodians. Without them, restored health data is unreadable |
+| `MEDIBOT_DATA_KEYS`, if MediBot runs alone (SEP-3) | Hosting secret store | **Not in the bundle.** Same custody. Without them, chats written by it are unreadable; everything else is not affected. Give them to `tools/backup.py rehearse` and `restore` as well: the check then opens the chats too, and otherwise reports them as unreadable |
 | Backup key (`PREVENTVITAL_BACKUP_KEY`) | Hosting secret store and offline | Not in the bundle. Must differ from every data key (the tool refuses otherwise) |
 | Knowledge index | Table of the database, and a file in `/data/knowledge_index` | The table is in the bundle; the file is made again by itself |
 | Saved MediBot chats | Database | In the bundle, encrypted. Unsaved chats (six hours) are left out |

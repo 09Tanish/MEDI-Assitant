@@ -155,12 +155,18 @@ def _data_keys() -> list[str]:
         raise BackupError(str(exc)) from exc
 
 
+def _chat_keys() -> list[str]:
+    """The keys of a MediBot that runs alone (SEP-3). Its chats lie in the same database; PreventVital's keys do not open them."""
+    from preventvital.config import listed_keys
+    return listed_keys("MEDIBOT_DATA_KEYS")
+
+
 def _backup_fernet(key: str | None) -> Fernet:
     from preventvital.core.keystore import secret
     key = key or secret("PREVENTVITAL_BACKUP_KEY")
     if not key:
         raise BackupError("PREVENTVITAL_BACKUP_KEY is not set")
-    if key in _data_keys():
+    if key in _data_keys() + _chat_keys():
         raise BackupError("the backup key must not be one of the data keys")
     try:
         return Fernet(key.encode())
@@ -472,6 +478,9 @@ def validate_restore(manifest: dict, database_url: str, storage_dir: str) -> dic
         decrypted = _check_data_keys(database_url, storage_dir, keys)
         if decrypted.get("failed"):
             problems.append(f"{decrypted['failed']} item(s) could not be decrypted with the data keys")
+        if decrypted.get("chats_failed"):
+            problems.append(f"{decrypted['chats_failed']} value(s) of MediBot's chats could not be decrypted; if MediBot runs "
+                            "alone, set MEDIBOT_DATA_KEYS too")
     return {"status": "ok" if not problems else "failed", "problems": problems, "revision": manifest["revision"],
             "tables": len(counts), "rows": sum(counts.values()), "report_files": len(keys) + len(inside),
             "data_key_check": decrypted or "skipped (no data keys set)"}
@@ -479,8 +488,10 @@ def validate_restore(manifest: dict, database_url: str, storage_dir: str) -> dic
 
 def _check_data_keys(database_url: str, storage_dir: str, keys: list[str]) -> dict:
     from preventvital.core.crypto import KeyRing
-    ring = KeyRing(_data_keys())
-    ok = failed = 0
+    from preventvital.chatmemory.models import ENCRYPTED_COLUMNS as CHATS
+    ring, chat_ring = KeyRing(_data_keys()), KeyRing(_data_keys() + [k for k in _chat_keys() if k not in _data_keys()])
+    chat_tables = {m.__table__.name for m in CHATS}
+    ok = failed = chats_failed = 0
     for k in keys:
         try:
             ring.decrypt_bytes((Path(storage_dir) / k).read_bytes())
@@ -511,13 +522,14 @@ def _check_data_keys(database_url: str, storage_dir: str, keys: list[str]) -> di
                 sql = text(f'SELECT "{col}" FROM "{table}" WHERE "{col}" IS NOT NULL LIMIT 50')  # nosec B608
                 for (blob,) in conn.execute(sql):
                     try:
-                        ring.decrypt(blob)
+                        (chat_ring if table in chat_tables else ring).decrypt(blob)
                         ok += 1
                     except Exception:  # noqa: BLE001 - counted, never printed
-                        failed += 1
+                        chats_failed += table in chat_tables
+                        failed += table not in chat_tables
     finally:
         engine.dispose()
-    return {"decrypted": ok, "failed": failed}
+    return {"decrypted": ok, "failed": failed, "chats_failed": chats_failed}
 
 
 # ----------------------------------------------------------------- rehearsal

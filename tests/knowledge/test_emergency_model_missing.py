@@ -82,4 +82,4 @@ def test_production_is_not_ready_and_development_says_why(app):
 
 def test_container_runs_the_model_before_anything_else():
     text = (em.DEFAULT_DIR.parents[1] / "deploy" / "entrypoint.sh").read_text()
-    assert text.index("preventvital.knowledge.emergency_model") < text.index("preventvital migrate")
+    assert text.index("preventvital.knowledge.emergency_model") < text.index('"$COMMANDS" migrate')

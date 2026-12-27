@@ -65,7 +65,8 @@ def test_illustration_policy_values_are_validated(monkeypatch):
 
 def test_unreviewed_illustrations_are_not_served_in_production(prod):
     c = https(prod)
-    assert c.get("/static/illustrations/heart.webp").status_code == 404
+    for path in ("illustrations/heart.webp", "css/../illustrations/heart.webp", "css/%2e%2e/illustrations/heart.webp"):
+        assert c.get("/static/" + path).status_code == 404, path      # until SEP-3 the second one was served
     page = c.get("/labs").get_data(as_text=True)
     assert 'data-illustrations="off"' in page
 

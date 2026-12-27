@@ -63,8 +63,8 @@ def _rate_limits(s, cfg):
 
 
 def _saved_chats(s, cfg):
-    db = current_app.extensions["medibot_store"].db
-    return db.purge_older_than(time.time() - cfg["MEDIBOT_SAVED_CHAT_DAYS"] * 86400)
+    from ..chatmemory.store import saved_chats
+    return saved_chats().purge_older_than(time.time() - cfg["MEDIBOT_SAVED_CHAT_DAYS"] * 86400)
 
 
 def _chat_sessions(s, cfg):

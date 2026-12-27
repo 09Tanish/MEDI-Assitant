@@ -26,7 +26,7 @@ from sqlalchemy import LargeBinary, select, type_coerce
 from sqlalchemy import Text as PlainText
 from sqlalchemy.orm.attributes import flag_modified
 
-from ..config import BASE_DIR
+from ..config import BASE_DIR, PREVENTVITAL
 from ..core import audit
 from ..core.crypto import EncryptionError, KeyRing, development_key, get_keyring
 from ..core.db import independent_session
@@ -78,7 +78,19 @@ def not_with_active_key(columns: dict) -> int:
     store = open_store(ext.cfg, ext.db)
     if store is not None and not isinstance(store, DatabaseFileStore):
         n += sum(not ring.is_current(store.raw(k)) for k in store.keys())
-    return n + current_app.extensions["medibot_store"].db.not_with_active_key()
+    return n + _chats_on_an_older_key(ring)
+
+
+def _chats_on_an_older_key(ring: KeyRing) -> int:
+    if store := current_app.extensions.get("medibot_store"):
+        return store.db.not_with_active_key()
+    # PreventVital alone: chats have MediBot's key. Only those that need a key of PreventVital stand in the way of removing it.
+    from ..chatmemory.models import ENCRYPTED_COLUMNS, SavedConversation, SavedMessage
+    every: dict[Any, tuple[str, ...]] = {**ENCRYPTED_COLUMNS, SavedConversation: ("title",), SavedMessage: ("content", "refs")}
+    with current_app.extensions["preventvital"].db.session_factory() as s:
+        values = [v for model, names in every.items() for name in names
+                  for v in s.scalars(select(type_coerce(getattr(model, name), PlainText)))]
+    return sum(ring.opens(v) and not ring.is_current(v) for v in values if v)
 
 
 # --------------------------------------------------------------------------- encrypt again with the active key
@@ -115,16 +127,22 @@ def rotation_targets() -> dict[Any, tuple[str, ...]]:
     from ..vita.models import ENCRYPTED_COLUMNS as VITA_ENCRYPTED  # Phase 10: conversations
     from ..dataquality.models import ENCRYPTED_COLUMNS as DQ_ENCRYPTED  # Phase 20: amendments, review decisions
     from ..experience.models import CareItem  # Phase 22: care notes
-    from ..chatmemory.models import ChatSession, ChatSessionConversation  # the visitor's own key stays inside
+    from ..chatmemory.models import ENCRYPTED_COLUMNS as CHAT_ENCRYPTED
     targets: dict[Any, tuple[str, ...]] = {UserProfile: ("display_name", "health_data"), StaffSecondFactor: ("secret", "pending_secret")}
     targets.update({getattr(lab_models, name): attrs for name, attrs in _LAB_ENCRYPTED.items()})
     targets.update({m: ("record",) for m in (LabInterpretation, VitalScoreSnapshot, RiskEvaluation, ProgramEvaluation,
                                              ProgramEnrollment, ProgramActivityRecord)})
-    for columns in (HEALTH_ENCRYPTED, ASSURANCE_ENCRYPTED, VITA_ENCRYPTED, DQ_ENCRYPTED):
+    for columns in (HEALTH_ENCRYPTED, ASSURANCE_ENCRYPTED, VITA_ENCRYPTED, DQ_ENCRYPTED, CHAT_ENCRYPTED):
         targets.update(columns)
-    targets.update({CareItem: ("record",),
-                    ChatSession: ("content",), ChatSessionConversation: ("head", "body")})
+    targets.update({CareItem: ("record",)})
     return targets
+
+
+def own_targets() -> dict[Any, tuple[str, ...]]:
+    """What this server may open: PreventVital on its own does not have the key of MediBot's chats."""
+    from ..chatmemory.models import ENCRYPTED_COLUMNS as CHAT_ENCRYPTED
+    alone = _cfg().get("APPLICATION") == PREVENTVITAL
+    return {m: names for m, names in rotation_targets().items() if not (alone and m in CHAT_ENCRYPTED)}
 
 
 def rotate_lab_encryption() -> dict:
@@ -143,7 +161,7 @@ def rotate_lab_encryption() -> dict:
                 if name == "LabReport" and row.storage_key and store is not None and store.exists(row.storage_key):
                     store.rotate(row.storage_key)
                     counts["files"] += 1
-    for model, attrs in rotation_targets().items():
+    for model, attrs in own_targets().items():
         if model.__name__ in _LAB_ENCRYPTED or model.__name__ == "UserProfile":
             continue  # lab tables done above (with their files); profiles by rotate_encryption()
         with independent_session() as s:        # rows are locked, so that nothing written meanwhile is lost
@@ -157,7 +175,7 @@ def rotate_lab_encryption() -> dict:
 
 
 def _remaining() -> int:
-    return not_with_active_key(rotation_targets())
+    return not_with_active_key(own_targets())
 
 
 @group.command("status")

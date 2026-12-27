@@ -96,17 +96,26 @@ python -m preventvital.knowledge.emergency_model
 ```
 <!-- clean install: end -->
 
-Start:
+Start both together:
 
 ```bash
 python app.py
 ```
 
-Open **http://127.0.0.1:5000** (MediBot) or **http://127.0.0.1:5000/overview** (PreventVital). `python setup_offline_data.py` is optional: NLTK WordNet data for better lemmatisation.
+Open **http://127.0.0.1:5000** (MediBot) or **http://127.0.0.1:5000/overview** (PreventVital). Each also starts alone, and both may run at the same time:
+
+```bash
+python run_preventvital.py
+```
+```bash
+python run_medibot.py
+```
+
+PreventVital is then at **http://127.0.0.1:5000** and MediBot at **http://127.0.0.1:5001**, with separate cookies, keys and [settings](docs/medibot/README.md#settings-of-medibot-on-its-own). `python setup_offline_data.py` is optional: NLTK WordNet data for better lemmatisation.
 
 **If the emergency model is missing or cannot run**, only known emergency phrases are recognised. In development the terminal and every page then show "Emergency recognition is reduced on this server". In production the container refuses to start, and a server started another way reports "not ready". `tools/check_clean_install.py` runs the steps above in a new environment and checks all of this; CI does it for every change.
 
-`python app.py` chooses development mode by itself, on this computer only. Every other way to start, including the `flask` commands below, needs `PREVENTVITAL_ENV` (for example `export PREVENTVITAL_ENV=development`); without it the application refuses to start.
+`python app.py` and the two other start commands choose development mode by themselves, on this computer only. Every other way to start, including the `flask` commands below, needs `PREVENTVITAL_ENV` (for example `export PREVENTVITAL_ENV=development`); without it the application refuses to start.
 
 In development the database (SQLite, `database/medibot.db`) is migrated automatically at start-up and a local encryption key is created in `database/.data_key` (git-ignored). Existing MediBot databases are upgraded in place; saved chats are kept.
 
@@ -471,7 +480,9 @@ User input
 
 ```
 MEDI-Assitant/
-├── app.py                      starts both applications
+├── app.py                      starts both applications together
+├── preventvital_app.py, run_preventvital.py   PreventVital alone
+├── medibot_app.py, medibot_settings.py, run_medibot.py   MediBot alone
 ├── requirements.txt
 ├── setup_offline_data.py       one-time NLTK data download
 ├── database/

@@ -14,7 +14,8 @@ imitation only. Who holds the keys is a decision of the owner **[LEGAL] [SPEC]**
 | Data keys | Every health value, report file, conversation | SEV-1; rotate (§4) | Health data is gone, unless the recovery key exists |
 | Wrapping key | The data keys in the key file | With the key file: the same as the data keys | Start with the recovery key (§5) |
 | Recovery key | The data keys, for one emergency | The same as the wrapping key | Make a new key file (`keys create`) |
-| `MEDIBOT_SECRET_KEY` | Sessions, chat session keys | Change it: everyone signs in again | The same |
+| `PREVENTVITAL_SECRET_KEY` (earlier name `MEDIBOT_SECRET_KEY`) | Sessions, chat session keys | Change it: everyone signs in again | The same |
+| `MEDIBOT_SECRET_KEY`, `MEDIBOT_DATA_KEYS` of a MediBot that runs alone (SEP-3) | Its sessions; chats | Change them; `flask --app medibot_app medibot rotate-encryption` | Open chats end; chats written with a lost data key are gone |
 | `PREVENTVITAL_AUDIT_KEY` | The seal of the audit log | Somebody could forge seals; compare with the copies (§6) | Older seals cannot be checked |
 | `PREVENTVITAL_BACKUP_KEY` | Backups | Make a new one, destroy old bundles | Old bundles cannot be read |
 

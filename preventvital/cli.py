@@ -1,5 +1,5 @@
 """
-Operator commands:  flask --app app preventvital <command>
+Operator commands:  flask --app app preventvital <command>      (PreventVital on its own: --app preventvital_app)
 
   migrate             apply database migrations (stamps legacy MediBot databases first)
   revision            show the current migration revision
@@ -26,7 +26,6 @@ Operator commands:  flask --app app preventvital <command>
 from __future__ import annotations
 
 import logging
-import os
 
 import click
 from flask import current_app
@@ -36,7 +35,7 @@ from sqlalchemy import select
 from . import migrate as migrations
 from .accounts import second_factor
 from .accounts import service as accounts
-from .chatmemory.store import move_saved_file
+from .chatmemory.store import move_earlier_file
 from .core import audit, crypto
 from .core.authz import is_staff
 from .core.db import independent_session, transaction, utcnow
@@ -58,10 +57,8 @@ def _ext():
 def migrate_cmd():
     """Upgrade the database to the latest schema."""
     migrations.upgrade(_ext().cfg["DATABASE_URL"])
-    saved = current_app.extensions["medibot_store"].db
-    old_file = os.environ.get("MEDIBOT_DB_PATH")
-    moved = move_saved_file(old_file, saved) if old_file and not saved.db.url.endswith(old_file) else 0
-    if moved:
+    store = current_app.extensions.get("medibot_store")
+    if store and (moved := move_earlier_file(store.db)):
         click.echo(f"Moved {moved} saved anonymous chat(s) from the earlier file into the database.")
     click.echo(f"Database is at revision {migrations.current_revision(_ext().cfg['DATABASE_URL'])}.")
 
@@ -181,7 +178,10 @@ def rotate_encryption_cmd():
     click.echo(f"Re-encrypted {rotate_encryption()} profile(s) with the primary key.")
     labs = rotate_lab_encryption()
     click.echo(f"Re-encrypted {labs['rows']} lab record(s) and {labs['files']} lab file(s).")
-    click.echo(f"Re-encrypted {current_app.extensions['medibot_store'].db.reseal_all()} saved anonymous chat(s).")
+    if store := current_app.extensions.get("medibot_store"):
+        click.echo(f"Re-encrypted {store.db.reseal_all()} saved anonymous chat(s).")
+    else:
+        click.echo("Chats belong to MediBot: run flask --app medibot_app medibot rotate-encryption as well.")
 
 
 @group.command("maintenance")

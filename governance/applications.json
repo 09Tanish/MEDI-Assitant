@@ -8,6 +8,7 @@
  },
  "files": [
   ["templates/not_found.html", "shared"], ["static/not-found.css", "shared"], ["docs/medibot/*", "medibot"], ["tools/browser/medibot_check.js", "medibot"],
+  ["medibot_app.py", "medibot"], ["medibot_settings.py", "medibot"], ["run_medibot.py", "medibot"], ["preventvital_app.py", "preventvital"], ["run_preventvital.py", "preventvital"],
   ["app.py", "joint"], ["README.md", "joint"], ["Dockerfile", "joint"], ["render.yaml", "joint"], [".env.example", "joint"],
   ["preventvital/__init__.py", "joint"], ["preventvital/config.py", "joint"], ["preventvital/ops.py", "joint"],
   ["preventvital/knowledge/safety.py", "shared"],
@@ -23,7 +24,7 @@
   ["tests/integration/test_patient_journey.py", "preventvital"], ["tests/integration/test_phase20b_cross_module.py", "preventvital"],
   ["tests/vita/*", "preventvital"], ["tests/labs/*", "preventvital"], ["tests/interpretation/*", "preventvital"], ["tests/score/*", "preventvital"], ["tests/risk/*", "preventvital"],
   ["tests/programs/*", "preventvital"], ["tests/health/*", "preventvital"], ["tests/dataquality/*", "preventvital"], ["tests/cardio/*", "preventvital"],
-  ["tests/experience/*", "preventvital"], ["tests/pilot/*", "preventvital"], ["tests/demo/*", "joint"], ["tests/*", "shared"],
+  ["tests/experience/*", "preventvital"], ["tests/pilot/*", "preventvital"], ["tests/demo/*", "joint"], ["tests/integration/test_two_starts.py", "joint"], ["tests/*", "shared"],
   ["preventvital/vita/*", "preventvital"], ["preventvital/labs/*", "preventvital"], ["preventvital/interpretation/*", "preventvital"], ["preventvital/score/*", "preventvital"],
   ["preventvital/risk/*", "preventvital"], ["preventvital/programs/*", "preventvital"], ["preventvital/health/*", "preventvital"], ["preventvital/dataquality/*", "preventvital"],
   ["preventvital/cardio/*", "preventvital"], ["preventvital/experience/*", "preventvital"], ["preventvital/measures/*", "preventvital"], ["preventvital/pilot/*", "preventvital"],
@@ -57,7 +58,7 @@
   "preventvital to chatbot": ["preventvital/chatmemory/store.py"],
   "chatbot to preventvital": [],
   "medical_safety to an application": [],
-  "app.py": "starts both"
+  "app.py": "Starts both, as before. preventvital_app.py and medibot_app.py start one each and import nothing of the other (SEP-3); what they have in common is preventvital/server.py"
  },
  "evaluations": {
   "_about": "Which application a result says something about. Files in docs/evaluation; the first match counts. Results were not changed.",

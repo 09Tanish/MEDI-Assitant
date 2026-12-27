@@ -16,7 +16,9 @@ from __future__ import annotations
 import base64
 import json
 import logging
+import os
 import threading
+import time
 from pathlib import Path
 
 from cryptography.fernet import Fernet, InvalidToken, MultiFernet
@@ -24,6 +26,8 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from sqlalchemy import Text
 from sqlalchemy.types import TypeDecorator
+
+from .errors import ConfigError
 
 log = logging.getLogger(__name__)
 
@@ -77,6 +81,14 @@ class KeyRing:
             return False
         return True
 
+    def opens(self, value: str | bytes) -> bool:
+        token = value.encode() if isinstance(value, str) else value
+        try:
+            self._fernet.decrypt(token.removeprefix(PREFIX.encode()))
+        except InvalidToken:
+            return False
+        return True
+
     def rotate(self, ciphertext: str) -> str:
         return PREFIX + self._fernet.rotate(ciphertext[len(PREFIX):].encode("ascii")).decode("ascii")
 
@@ -116,20 +128,29 @@ def generate_key() -> str:
     return Fernet.generate_key().decode()
 
 
+def keep_first(path: Path, value: str) -> str:
+    """Write a new local key, readable by the owner only. If another start was faster, its key counts: two applications that
+    start at the same moment must not work with different keys (SEP-3)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as f:
+            f.write(value)
+        return value
+    except FileExistsError:
+        end = time.monotonic() + 5
+        while not (kept := path.read_text().strip()) and time.monotonic() < end:
+            time.sleep(.02)
+        if not kept:
+            raise ConfigError(f"{path} is empty: delete it if it was never used, or put the key back") from None
+        return kept
+
+
 def development_key(base_dir: Path) -> str:
     """Random per-installation key for local development only."""
     key_file = base_dir / "database" / ".data_key"
-    if key_file.exists():
-        return key_file.read_text().strip()
-    key = generate_key()
-    key_file.parent.mkdir(parents=True, exist_ok=True)
-    key_file.write_text(key)
-    try:
-        key_file.chmod(0o600)
-    except OSError:
-        pass
-    log.warning("Generated a local development encryption key at %s. Do not use it in production.", key_file)
-    return key
+    if not key_file.exists():
+        log.warning("Generated a local development encryption key at %s. Do not use it in production.", key_file)
+    return keep_first(key_file, generate_key())
 
 
 class EncryptedText(TypeDecorator):

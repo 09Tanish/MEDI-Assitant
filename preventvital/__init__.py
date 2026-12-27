@@ -1,9 +1,9 @@
 """
-PreventVital foundation: accounts, consent, privacy and security for MediBot/VITA.
+PreventVital foundation: accounts, consent, privacy and security.
 
-`init_foundation(app)` is called from app.create_app(). The existing anonymous
-MediBot chatbot (chatbot/ package and /api/* routes) is a separate application; the
-new account features live under /api/v1.
+`init_foundation(app)` is called by every start (server.py). MediBot (chatbot/, medibot_app.py and the /api/* routes) is a
+separate application: on its own it gets the shared part (database, keys, limits, release locks, emergency decision)
+without the accounts, pages and /api/v1 of PreventVital.
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from .accounts.mailer import Mailer, build_mailer
 from .accounts.passwords import Passwords
 from .accounts.tasks import AccountTasks
 from . import local_only
-from .config import BASE_DIR, load_config
+from .config import BASE_DIR, MEDIBOT, PREVENTVITAL, load_config
 from .core import crypto, logredact
 from .core.db import Database, close_session
 from .core.ratelimit import RateLimiter, SharedRateLimiter
@@ -40,11 +40,11 @@ class PreventVital:
 
 def _data_keys(cfg: dict) -> list[str]:
     if cfg["DATA_KEYS"]:
-        return cfg["DATA_KEYS"]
+        return cfg["DATA_KEYS"] + cfg.get("READ_KEYS", [])
     if cfg["ENV_NAME"] == "testing":
         # Fixed, clearly fake key for automated tests only.
-        return ["testing-only-key-never-use-for-real-data-0000"]
-    return [crypto.development_key(BASE_DIR)]
+        return ["testing-only-key-never-use-for-real-data-0000", *cfg.get("READ_KEYS", [])]
+    return [crypto.development_key(BASE_DIR), *cfg.get("READ_KEYS", [])]
 
 
 def _register_pages(app: Flask) -> None:
@@ -111,7 +111,9 @@ def _register_pages(app: Flask) -> None:
     @app.before_request
     def _illustration_policy():
         from flask import abort, request
-        if (request.path.startswith("/static/illustrations/")
+
+        from .core.security import static_file
+        if ((static_file(request.path) or "").startswith("illustrations/")
                 and app.extensions["preventvital"].cfg["ILLUSTRATION_POLICY"] != "research_labelled"):
             abort(404)
         return None
@@ -147,15 +149,11 @@ def brand_favicon(app: Flask) -> str:
     return "favicon.svg"
 
 
-def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None = None,
-                    overrides: dict | None = None) -> PreventVital:
-    cfg = load_config(env_name, db_path=db_path, overrides=overrides)
-    logredact.install()
-    crypto.set_keyring(crypto.KeyRing(_data_keys(cfg)))
-
+def _account_routes() -> None:
+    """Importing these registers the routes, erasure handlers and access rules of PreventVital."""
     # Imported here so models see the keyring module already configured.
     from . import cli, privacy  # noqa: F401  (privacy registers erasure handlers)
-    from .api import bp
+    from . import api  # noqa: F401
     from .labs import api as _labs_api  # noqa: F401  (registers /api/v1/labs routes and lab erasure handlers)
     from .knowledge import api as _knowledge_api  # noqa: F401  (registers /api/v1/knowledge routes; no index work)
     from .clinical import api as _clinical_api  # noqa: F401  (clinical rule readiness and governance routes)
@@ -172,6 +170,18 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     from .dataexport import api as _dataexport_api  # noqa: F401  (everything about one person, for that person)
     from .pilot import api as _pilot_api  # noqa: F401  (invitations, enrolment, withdrawal, emergency stop; off by default)
     from .operations import api as _operations_api  # noqa: F401  (security status for administrators)
+
+
+def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None = None,
+                    overrides: dict | None = None, *, cfg: dict | None = None) -> PreventVital:
+    """`cfg`: settings that were read before, with the APPLICATION that this server runs. Without them: both."""
+    cfg = cfg or load_config(env_name, db_path=db_path, overrides=overrides)
+    own, chats = cfg["APPLICATION"] != MEDIBOT, cfg["APPLICATION"] != PREVENTVITAL
+    logredact.install()
+    crypto.set_keyring(crypto.KeyRing(_data_keys(cfg)))
+
+    if own:
+        _account_routes()
     from .core.security import init_security
 
     db = Database(cfg["DATABASE_URL"], cfg["DB_STATEMENT_TIMEOUT_MS"])
@@ -190,8 +200,9 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     init_metrics(app)                        # audit package 6: first, so that refused requests are counted as well
     from .core.admission import init_admission
     init_admission(app)                      # Phase 17: never more requests at once than connections can carry
-    from .operations.anonymous import init_anonymous_protection
-    init_anonymous_protection(app, cfg)      # Phase 24: limits, encryption and retention for the original chat
+    if chats:
+        from .operations.anonymous import init_anonymous_protection
+        init_anonymous_protection(app, cfg)      # Phase 24: limits, encryption and retention for the original chat
     from .assurance.access import init_access
     init_access(app)                         # RB-3: every API route is locked by the release gates of its capability
     from .ops import init_ops
@@ -205,9 +216,13 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     part.decision = precheck
     content_policy.attach(app, part, cfg)   # AUD-02-003: production serves reviewed and released content only
     attach(app, part, cfg)   # Phase 19, AUD-00-007: loads on the first message or readiness check
-    app.register_blueprint(bp)
-    _register_pages(app)
+    if own:
+        from .api import bp
+        from .cli import group
+        app.register_blueprint(bp)
+        _register_pages(app)
+        app.cli.add_command(group)
     app.teardown_appcontext(close_session)
-    app.cli.add_command(cli.group)
-    log.info("PreventVital foundation ready (env=%s, db=%s)", cfg["ENV_NAME"], db.engine.dialect.name)
+    log.info("PreventVital foundation ready (env=%s, db=%s, application=%s)", cfg["ENV_NAME"], db.engine.dialect.name,
+             cfg["APPLICATION"])
     return ext

@@ -24,8 +24,12 @@ def post_worker_init(worker):
 
     def warm():
         try:
+            app = worker.app.wsgi()
+            if app.extensions["preventvital"].cfg["APPLICATION"] == "medibot":      # it answers without the library
+                app.extensions["medical_safety"].semantic_emergency.ready()
+                return
             from preventvital.knowledge.service import get_service
-            get_service(worker.app.wsgi()).warm()
+            get_service(app).warm()
         except Exception as exc:  # noqa: BLE001
             worker.log.warning("knowledge search not loaded in advance: %s", type(exc).__name__)
 

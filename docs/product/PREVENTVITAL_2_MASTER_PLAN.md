@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-27. **Baseline:** [#43](https://github.com/09Tanish/MEDI-Assitant/pull/43), `93b8cab`. **Authorization:** [record](../../governance/preventvital2_plan_authorization_2026-12-27.json): research and planning only.
 **State:** approved by the owner on 2026-12-27; AI-04 started, then **plan changed and AI-04 paused the same day** by the [owner's requirement](../../governance/application_separation_authorization_2026-12-27.json) that
-the two applications in this repository are kept apart. This version contains that change. The owner approved the step-by-step separation the same day, accepted SEP-1 and started PreventVital's part of AI-04, then accepted that and started SEP-2, which is built.
+the two applications in this repository are kept apart. This version contains that change. The owner approved the step-by-step separation the same day, accepted SEP-1 and started PreventVital's part of AI-04, then accepted that and started SEP-2, accepted it and started SEP-3, which is built.
 
 > **A plan, not a product. Nothing in it is built, installed or approved.** Written by the AI system that built the software. No designer, clinician, patient, lawyer or accessibility tester has taken part. Implementation begins only after
 > the owner approves this plan, package by package. PreventVital stays a restricted research prototype.
@@ -325,7 +325,7 @@ Compression and data with secrets do not mix well: only fixed files are compress
 
 | Wave | Package | Contains | Needs before |
 |---|---|---|---|
-| **P** people, in parallel | – | Clinical safety officer; opinion on whether this is a medical device; second engineer for the 48 open pull requests; protection of `main`; licence decision; outside crisis messages | Owner. **Decides whether waves 3 to 5 are worth it** |
+| **P** people, in parallel | – | Clinical safety officer; opinion on whether this is a medical device; second engineer for the 49 open pull requests; protection of `main`; licence decision; outside crisis messages | Owner. **Decides whether waves 3 to 5 are worth it** |
 | **0** | **SEP-1** ([study](../architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md)) | Names, links and pages of the two applications apart. **Built** | – |
 | **1** | **AI-04** engineering part, **built** | Help without recognition, lasting help, conversation test tool, blind grading; PreventVital's part only | SEP-1 |
 | 1 | **UX-01** Design system foundation | Tokens without green, chart colours, sizes of cautions, catalogue, states, frame with menu, own start and "not found" page | SEP-1 |
