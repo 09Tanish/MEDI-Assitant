@@ -21,6 +21,7 @@ from flask import Flask, g, jsonify, request
 from sqlalchemy import func, inspect, select, text
 from sqlalchemy.exc import SQLAlchemyError
 
+from .config import MEDIBOT
 from .version import RELEASE, VERSION, commit
 
 log = logging.getLogger("preventvital.ops")
@@ -181,7 +182,8 @@ def init_ops(app: Flask) -> None:
             resp.status_code = 503
             resp.headers["Retry-After"] = "30"
             return resp
-        return ("PreventVital is temporarily unavailable. In an emergency call 112.", 503,
+        name = "MediBot" if cfg["APPLICATION"] == MEDIBOT else "PreventVital"
+        return (f"{name} is temporarily unavailable. In an emergency call 112.", 503,
                 {"Content-Type": "text/plain; charset=utf-8", "Retry-After": "30"})
 
     if cfg.get("ACCESS_LOG"):

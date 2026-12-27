@@ -12,6 +12,7 @@ database/*.db
 database/lab_files
 database/knowledge_index
 database/.secret_key
+database/.medibot_secret_key
 database/.data_key
 .env
 .env.*

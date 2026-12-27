@@ -6,11 +6,11 @@ A medical chatbot for general health information. **A separate application** in 
 
 | | |
 |---|---|
-| Open | <http://127.0.0.1:5000/>, no account ([demonstration](DEMONSTRATION.md)) |
+| Open | `python run_medibot.py`, then <http://127.0.0.1:5001/>; no account ([demonstration](DEMONSTRATION.md)). Together with PreventVital: `python app.py`, port 5000 |
 | Page | `templates/index.html`, `static/js/chat.js`, `static/css/style.css` |
-| Server | `chatbot/`, routes in `app.py`; stored chats in `preventvital/chatmemory/` |
+| Server | `medibot_app.py` (start and addresses), `chatbot/`; stored chats in `preventvital/chatmemory/` |
 | Content | `database/medical_knowledge.json` |
-| Settings | `MEDIBOT_*` in the [README](../../README.md#configuration-environment-variables) |
+| Settings | `MEDIBOT_*`, read by `medibot_settings.py`; list below |
 | Tests | `tests/test_chatbot.py`, `tests/test_symptoms.py`, `tests/integration/test_chat_memory.py`, `tools/browser/medibot_check.js` |
 | Owner of each file | [`governance/applications.json`](../../governance/applications.json) |
 
@@ -18,4 +18,26 @@ A medical chatbot for general health information. **A separate application** in 
 
 **Not known:** how correct its answers are, how well the symptom checker works, how people use it. Emergency figures: [EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md), always the line of MediBot.
 
-**Still together:** both applications run in one program with one database, cookie, key and version (steps SEP-3 to SEP-6).
+## Settings of MediBot on its own
+
+| Name | Needed in production | Purpose |
+|---|---|---|
+| `MEDIBOT_ENV` | yes (or `PREVENTVITAL_ENV`) | `development`, `testing`, `production`; `run_medibot.py` uses development |
+| `MEDIBOT_HOST`, `MEDIBOT_PORT`, `MEDIBOT_DEBUG` | no | `127.0.0.1`, `5001`, off. Outside production this computer only |
+| `MEDIBOT_SECRET_KEY` | yes | Signs the cookie `medibot_session`; at least 32 characters, not PreventVital's key |
+| `MEDIBOT_DATA_KEYS` | yes | Encrypts chats, newest key first. Until all old chats have ended, also give PreventVital's keys: they are used for reading only |
+| `MEDIBOT_DATABASE_URL`* | yes | Until SEP-4 the same database as PreventVital |
+| `MEDIBOT_SAFEKEEPING_DIR`* | yes | List of deletions outside the database; until SEP-4 the same directory as PreventVital |
+| `MEDIBOT_EMERGENCY_MODEL_DIR`* | yes (set in the image) | Without the model production does not start |
+| `MEDIBOT_SERVICE_SUSPENDED`*, `MEDIBOT_TRUSTED_PROXY_COUNT`*, `MEDIBOT_DB_STATEMENT_TIMEOUT_MS`*, `MEDIBOT_CLINICAL_APPROVAL_MAX_AGE_DAYS`*, `MEDIBOT_ALLOW_SQLITE`* | no | As for PreventVital |
+| `MEDIBOT_METRICS_TOKEN` | no | Opens `/api/metrics` |
+
+\* Also read as `PREVENTVITAL_…`; the start then says so. Mail, report files, library and models for answers do not exist here.
+
+```bash
+flask --app medibot_app medibot rotate-encryption
+```
+
+encrypts old chats with MediBot's own key. Without it they end by themselves: unsaved ones after six hours, saved ones after 365 days.
+
+**Still together with PreventVital:** one database, backup, version and image (steps SEP-4 to SEP-6).

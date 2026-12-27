@@ -77,6 +77,14 @@ class KeyRing:
             return False
         return True
 
+    def opens(self, value: str | bytes) -> bool:
+        token = value.encode() if isinstance(value, str) else value
+        try:
+            self._fernet.decrypt(token.removeprefix(PREFIX.encode()))
+        except InvalidToken:
+            return False
+        return True
+
     def rotate(self, ciphertext: str) -> str:
         return PREFIX + self._fernet.rotate(ciphertext[len(PREFIX):].encode("ascii")).decode("ascii")
 

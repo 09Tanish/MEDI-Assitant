@@ -16,6 +16,7 @@ import base64
 import hashlib
 import json
 import logging
+import os
 import sqlite3
 import time
 import uuid
@@ -28,16 +29,18 @@ from typing import Any
 from cryptography.fernet import Fernet, InvalidToken
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+from flask import current_app
 from sqlalchemy import delete, func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
+from sqlalchemy.orm.attributes import flag_modified
 
 from chatbot import storage
 
 from ..core.crypto import EncryptionError, get_keyring
 from ..core.db import Database, delete_rows, utcnow
 from ..privacy import ledger
-from .models import ChatSession, ChatSessionConversation, SavedConversation, SavedMessage
+from .models import ENCRYPTED_COLUMNS, ChatSession, ChatSessionConversation, SavedConversation, SavedMessage
 
 log = logging.getLogger(__name__)
 TTL = timedelta(seconds=storage.SESSION_TTL_SECONDS)
@@ -386,6 +389,39 @@ class SharedSessionStore(storage.SessionStore):
 
 
 # --------------------------------------------------------------------------- housekeeping
+def saved_chats() -> SavedChats:
+    """For work that opens no text. PreventVital's hourly work does it too while both applications share one database."""
+    store = current_app.extensions.get("medibot_store")
+    return store.db if store else SavedChats(current_app.extensions["preventvital"].db, None)
+
+
+def housekeeping(saved: SavedChats) -> dict[str, int]:
+    """The part of the hourly maintenance that is about chats, for a server that runs MediBot alone."""
+    days = current_app.extensions["preventvital"].cfg["MEDIBOT_SAVED_CHAT_DAYS"]
+    out = {"saved_chats": saved.purge_older_than(time.time() - days * 86400)}
+    with saved.db.session_factory.begin() as s:
+        out["chat_sessions"] = purge_expired_sessions(s)
+        out["deleted_again_after_restore"] = reapply_deletions(s)
+    return out
+
+
+def reseal_sessions() -> int:
+    """Encrypt what open chats have said again with the current key."""
+    n = 0
+    with current_app.extensions["preventvital"].db.session_factory.begin() as s:
+        for model, columns in ENCRYPTED_COLUMNS.items():
+            for row in s.scalars(select(model).with_for_update()):
+                for column in columns:
+                    flag_modified(row, column)
+                n += 1
+    return n
+
+
+def move_earlier_file(saved: SavedChats) -> int:
+    old = os.environ.get("MEDIBOT_DB_PATH")
+    return move_saved_file(old, saved) if old and not saved.db.url.endswith(old) else 0
+
+
 def purge_expired_sessions(s: Session, now: datetime | None = None) -> int:
     old = select(ChatSession.key_hash).where(ChatSession.expires_at <= (now or utcnow()))
     s.execute(delete(ChatSessionConversation).where(ChatSessionConversation.key_hash.in_(old)))

@@ -24,6 +24,8 @@ stay unavailable in production until their release gates are approved (`docs/qua
 | Watcher | `python deploy/watch.py`, beside the web server with `PREVENTVITAL_EMBEDDED_WORKER=1`, or the argument `watch`; better on another machine (`MONITORING.md`) |
 | Language models | **None.** Production refuses every model provider other than `none`, `VITA_LLM_MODE=research` and `MEDIBOT_USE_OLLAMA=1` (`preventvital/config.py`) |
 
+**Which application a container runs** (SEP-3): `START_APPLICATION` = `both` (default, as before), `preventvital` or `medibot`. MediBot needs its own settings ([list](../medibot/README.md#settings-of-medibot-on-its-own)), has no report worker, and until SEP-4 uses the same database and safekeeping directory. Run its hourly maintenance in its own container (argument `maintenance`); PreventVital's also ends old chats. The backup covers both; give it `MEDIBOT_DATA_KEYS` too, or its check fails. Give each its own host name. Way back: `both` with both data keys.
+
 ## 2. Required configuration (environment variables only)
 
 Secrets are set in the hosting provider's secret store. **Never commit them, and never put them in `render.yaml`.**
@@ -32,7 +34,7 @@ Secrets are set in the hosting provider's secret store. **Never commit them, and
 |---|---|---|
 | `PREVENTVITAL_ENV` | no | `production` (set in the image). There is no default: without it nothing starts |
 | `DATABASE_URL` | yes | PostgreSQL URL from the managed database |
-| `MEDIBOT_SECRET_KEY` | yes | 64+ random characters; fewer than 32 are refused (`python -c "import secrets;print(secrets.token_urlsafe(64))"`) |
+| `PREVENTVITAL_SECRET_KEY` or, as before, `MEDIBOT_SECRET_KEY` | yes | 64+ random characters; fewer than 32 are refused (`python -c "import secrets;print(secrets.token_urlsafe(64))"`) |
 | `PREVENTVITAL_DATA_KEYS` | yes | Comma-separated Fernet keys, newest first (`python -c "from cryptography.fernet import Fernet;print(Fernet.generate_key().decode())"`) |
 | `PREVENTVITAL_BACKUP_KEY` | yes | A **different** Fernet key, kept somewhere other than the data keys (see `BACKUP_AND_RECOVERY.md`) |
 | `PREVENTVITAL_LEDGER_KEY` | yes | A third Fernet key for the encrypted copies of the list of deletions ([recovery](DISASTER_RECOVERY_RUNBOOK.md)) |

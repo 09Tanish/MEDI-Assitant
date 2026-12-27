@@ -176,7 +176,7 @@ jobs:
           name: sbom
           path: sbom-*.cdx.json
       - name: Static analysis (bandit, high severity fails)
-        run: bandit -q -r preventvital chatbot medical_safety app.py tools/backup.py -lll
+        run: bandit -q -r preventvital chatbot medical_safety app.py preventvital_app.py medibot_app.py medibot_settings.py run_preventvital.py run_medibot.py tools/backup.py -lll
 
   container:
     # Phase 13: build the release-candidate image and check it in production mode against PostgreSQL 16:
@@ -259,6 +259,25 @@ jobs:
           curl -sf -H 'X-Forwarded-Proto: https' -H 'Content-Type: application/json' -d '{"message":"I have crushing chest pain"}' localhost:8000/api/chat | grep -q 112
           # indirect wording that only the emergency model recognises (AUD-00-007)
           curl -sf -H 'X-Forwarded-Proto: https' -H 'Content-Type: application/json' -d '{"message":"she is lying on the floor and will not open her eyes"}' localhost:8000/api/chat | grep -q '"intent": \?"emergency"'
+      - name: MediBot runs alone from the same image, and refuses production without its own keys (SEP-3)
+        run: |
+          if docker run --rm --network host -e START_APPLICATION=medibot -e DATABASE_URL=postgresql://pvtest:pvtest-ci-only@127.0.0.1:5432/pvtest \
+            -e PREVENTVITAL_SKIP_MIGRATE=1 -e PORT=8002 preventvital:ci > medibot-nokeys.log 2>&1; then exit 1; fi
+          grep 'MEDIBOT_SECRET_KEY must be set' medibot-nokeys.log
+          (umask 077; python3 -c "import base64,os,secrets;print('MEDIBOT_SECRET_KEY='+secrets.token_urlsafe(64));print('MEDIBOT_DATA_KEYS='+base64.urlsafe_b64encode(os.urandom(32)).decode())" > "$RUNNER_TEMP/medibot.env")
+          docker run -d --name medibot --network host --env-file "$RUNNER_TEMP/medibot.env" -e START_APPLICATION=medibot -e PORT=8002 \
+            -e MEDIBOT_DATABASE_URL=postgresql://pvtest:pvtest-ci-only@127.0.0.1:5432/pvtest -e MEDIBOT_SAFEKEEPING_DIR=/data/lab_files \
+            --cap-drop ALL --security-opt no-new-privileges --memory 1g --pids-limit 128 -v pvdata:/data preventvital:ci
+          for i in $(seq 1 60); do curl -sf -H 'X-Forwarded-Proto: https' localhost:8002/api/ready && break; sleep 2; done
+          docker logs medibot
+          curl -sf -H 'X-Forwarded-Proto: https' localhost:8002/api/ready | grep -q '"ready"'
+          curl -sf -H 'X-Forwarded-Proto: https' -H 'Content-Type: application/json' -d '{"message":"she is lying on the floor and will not open her eyes"}' localhost:8002/api/chat | grep -q '"intent": \?"emergency"'
+          curl -sI -H 'X-Forwarded-Proto: https' localhost:8002/ | grep -i '^set-cookie: __Host-medibot_session='
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-Proto: https' localhost:8002/api/v1/auth/me)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-Proto: https' localhost:8002/overview)" = 404
+          docker exec medibot flask --app medibot_app medibot maintenance
+          docker stats --no-stream medibot
+          docker rm -f medibot
       - name: The image refuses to start without the emergency model
         run: |
           if docker run --rm -e PREVENTVITAL_EMERGENCY_MODEL_DIR=/nowhere preventvital:ci > nomodel.log 2>&1; then exit 1; fi

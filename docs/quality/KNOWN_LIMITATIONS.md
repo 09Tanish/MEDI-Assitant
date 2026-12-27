@@ -81,7 +81,7 @@ names where it is recorded in more detail.
 
 ## Process
 
-24. None of the 48 pull requests (#1 to #48, 2026-12-27) has been reviewed or merged. The candidate is a stack of unreviewed
+24. None of the 49 pull requests (#1 to #49, 2026-12-27) has been reviewed or merged. The candidate is a stack of unreviewed
     changes (W12). On 2026-12-18, with 17 pull requests,
     the owner recorded a conditional engineering baseline (`ac7b82e`) for Phase 20 research engineering only. This is not
     R1 release acceptance, deployment, clinical release or merge authorization (`docs/quality/R1_BASELINE_DECISION.md`).
@@ -402,3 +402,7 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 185. Nobody outside the project has used the conversation kit or the grading pages.
 186. PreventVital and MediBot share one safety part (SEP-2). A mistake in it reaches both at once; that is the price of not having two copies that drift apart. That results are unchanged was measured on the stored sentences of this repository, not on messages of people.
 187. The store for MediBot's saved chats is MediBot's own code but still lies in the folder `preventvital/` and imports `chatbot.storage`. It holds visitors' chats and is not moved before SEP-4.
+188. PreventVital and MediBot start separately (SEP-3) but still share one database with one role, one backup, one service stop and one recovery lock. Whoever takes over MediBot's server can still read PreventVital's tables, although not decrypt them if `PREVENTVITAL_DATA_KEYS` is not given to MediBot. The wall is SEP-4.
+189. While old chats exist, MediBot needs PreventVital's data keys to read them, and with them could read everything. Change MediBot to its own key and re-encrypt first (`medibot rotate-encryption`), then take PreventVital's keys away.
+190. On one computer a browser sends the cookies of both applications to both ports; the names differ and MediBot does not read PreventVital's, but only two host names keep them apart. A change to separate starts ends sign-ins and unsaved chats once.
+191. Before SEP-3, the frozen prototype included, an unreviewed illustration could be fetched in production by an address with `/../`. No page used such an address. Corrected in SEP-3; the frozen prototype is unchanged.

@@ -1,8 +1,9 @@
 // MediBot on its own: the chat page on desktop and phone, without an account. Checks the emergency help, that the page
 // neither names nor links PreventVital, the page for unknown addresses, page width, script errors and WCAG 2.2 AA (axe).
-// BASE=http://127.0.0.1:5000 [OUT=dir for pictures] node medibot_check.js
+// BASE=http://127.0.0.1:5000 [ALONE=1] [OUT=dir for pictures] node medibot_check.js
+// ALONE=1: the server is MediBot alone (python run_medibot.py, port 5001), so every unknown page is MediBot's.
 const { chromium, devices } = require("playwright"), fs = require("fs");
-const axe = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8"), base = process.env.BASE || "http://127.0.0.1:5000", out = process.env.OUT;
+const axe = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8"), base = process.env.BASE || "http://127.0.0.1:5000", out = process.env.OUT, alone = process.env.ALONE === "1";
 const VIEWS = { desktop: { viewport: { width: 1366, height: 768 }, deviceScaleFactor: 2 }, phone: devices["Pixel 7"], narrow: { viewport: { width: 320, height: 640 } } };
 const checks = [], check = (name, ok, why) => checks.push({ name, ok: !!ok, ...(ok || why === undefined ? {} : { why }) });
 const inView = (e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.width > 0; };
@@ -27,11 +28,11 @@ async function visit(b, view) {
   await p.evaluate(() => { document.documentElement.dataset.bsTheme = "dark"; }); await p.waitForTimeout(500);
   const dark = await axeRun(p); check(`${view}: accessible in dark mode (axe)`, !dark.length, dark); await p.evaluate(() => { document.documentElement.dataset.bsTheme = "light"; }); await p.waitForTimeout(400);
   check(`${view}: no script error`, !errors.length, errors); if (out) await p.screenshot({ path: `${out}/medibot-${view}.png` });
-  for (const [path, name] of [["/no-such-page", null], ["/labs/no-such-page", "PreventVital"]]) {
+  for (const [path, name] of [["/no-such-page", alone ? "MediBot" : null], ["/labs/no-such-page", alone ? "MediBot" : "PreventVital"]]) {
     const r = await p.goto(base + path), text = await p.evaluate(() => document.title + document.body.innerText);
-    check(`${view} ${path}: not found, and says whose page it is only when that is known`, r.status() === 404 && !/medibot/i.test(text) && /PreventVital/.test(text) === !!name, text);
+    check(`${view} ${path}: not found, and says whose page it is only when that is known`, r.status() === 404 && /medibot/i.test(text) === (name === "MediBot") && /PreventVital/.test(text) === (name === "PreventVital"), text);
     check(`${view} ${path}: 112 and 14416 are on the screen`, await p.locator('a[href="tel:112"]').evaluate(inView) && await p.locator('a[href="tel:14416"]').evaluate(inView));
-    const v = await axeRun(p); check(`${view} ${path}: fits and is accessible (axe)`, !v.length && await fits(p), v); if (out) await p.screenshot({ path: `${out}/not-found-${view}${name ? "-preventvital" : ""}.png` });
+    const v = await axeRun(p); check(`${view} ${path}: fits and is accessible (axe)`, !v.length && await fits(p), v); if (out) await p.screenshot({ path: `${out}/not-found-${view}${name === "PreventVital" ? "-preventvital" : ""}.png` });
   }
   await c.close();
 }

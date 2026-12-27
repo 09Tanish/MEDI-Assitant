@@ -63,6 +63,9 @@ TRACKED = [
     "preventvital/knowledge/retrieval.py",
     "preventvital/knowledge/embeddings.py",
     "preventvital/config.py",
+    "preventvital/server.py",                   # SEP-3: no start without the shared decision
+    "medibot_app.py",                          # SEP-3: MediBot's addresses, from app.py
+    "medibot_settings.py",
     "preventvital/labs/parser.py",
     "preventvital/labs/normalize.py",
     "preventvital/labs/catalogue.py",

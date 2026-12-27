@@ -3212,6 +3212,26 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": "Structure only. Recognition is unchanged and RB-1 is open. No clinician has reviewed the rules or texts."
+  },
+  {
+   "id": "REQ-217",
+   "source_section": "Separation step SEP-3, started by the owner on 2026-12-27",
+   "requirement": "PreventVital and MediBot each start alone, with their own cookie name, signing key, data key, settings and addresses, and refuse production without the shared safety part, its model and their keys. MediBot never reads a sign-in. The joint start works as before, and chats saved before stay readable in both directions.",
+   "implementation": [
+    "preventvital/server.py",
+    "preventvital_app.py",
+    "medibot_app.py",
+    "medibot_settings.py",
+    "preventvital/config.py",
+    "deploy/entrypoint.sh"
+   ],
+   "verification": [
+    "tests/integration/test_two_starts.py",
+    "tests/integration/test_release_safety.py::test_unreviewed_illustrations_are_not_served_in_production",
+    "tools/browser/medibot_check.js"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "One database with one role until SEP-4. Not deployed."
   }
  ]
 }

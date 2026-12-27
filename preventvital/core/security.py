@@ -10,6 +10,7 @@ their existing behaviour (SameSite=Lax cookies, JSON-only bodies).
 from __future__ import annotations
 
 import hmac
+import posixpath
 import secrets
 import uuid
 from urllib.parse import urlsplit
@@ -25,6 +26,12 @@ SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
 
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; "
        "connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
+
+
+def static_file(path: str) -> str | None:
+    """The name of the file below static/ that an address leads to, as Flask finds it: `app/../illustrations/x` is
+    `illustrations/x`. None for every other address. A rule about files has to look at this name, not at the address."""
+    return posixpath.normpath(path.removeprefix("/static/")) if path.startswith("/static/") else None
 
 
 def csrf_token() -> str:
@@ -58,7 +65,7 @@ def init_security(app: Flask, cfg: dict) -> None:
         app.wsgi_app = ProxyFix(app.wsgi_app, x_for=n, x_proto=n, x_host=n)
     if cfg["ENV_NAME"] == "production":
         # The __Host- prefix makes browsers refuse a session cookie that came over plain HTTP or from a sibling domain.
-        app.config.update(SESSION_COOKIE_SECURE=True, SESSION_COOKIE_NAME="__Host-session", SESSION_COOKIE_PATH="/",
+        app.config.update(SESSION_COOKIE_SECURE=True, SESSION_COOKIE_NAME="__Host-" + app.config["SESSION_COOKIE_NAME"], SESSION_COOKIE_PATH="/",
                           SESSION_COOKIE_DOMAIN=None, PREFERRED_URL_SCHEME="https")
 
     @app.before_request

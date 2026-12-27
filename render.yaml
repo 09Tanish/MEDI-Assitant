@@ -13,6 +13,8 @@ databases:
     postgresMajorVersion: "16"
     ipAllowList: []           # reachable only from Render services in the same account/region
 
+# This service starts both applications, as before. Since SEP-3 START_APPLICATION=preventvital or medibot starts one of them
+# (docs/operations/DEPLOYMENT_RUNBOOK.md); a separate MediBot service is not proposed here before SEP-4 parts the database.
 services:
   - type: web
     name: preventvital

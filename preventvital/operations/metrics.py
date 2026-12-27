@@ -19,6 +19,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 
 from ..core.db import utcnow
+from ..config import MEDIBOT
 from ..version import VERSION, commit
 from . import security_monitor
 
@@ -124,7 +125,8 @@ def _process(app: Flask, metrics: Metrics) -> list[str]:
     out += _gauge("database_up", database)
     out += _gauge("database_seconds", round(time.perf_counter() - t0, 4))
     out += _gauge("database_connections_in_use", pool() if pool else 0)
-    out += _gauge("chat_storage_degraded", int(app.extensions["medibot_store"].degraded))
+    if store := app.extensions.get("medibot_store"):
+        out += _gauge("chat_storage_degraded", int(store.degraded))
     return out
 
 
@@ -159,7 +161,8 @@ def init_metrics(app: Flask) -> None:
             abort(404)                          # a stranger does not learn that it exists
         out = _process(app, metrics) + metrics.lines()
         try:
-            out += installation.lines()
+            if app.extensions["preventvital"].cfg["APPLICATION"] != MEDIBOT:
+                out += installation.lines()     # accounts and reports: not the business of MediBot on its own
         except SQLAlchemyError:
             pass                                # preventvital_database_up already says so
         return "\n".join(out) + "\n", 200, {"Content-Type": "text/plain; version=0.0.4; charset=utf-8",

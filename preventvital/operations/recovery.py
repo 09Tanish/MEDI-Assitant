@@ -36,7 +36,7 @@ from ..core.models import PUBLIC_REGISTRATION_ROLE, AuthSession, PasswordResetTo
 from ..labs.models import LabReport
 from ..privacy import erasure, ledger
 from . import maintenance
-from .keys import rotation_targets
+from .keys import own_targets
 
 ACTOR = "recovery"
 AGAIN = ("erased_again_after_restore", "conversations_deleted_again_after_restore", "consents_withdrawn_again_after_restore",
@@ -160,7 +160,7 @@ def _integrity_problems(s: Session, app) -> list[str]:
     missing = len([k for k in keys if store is None or not store.exists(k)])
     if missing:
         out.append(f"{missing} stored report(s) are missing")
-    for model, names in rotation_targets().items():
+    for model, names in own_targets().items():
         for name in names:
             column = getattr(model, name)
             try:

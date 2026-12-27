@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-27. **Examined:** `f1cb468` ([#44](https://github.com/09Tanish/MEDI-Assitant/pull/44)). **Authorization:** [owner's requirement](../../governance/application_separation_authorization_2026-12-27.json), research and planning only.
 
-> **State on 2026-12-27: way A approved by the owner; SEP-1 (section 17) and SEP-2 (section 18) built; SEP-3 to SEP-7 not started.** Sections 1 to 16 describe the state before SEP-1.
+> **State on 2026-12-27: way A approved by the owner; SEP-1 (section 17), SEP-2 (section 18) and SEP-3 (section 19) built; SEP-4 to SEP-7 not started.** Sections 1 to 16 describe the state before SEP-1.
 
 > **A proposal. Nothing was moved, renamed or changed in either application** by the study itself. Written by the AI system that built the software; no second engineer has checked it. Both applications stay restricted research prototypes.
 
@@ -196,7 +196,7 @@ and at a move MediBot keeps the present host name or people are warned and can e
 | Needs | database, keys, library, safety part | safety part; database only for storage. Without it the chat still answers emergencies, as today | |
 | Production | refuses without safety model, keys, release records | the same | the same |
 
-These commands do **not** exist yet.
+These commands exist since SEP-3 (section 19).
 
 ## 10. Tests and CI
 
@@ -349,3 +349,40 @@ The texts are every sentence of up to 300 characters in the evaluation sets, the
 **F11, may VITA cite MediBot's 78 entries?** Measured with the 98 stored VITA questions on a copy of the demonstration data (word search, no language model): with the entries 5 replies cite MediBot, without them none. **51 of 68 medical questions are answered either way.** The demonstration already runs without them. Nothing was changed; the decision is the owner's.
 
 No rule, text, refusal or release lock was changed. Way back: undo one commit; there is no migration.
+
+## 19. SEP-3 as built
+
+Started by the owner on 2026-12-27 ([record](../../governance/separation_step3_authorization_2026-12-27.json)).
+
+| | PreventVital | MediBot | Both (as before) |
+|---|---|---|---|
+| Start on a computer | `python run_preventvital.py` | `python run_medibot.py` | `python app.py` |
+| Server | `preventvital_app:create_app()` | `medibot_app:create_app()` | `app:create_app()` |
+| Container | `START_APPLICATION=preventvital` | `START_APPLICATION=medibot` | not set |
+| Port on a computer | 5000 | 5001 | 5000 |
+| `/` | leads to `/overview` | the chat | the chat |
+| Session cookie | `preventvital_session` | `medibot_session` | `session` |
+| Signing key | `PREVENTVITAL_SECRET_KEY`; the earlier `MEDIBOT_SECRET_KEY` still works, with a notice | `MEDIBOT_SECRET_KEY` | either |
+| Data keys | `PREVENTVITAL_DATA_KEYS` or the key file | `MEDIBOT_DATA_KEYS`; PreventVital's, if given, only for reading old chats | both, so that going back works |
+| Settings | `PREVENTVITAL_*` | `MEDIBOT_*`; eight for the common database also under the earlier name, with one notice | as before |
+| Commands | `flask --app preventvital_app preventvital …` | `flask --app medibot_app medibot migrate`, `maintenance`, `rotate-encryption` | `flask --app app preventvital …` |
+| Files below `/static/` | its own | its own | all |
+
+| Finding | Now |
+|---|---|
+| F1, one start | Three starts. What they have in common is `preventvital/server.py`; neither application imports the other's start |
+| F5, one cookie | One name each. MediBot has no sign-in address and never reads the cookie of a sign-in |
+| F10, one set of keys (partly) | Own signing key, own data key. Production refuses equal ones. The backup, the list of deletions and the database are common until SEP-4 |
+| F13, names of settings | Own names. The old ones stay valid |
+
+**No start without the shared safety part.** Every start stops when `medical_safety` is missing. In production each of the two also stops without the emergency model, the layer for indirect wording, the release state or its keys. MediBot without a database still answers emergencies.
+
+**Nothing was moved.** No table, row, file or key was copied, changed or deleted, and there is no new migration. **Way back:** start with `python app.py` (or leave `START_APPLICATION` unset) and keep `MEDIBOT_DATA_KEYS` set as long as chats written with it exist.
+
+**What a change to separate starts costs:** everybody signs in once more, and open chats that were not saved end, because the cookies have new names. Saved chats stay, if MediBot keeps the same host name.
+
+**Found and corrected on the way:** the rule that keeps unreviewed illustrations out of production looked at the address, not at the file. `/static/css/../illustrations/…` returned the picture in every version before this one, the frozen prototype included. The pictures are public domain or openly licensed and hold no personal data; no page linked them this way.
+
+**Measured on this change:** 597 stored sentences in two modes give the same decision and reply as before, word for word, with the joint start and with MediBot alone. In the browser: MediBot 42 of 42 checks together and 42 of 42 alone, while PreventVital ran alone beside it with 304 of 304; the joint demonstration 434 of 434. No person has used the separate starts.
+
+**Still in common until SEP-4:** the database with one role, the backup, the service stop and the recovery lock. MediBot loads PreventVital's table definitions, and PreventVital loads the store of saved chats to count and end them. A MediBot with a database of its own is therefore not offered yet. Version and image are SEP-6.

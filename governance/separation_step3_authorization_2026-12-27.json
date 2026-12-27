@@ -1,0 +1,41 @@
+{
+ "_about": "Repository owner's acceptance of SEP-2 and start of SEP-3. A record of an owner decision, not a clinical, legal or regulatory approval and not authorization to merge or deploy.",
+ "date": "2026-12-27",
+ "decided_by": "repository owner",
+ "decision": "acceptance_and_start",
+ "owner_words": [
+  "Accept, start SEP-3"
+ ],
+ "question_answered": "Do you accept SEP-2, and should I start SEP-3?",
+ "accepted": {
+  "pr": 48,
+  "branch": "feature/separation-2-shared-safety",
+  "head": "d88990492ab739d7bed34c0e4b9ca8abdb35de6f",
+  "note": "All 32 checks had passed"
+ },
+ "authorized": "SEP-3 (docs/architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md, sections 9 and 12): two starts with own cookie names, keys and settings; the joint start stays",
+ "branch": "feature/separation-3-two-starts",
+ "release_blockers": {
+  "RB-1": "open",
+  "RB-2": "corrected in code, subject to independent verification and clinical approval",
+  "RB-3": "corrected in code, subject to independent verification and clinical approval"
+ },
+ "preserved": {
+  "weaknesses": 28,
+  "open_hazards": 83,
+  "candidate_hazards": 7,
+  "clinical_approvals": 0,
+  "frozen_prototype": "b7dc8fb54c57049c6935254d36535acd1ec99edf"
+ },
+ "not_authorized": [
+  "MediBot's part of AI-04 (MB-01), SEP-4 to SEP-7 or another package without a separate start",
+  "Changing which entries VITA may cite (F11); open decision of the owner",
+  "Tuning recognition on own messages",
+  "Migrating, deleting or copying patient information",
+  "Changing emergency rules",
+  "Merging or changing main",
+  "Public deployment",
+  "Publishing a release or pushing a tag"
+ ],
+ "next": "Stop after SEP-3"
+}

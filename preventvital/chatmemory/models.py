@@ -61,3 +61,6 @@ class SavedMessage(Base):
     content: Mapped[str] = mapped_column(Text(), nullable=False)
     created_at: Mapped[float] = mapped_column(SECONDS, nullable=False)
     refs: Mapped[str | None] = mapped_column(Text())      # the reviewed entries a reply used; NULL = unknown
+
+
+ENCRYPTED_COLUMNS: dict[Any, tuple[str, ...]] = {ChatSession: ("content",), ChatSessionConversation: ("head", "body")}      # the visitor's own key stays inside

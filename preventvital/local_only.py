@@ -67,7 +67,7 @@ def addresses_asked_for(argv: list[str] | None = None, env: dict | None = None) 
 
 def debug_asked_for(env: dict | None = None) -> bool:
     env = dict(os.environ) if env is None else env
-    return any(env.get(k, "").strip().lower() in ("1", "true", "yes", "on") for k in ("MEDIBOT_DEBUG", "FLASK_DEBUG"))
+    return any(env.get(k, "").strip().lower() in ("1", "true", "yes", "on") for k in ("MEDIBOT_DEBUG", "PREVENTVITAL_DEBUG", "FLASK_DEBUG"))
 
 
 def serving_problems(env_name: str, hosts: list[str], debug: bool, demo: bool) -> list[str]:

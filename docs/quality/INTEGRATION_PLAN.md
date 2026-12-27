@@ -371,3 +371,8 @@ PreventVital's pages, a question back for unclear names of medicines, and two to
 
 **Proposal, not yet approved by the owner. Nothing is merged.** Batch M becomes #37 to **#48**, and the one merge becomes the merge of **#48**. It moves the shared emergency rules, refusals and texts into
 `medical_safety/` and keeps the old names as doors: no migration, no package, no changed rule or text. A reviewer should compare the moved files with the old ones (`git log --follow`, `git diff -M -C`) and repeat `tools/safety_snapshot.py`.
+
+## 22. Update for #49 (2026-12-27)
+
+**Proposal, not yet approved by the owner. Nothing is merged.** Batch M becomes #37 to **#49**, and the one merge becomes the merge of **#49**. MediBot's addresses move from `app.py` to `medibot_app.py`, and each application gets a start of its own:
+no migration, no package, no changed rule or text. The joint start stays the default of the image. A reviewer should compare the moved addresses (`git diff -M -C`) and read `preventvital/server.py`, `medibot_settings.py` and the key handling in `preventvital/config.py`.
