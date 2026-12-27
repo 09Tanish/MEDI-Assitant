@@ -21,6 +21,7 @@ from medical_safety import SafetyPart
 
 from . import local_only
 from .config import BASE_DIR, BOTH, ENV_VAR, MEDIBOT, PREVENTVITAL, ConfigError, resolve_environment, signing_key
+from .core.crypto import keep_first
 from .core.security import static_file
 from .ops import DEMO_NOTICE, EMERGENCY_REDUCED, emergency_layer_works
 
@@ -53,13 +54,7 @@ def load_signing_key(env_name: str, application: str, base_dir: Path = BASE_DIR)
     if env_name == "production":
         raise ConfigError(f"Unsafe production configuration: {name} must be set (session signing key)")
     key_file = base_dir / "database" / APPLICATIONS[application].key_file
-    if key_file.exists():
-        return key_file.read_text().strip()
-    key = secrets.token_hex(32)
-    key_file.parent.mkdir(parents=True, exist_ok=True)
-    key_file.touch(mode=0o600)
-    key_file.write_text(key)
-    return key
+    return keep_first(key_file, secrets.token_hex(32))
 
 
 def new_app(import_name: str, application: str, secret: str) -> Flask:

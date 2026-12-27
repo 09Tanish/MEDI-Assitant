@@ -196,6 +196,44 @@ def test_both_run_at_the_same_time_and_leave_each_others_cookies_alone(tmp_path)
             p.wait(20)
 
 
+RACE = """
+import sys, time
+from pathlib import Path
+from preventvital.core.crypto import development_key
+from preventvital.migrate import upgrade
+base = Path(sys.argv[1])
+(base / ("ready" + sys.argv[2])).touch()
+while not (base / "go").exists():
+    time.sleep(.001)
+print(development_key(base))
+upgrade(f"sqlite:///{base}/new.db")
+"""
+
+
+def test_two_first_starts_at_the_same_moment_make_one_key_and_one_database(tmp_path):
+    """Before, each built the tables of a new SQLite file at once and one of them stopped (seen online)."""
+    running = [subprocess.Popen([sys.executable, "-c", RACE, str(tmp_path), str(i)], cwd=ROOT, text=True, env=_environment(tmp_path),
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE) for i in range(3)]
+    end = time.time() + 60
+    while len(list(tmp_path.glob("ready*"))) < 3 and time.time() < end:
+        time.sleep(.01)
+    (tmp_path / "go").touch()
+    done = [(*p.communicate(timeout=90), p.returncode) for p in running]
+    assert [code for *_, code in done] == [0, 0, 0], [err[-600:] for _, err, _ in done]
+    assert len({out.strip() for out, *_ in done}) == 1, "one key"
+
+
+def test_the_hourly_work_runs_once_also_with_a_file_database(tmp_path):
+    from sqlalchemy import create_engine
+    from preventvital.core.db import only_one
+    engine = create_engine(f"sqlite:///{tmp_path}/x.db")
+    with only_one(engine, "maintenance") as first, only_one(engine, "maintenance") as second:
+        assert (first, second) == (True, False)
+    with only_one(engine, "maintenance") as again:
+        assert again
+    engine.dispose()
+
+
 # ------------------------------------------------------------------------------------------------------------- the keys
 CODE = """
 import sys, json, {module} as m

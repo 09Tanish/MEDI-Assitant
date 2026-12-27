@@ -11,6 +11,7 @@ All queries go through the ORM or bound parameters (never string formatting).
 from __future__ import annotations
 
 import hashlib
+import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from typing import Any
@@ -124,13 +125,33 @@ def independent_session(db: Database | None = None):
 
 
 @contextmanager
+def _beside(database: str | None, name: str, wait: bool):
+    if not database or database == ":memory:":
+        yield True
+        return
+    conn = sqlite3.connect(f"{database}.{name}.lock", timeout=120 if wait else 0, isolation_level=None)
+    try:
+        try:
+            conn.execute("BEGIN EXCLUSIVE")
+        except sqlite3.OperationalError as exc:
+            if wait or "locked" not in str(exc):
+                raise
+            yield False
+            return
+        yield True
+    finally:
+        conn.close()                # gives the lock back, also when the process dies
+
+
+@contextmanager
 def only_one(engine: Engine, name: str, *, wait: bool = False):
     """Let one instance at a time do a piece of work. Yields False when another one is doing it and `wait` is off.
 
-    PostgreSQL holds the lock for the connection, so it ends by itself when the instance dies. A SQLite database serves
-    a single instance and needs no lock."""
+    PostgreSQL holds the lock for the connection, so it ends by itself when the instance dies. A SQLite file may serve
+    PreventVital and MediBot at once (SEP-3): the lock is a small second SQLite file beside it, held the same way."""
     if engine.dialect.name != "postgresql":
-        yield True
+        with _beside(engine.url.database, name, wait) as mine:
+            yield mine
         return
     key = int.from_bytes(hashlib.sha256(b"preventvital:" + name.encode()).digest()[:8], "big", signed=True)
     with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as conn:

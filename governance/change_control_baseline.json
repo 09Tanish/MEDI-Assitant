@@ -31,7 +31,7 @@
   "preventvital/knowledge/retrieval.py": "477550e17a7d98d0d3fdecb91c656b92e8f4077e466256786792fd3436c6136a",
   "preventvital/knowledge/embeddings.py": "b670105ea1990079a64a8d5e5950269b5e00c7edc13c08ed9b2dd359ee03aa11",
   "preventvital/config.py": "328c5805cdb5230b080ed21ce560c0aa15e343b109cb6322e644db842cdd77c5",
-  "preventvital/server.py": "7d34446f8fc19df380916c9082ac256ee446ce5548a821b8802d4e37f498b04d",
+  "preventvital/server.py": "4eedad3101cc4027f47b14db14e7c062dd7e7431fe97e53480e6d019808f2f15",
   "medibot_app.py": "ca0522a5f5a38d31d2f63aa0cdc773e3b11c3a0fa76d8ad44e4798e87e652196",
   "medibot_settings.py": "23a7bb4a6230298113f0ed0ad37bfc1ca882f2d6e57b55367e4ec8f217e1b7d6",
   "preventvital/labs/parser.py": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078",
@@ -2623,6 +2623,26 @@
     "governance/requirements.json": {
      "previous": "39897661c694ba284d61f1e2a9fa70363527be2119fa90f6a98b903792cfa1cf",
      "new": "69a37b7af5811b974b78e300e65d74ec895b4d44493ccb9654fb31fd4f79dd74"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-056",
+   "date": "2026-12-27",
+   "summary": "SEP-3: two first starts at the same moment on a new local database wait for each other and use one local key; hourly work runs once also with a file database",
+   "rationale": "Found by the online tests of SEP-3: both applications built the tables of a new SQLite file and one stopped",
+   "regression_evidence": [
+    "tests/integration/test_two_starts.py"
+   ],
+   "hazards": [
+    "HAZ-001"
+   ],
+   "artifacts": {
+    "preventvital/server.py": {
+     "previous": "7d34446f8fc19df380916c9082ac256ee446ce5548a821b8802d4e37f498b04d",
+     "new": "4eedad3101cc4027f47b14db14e7c062dd7e7431fe97e53480e6d019808f2f15"
     }
    },
    "approval_status": "pending_review",

@@ -383,6 +383,8 @@ Started by the owner on 2026-12-27 ([record](../../governance/separation_step3_a
 
 **Found and corrected on the way:** the rule that keeps unreviewed illustrations out of production looked at the address, not at the file. `/static/css/../illustrations/…` returned the picture in every version before this one, the frozen prototype included. The pictures are public domain or openly licensed and hold no personal data; no page linked them this way.
 
+**Two starts at the same moment** on a new local database first failed in the online tests: both built the tables and one stopped. One now waits for the other, and both use the same local key.
+
 **Measured on this change:** 597 stored sentences in two modes give the same decision and reply as before, word for word, with the joint start and with MediBot alone. In the browser: MediBot 42 of 42 checks together and 42 of 42 alone, while PreventVital ran alone beside it with 304 of 304; the joint demonstration 434 of 434. No person has used the separate starts.
 
 **Still in common until SEP-4:** the database with one role, the backup, the service stop and the recovery lock. MediBot loads PreventVital's table definitions, and PreventVital loads the store of saved chats to count and end them. A MediBot with a database of its own is therefore not offered yet. Version and image are SEP-6.

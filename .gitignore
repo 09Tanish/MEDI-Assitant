@@ -7,6 +7,7 @@ __pycache__/
 database/medibot.db
 database/*.db
 database/*.db-journal
+database/*.lock
 database/.secret_key
 database/.medibot_secret_key
 database/.data_key
