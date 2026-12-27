@@ -1,0 +1,128 @@
+# What "python ci/local.py" runs. Level 1: ci-local. Level 2: ci-full. Level 0: only by name.
+# The commands are those of .github/workflows/tests.yml. Change both together. Not here: the jobs container,
+# windows-demo, rag-eval, ncd-embeddings and ncd-eval (docs/quality/LOCAL_TESTING.md says why).
+project = "PreventVital"
+
+[areas]
+code = []
+docs = ["*.md"]
+
+[services.postgres]
+image = "postgres:16"
+options = ["--tmpfs", "/var/lib/postgresql/data"]
+command = ["postgres", "-c", "fsync=off", "-c", "full_page_writes=off", "-c", "synchronous_commit=off"]
+port = 5432
+env = { POSTGRES_USER = "pvtest", POSTGRES_PASSWORD = "{password}", POSTGRES_DB = "pvtest" }
+ready = "psql -h 127.0.0.1 -U pvtest -c 'select 1'"
+
+[[step]]
+name = "Set up Python"
+group = "setup"
+level = 1
+python = "3.12"
+run = [
+  "{python} -m venv {work}/venv/main",
+  "python -m pip install --quiet --disable-pip-version-check --require-hashes -r requirements.lock",
+  "python -m pip install --quiet --disable-pip-version-check -r requirements-dev.txt",
+]
+
+[[step]]
+name = "Set up the frontend"
+group = "setup"
+level = 1
+cwd = "frontend"
+run = ["npm ci --no-audit --no-fund"]
+
+# From huggingface.co, compared with its checksum. Without it some tests skip themselves, and the report says so.
+[[step]]
+name = "Emergency model"
+group = "setup"
+run = ["python tools/fetch_emergency_model.py models/emergency"]
+
+[[step]]
+name = "Tests of the local runner"
+group = "test-unit"
+level = 1
+python = "3.12"
+run = ["{python} -m unittest discover -s ci"]
+
+[[step]]
+name = "Style"
+group = "lint"
+level = 1
+run = ["ruff check --no-cache ."]
+
+[[step]]
+name = "Types"
+group = "typecheck"
+level = 1
+run = ["python tools/type_check.py"]
+
+[[step]]
+name = "Frontend"
+group = "test-unit"
+level = 1
+cwd = "frontend"
+run = ["npm run typecheck", "npm test", "npm run contrast"]
+
+[[step]]
+name = "Clinical assurance checks"
+group = "test-unit"
+level = 1
+run = [
+  "python tools/change_control.py --check",
+  "python tools/check_traceability.py",
+  "python tools/check_dependencies.py",
+  "python tools/api_contract.py check",
+  "python tools/build_assurance_docs.py --check",
+  "python docs/audit/build.py --check",
+]
+
+[[step]]
+name = "Emergency evaluations"
+group = "test-integration"
+run = [
+  "python tools/evaluate_emergency.py --set independent_v1 --label ci_regression_not_independent",
+  "python tools/evaluate_emergency.py --set independent_v2 --label ci_regression_not_independent",
+  "python tools/evaluate_emergency_safety.py --set holdout_v3 --layer release --earlier-runs 2",
+  "python tools/evaluate_claim_verification.py --set adversarial_holdout_v1 --label ci",
+]
+env = { PYTHONPATH = "." }
+
+# Three evaluation-only tests need PaddleOCR or docTR, and one a real embedding model. GitHub skips the same.
+# The backup tests need the PostgreSQL 16 programs, and the tests of scans need Tesseract.
+[[step]]
+name = "Tests with SQLite and PostgreSQL"
+group = "test-integration"
+files = "tests/**/test_*.py"
+parts = 3
+services = ["postgres"]
+run = ["python -m pytest -q -rs -p no:cacheprovider {files}"]
+env = { PREVENTVITAL_TEST_POSTGRES_URL = "postgresql://pvtest:{postgres.password}@127.0.0.1:{postgres.port}/pvtest", HF_HUB_OFFLINE = "1" }
+
+# An advisory that is not in the reviewed list fails.
+[[step]]
+name = "Known vulnerabilities and static analysis"
+group = "test-security"
+python = "3.12"
+venv = "audit"
+prepare = ["{python} -m venv {work}/venv/audit", "python -m pip install --quiet --disable-pip-version-check pip-audit==2.10.1 bandit"]
+run = [
+  "python tools/check_advisories.py",
+  "npm --prefix frontend audit --audit-level=high",
+  "bandit -q -r preventvital chatbot app.py tools/backup.py -lll",
+]
+
+# Builds into static/app, which is committed: a difference means that the bundle was not renewed.
+[[step]]
+name = "The committed frontend is what the source builds"
+group = "build"
+alone = true
+run = ["npm --prefix frontend run build", "git diff --exit-code --stat -- static/app"]
+
+[[step]]
+name = "Clean installation as in README.md"
+group = "test-e2e"
+alone = true
+python = "3.12"
+run = ["{python} tools/check_clean_install.py"]

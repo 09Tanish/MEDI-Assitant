@@ -381,6 +381,8 @@ Administrator and clinician roles can only be assigned this way or by an adminis
 
 Run the tests:
 
+`python ci/local.py ci-full` runs the checks of GitHub with throwaway databases ([how it works](docs/quality/LOCAL_TESTING.md)). By hand:
+
 ```bash
 python -m pytest -q
 # Optional: also test migrations on a disposable PostgreSQL database
