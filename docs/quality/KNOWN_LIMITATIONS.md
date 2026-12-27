@@ -81,7 +81,7 @@ names where it is recorded in more detail.
 
 ## Process
 
-24. None of the 35 pull requests (#1 to #35, 2026-12-24) has been reviewed or merged. The candidate is a stack of unreviewed
+24. None of the 43 pull requests (#1 to #43, 2026-12-27) has been reviewed or merged. The candidate is a stack of unreviewed
     changes (W12). On 2026-12-18, with 17 pull requests,
     the owner recorded a conditional engineering baseline (`ac7b82e`) for Phase 20 research engineering only. This is not
     R1 release acceptance, deployment, clinical release or merge authorization (`docs/quality/R1_BASELINE_DECISION.md`).

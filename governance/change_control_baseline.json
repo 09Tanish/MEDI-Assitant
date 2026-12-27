@@ -73,7 +73,7 @@
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
   "governance/hazards.json": "69745b001eb3167f10d3bd69f37ec7a277dcb4276591d773a1d4d5ffc9b1f8cc",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "6c5104779e70f2906c2628e98428c5de1374ca778dc7077783234295c6f91436",
+  "governance/requirements.json": "1a0ba0dcabf21bae96e178abddb0f4554ba06523cf2845ea2826451b47a2129b",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "1b7827c0194e4bc07a8929ca3bb66b86b057f359ace980615e5fb3e380a1c325",
@@ -2317,6 +2317,25 @@
     "governance/requirements.json": {
      "previous": "56bffff3a380f6baf352f55eebd9533ef4648b0a645e8c396ddafbfc98e1efb8",
      "new": "6c5104779e70f2906c2628e98428c5de1374ca778dc7077783234295c6f91436"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-049",
+   "date": "2026-12-27",
+   "summary": "R06: requirement for the lifecycle assessment (REQ-211)",
+   "rationale": "Owner's order of 2026-12-27. Papers, one program that writes a page, and tests. No code of the service, medical text, emergency rule, threshold or release gate was changed",
+   "regression_evidence": [
+    "tests/assurance/test_lifecycle_assessment.py",
+    "tests/assurance/test_traceability.py"
+   ],
+   "hazards": [],
+   "artifacts": {
+    "governance/requirements.json": {
+     "previous": "6c5104779e70f2906c2628e98428c5de1374ca778dc7077783234295c6f91436",
+     "new": "1a0ba0dcabf21bae96e178abddb0f4554ba06523cf2845ea2826451b47a2129b"
     }
    },
    "approval_status": "pending_review",

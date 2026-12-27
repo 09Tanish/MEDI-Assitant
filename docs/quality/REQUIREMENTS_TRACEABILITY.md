@@ -218,6 +218,7 @@ Version `requirements-1.0.0`; source: PreventVital Phase 9B request (section num
 | REQ-208 | Phase 17 DR-04 / known limitation 171 | Simultaneous requests do not exhaust the database connections, and an emergency message is answered although every place is taken. | `preventvital/core/admission.py`; `preventvital/core/db.py` | `tests/integration/test_admission.py` | implemented_technically_verified |
 | REQ-209 | Phase 17 DR-05 | Overdue backups, checks, copies and rehearsals, a missing list of deletions, an open recovery and an unread safety incident raise alerts. | `preventvital/operations/security_monitor.py` | `tests/integration/test_recovery_lock.py`; `tests/integration/test_monitoring.py` | implemented_technically_verified |
 | REQ-210 | Phase 17 DR-09 | The deployment acceptance matrix is made from one register, names evidence that exists and never calls anything ready for patients. | `governance/phase17_deployment_plan.json`; `tools/build_deployment_docs.py` | `tests/assurance/test_phase17_plan.py` | implemented_technically_verified |
+| REQ-211 | R06 lifecycle assessment | The state of the 28 milestones is made from the registers, calls none complete without review by others, and hides no open audit problem. | `governance/lifecycle_assessment.json`; `tools/build_lifecycle_docs.py` | `tests/assurance/test_lifecycle_assessment.py` | implemented_technically_verified |
 
 ## Hazard to verification links
 

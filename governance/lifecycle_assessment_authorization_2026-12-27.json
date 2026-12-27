@@ -1,0 +1,44 @@
+{
+ "_about": "Repository owner's acceptance of the Phase 17 preparation and order to begin R06. A record of an owner decision, not a clinical, legal or regulatory approval and not authorization to merge or deploy.",
+ "date": "2026-12-27",
+ "decided_by": "repository owner",
+ "decision": "conditional_engineering_acceptance",
+ "owner_words": [
+  "Accept Phase 17",
+  "Start R06"
+ ],
+ "question_answered": "Do you accept Phase 17 for engineering progression?",
+ "accepted": {
+  "pr": 42,
+  "branch": "feature/preventvital-phase17-deployment",
+  "head": "e34e75fd91117b18b50fd428d9daaa0bb09996f8",
+  "checks_passed": 32,
+  "checks_total": 32
+ },
+ "authorized": "R06, final lifecycle assessment, as described in docs/operations/phase17/R06_HANDOVER.md. No separate specification was supplied. Assessment on paper only",
+ "branch": "feature/preventvital-r06-lifecycle-assessment",
+ "release_blockers": {
+  "RB-1": "open",
+  "RB-2": "corrected in code, subject to independent verification and clinical approval",
+  "RB-3": "corrected in code, subject to independent verification and clinical approval"
+ },
+ "preserved": {
+  "weaknesses": 28,
+  "open_hazards": 83,
+  "candidate_hazards": 7,
+  "clinical_approvals": 0,
+  "frozen_prototype": "b7dc8fb54c57049c6935254d36535acd1ec99edf"
+ },
+ "not_authorized": [
+  "Merging or changing main",
+  "Public deployment",
+  "Buying infrastructure or services",
+  "Publishing a release or pushing a tag",
+  "Recruiting patients",
+  "Activating restricted medical capabilities",
+  "Claims of clinical or regulatory approval",
+  "Beginning the redesign",
+  "New functions"
+ ],
+ "next": "Stop after the lifecycle assessment"
+}

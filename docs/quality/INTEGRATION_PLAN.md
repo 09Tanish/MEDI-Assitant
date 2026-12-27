@@ -341,3 +341,8 @@ authorization.** Section 13 stays valid with these changes:
 * Migrations `0001` to `0024` (`0023` in #39, `0024` in #42). Rehearse them on a copy with invented data first.
 * The frozen baseline stays `b7dc8fb`; no earlier branch moved.
 * IR-01 to IR-05, IR-07 and IR-08 are unchanged: no protection of `main`, no second person, unknown hosts that follow `main`.
+
+## 16. Update for #43 (2026-12-27)
+
+**Proposal, not yet approved by the owner. Nothing is merged.** Batch M becomes #37 to **#43**, and the one merge becomes the merge of **#43**. It adds papers, one
+program that writes a page, and tests: no migration, no package, no code of the service.
