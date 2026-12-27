@@ -1,11 +1,11 @@
 import * as React from "react"
 import { Phone, Siren } from "lucide-react"
-import type { EmergencyInfo, MediBotResponse } from "@/lib/types"
-import { MediBotBlocks } from "./MediBotBlocks"
+import type { EmergencyInfo, SafetyResponse } from "@/lib/types"
+import { ResponseBlocks } from "./ResponseBlocks"
 
 /** Emergency response. Always rendered expanded, at the top of the message, with no animation, in the page flow
  *  (never a toast, accordion or secondary tab). Announced to screen readers with role="alert". */
-export function EmergencyPanel({ info, response }: { info: EmergencyInfo; response?: MediBotResponse | null }) {
+export function EmergencyPanel({ info, response }: { info: EmergencyInfo; response?: SafetyResponse | null }) {
   const title = React.useId()   // a conversation can hold several of these panels
   const crisis = info.pathway === "emergency" && (response?.title ?? "").toLowerCase().includes("crisis")
   return (
@@ -37,7 +37,7 @@ export function EmergencyPanel({ info, response }: { info: EmergencyInfo; respon
           </p>
           {response?.blocks?.length ? (
             <div className={crisis ? "mt-4" : "mt-4 border-t border-emergency-strong/30 pt-3"}>
-              <MediBotBlocks blocks={response.blocks} />
+              <ResponseBlocks blocks={response.blocks} />
             </div>
           ) : null}
         </div>

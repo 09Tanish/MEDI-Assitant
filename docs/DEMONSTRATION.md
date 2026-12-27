@@ -101,7 +101,6 @@ Open <http://127.0.0.1:5000/overview> and sign in as `patient@demo.example`. Sto
 | Profile and care | Health Profile, Care Plan, Data Quality | invented entries, reminders and questions for the doctor |
 | Privacy | Settings | each consent on its own; withdrawing one deletes the data it covers |
 | Staff | sign in as `admin@demo.example` or `clinician@demo.example`: Staff Workspace, Clinical Review, Validation Status, Knowledge Admin; Research Admin for the administrator | 0 approved, all waiting. Do not record a decision: the demonstration needs no invented approval |
-| MediBot | <http://127.0.0.1:5000/> | the original chat, no account needed |
 
 ## 5. Pictures
 
@@ -116,7 +115,7 @@ Taken with this version from the invented data. A chat that is scrolled down hid
 | ![Vital Score](demo/screenshots/09_vital_score.webp) Vital Score readiness | ![Risk Insights](demo/screenshots/10_risk_insights.webp) Risk Insights readiness |
 | ![Health Profile](demo/screenshots/11_health_profile.webp) Health Profile | ![Care Plan](demo/screenshots/12_care_plan.webp) Care Plan |
 | ![Staff Workspace](demo/screenshots/13_staff_workspace.webp) Staff Workspace | ![Clinical Review](demo/screenshots/14_clinical_review.webp) Clinical Review |
-| ![Settings](demo/screenshots/15_settings_privacy.webp) Settings and privacy | ![MediBot](demo/screenshots/16_medibot_emergency.webp) MediBot, emergency |
+| ![Settings](demo/screenshots/15_settings_privacy.webp) Settings and privacy | |
 
 Phone: [dashboard](demo/screenshots/m1_dashboard.webp), [heart](demo/screenshots/m2_heart.webp), [emergency](demo/screenshots/m3_vita_emergency.webp),
 [risk insights](demo/screenshots/m4_risk_insights.webp).

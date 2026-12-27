@@ -100,7 +100,8 @@ body { background: var(--mb-bg); color: var(--mb-text); }
 [data-bs-theme="dark"] .msg.emergency .bubble { background: #3a1a1f; }
 .bubble h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: .5rem; color: var(--mb-primary); }
 [data-bs-theme="dark"] .bubble h3 { color: var(--mb-secondary); }
-.msg.emergency .bubble h3 { color: var(--mb-emergency); }
+.msg.emergency .bubble h3 { color: #b02a37; }     /* 4.5:1 and more on the pink bubble */
+[data-bs-theme="dark"] .msg.emergency .bubble h3 { color: #ff9aa4; }
 .bubble p { margin-bottom: .55rem; }
 .bubble h4 { font-size: .92rem; font-weight: 700; margin: .7rem 0 .3rem; }
 .bubble ul, .bubble ol { padding-left: 1.2rem; margin-bottom: .5rem; }

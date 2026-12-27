@@ -3152,6 +3152,25 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": "The register and the study only. The applications are not separated yet; no step SEP-1 to SEP-7 is approved or built."
+  },
+  {
+   "id": "REQ-214",
+   "source_section": "Separation step SEP-1, approved by the owner on 2026-12-27",
+   "requirement": "No patient page, fixed answer text or demonstration of PreventVital or MediBot names or links the other application; an unknown address shows neither by mistake and keeps 112 and 14416.",
+   "implementation": [
+    "app.py",
+    "templates/not_found.html",
+    "templates/index.html",
+    "frontend/src/pages/SignInPage.tsx",
+    "preventvital/knowledge/answer.py"
+   ],
+   "verification": [
+    "tests/assurance/test_applications.py",
+    "tools/browser/medibot_check.js",
+    "tools/browser/demo_check.js"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Library entries named after MediBot (SEP-2) and names of capabilities on staff pages (SEP-5) remain."
   }
  ]
 }

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found{% if name %} – {{ name }}{% endif %}</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="{{ url_for('static', filename='not-found.css') }}">
+</head>
+<body>
+  {% if demo_notice %}<p class="notice" role="note">{{ demo_notice }}</p>{% endif %}
+  {% if emergency_notice %}<p class="notice" role="note">{{ emergency_notice }}</p>{% endif %}
+  <main>
+    {% if name %}<p class="name">{{ name }}</p>{% endif %}
+    <h1>Page not found</h1>
+    <p>There is no page at this address. Please check it for typing mistakes.</p>
+    {% if home %}<p><a class="home" href="{{ home }}">Go to Home</a></p>{% endif %}
+    <p class="help"><span>In an emergency <a href="tel:112">call 112</a></span> <span>Mental-health crisis: <a href="tel:14416">Tele-MANAS 14416</a></span></p>
+  </main>
+</body>
+</html>

@@ -139,7 +139,11 @@ def _page_routes(app: Flask, ctx: ChatContext) -> None:
     def not_found(_):
         if request.path.startswith("/api/"):
             return bad_request("Not found.", 404)
-        return render_template("index.html", disclaimer=DISCLAIMER, **_notices(app)), 404
+        # Two applications, one server (governance/applications.json): below an address of PreventVital the page says
+        # so; elsewhere nobody can know which one was meant, so it names neither.
+        own = {r.rule.split("/")[1] for r in app.url_map.iter_rules() if r.endpoint.startswith("spa_")}
+        ours = {"name": "PreventVital", "home": "/overview"} if request.path.split("/")[1] in own else {}
+        return render_template("not_found.html", **ours, **_notices(app)), 404
 
 
 def _chat_routes(app: Flask, ctx: ChatContext) -> None:

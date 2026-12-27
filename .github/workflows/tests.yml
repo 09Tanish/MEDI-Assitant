@@ -124,6 +124,7 @@ jobs:
           Push-Location tools/browser
           npm ci; npx playwright install chromium
           node demo_check.js; $code = $LASTEXITCODE
+          node medibot_check.js; $code += $LASTEXITCODE      # the other application, on its own (SEP-1)
           Pop-Location
           taskkill /T /F /PID $p.Id | Out-Null
           if ($code -ne 0) { Select-String -Path "$env:RUNNER_TEMP\err.log" -Pattern '" 50\d ','WARNING','ERROR' | Select-Object -First 60 | ForEach-Object Line; Get-Content "$env:RUNNER_TEMP\err.log" -Tail 60; exit 1 }

@@ -7,6 +7,7 @@
   "joint": "Belongs to both today; to be divided"
  },
  "files": [
+  ["templates/not_found.html", "shared"], ["static/not-found.css", "shared"], ["docs/medibot/*", "medibot"], ["tools/browser/medibot_check.js", "medibot"],
   ["app.py", "joint"], ["README.md", "joint"], ["Dockerfile", "joint"], ["render.yaml", "joint"], [".env.example", "joint"],
   ["preventvital/__init__.py", "joint"], ["preventvital/config.py", "joint"], ["preventvital/ops.py", "joint"],
   ["preventvital/knowledge/safety.py", "shared"],

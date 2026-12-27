@@ -15,7 +15,7 @@
   "evaluation/emergency_safety/holdout_v2.manifest.json": "88564c5188cca7f7c1660634352ed0ded4d136477ad4f95be08a94bf9f5146f4",
   "evaluation/emergency_safety/holdout_v3.manifest.json": "60eef7a65a84da52161a7eb0f6a82c1a3ea0c8a00aae129f7ac3f610dece1806",
   "preventvital/knowledge/multilingual.py": "2e4cfec2a8d13c04dbf65f35e7f1fb9533b5987d7a1e4f41372ea97b6a6efa11",
-  "preventvital/knowledge/answer.py": "eaefedaa5cb3fb81d9d8a3fbd3489043dda049ace66ae7f16e1100de6f964916",
+  "preventvital/knowledge/answer.py": "d575ba29aaa1b7522682d738391d1c59c0c9c9b50bbd7c9f28d2f2b59a3437e7",
   "preventvital/knowledge/claim_checks.py": "b715585fd88574e4a1d1db1985d9ff3ce740f587762e0bbd525d9e11ff2c61ac",
   "preventvital/knowledge/passages.py": "0f433d4dab6f78705e90ad7fc9dbd18e78fbcfbe481773af0467d166d2a6f147",
   "preventvital/knowledge/phrasing.py": "0638f6ad64ba3c63f88b668e6ab6fb16496d2be1e168b52ef8b9a565a0a70739",
@@ -61,7 +61,7 @@
   "tools/backup.py": "bef693233b6c747e4da2c9d5760c9859c2fe40a3bfe4fd0d71b37a093393f52b",
   "preventvital/__init__.py": "fd083cec66d82d518b47710f5def607491dfa94cdf5c4964e4e87d3d323dbb91",
   "governance/vita_generation.json": "ef19efbe112540663bc606b2fa8e1e2a7ee69860042baf53204f338c4344abb9",
-  "frontend/src/components/vita/EmergencyPanel.tsx": "25736fe0562ccf6c42d8ee8144923678350bd77a12dbb2477e0bae2603aebdc9",
+  "frontend/src/components/vita/EmergencyPanel.tsx": "0e19869c83daadb49694b5cf0aa54f042d944111fd61443edf2e7f8d38667c5d",
   "preventvital/vita/tools.py": "bf2530c462d2f0e6bd00e4d5d69c8c15e0b71dd42ca9272c2094b1c88e429d88",
   "preventvital/vita/verify.py": "6de83af539153ffd00111449547590ecc57c8f503e9a9da78b546fba2ae2569a",
   "preventvital/vita/orchestrator.py": "ea6d730511b5ce995829a45eec4e8efc9dcb5b772a80c411da39c6bc8a62a1d8",
@@ -73,7 +73,7 @@
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
   "governance/hazards.json": "69745b001eb3167f10d3bd69f37ec7a277dcb4276591d773a1d4d5ffc9b1f8cc",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "12f239181756c1eb03f6e9e16028773570205636c9490a1eed081d491c3e7048",
+  "governance/requirements.json": "5c2ca219c7d5e3a1dbbe4e5df67d6a2332b4eae81af82f4f10415a7f2f42b633",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "1b7827c0194e4bc07a8929ca3bb66b86b057f359ace980615e5fb3e380a1c325",
@@ -2375,6 +2375,34 @@
     "governance/requirements.json": {
      "previous": "46e61efb1433272f3c8f228d67ca3d3846553fb6a3b7a82df91daaa2874e4056",
      "new": "12f239181756c1eb03f6e9e16028773570205636c9490a1eed081d491c3e7048"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-052",
+   "date": "2026-12-27",
+   "summary": "SEP-1: names, links and pages of PreventVital and MediBot apart; own page for unknown addresses; own name in the closing sentence of Medical Knowledge; contrast of MediBot's emergency heading. No rule, refusal or emergency text changed",
+   "rationale": "Owner's requirement of 2026-12-27, step SEP-1 approved the same day",
+   "regression_evidence": [
+    "tests/assurance/test_applications.py"
+   ],
+   "hazards": [
+    "HAZ-028"
+   ],
+   "artifacts": {
+    "preventvital/knowledge/answer.py": {
+     "previous": "eaefedaa5cb3fb81d9d8a3fbd3489043dda049ace66ae7f16e1100de6f964916",
+     "new": "d575ba29aaa1b7522682d738391d1c59c0c9c9b50bbd7c9f28d2f2b59a3437e7"
+    },
+    "frontend/src/components/vita/EmergencyPanel.tsx": {
+     "previous": "25736fe0562ccf6c42d8ee8144923678350bd77a12dbb2477e0bae2603aebdc9",
+     "new": "0e19869c83daadb49694b5cf0aa54f042d944111fd61443edf2e7f8d38667c5d"
+    },
+    "governance/requirements.json": {
+     "previous": "12f239181756c1eb03f6e9e16028773570205636c9490a1eed081d491c3e7048",
+     "new": "5c2ca219c7d5e3a1dbbe4e5df67d6a2332b4eae81af82f4f10415a7f2f42b633"
     }
    },
    "approval_status": "pending_review",

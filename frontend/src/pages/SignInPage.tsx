@@ -9,9 +9,8 @@ export function SignInPage({ onSignedIn }: { onSignedIn: () => void }) {
   // Staff continue with the second step: the server then answers "not signed in yet" (App.tsx shows that page).
   const form = useSubmit(async () => { await api("POST", "/auth/login", { email, password }); onSignedIn() })
   return (
-    <AccountFrame title="Sign in" description={<>VITA and your records need an account. The MediBot chatbot stays available
-      without one at <a href="/" className="font-medium text-primary underline">the home page</a>, and general health information
-      is open in <a href="/knowledge" className="font-medium text-primary underline">Medical Knowledge</a>.</>}>
+    <AccountFrame title="Sign in" description={<>VITA and your records need an account. General health information
+      is open without one in <a href="/knowledge" className="font-medium text-primary underline">Medical Knowledge</a>.</>}>
       <form className="flex flex-col gap-4" onSubmit={form.onSubmit}>
         <EmailField value={email} onChange={setEmail} />
         <PasswordField id="password" label="Password" value={password} onChange={setPassword} />

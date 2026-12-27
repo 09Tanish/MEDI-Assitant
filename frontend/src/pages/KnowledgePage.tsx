@@ -9,7 +9,7 @@ import { useMutation, useQuery } from "@tanstack/react-query"
 import { BookOpenText, ExternalLink, Phone, Search, Siren } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
 import { EmptyState, ErrorState, Page, PageHeader, Panel } from "@/components/page"
-import { MediBotBlocks } from "@/components/vita/MediBotBlocks"
+import { ResponseBlocks } from "@/components/vita/ResponseBlocks"
 import { MedicalIllustration, illustrationFor } from "@/components/health/MedicalIllustration"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -17,13 +17,13 @@ import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
 import { api } from "@/lib/api"
-import type { MediBotResponse, User } from "@/lib/types"
+import type { SafetyResponse, User } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
 interface KCitation { n: number; chunk_id: string; title: string; organization?: string | null; publication_date?: string | null
   section?: string | null; page?: number | null; geography?: string[]; population?: string[]; review_status: string }
 export interface KAnswer { status: string; answer?: { sentences: { text: string; citations: number[] }[] } | null; citations?: KCitation[]
-  emergency_banner?: string | null; response?: MediBotResponse; topic_notices?: string[]; evidence_notes?: string[]
+  emergency_banner?: string | null; response?: SafetyResponse; topic_notices?: string[]; evidence_notes?: string[]
   premise_notice?: string | null; limitations?: string[]; abstention?: Abstention | null
   correction?: { title: string; sentences: { text: string; citations: number[] }[] }
   related_sources?: RelatedSource[]; related_sources_note?: string | null
@@ -81,7 +81,7 @@ function Result({ d }: { d: KAnswer }) {
         {d.emergency_banner && <p className="mb-2 flex gap-2 font-semibold"><Siren className="size-5 shrink-0 text-emergency-strong"
           aria-hidden="true" />{d.emergency_banner}</p>}
         {d.response?.title && <h2 className="text-lg font-bold">{d.response.title}</h2>}
-        <MediBotBlocks blocks={d.response?.blocks ?? []} />
+        <ResponseBlocks blocks={d.response?.blocks ?? []} />
         {d.correction && <div className="mt-3"><h3 className="text-sm font-semibold">{d.correction.title}</h3>
           {d.correction.sentences.map((s, i) => <p key={i} className="mt-1 whitespace-pre-line">{s.text} {s.citations.map((n) => {
             const c = d.citations?.find((x) => x.n === n)

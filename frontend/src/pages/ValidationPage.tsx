@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
 import { api } from "@/lib/api"
-import type { MediBotResponse, User } from "@/lib/types"
+import type { SafetyResponse, User } from "@/lib/types"
 
 const sel = "min-h-11 w-full rounded-md border border-input bg-transparent px-3 text-sm"
 const CATS = ["missed_emergency", "false_emergency", "incorrect_information", "lab_extraction_error", "privacy_concern",
@@ -22,7 +22,7 @@ function IncidentForm() {
   const [sev, setSev] = React.useState("")
   const [desc, setDesc] = React.useState("")
   const send = useMutation({
-    mutationFn: () => api<{ note: string; emergency?: MediBotResponse }>("POST", "/assurance/incidents",
+    mutationFn: () => api<{ note: string; emergency?: SafetyResponse }>("POST", "/assurance/incidents",
       { category: cat, reported_severity: sev, description: desc }),
     onSuccess: () => setDesc(""),
   })
