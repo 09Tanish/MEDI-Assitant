@@ -1,0 +1,47 @@
+{
+ "_about": "Repository owner's conditional acceptance of the lifecycle assessment (R06) and order to research and plan PreventVital 2.0 (R07). A record of an owner decision, not a clinical, legal or regulatory approval and not authorization to build, merge or deploy.",
+ "date": "2026-12-27",
+ "decided_by": "repository owner",
+ "decision": "conditional_engineering_acceptance",
+ "owner_words": [
+  "I conditionally accept the R06 final lifecycle assessment in PR #43, commit 93b8cab, for engineering progression.",
+  "I choose to continue PreventVital as a restricted research prototype while seeking independent clinical, regulatory and engineering review.",
+  "I now authorize the research and planning stage of PreventVital 2.0.",
+  "Research and planning only. Do not begin production implementation until I approve the plan.",
+  "Do not install dependencies yet."
+ ],
+ "question_answered": "Do you accept R06 for engineering progression, and what comes next?",
+ "accepted": {
+  "pr": 43,
+  "branch": "feature/preventvital-r06-lifecycle-assessment",
+  "head": "93b8cabdd83a09b8c0ec6157f5f263308cbfc745",
+  "checks_passed": 32,
+  "checks_total": 32
+ },
+ "authorized": "R07: inspection, product and component research, master plan and prototypes with invented data. Saved in docs/product/PREVENTVITAL_2_MASTER_PLAN.md",
+ "branch": "feature/preventvital-2-master-plan",
+ "release_blockers": {
+  "RB-1": "open",
+  "RB-2": "corrected in code, subject to independent verification and clinical approval",
+  "RB-3": "corrected in code, subject to independent verification and clinical approval"
+ },
+ "preserved": {
+  "weaknesses": 28,
+  "open_hazards": 83,
+  "candidate_hazards": 7,
+  "clinical_approvals": 0,
+  "frozen_prototype": "b7dc8fb54c57049c6935254d36535acd1ec99edf"
+ },
+ "not_authorized": [
+  "Production implementation of any package before the owner approves the plan",
+  "Installing dependencies",
+  "Merging or changing main",
+  "Public deployment",
+  "Buying infrastructure or services",
+  "Publishing a release or pushing a tag",
+  "Recruiting patients",
+  "Activating restricted medical capabilities",
+  "Claims of clinical or regulatory approval"
+ ],
+ "next": "Stop after delivering the master plan"
+}
