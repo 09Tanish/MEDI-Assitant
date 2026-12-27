@@ -366,3 +366,8 @@ sentence, and adds a page for unknown addresses: no migration, no package, no ru
 
 **Proposal, not yet approved by the owner. Nothing is merged.** Batch M becomes #37 to **#47**, and the one merge becomes the merge of **#47**. It adds help rows and texts to
 PreventVital's pages, a question back for unclear names of medicines, and two tools: no migration, no package, no emergency rule. The unfinished branch `feature/preventvital-ai04-safety` is replaced by it and is not to be merged.
+
+## 21. Update for #48 (2026-12-27)
+
+**Proposal, not yet approved by the owner. Nothing is merged.** Batch M becomes #37 to **#48**, and the one merge becomes the merge of **#48**. It moves the shared emergency rules, refusals and texts into
+`medical_safety/` and keeps the old names as doors: no migration, no package, no changed rule or text. A reviewer should compare the moved files with the old ones (`git log --follow`, `git diff -M -C`) and repeat `tools/safety_snapshot.py`.

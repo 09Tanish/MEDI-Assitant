@@ -12,9 +12,10 @@ from __future__ import annotations
 import json
 import logging
 import os
-import re
 import urllib.error
 import urllib.request
+
+from medical_safety.replies import UNSAFE_OUTPUT as _UNSAFE
 
 logger = logging.getLogger(__name__)
 
@@ -28,14 +29,6 @@ SYSTEM_PROMPT = (
     "Use ONLY facts in the REFERENCE. Do not add facts, diagnoses, medicine names, doses or numbers that are not in it. "
     "Do not tell the user they have or do not have any condition. Keep it under 120 words."
 )
-
-_UNSAFE = [
-    re.compile(r"\b\d+(\.\d+)?\s?(mg|mcg|ml|g|units?|tablets?|pills?)\b", re.I),  # dosages
-    re.compile(r"\byou (definitely|certainly|probably|likely) have\b", re.I),
-    re.compile(r"\byou (do not|don't) have\b", re.I),
-    re.compile(r"\b(stop|discontinue) (taking )?(your )?(medication|medicine|insulin|tablets)\b", re.I),
-    re.compile(r"\bnothing to worry about\b", re.I),
-]
 
 
 def is_enabled() -> bool:

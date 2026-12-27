@@ -153,7 +153,7 @@ def report_incident():
         out = service.incident_json(row)
     audit.record("assurance.incident.create", actor_user_id=user.id, target_type="incident_report", target_id=out["id"],
                  details={"kind": out["category"], "status": "new"})
-    dec = current_app.extensions["preventvital"].precheck(current_app.extensions["medibot"], data["description"])
+    dec = current_app.extensions["medical_safety"].decide(data["description"])
     body = {"incident": out, "note": "Thank you. A member of the safety team will review this report. It is not "
                                      "monitored in real time: if anyone is in danger now, call 112."}
     if dec.status == "emergency":

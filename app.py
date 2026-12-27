@@ -21,6 +21,7 @@ from chatbot.engine import MAX_MESSAGE_LENGTH, MediBot
 from chatbot.knowledge_retriever import KnowledgeBaseError
 from chatbot.response_generator import DISCLAIMER, to_plain_text
 from chatbot.storage import SessionStore
+from medical_safety import SafetyPart
 from preventvital import init_foundation, local_only
 from preventvital.knowledge import content_policy
 from preventvital.config import ENV_VAR, ConfigError, load_config, resolve_environment
@@ -65,6 +66,7 @@ class ChatContext:
 
     def __init__(self, bot: MediBot, store: SessionStore) -> None:
         self.bot, self.store = bot, store
+        self._limited: MediBot | None = None
 
     def current_session(self) -> dict:
         if "sid" not in session:
@@ -83,7 +85,16 @@ class ChatContext:
 
     def release(self):
         """Production: which medical entries are reviewed and released right now (AUD-02-003). Elsewhere None."""
-        return self.bot.content_release() if self.bot.content_release else None
+        current = self.bot.safety.content_release
+        return current() if current else None
+
+    def limited(self, view) -> MediBot:
+        """The chatbot over what `view` has released; without a view, the whole one."""
+        if view is None:
+            return self.bot
+        if self._limited is None or self._limited.safety is not view.safety:
+            self._limited = self.bot.over(view.safety)
+        return self._limited
 
     def shown(self, messages: list[dict]) -> list[dict]:
         view = self.release()
@@ -164,12 +175,11 @@ def _chat_routes(app: Flask, ctx: ChatContext) -> None:
             # Audit package 1 (AUD-01-004): the emergency and refusal decision is the one VITA uses, taken first.
             # MediBot's own answers, memory and appearance are unchanged.
             from preventvital.knowledge.answer import EMERGENCY_BANNER
-            from preventvital.knowledge.safety import precheck
 
-            decision = precheck(bot, message)
+            decision = bot.safety.decide(message)
             if decision.status == "ok":
                 view = release()
-                response = (view.bot if view else bot).respond(message, conv["state"], sess["profile"], safety_checked=True)
+                response = ctx.limited(view).respond(message, conv["state"], sess["profile"], safety_checked=True)
                 if view:
                     response = content_policy.limit_chat(response, view)
                 if decision.emergency_context and isinstance(response.get("blocks"), list):
@@ -205,7 +215,7 @@ def _chat_routes(app: Flask, ctx: ChatContext) -> None:
         sess = current_session()
         conv = get_conversation(sess, data.get("conversation_id"))
         view = release()
-        response = (view.bot if view else bot).check_symptoms(symptoms, conv["state"], sess["profile"])
+        response = ctx.limited(view).check_symptoms(symptoms, conv["state"], sess["profile"])
         if view:
             response = content_policy.limit_chat(response, view)
         labels = ", ".join(bot.checker.label(s) if s in bot.kb["symptom_lexicon"] else s for s in symptoms)
@@ -328,7 +338,7 @@ def _profile_routes(app: Flask, ctx: ChatContext) -> None:
 
 def _content_routes(app: Flask, ctx: ChatContext) -> None:
     """Reference content."""
-    bot, release = ctx.bot, ctx.release
+    release = ctx.release
 
     @app.get("/api/content/<section>")
     def content(section):
@@ -337,7 +347,7 @@ def _content_routes(app: Flask, ctx: ChatContext) -> None:
         if name is None:
             return bad_request("Unknown section.", 404)
         view = release()
-        items = (view.bot if view else bot).kb[name]
+        items = ctx.limited(view).kb[name]
         if section == "conditions":
             items = [{"id": c["id"], "name": c["name"], "category": c["category"], "description": c["description"]}
                      for c in items]
@@ -359,7 +369,8 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
         JSON_SORT_KEYS=False,
     )
     try:
-        bot = MediBot(kb_path)
+        safety = app.extensions["medical_safety"] = SafetyPart(kb_path)       # one for both applications
+        bot = MediBot(safety=safety)
     except KnowledgeBaseError as exc:
         log.error("Cannot start MediBot: %s", exc)
         raise

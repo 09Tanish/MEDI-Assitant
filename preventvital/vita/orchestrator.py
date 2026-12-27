@@ -244,11 +244,11 @@ def public_status(cfg: dict) -> dict:
                     "model writes medical answers in this release."}
 
 
-def respond(svc, s: Session, cfg: dict, bot, user_id: str | None, question: str, *, use_personal: bool = True,
+def respond(svc, s: Session, cfg: dict, safety_part, user_id: str | None, question: str, *, use_personal: bool = True,
             provider: providers.ChatProvider | None = None) -> dict:
     question = (question or "").strip()[: int(cfg["VITA_MAX_MESSAGE_CHARS"])]
-    decision = precheck(bot, question)                 # 1. emergency first
-    result = service.respond(svc, s, cfg, bot, user_id, question, use_personal=use_personal)  # 2. deterministic
+    decision = precheck(safety_part, question)                 # 1. emergency first
+    result = service.respond(svc, s, cfg, safety_part, user_id, question, use_personal=use_personal)  # 2. deterministic
     if decision.status == "emergency" or result["mode"] == "emergency":
         result.update(records_used=[], tools_used=[], assistant={"mode": "deterministic", "reason": "emergency"})
         return result
@@ -264,7 +264,7 @@ def respond(svc, s: Session, cfg: dict, bot, user_id: str | None, question: str,
         if result["mode"] in PERSONAL_MODES and not personal_ok:
             allowed = frozenset()
         if allowed:
-            ctx = tools.ToolContext(s=s, cfg=cfg, user_id=user_id, use_personal=use_personal, svc=svc, bot=bot,
+            ctx = tools.ToolContext(s=s, cfg=cfg, user_id=user_id, use_personal=use_personal, svc=svc, bot=safety_part,
                                     deadline=time.monotonic() + float(cfg.get("VITA_LLM_TURN_BUDGET_SECONDS", 60)),
                                     origin="model")
             try:

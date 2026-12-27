@@ -32,9 +32,15 @@ ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "governance" / "change_control_baseline.json"
 
 TRACKED = [
+    "medical_safety/emergency_rules.py",       # SEP-2: moved from chatbot/emergency_detector.py
+    "medical_safety/text.py",                  # the normaliser every rule reads through
+    "medical_safety/refusals.py",              # Phase 13: dosage and medication refusal patterns (HAZ-016)
+    "medical_safety/replies.py",               # emergency texts, refusals, what generated text must not contain
+    "medical_safety/topics.py",                # finds the names a refusal quotes and the first-aid entry
+    "medical_safety/part.py",                  # the one interface of both applications
     "chatbot/emergency_detector.py",
     "chatbot/response_generator.py",
-    "chatbot/engine.py",                       # Phase 13: dosage and medication refusal patterns (HAZ-016)
+    "chatbot/engine.py",
     "preventvital/knowledge/safety.py",
     "preventvital/knowledge/emergency.py",
     "preventvital/knowledge/regional_cues.py",       # audit package 1: Hindi/Telugu crisis and emergency wording (HAZ-017)

@@ -214,7 +214,7 @@ def education(s: Session, test_id: str | None, test_name: str | None) -> dict:
         }
     try:
         res = answer.ask(
-            get_service(), s, current_app.extensions["medibot"], f"What does the {name} test measure?", provider=NoLLM()
+            get_service(), s, current_app.extensions["medical_safety"], f"What does the {name} test measure?", provider=NoLLM()
         )
     except Exception as exc:  # noqa: BLE001 - the knowledge index must never break lab results
         log.warning("Education lookup failed: %s", type(exc).__name__)

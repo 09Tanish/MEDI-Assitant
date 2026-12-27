@@ -58,7 +58,7 @@ class ToolContext:
     user_id: str | None          # from the authenticated session only
     use_personal: bool = True    # the per-message "Use my records" switch
     svc: Any = None              # knowledge service (evidence tool)
-    bot: Any = None              # MediBot instance (safety precheck inside the evidence pipeline)
+    bot: Any = None              # the shared SafetyPart (an old name): precheck inside the evidence pipeline
     deadline: float | None = None
     origin: str = "deterministic"  # "deterministic" | "model"
     calls: int = 0

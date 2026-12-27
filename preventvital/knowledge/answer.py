@@ -26,8 +26,8 @@ import re
 import time
 from dataclasses import dataclass, field, replace
 
-from chatbot import response_generator as rg
-from chatbot.llm_adapter import _UNSAFE as MEDIBOT_UNSAFE_OUTPUT
+from medical_safety import replies as rg
+from medical_safety.replies import UNSAFE_OUTPUT
 
 from .llm import LLMProvider, NoLLM
 from .models import KnowledgeChunk, KnowledgeDocument
@@ -83,8 +83,8 @@ _FOREIGN_NUMBER = re.compile(
     r"\b911\b[^.]{0,20}\b(right away|immediately|at once|operators?|dispatch\w*)\b|"
     r"\b988\b[^.]{0,30}\b(lifeline|crisis|suicide)\b|\b(poison (control|help)|lifeline)\b[^.]{0,60}\b1[-\s]?8\d\d\b", re.I)
 _SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])|(?<=\])\s+(?=[A-Z])|\n+")
-_DOSE = MEDIBOT_UNSAFE_OUTPUT[0]
-_PROHIBITED_OUTPUT = MEDIBOT_UNSAFE_OUTPUT[1:] + [
+_DOSE = UNSAFE_OUTPUT[0]
+_PROHIBITED_OUTPUT = UNSAFE_OUTPUT[1:] + [
     re.compile(r"\byou (may|might|could|probably|likely|definitely) (have|be suffering from)\b", re.I),
     re.compile(r"\b(this|that|which) (means|suggests|indicates|shows) (that )?you (have|are)\b", re.I),
     re.compile(
@@ -1003,10 +1003,10 @@ def _model_sentences(provider: LLMProvider, question: str, evidence: list, by_n:
     return sentences[:MAX_ANSWER_SENTENCES], dropped, None if sentences else "no_supported_sentences"
 
 
-def _read_safely(svc, s, bot, question: str, started: float, done) -> tuple[str, list[tuple[str, str]], dict | None]:
+def _read_safely(svc, s, safety_part, question: str, started: float, done) -> tuple[str, list[tuple[str, str]], dict | None]:
     """The question with repaired spelling. The first checks read the words as typed; a repaired word must pass them too."""
     read, changes = _read(svc, s, question)
-    again = precheck(bot, read) if changes else None
+    again = precheck(safety_part, read) if changes else None
     if again is None or again.status == "ok":
         doubt = _phrasing.medicine_doubt(changes)
         if doubt:  # after the safety checks, so an emergency read from the repaired word is never held back; the banner stays
@@ -1031,7 +1031,7 @@ def _remarks(question: str, limits: list[str], changes: list[tuple[str, str]]) -
 def ask(
     svc,
     s,
-    bot,
+    safety_part,
     question: str,
     *,
     provider: LLMProvider | None = None,
@@ -1045,7 +1045,7 @@ def ask(
     started = time.perf_counter()
     question = (question or "").strip()[: svc.cfg["KNOWLEDGE_MAX_QUESTION_CHARS"]]
 
-    decision = precheck(bot, question)  # 1. emergency and safety first, before any retrieval
+    decision = precheck(safety_part, question)  # 1. emergency and safety first, before any retrieval
     if decision.status != "ok":
         return _base(decision.status, started, safety={"reason": decision.reason,
                                                        "emergency_context": decision.emergency_context},
@@ -1089,7 +1089,7 @@ def ask(
         return _done("insufficient_evidence", abstention=abstention("content_not_released"),
                      content_release={"policy": "reviewed_content_only", "status": "withheld", "reason": closed},
                      answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]})
-    question, changes, stopped = _read_safely(svc, s, bot, question, started, _done)
+    question, changes, stopped = _read_safely(svc, s, safety_part, question, started, _done)
     if stopped:
         return stopped
     result = svc.search(s, question, mode=mode, top_k=top_k, filters=filters)  # 2.

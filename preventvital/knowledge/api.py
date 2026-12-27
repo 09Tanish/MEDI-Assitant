@@ -132,7 +132,7 @@ def knowledge_ask():
         result = answer.ask(
             get_service(),
             s,
-            current_app.extensions["medibot"],
+            current_app.extensions["medical_safety"],
             question,
             mode=mode,
             filters={"category": category} if category else None,

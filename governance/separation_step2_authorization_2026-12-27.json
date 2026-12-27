@@ -1,0 +1,41 @@
+{
+ "_about": "Repository owner's acceptance of PreventVital's part of AI-04 and start of SEP-2. A record of an owner decision, not a clinical, legal or regulatory approval and not authorization to merge or deploy.",
+ "date": "2026-12-27",
+ "decided_by": "repository owner",
+ "decision": "acceptance_and_start",
+ "owner_words": [
+  "Accept, start SEP-2"
+ ],
+ "question_answered": "Do you accept AI-04 for PreventVital, and should I start SEP-2?",
+ "accepted": {
+  "pr": 47,
+  "branch": "feature/ai04-preventvital-safety",
+  "head": "200676b5ed8a7e25816af36b8a4e10f0d0c27ee4",
+  "note": "Accepted while the 32 checks were still running"
+ },
+ "authorized": "SEP-2 (docs/architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md, section 12): the shared safety part behind one interface, with the same results word for word",
+ "branch": "feature/separation-2-shared-safety",
+ "release_blockers": {
+  "RB-1": "open",
+  "RB-2": "corrected in code, subject to independent verification and clinical approval",
+  "RB-3": "corrected in code, subject to independent verification and clinical approval"
+ },
+ "preserved": {
+  "weaknesses": 28,
+  "open_hazards": 83,
+  "candidate_hazards": 7,
+  "clinical_approvals": 0,
+  "frozen_prototype": "b7dc8fb54c57049c6935254d36535acd1ec99edf"
+ },
+ "not_authorized": [
+  "MediBot's part of AI-04 (MB-01), SEP-3 to SEP-7 or another package without a separate start",
+  "Changing which entries VITA may cite (F11); open decision of the owner",
+  "Tuning recognition on own messages",
+  "Migrating, deleting or copying patient information",
+  "Changing emergency rules",
+  "Merging or changing main",
+  "Public deployment",
+  "Publishing a release or pushing a tag"
+ ],
+ "next": "Stop after SEP-2"
+}

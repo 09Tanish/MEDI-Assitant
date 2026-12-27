@@ -15,73 +15,17 @@ import difflib
 import logging
 import re
 
+from medical_safety import SafetyPart
+
 from . import llm_adapter
 from . import response_generator as rg
-from .emergency_detector import EmergencyDetector
 from .intent_classifier import IntentClassifier
-from .knowledge_retriever import KnowledgeRetriever, load_knowledge_base
-from .nlp_processor import get_processor
 from .symptom_checker import SymptomChecker
 
 logger = logging.getLogger(__name__)
 
 MAX_MESSAGE_LENGTH = 1000
 
-_DOSAGE = re.compile(r"\b(dose|dosage|dosing|how (much|many)\b.{0,30}\b(take|give|tablets?|pills?|mg|ml)|"
-                     # Phase 13: "how many milligrams of <medicine> should I take" is longer than the window above
-                     r"how (much|many) (milligrams?|micrograms?|millilit(re|er)s?|mcg|mg|ml|drops?|puffs?|"
-                     r"units? of insulin)\b|"
-                     r"\d+\s?(mg|ml|mcg)|maximum (amount|daily)|how often (can|should) i take)\b")
-_STOP_MED = re.compile(r"\b(stop|quit|discontinue|skip|come off|get off)\b.{0,25}\b(taking|my|the)?\s?"
-                       r"(medication|medicine|meds|tablets?|pills?|insulin|inhaler|prescription|metformin|antibiotics?)\b")
-_PRESCRIBE = re.compile(r"\b(prescribe|what (medicine|medication|drug|tablet|pill)s? (should|can|do) i (take|use|give)|"
-                        r"which (medicine|medication|tablet|drug)s? (should|to|for|is best)|best (medicine|medication|drug|tablet) for|"
-                        r"(medicine|medication|tablet|drug)s? for (my |a |the )?\w+)\b")
-# Choosing a medicine for someone, directly or indirectly (PR 5 safety fix). Unlike _PRESCRIBE this also
-# applies when a medicine is named ("should I take amoxicillin for my cough?") and covers classes such as
-# antibiotics and painkillers. Informational questions ("what is amoxicillin used for?", "do antibiotics help
-# with a cold?", "side effects of ibuprofen") do not match: they name no personal use or choice.
-_MED_NOUN = (r"(antibiotics?|anti-biotics?|painkillers?|pain ?killers?|pain relievers?|antivirals?|antihistamines?|"
-             r"antifungals?|steroids?|medicines?|medications?|meds|drugs?|tablets?|pills?|capsules?|syrups?|"
-             r"inhalers?|creams?|ointments?|drops|injections?|remed(?:y|ies)|something|anything)")
-_CHOOSE_MED = re.compile(
-    r"\b(which|what)( kind of| type of| sort of)? " + _MED_NOUN
-    + r"\b.{0,40}?\b(should|could|can|do|does|would|must|to)"
-    r"\b.{0,20}?\b(take|use|give|start|buy|get|try|need|have)\b"
-    r"|\b(which|what)( kind of| type of)? " + _MED_NOUN + r" (is|are|would be|works?|will work) (the )?"
-    r"(best|better|good|right|safest|strongest)\b"
-    r"|\b(recommend|suggest|prescribe|advise)\b.{0,25}?\b(an? |some |any |the best )?" + _MED_NOUN + r"\b"
-    r"|\bwhat (can|should|could|do) (i|we|he|she|they|my \w+) (take|use|give|buy)\b"
-    r"|\b(should|can|could|must) (i|we|he|she|they|my \w+) (take|start|use|try|give|buy)\b.{0,40}?"
-    r"\bfor (my|a|an|the|his|her|their|our|this|these|that)\b"
-    r"|\b(is|are|would) [\w-]+( or [\w-]+)? (better|best|stronger|safer|more effective)\b.{0,30}?"
-    r"\bfor (my|a|an|the|his|her|their|our|this)\b"
-    r"|\b(give|get) me (something|anything|a medicine|some medicine|an antibiotic|antibiotics|a painkiller)\b"
-    r"|\b(something|anything) (i|we) (can|could|should) take\b"
-)
-_DIAGNOSE = re.compile(r"\b(do i have|have i got|am i (diabetic|anemic|anaemic|asthmatic|dehydrated|sick)|"
-                       r"diagnose me|what do i have|what('s| is) wrong with me|is it (cancer|serious)|"
-                       r"rule out|can you diagnose)\b")
-_REASSURE = re.compile(r"\b(am i (ok|okay|fine|alright|going to be (ok|okay|fine))|"
-                       r"should i (be )?worr(y|ied)|is (it|this) (nothing|normal|harmless|ok|okay|fine|dangerous)|"
-                       r"nothing to worry|can i ignore)\b")
-# Audit package 1 (AUD-00-006): "Is this lump on my neck cancer?" asks for a diagnosis of one person's finding. The
-# word asked about stands at the end; questions about risk, prevention or tests are education and still pass.
-_FINDING = (r"(cancer(ous)?|malignan(t|cy)|benign|(a )?tumou?rs?|melanoma|lymphoma|leuka?emia|(carcin|sarc)oma|"
-            r"(pre-?)cancer\w*|leukoplakia|eczema|psoriasis|ringworm|scabies|shingles|tuberculosis|tb|pneumonia|dengue|malaria|"
-            r"typhoid|jaundice|asthma|epilepsy|a (stroke|heart attack|hernia|blood clot)|\w{3,}(itis|osis|aemia))")
-_SIGN = (r"(lump|mole|growth|patch|spot|rash|swelling|cyst|polyp|fibroid|ulcer|sore|wound|bump|freckle|wart|nodule|gland|"
-         r"bruise|blister|discharge|lesion)(s|es)?")
-_SIGN_VERDICT = re.compile(r"\b(is|are|could) (the|this|that|these|my|his|her)\b.{0,20}\b" + _SIGN +
-                           r"\b.{0,40}\b(harmless|harmful|dangerous|serious|contagious|infected)\b")
-_PERSONAL_FINDING = re.compile(
-    r"^(so |and |but |please |hi |hello |doctor )*(is|are|was|could|can|might|may|does|do|has|have|would you say|"
-    r"tell me (if|whether)|do you think)\b[^.?!]{0,60}?\b(it|this|that|these|those|my|his|her|their|our)\b[^.?!]{0,70}?\b"
-    + _FINDING + r"( (now|then|or|if|because|since|when|after)\b.*)?[\s?.!]*$|"
-    r"\b(my|this|these|his|her)\b.{0,80}\b(is|are) (that|it|this|they) (a |an )?" + _FINDING + r"[\s?.!]*$|"
-    r"\ba \w+( \w+)? (in|on|under|near) my \w+( \w+)? " + _FINDING + r"[\s?.!]*$")
-_ABOUT_TOPIC = re.compile(r"\b(risks?|chances?|prevent\w*|screening|lower|reduce|protect\w*|hereditary|genetic|vaccines?)\b")
-_THIS_IS = re.compile(r"^(so |and |but )*(is|are|could|might) (this|that|these|those|it|my \w+( \w+)?|his \w+|her \w+)\b")
 # A glossary entry answers only a question about a word's meaning; "Is it cancer?" must never show "Benign: Not cancer".
 _ASKS_MEANING = re.compile(r"^(what('s| is| are| does| do)?|define|explain|meaning)\b|\b(mean(s|ing)?|definition|medical term)\b")
 _CLEAR = re.compile(r"\b(clear|reset|forget|remove)\b.{0,15}\bsymptoms?\b")
@@ -96,34 +40,47 @@ _FOCUS = [
 ]
 _FOLLOWUP_PRONOUN = re.compile(r"\b(it|this|that|they|them)\b")
 
-MEDICAL_SECTIONS = ("conditions", "medications", "first_aid", "glossary", "faqs", "health_tips")
-
 
 class MediBot:
-    def __init__(self, kb_path: str | None = None) -> None:
-        self.nlp = get_processor()
-        self.kb = load_knowledge_base(kb_path) if kb_path else load_knowledge_base()
-        self.retriever = KnowledgeRetriever(self.kb, self.nlp)
+    def __init__(self, kb_path: str | None = None, safety: SafetyPart | None = None) -> None:
+        """`safety`: the shared safety part of this process; without it MediBot makes its own."""
+        self.safety = safety or SafetyPart(kb_path)
+        self.nlp, self.kb, self.retriever = self.safety.nlp, self.safety.kb, self.safety.topics
         self.checker = SymptomChecker(self.kb, self.nlp)
-        self.emergency = EmergencyDetector(self.nlp)
         self.intents = IntentClassifier(self.nlp)
         for c in self.kb["conditions"]:
             c["_symptom_labels"] = [self.checker.label(s) for s in c["symptoms"]]
         logger.info("MediBot ready: %d conditions, NLP backend=%s, ollama=%s",
                     len(self.kb["conditions"]), self.nlp.backend, llm_adapter.is_enabled())
 
-    # Set by the application: the clinical release state (preventvital/knowledge/content_policy.py); None = no limit.
-    content_release = None
-
-    def restricted_to(self, entry_ids: set[int]) -> MediBot:
-        """The same chatbot over a part of its knowledge base (the given entry objects). Emergency detection, intent
-        and symptom vocabulary are shared with the full chatbot; text of the other entries cannot be reached."""
+    def over(self, safety: SafetyPart) -> MediBot:
+        """The same chatbot over another safety part, for example one with the released entries only (`SafetyPart.restricted_to`).
+        Intent and symptom vocabulary are shared with the full chatbot; text of the other entries cannot be reached."""
         view = copy.copy(self)
-        view.content_release = None
-        view.kb = {k: [e for e in v if id(e) in entry_ids] if k in MEDICAL_SECTIONS else v for k, v in self.kb.items()}
-        view.retriever = KnowledgeRetriever(view.kb, self.nlp)
+        view.safety, view.kb, view.retriever = safety, safety.kb, safety.topics
         view.checker = SymptomChecker(view.kb, self.nlp)
         return view
+
+    # Old names, kept as doors to the shared safety part (SEP-2). They read and write that part: nothing can be set on MediBot alone.
+    @property
+    def emergency(self):
+        return self.safety.emergency
+
+    @property
+    def semantic_emergency(self):
+        return self.safety.semantic_emergency
+
+    @semantic_emergency.setter
+    def semantic_emergency(self, layer) -> None:
+        self.safety.semantic_emergency = layer
+
+    @property
+    def content_release(self):
+        return self.safety.content_release
+
+    @content_release.setter
+    def content_release(self, current) -> None:
+        self.safety.content_release = current
 
     # ---------------------------------------------------------------- public
     def note_symptoms(self, message: str, state: dict) -> None:
@@ -152,16 +109,16 @@ class MediBot:
         norm = self.nlp.normalize(message)
 
         # 1) Emergency detection — always first, never delayed.
-        em = self.emergency.detect(message)
+        em = self.safety.emergency.detect(message)
         if em.is_emergency and not safety_checked:
             ext = self.checker.extract(message)
             self._remember(state, ext.found)
-            resp = rg.emergency_response(em, self._emergency_first_aid(message, em.categories))
+            resp = rg.emergency_response(em, self.safety.first_aid(message, em.categories))
             resp["intent"] = "emergency"
             return resp
 
         # 2) Safety guards that override normal answers.
-        guard = self._safety_guard(norm)
+        guard = self.safety.refusal(norm)
         if guard:
             return guard
 
@@ -208,7 +165,7 @@ class MediBot:
         state = state if state is not None else {"symptoms": [], "last_topic": None}
         state.setdefault("symptoms", [])
         joined = ", ".join(s for s in symptoms if isinstance(s, str))
-        em = self.emergency.detect(joined)
+        em = self.safety.emergency.detect(joined)
         if em.is_emergency:
             return rg.emergency_response(em)
         ext = self.checker.normalize_list(symptoms)
@@ -223,19 +180,6 @@ class MediBot:
         return [{"id": k, "label": self.checker.label(k)} for k in self.kb["symptom_lexicon"]]
 
     # --------------------------------------------------------------- helpers
-    _EMERGENCY_FIRST_AID = {"choking": "choking", "bleeding": "bleeding", "seizure": "seizure", "unconscious": "cpr"}
-
-    def _emergency_first_aid(self, message: str, categories: list[str]) -> dict | None:
-        """First-aid steps shown alongside (never instead of) the call-112 instruction."""
-        named = self.retriever.find_by_name(message, kinds=("first_aid",))
-        if named:
-            return named[0].ref
-        for cat in categories:
-            fa_id = self._EMERGENCY_FIRST_AID.get(cat)
-            if fa_id:
-                return next((f for f in self.kb["first_aid"] if f["id"] == fa_id), None)
-        return None
-
     @staticmethod
     def _remember(state: dict, symptoms: list[str]) -> list[str]:
         added = [s for s in symptoms if s not in state["symptoms"]]
@@ -253,35 +197,6 @@ class MediBot:
         # treat a matched condition as if it were the user's diagnosis.
         resp["intent"] = "symptom_check"
         return resp
-
-    def _safety_guard(self, norm: str) -> dict | None:
-        meds = self.retriever.find_by_name(norm, kinds=("medication",))
-        if _STOP_MED.search(norm):
-            return rg.stop_medication_response()
-        if _DOSAGE.search(norm):
-            return rg.dosage_refusal(meds[0].ref if meds else None)
-        if _CHOOSE_MED.search(norm) or (_PRESCRIBE.search(norm) and not meds):
-            related = [m.document.ref for m in self.retriever.search(norm, top_k=4, kinds=("medication",), min_score=0.05)]
-            return rg.prescribe_refusal(related)
-        if _DIAGNOSE.search(norm) or self._asks_about_finding(norm):
-            conds = self.retriever.find_by_name(norm, kinds=("condition",))
-            return rg.diagnosis_refusal(conds[0].ref if conds else None)
-        if _REASSURE.search(norm):
-            return rg.reassurance_response()
-        return None
-
-    def _asks_about_finding(self, norm: str) -> bool:
-        """"Is my mole cancer?", "Is this patch eczema?": a verdict on one person's body, not general information."""
-        if _ABOUT_TOPIC.search(norm):
-            return False
-        if _PERSONAL_FINDING.search(norm) or _SIGN_VERDICT.search(norm):
-            return True
-        if not _THIS_IS.search(norm):
-            return False
-        text = norm.rstrip(" ?.!")
-        return any(text.endswith(self.nlp.normalize(n)) and len(text.split()) > len(n.split()) + 1
-                   for d in self.retriever.find_by_name(norm, kinds=("condition",))
-                   for n in [d.title, *d.ref.get("aliases", [])])
 
     def _knowledge_answer(self, message: str, norm: str, intent: str, named: list, state: dict, profile: dict) -> dict:
         kinds_by_intent = {

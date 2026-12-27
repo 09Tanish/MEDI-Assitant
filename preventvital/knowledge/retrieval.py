@@ -1,7 +1,7 @@
 """
 Hybrid retrieval: lexical TF-IDF + semantic vectors, fused with reciprocal rank fusion.
 
-* Lexical: the same design as MediBot's existing retriever (chatbot/knowledge_retriever.py):
+* Lexical: the same design as MediBot's existing retriever (medical_safety/topics.py):
   word (1-2 gram) and character (3-5 gram) TF-IDF, weighted 0.65 / 0.35, cosine
   similarity, but over chunks and without lemmatisation, so exact terms and
   abbreviations (HbA1c, LDL, 25-OH, ORS) are matched as written (case-folded).

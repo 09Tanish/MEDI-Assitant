@@ -96,7 +96,7 @@ EMERGENCY_REDUCED = ("Emergency recognition is reduced on this server: the emerg
 
 def emergency_layer_works(app: Flask) -> bool:
     """Loads the model on the first call. The pages show EMERGENCY_REDUCED when this is false (PO-02)."""
-    layer = getattr(app.extensions.get("medibot"), "semantic_emergency", None)
+    layer = app.extensions["medical_safety"].semantic_emergency
     return layer is not None and layer.ready()
 
 

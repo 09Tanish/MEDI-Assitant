@@ -76,14 +76,10 @@ def _texts(obj) -> list[str]:
 
 
 def _emergency(data) -> dict | None:
-    """Run MediBot's emergency-first check on free text the user typed. Never on numbers."""
-    bot = current_app.extensions.get("medibot")
+    """Run the shared emergency-first check on free text the user typed. Never on numbers."""
     texts = [t for t in _texts(data) if len(t) > 3 and " " in t.strip()]
-    if bot is None or not texts:
-        return None
-    from ..knowledge.safety import precheck
     for t in texts:
-        d = precheck(bot, t[:500])
+        d = current_app.extensions["medical_safety"].decide(t[:500])
         if d.status == "emergency":
             return d.response
     return None

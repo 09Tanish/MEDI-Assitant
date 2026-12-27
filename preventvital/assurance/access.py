@@ -132,13 +132,12 @@ def _texts() -> list[str]:
 
 def _emergency(app: Flask) -> dict | None:
     """The emergency answer for something that was typed into a closed function, else None."""
-    bot, precheck = app.extensions["medibot"], app.extensions["preventvital"].precheck
     if request.endpoint == "symptom_check":
         symptoms = [x for x in _texts() if len(x) <= 100][:30]
-        resp = bot.check_symptoms(symptoms, {"symptoms": [], "last_topic": None}, {}) if symptoms else {}
+        resp = app.extensions["medibot"].check_symptoms(symptoms, {"symptoms": [], "last_topic": None}, {}) if symptoms else {}
         return resp if resp.get("type") == "emergency" else None
     for text in _texts():
-        d = precheck(bot, text)
+        d = app.extensions["medical_safety"].decide(text)
         if d.status == "emergency":
             return d.response
     return None

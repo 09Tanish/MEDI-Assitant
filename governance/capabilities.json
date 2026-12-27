@@ -60,7 +60,7 @@
     "monitoring_readiness"
    ],
    "implemented_in": [
-    "chatbot/emergency_detector.py",
+    "medical_safety/emergency_rules.py",
     "preventvital/knowledge/safety.py",
     "preventvital/knowledge/emergency.py",
     "preventvital/knowledge/multilingual.py"

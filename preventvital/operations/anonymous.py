@@ -42,9 +42,8 @@ def _is_emergency(app: Flask) -> bool:
     message = (request.get_json(silent=True) or {}).get("message")
     if not isinstance(message, str) or len(message) > 2000:
         return False
-    from ..knowledge import safety
-    bot = app.extensions["medibot"]
-    return bool(bot.emergency.detect(message).is_emergency or safety.precheck(bot, message).status == "emergency")
+    safety = app.extensions["medical_safety"]
+    return bool(safety.emergency.detect(message).is_emergency or safety.decide(message).status == "emergency")
 
 
 def init_anonymous_protection(app: Flask, cfg: dict) -> None:

@@ -176,7 +176,7 @@ jobs:
           name: sbom
           path: sbom-*.cdx.json
       - name: Static analysis (bandit, high severity fails)
-        run: bandit -q -r preventvital chatbot app.py tools/backup.py -lll
+        run: bandit -q -r preventvital chatbot medical_safety app.py tools/backup.py -lll
 
   container:
     # Phase 13: build the release-candidate image and check it in production mode against PostgreSQL 16:
