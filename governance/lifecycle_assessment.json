@@ -1,0 +1,502 @@
+{
+ "_about": "R06: state of the 28 milestones of the Master Roadmap V3.1. Written by the developer from the registers. No entry is an approval, and no milestone may be called complete here.",
+ "date": "2026-12-27",
+ "assessed_commit": "e34e75fd91117b18b50fd428d9daaa0bb09996f8",
+ "states": {
+  "built": "The software was built and is tested by the developer. The register holds no open problem that the developer could solve alone, and no target of the phase is recorded as missed",
+  "built_with_gaps": "Built and tested, but a target was missed, a part is blocked, or a problem is open",
+  "prepared": "Papers only. The work itself has not begun and needs other people"
+ },
+ "complete_needs": [
+  "Built without gaps",
+  "Reviewed by a person who did not write it, and merged",
+  "Everything named under needs_others is done and recorded"
+ ],
+ "complete": [],
+ "open_problems": {
+  "AUD-00-008": [
+   "19"
+  ],
+  "AUD-00-009": [
+   "19"
+  ],
+  "AUD-01-003": [
+   "13",
+   "25"
+  ],
+  "AUD-01-007": [
+   "5",
+   "6",
+   "7"
+  ],
+  "AUD-01-010": [
+   "25"
+  ],
+  "AUD-02-001": [
+   "10",
+   "19"
+  ],
+  "AUD-02-002": [
+   "18"
+  ],
+  "AUD-02-005": [
+   "19"
+  ],
+  "AUD-02-006": [
+   "19"
+  ],
+  "AUD-02-008": [
+   "19"
+  ],
+  "AUD-03-003": [
+   "21"
+  ],
+  "AUD-03-004": [
+   "21"
+  ],
+  "AUD-03-005": [
+   "21"
+  ],
+  "AUD-04-005": [
+   "4",
+   "5",
+   "6",
+   "7",
+   "23"
+  ],
+  "AUD-05-001": [
+   "12"
+  ],
+  "AUD-05-002": [
+   "12"
+  ],
+  "AUD-05-004": [
+   "22"
+  ],
+  "AUD-06-007": [
+   "24"
+  ],
+  "AUD-06-008": [
+   "1",
+   "24"
+  ],
+  "AUD-06-010": [
+   "24"
+  ],
+  "AUD-07-002": [
+   "17"
+  ],
+  "AUD-07-004": [
+   "17"
+  ],
+  "AUD-07-005": [
+   "25"
+  ],
+  "AUD-07-006": [
+   "20"
+  ],
+  "AUD-07-008": [
+   "2"
+  ],
+  "AUD-08-001": [
+   "9B",
+   "14"
+  ],
+  "AUD-08-003": [
+   "16"
+  ],
+  "AUD-08-005": [
+   "19"
+  ]
+ },
+ "milestones": [
+  {
+   "id": "0",
+   "name": "Audit of the original project",
+   "state": "built",
+   "record": "docs/architecture/PHASE0_AUDIT.md",
+   "tests": [
+    "tests/test_chatbot.py"
+   ],
+   "gaps": [],
+   "needs_others": "Nothing of its own",
+   "owner_acceptance": null
+  },
+  {
+   "id": "1",
+   "name": "Foundation: accounts, consent, encryption, roles",
+   "state": "built",
+   "record": "docs/architecture/PHASE1_FOUNDATION.md",
+   "tests": [
+    "tests/foundation",
+    "tests/security"
+   ],
+   "gaps": [],
+   "needs_others": "Penetration test, legal opinion on privacy",
+   "owner_acceptance": null
+  },
+  {
+   "id": "2",
+   "name": "Laboratory reports: upload, reading, confirmation",
+   "state": "built",
+   "record": "docs/architecture/PHASE2_LAB_INTELLIGENCE.md",
+   "tests": [
+    "tests/labs"
+   ],
+   "gaps": [],
+   "needs_others": "Real reports (later work: phase 21); decision on the licence of the PDF software",
+   "owner_acceptance": null
+  },
+  {
+   "id": "3",
+   "name": "Medical search with sources",
+   "state": "built",
+   "record": "docs/architecture/PHASE3_MEDICAL_RAG.md",
+   "tests": [
+    "tests/knowledge"
+   ],
+   "gaps": [],
+   "needs_others": "Approval by qualified clinicians of the sources",
+   "owner_acceptance": null
+  },
+  {
+   "id": "4",
+   "name": "Laboratory interpretation",
+   "state": "built",
+   "record": "docs/architecture/PHASE4_LAB_INTERPRETATION.md",
+   "tests": [
+    "tests/interpretation"
+   ],
+   "gaps": [],
+   "needs_others": "Approved rules (there are none); opinion on the medical device",
+   "owner_acceptance": null
+  },
+  {
+   "id": "5",
+   "name": "Vital Score",
+   "state": "built_with_gaps",
+   "record": "docs/architecture/PHASE5_VITAL_SCORE.md",
+   "tests": [
+    "tests/score"
+   ],
+   "gaps": [
+    "Uses laboratory values only (AUD-01-007)"
+   ],
+   "needs_others": "An approved method (there is none)",
+   "owner_acceptance": null
+  },
+  {
+   "id": "6",
+   "name": "Health risk engine",
+   "state": "built_with_gaps",
+   "record": "docs/architecture/PHASE6_HEALTH_RISK_ENGINE.md",
+   "tests": [
+    "tests/risk"
+   ],
+   "gaps": [
+    "Uses laboratory values only (AUD-01-007)"
+   ],
+   "needs_others": "Approved rules (there are none)",
+   "owner_acceptance": null
+  },
+  {
+   "id": "7",
+   "name": "Preventive programs",
+   "state": "built_with_gaps",
+   "record": "docs/architecture/PHASE7_PREVENTIVE_PROGRAMS.md",
+   "tests": [
+    "tests/programs"
+   ],
+   "gaps": [
+    "Uses laboratory values only (AUD-01-007)"
+   ],
+   "needs_others": "Approved programs (there are none)",
+   "owner_acceptance": null
+  },
+  {
+   "id": "8",
+   "name": "Knowledge on long-term and heart diseases",
+   "state": "built",
+   "record": "docs/architecture/PHASE8_NCD_CARDIAC_KNOWLEDGE.md",
+   "tests": [
+    "tests/knowledge"
+   ],
+   "gaps": [],
+   "needs_others": "Approval by qualified clinicians of the documents (coverage: phase 18)",
+   "owner_acceptance": null
+  },
+  {
+   "id": "8B",
+   "name": "Knowledge expansion",
+   "state": "built",
+   "record": "docs/architecture/PHASE8B_KNOWLEDGE_EXPANSION.md",
+   "tests": [
+    "tests/knowledge"
+   ],
+   "gaps": [],
+   "needs_others": "Approval by qualified clinicians of the documents",
+   "owner_acceptance": null
+  },
+  {
+   "id": "9",
+   "name": "Personal health profile",
+   "state": "built",
+   "record": "docs/architecture/PHASE9_HEALTH_INTELLIGENCE.md",
+   "tests": [
+    "tests/health"
+   ],
+   "gaps": [],
+   "needs_others": "Privacy and security review",
+   "owner_acceptance": null
+  },
+  {
+   "id": "9B",
+   "name": "Assurance: registers, release gates, review portal",
+   "state": "built",
+   "record": "docs/architecture/PHASE9B_CLINICAL_VALIDATION.md",
+   "tests": [
+    "tests/assurance"
+   ],
+   "gaps": [],
+   "needs_others": "The people who use it: safety officer, reviewers. The validation itself is phase 14",
+   "owner_acceptance": null
+  },
+  {
+   "id": "10",
+   "name": "Personal VITA and design",
+   "state": "built_with_gaps",
+   "record": "docs/architecture/PHASE10_PERSONALIZED_VITA.md",
+   "tests": [
+    "tests/vita"
+   ],
+   "gaps": [
+    "38 of 100 basic questions answered directly, target 90"
+   ],
+   "needs_others": "Graders from outside",
+   "owner_acceptance": null
+  },
+  {
+   "id": "11",
+   "name": "VITA tools and language model",
+   "state": "built",
+   "record": "docs/architecture/PHASE11_VITA_TOOLS.md",
+   "tests": [
+    "tests/vita"
+   ],
+   "gaps": [],
+   "needs_others": "Approval of a model (none; research only)",
+   "owner_acceptance": null
+  },
+  {
+   "id": "12",
+   "name": "Interface for patients",
+   "state": "built_with_gaps",
+   "record": "docs/architecture/PHASE12_UI_UX_REDESIGN.md",
+   "tests": [
+    "tests/experience",
+    "tools/browser/patient_journey.js"
+   ],
+   "gaps": [
+    "Usability study planned, not run",
+    "Answers in plain words not confirmed: school grade 7.6 or 12.4, depending on how lists are counted, target 8"
+   ],
+   "needs_others": "Patients in a study, language editor",
+   "owner_acceptance": null
+  },
+  {
+   "id": "13",
+   "name": "Integration and first release candidate",
+   "state": "built_with_gaps",
+   "record": "docs/architecture/PHASE13_INTEGRATION_DEPLOYMENT.md",
+   "tests": [
+    "tests/integration"
+   ],
+   "gaps": [
+    "Of its 12 conditions one is not met (review and merge) and two are partly met (live installation, rollback on it)"
+   ],
+   "needs_others": "Reviewers of the code, a host",
+   "owner_acceptance": null
+  },
+  {
+   "id": "14",
+   "name": "Independent clinical validation",
+   "state": "prepared",
+   "record": "docs/quality/PHASE14_CLINICAL_VALIDATION_READINESS.md",
+   "tests": [
+    "tests/assurance/test_review_kit.py"
+   ],
+   "gaps": [
+    "No study was run"
+   ],
+   "needs_others": "Safety officer, reviewers, ethics committee, statistician",
+   "owner_acceptance": "governance/phase15_preparation_authorization_2026-12-25.json"
+  },
+  {
+   "id": "15",
+   "name": "Governed pilot",
+   "state": "prepared",
+   "record": "docs/quality/PHASE15_CLINICAL_PILOT_READINESS.md",
+   "tests": [
+    "tests/assurance/test_phase15_plan.py",
+    "tests/pilot"
+   ],
+   "gaps": [
+    "No pilot; 0 of 12 prerequisites met"
+   ],
+   "needs_others": "Phase 14, institution, investigator, insurance",
+   "owner_acceptance": "governance/governance_correction_authorization_2026-12-25.json"
+  },
+  {
+   "id": "16",
+   "name": "Regulatory assessment",
+   "state": "prepared",
+   "record": "docs/quality/PHASE16_REGULATORY_READINESS.md",
+   "tests": [
+    "tests/assurance/test_phase16_plan.py"
+   ],
+   "gaps": [
+    "No opinion of a professional; 15 of 15 blockers open"
+   ],
+   "needs_others": "Regulatory professional, lawyers",
+   "owner_acceptance": "governance/phase17_preparation_authorization_2026-12-26.json"
+  },
+  {
+   "id": "17",
+   "name": "Controlled clinical deployment",
+   "state": "prepared",
+   "record": "docs/quality/PHASE17_DEPLOYMENT_READINESS.md",
+   "tests": [
+    "tests/assurance/test_phase17_plan.py",
+    "tests/integration/test_recovery_lock.py"
+   ],
+   "gaps": [
+    "Not deployed; 0 of 34 requirements count as ready for patients"
+   ],
+   "needs_others": "Phases 14 to 16, host, people on duty",
+   "owner_acceptance": "governance/lifecycle_assessment_authorization_2026-12-27.json"
+  },
+  {
+   "id": "18",
+   "name": "Medical library and pictures",
+   "state": "built_with_gaps",
+   "record": "docs/architecture/PHASE18C_KNOWLEDGE_COMPLETION.md",
+   "tests": [
+    "tests/knowledge",
+    "tests/test_illustrations.py"
+   ],
+   "gaps": [
+    "Coverage 43.0% and 45.2% (weighted), targets 60% and 80%",
+    "Six conflicts between guidelines not settled"
+   ],
+   "needs_others": "Approval by qualified clinicians, native speakers, permissions of publishers",
+   "owner_acceptance": "governance/remediation_acceptance_2026-12-22.json"
+  },
+  {
+   "id": "19",
+   "name": "Reliability of the medical AI",
+   "state": "built_with_gaps",
+   "record": "docs/architecture/PHASE19_AI_RELIABILITY.md",
+   "tests": [
+    "tests/knowledge",
+    "tests/test_emergency_package1.py"
+   ],
+   "gaps": [
+    "Right source among the first four 93.0%, target 96.5%",
+    "Crisis statements recognised 85 of 91, target all (RB-1)",
+    "Medicine questions refused 45 of 50, target all"
+   ],
+   "needs_others": "Independent questions and judges, specialists for crises",
+   "owner_acceptance": "governance/phase19_acceptance_2026-12-23.json"
+  },
+  {
+   "id": "20",
+   "name": "Quality of health data",
+   "state": "built_with_gaps",
+   "record": "docs/architecture/PHASE20B_DATA_QUALITY_COMPLETION.md",
+   "tests": [
+    "tests/dataquality"
+   ],
+   "gaps": [
+    "SNOMED CT blocked by its licence",
+    "Indian exchange profile: 28 errors"
+   ],
+   "needs_others": "Licence decision, terminology expert, biochemist",
+   "owner_acceptance": "governance/remediation_acceptance_2026-12-22.json"
+  },
+  {
+   "id": "21",
+   "name": "Advanced reading of reports",
+   "state": "built_with_gaps",
+   "record": "docs/architecture/PHASE21B_OCR_COMPLETION.md",
+   "tests": [
+    "tests/labs"
+   ],
+   "gaps": [
+    "Complete rows 79.9%, target 98%; whole reports 51.4%, target 90%",
+    "Photos refused in production"
+   ],
+   "needs_others": "Real reports and photos with permission, laboratory physician",
+   "owner_acceptance": "governance/remediation_acceptance_2026-12-22.json"
+  },
+  {
+   "id": "22",
+   "name": "Patient experience",
+   "state": "built_with_gaps",
+   "record": "docs/architecture/PHASE22_PATIENT_EXPERIENCE.md",
+   "tests": [
+    "tests/experience"
+   ],
+   "gaps": [
+    "Sharing with a clinician blocked",
+    "No test by a person with a screen reader"
+   ],
+   "needs_others": "Verified clinicians, testers, translators",
+   "owner_acceptance": "governance/phase22_24_25_acceptance_2026-12-23.json"
+  },
+  {
+   "id": "23",
+   "name": "Heart methods and research",
+   "state": "built_with_gaps",
+   "record": "docs/architecture/PHASE23_CLINICAL_RESEARCH_METHODOLOGY.md",
+   "tests": [
+    "tests/cardio"
+   ],
+   "gaps": [
+    "Seven models blocked: parameters or licence not available"
+   ],
+   "needs_others": "Cardiologist, statistician, Indian cohort",
+   "owner_acceptance": "governance/overnight_engineering_authorization_2026-12-22.json"
+  },
+  {
+   "id": "24",
+   "name": "Safety and security",
+   "state": "built_with_gaps",
+   "record": "docs/architecture/PHASE24_SAFETY_SECURITY.md",
+   "tests": [
+    "tests/security"
+   ],
+   "gaps": [
+    "One advisory without a fix (Pillow)",
+    "No penetration test"
+   ],
+   "needs_others": "Security tester, privacy lawyer",
+   "owner_acceptance": "governance/phase22_24_25_acceptance_2026-12-23.json"
+  },
+  {
+   "id": "25",
+   "name": "Final integration",
+   "state": "built_with_gaps",
+   "record": "docs/architecture/PHASE25_FINAL_INTEGRATION.md",
+   "tests": [
+    "tests/integration",
+    "tests/demo"
+   ],
+   "gaps": [
+    "Release label older than the content",
+    "Reviewed and merged: nothing"
+   ],
+   "needs_others": "Reviewers of the code, owner",
+   "owner_acceptance": "governance/phase22_24_25_acceptance_2026-12-23.json"
+  }
+ ]
+}

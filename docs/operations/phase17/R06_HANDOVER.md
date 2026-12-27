@@ -2,7 +2,7 @@
 
 > **Prepared by the developer. Nothing was deployed, bought or connected. No approval, no certification, no permission to deploy.**
 
-**R06 is not authorized and was not begun.** This page says what it would find.
+**When this page was written, R06 was not authorized.** The owner authorized it on 2026-12-27: [assessment](../../quality/FINAL_LIFECYCLE_ASSESSMENT.md).
 
 ## 1. Material
 

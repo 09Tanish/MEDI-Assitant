@@ -3109,6 +3109,20 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": ""
+  },
+  {
+   "id": "REQ-211",
+   "source_section": "R06 lifecycle assessment",
+   "requirement": "The state of the 28 milestones is made from the registers, calls none complete without review by others, and hides no open audit problem.",
+   "implementation": [
+    "governance/lifecycle_assessment.json",
+    "tools/build_lifecycle_docs.py"
+   ],
+   "verification": [
+    "tests/assurance/test_lifecycle_assessment.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": ""
   }
  ]
 }
