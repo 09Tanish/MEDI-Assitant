@@ -468,7 +468,7 @@ def test_anonymous_chatbot_still_works(app):
     client = app.test_client()
     resp = client.post("/api/chat", json={"message": "what is asthma"})
     assert resp.status_code == 200 and resp.get_json()["response"]["intent"] == "condition_info"
-    assert b"/labs" in client.get("/").data
+    assert b"/labs" not in client.get("/").data      # two applications: neither page links the other (SEP-1)
 
 
 def test_catalogue_endpoint(lab_api):
