@@ -9,7 +9,7 @@ Written by `python tools/build_lifecycle_docs.py`; edit `governance/lifecycle_as
 | Papers only | 4 | Papers only. The work itself has not begun and needs other people |
 | **Complete** | **0** | Built without gaps; Reviewed by a person who did not write it, and merged; Everything named under needs_others is done and recorded |
 
-"Weaknesses" and "audit problems" are the open ones that the registers give to the milestone. One can stand at several milestones.
+"Weaknesses" and "audit problems" are the open ones that the registers give to the milestone. One can stand at several milestones. Emergency figures: [register](../../evaluation/EMERGENCY_FIGURES.md).
 
 | Milestone | State | Gaps | Needs others | Weaknesses | Audit problems | Owner's conditional acceptance | Record | Tests |
 |---|---|---|---|---|---|---|---|---|

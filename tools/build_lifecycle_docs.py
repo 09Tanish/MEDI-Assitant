@@ -89,7 +89,8 @@ def page(data: dict) -> str:
            "No approval.**\n\n| State | Milestones | Meaning |\n|---|---:|---|\n",
            *(f"| {STATE[s]} | {n[s]} | {text} |\n" for s, text in data["states"].items()),
            "| **Complete** | **0** | " + "; ".join(data["complete_needs"]) + " |\n\n",
-           "\"Weaknesses\" and \"audit problems\" are the open ones that the registers give to the milestone. One can stand at several milestones.\n\n",
+           "\"Weaknesses\" and \"audit problems\" are the open ones that the registers give to the milestone. One can stand at several milestones. "
+           "Emergency figures: [register](../../evaluation/EMERGENCY_FIGURES.md).\n\n",
            "| Milestone | State | Gaps | Needs others | Weaknesses | Audit problems | Owner's conditional acceptance | Record | Tests |\n",
            "|---|---|---|---|---|---|---|---|---|\n"]
     for r in rows:

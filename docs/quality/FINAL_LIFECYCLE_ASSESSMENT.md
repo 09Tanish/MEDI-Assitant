@@ -46,7 +46,7 @@ The main figures were counted again from the registers and compared with the fin
 | Regulatory blockers open | 15 of 15 | agree |
 | Pilot prerequisites met | 0 of 12 | agree |
 | Functions locked in production | 12 of 12 | agree |
-| Crisis statements recognised | 85 of 91 | agree |
+| Crisis statements recognised ([figures](../evaluation/EMERGENCY_FIGURES.md)) | 85 of 91 | agree |
 | Medical documents | 1,085 of the library **and** 78 entries of MediBot = 1,163 | **counted twice**, below |
 | Pull requests | 42 before this one | older pages give the number of their date |
 
