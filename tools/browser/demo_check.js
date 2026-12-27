@@ -20,6 +20,8 @@ async function axeRun(p) {
     .map((v) => `${v.id} ${v.nodes.length}: ${v.nodes[0].target}`)).catch((e) => ["axe did not run: " + e.message.slice(0, 120)]);
 }
 
+const alone = (p) => p.evaluate(() => !/medibot/i.test(document.title + document.body.innerText) && !document.querySelector('a[href="/"]'));
+
 async function visit(b, who, pages, view) {
   const c = await b.newContext({ ...VIEWS[view], storageState: await signedIn(b, who) }), p = await c.newPage(), errors = [];
   p.on("pageerror", (e) => errors.push(e.message)); p.on("console", (m) => m.type() === "error" && errors.push(m.text()));
@@ -38,6 +40,7 @@ async function visit(b, who, pages, view) {
       await p.waitForURL((u) => u.pathname === path, { timeout: 15000 }); await p.locator("main h1").first().waitFor({ timeout: 15000 });
       await p.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(500);
       check(`${tag}: opens from the menu`, true);
+      if (who === "patient") check(`${tag}: no word of or link to another application`, await alone(p));      // staff review the texts of both
     } catch (e) { check(`${tag}: opens from the menu`, false, e.message.split("\n")[0]); await p.goto(base + path); await p.waitForTimeout(1500); }
     const s = await p.evaluate(() => { const call = [...document.querySelectorAll('a[href="tel:112"]')].some((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight; });
       return { call, demo: (document.querySelector("[data-testid=demo-notice]")?.getBoundingClientRect().top ?? -1) >= 0, wide: document.documentElement.scrollWidth - innerWidth, text: document.querySelector("main")?.innerText || "" }; });
@@ -102,8 +105,6 @@ async function steps(b, view) {
     check(`${tag}: a new report is read, checked and saved`, await p.getByText(/Ask VITA|Understand|Your results/i).first().waitFor({ timeout: 15000 }).then(() => true, () => false)); await p.waitForTimeout(1200);
     await p.evaluate(() => { const s = document.querySelector("[aria-labelledby=u2m]"); if (s) scrollTo(0, s.getBoundingClientRect().top + scrollY - 80); }); await p.waitForTimeout(500); await shot("report-saved");
   }
-  await p.goto(base + "/"); await p.fill("#messageInput", "I have crushing chest pain"); await p.keyboard.press("Enter"); await p.locator(".msg.emergency").last().waitFor(); await p.waitForTimeout(900);
-  check(`${tag}: MediBot shows Call 112 on the screen`, await p.locator('.msg.emergency a[href="tel:112"]').last().evaluate(inView)); await shot("medibot-emergency");
   }
 }
 async function review(b) {              // looks only: no decision is made, and none would count without a verified reviewer

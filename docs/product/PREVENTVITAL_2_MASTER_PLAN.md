@@ -1,8 +1,8 @@
 # PreventVital 2.0 master plan (R07)
 
 **Date:** 2026-12-27. **Baseline:** [#43](https://github.com/09Tanish/MEDI-Assitant/pull/43), `93b8cab`. **Authorization:** [record](../../governance/preventvital2_plan_authorization_2026-12-27.json): research and planning only.
-**State:** approved by the owner on 2026-12-27, AI-04 started, then **changed and paused the same day** by the [owner's requirement](../../governance/application_separation_authorization_2026-12-27.json) that
-the two applications in this repository are kept apart. This version contains that change and waits for approval.
+**State:** approved by the owner on 2026-12-27; AI-04 started, then **plan changed and AI-04 paused the same day** by the [owner's requirement](../../governance/application_separation_authorization_2026-12-27.json) that
+the two applications in this repository are kept apart. This version contains that change. The owner approved the step-by-step separation the same day.
 
 > **A plan, not a product. Nothing in it is built, installed or approved.** Written by the AI system that built the software. No designer, clinician, patient, lawyer or accessibility tester has taken part. Implementation begins only after
 > the owner approves this plan, package by package. PreventVital stays a restricted research prototype.
@@ -36,7 +36,7 @@ the two applications in this repository are kept apart. This version contains th
 ### Scope
 
 **This plan is about PreventVital and VITA AI only.** VITA is the only assistant inside PreventVital. MediBot is a separate application in the same repository, with its own look, entry, tests, roadmap and releases. It appears nowhere in PreventVital's menu, pages, chat,
-landing page, demonstration or pictures, and none of the packages below changes it. How the two are separated, step by step, is in [PREVENTVITAL_MEDIBOT_SEPARATION.md](../architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md) (steps SEP-1 to SEP-7, not started).
+landing page, demonstration or pictures, and none of the packages below changes it. How the two are separated, step by step, is in [PREVENTVITAL_MEDIBOT_SEPARATION.md](../architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md) (SEP-1 built; SEP-2 to SEP-7 not started).
 
 | Withdrawn from the first version | Now |
 |---|---|
@@ -93,7 +93,7 @@ No page was wider than the phone, and the last full browser check (362 checks, #
 | U-01 | **Green for "within the printed range"**, as ring on Home and as band in every chart | The 2.0 rule says no green for "healthy"; green can calm somebody wrongly | UX-01, 03 |
 | U-02 | Purple and blue as the two chart lines are too close for people with red-green colour blindness (difference 5.7; 8 is wanted). Only the shape separates them today | Blood pressure can be misread | UX-01 |
 | U-03 | My Trends opens with the first test of the alphabet: one dot, two values left out | The first look seems broken | UX-04 |
-| U-04 | PreventVital has no start page and no "not found" page of its own: `/` and unknown addresses belong to another application | People land in a different product | SEP-1, UX-01 |
+| U-04 | PreventVital has no start page and no "not found" page of its own: `/` and unknown addresses belong to another application. *"Not found" corrected by SEP-1* | People land in a different product | SEP-3, UX-01 |
 | U-05 | On a 1366 × 768 screen My Body, Medical Knowledge and Settings lie below the edge of the menu. A clinician sees the patient pages first | Hidden pages; wrong start for staff | UX-01, 10 |
 | U-06 | **Clinical Review is one list of 353 entries** without filter, order or progress. Many are called only by their journal ("Cureus") | A reviewer cannot find the urgent text; tired approval is a candidate hazard (CAND-05) | UX-10 |
 | U-07 | Staff Workspace prints register fields ("V1 post fix not independent", checksums) | Unreadable for a clinician | UX-10 |
@@ -322,8 +322,8 @@ Compression and data with secrets do not mix well: only fixed files are compress
 
 | Wave | Package | Contains | Needs before |
 |---|---|---|---|
-| **P** people, in parallel | – | Clinical safety officer; opinion on whether this is a medical device; second engineer for the 45 open pull requests; protection of `main`; licence decision; outside crisis messages | Owner. **Decides whether waves 3 to 5 are worth it** |
-| **0** | **SEP-1** ([study](../architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md)) | Names, links and pages of the two applications apart | – |
+| **P** people, in parallel | – | Clinical safety officer; opinion on whether this is a medical device; second engineer for the 46 open pull requests; protection of `main`; licence decision; outside crisis messages | Owner. **Decides whether waves 3 to 5 are worth it** |
+| **0** | **SEP-1** ([study](../architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md)) | Names, links and pages of the two applications apart. **Built** | – |
 | **1** | **AI-04** engineering part, **paused, half built** | Help without recognition, lasting help, conversation test tool, blind grading; PreventVital's part only | Owner's decision on dividing it |
 | 1 | **UX-01** Design system foundation | Tokens without green, chart colours, sizes of cautions, catalogue, states, frame with menu, own start and "not found" page | SEP-1 |
 | 1 | **OPT-01** Performance and scalability | Compression, caching, summary, fewer requests | – |

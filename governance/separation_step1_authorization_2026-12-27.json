@@ -1,0 +1,42 @@
+{
+ "_about": "Repository owner's approval of the step-by-step separation and start of step SEP-1. A record of an owner decision, not a clinical, legal or regulatory approval and not authorization to merge or deploy.",
+ "date": "2026-12-27",
+ "decided_by": "repository owner",
+ "decision": "approval_and_start",
+ "owner_words": [
+  "Approve, start SEP-1"
+ ],
+ "question_answered": "Do you approve the step-by-step separation, and should I start with SEP-1 (removing the crossed names, links and pages between PreventVital and MediBot)?",
+ "accepted": {
+  "pr": 45,
+  "branch": "feature/preventvital-medibot-separation",
+  "head": "c5f8911c41abe53465acad6e483247a582e3d306",
+  "checks_passed": 32,
+  "checks_total": 32,
+  "note": "One Windows check failed first with ERR_NO_BUFFER_SPACE (known limitation 182) and passed when repeated once on the same commit"
+ },
+ "authorized": "Way A of docs/architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md as the direction, and step SEP-1",
+ "branch": "feature/separation-1-identity",
+ "release_blockers": {
+  "RB-1": "open",
+  "RB-2": "corrected in code, subject to independent verification and clinical approval",
+  "RB-3": "corrected in code, subject to independent verification and clinical approval"
+ },
+ "preserved": {
+  "weaknesses": 28,
+  "open_hazards": 83,
+  "candidate_hazards": 7,
+  "clinical_approvals": 0,
+  "frozen_prototype": "b7dc8fb54c57049c6935254d36535acd1ec99edf"
+ },
+ "not_authorized": [
+  "SEP-2 to SEP-7 or continuing AI-04 without a separate start",
+  "Moving folders",
+  "Migrating, deleting or copying patient information",
+  "Changing emergency rules",
+  "Merging or changing main",
+  "Public deployment",
+  "Publishing a release or pushing a tag"
+ ],
+ "next": "Stop after SEP-1"
+}

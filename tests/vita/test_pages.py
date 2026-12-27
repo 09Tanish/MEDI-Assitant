@@ -72,7 +72,7 @@ def test_earlier_addresses_lead_to_the_page(api, name):
 def test_no_page_has_a_second_implementation():
     from pathlib import Path
     root = Path(__file__).resolve().parents[2]
-    assert sorted(p.name for p in (root / "templates").glob("*.html")) == ["index.html", "spa.html"]
+    assert sorted(p.name for p in (root / "templates").glob("*.html")) == ["index.html", "not_found.html", "spa.html"]
     assert sorted(p.name for p in (root / "static" / "js").glob("*.js")) == ["chat.js"]     # the original MediBot page
 
 

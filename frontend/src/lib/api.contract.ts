@@ -13,7 +13,7 @@ import type { Comparison } from "@/components/health/ReportCompare"
 import type { DocIntel } from "@/components/labs/DocumentIntelligenceResearch"
 import type { ConsentStatus, Purpose } from "@/components/page"
 import type { Completeness, ConfirmedObservation, LabReport, ReportSummary, ResultCard, ReviewObservation, Trend, VitalTrend } from "@/lib/health"
-import type { ContextPanel, Conversation, Me, MediBotResponse, StoredMessage, VitaResponse, VitaStatus, VitaTool } from "@/lib/types"
+import type { ContextPanel, Conversation, Me, SafetyResponse, StoredMessage, VitaResponse, VitaStatus, VitaTool } from "@/lib/types"
 import type { Detail, Systems } from "@/pages/BodyPage"
 import type { CareItem } from "@/pages/CarePlanPage"
 import type { Catalogue, Goal, Vital } from "@/pages/HealthProfilePage"
@@ -137,7 +137,7 @@ export function check() {
   page<Readiness>(answer("GET /api/v1/vital-score/readiness"))
   page<{ result: unknown }>(answer("POST /api/v1/admin/knowledge/corpus/import"))
   page<{ note: string; source_id: string }>(answer("POST /api/v1/admin/knowledge/source-candidates"))
-  page<{ note: string; emergency?: MediBotResponse }>(answer("POST /api/v1/assurance/incidents"))
+  page<{ note: string; emergency?: SafetyResponse }>(answer("POST /api/v1/assurance/incidents"))
   page<{ second_factor_needed: boolean }>(answer("POST /api/v1/auth/password/reset"))
   page<{ recovery_codes: string[] }>(answer("POST /api/v1/auth/second-factor/recovery-codes"))
   page<Setup>(answer("POST /api/v1/auth/second-factor/setup"))

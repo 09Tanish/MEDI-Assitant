@@ -22,7 +22,7 @@ The [governance correction](quality/CLINICAL_GOVERNANCE_CORRECTION.md) (#39) mak
 [recovery runbook](operations/DISASTER_RECOVERY_RUNBOOK.md) is finished. The [final lifecycle assessment](quality/FINAL_LIFECYCLE_ASSESSMENT.md) says
 what is finished, what is only prepared and what comes first. The [PreventVital 2.0 plan](product/PREVENTVITAL_2_MASTER_PLAN.md) proposes the next
 version; nothing of it is built. **PreventVital and MediBot are two applications** that still run as one program; the
-[separation study](architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md) says who owns what and how to part them. It waits for the owner's approval. This page describes the
+[separation study](architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md) says who owns what and how to part them. Step 1 is built: neither names, links or shows pages of the other. This page describes the
 frozen baseline, whose commit does not move.
 
 ## 1. Objectives
@@ -33,7 +33,7 @@ Detail: [intended use](clinical/INTENDED_USE.md), [roadmap](architecture/MASTER_
 
 ## 2. Architecture
 
-One Flask application serves the React pages, the API and the original MediBot chat. Everything is processed on the server; no cloud AI is used.
+One program still serves two applications: PreventVital (React pages and API) and MediBot (its own chat page, [docs](medibot/README.md)). Everything is processed on the server; no cloud AI is used.
 
 ```
 Browser: React pages (patient, staff) and MediBot

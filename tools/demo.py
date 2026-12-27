@@ -247,7 +247,7 @@ def main() -> int:
                 print(f"{email:<24} {totp(key, int(time.time()) // 30)}   valid for {30 - int(time.time()) % 30} s, works once")
         return 0
     show_accounts()
-    print(f"\nPreventVital: http://127.0.0.1:{PORT}/overview    MediBot: http://127.0.0.1:{PORT}/    Stop: Ctrl+C\n", flush=True)
+    print(f"\nPreventVital: http://127.0.0.1:{PORT}/overview    Stop: Ctrl+C\n", flush=True)
     try:
         return subprocess.call([sys.executable, "app.py"], cwd=ROOT, env=environment())
     except KeyboardInterrupt:

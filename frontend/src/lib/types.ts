@@ -29,7 +29,7 @@ export interface Change { component: string; from: string; to: string; differenc
 export type Block =
   | { type: "notice"; tone: "info" | "warning"; text: string }
   | { type: "answer"; title?: string | null; question: string; status: string; sentences: Sentence[]
-      evidence_notes: string[]; topic_notices: unknown[]; notice: string | null; response: MediBotResponse | null
+      evidence_notes: string[]; topic_notices: unknown[]; notice: string | null; response: SafetyResponse | null
       query_class?: string | null; limitations?: string[]; premise_notice?: string | null; abstention?: Abstention | null
       parts?: AnswerPart[]; subject?: string | null; read_as?: { typed: string; read: string }[]; body?: BodyPlace | null }
   | { type: "conversation"; kind: string; text: string; emergency: string | null; suggestions: Suggestion[] }
@@ -58,9 +58,9 @@ export interface VitaTool { name: string; title: string; description: string; pe
   authorized: boolean; reason: string | null; capability: string }
 
 /** Items are texts; the kinds "sources" and "conditions" have objects, which the shared pages do not show. */
-export interface MediBotBlock { kind: string; title?: string; text?: string; items?: (string | object)[]; ordered?: boolean
+export interface ResponseBlock { kind: string; title?: string; text?: string; items?: (string | object)[]; ordered?: boolean
   level?: string }
-export interface MediBotResponse { type?: string; title?: string; blocks?: MediBotBlock[] }
+export interface SafetyResponse { type?: string; title?: string; blocks?: ResponseBlock[] }
 
 export interface EmergencyInfo {
   call: string; call_label: string; outside_india: string
@@ -70,7 +70,7 @@ export interface EmergencyInfo {
 export interface VitaResponse {
   mode: string; status: string; blocks: Block[]; citations: Citation[]; personal_context_used: boolean
   generation: { mode?: string; policy_mode?: string; policy_reason?: string; provider?: string }
-  disclaimer: string; emergency?: EmergencyInfo; response?: MediBotResponse; refusal?: { reason: string }
+  disclaimer: string; emergency?: EmergencyInfo; response?: SafetyResponse; refusal?: { reason: string }
   personal_refusal?: string; emergency_banner?: string | null; unreviewed?: boolean
   query_class?: string | null; related_sources?: RelatedSource[]; related_sources_note?: string | null
   stored?: boolean; storage_note?: string; conversation?: Conversation | null

@@ -64,7 +64,8 @@ order or wording.
 | Phase 17 preparation (R05) | #42 (stacked on #41) | **Conditionally accepted for engineering progression only; not deployed, nothing bought, not ready for patients** (owner, 2026-12-27; `governance/lifecycle_assessment_authorization_2026-12-27.json`; `CHG-2026-048`). A restored database stays closed until checked; connection fault corrected; hosts, costs, runbook, monitoring, release strategy, matrix. [Report](quality/PHASE17_DEPLOYMENT_READINESS.md) |
 | Final lifecycle assessment (R06) | #43 (stacked on #42) | **Conditionally accepted for engineering progression only** (owner, 2026-12-27; `governance/preventvital2_plan_authorization_2026-12-27.json`; `CHG-2026-049`). 10 milestones built, 14 built with gaps, 4 papers only, **0 complete**. A self-assessment; no change of the service. [Report](quality/FINAL_LIFECYCLE_ASSESSMENT.md) |
 | PreventVital 2.0 plan (R07) | #44 (stacked on #43) | **Approved by the owner, then changed by the separation requirement (next row); nothing built or installed** (2026-12-27; `CHG-2026-050`). Research, 18 packages, prototype with invented data; no change of the service. [Plan](product/PREVENTVITAL_2_MASTER_PLAN.md) |
-| Separation of PreventVital and MediBot | #45 (stacked on #44) | **Study, ownership register and corrected 2.0 plan; awaiting the owner's approval; nothing moved** (2026-12-27; `CHG-2026-051`). Seven steps proposed. [Study](architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md) |
+| Separation of PreventVital and MediBot | #45 (stacked on #44) | **Study, ownership register and corrected 2.0 plan; step-by-step way approved by the owner; nothing moved** (2026-12-27; `CHG-2026-051`). Seven steps proposed. [Study](architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md) |
+| SEP-1 Identity | #46 (stacked on #45) | **Built, awaiting the owner's acceptance** (2026-12-27; `CHG-2026-052`). Names, links and pages of the two applications apart; SEP-2 to SEP-7 not started. [As built](architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md#17-sep-1-as-built) |
 | AI-04 Safety and evaluation | branch only, no pull request | **Started and paused the same day, unfinished** (2026-12-27). To be divided between the two applications |
 
 Milestone counts (denominator of 28 preserved; each measure is separate):
@@ -74,7 +75,7 @@ Milestone counts (denominator of 28 preserved; each measure is separate):
 | Engineering phases delivered | original **16 / 16**, expanded **24 / 24**, long-term **24 / 28** (engineering only; Phase 21 had been left out of this count since 2026-12-18, corrected here) |
 | Conditionally accepted for engineering progression | **8 / 28** (Phases 18 to 25, each with unresolved requirements; `governance/phase22_24_25_acceptance_2026-12-23.json`) |
 | Implementation freeze | **Frozen at `f43e736`** (PR #27). The only authorized changes above it are audit packages 1 to 7, the final corrections, the VITA remediation, the Phase 14 to 17 papers and the corrections of #39, #41 and #42, on their own branches |
-| Reviewed and merged | **0 / 28** (45 pull requests open) |
+| Reviewed and merged | **0 / 28** (46 pull requests open) |
 | Baseline decision before Phase 20 | **Recorded 2026-12-18**: conditional engineering baseline `ac7b82e` for Phase 20 research engineering only (W11 pending owner confirmation; not R1 release acceptance) |
 | Clinical approvals | **0** |
 | Deployment | **Not deployed** |

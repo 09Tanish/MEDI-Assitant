@@ -1,5 +1,8 @@
 # Frontend architecture (Phase 10)
 
+> **PreventVital only.** Written for Phase 10; all pages are React since Phase 12. MediBot at `/` is a [separate application](../medibot/README.md); neither page links the other.
+> Unknown addresses get `templates/not_found.html`.
+
 Phase 10 introduces the React interface and migrates **VITA, Overview and Settings** to it. All other pages
 (`/labs`, `/health-profile`, `/vital-score`, `/risks`, `/programs`, `/knowledge`, `/review`, `/validation`, the
 anonymous MediBot at `/`) stay as Flask templates and keep working unchanged. They are reachable from the new
@@ -52,7 +55,7 @@ frontend/
   src/components/ui/        shadcn/ui components (16)
   src/components/shell/     AppShell (sidebar, header, breadcrumbs, mobile drawer, bottom nav), nav.ts
   src/components/vita/      EmergencyPanel, AssistantMessage, Citations, Composer, ConversationList,
-                            ContextPanel, HistoryChart, MediBotBlocks
+                            ContextPanel, HistoryChart, ResponseBlocks
   src/brand/                Logo component + manifest (logo files are installed, never redrawn)
   src/lib/                  api client, types, theme, utils
   src/styles/               tokens.css, index.css

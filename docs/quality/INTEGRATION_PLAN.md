@@ -356,3 +356,8 @@ prototype page that the service does not deliver, records and one test: no migra
 
 **Proposal, not yet approved by the owner. Nothing is merged.** Batch M becomes #37 to **#45**, and the one merge becomes the merge of **#45**. It adds a study, a register of
 ownership, records and one test: no migration, no package, no code of the service. Folders should move (SEP-7) only after this stack is merged.
+
+## 19. Update for #46 (2026-12-27)
+
+**Proposal, not yet approved by the owner. Nothing is merged.** Batch M becomes #37 to **#46**, and the one merge becomes the merge of **#46**. It changes pages, links and one
+sentence, and adds a page for unknown addresses: no migration, no package, no rule.

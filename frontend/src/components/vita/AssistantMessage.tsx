@@ -9,7 +9,7 @@ import { CiteMark, CitationList } from "./Citations"
 import { HealthAnswer } from "./HealthAnswer"
 import { EmergencyPanel } from "./EmergencyPanel"
 import { HistoryChart } from "./HistoryChart"
-import { MediBotBlocks } from "./MediBotBlocks"
+import { ResponseBlocks } from "./ResponseBlocks"
 import { RecordsUsed } from "./RecordsUsed"
 
 const VERIFY: Record<string, string> = {
@@ -97,7 +97,7 @@ function BlockView({ b, idPrefix, openCite, onAsk }: { b: Block; idPrefix: strin
       return (
         <div>
           {b.title && <h3 className="mb-1 text-sm font-semibold">{b.title}</h3>}
-          {b.response?.blocks && !b.sentences.length ? <MediBotBlocks blocks={b.response.blocks} /> : (
+          {b.response?.blocks && !b.sentences.length ? <ResponseBlocks blocks={b.response.blocks} /> : (
             <HealthAnswer title={b.subject} sentences={b.sentences} parts={b.parts} body={b.body} readAs={b.read_as}
               cite={(n) => <CiteMark n={n} idPrefix={idPrefix} onOpen={openCite} />} />
           )}
@@ -235,7 +235,7 @@ export function AssistantMessage({ r, idPrefix, onRetry, onAsk }: { r: VitaRespo
         {!r.emergency && r.response?.blocks && (
           <div className="rounded-lg border bg-card p-3">
             {r.response.title && <h3 className="mb-2 text-sm font-semibold">{r.response.title}</h3>}
-            <MediBotBlocks blocks={r.response.blocks} />
+            <ResponseBlocks blocks={r.response.blocks} />
           </div>
         )}
         <div className="flex flex-col gap-3">

@@ -6,6 +6,8 @@ import subprocess
 from fnmatch import fnmatch
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 REG = json.loads((ROOT / "governance/applications.json").read_text(encoding="utf-8"))
 PLAN = (ROOT / "docs/product/PREVENTVITAL_2_MASTER_PLAN.md").read_text(encoding="utf-8")
@@ -72,6 +74,41 @@ def test_the_plan_of_preventvital_leaves_medibot_out():
     assert "medibot" not in PLAN.replace(scope, "").lower().replace("preventvital_medibot_separation", "")
     prototype = (ROOT / "docs/product/preventvital2/prototype.html").read_text(encoding="utf-8")
     assert "medibot" not in prototype.lower()
+
+
+@pytest.fixture(scope="module")
+def client(tmp_path_factory):
+    from app import create_app
+    folder = tmp_path_factory.mktemp("apps")
+    return create_app(db_path=str(folder / "a.db"), env="testing", overrides={"KNOWLEDGE_DIR": str(folder / "k")}).test_client()
+
+
+def test_the_page_of_medibot_leads_to_no_other_application(client):
+    page = client.get("/").get_data(as_text=True)
+    assert "MediBot" in page and not re.search(r"preventvital|\bvita\b", page, re.I)
+    assert not re.findall(r'<a[^>]+href="/[^"]+"', page)
+
+
+def test_the_source_of_the_pages_of_preventvital_does_not_name_medibot():
+    found = [p.relative_to(ROOT).as_posix() for p in [*(ROOT / "frontend/src").rglob("*.ts*"), ROOT / "templates/spa.html"]
+             if "medibot" in p.read_text(encoding="utf-8").lower() and p.name != "api.generated.ts"]      # made from the API's own descriptions
+    assert found == []
+    assert not re.search(r'href="/"', "".join(p.read_text(encoding="utf-8") for p in (ROOT / "frontend/src").rglob("*.tsx")))
+
+
+@pytest.mark.parametrize("path,name", [("/no-such-page", None), ("/labs/nothing", "PreventVital"), ("/account/nothing", "PreventVital")])
+def test_an_unknown_address_shows_no_application_by_mistake_and_keeps_the_help(client, path, name):
+    r = client.get(path)
+    page = r.get_data(as_text=True)
+    assert r.status_code == 404 and "Page not found" in page and "MediBot" not in page
+    assert ("PreventVital" in page) is bool(name)
+    assert 'href="tel:112"' in page and 'href="tel:14416"' in page
+
+
+def test_answers_of_preventvital_carry_its_own_name():
+    from chatbot.response_generator import DISCLAIMER as BOT
+    from preventvital.knowledge.answer import DISCLAIMER as OWN
+    assert OWN == BOT.replace("MediBot", "PreventVital") and "MediBot" not in OWN
 
 
 def test_the_study_moves_nothing_and_keeps_the_locks():

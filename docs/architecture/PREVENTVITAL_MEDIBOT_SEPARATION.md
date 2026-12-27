@@ -2,7 +2,9 @@
 
 **Date:** 2026-12-27. **Examined:** `f1cb468` ([#44](https://github.com/09Tanish/MEDI-Assitant/pull/44)). **Authorization:** [owner's requirement](../../governance/application_separation_authorization_2026-12-27.json), research and planning only.
 
-> **A proposal. Nothing was moved, renamed or changed in either application.** Written by the AI system that built the software; no second engineer has checked it. Both applications stay restricted research prototypes.
+> **State on 2026-12-27: way A approved by the owner; SEP-1 built (section 17); SEP-2 to SEP-7 not started.** Sections 1 to 16 describe the state before SEP-1.
+
+> **A proposal. Nothing was moved, renamed or changed in either application** by the study itself. Written by the AI system that built the software; no second engineer has checked it. Both applications stay restricted research prototypes.
 
 ## 0. Result
 
@@ -303,3 +305,19 @@ No probability is given. Clinical weight is for the safety officer.
 2. SEP-1 as first step, then the divided AI-04, then SEP-2. **Recommended:** SEP-1 is small and ends the crossed identity.
 3. May VITA cite MediBot's 78 entries? **Proposal: no**, after a comparison (R12). Can wait until SEP-2.
 4. One review workspace for both applications, inside PreventVital's staff area? **Proposal: yes**, with the application named in each review; MediBot has no accounts. Can wait until SEP-5.
+
+## 17. SEP-1 as built
+
+Approved by the owner on 2026-12-27 ([record](../../governance/separation_step1_authorization_2026-12-27.json)).
+
+| Finding | Now |
+|---|---|
+| F4, unknown address shows MediBot | Own small page (status 404) with 112 and 14416. Below an address of PreventVital it says PreventVital; elsewhere it names neither application, because nobody can know which was meant |
+| F12, links to each other | Removed: two entries in MediBot's menu, the sentence on PreventVital's sign-in page, `spa.html`, demonstration and its start line |
+| F13, names in the React code | `ResponseBlocks`, `SafetyResponse`. Settings keep their names until SEP-3 |
+| **New: F15** | Every answer in PreventVital's Medical Knowledge ended with "**MediBot** provides general health information…". Now with its own name; the rest of the sentence is the same |
+| **New: F16** | The red heading of MediBot's emergency reply had too little contrast (WCAG 2.2 AA). Corrected in light and dark. Found because MediBot now has a browser check of its own |
+| Documents | README in two parts, `docs/medibot/`, demonstration of each |
+
+**Still crossed, on purpose:** library entries called "… (MediBot summary)", which VITA could cite if they are imported (F11, SEP-2); names of capabilities on staff pages (SEP-5), where people review both applications; `/` belongs to MediBot until SEP-3, so PreventVital has no start address of its own yet.
+No rule, emergency text, refusal or release lock was changed. Way back: undo one commit; there is no migration.

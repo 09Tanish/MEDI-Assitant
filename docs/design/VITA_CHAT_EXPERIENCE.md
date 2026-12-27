@@ -49,8 +49,8 @@ No control is simulated and there are no hardcoded answers: every answer is the 
 ## States
 
 Loading (a "Thinking" placeholder message, a spinner on the send button and a "VITA is answering" announcement), error (message plus Retry), abstention ("No approved source covers
-this"), refusal (the reason, plus safe alternatives from MediBot), personal context unavailable (the reason and how
-to enable it), and signed out (sign-in page; the anonymous MediBot link is kept).
+this"), refusal (the reason, plus safe alternatives), personal context unavailable (the reason and how
+to enable it), and signed out (sign-in page).
 
 ## Screenshots
 

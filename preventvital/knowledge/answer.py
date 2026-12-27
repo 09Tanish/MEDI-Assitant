@@ -67,7 +67,8 @@ UNREVIEWED_NOTICE = (
     "DEVELOPMENT ONLY: this answer uses sources that have NOT been clinically reviewed. "
     "It must not be relied on and is never shown in production."
 )
-DISCLAIMER = rg.DISCLAIMER
+DISCLAIMER = ("PreventVital provides general health information and educational assistance. It is not a substitute for "
+              "professional medical advice, diagnosis, or treatment.")
 
 from .claim_checks import semantic_problem, split_claims  # noqa: E402  (Phase 9B)
 
