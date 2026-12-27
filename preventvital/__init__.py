@@ -2,17 +2,18 @@
 PreventVital foundation: accounts, consent, privacy and security for MediBot/VITA.
 
 `init_foundation(app)` is called from app.create_app(). The existing anonymous
-MediBot chatbot (chatbot/ package and /api/* routes) is left unchanged; the
+MediBot chatbot (chatbot/ package and /api/* routes) is a separate application; the
 new account features live under /api/v1.
 """
 from __future__ import annotations
 
 import logging
-from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
 from flask import Flask
+
+from medical_safety import SafetyPart
 
 from .accounts.mailer import Mailer, build_mailer
 from .accounts.passwords import Passwords
@@ -35,7 +36,6 @@ class PreventVital:
     mailer: Mailer
     passwords: Passwords
     tasks: AccountTasks
-    precheck: Callable          # the one emergency and refusal decision (knowledge/safety.py)
 
 
 def _data_keys(cfg: dict) -> list[str]:
@@ -169,7 +169,6 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     from .dataquality import api as _dq_api  # noqa: F401  (Phase 20: data quality; deletion and erasure handlers)
     from .cardio import api as _cardio_api  # noqa: F401  (Phase 23: model registry, eligibility; no estimates)
     from .experience import api as _experience_api  # noqa: F401  (Phase 22: body explorer, care notes, export)
-    from .knowledge.safety import precheck
     from .dataexport import api as _dataexport_api  # noqa: F401  (everything about one person, for that person)
     from .pilot import api as _pilot_api  # noqa: F401  (invitations, enrolment, withdrawal, emergency stop; off by default)
     from .operations import api as _operations_api  # noqa: F401  (security status for administrators)
@@ -182,7 +181,7 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
 
     ext = PreventVital(cfg=cfg, db=db, limiter=SharedRateLimiter(db, app.config["SECRET_KEY"]),
                        chat_limiter=RateLimiter(), mailer=build_mailer(cfg["MAIL_TRANSPORT"]), passwords=Passwords(cfg),
-                       tasks=AccountTasks(app, inline=cfg["ACCOUNT_TASKS_INLINE"]), precheck=precheck)
+                       tasks=AccountTasks(app, inline=cfg["ACCOUNT_TASKS_INLINE"]))
     app.extensions["preventvital"] = ext
     app.config["PREVENTVITAL_ENV"] = cfg["ENV_NAME"]
     local_only.install(app, cfg["ENV_NAME"])     # IR-06: outside production, only this computer is answered
@@ -197,12 +196,15 @@ def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None
     init_access(app)                         # RB-3: every API route is locked by the release gates of its capability
     from .ops import init_ops
     init_ops(app)   # Phase 13: /api/ready, safe database-failure responses, structured logs
-    bot = app.extensions.get("medibot")
-    if bot is not None:
-        from .knowledge.emergency_semantic import attach
-        from .knowledge import content_policy
-        content_policy.attach(app, bot, cfg)   # AUD-02-003: production serves reviewed and released content only
-        attach(app, bot, cfg)   # Phase 19, AUD-00-007: loads on the first message or readiness check
+    part = app.extensions.get("medical_safety")
+    if part is None:                            # the emergency decision never waits for another application (SEP-2)
+        part = app.extensions["medical_safety"] = SafetyPart()
+    from .knowledge import content_policy
+    from .knowledge.emergency_semantic import attach
+    from .knowledge.safety import precheck
+    part.decision = precheck
+    content_policy.attach(app, part, cfg)   # AUD-02-003: production serves reviewed and released content only
+    attach(app, part, cfg)   # Phase 19, AUD-00-007: loads on the first message or readiness check
     app.register_blueprint(bp)
     _register_pages(app)
     app.teardown_appcontext(close_session)

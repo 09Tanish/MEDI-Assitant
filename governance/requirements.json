@@ -122,7 +122,7 @@
    "source_section": "S13",
    "requirement": "Emergency detection runs before retrieval/LLM on both chat routes, including Hindi, Telugu and romanised cues; no item of the frozen sets is missed after Phase 9B.",
    "implementation": [
-    "chatbot/emergency_detector.py",
+    "medical_safety/emergency_rules.py",
     "preventvital/knowledge/safety.py",
     "app.py"
    ],
@@ -2436,7 +2436,7 @@
    "requirement": "Emergency context separated from education without losing detections; indirect wording covered.",
    "implementation": [
     "preventvital/knowledge/emergency_semantic.py",
-    "chatbot/emergency_detector.py"
+    "medical_safety/emergency_rules.py"
    ],
    "verification": [
     "tests/knowledge/test_phase19_reliability.py::test_active_emergencies_still_escalate",
@@ -3193,6 +3193,25 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": "Recognition is unchanged and RB-1 is open. Labels and grades from outside people are missing."
+  },
+  {
+   "id": "REQ-216",
+   "source_section": "Separation step SEP-2, started by the owner on 2026-12-27",
+   "requirement": "PreventVital and MediBot take the emergency and refusal decision from one shared part with one documented call. The part imports neither application, no application code imports the other's, and every decision and MediBot reply is the same word for word as before.",
+   "implementation": [
+    "medical_safety/part.py",
+    "medical_safety/emergency_rules.py",
+    "medical_safety/refusals.py",
+    "medical_safety/replies.py",
+    "preventvital/knowledge/safety.py"
+   ],
+   "verification": [
+    "tests/assurance/test_medical_safety.py",
+    "tests/assurance/test_applications.py",
+    "tools/safety_snapshot.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Structure only. Recognition is unchanged and RB-1 is open. No clinician has reviewed the rules or texts."
   }
  ]
 }

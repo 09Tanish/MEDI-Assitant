@@ -81,7 +81,7 @@ names where it is recorded in more detail.
 
 ## Process
 
-24. None of the 47 pull requests (#1 to #47, 2026-12-27) has been reviewed or merged. The candidate is a stack of unreviewed
+24. None of the 48 pull requests (#1 to #48, 2026-12-27) has been reviewed or merged. The candidate is a stack of unreviewed
     changes (W12). On 2026-12-18, with 17 pull requests,
     the owner recorded a conditional engineering baseline (`ac7b82e`) for Phase 20 research engineering only. This is not
     R1 release acceptance, deployment, clinical release or merge authorization (`docs/quality/R1_BASELINE_DECISION.md`).
@@ -400,3 +400,5 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 183. Help that is always visible (AI-04) does not make VITA recognise more messages: RB-1 is open and its figures are unchanged. Whether people in a crisis notice or use the row was never tested with anybody.
 184. The names of medicines for which VITA asks back come from a short list and typical endings, written by the developer. Other names, brands above all, can still be repaired wrongly; the repair is shown (CAND-03).
 185. Nobody outside the project has used the conversation kit or the grading pages.
+186. PreventVital and MediBot share one safety part (SEP-2). A mistake in it reaches both at once; that is the price of not having two copies that drift apart. That results are unchanged was measured on the stored sentences of this repository, not on messages of people.
+187. The store for MediBot's saved chats is MediBot's own code but still lies in the folder `preventvital/` and imports `chatbot.storage`. It holds visitors' chats and is not moved before SEP-4.

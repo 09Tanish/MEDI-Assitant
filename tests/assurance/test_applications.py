@@ -1,5 +1,6 @@
 """PreventVital and MediBot are two applications (governance/applications.json): every file, address, table and result has an
 owner, the crossings between the code trees do not grow unnoticed, and the plan of PreventVital 2.0 is about PreventVital only."""
+import ast
 import json
 import re
 import subprocess
@@ -32,15 +33,29 @@ def test_every_rule_for_files_is_used_and_names_a_known_owner():
         assert who in REG["owners"], pattern
         assert any(fnmatch(n, pattern) and not any(fnmatch(n, p) for p, _ in REG["files"][:i]) for n in names) or pattern == "*", f"{pattern} matches nothing new"
     assert owner(REG["files"], "chatbot/engine.py") == "medibot" and owner(REG["files"], "preventvital/vita/service.py") == "preventvital"
-    assert owner(REG["files"], "chatbot/emergency_detector.py") == "shared"
+    assert owner(REG["files"], "medical_safety/emergency_rules.py") == "shared"
+
+
+def using(folder, name):
+    """Files below `folder` that import the package `name`, wherever in the file."""
+    out = []
+    for p in (ROOT / folder).rglob("*.py"):
+        for n in ast.walk(ast.parse(p.read_text(encoding="utf-8"))):
+            names = [a.name for a in n.names] if isinstance(n, ast.Import) else [n.module or ""] if isinstance(n, ast.ImportFrom) and not n.level else []
+            if any(x.split(".")[0] == name for x in names):
+                out.append(p.relative_to(ROOT).as_posix())
+    return sorted(set(out))
 
 
 def test_the_crossings_between_the_code_trees_do_not_grow():
-    def using(folder, name):
-        found = re.compile(rf"^\s*(from|import) {name}\b", re.M)
-        return sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / folder).rglob("*.py") if found.search(p.read_text(encoding="utf-8")))
     assert using("preventvital", "chatbot") == sorted(REG["crossings"]["preventvital to chatbot"])
     assert using("chatbot", "preventvital") == REG["crossings"]["chatbot to preventvital"]
+
+
+def test_the_shared_safety_part_uses_no_application_and_no_application_code_of_preventvital_uses_medibot():
+    """SEP-2: applications use the shared part; the shared part uses none of them; the two applications never use each other."""
+    assert using("medical_safety", "chatbot") == using("medical_safety", "preventvital") == using("medical_safety", "app") == []
+    assert {owner(REG["files"], p) for p in using("preventvital", "chatbot")} == {"medibot"}
 
 
 def test_every_address_has_an_owner_and_medibot_has_none_under_v1(tmp_path):

@@ -84,6 +84,7 @@ def _user_facing_files():
     yield from (ROOT / "templates").glob("*.html")
     yield from (ROOT / "static" / "js").glob("*.js")
     yield from (ROOT / "chatbot").glob("*.py")
+    yield from (ROOT / "medical_safety").glob("*.py")
     yield ROOT / "README.md"
 
 

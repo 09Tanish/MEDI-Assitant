@@ -114,10 +114,10 @@ def _notice(text: str, tone: str = "info") -> dict:
     return {"type": "notice", "tone": tone, "text": text}
 
 
-def _education(svc, s, bot, cfg, question: str) -> dict:
+def _education(svc, s, safety_part, cfg, question: str) -> dict:
     """A cited general answer from the existing pipeline. Never receives personal values."""
     choice = generation.choose(cfg, svc.provider)
-    res = kanswer.ask(svc, s, bot, question, provider=choice.provider, third_party_consent=False, overview=True)
+    res = kanswer.ask(svc, s, safety_part, question, provider=choice.provider, third_party_consent=False, overview=True)
     said = res.get("answer") or {}
     return {"question": question, "status": res["status"], "sentences": said.get("sentences", []),
             "parts": said.get("parts", []), "subject": said.get("subject"), "read_as": res.get("read_as", []),
@@ -216,7 +216,7 @@ def _change(first, last, unit: str | None) -> dict | None:
 
 
 # ------------------------------------------------------------------------------------------------ modes
-def _personal_explanation(svc, s, bot, cfg, uid: str, r: Route, out: dict) -> None:
+def _personal_explanation(svc, s, safety_part, cfg, uid: str, r: Route, out: dict) -> None:
     shown = False
     if r.report or r.test_ids:
         labs = hi.own_lab_results(s, uid)
@@ -268,7 +268,7 @@ def _personal_explanation(svc, s, bot, cfg, uid: str, r: Route, out: dict) -> No
     if r.kind and not topics:
         topics = [f"What is {_kind_label(r.kind).lower()}?"]
     for q in topics:
-        edu = _education(svc, s, bot, cfg, q)
+        edu = _education(svc, s, safety_part, cfg, q)
         if edu["status"] == "answered":
             out["blocks"].append(_answer_block(edu, "About this test" if r.test_ids else "About this measurement"))
             _offset(out, edu)
@@ -428,9 +428,9 @@ def _profile_gaps(s, uid: str, out: dict) -> None:
 
 
 # ------------------------------------------------------------------------------------------------ entry point
-def respond(svc, s: Session, cfg: dict, bot, user_id: str | None, question: str, *, use_personal: bool = True) -> dict:
+def respond(svc, s: Session, cfg: dict, safety_part, user_id: str | None, question: str, *, use_personal: bool = True) -> dict:
     question = (question or "").strip()[: int(cfg["VITA_MAX_MESSAGE_CHARS"])]
-    decision = safety.precheck(bot, question)  # 1. emergency first, before anything else
+    decision = safety.precheck(safety_part, question)  # 1. emergency first, before anything else
     if decision.status == "emergency":
         return _base("emergency", "emergency", emergency={**EMERGENCY, "pathway": decision.reason,
                                                           "context": decision.emergency_context},
@@ -442,7 +442,7 @@ def respond(svc, s: Session, cfg: dict, bot, user_id: str | None, question: str,
     if decision.status == "refused" and not (decision.reason in PERSONAL_REFUSALS and r.mode in PERSONAL_MODES):
         extra = {}
         if decision.reason == "language_not_supported":  # names of English sources, development only (Phase 19)
-            edu = _education(svc, s, bot, cfg, question)
+            edu = _education(svc, s, safety_part, cfg, question)
             extra = {"related_sources": edu["related_sources"], "related_sources_note": edu["related_sources_note"]}
         return _base("refused", "refused", refusal={"reason": decision.reason}, response=decision.response, **extra)
     if decision.reason in PERSONAL_REFUSALS:
@@ -456,14 +456,14 @@ def respond(svc, s: Session, cfg: dict, bot, user_id: str | None, question: str,
             if r.mode == "personal_explanation" and (r.test_ids or r.kind) and decision.status == "ok":
                 topic = (f"What does {_test_name(r.test_ids[0])} measure?" if r.test_ids
                          else f"What is {_kind_label(r.kind).lower()}?")
-                edu = _education(svc, s, bot, cfg, topic)
+                edu = _education(svc, s, safety_part, cfg, topic)
                 if edu["status"] == "answered":
                     out["blocks"].append(_answer_block(edu, "General information"))
                     _offset(out, edu)
             return out
         out = _base(r.mode, "answered")
         if r.mode == "personal_explanation":
-            _personal_explanation(svc, s, bot, cfg, user_id, r, out)
+            _personal_explanation(svc, s, safety_part, cfg, user_id, r, out)
         elif r.mode == "health_history":
             _health_history(s, user_id, r, out)
         else:
@@ -477,7 +477,7 @@ def respond(svc, s: Session, cfg: dict, bot, user_id: str | None, question: str,
         return out
 
     # general / preventive education: cited, general, no personal data
-    edu = _education(svc, s, bot, cfg, question)
+    edu = _education(svc, s, safety_part, cfg, question)
     if edu["status"] == "emergency":  # seen only once a misspelled word was repaired
         return _base("emergency", "emergency", emergency={**EMERGENCY, "pathway": "read_after_spelling", "context": "possible"},
                      response=edu["response"])

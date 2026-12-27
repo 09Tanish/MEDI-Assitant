@@ -479,14 +479,13 @@ MEDI-Assitant/
 │   └── medibot.db              created on first run (only filled when saving is enabled)
 ├── chatbot/
 │   ├── engine.py               pipeline orchestration (MediBot class)
-│   ├── nlp_processor.py
 │   ├── symptom_checker.py
-│   ├── emergency_detector.py
 │   ├── intent_classifier.py
-│   ├── knowledge_retriever.py
+│   ├── (emergency_detector, nlp_processor, knowledge_retriever: old names of files in medical_safety/)
 │   ├── response_generator.py
 │   ├── llm_adapter.py          optional Ollama integration
 │   └── storage.py              session memory + SQLite persistence
+├── medical_safety/             shared by both applications: emergency rules, refusals, texts (docs/architecture/MEDICAL_SAFETY_INTERFACE.md)
 ├── templates/index.html
 ├── static/css/style.css, static/js/chat.js
 ├── static/vendor/              Bootstrap 5 + Bootstrap Icons (bundled, so no CDN is needed)
@@ -600,7 +599,7 @@ Full details: `docs/architecture/PHASE1_FOUNDATION.md`, `docs/architecture/PHASE
 
 1. Have a qualified clinician review every entry in `medical_knowledge.json`.
 2. Record the reviewer and date in `metadata.clinical_review`.
-3. Check the emergency rules in `chatbot/emergency_detector.py` and the helpline numbers (112, Tele-MANAS 14416) against current official sources.
+3. Check the emergency rules in `medical_safety/emergency_rules.py` and the helpline numbers (112, Tele-MANAS 14416) against current official sources.
 4. Set a review schedule, because medical guidance changes.
 
 To add a condition, append an object to `conditions` with the same fields (`id`, `name`, `aliases`, `description`, `symptoms` as symptom-lexicon ids, `causes`, `risk_factors`, `prevention`, `management`, `when_to_seek_care`, `sources`). MediBot's own retrieval indexes rebuild automatically at start-up. For the PR 3 knowledge index, run `flask --app app preventvital knowledge import-medibot`: changed entries become new versions in `pending_review`.

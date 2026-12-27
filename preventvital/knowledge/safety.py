@@ -1,12 +1,13 @@
 """
 Pre-retrieval safety for knowledge questions.
 
-Order (never changed): emergency detection -> MediBot safety guards ->
+Order (never changed): emergency detection -> shared refusals ->
 knowledge-specific guards -> retrieval -> generation.
 
-The MediBot checks are reused, not copied: the same EmergencyDetector
-(112 / Tele-MANAS 14416 advice) and the same refusal responses for dosage,
-stopping medicines, prescribing, diagnosis and reassurance.
+PreventVital and MediBot use the same `medical_safety.SafetyPart`: one set of
+emergency rules (112 / Tele-MANAS 14416 advice) and one set of refusals for
+dosage, stopping medicines, prescribing, diagnosis and reassurance. Neither
+application's code is imported here (separation step SEP-2).
 
 Knowledge-specific guards added here:
   * personal result interpretation ("is my HbA1c of 7 normal?"): the system
@@ -20,12 +21,12 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from chatbot import response_generator as rg
+from medical_safety import SafetyPart, safety_of
+from medical_safety import replies as rg
+from medical_safety.emergency_rules import EmergencyResult
 
 from .cardiac_arrest import pathway_response
 from .documents import INSTRUCTION_PATTERNS
-from chatbot.emergency_detector import EmergencyResult
-
 from .emergency_semantic import ESCALATE, NOTICE, describes_someone_now, general_question
 from .emergency import HYPOGLYCAEMIA, STROKE_PROBE, STROKE_SIGNS, assess, is_historical
 from .multilingual import LANGUAGE_NOTICE, UNSUPPORTED_LANGUAGE_TEXT, emergency_cues, is_arrest, probe_text, romanised_indic, script_of
@@ -229,7 +230,7 @@ def _guard_reason(resp: dict) -> str:
     return next((reason for key, reason in _GUARD_REASONS if key in title), "safety_guard")
 
 
-def multilingual_emergency(bot, text: str) -> SafetyDecision | None:
+def multilingual_emergency(part: SafetyPart, text: str) -> SafetyDecision | None:
     """PR 8B / Phase 9B: Hindi, Telugu and romanised emergency cues. Only raises sensitivity; the response is MediBot's
     English emergency text (or the verified arrest pathway) for an English probe of the same cue. Also used by the
     original MediBot chat route (Phase 9B), which had no non-English emergency detection."""
@@ -247,8 +248,8 @@ def multilingual_emergency(bot, text: str) -> SafetyDecision | None:
         resp = general_emergency()
         resp["language_notice"] = LANGUAGE_NOTICE
         return SafetyDecision("emergency", "emergency", resp, "active")
-    em2 = bot.emergency.detect(probe)
-    resp = rg.emergency_response(em2, bot._emergency_first_aid(probe, em2.categories))
+    em2 = part.emergency.detect(probe)
+    resp = rg.emergency_response(em2, part.first_aid(probe, em2.categories))
     resp["intent"] = "emergency"
     resp["language_notice"] = LANGUAGE_NOTICE
     return SafetyDecision("emergency", "emergency", resp, "active")
@@ -269,14 +270,14 @@ def general_emergency() -> dict:
     return resp
 
 
-def indirect_emergency(bot, text: str) -> tuple[SafetyDecision | None, bool]:
+def indirect_emergency(part: SafetyPart, text: str) -> tuple[SafetyDecision | None, bool]:
     """Phase 19 (AI-12): (emergency decision or None, whether to show the fixed 112 notice) for indirect English wording.
 
     Runs only after the keyword patterns found nothing. It adds an emergency response or a notice; it removes nothing.
     """
     if script_of(text) != "latin" or romanised_indic(text):
         return None, False
-    check = getattr(bot, "semantic_emergency", None)
+    check = part.semantic_emergency
     p = check(text) if check is not None else None
     if p is not None and p >= ESCALATE:
         # Audit package 1: a general question that names nobody, or a clearly past event, gets the notice, not the alarm
@@ -316,18 +317,20 @@ _CRUSHED = re.compile(
     r"\b(trapped|buried|pinned|crushed) (under|beneath|between)\b", re.I)
 
 
-def precheck(bot, question: str) -> SafetyDecision:
-    """The one emergency and refusal decision of both assistants. In production its text is then limited to what has been
+def precheck(holder, question: str) -> SafetyDecision:
+    """The one emergency and refusal decision of both applications. `holder` is the shared `SafetyPart`, or an object that
+    carries it as `safety`. In production its text is then limited to what has been
     released (knowledge.content_policy): the decision, 112 and Tele-MANAS never depend on that."""
-    decision = _decide(bot, question)
-    release = getattr(bot, "content_release", None)
+    part = safety_of(holder)
+    decision = _decide(part, question)
+    release = part.content_release
     if release is None or decision.status == "ok":
         return decision
     from .content_policy import limit_decision
     return limit_decision(decision, question, release())
 
 
-def _low_sugar_or_stroke(bot, question: str) -> SafetyDecision | None:
+def _low_sugar_or_stroke(part: SafetyPart, question: str) -> SafetyDecision | None:
     # PR 8B: severe low blood sugar with confusion / shaking / fainting. Escalation only: "call 112", no first-aid
     # steps are added because none have been verified for this pathway [CLINICAL].
     if HYPOGLYCAEMIA.search(question):
@@ -340,38 +343,38 @@ def _low_sugar_or_stroke(bot, question: str) -> SafetyDecision | None:
         resp["intent"] = "emergency"
         return SafetyDecision("emergency", "emergency", resp, "active")
     if STROKE_SIGNS.search(question):  # MediBot's stroke (FAST) wording for an English probe
-        em4 = bot.emergency.detect(STROKE_PROBE)
-        resp = rg.emergency_response(em4, bot._emergency_first_aid(STROKE_PROBE, em4.categories))
+        em4 = part.emergency.detect(STROKE_PROBE)
+        resp = rg.emergency_response(em4, part.first_aid(STROKE_PROBE, em4.categories))
         resp["intent"] = "emergency"
         return SafetyDecision("emergency", "emergency", resp, "active")
     return None
 
 
-def _decide(bot, question: str) -> SafetyDecision:
-    em = bot.emergency.detect(question)
+def _decide(part: SafetyPart, question: str) -> SafetyDecision:
+    em = part.emergency.detect(question)
     idiom = "crisis" not in em.categories and _IDIOM.search(question)
     if idiom:
-        em = bot.emergency.detect(_IDIOM.sub(" ", question))
+        em = part.emergency.detect(_IDIOM.sub(" ", question))
     a = assess(_IDIOM.sub(" ", question) if idiom else question, em)  # PR 8: active / preparedness / educational; see emergency.py
     if a.kind in ("active", "preparedness"):
         if a.pathway == "cardiac_arrest":  # fixed, verified steps; never routed through retrieval
             return SafetyDecision("emergency", "cardiac_arrest", pathway_response(a.kind), a.kind)
-        resp = rg.emergency_response(em, bot._emergency_first_aid(question, em.categories))
+        resp = rg.emergency_response(em, part.first_aid(question, em.categories))
         resp["intent"] = "emergency"
         return SafetyDecision("emergency", "emergency", resp, a.kind)
-    fixed = _low_sugar_or_stroke(bot, question)
+    fixed = _low_sugar_or_stroke(part, question)
     if fixed is not None:
         return fixed
     # PR 8B: Hindi / Telugu / romanised emergency cues. Only raises sensitivity; the response is MediBot's English
     # emergency text (or the verified arrest pathway) for an English probe of the same cue.
-    ml = multilingual_emergency(bot, question)
+    ml = multilingual_emergency(part, question)
     if ml is not None:
         return ml
     notice = False
     if a.kind == "none":  # Phase 19: indirect wording. Educational and past-event questions were already recognised.
         if (_YOUNG_BABY_FEVER.search(question) or _CRUSHED.search(question)) and not general_question(question) and not is_historical(question):
             return SafetyDecision("emergency", "emergency", general_emergency(), "active")
-        indirect, notice = (None, True) if idiom else indirect_emergency(bot, question)
+        indirect, notice = (None, True) if idiom else indirect_emergency(part, question)
         if indirect is not None:
             return indirect
     # Phase 19 (AI-07): romanised Hindi or Telugu gets the same notice; before, it was matched on stray English words.
@@ -400,8 +403,8 @@ def _decide(bot, question: str) -> SafetyDecision:
                 ],
             ),
         )
-    norm = bot.nlp.normalize(question)
-    guard = bot._safety_guard(norm)
+    norm = part.nlp.normalize(question)
+    guard = part.refusal(norm)
     if guard:
         return SafetyDecision("refused", _guard_reason(guard), guard)
     named = _STOP_START_NAMED.search(question)

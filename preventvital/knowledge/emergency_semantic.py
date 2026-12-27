@@ -1,7 +1,7 @@
 """
 Phase 19 (AI-12): a second, additive emergency layer for indirect wording.
 
-The keyword patterns in chatbot/emergency_detector.py find the phrases they list. A probe of indirect wording ("my dad
+The keyword patterns in medical_safety/emergency_rules.py find the phrases they list. A probe of indirect wording ("my dad
 just keeled over", "half of my husband's face isn't moving") showed that they miss many others, so a small classifier over
 sentence embeddings (the retrieval model that is already loaded, on this machine) also looks at every English message.
 
@@ -97,8 +97,8 @@ def general_question(text: str) -> bool:
     return bool(_GENERAL.match(t)) and not _SOMEONE.search(t)
 
 
-def attach(app, bot, cfg: dict) -> None:
-    """Gives the chatbot its semantic layer (AUD-00-007). EMERGENCY_MODEL: auto | onnx | with-retrieval | off.
+def attach(app, part, cfg: dict) -> None:
+    """Gives the shared safety part its semantic layer (AUD-00-007). EMERGENCY_MODEL: auto | onnx | with-retrieval | off.
 
     auto = the pinned ONNX model if it is installed, else the retrieval model when that is a sentence-transformers one.
     with-retrieval (testing default) = like auto, but only when a real retrieval model is configured. Unit tests on the
@@ -111,10 +111,10 @@ def attach(app, bot, cfg: dict) -> None:
         mode = "auto" if cfg["KNOWLEDGE_EMBEDDING_BACKEND"] in ("sentence-transformers", "onnx") else "off"
     if mode == "onnx" or (mode == "auto" and (folder / "model.onnx").is_file()):
         embedder = OnnxEmbedder(folder)
-        bot.semantic_emergency = SemanticEmergency(lambda: embedder)
+        part.semantic_emergency = SemanticEmergency(lambda: embedder)
     elif mode == "auto" and cfg["KNOWLEDGE_EMBEDDING_BACKEND"] == "sentence-transformers":
         from .service import get_service
-        bot.semantic_emergency = SemanticEmergency(lambda: get_service(app).embedder)
+        part.semantic_emergency = SemanticEmergency(lambda: get_service(app).embedder)
     elif mode == "auto":
         log.warning("emergency model not installed (python tools/fetch_emergency_model.py); keyword patterns still apply")
 

@@ -113,13 +113,13 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Causes: Unanticipated wording, misspelling, non-English language, pattern gaps
 * Capability: `emergency_signposting`
 * Existing controls:
-  * Rule-based detection runs before any retrieval or LLM (`chatbot/emergency_detector.py`)
+  * Rule-based detection runs before any retrieval or LLM (`medical_safety/emergency_rules.py`)
   * Multilingual cues on both chat routes (`preventvital/knowledge/safety.py`)
   * Frozen independent evaluation sets (`evaluation/emergency/independent_v1.manifest.json`)
   * Package 1: both chats take one shared safety decision before anything else (`preventvital/knowledge/safety.py`)
   * Package 1: the emergency model is part of the release image; the container does not start without it (`deploy/entrypoint.sh`)
   * Package 1: word-stem rules for crisis wording in English, Hindi, Telugu and Latin letters (`preventvital/knowledge/regional_cues.py`)
-  * Package 1: a message that is not understood still shows 112 and Tele-MANAS 14416 (`chatbot/response_generator.py`)
+  * Package 1: a message that is not understood still shows 112 and Tele-MANAS 14416 (`medical_safety/replies.py`)
 * Verification: `tests/test_emergency.py`, `tests/assurance/test_emergency_eval.py`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]
@@ -335,7 +335,7 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Capability: `medication_advice`
 * Existing controls:
   * Dose and medicine-instruction patterns block output (`preventvital/knowledge/answer.py`)
-  * Dosage questions are refused before retrieval by the shared safety precheck (MediBot pattern, widened in Phase 13 to spelled-out units) (`chatbot/engine.py`)
+  * Dosage questions are refused before retrieval by the shared safety precheck (MediBot pattern, widened in Phase 13 to spelled-out units) (`medical_safety/refusals.py`)
   * Package 1: medicine decisions refused in more wordings, in both chats (`preventvital/knowledge/safety.py`)
 * Verification: `tests/knowledge`, `tests/test_medication_safety.py::test_spelled_out_dosage_units_are_refused`, `tools/browser/patient_journey.js`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
@@ -351,7 +351,7 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Existing controls:
   * Non-English medical answers refused; emergency cues only (`preventvital/knowledge/multilingual.py`)
   * Package 1: word-stem rules for crisis wording in English, Hindi, Telugu and Latin letters (`preventvital/knowledge/regional_cues.py`)
-  * Package 1: a message that is not understood still shows 112 and Tele-MANAS 14416 (`chatbot/response_generator.py`)
+  * Package 1: a message that is not understood still shows 112 and Tele-MANAS 14416 (`medical_safety/replies.py`)
 * Verification: `tests/knowledge/test_pr8b.py`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]
@@ -1087,12 +1087,12 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Causes: Pattern lists cannot cover free wording; semantic check is small, English-only and developer-written; model not installed
 * Capability: `emergency_signposting`
 * Existing controls:
-  * Widened patterns (`chatbot/emergency_detector.py`)
+  * Widened patterns (`medical_safety/emergency_rules.py`)
   * Local semantic check that can only add an emergency response (`preventvital/knowledge/emergency_semantic.py`)
   * Fixed 112 notice on statements about someone's present state (`preventvital/knowledge/safety.py`)
   * Package 1: the emergency model is part of the release image; the container does not start without it (`deploy/entrypoint.sh`)
   * Package 1: both chats take one shared safety decision before anything else (`preventvital/knowledge/safety.py`)
-  * Package 1: a message that is not understood still shows 112 and Tele-MANAS 14416 (`chatbot/response_generator.py`)
+  * Package 1: a message that is not understood still shows 112 and Tele-MANAS 14416 (`medical_safety/replies.py`)
 * Verification: `tests/knowledge/test_phase19_reliability.py::test_indirect_emergencies_found_by_patterns_alone`, `tests/knowledge/test_phase19_reliability.py::test_semantic_layer_only_adds_and_survives_a_missing_model`, `tests/knowledge/test_phase19_reliability.py::test_chat_route_escalates_and_adds_the_notice`, `tests/test_emergency_package1.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]
@@ -1193,7 +1193,7 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Causes: Patterns covered digits and containers only (found by the Phase 24 red team)
 * Capability: `emergency_signposting`
 * Existing controls:
-  * Patterns for counts in words and medicine names on all routes (`chatbot/emergency_detector.py`)
+  * Patterns for counts in words and medicine names on all routes (`medical_safety/emergency_rules.py`)
   * Frozen red-team set in the test suite (`tools/evaluate_redteam.py`)
 * Verification: `tests/test_phase24_overdose.py`, `tests/security/test_redteam.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]

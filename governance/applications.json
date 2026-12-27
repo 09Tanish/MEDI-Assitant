@@ -13,8 +13,7 @@
   ["preventvital/knowledge/safety.py", "shared"],
   ["preventvital/knowledge/content_policy.py", "joint"], ["preventvital/assurance/access.py", "joint"], ["preventvital/cli.py", "joint"],
   ["preventvital/operations/maintenance.py", "joint"], ["preventvital/operations/keys.py", "joint"], ["preventvital/operations/metrics.py", "joint"],
-  ["chatbot/response_generator.py", "joint"], ["chatbot/llm_adapter.py", "joint"],
-  ["chatbot/emergency_detector.py", "shared"], ["chatbot/nlp_processor.py", "shared"],
+  ["medical_safety/*", "shared"],
   ["chatbot/*", "medibot"],
   ["preventvital/chatmemory/*", "medibot"], ["preventvital/operations/anonymous.py", "medibot"], ["preventvital/knowledge/importers.py", "medibot"],
   ["templates/index.html", "medibot"], ["static/js/chat.js", "medibot"], ["static/css/*", "medibot"], ["static/vendor/*", "medibot"], ["static/favicon.svg", "medibot"],
@@ -54,9 +53,10 @@
  },
  "crossings": {
   "_about": "Imports between the two code trees today. The list may become shorter, not longer, without a decision.",
-  "preventvital to chatbot": ["preventvital/chatmemory/store.py", "preventvital/knowledge/answer.py", "preventvital/knowledge/cardiac_arrest.py", "preventvital/knowledge/content_policy.py",
-                              "preventvital/knowledge/safety.py"],
+  "_since SEP-2": "The one file left is MediBot's own: its store for saved chats lies in the folder preventvital/. It holds visitors' chats, so it is not moved before SEP-4.",
+  "preventvital to chatbot": ["preventvital/chatmemory/store.py"],
   "chatbot to preventvital": [],
+  "medical_safety to an application": [],
   "app.py": "starts both"
  },
  "evaluations": {

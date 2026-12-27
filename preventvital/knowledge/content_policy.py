@@ -36,8 +36,9 @@ from dataclasses import dataclass, field
 from sqlalchemy import select
 from sqlalchemy.orm import Session, object_session
 
-from chatbot import response_generator as rg
-from chatbot.emergency_detector import EMERGENCY_NUMBER_INDIA, RULES
+from medical_safety import SafetyPart, safety_of
+from medical_safety import replies as rg
+from medical_safety.emergency_rules import EMERGENCY_NUMBER_INDIA, RULES
 
 from ..core.approvals import time_problem
 from ..core.environment import is_production
@@ -237,8 +238,8 @@ def _pathway_problem(s: Session, cfg: dict) -> str | None:
 
 @dataclass
 class ChatRelease:
-    """What MediBot may use for one request in production."""
-    bot: object                                   # MediBot over the released entries only
+    """What may be used of the entries for one request in production."""
+    safety: SafetyPart                            # the shared safety part over the released entries only
     released: dict[str, str] = field(default_factory=dict)  # review key -> checksum of what is released now
     total: int = 0
     problem: str | None = None                    # gate problem, if that is the reason nothing is released
@@ -251,25 +252,25 @@ class ChatRelease:
 _CACHE_LOCK = threading.Lock()
 
 
-def _restricted(bot, released: dict[str, str]):
+def _restricted(part: SafetyPart, released: dict[str, str]) -> SafetyPart:
     sig = tuple(sorted(released.items()))
     with _CACHE_LOCK:
-        cached = getattr(bot, "_released_view", None)
+        cached = getattr(part, "_released_view", None)
         if cached and cached[0] == sig:
             return cached[1]
-        view = bot.restricted_to({id(e) for k, (_s, e) in entry_keys(bot.kb).items() if k in released})
-        bot._released_view = (sig, view)
+        view = part.restricted_to({id(e) for k, (_s, e) in entry_keys(part.kb).items() if k in released})
+        part._released_view = (sig, view)  # type: ignore[attr-defined]
         return view
 
 
-def _read_release(s: Session, cfg: dict, bot) -> tuple[dict[str, str], str | None]:
+def _read_release(s: Session, cfg: dict, part: SafetyPart) -> tuple[dict[str, str], str | None]:
     from .models import KnowledgeDocument
     released: dict[str, str] = {}
     problem = capability_problem(s, cfg, CHAT)
     if problem is None:
         rows = {d.doc_key: d for d in s.scalars(select(KnowledgeDocument).where(
             KnowledgeDocument.status == "active", KnowledgeDocument.doc_key.like("medibot-kb/%")))}
-        for key, (_section, entry) in entry_keys(bot.kb).items():
+        for key, (_section, entry) in entry_keys(part.kb).items():
             doc, checksum = rows.get(key), entry_checksum(entry)
             if approval_problem(doc, cfg) is None and doc.checksum == checksum:
                 released[key] = checksum
@@ -279,12 +280,13 @@ def _read_release(s: Session, cfg: dict, bot) -> tuple[dict[str, str], str | Non
     return released, problem
 
 
-def chat_release(s: Session | None, cfg: dict, bot) -> ChatRelease | None:
-    """None outside production (MediBot is unchanged there); in production, what is released right now."""
+def chat_release(s: Session | None, cfg: dict, holder) -> ChatRelease | None:
+    """None outside production (nothing is limited there); in production, what is released right now."""
     if not enforced(cfg):
         return None
+    part = safety_of(holder)
     try:
-        released, problem = _read_release(s, cfg, bot)
+        released, problem = _read_release(s, cfg, part)
     except Exception as exc:  # noqa: BLE001 - fail closed; emergencies and contacts do not depend on this
         log.error("clinical release records could not be read (%s): nothing is released", type(exc).__name__)
         try:
@@ -292,13 +294,14 @@ def chat_release(s: Session | None, cfg: dict, bot) -> ChatRelease | None:
         except Exception:  # noqa: BLE001
             log.error("release session could not be reset")
         released, problem = {}, "release_status_unavailable"
-    return ChatRelease(_restricted(bot, released), released, len(entry_keys(bot.kb)), problem)
+    return ChatRelease(_restricted(part, released), released, len(entry_keys(part.kb)), problem)
 
 
-def attach(app, bot, cfg: dict) -> None:
-    """Give MediBot's shared safety decision (`knowledge.safety.precheck`) access to the current release state."""
+def attach(app, holder, cfg: dict) -> None:
+    """Give the shared safety decision (`knowledge.safety.precheck`) access to the current release state."""
+    part = safety_of(holder)
     if not enforced(cfg):
-        bot.content_release = None
+        part.content_release = None
         return
 
     def current() -> ChatRelease:
@@ -308,9 +311,9 @@ def attach(app, bot, cfg: dict) -> None:
         except Exception as exc:  # noqa: BLE001
             log.error("no session for the release records (%s): nothing is released", type(exc).__name__)
             s = None
-        return chat_release(s, cfg, bot)
+        return chat_release(s, cfg, part)
 
-    bot.content_release = current
+    part.content_release = current
 
 
 # ------------------------------------------------------------------------------------------------ responses
@@ -333,7 +336,7 @@ def withheld_response(view: ChatRelease, text: str = WITHHELD_TEXT) -> dict:
 
 def _refs(resp: dict, view: ChatRelease) -> dict[str, str] | None:
     """The released entries a response shows; None when that cannot be told (it is then not shown again later)."""
-    keys = {k: v for k, v in entry_keys(view.bot.kb).items() if k in view.released}
+    keys = {k: v for k, v in entry_keys(view.safety.kb).items() if k in view.released}
     kind, ref = resp.get("type"), resp.get("ref")
     if kind in FIXED_TYPES and not ref:
         found: list[str] = []
@@ -448,10 +451,10 @@ def limit_decision(decision, question: str, view: ChatRelease):
     resp = decision.response
     if decision.status == "emergency":
         cats = (resp.get("emergency") or {}).get("categories") or []
-        decision.response = limit_emergency(resp, view, view.bot._emergency_first_aid(question, cats))
+        decision.response = limit_emergency(resp, view, view.safety.first_aid(question, cats))
     elif decision.status == "refused" and resp is not None:
-        if resp.get("type") == "safety":  # MediBot's refusals can quote an entry: write them from released ones only
-            again = view.bot._safety_guard(view.bot.nlp.normalize(question))
+        if resp.get("type") == "safety":  # a refusal can quote an entry: write them from released ones only
+            again = view.safety.refusal(view.safety.nlp.normalize(question))
             generic = {"About medicine doses": lambda: rg.dosage_refusal(None),
                        "About choosing a medicine": lambda: rg.prescribe_refusal([]),
                        "I can't diagnose": lambda: rg.diagnosis_refusal(None)}.get(resp["title"])
@@ -503,11 +506,11 @@ def _citations_current(s: Session, cfg: dict, citations: list[dict]) -> bool:
     return True
 
 
-def stored_vita_messages(s: Session, cfg: dict, bot, messages: list[dict]) -> list[dict]:
+def stored_vita_messages(s: Session, cfg: dict, holder, messages: list[dict]) -> list[dict]:
     """Saved VITA messages as they may be shown now (saved copies stay as they are)."""
     if not enforced(cfg):
         return messages
-    view = chat_release(s, cfg, bot)
+    view = chat_release(s, cfg, holder)
     out = []
     for m in messages:
         r = m.get("response")

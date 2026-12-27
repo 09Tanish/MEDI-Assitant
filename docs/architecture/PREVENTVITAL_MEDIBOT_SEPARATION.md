@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-27. **Examined:** `f1cb468` ([#44](https://github.com/09Tanish/MEDI-Assitant/pull/44)). **Authorization:** [owner's requirement](../../governance/application_separation_authorization_2026-12-27.json), research and planning only.
 
-> **State on 2026-12-27: way A approved by the owner; SEP-1 built (section 17); SEP-2 to SEP-7 not started.** Sections 1 to 16 describe the state before SEP-1.
+> **State on 2026-12-27: way A approved by the owner; SEP-1 (section 17) and SEP-2 (section 18) built; SEP-3 to SEP-7 not started.** Sections 1 to 16 describe the state before SEP-1.
 
 > **A proposal. Nothing was moved, renamed or changed in either application** by the study itself. Written by the AI system that built the software; no second engineer has checked it. Both applications stay restricted research prototypes.
 
@@ -303,7 +303,7 @@ No probability is given. Clinical weight is for the safety officer.
 
 1. Way A, step by step. **Recommended.**
 2. SEP-1 as first step, then the divided AI-04, then SEP-2. **Recommended:** SEP-1 is small and ends the crossed identity.
-3. May VITA cite MediBot's 78 entries? **Proposal: no**, after a comparison (R12). Can wait until SEP-2.
+3. May VITA cite MediBot's 78 entries? **Proposal: no.** Measured in section 18: no answer is lost.
 4. One review workspace for both applications, inside PreventVital's staff area? **Proposal: yes**, with the application named in each review; MediBot has no accounts. Can wait until SEP-5.
 
 ## 17. SEP-1 as built
@@ -321,3 +321,31 @@ Approved by the owner on 2026-12-27 ([record](../../governance/separation_step1_
 
 **Still crossed, on purpose:** library entries called "… (MediBot summary)", which VITA could cite if they are imported (F11, SEP-2); names of capabilities on staff pages (SEP-5), where people review both applications; `/` belongs to MediBot until SEP-3, so PreventVital has no start address of its own yet.
 No rule, emergency text, refusal or release lock was changed. Way back: undo one commit; there is no migration.
+
+## 18. SEP-2 as built
+
+Started by the owner on 2026-12-27 ([record](../../governance/separation_step2_authorization_2026-12-27.json)). Description for users of the part: [MEDICAL_SAFETY_INTERFACE.md](MEDICAL_SAFETY_INTERFACE.md).
+
+| Finding | Now |
+|---|---|
+| F2, PreventVital imports MediBot | Rules, normaliser, refusals, texts and the name search lie in `medical_safety/`, which imports neither application. Four of the five crossings are gone |
+| F3, the decision takes the MediBot object | `app.extensions["medical_safety"].decide(text)`. The emergency model and the release state belong to this part. If MediBot is absent, PreventVital still decides |
+| Old names | Doors to the same objects. A value set through an old name reaches the shared part, so a tool cannot measure without the emergency model by mistake |
+
+**The fifth crossing stays:** `preventvital/chatmemory/store.py` imports `chatbot.storage`. Both are MediBot's own; only the folder is wrong. It holds visitors' chats, so it is not moved before SEP-4. The aim "no import from `preventvital` to MediBot's code" is therefore **met for all shared code and all code of PreventVital, not for that folder**.
+Also not moved: the order of the layers and the further layers in `preventvital/knowledge/` (shared by ownership; folders are SEP-7).
+
+**Same result, word for word.** `tools/safety_snapshot.py` recorded the state before the first change and after the move: the decision, its reply, MediBot's reply with and without the shared decision, its memory, and its symptom checker.
+
+| Mode | Texts | Emergency | Refused | Different |
+|---|---|---|---|---|
+| Phrase patterns only | 31,042 | 1,116 | 811 | **0** |
+| With the emergency model | 31,042 | 1,321 | 792 | **0** |
+| As in production, nothing released | 31,042 | 1,321 | 792 | **0** |
+| As in production, everything released | 31,042 | 1,321 | 792 | **0** |
+
+The texts are every sentence of up to 300 characters in the evaluation sets, the library files and the tests, many of them no questions. After the last small edits (the call `decide`, a field name) a sample of 597 was repeated, again without a difference; one word changed on purpose was found. This shows that nothing changed. **It says nothing about how well emergencies are recognised**; those figures stay as they were and RB-1 stays open.
+
+**F11, may VITA cite MediBot's 78 entries?** Measured with the 98 stored VITA questions on a copy of the demonstration data (word search, no language model): with the entries 5 replies cite MediBot, without them none. **51 of 68 medical questions are answered either way.** The demonstration already runs without them. Nothing was changed; the decision is the owner's.
+
+No rule, text, refusal or release lock was changed. Way back: undo one commit; there is no migration.

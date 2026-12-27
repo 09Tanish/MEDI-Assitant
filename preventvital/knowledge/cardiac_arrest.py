@@ -9,7 +9,7 @@ marked pending clinical review until a clinician signs off each claim (knowledge
 
 Localisation, flagged rather than hidden:
   * The source (MedlinePlus, US) says "Call 911"; India's emergency number 112 is used instead. 112 is the number
-    MediBot already uses for every emergency (chatbot/emergency_detector.py). [CLINICAL][SPEC] review required.
+    the shared rules use for every emergency (medical_safety/emergency_rules.py). [CLINICAL][SPEC] review required.
   * "Stay on the line and follow the dispatcher's instructions" was a product requirement in PR 8 with no source
     sentence. PR 8B links it to research evidence acquired under CC BY: a systematic review stating that
     dispatcher-assisted CPR increases neurologically intact survival after out-of-hospital cardiac arrest
@@ -29,8 +29,8 @@ import json
 import re
 from dataclasses import dataclass
 
-from chatbot import response_generator as rg
-from chatbot.emergency_detector import EMERGENCY_NUMBER_INDIA
+from medical_safety import replies as rg
+from medical_safety.emergency_rules import EMERGENCY_NUMBER_INDIA
 
 from .corpus import CORPUS_DIR
 

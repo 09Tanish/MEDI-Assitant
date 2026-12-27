@@ -114,7 +114,7 @@ def vita_message():
     try:
         with transaction() as s:
             c = conv.get(s, user.id, conv_id) if conv_id else None  # 404 before any work for another user's id
-            result = orchestrator.respond(get_service(), s, _cfg(), current_app.extensions["medibot"], user.id,
+            result = orchestrator.respond(get_service(), s, _cfg(), current_app.extensions["medical_safety"], user.id,
                                           text, use_personal=use_personal)
             stored, conversation = False, None
             if conv.memory_allowed(s, user.id):
@@ -175,7 +175,7 @@ def vita_conversation(conv_id: str):
     with transaction() as s:
         c = conv.get(s, user.id, conv_id)
         out = {**conv.conversation_json(c), "messages": stored_vita_messages(
-            s, _cfg(), current_app.extensions["medibot"], conv.messages(s, user.id, conv_id))}
+            s, _cfg(), current_app.extensions["medical_safety"], conv.messages(s, user.id, conv_id))}
     return jsonify(out)
 
 

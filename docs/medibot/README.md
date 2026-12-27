@@ -14,8 +14,8 @@ A medical chatbot for general health information. **A separate application** in 
 | Tests | `tests/test_chatbot.py`, `tests/test_symptoms.py`, `tests/integration/test_chat_memory.py`, `tools/browser/medibot_check.js` |
 | Owner of each file | [`governance/applications.json`](../../governance/applications.json) |
 
-**Shared with PreventVital:** the decision about emergencies and refusals, limits, encryption, deletion after a restore, review of content. MediBot must never start without the shared emergency decision.
+**Shared with PreventVital:** the [decision about emergencies and refusals](../architecture/MEDICAL_SAFETY_INTERFACE.md), limits, encryption, deletion after a restore, review of content. MediBot must never start without the shared emergency decision.
 
 **Not known:** how correct its answers are, how well the symptom checker works, how people use it. Emergency figures: [EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md), always the line of MediBot.
 
-**Still together:** both applications run in one program with one database, cookie, key and version (steps SEP-2 to SEP-6).
+**Still together:** both applications run in one program with one database, cookie, key and version (steps SEP-3 to SEP-6).

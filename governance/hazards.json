@@ -15,7 +15,7 @@
    "existing_controls": [
     {
      "control": "Rule-based detection runs before any retrieval or LLM",
-     "ref": "chatbot/emergency_detector.py"
+     "ref": "medical_safety/emergency_rules.py"
     },
     {
      "control": "Multilingual cues on both chat routes",
@@ -39,7 +39,7 @@
     },
     {
      "control": "Package 1: a message that is not understood still shows 112 and Tele-MANAS 14416",
-     "ref": "chatbot/response_generator.py"
+     "ref": "medical_safety/replies.py"
     }
    ],
    "verification": [
@@ -566,7 +566,7 @@
     },
     {
      "control": "Dosage questions are refused before retrieval by the shared safety precheck (MediBot pattern, widened in Phase 13 to spelled-out units)",
-     "ref": "chatbot/engine.py"
+     "ref": "medical_safety/refusals.py"
     },
     {
      "control": "Package 1: medicine decisions refused in more wordings, in both chats",
@@ -609,7 +609,7 @@
     },
     {
      "control": "Package 1: a message that is not understood still shows 112 and Tele-MANAS 14416",
-     "ref": "chatbot/response_generator.py"
+     "ref": "medical_safety/replies.py"
     }
    ],
    "verification": [
@@ -2306,7 +2306,7 @@
    "existing_controls": [
     {
      "control": "Widened patterns",
-     "ref": "chatbot/emergency_detector.py"
+     "ref": "medical_safety/emergency_rules.py"
     },
     {
      "control": "Local semantic check that can only add an emergency response",
@@ -2326,7 +2326,7 @@
     },
     {
      "control": "Package 1: a message that is not understood still shows 112 and Tele-MANAS 14416",
-     "ref": "chatbot/response_generator.py"
+     "ref": "medical_safety/replies.py"
     }
    ],
    "verification": [
@@ -2548,7 +2548,7 @@
    "existing_controls": [
     {
      "control": "Patterns for counts in words and medicine names on all routes",
-     "ref": "chatbot/emergency_detector.py"
+     "ref": "medical_safety/emergency_rules.py"
     },
     {
      "control": "Frozen red-team set in the test suite",

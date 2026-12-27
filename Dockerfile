@@ -66,7 +66,7 @@ RUN --mount=type=secret,id=build_ca,required=false \
 COPY . .
 RUN useradd --system --uid 10001 --home /app preventvital \
  && mkdir -p /data && chown preventvital /data && chmod 700 /data \
- && python -m compileall -q app.py preventvital chatbot migrations
+ && python -m compileall -q app.py medical_safety preventvital chatbot migrations
 
 USER preventvital
 EXPOSE 8000
