@@ -198,6 +198,9 @@ export interface Answers {
         revision: string
         status: string
       }
+      database_access?: {
+        status: string
+      }
       emergency_recognition: {
         detail?: string
         status: string
@@ -209,6 +212,7 @@ export interface Answers {
         status: string
       }
       report_storage: {
+        detail?: string
         initialized?: boolean
         sampled_missing?: number
         status: string

@@ -51,6 +51,7 @@ from pathlib import Path
 from cryptography.fernet import Fernet, InvalidToken
 from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.engine import make_url
+from sqlalchemy.exc import SQLAlchemyError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -457,7 +458,25 @@ def restore_backup(bundle: str, database_url: str, storage_dir: str, backup_key:
             os.chmod(ledger, 0o600)
     result = validate_restore(m, url, storage_dir)
     _lock_details(url, {**lock, "restored": result["status"] == "ok", "restore": result, "restore_ended_at": _now()})
-    return result | {"locked": True}
+    return result | {"locked": True} | _medibot_access(url)
+
+
+def _medibot_access(url: str) -> dict:
+    """SEP-4: a bundle holds no roles and no rights, so MediBot's role has none in the new database until they are given again."""
+    from preventvital import data_access
+    role = os.environ.get(data_access.SETTING, "").strip()
+    if not role:
+        return {}
+    engine = create_engine(url)
+    try:
+        found = data_access.give(engine, role)
+        return {"medibot_access": "given" if not found["more"] and not found["less"] else "not as planned"}
+    except data_access.DataAccessError as exc:
+        return {"medibot_access": f"not given: {exc}"}
+    except SQLAlchemyError as exc:
+        return {"medibot_access": f"not given: {type(exc).__name__}"}
+    finally:
+        engine.dispose()
 
 
 def validate_restore(manifest: dict, database_url: str, storage_dir: str) -> dict:

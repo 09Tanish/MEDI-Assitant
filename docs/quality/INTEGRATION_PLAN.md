@@ -376,3 +376,8 @@ PreventVital's pages, a question back for unclear names of medicines, and two to
 
 **Proposal, not yet approved by the owner. Nothing is merged.** Batch M becomes #37 to **#49**, and the one merge becomes the merge of **#49**. MediBot's addresses move from `app.py` to `medibot_app.py`, and each application gets a start of its own:
 no migration, no package, no changed rule or text. The joint start stays the default of the image. A reviewer should compare the moved addresses (`git diff -M -C`) and read `preventvital/server.py`, `medibot_settings.py` and the key handling in `preventvital/config.py`.
+
+## 23. Update for #50 (2026-12-27)
+
+**Proposal, not yet approved by the owner. Nothing is merged.** Batch M becomes #37 to **#50**, and the one merge becomes the merge of **#50**. No migration, no package, no moved row, no changed rule or text. The joint start and `render.yaml` work as before without any new setting.
+A reviewer should read `governance/database_access.json`, `preventvital/data_access.py` and `tests/integration/test_data_border.py`. Whoever starts MediBot alone in production has to create its role first ([runbook](../operations/DEPLOYMENT_RUNBOOK.md), section 1).

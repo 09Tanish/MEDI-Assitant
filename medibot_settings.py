@@ -1,7 +1,8 @@
 """
 The settings of MediBot on its own (SEP-3). Every name starts with MEDIBOT_.
 
-While both applications share one database (until SEP-4), some settings are the same for both. Those in SHARED are also read
+Both applications share one database, in which MediBot has a role of its own with few rights (SEP-4,
+preventvital/data_access.py). Settings that are the same for both, those in SHARED, are also read
 under PreventVital's name when MediBot's own is not set; the start then says which. Nothing else of PreventVital's settings is
 read: no mail, no report files, no library, no model for answers.
 
@@ -16,8 +17,8 @@ from pathlib import Path
 
 from preventvital import local_only
 from preventvital.config import (
-    BASE_DIR, CONFIGS, ENV_VAR, MEDIBOT, ConfigError, data_keys, equal_keys, key_problems, listed_keys, normalize_database_url,
-    production_limits, read_secret_files, resolve_environment, server_problems, signing_key,
+    BASE_DIR, CONFIGS, ENV_VAR, MEDIBOT, ConfigError, data_keys, default_file, equal_keys, key_problems, listed_keys,
+    normalize_database_url, production_limits, read_secret_files, resolve_environment, server_problems, signing_key,
 )
 
 log = logging.getLogger("medibot")
@@ -62,7 +63,7 @@ def load_settings(env: str, db_path: str | None = None, overrides: dict | None =
     cfg.update(APPLICATION=MEDIBOT, RATE_LIMITS=dict(cfg["RATE_LIMITS"]), MAIL_TRANSPORT="none", LAB_STORAGE_DIR=None,
                KNOWLEDGE_DIR=None, DEMO=os.environ.get("PREVENTVITAL_DEMO") == "1", AUDIT_KEY=None)
     url = _read("DATABASE_URL", borrowed) or os.environ.get("DATABASE_URL")
-    cfg["DATABASE_URL"] = normalize_database_url(url or f"sqlite:///{db_path or BASE_DIR / 'database' / 'medibot.db'}")
+    cfg["DATABASE_URL"] = normalize_database_url(url or f"sqlite:///{db_path or default_file(MEDIBOT)}")
     cfg["DATA_KEYS"] = _data_keys(cfg, borrowed)
     cfg["METRICS_TOKEN"] = _read("METRICS_TOKEN", borrowed) or None
     for name in ("DB_STATEMENT_TIMEOUT_MS", "TRUSTED_PROXY_COUNT", "CLINICAL_APPROVAL_MAX_AGE_DAYS"):

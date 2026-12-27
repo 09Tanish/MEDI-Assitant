@@ -344,6 +344,17 @@ def resolve_environment(env_name: str | None = None) -> str:
     return env_name
 
 
+def default_file(application: str, folder: Path | None = None) -> Path:
+    """Development without a database address: one SQLite file for each application (SEP-4). The joint start keeps the file it
+    always had. Nothing is moved: what was saved there stays there and is named once."""
+    folder = folder or BASE_DIR / "database"
+    common, own = folder / "medibot.db", folder / {PREVENTVITAL: "preventvital.db", MEDIBOT: "medibot_alone.db"}.get(application, "medibot.db")
+    if own != common and common.exists() and not own.exists():
+        log.warning("A new, empty database/%s is used. What was saved with the joint start stays in database/%s; nothing was moved. "
+                    "To go on with it, set %s_DATABASE_URL to that file.", own.name, common.name, application.upper())
+    return own
+
+
 def load_config(env_name: str | None = None, db_path: str | None = None,
                 overrides: dict | None = None, *, application: str = BOTH) -> dict:
     """Build the settings of PreventVital, or of both applications in one server. MediBot alone: medibot_settings.py.
@@ -359,8 +370,7 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
 
     url = os.environ.get("PREVENTVITAL_DATABASE_URL") or os.environ.get("DATABASE_URL")
     if not url:
-        path = Path(db_path) if db_path else BASE_DIR / "database" / "medibot.db"
-        url = f"sqlite:///{path}"
+        url = f"sqlite:///{Path(db_path) if db_path else default_file(application)}"
     cfg["DATABASE_URL"] = normalize_database_url(url)
     read_secret_files()
     cfg["DATA_KEYS"] = data_keys(cfg)

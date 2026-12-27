@@ -24,7 +24,20 @@ stay unavailable in production until their release gates are approved (`docs/qua
 | Watcher | `python deploy/watch.py`, beside the web server with `PREVENTVITAL_EMBEDDED_WORKER=1`, or the argument `watch`; better on another machine (`MONITORING.md`) |
 | Language models | **None.** Production refuses every model provider other than `none`, `VITA_LLM_MODE=research` and `MEDIBOT_USE_OLLAMA=1` (`preventvital/config.py`) |
 
-**Which application a container runs** (SEP-3): `START_APPLICATION` = `both` (default, as before), `preventvital` or `medibot`. MediBot needs its own settings ([list](../medibot/README.md#settings-of-medibot-on-its-own)), has no report worker, and until SEP-4 uses the same database and safekeeping directory. Run its hourly maintenance in its own container (argument `maintenance`); PreventVital's also ends old chats. The backup covers both; give it `MEDIBOT_DATA_KEYS` too, or its check fails. Give each its own host name. Way back: `both` with both data keys.
+**Which application a container runs** (SEP-3): `START_APPLICATION` = `both` (default, as before), `preventvital` or `medibot`. MediBot needs its own settings ([list](../medibot/README.md#settings-of-medibot-on-its-own)), has no report worker, and uses the same database and safekeeping directory. Set `PREVENTVITAL_SAFEKEEPING_DIR` to a directory apart from the reports and give MediBot's container only that one. Run its hourly maintenance in its own container (argument `maintenance`); PreventVital's also ends old chats. The backup covers both; give it `MEDIBOT_DATA_KEYS` too, or its check fails. Give each its own host name. Way back: `both` with both data keys.
+
+**MediBot's own database role** (SEP-4). Needed before MediBot runs alone in production; the joint start needs none. Once, with PreventVital's database address:
+
+```sql
+CREATE ROLE medibot LOGIN PASSWORD 'a long random password from the secret store';
+```
+
+```bash
+flask --app preventvital_app preventvital medibot-access --role medibot
+```
+
+It says "exactly the rights of governance/database_access.json" or names every difference (exit code 1). `--check` only compares. Then set `PREVENTVITAL_MEDIBOT_DATABASE_ROLE=medibot` for PreventVital and for the restore tool, so that `migrate` and a restore give the rights again, and give MediBot `MEDIBOT_DATABASE_URL=postgresql://medibot:…@host/database`. Update PreventVital first: only its `migrate` changes tables.
+MediBot does not start when its role can do more than the list, and `/api/ready` says `database_access_incomplete` when it can do less.
 
 ## 2. Required configuration (environment variables only)
 

@@ -16,6 +16,7 @@ the release-candidate container.
 | Backup key (`PREVENTVITAL_BACKUP_KEY`) | Hosting secret store and offline | Not in the bundle. Must differ from every data key (the tool refuses otherwise) |
 | Knowledge index | Table of the database, and a file in `/data/knowledge_index` | The table is in the bundle; the file is made again by itself |
 | Saved MediBot chats | Database | In the bundle, encrypted. Unsaved chats (six hours) are left out |
+| Rights of MediBot's database role (SEP-4) | Database | **Not in the bundle**, like roles and passwords. `restore` gives them again when `PREVENTVITAL_MEDIBOT_DATABASE_ROLE` is set (`"medibot_access": "given"`); on a new database server create the role first. Else run `preventvital medibot-access`. Until then MediBot stays closed except for emergencies |
 | Key file (`PREVENTVITAL_KEY_FILE`) | Data volume | Copy it after every change of a key. Useless without the wrapping key or the recovery key (`KEY_MANAGEMENT.md`) |
 | Deletions and copies of the audit seals | `PREVENTVITAL_SAFEKEEPING_DIR` | Copy the directory every day to other storage. It must be newer than the bundle that is restored |
 

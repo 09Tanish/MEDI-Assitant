@@ -14,7 +14,7 @@ databases:
     ipAllowList: []           # reachable only from Render services in the same account/region
 
 # This service starts both applications, as before. Since SEP-3 START_APPLICATION=preventvital or medibot starts one of them
-# (docs/operations/DEPLOYMENT_RUNBOOK.md); a separate MediBot service is not proposed here before SEP-4 parts the database.
+# (docs/operations/DEPLOYMENT_RUNBOOK.md); a separate MediBot service needs a second database role first (section 1 there).
 services:
   - type: web
     name: preventvital

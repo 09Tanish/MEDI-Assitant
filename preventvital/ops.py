@@ -120,10 +120,22 @@ def _recovery_check(app: Flask) -> dict:
         return {"status": "error", "code": "recovery_state_unknown"}
 
 
+def _access_check(app: Flask) -> dict:
+    """SEP-4: MediBot alone has exactly the rights that it needs. Only in production, where it has a role of its own."""
+    from . import data_access
+    try:
+        found = data_access.own_problem(app.extensions["preventvital"].db.engine)
+    except SQLAlchemyError:
+        return {"status": "error", "code": "database_access_unknown"}
+    return {"status": "error", "code": found[0]} if found else {"status": "ok"}
+
+
 def readiness(app: Flask) -> tuple[bool, dict]:
     ext = app.extensions["preventvital"]
     checks = {"emergency_recognition": _emergency_check(app),
               "database": _database_check(ext), "recovery": _recovery_check(app), "encryption": _keys_check(ext), "report_storage": _storage_check(ext)}
+    if ext.cfg["APPLICATION"] == MEDIBOT and ext.cfg["ENV_NAME"] == "production":
+        checks["database_access"] = _access_check(app)
     ready = all(c["status"] in ("ok", "disabled") for c in checks.values())
     return ready, {"status": "ready" if ready else "not_ready", "environment": ext.cfg["ENV_NAME"],
                    "version": VERSION, "release": RELEASE, "commit": commit(), "checks": checks}

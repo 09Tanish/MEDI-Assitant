@@ -26,11 +26,13 @@ Operator commands:  flask --app app preventvital <command>      (PreventVital on
 from __future__ import annotations
 
 import logging
+import os
 
 import click
 from flask import current_app
 from flask.cli import AppGroup
 from sqlalchemy import select
+from sqlalchemy.exc import SQLAlchemyError
 
 from . import migrate as migrations
 from .accounts import second_factor
@@ -40,6 +42,7 @@ from .core import audit, crypto
 from .core.authz import is_staff
 from .core.db import independent_session, transaction, utcnow
 from .core.errors import ApiError, clean_email
+from . import data_access
 from .operations.keys import group as keys_group
 from .operations.recovery import group as recovery_group
 from .operations.keys import rotate_encryption, rotate_lab_encryption, rotation_targets  # noqa: F401
@@ -61,6 +64,42 @@ def migrate_cmd():
     if store and (moved := move_earlier_file(store.db)):
         click.echo(f"Moved {moved} saved anonymous chat(s) from the earlier file into the database.")
     click.echo(f"Database is at revision {migrations.current_revision(_ext().cfg['DATABASE_URL'])}.")
+    if role := os.environ.get(data_access.SETTING, "").strip():
+        try:                                # MediBot's matter: PreventVital starts in any case, and MediBot stays closed
+            _say_access(role, data_access.give(_ext().db.engine, role))
+        except (data_access.DataAccessError, SQLAlchemyError) as exc:
+            click.echo(f"MediBot's database role got no rights: {_reason(exc)}", err=True)
+
+
+def _reason(exc: Exception) -> str:
+    return str(exc) if isinstance(exc, data_access.DataAccessError) else type(exc).__name__
+
+
+def _say_access(role: str, found: dict[str, list[str]]) -> bool:
+    for x in found["more"]:
+        click.echo(f"TOO MUCH: {x}", err=True)
+    for x in found["less"]:
+        click.echo(f"MISSING: {x}", err=True)
+    right = not found["more"] and not found["less"]
+    click.echo(f"MediBot's database role {role}: " + ("exactly the rights of governance/database_access.json" if right else "NOT as planned"))
+    return right
+
+
+@group.command("medibot-access")
+@click.option("--role", envvar=data_access.SETTING, required=True, help="MediBot's role in this database (it must exist).")
+@click.option("--check", is_flag=True, help="Change nothing, only compare.")
+def medibot_access_cmd(role, check):
+    """SEP-4: give MediBot's own database role exactly the rights it needs, and take away every other one."""
+    engine = _ext().db.engine
+    try:
+        if check and engine.dialect.name != "postgresql":
+            raise data_access.DataAccessError("only PostgreSQL has roles")
+        found = data_access.differences(engine, role) if check else data_access.give(engine, role)
+    except (data_access.DataAccessError, SQLAlchemyError) as exc:
+        raise click.ClickException(_reason(exc)) from exc
+    audit.record("security.database_access", "success" if not found["more"] and not found["less"] else "failure",
+                 details={"kind": "check" if check else "give", "scope": "medibot"})
+    raise SystemExit(0 if _say_access(role, found) else 1)
 
 
 @group.command("revision")

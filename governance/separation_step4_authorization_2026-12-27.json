@@ -1,0 +1,42 @@
+{
+ "_about": "Repository owner's acceptance of SEP-3 and start of SEP-4. A record of an owner decision, not a clinical, legal or regulatory approval and not authorization to merge or deploy.",
+ "date": "2026-12-27",
+ "decided_by": "repository owner",
+ "decision": "acceptance_and_start",
+ "owner_words": [
+  "Accept, start SEP-4"
+ ],
+ "question_answered": "Do you accept SEP-3, and should I start SEP-4, the separate database access for each application?",
+ "accepted": {
+  "pr": 49,
+  "branch": "feature/separation-3-two-starts",
+  "head": "2c20396d0b9c49a840384d59b36f67b9119aeaef",
+  "note": "All 32 checks had passed, one after a repeat"
+ },
+ "authorized": "SEP-4 (docs/architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md, sections 7 and 12): a database role for each application, tests of refusal, a file each in development, a restore exercise with both",
+ "branch": "feature/separation-4-data-access",
+ "release_blockers": {
+  "RB-1": "open",
+  "RB-2": "corrected in code, subject to independent verification and clinical approval",
+  "RB-3": "corrected in code, subject to independent verification and clinical approval"
+ },
+ "preserved": {
+  "weaknesses": 28,
+  "open_hazards": 83,
+  "candidate_hazards": 7,
+  "clinical_approvals": 0,
+  "frozen_prototype": "b7dc8fb54c57049c6935254d36535acd1ec99edf"
+ },
+ "not_authorized": [
+  "MediBot's part of AI-04 (MB-01), SEP-5 to SEP-7 or another package without a separate start",
+  "A second database for MediBot: moving chats needs its own approved plan",
+  "Changing which entries VITA may cite (F11); open decision of the owner",
+  "Tuning recognition on own messages",
+  "Migrating, deleting or copying patient information",
+  "Changing emergency rules",
+  "Merging or changing main",
+  "Public deployment",
+  "Publishing a release or pushing a tag"
+ ],
+ "next": "Stop after SEP-4"
+}

@@ -69,7 +69,7 @@ python tools/backup.py restore BUNDLE --database-url URL --storage-dir /data/lab
 
 It must report `"locked": true` and no failed check. If it fails, start again with another empty database.
 
-**4. Start the program** with the new database, a new `PREVENTVITAL_SAFEKEEPING_DIR` and the same keys. `/api/ready` answers 503 with `recovery_in_progress`. That is right.
+**4. Start the program** with the new database, a new `PREVENTVITAL_SAFEKEEPING_DIR` and the same keys. `/api/ready` answers 503 with `recovery_in_progress`. That is right. MediBot, when it runs alone, gets the same new address (with its own role), the same new directory and is closed by the same lock; its role has no rights until they are given again ([backup](BACKUP_AND_RECOVERY.md)).
 
 **5. Do the deletions again.**
 

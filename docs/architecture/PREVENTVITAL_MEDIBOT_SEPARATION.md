@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-27. **Examined:** `f1cb468` ([#44](https://github.com/09Tanish/MEDI-Assitant/pull/44)). **Authorization:** [owner's requirement](../../governance/application_separation_authorization_2026-12-27.json), research and planning only.
 
-> **State on 2026-12-27: way A approved by the owner; SEP-1 (section 17), SEP-2 (section 18) and SEP-3 (section 19) built; SEP-4 to SEP-7 not started.** Sections 1 to 16 describe the state before SEP-1.
+> **State on 2026-12-27: way A approved by the owner; SEP-1 (section 17), SEP-2 (section 18), SEP-3 (section 19) and SEP-4 (section 20) built; SEP-5 to SEP-7 not started.** Sections 1 to 16 describe the state before SEP-1.
 
 > **A proposal. Nothing was moved, renamed or changed in either application** by the study itself. Written by the AI system that built the software; no second engineer has checked it. Both applications stay restricted research prototypes.
 
@@ -388,3 +388,34 @@ Started by the owner on 2026-12-27 ([record](../../governance/separation_step3_a
 **Measured on this change:** 597 stored sentences in two modes give the same decision and reply as before, word for word, with the joint start and with MediBot alone. In the browser: MediBot 42 of 42 checks together and 42 of 42 alone, while PreventVital ran alone beside it with 304 of 304; the joint demonstration 434 of 434. No person has used the separate starts.
 
 **Still in common until SEP-4:** the database with one role, the backup, the service stop and the recovery lock. MediBot loads PreventVital's table definitions, and PreventVital loads the store of saved chats to count and end them. A MediBot with a database of its own is therefore not offered yet. Version and image are SEP-6.
+
+## 20. SEP-4 as built
+
+PreventVital and MediBot keep **one** PostgreSQL database. MediBot signs in to it with a role of its own, and the database refuses it everything that is not on a list.
+
+| What MediBot's role may do | Tables |
+|---|---|
+| Read, write, delete | Its own four: `conversations`, `messages`, `chat_sessions`, `chat_session_conversations` |
+| Add a line, read none | `audit_events` |
+| See whether the service is stopped, locked or released | `service_controls`, `release_gate_decisions`, `alembic_version`; `recovery_locks`, where it may also close a database that is older than its records, but never open one |
+| See whether a medical text was approved | `knowledge_documents`, `knowledge_claims`, `review_decisions`, `reviewer_credentials`; of `knowledge_chunks`, `review_items` and `audit_seals` only named columns |
+| **Nothing** | Every other table: accounts, consents, reports, values, VITA's chats, the sign-in limits. A new table is closed until somebody puts it on the list |
+
+The list with a reason for each entry is [`governance/database_access.json`](../../governance/database_access.json). It is shorter than section 7 planned: MediBot alone counts its limits in memory, so it needs no right on `rate_limits` and cannot clear PreventVital's sign-in limits.
+
+* **Giving the rights:** `flask --app preventvital_app preventvital medibot-access --role medibot` takes everything from the role and gives the list, in one step. With `PREVENTVITAL_MEDIBOT_DATABASE_ROLE` set, `migrate` and the restore tool do it too. The person who runs the server creates the role and its password; the program stores neither.
+* **MediBot checks itself.** In production it does not start with a role that can do more, also through one column, a view, another schema, ownership or membership in another role. With less it starts, answers emergencies, shows nothing else and is not ready (`/api/ready`).
+* **MediBot no longer changes tables** in the common database. Its `migrate` says when PreventVital's has to run first.
+* **Development with SQLite** has no roles, so without a database address each start has its own file: joint `medibot.db` as before, PreventVital `preventvital.db`, MediBot `medibot_alone.db`. **Nothing was moved or copied.** The start names the old file when there is one. In production MediBot refuses a file that holds accounts.
+* **Restore exercise with both** (`tests/integration/test_data_border.py`): two people save chats in MediBot, a backup is made, one deletes the chat, the database is lost. After the restore MediBot is closed too and still answers emergencies; at the end the deleted chat is deleted again, the other one is there, and the wall stands. No right is in a backup, so the restore gives them again.
+* **Chat numbers:** neither application answers for a conversation number of the other.
+
+**What the wall does not do**
+
+* PreventVital's role owns the tables. It must delete old chats and make the backup, so it can reach MediBot's rows. It cannot read their text when MediBot uses its own key.
+* The **joint start** (`app.py`) is one program with one role. The wall exists only when each application runs alone.
+* MediBot can add false lines to the audit log, and reads names and registrations of reviewers and the free-text reasons of releases and stops. None of this is about patients.
+* The directory with the list of deletions is common. Whoever takes over MediBot's server could damage that list; the hourly encrypted copy (`tools/backup.py ledger-copy`) is the protection. Give MediBot only that directory, not the one with the reports.
+* A MediBot with a **database of its own** is still not offered: that would move chats and needs its own approved plan (section 7).
+
+**Way back:** give MediBot PreventVital's database address again only with the joint start (`START_APPLICATION=both`). `DROP OWNED BY medibot; DROP ROLE medibot;` removes the role; it owns no data. There is no migration to undo.

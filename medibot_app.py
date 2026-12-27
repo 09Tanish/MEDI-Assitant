@@ -16,6 +16,7 @@ from datetime import datetime
 import click
 from flask import Flask, Response, current_app, jsonify, render_template, request, session
 from flask.cli import AppGroup
+from sqlalchemy.exc import SQLAlchemyError
 
 from chatbot import llm_adapter
 from chatbot.engine import MAX_MESSAGE_LENGTH, MediBot
@@ -25,8 +26,9 @@ from chatbot.storage import SessionStore
 from medical_safety import SafetyPart
 from medibot_settings import environment, load_settings
 from preventvital import init_foundation, server
-from preventvital.config import MEDIBOT
+from preventvital.config import MEDIBOT, ConfigError
 from preventvital.knowledge import content_policy
+from preventvital import data_access
 from preventvital.server import bad_request
 
 log = logging.getLogger("medibot")
@@ -311,6 +313,21 @@ def register(app: Flask, bot: MediBot) -> None:
         routes(app, ctx)
 
 
+def refuse_wide_access(app: Flask) -> None:
+    """SEP-4: in production MediBot does not start with a database role that can do more than MediBot needs, for example read
+    health records. Without a database it starts: emergencies are answered and /api/ready says what is missing."""
+    ext = app.extensions["preventvital"]
+    if ext.cfg["ENV_NAME"] != "production":
+        return
+    try:
+        found = data_access.own_problem(ext.db.engine)
+    except SQLAlchemyError as exc:
+        log.error("the rights of MediBot in the database could not be read (%s)", type(exc).__name__)
+        return
+    if found and found[0] == "database_access_too_wide":
+        raise ConfigError(f"Not started: {found[1]}. See docs/operations/DEPLOYMENT_RUNBOOK.md, section 1")
+
+
 def create_app(db_path: str | None = None, kb_path: str | None = None, *,
                env: str | None = None, overrides: dict | None = None) -> Flask:
     """`env`: development | testing | production (else MEDIBOT_ENV or PREVENTVITAL_ENV; there is no default)."""
@@ -320,6 +337,7 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
     bot = new_bot(app, kb_path)
     init_foundation(app, cfg=cfg)
     server.refuse_without_safety(app)
+    refuse_wide_access(app)
     register(app, bot)
     server.common_routes(app, lambda path: {"name": "MediBot", "home": "/"}, rephrasing=llm_adapter.is_enabled)
     app.cli.add_command(group)
@@ -332,11 +350,18 @@ group = AppGroup("medibot", help="MediBot operator commands: flask --app medibot
 
 @group.command("migrate")
 def migrate_cmd():
-    """Bring the database to the latest schema, and move the chats of an earlier release into it."""
+    """Bring the database to the latest schema, and move the chats of an earlier release into it. With MediBot's own role in the
+    common database it only looks: PreventVital's `migrate` changes the tables."""
     from preventvital import migrate
     from preventvital.chatmemory.store import move_earlier_file
-    url = current_app.extensions["preventvital"].cfg["DATABASE_URL"]
-    migrate.upgrade(url)
+    from preventvital.ops import head_revision
+    ext = current_app.extensions["preventvital"]
+    url = ext.cfg["DATABASE_URL"]
+    if data_access.may_change_tables(ext.db.engine):
+        migrate.upgrade(url)
+    elif (found := migrate.current_revision(url)) != head_revision():
+        raise click.ClickException(f"The common database is at revision {found}, this program needs {head_revision()}. MediBot's role "
+                                   "cannot change tables: run PreventVital's `migrate` first.")
     if moved := move_earlier_file(current_app.extensions["medibot_store"].db):
         click.echo(f"Moved {moved} saved chat(s) from the earlier file into the database.")
     click.echo(f"Database is at revision {migrate.current_revision(url)}.")

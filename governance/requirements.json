@@ -3231,7 +3231,26 @@
     "tools/browser/medibot_check.js"
    ],
    "status": "implemented_technically_verified",
-   "status_note": "One database with one role until SEP-4. Not deployed."
+   "status_note": "One database; MediBot has its own role in it since SEP-4 (REQ-218). Not deployed."
+  },
+  {
+   "id": "REQ-218",
+   "source_section": "Separation step SEP-4, started by the owner on 2026-12-27",
+   "requirement": "MediBot alone uses a database role that the database refuses every health table and account. In production it does not start with a wider one. The stop, the recovery lock and the release state still reach it, chats deleted after a backup stay deleted after a restore, and no row is moved.",
+   "implementation": [
+    "governance/database_access.json",
+    "preventvital/data_access.py",
+    "medibot_app.py",
+    "preventvital/cli.py",
+    "preventvital/ops.py",
+    "preventvital/config.py",
+    "tools/backup.py"
+   ],
+   "verification": [
+    "tests/integration/test_data_border.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Tested on PostgreSQL 16 on test machines. Not deployed. The joint start has one role."
   }
  ]
 }

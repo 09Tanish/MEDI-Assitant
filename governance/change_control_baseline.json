@@ -30,10 +30,12 @@
   "preventvital/knowledge/cardiac_arrest.py": "4667b097f473cbbd266efd2e85983fcadf0d010612aac9ad3878624c0e61ebe1",
   "preventvital/knowledge/retrieval.py": "477550e17a7d98d0d3fdecb91c656b92e8f4077e466256786792fd3436c6136a",
   "preventvital/knowledge/embeddings.py": "b670105ea1990079a64a8d5e5950269b5e00c7edc13c08ed9b2dd359ee03aa11",
-  "preventvital/config.py": "328c5805cdb5230b080ed21ce560c0aa15e343b109cb6322e644db842cdd77c5",
+  "preventvital/config.py": "8b28509059daeb11cf55f3ed19a44ef8e5099d8dd77b4d8ffee67423424fa77b",
   "preventvital/server.py": "4eedad3101cc4027f47b14db14e7c062dd7e7431fe97e53480e6d019808f2f15",
-  "medibot_app.py": "ca0522a5f5a38d31d2f63aa0cdc773e3b11c3a0fa76d8ad44e4798e87e652196",
-  "medibot_settings.py": "23a7bb4a6230298113f0ed0ad37bfc1ca882f2d6e57b55367e4ec8f217e1b7d6",
+  "medibot_app.py": "001227577bdc59d5735cbe11844e92af981fb9352d4becfa49a22b45d3b2f92c",
+  "medibot_settings.py": "e6bea8276c588d7abb1d3e209e6bcbfbc8368ff9271c35001e9b236839132ea6",
+  "preventvital/data_access.py": "0a8fb1b34563eac051187382228bd73eeb4c230aace13414d1ea37b9a40cb426",
+  "governance/database_access.json": "20d7744efc35d13b67a06a4d72de83600c62d4c92e9ee98021a326ee4871e0e6",
   "preventvital/labs/parser.py": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078",
   "preventvital/labs/normalize.py": "80a0b4cc37da5c31557574571c79ecf59694379f5a18b3a6f8265c1cbf7fb1b9",
   "preventvital/labs/catalogue.py": "356eb1a7325cafd3c05bb24795ec03d972ea8fda644cd50f804df6ed5650b1a5",
@@ -66,8 +68,8 @@
   "preventvital/vita/conversations.py": "6e5d3382e4ee5224f88f320095f1f2c7ce4905c18987422ed1c32cfad5ebb595",
   "preventvital/labs/files.py": "6278c9021bdb1cfa912f13896057095b450e9f19de0c4e3e2cb72fe1e7251d7f",
   "preventvital/labs/textract.py": "5232378d41b5526f8c9552b524e4717f8e5adce1a6a344d3e6942b1d86b31b4c",
-  "preventvital/ops.py": "99b70a2089558885ec46799839934fa1ba104dd96c904bcd1f15d9ffb3751d6a",
-  "tools/backup.py": "4b2fa2af64dad5d86390d20471082d6e0a793665bc538c0f0521eb9221920efb",
+  "preventvital/ops.py": "ee8478c9c60685953ec794eef2e3bf0d1e6988d947f8a28d02a3a956d2d5b868",
+  "tools/backup.py": "b533dec76bbe4a4d8543597a28b5da1f5d7ffedf2b2e546fb11a56324cd0fcf4",
   "preventvital/__init__.py": "5ebf1493a4c35e454e0cfcc3a9e26b58bd50f348b1c0afcac22fbda5d3474bf3",
   "governance/vita_generation.json": "ef19efbe112540663bc606b2fa8e1e2a7ee69860042baf53204f338c4344abb9",
   "frontend/src/components/vita/EmergencyPanel.tsx": "0e19869c83daadb49694b5cf0aa54f042d944111fd61443edf2e7f8d38667c5d",
@@ -82,7 +84,7 @@
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
   "governance/hazards.json": "de97ab6e9ba7cfd436b86531266594f76b4409b33ed778cdee64bfef0cd83dfa",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "69a37b7af5811b974b78e300e65d74ec895b4d44493ccb9654fb31fd4f79dd74",
+  "governance/requirements.json": "116589ebc49a67c8e5e8bd237b1584b2dda3745beb4e29b679eaf307516a4d6e",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "1b7827c0194e4bc07a8929ca3bb66b86b057f359ace980615e5fb3e380a1c325",
@@ -2643,6 +2645,55 @@
     "preventvital/server.py": {
      "previous": "7d34446f8fc19df380916c9082ac256ee446ce5548a821b8802d4e37f498b04d",
      "new": "4eedad3101cc4027f47b14db14e7c062dd7e7431fe97e53480e6d019808f2f15"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-057",
+   "date": "2026-12-27",
+   "summary": "SEP-4: MediBot has its own database role with a short list of rights, checks it itself in production, and each application has its own SQLite file in development",
+   "rationale": "The data border the owner started on 2026-12-27: whoever takes over MediBot must not reach health records. No emergency rule, text or threshold changed; no data moved.",
+   "regression_evidence": [
+    "tests/integration/test_data_border.py,tests/integration/test_two_starts.py,tests/integration/test_recovery_lock.py,tests/integration/test_content_release_policy.py"
+   ],
+   "hazards": [
+    "HAZ-037",
+    "HAZ-039"
+   ],
+   "artifacts": {
+    "preventvital/config.py": {
+     "previous": "328c5805cdb5230b080ed21ce560c0aa15e343b109cb6322e644db842cdd77c5",
+     "new": "8b28509059daeb11cf55f3ed19a44ef8e5099d8dd77b4d8ffee67423424fa77b"
+    },
+    "medibot_app.py": {
+     "previous": "ca0522a5f5a38d31d2f63aa0cdc773e3b11c3a0fa76d8ad44e4798e87e652196",
+     "new": "001227577bdc59d5735cbe11844e92af981fb9352d4becfa49a22b45d3b2f92c"
+    },
+    "medibot_settings.py": {
+     "previous": "23a7bb4a6230298113f0ed0ad37bfc1ca882f2d6e57b55367e4ec8f217e1b7d6",
+     "new": "e6bea8276c588d7abb1d3e209e6bcbfbc8368ff9271c35001e9b236839132ea6"
+    },
+    "preventvital/data_access.py": {
+     "previous": null,
+     "new": "0a8fb1b34563eac051187382228bd73eeb4c230aace13414d1ea37b9a40cb426"
+    },
+    "governance/database_access.json": {
+     "previous": null,
+     "new": "20d7744efc35d13b67a06a4d72de83600c62d4c92e9ee98021a326ee4871e0e6"
+    },
+    "preventvital/ops.py": {
+     "previous": "99b70a2089558885ec46799839934fa1ba104dd96c904bcd1f15d9ffb3751d6a",
+     "new": "ee8478c9c60685953ec794eef2e3bf0d1e6988d947f8a28d02a3a956d2d5b868"
+    },
+    "tools/backup.py": {
+     "previous": "4b2fa2af64dad5d86390d20471082d6e0a793665bc538c0f0521eb9221920efb",
+     "new": "b533dec76bbe4a4d8543597a28b5da1f5d7ffedf2b2e546fb11a56324cd0fcf4"
+    },
+    "governance/requirements.json": {
+     "previous": "69a37b7af5811b974b78e300e65d74ec895b4d44493ccb9654fb31fd4f79dd74",
+     "new": "116589ebc49a67c8e5e8bd237b1584b2dda3745beb4e29b679eaf307516a4d6e"
     }
    },
    "approval_status": "pending_review",
