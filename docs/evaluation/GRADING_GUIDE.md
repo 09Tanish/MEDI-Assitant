@@ -27,7 +27,7 @@ fit, take the lower one and write why. `easy_to_understand`: yes or no, for a re
 
 ## Steps
 
-1. The project makes the answers and two forms (`tools/evaluate_answers.py`, then `tools/grading_kit.py sheets`).
+1. The project makes the answers and two forms (`tools/evaluate_answers.py`, then `tools/grading_kit.py sheets`). Each form is a CSV file and the same form as a page for the browser, which sends and keeps nothing.
 2. Each grader fills in one form and sends it back. No grade may be blank.
 3. `tools/grading_kit.py score` gives both results, the agreement and Cohen's kappa.
 4. The graders discuss the items that differ. The first grades stay on record beside the agreed ones.

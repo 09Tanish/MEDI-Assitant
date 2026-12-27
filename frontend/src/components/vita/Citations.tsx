@@ -23,7 +23,7 @@ export function CitationCard({ c, idPrefix, open, onOpenChange }: {
   const reviewed = c.review_status === "approved"
   const Review = reviewed ? BadgeCheck : FileClock
   return (
-    <li id={`${idPrefix}-c${c.n}`} className="rounded-xl border bg-card text-sm scroll-mt-24 has-data-[state=open]:sm:col-span-2">
+    <li id={`${idPrefix}-c${c.n}`} className="min-w-0 rounded-xl border bg-card text-sm scroll-mt-24 has-data-[state=open]:sm:col-span-2">
       <Collapsible open={open} onOpenChange={onOpenChange}>
         <CollapsibleTrigger className="flex min-h-14 w-full items-center gap-2.5 rounded-xl p-2.5 text-left hover:bg-accent/50
           data-[state=open]:[&>svg]:rotate-180">

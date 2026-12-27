@@ -1,0 +1,41 @@
+{
+ "_about": "Repository owner's acceptance of SEP-1 and start of PreventVital's part of AI-04. A record of an owner decision, not a clinical, legal or regulatory approval and not authorization to merge or deploy.",
+ "date": "2026-12-27",
+ "decided_by": "repository owner",
+ "decision": "acceptance_and_start",
+ "owner_words": [
+  "Accept, start AI-04"
+ ],
+ "question_answered": "Do you accept SEP-1, and should I start the PreventVital part of AI-04?",
+ "accepted": {
+  "pr": 46,
+  "branch": "feature/separation-1-identity",
+  "head": "58a31ebbd171798ee0f58b397b0d64c84827c78a",
+  "note": "Accepted while the 32 checks were still running. One then failed: an old test in tests/labs/test_api.py still expected the removed link. The test was corrected in one further commit, nothing else changed",
+  "head_with_corrected_test": "1bcd6e62f9ef1143833f6d974da3f76003ec5cc4"
+ },
+ "authorized": "PreventVital's part of AI-04 (docs/product/PREVENTVITAL_2_MASTER_PLAN.md, section 7), with the test kit both applications can use",
+ "branch": "feature/ai04-preventvital-safety",
+ "release_blockers": {
+  "RB-1": "open",
+  "RB-2": "corrected in code, subject to independent verification and clinical approval",
+  "RB-3": "corrected in code, subject to independent verification and clinical approval"
+ },
+ "preserved": {
+  "weaknesses": 28,
+  "open_hazards": 83,
+  "candidate_hazards": 7,
+  "clinical_approvals": 0,
+  "frozen_prototype": "b7dc8fb54c57049c6935254d36535acd1ec99edf"
+ },
+ "not_authorized": [
+  "MediBot's part (MB-01), SEP-2 to SEP-7 or another package without a separate start",
+  "Tuning recognition on own messages",
+  "Migrating, deleting or copying patient information",
+  "Changing emergency rules",
+  "Merging or changing main",
+  "Public deployment",
+  "Publishing a release or pushing a tag"
+ ],
+ "next": "Stop after PreventVital's part of AI-04"
+}

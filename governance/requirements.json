@@ -3171,6 +3171,28 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": "Library entries named after MediBot (SEP-2) and names of capabilities on staff pages (SEP-5) remain."
+  },
+  {
+   "id": "REQ-215",
+   "source_section": "PreventVital 2.0, AI-04 (PreventVital's part), started by the owner on 2026-12-27",
+   "requirement": "112 and 14416 are in view on every PreventVital page without any recognition; in VITA they become prominent after emergency or crisis help, or after a message without an answer, and stay so until the conversation ends. A refused medicine question says who can answer; a repaired word that may be a medicine is never used.",
+   "implementation": [
+    "frontend/src/components/HelpNow.tsx",
+    "frontend/src/pages/VitaPage.tsx",
+    "frontend/src/components/vita/AssistantMessage.tsx",
+    "preventvital/knowledge/phrasing.py",
+    "tools/conversation_kit.py",
+    "tools/blind_form.py"
+   ],
+   "verification": [
+    "frontend/src/test/helpNow.test.tsx",
+    "tests/vita/test_remediation.py",
+    "tests/assurance/test_conversation_kit.py",
+    "tools/browser/help_check.js",
+    "tools/browser/demo_check.js"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Recognition is unchanged and RB-1 is open. Labels and grades from outside people are missing."
   }
  ]
 }

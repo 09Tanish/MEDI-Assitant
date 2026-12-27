@@ -1,7 +1,8 @@
 import * as React from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { AlertCircle, History, Lock, PanelRight, PanelRightClose, Phone, RotateCcw, Sparkles } from "lucide-react"
+import { AlertCircle, History, Lock, PanelRight, PanelRightClose, RotateCcw, Sparkles } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
+import { HelpNow, helpStays } from "@/components/HelpNow"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { AssistantMessage } from "@/components/vita/AssistantMessage"
@@ -135,8 +136,8 @@ export function VitaPage({ user }: { user: User }) {
       setAnnounce(r.mode === "emergency" ? "Emergency information shown. Call 112." : "VITA answered.")
     },
     onError: (e, q) => {
-      const msg = e instanceof ApiError && e.status === 429 ? "Too many messages. Please wait a moment."
-        : e instanceof ApiError && e.status === 401 ? "Your session has ended. Please sign in again."
+      const msg = e instanceof ApiError && e.status === 429 ? "Too many messages. Please wait a moment. In an emergency call 112."
+        : e instanceof ApiError && e.status === 401 ? "Your session has ended. Please sign in again. In an emergency call 112."
         : e instanceof ApiError && e.code === "knowledge_loading" ? "VITA is preparing its library. Try again in a minute. In an emergency call 112."
         : "VITA could not answer just now. In an emergency call 112."
       setMessages((m) => m.map((x) => x.key === q.pendingKey ? { key: x.key, role: "assistant", error: msg,
@@ -214,12 +215,6 @@ export function VitaPage({ user }: { user: User }) {
           <div className="sticky top-16 h-[calc(100dvh-4rem)]">{list}</div>
         </aside>
         <section aria-label="Chat with VITA" className="flex min-w-0 flex-1 flex-col">
-          <p className="flex items-center justify-center gap-1.5 border-b bg-emergency-soft px-3 py-1.5 text-center text-xs
-            font-medium text-emergency-strong">
-            <Phone className="size-3.5 shrink-0" aria-hidden="true" />
-            In an emergency call <a href="tel:112" className="underline">112</a>. Mental-health support:
-            Tele-MANAS <a href="tel:14416" className="underline">14416</a>.
-          </p>
           <div className="flex-1 px-3 py-4 sm:px-6">
             <div className="mx-auto flex max-w-3xl flex-col gap-6">
               {messages.length === 0 ? <Welcome status={status.data} onPick={ask} /> : messages.map((m, i) => {
@@ -242,6 +237,7 @@ export function VitaPage({ user }: { user: User }) {
           </div>
           <div className="sticky bottom-14 border-t bg-background/95 px-3 pt-3 pb-3 backdrop-blur lg:bottom-0 sm:px-6">
             <div className="mx-auto max-w-3xl">
+              <HelpNow lasting={helpStays(messages)} className="mb-2 rounded-xl" />
               <Composer onSend={ask} busy={busy} personal={personal} setPersonal={setPersonal}
                 personalAvailable={personalAvailable} offReason={status.data?.personal.reason} initialText={askParam()} />
               <p className="mt-2 text-center text-[11px] text-muted-foreground">

@@ -68,7 +68,7 @@
    ["rag_eval*", "shared"], ["RAG_EVALUATION.md", "shared"], ["ncd_cardiac*", "shared"], ["NCD_CARDIAC*", "shared"], ["claim_verification*", "shared"], ["SEMANTIC_CLAIM*", "shared"],
    ["phase18*", "shared"], ["PHASE18*", "shared"], ["phase19*", "shared"], ["PHASE19*", "shared"], ["phase8b*", "shared"], ["ADVANCED_MEDICAL_RAG*", "shared"],
    ["GENERATED_LLM*", "shared"], ["INDEPENDENT_MEDICAL_QA.md", "shared"], ["MEDICAL_QUESTION_BANK.md", "shared"], ["MULTILINGUAL*", "shared"], ["UNANSWERED*", "shared"],
-   ["GRADING_GUIDE.md", "preventvital"], ["LAB_*", "preventvital"], ["lab_*", "preventvital"], ["PHASE20*", "preventvital"], ["phase20*", "preventvital"], ["PHASE21*", "preventvital"],
+   ["GRADING_GUIDE.md", "preventvital"], ["CONVERSATION_KIT.md", "both, measured separately"], ["LAB_*", "preventvital"], ["lab_*", "preventvital"], ["PHASE20*", "preventvital"], ["phase20*", "preventvital"], ["PHASE21*", "preventvital"],
    ["phase21*", "preventvital"], ["phase22*", "preventvital"], ["VITA_*", "preventvital"], ["vita_*", "preventvital"], ["PHASE11*", "preventvital"], ["phase11*", "preventvital"],
    ["LLM_COMPARISON.md", "preventvital"], ["phase9b_llm*", "preventvital"],
    ["phase13*", "the joint server"], ["phase17*", "the joint server"], ["phase24_load_test.json", "the joint server"], ["phase25*", "the joint server"], ["package6*", "the joint server"],

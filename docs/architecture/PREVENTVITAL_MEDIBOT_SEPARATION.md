@@ -254,7 +254,7 @@ Times are the AI developer's, compared with earlier packages; half or double is 
 
 **Order with PreventVital 2.0:** SEP-1 before UX-01, so that the redesign starts without MediBot. SEP-2 before UX-06 and AI-01. SEP-3 to SEP-5 before anybody outside uses either application. SEP-7 may wait or never come.
 
-**AI-04 (paused).** It was half built when this requirement came: branch `feature/preventvital-ai04-safety`, unfinished and without pull request. It changes both applications in one step. Proposal: divide it into a part for PreventVital, a part for MediBot (`MB-01`) and the shared test kit, then finish them.
+**AI-04 (divided; PreventVital's part built on 2026-12-27).** It was half built when this requirement came: branch `feature/preventvital-ai04-safety`, unfinished and without pull request. It changes both applications in one step. Proposal: divide it into a part for PreventVital, a part for MediBot (`MB-01`) and the shared test kit, then finish them.
 Help that needs no recognition is good for both, but each gets it as its own change.
 
 ### Start of MediBot's own roadmap

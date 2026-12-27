@@ -57,7 +57,8 @@ export function CareList({ items, onStatus, onDelete, busy }: { items: CareItem[
 function Notebook() {
   const qc = useQueryClient()
   const q = useQuery({ queryKey: ["care"], queryFn: () => api<{ items: CareItem[]; note: string }>("GET", "/experience/care") })
-  const [kind, setKind] = React.useState<CareItem["kind"]>("appointment")
+  const [kind, setKind] = React.useState<CareItem["kind"]>(() =>
+    new URLSearchParams(window.location.search).get("add") === "question" ? "question" : "appointment")   // link from VITA
   const [emergency, setEmergency] = React.useState<Emergency>(null)
   const [said, setSaid] = React.useState("")
   const run = useMutation({ mutationFn: (f: () => Promise<unknown>) => f(),

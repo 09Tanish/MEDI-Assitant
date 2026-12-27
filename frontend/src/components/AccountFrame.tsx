@@ -1,5 +1,6 @@
 // The page around every account form: sign-in, account creation, password recovery and the staff second step.
 import * as React from "react"
+import { HelpNow } from "@/components/HelpNow"
 import { Eye, EyeOff, FileText, LineChart, ShieldCheck } from "lucide-react"
 import { Logo } from "@/brand/Logo"
 import { ThemeMenu } from "@/components/shell/AppShell"
@@ -35,6 +36,7 @@ export function AccountFrame({ title, description, children }: { title: string; 
           doctor. Clinical content is shown with its review status.</p>
       </aside>
       <div className="flex flex-1 flex-col">
+        <HelpNow className="border-b" />
         <div className="flex justify-end p-3"><ThemeMenu /></div>
         <main id="main" className="flex flex-1 items-start justify-center px-4 pb-10 sm:items-center">
           <Card className="w-full max-w-md">
