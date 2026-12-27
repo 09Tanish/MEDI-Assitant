@@ -81,7 +81,7 @@ names where it is recorded in more detail.
 
 ## Process
 
-24. None of the 49 pull requests (#1 to #49, 2026-12-27) has been reviewed or merged. The candidate is a stack of unreviewed
+24. None of the 50 pull requests (#1 to #50, 2026-12-27) has been reviewed or merged. The candidate is a stack of unreviewed
     changes (W12). On 2026-12-18, with 17 pull requests,
     the owner recorded a conditional engineering baseline (`ac7b82e`) for Phase 20 research engineering only. This is not
     R1 release acceptance, deployment, clinical release or merge authorization (`docs/quality/R1_BASELINE_DECISION.md`).
@@ -396,13 +396,16 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 180. The program does not check whether the connection to the database is encrypted.
 181. Prices in the cost comparison were read through a search service; some could not be confirmed at the provider ([comparison](../operations/phase17/HOSTING_AND_COSTS.md)).
 182. **Cause not found.** In 2 of 10 runs on the Windows test machine during Phase 17 the browser could not load one file (`ERR_NO_BUFFER_SPACE`, no memory for a connection in Windows). It was not seen
-     in the runs before. The page then says that it could not be shown, names 112 and offers to load again. The check was not relaxed; a failed run has to be looked at and repeated. Seen again on 2026-12-27 in 1 of 2 runs of #45; the repeated run passed.
+     in the runs before. The page then says that it could not be shown, names 112 and offers to load again. The check was not relaxed; a failed run has to be looked at and repeated. Seen again on 2026-12-27 in 1 of 2 runs of #45; the repeated run passed. Both first runs of #50 failed one page or step: one named this error, in the other the browser never sent the request that saves a report and the check did not say why. Since then it names refused and failed requests.
 183. Help that is always visible (AI-04) does not make VITA recognise more messages: RB-1 is open and its figures are unchanged. Whether people in a crisis notice or use the row was never tested with anybody.
 184. The names of medicines for which VITA asks back come from a short list and typical endings, written by the developer. Other names, brands above all, can still be repaired wrongly; the repair is shown (CAND-03).
 185. Nobody outside the project has used the conversation kit or the grading pages.
 186. PreventVital and MediBot share one safety part (SEP-2). A mistake in it reaches both at once; that is the price of not having two copies that drift apart. That results are unchanged was measured on the stored sentences of this repository, not on messages of people.
-187. The store for MediBot's saved chats is MediBot's own code but still lies in the folder `preventvital/` and imports `chatbot.storage`. It holds visitors' chats and is not moved before SEP-4.
-188. PreventVital and MediBot start separately (SEP-3) but still share one database with one role, one backup, one service stop and one recovery lock. Whoever takes over MediBot's server can still read PreventVital's tables, although not decrypt them if `PREVENTVITAL_DATA_KEYS` is not given to MediBot. The wall is SEP-4.
+187. The store for MediBot's saved chats is MediBot's own code but still lies in the folder `preventvital/` and imports `chatbot.storage`. SEP-4 left it there; it is a wrong folder name, not a wrong right.
+188. PreventVital and MediBot share one database, one backup, one service stop and one recovery lock. Since SEP-4 MediBot alone uses a role that the database refuses every health table and account. This holds only when each application runs alone: the joint start, still the default, is one program with one role.
 189. While old chats exist, MediBot needs PreventVital's data keys to read them, and with them could read everything. Change MediBot to its own key and re-encrypt first (`medibot rotate-encryption`), then take PreventVital's keys away.
 190. On one computer a browser sends the cookies of both applications to both ports; the names differ and MediBot does not read PreventVital's, but only two host names keep them apart. A change to separate starts ends sign-ins and unsaved chats once.
 191. Before SEP-3, the frozen prototype included, an unreviewed illustration could be fetched in production by an address with `/../`. No page used such an address. Corrected in SEP-3; the frozen prototype is unchanged.
+192. The other direction has no such wall: PreventVital's role owns all tables, because it deletes old chats and makes the backup. It cannot read chats that MediBot encrypted with its own key.
+193. MediBot's role can add false lines to the audit log and can read names and registrations of reviewers and the reasons of releases and stops. The directory with the list of deletions is common to both applications; a stranger on MediBot's server could damage it. Only the encrypted copies protect it.
+194. Roles were tested on PostgreSQL 16 on test machines, not at a hosting provider. Whether a provider lets the owner create a second role has to be checked there. In development without PostgreSQL there is no wall, only a file for each application; people who used a separate start before SEP-4 find a new, empty file, and the start names the old one.

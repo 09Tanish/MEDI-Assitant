@@ -66,6 +66,8 @@ TRACKED = [
     "preventvital/server.py",                   # SEP-3: no start without the shared decision
     "medibot_app.py",                          # SEP-3: MediBot's addresses, from app.py
     "medibot_settings.py",
+    "preventvital/data_access.py",  # SEP-4: the rights of MediBot's database role
+    "governance/database_access.json",
     "preventvital/labs/parser.py",
     "preventvital/labs/normalize.py",
     "preventvital/labs/catalogue.py",

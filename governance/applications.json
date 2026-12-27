@@ -10,7 +10,7 @@
   ["templates/not_found.html", "shared"], ["static/not-found.css", "shared"], ["docs/medibot/*", "medibot"], ["tools/browser/medibot_check.js", "medibot"],
   ["medibot_app.py", "medibot"], ["medibot_settings.py", "medibot"], ["run_medibot.py", "medibot"], ["preventvital_app.py", "preventvital"], ["run_preventvital.py", "preventvital"],
   ["app.py", "joint"], ["README.md", "joint"], ["Dockerfile", "joint"], ["render.yaml", "joint"], [".env.example", "joint"],
-  ["preventvital/__init__.py", "joint"], ["preventvital/config.py", "joint"], ["preventvital/ops.py", "joint"],
+  ["preventvital/__init__.py", "joint"], ["preventvital/config.py", "joint"], ["preventvital/ops.py", "joint"], ["preventvital/data_access.py", "joint"],
   ["preventvital/knowledge/safety.py", "shared"],
   ["preventvital/knowledge/content_policy.py", "joint"], ["preventvital/assurance/access.py", "joint"], ["preventvital/cli.py", "joint"],
   ["preventvital/operations/maintenance.py", "joint"], ["preventvital/operations/keys.py", "joint"], ["preventvital/operations/metrics.py", "joint"],
@@ -24,7 +24,7 @@
   ["tests/integration/test_patient_journey.py", "preventvital"], ["tests/integration/test_phase20b_cross_module.py", "preventvital"],
   ["tests/vita/*", "preventvital"], ["tests/labs/*", "preventvital"], ["tests/interpretation/*", "preventvital"], ["tests/score/*", "preventvital"], ["tests/risk/*", "preventvital"],
   ["tests/programs/*", "preventvital"], ["tests/health/*", "preventvital"], ["tests/dataquality/*", "preventvital"], ["tests/cardio/*", "preventvital"],
-  ["tests/experience/*", "preventvital"], ["tests/pilot/*", "preventvital"], ["tests/demo/*", "joint"], ["tests/integration/test_two_starts.py", "joint"], ["tests/*", "shared"],
+  ["tests/experience/*", "preventvital"], ["tests/pilot/*", "preventvital"], ["tests/demo/*", "joint"], ["tests/integration/test_two_starts.py", "joint"], ["tests/integration/test_data_border.py", "joint"], ["tests/*", "shared"],
   ["preventvital/vita/*", "preventvital"], ["preventvital/labs/*", "preventvital"], ["preventvital/interpretation/*", "preventvital"], ["preventvital/score/*", "preventvital"],
   ["preventvital/risk/*", "preventvital"], ["preventvital/programs/*", "preventvital"], ["preventvital/health/*", "preventvital"], ["preventvital/dataquality/*", "preventvital"],
   ["preventvital/cardio/*", "preventvital"], ["preventvital/experience/*", "preventvital"], ["preventvital/measures/*", "preventvital"], ["preventvital/pilot/*", "preventvital"],
@@ -50,11 +50,12 @@
   "shared": ["audit_events", "audit_seals", "rate_limits", "recovery_locks", "service_controls", "release_gate_decisions", "incident_reports", "review_items", "review_assignments",
              "review_decisions", "review_item_events", "reviewer_credentials", "knowledge_sources", "knowledge_documents", "knowledge_chunks", "knowledge_vectors", "knowledge_claims",
              "knowledge_ingestion_errors", "users", "roles", "user_roles", "auth_sessions", "password_reset_tokens", "staff_second_factors", "staff_recovery_codes"],
-  "preventvital": "every other table"
+  "preventvital": "every other table",
+  "_rights": "What MediBot's own database role may do with the shared ones: governance/database_access.json (SEP-4)"
  },
  "crossings": {
   "_about": "Imports between the two code trees today. The list may become shorter, not longer, without a decision.",
-  "_since SEP-2": "The one file left is MediBot's own: its store for saved chats lies in the folder preventvital/. It holds visitors' chats, so it is not moved before SEP-4.",
+  "_since SEP-2": "The one file left is MediBot's own: its store for saved chats lies in the folder preventvital/. It holds visitors' chats. SEP-4 gave it a border in the database; the folder is only a name and was left as it is.",
   "preventvital to chatbot": ["preventvital/chatmemory/store.py"],
   "chatbot to preventvital": [],
   "medical_safety to an application": [],

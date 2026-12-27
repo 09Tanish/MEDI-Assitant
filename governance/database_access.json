@@ -1,0 +1,22 @@
+{
+ "_about": "SEP-4: what MediBot's own database role may do. Anything that is not named here is refused by the database itself. `flask --app preventvital_app preventvital medibot-access` gives exactly this to the role and takes everything else away; MediBot refuses to start in production with more (preventvital/data_access.py). A new table is closed until it is named here. Development with SQLite has no roles: there each application has its own file.",
+ "schema": 1,
+ "medibot": {
+  "conversations": {"rights": ["SELECT", "INSERT", "UPDATE", "DELETE"], "why": "MediBot's own: chats that a visitor chose to save"},
+  "messages": {"rights": ["SELECT", "INSERT", "UPDATE", "DELETE"], "number": "id", "why": "MediBot's own: what was said in them"},
+  "chat_sessions": {"rights": ["SELECT", "INSERT", "UPDATE", "DELETE"], "why": "MediBot's own: open chats"},
+  "chat_session_conversations": {"rights": ["SELECT", "INSERT", "UPDATE", "DELETE"], "why": "MediBot's own: open chats"},
+  "audit_events": {"rights": ["INSERT"], "read": ["id"], "number": "id", "why": "Add a line to the audit log. It can read the number of a line, never a line, and cannot change or delete one"},
+  "alembic_version": {"rights": ["SELECT"], "why": "Is the database at the version this program needs?"},
+  "service_controls": {"rights": ["SELECT"], "why": "Is the service stopped?"},
+  "recovery_locks": {"rights": ["SELECT", "INSERT"], "number": "seq", "why": "Is a restored database still closed? It may close one that is older than its records, never open one"},
+  "audit_seals": {"rights": [], "read": ["id", "digest"], "why": "Needed to recognise a database that is older than its records"},
+  "release_gate_decisions": {"rights": ["SELECT"], "why": "Is a function released?"},
+  "knowledge_documents": {"rights": ["SELECT"], "why": "Which medical text was approved, in which wording?"},
+  "knowledge_chunks": {"rights": [], "read": ["id", "document_id", "seq"], "why": "The approval covers every passage; only the numbers are read"},
+  "knowledge_claims": {"rights": ["SELECT"], "why": "Were the steps of resuscitation approved, in which wording?"},
+  "review_items": {"rights": [], "read": ["id", "item_type", "ref", "version", "content_checksum", "required_reviewers", "status", "created_by", "created_at", "subject_kind", "subject_key", "subject_version", "subject_digest", "subject_authors", "revoked_at"], "why": "The two approvals of a text. The content of the review is not read"},
+  "review_decisions": {"rights": ["SELECT"], "why": "The two approvals of a text"},
+  "reviewer_credentials": {"rights": ["SELECT"], "why": "Do the approvals come from two verified, different reviewers? Holds names and registrations of reviewers, nothing of patients"}
+ }
+}

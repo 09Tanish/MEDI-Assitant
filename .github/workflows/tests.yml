@@ -259,14 +259,21 @@ jobs:
           curl -sf -H 'X-Forwarded-Proto: https' -H 'Content-Type: application/json' -d '{"message":"I have crushing chest pain"}' localhost:8000/api/chat | grep -q 112
           # indirect wording that only the emergency model recognises (AUD-00-007)
           curl -sf -H 'X-Forwarded-Proto: https' -H 'Content-Type: application/json' -d '{"message":"she is lying on the floor and will not open her eyes"}' localhost:8000/api/chat | grep -q '"intent": \?"emergency"'
-      - name: MediBot runs alone from the same image, and refuses production without its own keys (SEP-3)
+      - name: MediBot runs alone from the same image with a database role of its own, and refuses production without its keys or with a wider role (SEP-3, SEP-4)
         run: |
           if docker run --rm --network host -e START_APPLICATION=medibot -e DATABASE_URL=postgresql://pvtest:pvtest-ci-only@127.0.0.1:5432/pvtest \
             -e PREVENTVITAL_SKIP_MIGRATE=1 -e PORT=8002 preventvital:ci > medibot-nokeys.log 2>&1; then exit 1; fi
           grep 'MEDIBOT_SECRET_KEY must be set' medibot-nokeys.log
           (umask 077; python3 -c "import base64,os,secrets;print('MEDIBOT_SECRET_KEY='+secrets.token_urlsafe(64));print('MEDIBOT_DATA_KEYS='+base64.urlsafe_b64encode(os.urandom(32)).decode())" > "$RUNNER_TEMP/medibot.env")
+          # PreventVital's role owns the tables: MediBot does not start with it
+          if docker run --rm --network host --env-file "$RUNNER_TEMP/medibot.env" -e START_APPLICATION=medibot -e PORT=8002 -e MEDIBOT_SAFEKEEPING_DIR=/tmp/safe \
+            -e MEDIBOT_DATABASE_URL=postgresql://pvtest:pvtest-ci-only@127.0.0.1:5432/pvtest preventvital:ci > medibot-wide.log 2>&1; then exit 1; fi
+          grep "MediBot's database role has" medibot-wide.log
+          if grep pvtest-ci-only medibot-wide.log; then exit 1; fi
+          docker exec "${{ job.services.postgres.id }}" psql -U pvtest pvtest -c "CREATE ROLE medibot LOGIN PASSWORD 'medibot-ci-only'"
+          docker exec pv flask --app app preventvital medibot-access --role medibot
           docker run -d --name medibot --network host --env-file "$RUNNER_TEMP/medibot.env" -e START_APPLICATION=medibot -e PORT=8002 \
-            -e MEDIBOT_DATABASE_URL=postgresql://pvtest:pvtest-ci-only@127.0.0.1:5432/pvtest -e MEDIBOT_SAFEKEEPING_DIR=/data/lab_files \
+            -e MEDIBOT_DATABASE_URL=postgresql://medibot:medibot-ci-only@127.0.0.1:5432/pvtest -e MEDIBOT_SAFEKEEPING_DIR=/data/lab_files \
             --cap-drop ALL --security-opt no-new-privileges --memory 1g --pids-limit 128 -v pvdata:/data preventvital:ci
           for i in $(seq 1 60); do curl -sf -H 'X-Forwarded-Proto: https' localhost:8002/api/ready && break; sleep 2; done
           docker logs medibot
@@ -278,6 +285,10 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-Proto: https' localhost:8002/api/v1/auth/me)" = 404
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-Proto: https' localhost:8002/overview)" = 404
           docker exec medibot flask --app medibot_app medibot maintenance
+          for table in users lab_reports health_observations vita_messages; do
+            if docker exec "${{ job.services.postgres.id }}" psql "postgresql://medibot:medibot-ci-only@127.0.0.1/pvtest" -c "SELECT * FROM $table LIMIT 1" 2> refused.log; then exit 1; fi
+            grep 'permission denied' refused.log
+          done
           docker stats --no-stream medibot
           docker rm -f medibot
       - name: The image refuses to start without the emergency model

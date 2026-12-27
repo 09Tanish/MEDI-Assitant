@@ -22,7 +22,7 @@ The [governance correction](quality/CLINICAL_GOVERNANCE_CORRECTION.md) (#39) mak
 [recovery runbook](operations/DISASTER_RECOVERY_RUNBOOK.md) is finished. The [final lifecycle assessment](quality/FINAL_LIFECYCLE_ASSESSMENT.md) says
 what is finished, what is only prepared and what comes first. The [PreventVital 2.0 plan](product/PREVENTVITAL_2_MASTER_PLAN.md) proposes the next
 version; nothing of it is built. **PreventVital and MediBot are two applications** that still run as one program; the
-[separation study](architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md) says who owns what and how to part them. Steps 1 to 3 are built: each starts alone (`run_preventvital.py`, `run_medibot.py`) or both together (`app.py`), neither names, links or shows pages of the other, and both take the emergency decision from one
+[separation study](architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md) says who owns what and how to part them. Steps 1 to 4 are built: each starts alone (`run_preventvital.py`, `run_medibot.py`) or both together (`app.py`), neither names, links or shows pages of the other, and both take the emergency decision from one
 [shared part](architecture/MEDICAL_SAFETY_INTERFACE.md) that knows neither. This page describes the
 frozen baseline, whose commit does not move.
 

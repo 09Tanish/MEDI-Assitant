@@ -1132,6 +1132,17 @@
               "status"
              ]
             },
+            "database_access": {
+             "type": "object",
+             "properties": {
+              "status": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "status"
+             ]
+            },
             "emergency_recognition": {
              "type": "object",
              "properties": {
@@ -1171,6 +1182,9 @@
             "report_storage": {
              "type": "object",
              "properties": {
+              "detail": {
+               "type": "string"
+              },
               "initialized": {
                "type": "boolean"
               },

@@ -117,7 +117,7 @@ PreventVital is then at **http://127.0.0.1:5000** and MediBot at **http://127.0.
 
 `python app.py` and the two other start commands choose development mode by themselves, on this computer only. Every other way to start, including the `flask` commands below, needs `PREVENTVITAL_ENV` (for example `export PREVENTVITAL_ENV=development`); without it the application refuses to start.
 
-In development the database (SQLite, `database/medibot.db`) is migrated automatically at start-up and a local encryption key is created in `database/.data_key` (git-ignored). Existing MediBot databases are upgraded in place; saved chats are kept.
+In development the database (SQLite: `database/medibot.db`; with a separate start `database/preventvital.db` or `database/medibot_alone.db`) is migrated automatically at start-up and a local encryption key is created in `database/.data_key` (git-ignored). Existing MediBot databases are upgraded in place; saved chats are kept.
 
 ### Database migrations
 
@@ -398,7 +398,7 @@ Tests use synthetic data only.
 | Variable | Default | Purpose |
 |---|---|---|
 | `PREVENTVITAL_ENV` | none: **must be set** (`python app.py` uses development) | `development`, `testing` or `production` |
-| `DATABASE_URL` (or `PREVENTVITAL_DATABASE_URL`) | SQLite `database/medibot.db` | PostgreSQL URL in production (required there) |
+| `DATABASE_URL` (or `PREVENTVITAL_DATABASE_URL`) | SQLite in `database/` | PostgreSQL URL in production (required there) |
 | `PREVENTVITAL_DATA_KEYS` | dev: generated file | Comma-separated health-data encryption keys, newest first (required in production) |
 | `PREVENTVITAL_MAIL_TRANSPORT` | `console` (dev) / `smtp` (prod, required) | Account e-mail: `none`, `console`, `smtp` |
 | `PREVENTVITAL_SMTP_HOST` / `_PORT` / `_USER` / `_PASSWORD` / `_FROM` | port `587` | Mail service (host and sender required in production) |

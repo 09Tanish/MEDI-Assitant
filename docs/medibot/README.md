@@ -26,8 +26,8 @@ A medical chatbot for general health information. **A separate application** in 
 | `MEDIBOT_HOST`, `MEDIBOT_PORT`, `MEDIBOT_DEBUG` | no | `127.0.0.1`, `5001`, off. Outside production this computer only |
 | `MEDIBOT_SECRET_KEY` | yes | Signs the cookie `medibot_session`; at least 32 characters, not PreventVital's key |
 | `MEDIBOT_DATA_KEYS` | yes | Encrypts chats, newest key first. Until all old chats have ended, also give PreventVital's keys: they are used for reading only |
-| `MEDIBOT_DATABASE_URL`* | yes | Until SEP-4 the same database as PreventVital |
-| `MEDIBOT_SAFEKEEPING_DIR`* | yes | List of deletions outside the database; until SEP-4 the same directory as PreventVital |
+| `MEDIBOT_DATABASE_URL`* | yes | The same database as PreventVital, **with MediBot's own role** ([how](../operations/DEPLOYMENT_RUNBOOK.md#1-what-runs)). With PreventVital's role production does not start. Development without it: `database/medibot_alone.db` |
+| `MEDIBOT_SAFEKEEPING_DIR`* | yes | List of deletions outside the database; the same directory as PreventVital, without the reports |
 | `MEDIBOT_EMERGENCY_MODEL_DIR`* | yes (set in the image) | Without the model production does not start |
 | `MEDIBOT_SERVICE_SUSPENDED`*, `MEDIBOT_TRUSTED_PROXY_COUNT`*, `MEDIBOT_DB_STATEMENT_TIMEOUT_MS`*, `MEDIBOT_CLINICAL_APPROVAL_MAX_AGE_DAYS`*, `MEDIBOT_ALLOW_SQLITE`* | no | As for PreventVital |
 | `MEDIBOT_METRICS_TOKEN` | no | Opens `/api/metrics` |
@@ -40,4 +40,4 @@ flask --app medibot_app medibot rotate-encryption
 
 encrypts old chats with MediBot's own key. Without it they end by themselves: unsaved ones after six hours, saved ones after 365 days.
 
-**Still together with PreventVital:** one database, backup, version and image (steps SEP-4 to SEP-6).
+**Still together with PreventVital:** one database (with a role of its own and [few rights](../../governance/database_access.json)), one backup, service stop, version and image (steps SEP-5 and SEP-6).
