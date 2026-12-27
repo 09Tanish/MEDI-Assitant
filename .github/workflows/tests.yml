@@ -272,7 +272,9 @@ jobs:
           docker logs medibot
           curl -sf -H 'X-Forwarded-Proto: https' localhost:8002/api/ready | grep -q '"ready"'
           curl -sf -H 'X-Forwarded-Proto: https' -H 'Content-Type: application/json' -d '{"message":"she is lying on the floor and will not open her eyes"}' localhost:8002/api/chat | grep -q '"intent": \?"emergency"'
-          curl -sI -H 'X-Forwarded-Proto: https' localhost:8002/ | grep -i '^set-cookie: __Host-medibot_session='
+          # the cookie comes with the first message, not with the page
+          curl -sf -o /dev/null -D medibot-headers.txt -H 'X-Forwarded-Proto: https' -H 'Content-Type: application/json' -d '{"message":"hello"}' localhost:8002/api/chat
+          grep -i '^set-cookie: __Host-medibot_session=' medibot-headers.txt | cut -c1-40
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-Proto: https' localhost:8002/api/v1/auth/me)" = 404
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-Proto: https' localhost:8002/overview)" = 404
           docker exec medibot flask --app medibot_app medibot maintenance
