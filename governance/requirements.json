@@ -3123,6 +3123,20 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": ""
+  },
+  {
+   "id": "REQ-212",
+   "source_section": "R07 PreventVital 2.0 plan",
+   "requirement": "The plan keeps the twelve UX packages, puts open safety problems first, claims no clinical validation, and its prototype holds only marked invented data and makes no outside request.",
+   "implementation": [
+    "docs/product/PREVENTVITAL_2_MASTER_PLAN.md",
+    "docs/product/preventvital2/prototype.html"
+   ],
+   "verification": [
+    "tests/assurance/test_preventvital2_plan.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "A plan and a prototype only. No package is approved or built."
   }
  ]
 }

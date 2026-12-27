@@ -346,3 +346,8 @@ authorization.** Section 13 stays valid with these changes:
 
 **Proposal, not yet approved by the owner. Nothing is merged.** Batch M becomes #37 to **#43**, and the one merge becomes the merge of **#43**. It adds papers, one
 program that writes a page, and tests: no migration, no package, no code of the service.
+
+## 17. Update for #44 (2026-12-27)
+
+**Proposal, not yet approved by the owner. Nothing is merged.** Batch M becomes #37 to **#44**, and the one merge becomes the merge of **#44**. It adds a plan, a
+prototype page that the service does not deliver, records and one test: no migration, no package, no code of the service.

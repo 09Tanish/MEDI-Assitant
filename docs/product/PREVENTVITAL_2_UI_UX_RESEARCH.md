@@ -1,6 +1,6 @@
 # PreventVital 2.0: interface and component research backlog
 
-2026-12-25. **A list for later. Nothing here is authorized, scheduled, installed or built.** The present interface stays the research prototype baseline.
+2026-12-25. **A list for later. Nothing here is authorized, scheduled, installed or built.** The plan made from it on 2026-12-27, also not yet approved: [PreventVital 2.0 master plan](PREVENTVITAL_2_MASTER_PLAN.md). The present interface stays the research prototype baseline.
 The twelve packages carry the owner's names and order (R04, RG-09). They replace an earlier reconstruction by the developer; section 3 shows where its contents went.
 
 ## 1. Principle: visual summary first, detailed information on click

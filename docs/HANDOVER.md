@@ -20,7 +20,8 @@ The [governance correction](quality/CLINICAL_GOVERNANCE_CORRECTION.md) (#39) mak
 [Phase 16 papers](quality/PHASE16_REGULATORY_READINESS.md) prepare questions for regulatory, legal and quality professionals; nothing is approved.
 [Phase 17](quality/PHASE17_DEPLOYMENT_READINESS.md) prepares the installation on a server; **nothing is deployed**. A restored database stays closed until the
 [recovery runbook](operations/DISASTER_RECOVERY_RUNBOOK.md) is finished. The [final lifecycle assessment](quality/FINAL_LIFECYCLE_ASSESSMENT.md) says
-what is finished, what is only prepared and what comes first. This page describes the
+what is finished, what is only prepared and what comes first. The [PreventVital 2.0 plan](product/PREVENTVITAL_2_MASTER_PLAN.md) proposes the next
+version; it is not approved and nothing of it is built. This page describes the
 frozen baseline, whose commit does not move.
 
 ## 1. Objectives
