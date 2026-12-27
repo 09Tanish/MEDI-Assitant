@@ -102,7 +102,7 @@ async function steps(b, view) {
     for (let n = 0; n < 40; n++) { const v = p.getByRole("button", { name: /^matches report/i }); if (!await v.count()) break; await v.first().click(); await p.waitForTimeout(350); }
     const day = p.getByLabel("Sample date"); if (!await day.inputValue()) { await day.fill("2026-07-05"); await p.getByRole("button", { name: "Save details" }).click(); await p.waitForTimeout(800); }
     await p.getByRole("button", { name: /Confirm and save/ }).click();
-    check(`${tag}: a new report is read, checked and saved`, await p.getByText(/Ask VITA|Understand|Your results/i).first().waitFor({ timeout: 15000 }).then(() => true, () => false)); await p.waitForTimeout(1200);
+    check(`${tag}: a new report is read, checked and saved`, await p.getByText(/Ask VITA|Understand|Your results/i).first().waitFor({ timeout: 15000 }).then(() => true, () => false), trouble.slice(-6)); await p.waitForTimeout(1200);
     await p.evaluate(() => { const s = document.querySelector("[aria-labelledby=u2m]"); if (s) scrollTo(0, s.getBoundingClientRect().top + scrollY - 80); }); await p.waitForTimeout(500); await shot("report-saved");
   }
   }
