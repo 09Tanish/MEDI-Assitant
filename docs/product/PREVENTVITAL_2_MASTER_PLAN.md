@@ -1,6 +1,8 @@
 # PreventVital 2.0 master plan (R07)
 
 **Date:** 2026-12-27. **Baseline:** [#43](https://github.com/09Tanish/MEDI-Assitant/pull/43), `93b8cab`. **Authorization:** [record](../../governance/preventvital2_plan_authorization_2026-12-27.json): research and planning only.
+**State:** approved by the owner on 2026-12-27, AI-04 started, then **changed and paused the same day** by the [owner's requirement](../../governance/application_separation_authorization_2026-12-27.json) that
+the two applications in this repository are kept apart. This version contains that change and waits for approval.
 
 > **A plan, not a product. Nothing in it is built, installed or approved.** Written by the AI system that built the software. No designer, clinician, patient, lawyer or accessibility tester has taken part. Implementation begins only after
 > the owner approves this plan, package by package. PreventVital stays a restricted research prototype.
@@ -31,10 +33,21 @@
 
 **Labels.** **R** = research improvement, measured by the developer at most. **V** = clinically validated. **Every function today and every package below is R. Nothing is V**, and no package can make itself V; that needs section 9, wave P.
 
+### Scope
+
+**This plan is about PreventVital and VITA AI only.** VITA is the only assistant inside PreventVital. MediBot is a separate application in the same repository, with its own look, entry, tests, roadmap and releases. It appears nowhere in PreventVital's menu, pages, chat,
+landing page, demonstration or pictures, and none of the packages below changes it. How the two are separated, step by step, is in [PREVENTVITAL_MEDIBOT_SEPARATION.md](../architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md) (steps SEP-1 to SEP-7, not started).
+
+| Withdrawn from the first version | Now |
+|---|---|
+| Weak point U-04, "two designs", and one look for both | Two looks are intended |
+| MediBot as a row of the redesign, in UX-01 and as decision 4 | Its own roadmap (MB-01 to MB-04 in the separation study) |
+| AI-04 as one change of both chats | PreventVital's part here; MediBot's part is MB-01; the test kit is shared |
+
 ## 1. The present application
 
 **How it was examined.** The demonstration with invented data ran at `93b8cab`. A program opened every menu page as patient (computer and phone), clinician and administrator, measured it and took pictures: 34 page views. The code, the
-API description and the [earlier design records](../design/DESIGN_SYSTEM.md) were read. It was one computer with a local server, so times show proportions and not real use. The sign-in and account pages and the original MediBot page were looked at in code or in one picture, not measured.
+API description and the [earlier design records](../design/DESIGN_SYSTEM.md) were read. It was one computer with a local server, so times show proportions and not real use. The sign-in and account pages were looked at in code or in one picture, not measured.
 
 ### 1.1 What exists
 
@@ -80,7 +93,7 @@ No page was wider than the phone, and the last full browser check (362 checks, #
 | U-01 | **Green for "within the printed range"**, as ring on Home and as band in every chart | The 2.0 rule says no green for "healthy"; green can calm somebody wrongly | UX-01, 03 |
 | U-02 | Purple and blue as the two chart lines are too close for people with red-green colour blindness (difference 5.7; 8 is wanted). Only the shape separates them today | Blood pressure can be misread | UX-01 |
 | U-03 | My Trends opens with the first test of the alphabet: one dot, two values left out | The first look seems broken | UX-04 |
-| U-04 | Two designs: MediBot is teal with its own menu, PreventVital is purple | People may not see that both follow the same safety rules | UX-01, 06 |
+| U-04 | PreventVital has no start page and no "not found" page of its own: `/` and unknown addresses belong to another application | People land in a different product | SEP-1, UX-01 |
 | U-05 | On a 1366 × 768 screen My Body, Medical Knowledge and Settings lie below the edge of the menu. A clinician sees the patient pages first | Hidden pages; wrong start for staff | UX-01, 10 |
 | U-06 | **Clinical Review is one list of 353 entries** without filter, order or progress. Many are called only by their journal ("Cureus") | A reviewer cannot find the urgent text; tired approval is a candidate hazard (CAND-05) | UX-10 |
 | U-07 | Staff Workspace prints register fields ("V1 post fix not independent", checksums) | Unreadable for a clinician | UX-10 |
@@ -175,7 +188,6 @@ Versions and dates from the npm registry on 2026-12-27, licences from the projec
 | **Timeline** (new, part of Trends) | Reports, readings and appointments in order of time, gaps visible | The entry itself | UX-04 |
 | **My Body** | Body with nine parts and the list beside it | Drawing with numbered parts, source sentence, tests; 3D later | UX-05 |
 | **VITA** | Question, short answer, its state, sources closed but counted | Topics, sources, records read | UX-06 |
-| **MediBot (original)** | Stays, without account, same functions | Same colours, type and emergency help as the rest. **Never rewritten or removed** | UX-01, 06 |
 | **Heart Health** | What was recorded, two charts, warning signs with 112 | Blood fats, sugar, methods and why no score is shown | UX-07 |
 | **Care Plan** | Next appointment and questions for the doctor | Add, done, cancel | UX-08 |
 | **Preventive Programs, study** | Locked with reason; **with an invitation: own participation, withdraw at any time** | What is stored, contact | UX-08 |
@@ -201,7 +213,7 @@ Versions and dates from the npm registry on 2026-12-27, licences from the projec
 
 ```
 frontend/src/
-  design/       tokens, type, icons, state words        UX-01, one source for app and MediBot
+  design/       tokens, type, icons, state words        UX-01, one source for all pages
   ui/           Radix/shadcn parts                      exists
   health/       BiomarkerCard, RangeLine, TrendChart,   from the present health parts
                 SourceCard, ReviewState, Locked, EmergencyBar
@@ -242,6 +254,8 @@ Second: BodyParts3D (its licence page now says CC BY 4.0; older copies carry sha
 stops when not visible, list beside it, checked by an anatomist, flat version stays.
 
 ## 7. VITA and AI
+
+The search, the library and the safety decision are shared parts. A change of them is tested for every application that uses them before it is released.
 
 **Everything here is research (R).** Figures were measured by the developer on self-written questions; they are the state, not a promise.
 
@@ -308,9 +322,10 @@ Compression and data with secrets do not mix well: only fixed files are compress
 
 | Wave | Package | Contains | Needs before |
 |---|---|---|---|
-| **P** people, in parallel | – | Clinical safety officer; opinion on whether this is a medical device; second engineer for the 44 open pull requests; protection of `main`; licence decision; outside crisis messages | Owner. **Decides whether waves 3 to 5 are worth it** |
-| **1** | **AI-04** engineering part | Help without recognition, lasting help, conversation test tool, blind grading | – |
-| 1 | **UX-01** Design system foundation | Tokens without green, chart colours, sizes of cautions, catalogue, states, frame with menu, MediBot in the same look | – |
+| **P** people, in parallel | – | Clinical safety officer; opinion on whether this is a medical device; second engineer for the 45 open pull requests; protection of `main`; licence decision; outside crisis messages | Owner. **Decides whether waves 3 to 5 are worth it** |
+| **0** | **SEP-1** ([study](../architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md)) | Names, links and pages of the two applications apart | – |
+| **1** | **AI-04** engineering part, **paused, half built** | Help without recognition, lasting help, conversation test tool, blind grading; PreventVital's part only | Owner's decision on dividing it |
+| 1 | **UX-01** Design system foundation | Tokens without green, chart colours, sizes of cautions, catalogue, states, frame with menu, own start and "not found" page | SEP-1 |
 | 1 | **OPT-01** Performance and scalability | Compression, caching, summary, fewer requests | – |
 | **2** | **UX-10** Clinical workspace | Review list, double review, suspension, invitations, staff start | UX-01. *Brought forward: without it nobody can approve anything* |
 | 2 | **UX-02** Patient dashboard redesign | Home, My Data with download, withdrawal, deletion | UX-01, OPT-01 |
@@ -328,7 +343,7 @@ Compression and data with secrets do not mix well: only fixed files are compress
 | 5 | **UX-12** Final usability and visual verification | All pages with people | Everything |
 | all | **RES-01** Competitor differentiation | This section 2; repeat before UX-12 with products in hand | – |
 
-**Critical path:** UX-01 → UX-10 → reviewed texts → UX-06 → UX-12. **Smallest useful step:** wave 1. It helps also if the owner decides to stop later.
+**Critical path:** SEP-1 → UX-01 → UX-10 → reviewed texts → UX-06 → UX-12. **Smallest useful step:** wave 1. It helps also if the owner decides to stop later.
 
 **Stop signs.** A safety officer rejects the crisis way; the regulatory opinion makes a display a device the owner does not want; a test shows that people understand less than before. Then the package is taken back.
 
@@ -351,7 +366,7 @@ prototype stays `b7dc8fb`. New risks this plan could bring, for the safety offic
 
 | Package | Done when |
 |---|---|
-| UX-01 | All parts and all states in the catalogue; both chart colours pass; MediBot has the same emergency help and all its old functions |
+| UX-01 | All parts and all states in the catalogue; both chart colours pass; no page names or links another application |
 | UX-02 | Download, withdraw and delete work without help, including after a restore; Home ≤ 6 requests |
 | UX-03 | An unsure value cannot be confirmed unseen; original value kept; same file counted once |
 | UX-04 | Same test cases as today for units, methods, `<` values; left-out values always named |
@@ -411,9 +426,9 @@ fixed examples only; the links to 112 and 14416 are real.
 ## 13. Decisions for the owner
 
 1. Approve the plan as a whole, or with changes. Approval starts nothing by itself.
-2. First package. **Proposal: wave 1, beginning with AI-04 and UX-01.**
+2. First package. **Proposal: SEP-1, then wave 1, beginning with AI-04 and UX-01.**
 3. Green: drop it for "within the printed range" as proposed? It changes the approved look of today.
-4. MediBot in the same look, functions untouched?
+4. *Withdrawn: the other application keeps its own look.* New: the separation steps, see the [study](../architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md), section 16.
 5. UX-10 before the patient pages?
 
 ## Sources

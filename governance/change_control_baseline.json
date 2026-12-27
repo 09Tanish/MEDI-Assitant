@@ -73,7 +73,7 @@
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
   "governance/hazards.json": "69745b001eb3167f10d3bd69f37ec7a277dcb4276591d773a1d4d5ffc9b1f8cc",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "46e61efb1433272f3c8f228d67ca3d3846553fb6a3b7a82df91daaa2874e4056",
+  "governance/requirements.json": "12f239181756c1eb03f6e9e16028773570205636c9490a1eed081d491c3e7048",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "1b7827c0194e4bc07a8929ca3bb66b86b057f359ace980615e5fb3e380a1c325",
@@ -2355,6 +2355,26 @@
     "governance/requirements.json": {
      "previous": "1a0ba0dcabf21bae96e178abddb0f4554ba06523cf2845ea2826451b47a2129b",
      "new": "46e61efb1433272f3c8f228d67ca3d3846553fb6a3b7a82df91daaa2874e4056"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-051",
+   "date": "2026-12-27",
+   "summary": "Study of the separation of PreventVital and MediBot, register of ownership, corrected PreventVital 2.0 plan; no code of the service changed",
+   "rationale": "Owner's requirement of 2026-12-27: two applications in one repository; VITA is the only assistant of PreventVital",
+   "regression_evidence": [
+    "tests/assurance/test_applications.py"
+   ],
+   "hazards": [
+    "HAZ-028"
+   ],
+   "artifacts": {
+    "governance/requirements.json": {
+     "previous": "46e61efb1433272f3c8f228d67ca3d3846553fb6a3b7a82df91daaa2874e4056",
+     "new": "12f239181756c1eb03f6e9e16028773570205636c9490a1eed081d491c3e7048"
     }
    },
    "approval_status": "pending_review",

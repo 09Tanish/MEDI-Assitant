@@ -21,7 +21,8 @@ The [governance correction](quality/CLINICAL_GOVERNANCE_CORRECTION.md) (#39) mak
 [Phase 17](quality/PHASE17_DEPLOYMENT_READINESS.md) prepares the installation on a server; **nothing is deployed**. A restored database stays closed until the
 [recovery runbook](operations/DISASTER_RECOVERY_RUNBOOK.md) is finished. The [final lifecycle assessment](quality/FINAL_LIFECYCLE_ASSESSMENT.md) says
 what is finished, what is only prepared and what comes first. The [PreventVital 2.0 plan](product/PREVENTVITAL_2_MASTER_PLAN.md) proposes the next
-version; it is not approved and nothing of it is built. This page describes the
+version; nothing of it is built. **PreventVital and MediBot are two applications** that still run as one program; the
+[separation study](architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md) says who owns what and how to part them. It waits for the owner's approval. This page describes the
 frozen baseline, whose commit does not move.
 
 ## 1. Objectives

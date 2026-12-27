@@ -1,0 +1,81 @@
+"""PreventVital and MediBot are two applications (governance/applications.json): every file, address, table and result has an
+owner, the crossings between the code trees do not grow unnoticed, and the plan of PreventVital 2.0 is about PreventVital only."""
+import json
+import re
+import subprocess
+from fnmatch import fnmatch
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+REG = json.loads((ROOT / "governance/applications.json").read_text(encoding="utf-8"))
+PLAN = (ROOT / "docs/product/PREVENTVITAL_2_MASTER_PLAN.md").read_text(encoding="utf-8")
+STUDY = (ROOT / "docs/architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md").read_text(encoding="utf-8")
+
+
+def owner(rules, name):
+    return next((who for pattern, who in rules if fnmatch(name, pattern)), None)
+
+
+def files():
+    try:
+        out = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
+    except (OSError, subprocess.CalledProcessError):
+        out = []
+    return [x for x in out if x] or [p.relative_to(ROOT).as_posix() for d in ("chatbot", "preventvital", "templates") for p in (ROOT / d).rglob("*.py")]
+
+
+def test_every_rule_for_files_is_used_and_names_a_known_owner():
+    names = files()
+    for i, (pattern, who) in enumerate(REG["files"]):
+        assert who in REG["owners"], pattern
+        assert any(fnmatch(n, pattern) and not any(fnmatch(n, p) for p, _ in REG["files"][:i]) for n in names) or pattern == "*", f"{pattern} matches nothing new"
+    assert owner(REG["files"], "chatbot/engine.py") == "medibot" and owner(REG["files"], "preventvital/vita/service.py") == "preventvital"
+    assert owner(REG["files"], "chatbot/emergency_detector.py") == "shared"
+
+
+def test_the_crossings_between_the_code_trees_do_not_grow():
+    def using(folder, name):
+        found = re.compile(rf"^\s*(from|import) {name}\b", re.M)
+        return sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / folder).rglob("*.py") if found.search(p.read_text(encoding="utf-8")))
+    assert using("preventvital", "chatbot") == sorted(REG["crossings"]["preventvital to chatbot"])
+    assert using("chatbot", "preventvital") == REG["crossings"]["chatbot to preventvital"]
+
+
+def test_every_address_has_an_owner_and_medibot_has_none_under_v1(tmp_path):
+    from app import create_app
+    app = create_app(db_path=str(tmp_path / "a.db"), env="testing", overrides={"KNOWLEDGE_DIR": str(tmp_path / "k")})
+    routes = {r.rule for r in app.url_map.iter_rules()}
+    own = {r for r in routes if owner(REG["routes"], r) == "medibot"}
+    assert {"/", "/api/chat"} <= own and not any(r.startswith("/api/v1/") for r in own)
+    assert all(owner(REG["routes"], r) in REG["owners"] for r in routes)
+    assert not {r for r in routes if r.startswith("/api/") and not r.startswith("/api/v1/")} - own - {"/api/health", "/api/ready"}
+
+
+def test_the_tables_of_medibot_hang_on_no_other_table():
+    from preventvital import models  # noqa: F401
+    from preventvital.core.models import Base
+    tables, bot = Base.metadata.tables, set(REG["tables"]["medibot"])
+    assert bot | set(REG["tables"]["shared"]) <= set(tables)
+    for name, table in tables.items():
+        for key in table.foreign_keys:
+            assert (name in bot) == (key.column.table.name in bot), f"{name} -> {key.column.table.name}"
+
+
+def test_every_result_says_which_application_it_is_about():
+    rules = REG["evaluations"]["files"]
+    assert not [p.name for p in (ROOT / "docs/evaluation").iterdir() if owner(rules, p.name) is None]
+
+
+def test_the_plan_of_preventvital_leaves_medibot_out():
+    scope = PLAN.split("### Scope")[1].split("\n## ")[0]
+    assert "MediBot is a separate application" in scope and "PREVENTVITAL_MEDIBOT_SEPARATION.md" in scope
+    assert "medibot" not in PLAN.replace(scope, "").lower().replace("preventvital_medibot_separation", "")
+    prototype = (ROOT / "docs/product/preventvital2/prototype.html").read_text(encoding="utf-8")
+    assert "medibot" not in prototype.lower()
+
+
+def test_the_study_moves_nothing_and_keeps_the_locks():
+    for part in ("A proposal. Nothing was moved", "ownership matrix", "Shared dependency matrix", "Data isolation", "Independent start", "Tests and CI", "Migration roadmap",
+                 "Risks", "Independent releases", "b7dc8fb", "RB-1"):
+        assert part in STUDY, part
+    assert not (ROOT / "apps").exists() and not (ROOT / "packages").exists()

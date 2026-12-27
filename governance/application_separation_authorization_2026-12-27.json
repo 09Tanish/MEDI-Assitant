@@ -1,0 +1,48 @@
+{
+ "_about": "Repository owner's requirement that PreventVital and MediBot are two applications in one repository, and order to study their separation. A record of an owner decision, not a clinical, legal or regulatory approval and not authorization to move files, change an application, merge or deploy.",
+ "date": "2026-12-27",
+ "decided_by": "repository owner",
+ "decision": "requirement_and_planning_authorization",
+ "owner_words": [
+  "PreventVital and MediBot are two distinct applications maintained within the same GitHub repository.",
+  "VITA AI is the only integrated conversational healthcare assistant within PreventVital.",
+  "Prefer the approach that minimizes regressions and preserves historical evidence.",
+  "This is an architectural research and planning task.",
+  "Do not begin a large-scale restructuring without my approval.",
+  "Incorporate this requirement into the current PreventVital 2.0 research task and wait for my approval before implementation."
+ ],
+ "question_answered": "How do PreventVital and MediBot relate, and what may be done about it now?",
+ "before_it": "On the same day the owner had approved the PreventVital 2.0 plan of PR 44 and started AI-04 (\"Approve, start AI-04\"). AI-04 was interrupted by this requirement and is paused on branch feature/preventvital-ai04-safety, without pull request.",
+ "accepted": {
+  "pr": 44,
+  "branch": "feature/preventvital-2-master-plan",
+  "head": "f1cb46807facdbd13c27ec43eb4ca0a8d88ac088",
+  "note": "Plan approved by the owner before all its checks had finished"
+ },
+ "authorized": "Study of the separation in docs/architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md and the corrected plan. Research and planning only",
+ "branch": "feature/preventvital-medibot-separation",
+ "release_blockers": {
+  "RB-1": "open",
+  "RB-2": "corrected in code, subject to independent verification and clinical approval",
+  "RB-3": "corrected in code, subject to independent verification and clinical approval"
+ },
+ "preserved": {
+  "weaknesses": 28,
+  "open_hazards": 83,
+  "candidate_hazards": 7,
+  "clinical_approvals": 0,
+  "frozen_prototype": "b7dc8fb54c57049c6935254d36535acd1ec99edf"
+ },
+ "not_authorized": [
+  "Moving files or restructuring",
+  "Any step SEP-1 to SEP-7 or continuing AI-04 before the owner approves",
+  "A separate repository",
+  "Deleting MediBot",
+  "Migrating, deleting or copying patient information",
+  "Merging or changing main",
+  "Public deployment",
+  "Publishing a release or pushing a tag",
+  "Weakening clinical safety controls"
+ ],
+ "next": "Stop after delivering the study and the corrected plan"
+}

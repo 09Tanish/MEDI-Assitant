@@ -3137,6 +3137,21 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": "A plan and a prototype only. No package is approved or built."
+  },
+  {
+   "id": "REQ-213",
+   "source_section": "Owner's requirement of 2026-12-27: separation of PreventVital and MediBot",
+   "requirement": "Every file, address, table and evaluation result has one named owner (PreventVital, MediBot, shared or joint); imports between the two code trees do not grow; the PreventVital 2.0 plan and prototype contain PreventVital and VITA only.",
+   "implementation": [
+    "governance/applications.json",
+    "docs/architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md",
+    "docs/product/PREVENTVITAL_2_MASTER_PLAN.md"
+   ],
+   "verification": [
+    "tests/assurance/test_applications.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "The register and the study only. The applications are not separated yet; no step SEP-1 to SEP-7 is approved or built."
   }
  ]
 }

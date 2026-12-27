@@ -351,3 +351,8 @@ program that writes a page, and tests: no migration, no package, no code of the 
 
 **Proposal, not yet approved by the owner. Nothing is merged.** Batch M becomes #37 to **#44**, and the one merge becomes the merge of **#44**. It adds a plan, a
 prototype page that the service does not deliver, records and one test: no migration, no package, no code of the service.
+
+## 18. Update for #45 (2026-12-27)
+
+**Proposal, not yet approved by the owner. Nothing is merged.** Batch M becomes #37 to **#45**, and the one merge becomes the merge of **#45**. It adds a study, a register of
+ownership, records and one test: no migration, no package, no code of the service. Folders should move (SEP-7) only after this stack is merged.
