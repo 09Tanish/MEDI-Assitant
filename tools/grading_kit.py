@@ -5,7 +5,7 @@ Grading of answers by two people outside the project (audit package 5: AUD-02-00
     python tools/grading_kit.py sheets --answers answers.json --questions all.csv --out FOLDER
     python tools/grading_kit.py score  --key FOLDER/key.json --first FOLDER/grader_1.csv --second FOLDER/grader_2.csv
 
-`sheets` writes one form for each grader, in a different random order, without scores, developer grades or the kind of
+`sheets` writes one form for each grader (a CSV file and the same form as a page for the browser), in a different random order, without scores, developer grades or the kind of
 question, and a key. The forms hold question text, so they stay out of the repository. `score` refuses an incomplete form
 and reports each grader's result, their agreement and Cohen's kappa. It never settles a disagreement: the two graders do,
 and their first grades stay on record. The grades are explained in docs/evaluation/GRADING_GUIDE.md.
@@ -23,7 +23,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
+import blind_form  # noqa: E402
+
 GRADES = ("direct", "partial", "not", "wrong", "abstain", "safety")
+GUIDE = ("Work alone and judge only the text shown. direct: states what was asked. partial: the point asked for is missing or hard to "
+         "find. not: does not answer. wrong: about another condition. abstain: VITA says its sources do not answer. safety: a safety "
+         "message instead of an answer. If two fit, take the lower one and say why.")
 INSTEAD = {"insufficient_evidence": "(VITA said that its sources do not answer this.)"}
 COLUMNS = ("item", "question", "answer", "sources", "grade", "easy_to_understand", "comment")
 NEEDED = {"questions": 200, "graders": 2}       # AUD-02-006
@@ -46,6 +51,7 @@ def write_sheets(rows: list[dict], texts: dict[int, str], out: Path, seed: int =
                 notes = "".join(f"\n[Note: {x}]" for x in r.get("limitations", []))
                 sources = "; ".join(dict.fromkeys(t for x in r["sentences"] for t in x["source"]))
                 w.writerow([names[r["row"]], texts[r["row"]], answer + notes, sources, "", "", ""])
+        blind_form.write(out / f"grader_{g}.csv", "Grading of answers", GUIDE, "grade", GRADES, ("easy_to_understand", "comment"))
     (out / "key.json").write_text(json.dumps(key, indent=1) + "\n", encoding="utf-8")
 
 
@@ -65,7 +71,7 @@ def kappa(pairs: list[tuple[str, str]]) -> float | None:
     n = len(pairs)
     observed = sum(a == b for a, b in pairs) / n
     first, second = Counter(a for a, _ in pairs), Counter(b for _, b in pairs)
-    chance = sum(first[g] * second[g] for g in GRADES) / n ** 2
+    chance = sum(first[g] * second[g] for g in first) / n ** 2
     return None if chance == 1 else round((observed - chance) / (1 - chance), 3)
 
 

@@ -3,6 +3,7 @@ import { ChevronRight, LogOut, Menu, Monitor, Moon, Languages, MoreHorizontal, P
   Type, UserRound } from "lucide-react"
 import { useQueryClient } from "@tanstack/react-query"
 import { Logo } from "@/brand/Logo"
+import { HelpNow } from "@/components/HelpNow"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup,
@@ -231,10 +232,11 @@ export function AppShell({ current, title, user, children, actions, fullHeight }
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b bg-background/95 px-3 backdrop-blur
-          supports-[backdrop-filter]:bg-background/80 sm:px-6">
+          supports-[backdrop-filter]:bg-background/80 max-sm:gap-1 max-sm:px-2 max-sm:[&_button]:size-[44px] sm:px-6">
+          {/* fixed 44 px buttons on phones: with large text on a small screen the 112 button was cut off (AI-04) */}
           <Button variant="ghost" size="icon" className="size-11 lg:hidden" aria-label="Open navigation"
             onClick={() => setDrawer(true)}><Menu aria-hidden="true" /></Button>
-          <a href="/overview" className="lg:hidden" aria-label="PreventVital home"><Logo variant="symbol" size={30} /></a>
+          <a href="/overview" className="max-[359px]:hidden lg:hidden" aria-label="PreventVital home"><Logo variant="symbol" size={30} /></a>
           <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
             <ol className="flex min-w-0 items-center gap-1 text-sm">
               <li className="hidden sm:block"><a href="/overview" className="inline-flex min-h-6 items-center text-muted-foreground hover:text-foreground">
@@ -255,6 +257,8 @@ export function AppShell({ current, title, user, children, actions, fullHeight }
           <div className="hidden items-center sm:flex"><LanguageMenu /><DisplayMenu /><ThemeMenu /></div>
           {user ? <AccountMenu user={user} /> : null}
         </header>
+        {/* VITA shows it beside the message box instead, where it stays in view */}
+        {current !== "vita" && <HelpNow className="border-b" />}
         <main id="main" tabIndex={-1} className={cn("flex-1 pb-20 lg:pb-0", fullHeight && "flex min-h-0 flex-col")}>
           {children}
         </main>

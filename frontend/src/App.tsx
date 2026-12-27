@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { HelpNow } from "@/components/HelpNow"
 import { Logo } from "@/brand/Logo"
 import { ErrorBoundary } from "@/components/ErrorBoundary"
 import { TooltipProvider } from "@/components/ui/tooltip"
@@ -47,8 +48,11 @@ const PUBLIC: Record<string, React.LazyExoticComponent<PublicC>> = {
 
 function Loading() {
   return (
-    <div className="flex min-h-dvh items-center justify-center" role="status">
-      <Logo variant="symbol" size={48} className="animate-pulse" /><span className="sr-only">Loading PreventVital</span>
+    <div className="flex min-h-dvh flex-col">
+      <HelpNow />
+      <div className="flex flex-1 items-center justify-center" role="status">
+        <Logo variant="symbol" size={48} className="animate-pulse" /><span className="sr-only">Loading PreventVital</span>
+      </div>
     </div>
   )
 }
@@ -60,7 +64,8 @@ export function App({ page }: { page: string }) {
   const [held, setHeld] = React.useState<Me["second_factor"]>(null)
   if (me.isLoading) return <Loading />
   if (me.isError)
-    return <p className="p-6 text-sm" role="alert">PreventVital is unavailable right now. In an emergency call 112.</p>
+    return <><HelpNow /><p className="p-6 text-sm" role="alert">PreventVital is unavailable right now. In an emergency call 112.
+      For mental-health support call Tele-MANAS on 14416.</p></>
   const user = me.data?.user ?? null
   const pub = PUBLIC[page]
   const step = held ?? me.data?.second_factor ?? null

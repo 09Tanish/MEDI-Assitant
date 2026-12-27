@@ -866,6 +866,8 @@ ABSTENTION = {
     "topic_not_in_sources": "No source in the library mentions: {detail}.",
     "mentioned_in_passing": "The sources found only mention this topic in passing, so quoting them could mislead.",
     "premise_not_supported": "No source found links the two things in the question.",
+    "medicine_name_unclear": "\"{detail}\" is not a name the library knows. Names of medicines can differ by one letter, so "
+                             "nothing is assumed and nothing is answered.",
     "content_not_released": "Health information is shown here only after clinical review and release, and that has not "
                             "been completed.",
 }
@@ -873,6 +875,10 @@ ABSTENTION = {
 
 def abstention(reason: str, detail: str = "") -> dict:
     """Why no answer is given, in words a reader can act on (Phase 19, AI-17)."""
+    if reason == "medicine_name_unclear":
+        return {"reason": reason, "explanation": ABSTENTION[reason].format(detail=detail),
+                "next_steps": ["Type the name again exactly as it is printed on the package.",
+                               "A pharmacist can tell you which medicine it is."]}
     return {"reason": reason, "explanation": ABSTENTION[reason].format(detail=detail),
             "next_steps": ["Name the condition or test in full, without abbreviations.",
                            "Ask one general question at a time.", "For your own health, ask a doctor or pharmacist."]}
@@ -996,11 +1002,15 @@ def _model_sentences(provider: LLMProvider, question: str, evidence: list, by_n:
     return sentences[:MAX_ANSWER_SENTENCES], dropped, None if sentences else "no_supported_sentences"
 
 
-def _read_safely(svc, s, bot, question: str, started: float) -> tuple[str, list[tuple[str, str]], dict | None]:
+def _read_safely(svc, s, bot, question: str, started: float, done) -> tuple[str, list[tuple[str, str]], dict | None]:
     """The question with repaired spelling. The first checks read the words as typed; a repaired word must pass them too."""
     read, changes = _read(svc, s, question)
     again = precheck(bot, read) if changes else None
     if again is None or again.status == "ok":
+        doubt = _phrasing.medicine_doubt(changes)
+        if doubt:  # after the safety checks, so an emergency read from the repaired word is never held back; the banner stays
+            return question, [], done("insufficient_evidence", abstention=abstention("medicine_name_unclear", doubt[0]),
+                                      answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]})
         return read, changes, None
     return read, changes, _base(again.status, started, safety={"reason": again.reason, "emergency_context": again.emergency_context},
                                 response=again.response, query_class="emergency" if again.status == "emergency"
@@ -1078,7 +1088,7 @@ def ask(
         return _done("insufficient_evidence", abstention=abstention("content_not_released"),
                      content_release={"policy": "reviewed_content_only", "status": "withheld", "reason": closed},
                      answer={"sentences": [{"text": UNCERTAINTY_TEXT, "citations": []}]})
-    question, changes, stopped = _read_safely(svc, s, bot, question, started)
+    question, changes, stopped = _read_safely(svc, s, bot, question, started, _done)
     if stopped:
         return stopped
     result = svc.search(s, question, mode=mode, top_k=top_k, filters=filters)  # 2.

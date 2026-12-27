@@ -138,6 +138,7 @@
       bubble.append(call);
       showEmergencyBanner(resp.title);
     }
+    if (isEmergency) keepHelp(true);
     (resp.blocks || []).forEach((b) => bubble.append(renderBlock(b)));
     const actions = el("div", "msg-actions");
     const speakBtn = el("button", null);
@@ -162,6 +163,12 @@
   }
   $("#emergencyBannerClose").addEventListener("click", () => $("#emergencyBanner").classList.add("d-none"));
 
+  // AI-04 (CAND-01): stays until the conversation ends, also when the banner above was dismissed or the chat is reopened.
+  function keepHelp(on) {
+    $("#helpNow").classList.toggle("lasting", on);
+    $("#helpNowMore").hidden = !on;
+  }
+
   function updateSymptomMemory(list) {
     const box = $("#symptomMemory");
     if (list && list.length) {
@@ -174,6 +181,7 @@
     messagesEl.replaceChildren();
     welcomeEl.classList.remove("d-none");
     $("#emergencyBanner").classList.add("d-none");
+    keepHelp(false);
     updateSymptomMemory([]);
     exportBtn.disabled = true;
   }

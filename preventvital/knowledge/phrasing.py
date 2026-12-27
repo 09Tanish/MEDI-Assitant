@@ -120,6 +120,24 @@ def _close(a: str, b: str, most: int = 1) -> bool:
     return row[-1] <= most
 
 
+# AI-04 (CAND-03): names of medicines can differ by one letter, so a repaired word is never used when either form may be
+# one. The list only makes the assistant ask more often; it is no list of medicines.
+_MEDICINE_NAMES = frozenset("""amlodipine aspirin atenolol atorvastatin azithromycin bisoprolol carvedilol cetirizine ciprofloxacin
+    clopidogrel combiflam crocin diclofenac digoxin doxycycline eltroxin empagliflozin escitalopram fluoxetine furosemide glimepiride
+    gliclazide ibuprofen insulin levothyroxine losartan metformin methotrexate metoprolol naproxen omeprazole pantoprazole paracetamol
+    prednisolone ramipril rosuvastatin salbutamol sertraline telmisartan thyronorm thyroxine tramadol warfarin""".split())
+_MEDICINE_ENDING = re.compile(r"\w{3,}(?:pril|sartan|olol|statins?|formin|gliptin|gliflozin|glitazone|thiazide|mycin|cillin|cycline|floxacin|"
+                              r"[cn]azole|prazole|dipine|parin|xaban|grel|triptan|zepam|zolam|prednisolone|oxetine|triptyline|mab|vir)$")
+
+
+def medicine_doubt(changes: list[tuple[str, str]]) -> tuple[str, str] | None:
+    """The first repaired word of which the typed or the assumed form may be the name of a medicine."""
+    for typed, read in changes:
+        if any(_MEDICINE_ENDING.match(w) or any(_close(w, n) for n in _MEDICINE_NAMES) for w in (typed.lower(), read.lower())):
+            return typed, read
+    return None
+
+
 def corrected(question: str, names: set[str], count) -> tuple[str, list[tuple[str, str]]]:
     """(question, [(as typed, as read)]). `names`: words of the names of conditions and tests; `count(word)`: how many
     passages hold it. A word the library uses is never changed (a source may hold one or two misprints). When two names
