@@ -361,3 +361,8 @@ ownership, records and one test: no migration, no package, no code of the servic
 
 **Proposal, not yet approved by the owner. Nothing is merged.** Batch M becomes #37 to **#46**, and the one merge becomes the merge of **#46**. It changes pages, links and one
 sentence, and adds a page for unknown addresses: no migration, no package, no rule.
+
+## 20. Update for #47 (2026-12-27)
+
+**Proposal, not yet approved by the owner. Nothing is merged.** Batch M becomes #37 to **#47**, and the one merge becomes the merge of **#47**. It adds help rows and texts to
+PreventVital's pages, a question back for unclear names of medicines, and two tools: no migration, no package, no emergency rule. The unfinished branch `feature/preventvital-ai04-safety` is replaced by it and is not to be merged.

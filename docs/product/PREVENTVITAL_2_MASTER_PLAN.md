@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-27. **Baseline:** [#43](https://github.com/09Tanish/MEDI-Assitant/pull/43), `93b8cab`. **Authorization:** [record](../../governance/preventvital2_plan_authorization_2026-12-27.json): research and planning only.
 **State:** approved by the owner on 2026-12-27; AI-04 started, then **plan changed and AI-04 paused the same day** by the [owner's requirement](../../governance/application_separation_authorization_2026-12-27.json) that
-the two applications in this repository are kept apart. This version contains that change. The owner approved the step-by-step separation the same day.
+the two applications in this repository are kept apart. This version contains that change. The owner approved the step-by-step separation the same day, accepted SEP-1 and started PreventVital's part of AI-04, which is built.
 
 > **A plan, not a product. Nothing in it is built, installed or approved.** Written by the AI system that built the software. No designer, clinician, patient, lawyer or accessibility tester has taken part. Implementation begins only after
 > the owner approves this plan, package by package. PreventVital stays a restricted research prototype.
@@ -271,6 +271,9 @@ The search, the library and the safety decision are shared parts. A change of th
 
 Existing rules stay the same or get stricter. A design change never edits an emergency rule.
 
+**Built on 2026-12-27:** everything in the middle column, for PreventVital only ([how it looks](../design/VITA_CHAT_EXPERIENCE.md#help-that-needs-no-recognition-ai-04), [test kit](../evaluation/CONVERSATION_KIT.md)). Recognition
+was not changed, so **all figures above stay as they are**, and everything in the right column is still missing.
+
 ### AI-01 Retrieval and answer quality
 
 State: 38 of 100 basic questions answered directly (target 90); 1 of 100 about another condition (target 0); all languages 77 of 93; coverage 43.0% (target 60); median reading grade 11.4.
@@ -322,9 +325,9 @@ Compression and data with secrets do not mix well: only fixed files are compress
 
 | Wave | Package | Contains | Needs before |
 |---|---|---|---|
-| **P** people, in parallel | – | Clinical safety officer; opinion on whether this is a medical device; second engineer for the 46 open pull requests; protection of `main`; licence decision; outside crisis messages | Owner. **Decides whether waves 3 to 5 are worth it** |
+| **P** people, in parallel | – | Clinical safety officer; opinion on whether this is a medical device; second engineer for the 47 open pull requests; protection of `main`; licence decision; outside crisis messages | Owner. **Decides whether waves 3 to 5 are worth it** |
 | **0** | **SEP-1** ([study](../architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md)) | Names, links and pages of the two applications apart. **Built** | – |
-| **1** | **AI-04** engineering part, **paused, half built** | Help without recognition, lasting help, conversation test tool, blind grading; PreventVital's part only | Owner's decision on dividing it |
+| **1** | **AI-04** engineering part, **built** | Help without recognition, lasting help, conversation test tool, blind grading; PreventVital's part only | SEP-1 |
 | 1 | **UX-01** Design system foundation | Tokens without green, chart colours, sizes of cautions, catalogue, states, frame with menu, own start and "not found" page | SEP-1 |
 | 1 | **OPT-01** Performance and scalability | Compression, caching, summary, fewer requests | – |
 | **2** | **UX-10** Clinical workspace | Review list, double review, suspension, invitations, staff start | UX-01. *Brought forward: without it nobody can approve anything* |

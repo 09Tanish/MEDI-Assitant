@@ -24,6 +24,20 @@ const MODE_LABEL: Record<string, string> = {
   unavailable_assessment: "Assessment status", emergency: "Emergency", refused: "Not answered",
 }
 
+// AI-04: a question about taking, changing or stopping a medicine is not answered; this says who can answer it.
+const MEDICINE_REFUSALS = new Set(["dosage", "stop_medication", "prescribe"])
+function MedicineNextStep() {
+  return (
+    <section aria-label="Who can answer this" className="mt-3 rounded-lg border-2 border-primary/40 bg-card p-3 text-sm">
+      <h3 className="font-semibold">Ask the doctor who prescribed it, or a pharmacist</h3>
+      <p className="mt-1">VITA did not answer. Nothing shown here is a reason to start, stop or change a medicine.</p>
+      <p className="mt-1">Took too much, or feel very unwell? Call <a className="font-bold underline" href="tel:112">112</a>.</p>
+      <a href="/care-plan?add=question" className="mt-2 inline-flex min-h-11 items-center rounded-full border px-4 font-medium
+        hover:border-primary/50">Write it down for my doctor</a>
+    </section>
+  )
+}
+
 export function plainText(r: VitaResponse): string {
   const out: string[] = []
   if (r.emergency) out.push(`Emergency: call ${r.emergency.call}. ${r.emergency.mental_health.name} ${r.emergency.mental_health.number}.`)
@@ -238,6 +252,7 @@ export function AssistantMessage({ r, idPrefix, onRetry, onAsk }: { r: VitaRespo
             <ResponseBlocks blocks={r.response.blocks} />
           </div>
         )}
+        {r.mode === "refused" && MEDICINE_REFUSALS.has(r.refusal?.reason ?? "") && <MedicineNextStep />}
         <div className="flex flex-col gap-3">
           {r.blocks.map((b, i) => <BlockView key={i} b={b} idPrefix={idPrefix} openCite={setOpenN} onAsk={onAsk} />)}
         </div>

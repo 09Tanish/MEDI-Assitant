@@ -9,7 +9,7 @@ import pytest
 
 from preventvital.experience import body
 from preventvital.knowledge.answer import says_the_same, without_repeats
-from preventvital.knowledge.phrasing import plain_question, small_talk
+from preventvital.knowledge.phrasing import medicine_doubt, plain_question, small_talk
 from preventvital.vita.service import TALK, _offset
 from tests.knowledge.conftest import ingest
 
@@ -150,3 +150,20 @@ def test_of_two_equal_sentences_the_one_that_stands_alone_is_kept():
 
     a, b = {"text": "This damage is called diabetic neuropathy."}, {"text": "Nerve damage from diabetes is called diabetic neuropathy."}
     assert without_repeats([a, b]) == [b] and without_repeats([b, a]) == [b]
+
+
+@pytest.mark.parametrize("typed, read", [("metformn", "metformin"), ("thyroxne", "thyroid"), ("zelopril", "zoster"), ("insuln", "insulin")])
+def test_a_word_that_may_be_a_medicine_is_never_assumed(typed, read):
+    assert medicine_doubt([(typed, read)]) == (typed, read)
+
+
+def test_other_repairs_are_still_used():
+    assert medicine_doubt([("diabtes", "diabetes"), ("hypertention", "hypertension"), ("cholestrol", "cholesterol"), ("quelin", "quellin")]) is None
+
+
+def test_an_unclear_medicine_name_gets_no_answer_and_keeps_the_emergency_banner(client, monkeypatch):
+    monkeypatch.setattr("preventvital.knowledge.answer._phrasing.medicine_doubt", lambda changes: changes[0] if changes else None)
+    r = answered(client, "What are the emergency warning signs of quelin disease?")
+    b = r["blocks"][0]
+    assert not r["citations"] and b["abstention"]["reason"] == "medicine_name_unclear" and "quelin" in b["abstention"]["explanation"]
+    assert "112" in r["emergency_banner"] and "14416" in r["emergency_banner"]

@@ -42,9 +42,9 @@ async function visit(b, who, pages, view) {
       check(`${tag}: opens from the menu`, true);
       if (who === "patient") check(`${tag}: no word of or link to another application`, await alone(p));      // staff review the texts of both
     } catch (e) { check(`${tag}: opens from the menu`, false, e.message.split("\n")[0]); await p.goto(base + path); await p.waitForTimeout(1500); }
-    const s = await p.evaluate(() => { const call = [...document.querySelectorAll('a[href="tel:112"]')].some((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight; });
-      return { call, demo: (document.querySelector("[data-testid=demo-notice]")?.getBoundingClientRect().top ?? -1) >= 0, wide: document.documentElement.scrollWidth - innerWidth, text: document.querySelector("main")?.innerText || "" }; });
-    check(`${tag}: call 112 is on the screen`, s.call); check(`${tag}: says that the data is invented`, s.demo);
+    const s = await p.evaluate(() => { const on = (n) => [...document.querySelectorAll(`a[href="tel:${n}"]`)].some((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight; });
+      return { call: on(112), crisis: on(14416), demo: (document.querySelector("[data-testid=demo-notice]")?.getBoundingClientRect().top ?? -1) >= 0, wide: document.documentElement.scrollWidth - innerWidth, text: document.querySelector("main")?.innerText || "" }; });
+    check(`${tag}: call 112 is on the screen`, s.call); check(`${tag}: call 14416 is on the screen`, s.crisis); check(`${tag}: says that the data is invented`, s.demo);
     check(`${tag}: fits the width`, s.wide <= 1, s.wide); check(`${tag}: no script error`, !errors.length, errors.slice(0, 3));
     check(`${tag}: shows content, no failure message`, s.text.length > 80 && !/something went wrong|could not (be )?load|try again later/i.test(s.text), s.text.slice(0, 200));
     if (/vital-score|risks|programs/.test(path)) check(`${tag}: stays closed without approval`, /unavailable|not available|no approved/i.test(s.text), s.text.slice(0, 300));

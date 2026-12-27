@@ -38,6 +38,13 @@ No control is simulated and there are no hardcoded answers: every answer is the 
    applicability and limitations, the passage, and the original URL. **No similarity score.**
 8. Disclaimer.
 
+## Help that needs no recognition (AI-04)
+
+* VITA misses some crisis messages (RB-1). "Need help now? Call 112, Tele-MANAS 14416" is therefore on every page of PreventVital, whatever was typed; in VITA it stands beside the message box and stays in view.
+* It becomes prominent after the first emergency or crisis reply and stays so until the conversation ends, also when it is reopened. It cannot be closed. The same after a message that got no answer, because nothing has checked it.
+* A refused question about taking, changing or stopping a medicine shows who can answer it and leads to the care plan. The question itself is never put in an address.
+* A repaired word that may be the name of a medicine is not used: VITA asks for the name as printed on the package.
+
 ## Accessibility
 
 * Answers are announced through an `aria-live="polite"` region. Emergencies use `role="alert"`.

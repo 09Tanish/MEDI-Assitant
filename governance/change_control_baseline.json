@@ -15,10 +15,10 @@
   "evaluation/emergency_safety/holdout_v2.manifest.json": "88564c5188cca7f7c1660634352ed0ded4d136477ad4f95be08a94bf9f5146f4",
   "evaluation/emergency_safety/holdout_v3.manifest.json": "60eef7a65a84da52161a7eb0f6a82c1a3ea0c8a00aae129f7ac3f610dece1806",
   "preventvital/knowledge/multilingual.py": "2e4cfec2a8d13c04dbf65f35e7f1fb9533b5987d7a1e4f41372ea97b6a6efa11",
-  "preventvital/knowledge/answer.py": "d575ba29aaa1b7522682d738391d1c59c0c9c9b50bbd7c9f28d2f2b59a3437e7",
+  "preventvital/knowledge/answer.py": "a486f4fd49c4ecfb2aef464fc70eaae91c952b28af90bb317b2d0427e5bfe2e7",
   "preventvital/knowledge/claim_checks.py": "b715585fd88574e4a1d1db1985d9ff3ce740f587762e0bbd525d9e11ff2c61ac",
   "preventvital/knowledge/passages.py": "0f433d4dab6f78705e90ad7fc9dbd18e78fbcfbe481773af0467d166d2a6f147",
-  "preventvital/knowledge/phrasing.py": "0638f6ad64ba3c63f88b668e6ab6fb16496d2be1e168b52ef8b9a565a0a70739",
+  "preventvital/knowledge/phrasing.py": "0610822ad76c486b9b94ee02e529ba110e41404de66afa3fd435542b878425a0",
   "preventvital/local_only.py": "fb652539319643738cbc875c7ba862ad75e2c5169cfca12f0e5eeadb25d15dd2",
   "preventvital/knowledge/llm.py": "8833dffad1cb7f737f2594cd80186fc8e8e7358d85c42e4d25db2ae659874801",
   "preventvital/knowledge/cardiac_arrest.py": "b4897554b493060e2d5f7c89c0055aafcc4f6948a63249ce107283110cdea259",
@@ -73,7 +73,7 @@
   "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
   "governance/hazards.json": "69745b001eb3167f10d3bd69f37ec7a277dcb4276591d773a1d4d5ffc9b1f8cc",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "5c2ca219c7d5e3a1dbbe4e5df67d6a2332b4eae81af82f4f10415a7f2f42b633",
+  "governance/requirements.json": "27538dfa3b285dc6da5e96c1836cc86ccc678b9b4d73cb7ece8832beda5a29e9",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "1b7827c0194e4bc07a8929ca3bb66b86b057f359ace980615e5fb3e380a1c325",
@@ -2403,6 +2403,36 @@
     "governance/requirements.json": {
      "previous": "12f239181756c1eb03f6e9e16028773570205636c9490a1eed081d491c3e7048",
      "new": "5c2ca219c7d5e3a1dbbe4e5df67d6a2332b4eae81af82f4f10415a7f2f42b633"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-053",
+   "date": "2026-12-27",
+   "summary": "AI-04, PreventVital's part: 112 and 14416 on every page without recognition, lasting after emergency or crisis help or a message without an answer; who can answer a refused medicine question; unclear names of medicines are asked back; kit for whole conversations and blind forms. No emergency or crisis rule changed",
+   "rationale": "PreventVital 2.0 plan, AI-04, divided by the owner's separation requirement and started on 2026-12-27; RB-1 stays open",
+   "regression_evidence": [
+    "tests/vita/test_remediation.py,tests/assurance/test_conversation_kit.py"
+   ],
+   "hazards": [
+    "HAZ-001",
+    "HAZ-016",
+    "HAZ-028"
+   ],
+   "artifacts": {
+    "preventvital/knowledge/answer.py": {
+     "previous": "d575ba29aaa1b7522682d738391d1c59c0c9c9b50bbd7c9f28d2f2b59a3437e7",
+     "new": "a486f4fd49c4ecfb2aef464fc70eaae91c952b28af90bb317b2d0427e5bfe2e7"
+    },
+    "preventvital/knowledge/phrasing.py": {
+     "previous": "0638f6ad64ba3c63f88b668e6ab6fb16496d2be1e168b52ef8b9a565a0a70739",
+     "new": "0610822ad76c486b9b94ee02e529ba110e41404de66afa3fd435542b878425a0"
+    },
+    "governance/requirements.json": {
+     "previous": "5c2ca219c7d5e3a1dbbe4e5df67d6a2332b4eae81af82f4f10415a7f2f42b633",
+     "new": "27538dfa3b285dc6da5e96c1836cc86ccc678b9b4d73cb7ece8832beda5a29e9"
     }
    },
    "approval_status": "pending_review",
