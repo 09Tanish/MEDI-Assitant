@@ -110,7 +110,7 @@ prepare = ["{python} -m venv {work}/venv/audit", "python -m pip install --quiet 
 run = [
   "python tools/check_advisories.py",
   "npm --prefix frontend audit --audit-level=high",
-  "bandit -q -r preventvital chatbot app.py tools/backup.py -lll",
+  "bandit -q -r preventvital chatbot medical_safety app.py preventvital_app.py medibot_app.py medibot_settings.py run_preventvital.py run_medibot.py tools/backup.py -lll",
 ]
 
 # Builds into static/app, which is committed: a difference means that the bundle was not renewed.

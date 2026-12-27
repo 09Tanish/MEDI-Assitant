@@ -44,4 +44,16 @@ The repository is public, so its runs cost no minutes of the account. In Decembe
 **Still needs a check there:** One run of the changed workflow for a pull request, with all jobs. The other stacked branches keep the old triggers until this change reaches them.
 
 ## Results of 27 December 2026
-@RESULTS@
+On a Linux machine, commit `08f45b8` with the wider static analysis added. **`make ci-full` ended with 1:** the emergency model comes from huggingface.co, which that machine could not reach. Everything else passed.
+
+| Check | Result |
+| --- | --- |
+| Style, types, static analysis, known vulnerabilities, committed frontend | Passed |
+| Frontend tests | 112 passed |
+| Clinical assurance checks | Passed |
+| Tests with SQLite and PostgreSQL 16, three parts | 3,248 passed, 5 skipped: one needs the emergency model, three need PaddleOCR or docTR, one a real embedding model |
+| Emergency evaluations `independent_v1` and `independent_v2`, and the check of claims | Ran without an error, without the emergency model |
+| **Emergency evaluation of the release (`holdout_v3`)** | **Not run: the model was missing. The tool refuses to give figures without it, as it should** |
+| **Clean installation as in README.md** | **Not checked: it stops where it downloads the model** |
+
+The last two decide about safety. Run `make ci-full` on a machine that reaches huggingface.co before anything is released.
