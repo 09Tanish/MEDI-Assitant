@@ -1,0 +1,78 @@
+{
+ "_about": "Which application owns what: PreventVital and MediBot are two applications in one repository (owner's requirement of 2026-12-27). A description of the present state for the separation study; nothing was moved. Rules are read from top to bottom, the first match counts. 'joint' = one file that does the work of both and has to be divided. Kept true by tests/assurance/test_applications.py.",
+ "owners": {
+  "medibot": "The separate medical chatbot",
+  "preventvital": "The platform with VITA AI, its only assistant",
+  "shared": "Used by both, or neutral: safety, library, governance, security, operations",
+  "joint": "Belongs to both today; to be divided"
+ },
+ "files": [
+  ["app.py", "joint"], ["README.md", "joint"], ["Dockerfile", "joint"], ["render.yaml", "joint"], [".env.example", "joint"],
+  ["preventvital/__init__.py", "joint"], ["preventvital/config.py", "joint"], ["preventvital/ops.py", "joint"],
+  ["preventvital/knowledge/safety.py", "shared"],
+  ["preventvital/knowledge/content_policy.py", "joint"], ["preventvital/assurance/access.py", "joint"], ["preventvital/cli.py", "joint"],
+  ["preventvital/operations/maintenance.py", "joint"], ["preventvital/operations/keys.py", "joint"], ["preventvital/operations/metrics.py", "joint"],
+  ["chatbot/response_generator.py", "joint"], ["chatbot/llm_adapter.py", "joint"],
+  ["chatbot/emergency_detector.py", "shared"], ["chatbot/nlp_processor.py", "shared"],
+  ["chatbot/*", "medibot"],
+  ["preventvital/chatmemory/*", "medibot"], ["preventvital/operations/anonymous.py", "medibot"], ["preventvital/knowledge/importers.py", "medibot"],
+  ["templates/index.html", "medibot"], ["static/js/chat.js", "medibot"], ["static/css/*", "medibot"], ["static/vendor/*", "medibot"], ["static/favicon.svg", "medibot"],
+  ["database/medical_knowledge.json", "medibot"], ["setup_offline_data.py", "medibot"],
+  ["tests/test_chatbot.py", "medibot"], ["tests/test_symptoms.py", "medibot"], ["tests/test_storage_refs.py", "medibot"], ["tests/integration/test_chat_memory.py", "medibot"],
+  ["tests/test_*.py", "shared"], ["tests/integration/test_content_release_policy.py", "joint"], ["tests/foundation/test_security_and_regression.py", "joint"],
+  ["tests/integration/test_patient_journey.py", "preventvital"], ["tests/integration/test_phase20b_cross_module.py", "preventvital"],
+  ["tests/vita/*", "preventvital"], ["tests/labs/*", "preventvital"], ["tests/interpretation/*", "preventvital"], ["tests/score/*", "preventvital"], ["tests/risk/*", "preventvital"],
+  ["tests/programs/*", "preventvital"], ["tests/health/*", "preventvital"], ["tests/dataquality/*", "preventvital"], ["tests/cardio/*", "preventvital"],
+  ["tests/experience/*", "preventvital"], ["tests/pilot/*", "preventvital"], ["tests/demo/*", "joint"], ["tests/*", "shared"],
+  ["preventvital/vita/*", "preventvital"], ["preventvital/labs/*", "preventvital"], ["preventvital/interpretation/*", "preventvital"], ["preventvital/score/*", "preventvital"],
+  ["preventvital/risk/*", "preventvital"], ["preventvital/programs/*", "preventvital"], ["preventvital/health/*", "preventvital"], ["preventvital/dataquality/*", "preventvital"],
+  ["preventvital/cardio/*", "preventvital"], ["preventvital/experience/*", "preventvital"], ["preventvital/measures/*", "preventvital"], ["preventvital/pilot/*", "preventvital"],
+  ["preventvital/consent/*", "preventvital"], ["preventvital/dataexport/*", "preventvital"], ["preventvital/api/*", "preventvital"], ["preventvital/clinical/*", "preventvital"],
+  ["preventvital/*", "shared"],
+  ["frontend/*", "preventvital"], ["templates/spa.html", "preventvital"], ["static/app/*", "preventvital"], ["static/brand/*", "preventvital"],
+  ["static/illustrations/*", "preventvital"], ["static/diagrams/*", "preventvital"], ["assets/*", "preventvital"], ["samples/*", "preventvital"],
+  ["tools/demo.py", "joint"], ["tools/browser/demo_check.js", "joint"], ["tools/browser/*", "preventvital"], ["tools/*", "shared"],
+  ["evaluation/vita/*", "preventvital"], ["evaluation/vita_tools/*", "preventvital"], ["evaluation/vita_remediation/*", "preventvital"], ["evaluation/ocr/*", "preventvital"],
+  ["evaluation/data_quality/*", "preventvital"], ["evaluation/*", "shared"],
+  ["docs/product/*", "preventvital"], ["docs/design/*", "preventvital"], ["docs/*", "shared"],
+  ["knowledge/*", "shared"], ["governance/*", "shared"], ["migrations/*", "shared"], ["deploy/*", "shared"], [".github/*", "shared"], ["*", "shared"]
+ ],
+ "routes": [
+  ["/", "medibot"], ["/api/chat", "medibot"], ["/api/conversations*", "medibot"], ["/api/symptoms*", "medibot"], ["/api/profile", "medibot"],
+  ["/api/settings", "medibot"], ["/api/content/*", "medibot"],
+  ["/api/health", "joint"], ["/api/ready", "joint"], ["/static/*", "joint"],
+  ["/api/v1/knowledge*", "shared"], ["/api/v1/assurance*", "shared"], ["/api/v1/admin*", "shared"], ["/api/v1/clinical*", "preventvital"],
+  ["/*", "preventvital"]
+ ],
+ "tables": {
+  "medibot": ["conversations", "messages", "chat_sessions", "chat_session_conversations"],
+  "shared": ["audit_events", "audit_seals", "rate_limits", "recovery_locks", "service_controls", "release_gate_decisions", "incident_reports", "review_items", "review_assignments",
+             "review_decisions", "review_item_events", "reviewer_credentials", "knowledge_sources", "knowledge_documents", "knowledge_chunks", "knowledge_vectors", "knowledge_claims",
+             "knowledge_ingestion_errors", "users", "roles", "user_roles", "auth_sessions", "password_reset_tokens", "staff_second_factors", "staff_recovery_codes"],
+  "preventvital": "every other table"
+ },
+ "crossings": {
+  "_about": "Imports between the two code trees today. The list may become shorter, not longer, without a decision.",
+  "preventvital to chatbot": ["preventvital/chatmemory/store.py", "preventvital/knowledge/answer.py", "preventvital/knowledge/cardiac_arrest.py", "preventvital/knowledge/content_policy.py",
+                              "preventvital/knowledge/safety.py"],
+  "chatbot to preventvital": [],
+  "app.py": "starts both"
+ },
+ "evaluations": {
+  "_about": "Which application a result says something about. Files in docs/evaluation; the first match counts. Results were not changed.",
+  "files": [
+   ["package5_final_results.json", "preventvital"], ["ANSWER_QUALITY_PACKAGE5.md", "preventvital"],
+   ["emergency_independent_*", "both, measured separately"], ["EMERGENCY_*", "both, measured separately"], ["emergency_safety*", "both, measured separately"],
+   ["emergency_indirect_wording*", "shared"], ["phase24_redteam.json", "both, measured separately"],
+   ["rag_eval*", "shared"], ["RAG_EVALUATION.md", "shared"], ["ncd_cardiac*", "shared"], ["NCD_CARDIAC*", "shared"], ["claim_verification*", "shared"], ["SEMANTIC_CLAIM*", "shared"],
+   ["phase18*", "shared"], ["PHASE18*", "shared"], ["phase19*", "shared"], ["PHASE19*", "shared"], ["phase8b*", "shared"], ["ADVANCED_MEDICAL_RAG*", "shared"],
+   ["GENERATED_LLM*", "shared"], ["INDEPENDENT_MEDICAL_QA.md", "shared"], ["MEDICAL_QUESTION_BANK.md", "shared"], ["MULTILINGUAL*", "shared"], ["UNANSWERED*", "shared"],
+   ["GRADING_GUIDE.md", "preventvital"], ["LAB_*", "preventvital"], ["lab_*", "preventvital"], ["PHASE20*", "preventvital"], ["phase20*", "preventvital"], ["PHASE21*", "preventvital"],
+   ["phase21*", "preventvital"], ["phase22*", "preventvital"], ["VITA_*", "preventvital"], ["vita_*", "preventvital"], ["PHASE11*", "preventvital"], ["phase11*", "preventvital"],
+   ["LLM_COMPARISON.md", "preventvital"], ["phase9b_llm*", "preventvital"],
+   ["phase13*", "the joint server"], ["phase17*", "the joint server"], ["phase24_load_test.json", "the joint server"], ["phase25*", "the joint server"], ["package6*", "the joint server"],
+   ["ENGINEERING_PACKAGE4.md", "the joint server"], ["evidence_index.json", "the joint server"]
+  ],
+  "missing": "No result exists for MediBot alone about the correctness of its answers, its symptom checker or its use by people."
+ }
+}
