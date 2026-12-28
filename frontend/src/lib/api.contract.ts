@@ -10,6 +10,7 @@ import type { AccountProfile } from "@/components/health/AboutYou"
 import type { CardioAssessment } from "@/components/health/CardioMethodology"
 import type { DqSummary } from "@/components/health/InputReadiness"
 import type { Comparison } from "@/components/health/ReportCompare"
+import type { PilotStatus } from "@/components/health/StudyParticipation"
 import type { Appointment, Reading } from "@/components/health/Timeline"
 import type { ToolReadiness } from "@/components/health/ToolLock"
 import type { DocIntel } from "@/components/labs/DocumentIntelligenceResearch"
@@ -127,6 +128,7 @@ export function check() {
   page<{ deletion_requests: Deletion[] }>(answer("GET /api/v1/me/deletion-requests"))
   page<Home>(answer("GET /api/v1/me/home"))
   page<{ profile: AccountProfile }>(answer("GET /api/v1/me/profile"))
+  page<PilotStatus>(answer("GET /api/v1/pilot/status"))
   page<Catalogue_>(answer("GET /api/v1/programs"))
   page<{ enrollments: Enrollment[]; note: string }>(answer("GET /api/v1/programs/enrollments"))
   page<ProgressData>(answer("GET /api/v1/programs/enrollments/{enrollment_id}/progress"))
@@ -152,5 +154,6 @@ export function check() {
   page<KAnswer>(answer("POST /api/v1/knowledge/ask"))
   page<{ deletion_request: Deletion }>(answer("POST /api/v1/me/deletion-requests"))
   page<Export>(answer("POST /api/v1/me/export"))
+  page<{ participation: string; message: string }>(answer("POST /api/v1/pilot/withdrawal"))
   pageByKind<VitaResponse>(answer("POST /api/v1/vita/messages"))
 }
