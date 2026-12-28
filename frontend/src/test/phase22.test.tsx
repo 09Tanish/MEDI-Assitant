@@ -95,7 +95,7 @@ describe("body explorer", () => {
     { id: "heart", name: "Heart and blood vessels", system: "Cardiovascular system", map_region: "heart" }, { id: "liver", name: "Liver", system: "Digestive system", map_region: "liver" }] }
   const detail = (id: string) => ({ id, name: id === "heart" ? "Heart and blood vessels" : "Liver", system: "", function_status: id === "heart" ? "available" : "no_eligible_source",
     function: id === "heart" ? [{ quote: "Your heart pumps blood.", source: { title: "Heart", organization: "NHLBI", url: "https://example.org", review_status: "pending_review", publication_date: null, license: null } }] : [],
-    conditions: [{ condition_id: "x", name: "coronary heart disease", sources: 2, prevention_sections: 1 }], lab_tests: [], measurements: [], illustrations: ["heart"], vita_questions: ["What does the heart do?"] })
+    conditions: [{ condition_id: "x", name: "coronary heart disease", sources: 2, prevention_sections: 1 }], lab_tests: [], measurements: [], illustrations: ["heart"], anatomy: null, vita_questions: ["What does the heart do?"] })
   it("is usable from a list, quotes with its source, and says when nothing is available", async () => {
     root({ illustrations: "off" })
     const f = vi.fn(async (u: string) => new Response(JSON.stringify(u.endsWith("body-systems") ? systems : detail(u.split("/").pop()!))))

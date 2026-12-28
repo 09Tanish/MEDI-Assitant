@@ -69,6 +69,10 @@ export const ui = {
   "care.deleted": "Deleted.", "care.saidDone": "Marked done: {title}", "care.saidCancelled": "Cancelled: {title}",
   "care.saidPlanned": "Planned again: {title}", "care.undo": "Undo",
   "programs.name": "Preventive Programs",
+  "body.places.title": "Parts on the drawing",
+  "body.places.hint": "Choose a number on the drawing or a name in the list. Arrow keys move between them; Escape closes.",
+  "body.places.drawing": "Numbered places on the drawing", "body.places.list": "Numbered parts", "body.places.close": "Close",
+  "body.places.noDrawing": "The drawing is not available. The numbered list still works.",
 }
 export const medical = {
   "health.bucket.within": "Within the printed range", "health.bucket.within.short": "Within range",
@@ -121,4 +125,9 @@ export const medical = {
   "study.data": "See or download your data", "study.contact": "Whom to contact", "study.noContact": "No contact is set on this server.",
   "study.end": "End participation", "study.ask": "End your participation now? You do not have to give a reason. You cannot join this pilot again with this account.",
   "study.yes": "Yes, end participation", "study.keep": "Keep taking part", "study.check": "Your study participation",
+  "body.places.unchecked": "The places and names on this drawing have not been checked by an anatomist.",
+  "body.places.none": "No explanation is stored for this part yet.",
+  "body.places.noSource": "No reviewed source is available for this yet, so nothing is shown.",
+  "body.places.sourceUnreviewed": "Not yet reviewed by a clinician for PreventVital.",
+  "body.places.notDelivered": "Numbered places on a drawing are not shown, because none has been reviewed.",
 }

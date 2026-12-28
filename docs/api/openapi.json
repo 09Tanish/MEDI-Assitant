@@ -36519,6 +36519,130 @@
         "schema": {
          "type": "object",
          "properties": {
+          "anatomy": {
+           "type": [
+            "object",
+            "null"
+           ],
+           "properties": {
+            "drawing": {
+             "type": "string"
+            },
+            "places": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "id": {
+                "type": "string"
+               },
+               "name": {
+                "type": "string"
+               },
+               "number": {
+                "type": "integer"
+               },
+               "review_state": {
+                "type": "string"
+               },
+               "sentence": {
+                "type": [
+                 "object",
+                 "null"
+                ],
+                "properties": {
+                 "quote": {
+                  "type": "string"
+                 },
+                 "source": {
+                  "type": "object",
+                  "properties": {
+                   "chunk_id": {
+                    "type": "string"
+                   },
+                   "doc_key": {
+                    "type": "string"
+                   },
+                   "license": {
+                    "type": [
+                     "string",
+                     "null"
+                    ]
+                   },
+                   "organization": {
+                    "type": "string"
+                   },
+                   "publication_date": {
+                    "type": [
+                     "string",
+                     "null"
+                    ]
+                   },
+                   "review_status": {
+                    "type": "string"
+                   },
+                   "section": {
+                    "type": [
+                     "string",
+                     "null"
+                    ]
+                   },
+                   "title": {
+                    "type": "string"
+                   },
+                   "url": {
+                    "type": [
+                     "string",
+                     "null"
+                    ]
+                   }
+                  },
+                  "required": [
+                   "chunk_id",
+                   "doc_key",
+                   "license",
+                   "organization",
+                   "publication_date",
+                   "review_status",
+                   "section",
+                   "title",
+                   "url"
+                  ]
+                 }
+                },
+                "required": [
+                 "quote",
+                 "source"
+                ]
+               },
+               "sentence_status": {
+                "type": "string"
+               },
+               "x": {
+                "type": "number"
+               },
+               "y": {
+                "type": "number"
+               }
+              },
+              "required": [
+               "id",
+               "name",
+               "number",
+               "review_state",
+               "sentence",
+               "sentence_status",
+               "x",
+               "y"
+              ]
+             }
+            }
+           },
+           "required": [
+            "drawing",
+            "places"
+           ]
+          },
           "conditions": {
            "type": "array",
            "items": {
@@ -36671,6 +36795,7 @@
           }
          },
          "required": [
+          "anatomy",
           "conditions",
           "function",
           "function_status",

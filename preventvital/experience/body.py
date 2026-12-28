@@ -17,6 +17,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..core.errors import ApiError
+from . import anatomy
 
 PATH = Path(__file__).with_name("body_systems.json")
 NOTICE = ("General education about how the body works. It is not a picture of your body, a scan or a result, and it does "
@@ -76,6 +77,22 @@ def _function(s: Session, items: list[dict]) -> list[dict]:
     return out
 
 
+def _anatomy(s: Session, system_id: str) -> dict | None:
+    from flask import current_app
+    d = anatomy.of(system_id, current_app.extensions["preventvital"].cfg["ILLUSTRATION_POLICY"])
+    if d is None:
+        return None
+    quotes = [p["sentence"] for p in d["places"] if p["sentence"]]
+    eligible = {(q["source"]["doc_key"], q["quote"]): q for q in _function(s, quotes)}
+    places = []
+    for p in d["places"]:
+        q = p["sentence"]
+        hit = eligible.get((q["doc_key"], q["quote"])) if q else None
+        places.append({**{k: p[k] for k in ("id", "number", "name", "x", "y", "review_state")}, "sentence": hit,
+                       "sentence_status": "available" if hit else "no_eligible_source" if q else "not_stored"})
+    return {"drawing": d["drawing"], "places": places}
+
+
 def systems() -> dict:
     d = load()
     return {"version": d["version"], "review_status": d["review"]["status"], "review_note": d["review"]["note"],
@@ -105,6 +122,7 @@ def system(s: Session, system_id: str) -> dict:
     cat = get_catalogue()
     return {"id": x["id"], "name": x["name"], "system": x["system"], "notice": NOTICE,
             "function": function,
+            "anatomy": _anatomy(s, system_id),
             "function_status": "available" if function else "no_eligible_source",
             "conditions": conditions,
             "lab_tests": [{"test_id": t, "name": cat.tests[t].name} for t in x["lab_tests"]],

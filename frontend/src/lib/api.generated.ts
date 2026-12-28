@@ -7368,6 +7368,32 @@ export interface Answers {
     version: string
   }
   "GET /api/v1/experience/body-systems/{system_id}": {
+    anatomy: {
+      drawing: string
+      places: Array<{
+        id: string
+        name: string
+        number: number
+        review_state: string
+        sentence: {
+          quote: string
+          source: {
+            chunk_id: string
+            doc_key: string
+            license: string | null
+            organization: string
+            publication_date: string | null
+            review_status: string
+            section: string | null
+            title: string
+            url: string | null
+          }
+        } | null
+        sentence_status: string
+        x: number
+        y: number
+      }>
+    } | null
     conditions: Array<{
       condition_id: string
       name: string
