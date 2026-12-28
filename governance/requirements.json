@@ -3328,6 +3328,39 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": "HAZ-079 stays open: a copy in another place does not exist."
+  },
+  {
+   "id": "REQ-223",
+   "source_section": "OPT-01, master plan section 8",
+   "requirement": "One answer for Home and one for Trends, each part with the lock, consent and ownership check of its own route. Files are compressed and kept by the browser; answers of the API and pages never are.",
+   "implementation": [
+    "preventvital/experience/combined.py",
+    "preventvital/core/staticfiles.py",
+    "preventvital/assurance/review_list.py",
+    "preventvital/interpretation/service.py",
+    "preventvital/assurance/access.py"
+   ],
+   "verification": [
+    "tests/integration/test_performance_opt01.py",
+    "tests/integration/test_pool_exhaustion.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Measured on a test machine with invented data. The target of 200 KB for Home is missed (260 KB)."
+  },
+  {
+   "id": "REQ-224",
+   "source_section": "MB-01: MediBot's half of AI-04, master plan section 7",
+   "requirement": "MediBot shows a row with 112 and Tele-MANAS 14416 that needs no recognition, and keeps it after an emergency answer or an error until a new chat starts.",
+   "implementation": [
+    "templates/index.html",
+    "static/js/chat.js",
+    "static/css/style.css"
+   ],
+   "verification": [
+    "tools/browser/medibot_check.js"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "RB-1 stays open. Nobody in a crisis has tried it."
   }
  ]
 }

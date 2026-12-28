@@ -74,7 +74,7 @@
    ["phase21*", "preventvital"], ["phase22*", "preventvital"], ["VITA_*", "preventvital"], ["vita_*", "preventvital"], ["PHASE11*", "preventvital"], ["phase11*", "preventvital"],
    ["LLM_COMPARISON.md", "preventvital"], ["phase9b_llm*", "preventvital"],
    ["phase13*", "the joint server"], ["phase17*", "the joint server"], ["phase24_load_test.json", "the joint server"], ["phase25*", "the joint server"], ["package6*", "the joint server"],
-   ["ENGINEERING_PACKAGE4.md", "the joint server"], ["evidence_index.json", "the joint server"]
+   ["ENGINEERING_PACKAGE4.md", "the joint server"], ["evidence_index.json", "the joint server"], ["opt01*", "preventvital"]
   ],
   "missing": "No result exists for MediBot alone about the correctness of its answers, its symptom checker or its use by people."
  }

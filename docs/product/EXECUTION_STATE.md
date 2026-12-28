@@ -16,7 +16,7 @@ Roles T01 to T11 are work assignments of an AI system, no people. One coordinato
 | MB-01 | T08 | MediBot's half of AI-04 | – | verified | `medibot_check.js` 57 of 57 | this branch |
 | AI-04 | – | PreventVital's half | – | verified before | #47 | – |
 | UX-01 | T03 | Design foundation | – | integrated | 128 page tests, axe 0 on Home, Trends, catalogue | this branch |
-| OPT-01 | T11 | Speed | – | running | | |
+| OPT-01 | T11 | Speed | – | integrated | REQ-223, `PERFORMANCE_OPT01.md`; pages use it with UX-02 | this branch |
 | AI-03 | T07 | Library import, PO-06 | – | running | | |
 | UX-10 | T09 | Clinical workspace | UX-01 | running | | |
 | UX-02 | T04 | Home, My Data | UX-01, OPT-01 | pending | | |
@@ -30,7 +30,7 @@ Roles T01 to T11 are work assignments of an AI system, no people. One coordinato
 | UX-08 | T05 | Care plan, study participation | UX-02 | pending | | |
 | UX-09, 11 | T09, T10 | Phone, access, languages | pages | pending | | |
 | UX-12, RES-01 | T10 | Final check, comparison | all | pending | | |
-| E06 | T08, T11 | Open technical findings | – | pending | | |
+| E06 | T08, T11 | Open technical findings | – | running | REQ-222: list of deletions, connection to the database | this branch |
 | E07 | T01, T10 | Final regression, handover | all | pending | | |
 
 ## Decisions taken without asking

@@ -4362,6 +4362,9 @@
           },
           "total": {
            "type": "integer"
+          },
+          "page_size": {
+           "type": "integer"
           }
          },
          "required": [
@@ -4809,6 +4812,24 @@
              },
              "version": {
               "type": "integer"
+             },
+             "display_title": {
+              "type": "string"
+             },
+             "workflow_state": {
+              "type": "string"
+             },
+             "topic": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "urgent": {
+              "type": "boolean"
+             },
+             "assigned_to_me": {
+              "type": "boolean"
              }
             },
             "required": [
@@ -4834,6 +4855,37 @@
           },
           "total": {
            "type": "integer"
+          },
+          "page_size": {
+           "type": "integer"
+          },
+          "facets": {
+           "type": "object",
+           "properties": {
+            "state": {
+             "type": "object",
+             "additionalProperties": {
+              "type": "integer"
+             }
+            },
+            "kind": {
+             "type": "object",
+             "additionalProperties": {
+              "type": "integer"
+             }
+            },
+            "topic": {
+             "type": "object",
+             "additionalProperties": {
+              "type": "integer"
+             }
+            }
+           },
+           "required": [
+            "kind",
+            "state",
+            "topic"
+           ]
           }
          },
          "required": [
@@ -7976,6 +8028,16 @@
       "ROLE_ADMIN, ROLE_CLINICIAN"
      ]
     },
+    "parameters": [
+     {
+      "name": "detail",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
     "responses": {
      "200": {
       "description": "Success",
@@ -11280,6 +11342,15 @@
             },
             "total": {
              "type": "integer"
+            },
+            "page": {
+             "type": "integer"
+            },
+            "per_page": {
+             "type": "integer"
+            },
+            "page_size": {
+             "type": "integer"
             }
            },
            "required": [
@@ -13228,6 +13299,9 @@
            "type": "integer"
           },
           "total": {
+           "type": "integer"
+          },
+          "page_size": {
            "type": "integer"
           }
          },
@@ -40601,7 +40675,7 @@
     "operationId": "get_vitals_trends",
     "summary": "Vitals trends.",
     "x-access": {
-     "signed_in": true
+     "signed_in": false
     },
     "parameters": [
      {
@@ -41155,6 +41229,9 @@
            "type": "integer"
           },
           "total": {
+           "type": "integer"
+          },
+          "page_size": {
            "type": "integer"
           }
          },
@@ -44774,6 +44851,9 @@
           },
           "total": {
            "type": "integer"
+          },
+          "page_size": {
+           "type": "integer"
           }
          },
          "required": [
@@ -47718,6 +47798,9 @@
            }
           },
           "total": {
+           "type": "integer"
+          },
+          "page_size": {
            "type": "integer"
           }
          },
@@ -58575,6 +58658,209 @@
     }
    }
   },
+  "/api/v1/me/home": {
+   "get": {
+    "operationId": "get_me_home",
+    "summary": "Me home.",
+    "x-access": {
+     "signed_in": true
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "consents": {
+           "type": "object",
+           "properties": {
+            "status": {
+             "type": "integer"
+            },
+            "body": {}
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "reports": {
+           "type": "object",
+           "properties": {
+            "status": {
+             "type": "integer"
+            },
+            "body": {}
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "goals": {
+           "type": "object",
+           "properties": {
+            "status": {
+             "type": "integer"
+            },
+            "body": {}
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "enrollments": {
+           "type": "object",
+           "properties": {
+            "status": {
+             "type": "integer"
+            },
+            "body": {}
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "care": {
+           "type": "object",
+           "properties": {
+            "status": {
+             "type": "integer"
+            },
+            "body": {}
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "data_quality": {
+           "type": "object",
+           "properties": {
+            "status": {
+             "type": "integer"
+            },
+            "body": {}
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "vita": {
+           "type": "object",
+           "properties": {
+            "status": {
+             "type": "integer"
+            },
+            "body": {}
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "score_readiness": {
+           "type": "object",
+           "properties": {
+            "status": {
+             "type": "integer"
+            },
+            "body": {}
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "risk_readiness": {
+           "type": "object",
+           "properties": {
+            "status": {
+             "type": "integer"
+            },
+            "body": {}
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "program_readiness": {
+           "type": "object",
+           "properties": {
+            "status": {
+             "type": "integer"
+            },
+            "body": {}
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "vitals": {
+           "type": "object",
+           "properties": {
+            "status": {
+             "type": "integer"
+            },
+            "body": {}
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "latest_report": {
+           "type": [
+            "object",
+            "null"
+           ],
+           "properties": {
+            "report_id": {
+             "type": "string"
+            },
+            "status": {
+             "type": "integer"
+            },
+            "body": {}
+           },
+           "required": [
+            "body",
+            "report_id",
+            "status"
+           ]
+          }
+         },
+         "required": [
+          "care",
+          "consents",
+          "data_quality",
+          "enrollments",
+          "goals",
+          "latest_report",
+          "program_readiness",
+          "reports",
+          "risk_readiness",
+          "score_readiness",
+          "vita",
+          "vitals"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
   "/api/v1/me/profile": {
    "get": {
     "operationId": "get_get_profile",
@@ -58835,6 +59121,82 @@
       "$ref": "#/components/responses/Error"
      },
      "403": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/v1/me/trends": {
+   "get": {
+    "operationId": "get_me_trends",
+    "summary": "`tests`: further test ids beside those with confirmed results. `kinds`: readings (default: the two of Heart Health). `days`: as for /health/trends.",
+    "x-access": {
+     "signed_in": true
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "list": {
+           "type": "object",
+           "properties": {
+            "status": {
+             "type": "integer"
+            },
+            "body": {}
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "labs": {
+           "type": "object",
+           "additionalProperties": {
+            "type": "object",
+            "properties": {
+             "status": {
+              "type": "integer"
+             },
+             "body": {}
+            },
+            "required": [
+             "body",
+             "status"
+            ]
+           }
+          },
+          "vitals": {
+           "type": "object",
+           "additionalProperties": {
+            "type": "object",
+            "properties": {
+             "status": {
+              "type": "integer"
+             },
+             "body": {}
+            },
+            "required": [
+             "body",
+             "status"
+            ]
+           }
+          }
+         },
+         "required": [
+          "labs",
+          "list",
+          "vitals"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
       "$ref": "#/components/responses/Error"
      }
     }
@@ -63900,6 +64262,9 @@
            "type": "integer"
           },
           "total": {
+           "type": "integer"
+          },
+          "page_size": {
            "type": "integer"
           }
          },

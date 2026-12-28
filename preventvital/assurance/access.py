@@ -45,7 +45,7 @@ _BY_CLASS = {
         consent_purposes my_consents my_consent grant_consent withdraw_consent request_deletion get_deletion cancel_deletion
         export_my_data my_audit_events report_incident my_incidents knowledge_health knowledge_ready
         pilot_status pilot_enrol pilot_withdraw""",
-    OWN_RECORDS: """get_profile put_profile delete_profile set_profile clear_profile settings
+    OWN_RECORDS: """me_home me_trends get_profile put_profile delete_profile set_profile clear_profile settings
         list_conversations get_conv delete_conv delete_all export_conv
         list_reports get_report report_status cancel_processing report_file report_page_image observation_source_region
         report_observations report_revisions correct_observation correct_metadata delete_report confirmed_observations export_report
@@ -194,23 +194,25 @@ def _recovery(app: Flask, name: str):
     return _refuse(app, recovery.CODE, None)
 
 
-def check_request(app: Flask):
-    """None when the request may go on, else the refusal."""
-    if not request.path.startswith("/api/") or request.endpoint is None or request.method == "OPTIONS":
+def check_request(app: Flask, endpoint: str | None = None):
+    """None when the request may go on, else the refusal. `endpoint`: the route whose lock is asked about, for an answer that
+    combines several (experience/combined.py); by default the one of this request."""
+    endpoint = endpoint or request.endpoint
+    if not request.path.startswith("/api/") or endpoint is None or request.method == "OPTIONS":
         return None
     from ..core.db import get_session
-    cfg, name = app.extensions["preventvital"].cfg, request.endpoint.removeprefix(PREFIX)
+    cfg, name = app.extensions["preventvital"].cfg, endpoint.removeprefix(PREFIX)
     if name not in IN_RECOVERY:
         refused = _recovery(app, name)
         if refused is not None:
             return refused
-    cls = classify(request.endpoint)
+    cls = classify(endpoint)
     if cls in OPEN_CLASSES:
         return None
     if cls is None:
         if not is_production(cfg):
             return None             # the test that every route is listed fails instead
-        log.error("the API route %s has no access class: refused", request.endpoint)
+        log.error("the API route %s has no access class: refused", endpoint)
         return _refuse(app, "route_not_classified", None)
     if cls == "self_limiting":
         capability, participant = SELF[name]

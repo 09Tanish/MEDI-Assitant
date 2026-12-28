@@ -48,6 +48,7 @@ class UTCDateTime(TypeDecorator):
 
 
 CONNECT_TIMEOUT = 5      # seconds; an answer to an emergency may wait for a lost database server only this long
+POOL_RECYCLE = 1800      # a server or a firewall may drop a connection that stood idle; it is replaced before that
 
 
 class Database:
@@ -65,6 +66,7 @@ class Database:
                 args["options"] = (f"-c statement_timeout={ms} -c lock_timeout={ms // 3} "
                                    f"-c idle_in_transaction_session_timeout={ms * 4}")
             kwargs["connect_args"] = args
+            kwargs["pool_recycle"] = POOL_RECYCLE
         self.engine: Engine = create_engine(url, **kwargs)
         if url.startswith("sqlite"):
             event.listen(self.engine, "connect", _sqlite_pragmas)

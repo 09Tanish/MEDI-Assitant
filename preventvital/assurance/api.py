@@ -236,15 +236,12 @@ def admin_record_gate():
 @bp.get("/admin/assurance/review-items")
 @roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
 def admin_review_items():
-    from sqlalchemy import select
-
-    from .models import ReviewItem
+    from . import review_list
 
     s, page = get_session(), Page.asked_for()
-    items = page.cut(s.scalars(select(ReviewItem).order_by(ReviewItem.created_at.desc())).all())
-    out = [service.item_json(i, service.decisions(s, i.id)) for i in items]
+    out = review_list.listing(s, require_user().id, review_list.asked_filters(request.args), page)
     s.rollback()
-    return jsonify({"items": out, **page.info()})
+    return jsonify(out)
 
 
 @bp.post("/admin/assurance/review-items")

@@ -31,7 +31,7 @@
   "preventvital/knowledge/retrieval.py": "477550e17a7d98d0d3fdecb91c656b92e8f4077e466256786792fd3436c6136a",
   "preventvital/knowledge/embeddings.py": "b670105ea1990079a64a8d5e5950269b5e00c7edc13c08ed9b2dd359ee03aa11",
   "preventvital/config.py": "8b28509059daeb11cf55f3ed19a44ef8e5099d8dd77b4d8ffee67423424fa77b",
-  "preventvital/server.py": "4eedad3101cc4027f47b14db14e7c062dd7e7431fe97e53480e6d019808f2f15",
+  "preventvital/server.py": "5a17b3c98d6165154626210ceaec0015f0e64d1107f85df7cbec2077f051d5c6",
   "medibot_app.py": "001227577bdc59d5735cbe11844e92af981fb9352d4becfa49a22b45d3b2f92c",
   "medibot_settings.py": "e6bea8276c588d7abb1d3e209e6bcbfbc8368ff9271c35001e9b236839132ea6",
   "preventvital/data_access.py": "0a8fb1b34563eac051187382228bd73eeb4c230aace13414d1ea37b9a40cb426",
@@ -40,7 +40,7 @@
   "preventvital/labs/normalize.py": "80a0b4cc37da5c31557574571c79ecf59694379f5a18b3a6f8265c1cbf7fb1b9",
   "preventvital/labs/catalogue.py": "356eb1a7325cafd3c05bb24795ec03d972ea8fda644cd50f804df6ed5650b1a5",
   "preventvital/labs/service.py": "b70c66c39ad4d66a0829f154011c8f0c5fe9418d9d66d8ef8424fdc3b6e595aa",
-  "preventvital/interpretation/service.py": "6bf4fee09067e45b4892f295a9fe7c5e78f30d293cef56f184c71b0cd7ac1907",
+  "preventvital/interpretation/service.py": "09e8b14399d877ed05dc2eebd2a0855c6102be44ec3481a5fd224cf7d53a8a45",
   "tools/illustrations.py": "5be28c7b0eb9de7b5132cd0cf36209797e43eedf2f0b135cd4051c9b7d5067bc",
   "preventvital/clinical/governance.py": "a18bed8afd89deef8373a4d622bdd3b1653fb57cf40c618c660e73f2ce0243df",
   "preventvital/clinical/service.py": "ae345b391f8f4cc0a955d134cfc7949977b277738e4fd2248d1790f3aaf8a1c6",
@@ -51,7 +51,7 @@
   "preventvital/privacy/ledger.py": "47665e80dee1456bd2c34546e1b3595d5f30cba45280aad48394213376f97904",
   "preventvital/assurance/gates.py": "bfd300d10b86cac884ff4b7da76f07c5be08c9199edb1362ca173bd125cbb3e9",
   "preventvital/assurance/dual_review.py": "e9ad8ebdeafb10616cd6242132a5a8a05a81f2004b9a4067c6640ec29ebb69c4",
-  "preventvital/assurance/access.py": "e78a667ffa6c98806162176f979fdcaa4828b46e362165f30c0d0183943259ef",
+  "preventvital/assurance/access.py": "a01df8fac369e8ad327f291b0389884e0466a96360a0f79a42f764c645f8014d",
   "preventvital/assurance/suspension.py": "eaac60abffa5d6a716334150271cb6a03976f33a2a23a0f6e7d66fbb897711a6",
   "preventvital/knowledge/content_policy.py": "7699f4d25c9d168c26ffe27e7f061a3647b2586966b4e1584ee9d20c168d8910",
   "preventvital/core/release.py": "a2f3850ed5a6cafaad958d0a025431bdf0f0aa30605eb24ca21a05fe09b1d7cd",
@@ -70,7 +70,7 @@
   "preventvital/labs/textract.py": "5232378d41b5526f8c9552b524e4717f8e5adce1a6a344d3e6942b1d86b31b4c",
   "preventvital/ops.py": "0e1a0e45474dab47375747195cb8088ac823bf6f28c3f95a657b79b2c42be879",
   "tools/backup.py": "b533dec76bbe4a4d8543597a28b5da1f5d7ffedf2b2e546fb11a56324cd0fcf4",
-  "preventvital/__init__.py": "89319779b93ba02ca1f4ce3d527f9f4a20e3ed133234e7630b36b16d50b62406",
+  "preventvital/__init__.py": "337839e40169d79d2304b94cb4e19450dbe595de4c02da747a880a1d1a20f2e6",
   "governance/vita_generation.json": "ef19efbe112540663bc606b2fa8e1e2a7ee69860042baf53204f338c4344abb9",
   "frontend/src/components/vita/EmergencyPanel.tsx": "e4a7ffa1f8320d39c3909365cbd8600bd75cdb9d6507334f4e1215b7ed1cd511",
   "preventvital/vita/tools.py": "fa179872f82d324ff55ceb9a6fc0be0ff01dffde0c0675d7305f84b88ff4bcbd",
@@ -85,7 +85,7 @@
   "governance/claims.json": "d02524466873c18b12b894bee8b83b96ba7a7f6b5fb2ae569bfd56bf9cebdd94",
   "governance/hazards.json": "e367d9f1e48107bdd82c96f93e84f32dd04aaa2619f0fea6813e742a772da7c5",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "816c3adbbed18fcabd7e545129ed3220ff5700c3d003c73d10833f3ace11d22b",
+  "governance/requirements.json": "d5b3ca222e24aeb51c80d64eaf5c62b27d472b1694f187a2dd3b98a34f848372",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "1b7827c0194e4bc07a8929ca3bb66b86b057f359ace980615e5fb3e380a1c325",
@@ -2820,6 +2820,42 @@
     "governance/requirements.json": {
      "previous": "0efa1e2a4616eb28b20d3421d19a057ccc2665c1cd186d322d0cc1dcddd0a5ee",
      "new": "816c3adbbed18fcabd7e545129ed3220ff5700c3d003c73d10833f3ace11d22b"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-061",
+   "date": "2026-12-28",
+   "summary": "OPT-01: combined answers for Home and Trends, kept and compressed files, faster report summary, paged review list",
+   "rationale": "A report summary took 1.2 s and Home asked 16 times. Every part of a combined answer passes the lock of its own route.",
+   "regression_evidence": [
+    "tests/integration/test_performance_opt01.py,tests/integration/test_pool_exhaustion.py,tests/interpretation,tests/security/test_access_sweep.py"
+   ],
+   "hazards": [
+    "HAZ-040"
+   ],
+   "artifacts": {
+    "preventvital/server.py": {
+     "previous": "4eedad3101cc4027f47b14db14e7c062dd7e7431fe97e53480e6d019808f2f15",
+     "new": "5a17b3c98d6165154626210ceaec0015f0e64d1107f85df7cbec2077f051d5c6"
+    },
+    "preventvital/interpretation/service.py": {
+     "previous": "6bf4fee09067e45b4892f295a9fe7c5e78f30d293cef56f184c71b0cd7ac1907",
+     "new": "09e8b14399d877ed05dc2eebd2a0855c6102be44ec3481a5fd224cf7d53a8a45"
+    },
+    "preventvital/assurance/access.py": {
+     "previous": "e78a667ffa6c98806162176f979fdcaa4828b46e362165f30c0d0183943259ef",
+     "new": "a01df8fac369e8ad327f291b0389884e0466a96360a0f79a42f764c645f8014d"
+    },
+    "preventvital/__init__.py": {
+     "previous": "89319779b93ba02ca1f4ce3d527f9f4a20e3ed133234e7630b36b16d50b62406",
+     "new": "337839e40169d79d2304b94cb4e19450dbe595de4c02da747a880a1d1a20f2e6"
+    },
+    "governance/requirements.json": {
+     "previous": "816c3adbbed18fcabd7e545129ed3220ff5700c3d003c73d10833f3ace11d22b",
+     "new": "d5b3ca222e24aeb51c80d64eaf5c62b27d472b1694f187a2dd3b98a34f848372"
     }
    },
    "approval_status": "pending_review",
