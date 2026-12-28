@@ -592,6 +592,11 @@ def list_goals(s: Session, user_id: str) -> list[HealthGoal]:
 
 
 # ----------------------------------------------------------------------------------------------- completeness
+def _changed(rows) -> str | None:
+    """When the newest of these entries was last written, so that a page can say how old a part of the record is."""
+    return _iso(max((r.updated_at for r in rows), default=None))
+
+
 def completeness(s: Session, user_id: str) -> dict:
     """Which parts of the profile have been recorded. This is about the record, not about health."""
     now = _now()
@@ -622,9 +627,11 @@ def completeness(s: Session, user_id: str) -> dict:
             items.append({"section": "lifestyle", "item": d, "label": d.replace("_", " ").capitalize(),
                           "state": "recorded" if r else "not_recorded",
                           "last_recorded": r.recorded_for.isoformat() if r else None})
-        n_goals = len(list_goals(s, user_id))
+        goals = list_goals(s, user_id)
+        n_goals = len(goals)
         items.append({"section": "goals", "item": "goals", "label": "Health goals",
-                      "state": "recorded" if n_goals else "not_recorded", "count": n_goals})
+                      "state": "recorded" if n_goals else "not_recorded", "count": n_goals,
+                      "last_recorded": _changed(goals)})
     if history_ok:
         by_cat = defaultdict(list)
         for h in list_history(s, user_id):
@@ -634,15 +641,17 @@ def completeness(s: Session, user_id: str) -> dict:
             state = ("not_answered" if not rows else "none_reported" if rows[0].record.get("none_reported")
                      else "recorded")
             items.append({"section": "medical_history", "item": c, "label": c.replace("_", " ").capitalize(),
-                          "state": state, "count": 0 if state != "recorded" else len(rows)})
+                          "state": state, "count": 0 if state != "recorded" else len(rows),
+                          "last_recorded": _changed(rows)})
         fam = list_family(s, user_id)
         items.append({"section": "family_history", "item": "relatives", "label": "Family history",
                       "state": "recorded" if any(f.entry_type == "relative_condition" for f in fam)
-                      else "not_answered"})
+                      else "not_answered", "last_recorded": _changed([f for f in fam if f.entry_type == "relative_condition"])})
         ans = next((f.record["answer"] for f in fam if f.entry_type == "premature_cvd_answer"), None)
         items.append({"section": "family_history", "item": "premature_cvd_answer",
                       "label": "Heart disease or stroke at a young age in a parent, brother or sister",
-                      "state": "answered" if ans else "not_answered", "answer": ans})
+                      "state": "answered" if ans else "not_answered", "answer": ans,
+                      "last_recorded": _changed([f for f in fam if f.entry_type == "premature_cvd_answer"])})
     recorded = [i for i in items if i["state"] in ("recorded", "none_reported", "answered")]
     return {
         "consents": {"health_tracking": tracking, "medical_history_storage": history_ok},

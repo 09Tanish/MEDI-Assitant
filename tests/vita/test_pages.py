@@ -13,7 +13,8 @@ SPA = [("/vita", "vita"), ("/overview", "overview"), ("/settings", "settings"), 
        ("/trends", "trends"), ("/health-profile", "health-profile"), ("/vital-score", "vital-score"),
        ("/risks", "risks"), ("/programs", "programs"), ("/knowledge", "knowledge"), ("/review", "review"),
        ("/validation", "validation"), ("/research", "research"), ("/knowledge/admin", "knowledge-admin"),
-       ("/body", "body"), ("/heart", "heart"), ("/care-plan", "care-plan"), ("/workspace", "workspace")]
+       ("/body", "body"), ("/heart", "heart"), ("/care-plan", "care-plan"), ("/workspace", "workspace"),
+       ("/my-data", "my-data")]
 
 
 @pytest.mark.parametrize("path,page", SPA)

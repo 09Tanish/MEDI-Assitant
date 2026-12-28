@@ -166,6 +166,7 @@ function AccountMenu({ user }: { user: User }) {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild><a href="/settings">{t("shell.settings")}</a></DropdownMenuItem>
+        <DropdownMenuItem asChild><a href="/my-data">{t("shell.myData")}</a></DropdownMenuItem>
         <DropdownMenuItem asChild><a href="/health-profile">{t("shell.profile")}</a></DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={signOut}><LogOut aria-hidden="true" /> {t("shell.signout")}</DropdownMenuItem>

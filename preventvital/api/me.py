@@ -212,6 +212,14 @@ def request_deletion():
     return jsonify({"deletion_request": _deletion_json(req)}), 202
 
 
+@bp.get("/me/deletion-requests")
+@login_required
+def my_deletions():
+    """The person's own requests, newest first, so that a waiting one can be seen and cancelled on any device."""
+    rows = get_session().scalars(owned_query(DataDeletionRequest).order_by(DataDeletionRequest.requested_at.desc())).all()
+    return jsonify({"deletion_requests": [_deletion_json(r) for r in rows]})
+
+
 @bp.get("/me/deletion-requests/<request_id>")
 @login_required
 def get_deletion(request_id):

@@ -123,9 +123,9 @@ export function SettingsPage({ user }: { user: User }) {
           <CardHeader><CardTitle>More privacy controls</CardTitle></CardHeader>
           <CardContent className="text-sm">
             <p className="text-muted-foreground">Delete individual VITA conversations from the conversation list on the
-              VITA page. Deleting your whole account is available through the account service but has no page in this
-              version; downloading a copy of your data is not available yet.</p>
+              VITA page. To download a copy of your data, or to delete your account, open My Data.</p>
             <div className="mt-3 flex flex-wrap gap-2">
+              <Button asChild className="min-h-11"><a href="/my-data">My Data: download or delete</a></Button>
               <Button asChild variant="outline" className="min-h-11"><a href="/vita">VITA conversations</a></Button>
               <Button asChild variant="outline" className="min-h-11"><a href="/health-profile">Health profile</a></Button>
             </div>

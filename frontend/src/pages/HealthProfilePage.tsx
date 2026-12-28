@@ -4,10 +4,10 @@
 // only: PreventVital never advises starting, stopping or changing them.
 import * as React from "react"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
-import { Activity, ClipboardList, Ruler, Target, Trash2, UsersRound } from "lucide-react"
+import { Ruler, Trash2 } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
 import { ConsentGate, ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
-import { AboutYou } from "@/components/health/AboutYou"
+import { AboutYou, type AccountProfile } from "@/components/health/AboutYou"
 import { CardioMethodology } from "@/components/health/CardioMethodology"
 import { HealthCategoryCard } from "@/components/health/HealthCategoryCard"
 import { human, readSpec, SpecField, type Spec } from "@/components/health/SpecForm"
@@ -401,61 +401,99 @@ function FamilyHistory({ cat }: { cat: Catalogue }) {
   )
 }
 
-function Overview() {
+const PARTS: { tab: string; title: string; section: string; consent: "health_tracking" | "medical_history_storage" }[] = [
+  { tab: "measurements", title: "Measurements", section: "vital_signs", consent: "health_tracking" },
+  { tab: "lifestyle", title: "Lifestyle", section: "lifestyle", consent: "health_tracking" },
+  { tab: "goals", title: "Goals", section: "goals", consent: "health_tracking" },
+  { tab: "history", title: "Medical history", section: "medical_history", consent: "medical_history_storage" },
+  { tab: "family", title: "Family history", section: "family_history", consent: "medical_history_storage" },
+]
+
+/** How old a record is, in plain words. Age only: whether that is recent enough is not judged. */
+export function ageText(iso: string, now = new Date()): string {
+  const days = Math.floor((now.getTime() - new Date(iso).getTime()) / 86400000)
+  const many = (n: number, unit: string) => `${n} ${unit}${n > 1 ? "s" : ""} ago`
+  return days < 1 ? "today" : days < 60 ? many(days, "day") : days < 730 ? many(Math.floor(days / 30.44), "month") : many(Math.floor(days / 365.25), "year")
+}
+const dated = (iso: string) => `${fmtDate(iso)} (${ageText(iso)})`
+
+/** What is recorded and how old it is. Each part is edited on its own, one at a time. */
+function Overview({ edit }: { edit: (tab: string) => void }) {
   const comp = useQuery({ queryKey: ["completeness"], queryFn: () => api<Completeness>("GET", "/health/completeness") })
-  const calc = useQuery({ queryKey: ["calculations"], queryFn: () => api<{ calculations: { value: string; unit: string; formula: string
-    formula_version: string; calculated_at: string; limitations: string[]; inputs: { value: string; measured_at: string }[] }[] }>("GET", "/health/calculations") })
-  if (comp.isLoading) return <Skeleton className="h-64" />
+  const prof = useQuery({ queryKey: ["my-profile"], queryFn: () => api<{ profile: AccountProfile }>("GET", "/me/profile") })
+  if (comp.isLoading || prof.isLoading) return <Skeleton className="h-64" />
   if (comp.isError) return <ErrorState error={comp.error} what="Your profile" />
-  const groups: Record<string, Completeness["items"]> = {}
-  comp.data!.items.forEach((i) => (groups[i.section] ??= []).push(i))
-  const bmi = calc.data?.calculations[0]
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="grid gap-3 sm:grid-cols-2">
-        <HealthCategoryCard title="Recorded" icon={ClipboardList} value={`${comp.data!.recorded_count} of ${comp.data!.item_count}`}
-          detail="items in your profile" footnote={comp.data!.note} />
-        <HealthCategoryCard title="Body mass index (calculated)" icon={Ruler} state={bmi ? "recorded" : "missing"}
-          value={bmi ? `${bmi.value} ${bmi.unit}` : "Not available"} detail={bmi ? `${bmi.formula} (${bmi.formula_version}), from weight ` +
-            `${bmi.inputs[0].value} kg and height ${bmi.inputs[1].value} cm` : "Record a height and a weight to see the calculated BMI."}
-          footnote={bmi?.limitations.join(" ")} />
+  const about = prof.data?.profile.health
+  const done = (i: Completeness["items"][number]) => ["recorded", "none_reported", "answered"].includes(i.state)
+  const row = (tab: string, title: string, text: React.ReactNode, items?: Completeness["items"]) => (
+    <li key={tab} className="flex min-w-0 flex-col gap-1 rounded-2xl border bg-card p-4 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="font-semibold">{title}</h3>
+        <Button variant="outline" className="min-h-11" onClick={() => edit(tab)}>Edit{" "}<span className="sr-only">{title.toLowerCase()}</span></Button>
       </div>
-      <AboutYou />
-      <CardioMethodology />
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{Object.entries(groups).map(([s, items]) => (
-        <Panel key={s}><h3 className="mb-2 font-semibold">{human(s)}</h3>
-          <ul className="flex flex-col gap-1 text-sm">{items.map((i) => (
-            <li key={i.item} className="flex justify-between gap-2"><span>{i.label}</span>
-              <span className={i.state === "recorded" ? "font-medium text-foreground" : "text-muted-foreground"}>{human(i.state)}
-                {i.last_recorded ? ` (${fmtDate(i.last_recorded)})` : ""}{i.pending_confirmation ? ` · ${i.pending_confirmation} waiting` : ""}</span></li>))}</ul>
-        </Panel>))}</div>
+      <div className="break-words">{text}</div>
+      {items && items.length > 0 && <details><summary className="min-h-11 cursor-pointer py-3 font-medium text-primary">Each item</summary>
+        <ul className="flex flex-col gap-1">{items.map((i) => <li key={i.item} className="flex flex-wrap justify-between gap-x-2">
+          <span>{i.label}</span><span className={done(i) ? "font-medium" : "text-muted-foreground"}>{human(i.state)}
+            {i.last_recorded ? `, ${dated(i.last_recorded)}` : ""}{i.pending_confirmation ? ` · ${i.pending_confirmation} waiting` : ""}</span></li>)}</ul></details>}
+    </li>)
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-sm text-muted-foreground">{comp.data!.note}</p>
+      <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        {row("about", "About you", prof.isError ? "Could not be loaded." : about?.age == null && !about?.sex ? "Not recorded"
+          : <>{[about.age != null && `Age ${about.age}`, about.sex && `sex ${human(about.sex).toLowerCase()}`].filter(Boolean).join(", ")}
+            {about.age_recorded_on ? `, given ${dated(about.age_recorded_on)}` : ""}</>)}
+        {PARTS.map((p) => {
+          if (!comp.data!.consents[p.consent]) return row(p.tab, p.title, "Switched off: you have not given the permission it needs.")
+          const items = comp.data!.items.filter((i) => i.section === p.section)
+          const have = items.filter(done)
+          const newest = items.map((i) => i.last_recorded).filter((x): x is string => !!x).sort().at(-1)
+          return row(p.tab, p.title, have.length === 0 ? "Not recorded"
+            : `${items.length > 1 ? `${have.length} of ${items.length} items recorded` : "Recorded"}${newest ? `, newest ${dated(newest)}` : ""}`, items)
+        })}
+      </ul>
     </div>
   )
 }
 
+function Bmi() {
+  const calc = useQuery({ queryKey: ["calculations"], queryFn: () => api<{ calculations: { value: string; unit: string; formula: string
+    formula_version: string; calculated_at: string; limitations: string[]; inputs: { value: string; measured_at: string }[] }[] }>("GET", "/health/calculations") })
+  const bmi = calc.data?.calculations[0]
+  if (calc.isLoading) return <Skeleton className="h-28" />
+  return <HealthCategoryCard title="Body mass index (calculated)" icon={Ruler} state={bmi ? "recorded" : "missing"}
+    value={bmi ? `${bmi.value} ${bmi.unit}` : "Not available"} detail={bmi ? `${bmi.formula} (${bmi.formula_version}), from weight ` +
+      `${bmi.inputs[0].value} kg and height ${bmi.inputs[1].value} cm` : "Record a height and a weight to see the calculated BMI."}
+    footnote={bmi?.limitations.join(" ")} />
+}
+
 function Profile() {
   const cat = useCatalogue()
+  const [tab, setTab] = React.useState("overview")
+  // The part that was asked for takes the focus, so that keyboard and screen-reader users arrive in it.
+  const edit = (next: string) => { setTab(next); requestAnimationFrame(() => document.getElementById(`hp-tab-${next}`)?.focus()) }
   if (cat.isLoading) return <Skeleton className="h-96" />
   if (cat.isError) return <ErrorState error={cat.error} what="The health catalogue" />
   const c = cat.data!
-  const tracking = ["health_data_storage", "health_tracking"]
+  const tracking = ["health_data_storage", "health_tracking"], history = ["health_data_storage", "medical_history_storage"]
+  const tabs: [string, string][] = [["overview", "What is recorded"], ["about", "About you"], ...PARTS.map((p): [string, string] => [p.tab, p.title])]
   return (
-    <Tabs defaultValue="overview" className="min-w-0">
+    <Tabs value={tab} onValueChange={setTab} className="min-w-0">
       <TabsList className="grid h-auto w-full grid-cols-2 gap-1 p-1 group-data-[orientation=horizontal]/tabs:h-auto sm:grid-cols-4">
-        <TabsTrigger value="overview" className="min-h-11"><ClipboardList aria-hidden="true" />Overview</TabsTrigger>
-        <TabsTrigger value="measurements" className="min-h-11"><Activity aria-hidden="true" />Measurements</TabsTrigger>
-        <TabsTrigger value="lifestyle" className="min-h-11"><Target aria-hidden="true" />Lifestyle & goals</TabsTrigger>
-        <TabsTrigger value="history" className="min-h-11"><UsersRound aria-hidden="true" />Medical & family</TabsTrigger>
+        {tabs.map(([v, l]) => <TabsTrigger key={v} id={`hp-tab-${v}`} value={v} className="min-h-11 whitespace-normal">{l}</TabsTrigger>)}
       </TabsList>
-      <TabsContent value="overview" className="pt-3"><ConsentGate need={tracking} what="your health profile"><Overview /></ConsentGate></TabsContent>
+      <TabsContent value="overview" className="pt-3"><Overview edit={edit} /></TabsContent>
+      <TabsContent value="about" className="pt-3"><ConsentGate need={["health_data_storage"]} what="your age and sex">
+        <div className="flex flex-col gap-4"><AboutYou /><CardioMethodology /></div></ConsentGate></TabsContent>
       <TabsContent value="measurements" className="flex flex-col gap-4 pt-3"><ConsentGate need={tracking} what="measurements">
-        <div className="flex flex-col gap-4"><VitalEntry cat={c} /><VitalHistory />
+        <div className="flex flex-col gap-4"><VitalEntry cat={c} /><Bmi /><VitalHistory />
           <p className="text-sm">Charts of your readings are on <a className="font-medium text-primary underline" href="/trends">My Trends</a>.</p></div>
       </ConsentGate></TabsContent>
-      <TabsContent value="lifestyle" className="pt-3"><ConsentGate need={tracking} what="lifestyle answers and goals">
-        <div className="grid gap-4 xl:grid-cols-2"><Lifestyle cat={c} /><Goals cat={c} /></div></ConsentGate></TabsContent>
-      <TabsContent value="history" className="pt-3"><ConsentGate need={["health_data_storage", "medical_history_storage"]} what="medical and family history">
-        <div className="grid gap-4 xl:grid-cols-2"><MedicalHistory cat={c} /><FamilyHistory cat={c} /></div></ConsentGate></TabsContent>
+      <TabsContent value="lifestyle" className="pt-3"><ConsentGate need={tracking} what="lifestyle answers"><Lifestyle cat={c} /></ConsentGate></TabsContent>
+      <TabsContent value="goals" className="pt-3"><ConsentGate need={tracking} what="your goals"><Goals cat={c} /></ConsentGate></TabsContent>
+      <TabsContent value="history" className="pt-3"><ConsentGate need={history} what="medical history"><MedicalHistory cat={c} /></ConsentGate></TabsContent>
+      <TabsContent value="family" className="pt-3"><ConsentGate need={history} what="family history"><FamilyHistory cat={c} /></ConsentGate></TabsContent>
     </Tabs>
   )
 }

@@ -86,7 +86,7 @@ function CountTable({ caption, counts, total, keyHeader }: { caption: string; co
   )
 }
 
-function ReviewGroup({ g }: { g: Group }) {
+export function ReviewGroup({ g }: { g: Group }) {
   const qc = useQueryClient()
   const [decision, setDecision] = React.useState<string | null>(null)   // never preselected
   const [kept, setKept] = React.useState(g.observations[0]?.observation_id ?? "")

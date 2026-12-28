@@ -6,6 +6,7 @@ import { CartesianGrid, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAx
 import { AppShell } from "@/components/shell/AppShell"
 import { Bullets, DemoBanner, References, ReviewLine, SubLabel, Unavailable, type Reference } from "@/components/assessment"
 import { InputReadiness } from "@/components/health/InputReadiness"
+import { ToolLock, useToolLock } from "@/components/health/ToolLock"
 import { ConsentGate, ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
 import { AccessibleChartTable } from "@/components/health/AccessibleChartTable"
 import { fmtDate } from "@/components/health/status"
@@ -173,14 +174,16 @@ function ScoreView() {
 }
 
 export function VitalScorePage({ user }: { user: User }) {
+  const lock = useToolLock("vital-score")
   return (
     <AppShell current="vital-score" title="Vital Score" user={user}>
       <Page>
         <PageHeader eyebrow="Prevention" title="Vital Score" description="A score appears only when a clinician has approved
           a scoring configuration. It summarises confirmed laboratory results on a fixed scale; it is not a diagnosis and
           a higher or lower number is not labelled better or worse." />
-        <ConsentGate need={["health_data_storage", "lab_report_processing"]} what="the Vital Score"><ScoreView />
-          <InputReadiness op="vital_score" tool="the Vital Score" /></ConsentGate>
+        {lock ? <><ToolLock name="Vital Score" reason={lock} /><InputReadiness op="vital_score" tool="the Vital Score" /></>
+          : lock === null && <ConsentGate need={["health_data_storage", "lab_report_processing"]} what="the Vital Score"><ScoreView />
+            <InputReadiness op="vital_score" tool="the Vital Score" /></ConsentGate>}
       </Page>
     </AppShell>
   )

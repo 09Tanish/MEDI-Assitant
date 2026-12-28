@@ -19,6 +19,7 @@ const page = (name: string, load: () => Promise<Record<string, unknown>>) =>
 const PAGES: Record<string, React.LazyExoticComponent<PageC>> = {
   overview: page("OverviewPage", () => import("@/pages/OverviewPage")),
   settings: page("SettingsPage", () => import("@/pages/SettingsPage")),
+  "my-data": page("MyDataPage", () => import("@/pages/MyDataPage")),
   vita: page("VitaPage", () => import("@/pages/VitaPage")),
   labs: page("LabsPage", () => import("@/pages/LabsPage")),
   trends: page("TrendsPage", () => import("@/pages/TrendsPage")),

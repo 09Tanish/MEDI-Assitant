@@ -36,7 +36,7 @@ export const ui = {
   "lang.englishOnly": "Shown in English: not yet approved in this language.",
   "shell.home": "PreventVital home", "shell.open": "Open navigation", "shell.sidebar": "Sidebar", "shell.expand": "Expand sidebar",
   "shell.collapseSidebar": "Collapse sidebar", "shell.main": "Main", "shell.primary": "Primary", "shell.breadcrumb": "Breadcrumb",
-  "shell.navigation": "Navigation", "shell.account": "Account menu", "shell.profile": "Health profile",
+  "shell.navigation": "Navigation", "shell.account": "Account menu", "shell.profile": "Health profile", "shell.myData": "My Data",
   "shell.displayTheme": "Display and theme", "shell.callEmergency": "Emergency 112 (call)", "shell.patientRole": "patient",
   "theme.title": "Theme", "theme.button": "Theme: {theme}. Change theme", "theme.light": "Light", "theme.dark": "Dark",
   "theme.system": "System", "display.button": "Display: {view} view{large}. Change display", "display.largeState": ", large text",
