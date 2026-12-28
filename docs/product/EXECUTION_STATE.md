@@ -25,9 +25,9 @@ Roles T01 to T11 are work assignments of an AI system, no people. One coordinato
 | AI-01 | T06 | Answers of VITA | F11, AI-03 | verified | REQ-225, `VITA_ANSWERS_AI01.md`; outside questions and graders missing | this branch |
 | UX-06 | T06 | VITA display | UX-01, AI-01 | running | six states | this branch |
 | AI-02 | T07 | Reading reports | – | integrated | engineering part is UX-03: unsure values first. Accuracy needs real reports, which nobody has given | this branch |
-| UX-05 | T05 | Body explorer | UX-01 | running | step 1, flat drawing | this branch |
-| UX-07 | T05 | Heart Health | UX-04 | running | with UX-08 | this branch |
-| UX-08 | T05 | Care plan, study participation | UX-02 | running | with UX-07 | this branch |
+| UX-05 | T05 | Body explorer | UX-01 | integrated | REQ-232; 26 number positions corrected in review; 3D deferred, no anatomist | this branch |
+| UX-07 | T05 | Heart Health | UX-04 | integrated | REQ-233; 9.1 to 2.7 phone screens | this branch |
+| UX-08 | T05 | Care plan, study participation | UX-02 | integrated | REQ-234; browser check 159 and 59 | this branch |
 | UX-09, 11 | T09, T10 | Phone, access, languages | pages | pending | | |
 | RES-01 | T10 | Comparison | – | done before | Section 2 of the plan, #44; repetition with products in hand is external | #44 |
 | UX-12 | T10 | Final check | all | pending | | |

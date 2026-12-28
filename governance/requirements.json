@@ -3484,6 +3484,56 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": "The page shows both numbers all the time as well."
+  },
+  {
+   "id": "REQ-232",
+   "source_section": "UX-05, step 1",
+   "requirement": "My Body shows numbered places on the registered drawing and the same list beside it; a sentence is a quote from a stored source or there is none; no part is coloured or marked because of a person's results; an unchecked place is not delivered in production.",
+   "implementation": [
+    "preventvital/experience/anatomy.py",
+    "preventvital/experience/anatomy.json",
+    "preventvital/experience/body.py",
+    "frontend/src/components/health/AnatomyExplorer.tsx"
+   ],
+   "verification": [
+    "tests/experience/test_anatomy.py",
+    "frontend/src/test/ux05.test.tsx",
+    "tools/browser/ux05_check.js"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Positions follow the printed pointer lines and were looked at by the developer only. No anatomist has checked them. The turning 3D body is deferred."
+  },
+  {
+   "id": "REQ-233",
+   "source_section": "UX-07",
+   "requirement": "Heart Health puts the emergency signs first, then what was recorded, and says that no heart-risk estimate is shown and that this says nothing about the person's risk.",
+   "implementation": [
+    "frontend/src/pages/HeartPage.tsx"
+   ],
+   "verification": [
+    "frontend/src/test/ux07.test.tsx",
+    "tools/browser/ux07_check.js"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "No cardiologist has reviewed the texts."
+  },
+  {
+   "id": "REQ-234",
+   "source_section": "UX-08",
+   "requirement": "Care Plan starts with the next appointment and the open questions; a participant sees what is stored about the participation and can end it in two steps without a reason; nobody else sees it; Programs without an approved program say so.",
+   "implementation": [
+    "frontend/src/pages/CarePlanPage.tsx",
+    "frontend/src/pages/ProgramsPage.tsx",
+    "frontend/src/components/health/StudyParticipation.tsx",
+    "preventvital/pilot/api.py"
+   ],
+   "verification": [
+    "tests/pilot/test_pilot.py",
+    "frontend/src/test/ux07.test.tsx",
+    "tools/browser/ux07_check.js"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "No pilot is running and none can be started for real people. The study texts had no ethics review."
   }
  ]
 }

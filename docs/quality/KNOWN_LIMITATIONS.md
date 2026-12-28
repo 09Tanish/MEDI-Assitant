@@ -422,3 +422,6 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 198. After documents were changed on a running server, the next question about the library builds the word index again (46 seconds seen once). Other such questions are then asked to try again;
      emergency messages are answered as always.
 199. "Urgent" in the list of reviews (65 of 353) goes by the topic of the source. It also marks some articles about how often something happens. A clinician has to confirm the topics.
+200. The numbers on the drawings of My Body were placed by the developer along the printed pointer lines. In a first version 26 of 62 stood beside or at the edge of their part and were moved. **No anatomist
+     has checked them.** On a phone of 320 px a number covers a small part such as a valve; the list beside the drawing has the same names. In production no unchecked place is shown.
+201. The words about a person's own study participation (Care Plan) say what the program stores. No ethics committee has seen them. No pilot is running.
