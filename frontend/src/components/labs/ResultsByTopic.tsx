@@ -10,10 +10,13 @@ import { ValueCard } from "@/components/health"
 import { SourcePage } from "@/components/labs/SourceVerification"
 import { Button } from "@/components/ui/button"
 import { api } from "@/lib/api"
+import { useTexts } from "@/i18n/page"
+import { labResults } from "@/i18n/pages/labResults"
 import type { LabReport, ReportSummary, ResultCard, ReviewObservation, SummaryObservation } from "@/lib/health"
 
 const OUTSIDE = new Set(["above", "below", "outside_expected"])
-const OTHER = "Other results"
+// The key of the last group and its English name; what is shown is the text of the reader's language.
+const OTHER = labResults.texts.other
 export interface Topic { name: string; lab_tests?: string[] }
 
 /** Topics in the stored order, then everything no topic lists. */
@@ -28,17 +31,19 @@ export function byTopic(obs: SummaryObservation[], topics: Topic[]): [string, Su
 }
 
 function OriginalPage({ reportId, o }: { reportId: string; o: ReviewObservation }) {
+  const { t } = useTexts(labResults)
   const [open, setOpen] = React.useState(false)
   return (
     <div className="flex flex-col gap-2">
       <Button variant="outline" size="sm" className="min-h-11 self-start" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <Eye aria-hidden="true" />{open ? "Hide the original page" : "Show the original page"}</Button>
+        <Eye aria-hidden="true" />{open ? t("hidePage") : t("showPage")}</Button>
       {open && <SourcePage reportId={reportId} o={o} />}
     </div>
   )
 }
 
 export function ResultsByTopic({ s, cards, report }: { s: ReportSummary; cards?: ResultCard[]; report: LabReport }) {
+  const { t } = useTexts(labResults)
   const [only, setOnly] = React.useState(false)
   const systems = useQuery({ queryKey: ["body-systems"], staleTime: Infinity,
     queryFn: () => api<{ systems: Topic[] }>("GET", "/experience/body-systems") })
@@ -54,25 +59,25 @@ export function ResultsByTopic({ s, cards, report }: { s: ReportSummary; cards?:
     const r = read.get(o.observation_id)
     const page = r?.provenance?.page ?? r?.source_page
     const corrected = r && ["value", "unit", "reference_range"].some((k) => k in r.corrections)
-    return <>{s.report.lab_name ?? "Laboratory not recorded"}{page ? `, page ${page}` : ""}
-      {r?.raw.source === "user_entered" ? <span className="block">Typed by you from the report</span>
-        : corrected ? <span className="block">Corrected by you; read as {r.raw.value_text ?? "nothing"} {r.raw.unit_text}</span> : null}
-      {o.printed_flag_text && <span className="block">Lab flag: {o.printed_flag_text}</span>}</>
+    return <>{s.report.lab_name ?? t("noLab")}{page ? t("page", { page }) : ""}
+      {r?.raw.source === "user_entered" ? <span className="block">{t("typed")}</span>
+        : corrected ? <span className="block">{t("corrected", { value: r.raw.value_text ?? t("nothing"), unit: r.raw.unit_text ?? "" })}</span> : null}
+      {o.printed_flag_text && <span className="block">{t("labFlag", { flag: o.printed_flag_text })}</span>}</>
   }
   return (
     <section aria-labelledby="results" className="flex min-w-0 flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="results" className="text-xl font-bold tracking-tight">Results</h2>
+        <h2 id="results" className="text-xl font-bold tracking-tight">{t("heading")}</h2>
         <Button variant={only ? "default" : "outline"} className="h-auto min-h-11 whitespace-normal" aria-pressed={only}
-          onClick={() => setOnly(!only)}><Filter aria-hidden="true" />Outside the printed range ({outside.length})</Button>
+          onClick={() => setOnly(!only)}><Filter aria-hidden="true" />{t("outside", { count: outside.length })}</Button>
       </div>
       <p className="text-sm text-muted-foreground" role="status">
-        {only ? `Showing ${outside.length} of ${s.observations.length} results.` : `${s.observations.length} results.`}
-        {notCompared > 0 && ` ${notCompared} could not be compared with a printed range${only ? " and are not in this filter" : ""}.`}
-        {" "}Topics only help you find a result.</p>
+        {only ? t("showing", { shown: outside.length, total: s.observations.length }) : t("total", { total: s.observations.length })}
+        {notCompared > 0 && ` ${t(only ? "notComparedFiltered" : "notCompared", { count: notCompared })}`}
+        {" "}{t("topics")}</p>
       {groups.map(([name, list]) => (
         <div key={name} className="flex min-w-0 flex-col gap-2">
-          <h3 className="font-semibold">{name}</h3>
+          <h3 className="font-semibold">{name === OTHER ? t("other") : name}</h3>
           <div className="grid gap-3 xl:grid-cols-2 xl:items-start">
             {list.map((o) => (
               <div key={o.observation_id} id={`bm-${o.observation_id}`} className="min-w-0 scroll-mt-20">
