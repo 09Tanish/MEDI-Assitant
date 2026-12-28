@@ -1,0 +1,45 @@
+{
+ "_about": "Repository owner's authorization of the remaining agreed engineering in one continuous run. A record of an owner decision, not a clinical, legal or regulatory approval and not authorization to merge or deploy.",
+ "date": "2026-12-28",
+ "decided_by": "repository owner",
+ "decision": "continuous_engineering_authorization",
+ "owner_words": [
+  "I authorize all remaining agreed research engineering implementation in one continuous workflow.",
+  "Start SEP-4 (database access isolation), finish remaining separation milestones, reconcile and complete pending UX-01–12, AI-01–04, OPT-01 and agreed RES-01 tasks, technical safety/privacy/operational corrections and final verification. Do not expand scope with optional new features.",
+  "Exclude MediBot-specific 78 entries from VITA retrieval.",
+  "Do not merge or deploy.",
+  "No routine approval stops."
+ ],
+ "question_answered": "What is still to be done, and may it be done without a separate start for each package?",
+ "accepted": {
+  "pr": 49,
+  "note": "SEP-3 conditionally accepted for engineering progression. SEP-4 (#50, 41e0d77) was already built when this came; the owner told the work to resume from the latest verified checkpoint and did not say separately that SEP-4 is accepted."
+ },
+ "authorized": "SEP-5, SEP-6, MB-01 as the second half of AI-04, UX-01 to UX-12, AI-01 to AI-03, OPT-01, RES-01, corrections of open technical findings, final verification, stacked pull requests",
+ "branch": "feature/completion-integration",
+ "release_blockers": {
+  "RB-1": "open",
+  "RB-2": "corrected in code, subject to independent verification and clinical approval",
+  "RB-3": "corrected in code, subject to independent verification and clinical approval"
+ },
+ "preserved": {
+  "weaknesses": 28,
+  "open_hazards": 83,
+  "candidate_hazards": 7,
+  "clinical_approvals": 0,
+  "frozen_prototype": "b7dc8fb54c57049c6935254d36535acd1ec99edf"
+ },
+ "not_authorized": [
+  "SEP-7 (moving folders): the approved study allows it only after the open pull requests are reviewed and merged; the owner asked for no broad moving",
+  "A second database for MediBot: moving chats needs its own approved plan",
+  "MB-02 to MB-04 and other optional features",
+  "Tuning recognition on own messages",
+  "Real patient data, patient studies, clinical approvals",
+  "Migrating, deleting or copying patient information; irreversible migrations",
+  "Changing emergency rules to weaker ones",
+  "Merging or changing main",
+  "Public deployment, paid services",
+  "Publishing a release or pushing a tag"
+ ],
+ "next": "Stop after the scoped implementation and its verification; optional improvements go to a deferred list"
+}

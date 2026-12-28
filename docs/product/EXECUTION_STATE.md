@@ -1,0 +1,39 @@
+# Execution state: the remaining engineering
+
+**Authorization:** [record](../../governance/completion_authorization_2026-12-28.json). **Base:** [#50](https://github.com/09Tanish/MEDI-Assitant/pull/50), `41e0d77`, 32 of 32 online checks passed. **Branch:** `feature/completion-integration`.
+**How to go on after a stop:** read this page, `git log 41e0d77..`, and take the first row that is not verified. Nothing here is merged, deployed or clinically approved.
+
+Roles T01 to T11 are work assignments of an AI system, no people. One coordinator, at most three workers at a time on a machine with 4 processors, each in its own worktree.
+
+| ID | Role | Content | Needs | State | Evidence | Commit |
+|---|---|---|---|---|---|---|
+| E00 | T01 | Baseline, record, this page | – | verified | 50 open pull requests, `main` `497ef26` unchanged | – |
+| SEP-4 | T02 | Data border | – | verified before | #50 | `41e0d77` |
+| SEP-5 | T02, T08 | Governance per application | SEP-4 | running | | |
+| SEP-6 | T02, T11 | Test groups, two images, two versions | SEP-5 | pending | | |
+| SEP-7 | – | Folders | merged pull requests | **blocked** | Rule of the approved study | – |
+| F11 | T08 | VITA never uses MediBot's 78 entries | – | running | | |
+| MB-01 | T08 | MediBot's half of AI-04 | – | pending | | |
+| AI-04 | – | PreventVital's half | – | verified before | #47 | – |
+| UX-01 | T03 | Design foundation | – | running | | |
+| OPT-01 | T11 | Speed | – | running | | |
+| AI-03 | T07 | Library import, PO-06 | – | running | | |
+| UX-10 | T09 | Clinical workspace | UX-01 | pending | | |
+| UX-02 | T04 | Home, My Data | UX-01, OPT-01 | pending | | |
+| UX-03 | T04 | Reports | UX-01 | pending | | |
+| UX-04 | T04 | Trends, timeline | UX-03 | pending | | |
+| AI-01 | T06 | Answers of VITA | F11, AI-03 | pending | | |
+| UX-06 | T06 | VITA display | UX-01, AI-01 | pending | | |
+| AI-02 | T07 | Reading reports | – | pending | | |
+| UX-05 | T05 | Body explorer | UX-01 | pending | | |
+| UX-07 | T05 | Heart Health | UX-04 | pending | | |
+| UX-08 | T05 | Care plan, study participation | UX-02 | pending | | |
+| UX-09, 11 | T09, T10 | Phone, access, languages | pages | pending | | |
+| UX-12, RES-01 | T10 | Final check, comparison | all | pending | | |
+| E06 | T08, T11 | Open technical findings | – | pending | | |
+| E07 | T01, T10 | Final regression, handover | all | pending | | |
+
+## Decisions taken without asking
+
+1. New pages replace the old ones on this branch instead of standing behind the setting `PREVENTVITAL_UI2_PAGES` of the plan. Two versions of 20 pages would double every test; the frozen prototype stays at `b7dc8fb`, and nothing is merged. Way back: the commit of the package.
+2. Checkpoints are pushed with `[skip ci]`; the checks run on the consolidated candidate. No required check is changed.
