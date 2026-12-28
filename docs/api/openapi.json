@@ -55228,6 +55228,9 @@
            "items": {
             "type": "object",
             "properties": {
+             "comparable": {
+              "type": "integer"
+             },
              "results": {
               "type": "integer"
              },
@@ -55239,6 +55242,7 @@
              }
             },
             "required": [
+             "comparable",
              "results",
              "test_id",
              "test_name"

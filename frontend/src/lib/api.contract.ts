@@ -10,6 +10,7 @@ import type { AccountProfile } from "@/components/health/AboutYou"
 import type { CardioAssessment } from "@/components/health/CardioMethodology"
 import type { DqSummary } from "@/components/health/InputReadiness"
 import type { Comparison } from "@/components/health/ReportCompare"
+import type { Appointment, Reading } from "@/components/health/Timeline"
 import type { DocIntel } from "@/components/labs/DocumentIntelligenceResearch"
 import type { Topic } from "@/components/labs/ResultsByTopic"
 import type { ConsentStatus, Purpose } from "@/components/page"
@@ -86,6 +87,7 @@ export function check() {
   page<Systems>(answer("GET /api/v1/experience/body-systems"))
   page<{ systems: Topic[] }>(answer("GET /api/v1/experience/body-systems"))
   page<Detail>(answer("GET /api/v1/experience/body-systems/{system_id}"))
+  page<{ items: Appointment[] }>(answer("GET /api/v1/experience/care"))
   page<{ items: CareItem[]; note: string }>(answer("GET /api/v1/experience/care"))
   page<{ items: { id: string; kind: string; title: string; status: string; due_at: string | null; past_due: boolean }[] }>(answer("GET /api/v1/experience/care"))
   page<Le8>(answer("GET /api/v1/experience/le8-readiness"))
@@ -102,6 +104,7 @@ export function check() {
     details: Record<string, unknown>; label: string }[] }>(answer("GET /api/v1/health/history"))
   page<{ entries: { id: string; recorded_for: string; answers: Record<string, unknown> }[] }>(answer("GET /api/v1/health/lifestyle"))
   page<VitalTrend>(answer("GET /api/v1/health/trends"))
+  page<{ observations: Reading[] }>(answer("GET /api/v1/health/vitals"))
   page<{ observations: Vital[] }>(answer("GET /api/v1/health/vitals"))
   page<Chunk>(answer("GET /api/v1/knowledge/chunks/{chunk_id}"))
   page<Health>(answer("GET /api/v1/knowledge/health"))
@@ -115,7 +118,7 @@ export function check() {
   page<{ observations: ReviewObservation[] }>(answer("GET /api/v1/labs/reports/{report_id}/observations"))
   page<{ processing: Processing }>(answer("GET /api/v1/labs/reports/{report_id}/status"))
   page<ReportSummary>(answer("GET /api/v1/labs/reports/{report_id}/summary"))
-  page<{ tests: { test_id: string; test_name: string; results: number }[]; notice: string }>(answer("GET /api/v1/labs/trends"))
+  page<{ tests: { test_id: string; test_name: string; results: number; comparable: number }[]; notice: string }>(answer("GET /api/v1/labs/trends"))
   page<Trend>(answer("GET /api/v1/labs/trends/{test_id}"))
   page<ConsentStatus>(answer("GET /api/v1/me/consents"))
   page<Consents>(answer("GET /api/v1/me/consents"))

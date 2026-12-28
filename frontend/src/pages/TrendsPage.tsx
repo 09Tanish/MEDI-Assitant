@@ -1,9 +1,9 @@
 // My Trends (Phase 12): confirmed laboratory values per test (server-built, compatible series only), a laboratory
-// history table, and recorded vital-sign readings. No trend is labelled better or worse: no approved methodology exists.
+// history table, recorded vital-sign readings and, since UX-04, a timeline. No trend is labelled better or worse: no approved methodology exists.
 import { cn } from "@/lib/utils"
 import * as React from "react"
 import { useQuery } from "@tanstack/react-query"
-import { Columns2, FlaskConical, HeartPulse } from "lucide-react"
+import { Columns2, FlaskConical, HeartPulse, History, Pin } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
 import { ConsentGate, EmptyState, ErrorState, Page, PageHeader, Panel, Section, useConsents } from "@/components/page"
 import { BloodPressureChart } from "@/components/health/BloodPressureChart"
@@ -13,9 +13,13 @@ import { LaboratoryHistoryMatrix } from "@/components/health/LaboratoryHistoryMa
 import { SmallMultipleCharts } from "@/components/health/SmallMultipleCharts"
 import { AskVitaActions } from "@/components/health/AskVitaActions"
 import { ToneNote } from "@/components/health/status"
+import { LeftOut } from "@/components/health/LeftOut"
+import { Timeline } from "@/components/health/Timeline"
+import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { api } from "@/lib/api"
+import { lastTest, openingTest, pinnedTests, rememberTest, savePinned } from "@/lib/trendPrefs"
 import { PERIODS, filterTrend, vitalAsTrend } from "@/lib/trends"
 import { ReportCompare } from "@/components/health/ReportCompare"
 import type { LabReport, ConfirmedObservation, Trend, VitalTrend } from "@/lib/health"
@@ -25,11 +29,20 @@ const sel = "min-h-11 rounded-md border border-input bg-transparent px-3 text-sm
 
 function LabTrends() {
   const list = useQuery({ queryKey: ["lab-trends"], queryFn: () =>
-    api<{ tests: { test_id: string; test_name: string; results: number }[]; notice: string }>("GET", "/labs/trends") })
+    api<{ tests: { test_id: string; test_name: string; results: number; comparable: number }[]; notice: string }>("GET", "/labs/trends") })
   const obs = useQuery({ queryKey: ["lab-observations"], queryFn: () => api<{ observations: ConfirmedObservation[] }>("GET", "/labs/observations") })
   const [test, setTest] = React.useState<string | null>(null)
+  const [last] = React.useState(lastTest)
+  const [pins, setPins] = React.useState(pinnedTests)
   const tests = list.data?.tests ?? []
-  const chosen = test ?? tests[0]?.test_id ?? null
+  const chosen = test ?? openingTest(tests, last)
+  const choose = (id: string) => { setTest(id); rememberTest(id) }
+  const pinned = tests.filter((t) => pins.includes(t.test_id))
+  const togglePin = (id: string) => setPins((old) => {
+    const next = old.includes(id) ? old.filter((x) => x !== id) : [...old, id]
+    savePinned(next)
+    return next
+  })
   const tr = useQuery({ queryKey: ["lab-trend", chosen], enabled: !!chosen, queryFn: () => api<Trend>("GET", `/labs/trends/${chosen}`) })
   const reports = useQuery({ queryKey: ["lab-reports"], queryFn: () => api<{ reports: LabReport[] }>("GET", "/labs/reports") })
   const [period, setPeriod] = React.useState("all")
@@ -41,16 +54,23 @@ function LabTrends() {
   const undated = tr.data && period !== "all" ? tr.data.points.filter((p) => !p.sample_date).length : 0
   if (list.isLoading) return <Skeleton className="h-64" />
   if (list.isError) return <ErrorState error={list.error} what="Your laboratory trends" />
-  if (!tests.length) return <EmptyState icon={FlaskConical} title="No confirmed laboratory results yet"
+  if (!tests.length) return <><EmptyState icon={FlaskConical} title="No confirmed laboratory results yet"
     action={<a className="text-sm font-medium text-primary underline" href="/labs">Upload a report</a>}>Trends appear once you
     confirm results from at least one report.</EmptyState>
+    {!!obs.data?.observations.length && <LeftOut uncatalogued={obs.data.observations.filter((o) => o.counted !== false)} />}</>
   return (
     <div className="flex flex-col gap-6">
       <Panel className="flex flex-col gap-4">
+        {pinned.length > 0 && <div role="group" aria-label="Pinned tests" className="flex flex-wrap gap-2">
+          {pinned.map((t) => <Button key={t.test_id} variant={t.test_id === chosen ? "default" : "outline"} aria-pressed={t.test_id === chosen}
+            className="h-auto min-h-11 max-w-full whitespace-normal" onClick={() => choose(t.test_id)}>
+            <Pin aria-hidden="true" />{t.test_name}</Button>)}</div>}
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <div className="grid gap-1"><label htmlFor="trend-test" className="text-sm font-medium">Test</label>
-            <select id="trend-test" className={sel} value={chosen ?? ""} onChange={(e) => setTest(e.target.value)}>
-              {tests.map((t) => <option key={t.test_id} value={t.test_id}>{t.test_name} ({t.results})</option>)}</select></div>
+          <div className="grid min-w-0 max-w-full gap-1"><label htmlFor="trend-test" className="text-sm font-medium">Test</label>
+            <select id="trend-test" className={cn(sel, "w-full max-w-full min-w-0")} value={chosen ?? ""} onChange={(e) => choose(e.target.value)}>
+              {tests.map((t) => <option key={t.test_id} value={t.test_id}>{t.test_name} ({t.comparable} comparable)</option>)}</select></div>
+          {chosen && <Button variant="outline" className="min-h-11" aria-pressed={pins.includes(chosen)} onClick={() => togglePin(chosen)}>
+            <Pin aria-hidden="true" />{pins.includes(chosen) ? "Unpin this test" : "Pin this test"}</Button>}
           <div className="grid gap-1"><label htmlFor="trend-period" className="text-sm font-medium">Period</label>
             <select id="trend-period" className={sel} value={period} onChange={(e) => setPeriod(e.target.value)}>
               {PERIODS.map(([v, l]) => <option key={v} value={v}>{l}{tr.data ? ` (${filterTrend(tr.data, v, ofLab).points.length})` : ""}</option>)}</select></div>
@@ -68,11 +88,13 @@ function LabTrends() {
         {(period !== "all" || ofLab) && <p className="text-xs text-muted-foreground">Changes in the table are always measured from the
           previous comparable result, even when the filter hides it.{undated ? ` ${undated} result${undated > 1 ? "s" : ""} without a date
           ${undated > 1 ? "are" : "is"} shown only under “All dates”.` : ""}</p>}
-        <p className="text-xs text-muted-foreground">{list.data!.notice}</p>
+        <LeftOut trend={tr.data} uncatalogued={(obs.data?.observations ?? []).filter((o) => o.counted !== false
+          && !tests.some((t) => t.test_id === o.test_id))} />
+        <p className="text-sm text-muted-foreground">{list.data!.notice}</p>
       </Panel>
       <Section title="All tests at a glance" description="One small chart per test. Dots are measurements; nothing is drawn
         between them.">
-        <SmallMultipleCharts tests={tests} onSelect={(id) => { setTest(id); window.scrollTo({ top: 0, behavior: "smooth" }) }} />
+        <SmallMultipleCharts tests={tests} onSelect={(id) => { choose(id); window.scrollTo({ top: 0, behavior: "smooth" }) }} />
       </Section>
       <Section title="Laboratory history" description="Values exactly as confirmed, newest first, with the laboratory's own flags.">
         {obs.isLoading ? <Skeleton className="h-40" /> : <LaboratoryHistoryMatrix observations={obs.data?.observations ?? []} />}
@@ -138,15 +160,17 @@ function Trends() {
   const asked = new URLSearchParams(window.location.search).get("tab")
   if (c.isLoading) return <Skeleton className="h-72" />
   return (
-    <Tabs defaultValue={asked === "vitals" || asked === "labs" || asked === "compare" ? asked : labs ? "labs" : "vitals"}>
-      <TabsList className="grid h-auto w-full grid-cols-1 gap-1 p-1 group-data-[orientation=horizontal]/tabs:h-auto min-[480px]:grid-cols-3 sm:w-[36rem]">
+    <Tabs defaultValue={asked && ["labs", "vitals", "compare", "timeline"].includes(asked) ? asked : labs ? "labs" : "vitals"}>
+      <TabsList className="grid h-auto w-full grid-cols-1 gap-1 p-1 group-data-[orientation=horizontal]/tabs:h-auto min-[480px]:grid-cols-2 lg:w-[48rem] lg:grid-cols-4">
         <TabsTrigger value="labs" className="min-h-11"><FlaskConical aria-hidden="true" />Laboratory results</TabsTrigger>
         <TabsTrigger value="vitals" className="min-h-11"><HeartPulse aria-hidden="true" />Vital signs</TabsTrigger>
         <TabsTrigger value="compare" className="min-h-11"><Columns2 aria-hidden="true" />Compare reports</TabsTrigger>
+        <TabsTrigger value="timeline" className="min-h-11"><History aria-hidden="true" />Timeline</TabsTrigger>
       </TabsList>
       <TabsContent value="labs" className="pt-3"><ConsentGate need={["health_data_storage", "lab_report_processing"]} what="laboratory trends"><LabTrends /></ConsentGate></TabsContent>
       <TabsContent value="vitals" className="pt-3"><ConsentGate need={["health_data_storage", "health_tracking"]} what="vital-sign trends"><VitalTrends /></ConsentGate></TabsContent>
       <TabsContent value="compare" className="pt-3"><ConsentGate need={["health_data_storage", "lab_report_processing"]} what="report comparison"><ReportCompare /></ConsentGate></TabsContent>
+      <TabsContent value="timeline" className="pt-3"><Timeline /></TabsContent>
     </Tabs>
   )
 }

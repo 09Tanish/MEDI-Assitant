@@ -404,12 +404,22 @@ def trend(s: Session, user_id: str, test_id: str, *, limit: int | None = None) -
 
 
 def trends_overview(s: Session, user_id: str) -> list[dict]:
+    """Tests with confirmed results. `comparable` is the number of points `trend` would put on the chart (UX-04)."""
+    from ..dataquality import compatibility, service as dq
     counts: dict[str, int] = {}
     for r in labs.confirmed_history(s, user_id):
         if r.get("test_id") in get_catalogue().tests:
             counts[r["test_id"]] = counts.get(r["test_id"], 0) + 1
     cat = get_catalogue()
-    return [{"test_id": t, "test_name": cat.tests[t].name, "results": n} for t, n in sorted(counts.items())]
+    views, hmacs = dq.lab_views(s, user_id, confirmed_only=True)
+    _groups, exclusions = dq.groups_and_exclusions(s, user_id, views, hmacs)
+    out = []
+    for t, n in sorted(counts.items()):
+        ser = compatibility.series([v for v in views if v["identity"]["test_id"] == t], exclusions=exclusions,
+                                   preferred_unit=cat.tests[t].canonical_unit)
+        out.append({"test_id": t, "test_name": cat.tests[t].name, "results": n,
+                    "comparable": sum(bool(p["plotted"]) for p in ser["points"])})
+    return out
 
 
 # ------------------------------------------------------------------ erasure

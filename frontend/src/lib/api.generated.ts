@@ -10964,6 +10964,7 @@ export interface Answers {
   "GET /api/v1/labs/trends": {
     notice: string
     tests: Array<{
+      comparable: number
       results: number
       test_id: string
       test_name: string
