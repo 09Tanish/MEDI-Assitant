@@ -4,7 +4,7 @@
 
 **How to read this document.** *Verified facts* are statements checked against a cited record or a test in this repository. *Proposed methodology* is what the team plans to do. *Pending decisions* need an accountable person ([CLINICAL], [LEGAL], [SPEC]). *Unavailable evidence* is evidence that does not exist yet. Nothing here is clinical validation, regulatory approval or certification.
 
-Register version `claims-1.0.0`. Every product claim, including ones we must never make. Release eligibility here is the static ceiling; the API also requires the capability's release gates. No claim is eligible today.
+Register version `claims-1.1.0`. Every product claim, including ones we must never make. Release eligibility here is the static ceiling; the API also requires the capability's release gates. No claim is eligible today.
 
 ## Verified facts
 

@@ -15,6 +15,7 @@ from __future__ import annotations
 from datetime import datetime
 
 from sqlalchemy import (
+    ColumnElement,
     JSON,
     BigInteger,
     Boolean,
@@ -220,3 +221,13 @@ class KnowledgeIngestionError(Base):
     message: Mapped[str] = mapped_column(String(500), nullable=False)
     occurred_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
     resolved_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+
+
+#: MediBot's own 78 entries. They are registered here for their clinical review only; since F11 (owner, 2026-12-28) PreventVital
+#: and VITA neither search, list nor cite them.
+MEDIBOT_PREFIX = "medibot-kb/"
+
+
+def own_library() -> ColumnElement[bool]:
+    """Condition: a document of PreventVital's library."""
+    return KnowledgeDocument.doc_key.not_like(MEDIBOT_PREFIX + "%")

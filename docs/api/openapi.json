@@ -4260,6 +4260,9 @@
            "items": {
             "type": "object",
             "properties": {
+             "application": {
+              "type": "string"
+             },
              "capability_id": {
               "type": "null"
              },
@@ -4337,6 +4340,7 @@
              }
             },
             "required": [
+             "application",
              "capability_id",
              "category",
              "created_at",
@@ -4427,6 +4431,9 @@
           "incident": {
            "type": "object",
            "properties": {
+            "application": {
+             "type": "string"
+            },
             "capability_id": {
              "type": "null"
             },
@@ -4504,6 +4511,7 @@
             }
            },
            "required": [
+            "application",
             "capability_id",
             "category",
             "created_at",
@@ -29577,6 +29585,21 @@
         "schema": {
          "type": "object",
          "properties": {
+          "applications": {
+           "type": "object",
+           "properties": {
+            "medibot": {
+             "type": "boolean"
+            },
+            "preventvital": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "medibot",
+            "preventvital"
+           ]
+          },
           "by_server_setting": {
            "type": "boolean"
           },
@@ -29589,6 +29612,9 @@
             "actor_user_id": {
              "type": "string"
             },
+            "application": {
+             "type": "string"
+            },
             "at": {
              "type": "string"
             },
@@ -29599,6 +29625,7 @@
            "required": [
             "action",
             "actor_user_id",
+            "application",
             "at",
             "reason"
            ]
@@ -29608,6 +29635,7 @@
           }
          },
          "required": [
+          "applications",
           "by_server_setting",
           "last",
           "suspended"
@@ -29642,6 +29670,7 @@
         "additionalProperties": false,
         "properties": {
          "action": {},
+         "application": {},
          "reason": {}
         },
         "required": [
@@ -29660,6 +29689,21 @@
         "schema": {
          "type": "object",
          "properties": {
+          "applications": {
+           "type": "object",
+           "properties": {
+            "medibot": {
+             "type": "boolean"
+            },
+            "preventvital": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "medibot",
+            "preventvital"
+           ]
+          },
           "by_server_setting": {
            "type": "boolean"
           },
@@ -29672,6 +29716,9 @@
             "actor_user_id": {
              "type": "string"
             },
+            "application": {
+             "type": "string"
+            },
             "at": {
              "type": "string"
             },
@@ -29682,6 +29729,7 @@
            "required": [
             "action",
             "actor_user_id",
+            "application",
             "at",
             "reason"
            ]
@@ -29691,6 +29739,7 @@
           }
          },
          "required": [
+          "applications",
           "by_server_setting",
           "last",
           "suspended"
@@ -31711,6 +31760,9 @@
           "incident": {
            "type": "object",
            "properties": {
+            "application": {
+             "type": "string"
+            },
             "capability_id": {
              "type": "null"
             },
@@ -31737,6 +31789,7 @@
             }
            },
            "required": [
+            "application",
             "capability_id",
             "category",
             "created_at",
@@ -31789,6 +31842,9 @@
            "items": {
             "type": "object",
             "properties": {
+             "application": {
+              "type": "string"
+             },
              "capability_id": {
               "type": "null"
              },
@@ -31815,6 +31871,7 @@
              }
             },
             "required": [
+             "application",
              "capability_id",
              "category",
              "created_at",
@@ -31860,6 +31917,9 @@
            "items": {
             "type": "object",
             "properties": {
+             "application": {
+              "type": "string"
+             },
              "category": {
               "type": "string"
              },
@@ -31886,6 +31946,7 @@
              }
             },
             "required": [
+             "application",
              "category",
              "enforcement",
              "id",
@@ -31900,6 +31961,9 @@
            "items": {
             "type": "object",
             "properties": {
+             "application": {
+              "type": "string"
+             },
              "capability": {
               "type": "string"
              },
@@ -31941,6 +32005,7 @@
              }
             },
             "required": [
+             "application",
              "capability",
              "category",
              "clinical_approval_status",
@@ -32049,6 +32114,9 @@
           "intended_use": {
            "type": "object",
            "properties": {
+            "application": {
+             "type": "string"
+            },
             "intended_population": {
              "type": "string"
             },
@@ -32111,9 +32179,13 @@
             },
             "version": {
              "type": "string"
+            },
+            "earlier_version": {
+             "type": "string"
             }
            },
            "required": [
+            "application",
             "intended_population",
             "intended_purpose",
             "intended_users",
@@ -32128,6 +32200,193 @@
             "version"
            ]
           },
+          "intended_uses": {
+           "type": "object",
+           "properties": {
+            "medibot": {
+             "type": "object",
+             "properties": {
+              "application": {
+               "type": "string"
+              },
+              "intended_population": {
+               "type": "string"
+              },
+              "intended_purpose": {
+               "type": "string"
+              },
+              "intended_users": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              },
+              "languages": {
+               "type": "object",
+               "properties": {
+                "answers": {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                },
+                "emergency_signposting_only": {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               },
+               "required": [
+                "answers",
+                "emergency_signposting_only"
+               ]
+              },
+              "not_intended_for": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              },
+              "pending_decisions": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              },
+              "personalised_clinical_outputs_policy": {
+               "type": "string"
+              },
+              "product": {
+               "type": "string"
+              },
+              "status": {
+               "type": "string"
+              },
+              "status_note": {
+               "type": "string"
+              },
+              "use_environment": {
+               "type": "string"
+              },
+              "version": {
+               "type": "string"
+              },
+              "earlier_version": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "application",
+              "intended_population",
+              "intended_purpose",
+              "intended_users",
+              "languages",
+              "not_intended_for",
+              "pending_decisions",
+              "personalised_clinical_outputs_policy",
+              "product",
+              "status",
+              "status_note",
+              "use_environment",
+              "version"
+             ]
+            },
+            "preventvital": {
+             "type": "object",
+             "properties": {
+              "application": {
+               "type": "string"
+              },
+              "intended_population": {
+               "type": "string"
+              },
+              "intended_purpose": {
+               "type": "string"
+              },
+              "intended_users": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              },
+              "languages": {
+               "type": "object",
+               "properties": {
+                "answers": {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                },
+                "emergency_signposting_only": {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               },
+               "required": [
+                "answers",
+                "emergency_signposting_only"
+               ]
+              },
+              "not_intended_for": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              },
+              "pending_decisions": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              },
+              "personalised_clinical_outputs_policy": {
+               "type": "string"
+              },
+              "product": {
+               "type": "string"
+              },
+              "status": {
+               "type": "string"
+              },
+              "status_note": {
+               "type": "string"
+              },
+              "use_environment": {
+               "type": "string"
+              },
+              "version": {
+               "type": "string"
+              },
+              "earlier_version": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "application",
+              "intended_population",
+              "intended_purpose",
+              "intended_users",
+              "languages",
+              "not_intended_for",
+              "pending_decisions",
+              "personalised_clinical_outputs_policy",
+              "product",
+              "status",
+              "status_note",
+              "use_environment",
+              "version"
+             ]
+            }
+           },
+           "required": [
+            "medibot",
+            "preventvital"
+           ]
+          },
           "registry_version": {
            "type": "string"
           }
@@ -32138,6 +32397,7 @@
           "gates",
           "hazards",
           "intended_use",
+          "intended_uses",
           "registry_version"
          ]
         }
@@ -56574,6 +56834,9 @@
              "items": {
               "type": "object",
               "properties": {
+               "application": {
+                "type": "string"
+               },
                "capability_id": {
                 "type": "null"
                },
@@ -56600,6 +56863,7 @@
                }
               },
               "required": [
+               "application",
                "capability_id",
                "category",
                "created_at",

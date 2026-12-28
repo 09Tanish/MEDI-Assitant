@@ -27,13 +27,14 @@ from sqlalchemy.orm import Session
 
 from ..core import recovery, release
 from ..core.environment import is_production
-from . import suspension
+from . import registry, suspension
 from .gates import release_problem
 
 log = logging.getLogger(__name__)
 ESSENTIAL, OWN_RECORDS, PUBLIC_INFO, STAFF = "essential", "own_records", "public_info", "staff"
 OPEN_CLASSES = (ESSENTIAL, OWN_RECORDS, PUBLIC_INFO, STAFF)
 LABS, TRACKING, MEMORY = release.LABS, "health_tracking", "vita_conversation_memory"
+MEDIBOT_MEMORY = "medibot_conversation_memory"          # SEP-5: its own gates; an approval for one opens nothing of the other
 READING, SCORE, RISK = "lab_interpretation_rules", "vital_score", "health_risk_rules"
 CARE, CARDIO, CHAT, ANSWERS = "preventive_program_matching", "cardiovascular_model_estimate", "medibot_general_chat", "knowledge_rag_answers"
 
@@ -101,7 +102,7 @@ def capability_problem(s, cfg: dict, capability: str) -> str | None:
     try:
         if recovery.open_lock(s) is not None:       # the report worker asks here too
             return recovery.CODE
-        if suspension.suspended(s, cfg):
+        if suspension.suspended(s, cfg, registry.get().application_of(capability)):
             return "service_suspended"
         return release_problem(s, cfg, capability)
     except Exception as exc:  # noqa: BLE001 - fail closed
@@ -215,7 +216,8 @@ def check_request(app: Flask):
         capability, participant = SELF[name]
         try:
             s = get_session()
-            why = "service_suspended" if suspension.suspended(s, cfg) else _rule_problem(s, cfg, capability, participant)
+            stop = suspension.suspended(s, cfg, registry.get().application_of(capability))
+            why = "service_suspended" if stop else _rule_problem(s, cfg, capability, participant)
             s.rollback()
         except Exception as exc:  # noqa: BLE001 - an emergency answer never depends on the database; content stays withheld
             log.error("the suspension state could not be read (%s)", type(exc).__name__)

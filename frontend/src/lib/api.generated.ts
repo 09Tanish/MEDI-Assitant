@@ -841,6 +841,7 @@ export interface Answers {
   }
   "GET /api/v1/admin/assurance/incidents": {
     incidents: Array<{
+      application: string
       capability_id: null
       category: string
       created_at: string
@@ -867,6 +868,7 @@ export interface Answers {
   }
   "PATCH /api/v1/admin/assurance/incidents/{incident_id}": {
     incident: {
+      application: string
       capability_id: null
       category: string
       created_at: string
@@ -6065,20 +6067,30 @@ export interface Answers {
     window_hours: number
   }
   "GET /api/v1/admin/service/suspension": {
+    applications: {
+      medibot: boolean
+      preventvital: boolean
+    }
     by_server_setting: boolean
     last: {
       action: string
       actor_user_id: string
+      application: string
       at: string
       reason: string
     }
     suspended: boolean
   }
   "POST /api/v1/admin/service/suspension": {
+    applications: {
+      medibot: boolean
+      preventvital: boolean
+    }
     by_server_setting: boolean
     last: {
       action: string
       actor_user_id: string
+      application: string
       at: string
       reason: string
     }
@@ -6484,6 +6496,7 @@ export interface Answers {
       type: string
     }
     incident: {
+      application: string
       capability_id: null
       category: string
       created_at: string
@@ -6497,6 +6510,7 @@ export interface Answers {
   }
   "GET /api/v1/assurance/incidents": {
     incidents: Array<{
+      application: string
       capability_id: null
       category: string
       created_at: string
@@ -6509,6 +6523,7 @@ export interface Answers {
   }
   "GET /api/v1/assurance/registry": {
     capabilities: Array<{
+      application: string
       category: string
       enforcement: string
       id: string
@@ -6517,6 +6532,7 @@ export interface Answers {
       required_gates: Array<string>
     }>
     claims: Array<{
+      application: string
       capability: string
       category: string
       clinical_approval_status: string
@@ -6552,6 +6568,7 @@ export interface Answers {
       status: string
     }>
     intended_use: {
+      application: string
       intended_population: string
       intended_purpose: string
       intended_users: Array<string>
@@ -6567,6 +6584,47 @@ export interface Answers {
       status_note: string
       use_environment: string
       version: string
+      earlier_version?: string
+    }
+    intended_uses: {
+      medibot: {
+        application: string
+        intended_population: string
+        intended_purpose: string
+        intended_users: Array<string>
+        languages: {
+          answers: Array<string>
+          emergency_signposting_only: Array<string>
+        }
+        not_intended_for: Array<string>
+        pending_decisions: Array<string>
+        personalised_clinical_outputs_policy: string
+        product: string
+        status: string
+        status_note: string
+        use_environment: string
+        version: string
+        earlier_version?: string
+      }
+      preventvital: {
+        application: string
+        intended_population: string
+        intended_purpose: string
+        intended_users: Array<string>
+        languages: {
+          answers: Array<string>
+          emergency_signposting_only: Array<string>
+        }
+        not_intended_for: Array<string>
+        pending_decisions: Array<string>
+        personalised_clinical_outputs_policy: string
+        product: string
+        status: string
+        status_note: string
+        use_environment: string
+        version: string
+        earlier_version?: string
+      }
     }
     registry_version: string
   }
@@ -11200,6 +11258,7 @@ export interface Answers {
         observation_id: string
       }>
       incident_reports: Array<{
+        application: string
         capability_id: null
         category: string
         created_at: string

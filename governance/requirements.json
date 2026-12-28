@@ -3251,6 +3251,43 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": "Tested on PostgreSQL 16 on test machines. Not deployed. The joint start has one role."
+  },
+  {
+   "id": "REQ-219",
+   "source_section": "Separation step SEP-5, authorized by the owner on 2026-12-28",
+   "requirement": "Capabilities, claims, intended uses, release gates and the emergency stop name the application they are about. A decision for one application opens or stops nothing of the other. The 83 hazards stay open and unassigned until a safety officer assigns them.",
+   "implementation": [
+    "governance/capabilities.json",
+    "governance/claims.json",
+    "governance/hazards.json",
+    "governance/intended_use.json",
+    "governance/intended_use_medibot.json",
+    "preventvital/assurance/registry.py",
+    "preventvital/assurance/suspension.py",
+    "migrations/versions/0025_stop_per_application.py"
+   ],
+   "verification": [
+    "tests/integration/test_governance_per_application.py",
+    "tests/integration/test_content_release_policy.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Both intended uses are drafts without a responsible person. No gate has been decided."
+  },
+  {
+   "id": "REQ-220",
+   "source_section": "Separation finding F11, decided by the owner on 2026-12-28",
+   "requirement": "PreventVital and VITA neither search, list, open nor cite the 78 entries of MediBot. The entries stay complete and unchanged for MediBot and for their clinical review.",
+   "implementation": [
+    "preventvital/knowledge/models.py",
+    "preventvital/knowledge/service.py",
+    "preventvital/knowledge/api.py",
+    "preventvital/knowledge/content_policy.py"
+   ],
+   "verification": [
+    "tests/integration/test_content_release_policy.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Older measurements were made with the entries; the measuring tools still include them, so that results stay comparable."
   }
  ]
 }

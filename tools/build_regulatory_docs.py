@@ -34,6 +34,9 @@ def _link(path: str) -> str:
     return f"[{Path(path).name}]({target.replace('../../regulatory/phase16/', '')})"
 
 
+OWNER = {"preventvital": "PreventVital", "medibot": "MediBot", "both": "Both"}
+
+
 def _check(plan: dict) -> None:
     for r in plan["requirements"]:
         if r["legal_compliance"] != "not_assessed" or r["authorization"] != "none":
@@ -76,20 +79,22 @@ def _ids(ids: list[str]) -> str:
 
 
 def evidence(plan: dict) -> str:
-    use, claims, hazards = _load("intended_use.json"), _load("claims.json")["claims"], _load("hazards.json")["hazards"]
+    uses = [_load("intended_use.json"), _load("intended_use_medibot.json")]
+    claims, hazards = _load("claims.json")["claims"], _load("hazards.json")["hazards"]
     caps, study = _load("capabilities.json")["capabilities"], _load("phase14_validation_plan.json")
     weak, view = _load("weaknesses.json")["weaknesses"], {c["id"]: c for c in plan["capabilities"]}
     if any(x["release_eligibility"] not in ("not_eligible", "prohibited") for x in claims) or any(h["residual_risk"] != "not_evaluated" for h in hazards):
         raise SystemExit("a claim or a hazard was decided: this page says that none is, change it by hand")
     lock = {"runtime_release_gate": "Locked in production", "always_on_safety_net": "Always on", "prohibited": "Forbidden",
             "not_implemented": "Does not exist"}
-    out = ["# From intended use to evidence (RG-04)\n\n", HEAD, f"**Intended use** (`{use['version']}`, **not approved**): {use['intended_purpose']}\n\n",
+    out = ["# From intended use to evidence (RG-04)\n\n", HEAD, "Two applications, two intended uses, two questions to the lawyer (SEP-5). An approval of one is none of the other.\n\n",
+           *(f"**Intended use of {use['product']}** (`{use['version']}`, **not approved**): {use['intended_purpose']}\n\n" for use in uses),
            f"Kept: **{len(hazards)} hazards**, the remaining risk of none is judged; **{len(study['hazard_candidates'])} candidates**; **{len(weak)} weaknesses**. "
            "No claim may be used: 0 approved. No study has begun.\n\n",
-           "| Function | Claims | Hazards (HAZ-) | Studies needed | Release gates passed | Today |\n|---|---|---|---|---|---|\n"]
+           "| Function | Application | Claims | Hazards (HAZ-) | Studies needed | Release gates passed | Today |\n|---|---|---|---|---|---|---|\n"]
     for c in caps:
-        out.append(f"| {c['name']} (`{c['id']}`) | {', '.join(x['id'] for x in claims if x['capability'] == c['id']) or 'none recorded'} | "
-                   f"{_ids([h['id'] for h in hazards if h['capability'] == c['id']])} | {', '.join(view[c['id']]['studies']) or '–'} | "
+        out.append(f"| {c['name']} (`{c['id']}`) | {OWNER[c['application']]} | {', '.join(x['id'] for x in claims if x['capability'] == c['id']) or 'none recorded'} | "
+                   f"{_ids([h['id'] for h in hazards if c['id'] in (h['capability'], *h.get('further_capabilities', []))])} | {', '.join(view[c['id']]['studies']) or '–'} | "
                    f"{'0 of ' + str(len(c['required_gates'])) if c['required_gates'] else '–'} | {lock[c['enforcement']]} |\n")
     out.append("\n## What each claim still needs\n\n| Claim | Text | Function | Validation needed | Evidence today |\n|---|---|---|---|---|\n")
     out += [f"| {x['id']} | {x['exact_claim']} | `{x['capability']}` | {x['required_validation']} | {x['evidence_status'].replace('_', ' ')} |\n" for x in claims]

@@ -27,6 +27,7 @@ def corpus(tmp_path_factory):
     flask_app = create_app(db_path=str(tmp / "pv.db"), env="testing",
                            overrides=kconfig(tmp, KNOWLEDGE_ALLOW_UNREVIEWED=True))
     svc = get_service(flask_app)
+    svc.measure_medibot_entries = True      # the shared search, measured with the entries it was measured with before
     with flask_app.extensions["preventvital"].db.session_factory() as s:
         svc.import_medibot(s, KB_PATH)
         s.commit()

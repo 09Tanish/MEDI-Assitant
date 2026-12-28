@@ -10,6 +10,8 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 
 **Severity, probability and risk-acceptability criteria are NOT estimated: they must be defined and scored by the clinical risk committee [CLINICAL]. No acceptable-risk threshold has been invented.**
 
+SEP-5: 'application' says for which of the two applications the safety officer has assessed the hazard. Nobody has, so every one is 'not_assigned' and counts for BOTH. The capability shows where it was found, not where it ends. No hazard was closed, divided or lowered.
+
 ## Verified facts
 
 * Every control and verification reference below resolves to a file or test in this repository (`tools/check_traceability.py`, run in CI).
@@ -484,7 +486,7 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Hazardous situation: Sensitive text held or disclosed contrary to the user's choice
 * Harm: Privacy harm
 * Causes: Storage without consent; no purge for inactive users; plaintext storage; text in audit logs or the knowledge index
-* Capability: `vita_conversation_memory`
+* Capability: `vita_conversation_memory`, `medibot_conversation_memory`
 * Existing controls:
   * Storage only with conversation_memory and health_data_storage consent; encrypted; withdrawal and erasure delete (`preventvital/vita/conversations.py`)
   * Retention purge for all users (`preventvital/cli.py`)

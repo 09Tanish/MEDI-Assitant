@@ -56,7 +56,7 @@ def test_the_report_quotes_the_registers():
     f, text = TOOL.figures(), REPORT.read_text(encoding="utf-8")
     for quoted in (f"{f['weaknesses']} of 28", f"{f['hazards']}, 0; {f['hazard_candidates']} candidates",
                    f"{f['audit_target_met']}, {f['audit_open']} of {f['audit_problems']}", f"{f['regulatory_blockers']} of 15",
-                   f"{f['pilot_prerequisites_met']} of 12", f"{f['locked_functions']} of 12",
+                   f"{f['pilot_prerequisites_met']} of 12", f"{f['locked_functions']} of 13",
                    f"{f['library_documents']:,} of the library **and** {f['chat_entries']} entries"):
         assert quoted in text, quoted
     for state, name in (("built", "Built."), ("built_with_gaps", "Built, with gaps."), ("prepared", "Papers only.")):

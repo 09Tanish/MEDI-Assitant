@@ -201,13 +201,16 @@ class ReviewItemEvent(Base):
 
 
 class ServiceControl(Base):
-    """Append-only history of the emergency stop. The newest row says whether the service is suspended."""
+    """Append-only history of the emergency stop. The newest row that names an application, or both, says whether it is
+    suspended."""
 
     __tablename__ = "service_controls"
-    __table_args__ = (CheckConstraint("action IN ('suspended','resumed')", name="action"),)
+    __table_args__ = (CheckConstraint("action IN ('suspended','resumed')", name="action"),
+                      CheckConstraint("application IN ('both','preventvital','medibot')", name="application"))
 
     seq: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     action: Mapped[str] = mapped_column(String(16), nullable=False)
+    application: Mapped[str] = mapped_column(String(16), nullable=False, default="both", server_default="both")
     reason: Mapped[str] = mapped_column(String(500), nullable=False)
     actor_user_id: Mapped[str] = mapped_column(String(32), nullable=False)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)

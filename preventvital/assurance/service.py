@@ -59,7 +59,8 @@ def _choice(value, field: str, allowed: tuple[str, ...]) -> str:
 # ------------------------------------------------------------------ incidents
 def incident_json(r: IncidentReport, *, staff: bool = False) -> dict:
     out = {"id": r.id, "category": r.category, "reported_severity": r.reported_severity, "status": r.status,
-           "capability_id": r.capability_id, "description": r.description, "created_at": r.created_at.isoformat(),
+           "capability_id": r.capability_id, "application": reg.get().application_of(r.capability_id) or "not_stated",
+           "description": r.description, "created_at": r.created_at.isoformat(),
            "updated_at": r.updated_at.isoformat()}
     if staff:
         out["triage"] = r.triage

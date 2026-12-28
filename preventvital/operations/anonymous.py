@@ -55,7 +55,7 @@ def init_anonymous_protection(app: Flask, cfg: dict) -> None:
         from ..assurance import access
         try:
             with app.extensions["preventvital"].db.session_factory() as s:
-                return access.capability_problem(s, cfg, access.MEMORY) is None
+                return access.capability_problem(s, cfg, access.MEDIBOT_MEMORY) is None
         except Exception as exc:  # noqa: BLE001 - never stop an answer because it cannot be saved
             log.error("the release state of saved chats could not be read (%s): not saved", type(exc).__name__)
             return None

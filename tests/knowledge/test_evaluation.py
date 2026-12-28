@@ -53,6 +53,7 @@ def test_real_semantic_model_finds_paraphrases(make_app, tmp_path):
 
     app = make_app(KNOWLEDGE_DIR=str(tmp_path / "k"), KNOWLEDGE_EMBEDDING_BACKEND="sentence-transformers")
     svc = get_service(app)
+    svc.measure_medibot_entries = True      # the shared search, measured with the entries it was measured with before
     with app.extensions["preventvital"].db.session_factory() as s:
         svc.import_medibot(s, evaluate_rag.KB_PATH)
         s.commit()

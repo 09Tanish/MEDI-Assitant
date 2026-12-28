@@ -51,13 +51,13 @@
   "preventvital/privacy/ledger.py": "b0661f1c583c924ab627ce782c6e35f909bcdca18d56bb57e04d0f6a017b90c2",
   "preventvital/assurance/gates.py": "bfd300d10b86cac884ff4b7da76f07c5be08c9199edb1362ca173bd125cbb3e9",
   "preventvital/assurance/dual_review.py": "e9ad8ebdeafb10616cd6242132a5a8a05a81f2004b9a4067c6640ec29ebb69c4",
-  "preventvital/assurance/access.py": "e38d7b969a22bae6bb5f3c5dedb5a0a15f4e95af9af1300d2d2c2d0973e2dad3",
-  "preventvital/assurance/suspension.py": "7554703f79ff7d376943922b4055893151b1a2ec062e2cf1d71b42d154daec82",
-  "preventvital/knowledge/content_policy.py": "cafc96233c60615695df44d60c9d90da2efefe760c1a889fb3813a729caa5a8c",
+  "preventvital/assurance/access.py": "e78a667ffa6c98806162176f979fdcaa4828b46e362165f30c0d0183943259ef",
+  "preventvital/assurance/suspension.py": "eaac60abffa5d6a716334150271cb6a03976f33a2a23a0f6e7d66fbb897711a6",
+  "preventvital/knowledge/content_policy.py": "7699f4d25c9d168c26ffe27e7f061a3647b2586966b4e1584ee9d20c168d8910",
   "preventvital/core/release.py": "a2f3850ed5a6cafaad958d0a025431bdf0f0aa30605eb24ca21a05fe09b1d7cd",
   "preventvital/pilot/service.py": "4d77be222f3beaed08ecc94f97c858b69f68f95abd9f45e01725e4102e794909",
   "governance/pilot_eligibility.json": "62aeadc7961bb02417542bab1f96e2aed86b388a45481656d84abb2599897fd7",
-  "preventvital/assurance/registry.py": "dbec2a36d440fa7f65e4797a5eb2ef4388a92a8cc484af52d13ce195d160b5ed",
+  "preventvital/assurance/registry.py": "a0de0a4b646ae17c748bee8f1a45a0a39318f167fe4c4b9480d776af92a0524a",
   "preventvital/health/catalogue.py": "a6780df816ed37a3e912d9cda262b3c8ba4bcff15754f15d80d11d04bf27429b",
   "preventvital/health/calculations.py": "32239e186487e5c4f9dac59ac7957471af0ce3b6ce97be3fa0378ae2f76e44b0",
   "preventvital/health/integration.py": "d63cd1ae402fb8a7b87a07e1fe95b92242c800d0a75a0e03989514e09670a3db",
@@ -78,13 +78,14 @@
   "preventvital/vita/orchestrator.py": "7f69ccdc2a1cff66004ec81494c761c124782973c9f07592e0d6f651b8100b04",
   "preventvital/vita/providers.py": "199c3428ba955d3c02d444082b295e74241f99d30f24b87b31452277b68e0084",
   "evaluation/vita_tools/manifest.json": "0ee4ba566946242471551ce1fa2b4e53a0d16cb5445140d566aaf757605ba443",
-  "governance/intended_use.json": "03cbec0f41893999a8a93f91f282d98987a29b166889a859ce2233c6ca30d822",
+  "governance/intended_use.json": "bd03877ffcfd52c85d8fee483f7065448741106a1dc3f14bf0c30ad8cc494bf3",
+  "governance/intended_use_medibot.json": "63751d68ad4e52f4e529bbbac97dc51a4a99169bf1df7316d70091fbd0ab03b3",
   "governance/gates.json": "9a5acf2dafca16ef8996d593dd19e407f8345e183ad0e7d37486f5d912f974d6",
-  "governance/capabilities.json": "6417ada6bd5f904c742a2285c6bbaaed718fea4f5f0cff68cd0d773502bcf5d8",
-  "governance/claims.json": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
-  "governance/hazards.json": "de97ab6e9ba7cfd436b86531266594f76b4409b33ed778cdee64bfef0cd83dfa",
+  "governance/capabilities.json": "a984c64b423b2f000e82643da51cc01f63a5890dcd229c5d7b68d9be147a5b2b",
+  "governance/claims.json": "d02524466873c18b12b894bee8b83b96ba7a7f6b5fb2ae569bfd56bf9cebdd94",
+  "governance/hazards.json": "ea72a0b2148c1b244f96369dea42568c9b0139ccf180bb58137ade50bb2f7615",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "116589ebc49a67c8e5e8bd237b1584b2dda3745beb4e29b679eaf307516a4d6e",
+  "governance/requirements.json": "28363c006f12ca181b6527fe2effba03b5cff174498c50612695ea4c52d07e31",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "1b7827c0194e4bc07a8929ca3bb66b86b057f359ace980615e5fb3e380a1c325",
@@ -2694,6 +2695,63 @@
     "governance/requirements.json": {
      "previous": "69a37b7af5811b974b78e300e65d74ec895b4d44493ccb9654fb31fd4f79dd74",
      "new": "116589ebc49a67c8e5e8bd237b1584b2dda3745beb4e29b679eaf307516a4d6e"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-058",
+   "date": "2026-12-28",
+   "summary": "SEP-5 and F11: governance and emergency stop per application; VITA no longer uses the entries of MediBot",
+   "rationale": "Owner's separation requirement and authorization of 2026-12-28: a decision for one application must not open the other, and VITA must not retrieve MediBot content.",
+   "regression_evidence": [
+    "tests/integration/test_governance_per_application.py,tests/integration/test_content_release_policy.py,tests/assurance,tests/knowledge,tests/vita"
+   ],
+   "hazards": [
+    "HAZ-013",
+    "HAZ-040"
+   ],
+   "artifacts": {
+    "preventvital/assurance/access.py": {
+     "previous": "e38d7b969a22bae6bb5f3c5dedb5a0a15f4e95af9af1300d2d2c2d0973e2dad3",
+     "new": "e78a667ffa6c98806162176f979fdcaa4828b46e362165f30c0d0183943259ef"
+    },
+    "preventvital/assurance/suspension.py": {
+     "previous": "7554703f79ff7d376943922b4055893151b1a2ec062e2cf1d71b42d154daec82",
+     "new": "eaac60abffa5d6a716334150271cb6a03976f33a2a23a0f6e7d66fbb897711a6"
+    },
+    "preventvital/knowledge/content_policy.py": {
+     "previous": "cafc96233c60615695df44d60c9d90da2efefe760c1a889fb3813a729caa5a8c",
+     "new": "7699f4d25c9d168c26ffe27e7f061a3647b2586966b4e1584ee9d20c168d8910"
+    },
+    "preventvital/assurance/registry.py": {
+     "previous": "dbec2a36d440fa7f65e4797a5eb2ef4388a92a8cc484af52d13ce195d160b5ed",
+     "new": "a0de0a4b646ae17c748bee8f1a45a0a39318f167fe4c4b9480d776af92a0524a"
+    },
+    "governance/intended_use.json": {
+     "previous": "03cbec0f41893999a8a93f91f282d98987a29b166889a859ce2233c6ca30d822",
+     "new": "bd03877ffcfd52c85d8fee483f7065448741106a1dc3f14bf0c30ad8cc494bf3"
+    },
+    "governance/intended_use_medibot.json": {
+     "previous": null,
+     "new": "63751d68ad4e52f4e529bbbac97dc51a4a99169bf1df7316d70091fbd0ab03b3"
+    },
+    "governance/capabilities.json": {
+     "previous": "6417ada6bd5f904c742a2285c6bbaaed718fea4f5f0cff68cd0d773502bcf5d8",
+     "new": "a984c64b423b2f000e82643da51cc01f63a5890dcd229c5d7b68d9be147a5b2b"
+    },
+    "governance/claims.json": {
+     "previous": "af23d905e21328197a84504c69593aa9882e5916f9b10abfb30b5e793409c6db",
+     "new": "d02524466873c18b12b894bee8b83b96ba7a7f6b5fb2ae569bfd56bf9cebdd94"
+    },
+    "governance/hazards.json": {
+     "previous": "de97ab6e9ba7cfd436b86531266594f76b4409b33ed778cdee64bfef0cd83dfa",
+     "new": "ea72a0b2148c1b244f96369dea42568c9b0139ccf180bb58137ade50bb2f7615"
+    },
+    "governance/requirements.json": {
+     "previous": "116589ebc49a67c8e5e8bd237b1584b2dda3745beb4e29b679eaf307516a4d6e",
+     "new": "28363c006f12ca181b6527fe2effba03b5cff174498c50612695ea4c52d07e31"
     }
    },
    "approval_status": "pending_review",

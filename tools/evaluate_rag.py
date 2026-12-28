@@ -111,6 +111,7 @@ def evaluate(backend: str = "hashing", model: str | None = None, k: int = 4, eva
     with tempfile.TemporaryDirectory() as td:
         app = build_app(Path(td), backend, model)
         svc = get_service(app)
+        svc.measure_medibot_entries = True      # the shared search, measured with the entries it was measured with before
         bot = app.extensions["medibot"]
         sf = app.extensions["preventvital"].db.session_factory
         t0 = time.perf_counter()

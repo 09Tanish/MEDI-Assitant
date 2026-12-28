@@ -140,14 +140,14 @@ def service_suspension():
 @roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
 def change_service_suspension():
     user = require_user()
-    data = json_body({"action", "reason"}, {"action", "reason"})
+    data = json_body({"action", "reason", "application"}, {"action", "reason"})
     reason = _reason(data)
     try:
         with transaction() as s:
-            suspension.change(s, user, data["action"], reason)
+            suspension.change(s, user, data["action"], reason, data.get("application", "both"))
             out = suspension.status(s, _cfg())
     except ApiError as exc:
         audit.record("service.suspension", "denied", actor_user_id=user.id, details={"error_code": exc.code})
         raise
-    audit.record("service.suspension", actor_user_id=user.id, details={"status": out["last"]["action"]})
+    audit.record("service.suspension", actor_user_id=user.id, details={"status": out["last"]["action"], "application": out["last"]["application"]})
     return jsonify(out)

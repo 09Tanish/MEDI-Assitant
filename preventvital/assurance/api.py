@@ -67,7 +67,7 @@ def _effective_claims(s) -> list[dict]:
     for c in r.claims:
         st = capability_status(s, c["capability"], r, _cfg())
         eligible = c["release_eligibility"] == "eligible" and st["all_passed"]
-        out.append({**{k: c[k] for k in ("id", "exact_claim", "category", "capability", "population", "evidence",
+        out.append({**{k: c[k] for k in ("id", "exact_claim", "category", "capability", "application", "population", "evidence",
                                          "required_validation", "evidence_status", "clinical_approval_status",
                                          "regulatory_status", "release_eligibility")},
                     "effective_release_eligibility": ("prohibited" if c["release_eligibility"] == "prohibited"
@@ -79,7 +79,7 @@ def _effective_claims(s) -> list[dict]:
 def assurance_registry():
     r = reg.get()
     s = get_session()
-    out = {"registry_version": r.version, "intended_use": r.intended_use,
+    out = {"registry_version": r.version, "intended_use": r.intended_use, "intended_uses": r.intended_uses,
            "capabilities": list(r.capabilities.values()), "gates": list(r.gates.values()),
            "claims": _effective_claims(s),
            "hazards": [{k: h[k] for k in ("id", "hazard", "capability", "status", "severity", "probability",

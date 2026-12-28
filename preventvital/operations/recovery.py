@@ -197,7 +197,7 @@ def conditions(s: Session, app) -> dict[str, list[str]]:
     out["consents"] += _again_problems(s, consents=True)
     out["integrity"] += _integrity_problems(s, app)
     out["sessions"] += _session_problems(s)
-    if not suspension.suspended(s, cfg):
+    if not all(suspension.stopped(s, cfg).values()):
         out["release"].append("the clinical functions are not stopped")
     s.rollback()
     return out
@@ -243,7 +243,7 @@ def reconcile(given: dict | None = None) -> dict:
         raise RecoveryError("maintenance did not finish: " + (done.get("skipped") or ", ".join(done["failed"])))
     with independent_session() as s:
         _end_sign_ins(s)
-        if not suspension.suspended(s, {}):
+        if not all(suspension.stopped(s, {}).values()):
             s.add(ServiceControl(action="suspended", actor_user_id=ACTOR,
                                  reason="Stopped by the recovery of a backup. Start it again after looking at the release records."))
     _change(reconciled_at=utcnow().isoformat(timespec="seconds"))

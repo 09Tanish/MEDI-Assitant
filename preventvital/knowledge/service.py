@@ -39,10 +39,11 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ..core.db import utcnow
+from ..core.environment import is_production
 from ..core.errors import ApiError
 from .documents import LoadedDocument, chunk_id, chunk_sections
 from .embeddings import Embedder, EmbeddingUnavailable, build_embedder
-from .models import KnowledgeChunk, KnowledgeDocument
+from .models import KnowledgeChunk, KnowledgeDocument, own_library
 from .eligibility import load_state as load_eligibility
 from .retrieval import ChunkRecord, HybridRetriever, LexicalIndex, RetrievalResult, index_text
 from .vectorstore import COLLECTIONS, DatabaseVectorStore, VectorStoreUnavailable
@@ -85,6 +86,9 @@ def _provenance(d: KnowledgeDocument) -> dict:
 
 
 class KnowledgeService:
+    #: Only a measurement of the shared search may set this on its own instance (tools/evaluate_*.py). No setting does.
+    measure_medibot_entries = False
+
     def __init__(self, cfg: dict, session_factory) -> None:
         self.cfg = cfg
         self._sessions = session_factory
@@ -387,12 +391,15 @@ class KnowledgeService:
 
     def _records(self, s: Session, review_status: str) -> list[ChunkRecord]:
         released = self._released(s) if review_status == "approved" else None
-        rows = s.execute(
+        q = (
             select(KnowledgeChunk, KnowledgeDocument)
             .join(KnowledgeDocument, KnowledgeChunk.document_id == KnowledgeDocument.id)
             .where(KnowledgeDocument.status == "active", KnowledgeDocument.review_status == review_status)
             .order_by(KnowledgeDocument.doc_key, KnowledgeChunk.seq)
-        ).all()
+        )
+        if is_production(self.cfg) or not self.measure_medibot_entries:
+            q = q.where(own_library())      # F11: the other application's entries are neither found nor cited
+        rows = s.execute(q).all()
         out = []
         state = load_eligibility()
         for c, d in rows:
