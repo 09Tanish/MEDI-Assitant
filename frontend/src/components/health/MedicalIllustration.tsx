@@ -43,7 +43,7 @@ export function MedicalIllustration({ id, size = "md", className, caption }: { i
   return (
     <figure className={cn("flex flex-col gap-1.5 rounded-xl bg-brand-pale-blue p-3", className)}>
       <img src={a.path} alt={a.alt} className={cn("mx-auto w-auto object-contain", box)} loading="lazy" decoding="async" />
-      <figcaption className="text-xs text-muted-foreground">
+      <figcaption className="text-sm text-muted-foreground">
         {caption && <span className="block text-foreground">{caption}</span>}
         {!reviewed && <span className="mr-1 inline-flex rounded-full border border-status-missing/30 bg-status-missing-soft
           px-1.5 font-semibold text-status-missing">Illustration only: not clinically reviewed</span>}

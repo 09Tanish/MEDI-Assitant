@@ -33,7 +33,7 @@ export function SystemDetail({ d }: { d: Detail }) {
           nothing is shown.</p> : d.function.map((f) => (
           <figure key={f.quote} className="border-l-4 border-primary/40 pl-3">
             <blockquote className="text-sm leading-relaxed">{f.quote}</blockquote>
-            <figcaption className="mt-1 text-xs text-muted-foreground">
+            <figcaption className="mt-1 text-sm text-muted-foreground">
               {f.source.url ? <a className="underline" href={f.source.url} target="_blank" rel="noopener noreferrer">{f.source.title}</a> : f.source.title}
               , {f.source.organization}{f.source.publication_date ? `, ${f.source.publication_date}` : ""}.
               {f.source.review_status !== "approved" && " Not yet reviewed by a clinician for PreventVital."}</figcaption>
@@ -46,9 +46,9 @@ export function SystemDetail({ d }: { d: Detail }) {
           you can read about</h3>
           <ul className="mt-2 flex flex-col text-sm">{d.conditions.map((c) => <li key={c.condition_id}>
             <a className="inline-flex min-h-11 items-center font-medium text-primary underline" href={vitaHref(`What is ${c.name}?`)}>{c.name}</a>
-            <span className="block pb-2 text-xs text-muted-foreground">{c.sources ? `${c.sources} source${c.sources > 1 ? "s" : ""}` : "No source shown yet"}
+            <span className="block pb-2 text-sm text-muted-foreground">{c.sources ? `${c.sources} source${c.sources > 1 ? "s" : ""}` : "No source shown yet"}
               {c.prevention_sections ? ", includes prevention" : ""}</span></li>)}</ul>
-          <p className="mt-2 text-xs text-muted-foreground">Listed for learning. It does not mean you have any of them.</p></Panel>
+          <p className="mt-2 text-sm text-muted-foreground">Listed for learning. It does not mean you have any of them.</p></Panel>
         <Panel><h3 className="flex items-center gap-2 font-semibold"><FlaskConical className="size-4 text-primary" aria-hidden="true" />Tests and
           measurements</h3>
           {d.lab_tests.length + d.measurements.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">None in PreventVital&apos;s list.</p>
@@ -57,7 +57,7 @@ export function SystemDetail({ d }: { d: Detail }) {
                 href={vitaHref(`What does the ${t.name} test measure?`)}>{t.name}: what it measures</a></li>)}
               {d.measurements.map((m) => <li key={m.kind} className="flex min-h-11 items-center gap-2"><HeartPulse className="size-4 text-muted-foreground"
                 aria-hidden="true" />{m.label} (a reading, not a blood test)</li>)}</ul>}
-          <p className="mt-2 text-xs text-muted-foreground">One result alone does not show whether an organ is healthy.</p></Panel>
+          <p className="mt-2 text-sm text-muted-foreground">One result alone does not show whether an organ is healthy.</p></Panel>
       </div>
       <Panel><h3 className="font-semibold">Ask VITA</h3>
         <ul className="mt-1 flex flex-wrap gap-2">{d.vita_questions.map((q) => <li key={q}><a href={vitaHref(q)} className="inline-flex min-h-11
@@ -102,7 +102,7 @@ export function BodyPage({ user }: { user: User | null }) {
                 : <SystemDetail d={d.data!} />}
             </div>
           </div>)}
-        {list.data && <p className="text-xs text-muted-foreground">{list.data.review_note}</p>}
+        {list.data && <p className="text-sm text-muted-foreground">{list.data.review_note}</p>}
       </Page>
     </AppShell>
   )

@@ -57,7 +57,7 @@ export function AboutYou() {
             <option value="">Not recorded</option>{SEX.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>
         <Button type="submit" variant="outline" className="min-h-11" disabled={save.isPending}>Save</Button>
       </form>
-      <p id="ay-note" className="text-xs text-muted-foreground">{current && h.age_recorded_on ? `Age given on ${fmtDate(h.age_recorded_on)}. ` : ""}Some
+      <p id="ay-note" className="text-sm text-muted-foreground">{current && h.age_recorded_on ? `Age given on ${fmtDate(h.age_recorded_on)}. ` : ""}Some
         published methods and laboratory ranges depend on age and sex. We ask for your age again every 12 months.
         Your date of birth is not stored.</p>
       {save.isSuccess && <p role="status" className="text-sm text-primary">Saved.</p>}

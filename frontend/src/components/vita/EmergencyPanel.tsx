@@ -31,7 +31,7 @@ export function EmergencyPanel({ info, response }: { info: EmergencyInfo; respon
               <Phone className="size-4" aria-hidden="true" /> {info.mental_health.name} {info.mental_health.number}
             </a>
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">
+          <p className="mt-2 text-sm text-muted-foreground">
             {info.call}: {info.call_label}. {info.mental_health.name} {info.mental_health.number}
             {" "}({info.mental_health.alt_number}): {info.mental_health.label}. {info.outside_india}
           </p>

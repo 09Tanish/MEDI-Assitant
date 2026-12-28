@@ -31,8 +31,8 @@ export function CitationCard({ c, idPrefix, open, onOpenChange }: {
             text-xs font-bold text-secondary-foreground"><span className="sr-only">Source </span>{c.n}</span>
           <span className="min-w-0 flex-1">
             <span className="line-clamp-2 font-semibold break-words">{c.title}</span>
-            <span className="block truncate text-xs text-muted-foreground">{c.organization}</span>
-            <span className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground"><Review className="size-3.5 shrink-0"
+            <span className="block truncate text-sm text-muted-foreground">{c.organization}</span>
+            <span className="mt-0.5 flex items-center gap-1 text-sm text-muted-foreground"><Review className="size-3.5 shrink-0"
               aria-hidden="true" />{REVIEW[c.review_status] ?? c.review_status}</span>
           </span>
           <ChevronDown className="size-4 shrink-0 transition-transform" aria-hidden="true" />
@@ -45,9 +45,9 @@ export function CitationCard({ c, idPrefix, open, onOpenChange }: {
             {c.population?.length ? <Badge variant="outline">Population: {c.population}</Badge> : null}
             {c.content_kind && <Badge variant="outline">{c.content_kind.replace(/_/g, " ")}</Badge>}
           </div>
-          {app && <p className="mt-2 text-xs text-muted-foreground"><span className="font-medium">Applicability / limits:
+          {app && <p className="mt-2 text-sm text-muted-foreground"><span className="font-medium">Applicability / limits:
             </span> {app}</p>}
-          <h4 className="mt-2 text-xs font-semibold">Source passage{passages.length > 1 ? "s" : ""}</h4>
+          <h4 className="mt-2 text-sm font-semibold">Source passage{passages.length > 1 ? "s" : ""}</h4>
           {passages.map((x, i) => (
             <blockquote key={i} className="mt-2 max-h-64 overflow-y-auto border-l-2 border-primary/40 pl-3 text-xs leading-relaxed
               whitespace-pre-line" tabIndex={0}>

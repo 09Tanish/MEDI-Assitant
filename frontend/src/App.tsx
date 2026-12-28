@@ -40,6 +40,8 @@ const PUBLIC: Record<string, React.LazyExoticComponent<PublicC>> = {
   knowledge: page("KnowledgePage", () => import("@/pages/KnowledgePage")),
   body: page("BodyPage", () => import("@/pages/BodyPage")),
   validation: page("ValidationPage", () => import("@/pages/ValidationPage")),
+  // Developers only; the server has no such address in production.
+  catalogue: page("CataloguePage", () => import("@/pages/CataloguePage")),
   "forgot-password": page("ForgotPasswordPage", () => import("@/pages/AccountPages")),
   "reset-password": page("ResetPasswordPage", () => import("@/pages/AccountPages")),
   "create-account": page("CreateAccountPage", () => import("@/pages/AccountPages")),

@@ -2,8 +2,10 @@
 // Colour is never the only cue: every status renders an icon AND words. No severity is inferred from how far a
 // value is outside a range; "outside" has a single style. Critical styling is reserved for the laboratory's own
 // critical flag or approved urgent guidance.
-import { AlertOctagon, ArrowDown, ArrowUp, CircleCheck, CircleHelp, Info, type LucideIcon, Shuffle } from "lucide-react"
+import { AlertOctagon, ArrowDown, ArrowUp, CircleDot, CircleHelp, Info, type LucideIcon, Shuffle } from "lucide-react"
 import type { Bucket } from "@/lib/health"
+import { medical } from "@/i18n/en"
+import { useI18n } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 export type Tone = "within" | "outside" | "critical" | "info" | "missing"
@@ -21,12 +23,11 @@ export const TONE_FILL: Record<Tone, string> = {
 }
 
 export const BUCKET: Record<Bucket, { tone: Tone; label: string; short: string; icon: LucideIcon }> = {
-  within: { tone: "within", label: "Within the printed range", short: "Within range", icon: CircleCheck },
-  above: { tone: "outside", label: "Above the printed range", short: "Above range", icon: ArrowUp },
-  below: { tone: "outside", label: "Below the printed range", short: "Below range", icon: ArrowDown },
-  outside_expected: { tone: "outside", label: "Differs from the printed expected result", short: "Differs",
-    icon: Shuffle },
-  unavailable: { tone: "missing", label: "Comparison unavailable", short: "Not compared", icon: CircleHelp },
+  within: { tone: "within", label: medical["health.bucket.within"], short: medical["health.bucket.within.short"], icon: CircleDot },
+  above: { tone: "outside", label: medical["health.bucket.above"], short: medical["health.bucket.above.short"], icon: ArrowUp },
+  below: { tone: "outside", label: medical["health.bucket.below"], short: medical["health.bucket.below.short"], icon: ArrowDown },
+  outside_expected: { tone: "outside", label: medical["health.bucket.outside_expected"], short: medical["health.bucket.outside_expected.short"], icon: Shuffle },
+  unavailable: { tone: "missing", label: medical["health.bucket.unavailable"], short: medical["health.bucket.unavailable.short"], icon: CircleHelp },
 }
 
 // The interpretation engine's result_state values (cards) mapped onto the same vocabulary.
@@ -39,11 +40,12 @@ export function stateToBucket(state: string): Bucket {
 export function StatusBadge({ bucket, critical, short, className }: {
   bucket: Bucket; critical?: boolean; short?: boolean; className?: string
 }) {
+  const { t } = useI18n()
   if (critical) {
     return (
       <span className={cn("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold",
         TONE_CLASS.critical, className)}>
-        <AlertOctagon className="size-3.5" aria-hidden="true" />Lab marked critical
+        <AlertOctagon className="size-3.5" aria-hidden="true" />{t("health.bucket.critical")}
       </span>
     )
   }
@@ -52,7 +54,7 @@ export function StatusBadge({ bucket, critical, short, className }: {
   return (
     <span className={cn("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold",
       TONE_CLASS[b.tone], className)}>
-      <Icon className="size-3.5" aria-hidden="true" />{short ? b.short : b.label}
+      <Icon className="size-3.5" aria-hidden="true" />{t(short ? `health.bucket.${bucket}.short` : `health.bucket.${bucket}`)}
     </span>
   )
 }
@@ -60,7 +62,7 @@ export function StatusBadge({ bucket, critical, short, className }: {
 export function ToneNote({ tone, title, children, className, role }: {
   tone: Tone; title?: string; children: React.ReactNode; className?: string; role?: string
 }) {
-  const Icon = tone === "critical" ? AlertOctagon : tone === "within" ? CircleCheck : tone === "missing" ? CircleHelp
+  const Icon = tone === "critical" ? AlertOctagon : tone === "within" ? CircleDot : tone === "missing" ? CircleHelp
     : Info
   return (
     <div role={role} className={cn("flex gap-3 rounded-xl border p-3 text-sm", TONE_CLASS[tone], className)}>

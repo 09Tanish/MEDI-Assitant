@@ -51,16 +51,16 @@ function SourcePassage({ chunkId }: { chunkId: string }) {
   const url = safeUrl(s.source_url)
   return (
     <div className="mt-2 flex flex-col gap-2 text-sm">
-      <p className="text-xs text-muted-foreground">{[s.organization, s.publication_date && `published ${s.publication_date}`,
+      <p className="text-sm text-muted-foreground">{[s.organization, s.publication_date && `published ${s.publication_date}`,
         s.guideline_version && `version ${s.guideline_version}`, `document v${s.version}`, c.section && `section: ${c.section}`,
         c.page && `page ${c.page}`, `review status: ${s.review_status}`].filter(Boolean).join(" · ")}</p>
       <blockquote className="border-l-2 border-primary/40 pl-3 leading-relaxed whitespace-pre-line">{c.text}</blockquote>
       {url && <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-medium
         text-primary hover:underline">Open the original source<ExternalLink className="size-3.5" aria-label="(opens in a new tab)" /></a>}
-      {!!s.cited_sources?.length && <><p className="text-xs">This summary cites:</p><ul className="list-disc pl-5 text-xs">
+      {!!s.cited_sources?.length && <><p className="text-sm">This summary cites:</p><ul className="list-disc pl-5 text-sm">
         {s.cited_sources.map((x, i) => <li key={i}>{safeUrl(x.url) ? <a className="underline" href={safeUrl(x.url)!} target="_blank"
           rel="noopener noreferrer">{x.title}</a> : x.title}</li>)}</ul></>}
-      <p className="text-xs text-muted-foreground">Licence: {s.license}</p>
+      <p className="text-sm text-muted-foreground">Licence: {s.license}</p>
     </div>
   )
 }
@@ -87,7 +87,7 @@ function Result({ d }: { d: KAnswer }) {
             const c = d.citations?.find((x) => x.n === n)
             return c ? <cite key={n} className="text-xs text-muted-foreground not-italic">({c.title}
               {c.organization ? `, ${c.organization}` : ""})</cite> : null })}</p>)}
-          {d.unreviewed && d.notice && <p className="mt-2 text-xs text-muted-foreground">{d.notice}</p>}</div>}
+          {d.unreviewed && d.notice && <p className="mt-2 text-sm text-muted-foreground">{d.notice}</p>}</div>}
         <RelatedSources items={d.related_sources} note={d.related_sources_note} />
       </section>
     )
@@ -114,7 +114,7 @@ function Result({ d }: { d: KAnswer }) {
             <li key={c.n} id={`kc-${c.n}`} className="scroll-mt-24 rounded-xl border bg-card p-3 text-sm">
               <div className="flex gap-2"><span className="font-semibold tabular-nums">[{c.n}]</span><div className="min-w-0 flex-1">
                 <p className="font-medium">{c.title}</p>
-                <p className="text-xs text-muted-foreground">{[c.organization, c.publication_date && `dated ${c.publication_date}`,
+                <p className="text-sm text-muted-foreground">{[c.organization, c.publication_date && `dated ${c.publication_date}`,
                   c.section, c.page ? `page ${c.page}` : null, c.geography?.length ? `geography: ${c.geography.join(", ")}` : null,
                   c.population?.length ? `population: ${c.population.join(", ")}` : null].filter(Boolean).join(" · ")}</p>
                 <Badge variant="outline" className="mt-1">{reviewText(c.review_status)}</Badge>
@@ -156,10 +156,10 @@ function TopicDetail({ id }: { id: string }) {
         <ol className="flex list-decimal flex-col gap-2 pl-5 text-sm">{t.sources.map((s, i) => (
           <li key={i}>{safeUrl(s.source_url) ? <a className="font-medium text-primary underline-offset-2 hover:underline"
             href={safeUrl(s.source_url)!} target="_blank" rel="noopener noreferrer">{s.title}</a> : <span className="font-medium">{s.title}</span>}
-            <span className="block text-xs text-muted-foreground">{[s.organization, s.publication_date && `dated ${s.publication_date}`,
+            <span className="block text-sm text-muted-foreground">{[s.organization, s.publication_date && `dated ${s.publication_date}`,
               s.retrieval_date && `retrieved ${s.retrieval_date}`, s.geography?.length ? `geography: ${s.geography.join(", ")}` : null,
               s.population?.length ? `population: ${s.population.join(", ")}` : null, reviewText(s.review_status)].filter(Boolean).join(" · ")}</span>
-            {(s.limitations ?? []).map((l, j) => <span key={j} className="block text-xs text-muted-foreground italic">Limitation: {l}</span>)}
+            {(s.limitations ?? []).map((l, j) => <span key={j} className="block text-sm text-muted-foreground italic">Limitation: {l}</span>)}
           </li>))}</ol>)}
     </div>
   )
@@ -190,7 +190,7 @@ function Topics() {
                   : "hover:bg-muted", !x.sources && "text-muted-foreground")}>{x.name} <span className="text-xs">({x.sources})</span></button></li>))}</ul>
           </div>))}
           {!cats.length && <p className="text-sm text-muted-foreground">No topic matches.</p>}</div>
-        <p className="text-xs text-muted-foreground">The number is how many sources cover the topic in this deployment.</p>
+        <p className="text-sm text-muted-foreground">The number is how many sources cover the topic in this deployment.</p>
       </Panel>
       <Panel className="scroll-mt-20"><div id="topic-detail" />{chosen ? <TopicDetail id={chosen} /> : <EmptyState icon={BookOpenText} title="Choose a topic">See which
         sources cover a condition, what they cover and what is missing.</EmptyState>}</Panel>
@@ -219,7 +219,7 @@ export function KnowledgePage({ user }: { user: User | null }) {
               placeholder="For example: What does an HbA1c test measure?" className="text-base" />
             <div className="flex flex-wrap items-center gap-3"><Button type="submit" className="min-h-11" disabled={ask.isPending || !question.trim()}>
               {ask.isPending ? "Searching…" : "Ask"}</Button>
-              <span className="text-xs text-muted-foreground">In an emergency call <a className="font-semibold underline" href="tel:112">112</a>.
+              <span className="text-sm text-muted-foreground">In an emergency call <a className="font-semibold underline" href="tel:112">112</a>.
                 Mental-health support: Tele-MANAS <a className="font-semibold underline" href="tel:14416">14416</a>.</span></div>
           </form>
         </Panel>

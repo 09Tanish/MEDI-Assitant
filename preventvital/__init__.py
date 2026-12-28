@@ -118,6 +118,10 @@ def _register_pages(app: Flask) -> None:
             abort(404)
         return None
 
+    # UX-01: the catalogue of interface parts (invented data) is for developers. In production there is no such address.
+    if app.extensions["preventvital"].cfg["ENV_NAME"] in ("development", "testing"):
+        spa_pages["/dev/catalogue"] = ("catalogue", "Part catalogue")
+
     for path, (page, title) in spa_pages.items():
         app.add_url_rule(path, f"spa_{page.replace('-', '_')}", (lambda p=path, g=page, t=title: _spa(p, g, t)),
                          methods=["GET"])

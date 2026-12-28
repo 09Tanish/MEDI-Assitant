@@ -97,7 +97,7 @@ function Notebook() {
             <span role="status" className="text-sm">{said}</span></div>
         </form>
         {run.isError && <p role="alert" className="mt-2 text-sm text-status-critical">{(run.error as Error).message}</p>}
-        <p className="mt-3 text-xs text-muted-foreground">{q.data?.note}</p>
+        <p className="mt-3 text-sm text-muted-foreground">{q.data?.note}</p>
       </Panel>
       <Section title="Planned" id="planned">{q.isLoading ? <Skeleton className="h-40" /> : q.isError ? <ErrorState error={q.error} what="Your entries" />
         : <CareList items={planned} onStatus={status} onDelete={del} busy={run.isPending} />}</Section>

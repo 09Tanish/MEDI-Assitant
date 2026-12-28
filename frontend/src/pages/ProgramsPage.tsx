@@ -119,7 +119,7 @@ function ProgramCard({ p, canEnroll }: { p: Program; canEnroll: boolean }) {
       </div>
       <h3 className="mt-2 text-lg font-semibold">{p.name}</h3>
       <p className="text-sm text-muted-foreground">{p.description}</p>
-      {p.interest?.note && <p className="text-xs text-muted-foreground">{p.interest.note}</p>}
+      {p.interest?.note && <p className="text-sm text-muted-foreground">{p.interest.note}</p>}
       {e && <>
         {p.why_shown && <p className="mt-2 text-sm">{p.why_shown}</p>}
         {e.note && e.state !== "eligible" && e.note !== p.why_shown && <p className="text-sm text-muted-foreground">{e.note}</p>}
@@ -142,7 +142,7 @@ function ProgramCard({ p, canEnroll }: { p: Program; canEnroll: boolean }) {
       <SubLabel>Sources</SubLabel><References refs={p.clinical_references} />
       <details className="text-sm"><summary className="min-h-11 cursor-pointer py-2 font-medium text-primary">Limitations</summary>
         <Bullets muted items={p.limitations} /></details>
-      <p className="text-xs text-muted-foreground">Review status: {p.review_status.status === "synthetic_demonstration"
+      <p className="text-sm text-muted-foreground">Review status: {p.review_status.status === "synthetic_demonstration"
         ? "synthetic demonstration, not clinically reviewed." : `approved by ${p.review_status.approved_by} on ${
           fmtDate(p.review_status.approval_date)}.`}</p>
       {canEnroll && <JoinControl p={p} />}
@@ -203,7 +203,7 @@ function EnrollmentCard({ e }: { e: Enrollment }) {
         {!!p.goal_check_ins.length && <><SubLabel>Your check-ins (self-reported)</SubLabel><Bullets items={p.goal_check_ins.map((c) =>
           `${fmtDate(c.at)}: ${GOAL_STATUS[c.goal_status ?? ""] ?? "noted"}${c.note ? " — " + c.note : ""}`)} /></>}
         {!!p.lab_history?.length && <details className="mt-2 text-sm"><summary className="min-h-11 cursor-pointer py-2 font-medium
-          text-primary">Related lab results</summary><p className="text-xs text-muted-foreground">{p.lab_history_note}</p>
+          text-primary">Related lab results</summary><p className="text-sm text-muted-foreground">{p.lab_history_note}</p>
           <Bullets items={p.lab_history.map((o) => `${o.test_name || o.test_id}: ${o.comparator ?? ""}${o.value} ${o.unit ?? ""} (${fmtDate(o.sample_date)})`)} />
         </details>}
       </>}
@@ -251,7 +251,7 @@ function Interests({ programs, chosen, onChange }: { programs: Program[]; chosen
           onCheckedChange={(v) => setPicked((s) => v === true ? [...s, t] : s.filter((x) => x !== t))} />
           <Label htmlFor={`interest-${t}`} className="font-normal">{t.replace(/_/g, " ")}</Label></div>))}</div>
       <div className="flex flex-wrap items-center gap-3"><Button variant="outline" className="min-h-11" onClick={() => onChange(picked)}>
-        Show my interests</Button><span className="text-xs text-muted-foreground">Interests only highlight programs. They
+        Show my interests</Button><span className="text-sm text-muted-foreground">Interests only highlight programs. They
         never change eligibility.</span></div>
     </Panel>
   )

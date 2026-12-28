@@ -177,12 +177,12 @@ function Research() {
             ["Static analysis: low", String(ov.security.static_analysis?.low ?? "–")]]} />
           {!!ov.security.medium_findings?.length && <DataTable caption="Medium findings" head={["File", "Test", "Finding"]}
             rows={ov.security.medium_findings.map((f) => [`${f.file}:${f.line}`, f.test, f.text])} />}
-          <p className="text-xs text-muted-foreground">Automated scans, not a penetration test. Triage: docs/security/SECURITY_VALIDATION_PLAN.md.</p>
+          <p className="text-sm text-muted-foreground">Automated scans, not a penetration test. Triage: docs/security/SECURITY_VALIDATION_PLAN.md.</p>
         </>}
       </TabsContent>
 
       <TabsContent value="evidence">
-        {ov && <><p className="mb-2 text-xs text-muted-foreground">{ov.evidence.note}</p>
+        {ov && <><p className="mb-2 text-sm text-muted-foreground">{ov.evidence.note}</p>
           <DataTable caption="Evidence files" head={["File", "Last committed", "SHA-256"]} rows={ov.evidence.files.map((f) =>
             [f.path, f.last_committed ?? "not recorded", <span className="font-mono text-xs">{f.sha256.slice(0, 16)}…</span>])} /></>}
       </TabsContent>

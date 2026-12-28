@@ -98,7 +98,7 @@ export function ContextPanel({ data, loading, tools }: { data?: Ctx; loading: bo
           Update your health profile</a>
       </More>
       <More icon={Lock} title="Privacy and access">
-        <ul className="mb-3 flex flex-col gap-1.5 text-xs text-muted-foreground">
+        <ul className="mb-3 flex flex-col gap-1.5 text-sm text-muted-foreground">
           {data.notes?.map((n, k) => <li key={k} className="flex gap-1.5"><ShieldCheck className="size-3.5 shrink-0
             text-primary" aria-hidden="true" />{n}</li>)}
         </ul>

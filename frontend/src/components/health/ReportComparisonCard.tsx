@@ -22,13 +22,13 @@ export function ReportComparisonCard({ o }: { o: SummaryObservation }) {
         <div className="min-w-0">
           <p className="text-xs text-muted-foreground">{fmtDate(pc.previous.sample_date)}</p>
           <p className="text-lg font-semibold tabular-nums">{pc.previous.value} <span className="text-sm font-normal">{unit}</span></p>
-          <p className="truncate text-xs text-muted-foreground">Printed range then: {pc.previous.reported_range ?? "none"}</p>
+          <p className="truncate text-sm text-muted-foreground">Printed range then: {pc.previous.reported_range ?? "none"}</p>
         </div>
         <ArrowRight className="size-5 text-muted-foreground" aria-label="then" />
         <div className="min-w-0">
           <p className="text-xs text-muted-foreground">{fmtDate(o.sample_date)}</p>
           <p className="text-lg font-semibold tabular-nums">{pc.current_plot_value ?? o.value} <span className="text-sm font-normal">{unit}</span></p>
-          <p className="truncate text-xs text-muted-foreground">Printed range now: {o.reported_range ?? "none"}</p>
+          <p className="truncate text-sm text-muted-foreground">Printed range now: {o.reported_range ?? "none"}</p>
         </div>
       </div>
       {pc.change && (
@@ -36,7 +36,7 @@ export function ReportComparisonCard({ o }: { o: SummaryObservation }) {
           Numerical change: <strong className="tabular-nums">{fmtDelta(pc.change.delta, pc.change.unit)}{pc.change.percent?.value
             ? ` (${fmtDelta(pc.change.percent.value)}%)` : ""}</strong></p>
       )}
-      <p className="text-xs text-muted-foreground">Simple subtraction between two confirmed values in the same unit. It is
+      <p className="text-sm text-muted-foreground">Simple subtraction between two confirmed values in the same unit. It is
         not an assessment of improvement or worsening.{unit !== o.unit ? ` Shown in ${unit}; the report printed ` +
         `${fmtValue(o.value, o.comparator, o.unit)}.` : ""}</p>
     </div>

@@ -28,7 +28,7 @@ export function InputReadiness({ op, tool }: { op: "vital_score" | "health_risk"
           <ul className="list-disc pl-5 text-muted-foreground">{Object.entries(r.excluded_by_reason).map(([k, n]) =>
             <li key={k}>{n}: {k.replace(/_/g, " ")}</li>)}</ul>)}
       </>}
-      <p className="text-xs text-muted-foreground">This describes your records, not your health. Having enough information does not
+      <p className="text-sm text-muted-foreground">This describes your records, not your health. Having enough information does not
         make {tool} available: a clinician must approve the method first. <a className="underline" href="/data-quality">Check
         or correct your records</a></p>
     </Panel>

@@ -51,7 +51,10 @@ export const GROUPS: NavGroup[] = [
 export function groupsFor(roles: string[] | undefined): NavGroup[] {
   const r = new Set(roles ?? [])
   const allowed = (x: { roles?: string[] }) => !x.roles || x.roles.some((y) => r.has(y))
-  return GROUPS.filter(allowed).map((g) => ({ ...g, items: g.items.filter(allowed) })).filter((g) => g.items.length)
+  const list = GROUPS.filter(allowed).map((g) => ({ ...g, items: g.items.filter(allowed) })).filter((g) => g.items.length)
+  // Staff see their work first; their own patient pages follow under a heading of their own (U-05).
+  const staff = list.filter((g) => g.roles)
+  return staff.length ? [...staff, ...list.filter((g) => !g.roles).map((g) => (g.key === "me" ? { ...g, label: "My own pages" } : g))] : list
 }
 
 export const ALL_ITEMS: NavItem[] = GROUPS.flatMap((g) => g.items)

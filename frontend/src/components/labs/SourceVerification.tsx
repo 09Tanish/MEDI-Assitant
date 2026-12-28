@@ -76,7 +76,7 @@ export function SourcePage({ reportId, o }: { reportId: string; o: ReviewObserva
           })}
         </div>
       )}
-      {!size && <p className="text-xs text-muted-foreground">No position was recorded for this result (it was read
+      {!size && <p className="text-sm text-muted-foreground">No position was recorded for this result (it was read
         before source highlighting existed); compare it with the whole page.</p>}
     </figure>
   )
@@ -144,7 +144,7 @@ export function VerifyFields({ reportId, o, editable, onCorrect }: { reportId: s
               <div className="min-w-0 flex-1 text-sm">
                 <span className="flex items-center gap-1 font-medium">
                   {isOpen ? <AlertTriangle className="size-4 text-status-outside" aria-hidden="true" />
-                    : <CheckCircle2 className="size-4 text-status-within" aria-hidden="true" />}
+                    : <CheckCircle2 className="size-4 text-primary" aria-hidden="true" />}
                   {FIELD_LABEL[f]}
                   <span className="sr-only">{isOpen ? (required.has(f) ? ": must be checked before confirming"
                     : ": please check") : ": checked"}</span>
