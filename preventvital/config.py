@@ -216,6 +216,7 @@ class BaseConfig:
     # Pilot controls (preventvital/pilot/service.py): off | synthetic. There is no value for real participants.
     PILOT_MODE = "off"
     PILOT_CAPABILITIES: tuple[str, ...] = ()    # what a pilot may use; it never opens a release gate
+    PILOT_CONTACT = ""              # whom a participant can contact, as the operator words it; shown to participants only
     SERVICE_SUSPENDED = False       # the emergency stop at the server itself; only emergency help and own records stay
 
     # Mail transport for account messages: none | console | memory | smtp (production: smtp)
@@ -428,6 +429,7 @@ def load_config(env_name: str | None = None, db_path: str | None = None,
     cfg["PILOT_MODE"] = (os.environ.get("PREVENTVITAL_PILOT_MODE") or cfg["PILOT_MODE"]).strip()
     listed = os.environ.get("PREVENTVITAL_PILOT_CAPABILITIES", "")
     cfg["PILOT_CAPABILITIES"] = tuple(c.strip() for c in listed.split(",") if c.strip()) or cfg["PILOT_CAPABILITIES"]
+    cfg["PILOT_CONTACT"] = os.environ.get("PREVENTVITAL_PILOT_CONTACT", cfg["PILOT_CONTACT"]).strip()
     # Anything that is not a clear "no" stops the service: a typing error must not leave it running.
     cfg["SERVICE_SUSPENDED"] = os.environ.get("PREVENTVITAL_SERVICE_SUSPENDED", "0").strip().lower() not in ("", "0", "false", "no")
     _knowledge_config(cfg, db_path)
@@ -462,6 +464,8 @@ def _validate_pilot(cfg: dict) -> None:
                           "this release (docs/clinical/phase15/ELIGIBILITY_MATRIX.md)")
     if cfg["ENV_NAME"] == "production" and cfg["PILOT_MODE"] != "off":
         raise ConfigError("PREVENTVITAL_PILOT_MODE must be off in production")
+    if len(cfg["PILOT_CONTACT"]) > 200 or not cfg["PILOT_CONTACT"].isprintable():
+        raise ConfigError("PREVENTVITAL_PILOT_CONTACT must be one line of at most 200 characters")
     from .assurance.registry import get
     caps = get().capabilities
     for c in cfg["PILOT_CAPABILITIES"]:

@@ -268,3 +268,29 @@ def test_an_invitation_is_used_once_at_the_same_moment(world):
 def test_an_invitation_is_used_once_at_the_same_moment_on_postgres(pg_app):  # noqa: F811
     pg_app.extensions["preventvital"].cfg.update(ON)
     _race(World(pg_app))
+
+
+def test_a_participant_reads_only_their_own_record_and_the_contact_is_shown_only_when_set(make_app):  # noqa: F811
+    w = World(make_app(**ON, PILOT_CONTACT="Study desk (invented), +91 00000 00000"))
+    one, two = w.join("one@pilot.test"), w.join("two@pilot.test")
+    a, b = one.get(f"{P}/status").get_json(), two.get(f"{P}/status").get_json()
+    assert a["study_number"] != b["study_number"] and a["contact"] == "Study desk (invented), +91 00000 00000"
+    assert set(a["record"]) == {"enrolled_at", "ended_at", "ended_by", "consent_version", "criteria_version"}
+    assert a["record"]["consent_version"] == CRITERIA["consent_version"] and a["record"]["ended_at"] is None
+    assert one.get(f"{P}/status?study_number={b['study_number']}").get_json() == a     # nothing selects another person's row
+    assert two.post(f"{P}/withdrawal", {}).status_code == 200
+    ended = two.get(f"{P}/status").get_json()
+    assert ended["participation"] == "withdrawn" and ended["record"]["ended_by"] == "participant" and ended["record"]["ended_at"]
+    assert one.get(f"{P}/status").get_json() == a                                     # the other participation is untouched
+    w.app.extensions["preventvital"].cfg["PILOT_CONTACT"] = ""
+    assert one.get(f"{P}/status").get_json()["contact"] is None
+    assert Api(w.app).get(f"{P}/status").status_code == 401
+
+
+def test_the_pilot_contact_is_one_short_line(monkeypatch):
+    monkeypatch.setenv("PREVENTVITAL_PILOT_CONTACT", "  Study desk (invented)  ")
+    assert load_config("testing")["PILOT_CONTACT"] == "Study desk (invented)"
+    for bad in ("x" * 201, "line one\nline two"):
+        monkeypatch.setenv("PREVENTVITAL_PILOT_CONTACT", bad)
+        with pytest.raises(ConfigError):
+            load_config("testing")

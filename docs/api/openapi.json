@@ -59512,6 +59512,12 @@
         "schema": {
          "type": "object",
          "properties": {
+          "contact": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
           "eligibility": {
            "type": "null"
           },
@@ -59519,10 +59525,49 @@
            "type": "string"
           },
           "participation": {
-           "type": "null"
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "record": {
+           "type": "object",
+           "properties": {
+            "consent_version": {
+             "type": "string"
+            },
+            "criteria_version": {
+             "type": "string"
+            },
+            "ended_at": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "ended_by": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "enrolled_at": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "consent_version",
+            "criteria_version",
+            "ended_at",
+            "ended_by",
+            "enrolled_at"
+           ]
           },
           "study_number": {
-           "type": "null"
+           "type": [
+            "string",
+            "null"
+           ]
           }
          },
          "required": [
