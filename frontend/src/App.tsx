@@ -4,6 +4,8 @@ import { Logo } from "@/brand/Logo"
 import { ErrorBoundary } from "@/components/ErrorBoundary"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { api } from "@/lib/api"
+import { useTexts } from "@/i18n/page"
+import { shell } from "@/i18n/pages/shell"
 import type { Me, User } from "@/lib/types"
 import * as React from "react"
 import { SecondStepPage } from "@/components/SecondFactor"
@@ -52,25 +54,26 @@ const PUBLIC: Record<string, React.LazyExoticComponent<PublicC>> = {
 }
 
 function Loading() {
+  const { t } = useTexts(shell)
   return (
     <div className="flex min-h-dvh flex-col">
       <HelpNow />
       <div className="flex flex-1 items-center justify-center" role="status">
-        <Logo variant="symbol" size={48} className="animate-pulse" /><span className="sr-only">Loading PreventVital</span>
+        <Logo variant="symbol" size={48} className="animate-pulse" /><span className="sr-only">{t("loading")}</span>
       </div>
     </div>
   )
 }
 
 export function App({ page }: { page: string }) {
+  const { t } = useTexts(shell)
   const qc = useQueryClient()
   const me = useQuery({ queryKey: ["me"], queryFn: () => api<Me>("GET", "/auth/me") })
   // Set while new recovery codes are on the screen, so that nothing replaces that page before they were saved.
   const [held, setHeld] = React.useState<Me["second_factor"]>(null)
   if (me.isLoading) return <Loading />
   if (me.isError)
-    return <><HelpNow /><p className="p-6 text-sm" role="alert">PreventVital is unavailable right now. In an emergency call 112.
-      For mental-health support call Tele-MANAS on 14416.</p></>
+    return <><HelpNow /><p className="p-6 text-sm" role="alert">{t("unavailable")}</p></>
   const user = me.data?.user ?? null
   const pub = PUBLIC[page]
   const step = held ?? me.data?.second_factor ?? null

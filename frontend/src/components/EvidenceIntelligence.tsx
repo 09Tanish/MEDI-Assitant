@@ -7,6 +7,8 @@ import { ErrorState, Section } from "@/components/page"
 import { DataTable, human } from "@/components/evidence"
 import { Skeleton } from "@/components/ui/skeleton"
 import { api } from "@/lib/api"
+import { useTexts } from "@/i18n/page"
+import { intel } from "@/i18n/pages/intel"
 
 type Counts = Record<string, number>
 export interface EvidenceIntel {
@@ -43,117 +45,121 @@ export interface EvidenceIntel {
 }
 type Metrics = { retrieval: Record<string, number | null>; end_to_end: Record<string, number | null> }
 
-const FILTERS = [["disease", "Disease area"], ["source_type", "Source type"], ["geography", "Geography"],
-  ["review_status", "Review status"]] as const
-const pct = (n: number, d: number) => (d ? `${n} of ${d} (${((100 * n) / d).toFixed(1)}%)` : `${n} of 0`)
-const fmt = (v: unknown) => (v == null ? "not measured" : typeof v === "number" ? (Number.isInteger(v) ? String(v)
-  : v > 1 ? v.toFixed(1) : v.toFixed(3)) : String(v))
-const rows = (c: Counts, total?: number) => Object.entries(c).sort((a, b) => b[1] - a[1])
-  .map(([k, v]) => [human(k), total == null ? String(v) : pct(v, total)])
+const FILTERS = [["disease", "disease"], ["source_type", "sourceType"], ["geography", "geography"],
+  ["review_status", "reviewStatus"]] as const
 const orNone = (r: React.ReactNode[][], msg: string) => (r.length ? r : [[msg, "–"]])
-const conf = (c: Counts) => `${c.confirmed ?? 0} confirmed · ${c.candidate ?? 0} candidate`
 
 export function EvidenceIntelligence() {
+  const { t } = useTexts(intel)
+  const pct = (n: number, d: number) => (d ? t("pctOf", { n, d, percent: ((100 * n) / d).toFixed(1) }) : t("ofZero", { n }))
+  const fmt = (v: unknown) => (v == null ? t("notMeasured") : typeof v === "number" ? (Number.isInteger(v) ? String(v)
+    : v > 1 ? v.toFixed(1) : v.toFixed(3)) : String(v))
+  const rows = (c: Counts, total?: number) => Object.entries(c).sort((a, b) => b[1] - a[1])
+    .map(([k, v]) => [human(k), total == null ? String(v) : pct(v, total)])
+  const conf = (c: Counts) => t("confirmed", { confirmed: c.confirmed ?? 0, candidate: c.candidate ?? 0 })
   const [f, setF] = useState<Record<string, string>>({})
   const qs = new URLSearchParams(Object.entries(f).filter(([, v]) => v)).toString()
   const q = useQuery({ queryKey: ["r", "intel", qs], queryFn: () =>
     api<EvidenceIntel>("GET", `/admin/knowledge/evidence-intelligence${qs ? `?${qs}` : ""}`) })
-  if (q.isError) return <ErrorState error={q.error} what="Evidence intelligence" />
+  if (q.isError) return <ErrorState error={q.error} what={t("what")} />
   const x = q.data
   if (!x) return <Skeleton className="h-96" />
   const s = x.sources, sel = "min-h-11 rounded-md border border-input bg-transparent px-3 text-sm"
   return (
     <div className="flex flex-col gap-6">
-      <form className="flex flex-wrap items-end gap-3" aria-label="Evidence filters" onSubmit={(e) => e.preventDefault()}>
+      <form className="flex flex-wrap items-end gap-3" aria-label={t("filtersLabel")} onSubmit={(e) => e.preventDefault()}>
         {FILTERS.map(([k, label]) => (
-          <label key={k} className="flex flex-col gap-1 text-xs font-medium">{label}
+          <label key={k} className="flex flex-col gap-1 text-xs font-medium">{t(label)}
             <select className={sel} value={f[k] ?? ""} onChange={(e) => setF({ ...f, [k]: e.target.value })}>
-              <option value="">All</option>
+              <option value="">{t("all")}</option>
               {x.filter_options[k].map((o) => <option key={o} value={o}>{human(o)}</option>)}
             </select></label>))}
-        <p className="text-xs text-muted-foreground">Generated {x.generated_at}. Filters apply to the source tables.</p>
+        <p className="text-xs text-muted-foreground">{t("generated", { when: x.generated_at })}</p>
       </form>
 
-      <Section title="Sources" description={`${pct(s.matching_filters, s.denominator)} register records match the filters.
-        Evidence type describes study design; it is not a quality grade.`}>
-        <DataTable caption="Source summary" head={["Measure", "Value"]} rows={[
-          ["Eligible for retrieval (all records)", pct(s.eligible_for_retrieval, s.denominator)],
-          ["India or South Asia (matching)", pct(s.india_or_south_asia, s.matching_filters)],
-          ["Flagged for currency review (matching)", String(s.currency_review_flags)],
-          ...Object.entries(s.excluded_reasons).map(([k, v]) => [`Excluded: ${human(k)}`, String(v)]),
+      <Section title={t("sources")} description={t("matchText", { share: pct(s.matching_filters, s.denominator) })}>
+        <DataTable caption={t("summary")} head={[t("measure"), t("value")]} rows={[
+          [t("eligible"), pct(s.eligible_for_retrieval, s.denominator)],
+          [t("india"), pct(s.india_or_south_asia, s.matching_filters)],
+          [t("currency"), String(s.currency_review_flags)],
+          ...Object.entries(s.excluded_reasons).map(([k, v]) => [t("excluded", { reason: human(k) }), String(v)]),
         ]} />
         <div className="grid gap-4 lg:grid-cols-2">
-          <DataTable caption="Matching sources by evidence type" head={["Evidence type", "Sources"]}
+          <DataTable caption={t("byType")} head={[t("evidenceType"), t("sources")]}
             rows={rows(s.by_source_type, s.matching_filters)} />
-          <DataTable caption="Matching sources by disease area" head={["Disease area", "Sources"]}
+          <DataTable caption={t("byDisease")} head={[t("disease"), t("sources")]}
             rows={rows(s.by_disease, s.matching_filters)} />
         </div>
       </Section>
 
-      <Section title="Governance" description="No guideline version, term, regional form or illustration is clinically
-        approved unless the live review queue says so.">
-        <DataTable caption="Governance status" head={["Area", "Status"]} rows={[
-          ["Guideline versions", `${x.guidelines.versions} versions in ${x.guidelines.families} families · active (approved): ${x.guidelines.active} · ${Object.entries(x.guidelines.by_state).map(([k, v]) => `${human(k)} ${v}`).join(", ")}`],
-          ["Conflicts", `${x.conflicts.unresolved} unresolved of ${x.conflicts.total} · routed to clinical review, never resolved automatically`],
-          ["Retraction monitor", x.retractions.last_run ? `last run ${x.retractions.last_run} · ${x.retractions.targets} targets · ${x.retractions.findings} findings for review · services with at least one failed request: ${x.retractions.services_failed.join(", ") || "none"}` : "never run"],
-          ["Retraction scheduler", x.retractions.scheduler.configured ? "configured" : "not configured (operator-run only)"],
-          ["Quarantined (retraction/integrity)", String(x.retractions.quarantined_active)],
-          ["Integrity manifest", `${x.integrity.manifest_files} files · created ${x.integrity.manifest_created ?? "not recorded"}`],
-          ["Duplicates", `${x.duplicates.exact} exact · ${x.duplicates.identifier} identifier · ${x.duplicates.near} near (review only, nothing deleted) of ${x.duplicates.documents} documents`],
-          ["Terminology", `${x.terminology.terms} terms · ${x.terminology.reviewed} reviewed · ${x.terminology.active} active · MeSH ${Object.entries(x.terminology.mesh).map(([k, v]) => `${human(k)} ${v}`).join(", ")}`],
-          ["Regional forms", `${x.terminology.regional_forms} (${Object.entries(x.terminology.regional_by_language).map(([k, v]) => `${k} ${v}`).join(", ")}) · active ${x.terminology.regional_active}`],
-          ["Illustrations", `${x.illustrations.illustrations_with_exact_concept} of ${x.illustrations.illustrations} with an exact concept · conditions with an exact illustration: ${pct(x.illustrations.conditions_with_exact_illustration, x.illustrations.conditions)} · Servier assets ${x.illustrations.servier_assets}`],
-          ["Illustration production status", Object.entries(x.illustrations.production_status).map(([k, v]) => `${human(k)} ${v}`).join(", ")],
+      <Section title={t("governance")} description={t("governanceText")}>
+        <DataTable caption={t("governanceCaption")} head={[t("area"), t("status")]} rows={[
+          [t("guidelineVersions"), t("guidelineLine", { versions: x.guidelines.versions, families: x.guidelines.families, active: x.guidelines.active,
+            states: Object.entries(x.guidelines.by_state).map(([k, v]) => `${human(k)} ${v}`).join(", ") })],
+          [t("conflicts"), t("conflictsLine", { unresolved: x.conflicts.unresolved, total: x.conflicts.total })],
+          [t("retraction"), x.retractions.last_run ? t("retractionLine", { when: x.retractions.last_run, targets: String(x.retractions.targets),
+            findings: x.retractions.findings, services: x.retractions.services_failed.join(", ") || t("none") }) : t("neverRun")],
+          [t("scheduler"), x.retractions.scheduler.configured ? t("configured") : t("notConfigured")],
+          [t("quarantined"), String(x.retractions.quarantined_active)],
+          [t("manifest"), t("manifestLine", { files: x.integrity.manifest_files, created: x.integrity.manifest_created ?? t("notRecorded") })],
+          [t("duplicates"), t("duplicatesLine", { exact: x.duplicates.exact, identifier: x.duplicates.identifier, near: x.duplicates.near, documents: x.duplicates.documents })],
+          [t("terminology"), t("terminologyLine", { terms: x.terminology.terms, reviewed: x.terminology.reviewed, active: x.terminology.active,
+            mesh: Object.entries(x.terminology.mesh).map(([k, v]) => `${human(k)} ${v}`).join(", ") })],
+          [t("regional"), t("regionalLine", { forms: x.terminology.regional_forms, active: x.terminology.regional_active,
+            languages: Object.entries(x.terminology.regional_by_language).map(([k, v]) => `${k} ${v}`).join(", ") })],
+          [t("illustrations"), t("illustrationsLine", { exact: x.illustrations.illustrations_with_exact_concept, total: x.illustrations.illustrations,
+            share: pct(x.illustrations.conditions_with_exact_illustration, x.illustrations.conditions), servier: x.illustrations.servier_assets })],
+          [t("production"), Object.entries(x.illustrations.production_status).map(([k, v]) => `${human(k)} ${v}`).join(", ")],
         ]} />
-        <DataTable caption="Conflicts" head={["Conflict", "Concept", "State", "Source pairs", "Explanations"]}
+        <DataTable caption={t("conflicts")} head={[t("conflict"), t("concept"), t("state"), t("sourcePairs"), t("explanations")]}
           rows={x.conflicts.items.map((c) => [c.conflict_id, human(c.concept), human(c.state), String(c.source_pairs),
             Object.entries(c.explanations).map(([k, v]) => `${human(k)} ${v}`).join(", ")])} />
-        <DataTable caption="Applicability stated by sources" head={["Population field", "Sources stating it"]}
+        <DataTable caption={t("applicability")} head={[t("field"), t("stating")]}
           rows={rows(x.applicability.stated, x.applicability.sources)} />
       </Section>
 
-      <Section title="Clinical review" description={x.review_queue?.note ?? "Review queue unavailable."}>
+      <Section title={t("clinicalReview")} description={x.review_queue?.note ?? t("queueUnavailable")}>
         <div className="grid gap-4 lg:grid-cols-2">
-          <DataTable caption="Review package tasks" head={["Task type", "Tasks"]} rows={rows(x.review_tasks)} />
-          <DataTable caption="Live review queue" head={["State", "Items"]} rows={x.review_queue ? [
+          <DataTable caption={t("tasksCaption")} head={[t("taskType"), t("tasks")]} rows={rows(x.review_tasks)} />
+          <DataTable caption={t("queueCaption")} head={[t("state"), t("items")]} rows={x.review_queue ? [
             ...rows(x.review_queue.by_state, x.review_queue.items),
-            ["Verified reviewers", String(x.review_queue.verified_reviewers)]] : []} />
+            [t("verifiedReviewers"), String(x.review_queue.verified_reviewers)]] : []} />
         </div>
       </Section>
 
-      <Section title="Questions and gaps" description={x.unanswered.live?.note ?? "Aggregate counts only."}>
+      <Section title={t("gaps")} description={x.unanswered.live?.note ?? t("aggregateOnly")}>
         <div className="grid gap-4 lg:grid-cols-2">
-          <DataTable caption="Question bank by category" head={["Category", "Items", "Target"]}
+          <DataTable caption={t("bankByCategory")} head={[t("category"), t("items"), t("target")]}
             rows={Object.entries(x.question_bank.by_category).map(([k, v]) => [human(k), String(v), String(x.question_bank.targets[k] ?? "–")])} />
-          <DataTable caption="Question bank by split" head={["Split", "Items"]} rows={rows(x.question_bank.by_split, x.question_bank.total)} />
+          <DataTable caption={t("bankBySplit")} head={[t("split"), t("items")]} rows={rows(x.question_bank.by_split, x.question_bank.total)} />
         </div>
         <div className="grid gap-4 lg:grid-cols-2">
-          <DataTable caption="Unanswered questions, live users" head={["Live users: cause", "Count"]}
+          <DataTable caption={t("liveCaption")} head={[t("liveCause"), t("count")]}
             rows={orNone(Object.entries(x.unanswered.live?.real ?? {}).map(([k, v]) => [human(k), conf(v)]),
-              `None since ${x.unanswered.live?.since ?? "process start"}`)} />
-          <DataTable caption="Unanswered questions, synthetic evaluation" head={["Synthetic evaluation: cause", "Count"]}
+              t("noneSince", { since: x.unanswered.live?.since ?? t("processStart") }))} />
+          <DataTable caption={t("syntheticCaption")} head={[t("syntheticCause"), t("count")]}
             rows={orNone(Object.entries(x.unanswered.synthetic_evaluation ?? {}).map(([k, v]) => [human(k), conf(v)]),
-              "No evaluation recorded")} />
+              t("noEvaluation"))} />
         </div>
-        <DataTable caption="Knowledge gap backlog (synthetic evaluation)" head={["Question category", "Cause", "Count", "Priority", "Status"]}
+        <DataTable caption={t("backlog")} head={[t("questionCategory"), t("cause"), t("count"), t("priority"), t("status")]}
           rows={x.unanswered.gap_backlog.map((b) => [human(b.question_category), human(b.cause), String(b.count), String(b.priority), human(b.status)])} />
       </Section>
 
-      <Section title="Evaluation" description={x.evaluation?.relevance_note ?? "No Phase 18B evaluation file recorded."}>
-        {x.evaluation && <DataTable caption="Frozen Phase 18 set, 18A vs 18B" head={["Metric", "Phase 18A", "Phase 18B"]} rows={[
+      <Section title={t("evaluation")} description={x.evaluation?.relevance_note ?? t("noFile")}>
+        {x.evaluation && <DataTable caption={t("frozenCaption")} head={[t("metric"), t("phaseA"), t("phaseB")]} rows={[
           ...Object.keys(x.evaluation.phase18b.retrieval).map((m) => [m, fmt(x.evaluation!.phase18a.retrieval[m]), fmt(x.evaluation!.phase18b.retrieval[m])]),
           ...Object.keys(x.evaluation.phase18b.end_to_end).map((m) => [human(m), fmt(x.evaluation!.phase18a.end_to_end[m]), fmt(x.evaluation!.phase18b.end_to_end[m])]),
-          ...(x.evaluation.phase18b_title_rule_reapplied ? [["Hit@4, frozen title rule also matched on 18B documents (secondary)",
+          ...(x.evaluation.phase18b_title_rule_reapplied ? [[t("titleRule"),
             "–", fmt(x.evaluation.phase18b_title_rule_reapplied["Hit@4"])]] : []),
         ]} />}
-        {x.evaluation && <DataTable caption="Locked hold-out" head={["Measure", "Run 1 (before corrections)", "Run 2 (reported)"]}
+        {x.evaluation && <DataTable caption={t("holdout")} head={[t("measure"), t("run1"), t("run2")]}
           rows={Object.entries(x.evaluation.locked_holdout).map(([k, v]) => [human(k), fmt(x.evaluation!.locked_holdout_run1?.[k]), fmt(v)])} />}
       </Section>
 
-      <Section title="Limitations and sources">
+      <Section title={t("limitations")}>
         <ul className="list-disc pl-5 text-sm">{x.limitations.map((l) => <li key={l}>{l}</li>)}</ul>
-        <DataTable caption="Source files" head={["Data", "File", "File timestamp"]} rows={Object.entries(x.provenance).map(([k, p]) =>
-          [human(k), <span className="font-mono text-xs">{p.file}</span>, p.present ? (p.modified ?? "not recorded") : "missing"])} />
+        <DataTable caption={t("sourceFiles")} head={[t("data"), t("file"), t("fileTime")]} rows={Object.entries(x.provenance).map(([k, p]) =>
+          [human(k), <span className="font-mono text-xs">{p.file}</span>, p.present ? (p.modified ?? t("notRecorded")) : t("missing")])} />
       </Section>
     </div>
   )
