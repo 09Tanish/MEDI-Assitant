@@ -33,6 +33,8 @@ const PAGES: Record<string, React.LazyExoticComponent<PageC>> = {
   "care-plan": page("CarePlanPage", () => import("@/pages/CarePlanPage")),
   workspace: page("WorkspacePage", () => import("@/pages/WorkspacePage")),
   "data-quality": page("DataQualityPage", () => import("@/pages/DataQualityPage")),
+  suspension: page("SuspensionPage", () => import("@/pages/SuspensionPage")),
+  invitations: page("InvitationsPage", () => import("@/pages/InvitationsPage")),
 }
 // Pages that worked without an account before Phase 12 keep working without one (general education and published
 // validation results use no personal data).

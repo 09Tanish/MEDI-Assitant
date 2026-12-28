@@ -10,7 +10,7 @@ import { EvidenceIntelligence } from "@/components/EvidenceIntelligence"
 import { DocumentIntelligenceResearch } from "@/components/labs/DocumentIntelligenceResearch"
 import { AccessibleChartTable } from "@/components/health/AccessibleChartTable"
 import {
-  ClaimsTable, DataTable, EmergencyTable, LabTable, StatusLevelsTable, human, type Dashboard,
+  ClaimsTable, DataTable, EmergencyTable, LabTable, NotProven, StatusLevelsTable, human, type Dashboard,
 } from "@/components/evidence"
 import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -74,8 +74,9 @@ function Research() {
     { queryKey: ["r", "release"], queryFn: g<Release>("/assurance/release-status") },
     { queryKey: ["r", "overview"], queryFn: g<Overview>("/admin/assurance/research-overview") },
     { queryKey: ["r", "vita"], queryFn: g<VitaStatus>("/vita/status") },
-    { queryKey: ["r", "items"], queryFn: g<{ items: { consensus: { state: string } }[] }>("/admin/assurance/review-items") },
-    { queryKey: ["r", "pending"], queryFn: g<{ count: number }>("/admin/knowledge/documents?review_status=pending_review") },
+    { queryKey: ["r", "items"], queryFn: g<{ items: number; by_state: Record<string, number> }>("/admin/assurance/review-queue") },
+    // Only the number is needed here: the list itself is on Knowledge Admin.
+    { queryKey: ["r", "pending"], queryFn: g<{ total?: number }>("/admin/knowledge/documents?review_status=pending_review&page=1&per_page=1") },
   ] })
   if (overview.error instanceof ApiError && overview.error.status === 403)
     return <EmptyState icon={Microscope} title="Administrator role needed">This dashboard is for administrators. Roles are
@@ -83,7 +84,7 @@ function Research() {
   const ov = overview.data, d = dash.data
   const dated = new Map((ov?.evidence.files ?? []).map((f) => [f.path, f.last_committed]))
   const when = (src?: string) => (src ? `${src} · committed ${dated.get(src) ?? "date not recorded"}` : "source not recorded")
-  const pendingItems = (items.data?.items ?? []).filter((i) => i.consensus.state !== "approved").length
+  const q = items.data, pendingItems = q ? q.items - (q.by_state.approved ?? 0) - (q.by_state.retired ?? 0) : 0
   return (
     <Tabs defaultValue="knowledge" className="gap-4">
       <TabsList className="flex h-auto w-full flex-wrap justify-start group-data-[orientation=horizontal]/tabs:h-auto">
@@ -160,7 +161,7 @@ function Research() {
       <TabsContent value="reviews" className="flex flex-col gap-6">
         <DataTable caption="Pending reviews" head={["Queue", "Pending", "Where"]} rows={[
           ["Clinical review items not approved", items.data ? String(pendingItems) : "–", <a className="text-primary underline" href="/review">Clinical review</a>],
-          ["Knowledge documents awaiting review", pending.data ? String(pending.data.count) : "–", <a className="text-primary underline" href="/knowledge/admin">Knowledge admin</a>],
+          ["Knowledge documents awaiting review", pending.data ? String(pending.data.total ?? "–") : "–", <a className="text-primary underline" href="/knowledge/admin">Knowledge admin</a>],
           ["Incident reports", d ? String(d.incidents.total) : "–", "Administrator incident queue (API)"],
           ["Open hazards", d ? `${d.hazards.open} of ${d.hazards.total}` : "–", "docs/safety hazard log"],
         ]} />
@@ -196,6 +197,8 @@ export function ResearchPage({ user }: { user: User }) {
       <Page wide>
         <PageHeader eyebrow="Administration" title="Research and evidence" description="Measured engineering evidence with
           denominators, sources and dates. None of it is clinical validation." />
+        <NotProven><p>Nothing here shows that PreventVital is clinically safe or useful. The figures are engineering measurements on
+          developer-written sets; no clinician has validated them and no study with patients or users has been done.</p></NotProven>
         <Research />
       </Page>
     </AppShell>

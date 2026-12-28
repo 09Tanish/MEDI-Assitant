@@ -5,7 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { LibraryBig } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
 import { EmptyState, ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
-import { DataTable, human } from "@/components/evidence"
+import { DataTable, NotProven, human } from "@/components/evidence"
 import { Button } from "@/components/ui/button"
 import {
   Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
@@ -82,7 +82,7 @@ function ReviewTab({ clinician }: { clinician: boolean }) {
   return <div className="flex flex-col gap-6">
     <Loader<{ count: number; documents: Obj[] }> path="/admin/knowledge/documents?review_status=pending_review" what="Pending documents">
       {(d) => <Section title={`Documents pending review: ${d.count}`}>{d.documents.length ? <DataTable caption="Pending documents"
-        head={["Document", "Version", "Organisation", "Chunks"]} rows={d.documents.slice(0, 200).map((x) => [`${x.title} (${x.doc_key})`,
+        head={["Document", "Version", "Organisation", "Chunks"]} rows={d.documents.map((x) => [`${x.title} (${x.doc_key})`,
           String(x.version), String(x.organization ?? ""), String(x.chunk_count)])} /> : <p className="text-sm text-muted-foreground">None.</p>}</Section>}
     </Loader>
     <Loader<{ claims: Obj[] }> path="/admin/knowledge/claims?claim_type=emergency_action" what="Pathway statements">
@@ -182,6 +182,8 @@ export function KnowledgeAdminPage({ user }: { user: User }) {
       <Page wide>
         <PageHeader eyebrow="Administration" title="Knowledge administration" description={`Sources, coverage and review for the
           medical knowledge base. Signed in with role(s): ${user.roles.join(", ") || "none"}.`} />
+        <NotProven><p>A source in this library is not thereby correct, current or approved. Coverage counts say that a text was
+          found, not that it is right. Only a finished review by clinicians says that a text was checked.</p></NotProven>
         {!admin && !clinician ? <EmptyState icon={LibraryBig} title="Administrator or clinician role needed">This page is for
           administrators and clinicians.</EmptyState> : (
           <Tabs defaultValue="status" className="gap-4">

@@ -17,7 +17,7 @@ import { usePrefs } from "@/lib/prefs"
 import { type Theme, useTheme } from "@/lib/theme"
 import type { User } from "@/lib/types"
 import { cn } from "@/lib/utils"
-import { groupsFor, itemFor, MOBILE_ITEMS, type NavItem } from "./nav"
+import { groupsFor, itemFor, mobileFor, type NavItem } from "./nav"
 
 const COLLAPSE_KEY = "pv-sidebar-collapsed"
 
@@ -188,7 +188,7 @@ export function AppShell({ current, title, user, children, actions, fullHeight }
     try { localStorage.setItem(COLLAPSE_KEY, c ? "0" : "1") } catch { /* ignore */ }
     return !c
   })
-  const mobileItems = MOBILE_ITEMS
+  const mobileItems = mobileFor(user?.roles)
   // A page low in a long menu is scrolled into view, so the reader sees where they are.
   const scroller = React.useRef<HTMLDivElement>(null)
   React.useEffect(() => {

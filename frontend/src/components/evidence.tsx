@@ -2,6 +2,7 @@
 // numerator, denominator and 95% interval; a missing measurement says "not measured". Nothing is computed here.
 import * as React from "react"
 import { CheckCircle2, MinusCircle } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 export interface Metric { value: number | null; k: number; n: number; ci95: [number, number] | null }
@@ -34,17 +35,49 @@ export function YesNo({ v }: { v: boolean }) {
     : <span className="inline-flex items-center gap-1 text-muted-foreground"><MinusCircle className="size-4" aria-hidden="true" />No</span>
 }
 
+export const PAGE_SIZE = 25
+
+/** Previous and next for a long list; nothing when it fits on one page. */
+export function Pager({ page, size, total, onPage, what = "rows" }: { page: number; size: number; total: number
+  onPage: (p: number) => void; what?: string }) {
+  if (total <= size) return null
+  const last = Math.ceil(total / size)
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-sm">
+      <Button variant="outline" className="min-h-11" disabled={page <= 1} onClick={() => onPage(page - 1)}>Previous<span className="sr-only"> {what}</span></Button>
+      <Button variant="outline" className="min-h-11" disabled={page >= last} onClick={() => onPage(page + 1)}>Next<span className="sr-only"> {what}</span></Button>
+      <p aria-live="polite" className="text-muted-foreground">{(page - 1) * size + 1} to {Math.min(page * size, total)} of {total}</p>
+    </div>
+  )
+}
+
 export function DataTable({ head, rows, caption, className }: { head: string[]; rows: React.ReactNode[][]; caption: string
   className?: string }) {
+  const [asked, setPage] = React.useState(1)
+  const page = Math.min(asked, Math.max(1, Math.ceil(rows.length / PAGE_SIZE)))
+  const shown = rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
   return (
-    // Focusable so keyboard users can scroll a wide table (WCAG 2.1.1); named by the table caption.
-    <div className={cn("overflow-x-auto rounded-xl border", className)} tabIndex={0} role="region" aria-label={caption}>
-      {/* PO-05: a table with a name and a number fits every width; only wider tables scroll sideways. */}
-      <table className={cn("w-full text-left text-sm", head.length > 2 && "min-w-[36rem]")}>
-        <caption className="sr-only">{caption}</caption>
-        <thead className="bg-muted/50"><tr>{head.map((h) => <th key={h} scope="col" className="px-3 py-2 text-xs font-semibold text-muted-foreground">{h}</th>)}</tr></thead>
-        <tbody>{rows.map((r, i) => <tr key={i} className="border-t align-top">{r.map((c, j) => <td key={j} className="px-3 py-2">{c}</td>)}</tr>)}</tbody>
-      </table>
+    <div className="flex min-w-0 flex-col gap-2">
+      {/* Focusable so keyboard users can scroll a wide table (WCAG 2.1.1); named by the table caption. */}
+      <div className={cn("overflow-x-auto rounded-xl border", className)} tabIndex={0} role="region" aria-label={caption}>
+        {/* PO-05: a table with a name and a number fits every width; only wider tables scroll sideways. */}
+        <table className={cn("w-full text-left text-sm", head.length > 2 && "min-w-[36rem]")}>
+          <caption className="sr-only">{caption}</caption>
+          <thead className="bg-muted/50"><tr>{head.map((h, i) => <th key={i} scope="col" className="px-3 py-2 text-xs font-semibold text-muted-foreground">{h || <span className="sr-only">Action</span>}</th>)}</tr></thead>
+          <tbody>{shown.map((r, i) => <tr key={(page - 1) * PAGE_SIZE + i} className="border-t align-top">{r.map((c, j) => <td key={j} className="px-3 py-2">{c}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+      <Pager page={page} size={PAGE_SIZE} total={rows.length} onPage={setPage} what={caption} />
+    </div>
+  )
+}
+
+/** Said before any figure on a staff or assurance page: what the figures do not show. */
+export function NotProven({ children }: { children: React.ReactNode }) {
+  return (
+    <div role="note" className="rounded-xl border-2 border-border-strong bg-muted p-4 text-sm">
+      <h2 className="font-semibold">What is not proven</h2>
+      <div className="mt-1 flex flex-col gap-1">{children}</div>
     </div>
   )
 }
