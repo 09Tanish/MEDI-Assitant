@@ -135,8 +135,10 @@ def list_reports():
     s = get_session()
     reports = s.scalars(owned_query(LabReport).where(LabReport.status != "deleted")
                         .order_by(LabReport.created_at.desc())).all()   # consume before auditing (SQLite locks)
+    same = service.same_file_uploads(s, user.id)
     audit.record("lab.report.list", actor_user_id=user.id)
-    return jsonify({"reports": [service.report_json(r) for r in page.cut(reports)], **page.info()})
+    return jsonify({"reports": [{**service.report_json(r), "same_file": same.get(r.id)} for r in page.cut(reports)],
+                    **page.info()})
 
 
 @bp.get("/labs/reports/<report_id>")
@@ -144,8 +146,9 @@ def list_reports():
 def get_report(report_id):
     user = _consented_user()
     report = _report(report_id)
+    same = service.same_file_uploads(get_session(), user.id).get(report.id)
     audit.record("lab.report.view", actor_user_id=user.id, target_type="lab_report", target_id=report.id)
-    return jsonify({"report": service.report_json(report, detail=True)})
+    return jsonify({"report": {**service.report_json(report, detail=True), "same_file": same}})
 
 
 @bp.get("/labs/reports/<report_id>/status")
@@ -396,6 +399,10 @@ def confirmed_observations():
     if test_id is not None and test_id not in get_catalogue().tests:
         raise ApiError(400, "unknown_test", "Unknown catalogue test id.")
     page = Page.asked_for()
-    items = page.cut(service.confirmed_history(get_session(), user.id, test_id))
+    from ..dataquality import service as dq      # lazy: dataquality reads this package
+    s = get_session()
+    repeats = dq.same_file_repeats(s, user.id)
+    items = [{**r, "counted": r["observation_id"] not in repeats}
+             for r in page.cut(service.confirmed_history(s, user.id, test_id))]
     audit.record("lab.history.read", actor_user_id=user.id, details={"observations": len(items)})
     return jsonify({"observations": items, **page.info()})

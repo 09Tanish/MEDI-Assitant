@@ -10,8 +10,10 @@ import type { AccountProfile } from "@/components/health/AboutYou"
 import type { CardioAssessment } from "@/components/health/CardioMethodology"
 import type { DqSummary } from "@/components/health/InputReadiness"
 import type { Comparison } from "@/components/health/ReportCompare"
+import type { Appointment, Reading } from "@/components/health/Timeline"
 import type { ToolReadiness } from "@/components/health/ToolLock"
 import type { DocIntel } from "@/components/labs/DocumentIntelligenceResearch"
+import type { Topic } from "@/components/labs/ResultsByTopic"
 import type { ConsentStatus, Purpose } from "@/components/page"
 import type { Completeness, ConfirmedObservation, LabReport, ReportSummary, ResultCard, ReviewObservation, Trend, VitalTrend } from "@/lib/health"
 import type { ContextPanel, Conversation, Me, SafetyResponse, StoredMessage, VitaResponse, VitaTool } from "@/lib/types"
@@ -20,7 +22,7 @@ import type { CareItem } from "@/pages/CarePlanPage"
 import type { Catalogue, Goal, Vital } from "@/pages/HealthProfilePage"
 import type { Le8 } from "@/pages/HeartPage"
 import type { Obj } from "@/pages/KnowledgeAdminPage"
-import type { Chunk, Health, KAnswer, Topic, Topics } from "@/pages/KnowledgePage"
+import type { Chunk, Health, KAnswer, Topic as Topic_, Topics } from "@/pages/KnowledgePage"
 import type { Processing } from "@/pages/LabsPage"
 import type { Deletion, Export, Records } from "@/pages/MyDataPage"
 import type { Home } from "@/pages/OverviewPage"
@@ -85,7 +87,9 @@ export function check() {
   page<DqSummary>(answer("GET /api/v1/data-quality/summary"))
   pageByKind<Summary>(answer("GET /api/v1/data-quality/summary"))
   page<Systems>(answer("GET /api/v1/experience/body-systems"))
+  page<{ systems: Topic[] }>(answer("GET /api/v1/experience/body-systems"))
   page<Detail>(answer("GET /api/v1/experience/body-systems/{system_id}"))
+  page<{ items: Appointment[] }>(answer("GET /api/v1/experience/care"))
   page<{ items: CareItem[]; note: string }>(answer("GET /api/v1/experience/care"))
   page<Le8>(answer("GET /api/v1/experience/le8-readiness"))
   page<Comparison>(answer("GET /api/v1/experience/reports/compare"))
@@ -101,11 +105,12 @@ export function check() {
     details: Record<string, unknown>; label: string }[] }>(answer("GET /api/v1/health/history"))
   page<{ entries: { id: string; recorded_for: string; answers: Record<string, unknown> }[] }>(answer("GET /api/v1/health/lifestyle"))
   page<VitalTrend>(answer("GET /api/v1/health/trends"))
+  page<{ observations: Reading[] }>(answer("GET /api/v1/health/vitals"))
   page<{ observations: Vital[] }>(answer("GET /api/v1/health/vitals"))
   page<Chunk>(answer("GET /api/v1/knowledge/chunks/{chunk_id}"))
   page<Health>(answer("GET /api/v1/knowledge/health"))
   page<Topics>(answer("GET /api/v1/knowledge/topics"))
-  page<Topic>(answer("GET /api/v1/knowledge/topics/{condition_id}"))
+  page<Topic_>(answer("GET /api/v1/knowledge/topics/{condition_id}"))
   page<{ tests: { id: string; name: string }[] }>(answer("GET /api/v1/labs/catalogue"))
   page<{ observations: ConfirmedObservation[] }>(answer("GET /api/v1/labs/observations"))
   page<{ reports: LabReport[] }>(answer("GET /api/v1/labs/reports"))
@@ -114,7 +119,7 @@ export function check() {
   page<{ observations: ReviewObservation[] }>(answer("GET /api/v1/labs/reports/{report_id}/observations"))
   page<{ processing: Processing }>(answer("GET /api/v1/labs/reports/{report_id}/status"))
   page<ReportSummary>(answer("GET /api/v1/labs/reports/{report_id}/summary"))
-  page<{ tests: { test_id: string; test_name: string; results: number }[]; notice: string }>(answer("GET /api/v1/labs/trends"))
+  page<{ tests: { test_id: string; test_name: string; results: number; comparable: number }[]; notice: string }>(answer("GET /api/v1/labs/trends"))
   page<Trend>(answer("GET /api/v1/labs/trends/{test_id}"))
   page<ConsentStatus>(answer("GET /api/v1/me/consents"))
   page<MyConsents>(answer("GET /api/v1/me/consents"))

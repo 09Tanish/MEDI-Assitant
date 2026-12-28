@@ -1,4 +1,5 @@
 import * as React from "react"
+import { forgetTests } from "@/lib/trendPrefs"
 import { ChevronRight, LogOut, Menu, Monitor, Moon, Languages, MoreHorizontal, PanelLeftClose, PanelLeftOpen, Phone, Sun,
   Type, UserRound } from "lucide-react"
 import { useQueryClient } from "@tanstack/react-query"
@@ -147,6 +148,7 @@ function AccountMenu({ user }: { user: User }) {
     try { await api("POST", "/auth/logout") } finally {
       resetCsrf()
       qc.clear()
+      forgetTests()
       window.location.assign("/vita")
     }
   }

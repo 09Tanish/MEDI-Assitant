@@ -12,7 +12,8 @@ Rules enforced here:
   * Raw extracted values are never modified. Corrections are stored separately and every
     change is recorded as a LabRevision.
   * Confirmation requires a sample date, at least one included observation and no blocking
-    warning on any included observation. Only confirmed observations are returned by
+    warning on any included observation. An unsure value (highlighted by the reader or by a current
+    warning) must also be corrected, compared with the report or set aside (UX-03). Only confirmed observations are returned by
     `confirmed_history`, which is the only interface later engines may use.
   * A line with a number that was not read is never dropped without a sign: the report cannot be confirmed until the
     person has added the result or marked the line as holding none (audit package 3). A typed result keeps the source
@@ -40,6 +41,7 @@ from ..core.filestore import DatabaseFileStore, EncryptedFileStore, StorageUnava
 from ..privacy import ledger
 from ..privacy.erasure import on_account_erasure
 from .catalogue import get_catalogue
+from .docintel.confidence import FIELD_OF_WARNING
 from .files import UploadRejected, inspect_upload
 from .models import LabExtractionJob, LabObservation, LabReport, LabRevision
 from .normalize import (
@@ -261,6 +263,16 @@ def open_required_fields(obs: LabObservation) -> list[str]:
     return sorted(set(ev.get("required_fields") or []) - settled_fields(obs))
 
 
+def unsure_fields(obs: LabObservation) -> list[str]:
+    """UX-03: every highlighted field the person has not yet corrected or compared with the report, whether or not the
+    extraction made it mandatory. A result the person typed was never read by the software, so it has none."""
+    if (obs.raw or {}).get("source") == USER_ENTERED:
+        return []
+    found = set((obs.evidence or {}).get("uncertain_fields") or [])
+    found |= {FIELD_OF_WARNING[w] for w in obs.warnings or [] if w in FIELD_OF_WARNING}
+    return sorted(found - settled_fields(obs))
+
+
 def _effective_result(obs: LabObservation, cfg: dict) -> ObservationResult:
     """Normalise the raw observation with the user's corrections applied on top (raw itself is untouched).
 
@@ -318,6 +330,7 @@ def observation_json(obs: LabObservation, cfg: dict) -> dict:
         "blocking_warnings": blocking(obs.warnings or []),
         "confidence": obs.confidence, "scorable": obs.scorable,
         "provenance": provenance_json(obs),
+        "unsure_fields": unsure_fields(obs),
     }
 
 
@@ -396,6 +409,24 @@ def document_json(analysis: dict | None) -> dict | None:
             "page_findings": [f for f in pa.get("findings") or [] if isinstance(f, str)],
             "quarantined_pages": pa.get("quarantined_pages") or [], "fasting": analysis.get("fasting"),
             "collection_time": analysis.get("collection_time"), "version": analysis.get("version")}
+
+
+def same_file_uploads(s: Session, user_id: str) -> dict[str, dict]:
+    """UX-03: this person's reports that hold the same file (keyed content hash). Nothing is deleted or merged; one copy
+    is named as the one that counts: the first confirmed one, otherwise the first upload."""
+    groups: dict[str, list] = {}
+    q = select(LabReport.id, LabReport.content_hmac, LabReport.confirmed_at, LabReport.created_at, LabReport.status)
+    for rid, digest, confirmed_at, created_at, status in s.execute(
+            q.where(LabReport.user_id == user_id, LabReport.status != "deleted", LabReport.content_hmac.is_not(None))):
+        order = (status != "confirmed", confirmed_at.isoformat() if confirmed_at else "", created_at.isoformat(), rid)
+        groups.setdefault(digest, []).append(order)
+    out = {}
+    for members in groups.values():
+        if len(members) > 1:
+            first = min(members)
+            for m in members:
+                out[m[-1]] = {"copies": len(members), "counted_report_id": first[-1]}
+    return out
 
 
 # ------------------------------------------------------------------ upload
@@ -714,6 +745,9 @@ def confirm_report(s: Session, report: LabReport, exclude: list[str]) -> LabRepo
     if not included:
         raise ApiError(409, "nothing_to_confirm", "At least one result must be included.")
     problems = {o.id: blocking(o.warnings or []) for o in included if blocking(o.warnings or [])}
+    for o in included:           # UX-03: an unsure value cannot be confirmed unseen, mandatory check or not
+        if unsure_fields(o) and "needs_verification" not in problems.get(o.id, []):
+            problems[o.id] = [*problems.get(o.id, []), "needs_verification"]
     report_blocking = blocking(report.warnings or [])
     if problems or report_blocking:
         for o in report.observations:  # undo the exclusions: confirmation is all-or-nothing

@@ -23,18 +23,20 @@ const CELL_OF_FIELD: Record<VerifiableField, string[]> = {
 
 /** Highlighted fields not yet corrected or verified. */
 export function openFields(o: ReviewObservation): VerifiableField[] {
-  return o.provenance?.open_uncertain_fields ?? []
+  return o.unsure_fields ?? o.provenance?.open_uncertain_fields ?? []
 }
-/** Fields that must be corrected or verified before the report can be confirmed. */
-export function requiredOpen(o: ReviewObservation): VerifiableField[] {
-  return o.provenance?.open_required_fields ?? []
+/** The result was marked unsure at some point (also once it has been checked), so it stays at the top of the list. */
+export function wasUnsure(o: ReviewObservation): boolean {
+  return openFields(o).length > 0 || o.blocking_warnings.length > 0 || (o.provenance?.uncertain_fields.length ?? 0) > 0
+    || (o.corrections.verified_fields?.length ?? 0) > 0
 }
+export const isOpen = (o: ReviewObservation) => openFields(o).length > 0 || o.blocking_warnings.length > 0
 
-/** How many included results still have something to check. */
+/** Of the included unsure results, how many are checked. The server refuses to save while one is open. */
 export function verificationProgress(obs: ReviewObservation[], excluded: Set<string>) {
-  const included = obs.filter((o) => !excluded.has(o.id) && o.status !== "rejected")
-  const open = included.filter((o) => requiredOpen(o).length > 0 || o.blocking_warnings.length > 0)
-  return { total: included.length, open: open.length, done: included.length - open.length }
+  const unsure = obs.filter((o) => !excluded.has(o.id) && o.status !== "rejected" && wasUnsure(o))
+  const open = unsure.filter(isOpen)
+  return { total: unsure.length, open: open.length, done: unsure.length - open.length }
 }
 
 function pct(v: number, of: number) { return `${Math.max(0, Math.min(100, (v / of) * 100))}%` }
@@ -122,14 +124,15 @@ export function VerifyFields({ reportId, o, editable, onCorrect }: { reportId: s
   editable: boolean; onCorrect: () => void }) {
   const qc = useQueryClient()
   const open = openFields(o)
-  const required = new Set(requiredOpen(o))
-  const verified = new Set(o.provenance?.verified_fields ?? [])
+  const verified = new Set<VerifiableField>([...(o.provenance?.verified_fields ?? []),
+    ...((o.corrections.verified_fields ?? []) as VerifiableField[])])
   const verify = useMutation({
     mutationFn: (f: VerifiableField) => api("PATCH", `/labs/reports/${reportId}/observations/${o.id}`,
       { verified_fields: [f] }),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["lab-obs", reportId] }); qc.invalidateQueries({ queryKey: ["lab-report", reportId] }) },
   })
-  const fields: VerifiableField[] = [...new Set<VerifiableField>([...(o.provenance?.uncertain_fields ?? []), ...verified])]
+  const fields: VerifiableField[] = [...new Set<VerifiableField>([...(o.provenance?.uncertain_fields ?? []), ...open,
+    ...verified])]
   if (!fields.length) return null
   return (
     <div className="@container flex flex-col gap-2" data-testid="verify-fields">
@@ -146,9 +149,8 @@ export function VerifyFields({ reportId, o, editable, onCorrect }: { reportId: s
                   {isOpen ? <AlertTriangle className="size-4 text-status-outside" aria-hidden="true" />
                     : <CheckCircle2 className="size-4 text-primary" aria-hidden="true" />}
                   {FIELD_LABEL[f]}
-                  <span className="sr-only">{isOpen ? (required.has(f) ? ": must be checked before confirming"
-                    : ": please check") : ": checked"}</span>
-                  {isOpen ? <Badge variant="outline">{required.has(f) ? "Must check" : "Check"}</Badge>
+                  <span className="sr-only">{isOpen ? ": must be checked before confirming" : ": checked"}</span>
+                  {isOpen ? <Badge variant="outline">Must check</Badge>
                     : <Badge variant="secondary">{v.corrected ? "Corrected" : "Matches report"}</Badge>}
                 </span>
                 <span className="block break-words font-mono text-xs">Read as: {v.read}</span>

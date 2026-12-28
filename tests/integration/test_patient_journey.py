@@ -14,7 +14,7 @@ from sqlalchemy import select
 from preventvital.labs.models import LabObservation, LabReport
 from tests.foundation.conftest import PASSWORD, Api
 from tests.interpretation.conftest import LABS, by_test, staff
-from tests.labs.conftest import sample, upload
+from tests.labs.conftest import sample, upload, verify_unsure
 from tests.vita.conftest import V, ask, grant
 
 CONFIRM_DELETE = {"password": PASSWORD, "confirm": "DELETE MY ACCOUNT"}
@@ -37,6 +37,7 @@ def _confirm(client: Api, sample_date: str, corrections: dict | None = None) -> 
     for key, fields in (corrections or {}).items():
         r = client.patch(f"{LABS}/reports/{rid}/observations/{obs[key]['id']}", fields)
         assert r.status_code == 200, r.get_json()
+    verify_unsure(client, rid)
     r = client.post(f"{LABS}/reports/{rid}/confirm", {"exclude": []})
     assert r.status_code == 200, r.get_json()
     return rid, obs

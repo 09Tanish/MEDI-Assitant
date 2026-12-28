@@ -59,7 +59,7 @@ def test_a_deletion_that_was_taken_back_does_not_run_after_a_restore(make_app, t
     from preventvital.core.models import DataDeletionRequest
     from preventvital.privacy import erasure
     site = Site(make_app, tmp_path, "sqlite", request)
-    stays, leaves = _used(site.app, "stays@example.test"), _used(site.app, "leaves@example.test")
+    stays, _leaves = _used(site.app, "stays@example.test"), _used(site.app, "leaves@example.test")
     with site.app.app_context(), independent_session() as s:
         from preventvital.core.models import User
         for email in ("stays@example.test", "leaves@example.test"):

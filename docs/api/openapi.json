@@ -36096,6 +36096,12 @@
              "id": {
               "type": "string"
              },
+             "lab_tests": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
              "map_region": {
               "type": "string"
              },
@@ -36108,6 +36114,7 @@
             },
             "required": [
              "id",
+             "lab_tests",
              "map_region",
              "name",
              "system"
@@ -44770,6 +44777,9 @@
              "confirmed_at": {
               "type": "string"
              },
+             "counted": {
+              "type": "boolean"
+             },
              "loinc": {
               "type": [
                "null",
@@ -44830,6 +44840,7 @@
              "canonical_value",
              "comparator",
              "confirmed_at",
+             "counted",
              "loinc",
              "observation_id",
              "printed_flag",
@@ -47772,6 +47783,24 @@
              "processed_at": {
               "type": "string"
              },
+             "same_file": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "properties": {
+               "copies": {
+                "type": "integer"
+               },
+               "counted_report_id": {
+                "type": "string"
+               }
+              },
+              "required": [
+               "copies",
+               "counted_report_id"
+              ]
+             },
              "sample_date": {
               "type": "string"
              },
@@ -47794,6 +47823,7 @@
              "original_filename",
              "page_count",
              "processed_at",
+             "same_file",
              "sample_date",
              "size_bytes",
              "status"
@@ -48114,6 +48144,24 @@
             "processed_at": {
              "type": "string"
             },
+            "same_file": {
+             "type": [
+              "object",
+              "null"
+             ],
+             "properties": {
+              "copies": {
+               "type": "integer"
+              },
+              "counted_report_id": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "copies",
+              "counted_report_id"
+             ]
+            },
             "sample_date": {
              "type": [
               "null",
@@ -48289,6 +48337,7 @@
             "original_filename",
             "page_count",
             "processed_at",
+            "same_file",
             "sample_date",
             "size_bytes",
             "stats",
@@ -49230,7 +49279,19 @@
              "corrections": {
               "type": "object",
               "properties": {
+               "printed_name": {
+                "type": [
+                 "null",
+                 "string"
+                ]
+               },
                "reference_range": {
+                "type": [
+                 "null",
+                 "string"
+                ]
+               },
+               "test_id": {
                 "type": [
                  "null",
                  "string"
@@ -49778,6 +49839,12 @@
              "status": {
               "type": "string"
              },
+             "unsure_fields": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
              "warnings": {
               "type": "array",
               "items": {
@@ -49814,6 +49881,7 @@
              "scorable",
              "source_page",
              "status",
+             "unsure_fields",
              "warnings"
             ]
            }
@@ -50166,7 +50234,10 @@
                   }
                  },
                  "decision": {
-                  "type": "string"
+                  "type": [
+                   "null",
+                   "string"
+                  ]
                  },
                  "id": {
                   "type": "string"
@@ -50694,7 +50765,10 @@
                   }
                  },
                  "decision": {
-                  "type": "string"
+                  "type": [
+                   "null",
+                   "string"
+                  ]
                  },
                  "id": {
                   "type": "string"
@@ -50920,6 +50994,24 @@
              "corrections": {
               "type": "object",
               "properties": {
+               "printed_name": {
+                "type": [
+                 "null",
+                 "string"
+                ]
+               },
+               "reference_range": {
+                "type": [
+                 "null",
+                 "string"
+                ]
+               },
+               "test_id": {
+                "type": [
+                 "null",
+                 "string"
+                ]
+               },
                "unit": {
                 "type": "string"
                },
@@ -51470,6 +51562,12 @@
              "status": {
               "type": "string"
              },
+             "unsure_fields": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
              "warnings": {
               "type": "array",
               "items": {
@@ -51506,6 +51604,7 @@
              "scorable",
              "source_page",
              "status",
+             "unsure_fields",
              "warnings"
             ]
            }
@@ -51594,7 +51693,38 @@
             },
             "corrections": {
              "type": "object",
-             "properties": {}
+             "properties": {
+              "printed_name": {
+               "type": [
+                "null",
+                "string"
+               ]
+              },
+              "reference_range": {
+               "type": [
+                "null",
+                "string"
+               ]
+              },
+              "test_id": {
+               "type": [
+                "null",
+                "string"
+               ]
+              },
+              "unit": {
+               "type": [
+                "null",
+                "string"
+               ]
+              },
+              "value": {
+               "type": [
+                "null",
+                "string"
+               ]
+              }
+             }
             },
             "effective": {
              "type": "object",
@@ -51849,6 +51979,12 @@
             "status": {
              "type": "string"
             },
+            "unsure_fields": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             }
+            },
             "warnings": {
              "type": "array",
              "items": {
@@ -51885,6 +52021,7 @@
             "scorable",
             "source_page",
             "status",
+            "unsure_fields",
             "warnings"
            ]
           },
@@ -52405,6 +52542,12 @@
             "corrections": {
              "type": "object",
              "properties": {
+              "printed_name": {
+               "type": [
+                "null",
+                "string"
+               ]
+              },
               "reference_range": {
                "type": [
                 "null",
@@ -52952,6 +53095,12 @@
             "status": {
              "type": "string"
             },
+            "unsure_fields": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             }
+            },
             "warnings": {
              "type": "array",
              "items": {
@@ -52988,6 +53137,7 @@
             "scorable",
             "source_page",
             "status",
+            "unsure_fields",
             "warnings"
            ]
           },
@@ -55018,7 +55168,10 @@
                   }
                  },
                  "decision": {
-                  "type": "string"
+                  "type": [
+                   "null",
+                   "string"
+                  ]
                  },
                  "id": {
                   "type": "string"
@@ -55161,6 +55314,9 @@
            "items": {
             "type": "object",
             "properties": {
+             "comparable": {
+              "type": "integer"
+             },
              "results": {
               "type": "integer"
              },
@@ -55172,6 +55328,7 @@
              }
             },
             "required": [
+             "comparable",
              "results",
              "test_id",
              "test_name"
@@ -56708,6 +56865,9 @@
                "record": {
                 "type": "object",
                 "properties": {
+                 "default_kept_observation_id": {
+                  "type": "string"
+                 },
                  "detector": {
                   "type": "string"
                  },

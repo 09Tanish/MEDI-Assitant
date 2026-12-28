@@ -233,3 +233,11 @@ describe("switched-off tools", () => {
     expect(screen.queryByText("Risk insights unavailable")).toBeNull()
   })
 })
+
+it("signing out forgets which test was looked at", async () => {
+  const { forgetTests, lastTest, pinnedTests, rememberTest, savePinned } = await import("@/lib/trendPrefs")
+  rememberTest("hba1c"); savePinned(["hba1c", "tsh"])
+  forgetTests()
+  expect(lastTest()).toBeNull()
+  expect(pinnedTests()).toEqual([])
+})

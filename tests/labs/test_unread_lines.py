@@ -139,7 +139,7 @@ def test_confirmation_waits_for_every_line(missed_report):
     assert done["unread_lines"]["open"] == 0 and "unread_lines" not in [w["code"] for w in done["warnings"]]
     assert [ln["decision"] for ln in done["unread_lines"]["lines"]] == ["added", "not_a_result"]
     for o in api.get(f"{BASE}/reports/{rid}/observations").get_json()["observations"]:   # the reader's own row check
-        fields = o["provenance"]["open_required_fields"]
+        fields = o["unsure_fields"]
         if fields:
             assert o["raw"]["source"] != "user_entered"
             assert api.patch(f"{BASE}/reports/{rid}/observations/{o['id']}", {"verified_fields": fields}).status_code == 200

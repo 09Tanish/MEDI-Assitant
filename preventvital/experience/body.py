@@ -79,7 +79,7 @@ def _function(s: Session, items: list[dict]) -> list[dict]:
 def systems() -> dict:
     d = load()
     return {"version": d["version"], "review_status": d["review"]["status"], "review_note": d["review"]["note"],
-            "notice": NOTICE, "systems": [{k: x[k] for k in ("id", "name", "system", "map_region")}
+            "notice": NOTICE, "systems": [{k: x[k] for k in ("id", "name", "system", "map_region", "lab_tests")}
                                           for x in d["systems"]]}
 
 
