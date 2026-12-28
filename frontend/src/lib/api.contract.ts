@@ -10,10 +10,11 @@ import type { AccountProfile } from "@/components/health/AboutYou"
 import type { CardioAssessment } from "@/components/health/CardioMethodology"
 import type { DqSummary } from "@/components/health/InputReadiness"
 import type { Comparison } from "@/components/health/ReportCompare"
+import type { ToolReadiness } from "@/components/health/ToolLock"
 import type { DocIntel } from "@/components/labs/DocumentIntelligenceResearch"
 import type { ConsentStatus, Purpose } from "@/components/page"
 import type { Completeness, ConfirmedObservation, LabReport, ReportSummary, ResultCard, ReviewObservation, Trend, VitalTrend } from "@/lib/health"
-import type { ContextPanel, Conversation, Me, SafetyResponse, StoredMessage, VitaResponse, VitaStatus, VitaTool } from "@/lib/types"
+import type { ContextPanel, Conversation, Me, SafetyResponse, StoredMessage, VitaResponse, VitaTool } from "@/lib/types"
 import type { Detail, Systems } from "@/pages/BodyPage"
 import type { CareItem } from "@/pages/CarePlanPage"
 import type { Catalogue, Goal, Vital } from "@/pages/HealthProfilePage"
@@ -21,9 +22,10 @@ import type { Le8 } from "@/pages/HeartPage"
 import type { Obj } from "@/pages/KnowledgeAdminPage"
 import type { Chunk, Health, KAnswer, Topic, Topics } from "@/pages/KnowledgePage"
 import type { Processing } from "@/pages/LabsPage"
-import type { Consents, Enrollment, Readiness } from "@/pages/OverviewPage"
-import type { Catalogue as Catalogue_, Enrollment as Enrollment_, ProgressData, Recs } from "@/pages/ProgramsPage"
-import type { Corpus, Coverage, Evaluation, Overview, Release } from "@/pages/ResearchPage"
+import type { Deletion, Export, Records } from "@/pages/MyDataPage"
+import type { Home } from "@/pages/OverviewPage"
+import type { Catalogue as Catalogue_, Enrollment, ProgressData, Recs } from "@/pages/ProgramsPage"
+import type { Corpus, Coverage, Evaluation, Overview, Release, VitaStatus } from "@/pages/ResearchPage"
 import type { Item, ItemSummary } from "@/pages/ReviewPage"
 import type { Risks } from "@/pages/RisksPage"
 import type { MyConsents } from "@/pages/SettingsPage"
@@ -85,7 +87,6 @@ export function check() {
   page<Systems>(answer("GET /api/v1/experience/body-systems"))
   page<Detail>(answer("GET /api/v1/experience/body-systems/{system_id}"))
   page<{ items: CareItem[]; note: string }>(answer("GET /api/v1/experience/care"))
-  page<{ items: { id: string; kind: string; title: string; status: string; due_at: string | null; past_due: boolean }[] }>(answer("GET /api/v1/experience/care"))
   page<Le8>(answer("GET /api/v1/experience/le8-readiness"))
   page<Comparison>(answer("GET /api/v1/experience/reports/compare"))
   page<{ calculations: { value: string; unit: string; formula: string
@@ -116,17 +117,17 @@ export function check() {
   page<{ tests: { test_id: string; test_name: string; results: number }[]; notice: string }>(answer("GET /api/v1/labs/trends"))
   page<Trend>(answer("GET /api/v1/labs/trends/{test_id}"))
   page<ConsentStatus>(answer("GET /api/v1/me/consents"))
-  page<Consents>(answer("GET /api/v1/me/consents"))
   page<MyConsents>(answer("GET /api/v1/me/consents"))
+  page<Records>(answer("GET /api/v1/me/consents"))
+  page<{ deletion_requests: Deletion[] }>(answer("GET /api/v1/me/deletion-requests"))
+  page<Home>(answer("GET /api/v1/me/home"))
   page<{ profile: AccountProfile }>(answer("GET /api/v1/me/profile"))
   page<Catalogue_>(answer("GET /api/v1/programs"))
-  page<{ enrollments: Enrollment[] }>(answer("GET /api/v1/programs/enrollments"))
-  page<{ enrollments: Enrollment_[]; note: string }>(answer("GET /api/v1/programs/enrollments"))
+  page<{ enrollments: Enrollment[]; note: string }>(answer("GET /api/v1/programs/enrollments"))
   page<ProgressData>(answer("GET /api/v1/programs/enrollments/{enrollment_id}/progress"))
-  page<Readiness>(answer("GET /api/v1/programs/readiness"))
   page<Recs>(answer("GET /api/v1/programs/recommendations"))
   page<Risks>(answer("GET /api/v1/risks"))
-  page<Readiness>(answer("GET /api/v1/risks/{evaluation_id}"))
+  page<ToolReadiness>(answer("GET /api/v1/risks/{evaluation_id}"))
   page<ContextPanel>(answer("GET /api/v1/vita/context"))
   page<{ conversations: Conversation[] }>(answer("GET /api/v1/vita/conversations"))
   pageByKind<{ messages: StoredMessage[] }>(answer("GET /api/v1/vita/conversations/{conv_id}"))
@@ -134,7 +135,7 @@ export function check() {
   page<{ tools: VitaTool[] }>(answer("GET /api/v1/vita/tools"))
   page<Score>(answer("GET /api/v1/vital-score"))
   page<History>(answer("GET /api/v1/vital-score/history"))
-  page<Readiness>(answer("GET /api/v1/vital-score/readiness"))
+  page<ToolReadiness>(answer("GET /api/v1/vital-score/readiness"))
   page<{ result: unknown }>(answer("POST /api/v1/admin/knowledge/corpus/import"))
   page<{ note: string; source_id: string }>(answer("POST /api/v1/admin/knowledge/source-candidates"))
   page<{ note: string; emergency?: SafetyResponse }>(answer("POST /api/v1/assurance/incidents"))
@@ -144,5 +145,7 @@ export function check() {
   page<{ recovery_codes: string[] }>(answer("POST /api/v1/auth/second-factor/setup/confirm"))
   page<{ ended: number }>(answer("POST /api/v1/auth/sessions/revoke-others"))
   page<KAnswer>(answer("POST /api/v1/knowledge/ask"))
+  page<{ deletion_request: Deletion }>(answer("POST /api/v1/me/deletion-requests"))
+  page<Export>(answer("POST /api/v1/me/export"))
   pageByKind<VitaResponse>(answer("POST /api/v1/vita/messages"))
 }

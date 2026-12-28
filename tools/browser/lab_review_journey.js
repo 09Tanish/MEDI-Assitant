@@ -106,6 +106,7 @@ async function apiSend(p, method, path, data) {
 
   // ------------------------------------------------------------ age with a date
   await go(p, "/health-profile");
+  await p.getByRole("tab", { name: "About you" }).click();
   await p.getByRole("heading", { name: "About you" }).waitFor();
   await p.getByLabel("Age in years").fill("47");
   await p.getByLabel("Sex").selectOption("female");

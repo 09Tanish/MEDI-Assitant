@@ -66,6 +66,7 @@ def _register_pages(app: Flask) -> None:
     # module scripts and stylesheets only (script-src 'self'); style-src adds a per-response nonce, see _spa.
     spa_pages = {
         "/vita": ("vita", "VITA AI"), "/overview": ("overview", "Home"), "/settings": ("settings", "Settings"),
+        "/my-data": ("my-data", "My Data"),
         "/labs": ("labs", "My Reports"), "/trends": ("trends", "My Trends"),
         "/health-profile": ("health-profile", "Health Profile"), "/vital-score": ("vital-score", "Vital Score"),
         "/risks": ("risks", "Risk Insights"), "/programs": ("programs", "Preventive Programs"),

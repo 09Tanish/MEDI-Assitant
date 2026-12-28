@@ -7684,7 +7684,7 @@ export interface Answers {
       days_since_last?: null
       item: string
       label: string
-      last_recorded?: null
+      last_recorded?: null | string
       pending_confirmation?: number
       section: string
       state: string
@@ -11111,6 +11111,16 @@ export interface Answers {
       vital_score_snapshots?: number
     }
     withdrawn_purposes: Array<string>
+  }
+  "GET /api/v1/me/deletion-requests": {
+    deletion_requests: Array<{
+      completed_at: null | string
+      id: string
+      requested_at: string
+      scheduled_for: string
+      scope: string
+      status: string
+    }>
   }
   "POST /api/v1/me/deletion-requests": {
     deletion_request: {

@@ -32,6 +32,8 @@ async function focusInfo(p) {
     const heading = await p.locator("main h1").first().textContent().catch(() => null);
     results.page_heading = heading;
     await axe(p, `${w}-${scheme}: loaded`);
+    await p.getByRole("button", { name: "Show all records and tables" }).click(); await p.waitForTimeout(800);   // UX-02: on request
+    await axe(p, `${w}-${scheme}: all records shown`);
     await p.screenshot({ path: `${out}/dq-${w}-${scheme}.png`, fullPage: true });
     // keyboard walk of the loaded page
     const stops = []; for (let i = 0; i < 80; i++) { await p.keyboard.press("Tab"); const s = await focusInfo(p); if (!s) break; stops.push(s); }

@@ -8,6 +8,7 @@ import {
   type CriticalNotice, type MissingInfo, type Reference, type SupportingObservation,
 } from "@/components/assessment"
 import { InputReadiness } from "@/components/health/InputReadiness"
+import { ToolLock, useToolLock } from "@/components/health/ToolLock"
 import { ConsentGate, ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
 import { AskVitaActions } from "@/components/health/AskVitaActions"
 import { TONE_CLASS, type Tone, fmtDate } from "@/components/health/status"
@@ -57,10 +58,11 @@ function RuleCard({ r }: { r: Rule }) {
   )
 }
 
-function RiskView() {
+/** `locked`: the page already says that the tool is switched off; only what must still be seen is shown here. */
+function RiskView({ locked }: { locked: boolean }) {
   const q = useQuery({ queryKey: ["risks"], queryFn: () => api<Risks>("GET", "/risks") })
   if (q.isLoading) return <Skeleton className="h-72" />
-  if (q.isError) return <ErrorState error={q.error} what="Risk insights" />
+  if (q.isError) return locked ? null : <ErrorState error={q.error} what="Risk insights" />
   const d = q.data!
   const demo = d.demonstration ? d.demonstration_label : null
   const withRules = d.categories.filter((c) => c.rules.length)
@@ -70,7 +72,7 @@ function RiskView() {
       <DemoBanner label={demo} />
       <CriticalNotices notices={d.critical_notices} text={d.critical_notice_text} />
       {d.status === "clinical_configuration_unavailable" ? (
-        <Unavailable title="Risk insights unavailable" message={d.message} note={d.note} />
+        !locked && <Unavailable title="Risk insights unavailable" message={d.message} note={d.note} />
       ) : <>
         <p className="text-sm text-muted-foreground">{d.note} Evaluated {fmtDate(d.evaluated_at)} · engine {d.engine_version}.</p>
         {withRules.map((c) => (
@@ -96,14 +98,16 @@ function RiskView() {
 }
 
 export function RisksPage({ user }: { user: User }) {
+  const lock = useToolLock("risks")
   return (
     <AppShell current="risks" title="Risk Insights" user={user}>
       <Page>
         <PageHeader eyebrow="Prevention" title="Risk insights" description="Patterns in your confirmed laboratory results
           that a clinician-approved rule marks for follow-up. They are not diagnoses, and a rule that did not match does not
           mean you have no health risk." />
-        <ConsentGate need={["health_data_storage", "lab_report_processing"]} what="risk insights"><RiskView />
-          <InputReadiness op="health_risk" tool="Risk Insights" /></ConsentGate>
+        {lock ? <><ToolLock name="Risk Insights" reason={lock} /><RiskView locked /><InputReadiness op="health_risk" tool="Risk Insights" /></>
+          : lock === null && <ConsentGate need={["health_data_storage", "lab_report_processing"]} what="risk insights">
+            <RiskView locked={false} /><InputReadiness op="health_risk" tool="Risk Insights" /></ConsentGate>}
       </Page>
     </AppShell>
   )

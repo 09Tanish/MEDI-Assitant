@@ -1,6 +1,6 @@
 // Phase 22: patient experience. All records here are SYNTHETIC.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react"
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { ErrorBoundary } from "@/components/ErrorBoundary"
 import { ComparisonTable, type Comparison } from "@/components/health/ReportCompare"
@@ -31,17 +31,19 @@ const obs = (id: string, name: string, comparison: SummaryObservation["compariso
   sample_date: "2026-01-01", previous_compatible: null, limitations: [], ...over })
 
 describe("Home latest report", () => {
-  it("names results outside the range and labels a low result as below, never as above", () => {
+  it("names each result and marks a low one as below, never as above", () => {
     const d = { summary_version: "t", report: { id: "r", status: "confirmed", lab_name: "Lab", sample_date: "2026-01-01", confirmed_at: null, created_at: "", source: "" },
       totals: { within: 0, below: 1, above: 0, outside_expected: 0, unavailable: 0, observations: 1, compared: 1 }, distribution: [],
       lab_flagged: ["id-1"], lab_critical: [], outside_range: ["id-1"], comparison_unavailable: [], missing_information: [], repeated_tests: [],
       discussion_points: [], observations: [obs("id-1", "Haemoglobin", "below", { printed_flag: "L" })], notice: "", method: "" } as unknown as ReportSummary
-    const { container } = render(<LatestReportView report={{ id: "r" } as never} d={d} />)
-    const box = screen.getByText("Outside the printed range").parentElement!
-    expect(within(box).getByText("Haemoglobin")).toBeInTheDocument()
-    expect(within(box).getByText("Below range")).toBeInTheDocument()
-    expect(within(box).queryByText("Above range")).toBeNull()
-    expect(screen.getByText("Haemoglobin (L)")).toBeInTheDocument()
+    const { container } = render(<LatestReportView d={d} />)
+    const name = screen.getByRole("button", { name: /Haemoglobin/ })
+    expect(name).toHaveTextContent("↓")
+    expect(name).toHaveTextContent("below the printed range")
+    expect(name).not.toHaveTextContent("above")
+    expect(screen.getByText(/Flags printed by the laboratory: Haemoglobin \(L\)/)).toBeInTheDocument()
+    fireEvent.click(name)
+    expect(screen.getByText("Below the printed range")).toBeInTheDocument()
     expect(container.textContent).not.toContain("id-1")
   })
 })
