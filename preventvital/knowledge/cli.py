@@ -8,6 +8,8 @@ flask --app app preventvital knowledge <command>
                           record a clinical review; the reviewer must hold the clinician role
   delete DOC_KEY          remove a document from the index (registry tombstone kept)
   reindex [--missing-only] rebuild vectors from the registry (only explicit: never at startup)
+  import-corpus [--vectors FILE]  register + claims + changed documents (docs/operations/KNOWLEDGE_IMPORT.md)
+  vectors build|export --out FILE, vectors check FILE   vectors made once and shipped
   health                  index status
   search QUERY [--mode M] show retrieval hits (debugging; no answer generation)
 """
@@ -15,6 +17,7 @@ flask --app app preventvital knowledge <command>
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 
 import click
@@ -22,15 +25,43 @@ from flask import current_app
 from flask.cli import AppGroup
 from sqlalchemy import select
 
+from . import vectorbank
 from ..config import BASE_DIR
 from ..core import audit
 from ..core.db import independent_session
 from ..core.models import ROLE_CLINICIAN, User
 from .documents import DocumentError, load_document
+from .embeddings import EmbeddingUnavailable
 from .service import KnowledgeError, get_service
 from .vectorstore import VectorStoreUnavailable
 
 knowledge_group = AppGroup("knowledge", help="Medical knowledge index (RAG) commands.")
+
+
+def _progress():
+    """Lines on the error output: the step, counts, percent and elapsed time. No content."""
+    began = shown = time.monotonic()
+    step_now = None
+
+    def show(step: str, done: int, total: int) -> None:
+        nonlocal shown, step_now
+        now = time.monotonic()
+        if step == step_now and done < total and now - shown < 2:
+            return
+        shown, step_now = now, step
+        click.echo(f"{step}: {done}/{total} ({100 * done // max(total, 1)}%) after {now - began:.0f} s", err=True)
+    return show
+
+
+def _read_vectors(path: Path | None) -> dict | None:
+    if path is None:
+        return None
+    try:
+        found = vectorbank.read(path, vectorbank.Model(get_service().embedder))
+    except (vectorbank.VectorFileError, EmbeddingUnavailable) as exc:
+        raise click.ClickException(f"vector file refused: {exc}") from exc
+    click.echo(f"vector file: {len(found)} vectors", err=True)
+    return found
 
 
 @knowledge_group.command("ingest")
@@ -169,10 +200,12 @@ def delete_cmd(doc_key):
 
 @knowledge_group.command("reindex")
 @click.option("--missing-only", is_flag=True, help="Only index documents missing from the vector store.")
-def reindex_cmd(missing_only):
+@click.option("--vectors", type=click.Path(exists=True, dir_okay=False, path_type=Path), help="Vectors made before.")
+def reindex_cmd(missing_only, vectors):
+    known = _read_vectors(vectors)
     with independent_session() as s:
         try:
-            result = get_service().reindex(s, missing_only=missing_only)
+            result = get_service().reindex(s, missing_only=missing_only, vectors=known, progress=_progress())
         except VectorStoreUnavailable as exc:
             raise click.ClickException(f"vector store unavailable: {exc}") from exc
     audit.record("knowledge.reindex", details={"count": result["documents_indexed"], "method": "cli"})
@@ -225,25 +258,87 @@ def acquire_cmd(only, delay):
 
 @knowledge_group.command("import-corpus")
 @click.option("--category", help="Only this corpus category folder.")
-def import_corpus_cmd(category):
+@click.option("--vectors", type=click.Path(exists=True, dir_okay=False, path_type=Path), help="Vectors made before.")
+def import_corpus_cmd(category, vectors):
     """Sync the evidence register, then ingest corpus JSON (every new version is pending_review)."""
     from .corpus import CorpusError
     from .corpus_import import import_corpus, sync_claims, sync_register
 
     svc = get_service()
+    known = _read_vectors(vectors)
     try:
         with independent_session() as s:
             reg = sync_register(s)
             claims = sync_claims(s)
-            report = import_corpus(svc, s, category=category)
+            report = import_corpus(svc, s, category=category, vectors=known, progress=_progress())
     except CorpusError as exc:
         raise click.ClickException(str(exc)) from exc
     audit.record("knowledge.corpus.import",
                  details={"count": report.created + report.new_version, "outcome": f"failed={report.failed}",
                           "method": "cli"})
-    click.echo(json.dumps({"register": reg, "claims": claims, **report.as_dict()}, indent=1))
+    click.echo("preparing the word index ...", err=True)
+    try:    # stored on disk: a running server then loads it in about a second instead of building it at a question
+        svc.warm()
+    except Exception as exc:  # noqa: BLE001 - the import is done; the first question builds it
+        click.echo(f"not prepared: {type(exc).__name__}", err=True)
+    click.echo(json.dumps({"register": reg, "claims": claims, **report.as_dict(), "indexed_again": report.indexed_again},
+                          indent=1))
     click.echo("Imported documents are pending_review: development-only collection until a clinician approves "
                "each version.")
+
+
+@knowledge_group.group("vectors")
+def vectors_group():
+    """Vectors made once and shipped (docs/operations/KNOWLEDGE_IMPORT.md)."""
+
+
+@vectors_group.command("build")
+@click.option("--out", required=True, type=click.Path(dir_okay=False, path_type=Path))
+@click.option("--category", help="Only this corpus category folder.")
+def vectors_build_cmd(out, category):
+    """Calculate the vectors of every corpus passage into one file. The database is not read or changed."""
+    from .corpus_import import read_files, selected_files
+
+    svc = get_service()
+    documents, refused = read_files(selected_files(category=category))
+    texts: dict[str, str] = {}
+    for _source, loaded in documents:
+        texts.update(svc.texts_of(loaded.metadata.title, svc.drafts(loaded)))
+    try:
+        model = vectorbank.Model(svc.embedder)
+        cache = vectorbank.Cache(svc.cfg["KNOWLEDGE_DIR"] or out.parent, model)     # a stopped run goes on
+        have = cache.load()
+        vectorbank.fill(svc.embedder, texts, have, cache=cache, progress=_progress())
+        vectorbank.write(out, model, {k: have[k] for k in texts})
+    except EmbeddingUnavailable as exc:
+        raise click.ClickException(str(exc)) from exc
+    cache.clear()
+    click.echo(json.dumps({"model": svc.embedder.name, "vectors": len(texts), "files_refused": len(refused),
+                           "bytes": out.stat().st_size}))
+
+
+@vectors_group.command("export")
+@click.option("--out", required=True, type=click.Path(dir_okay=False, path_type=Path))
+def vectors_export_cmd(out):
+    """Write the vectors the index already holds into a file. Nothing is calculated."""
+    svc = get_service()
+    found: dict = {}
+    with independent_session() as s:
+        for doc in svc.documents(s):
+            found.update(svc.stored_vectors(s, doc))
+    try:
+        vectorbank.write(out, vectorbank.Model(svc.embedder), found)
+    except EmbeddingUnavailable as exc:
+        raise click.ClickException(str(exc)) from exc
+    click.echo(json.dumps({"model": svc.embedder.name, "vectors": len(found), "bytes": out.stat().st_size}))
+
+
+@vectors_group.command("check")
+@click.argument("path", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+def vectors_check_cmd(path):
+    """Refuse or accept a vector file for the model of this server. Changes nothing."""
+    _read_vectors(path)
+    click.echo("accepted")
 
 
 @knowledge_group.command("verify-sources")

@@ -7,7 +7,6 @@ Run:  python app.py      then open http://127.0.0.1:5000
 from __future__ import annotations
 
 import logging
-import sys
 from pathlib import Path
 
 from flask import Flask
@@ -43,16 +42,8 @@ def create_app(db_path: str | None = None, kb_path: str | None = None, *,
     return app
 
 
-def _load_search(application) -> None:
-    """The first start after the setup builds the word index of the library. Do it before the first visitor, as
-    deploy/gunicorn.conf.py does: a visitor who waits for it keeps everybody else from writing to SQLite."""
-    from preventvital.knowledge.service import get_service
-    print("Loading the medical library ...", flush=True)
-    try:
-        get_service(application).warm()
-    except Exception as exc:  # noqa: BLE001 - the emergency check does not need it, and the first question tries again
-        print(f"Not loaded in advance: {type(exc).__name__}", file=sys.stderr, flush=True)
+_load_search = server.load_search
 
 
 if __name__ == "__main__":
-    server.serve(create_app, BOTH, _load_search)
+    server.serve(create_app, BOTH, server.load_search)

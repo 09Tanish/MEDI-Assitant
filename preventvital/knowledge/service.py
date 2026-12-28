@@ -35,14 +35,16 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from . import vectorbank
 from ..core.db import utcnow
 from ..core.errors import ApiError
 from .documents import LoadedDocument, chunk_id, chunk_sections
 from .embeddings import Embedder, EmbeddingUnavailable, build_embedder
-from .models import KnowledgeChunk, KnowledgeDocument
+from .models import KnowledgeChunk, KnowledgeDocument, KnowledgeVector
 from .eligibility import load_state as load_eligibility
 from .retrieval import ChunkRecord, HybridRetriever, LexicalIndex, RetrievalResult, index_text
 from .vectorstore import COLLECTIONS, DatabaseVectorStore, VectorStoreUnavailable
@@ -59,6 +61,7 @@ class KnowledgeError(Exception):
 
 
 WAIT_FOR_INDEX = 3.0     # seconds
+WRITE_PORTION = 200      # passages written between two commits: the database is never locked for long
 
 
 def collection_for(doc: KnowledgeDocument) -> str | None:
@@ -117,6 +120,8 @@ class KnowledgeService:
 
     def store(self) -> DatabaseVectorStore:
         """The vector store, opened on first use. Raises VectorStoreUnavailable."""
+        if self._store is not None:
+            return self._store          # a question never waits for a writer (PO-06)
         with self._lock:
             if self._store is None:
                 try:
@@ -153,7 +158,40 @@ class KnowledgeService:
     def _metadata(doc: KnowledgeDocument) -> dict:
         return {"doc_key": doc.doc_key, "organization": doc.organization, "category": doc.category or ""}
 
-    def _index_document(self, s: Session, doc: KnowledgeDocument) -> tuple[bool, str | None]:
+    @staticmethod
+    def texts_of(title: str, chunks) -> dict[str, str]:
+        """{checksum: text} of what the model reads for a document's usable chunks."""
+        texts = (index_text(title, c.section, c.text) for c in chunks if FLAG_INSTRUCTION not in (c.flags or []))
+        return {vectorbank.key(t): t for t in texts}
+
+    def stored_vectors(self, s: Session, doc: KnowledgeDocument) -> dict[str, np.ndarray]:
+        """{checksum: vector} of what the index already holds for this document, for the model in use."""
+        by_id = {c.id: vectorbank.key(index_text(doc.title, c.section, c.text)) for c in doc.chunks}
+        rows = s.execute(select(KnowledgeVector.chunk_id, KnowledgeVector.vector).where(
+            KnowledgeVector.space == self.embedder.fingerprint, KnowledgeVector.doc_key == doc.doc_key)).all()
+        return {by_id[i]: np.frombuffer(v, dtype="<f4") for i, v in rows if i in by_id}
+
+    def is_indexed(self, s: Session, doc: KnowledgeDocument) -> bool:
+        collection = collection_for(doc)
+        if collection is None:
+            return True
+        usable = {c.id for c in doc.chunks if FLAG_INSTRUCTION not in (c.flags or [])}
+        held = set(s.scalars(select(KnowledgeVector.chunk_id).where(
+            KnowledgeVector.space == self.embedder.fingerprint, KnowledgeVector.collection == collection,
+            KnowledgeVector.doc_key == doc.doc_key)))
+        return doc.indexed_at is not None and usable <= held
+
+    def _embed(self, texts: list[str], known: dict[str, np.ndarray] | None) -> np.ndarray:
+        """Vectors calculated before the transaction are used; what they lack is calculated now."""
+        if not known:
+            return self.embedder.embed_documents(texts)
+        keys = [vectorbank.key(t) for t in texts]
+        lack = [t for k, t in zip(keys, texts, strict=True) if k not in known]
+        new = iter(self.embedder.embed_documents(lack)) if lack else iter(())
+        return np.stack([known[k] if k in known else next(new) for k in keys])
+
+    def _index_document(self, s: Session, doc: KnowledgeDocument,
+                        vectors: dict[str, np.ndarray] | None = None) -> tuple[bool, str | None]:
         """Put a document's usable chunks into its collection. Returns (indexed, error)."""
         collection = collection_for(doc)
         try:
@@ -164,8 +202,8 @@ class KnowledgeService:
                 return True, None
             chunks = [c for c in doc.chunks if FLAG_INSTRUCTION not in (c.flags or [])]
             if chunks:
-                vectors = self.embedder.embed_documents([index_text(doc.title, c.section, c.text) for c in chunks])
-                store.upsert(collection, [c.id for c in chunks], vectors, [self._metadata(doc) for _ in chunks], s)
+                matrix = self._embed([index_text(doc.title, c.section, c.text) for c in chunks], vectors)
+                store.upsert(collection, [c.id for c in chunks], matrix, [self._metadata(doc) for _ in chunks], s)
             doc.embedding_model = self.embedder.name
             doc.indexed_at = utcnow()
             return True, None
@@ -176,7 +214,16 @@ class KnowledgeService:
         finally:
             self._invalidate()
 
-    def ingest(self, s: Session, loaded: LoadedDocument, *, actor_user_id: str | None = None) -> IngestOutcome:
+    def index_again(self, s: Session, doc: KnowledgeDocument, vectors: dict[str, np.ndarray] | None = None):
+        with self._lock:
+            return self._index_document(s, doc, vectors)
+
+    def drafts(self, loaded: LoadedDocument):
+        return chunk_sections(loaded.sections, self.cfg["KNOWLEDGE_CHUNK_TARGET_CHARS"],
+                              self.cfg["KNOWLEDGE_CHUNK_MAX_CHARS"])
+
+    def ingest(self, s: Session, loaded: LoadedDocument, *, actor_user_id: str | None = None,
+               vectors: dict[str, np.ndarray] | None = None) -> IngestOutcome:
         key = loaded.metadata.key()
         meta = loaded.metadata
         with self._lock:
@@ -187,9 +234,7 @@ class KnowledgeService:
             outcome = "created" if last == 0 else "new_version"
             if current is not None:
                 current.status = "superseded"
-            drafts = chunk_sections(
-                loaded.sections, self.cfg["KNOWLEDGE_CHUNK_TARGET_CHARS"], self.cfg["KNOWLEDGE_CHUNK_MAX_CHARS"]
-            )
+            drafts = self.drafts(loaded)
             doc = KnowledgeDocument(
                 doc_key=key,
                 version=last + 1,
@@ -225,7 +270,7 @@ class KnowledgeService:
             ]
             s.add(doc)
             s.flush()
-            indexed, err = self._index_document(s, doc)
+            indexed, err = self._index_document(s, doc, vectors)
             return IngestOutcome(doc, outcome, indexed, err)
 
     def review(
@@ -281,26 +326,47 @@ class KnowledgeService:
             self._invalidate()
             return doc
 
-    def reindex(self, s: Session, *, missing_only: bool = False) -> dict:
-        """Rebuild the vector index from the registry. Raises VectorStoreUnavailable."""
+    def reindex(self, s: Session, *, missing_only: bool = False, vectors: dict[str, np.ndarray] | None = None,
+                progress: vectorbank.Progress | None = None) -> dict:
+        """Rebuild the vector index from the registry. Raises VectorStoreUnavailable.
+
+        AI-03: vectors are calculated before anything is written, and what is written is committed in portions, so the
+        caller's transaction is committed by this call. `vectors`: from a checked vector file (vectorbank.read).
+        """
+        store = self.store()
+        s.commit()
+        docs = self.documents(s)
+        expected: dict[str, set[str]] = {c: set() for c in COLLECTIONS}
+        for doc in docs:
+            col = collection_for(doc)
+            if col:
+                expected[col].update(c.id for c in doc.chunks if FLAG_INSTRUCTION not in (c.flags or []))
+        todo = [d for d in docs if (collection_for(d) or d.indexed_at)
+                and not (missing_only and collection_for(d) and self.is_indexed(s, d))]
+        texts: dict[str, str] = {}
+        for doc in todo:
+            if collection_for(doc):
+                texts.update(self.texts_of(doc.title, doc.chunks))
+        s.commit()
+        have = dict(vectors or {})
+        cache = vectorbank.Cache(self.cfg["KNOWLEDGE_DIR"], vectorbank.Model(self.embedder))
+        try:
+            have.update({k: v for k, v in cache.load().items() if k not in have})
+            vectorbank.fill(self.embedder, texts, have, cache=cache, progress=progress)
+        except EmbeddingUnavailable:
+            log.warning("Knowledge index: the model is not available")
+        done = written = 0
+        for n, doc in enumerate(todo, start=1):
+            with self._lock:
+                self._index_document(s, doc, have)
+                done += 1
+                written += doc.chunk_count
+                if written >= WRITE_PORTION or n == len(todo):
+                    s.commit()
+                    written = 0
+                    if progress:
+                        progress("documents", n, len(todo))
         with self._lock:
-            store = self.store()
-            docs = self.documents(s)
-            expected: dict[str, set[str]] = {c: set() for c in COLLECTIONS}
-            done = 0
-            for doc in docs:
-                col = collection_for(doc)
-                if col:
-                    expected[col].update(c.id for c in doc.chunks if FLAG_INSTRUCTION not in (c.flags or []))
-            present = {c: store.ids(c, s) for c in COLLECTIONS}
-            for doc in docs:
-                col = collection_for(doc)
-                ids = {c.id for c in doc.chunks if FLAG_INSTRUCTION not in (c.flags or [])}
-                if missing_only and col and ids <= present[col] and doc.indexed_at is not None:
-                    continue
-                if col or doc.indexed_at:
-                    self._index_document(s, doc)
-                    done += 1
             stray = 0
             for c in COLLECTIONS:
                 extra = sorted(store.ids(c, s) - expected[c])
@@ -308,12 +374,15 @@ class KnowledgeService:
                     store.delete_ids(c, extra, s)
                     stray += len(extra)
             self._invalidate()
-            return {
+            out = {
                 "documents_indexed": done,
                 "stray_vectors_removed": stray,
                 "approved_vectors": store.count("approved", s),
                 "unreviewed_vectors": store.count("unreviewed_dev", s),
             }
+            s.commit()
+        cache.clear()
+        return out
 
     def rollback(self, s: Session, doc_key: str, to_version: int) -> KnowledgeDocument:
         """Phase 18: make an earlier, superseded version active again (e.g. a new upstream version was wrong).
@@ -578,6 +647,6 @@ def get_service(app=None) -> KnowledgeService:
     svc = app.extensions.get("preventvital_knowledge")
     if svc is None:
         ext = app.extensions["preventvital"]
-        svc = KnowledgeService(ext.cfg, ext.db.session_factory)
-        app.extensions["preventvital_knowledge"] = svc
+        # two first questions at the same moment must get the same service, and so the same locks (PO-06)
+        svc = app.extensions.setdefault("preventvital_knowledge", KnowledgeService(ext.cfg, ext.db.session_factory))
     return svc

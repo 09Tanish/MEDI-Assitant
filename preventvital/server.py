@@ -147,6 +147,17 @@ def refuse_without_safety(app: Flask) -> None:
         raise ConfigError(f"Not started: the release records cannot be read ({type(exc).__name__})") from exc
 
 
+def load_search(app: Flask) -> None:
+    """The first start after the setup builds the word index of the library. Do it before the first visitor, as
+    deploy/gunicorn.conf.py does: a visitor who waits for it keeps everybody else from writing to SQLite."""
+    from .knowledge.service import get_service
+    print("Loading the medical library ...", flush=True)
+    try:
+        get_service(app).warm()
+    except Exception as exc:  # noqa: BLE001 - the emergency check does not need it, and the first question tries again
+        print(f"Not loaded in advance: {type(exc).__name__}", file=sys.stderr, flush=True)
+
+
 def serve(create_app: Callable[..., Flask], application: str, prepare: Callable[[Flask], None] | None = None) -> None:
     """`python app.py`, `python run_preventvital.py` and `python run_medibot.py`."""
     this, own_env = APPLICATIONS[application], ENV_VAR
@@ -163,7 +174,7 @@ def serve(create_app: Callable[..., Flask], application: str, prepare: Callable[
     app = create_app(env=env)
     if notice := emergency_notice(app):
         print(f"\n{'!' * 78}\n{notice}\nHow to install it: README.md, Quick start.\n{'!' * 78}\n", file=sys.stderr, flush=True)
-    if prepare and os.environ.get("PREVENTVITAL_DEMO") == "1":
+    if prepare:     # every start, as in production: no visitor waits for the library (PO-06)
         prepare(app)
     # Never a console in the browser: the debugger may show an error, not run code (IR-06).
     app.run(host=host, port=port, debug=os.environ.get(f"{this.prefix}_DEBUG") == "1", **local_only.DEBUGGER)
