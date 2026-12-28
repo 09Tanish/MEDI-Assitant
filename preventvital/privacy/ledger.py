@@ -10,6 +10,7 @@ account and can be made again, so its entry ends with the time of the deletion: 
 
 Phase 17: a backup also holds old passwords, old authenticator apps and removed staff roles. A change of one of these is
 written down the same way (`password`, `factor`, `role`), so that after a restore the old one does not work again.
+`cancel` is the number of a request to delete an account that the person took back: a restored backup still has it waiting.
 Since E06 every line is also saved in the database, in the same transaction as the deletion. A full disk or a stop at the
 wrong moment therefore loses nothing: `in_step` writes what is missing in the file. The file stays the list that counts after
 a restore, because a restored database knows only the lines of its backup.
@@ -36,7 +37,7 @@ log = logging.getLogger(__name__)
 LEDGER_NAME = ".erased-accounts"
 # In the order of deleting again: a withdrawn consent takes most of the rest with it.
 KINDS = ("account", "chat", "vita", "consent", "pilot", "report", "reading", "lifestyle", "goal", "history", "family",
-         "care", "enrollment", "profile", "password", "factor", "role")
+         "care", "enrollment", "profile", "cancel", "password", "factor", "role")
 TIMED = ("profile", "password", "factor", "role")       # can be made again: only what is older than the entry goes
 SECURITY = ("password", "factor", "role")
 SEEN_NAME = LEDGER_NAME + ".seen"

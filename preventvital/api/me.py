@@ -234,7 +234,7 @@ def cancel_deletion(request_id):
         req = get_owned_or_404(DataDeletionRequest, request_id)
         if req.status != "scheduled":
             raise ApiError(409, "not_cancellable", "This request can no longer be cancelled.")
-        req.status = "cancelled"
+        erasure.cancel_deletion(get_session(), req)
     audit.record("account.deletion_cancel", actor_user_id=user.id, target_type="data_deletion_request",
                  target_id=req.id)
     return jsonify({"deletion_request": _deletion_json(req)})

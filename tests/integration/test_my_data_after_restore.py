@@ -50,3 +50,37 @@ def test_download_withdrawal_and_deletion_work_after_a_restore(make_app, tmp_pat
     assert api.get(LIST).get_json() == {"deletion_requests": []}
     assert api.post(LIST, CONFIRM).get_json()["deletion_request"]["status"] == "completed"
     assert Api(app).login("after.restore@example.test").status_code == 401
+
+
+def test_a_deletion_that_was_taken_back_does_not_run_after_a_restore(make_app, tmp_path, backup_key, request):  # noqa: F811
+    from datetime import timedelta
+
+    from preventvital.core.db import independent_session, utcnow
+    from preventvital.core.models import DataDeletionRequest
+    from preventvital.privacy import erasure
+    site = Site(make_app, tmp_path, "sqlite", request)
+    stays, leaves = _used(site.app, "stays@example.test"), _used(site.app, "leaves@example.test")
+    with site.app.app_context(), independent_session() as s:
+        from preventvital.core.models import User
+        for email in ("stays@example.test", "leaves@example.test"):
+            user = next(u for u in s.query(User) if u.email == email)
+            erasure.schedule_deletion(s, user, 24 * 3600)
+    bundle = backup.create_backup(site.url, str(site.files), str(site.tmp / "b"))
+    waiting = stays.get(LIST).get_json()["deletion_requests"][0]
+    assert waiting["status"] == "scheduled" and stays.post(f"{LIST}/{waiting['id']}/cancel").status_code == 200
+    with site.app.app_context():
+        assert maintenance.run()["failed"] == []
+    app, _ = site.restore(bundle)
+    with app.app_context(), independent_session() as s:                 # the restored copy: both wait, and the time is over
+        for row in s.query(DataDeletionRequest):
+            assert row.status == "scheduled"
+            row.scheduled_for = utcnow() - timedelta(hours=1)
+        s.flush()
+        assert waiting["id"] not in [r.id for r in erasure.due_requests(s)] and len(erasure.due_requests(s)) == 1
+    finish(app)
+    with app.app_context():
+        maintenance.run()
+    api = Api(app)
+    assert api.login("stays@example.test").status_code == 200
+    assert api.get(LIST).get_json()["deletion_requests"][0]["status"] == "cancelled"
+    assert Api(app).login("leaves@example.test").status_code == 401
