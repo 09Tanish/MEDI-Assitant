@@ -35,7 +35,7 @@
   "medibot_app.py": "001227577bdc59d5735cbe11844e92af981fb9352d4becfa49a22b45d3b2f92c",
   "medibot_settings.py": "e6bea8276c588d7abb1d3e209e6bcbfbc8368ff9271c35001e9b236839132ea6",
   "preventvital/data_access.py": "0a8fb1b34563eac051187382228bd73eeb4c230aace13414d1ea37b9a40cb426",
-  "governance/database_access.json": "20d7744efc35d13b67a06a4d72de83600c62d4c92e9ee98021a326ee4871e0e6",
+  "governance/database_access.json": "bfcec2288e8b6bb79d792dbeba893a967839dcc0f47932eb815a1feb1fca8c07",
   "preventvital/labs/parser.py": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078",
   "preventvital/labs/normalize.py": "80a0b4cc37da5c31557574571c79ecf59694379f5a18b3a6f8265c1cbf7fb1b9",
   "preventvital/labs/catalogue.py": "356eb1a7325cafd3c05bb24795ec03d972ea8fda644cd50f804df6ed5650b1a5",
@@ -48,7 +48,7 @@
   "preventvital/core/approvals.py": "e1a258a402233b63c915613ebaeb94a795aff7bf512a3fd470fba2b927adc84a",
   "preventvital/core/keystore.py": "3aa7dc574bd4e44b21269d7d77b457da269f4549296ae8070aaee9a8f83a27c0",
   "preventvital/chatmemory/store.py": "a9e9368054429e80190045dade0de90ae926a57699e90880a66690467651299f",
-  "preventvital/privacy/ledger.py": "b0661f1c583c924ab627ce782c6e35f909bcdca18d56bb57e04d0f6a017b90c2",
+  "preventvital/privacy/ledger.py": "47665e80dee1456bd2c34546e1b3595d5f30cba45280aad48394213376f97904",
   "preventvital/assurance/gates.py": "bfd300d10b86cac884ff4b7da76f07c5be08c9199edb1362ca173bd125cbb3e9",
   "preventvital/assurance/dual_review.py": "e9ad8ebdeafb10616cd6242132a5a8a05a81f2004b9a4067c6640ec29ebb69c4",
   "preventvital/assurance/access.py": "e78a667ffa6c98806162176f979fdcaa4828b46e362165f30c0d0183943259ef",
@@ -83,9 +83,9 @@
   "governance/gates.json": "9a5acf2dafca16ef8996d593dd19e407f8345e183ad0e7d37486f5d912f974d6",
   "governance/capabilities.json": "a984c64b423b2f000e82643da51cc01f63a5890dcd229c5d7b68d9be147a5b2b",
   "governance/claims.json": "d02524466873c18b12b894bee8b83b96ba7a7f6b5fb2ae569bfd56bf9cebdd94",
-  "governance/hazards.json": "ea72a0b2148c1b244f96369dea42568c9b0139ccf180bb58137ade50bb2f7615",
+  "governance/hazards.json": "e367d9f1e48107bdd82c96f93e84f32dd04aaa2619f0fea6813e742a772da7c5",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "0efa1e2a4616eb28b20d3421d19a057ccc2665c1cd186d322d0cc1dcddd0a5ee",
+  "governance/requirements.json": "816c3adbbed18fcabd7e545129ed3220ff5700c3d003c73d10833f3ace11d22b",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "1b7827c0194e4bc07a8929ca3bb66b86b057f359ace980615e5fb3e380a1c325",
@@ -2788,6 +2788,38 @@
     "governance/requirements.json": {
      "previous": "28363c006f12ca181b6527fe2effba03b5cff174498c50612695ea4c52d07e31",
      "new": "0efa1e2a4616eb28b20d3421d19a057ccc2665c1cd186d322d0cc1dcddd0a5ee"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-060",
+   "date": "2026-12-28",
+   "summary": "E06: every entry of the list of deletions is saved with the deletion; unencrypted database connections are reported",
+   "rationale": "A full disk or a stop between the commit and the file lost an entry, so erased data could return after a restore.",
+   "regression_evidence": [
+    "tests/integration/test_ledger_durability.py,tests/integration/test_recovery_lock.py,tests/integration/test_deletions_after_restore.py,tests/integration/test_data_border.py"
+   ],
+   "hazards": [
+    "HAZ-079"
+   ],
+   "artifacts": {
+    "governance/database_access.json": {
+     "previous": "20d7744efc35d13b67a06a4d72de83600c62d4c92e9ee98021a326ee4871e0e6",
+     "new": "bfcec2288e8b6bb79d792dbeba893a967839dcc0f47932eb815a1feb1fca8c07"
+    },
+    "preventvital/privacy/ledger.py": {
+     "previous": "b0661f1c583c924ab627ce782c6e35f909bcdca18d56bb57e04d0f6a017b90c2",
+     "new": "47665e80dee1456bd2c34546e1b3595d5f30cba45280aad48394213376f97904"
+    },
+    "governance/hazards.json": {
+     "previous": "ea72a0b2148c1b244f96369dea42568c9b0139ccf180bb58137ade50bb2f7615",
+     "new": "e367d9f1e48107bdd82c96f93e84f32dd04aaa2619f0fea6813e742a772da7c5"
+    },
+    "governance/requirements.json": {
+     "previous": "0efa1e2a4616eb28b20d3421d19a057ccc2665c1cd186d322d0cc1dcddd0a5ee",
+     "new": "816c3adbbed18fcabd7e545129ed3220ff5700c3d003c73d10833f3ace11d22b"
     }
    },
    "approval_status": "pending_review",

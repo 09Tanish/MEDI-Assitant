@@ -2721,12 +2721,17 @@
     {
      "control": "Encrypted copies of the list with a key of their own",
      "ref": "preventvital/privacy/ledger_copy.py"
+    },
+    {
+     "control": "Every line is saved in the database together with the deletion; maintenance repairs the file",
+     "ref": "preventvital/privacy/ledger.py"
     }
    ],
    "verification": [
     "tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup",
     "tests/integration/test_deletions_after_restore.py",
-    "tests/integration/test_recovery_lock.py"
+    "tests/integration/test_recovery_lock.py",
+    "tests/integration/test_ledger_durability.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",

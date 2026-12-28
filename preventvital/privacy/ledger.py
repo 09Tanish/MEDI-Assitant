@@ -10,6 +10,9 @@ account and can be made again, so its entry ends with the time of the deletion: 
 
 Phase 17: a backup also holds old passwords, old authenticator apps and removed staff roles. A change of one of these is
 written down the same way (`password`, `factor`, `role`), so that after a restore the old one does not work again.
+Since E06 every line is also saved in the database, in the same transaction as the deletion. A full disk or a stop at the
+wrong moment therefore loses nothing: `in_step` writes what is missing in the file. The file stays the list that counts after
+a restore, because a restored database knows only the lines of its backup.
 `note_seen` writes beside the ledger how far it was complete at which moment; a recovery needs that.
 """
 from __future__ import annotations
@@ -27,7 +30,7 @@ from flask import current_app, has_app_context
 from sqlalchemy import event, select
 from sqlalchemy.orm import Session
 
-from ..core.models import ConsentRecord, DataDeletionRequest
+from ..core.models import ConsentRecord, DataDeletionRequest, DeletionEntry
 
 log = logging.getLogger(__name__)
 LEDGER_NAME = ".erased-accounts"
@@ -37,6 +40,7 @@ KINDS = ("account", "chat", "vita", "consent", "pilot", "report", "reading", "li
 TIMED = ("profile", "password", "factor", "role")       # can be made again: only what is older than the entry goes
 SECURITY = ("password", "factor", "role")
 SEEN_NAME = LEDGER_NAME + ".seen"
+LINE = r"(?:[a-z]+:)?[0-9a-f]{32}(?:@\d{1,18})?"          # every kind, also one that is newer than this program
 Again = Callable[[Session, list[str]], int]
 _again: dict[str, Again] = {}
 _QUEUE = "deletions_to_record"
@@ -70,7 +74,7 @@ def _write(s: Session) -> None:
                 EncryptedFileStore(target.parent).ensure_initialized()
             _append(target, lines)
         except OSError:
-            log.error("a deletion could not be written to the ledger of deletions")
+            log.error("a deletion could not be written to the ledger of deletions; maintenance will write it from the database")
 
 
 def _forget(s: Session, previous) -> None:
@@ -82,7 +86,10 @@ def record_after_commit(s: Session, kind: str, numbers: Iterable[str]) -> None:
     if kind not in KINDS:
         raise ValueError(f"unknown kind of deletion: {kind}")
     target, lines = path(), [_entry(kind, n) for n in numbers]
-    if target is None or not lines:
+    if not lines:
+        return
+    s.add_all(DeletionEntry(line=line) for line in lines)
+    if target is None:
         return
     s.info.setdefault(_QUEUE, []).append((target, kind, lines))
     if not event.contains(s, "after_commit", _write):
@@ -207,3 +214,41 @@ def merge(lines: Iterable[str]) -> int:
     if new:
         _append(target, new)
     return len(new)
+
+
+# --------------------------------------------------------------------------------------- the copy in the database (E06)
+class LedgerRebuildError(RuntimeError):
+    pass
+
+
+def in_step(s: Session) -> int:
+    """File and database get the lines that only the other one has. Returns how many the file had missed.
+    Never for a restored database, and never when the file is gone: then a person has to look (`rebuild`)."""
+    target = path()
+    if target is None or not target.exists():
+        return 0
+    known = set(s.scalars(select(DeletionEntry.line)))
+    in_file = {x for x in target.read_text().splitlines() if re.fullmatch(LINE, x)}
+    s.add_all(DeletionEntry(line=line) for line in sorted(in_file - known))
+    return merge(known - in_file)
+
+
+def _expected(s: Session) -> set[str]:
+    """What the other tables say must be in the list."""
+    gone = s.scalars(select(DataDeletionRequest.user_id).where(DataDeletionRequest.status == "completed"))
+    withdrawn = s.scalars(select(ConsentRecord.id).where(ConsentRecord.status == "withdrawn"))
+    return {_entry("account", n) for n in gone} | {_entry("consent", n) for n in withdrawn}
+
+
+def rebuild(s: Session) -> int:
+    """A lost file, written again from the database. Only for a database that was not put back: it cannot know what came later."""
+    target = path()
+    if target is None:
+        raise LedgerRebuildError("no directory for the list of deletions is set")
+    if target.exists():
+        raise LedgerRebuildError("the list of deletions is there; maintenance keeps it complete")
+    known = set(s.scalars(select(DeletionEntry.line)))
+    if missing := len(_expected(s) - known):
+        raise LedgerRebuildError(f"the database does not know the whole list: {missing} entries are missing. Use the newest encrypted copy")
+    _append(target, sorted(known))
+    return len(known)

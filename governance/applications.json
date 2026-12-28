@@ -47,7 +47,7 @@
  ],
  "tables": {
   "medibot": ["conversations", "messages", "chat_sessions", "chat_session_conversations"],
-  "shared": ["audit_events", "audit_seals", "rate_limits", "recovery_locks", "service_controls", "release_gate_decisions", "incident_reports", "review_items", "review_assignments",
+  "shared": ["audit_events", "audit_seals", "deletion_entries", "rate_limits", "recovery_locks", "service_controls", "release_gate_decisions", "incident_reports", "review_items", "review_assignments",
              "review_decisions", "review_item_events", "reviewer_credentials", "knowledge_sources", "knowledge_documents", "knowledge_chunks", "knowledge_vectors", "knowledge_claims",
              "knowledge_ingestion_errors", "users", "roles", "user_roles", "auth_sessions", "password_reset_tokens", "staff_second_factors", "staff_recovery_codes"],
   "preventvital": "every other table",

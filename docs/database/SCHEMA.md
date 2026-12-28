@@ -75,6 +75,10 @@ audit_events.actor_user_id       (no FK: survives erasure; append-only)
 `id` BigInteger PK (Integer on SQLite); `occurred_at` (indexed); `actor_user_id` NULL (indexed); `action` String(64) (indexed); `outcome` (`success`/`failure`/`denied`); `target_type`, `target_id` NULL; `request_id`; `ip_hmac` (HMAC-SHA256 of client IP); `details` JSON (allow-listed keys only, no health data).
 Database triggers reject UPDATE and DELETE on both SQLite and PostgreSQL.
 
+### `deletion_entries`
+
+`id` PK; `line` String(80), indexed: one line of the list of deletions (random numbers only); `created_at`. Saved in the same transaction as the deletion (migration 0026). `maintenance` keeps it and the file outside the database equal; after a restore only the file counts.
+
 ### `data_deletion_requests`
 `id` PK; `user_id` String(32) (indexed, no FK); `scope` (`account`); `status` CHECK `scheduled`/`completed`/`cancelled`/`failed`; `requested_at`; `scheduled_for`; `completed_at` NULL; `summary` JSON (row counts only).
 

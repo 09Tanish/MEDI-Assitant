@@ -393,7 +393,8 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 178. No backup, copy of the list of deletions, alert or exercise runs anywhere: no host, storage, schedule or person on duty exists. Limits for lost data and time are proposals (24 and 4 hours).
 179. A rebuilt image has the newest system updates, a running one ages. Flaws without an update and the two PostgreSQL programs in the image are not listed by any check. The base image is not
      fixed by its checksum and no image is signed.
-180. The program does not check whether the connection to the database is encrypted.
+180. **Corrected on 2026-12-28 (E06).** In production `maintenance` reports an unencrypted connection to a database on another computer. It reports it and does not refuse to start.
+     Earlier text: The program does not check whether the connection to the database is encrypted.
 181. Prices in the cost comparison were read through a search service; some could not be confirmed at the provider ([comparison](../operations/phase17/HOSTING_AND_COSTS.md)).
 182. **Cause not found.** In 2 of 10 runs on the Windows test machine during Phase 17 the browser could not load one file (`ERR_NO_BUFFER_SPACE`, no memory for a connection in Windows). It was not seen
      in the runs before. The page then says that it could not be shown, names 112 and offers to load again. The check was not relaxed; a failed run has to be looked at and repeated. Seen again on 2026-12-27 in 1 of 2 runs of #45; the repeated run passed. Both first runs of #50 failed one page or step: one named this error, in the other the browser never sent the request that saves a report and the check did not say why. Since then it names refused and failed requests.
@@ -409,3 +410,10 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 192. The other direction has no such wall: PreventVital's role owns all tables, because it deletes old chats and makes the backup. It cannot read chats that MediBot encrypted with its own key.
 193. MediBot's role can add false lines to the audit log and can read names and registrations of reviewers and the reasons of releases and stops. The directory with the list of deletions is common to both applications; a stranger on MediBot's server could damage it. Only the encrypted copies protect it.
 194. Roles were tested on PostgreSQL 16 on test machines, not at a hosting provider. Whether a provider lets the owner create a second role has to be checked there. In development without PostgreSQL there is no wall, only a file for each application; people who used a separate start before SEP-4 find a new, empty file, and the start names the old one.
+
+## Completion run (2026-12-28)
+
+195. Every line of the list of deletions is now also saved in the database, together with the deletion, and `maintenance` writes a missing line into the file. A full disk or a stop
+     between the two loses nothing. **HAZ-079 stays open:** when the database and the file are lost together, the deletions since the newest encrypted copy are lost.
+     Such copies must lie elsewhere, and no such place exists yet (178).
+196. PreventVital and MediBot have separate images, versions and release lists (SEP-6), but both images still contain the program code of `preventvital/` and `chatbot/`.

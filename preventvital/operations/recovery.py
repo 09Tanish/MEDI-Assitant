@@ -350,6 +350,25 @@ def reconcile_cmd(erasure_ledger):
         click.echo(f"{name}: {n}")
 
 
+@group.command("rebuild-list")
+@click.option("--database-was-not-restored", is_flag=True, required=True, help="You have checked that this database was never put back.")
+def rebuild_list_cmd(database_was_not_restored):
+    """Write the lost file with the list of deletions again from the running database."""
+    if not database_was_not_restored:
+        raise click.ClickException("check first that the database was never put back")
+    with independent_session() as s:
+        recovery.detect(s, _ext().cfg)
+    try:
+        with independent_session() as s:
+            if recovery.open_lock(s) is not None:
+                raise click.ClickException("this database was restored: use `recovery reconcile` with the newest copy of the list")
+            n = ledger.rebuild(s)
+    except ledger.LedgerRebuildError as exc:
+        raise click.ClickException(str(exc)) from exc
+    audit.record("ops.ledger.rebuilt", details={"count": n})
+    click.echo(f"List of deletions written again: {n} entries. Run maintenance and make a new encrypted copy.")
+
+
 @group.command("confirm")
 @click.argument("item", type=click.Choice(["deletions", "staff", "release", "database"]))
 @click.option("--by", required=True, help="Name of the person who looked at the list.")

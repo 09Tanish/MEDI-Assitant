@@ -7,6 +7,7 @@
   "chat_sessions": {"rights": ["SELECT", "INSERT", "UPDATE", "DELETE"], "why": "MediBot's own: open chats"},
   "chat_session_conversations": {"rights": ["SELECT", "INSERT", "UPDATE", "DELETE"], "why": "MediBot's own: open chats"},
   "audit_events": {"rights": ["INSERT"], "read": ["id"], "number": "id", "why": "Add a line to the audit log. It can read the number of a line, never a line, and cannot change or delete one"},
+  "deletion_entries": {"rights": ["INSERT"], "why": "A deleted chat is added to the list of deletions. It can read, change or remove no line"},
   "alembic_version": {"rights": ["SELECT"], "why": "Is the database at the version this program needs?"},
   "service_controls": {"rights": ["SELECT"], "why": "Is the service stopped?"},
   "recovery_locks": {"rights": ["SELECT", "INSERT"], "number": "seq", "why": "Is a restored database still closed? It may close one that is older than its records, never open one"},

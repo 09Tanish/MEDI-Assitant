@@ -1231,7 +1231,8 @@ SEP-5: 'application' says for which of the two applications the safety officer h
   * Restore accepts the newest ledger (`tools/backup.py`)
   * A restored database answers only emergencies until deletions, withdrawals, integrity, staff rights, sessions and release state are checked and a second person opens it (`preventvital/operations/recovery.py`)
   * Encrypted copies of the list with a key of their own (`preventvital/privacy/ledger_copy.py`)
-* Verification: `tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup`, `tests/integration/test_deletions_after_restore.py`, `tests/integration/test_recovery_lock.py`
+  * Every line is saved in the database together with the deletion; maintenance repairs the file (`preventvital/privacy/ledger.py`)
+* Verification: `tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup`, `tests/integration/test_deletions_after_restore.py`, `tests/integration/test_recovery_lock.py`, `tests/integration/test_ledger_durability.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]
 * Note of the engineer (not an evaluation): Older versions of the program do not know the lock. A lost list loses the newest deletions; then the server stays closed.

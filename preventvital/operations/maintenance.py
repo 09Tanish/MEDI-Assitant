@@ -96,7 +96,9 @@ def _sign_in_again(s, cfg):
 def _ledger_seen(s, cfg):
     from ..privacy import ledger
     if recovery.open_lock(s) is None:       # in a restored database the list may be the old one of the backup
+        n = ledger.in_step(s)
         ledger.note_seen(s)
+        return n
     return 0
 
 

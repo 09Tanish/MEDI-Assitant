@@ -3310,6 +3310,24 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": "Nothing is released. Both lists have open blockers and no authorization."
+  },
+  {
+   "id": "REQ-222",
+   "source_section": "E06, authorized by the owner on 2026-12-28 (restore isolation, ledger durability)",
+   "requirement": "A deletion and its entry in the list of deletions are saved together. A full disk, a stop or a lost file loses no entry while the database lives, and a restored database never completes the list by itself.",
+   "implementation": [
+    "preventvital/privacy/ledger.py",
+    "preventvital/core/models.py",
+    "migrations/versions/0026_deletion_entries.py",
+    "preventvital/operations/maintenance.py",
+    "preventvital/operations/recovery.py"
+   ],
+   "verification": [
+    "tests/integration/test_ledger_durability.py",
+    "tests/integration/test_recovery_lock.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "HAZ-079 stays open: a copy in another place does not exist."
   }
  ]
 }
