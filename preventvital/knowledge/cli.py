@@ -269,6 +269,7 @@ def import_corpus_cmd(category, vectors):
     try:
         with independent_session() as s:
             reg = sync_register(s)
+            s.commit()      # the register is written; the claims read their files without holding the database
             claims = sync_claims(s)
             report = import_corpus(svc, s, category=category, vectors=known, progress=_progress())
     except CorpusError as exc:
