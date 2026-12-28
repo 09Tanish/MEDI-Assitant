@@ -1,7 +1,8 @@
 """
 Pilot and emergency stop. No pilot is running and none can be started for real people (pilot/service.py).
 
-GET  /api/v1/pilot/status                              for a signed-in person: mode and own state
+GET  /api/v1/pilot/status                              for a signed-in person: mode and own state, and with a participation
+                                                       what its record holds and the contact the operator set
 POST /api/v1/pilot/enrolment                           {"answers", "age", "consent", "consent_version"}
 POST /api/v1/pilot/withdrawal                          always possible, at once, without a reason
 GET  /api/v1/admin/pilot/invitations                   clinician or administrator: state and study number, no address
@@ -76,6 +77,11 @@ def pilot_status():
     out = {"mode": _cfg()["PILOT_MODE"], "participation": row.status if row else None,
            "study_number": row.study_number if row else None,
            "eligibility": service.criteria() if service.enabled(_cfg()) and row is None else None}
+    if row is not None:                   # only ever the signed-in person's own row
+        at = lambda d: d.isoformat() if d else None  # noqa: E731
+        out["record"] = {"enrolled_at": at(row.enrolled_at), "ended_at": at(row.ended_at), "ended_by": row.ended_by,
+                         "consent_version": row.consent_version, "criteria_version": row.criteria_version}
+        out["contact"] = _cfg()["PILOT_CONTACT"] or None
     s.rollback()
     return jsonify(out)
 

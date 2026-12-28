@@ -1,49 +1,116 @@
-// Heart Health (Phase 22, UX-07/UX-08): recorded blood pressure, resting heart rate, blood fats and sugar, lifestyle
-// answers, and what the published methods would need. No estimate, score, category or gauge is computed here; the
-// methodology panel shows a number only when the server returns one from an approved method (none is approved).
-import { useQuery } from "@tanstack/react-query"
+// Heart Health (Phase 22, UX-07): first what was recorded (with dates), at most two charts and the warning signs with
+// 112; blood fats, blood sugar and the published methods open on request. No estimate, score, category or gauge is
+// computed here; the methodology panel shows a number only when the server returns one from an approved method (none is
+// approved). "Not recorded", "not shown" and "could not be loaded" are different words: missing never looks like a value.
+import { useQueries, useQuery, type UseQueryResult } from "@tanstack/react-query"
 import { CircleCheck, CircleDashed, CircleSlash, FlaskConical, HeartPulse } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
-import { ConsentGate, ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
+import { ConsentGate, ErrorState, Page, PageHeader, Panel, Section, useConsents } from "@/components/page"
 import { AskVitaActions } from "@/components/health/AskVitaActions"
 import { BloodPressureChart } from "@/components/health/BloodPressureChart"
 import { CardioMethodology } from "@/components/health/CardioMethodology"
+import { Disclosure } from "@/components/health/Disclosure"
 import { HistoricalTrendChart } from "@/components/health/HistoricalTrendChart"
-import { ToneNote, fmtDate } from "@/components/health/status"
+import { ToneNote, fmtDate, fmtValue } from "@/components/health/status"
 import { vitalAsTrend } from "@/lib/trends"
 import { Skeleton } from "@/components/ui/skeleton"
 import { api } from "@/lib/api"
 import type { Trend, VitalTrend } from "@/lib/health"
+import { MedicalText, useI18n, type Key } from "@/lib/i18n"
 import type { User } from "@/lib/types"
 
-const LABS = [["cholesterol_total", "Total cholesterol"], ["ldl_cholesterol", "LDL cholesterol"], ["hdl_cholesterol", "HDL cholesterol"],
-  ["triglycerides", "Triglycerides"], ["glucose_fasting", "Fasting glucose"], ["hba1c", "HbA1c"]] as const
+const FATS = [["cholesterol_total", "Total cholesterol"], ["ldl_cholesterol", "LDL cholesterol"], ["hdl_cholesterol", "HDL cholesterol"],
+  ["triglycerides", "Triglycerides"]] as const
+const SUGAR = [["glucose_fasting", "Fasting glucose"], ["hba1c", "HbA1c"]] as const
+const LABS = [...FATS, ...SUGAR]
+const VITALS = [["blood_pressure", "heart.bp"], ["heart_rate", "heart.hr"]] as const
 
-function Vital({ kind, title }: { kind: string; title: string }) {
-  const q = useQuery({ queryKey: ["vital-trend", kind, "365", ""],
-    queryFn: ({ signal }) => api<VitalTrend>("GET", `/health/trends?kind=${kind}&days=365`, undefined, signal) })
+const vitalQuery = (kind: string, enabled = true) => ({ queryKey: ["vital-trend", kind, "365", ""], enabled,
+  queryFn: ({ signal }: { signal: AbortSignal }) => api<VitalTrend>("GET", `/health/trends?kind=${kind}&days=365`, undefined, signal) })
+const labQuery = (id: string, enabled = true) => ({ queryKey: ["lab-trend", id], enabled,
+  queryFn: ({ signal }: { signal: AbortSignal }) => api<Trend>("GET", `/labs/trends/${id}`, undefined, signal) })
+
+/** The newest recorded value of one test, as the report wrote it, with its date. Several values of one day are all named. */
+export function latestResult(points: Trend["points"]): { values: string[]; date: string | null } | null {
+  if (!points.length) return null
+  const date = points.reduce<string | null>((d, p) => (p.sample_date && (!d || p.sample_date > d) ? p.sample_date : d), null)
+  const values = points.filter((p) => (p.sample_date ?? null) === date).map((p) => fmtValue(p.value_as_reported, p.comparator, p.unit_as_reported))
+  return { values: [...new Set(values)], date }
+}
+
+function Recorded() {
+  const { t } = useI18n()
+  const consents = useConsents()
+  const has = (k: string) => !!consents.data?.status[k]?.granted
+  const mayVitals = has("health_data_storage") && has("health_tracking"), mayLabs = has("health_data_storage") && has("lab_report_processing")
+  const vitals = useQueries({ queries: VITALS.map(([kind]) => vitalQuery(kind, mayVitals)) })
+  const labs = useQueries({ queries: LABS.map(([id]) => labQuery(id, mayLabs)) })
+  if (consents.isLoading) return <Skeleton className="h-64" />
+  const missing = (k: Parameters<typeof MedicalText>[0]["k"]) => <span className="text-muted-foreground"><MedicalText k={k} /></span>
+  // Consent and loading states come first, so that "no value" is only said when the list was really read.
+  const state = <T,>(may: boolean, q: UseQueryResult<T>, show: (d: T) => React.ReactNode) =>
+    consents.isError || (may && q.isError) ? missing("heart.none.error") : !may ? missing("heart.none.consent")
+      : !q.data ? <span className="text-muted-foreground">{t("state.loading")}</span> : show(q.data)
+  const row = (name: string, value: React.ReactNode) => (
+    <div key={name} className="flex flex-wrap items-baseline justify-between gap-x-3 py-1.5">
+      <dt className="text-sm">{name}</dt><dd className="min-w-0 text-sm break-words">{value}</dd></div>
+  )
   return (
-    <Panel className="flex flex-col gap-3">
-      <h3 className="font-semibold">{title}, last 12 months</h3>
-      {q.isLoading ? <Skeleton className="h-56" /> : q.isError ? <ErrorState error={q.error} what={title} />
-        : !q.data!.points.length ? <p className="text-sm text-muted-foreground">No confirmed readings in this period. <a className="text-primary
-          underline" href="/health-profile">Add a reading</a></p>
-        : kind === "blood_pressure" ? <BloodPressureChart trend={q.data!} height={220} />
-        : <HistoricalTrendChart trend={vitalAsTrend(q.data!)} height={220} />}
+    <Panel>
+      <dl className="grid divide-y md:grid-cols-2 md:gap-x-8">
+        {VITALS.map(([kind, name], i) => row(t(name), state(mayVitals, vitals[i], (d) => {
+          const series = kind === "blood_pressure" ? [d.series.systolic, d.series.diastolic] : [d.series.value]
+          const latest = series.map((s) => s?.summary?.latest)
+          return latest.every(Boolean) ? <><span className="font-semibold">{latest.map((l) => l!.value).join("/")} {series[0]!.unit}</span>
+            {", "}{fmtDate(latest[0]!.at)}</> : missing("heart.none.reading")
+        })))}
+        {LABS.map(([, name], i) => row(name, state(mayLabs, labs[i], (d) => {
+          const r = latestResult(d.points)
+          if (!r) return missing("heart.none.result")
+          return <>{r.values.length > 1 ? <MedicalText k="heart.none.several" vars={{ values: r.values.join("; ") }} />
+            : <span className="font-semibold">{r.values[0]}</span>}{", "}{r.date ? fmtDate(r.date) : <MedicalText k="heart.none.date" />}</>
+        })))}
+      </dl>
+    </Panel>
+  )
+}
+
+function Vital({ kind, name }: { kind: string; name: Key }) {
+  const { t } = useI18n()
+  const title = t(name)
+  const q = useQuery(vitalQuery(kind))
+  return (
+    <Panel className="flex flex-col gap-2">
+      <h3 className="font-semibold">{t("heart.chart", { name: title })}</h3>
+      {q.isLoading ? <Skeleton className="h-44" /> : q.isError ? <ErrorState error={q.error} what={title} />
+        : !q.data!.points.length ? <p className="text-sm text-muted-foreground"><MedicalText k="heart.none.reading" />.{" "}
+          <a className="text-primary underline" href="/health-profile">{t("heart.addReading")}</a></p>
+        : kind === "blood_pressure" ? <BloodPressureChart trend={q.data!} height={180} />
+        : <HistoricalTrendChart trend={vitalAsTrend(q.data!)} height={180} />}
     </Panel>
   )
 }
 
 function Lab({ id, name }: { id: string; name: string }) {
-  const q = useQuery({ queryKey: ["lab-trend", id],
-    queryFn: ({ signal }) => api<Trend>("GET", `/labs/trends/${id}`, undefined, signal) })
+  const q = useQuery(labQuery(id))
   return (
     <Panel className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">{name}</h3><AskVitaActions name={name} compact /></div>
       {q.isLoading ? <Skeleton className="h-48" /> : q.isError ? <ErrorState error={q.error} what={name} />
-        : !q.data!.points.length ? <p className="text-sm text-muted-foreground">No confirmed result recorded.</p>
+        : !q.data!.points.length ? <p className="text-sm text-muted-foreground"><MedicalText k="heart.none.result" />.</p>
         : <HistoricalTrendChart trend={q.data!} height={190} />}
     </Panel>
+  )
+}
+
+function Labs({ tests }: { tests: readonly (readonly [string, string])[] }) {
+  return (
+    <div className="flex flex-col gap-3 pt-2">
+      <p className="text-muted-foreground"><MedicalText k="heart.labs.note" /></p>
+      <ConsentGate need={["health_data_storage", "lab_report_processing"]} what="your laboratory results">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{tests.map(([id, name]) => <Lab key={id} id={id} name={name} />)}</div>
+      </ConsentGate>
+    </div>
   )
 }
 
@@ -59,6 +126,8 @@ const INPUT: Record<string, string> = { available: "recorded", missing: "not rec
 export function Le8Readiness({ d }: { d: Le8 }) {
   return (
     <Panel className="flex flex-col gap-4">
+      <h3 className="font-semibold">Life's Essential 8: what is recorded</h3>
+      <p className="text-sm text-muted-foreground">A published way to look at eight areas of heart health.</p>
       <ToneNote tone="missing" title="No score is available">{d.notice}</ToneNote>
       <ul className="grid gap-3 sm:grid-cols-2">{d.metrics.map((m) => {
         const s = LE8[m.status] ?? LE8.missing
@@ -82,30 +151,35 @@ function Le8Section() {
   return q.isLoading ? <Skeleton className="h-64" /> : q.isError ? <ErrorState error={q.error} what="The list of inputs" /> : <Le8Readiness d={q.data!} />
 }
 
+function Fold({ label, children }: { label: string; children: React.ReactNode }) {
+  return <div className="rounded-2xl border bg-card px-4 py-1"><Disclosure label={label} className="pb-1">{children}</Disclosure></div>
+}
+
 export function HeartPage({ user }: { user: User }) {
+  const { t } = useI18n()
+  const link = "inline-flex min-h-11 items-center gap-1.5 text-primary underline"
   return (
-    <AppShell current="heart" title="Heart Health" user={user}>
+    <AppShell current="heart" title={t("heart.title")} user={user}>
       <Page wide>
-        <PageHeader title="Heart Health" description="Your recorded readings and results that relate to the heart and blood vessels, and what
-          is missing. PreventVital does not estimate your heart risk: no method has been approved for that here."
-          actions={<a href="/body?part=heart" className="inline-flex min-h-11 items-center rounded-md border px-4 text-sm font-medium">Learn about the heart</a>} />
-        <ToneNote tone="critical" title="Chest pain, trouble breathing, or signs of a stroke?">Call <a className="font-bold underline"
-          href="tel:112">112</a> now. Do not wait for a reading or an answer in this app.</ToneNote>
-        <Section title="Readings" id="readings" description="Readings you confirmed. No target or category is drawn.">
+        <PageHeader title={t("heart.title")} description={t("heart.page")}
+          actions={<a href="/body?part=heart" className="inline-flex min-h-11 items-center rounded-md border px-4 text-sm font-medium">{t("heart.learn")}</a>} />
+        <ToneNote tone="critical" title={t("heart.warning.title")}><MedicalText k="heart.warning.call" />{" "}
+          <a className="font-bold underline" href="tel:112">112</a> <MedicalText k="heart.warning.after" /></ToneNote>
+        <Section title={t("heart.recorded")} id="recorded" description={<MedicalText k="heart.recorded.note" />}><Recorded /></Section>
+        <Section title={t("heart.charts")} id="readings">
           <ConsentGate need={["health_data_storage", "health_tracking"]} what="your readings">
-            <div className="grid gap-4 xl:grid-cols-2"><Vital kind="blood_pressure" title="Blood pressure" /><Vital kind="heart_rate" title="Resting heart rate" /></div>
+            <div className="grid gap-4 xl:grid-cols-2">{VITALS.map(([kind, name]) => <Vital key={kind} kind={kind} name={name} />)}</div>
           </ConsentGate>
         </Section>
-        <Section title="Blood fats and blood sugar" id="labs" description="Confirmed laboratory results. Each keeps the range its own report printed.">
-          <ConsentGate need={["health_data_storage", "lab_report_processing"]} what="your laboratory results">
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{LABS.map(([id, name]) => <Lab key={id} id={id} name={name} />)}</div>
-          </ConsentGate>
+        <Section title={t("heart.more")} id="more">
+          <p className="text-sm" data-testid="no-score"><MedicalText k="heart.noScore" /></p>
+          <Fold label={t("heart.fats")}><Labs tests={FATS} /></Fold>
+          <Fold label={t("heart.sugar")}><Labs tests={SUGAR} /></Fold>
+          <Fold label={t("heart.methods")}><div className="flex flex-col gap-4 pt-2"><CardioMethodology /><Le8Section /></div></Fold>
         </Section>
-        <Section title="Published heart-risk methods" id="methods"><CardioMethodology /></Section>
-        <Section title="Life's Essential 8: what is recorded" id="le8" description="A published way to look at eight areas of heart health."><Le8Section /></Section>
-        <p className="flex flex-wrap items-center gap-3 text-sm"><a className="inline-flex min-h-11 items-center gap-1.5 text-primary underline" href="/health-profile">
-          <HeartPulse className="size-4" aria-hidden="true" />Add readings or lifestyle answers</a>
-          <a className="inline-flex min-h-11 items-center gap-1.5 text-primary underline" href="/labs"><FlaskConical className="size-4" aria-hidden="true" />Upload a report</a></p>
+        <p className="flex flex-wrap items-center gap-3 text-sm"><a className={link} href="/health-profile">
+          <HeartPulse className="size-4" aria-hidden="true" />{t("heart.add")}</a>
+          <a className={link} href="/labs"><FlaskConical className="size-4" aria-hidden="true" />{t("heart.upload")}</a></p>
       </Page>
     </AppShell>
   )

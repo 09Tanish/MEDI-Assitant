@@ -6,10 +6,12 @@ import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/rea
 import { BookOpenText, CheckCircle2, CircleHelp, MinusCircle, Slash, Star } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
 import {
-  Bullets, CriticalNotices, DemoBanner, MissingList, References, SubLabel, SupportingTable, Unavailable,
+  Bullets, CriticalNotices, DemoBanner, MissingList, References, SubLabel, SupportingTable,
   type CriticalNotice, type MissingInfo, type Reference, type SupportingObservation,
 } from "@/components/assessment"
 import { ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
+import { Locked } from "@/components/health/Locked"
+import { StudyParticipation } from "@/components/health/StudyParticipation"
 import { TONE_CLASS, type Tone, fmtDate } from "@/components/health/status"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -22,6 +24,7 @@ import { Label } from "@/components/ui/label"
 import { Progress } from "@/components/ui/progress"
 import { Skeleton } from "@/components/ui/skeleton"
 import { api, ApiError } from "@/lib/api"
+import { MedicalText, useI18n } from "@/lib/i18n"
 import type { User } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
@@ -257,6 +260,22 @@ function Interests({ programs, chosen, onChange }: { programs: Program[]; chosen
   )
 }
 
+const CLOSED = { capability_not_released: "programs.lockedRelease", service_suspended: "programs.lockedSuspended",
+  pilot_participants_only: "programs.lockedPilot" } as const
+
+/** Switched off: one line with the reason. Programs joined before stay reachable, so that they can be left. */
+function ProgramsLocked({ reason }: { reason: keyof typeof CLOSED | null }) {
+  const { t } = useI18n()
+  const joined = useQuery({ queryKey: ["programs", "enrollments"], retry: false, queryFn: () =>
+    api<{ enrollments: Enrollment[]; note: string }>("GET", "/programs/enrollments") })
+  return (
+    <div className="flex flex-col gap-6">
+      <Locked name={t("programs.name")} reason={<MedicalText k={reason ? CLOSED[reason] : "programs.locked"} />} as="h2" />
+      {!!joined.data?.enrollments.length && <Section title="My programs" id="mine"><MyPrograms /></Section>}
+    </div>
+  )
+}
+
 function ProgramsView() {
   const [interests, setInterests] = React.useState<string[]>([])
   const [cat, recs] = useQueries({ queries: [
@@ -265,7 +284,10 @@ function ProgramsView() {
       (interests.length ? "?interests=" + encodeURIComponent(interests.join(",")) : "")), retry: false },
   ] })
   if (cat.isLoading || recs.isLoading) return <Skeleton className="h-72" />
-  if (cat.isError && recs.isError) return <ErrorState error={cat.error} what="Programs" />
+  if (cat.isError && recs.isError) {
+    const code = cat.error instanceof ApiError ? cat.error.code : undefined
+    return code && code in CLOSED ? <ProgramsLocked reason={code as keyof typeof CLOSED} /> : <ErrorState error={cat.error} what="Programs" />
+  }
   const data = recs.data?.status === "evaluated" ? recs.data : null
   const shown = data ?? cat.data
   const demo = shown?.demonstration ? shown.demonstration_label : null
@@ -278,9 +300,7 @@ function ProgramsView() {
       <DemoBanner label={demo} />
       <CriticalNotices notices={recs.data?.critical_notices} text={recs.data?.critical_notice_text} />
       {recNote && <p className="rounded-xl bg-status-info-soft p-3 text-sm">{recNote}</p>}
-      {!programs.length ? (
-        <Unavailable title="Programs unavailable" message={recs.data?.message || cat.data?.message} note={cat.data?.note} />
-      ) : <>
+      {!programs.length ? <ProgramsLocked reason={null} /> : <>
         <p className="text-sm text-muted-foreground">{shown!.note}</p>
         {data ? <>
           <Interests programs={programs} chosen={interests} onChange={setInterests} />
@@ -306,6 +326,7 @@ export function ProgramsPage({ user }: { user: User }) {
       <Page>
         <PageHeader eyebrow="Prevention" title="Preventive programs" description="Educational programs that a clinician
           has approved. You are never enrolled automatically, and a program is not treatment." />
+        <StudyParticipation />
         <ProgramsView />
       </Page>
     </AppShell>

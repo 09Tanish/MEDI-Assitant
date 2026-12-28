@@ -11898,10 +11898,18 @@ export interface Answers {
     study_number: string
   }
   "GET /api/v1/pilot/status": {
+    contact?: string | null
     eligibility: null
     mode: string
-    participation: null
-    study_number: null
+    participation: string | null
+    record?: {
+      consent_version: string
+      criteria_version: string
+      ended_at: string | null
+      ended_by: string | null
+      enrolled_at: string
+    }
+    study_number: string | null
   }
   "POST /api/v1/pilot/withdrawal": {
     message: string
