@@ -2,7 +2,7 @@
 Patient experience API (Phase 22). Everything about a person is read and written for the signed-in user only.
 
 GET    /api/v1/experience/body-systems                 educational body systems (no personal data, no sign-in)
-GET    /api/v1/experience/body-systems/<id>            function quotes with sources, conditions, tests
+GET    /api/v1/experience/body-systems/<id>            function quotes with sources, places on the drawing, conditions, tests
 GET    /api/v1/experience/le8-readiness                which LE8 inputs exist; no points and no total
 GET    /api/v1/experience/reports/compare?first=&second=
 GET    /api/v1/experience/reports/<id>/export.pdf      the owner's own confirmed report summary; not stored
