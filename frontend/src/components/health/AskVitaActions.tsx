@@ -33,7 +33,7 @@ export function AskVitaActions({ name, compact }: { name: string; compact?: bool
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-72">
-        <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">Opens VITA with this question ready
+        <DropdownMenuLabel className="text-sm font-normal text-muted-foreground">Opens VITA with this question ready
           to send. VITA uses only records you allowed.</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {qs.map((x) => (

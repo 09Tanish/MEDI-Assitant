@@ -133,7 +133,7 @@ function VitalEntry({ cat }: { cat: Catalogue }) {
   return (
     <Panel className="flex flex-col gap-3">
       <h3 className="font-semibold">Add a measurement</h3>
-      <p className="text-xs text-muted-foreground">Type the numbers as your device shows them. {cat.entry_limits_note}</p>
+      <p className="text-sm text-muted-foreground">Type the numbers as your device shows them. {cat.entry_limits_note}</p>
       <div className="grid gap-1 sm:max-w-xs"><Label htmlFor="v-kind">Measurement</Label>
         <select id="v-kind" className={sel} value={kind} onChange={(e) => setKind(e.target.value)}>
           {cat.kinds.map((x) => <option key={x.kind} value={x.kind}>{x.label}</option>)}</select></div>
@@ -156,7 +156,7 @@ function VitalEntry({ cat }: { cat: Catalogue }) {
       </form>
       <Notice msg={msg} />
       <EmergencyAlert e={emergency} />
-      <p className="text-xs text-muted-foreground">{cat.emergency_reminder}</p>
+      <p className="text-sm text-muted-foreground">{cat.emergency_reminder}</p>
     </Panel>
   )
 }
@@ -248,7 +248,7 @@ function Lifestyle({ cat }: { cat: Catalogue }) {
   return (
     <Panel className="flex flex-col gap-3">
       <h3 className="font-semibold">Lifestyle questionnaire</h3>
-      <p className="text-xs text-muted-foreground">{cat.lifestyle_notice}</p>
+      <p className="text-sm text-muted-foreground">{cat.lifestyle_notice}</p>
       <div className="grid gap-1 sm:max-w-xs"><Label htmlFor="ls-domain">Topic</Label>
         <select id="ls-domain" className={sel} value={domain} onChange={(e) => setDomain(e.target.value)}>
           {domains.map((d) => <option key={d} value={d}>{human(d)}</option>)}</select></div>
@@ -288,7 +288,7 @@ function Goals({ cat }: { cat: Catalogue }) {
   return (
     <Panel className="flex flex-col gap-3">
       <h3 className="font-semibold">Your goals</h3>
-      <p className="text-xs text-muted-foreground">Goals are yours to set. Blood pressure, heart rate and oxygen targets are
+      <p className="text-sm text-muted-foreground">Goals are yours to set. Blood pressure, heart rate and oxygen targets are
         not offered: those are for your clinician to decide.</p>
       <form id="goalForm" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" onSubmit={(e) => {
         e.preventDefault()
@@ -344,7 +344,7 @@ function MedicalHistory({ cat }: { cat: Catalogue }) {
   return (
     <Panel className="flex flex-col gap-3">
       <h3 className="font-semibold">Medical history</h3>
-      <p className="text-xs text-muted-foreground">{cat.history_label} Record only what you want to keep here. Medicines are
+      <p className="text-sm text-muted-foreground">{cat.history_label} Record only what you want to keep here. Medicines are
         listed for your own record; PreventVital never advises starting, stopping or changing them.</p>
       <div className="grid gap-1 sm:max-w-xs"><Label htmlFor="h-cat">Category</Label>
         <select id="h-cat" className={sel} value={c} onChange={(e) => setC(e.target.value)}>
@@ -376,7 +376,7 @@ function FamilyHistory({ cat }: { cat: Catalogue }) {
   return (
     <Panel className="flex flex-col gap-3">
       <h3 className="font-semibold">Family history</h3>
-      <p className="text-xs text-muted-foreground">This is information about other people. Record only the relationship and the
+      <p className="text-sm text-muted-foreground">This is information about other people. Record only the relationship and the
         condition, never names.</p>
       <form id="familyForm" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" onSubmit={(e) => {
         e.preventDefault()
@@ -390,7 +390,7 @@ function FamilyHistory({ cat }: { cat: Catalogue }) {
         <select id="prematureAnswer" key={current} defaultValue={current} className={sel} onChange={(e) => e.target.value &&
           run(() => api("POST", "/health/family-history", { entry_type: "premature_cvd_answer", answer: e.target.value }), "Answer saved.")}>
           <option value="">Not answered</option>{cat.premature_cvd_answers.map((a) => <option key={a} value={a}>{human(a)}</option>)}</select>
-        <p className="text-xs text-muted-foreground">Your own answer. PreventVital does not decide what counts as “young”.</p></div>
+        <p className="text-sm text-muted-foreground">Your own answer. PreventVital does not decide what counts as “young”.</p></div>
       <Notice msg={msg} />
       <ul className="flex flex-col gap-1 text-sm" id="familyList">{(q.data?.entries ?? []).filter((e) => e.entry_type === "relative_condition").map((e) => (
         <li key={e.id} className="flex flex-wrap items-center gap-2"><span>{human(String(e.details?.relative ?? ""))}: {human(String(e.details?.condition_other ?? e.details?.condition ?? ""))}

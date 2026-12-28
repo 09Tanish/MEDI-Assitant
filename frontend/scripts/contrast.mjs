@@ -36,6 +36,7 @@ const PAIRS = [
   ["status-within-fill", "card", 3, "chart mark: within (non-text)"], ["status-outside-fill", "card", 3, "chart mark: outside (non-text)"],
   ["status-missing-fill", "card", 3, "chart mark: unavailable (non-text)"], ["status-info-fill", "card", 3, "chart mark: info (non-text)"],
   ["chart-1", "card", 3, "chart series 1 (non-text)"], ["chart-2", "card", 3, "chart series 2 (non-text)"],
+  ["chart-1", "background", 3, "chart series 1 on page (non-text)"], ["chart-2", "background", 3, "chart series 2 on page (non-text)"],
   ["foreground", "brand-lavender", 4.5, "text on lavender panel"], ["foreground", "brand-pale-blue", 4.5, "text on pale-blue panel"],
   ["muted-foreground", "brand-lavender", 4.5, "secondary text on lavender"], ["muted-foreground", "brand-pale-blue", 4.5, "secondary text on pale blue"], ["brand-magenta-text", "card", 4.5, "magenta used as text"],
 ];
@@ -48,6 +49,28 @@ for (const theme of [":root", ".dark"]) {
     const ok = r >= min;
     if (!ok) failed++;
     console.log(`${ok ? "pass" : "FAIL"} ${theme.padEnd(6)} ${fg} ${t[fg]} on ${bg} ${t[bg]}  ${r.toFixed(2)}:1 (min ${min}) ${use}`);
+  }
+}
+// The two chart lines must also differ from each other for people with red-green colour blindness (U-02): CIE76
+// difference in CIELAB after simulating protanopia and deuteranopia (Machado et al. 2009, severity 1.0).
+const CVD = { protanopia: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+  deuteranopia: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]] };
+const linear = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+  .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+function lab(rgb) {
+  const [r, g, b] = rgb.map((v) => Math.min(1, Math.max(0, v)));
+  const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  const x = f((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047), y = f(0.2126 * r + 0.7152 * g + 0.0722 * b),
+    z = f((0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883);
+  return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+}
+for (const theme of [":root", ".dark"]) {
+  const t = { ...block(":root"), ...(theme === ".dark" ? block(".dark") : {}) };
+  for (const [name, m] of Object.entries(CVD)) {
+    const [a, b] = ["chart-1", "chart-2"].map((k) => lab(m.map((row) => row.reduce((s, c, i) => s + c * linear(t[k])[i], 0))));
+    const d = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    if (d < 8) failed++;
+    console.log(`${d >= 8 ? "pass" : "FAIL"} ${theme.padEnd(6)} chart pair ${t["chart-1"]} / ${t["chart-2"]} ${name} difference ${d.toFixed(1)} (min 8)`);
   }
 }
 // Brand colours as text on white, reported for the guidelines (not all are used as text).

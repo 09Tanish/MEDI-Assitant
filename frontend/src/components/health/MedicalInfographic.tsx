@@ -24,7 +24,7 @@ export function MedicalInfographic() {
             <span><strong>{p.k}.</strong> {p.d}</span></li>
         ))}
       </ol>
-      <figcaption className="mt-3 text-xs text-muted-foreground">Inside the printed range is not proof of good health, and
+      <figcaption className="mt-3 text-sm text-muted-foreground">Inside the printed range is not proof of good health, and
         outside it is not a diagnosis. Your doctor interprets results with your history.</figcaption>
     </figure>
   )

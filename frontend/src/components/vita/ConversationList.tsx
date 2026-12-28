@@ -29,7 +29,7 @@ export function ConversationList({ items, activeId, memory, retentionDays, onSel
       <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
         <h2 className="px-1 pb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">History</h2>
         {!memory ? (
-          <p className="rounded-lg bg-muted p-3 text-xs text-muted-foreground">
+          <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">
             Conversations are not saved. To keep them, turn on <a className="font-medium text-primary underline"
               href="/settings">“Save my VITA conversations”</a> in Settings.</p>
         ) : loading ? (
@@ -63,7 +63,7 @@ export function ConversationList({ items, activeId, memory, retentionDays, onSel
         )}
       </div>
       {memory && (
-        <div className="border-t p-3 text-xs text-muted-foreground">
+        <div className="border-t p-3 text-sm text-muted-foreground">
           <p>Saved conversations are encrypted and deleted {retentionDays} days after their last message.</p>
           {items.length > 0 && <Button variant="ghost" size="sm" className="mt-1 min-h-9 px-1 text-muted-foreground"
             onClick={() => setConfirm({ id: null })}><Trash2 aria-hidden="true" />Delete all conversations</Button>}

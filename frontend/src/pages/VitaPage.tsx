@@ -240,7 +240,7 @@ export function VitaPage({ user }: { user: User }) {
               <HelpNow lasting={helpStays(messages)} className="mb-2 rounded-xl" />
               <Composer onSend={ask} busy={busy} personal={personal} setPersonal={setPersonal}
                 personalAvailable={personalAvailable} offReason={status.data?.personal.reason} initialText={askParam()} />
-              <p className="mt-2 text-center text-[11px] text-muted-foreground">
+              <p className="mt-2 text-center text-sm text-muted-foreground">
                 {status.data?.generation.mode === "extractive"
                   ? `${sourcesText(status.data.sources)} No generative model writes medical text. `
                   : ""}{memory ? "This conversation is saved (encrypted)." : "Not saved: conversation memory is off."}

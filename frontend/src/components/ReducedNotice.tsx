@@ -1,4 +1,4 @@
-const LINE = "border-b border-caution-foreground/30 bg-caution px-3 py-2 text-center text-xs font-medium text-caution-foreground"
+const LINE = "border-b border-caution-foreground/30 bg-caution px-3 py-2 text-center text-sm font-medium text-caution-foreground"
 
 /** Above every page, the sign-in page too. The server gives the texts: PO-02 when the emergency model is missing or cannot
  *  run, and in the research demonstration (tools/demo.py) that all data is invented. */

@@ -56,12 +56,12 @@ export function ComparisonTable({ d }: { d: Comparison }) {
               <td className="px-3 py-2">{r.change ? <>
                 <span className="font-medium tabular-nums">{fmtDelta(r.change.delta, r.change.unit)}</span>
                 {r.change.percent.value && <span className="block tabular-nums">{fmtDelta(r.change.percent.value)}%</span>}
-                {r.ranges_differ && <span className="block text-xs text-muted-foreground">The two reports printed different ranges.</span>}
+                {r.ranges_differ && <span className="block text-sm text-muted-foreground">The two reports printed different ranges.</span>}
               </> : <span className="text-muted-foreground">{WHY[r.not_compared_reason ?? ""] ?? excludedText(r.not_compared_reason)}</span>}</td></tr>))}
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-muted-foreground">{d.notice}</p>
+      <p className="text-sm text-muted-foreground">{d.notice}</p>
     </div>
   )
 }

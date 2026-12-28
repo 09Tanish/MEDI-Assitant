@@ -80,7 +80,7 @@ function ValueRow({ i }: { i: PersonalItem }) {
           {[i.date ? i.date.slice(0, 10) : "No date", i.source, VERIFY[i.verification_status] ?? i.verification_status]
             .filter(Boolean).join(" · ")}
         </div>
-        {i.reference_range_text && <div className="text-xs text-muted-foreground">
+        {i.reference_range_text && <div className="text-sm text-muted-foreground">
           Laboratory's printed range: {i.reference_range_text}
           {i.printed_flag_text ? ` · Printed flag: ${i.printed_flag_text}` : ""}</div>}
       </div>
@@ -116,9 +116,9 @@ function BlockView({ b, idPrefix, openCite, onAsk }: { b: Block; idPrefix: strin
               cite={(n) => <CiteMark n={n} idPrefix={idPrefix} onOpen={openCite} />} />
           )}
           <AnswerNotes premise={b.premise_notice} limitations={b.limitations} abstention={b.abstention} />
-          {b.notice && <p className="mt-2 text-xs text-muted-foreground">{b.notice}</p>}
+          {b.notice && <p className="mt-2 text-sm text-muted-foreground">{b.notice}</p>}
           {b.evidence_notes?.length ? (
-            <ul className="mt-2 list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+            <ul className="mt-2 list-disc space-y-0.5 pl-5 text-sm text-muted-foreground">
               {b.evidence_notes.map((n, i) => <li key={i}>{n}</li>)}
             </ul>
           ) : null}
@@ -180,10 +180,10 @@ function BlockView({ b, idPrefix, openCite, onAsk }: { b: Block; idPrefix: strin
         <section className="rounded-lg border bg-card p-3" aria-label={b.title}>
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-sm font-semibold">{b.title}</h3>
-            <a href={b.link} className="text-xs font-medium text-primary hover:underline">Add information</a>
+            <a href={b.link} className="text-sm font-medium text-primary hover:underline">Add information</a>
           </div>
-          <p className="text-xs text-muted-foreground">{b.recorded_count} of {b.item_count} items recorded. {b.note}</p>
-          {b.consents_missing.length > 0 && <p className="mt-1 text-xs">Not shown because consent is not given:{" "}
+          <p className="text-sm text-muted-foreground">{b.recorded_count} of {b.item_count} items recorded. {b.note}</p>
+          {b.consents_missing.length > 0 && <p className="mt-1 text-sm">Not shown because consent is not given:{" "}
             {b.consents_missing.join(", ").replace(/_/g, " ")}</p>}
           <ul className="mt-2 flex flex-wrap gap-1.5">
             {b.items.map((x, k) => <li key={k}><Badge variant="outline">{x.label}</Badge></li>)}
@@ -209,10 +209,10 @@ function BlockView({ b, idPrefix, openCite, onAsk }: { b: Block; idPrefix: strin
               </span>
             ))}
           </p>
-          {b.evidence.length > 0 && <ul className="mt-2 text-xs text-muted-foreground">
+          {b.evidence.length > 0 && <ul className="mt-2 text-sm text-muted-foreground">
             {b.evidence.map((e) => <li key={e.evidence_id}>{e.evidence_id}: {e.title}{e.organization ? `, ${
               e.organization}` : ""}{e.publication_date ? ` (${e.publication_date})` : ""}</li>)}</ul>}
-          <p className="mt-2 text-xs text-muted-foreground">{b.label}</p>
+          <p className="mt-2 text-sm text-muted-foreground">{b.label}</p>
         </section>
       )
   }

@@ -85,7 +85,7 @@ export function SecondStepPage({ step, onHold, onDone }: { step: "verify" | "set
         : "Staff accounts can see and change sensitive information, so a password alone is not enough. You need this once."}>
       {step === "verify" ? <EnterCode onDone={onDone} /> : <SetUpApp onHold={onHold} onDone={onDone} />}
       <Button variant="link" className="mt-2 min-h-11 w-full" onClick={signOut}>Cancel and sign out</Button>
-      {step === "verify" && <p className="mt-2 text-xs text-muted-foreground">Lost the app and the recovery codes? An administrator can
+      {step === "verify" && <p className="mt-2 text-sm text-muted-foreground">Lost the app and the recovery codes? An administrator can
         restart this step after checking who you are.</p>}
     </AccountFrame>
   )

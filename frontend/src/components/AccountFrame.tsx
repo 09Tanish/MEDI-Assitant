@@ -32,7 +32,7 @@ export function AccountFrame({ title, description, children }: { title: string; 
               <span><span className="block font-semibold">{p.t}</span><span className="text-sm text-muted-foreground">{p.d}</span></span></li>))}
           </ul>
         </div>
-        <p className="max-w-md text-xs text-muted-foreground">PreventVital explains records; it does not diagnose or replace your
+        <p className="max-w-md text-sm text-muted-foreground">PreventVital explains records; it does not diagnose or replace your
           doctor. Clinical content is shown with its review status.</p>
       </aside>
       <div className="flex flex-1 flex-col">
@@ -48,7 +48,7 @@ export function AccountFrame({ title, description, children }: { title: string; 
             <CardContent>{children}</CardContent>
           </Card>
         </main>
-        <p className="pb-4 text-center text-xs text-muted-foreground">In an emergency call <a className="font-semibold underline"
+        <p className="pb-4 text-center text-sm text-muted-foreground">In an emergency call <a className="font-semibold underline"
           href="tel:112">112</a> · Tele-MANAS <a className="font-semibold underline" href="tel:14416">14416</a></p>
       </div>
     </div>

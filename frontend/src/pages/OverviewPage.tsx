@@ -71,7 +71,7 @@ export function LatestReportView({ report, d }: { report: LabReport; d: ReportSu
             <p className="text-muted-foreground">{d.missing_information.length ? `${d.missing_information.length} item${
               d.missing_information.length > 1 ? "s" : ""} — see the report page` : "Nothing missing for this report."}</p>
           </div>
-          <p className="px-1 text-xs text-muted-foreground">{t.observations} results confirmed by you. Inside the printed range is
+          <p className="px-1 text-sm text-muted-foreground">{t.observations} results confirmed by you. Inside the printed range is
             not proof of good health; outside it is not a diagnosis.</p>
         </div>
       </div>
@@ -193,7 +193,7 @@ export function OverviewPage({ user }: { user: User }) {
             {vita.data?.assistant?.note ?? "Ask about your confirmed results or general health topics."}</p></div>
           <Button asChild className="min-h-11"><a href="/vita">Open VITA<ArrowRight aria-hidden="true" /></a></Button>
         </Panel>
-        <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><FlaskConical className="size-3.5" aria-hidden="true" />
+        <p className="flex items-center gap-1.5 text-sm text-muted-foreground"><FlaskConical className="size-3.5" aria-hidden="true" />
           No appointments, diagnoses or assessments are shown unless they exist in your records.</p>
       </Page>
     </AppShell>

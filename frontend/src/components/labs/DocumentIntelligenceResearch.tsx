@@ -70,7 +70,7 @@ export function DocumentIntelligenceResearch() {
             ["With a mandatory check", cell(op.observations_with_mandatory_checks, t)],
             ["With fields the user verified", cell(op.observations_with_user_verified_fields, t)]]} />
         </div>
-        <p className="text-xs text-muted-foreground">Counts from 1 to {t - 1} are not shown exactly. No names, values or files are included.</p>
+        <p className="text-sm text-muted-foreground">Counts from 1 to {t - 1} are not shown exactly. No names, values or files are included.</p>
       </Section>
     </div>
   )

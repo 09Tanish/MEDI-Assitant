@@ -52,7 +52,7 @@ export function RecordsUsed({ records, tools }: { records?: RecordUsed[]; tools?
           ))}
         </ul>
       ) : null}
-      <p className="mb-2 text-xs text-muted-foreground">Only your own records are read, with your consent, through
+      <p className="mb-2 text-sm text-muted-foreground">Only your own records are read, with your consent, through
         tools checked on the server. Each use is in the audit log without the values.</p>
     </details>
   )

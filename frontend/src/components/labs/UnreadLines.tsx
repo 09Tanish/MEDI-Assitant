@@ -114,7 +114,7 @@ export function UnreadLines({ report, editable }: { report: LabReport; editable:
               <div className="flex flex-col gap-2 @xl:flex-row @xl:items-center">
                 <div className="min-w-0 flex-1 text-sm">
                   <span className="flex flex-wrap items-center gap-1">
-                    {l.decision ? <CheckCircle2 className="size-4 text-status-within" aria-hidden="true" />
+                    {l.decision ? <CheckCircle2 className="size-4 text-primary" aria-hidden="true" />
                       : <AlertTriangle className="size-4 text-status-outside" aria-hidden="true" />}
                     <Badge variant={l.decision ? "secondary" : "outline"}>{l.decision ? DECIDED[l.decision] ?? "Checked" : "Must check"}</Badge>
                     <span className="text-xs text-muted-foreground">Page {l.page}</span></span>

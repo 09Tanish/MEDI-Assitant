@@ -21,7 +21,7 @@ export function EvidenceSourcePanel({ citations, title = "Sources" }: { citation
                   className="font-medium text-primary underline-offset-2 hover:underline">{c.title}
                   <ExternalLink className="ml-1 inline size-3" aria-label="(opens in a new tab)" /></a>
                   : <span className="font-medium">{c.title}</span>}
-                <span className="block text-xs text-muted-foreground">{c.organization ?? "Organisation not recorded"}
+                <span className="block text-sm text-muted-foreground">{c.organization ?? "Organisation not recorded"}
                   {c.publication_date ? ` · ${c.publication_date}` : ""} · {approved ? "Reviewer-approved source"
                   : "NOT clinically reviewed (development only)"}</span>
               </span>

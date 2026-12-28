@@ -19,7 +19,7 @@ export function HealthCategoryCard({ title, icon: Icon, href, value, detail, sta
       {value != null && <div className="text-2xl font-bold tracking-tight tabular-nums">{value}</div>}
       {detail && <div className="text-sm text-muted-foreground">{detail}</div>}
       {children}
-      {footnote && <div className="mt-auto text-xs text-muted-foreground">{footnote}</div>}
+      {footnote && <div className="mt-auto text-sm text-muted-foreground">{footnote}</div>}
     </>
   )
   const cls = "flex h-full min-w-0 flex-col gap-2 rounded-2xl border bg-card p-4 transition-colors"

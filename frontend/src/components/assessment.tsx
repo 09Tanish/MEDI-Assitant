@@ -100,7 +100,7 @@ export function MissingList({ items }: { items?: MissingInfo[] }) {
 }
 
 export function ReviewLine({ demo, by, date }: { demo: boolean; by?: string | null; date?: string | null }) {
-  return <p className="mt-3 text-xs text-muted-foreground">Review status: {demo
+  return <p className="mt-3 text-sm text-muted-foreground">Review status: {demo
     ? "synthetic demonstration, not clinically reviewed."
     : `approved by ${by ?? "an approver"} on ${fmtDate(date)}. Approval of a configuration is not a diagnosis.`}</p>
 }

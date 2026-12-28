@@ -18,7 +18,7 @@ export function AccessibleChartTable({ caption, columns, rows, children, summary
   return (
     <figure className={cn("flex min-w-0 flex-col gap-2", className)}>
       {children && <div role="img" aria-label={summary}>{children}</div>}
-      <figcaption className="text-xs text-muted-foreground">{summary}{note ? <> {note}</> : null}</figcaption>
+      <figcaption className="text-sm text-muted-foreground">{summary}{note ? <> {note}</> : null}</figcaption>
       <div>
         <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}
           className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary

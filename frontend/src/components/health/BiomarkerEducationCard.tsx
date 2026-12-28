@@ -48,7 +48,7 @@ export function BiomarkerEducationCard({ o, card, discuss }: { o: SummaryObserva
         </div>
         <div className="flex flex-col items-end gap-2">
           <StatusBadge bucket={o.comparison} critical={o.lab_critical} />
-          {o.printed_flag_text && <span className="text-xs text-muted-foreground"><MedicalGlossaryTooltip id="lab_flag">
+          {o.printed_flag_text && <span className="text-sm text-muted-foreground"><MedicalGlossaryTooltip id="lab_flag">
             Lab flag</MedicalGlossaryTooltip>: <strong>{o.printed_flag_text}</strong></span>}
         </div>
       </header>
@@ -122,7 +122,7 @@ export function BiomarkerEducationCard({ o, card, discuss }: { o: SummaryObserva
         <AskVitaActions name={o.name} compact />
       </div>
       {more && (
-        <div className="flex flex-col gap-2 rounded-xl bg-muted/40 p-3 text-xs text-muted-foreground">
+        <div className="flex flex-col gap-2 rounded-xl bg-muted/40 p-3 text-sm text-muted-foreground">
           <ul className="list-disc space-y-1 pl-4">
             {(card?.limitations ?? o.limitations).map((l) => <li key={l.code}>{l.text}</li>)}
           </ul>

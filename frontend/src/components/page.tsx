@@ -121,7 +121,7 @@ export function ConsentGate({ need, children, what }: { need: string[]; children
               <Label htmlFor={`consent-${p}`} className="flex flex-col items-start gap-1 font-normal">
                 <span className="font-semibold">{info?.title ?? p}</span>
                 <span className="text-sm text-muted-foreground">{info?.notice}</span>
-                <span className="text-xs text-muted-foreground">Notice version {info?.notice_version}</span>
+                <span className="text-sm text-muted-foreground">Notice version {info?.notice_version}</span>
               </Label>
             </li>
           )

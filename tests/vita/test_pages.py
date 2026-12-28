@@ -90,3 +90,14 @@ def test_spa_favicon_is_the_supplied_symbol(api):
     page = api.get("/vita").get_data(as_text=True)
     assert 'href="/static/brand/preventvital-favicon.png"' in page
     assert api.get("/static/brand/preventvital-favicon.png").status_code == 200
+
+
+# UX-01: the catalogue of interface parts is for developers. It exists in testing and development, never in production.
+def test_the_part_catalogue_is_served_outside_production_only(api, monkeypatch, tmp_path):
+    from tests.production import production_app, set_env
+    r = api.get("/dev/catalogue")
+    assert r.status_code == 200 and 'data-page="catalogue"' in r.get_data(as_text=True)
+    set_env(monkeypatch)
+    client = production_app(tmp_path / "prod.db").test_client()
+    assert client.get("/overview", base_url="https://preventvital.example.test").status_code == 200
+    assert client.get("/dev/catalogue", base_url="https://preventvital.example.test").status_code == 404

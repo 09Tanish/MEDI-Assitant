@@ -78,7 +78,7 @@ function UploadPanel({ onUploaded }: { onUploaded: (r: LabReport, notices: strin
         <span className="flex size-10 items-center justify-center rounded-xl bg-card text-primary">
           <FileUp className="size-5" aria-hidden="true" /></span>
         <div><h2 className="font-semibold">Upload a lab report</h2>
-          <p className="text-xs text-muted-foreground">Read on this server. You check every value before it is saved.</p></div>
+          <p className="text-sm text-muted-foreground">Read on this server. You check every value before it is saved.</p></div>
       </div>
       <form className="flex flex-col gap-2" onSubmit={(e) => { e.preventDefault()
         const f = ref.current?.files?.[0]
@@ -87,7 +87,7 @@ function UploadPanel({ onUploaded }: { onUploaded: (r: LabReport, notices: strin
         <Input id="lab-file" ref={ref} type="file" required className="min-h-11 bg-card"
           accept={photos ? ".pdf,.jpg,.jpeg,.png,.heic,application/pdf,image/jpeg,image/png,image/heic"
             : ".pdf,.png,application/pdf,image/png"} />
-        <p className="text-xs text-muted-foreground">{photos ? "PDF, JPG, PNG or HEIC, up to 20 MB."
+        <p className="text-sm text-muted-foreground">{photos ? "PDF, JPG, PNG or HEIC, up to 20 MB."
           : "PDF or PNG, up to 20 MB. Photos of reports (JPG, HEIC) are not supported yet: ask your laboratory for the PDF."}</p>
         <Button type="submit" className="min-h-11" disabled={up.isPending}>
           {up.isPending ? <><Loader2 className="animate-spin" aria-hidden="true" />Reading the report…</> : "Upload and read"}
@@ -282,7 +282,7 @@ function ReviewReport({ report, onChanged }: { report: LabReport; onChanged: () 
                     <Pencil aria-hidden="true" />Correct</Button>
                 </div>
                 </div>
-                {o.warnings.length > 0 && <p className="text-xs text-status-outside">{o.warnings.map((w) => w.message).join(" ")}
+                {o.warnings.length > 0 && <p className="text-sm text-status-outside">{o.warnings.map((w) => w.message).join(" ")}
                   {blocking && " (Required)"}</p>}
                 {on && <VerifyFields reportId={report.id} o={o} editable={editable} onCorrect={() => setEditing(o)} />}
               </li>
@@ -364,7 +364,7 @@ export function UnderstandReport({ s, cards }: { s: ReportSummary; cards?: Resul
                   <span className="tabular-nums font-medium">{fmtDelta(o.previous_compatible!.change!.delta,
                     o.previous_compatible!.change!.unit)}</span></li>))}</ul>
             )}
-            <p className="text-xs text-muted-foreground"><MedicalGlossaryTooltip id="numerical_change">Arithmetic
+            <p className="text-sm text-muted-foreground"><MedicalGlossaryTooltip id="numerical_change">Arithmetic
               only</MedicalGlossaryTooltip>; not a judgement of better or worse.</p>
           </div>
           <div className="flex flex-col gap-2 rounded-xl border p-4">
@@ -384,7 +384,7 @@ export function UnderstandReport({ s, cards }: { s: ReportSummary; cards?: Resul
             )}
           </div>
         </div>
-        <p className="rounded-xl bg-muted/50 p-3 text-xs text-muted-foreground">{s.notice} {s.method}</p>
+        <p className="rounded-xl bg-muted/50 p-3 text-sm text-muted-foreground">{s.notice} {s.method}</p>
       </section>
 
       <MedicalInfographic />

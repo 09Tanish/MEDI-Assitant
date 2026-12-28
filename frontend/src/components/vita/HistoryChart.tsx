@@ -27,7 +27,7 @@ export function HistoryChart({ items }: { items: PersonalItem[] }) {
           </LineChart>
         </ResponsiveContainer>
       </div>
-      <figcaption className="text-xs text-muted-foreground">{two ? "Solid: systolic. Dashed: diastolic. " : ""}
+      <figcaption className="text-sm text-muted-foreground">{two ? "Solid: systolic. Dashed: diastolic. " : ""}
         Recorded values only; the chart shows no targets or ranges.</figcaption>
     </figure>
   )

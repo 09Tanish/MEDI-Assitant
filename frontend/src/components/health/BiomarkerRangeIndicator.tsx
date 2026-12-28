@@ -13,7 +13,7 @@ export function BiomarkerRangeIndicator({ value, comparator, unit, range, label 
 }) {
   const v = value != null && value !== "" && !Number.isNaN(Number(value)) ? Number(value) : null
   if (!range || (range.low == null && range.high == null) || v == null) {
-    return <p className="text-xs text-muted-foreground">No range picture: {!range ? "no usable printed range" :
+    return <p className="text-sm text-muted-foreground">No range picture: {!range ? "no usable printed range" :
       "the result is not a number"}.</p>
   }
   const lo = range.low != null ? Number(range.low) : null

@@ -66,7 +66,7 @@ export function Le8Readiness({ d }: { d: Le8 }) {
           <li key={m.metric} className="rounded-xl border p-3 text-sm">
             <div className="flex items-start justify-between gap-2"><span className="font-medium">{m.label}</span>
               <span className="inline-flex items-center gap-1 text-xs text-muted-foreground"><s.icon className="size-4" aria-hidden="true" />{s.text}</span></div>
-            <ul className="mt-1 text-xs text-muted-foreground">{m.inputs.map((i) => <li key={i.key}>{i.label}: {i.explanation ?? INPUT[i.status] ?? i.status}
+            <ul className="mt-1 text-sm text-muted-foreground">{m.inputs.map((i) => <li key={i.key}>{i.label}: {i.explanation ?? INPUT[i.status] ?? i.status}
               {i.date && i.status === "available" ? `, ${fmtDate(i.date)}` : ""}</li>)}</ul>
           </li>)
       })}</ul>
