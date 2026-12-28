@@ -1,7 +1,6 @@
 // Phase 19: notices that keep an answer honest. A partial, corrected or withheld answer says so in words, next to the text.
+import { ExternalSource } from "@/components/ExternalSource"
 import type { Abstention, RelatedSource } from "@/lib/types"
-
-const web = (u: string | null) => (u && /^https?:\/\//i.test(u) ? u : null)
 
 export function AnswerNotes({ premise, limitations, abstention }: {
   premise?: string | null; limitations?: string[] | null; abstention?: Abstention | null }) {
@@ -28,8 +27,7 @@ export function RelatedSources({ items, note }: { items?: RelatedSource[] | null
     <section aria-label="English sources that may be related" className="mt-3 rounded-lg border border-dashed p-3 text-sm">
       <h3 className="font-semibold">English sources that may be related</h3>
       <ul className="my-1 list-disc pl-5">{items.map((x, i) => (
-        <li key={i}>{web(x.source_url) ? <a className="text-primary underline" href={web(x.source_url)!} target="_blank"
-          rel="noopener noreferrer">{x.title}</a> : x.title}{x.organization ? ` (${x.organization})` : ""}</li>))}</ul>
+        <li key={i}>{x.title}{x.organization ? ` (${x.organization})` : ""}<ExternalSource url={x.source_url} title={x.title} /></li>))}</ul>
       {note && <p className="text-xs text-muted-foreground">{note}</p>}
     </section>
   )

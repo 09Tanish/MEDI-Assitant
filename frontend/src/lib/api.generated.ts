@@ -11652,6 +11652,7 @@ export interface Answers {
         content: {
           open_it_at?: string
           response?: {
+            answer_state?: null | string
             assistant: {
               mode: string
               reason: string
@@ -12833,6 +12834,7 @@ export interface Answers {
       created_at: string
       id: string
       response?: {
+        answer_state?: null | string
         assistant: {
           mode: string
           reason: string
@@ -12994,6 +12996,7 @@ export interface Answers {
     deleted: number
   }
   "POST /api/v1/vita/messages": {
+    answer_state: null | string
     assistant: {
       mode: string
       reason: string

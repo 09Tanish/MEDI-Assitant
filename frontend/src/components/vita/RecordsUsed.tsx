@@ -1,4 +1,5 @@
 import { Database, Wrench } from "lucide-react"
+import { useI18n } from "@/lib/i18n"
 import type { RecordUsed, ToolUse, VitaTool } from "@/lib/types"
 
 const STATUS: Record<string, string> = {
@@ -22,12 +23,13 @@ export function reasonText(reason: string | null): string {
 /** Which of the user's own records an answer read, and which server-checked tools ran. Shows no values and never
  *  the model's internal reasoning. */
 export function RecordsUsed({ records, tools }: { records?: RecordUsed[]; tools?: ToolUse[] }) {
+  const { t } = useI18n()
   if (!records?.length && !tools?.length) return null
   return (
     <details className="mt-2 rounded-lg border bg-card px-3 text-sm" data-testid="records-used">
       <summary className="flex min-h-11 cursor-pointer items-center gap-2 font-medium">
         <Database className="size-4 text-primary" aria-hidden="true" />
-        {records?.length ? `Records used for this answer (${records.length})` : "How this answer was prepared"}
+        {records?.length ? t("vita.records.used", { count: records.length }) : t("vita.records.prepared")}
       </summary>
       {records?.length ? (
         <ul className="mb-2 flex flex-col gap-1.5">
