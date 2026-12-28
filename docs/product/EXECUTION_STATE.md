@@ -10,10 +10,10 @@ Roles T01 to T11 are work assignments of an AI system, no people. One coordinato
 | E00 | T01 | Baseline, record, this page | – | verified | 50 open pull requests, `main` `497ef26` unchanged | – |
 | SEP-4 | T02 | Data border | – | verified before | #50 | `41e0d77` |
 | SEP-5 | T02, T08 | Governance per application | SEP-4 | verified | REQ-219, `test_governance_per_application.py`, SQLite and PostgreSQL | this branch |
-| SEP-6 | T02, T11 | Test groups, two images, two versions | SEP-5 | pending | | |
+| SEP-6 | T02, T11 | Test groups, two images, two versions | SEP-5 | running | | |
 | SEP-7 | – | Folders | merged pull requests | **blocked** | Rule of the approved study | – |
 | F11 | T08 | VITA never uses MediBot's 78 entries | – | verified | REQ-220, `test_content_release_policy.py`; the test found and closed a direct way to a passage | this branch |
-| MB-01 | T08 | MediBot's half of AI-04 | – | pending | | |
+| MB-01 | T08 | MediBot's half of AI-04 | – | verified | `medibot_check.js` 57 of 57 | this branch |
 | AI-04 | – | PreventVital's half | – | verified before | #47 | – |
 | UX-01 | T03 | Design foundation | – | integrated | 128 page tests, axe 0 on Home, Trends, catalogue | this branch |
 | OPT-01 | T11 | Speed | – | running | | |
