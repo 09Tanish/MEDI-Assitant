@@ -1,6 +1,8 @@
 // Every chart ships with the same numbers as a table (Phase 12, §21). In Detailed view the table is open by default.
 import * as React from "react"
 import { Table2 } from "lucide-react"
+import { useTexts } from "@/i18n/page"
+import { chartTable } from "@/i18n/pages/chartTable"
 import { usePrefs } from "@/lib/prefs"
 import { cn } from "@/lib/utils"
 
@@ -11,6 +13,7 @@ export interface ChartTableProps {
 
 let n = 0
 export function AccessibleChartTable({ caption, columns, rows, children, summary, className, note }: ChartTableProps) {
+  const { t } = useTexts(chartTable)
   const { view } = usePrefs()
   const [open, setOpen] = React.useState(view === "detailed")
   const id = React.useMemo(() => `chart-table-${++n}`, [])
@@ -23,7 +26,7 @@ export function AccessibleChartTable({ caption, columns, rows, children, summary
         <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}
           className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary
             hover:underline">
-          <Table2 className="size-4" aria-hidden="true" />{open ? "Hide the table" : "Show as a table"}
+          <Table2 className="size-4" aria-hidden="true" />{open ? t("hide") : t("show")}
         </button>
         <div id={id} hidden={!open} className="mt-1 overflow-x-auto rounded-lg border" tabIndex={0} role="region" aria-label={caption}>
           <table className="w-full min-w-max text-left text-sm">
@@ -40,7 +43,7 @@ export function AccessibleChartTable({ caption, columns, rows, children, summary
                 </tr>
               ))}
               {rows.length === 0 && (
-                <tr><td colSpan={columns.length} className="px-3 py-3 text-muted-foreground">No data recorded.</td></tr>
+                <tr><td colSpan={columns.length} className="px-3 py-3 text-muted-foreground">{t("empty")}</td></tr>
               )}
             </tbody>
           </table>

@@ -2,17 +2,20 @@
 // did. Nothing is pre-selected: every select starts on "Not answered".
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { useTexts } from "@/i18n/page"
+import { specForm } from "@/i18n/pages/specForm"
 
 export type Spec = [string, ...unknown[]]
 export const human = (s: string) => s.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase())
 
 export function SpecField({ name, spec, idPrefix }: { name: string; spec: Spec; idPrefix: string }) {
+  const { t } = useTexts(specForm)
   const id = `${idPrefix}-${name}`
   const kind = spec[0]
   let input: React.ReactNode
   if (kind === "enum") {
     input = <select id={id} name={name} defaultValue="" className="min-h-11 w-full rounded-md border border-input bg-transparent px-3 text-sm">
-      <option value="">Not answered</option>
+      <option value="">{t("notAnswered")}</option>
       {(spec[1] as string[]).map((o) => <option key={o} value={o}>{human(o)}</option>)}</select>
   } else if (kind === "enums") {
     input = <select id={id} name={name} multiple size={Math.min(4, (spec[1] as string[]).length)}

@@ -1,4 +1,6 @@
 import manifest from "./manifest.json"
+import { useTexts } from "@/i18n/page"
+import { brand } from "@/i18n/pages/brand"
 import { cn } from "@/lib/utils"
 
 const BASE = "/static/app/"
@@ -24,6 +26,7 @@ function Img({ src, size, className }: { src: string; size: number; className?: 
 export function Logo({ variant = "inline", className, size = 32 }: {
   variant?: "full" | "symbol" | "inline"; className?: string; size?: number
 }) {
+  const { t } = useTexts(brand)
   if (m.logo_supplied && m.full) {
     const symbol = m.symbol ?? m.full
     if (variant === "full") {
@@ -46,18 +49,18 @@ export function Logo({ variant = "inline", className, size = 32 }: {
   }
   if (variant === "symbol") {
     return (
-      <span aria-label="PreventVital" role="img" title="PreventVital (official logo not yet installed)"
+      <span aria-label="PreventVital" role="img" title={t("pending")}
         className={cn("inline-flex items-center justify-center rounded-lg bg-brand-gradient font-bold text-white",
           className)} style={{ width: size, height: size, fontSize: Math.round(size * 0.42) }}>
-        PV
+        {t("initials")}
       </span>
     )
   }
   return (
-    <span aria-label="PreventVital" role="img" title="PreventVital (official logo not yet installed)"
+    <span aria-label="PreventVital" role="img" title={t("pending")}
       className={cn("inline-flex items-center font-bold tracking-tight", className)}
       style={{ fontSize: Math.round(size * 0.62), lineHeight: 1 }}>
-      <span className="text-brand-gradient">Prevent</span><span className="text-foreground">Vital</span>
+      <span className="text-brand-gradient">{t("first")}</span><span className="text-foreground">{t("second")}</span>
     </span>
   )
 }
