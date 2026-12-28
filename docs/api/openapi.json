@@ -38677,7 +38677,10 @@
               "type": "string"
              },
              "last_recorded": {
-              "type": "null"
+              "type": [
+               "null",
+               "string"
+              ]
              },
              "pending_confirmation": {
               "type": "integer"
@@ -56066,6 +56069,70 @@
    }
   },
   "/api/v1/me/deletion-requests": {
+   "get": {
+    "operationId": "get_my_deletions",
+    "summary": "The person's own requests, newest first, so that a waiting one can be seen and cancelled on any device.",
+    "x-access": {
+     "signed_in": true
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "deletion_requests": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "completed_at": {
+              "type": [
+               "null",
+               "string"
+              ]
+             },
+             "id": {
+              "type": "string"
+             },
+             "requested_at": {
+              "type": "string"
+             },
+             "scheduled_for": {
+              "type": "string"
+             },
+             "scope": {
+              "type": "string"
+             },
+             "status": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "completed_at",
+             "id",
+             "requested_at",
+             "scheduled_for",
+             "scope",
+             "status"
+            ]
+           }
+          }
+         },
+         "required": [
+          "deletion_requests"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   },
    "post": {
     "operationId": "post_request_deletion",
     "summary": "Request deletion.",

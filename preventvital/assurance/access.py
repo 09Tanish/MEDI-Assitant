@@ -42,7 +42,7 @@ _BY_CLASS = {
     ESSENTIAL: """health ready
         get_csrf register confirm_registration login logout me revoke_other_sessions change_password reset_request reset_password
         second_factor_state second_factor_verify second_factor_setup second_factor_setup_confirm second_factor_recovery_codes
-        consent_purposes my_consents my_consent grant_consent withdraw_consent request_deletion get_deletion cancel_deletion
+        consent_purposes my_consents my_consent grant_consent withdraw_consent request_deletion my_deletions get_deletion cancel_deletion
         export_my_data my_audit_events report_incident my_incidents knowledge_health knowledge_ready
         pilot_status pilot_enrol pilot_withdraw""",
     OWN_RECORDS: """me_home me_trends get_profile put_profile delete_profile set_profile clear_profile settings
