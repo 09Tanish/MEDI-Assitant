@@ -131,6 +131,9 @@ def same_file_repeats(s: Session, user_id: str) -> set[str]:
     return {i for g in groups if g["kind"] == "duplicate_upload" for i in g["observation_ids"] if i in excluded}
 
 
+labs.find_repeats_with(same_file_repeats)
+
+
 # --------------------------------------------------------------------------------------------- review
 def decide(s: Session, user_id: str, group_id: str, decision: str, *, kept_observation_id: str | None = None,
            reason: str | None = None) -> dict:

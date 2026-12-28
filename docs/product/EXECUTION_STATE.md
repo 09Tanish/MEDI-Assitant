@@ -31,7 +31,7 @@ Roles T01 to T11 are work assignments of an AI system, no people. One coordinato
 | UX-09, 11 | T09, T10 | Phone, access, languages | pages | pending | | |
 | RES-01 | T10 | Comparison | – | done before | Section 2 of the plan, #44; repetition with products in hand is external | #44 |
 | UX-12 | T10 | Final check | all | pending | | |
-| E06 | T08, T11 | Open technical findings | – | running | REQ-222; no local data in images, base image fixed; cancelled deletions stay cancelled after a restore | this branch |
+| E06 | T08, T11 | Open technical findings | – | verified | REQ-222; no local data in images, base image fixed; cancelled deletions stay cancelled after a restore; connections (`test_pool_exhaustion.py`); 0 advisories need action; no circular package. HAZ-079 stays open | this branch |
 | E07 | T01, T10 | Final regression, handover | all | pending | | |
 
 ## Decisions taken without asking

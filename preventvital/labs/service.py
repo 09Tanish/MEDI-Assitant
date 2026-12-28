@@ -26,6 +26,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import logging
+from collections.abc import Callable
 from datetime import date
 from typing import Any
 
@@ -779,6 +780,19 @@ def confirm_report(s: Session, report: LabReport, exclude: list[str]) -> LabRepo
     _audit(s, "lab.report.confirm", actor_user_id=report.user_id, target_type="lab_report", target_id=report.id,
                  details={"confirmed": len(included), "excluded": len(excluded)})
     return report
+
+
+def same_file_repeats(s: Session, user_id: str) -> set[str]:
+    """Results that repeat the same file and count once. The data-quality package knows them and reads this package, so it
+    registers its function here instead of being imported."""
+    return _repeats[0](s, user_id)      # an error, not an empty answer, where nobody registered
+
+
+_repeats: list[Callable[[Session, str], set[str]]] = []
+
+
+def find_repeats_with(find: Callable[[Session, str], set[str]]) -> None:
+    _repeats[:] = [find]
 
 
 def confirmed_history(s: Session, user_id: str, test_id: str | None = None,

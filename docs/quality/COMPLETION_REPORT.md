@@ -17,7 +17,7 @@ The two products are listed apart. No figure below is a sum over both.
 | PreventVital | AI-01 | More everyday wordings find an answer: 262 to 271 of 300 own probes | [record](../evaluation/VITA_ANSWERS_AI01.md) | Correctness; the 38 of 100 of the final evaluation was not measured again |
 | PreventVital | AI-02, UX-03 | Unsure values come first; the server refuses to confirm an unsure value nobody looked at | REQ-227 | Accuracy on real reports |
 | PreventVital | AI-03 | Import continues after a stop; every start loads the search | REQ-230, [how](../operations/KNOWLEDGE_IMPORT.md) | PO-06 stays recorded until somebody else has measured it |
-| PreventVital | OPT-01 | Fewer and shorter requests | [record](../evaluation/PERFORMANCE_OPT01.md) | Speed on a real host |
+| PreventVital | OPT-01 | Fewer and shorter requests | [record](../operations/PERFORMANCE_OPT01.md) | Speed on a real host |
 | PreventVital | UX-01 to UX-04, UX-10 | Design, Home, My Data, reports, trends, clinical workspace | REQ-226 to 229, browser checks | Whether people understand it |
 
 ## 2. What only people outside can do

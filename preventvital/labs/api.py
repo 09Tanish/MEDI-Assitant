@@ -399,9 +399,8 @@ def confirmed_observations():
     if test_id is not None and test_id not in get_catalogue().tests:
         raise ApiError(400, "unknown_test", "Unknown catalogue test id.")
     page = Page.asked_for()
-    from ..dataquality import service as dq      # lazy: dataquality reads this package
     s = get_session()
-    repeats = dq.same_file_repeats(s, user.id)
+    repeats = service.same_file_repeats(s, user.id)
     items = [{**r, "counted": r["observation_id"] not in repeats}
              for r in page.cut(service.confirmed_history(s, user.id, test_id))]
     audit.record("lab.history.read", actor_user_id=user.id, details={"observations": len(items)})
