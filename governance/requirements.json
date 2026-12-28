@@ -3375,6 +3375,62 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": "Developer's own questions. 38 of 100 direct answers on the last fresh set stays the valid figure."
+  },
+  {
+   "id": "REQ-226",
+   "source_section": "UX-02, master plan section 5",
+   "requirement": "Home answers from one request, says what is new and what needs attention without judging. My Data lets a person download, withdraw and delete, and take a waiting deletion back on any device. A deletion that was taken back does not run after a restore.",
+   "implementation": [
+    "frontend/src/pages/OverviewPage.tsx",
+    "frontend/src/pages/MyDataPage.tsx",
+    "frontend/src/pages/HealthProfilePage.tsx",
+    "preventvital/api/me.py",
+    "preventvital/privacy/erasure.py"
+   ],
+   "verification": [
+    "frontend/src/test/ux02.test.tsx",
+    "tests/integration/test_my_data_after_restore.py",
+    "tools/browser/ux02_check.js"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Texts about privacy need a privacy professional. Not tested with people."
+  },
+  {
+   "id": "REQ-227",
+   "source_section": "UX-03, master plan section 5",
+   "requirement": "A report cannot be confirmed while a value that the reader was unsure about was not compared, corrected or set aside. The server enforces it. The same file counts once in trends.",
+   "implementation": [
+    "preventvital/labs/service.py",
+    "preventvital/labs/api.py",
+    "preventvital/dataquality/service.py",
+    "frontend/src/components/labs/CheckReport.tsx"
+   ],
+   "verification": [
+    "tests/labs/test_api.py",
+    "tests/labs/test_unread_lines.py",
+    "frontend/src/test/ux03.test.tsx"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Whether people compare carefully must be tested with people. Real reports are missing."
+  },
+  {
+   "id": "REQ-228",
+   "source_section": "UX-04, master plan sections 5 and 6",
+   "requirement": "Trends open with a test that has comparable values, name every value that is left out with its reason, and draw nothing between results that cannot be compared.",
+   "implementation": [
+    "frontend/src/pages/TrendsPage.tsx",
+    "frontend/src/components/health/Timeline.tsx",
+    "frontend/src/components/health/LeftOut.tsx",
+    "frontend/src/lib/trendPrefs.ts",
+    "preventvital/interpretation/service.py"
+   ],
+   "verification": [
+    "frontend/src/test/ux04.test.tsx",
+    "tests/interpretation",
+    "tests/experience"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "No clinical review."
   }
  ]
 }
